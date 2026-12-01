@@ -278,7 +278,7 @@
           "heading": false
         },
         {
-          "term": "exp left",
+          "term": "left int",
           "heading": false
         }
       ],
@@ -505,11 +505,11 @@
       "heading": false
     },
     {
-      "term": "varepsilon bigr",
+      "term": "sqrt operatorname",
       "heading": false
     },
     {
-      "term": "sqrt operatorname",
+      "term": "varepsilon bigr",
       "heading": false
     },
     {

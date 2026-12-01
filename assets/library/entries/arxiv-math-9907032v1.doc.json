@@ -332,12 +332,12 @@
           "heading": false
         },
         {
-          "term": "cone angles",
-          "heading": false
-        },
-        {
           "term": "similarity",
           "heading": true
+        },
+        {
+          "term": "cone angles",
+          "heading": false
         },
         {
           "term": "angle delta",
@@ -588,11 +588,11 @@
           "heading": false
         },
         {
-          "term": "capacity",
+          "term": "geq psi",
           "heading": false
         },
         {
-          "term": "geq psi",
+          "term": "capacity",
           "heading": false
         },
         {
@@ -764,11 +764,11 @@
           "heading": false
         },
         {
-          "term": "cone angles",
+          "term": "nflow",
           "heading": false
         },
         {
-          "term": "nflow",
+          "term": "cone angles",
           "heading": false
         },
         {
@@ -884,7 +884,7 @@
           "heading": false
         },
         {
-          "term": "dual program",
+          "term": "mathcal cap",
           "heading": false
         }
       ],
@@ -914,15 +914,11 @@
       "heading": false
     },
     {
-      "term": "cone angles",
-      "heading": false
-    },
-    {
       "term": "mathcal sum",
       "heading": false
     },
     {
-      "term": "face angles",
+      "term": "cone angles",
       "heading": false
     },
     {
@@ -931,6 +927,10 @@
     },
     {
       "term": "mathcal prime",
+      "heading": false
+    },
+    {
+      "term": "face angles",
       "heading": false
     },
     {

@@ -570,7 +570,7 @@
           "heading": false
         },
         {
-          "term": "rooted",
+          "term": "witten-reshetikhin-turaev",
           "heading": false
         }
       ],
@@ -771,11 +771,11 @@
           "heading": false
         },
         {
-          "term": "sisj sjsi",
+          "term": "bottom strands",
           "heading": false
         },
         {
-          "term": "bottom strands",
+          "term": "sisj sjsi",
           "heading": false
         },
         {
@@ -823,12 +823,12 @@
           "heading": false
         },
         {
-          "term": "quantum",
-          "heading": true
-        },
-        {
           "term": "ket",
           "heading": false
+        },
+        {
+          "term": "quantum",
+          "heading": true
         },
         {
           "term": "conjugate transpose",
@@ -1957,11 +1957,11 @@
           "heading": false
         },
         {
-          "term": "quantum mechanics",
+          "term": "world scientiﬁc",
           "heading": false
         },
         {
-          "term": "world scientiﬁc",
+          "term": "quantum mechanics",
           "heading": false
         },
         {

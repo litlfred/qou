@@ -1006,11 +1006,11 @@
           "heading": false
         },
         {
-          "term": "stokes theorem",
+          "term": "sbf",
           "heading": false
         },
         {
-          "term": "sbf",
+          "term": "stokes theorem",
           "heading": false
         },
         {
@@ -1110,11 +1110,11 @@
           "heading": false
         },
         {
-          "term": "infinitesimal area",
+          "term": "int sqrt",
           "heading": false
         },
         {
-          "term": "int sqrt",
+          "term": "infinitesimal area",
           "heading": false
         }
       ],
@@ -1268,12 +1268,12 @@
       "heading": true
     },
     {
-      "term": "stokes theorem",
-      "heading": true
-    },
-    {
       "term": "non-abelian gauge",
       "heading": false
+    },
+    {
+      "term": "stokes theorem",
+      "heading": true
     },
     {
       "term": "non-abelian version",
@@ -1288,11 +1288,11 @@
       "heading": false
     },
     {
-      "term": "stokes formula",
+      "term": "non-abelian case",
       "heading": false
     },
     {
-      "term": "non-abelian case",
+      "term": "stokes formula",
       "heading": false
     },
     {

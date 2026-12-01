@@ -438,19 +438,19 @@
           "heading": false
         },
         {
-          "term": "stokes phenomena",
-          "heading": false
-        },
-        {
           "term": "lateral borel",
           "heading": false
         },
         {
-          "term": "stokes line",
+          "term": "instanton contributions",
           "heading": false
         },
         {
-          "term": "instanton contributions",
+          "term": "stokes phenomena",
+          "heading": false
+        },
+        {
+          "term": "stokes line",
           "heading": false
         },
         {
@@ -486,11 +486,11 @@
           "heading": false
         },
         {
-          "term": "anti-stokes lines",
+          "term": "quartic partition-function",
           "heading": false
         },
         {
-          "term": "quartic partition-function",
+          "term": "anti-stokes lines",
           "heading": false
         },
         {
@@ -578,11 +578,11 @@
           "heading": false
         },
         {
-          "term": "four-fold rotation",
+          "term": "discθ",
           "heading": false
         },
         {
-          "term": "discθ",
+          "term": "four-fold rotation",
           "heading": false
         },
         {
@@ -778,11 +778,11 @@
           "heading": false
         },
         {
-          "term": "intersection numbers",
+          "term": "steepest-descent",
           "heading": false
         },
         {
-          "term": "steepest-descent",
+          "term": "intersection numbers",
           "heading": false
         },
         {
@@ -978,11 +978,11 @@
           "heading": false
         },
         {
-          "term": "stokes phenomenon",
+          "term": "subleading saddle",
           "heading": false
         },
         {
-          "term": "subleading saddle",
+          "term": "stokes phenomenon",
           "heading": false
         }
       ],
@@ -1102,11 +1102,11 @@
           "heading": false
         },
         {
-          "term": "instanton sectors",
+          "term": "transseries ansatz",
           "heading": false
         },
         {
-          "term": "transseries ansatz",
+          "term": "instanton sectors",
           "heading": false
         },
         {
@@ -1146,11 +1146,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "stokes",
+          "term": "free energy",
           "heading": true
         },
         {
-          "term": "free energy",
+          "term": "stokes",
           "heading": true
         },
         {
@@ -1498,19 +1498,19 @@
           "heading": false
         },
         {
-          "term": "stokes automorphism",
-          "heading": false
-        },
-        {
           "term": "borel singularities",
           "heading": false
         },
         {
-          "term": "stokes constants",
+          "term": "stokes automorphism",
           "heading": false
         },
         {
           "term": "borel singularity",
+          "heading": false
+        },
+        {
+          "term": "stokes constants",
           "heading": false
         }
       ],
@@ -1766,19 +1766,19 @@
       "heading": false
     },
     {
-      "term": "stokes discontinuities",
-      "heading": true
-    },
-    {
       "term": "transseries ansatz",
       "heading": false
     },
     {
-      "term": "stokes line",
+      "term": "stokes discontinuities",
       "heading": true
     },
     {
-      "term": "stokes discontinuity",
+      "term": "transseries solution",
+      "heading": true
+    },
+    {
+      "term": "transseries nodes",
       "heading": true
     }
   ],

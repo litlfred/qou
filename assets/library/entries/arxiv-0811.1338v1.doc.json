@@ -186,11 +186,11 @@
           "heading": false
         },
         {
-          "term": "chiral nuclear",
+          "term": "pion mass",
           "heading": false
         },
         {
-          "term": "pion mass",
+          "term": "chiral nuclear",
           "heading": false
         },
         {
@@ -1124,7 +1124,7 @@
           "heading": false
         },
         {
-          "term": "chiral expansion",
+          "term": "separation scale",
           "heading": false
         }
       ],
@@ -2331,11 +2331,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "rev",
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "phys",
           "heading": false
         },
         {

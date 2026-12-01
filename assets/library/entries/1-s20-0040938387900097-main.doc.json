@@ -533,19 +533,19 @@
           "heading": false
         },
         {
-          "term": "maximal degree",
-          "heading": false
-        },
-        {
           "term": "degree contribution",
           "heading": false
         },
         {
-          "term": "simple alternating",
+          "term": "maximal degree",
           "heading": false
         },
         {
           "term": "switching",
+          "heading": false
+        },
+        {
+          "term": "simple alternating",
           "heading": false
         },
         {
@@ -909,11 +909,11 @@
           "heading": false
         },
         {
-          "term": "preprint",
+          "term": "thistlethwaite",
           "heading": false
         },
         {
-          "term": "thistlethwaite",
+          "term": "preprint",
           "heading": false
         },
         {

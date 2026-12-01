@@ -1611,11 +1611,11 @@
           "heading": false
         },
         {
-          "term": "cal left",
+          "term": "mbox mev",
           "heading": false
         },
         {
-          "term": "mbox mev",
+          "term": "cal left",
           "heading": false
         }
       ],
@@ -2517,7 +2517,7 @@
           "heading": false
         },
         {
-          "term": "hdef",
+          "term": "frac left",
           "heading": false
         }
       ],
@@ -2860,11 +2860,11 @@
           "heading": false
         },
         {
-          "term": "fil kov",
+          "term": "chiral perturbation",
           "heading": false
         },
         {
-          "term": "chiral perturbation",
+          "term": "fil kov",
           "heading": false
         },
         {

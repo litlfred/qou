@@ -399,11 +399,11 @@
           "heading": false
         },
         {
-          "term": "laplacian",
+          "term": "metric",
           "heading": false
         },
         {
-          "term": "metric",
+          "term": "laplacian",
           "heading": false
         },
         {
@@ -495,11 +495,11 @@
           "heading": false
         },
         {
-          "term": "holomorphic",
+          "term": "coshρ",
           "heading": false
         },
         {
-          "term": "coshρ",
+          "term": "holomorphic",
           "heading": false
         }
       ],
@@ -658,11 +658,11 @@
           "heading": false
         },
         {
-          "term": "cosh rho",
+          "term": "sim delta",
           "heading": false
         },
         {
-          "term": "sim delta",
+          "term": "cosh rho",
           "heading": false
         },
         {

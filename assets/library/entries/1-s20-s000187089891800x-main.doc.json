@@ -152,15 +152,15 @@
           "heading": false
         },
         {
-          "term": "hopf algebras",
-          "heading": false
-        },
-        {
           "term": "monoidal category",
           "heading": false
         },
         {
-          "term": "planar graphs",
+          "term": "hopf algebras",
+          "heading": false
+        },
+        {
+          "term": "quantised enveloping",
           "heading": false
         }
       ],
@@ -434,11 +434,11 @@
       "heading": false
     },
     {
-      "term": "introduce spherical",
+      "term": "called category",
       "heading": false
     },
     {
-      "term": "called category",
+      "term": "introduce spherical",
       "heading": false
     }
   ],

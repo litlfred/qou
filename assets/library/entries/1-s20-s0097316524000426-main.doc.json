@@ -203,6 +203,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "m0k",
+          "heading": false
+        },
+        {
           "term": "yao journal",
           "heading": false
         },
@@ -228,10 +232,6 @@
         },
         {
           "term": "completes",
-          "heading": false
-        },
-        {
-          "term": "series",
           "heading": false
         }
       ],
@@ -354,6 +354,10 @@
       "heading": false
     },
     {
+      "term": "m0k",
+      "heading": false
+    },
+    {
       "term": "truncated versions",
       "heading": false
     },
@@ -384,10 +388,6 @@
     {
       "term": "ballantine",
       "heading": true
-    },
-    {
-      "term": "combinatorial theory",
-      "heading": false
     }
   ],
   "pageLabels": [

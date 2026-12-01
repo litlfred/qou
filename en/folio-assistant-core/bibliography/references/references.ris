@@ -2924,6 +2924,21 @@ PB  - Hermann
 ER  - 
 
 TY  - JOUR
+ID  - boutillier-detiliere-raschel2017
+AU  - Boutillier, Cédric
+AU  - de Tilière, Béatrice
+AU  - Raschel, Kilian
+TI  - The Z-invariant massive Laplacian on isoradial graphs
+T2  - Inventiones Mathematicae
+PY  - 2017
+DA  - 2017
+VL  - 208
+SP  - 109
+EP  - 189
+UR  - https://arxiv.org/abs/1504.00792
+ER  - 
+
+TY  - JOUR
 ID  - bowen1979
 AU  - Bowen, Rufus
 TI  - Hausdorff Dimension of Quasi-Circles
@@ -11017,6 +11032,20 @@ EP  - 414
 ER  - 
 
 TY  - JOUR
+ID  - kenyon2002
+AU  - Kenyon, Richard
+TI  - The Laplacian and Dirac operators on critical planar graphs
+T2  - Inventiones Mathematicae
+PY  - 2002
+DA  - 2002
+VL  - 150
+SP  - 409
+EP  - 439
+DO  - 10.1007/s00222-002-0249-4
+UR  - https://arxiv.org/abs/math-ph/0202018
+ER  - 
+
+TY  - JOUR
 ID  - kenyon2012
 AU  - Kenyon, Richard
 TI  - The Laplacian on planar graphs and graphs on surfaces
@@ -16805,6 +16834,18 @@ DA  - 2008
 PB  - European Mathematical Society
 DO  - 10.4171/063
 SN  - 978-3-03719-063-0
+ER  - 
+
+TY  - JOUR
+ID  - seifert1935
+AU  - Seifert, Herbert
+TI  - Über das Geschlecht von Knoten
+T2  - Mathematische Annalen
+PY  - 1935
+DA  - 1935
+VL  - 110
+SP  - 571
+EP  - 592
 ER  - 
 
 TY  - JOUR

@@ -558,11 +558,11 @@
           "heading": false
         },
         {
-          "term": "intersection cap",
+          "term": "rightarrow mathbb",
           "heading": false
         },
         {
-          "term": "rightarrow mathbb",
+          "term": "intersection cap",
           "heading": false
         },
         {
@@ -909,11 +909,11 @@
           "heading": false
         },
         {
-          "term": "moduli space",
+          "term": "µ-map",
           "heading": false
         },
         {
-          "term": "µ-map",
+          "term": "moduli space",
           "heading": false
         },
         {
@@ -1209,11 +1209,11 @@
           "heading": false
         },
         {
-          "term": "holomorphic polygons",
+          "term": "lagrangian submanifolds",
           "heading": false
         },
         {
-          "term": "lagrangian submanifolds",
+          "term": "holomorphic polygons",
           "heading": false
         },
         {
@@ -1584,7 +1584,7 @@
           "heading": false
         },
         {
-          "term": "singular ﬁbres",
+          "term": "h2g",
           "heading": false
         }
       ],
@@ -1720,15 +1720,15 @@
           "heading": false
         },
         {
-          "term": "monotone torus",
-          "heading": false
-        },
-        {
           "term": "holomorphic disks",
           "heading": false
         },
         {
-          "term": "embedded monotone",
+          "term": "monotone torus",
+          "heading": false
+        },
+        {
+          "term": "lagrangian submanifold",
           "heading": false
         }
       ],
@@ -1819,11 +1819,11 @@
           "heading": false
         },
         {
-          "term": "matching path",
+          "term": "lefschetz ﬁbration",
           "heading": false
         },
         {
-          "term": "lefschetz ﬁbration",
+          "term": "matching path",
           "heading": false
         },
         {

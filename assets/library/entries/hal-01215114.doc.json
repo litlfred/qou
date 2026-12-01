@@ -676,12 +676,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "combinatorial lemmas",
-          "heading": true
-        },
-        {
           "term": "j-th column",
           "heading": false
+        },
+        {
+          "term": "combinatorial lemmas",
+          "heading": true
         },
         {
           "term": "same column",
@@ -1046,12 +1046,12 @@
       "heading": false
     },
     {
-      "term": "symmetric functions",
-      "heading": true
-    },
-    {
       "term": "valentin féray",
       "heading": false
+    },
+    {
+      "term": "symmetric functions",
+      "heading": true
     },
     {
       "term": "called jack",

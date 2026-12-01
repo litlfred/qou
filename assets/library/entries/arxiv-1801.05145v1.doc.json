@@ -753,8 +753,8 @@
           "heading": false
         },
         {
-          "term": "integrable",
-          "heading": true
+          "term": "lan",
+          "heading": false
         }
       ],
       "extract": "A $U_q(\\g)$-module $M$ is called {\\em integrable} if $M= \\bigoplus_{\\eta \\in \\wl} M_\\eta$ where $M_\\eta \\seteq \\{ m \\in M \\ | \\ q^hm=q^{\\lan h,\\eta \\ra} m \\}$, $\\dim M_\\eta < \\infty$, and the actions of $e_i$ and $f_i$ on $M$ are locally nilpotent for all $i \\in I$. We denote by $\\Oint(\\g)$ the category of integrable left $U_q(\\g)$-modules $M$ satisfying that there exist finitely many weights $\\la_1$, \\ldots,",

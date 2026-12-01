@@ -226,12 +226,12 @@
           "heading": false
         },
         {
-          "term": "deﬁnes map",
-          "heading": false
-        },
-        {
           "term": "measure",
           "heading": true
+        },
+        {
+          "term": "deﬁnes map",
+          "heading": false
         },
         {
           "term": "submatrix",
@@ -424,11 +424,11 @@
       "heading": false
     },
     {
-      "term": "random tilings",
+      "term": "charlier polynomials",
       "heading": false
     },
     {
-      "term": "charlier polynomials",
+      "term": "random tilings",
       "heading": false
     },
     {

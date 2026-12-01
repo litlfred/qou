@@ -371,11 +371,11 @@
           "heading": true
         },
         {
-          "term": "casimir operators",
+          "term": "widehat right",
           "heading": false
         },
         {
-          "term": "widehat right",
+          "term": "casimir operators",
           "heading": false
         },
         {
@@ -431,15 +431,15 @@
           "heading": false
         },
         {
-          "term": "casimir invariant",
-          "heading": false
-        },
-        {
           "term": "quaternion",
           "heading": true
         },
         {
           "term": "align hat",
+          "heading": false
+        },
+        {
+          "term": "casimir invariant",
           "heading": false
         },
         {

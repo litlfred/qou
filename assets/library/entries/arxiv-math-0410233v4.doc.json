@@ -474,11 +474,11 @@
           "heading": false
         },
         {
-          "term": "twist reduced",
+          "term": "main-knot-cusp",
           "heading": false
         },
         {
-          "term": "main-knot-cusp",
+          "term": "twist reduced",
           "heading": false
         },
         {
@@ -1057,11 +1057,11 @@
           "heading": false
         },
         {
-          "term": "cusp torus",
+          "term": "hyperbolic cone",
           "heading": false
         },
         {
-          "term": "hyperbolic cone",
+          "term": "cusp torus",
           "heading": false
         },
         {
@@ -1379,12 +1379,12 @@
       "heading": false
     },
     {
-      "term": "cusp shapes",
-      "heading": true
-    },
-    {
       "term": "ref thm",
       "heading": false
+    },
+    {
+      "term": "cusp shapes",
+      "heading": true
     },
     {
       "term": "singular locus",

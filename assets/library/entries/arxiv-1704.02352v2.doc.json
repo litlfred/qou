@@ -756,7 +756,7 @@
           "heading": true
         },
         {
-          "term": "probability measure",
+          "term": "irreducible characters",
           "heading": false
         }
       ],
@@ -1068,11 +1068,11 @@
           "heading": false
         },
         {
-          "term": "mathrm reg",
+          "term": "ell geq",
           "heading": false
         },
         {
-          "term": "ell geq",
+          "term": "mathrm reg",
           "heading": false
         },
         {
@@ -1616,11 +1616,11 @@
           "heading": false
         },
         {
-          "term": "afp",
+          "term": "deg ell",
           "heading": false
         },
         {
-          "term": "deg ell",
+          "term": "afp",
           "heading": false
         },
         {
@@ -2012,11 +2012,11 @@
           "heading": false
         },
         {
-          "term": "u-v",
+          "term": "sim sigma",
           "heading": false
         },
         {
-          "term": "sim sigma",
+          "term": "u-v",
           "heading": false
         },
         {
@@ -2316,12 +2316,12 @@
           "heading": false
         },
         {
-          "term": "probability",
-          "heading": true
-        },
-        {
           "term": "int dif",
           "heading": false
+        },
+        {
+          "term": "probability",
+          "heading": true
         },
         {
           "term": "epsilon right",

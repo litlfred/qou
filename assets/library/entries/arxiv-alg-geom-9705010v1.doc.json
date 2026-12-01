@@ -690,12 +690,12 @@
           "heading": false
         },
         {
-          "term": "odd directions",
-          "heading": false
-        },
-        {
           "term": "supersymmetry",
           "heading": true
+        },
+        {
+          "term": "odd directions",
+          "heading": false
         }
       ],
       "extract": "Supermathematics is the habit of adding the preﬁx “super” to ordinary, com- mutative objects, to denote their sign-commutative generalization. Thus, a super space is a locally ringed topological space whose structure sheaf O = O0 ⊕O1 is Z2 graded, O0 is central, and multiplication O1 × O1 →O0 is skew symmetric. Aﬃne super space Rm,n is the topologcal space Rm with the sheaf C∞(Rm) ⊗Λ·(Rn) and the Z2 grading coming",
@@ -830,11 +830,11 @@
           "heading": false
         },
         {
-          "term": "meromorphic form",
+          "term": "sing",
           "heading": false
         },
         {
-          "term": "sing",
+          "term": "meromorphic form",
           "heading": false
         },
         {
@@ -1266,11 +1266,11 @@
           "heading": false
         },
         {
-          "term": "eiu",
+          "term": "x-u",
           "heading": false
         },
         {
-          "term": "x-u",
+          "term": "double covers",
           "heading": false
         }
       ],
@@ -1682,7 +1682,7 @@
           "heading": false
         },
         {
-          "term": "ﬁnite cover",
+          "term": "w-invariant",
           "heading": false
         }
       ],
@@ -1800,15 +1800,15 @@
       "heading": false
     },
     {
-      "term": "stringy integrable",
-      "heading": true
-    },
-    {
       "term": "seiberg-witten diﬀerential",
       "heading": false
     },
     {
       "term": "seiberg-witten solution",
+      "heading": true
+    },
+    {
+      "term": "stringy integrable",
       "heading": true
     },
     {

@@ -1085,11 +1085,11 @@
           "heading": false
         },
         {
-          "term": "unit knapsack",
+          "term": "knapsack constraints",
           "heading": false
         },
         {
-          "term": "knapsack constraints",
+          "term": "unit knapsack",
           "heading": false
         },
         {
@@ -1333,7 +1333,7 @@
           "heading": false
         },
         {
-          "term": "extended drcr",
+          "term": "coarser equitable",
           "heading": false
         }
       ],

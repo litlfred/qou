@@ -565,15 +565,15 @@
       "heading": false
     },
     {
-      "term": "intersection graph",
-      "heading": false
+      "term": "intersection graphs",
+      "heading": true
     },
     {
       "term": "conway graph",
       "heading": false
     },
     {
-      "term": "circle graph",
+      "term": "circle graphs",
       "heading": false
     },
     {
@@ -585,11 +585,11 @@
       "heading": true
     },
     {
-      "term": "intersectio graphs",
+      "term": "universal weight",
       "heading": false
     },
     {
-      "term": "universal weight",
+      "term": "intersectio graphs",
       "heading": false
     }
   ],

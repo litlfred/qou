@@ -496,7 +496,7 @@
           "heading": false
         },
         {
-          "term": "partition function",
+          "term": "quantities",
           "heading": false
         }
       ],
@@ -704,11 +704,11 @@
           "heading": false
         },
         {
-          "term": "connected atop",
+          "term": "prod mathop",
           "heading": false
         },
         {
-          "term": "prod mathop",
+          "term": "connected atop",
           "heading": false
         },
         {
@@ -760,11 +760,11 @@
           "heading": false
         },
         {
-          "term": "contours gamma",
+          "term": "subseteq lambda",
           "heading": false
         },
         {
-          "term": "subseteq lambda",
+          "term": "contours gamma",
           "heading": false
         }
       ],
@@ -915,11 +915,11 @@
           "heading": false
         },
         {
-          "term": "dependency graph",
+          "term": "cov une",
           "heading": false
         },
         {
-          "term": "cov une",
+          "term": "dependency graph",
           "heading": false
         },
         {

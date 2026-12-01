@@ -522,7 +522,7 @@
           "heading": false
         },
         {
-          "term": "erties",
+          "term": "put",
           "heading": false
         }
       ],
@@ -1494,11 +1494,11 @@
           "heading": false
         },
         {
-          "term": "smooth concave",
+          "term": "fyy",
           "heading": false
         },
         {
-          "term": "fyy",
+          "term": "smooth concave",
           "heading": false
         },
         {
@@ -1620,8 +1620,8 @@
       "heading": false
     },
     {
-      "term": "unique critical",
-      "heading": false
+      "term": "saddle point",
+      "heading": true
     }
   ],
   "pageLabels": [

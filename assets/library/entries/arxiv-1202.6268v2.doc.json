@@ -1139,11 +1139,11 @@
           "heading": true
         },
         {
-          "term": "glue",
+          "term": "one-cusped manifold",
           "heading": false
         },
         {
-          "term": "one-cusped manifold",
+          "term": "glue",
           "heading": false
         },
         {
@@ -1343,11 +1343,11 @@
           "heading": false
         },
         {
-          "term": "neumann-zagier datum",
+          "term": "triangulation mathcal",
           "heading": false
         },
         {
-          "term": "triangulation mathcal",
+          "term": "neumann-zagier datum",
           "heading": false
         },
         {

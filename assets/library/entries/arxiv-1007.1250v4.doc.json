@@ -363,11 +363,11 @@
           "heading": false
         },
         {
-          "term": "tes mbf",
+          "term": "cdot opn",
           "heading": false
         },
         {
-          "term": "cdot opn",
+          "term": "tes mbf",
           "heading": false
         }
       ],
@@ -403,15 +403,15 @@
           "heading": false
         },
         {
-          "term": "quadrangular kite",
-          "heading": false
-        },
-        {
           "term": "mrm pws",
           "heading": false
         },
         {
           "term": "cdot opn",
+          "heading": false
+        },
+        {
+          "term": "quadrangular kite",
           "heading": false
         },
         {
@@ -703,7 +703,7 @@
           "heading": false
         },
         {
-          "term": "lie groups",
+          "term": "descent data",
           "heading": false
         }
       ],

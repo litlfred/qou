@@ -837,7 +837,7 @@
           "heading": false
         },
         {
-          "term": "entries",
+          "term": "links",
           "heading": false
         }
       ],
@@ -873,11 +873,11 @@
           "heading": false
         },
         {
-          "term": "clausen values",
+          "term": "frac zeta",
           "heading": false
         },
         {
-          "term": "frac zeta",
+          "term": "clausen values",
           "heading": false
         },
         {
@@ -1516,11 +1516,11 @@
           "heading": false
         },
         {
-          "term": "crossing",
+          "term": "knot",
           "heading": true
         },
         {
-          "term": "knot",
+          "term": "crossing",
           "heading": true
         },
         {
@@ -1528,7 +1528,7 @@
           "heading": false
         },
         {
-          "term": "crossing torus",
+          "term": "torus knot",
           "heading": false
         }
       ],

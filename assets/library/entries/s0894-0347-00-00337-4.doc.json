@@ -792,11 +792,11 @@
           "heading": false
         },
         {
-          "term": "airy kernel",
+          "term": "airy ensemble",
           "heading": false
         },
         {
-          "term": "airy ensemble",
+          "term": "airy kernel",
           "heading": false
         },
         {
@@ -1032,11 +1032,11 @@
           "heading": false
         },
         {
-          "term": "det",
+          "term": "nonnegative",
           "heading": false
         },
         {
-          "term": "nonnegative",
+          "term": "det",
           "heading": false
         },
         {
@@ -1162,19 +1162,19 @@
       "heading": false
     },
     {
-      "term": "bessel functions",
-      "heading": false
-    },
-    {
       "term": "airy ensemble",
       "heading": true
     },
     {
-      "term": "determinantal random",
+      "term": "bessel functions",
       "heading": false
     },
     {
       "term": "kernel becomes",
+      "heading": false
+    },
+    {
+      "term": "determinantal random",
       "heading": false
     },
     {

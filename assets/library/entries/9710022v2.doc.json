@@ -131,11 +131,11 @@
           "heading": false
         },
         {
-          "term": "lie algebra",
+          "term": "coalgebra",
           "heading": false
         },
         {
-          "term": "coalgebra",
+          "term": "lie algebra",
           "heading": false
         },
         {
@@ -343,7 +343,7 @@
           "heading": false
         },
         {
-          "term": "resp",
+          "term": "invertible",
           "heading": false
         }
       ],
@@ -484,11 +484,11 @@
           "heading": false
         },
         {
-          "term": "quantum deformation",
+          "term": "structure defined",
           "heading": false
         },
         {
-          "term": "structure defined",
+          "term": "quantum deformation",
           "heading": false
         },
         {
@@ -566,11 +566,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "star hopf",
+          "term": "indices labelling",
           "heading": false
         },
         {
-          "term": "indices labelling",
+          "term": "star hopf",
           "heading": false
         },
         {
@@ -2165,11 +2165,11 @@
           "heading": false
         },
         {
-          "term": "implies",
+          "term": "finite",
           "heading": false
         },
         {
-          "term": "finite",
+          "term": "implies",
           "heading": false
         },
         {
@@ -2715,11 +2715,11 @@
       "heading": false
     },
     {
-      "term": "quasitriangular hopf",
+      "term": "define pol",
       "heading": false
     },
     {
-      "term": "define pol",
+      "term": "quasitriangular hopf",
       "heading": false
     },
     {

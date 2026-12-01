@@ -640,12 +640,12 @@
           "heading": false
         },
         {
-          "term": "antipode",
-          "heading": true
-        },
-        {
           "term": "coalgebra anti-homomorphism",
           "heading": false
+        },
+        {
+          "term": "antipode",
+          "heading": true
         }
       ],
       "extract": "The properties of the antipode of a quantum groupoid are similar to those of a finite-dimensional Hopf algebra. ::: proposition []{#properties of S label=\"properties of S\"} The antipode $S$ is unique and bijective. Also, it is both algebra and coalgebra anti-homomorphism. ::: ::: proof *Proof.* Let $f*g = m(f\\otimes g)\\Delta$ be the convolution of $f,g \\in \\mbox{End}_k(H)$. Then $S*\\mbox{id}=\\varepsilon_s,\\,",
@@ -1115,12 +1115,12 @@
           "heading": false
         },
         {
-          "term": "quantum groupoids",
-          "heading": true
-        },
-        {
           "term": "phi otimes",
           "heading": false
+        },
+        {
+          "term": "quantum groupoids",
+          "heading": true
         }
       ],
       "extract": "::: definition []{#QT WHA label=\"QT WHA\"} A quasitriangular quantum groupoid is a pair ($H,\\, {\\mathcal R}$) where $H$ is a quantum groupoid and ${\\mathcal R}\\in \\Delta^{op}(1)(H\\otimes_k H)\\Delta(1)$ satisfying the following conditions : $$\\Delta^{op}(h){\\mathcal R}= {\\mathcal R}\\Delta(h),$$ for all $h\\in H$, where $\\Delta^{op}$ denotes the comultiplication opposite to $\\Delta$, $$\\begin{aligned} (\\mbox{id}\\otimes",
@@ -1303,12 +1303,12 @@
           "heading": false
         },
         {
-          "term": "twisting",
-          "heading": true
-        },
-        {
           "term": "theta delta",
           "heading": false
+        },
+        {
+          "term": "twisting",
+          "heading": true
         },
         {
           "term": "eps twist",
@@ -1443,11 +1443,11 @@
           "heading": false
         },
         {
-          "term": "haar theorem",
+          "term": "haar label",
           "heading": false
         },
         {
-          "term": "haar label",
+          "term": "haar theorem",
           "heading": false
         }
       ],
@@ -1495,7 +1495,7 @@
           "heading": false
         },
         {
-          "term": "quasitriangular quantum",
+          "term": "monoidal product",
           "heading": false
         }
       ],
@@ -1825,6 +1825,10 @@
       "heading": false
     },
     {
+      "term": "otimes widehat",
+      "heading": false
+    },
+    {
       "term": "groupoid widehat",
       "heading": false
     },
@@ -1859,10 +1863,6 @@
     {
       "term": "finite groupoid",
       "heading": false
-    },
-    {
-      "term": "groupoid dual",
-      "heading": true
     }
   ],
   "pageLabels": [

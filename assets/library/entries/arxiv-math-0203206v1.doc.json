@@ -775,12 +775,12 @@
           "heading": false
         },
         {
-          "term": "cocommutative",
-          "heading": true
-        },
-        {
           "term": "gamma hat",
           "heading": false
+        },
+        {
+          "term": "cocommutative",
+          "heading": true
         },
         {
           "term": "discrete aqg",
@@ -1014,11 +1014,11 @@
           "heading": false
         },
         {
-          "term": "quasitriangular aqg",
+          "term": "delta otimes",
           "heading": false
         },
         {
-          "term": "delta otimes",
+          "term": "quasitriangular aqg",
           "heading": false
         },
         {
@@ -1076,11 +1076,11 @@
       "heading": false
     },
     {
-      "term": "discrete aqg",
+      "term": "otimes overline",
       "heading": false
     },
     {
-      "term": "otimes overline",
+      "term": "discrete aqg",
       "heading": false
     },
     {

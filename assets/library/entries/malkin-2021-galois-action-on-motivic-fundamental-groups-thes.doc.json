@@ -479,7 +479,7 @@
           "heading": false
         },
         {
-          "term": "elliptic curves",
+          "term": "bianchi hyperbolic",
           "heading": false
         }
       ],
@@ -649,11 +649,11 @@
           "heading": false
         },
         {
-          "term": "trivalent trees",
+          "term": "tangential base",
           "heading": false
         },
         {
-          "term": "tangential base",
+          "term": "trivalent trees",
           "heading": false
         },
         {
@@ -2043,19 +2043,19 @@
       "heading": false
     },
     {
-      "term": "modulo shuﬄe",
-      "heading": false
-    },
-    {
       "term": "point hodge",
       "heading": false
     },
     {
-      "term": "double shuﬄe",
+      "term": "modulo shuﬄe",
       "heading": false
     },
     {
       "term": "hodge realization",
+      "heading": false
+    },
+    {
+      "term": "double shuﬄe",
       "heading": false
     }
   ],

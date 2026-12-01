@@ -99,7 +99,7 @@
           "heading": false
         },
         {
-          "term": "meromorphic",
+          "term": "isu",
           "heading": false
         }
       ],
@@ -602,11 +602,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ekvac",
+          "term": "berlin-heidelberg-new york",
           "heading": false
         },
         {
-          "term": "berlin-heidelberg-new york",
+          "term": "funkcial",
+          "heading": false
+        },
+        {
+          "term": "ekvac",
           "heading": false
         },
         {
@@ -618,15 +622,11 @@
           "heading": false
         },
         {
-          "term": "des fonctions",
-          "heading": false
-        },
-        {
           "term": "difference equation",
           "heading": false
         },
         {
-          "term": "kimura",
+          "term": "des fonctions",
           "heading": false
         }
       ],

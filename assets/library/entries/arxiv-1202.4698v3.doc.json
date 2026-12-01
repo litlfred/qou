@@ -547,12 +547,12 @@
           "heading": false
         },
         {
-          "term": "clebsch-gordan",
-          "heading": true
-        },
-        {
           "term": "alpha delta",
           "heading": false
+        },
+        {
+          "term": "clebsch-gordan",
+          "heading": true
         },
         {
           "term": "clebsch-gordan maps",
@@ -887,11 +887,11 @@
           "heading": false
         },
         {
-          "term": "t-channel",
+          "term": "alpha",
           "heading": false
         },
         {
-          "term": "alpha",
+          "term": "t-channel",
           "heading": false
         },
         {
@@ -1055,11 +1055,11 @@
           "heading": false
         },
         {
-          "term": "begin align",
+          "term": "poisson bracket",
           "heading": false
         },
         {
-          "term": "poisson bracket",
+          "term": "begin align",
           "heading": false
         }
       ],
@@ -1592,6 +1592,10 @@
           "heading": false
         },
         {
+          "term": "e2πir",
+          "heading": false
+        },
+        {
           "term": "integral",
           "heading": true
         },
@@ -1605,10 +1609,6 @@
         },
         {
           "term": "so-called",
-          "heading": false
-        },
-        {
-          "term": "limit",
           "heading": false
         }
       ],

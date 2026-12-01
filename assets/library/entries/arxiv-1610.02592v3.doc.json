@@ -1300,11 +1300,11 @@
           "heading": false
         },
         {
-          "term": "left-invariant vector",
+          "term": "triangleright ldots",
           "heading": false
         },
         {
-          "term": "triangleright ldots",
+          "term": "left-invariant vector",
           "heading": false
         }
       ],
@@ -1520,11 +1520,11 @@
           "heading": true
         },
         {
-          "term": "emph half-space",
+          "term": "rangle langle",
           "heading": false
         },
         {
-          "term": "rangle langle",
+          "term": "emph half-space",
           "heading": false
         }
       ],
@@ -1664,11 +1664,11 @@
           "heading": false
         },
         {
-          "term": "convex combination",
+          "term": "frac ldots",
           "heading": false
         },
         {
-          "term": "frac ldots",
+          "term": "convex combination",
           "heading": false
         }
       ],
@@ -1728,12 +1728,12 @@
           "heading": false
         },
         {
-          "term": "discrete groups",
-          "heading": true
-        },
-        {
           "term": "math gamma",
           "heading": false
+        },
+        {
+          "term": "discrete groups",
+          "heading": true
         },
         {
           "term": "stabiliser gamma",
@@ -1792,11 +1792,11 @@
           "heading": true
         },
         {
-          "term": "every polyhedron",
+          "term": "convex hull",
           "heading": false
         },
         {
-          "term": "convex hull",
+          "term": "every polyhedron",
           "heading": false
         }
       ],
@@ -2020,11 +2020,11 @@
           "heading": false
         },
         {
-          "term": "ﬂat",
+          "term": "compact",
           "heading": false
         },
         {
-          "term": "compact",
+          "term": "ﬂat",
           "heading": false
         },
         {
@@ -2964,11 +2964,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "pants train",
+          "term": "matp calml",
           "heading": false
         },
         {
-          "term": "matp calml",
+          "term": "pants train",
           "heading": false
         },
         {
@@ -3399,11 +3399,11 @@
           "heading": false
         },
         {
-          "term": "trivial circle",
+          "term": "hopf fibration",
           "heading": false
         },
         {
-          "term": "hopf fibration",
+          "term": "trivial circle",
           "heading": false
         },
         {
@@ -3635,7 +3635,7 @@
           "heading": false
         },
         {
-          "term": "heegaard torus",
+          "term": "prime knots",
           "heading": false
         }
       ],
@@ -4567,11 +4567,11 @@
           "heading": false
         },
         {
-          "term": "generalised dehn",
+          "term": "hyperbolic dehn",
           "heading": false
         },
         {
-          "term": "hyperbolic dehn",
+          "term": "generalised dehn",
           "heading": false
         },
         {

@@ -976,11 +976,11 @@
           "heading": false
         },
         {
-          "term": "q-isogeny class",
+          "term": "pmatrix tau",
           "heading": false
         },
         {
-          "term": "pmatrix tau",
+          "term": "q-isogeny class",
           "heading": false
         },
         {
@@ -1100,11 +1100,11 @@
           "heading": true
         },
         {
-          "term": "theta characteristics",
+          "term": "points ijk",
           "heading": false
         },
         {
-          "term": "points ijk",
+          "term": "theta characteristics",
           "heading": false
         },
         {
@@ -1310,6 +1310,10 @@
       "heading": false
     },
     {
+      "term": "mathcal left",
+      "heading": false
+    },
+    {
       "term": "klein curve",
       "heading": false
     },
@@ -1318,15 +1322,11 @@
       "heading": false
     },
     {
-      "term": "mathcal left",
+      "term": "mathcal prime",
       "heading": false
     },
     {
       "term": "plane curve",
-      "heading": false
-    },
-    {
-      "term": "mathcal prime",
       "heading": false
     }
   ],

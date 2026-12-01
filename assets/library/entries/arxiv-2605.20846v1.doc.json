@@ -321,7 +321,7 @@
           "heading": false
         },
         {
-          "term": "frobenius object",
+          "term": "prime structures",
           "heading": false
         }
       ],
@@ -416,11 +416,11 @@
           "heading": false
         },
         {
-          "term": "prime decompositions",
+          "term": "prime bordism",
           "heading": false
         },
         {
-          "term": "prime bordism",
+          "term": "prime decompositions",
           "heading": false
         },
         {
@@ -723,11 +723,11 @@
           "heading": false
         },
         {
-          "term": "emptyset sqcup",
+          "term": "setminus operatorname",
           "heading": false
         },
         {
-          "term": "setminus operatorname",
+          "term": "emptyset sqcup",
           "heading": false
         },
         {
@@ -1176,12 +1176,12 @@
       "heading": true
     },
     {
-      "term": "commutative frobenius",
-      "heading": true
-    },
-    {
       "term": "operatorname end",
       "heading": false
+    },
+    {
+      "term": "commutative frobenius",
+      "heading": true
     }
   ],
   "pageLabels": [

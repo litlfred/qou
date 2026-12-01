@@ -2725,12 +2725,12 @@
       "heading": true
     },
     {
-      "term": "internal angle",
-      "heading": true
-    },
-    {
       "term": "face-type state-integral",
       "heading": false
+    },
+    {
+      "term": "internal angle",
+      "heading": true
     },
     {
       "term": "angle parameters",
@@ -2749,8 +2749,8 @@
       "heading": true
     },
     {
-      "term": "angle deformation",
-      "heading": false
+      "term": "quantum dilogarithm",
+      "heading": true
     }
   ],
   "pageLabels": [

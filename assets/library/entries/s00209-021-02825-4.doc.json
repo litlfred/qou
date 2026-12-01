@@ -518,7 +518,7 @@
           "heading": false
         },
         {
-          "term": "convex regions",
+          "term": "closed circular",
           "heading": false
         }
       ],
@@ -1021,11 +1021,11 @@
           "heading": false
         },
         {
-          "term": "pole",
+          "term": "riemann sphere",
           "heading": false
         },
         {
-          "term": "riemann sphere",
+          "term": "pole",
           "heading": false
         },
         {
@@ -1740,11 +1740,11 @@
           "heading": false
         },
         {
-          "term": "szeg coincidence",
+          "term": "rth transvectant",
           "heading": false
         },
         {
-          "term": "rth transvectant",
+          "term": "szeg coincidence",
           "heading": false
         },
         {

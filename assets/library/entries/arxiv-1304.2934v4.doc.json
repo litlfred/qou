@@ -690,11 +690,11 @@
           "heading": false
         },
         {
-          "term": "random variables",
+          "term": "naive probabilistic",
           "heading": false
         },
         {
-          "term": "naive probabilistic",
+          "term": "random variables",
           "heading": false
         },
         {
@@ -874,11 +874,11 @@
           "heading": false
         },
         {
-          "term": "mod phi",
+          "term": "ref def",
           "heading": false
         },
         {
-          "term": "ref def",
+          "term": "mod phi",
           "heading": false
         },
         {
@@ -1900,11 +1900,11 @@
           "heading": false
         },
         {
-          "term": "ising model",
+          "term": "sum infty",
           "heading": false
         },
         {
-          "term": "sum infty",
+          "term": "ising model",
           "heading": false
         },
         {
@@ -2100,15 +2100,15 @@
           "heading": false
         },
         {
-          "term": "log frac",
-          "heading": false
-        },
-        {
           "term": "frac gamma",
           "heading": false
         },
         {
           "term": "mathrm right",
+          "heading": false
+        },
+        {
+          "term": "log frac",
           "heading": false
         }
       ],
@@ -2344,11 +2344,11 @@
           "heading": true
         },
         {
-          "term": "random graphs",
+          "term": "moderate deviation",
           "heading": false
         },
         {
-          "term": "moderate deviation",
+          "term": "random graphs",
           "heading": false
         },
         {
@@ -2744,11 +2744,11 @@
           "heading": false
         },
         {
-          "term": "associated graph",
+          "term": "joint cumulant",
           "heading": false
         },
         {
-          "term": "joint cumulant",
+          "term": "associated graph",
           "heading": false
         }
       ],
@@ -2880,11 +2880,11 @@
           "heading": false
         },
         {
-          "term": "probability theory",
+          "term": "tensor independence",
           "heading": false
         },
         {
-          "term": "tensor independence",
+          "term": "probability theory",
           "heading": false
         },
         {

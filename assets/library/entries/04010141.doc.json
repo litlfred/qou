@@ -429,12 +429,12 @@
           "heading": false
         },
         {
-          "term": "weyl group",
-          "heading": false
-        },
-        {
           "term": "algebras",
           "heading": true
+        },
+        {
+          "term": "weyl group",
+          "heading": false
         },
         {
           "term": "diagmm",

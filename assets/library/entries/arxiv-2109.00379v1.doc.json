@@ -345,11 +345,11 @@
           "heading": false
         },
         {
-          "term": "gamma mathbf",
+          "term": "matrices mathbf",
           "heading": false
         },
         {
-          "term": "matrices mathbf",
+          "term": "gamma mathbf",
           "heading": false
         },
         {
@@ -807,12 +807,12 @@
       "heading": false
     },
     {
-      "term": "twisted loop",
-      "heading": true
-    },
-    {
       "term": "overline mathbf",
       "heading": false
+    },
+    {
+      "term": "twisted loop",
+      "heading": true
     },
     {
       "term": "det mathbf",
@@ -835,7 +835,7 @@
       "heading": true
     },
     {
-      "term": "log mathbf",
+      "term": "cdots mathbf",
       "heading": false
     }
   ],

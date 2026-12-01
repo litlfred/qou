@@ -441,11 +441,11 @@
           "heading": false
         },
         {
-          "term": "log textnormal",
+          "term": "frac textnormal",
           "heading": false
         },
         {
-          "term": "frac textnormal",
+          "term": "log textnormal",
           "heading": false
         },
         {
@@ -641,15 +641,15 @@
           "heading": false
         },
         {
-          "term": "edric villani",
-          "heading": false
-        },
-        {
           "term": "alexandros eskenazis",
           "heading": false
         },
         {
           "term": "ivan gentil",
+          "heading": false
+        },
+        {
+          "term": "edric villani",
           "heading": false
         }
       ],

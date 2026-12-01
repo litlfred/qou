@@ -849,11 +849,11 @@
           "heading": false
         },
         {
-          "term": "sqrt theta",
+          "term": "gamma theta",
           "heading": false
         },
         {
-          "term": "gamma theta",
+          "term": "sqrt theta",
           "heading": false
         },
         {
@@ -897,11 +897,11 @@
           "heading": false
         },
         {
-          "term": "gamma nonumber",
+          "term": "nonumber frac",
           "heading": false
         },
         {
-          "term": "nonumber frac",
+          "term": "gamma nonumber",
           "heading": false
         },
         {
@@ -965,7 +965,7 @@
           "heading": false
         },
         {
-          "term": "nonumber log",
+          "term": "nonumber text",
           "heading": false
         }
       ],

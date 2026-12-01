@@ -2779,12 +2779,12 @@
           "heading": false
         },
         {
-          "term": "intersection point",
-          "heading": true
-        },
-        {
           "term": "auto",
           "heading": false
+        },
+        {
+          "term": "intersection point",
+          "heading": true
         }
       ],
       "extract": "Check if the intersection point of one h-line with the x-axis is located more outward the edge of the disc than the intersection point of another h-line. definition outward-cmat :: compler-mat = complez-mat = bool where [simp]: outward-cmat H1 H2 = (let (Al, B1, C1, D1) = H1; (A2, B2, C2, D2) = H2 in —Re B1/Re Al < —Re B2/Re A2) lift-definition outward-clmat :: circline-mat = circline-mat = bool is outward-cmat done",

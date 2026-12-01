@@ -888,8 +888,8 @@
           "heading": false
         },
         {
-          "term": "tiling",
-          "heading": false
+          "term": "plane",
+          "heading": true
         }
       ],
       "extract": "A natural way to generalize the equilateral triangle is to consider the following tesselation of the Euclidean plane by equilateral triangles <figure> <div class=\"center\"> <img src=\"tiling1.png\" /> </div> <figcaption>[6,3,2]</figcaption> </figure> This tesselation can be generalized by coloring this tiling as in Figure [\\[triang\\]](#triang){reference-type=\"ref\" reference=\"triang\"} or by tiling the plane with other",
@@ -2353,11 +2353,11 @@
       "heading": false
     },
     {
-      "term": "cong srs",
+      "term": "otimes rangle",
       "heading": false
     },
     {
-      "term": "otimes rangle",
+      "term": "cong srs",
       "heading": false
     },
     {
@@ -2369,15 +2369,15 @@
       "heading": false
     },
     {
-      "term": "group mathrm",
-      "heading": false
-    },
-    {
       "term": "bimodules mathcal",
       "heading": false
     },
     {
-      "term": "underbrace srs",
+      "term": "group mathrm",
+      "heading": false
+    },
+    {
+      "term": "graded bimodules",
       "heading": false
     }
   ],

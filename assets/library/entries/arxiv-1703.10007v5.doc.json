@@ -742,11 +742,11 @@
           "heading": false
         },
         {
-          "term": "ising model",
+          "term": "markov processes",
           "heading": false
         },
         {
-          "term": "markov processes",
+          "term": "ising model",
           "heading": false
         },
         {
@@ -802,7 +802,7 @@
           "heading": false
         },
         {
-          "term": "classical models",
+          "term": "markov chains",
           "heading": false
         }
       ],
@@ -1009,7 +1009,7 @@
           "heading": false
         },
         {
-          "term": "spin values",
+          "term": "for𝛽",
           "heading": false
         }
       ],
@@ -1097,11 +1097,11 @@
           "heading": false
         },
         {
-          "term": "pacala",
+          "term": "interacting particle",
           "heading": false
         },
         {
-          "term": "interacting particle",
+          "term": "pacala",
           "heading": false
         },
         {
@@ -1855,7 +1855,7 @@
           "heading": false
         },
         {
-          "term": "as𝑁",
+          "term": "upp",
           "heading": false
         }
       ],
@@ -2737,7 +2737,7 @@
           "heading": false
         },
         {
-          "term": "d𝑥",
+          "term": "poisson point",
           "heading": false
         }
       ],
@@ -3531,7 +3531,7 @@
           "heading": false
         },
         {
-          "term": "probability kernel",
+          "term": "death map",
           "heading": false
         }
       ],

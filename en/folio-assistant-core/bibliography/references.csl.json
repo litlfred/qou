@@ -343,6 +343,31 @@
     "note": "arXiv:math/0408078"
   },
   {
+    "id": "arxiv-hep-th-0703041v2",
+    "type": "article-journal",
+    "title": "Faddeev-Volkov solution of the Yang-Baxter Equation and Discrete Conformal Symmetry",
+    "author": [
+      {
+        "family": "1",
+        "given": "Vladimir V. Bazhanov"
+      },
+      {
+        "family": "2",
+        "given": "Vladimir V. Mangazeev"
+      },
+      {
+        "family": "3",
+        "given": "Sergey M. Sergeev"
+      }
+    ],
+    "issued": {
+      "raw": "D:20181128"
+    },
+    "URL": "https://arxiv.org/abs/hep-th/0703041",
+    "abstract": "The Faddeev-Volkov solution of the star-triangle relation is connec ted with the modular double of the quantum group Uq(sl2). It deﬁnes an Ising-type lattice model with positive Boltzmann weights where the spin variables take continuous values o n the real line. The free energy of the model is exactly calculated in the thermodynamic limit. T he model describes quantum ﬂuctuations of circle patterns and the associated discre te conformal transformations connected with the Thurston’s discrete analogue of the Riemann ma ppings theorem. In particular, in the quasi-classical limit the model precisely describe th e geometry of integrable circle patterns with prescribed intersection angles. 1email: Vladimir.Bazhanov@anu.edu.au 2email: Vladimir.Mangazeev@anu.edu.au 3email: Sergey.Sergeev@anu.edu.au 1",
+    "note": "arXiv:hep-th/0703041"
+  },
+  {
     "id": "2023unat1343",
     "type": "document",
     "title": "2023-UNAT-1343, Ann-Christin Raschdorf UNAT Held or UNDT Pronouncements The UNAT dismissed the appeal. The UNAT held that the UNDT correctly found not receivable Ms. Raschdorf's application with respect to the non-renewal decision and",
@@ -2930,6 +2955,17 @@
     "note": "arXiv:hep-th/9303139"
   },
   {
+    "id": "arxiv-math-ph-0202018v1",
+    "type": "article-journal",
+    "title": "arXiv:math-ph/0202018v1 13 Feb 2002",
+    "issued": {
+      "raw": "D:20181023"
+    },
+    "URL": "https://arxiv.org/abs/math-ph/0202018",
+    "abstract": "On a periodic planar graph whose edge weights satisfy a certa in simple geometric condition, the discrete Laplacian and ¯∂ operators have the property that their deter- minants and inverses only depend on the local geometry of the graph. We obtain explicit expressions for the logarithms of the (no rmalized) determinants, as well as the inverses of these operators. We relate the logarithm of the determinants to the volume plu s mean curvature of an associated hyperbolic ideal polyhedron. In the associated dimer and spanning tree models, for which t he determinants of ¯∂ and the Laplacian respectively play the role of the partitio n function, this allows us to compute the entropy and correlations in terms of the local ge ometry. In addition, we deﬁne a continuous family of special discret e analytic functions, which, via convolutions gives a general process for constru cting discrete analytic func- tions and discrete harmonic functions on critical planar gr aphs.",
+    "note": "arXiv:math-ph/0202018"
+  },
+  {
     "id": "ashtekar1986",
     "type": "article-journal",
     "title": "New variables for classical and quantum gravity",
@@ -4976,6 +5012,30 @@
     "URL": "https://arxiv.org/abs/1203.6531",
     "abstract": "Using Buchberger-Shirshov Algorithm and Composition-Diamond lemma we obtain the reduced Gr¨obner-Shirshov bases of f An and classify all reduced words of the aﬃne Weyl group f An.",
     "note": "arXiv:1203.6531"
+  },
+  {
+    "id": "arxiv-0706.3077v2",
+    "type": "article-journal",
+    "title": "Exact solution of the Faddeev-Volkov model",
+    "author": [
+      {
+        "family": "Bazhanov",
+        "given": "Vladimir V."
+      },
+      {
+        "family": "Mangazeev",
+        "given": "Vladimir V."
+      },
+      {
+        "family": "Sergeev",
+        "given": "Sergey M."
+      }
+    ],
+    "issued": {
+      "raw": "D:20181023"
+    },
+    "URL": "https://arxiv.org/abs/0706.3077",
+    "note": "arXiv:0706.3077"
   },
   {
     "id": "arxiv-0801.0129v3",
@@ -8126,6 +8186,22 @@
     "note": "PDF library/arxiv-2605.28781v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
   },
   {
+    "id": "arxiv-math-0011062v2",
+    "type": "article-journal",
+    "title": "arXiv:math/0011062v2 [math.DG] 10 Nov 2000",
+    "author": [
+      {
+        "family": "BOALCH",
+        "given": "P. P."
+      }
+    ],
+    "issued": {
+      "raw": "D:20241126"
+    },
+    "URL": "https://arxiv.org/abs/math/0011062",
+    "note": "arXiv:math/0011062"
+  },
+  {
     "id": "download",
     "type": "article-journal",
     "title": "Concentration of empirical distribution functions with applications to non-i.i.d. models",
@@ -8898,6 +8974,36 @@
     "URL": "https://arxiv.org/abs/2302.02540",
     "abstract": "We adapt linear programming methods from sphere packings to closed hy- perbolic surfaces and obtain new upper bounds on their systole, their kissing number, the first positive eigenvalue of their Laplacian, the multiplicity of their first eigenvalue, and their number of small eigenvalues. Apart from a few exceptions, the resulting bounds are the current best known both in low genus and as the genus tends to infinity. Our methods also provide lower bounds on the systole (achieved in genus 2 to 7, 14, and 17) that are sufficient for surfaces to have a spectral gap larger than 1/4. 1.Introduction The goal of this paper is to prove new upper bounds on five invariants associated to a closed, oriented, hyperbolic surfaceM: (1) itssystolesys(M), the length of any shortest non-contractible closed curve inM; (2) itskissing numberkiss(M), the number of homotopy classes of oriented non- contractible closed curves of minimal length inM; (3) thefirst positive eigenvalueλ 1(M) (which coincides with thespectral gap) of the Laplace–Beltrami operator ∆M onM; (4) themultiplicitym 1(M) of the eigenvalueλ 1(M), that is, the dimension of the corresponding eigenspace; (5) the numberN small(M), counting multiplicity, ofsmall eigenvaluesof ∆ M, that is, those contained in the interval [0,1/4]. We bound the first four invariants in terms of the genus ofMonly, but the fifth one in terms of the genus and the systole. In low genus (or for small systole), our bounds are illustrated in Figures 1 and 2 (see also Tables 1 to 7). They beat all previous upper bounds except for the systole and kissing number in genus 2, forλ 1 in genus 2, 3, 4, and 6, and forN small when the systole is smaller than 2.317. Note thatN small(M)< 2 if and only ifλ 1(M)>1/4. We use this to show that there exist surfaces with a spectral gap larger than 1/4 in genus 4 to 7, 14, and 17 (this was already known in genus 2 and 3). Whether such surfaces exist in every genus is a well-known open problem related to Selberg’s eigen",
     "note": "arXiv:2302.02540"
+  },
+  {
+    "id": "boutillier-detiliere-raschel2017",
+    "type": "article-journal",
+    "title": "The Z-invariant massive Laplacian on isoradial graphs",
+    "author": [
+      {
+        "family": "Boutillier",
+        "given": "Cédric"
+      },
+      {
+        "family": "de Tilière",
+        "given": "Béatrice"
+      },
+      {
+        "family": "Raschel",
+        "given": "Kilian"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "container-title": "Inventiones Mathematicae",
+    "volume": "208",
+    "page": "109-189",
+    "URL": "https://arxiv.org/abs/1504.00792"
   },
   {
     "id": "bowen1979",
@@ -12982,6 +13088,11 @@
     "issued": {
       "raw": "D:20080521"
     }
+  },
+  {
+    "id": "beck-robins2015",
+    "type": "document",
+    "title": "Computing the Continuous Discretely: Integer-Point Enumeration in Polyhedra"
   },
   {
     "id": "1-s20-s002212362200012x-main",
@@ -18216,6 +18327,11 @@
     },
     "URL": "https://arxiv.org/abs/1202.0067",
     "note": "arXiv:1202.0067 [math.RT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-1202.0067v3/. Rated supporting in the bean qou-jl8h library relevance triage (character deflations, generalised Murnaghan-Nakayama)."
+  },
+  {
+    "id": "bramson-liggett2005",
+    "type": "document",
+    "title": "Exclusion processes in higher dimensions: stationary measures and convergence"
   },
   {
     "id": "phys-rep09",
@@ -25274,6 +25390,39 @@
     "note": "arXiv:2101.05931"
   },
   {
+    "id": "arxiv-2202.10298v2",
+    "type": "article-journal",
+    "title": "STOKES PHENOMENA, POISSON–LIE GROUPS AND",
+    "author": [
+      {
+        "family": "GROUPS",
+        "given": "QUANTUM"
+      }
+    ],
+    "issued": {
+      "raw": "D:20220314"
+    },
+    "URL": "https://arxiv.org/abs/2202.10298",
+    "abstract": "Let g be a complex semisimple Lie algebra, b± ⊂g a pair of opposite Borel subalgebras, and r ∈b−⊗b+ the corresponding solution of the classical Yang–Baxter equations. Let G be the simply–connected Poisson–Lie group corresponding to (g, r), H ⊂B± ⊂G the subgroups with Lie algebras h = b−∩b+ and b±, and G∗= B+ ×H B−the Poisson–Lie group dual of G. G–valued Stokes phenomena were used by Boalch [6, 7] to give a canonical, analytic linearisation of the Poisson–Lie group structure on G∗. Ug–valued Stokes phenomena were used by the ﬁrst author to construct a twist killing the KZ associator, and therefore give a transcendental construction of the Drinfeld–Jimbo quantum group Uℏg [29]. In the present paper, we show that the former construction can be obtained as semiclassical limit of the latter. Along the way, we also show that the R–matrix of Uℏg is a Stokes matrix for the dynamical KZ equations.",
+    "note": "arXiv:2202.10298"
+  },
+  {
+    "id": "arxiv-math-0108152v4",
+    "type": "article-journal",
+    "title": "arXiv:math/0108152v4 [math.DG] 28 Jan 2002",
+    "author": [
+      {
+        "family": "GROUPS",
+        "given": "QUANTUM WEYL"
+      }
+    ],
+    "issued": {
+      "raw": "D:20211109"
+    },
+    "URL": "https://arxiv.org/abs/math/0108152",
+    "note": "arXiv:math/0108152"
+  },
+  {
     "id": "04010141",
     "type": "document",
     "title": "Cellular algebras and diagram algebras in representation theory",
@@ -31660,6 +31809,29 @@
     "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there."
   },
   {
+    "id": "kenyon2002",
+    "type": "article-journal",
+    "title": "The Laplacian and Dirac operators on critical planar graphs",
+    "author": [
+      {
+        "family": "Kenyon",
+        "given": "Richard"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "container-title": "Inventiones Mathematicae",
+    "volume": "150",
+    "page": "409-439",
+    "DOI": "10.1007/s00222-002-0249-4",
+    "URL": "https://arxiv.org/abs/math-ph/0202018"
+  },
+  {
     "id": "kenyon2012",
     "type": "article",
     "title": "The Laplacian on planar graphs and graphs on surfaces",
@@ -34253,6 +34425,23 @@
     "DOI": "10.1145/3666000.3669706",
     "URL": "https://doi.org/10.1145/3666000.3669706",
     "note": "Verified DOI 10.1145/3666000.3669706. Held at library/exploring-the-geometric-buchberger-algorithm-in-integer-prog/. Rated supporting in bean qou-xjfp non-arXiv library triage (toric Gröbner bases and geometric Buchberger integer programming)."
+  },
+  {
+    "id": "arxiv-math-0205185v1",
+    "type": "article-journal",
+    "title": "arXiv:math/0205185v1 [math.QA] 16 May 2002",
+    "author": [
+      {
+        "family": "LAREDO",
+        "given": "VALERIO TOLEDANO"
+      }
+    ],
+    "issued": {
+      "raw": "D:20180603"
+    },
+    "URL": "https://arxiv.org/abs/math/0205185",
+    "abstract": "We review the Kohno–Drinfeld theorem and a conjectural analogue relating quantum Weyl groups to the monodromy of a ﬂat connection ∇C on the Cartan subalgebra of a complex, semi-simple Lie algebra g with poles on the root hyperplanes and values in any g-module V . We sketch our proof of this conjecture when g = sln and when g is arbitrary and V is a vector, spin or adjoint representation. We also es- tablish a precise link between the connection ∇C and Cherednik’s gener- alisation of the Knizhnik–Zamolodchikov connection to ﬁnite reﬂection groups.",
+    "note": "arXiv:math/0205185"
   },
   {
     "id": "larson-sweedler1969",
@@ -38144,6 +38333,11 @@
       }
     ],
     "note": "PDF library/cjdoubletwistfinal/ - Dedicated 'In memory of Toshie Takata'. No year printed on the held copy."
+  },
+  {
+    "id": "conway-sloane1997",
+    "type": "document",
+    "title": "Low-dimensional lattices. VII. Coordination sequences"
   },
   {
     "id": "arxiv-hep-th-9506138v1",
@@ -46972,6 +47166,23 @@
     "note": "arXiv:math/0611521"
   },
   {
+    "id": "arxiv-1504.00792v2",
+    "type": "article-journal",
+    "title": "TheZ-invariant massive Laplacian on isoradial graphs",
+    "author": [
+      {
+        "family": "Raschel‡",
+        "given": "Cédric Boutillier∗ Béatrice de Tilière† Kilian"
+      }
+    ],
+    "issued": {
+      "raw": "D:20170117"
+    },
+    "URL": "https://arxiv.org/abs/1504.00792",
+    "abstract": "We introduce a one-parameter family of massive Laplacian operators (∆ m(k))k∈[0,1) deﬁned on isoradial graphs, involving elliptic functions. We prove an explicit formula for the inverse of ∆ m(k), the massive Green function, which has the remarkable property of only depending on the local geometry of the graph, and compute its asymptotics. We study the corresponding statistical mechanics model of random rooted spanning forests. We prove an explicit local formula for an inﬁnite volume Boltzmann measure, and for the free energy of the model. We show that the model undergoes a second order phase transition at k = 0, thus proving that spanning trees corresponding to the Laplacian introduced by Kenyon [Ken02] are critical. We prove that the massive Laplacian opera- tors (∆m(k))k∈(0,1) provide a one-parameter family of Z-invariant rooted spanning forest models. When the isoradial graph is moreover Z2-periodic, we consider the spectral curve of the characteristic polynomial of the massive Laplacian. We provide an explicit parametrization of the curve and prove that it is Harnack and has genus 1. We further show that every Harnack curve of genus 1 with (z,w )↔ (z−1,w−1) symmetry arises from such a massive Laplacian.",
+    "note": "arXiv:1504.00792"
+  },
+  {
     "id": "ratcliffe",
     "type": "book",
     "title": "Foundations of Hyperbolic Manifolds",
@@ -49067,6 +49278,23 @@
     "note": "PDF library/arxiv-0908.3425v1/ — arXiv:0908.3425v1 [hep-ph], stamped 24 Aug 2009; dated 10 April 2009 on page 1. An 85-page pedagogical review, and the cleanest extracted text in this tranche. For the chiral-limit question: the lowest-order Goldstone masses are eqs. (105)-(107) on p. 26; the sentence naming them 'the Gell-Mann, Oakes, and Renner relations', together with B_0 = -<qq>_0/(3 F_0^2) at eq. (103), is on p. 27; the O(q^4) masses with their chiral logarithms are eqs. (162)-(164), pp. 44-45. Registered from library intake."
   },
   {
+    "id": "arxiv-math-ph-0305057v1",
+    "type": "article-journal",
+    "title": "Rhombic embeddings of planar graphs with faces of degree 4",
+    "author": [
+      {
+        "family": "Schlenker†",
+        "given": "Richard Kenyon∗ Jean-Marc"
+      }
+    ],
+    "issued": {
+      "raw": "D:20181023"
+    },
+    "URL": "https://arxiv.org/abs/math-ph/0305057",
+    "abstract": "Given a ﬁnite or inﬁnite planar graph all of whose faces have d egree 4, we study embeddings in the plane in which all edges have length 1, that is, in which every face i s a rhombus. We give a necessary and suﬃcient condition for the existence of such an embedding, as well as a description of the set of all such embeddings. R´ esum´ e Etant donn´ e un graphe planaire, ﬁni ou inﬁni, dont toutes les faces sont de degr´ e 4, on ´ etudie ses plongements dans le plan dont toutes les arˆ etes sont de longueur 1, c’est ` a dire dont toutes les faces sont des losanges. On donne une condition n´ ecessaire et suﬃsante pour l’exist ence d’un tel plongement, et on d´ ecrit l’ensemble de ces plongements.",
+    "note": "arXiv:math-ph/0305057"
+  },
+  {
     "id": "arxiv-math-0111022v1",
     "type": "article-journal",
     "title": "Some remarks on q-deformed multiple polylogarithms",
@@ -49624,6 +49852,28 @@
     "publisher-place": "Zürich",
     "collection-title": "Zurich Lectures in Advanced Mathematics",
     "note": "Fukaya-Seidel category of a Lefschetz fibration; thimble = object, Floer cohomology = morphism. Morse non-degeneracy is the existence hypothesis."
+  },
+  {
+    "id": "seifert1935",
+    "type": "article-journal",
+    "title": "Über das Geschlecht von Knoten",
+    "author": [
+      {
+        "family": "Seifert",
+        "given": "Herbert"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1935
+        ]
+      ]
+    },
+    "container-title": "Mathematische Annalen",
+    "volume": "110",
+    "page": "571-592",
+    "note": "Seifert's algorithm (front F7, prop:braid-closure-geometry, 2026-11-30)."
   },
   {
     "id": "selinger2007",
@@ -50784,6 +51034,11 @@
     "DOI": "10.1103/PhysRevLett.127.052302",
     "URL": "https://arxiv.org/abs/1910.12400",
     "note": "arXiv:1910.12400. Title CORRECTED 2026-11-15: the entry previously read \"Observation of an Anomalous Azimuthal Modulation of the e+e- Pair Distribution in Ultra-Peripheral Au+Au Collisions at RHIC\", which is not the title of PRL 127, 052302; verified against the arXiv API record and the ingested paper, library/arxiv-1910.12400v2/."
+  },
+  {
+    "id": "bramson-mountford2002",
+    "type": "document",
+    "title": "Stationary blocking measures for one-dimensional nonzero mean exclusion processes"
   },
   {
     "id": "arxiv-2007.10190v2",
@@ -52271,6 +52526,11 @@
     "note": "arXiv:hep-th/9712256 (held version v2, 27 Jun 1998, 25 pp). Closed formula for the H3+ (SL(2,C)/SU(2)) WZNW structure constants by the Liouville-theory method; fusion rules from canonical quantization. Journal publication (Nucl. Phys. B) not checked against the publisher record here. PDF library/arxiv-hep-th-9712256v2/."
   },
   {
+    "id": "conway-sloane1991",
+    "type": "document",
+    "title": "The cell structures of certain lattices"
+  },
+  {
     "id": "arxiv-astro-ph-0203462v1",
     "type": "article-journal",
     "title": "arXiv:astro-ph/0203462v1 26 Mar 2002",
@@ -53043,6 +53303,11 @@
     "issued": {
       "raw": "D:20110319"
     }
+  },
+  {
+    "id": "cox-little-schenck2011",
+    "type": "document",
+    "title": "Toric Varieties"
   },
   {
     "id": "townsend1951",

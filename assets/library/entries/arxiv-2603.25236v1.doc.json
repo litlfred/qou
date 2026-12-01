@@ -88,11 +88,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "beirut",
+          "term": "tlas",
           "heading": false
         },
         {
-          "term": "tlas",
+          "term": "beirut",
           "heading": false
         },
         {
@@ -146,11 +146,11 @@
       "heading": true
     },
     {
-      "term": "asymptotic replacement",
+      "term": "lattice yang-mills",
       "heading": false
     },
     {
-      "term": "lattice yang-mills",
+      "term": "asymptotic replacement",
       "heading": false
     },
     {

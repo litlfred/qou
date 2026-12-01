@@ -277,12 +277,12 @@
           "heading": false
         },
         {
-          "term": "fourier transform",
-          "heading": true
-        },
-        {
           "term": "end predl",
           "heading": false
+        },
+        {
+          "term": "fourier transform",
+          "heading": true
         }
       ],
       "extract": "\\setcounter{equation}{0} \\begin{defi}\\label{d6.1} The $q^2$-Fourier transform of $q^2$-distribution $f\\in\\hat S_{q^2}'$, is the $q^2$-distribution $g\\in(\\hat S^{q^2})'$ defined by the equality \\begin{equation}\\label{6.1} <g,\\psi>=<f,\\phi> \\end{equation} where $\\phi(z)$ is an arbitrary function in $S_{q^2}$ and $\\psi(s)\\in\\hat S^{q^2}$ is its $q^2$-Fourier transform. \\end{defi} Suppose that the $q^2$-distribution $f$",

@@ -1633,11 +1633,11 @@
           "heading": false
         },
         {
-          "term": "milnor",
+          "term": "finite type",
           "heading": false
         },
         {
-          "term": "finite type",
+          "term": "milnor",
           "heading": false
         },
         {
@@ -2040,11 +2040,11 @@
           "heading": false
         },
         {
-          "term": "loop moves",
+          "term": "equivalence relations",
           "heading": false
         },
         {
-          "term": "equivalence relations",
+          "term": "loop moves",
           "heading": false
         },
         {
@@ -2610,7 +2610,7 @@
           "heading": false
         },
         {
-          "term": "gauss",
+          "term": "kontsevich",
           "heading": false
         }
       ],
@@ -2661,7 +2661,7 @@
           "heading": false
         },
         {
-          "term": "edge",
+          "term": "endpoint",
           "heading": false
         }
       ],
@@ -3951,11 +3951,11 @@
           "heading": false
         },
         {
-          "term": "finite group",
+          "term": "count",
           "heading": false
         },
         {
-          "term": "count",
+          "term": "finite group",
           "heading": false
         },
         {
@@ -4414,7 +4414,7 @@
           "heading": false
         },
         {
-          "term": "intersection",
+          "term": "matrices",
           "heading": false
         }
       ],
@@ -5243,7 +5243,7 @@
           "heading": false
         },
         {
-          "term": "quantum hyperbolic",
+          "term": "baseilhac",
           "heading": false
         }
       ],
@@ -5804,11 +5804,11 @@
           "heading": false
         },
         {
-          "term": "genus",
+          "term": "problem",
           "heading": false
         },
         {
-          "term": "problem",
+          "term": "genus",
           "heading": false
         },
         {
@@ -6012,11 +6012,11 @@
           "heading": false
         },
         {
-          "term": "moduli",
+          "term": "torsion",
           "heading": false
         },
         {
-          "term": "torsion",
+          "term": "moduli",
           "heading": false
         }
       ],
@@ -6067,7 +6067,7 @@
           "heading": false
         },
         {
-          "term": "lift",
+          "term": "tensor",
           "heading": false
         }
       ],
@@ -6943,11 +6943,11 @@
           "heading": false
         },
         {
-          "term": "coun",
+          "term": "anti-symmetry",
           "heading": false
         },
         {
-          "term": "anti-symmetry",
+          "term": "coun",
           "heading": false
         }
       ],
@@ -7883,11 +7883,11 @@
           "heading": false
         },
         {
-          "term": "penrose",
+          "term": "webs",
           "heading": false
         },
         {
-          "term": "webs",
+          "term": "penrose",
           "heading": false
         },
         {
@@ -7899,7 +7899,7 @@
           "heading": false
         },
         {
-          "term": "problem",
+          "term": "homotopy",
           "heading": false
         }
       ],
@@ -8748,11 +8748,11 @@
           "heading": false
         },
         {
-          "term": "kuperberg",
+          "term": "manifold invariants",
           "heading": false
         },
         {
-          "term": "manifold invariants",
+          "term": "kuperberg",
           "heading": false
         },
         {
@@ -9262,11 +9262,11 @@
           "heading": false
         },
         {
-          "term": "math",
+          "term": "jones polynomial",
           "heading": false
         },
         {
-          "term": "jones polynomial",
+          "term": "math",
           "heading": false
         },
         {

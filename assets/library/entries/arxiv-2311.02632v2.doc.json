@@ -347,11 +347,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "laplacian",
+          "term": "riemannian",
           "heading": true
         },
         {
-          "term": "riemannian",
+          "term": "laplacian",
           "heading": true
         },
         {

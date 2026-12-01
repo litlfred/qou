@@ -449,11 +449,11 @@
           "heading": false
         },
         {
-          "term": "primal dual",
+          "term": "subset subseteq",
           "heading": false
         },
         {
-          "term": "subset subseteq",
+          "term": "primal dual",
           "heading": false
         },
         {
@@ -1232,12 +1232,12 @@
           "heading": false
         },
         {
-          "term": "augmentation",
-          "heading": true
-        },
-        {
           "term": "hirsch conjecture",
           "heading": false
+        },
+        {
+          "term": "augmentation",
+          "heading": true
         },
         {
           "term": "algorithms",
@@ -1460,11 +1460,11 @@
           "heading": true
         },
         {
-          "term": "primal dual",
+          "term": "textsc",
           "heading": false
         },
         {
-          "term": "textsc",
+          "term": "primal dual",
           "heading": false
         },
         {

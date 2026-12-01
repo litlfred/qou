@@ -198,11 +198,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "canberra",
+          "term": "yang-baxter equation",
           "heading": false
         },
         {
-          "term": "yang-baxter equation",
+          "term": "canberra",
           "heading": false
         },
         {
@@ -457,11 +457,11 @@
           "heading": false
         },
         {
-          "term": "aij",
-          "heading": false
+          "term": "poisson",
+          "heading": true
         },
         {
-          "term": "δij",
+          "term": "aij",
           "heading": false
         }
       ],
@@ -584,11 +584,11 @@
           "heading": false
         },
         {
-          "term": "eiπb",
+          "term": "ieπσb",
           "heading": false
         },
         {
-          "term": "ieπσb",
+          "term": "eiπb",
           "heading": false
         },
         {
@@ -687,11 +687,11 @@
           "heading": true
         },
         {
-          "term": "addit",
+          "term": "λjkj",
           "heading": false
         },
         {
-          "term": "λjkj",
+          "term": "addit",
           "heading": false
         },
         {
@@ -699,7 +699,7 @@
           "heading": false
         },
         {
-          "term": "ional",
+          "term": "blocks",
           "heading": false
         }
       ],
@@ -795,15 +795,7 @@
           "heading": false
         },
         {
-          "term": "bobenko",
-          "heading": false
-        },
-        {
           "term": "circular lattices",
-          "heading": false
-        },
-        {
-          "term": "bazhanov",
           "heading": false
         },
         {
@@ -815,7 +807,15 @@
           "heading": false
         },
         {
+          "term": "bazhanov",
+          "heading": false
+        },
+        {
           "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "bobenko",
           "heading": false
         },
         {
@@ -865,11 +865,11 @@
       "heading": true
     },
     {
-      "term": "lattice geometry",
+      "term": "lattices whose",
       "heading": false
     },
     {
-      "term": "lattices whose",
+      "term": "lattice geometry",
       "heading": false
     },
     {
@@ -877,11 +877,11 @@
       "heading": false
     },
     {
-      "term": "yang-baxter equation",
+      "term": "functional tetrahedron",
       "heading": false
     },
     {
-      "term": "functional tetrahedron",
+      "term": "yang-baxter equation",
       "heading": false
     }
   ],

@@ -437,15 +437,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "laxer",
+          "heading": false
+        },
+        {
           "term": "negami",
           "heading": false
         },
         {
           "term": "moth",
-          "heading": false
-        },
-        {
-          "term": "tokyo",
           "heading": false
         }
       ],

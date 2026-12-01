@@ -939,8 +939,8 @@
           "heading": false
         },
         {
-          "term": "towards",
-          "heading": true
+          "term": "habiro",
+          "heading": false
         }
       ],
       "extract": "Anna Beliakova Witten-Reshetikhin-Turaev invariants of any homology 3-sphere at all roots of unity are dominated by a certain generating function - called a uniﬁed invariant, which has its values in the Habiro ring. This ring is a cyclotomic completion of the polynomial ring in one variable with integral coeﬃcients. In the talk we provide evidence to the fact that the uniﬁed invariants are more natural objects for",
@@ -1271,7 +1271,7 @@
           "heading": false
         },
         {
-          "term": "yang-baxter equation",
+          "term": "e-print",
           "heading": false
         }
       ],
@@ -1772,11 +1772,11 @@
       "heading": true
     },
     {
-      "term": "virtual crossing",
+      "term": "knot floer",
       "heading": false
     },
     {
-      "term": "knot floer",
+      "term": "virtual crossing",
       "heading": false
     },
     {

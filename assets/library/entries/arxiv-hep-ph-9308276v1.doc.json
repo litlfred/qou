@@ -651,11 +651,11 @@
       "heading": false
     },
     {
-      "term": "higgs contributions",
+      "term": "frac msb",
       "heading": false
     },
     {
-      "term": "frac msb",
+      "term": "higgs contributions",
       "heading": false
     },
     {
@@ -667,12 +667,12 @@
       "heading": false
     },
     {
-      "term": "heavy higgs",
-      "heading": true
-    },
-    {
       "term": "delta nonumber",
       "heading": false
+    },
+    {
+      "term": "heavy higgs",
+      "heading": true
     },
     {
       "term": "frac right",

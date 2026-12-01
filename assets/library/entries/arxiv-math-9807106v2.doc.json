@@ -293,7 +293,7 @@
           "heading": false
         },
         {
-          "term": "fundamental weights",
+          "term": "elementary hexagons",
           "heading": false
         }
       ],
@@ -603,11 +603,11 @@
       "heading": false
     },
     {
-      "term": "highest weights",
+      "term": "shifted level",
       "heading": false
     },
     {
-      "term": "shifted level",
+      "term": "highest weights",
       "heading": false
     },
     {
@@ -615,11 +615,11 @@
       "heading": false
     },
     {
-      "term": "integrable alcove",
+      "term": "verma submodules",
       "heading": false
     },
     {
-      "term": "verma submodules",
+      "term": "integrable alcove",
       "heading": false
     },
     {

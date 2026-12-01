@@ -631,16 +631,16 @@
           "heading": false
         },
         {
-          "term": "kohno",
-          "heading": false
-        },
-        {
           "term": "exact sequence",
           "heading": false
         },
         {
           "term": "quotients",
           "heading": true
+        },
+        {
+          "term": "kohno",
+          "heading": false
         }
       ],
       "extract": "In this section we gather some information about Gr p1 g that will be useful when computing relations in Gr tg and Gr t1 g. Our basic tool, once again, is continuous cohomology. A group is called pseudo-nilpotent if θ is an isomorphism. A proof of the following result is sketched by Kohno and Oda in [30, (4.1)]. Theorem 8.1. If g ≥1, then π1 g is pseudo-nilpotent. Even though we will not be needing it, we record the",
@@ -1007,11 +1007,11 @@
           "heading": false
         },
         {
-          "term": "arithmetic groups",
+          "term": "hodge structure",
           "heading": false
         },
         {
-          "term": "hodge structure",
+          "term": "arithmetic groups",
           "heading": false
         },
         {

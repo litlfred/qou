@@ -1094,11 +1094,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "square minor",
+          "term": "jacobian matrix",
           "heading": false
         },
         {
-          "term": "jacobian matrix",
+          "term": "square minor",
           "heading": false
         },
         {
@@ -1506,7 +1506,7 @@
           "heading": false
         },
         {
-          "term": "acyclic",
+          "term": "naturality",
           "heading": false
         }
       ],

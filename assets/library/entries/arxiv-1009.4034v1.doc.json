@@ -174,11 +174,11 @@
           "heading": false
         },
         {
-          "term": "s-c leq",
+          "term": "lambda card",
           "heading": false
         },
         {
-          "term": "lambda card",
+          "term": "s-c leq",
           "heading": false
         }
       ],
@@ -298,11 +298,11 @@
           "heading": false
         },
         {
-          "term": "joint cumulants",
+          "term": "cdots frac",
           "heading": false
         },
         {
-          "term": "cdots frac",
+          "term": "joint cumulants",
           "heading": false
         },
         {

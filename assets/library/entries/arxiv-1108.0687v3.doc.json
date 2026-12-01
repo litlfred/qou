@@ -638,11 +638,11 @@
           "heading": false
         },
         {
-          "term": "random spanning",
+          "term": "matroid whose",
           "heading": false
         },
         {
-          "term": "matroid whose",
+          "term": "random spanning",
           "heading": false
         },
         {
@@ -742,12 +742,12 @@
           "heading": false
         },
         {
-          "term": "det",
-          "heading": false
-        },
-        {
           "term": "finite",
           "heading": true
+        },
+        {
+          "term": "det",
+          "heading": false
         },
         {
           "term": "positions",

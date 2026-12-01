@@ -316,11 +316,11 @@
           "heading": false
         },
         {
-          "term": "edge equations",
+          "term": "ﬂags",
           "heading": false
         },
         {
-          "term": "ﬂags",
+          "term": "edge equations",
           "heading": false
         },
         {
@@ -464,11 +464,11 @@
           "heading": false
         },
         {
-          "term": "holonomy representation",
+          "term": "primitive sixth",
           "heading": false
         },
         {
-          "term": "primitive sixth",
+          "term": "holonomy representation",
           "heading": false
         },
         {
@@ -630,20 +630,20 @@
       "heading": false
     },
     {
-      "term": "holonomy equations",
-      "heading": false
-    },
-    {
       "term": "coordinate zij",
       "heading": false
     },
     {
-      "term": "holonomy representation",
+      "term": "holonomy equations",
       "heading": false
     },
     {
       "term": "hyperbolic solutions",
       "heading": true
+    },
+    {
+      "term": "holonomy representation",
+      "heading": false
     },
     {
       "term": "zij zik",

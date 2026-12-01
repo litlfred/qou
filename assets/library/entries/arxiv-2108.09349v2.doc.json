@@ -355,7 +355,7 @@
           "heading": false
         },
         {
-          "term": "anglestructures",
+          "term": "section ref",
           "heading": false
         }
       ],
@@ -1171,12 +1171,12 @@
           "heading": false
         },
         {
-          "term": "appendix",
-          "heading": true
-        },
-        {
           "term": "barbara nimershiem",
           "heading": false
+        },
+        {
+          "term": "appendix",
+          "heading": true
         },
         {
           "term": "face pairings",

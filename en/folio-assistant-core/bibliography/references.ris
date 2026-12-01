@@ -161,6 +161,17 @@ UR  - https://arxiv.org/abs/math/0408078
 AB  - A basis, denoted {Qλ,µ}, for the full Homﬂy skein of the annulus C was introduced in [18], where λ and µ are partitions of integers n and p into k and k∗parts respectively. The basis consists of eigenvectors of the two meridian maps on C; these maps are the linear endomorphisms of C induced by the insertion of a meridian loop with either orientation around a diagram in the annulus. In this paper we give an explicit expression for each Qλ,µ as the determinant of a (k∗+ k) × (k∗+ k) matrix whose entries are simple elements hn, h∗ n in the skein C. In the case p = 0 (µ = φ) the deter- minant gives the Jacobi-Trudy formula for the Schur function sλ of N variables as a polynomial in the complete symmetric functions hn of the variables, [12]. The Jacobi-Trudy determinants have previously been used by Kawagoe [6] and Lukac [10] in discussing the elements in the skein of the annulus represented by closed braids in which all strings are oriented in the same direction. Our results and techniques here form a natural extension of the work of Lukac.
 ER  - 
 
+TY  - JOUR
+ID  - arxiv-hep-th-0703041v2
+AU  - 1, Vladimir V. Bazhanov
+AU  - 2, Vladimir V. Mangazeev
+AU  - 3, Sergey M. Sergeev
+TI  - Faddeev-Volkov solution of the Yang-Baxter Equation and Discrete Conformal Symmetry
+DA  - D:20181128
+UR  - https://arxiv.org/abs/hep-th/0703041
+AB  - The Faddeev-Volkov solution of the star-triangle relation is connec ted with the modular double of the quantum group Uq(sl2). It deﬁnes an Ising-type lattice model with positive Boltzmann weights where the spin variables take continuous values o n the real line. The free energy of the model is exactly calculated in the thermodynamic limit. T he model describes quantum ﬂuctuations of circle patterns and the associated discre te conformal transformations connected with the Thurston’s discrete analogue of the Riemann ma ppings theorem. In particular, in the quasi-classical limit the model precisely describe th e geometry of integrable circle patterns with prescribed intersection angles. 1email: Vladimir.Bazhanov@anu.edu.au 2email: Vladimir.Mangazeev@anu.edu.au 3email: Sergey.Sergeev@anu.edu.au 1
+ER  - 
+
 TY  - GEN
 ID  - 2023unat1343
 TI  - 2023-UNAT-1343, Ann-Christin Raschdorf UNAT Held or UNDT Pronouncements The UNAT dismissed the appeal. The UNAT held that the UNDT correctly found not receivable Ms. Raschdorf's application with respect to the non-renewal decision and
@@ -1450,6 +1461,14 @@ AB  - The theory of matrix models is reviewed from the point of view of its rela
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-math-ph-0202018v1
+TI  - arXiv:math-ph/0202018v1 13 Feb 2002
+DA  - D:20181023
+UR  - https://arxiv.org/abs/math-ph/0202018
+AB  - On a periodic planar graph whose edge weights satisfy a certa in simple geometric condition, the discrete Laplacian and ¯∂ operators have the property that their deter- minants and inverses only depend on the local geometry of the graph. We obtain explicit expressions for the logarithms of the (no rmalized) determinants, as well as the inverses of these operators. We relate the logarithm of the determinants to the volume plu s mean curvature of an associated hyperbolic ideal polyhedron. In the associated dimer and spanning tree models, for which t he determinants of ¯∂ and the Laplacian respectively play the role of the partitio n function, this allows us to compute the entropy and correlations in terms of the local ge ometry. In addition, we deﬁne a continuous family of special discret e analytic functions, which, via convolutions gives a general process for constru cting discrete analytic func- tions and discrete harmonic functions on critical planar gr aphs.
+ER  - 
+
+TY  - JOUR
 ID  - ashtekar1986
 AU  - Ashtekar, Abhay
 TI  - New variables for classical and quantum gravity
@@ -2466,6 +2485,16 @@ TI  - Groebner-Shirshov basis and reduced words for affine Weyl group A_n
 DA  - D:20210726
 UR  - https://arxiv.org/abs/1203.6531
 AB  - Using Buchberger-Shirshov Algorithm and Composition-Diamond lemma we obtain the reduced Gr¨obner-Shirshov bases of f An and classify all reduced words of the aﬃne Weyl group f An.
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-0706.3077v2
+AU  - Bazhanov, Vladimir V.
+AU  - Mangazeev, Vladimir V.
+AU  - Sergeev, Sergey M.
+TI  - Exact solution of the Faddeev-Volkov model
+DA  - D:20181023
+UR  - https://arxiv.org/abs/0706.3077
 ER  - 
 
 TY  - JOUR
@@ -4015,6 +4044,14 @@ UR  - https://arxiv.org/abs/2605.28781
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-math-0011062v2
+AU  - BOALCH, P. P.
+TI  - arXiv:math/0011062v2 [math.DG] 10 Nov 2000
+DA  - D:20241126
+UR  - https://arxiv.org/abs/math/0011062
+ER  - 
+
+TY  - JOUR
 ID  - download
 AU  - BOBKOV1, S.G.
 AU  - GÖTZE2, F.
@@ -4369,6 +4406,21 @@ AU  - PETRI, BRAM
 TI  - Linear programming bounds for hyperbolic surfaces
 UR  - https://arxiv.org/abs/2302.02540
 AB  - We adapt linear programming methods from sphere packings to closed hy- perbolic surfaces and obtain new upper bounds on their systole, their kissing number, the first positive eigenvalue of their Laplacian, the multiplicity of their first eigenvalue, and their number of small eigenvalues. Apart from a few exceptions, the resulting bounds are the current best known both in low genus and as the genus tends to infinity. Our methods also provide lower bounds on the systole (achieved in genus 2 to 7, 14, and 17) that are sufficient for surfaces to have a spectral gap larger than 1/4. 1.Introduction The goal of this paper is to prove new upper bounds on five invariants associated to a closed, oriented, hyperbolic surfaceM: (1) itssystolesys(M), the length of any shortest non-contractible closed curve inM; (2) itskissing numberkiss(M), the number of homotopy classes of oriented non- contractible closed curves of minimal length inM; (3) thefirst positive eigenvalueλ 1(M) (which coincides with thespectral gap) of the Laplace–Beltrami operator ∆M onM; (4) themultiplicitym 1(M) of the eigenvalueλ 1(M), that is, the dimension of the corresponding eigenspace; (5) the numberN small(M), counting multiplicity, ofsmall eigenvaluesof ∆ M, that is, those contained in the interval [0,1/4]. We bound the first four invariants in terms of the genus ofMonly, but the fifth one in terms of the genus and the systole. In low genus (or for small systole), our bounds are illustrated in Figures 1 and 2 (see also Tables 1 to 7). They beat all previous upper bounds except for the systole and kissing number in genus 2, forλ 1 in genus 2, 3, 4, and 6, and forN small when the systole is smaller than 2.317. Note thatN small(M)< 2 if and only ifλ 1(M)>1/4. We use this to show that there exist surfaces with a spectral gap larger than 1/4 in genus 4 to 7, 14, and 17 (this was already known in genus 2 and 3). Whether such surfaces exist in every genus is a well-known open problem related to Selberg’s eigen
+ER  - 
+
+TY  - JOUR
+ID  - boutillier-detiliere-raschel2017
+AU  - Boutillier, Cédric
+AU  - de Tilière, Béatrice
+AU  - Raschel, Kilian
+TI  - The Z-invariant massive Laplacian on isoradial graphs
+T2  - Inventiones Mathematicae
+PY  - 2017
+DA  - 2017
+VL  - 208
+SP  - 109
+EP  - 189
+UR  - https://arxiv.org/abs/1504.00792
 ER  - 
 
 TY  - JOUR
@@ -6346,6 +6398,11 @@ ID  - np-b250-1985-465
 AU  - Company, North-Holland Publishing
 TI  - Chiral Perturbation Theory: Expansions in the Mass of the Strange Quark
 DA  - D:20080521
+ER  - 
+
+TY  - GEN
+ID  - beck-robins2015
+TI  - Computing the Continuous Discretely: Integer-Point Enumeration in Polyhedra
 ER  - 
 
 TY  - JOUR
@@ -8891,6 +8948,11 @@ TI  - Character deflations and a generalization of the Murnaghan--Nakayama rule
 PY  - 2012
 DA  - 2012
 UR  - https://arxiv.org/abs/1202.0067
+ER  - 
+
+TY  - GEN
+ID  - bramson-liggett2005
+TI  - Exclusion processes in higher dimensions: stationary measures and convergence
 ER  - 
 
 TY  - JOUR
@@ -12329,6 +12391,23 @@ UR  - https://arxiv.org/abs/2101.05931
 AB  - Let g be a semisimple simply-laced Lie algebra of ﬁnite type. Let C be an abelian categorical representation of the quantum group Uq(g) categorifying an integrable representation V . The Artin braid group B of g acts on Db(C) by Rickard complexes, providing a triangulated equivalence Θw0 : Db(Cµ) →Db(Cw0(µ)) where µ is a weight of V , and Θw0 is a positive lift of the longest element of the Weyl group. We prove that this equivalence is t-exact up to shift when V is isotypic, generalising a funda- mental result of Chuang and Rouquier in the case g = sl2. For general V , we prove that Θw0 is a perverse equivalence with respect to a Jordan-H¨older ﬁltration of C. Using these results we construct, from the action of B on V , an action of the cactus group on the crystal of V . This recovers the cactus group action on V deﬁned via generalised Sch¨utzenberger involutions, and provides a new connection between categorical representation theory and crystal bases. We also use these results to give new proofs of theorems of Berenstein-Zelevinsky, Rhoades, and Stembridge regarding the action of symmetric group on the Kazhdan-Lusztig basis of its Specht modules.
 ER  - 
 
+TY  - JOUR
+ID  - arxiv-2202.10298v2
+AU  - GROUPS, QUANTUM
+TI  - STOKES PHENOMENA, POISSON–LIE GROUPS AND
+DA  - D:20220314
+UR  - https://arxiv.org/abs/2202.10298
+AB  - Let g be a complex semisimple Lie algebra, b± ⊂g a pair of opposite Borel subalgebras, and r ∈b−⊗b+ the corresponding solution of the classical Yang–Baxter equations. Let G be the simply–connected Poisson–Lie group corresponding to (g, r), H ⊂B± ⊂G the subgroups with Lie algebras h = b−∩b+ and b±, and G∗= B+ ×H B−the Poisson–Lie group dual of G. G–valued Stokes phenomena were used by Boalch [6, 7] to give a canonical, analytic linearisation of the Poisson–Lie group structure on G∗. Ug–valued Stokes phenomena were used by the ﬁrst author to construct a twist killing the KZ associator, and therefore give a transcendental construction of the Drinfeld–Jimbo quantum group Uℏg [29]. In the present paper, we show that the former construction can be obtained as semiclassical limit of the latter. Along the way, we also show that the R–matrix of Uℏg is a Stokes matrix for the dynamical KZ equations.
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-math-0108152v4
+AU  - GROUPS, QUANTUM WEYL
+TI  - arXiv:math/0108152v4 [math.DG] 28 Jan 2002
+DA  - D:20211109
+UR  - https://arxiv.org/abs/math/0108152
+ER  - 
+
 TY  - GEN
 ID  - 04010141
 AU  - Groups, Representation Theory of Algebraic
@@ -15510,6 +15589,20 @@ EP  - 414
 ER  - 
 
 TY  - JOUR
+ID  - kenyon2002
+AU  - Kenyon, Richard
+TI  - The Laplacian and Dirac operators on critical planar graphs
+T2  - Inventiones Mathematicae
+PY  - 2002
+DA  - 2002
+VL  - 150
+SP  - 409
+EP  - 439
+DO  - 10.1007/s00222-002-0249-4
+UR  - https://arxiv.org/abs/math-ph/0202018
+ER  - 
+
+TY  - JOUR
 ID  - kenyon2012
 AU  - Kenyon, Richard
 TI  - The Laplacian on planar graphs and graphs on surfaces
@@ -16838,6 +16931,15 @@ UR  - https://doi.org/10.1145/3666000.3669706
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-math-0205185v1
+AU  - LAREDO, VALERIO TOLEDANO
+TI  - arXiv:math/0205185v1 [math.QA] 16 May 2002
+DA  - D:20180603
+UR  - https://arxiv.org/abs/math/0205185
+AB  - We review the Kohno–Drinfeld theorem and a conjectural analogue relating quantum Weyl groups to the monodromy of a ﬂat connection ∇C on the Cartan subalgebra of a complex, semi-simple Lie algebra g with poles on the root hyperplanes and values in any g-module V . We sketch our proof of this conjecture when g = sln and when g is arbitrary and V is a vector, spin or adjoint representation. We also es- tablish a precise link between the connection ∇C and Cherednik’s gener- alisation of the Knizhnik–Zamolodchikov connection to ﬁnite reﬂection groups.
+ER  - 
+
+TY  - JOUR
 ID  - larson-sweedler1969
 AU  - Larson, Richard G.
 AU  - Sweedler, Moss E.
@@ -17867,6 +17969,11 @@ ID  - lovejoy-osburn
 AU  - Lovejoy, Jeremy
 AU  - Osburn, Robert
 TI  - The colored Jones polynomial and Kontsevich-Zagier series for double twist knots
+ER  - 
+
+TY  - GEN
+ID  - conway-sloane1997
+TI  - Low-dimensional lattices. VII. Coordination sequences
 ER  - 
 
 TY  - JOUR
@@ -22362,6 +22469,15 @@ UR  - https://arxiv.org/abs/math/0611521
 AB  - We describe an explicit construction of galoisian Stokes operators for irregular linear q-difference equations. These operators are parameterized by the points of an elliptic curve minus a ﬁnite set of singularities. Taking residues at these singularities, one gets q-analogues of alien derivations which freely generate the Lie algebra of the Stokes subgroup of the Galois group.
 ER  - 
 
+TY  - JOUR
+ID  - arxiv-1504.00792v2
+AU  - Raschel‡, Cédric Boutillier∗ Béatrice de Tilière† Kilian
+TI  - TheZ-invariant massive Laplacian on isoradial graphs
+DA  - D:20170117
+UR  - https://arxiv.org/abs/1504.00792
+AB  - We introduce a one-parameter family of massive Laplacian operators (∆ m(k))k∈[0,1) deﬁned on isoradial graphs, involving elliptic functions. We prove an explicit formula for the inverse of ∆ m(k), the massive Green function, which has the remarkable property of only depending on the local geometry of the graph, and compute its asymptotics. We study the corresponding statistical mechanics model of random rooted spanning forests. We prove an explicit local formula for an inﬁnite volume Boltzmann measure, and for the free energy of the model. We show that the model undergoes a second order phase transition at k = 0, thus proving that spanning trees corresponding to the Laplacian introduced by Kenyon [Ken02] are critical. We prove that the massive Laplacian opera- tors (∆m(k))k∈(0,1) provide a one-parameter family of Z-invariant rooted spanning forest models. When the isoradial graph is moreover Z2-periodic, we consider the spectral curve of the characteristic polynomial of the massive Laplacian. We provide an explicit parametrization of the curve and prove that it is Harnack and has genus 1. We further show that every Harnack curve of genus 1 with (z,w )↔ (z−1,w−1) symmetry arises from such a massive Laplacian.
+ER  - 
+
 TY  - BOOK
 ID  - ratcliffe
 AU  - Ratcliffe, John G.
@@ -23425,6 +23541,15 @@ UR  - https://arxiv.org/abs/0908.3425
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-math-ph-0305057v1
+AU  - Schlenker†, Richard Kenyon∗ Jean-Marc
+TI  - Rhombic embeddings of planar graphs with faces of degree 4
+DA  - D:20181023
+UR  - https://arxiv.org/abs/math-ph/0305057
+AB  - Given a ﬁnite or inﬁnite planar graph all of whose faces have d egree 4, we study embeddings in the plane in which all edges have length 1, that is, in which every face i s a rhombus. We give a necessary and suﬃcient condition for the existence of such an embedding, as well as a description of the set of all such embeddings. R´ esum´ e Etant donn´ e un graphe planaire, ﬁni ou inﬁni, dont toutes les faces sont de degr´ e 4, on ´ etudie ses plongements dans le plan dont toutes les arˆ etes sont de longueur 1, c’est ` a dire dont toutes les faces sont des losanges. On donne une condition n´ ecessaire et suﬃsante pour l’exist ence d’un tel plongement, et on d´ ecrit l’ensemble de ces plongements.
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-math-0111022v1
 AU  - Schlesinger, Karl-Georg
 TI  - Some remarks on q-deformed multiple polylogarithms
@@ -23712,6 +23837,18 @@ DA  - 2008
 PB  - European Mathematical Society
 DO  - 10.4171/063
 SN  - 978-3-03719-063-0
+ER  - 
+
+TY  - JOUR
+ID  - seifert1935
+AU  - Seifert, Herbert
+TI  - Über das Geschlecht von Knoten
+T2  - Mathematische Annalen
+PY  - 1935
+DA  - 1935
+VL  - 110
+SP  - 571
+EP  - 592
 ER  - 
 
 TY  - JOUR
@@ -24325,6 +24462,11 @@ VL  - 127
 SP  - 052302
 DO  - 10.1103/PhysRevLett.127.052302
 UR  - https://arxiv.org/abs/1910.12400
+ER  - 
+
+TY  - GEN
+ID  - bramson-mountford2002
+TI  - Stationary blocking measures for one-dimensional nonzero mean exclusion processes
 ER  - 
 
 TY  - JOUR
@@ -25088,6 +25230,11 @@ DA  - 1997
 UR  - https://arxiv.org/abs/hep-th/9712256
 ER  - 
 
+TY  - GEN
+ID  - conway-sloane1991
+TI  - The cell structures of certain lattices
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-astro-ph-0203462v1
 AU  - The extreme r-element rich, iron-poor halo giant CS 31082-001
@@ -25495,6 +25642,11 @@ ID  - wu-1957-physrev-105-1413
 AU  - TOR, E D I
 TI  - Experimental Test of Parity Conservation in Beta Decay
 DA  - D:20110319
+ER  - 
+
+TY  - GEN
+ID  - cox-little-schenck2011
+TI  - Toric Varieties
 ER  - 
 
 TY  - JOUR

@@ -788,7 +788,7 @@
           "heading": false
         },
         {
-          "term": "unbounded",
+          "term": "sch",
           "heading": false
         }
       ],
@@ -1195,11 +1195,11 @@
           "heading": false
         },
         {
-          "term": "eπq",
+          "term": "dsdt",
           "heading": false
         },
         {
-          "term": "dsdt",
+          "term": "eπq",
           "heading": false
         }
       ],
@@ -1347,12 +1347,12 @@
           "heading": false
         },
         {
-          "term": "ˆaib sdsdt",
-          "heading": false
-        },
-        {
           "term": "gns",
           "heading": true
+        },
+        {
+          "term": "ˆaib sdsdt",
+          "heading": false
         },
         {
           "term": "e2πis",

@@ -276,11 +276,11 @@
           "heading": false
         },
         {
-          "term": "twisted equivariance",
+          "term": "covariance condition",
           "heading": false
         },
         {
-          "term": "covariance condition",
+          "term": "twisted equivariance",
           "heading": false
         },
         {
@@ -410,8 +410,8 @@
       "heading": false
     },
     {
-      "term": "aklt initial",
-      "heading": false
+      "term": "hidden markov",
+      "heading": true
     }
   ],
   "pageLabels": [

@@ -590,8 +590,8 @@
           "heading": false
         },
         {
-          "term": "holonomy around",
-          "heading": false
+          "term": "ideal",
+          "heading": true
         }
       ],
       "extract": "[]{#sub.NZ label=\"sub.NZ\"} Ideal triangulations were introduced by Thurston as an efficient way to describe (algebraically, or numerically) 3-dimensional hyperbolic manifolds. For a leisure introduction, the reader may consult Thurston's original notes [@Th], the exposition of Neumann--Zagier [@NZ] and Weeks [@Weeks] and the documentation of `SnapPy` [@snappy]. The shape of a 3-dimensional hyperbolic tetrahedra is a",

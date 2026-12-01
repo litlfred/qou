@@ -1119,12 +1119,12 @@
       "heading": false
     },
     {
-      "term": "unipotent elements",
-      "heading": true
-    },
-    {
       "term": "regular ell",
       "heading": false
+    },
+    {
+      "term": "unipotent elements",
+      "heading": true
     },
     {
       "term": "defect operatorname",
@@ -1143,11 +1143,11 @@
       "heading": false
     },
     {
-      "term": "non-trivial unipotent",
+      "term": "characters vanish",
       "heading": false
     },
     {
-      "term": "characters vanish",
+      "term": "non-trivial unipotent",
       "heading": false
     }
   ],

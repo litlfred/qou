@@ -196,11 +196,11 @@
           "heading": false
         },
         {
-          "term": "assume ric",
+          "term": "perp geq",
           "heading": false
         },
         {
-          "term": "perp geq",
+          "term": "assume ric",
           "heading": false
         },
         {
@@ -514,15 +514,15 @@
       "heading": false
     },
     {
-      "term": "inscribed radius",
-      "heading": false
-    },
-    {
       "term": "eta leq",
       "heading": false
     },
     {
       "term": "kappa leq",
+      "heading": false
+    },
+    {
+      "term": "inscribed radius",
       "heading": false
     },
     {
@@ -542,11 +542,11 @@
       "heading": false
     },
     {
-      "term": "partial inscribed",
+      "term": "ric geq",
       "heading": false
     },
     {
-      "term": "ric geq",
+      "term": "partial inscribed",
       "heading": false
     },
     {

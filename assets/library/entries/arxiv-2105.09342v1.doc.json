@@ -203,11 +203,11 @@
           "heading": false
         },
         {
-          "term": "asymptotic growth",
+          "term": "plancherel measure",
           "heading": false
         },
         {
-          "term": "plancherel measure",
+          "term": "asymptotic growth",
           "heading": false
         },
         {
@@ -398,7 +398,7 @@
           "heading": false
         },
         {
-          "term": "contour",
+          "term": "discontinuity",
           "heading": false
         }
       ],

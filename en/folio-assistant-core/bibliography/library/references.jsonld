@@ -262,6 +262,24 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0408078v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-th-0703041v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Faddeev-Volkov solution of the Yang-Baxter Equation and Discrete Conformal Symmetry",
+      "dcterms:creator": [
+        "1, Vladimir V. Bazhanov",
+        "2, Vladimir V. Mangazeev",
+        "3, Sergey M. Sergeev"
+      ],
+      "dcterms:issued": "D:20181128",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/0703041",
+      "dcterms:abstract": "The Faddeev-Volkov solution of the star-triangle relation is connec ted with the modular double of the quantum group Uq(sl2). It deﬁnes an Ising-type lattice model with positive Boltzmann weights where the spin variables take continuous values o n the real line. The free energy of the model is exactly calculated in the thermodynamic limit. T he model describes quantum ﬂuctuations of circle patterns and the associated discre te conformal transformations connected with the Thurston’s discrete analogue of the Riemann ma ppings theorem. In particular, in the quasi-classical limit the model precisely describe th e geometry of integrable circle patterns with prescribed intersection angles. 1email: Vladimir.Bazhanov@anu.edu.au 2email: Vladimir.Mangazeev@anu.edu.au 3email: Sergey.Sergeev@anu.edu.au 1",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-hep-th-0703041v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-hep-th-0703041v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/2023unat1343",
       "@type": [
         "fabio:Work",
@@ -1110,6 +1128,19 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-hep-th-9303139v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-ph-0202018v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "arXiv:math-ph/0202018v1 13 Feb 2002",
+      "dcterms:issued": "D:20181023",
+      "dcterms:identifier": "https://arxiv.org/abs/math-ph/0202018",
+      "dcterms:abstract": "On a periodic planar graph whose edge weights satisfy a certa in simple geometric condition, the discrete Laplacian and ¯∂ operators have the property that their deter- minants and inverses only depend on the local geometry of the graph. We obtain explicit expressions for the logarithms of the (no rmalized) determinants, as well as the inverses of these operators. We relate the logarithm of the determinants to the volume plu s mean curvature of an associated hyperbolic ideal polyhedron. In the associated dimer and spanning tree models, for which t he determinants of ¯∂ and the Laplacian respectively play the role of the partitio n function, this allows us to compute the entropy and correlations in terms of the local ge ometry. In addition, we deﬁne a continuous family of special discret e analytic functions, which, via convolutions gives a general process for constru cting discrete analytic func- tions and discrete harmonic functions on critical planar gr aphs.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-ph-0202018v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-ph-0202018v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/symmetry-11-01298",
       "@type": [
         "fabio:Work",
@@ -1695,6 +1726,23 @@
       "dcterms:abstract": "Using Buchberger-Shirshov Algorithm and Composition-Diamond lemma we obtain the reduced Gr¨obner-Shirshov bases of f An and classify all reduced words of the aﬃne Weyl group f An.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1203.6531v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1203.6531v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0706.3077v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Exact solution of the Faddeev-Volkov model",
+      "dcterms:creator": [
+        "Bazhanov, Vladimir V.",
+        "Mangazeev, Vladimir V.",
+        "Sergeev, Sergey M."
+      ],
+      "dcterms:issued": "D:20181023",
+      "dcterms:identifier": "https://arxiv.org/abs/0706.3077",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-0706.3077v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0706.3077v2"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0801.0129v3",
@@ -2326,6 +2374,21 @@
       "dcterms:abstract": "We disprove the sum-product conjecture for real numbers by con- structing arbitrarily large A ⊂R (whose elements are algebraic integers in a number field of degree ≍log|A|) such that max(|A + A| , |AA|) ≤|A|2−c where c > 0 is an absolute constant. We also disprove the many sums and products conjecture by constructing, for any k ≥3, arbitrarily large A ⊂R such that max(|kA| , |A(k)|) ≤|A|C log k log log k for some constant C > 0. We obtain similar constructions for p-adics, finite fields, and function fields in positive characteristic, and also obtain new lower bounds for the number of solutions to linear equations in a multiplicative group, and the number of solutions to the unit equation in sufficiently many variables.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2605.28781v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2605.28781v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0011062v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "arXiv:math/0011062v2 [math.DG] 10 Nov 2000",
+      "dcterms:creator": [
+        "BOALCH, P. P."
+      ],
+      "dcterms:issued": "D:20241126",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0011062",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0011062v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0011062v2"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/download",
@@ -3452,6 +3515,16 @@
       "dcterms:issued": "D:20080521",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/np-b250-1985-465/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/np-b250-1985-465"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/beck-robins2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Computing the Continuous Discretely: Integer-Point Enumeration in Polyhedra",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/beck-robins2015/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/beck-robins2015"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/1-s20-s002212362200012x-main",
@@ -4609,6 +4682,16 @@
       "dcterms:abstract": "We conjecture the existence of four independent gradings in the colored HOMFLY homology. We describe these gradings explicitly for the rectangular colored homology of torus knots and make qualitative predictions of various interesting structures and symmetries in the colored homology of general knots. We also give a simple representation-theoretic model for the HOMFLY homology of the unknot colored by any representation. While some of these structures have a natural interpretation in the physical realization of knot homologies based on counting supersymmetric conﬁgurations (BPS states, instantons, and vortices), others are completely new. They suggest new geometric and physical realizations of colored HOMFLY homology as the Hochschild homology of the category of branes in a Landau-Ginzburg B-model or, equivalently, in the mirror A-model. Supergroups and supermanifolds are surprisingly ubiquitous in all aspects of this work. CALT-68-2903",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1304.3481v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1304.3481v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bramson-liggett2005",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Exclusion processes in higher dimensions: stationary measures and convergence",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/bramson-liggett2005/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/bramson-liggett2005"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/phys-rep09",
@@ -6279,6 +6362,37 @@
       "dcterms:abstract": "Let g be a semisimple simply-laced Lie algebra of ﬁnite type. Let C be an abelian categorical representation of the quantum group Uq(g) categorifying an integrable representation V . The Artin braid group B of g acts on Db(C) by Rickard complexes, providing a triangulated equivalence Θw0 : Db(Cµ) →Db(Cw0(µ)) where µ is a weight of V , and Θw0 is a positive lift of the longest element of the Weyl group. We prove that this equivalence is t-exact up to shift when V is isotypic, generalising a funda- mental result of Chuang and Rouquier in the case g = sl2. For general V , we prove that Θw0 is a perverse equivalence with respect to a Jordan-H¨older ﬁltration of C. Using these results we construct, from the action of B on V , an action of the cactus group on the crystal of V . This recovers the cactus group action on V deﬁned via generalised Sch¨utzenberger involutions, and provides a new connection between categorical representation theory and crystal bases. We also use these results to give new proofs of theorems of Berenstein-Zelevinsky, Rhoades, and Stembridge regarding the action of symmetric group on the Kazhdan-Lusztig basis of its Specht modules.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2101.05931v3/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2101.05931v3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2202.10298v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "STOKES PHENOMENA, POISSON–LIE GROUPS AND",
+      "dcterms:creator": [
+        "GROUPS, QUANTUM"
+      ],
+      "dcterms:issued": "D:20220314",
+      "dcterms:identifier": "https://arxiv.org/abs/2202.10298",
+      "dcterms:abstract": "Let g be a complex semisimple Lie algebra, b± ⊂g a pair of opposite Borel subalgebras, and r ∈b−⊗b+ the corresponding solution of the classical Yang–Baxter equations. Let G be the simply–connected Poisson–Lie group corresponding to (g, r), H ⊂B± ⊂G the subgroups with Lie algebras h = b−∩b+ and b±, and G∗= B+ ×H B−the Poisson–Lie group dual of G. G–valued Stokes phenomena were used by Boalch [6, 7] to give a canonical, analytic linearisation of the Poisson–Lie group structure on G∗. Ug–valued Stokes phenomena were used by the ﬁrst author to construct a twist killing the KZ associator, and therefore give a transcendental construction of the Drinfeld–Jimbo quantum group Uℏg [29]. In the present paper, we show that the former construction can be obtained as semiclassical limit of the latter. Along the way, we also show that the R–matrix of Uℏg is a Stokes matrix for the dynamical KZ equations.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2202.10298v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2202.10298v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0108152v4",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "arXiv:math/0108152v4 [math.DG] 28 Jan 2002",
+      "dcterms:creator": [
+        "GROUPS, QUANTUM WEYL"
+      ],
+      "dcterms:issued": "D:20211109",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0108152",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0108152v4/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0108152v4"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/04010141",
@@ -8364,6 +8478,22 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1103.3475v3"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0205185v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "arXiv:math/0205185v1 [math.QA] 16 May 2002",
+      "dcterms:creator": [
+        "LAREDO, VALERIO TOLEDANO"
+      ],
+      "dcterms:issued": "D:20180603",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0205185",
+      "dcterms:abstract": "We review the Kohno–Drinfeld theorem and a conjectural analogue relating quantum Weyl groups to the monodromy of a ﬂat connection ∇C on the Cartan subalgebra of a complex, semi-simple Lie algebra g with poles on the root hyperplanes and values in any g-module V . We sketch our proof of this conjecture when g = sln and when g is arbitrary and V is a vector, spin or adjoint representation. We also es- tablish a precise link between the connection ∇C and Cherednik’s gener- alisation of the Knizhnik–Zamolodchikov connection to ﬁnite reﬂection groups.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0205185v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0205185v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-th-9506138v1",
       "@type": [
         "fabio:Work",
@@ -8766,6 +8896,16 @@
       "dcterms:abstract": "Using a result of Takata, we prove a formula for the colored Jones polynomial of the double twist knots K(−m,−p) and K(−m,p) where m and p are positive integers. In the (−m, −p) case, this leads to new families of q-hypergeometric series generalizing the Kontsevich-Zagier series. Comparing with the cyclotomic expansion of the colored Jones polynomials of K(m,p) gives a generalization of a duality at roots of unity between the Kontsevich-Zagier function and the generating function for strongly unimodal sequences.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/cjdoubletwistfinal/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/cjdoubletwistfinal"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/conway-sloane1997",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Low-dimensional lattices. VII. Coordination sequences",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/conway-sloane1997/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/conway-sloane1997"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0110119v1",
@@ -11250,6 +11390,22 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0611521v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1504.00792v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "TheZ-invariant massive Laplacian on isoradial graphs",
+      "dcterms:creator": [
+        "Raschel‡, Cédric Boutillier∗ Béatrice de Tilière† Kilian"
+      ],
+      "dcterms:issued": "D:20170117",
+      "dcterms:identifier": "https://arxiv.org/abs/1504.00792",
+      "dcterms:abstract": "We introduce a one-parameter family of massive Laplacian operators (∆ m(k))k∈[0,1) deﬁned on isoradial graphs, involving elliptic functions. We prove an explicit formula for the inverse of ∆ m(k), the massive Green function, which has the remarkable property of only depending on the local geometry of the graph, and compute its asymptotics. We study the corresponding statistical mechanics model of random rooted spanning forests. We prove an explicit local formula for an inﬁnite volume Boltzmann measure, and for the free energy of the model. We show that the model undergoes a second order phase transition at k = 0, thus proving that spanning trees corresponding to the Laplacian introduced by Kenyon [Ken02] are critical. We prove that the massive Laplacian opera- tors (∆m(k))k∈(0,1) provide a one-parameter family of Z-invariant rooted spanning forest models. When the isoradial graph is moreover Z2-periodic, we consider the spectral curve of the characteristic polynomial of the massive Laplacian. We provide an explicit parametrization of the curve and prove that it is Harnack and has genus 1. We further show that every Harnack curve of genus 1 with (z,w )↔ (z−1,w−1) symmetry arises from such a massive Laplacian.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1504.00792v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1504.00792v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0707.3799v3",
       "@type": [
         "fabio:Work",
@@ -11841,6 +11997,22 @@
       "dcterms:abstract": "We provide an introduction to the basic concepts of chiral perturbation theory and discuss some recent developments in the manifestly Lorentz-invariant formulation of the one-nucleon sector.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-0908.3425v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0908.3425v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-ph-0305057v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Rhombic embeddings of planar graphs with faces of degree 4",
+      "dcterms:creator": [
+        "Schlenker†, Richard Kenyon∗ Jean-Marc"
+      ],
+      "dcterms:issued": "D:20181023",
+      "dcterms:identifier": "https://arxiv.org/abs/math-ph/0305057",
+      "dcterms:abstract": "Given a ﬁnite or inﬁnite planar graph all of whose faces have d egree 4, we study embeddings in the plane in which all edges have length 1, that is, in which every face i s a rhombus. We give a necessary and suﬃcient condition for the existence of such an embedding, as well as a description of the set of all such embeddings. R´ esum´ e Etant donn´ e un graphe planaire, ﬁni ou inﬁni, dont toutes les faces sont de degr´ e 4, on ´ etudie ses plongements dans le plan dont toutes les arˆ etes sont de longueur 1, c’est ` a dire dont toutes les faces sont des losanges. On donne une condition n´ ecessaire et suﬃsante pour l’exist ence d’un tel plongement, et on d´ ecrit l’ensemble de ces plongements.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-ph-0305057v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-ph-0305057v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0111022v1",
@@ -12450,6 +12622,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/squier-burau-unitary-1984"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bramson-mountford2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Stationary blocking measures for one-dimensional nonzero mean exclusion processes",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/bramson-mountford2002/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/bramson-mountford2002"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2007.10190v2",
       "@type": [
         "fabio:Work",
@@ -12943,6 +13125,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1202.4698v3"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/conway-sloane1991",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "The cell structures of certain lattices",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/conway-sloane1991/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/conway-sloane1991"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-astro-ph-0203462v1",
       "@type": [
         "fabio:Work",
@@ -13337,6 +13529,16 @@
       "dcterms:issued": "D:20110319",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/wu-1957-physrev-105-1413/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/wu-1957-physrev-105-1413"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/cox-little-schenck2011",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Toric Varieties",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/cox-little-schenck2011/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/cox-little-schenck2011"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1404.0331v1",

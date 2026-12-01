@@ -284,11 +284,11 @@
           "heading": false
         },
         {
-          "term": "white circles",
+          "term": "trefoil knot",
           "heading": false
         },
         {
-          "term": "trefoil knot",
+          "term": "white circles",
           "heading": false
         }
       ],
@@ -386,19 +386,19 @@
       "heading": false
     },
     {
-      "term": "knot initial",
-      "heading": false
-    },
-    {
       "term": "trefoil knot",
       "heading": false
     },
     {
-      "term": "minimal energy",
+      "term": "knot initial",
       "heading": false
     },
     {
       "term": "type cal",
+      "heading": false
+    },
+    {
+      "term": "minimal energy",
       "heading": false
     }
   ],

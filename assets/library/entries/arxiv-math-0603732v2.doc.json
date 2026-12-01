@@ -2279,12 +2279,12 @@
       "heading": false
     },
     {
-      "term": "hopf algebra",
-      "heading": true
-    },
-    {
       "term": "quad mathop",
       "heading": false
+    },
+    {
+      "term": "hopf algebra",
+      "heading": true
     },
     {
       "term": "mathrm thdim",

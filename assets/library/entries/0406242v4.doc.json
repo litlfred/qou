@@ -424,12 +424,12 @@
           "heading": false
         },
         {
-          "term": "standard transvection",
-          "heading": false
-        },
-        {
           "term": "farey",
           "heading": true
+        },
+        {
+          "term": "standard transvection",
+          "heading": false
         },
         {
           "term": "word",
@@ -627,11 +627,11 @@
           "heading": false
         },
         {
-          "term": "angles pointing",
+          "term": "hinge index",
           "heading": false
         },
         {
-          "term": "hinge index",
+          "term": "angles pointing",
           "heading": false
         },
         {
@@ -827,12 +827,12 @@
           "heading": false
         },
         {
-          "term": "ﬂat",
-          "heading": false
-        },
-        {
           "term": "ruling",
           "heading": true
+        },
+        {
+          "term": "ﬂat",
+          "heading": false
         },
         {
           "term": "vertical bar",
@@ -1560,11 +1560,11 @@
       "heading": false
     },
     {
-      "term": "punctured torus",
+      "term": "ideal tetrahedra",
       "heading": false
     },
     {
-      "term": "ideal tetrahedra",
+      "term": "punctured torus",
       "heading": false
     },
     {
@@ -1588,7 +1588,7 @@
       "heading": false
     },
     {
-      "term": "dihedral angles",
+      "term": "pleated punctured",
       "heading": false
     }
   ],

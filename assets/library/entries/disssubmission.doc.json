@@ -2476,11 +2476,11 @@
           "heading": false
         },
         {
-          "term": "bilinear form",
+          "term": "torsion class",
           "heading": false
         },
         {
-          "term": "torsion class",
+          "term": "bilinear form",
           "heading": false
         },
         {
@@ -2764,12 +2764,12 @@
           "heading": false
         },
         {
-          "term": "generic rank",
-          "heading": true
-        },
-        {
           "term": "constant perverse",
           "heading": false
+        },
+        {
+          "term": "generic rank",
+          "heading": true
         },
         {
           "term": "sl2g",

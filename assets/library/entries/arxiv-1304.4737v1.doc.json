@@ -207,7 +207,7 @@
           "heading": false
         },
         {
-          "term": "domain line",
+          "term": "skyrme term",
           "heading": false
         }
       ],
@@ -361,12 +361,12 @@
       "heading": false
     },
     {
-      "term": "constituent lump",
-      "heading": false
-    },
-    {
       "term": "wall tube",
       "heading": true
+    },
+    {
+      "term": "constituent lump",
+      "heading": false
     }
   ],
   "pageLabels": [

@@ -561,11 +561,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "quantum modularity",
+          "term": "modularity conjecture",
           "heading": false
         },
         {
-          "term": "modularity conjecture",
+          "term": "quantum modularity",
           "heading": false
         },
         {
@@ -810,11 +810,11 @@
           "heading": false
         },
         {
-          "term": "as41at",
+          "term": "widehat phi",
           "heading": false
         },
         {
-          "term": "widehat phi",
+          "term": "as41at",
           "heading": false
         }
       ],
@@ -2687,12 +2687,12 @@
       "heading": true
     },
     {
-      "term": "power series",
-      "heading": true
-    },
-    {
       "term": "mathbf gamma",
       "heading": false
+    },
+    {
+      "term": "power series",
+      "heading": true
     },
     {
       "term": "mathbf mathrm",

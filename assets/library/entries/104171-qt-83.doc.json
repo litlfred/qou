@@ -439,7 +439,7 @@
           "heading": false
         },
         {
-          "term": "bounded",
+          "term": "error term",
           "heading": false
         }
       ],
@@ -655,12 +655,12 @@
       "heading": true
     },
     {
-      "term": "saddle point",
-      "heading": true
-    },
-    {
       "term": "hyperbolic knot",
       "heading": false
+    },
+    {
+      "term": "saddle point",
+      "heading": true
     },
     {
       "term": "put arg",

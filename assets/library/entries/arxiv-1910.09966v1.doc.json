@@ -671,11 +671,11 @@
           "heading": false
         },
         {
-          "term": "root system",
+          "term": "lie algebra",
           "heading": false
         },
         {
-          "term": "lie algebra",
+          "term": "root system",
           "heading": false
         }
       ],
@@ -1191,11 +1191,11 @@
           "heading": true
         },
         {
-          "term": "intersection form",
+          "term": "cdot beta",
           "heading": false
         },
         {
-          "term": "cdot beta",
+          "term": "intersection form",
           "heading": false
         },
         {
@@ -1305,11 +1305,11 @@
       "heading": false
     },
     {
-      "term": "branched cov",
+      "term": "manifold sigma",
       "heading": false
     },
     {
-      "term": "manifold sigma",
+      "term": "branched cov",
       "heading": false
     },
     {

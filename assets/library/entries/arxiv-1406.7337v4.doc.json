@@ -353,19 +353,19 @@
           "heading": false
         },
         {
-          "term": "vertical a-segments",
-          "heading": false
-        },
-        {
           "term": "essential wandering",
           "heading": false
         },
         {
-          "term": "horizontal a-segments",
+          "term": "vertical a-segments",
           "heading": false
         },
         {
           "term": "medium inner",
+          "heading": false
+        },
+        {
+          "term": "horizontal a-segments",
           "heading": false
         }
       ],

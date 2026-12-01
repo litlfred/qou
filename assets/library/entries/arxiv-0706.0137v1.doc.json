@@ -1216,11 +1216,11 @@
           "heading": false
         },
         {
-          "term": "half-sheets",
+          "term": "alien derivations",
           "heading": false
         },
         {
-          "term": "alien derivations",
+          "term": "half-sheets",
           "heading": false
         },
         {
@@ -1268,11 +1268,11 @@
           "heading": true
         },
         {
-          "term": "stokes",
+          "term": "nonlinear",
           "heading": true
         },
         {
-          "term": "nonlinear",
+          "term": "stokes",
           "heading": true
         }
       ],
@@ -1452,11 +1452,11 @@
           "heading": false
         },
         {
-          "term": "contractile path",
+          "term": "convolutive model",
           "heading": false
         },
         {
-          "term": "convolutive model",
+          "term": "contractile path",
           "heading": false
         },
         {
@@ -1556,11 +1556,11 @@
           "heading": false
         },
         {
-          "term": "directions",
+          "term": "constraints",
           "heading": false
         },
         {
-          "term": "constraints",
+          "term": "directions",
           "heading": false
         }
       ],
@@ -1724,12 +1724,12 @@
           "heading": false
         },
         {
-          "term": "integrable minors",
+          "term": "singint",
           "heading": false
         },
         {
-          "term": "singint",
-          "heading": false
+          "term": "sing",
+          "heading": true
         }
       ],
       "extract": "The convolution algebra SING Starting with Section 1.3, we have dealt with convolution of regular germs. But the space C{ζ} of regular germs is contained in the space ANAint of integrable minors, and we can extend the convolution law: ∧ϕ1, ∧ϕ2 ∈ANAint 7→ ∧ϕ3 = ∧ϕ1 ∗ ∧ϕ2 ∈ANAint, ∧ϕ3(ζ) = Z ζ 0 ∧ϕ1(ζ1) ∧ϕ2(ζ −ζ1). Indeed, in any sector θ1 ≤arg ζ ≤θ2, using integrable functions f1, f2 : ]0, r∗] →]0, +∞[ such that |",
@@ -1756,11 +1756,11 @@
           "heading": true
         },
         {
-          "term": "paths followed",
+          "term": "major",
           "heading": false
         },
         {
-          "term": "major",
+          "term": "paths followed",
           "heading": false
         },
         {

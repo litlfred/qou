@@ -1211,11 +1211,11 @@
           "heading": true
         },
         {
-          "term": "right-invariant vector",
+          "term": "sin cos",
           "heading": false
         },
         {
-          "term": "sin cos",
+          "term": "right-invariant vector",
           "heading": false
         },
         {
@@ -1434,10 +1434,6 @@
           "heading": false
         },
         {
-          "term": "vector",
-          "heading": true
-        },
-        {
           "term": "vector field",
           "heading": false
         },
@@ -1456,6 +1452,10 @@
         {
           "term": "fundamental solution",
           "heading": false
+        },
+        {
+          "term": "calculus",
+          "heading": true
         }
       ],
       "extract": "Let α = |x — y| denote the distance between the points x and y in R3 , and let ϕ(α) be some unspecified function of α . As usual, we'll write ϕ(x, y) in place of ϕ(α(x, y)) for simplicity. Let V be a smooth vector field defined on R3 and having compact support. Keeping the function ϕ unspecified, we define vector fields A(V, ϕ) and B(V, ϕ) , a scalar function g(V, ϕ) and another vector field G(V, ϕ) as follows. A(V,",
@@ -1613,11 +1613,11 @@
           "heading": false
         },
         {
-          "term": "get vector",
+          "term": "pyx",
           "heading": false
         },
         {
-          "term": "pyx",
+          "term": "get vector",
           "heading": false
         },
         {

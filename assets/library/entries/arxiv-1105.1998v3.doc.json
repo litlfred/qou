@@ -349,12 +349,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "connection formula",
-          "heading": true
-        },
-        {
           "term": "frac right",
           "heading": false
+        },
+        {
+          "term": "connection formula",
+          "heading": true
         },
         {
           "term": "frac zeta",

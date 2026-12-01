@@ -339,15 +339,15 @@
           "heading": false
         },
         {
-          "term": "loop gamma",
-          "heading": false
-        },
-        {
           "term": "edge-loop gamma",
           "heading": false
         },
         {
           "term": "setminus bigcup",
+          "heading": false
+        },
+        {
+          "term": "cocycle assigns",
           "heading": false
         }
       ],
@@ -387,11 +387,11 @@
           "heading": false
         },
         {
-          "term": "edge sim",
+          "term": "cdot gamma",
           "heading": false
         },
         {
-          "term": "cdot gamma",
+          "term": "edge sim",
           "heading": false
         },
         {
@@ -631,12 +631,12 @@
           "heading": false
         },
         {
-          "term": "edge equations",
-          "heading": false
-        },
-        {
           "term": "hikmot",
           "heading": true
+        },
+        {
+          "term": "edge equations",
+          "heading": false
         }
       ],
       "extract": "As pointed out in the introduction, the full system of equations for ﬁnding a hyperbolic structure on a triangulation fails to have rank equal to the number of variables in both the ﬁnite and ideal case. Thus, veriﬁcation by interval methods in the ideal case also relies on a theorem showing that if a suitable subsystem is fulﬁlled, all equations are fulﬁlled. Unfortunately, the paper [HIK+16] did not cite this",

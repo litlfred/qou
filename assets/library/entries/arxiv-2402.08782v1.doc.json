@@ -493,12 +493,12 @@
           "heading": false
         },
         {
-          "term": "poles",
-          "heading": true
-        },
-        {
           "term": "farey circuit",
           "heading": false
+        },
+        {
+          "term": "poles",
+          "heading": true
         },
         {
           "term": "hecke farey",

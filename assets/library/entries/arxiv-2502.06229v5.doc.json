@@ -323,24 +323,24 @@
           "heading": true
         },
         {
-          "term": "quantum groups",
-          "heading": true
-        },
-        {
           "term": "ribbon braided",
           "heading": false
+        },
+        {
+          "term": "quantum groups",
+          "heading": true
         },
         {
           "term": "braided tensor",
           "heading": false
         },
         {
-          "term": "drinfeld category",
-          "heading": false
-        },
-        {
           "term": "field theories",
           "heading": true
+        },
+        {
+          "term": "drinfeld category",
+          "heading": false
         },
         {
           "term": "tensor equivalence",
@@ -683,7 +683,7 @@
           "heading": false
         },
         {
-          "term": "drinfeld-kohno theorem",
+          "term": "unitary coboundary",
           "heading": false
         }
       ],
@@ -707,12 +707,12 @@
           "heading": true
         },
         {
-          "term": "drinfeld",
-          "heading": true
-        },
-        {
           "term": "weak quasi-hopf",
           "heading": false
+        },
+        {
+          "term": "drinfeld",
+          "heading": true
         },
         {
           "term": "weak hopf",
@@ -1265,15 +1265,15 @@
       "heading": true
     },
     {
-      "term": "drinfeld quasi-hopf",
-      "heading": false
-    },
-    {
-      "term": "vertex tensor",
+      "term": "weak quasi-hopf",
       "heading": false
     },
     {
       "term": "tensor equivalence",
+      "heading": false
+    },
+    {
+      "term": "vertex tensor",
       "heading": false
     }
   ],

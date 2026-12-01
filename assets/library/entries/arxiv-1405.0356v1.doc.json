@@ -1030,11 +1030,11 @@
           "heading": false
         },
         {
-          "term": "function holomorphic",
+          "term": "eiθ",
           "heading": false
         },
         {
-          "term": "eiθ",
+          "term": "function holomorphic",
           "heading": false
         },
         {
@@ -1054,7 +1054,7 @@
           "heading": false
         },
         {
-          "term": "bounded function",
+          "term": "laplace transforms",
           "heading": false
         }
       ],
@@ -1190,11 +1190,11 @@
           "heading": false
         },
         {
-          "term": "meromorphic function",
+          "term": "borel transform",
           "heading": false
         },
         {
-          "term": "borel transform",
+          "term": "meromorphic function",
           "heading": false
         },
         {
@@ -1620,15 +1620,15 @@
           "heading": false
         },
         {
+          "term": "ωis stable",
+          "heading": false
+        },
+        {
           "term": "holomorphic germ",
           "heading": false
         },
         {
           "term": "truncated path",
-          "heading": false
-        },
-        {
-          "term": "ωis stable",
           "heading": false
         },
         {
@@ -2159,11 +2159,11 @@
           "heading": false
         },
         {
-          "term": "unique formal",
+          "term": "diﬀerential equation",
           "heading": false
         },
         {
-          "term": "diﬀerential equation",
+          "term": "unique formal",
           "heading": false
         }
       ],

@@ -404,11 +404,11 @@
           "heading": false
         },
         {
-          "term": "continuous fourier",
+          "term": "wrapped central",
           "heading": false
         },
         {
-          "term": "wrapped central",
+          "term": "continuous fourier",
           "heading": false
         }
       ],
@@ -459,11 +459,11 @@
           "heading": false
         },
         {
-          "term": "clockwise direction",
+          "term": "langle rangle",
           "heading": false
         },
         {
-          "term": "langle rangle",
+          "term": "clockwise direction",
           "heading": false
         },
         {
@@ -991,11 +991,11 @@
           "heading": false
         },
         {
-          "term": "graph pieri",
+          "term": "aligned lefts",
           "heading": false
         },
         {
-          "term": "aligned lefts",
+          "term": "graph pieri",
           "heading": false
         },
         {
@@ -1558,11 +1558,11 @@
           "heading": false
         },
         {
-          "term": "random walks",
+          "term": "brownian motions",
           "heading": false
         },
         {
-          "term": "brownian motions",
+          "term": "random walks",
           "heading": false
         },
         {
@@ -1622,16 +1622,16 @@
           "heading": false
         },
         {
+          "term": "lmpt",
+          "heading": false
+        },
+        {
+          "term": "univ-tours",
+          "heading": false
+        },
+        {
           "term": "fourier transform",
           "heading": false
-        },
-        {
-          "term": "tours",
-          "heading": false
-        },
-        {
-          "term": "nomenclature",
-          "heading": true
         }
       ],
       "extract": "Nomenclature (Bα,γ(t))t≥0 Brownian motion with parameters (α, γ) on U(k), page 8 ∗m Convolution of a sequence m = (µi)1≤i≤m of h-probability measures, page 9 ⟨µ⟩ Eµ(⟨Iµ⟩), page 9 B0 Basis {eI, I ∈Bk,n} of L2(Bk,n), page 4 Md,a0,...,am+1 M0,...,Mm+1 {f ∈Hold(Gk,n), f(ai) ∈Mi, 0 ≤i ≤m + 1}, page 12 M1(Bk,n) Set of h-probability measures on Bk,n, page 5 µh Invariant measure of Ah, page 5 Φ Continuous Fourier transform",

@@ -333,11 +333,11 @@
           "heading": false
         },
         {
-          "term": "quadrilateral faces",
+          "term": "quadrilateral lattice",
           "heading": false
         },
         {
-          "term": "quadrilateral lattice",
+          "term": "quadrilateral faces",
           "heading": false
         },
         {
@@ -416,11 +416,11 @@
           "heading": false
         },
         {
-          "term": "aij",
-          "heading": false
+          "term": "poisson",
+          "heading": true
         },
         {
-          "term": "δij",
+          "term": "aij",
           "heading": false
         }
       ],
@@ -619,11 +619,11 @@
           "heading": false
         },
         {
-          "term": "real axis",
+          "term": "q-oscillator algebra",
           "heading": false
         },
         {
-          "term": "q-oscillator algebra",
+          "term": "real axis",
           "heading": false
         },
         {
@@ -703,7 +703,7 @@
           "heading": false
         },
         {
-          "term": "bazhanov",
+          "term": "ees curvilignes",
           "heading": false
         },
         {
@@ -711,19 +711,19 @@
           "heading": false
         },
         {
-          "term": "ees curvilignes",
-          "heading": false
-        },
-        {
-          "term": "bobenko",
-          "heading": false
-        },
-        {
           "term": "doliwa",
           "heading": false
         },
         {
+          "term": "bazhanov",
+          "heading": false
+        },
+        {
           "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "integrable models",
           "heading": false
         }
       ],

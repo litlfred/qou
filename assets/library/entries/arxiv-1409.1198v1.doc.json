@@ -638,12 +638,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "categorified quantum",
-          "heading": true
-        },
-        {
           "term": "ucat ast",
           "heading": false
+        },
+        {
+          "term": "categorified quantum",
+          "heading": true
         },
         {
           "term": "quantum fsl",
@@ -1516,11 +1516,11 @@
           "heading": false
         },
         {
-          "term": "fill white",
+          "term": "dir",
           "heading": false
         },
         {
-          "term": "dir",
+          "term": "fill white",
           "heading": false
         },
         {
@@ -1690,12 +1690,12 @@
       "heading": true
     },
     {
-      "term": "functor modc",
-      "heading": false
-    },
-    {
       "term": "linear category",
       "heading": true
+    },
+    {
+      "term": "functor modc",
+      "heading": false
     },
     {
       "term": "fill blue",

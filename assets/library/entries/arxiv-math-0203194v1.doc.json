@@ -1828,11 +1828,11 @@
           "heading": true
         },
         {
-          "term": "matheur ker",
+          "term": "matheur rightarrow",
           "heading": false
         },
         {
-          "term": "matheur rightarrow",
+          "term": "matheur ker",
           "heading": false
         },
         {
@@ -6049,11 +6049,11 @@
           "heading": false
         },
         {
-          "term": "one-parameter subgroups",
+          "term": "shimura varieties",
           "heading": false
         },
         {
-          "term": "shimura varieties",
+          "term": "one-parameter subgroups",
           "heading": false
         }
       ],

@@ -433,7 +433,7 @@
       "heading": false
     },
     {
-      "term": "lambda right",
+      "term": "frac lambda",
       "heading": false
     },
     {
@@ -441,11 +441,11 @@
       "heading": false
     },
     {
-      "term": "right rangle",
+      "term": "rangle frac",
       "heading": false
     },
     {
-      "term": "sqrt right",
+      "term": "frac sqrt",
       "heading": false
     },
     {

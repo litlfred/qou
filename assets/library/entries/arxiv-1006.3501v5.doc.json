@@ -423,7 +423,7 @@
           "heading": false
         },
         {
-          "term": "opposite orientation",
+          "term": "isotopy invariant",
           "heading": false
         }
       ],
@@ -555,11 +555,11 @@
           "heading": false
         },
         {
-          "term": "ofp",
+          "term": "branches",
           "heading": false
         },
         {
-          "term": "branches",
+          "term": "ofp",
           "heading": false
         },
         {
@@ -663,7 +663,7 @@
           "heading": false
         },
         {
-          "term": "edges lying",
+          "term": "regions united",
           "heading": false
         }
       ],
@@ -711,7 +711,7 @@
           "heading": false
         },
         {
-          "term": "oriented graph",
+          "term": "dimensional tqft",
           "heading": false
         }
       ],
@@ -895,7 +895,7 @@
           "heading": false
         },
         {
-          "term": "ribbon graphs",
+          "term": "colored ribbon",
           "heading": false
         },
         {
@@ -1043,11 +1043,11 @@
           "heading": false
         },
         {
-          "term": "graph",
+          "term": "objects",
           "heading": false
         },
         {
-          "term": "objects",
+          "term": "graph",
           "heading": false
         }
       ],
@@ -1157,7 +1157,7 @@
       "heading": false
     },
     {
-      "term": "c-colored graph",
+      "term": "coevx idx",
       "heading": false
     }
   ],

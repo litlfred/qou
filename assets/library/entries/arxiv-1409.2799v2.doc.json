@@ -726,11 +726,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "scriptstyle bbi",
+          "term": "blue color",
           "heading": false
         },
         {
-          "term": "blue color",
+          "term": "scriptstyle bbi",
           "heading": false
         },
         {
@@ -893,11 +893,11 @@
           "heading": false
         },
         {
-          "term": "res figs",
+          "term": "diacath forcing",
           "heading": false
         },
         {
-          "term": "diacath forcing",
+          "term": "res figs",
           "heading": false
         },
         {
@@ -961,7 +961,7 @@
           "heading": false
         },
         {
-          "term": "green bullet",
+          "term": "prime cdot",
           "heading": false
         }
       ],
@@ -1056,11 +1056,11 @@
       "heading": false
     },
     {
-      "term": "bbi oplus",
+      "term": "textit tilting",
       "heading": false
     },
     {
-      "term": "textit tilting",
+      "term": "bbi oplus",
       "heading": false
     },
     {

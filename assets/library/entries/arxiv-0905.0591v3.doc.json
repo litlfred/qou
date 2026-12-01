@@ -1861,7 +1861,7 @@
           "heading": true
         },
         {
-          "term": "irreducible representation",
+          "term": "mbox",
           "heading": false
         }
       ],
@@ -2494,12 +2494,12 @@
       "heading": false
     },
     {
-      "term": "twisted reidemeister",
-      "heading": true
-    },
-    {
       "term": "otimes mathbb",
       "heading": false
+    },
+    {
+      "term": "twisted reidemeister",
+      "heading": true
     }
   ],
   "pageLabels": [

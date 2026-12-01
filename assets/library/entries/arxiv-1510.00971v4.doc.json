@@ -791,11 +791,11 @@
           "heading": false
         },
         {
-          "term": "periodic potential",
+          "term": "band overlap",
           "heading": false
         },
         {
-          "term": "band overlap",
+          "term": "periodic potential",
           "heading": false
         }
       ],
@@ -1337,11 +1337,11 @@
           "heading": true
         },
         {
-          "term": "periodic schr",
+          "term": "degenerate extremum",
           "heading": false
         },
         {
-          "term": "degenerate extremum",
+          "term": "periodic schr",
           "heading": false
         },
         {
@@ -1361,7 +1361,7 @@
           "heading": false
         },
         {
-          "term": "periodic electric",
+          "term": "dispersion relation",
           "heading": false
         }
       ],
@@ -1973,11 +1973,11 @@
           "heading": false
         },
         {
-          "term": "growing solutions",
+          "term": "decaying factor",
           "heading": false
         },
         {
-          "term": "decaying factor",
+          "term": "growing solutions",
           "heading": false
         },
         {
@@ -2295,7 +2295,7 @@
           "heading": false
         },
         {
-          "term": "periodic",
+          "term": "semiconductors",
           "heading": false
         }
       ],
@@ -2359,11 +2359,11 @@
           "heading": false
         },
         {
-          "term": "periodic",
+          "term": "point spectrum",
           "heading": false
         },
         {
-          "term": "point spectrum",
+          "term": "periodic",
           "heading": false
         },
         {
@@ -2410,11 +2410,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "periodic schr",
+          "term": "schr odinger",
           "heading": false
         },
         {
-          "term": "schr odinger",
+          "term": "periodic schr",
           "heading": false
         },
         {

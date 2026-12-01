@@ -514,11 +514,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "humboldt foundation",
+          "term": "von humboldt",
           "heading": false
         },
         {
-          "term": "von humboldt",
+          "term": "humboldt foundation",
           "heading": false
         },
         {
@@ -1065,7 +1065,7 @@
           "heading": false
         },
         {
-          "term": "module structure",
+          "term": "begin align",
           "heading": false
         }
       ],
@@ -1392,11 +1392,11 @@
           "heading": false
         },
         {
-          "term": "vect",
+          "term": "tensor category",
           "heading": false
         },
         {
-          "term": "tensor category",
+          "term": "vect",
           "heading": false
         },
         {
@@ -1640,11 +1640,11 @@
       "heading": false
     },
     {
-      "term": "triangleleft widetilde",
+      "term": "triangleleft end",
       "heading": false
     },
     {
-      "term": "triangleleft end",
+      "term": "triangleleft widetilde",
       "heading": false
     },
     {

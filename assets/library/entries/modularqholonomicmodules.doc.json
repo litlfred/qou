@@ -655,7 +655,7 @@
           "heading": false
         },
         {
-          "term": "q-diﬀerence equations",
+          "term": "q-diﬀerence equation",
           "heading": false
         },
         {
@@ -663,7 +663,7 @@
           "heading": false
         },
         {
-          "term": "monodromy matrix",
+          "term": "colored jones",
           "heading": false
         }
       ],
@@ -1576,11 +1576,11 @@
           "heading": false
         },
         {
-          "term": "lim det",
+          "term": "πiξ",
           "heading": false
         },
         {
-          "term": "πiξ",
+          "term": "lim det",
           "heading": false
         },
         {
@@ -1778,11 +1778,11 @@
       "heading": false
     },
     {
-      "term": "satisﬁes equation",
+      "term": "quantum modular",
       "heading": false
     },
     {
-      "term": "quantum modular",
+      "term": "satisﬁes equation",
       "heading": false
     },
     {

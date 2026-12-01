@@ -465,12 +465,12 @@
           "heading": false
         },
         {
-          "term": "asymptotics",
-          "heading": true
-        },
-        {
           "term": "vert lambda",
           "heading": false
+        },
+        {
+          "term": "asymptotics",
+          "heading": true
         },
         {
           "term": "zeta prime",

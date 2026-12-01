@@ -993,12 +993,12 @@
           "heading": true
         },
         {
-          "term": "group algebra",
-          "heading": true
-        },
-        {
           "term": "mathop mathrm",
           "heading": false
+        },
+        {
+          "term": "group algebra",
+          "heading": true
         },
         {
           "term": "cumulants",
@@ -2056,11 +2056,11 @@
       "heading": false
     },
     {
-      "term": "bullet rho",
+      "term": "dots frac",
       "heading": false
     },
     {
-      "term": "dots frac",
+      "term": "bullet rho",
       "heading": false
     },
     {

@@ -2630,11 +2630,11 @@
           "heading": false
         },
         {
-          "term": "critical values",
+          "term": "gal",
           "heading": false
         },
         {
-          "term": "gal",
+          "term": "critical values",
           "heading": false
         }
       ],
@@ -3320,11 +3320,11 @@
           "heading": false
         },
         {
-          "term": "duration",
+          "term": "divisible",
           "heading": false
         },
         {
-          "term": "divisible",
+          "term": "duration",
           "heading": false
         }
       ],
@@ -3408,11 +3408,11 @@
           "heading": false
         },
         {
-          "term": "kings",
+          "term": "p-adic asai",
           "heading": false
         },
         {
-          "term": "p-adic asai",
+          "term": "kings",
           "heading": false
         },
         {
@@ -4397,11 +4397,11 @@
           "heading": false
         },
         {
-          "term": "harmonic frobenius",
+          "term": "weighted cyclotomic",
           "heading": false
         },
         {
-          "term": "weighted cyclotomic",
+          "term": "harmonic frobenius",
           "heading": false
         },
         {
@@ -5250,11 +5250,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "harmonic ihara",
+          "term": "ihara bracket",
           "heading": true
         },
         {
-          "term": "ihara bracket",
+          "term": "harmonic ihara",
           "heading": true
         },
         {
@@ -6210,11 +6210,11 @@
           "heading": false
         },
         {
-          "term": "hilbert modular",
+          "term": "modular forms",
           "heading": false
         },
         {
-          "term": "modular forms",
+          "term": "hilbert modular",
           "heading": false
         },
         {
@@ -6614,11 +6614,11 @@
           "heading": false
         },
         {
-          "term": "line bundle",
+          "term": "proper morphism",
           "heading": false
         },
         {
-          "term": "proper morphism",
+          "term": "line bundle",
           "heading": false
         },
         {
@@ -7058,11 +7058,11 @@
           "heading": false
         },
         {
-          "term": "elliptic curve",
+          "term": "evaluating moments",
           "heading": false
         },
         {
-          "term": "evaluating moments",
+          "term": "elliptic curve",
           "heading": false
         },
         {
@@ -7413,7 +7413,7 @@
           "heading": false
         },
         {
-          "term": "ℓbe",
+          "term": "ℓ-torsion",
           "heading": false
         }
       ],
@@ -7892,11 +7892,11 @@
           "heading": false
         },
         {
-          "term": "proved nontrivial",
+          "term": "davenport",
           "heading": false
         },
         {
-          "term": "davenport",
+          "term": "proved nontrivial",
           "heading": false
         },
         {
@@ -8526,11 +8526,11 @@
           "heading": false
         },
         {
-          "term": "ordering",
+          "term": "box",
           "heading": false
         },
         {
-          "term": "box",
+          "term": "ordering",
           "heading": false
         }
       ],
@@ -9380,11 +9380,11 @@
           "heading": false
         },
         {
-          "term": "sylow subgroups",
+          "term": "sylow p-subgroups",
           "heading": false
         },
         {
-          "term": "sylow p-subgroups",
+          "term": "sylow subgroups",
           "heading": false
         },
         {
@@ -9528,7 +9528,7 @@
           "heading": false
         },
         {
-          "term": "tree",
+          "term": "some element",
           "heading": false
         }
       ],
@@ -9712,11 +9712,11 @@
           "heading": false
         },
         {
-          "term": "odd residue",
+          "term": "canonical height",
           "heading": false
         },
         {
-          "term": "canonical height",
+          "term": "odd residue",
           "heading": false
         },
         {

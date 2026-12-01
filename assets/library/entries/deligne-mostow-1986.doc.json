@@ -542,10 +542,6 @@
           "heading": false
         },
         {
-          "term": "trivialisation",
-          "heading": false
-        },
-        {
           "term": "horizontal section",
           "heading": false
         },
@@ -555,6 +551,10 @@
         },
         {
           "term": "satisfies int",
+          "heading": false
+        },
+        {
+          "term": "trivialisation",
           "heading": false
         },
         {

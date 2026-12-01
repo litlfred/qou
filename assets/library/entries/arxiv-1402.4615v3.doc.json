@@ -1228,12 +1228,12 @@
           "heading": false
         },
         {
-          "term": "dilatation",
-          "heading": false
-        },
-        {
           "term": "polynomial",
           "heading": true
+        },
+        {
+          "term": "dilatation",
+          "heading": false
         },
         {
           "term": "nomials",
@@ -1423,11 +1423,11 @@
           "heading": false
         },
         {
-          "term": "lemdeg1b",
+          "term": "backslash tau",
           "heading": false
         },
         {
-          "term": "backslash tau",
+          "term": "lemdeg1b",
           "heading": false
         },
         {
@@ -1894,11 +1894,11 @@
           "heading": false
         },
         {
-          "term": "propaplanchweakconv",
+          "term": "alpha right",
           "heading": false
         },
         {
-          "term": "alpha right",
+          "term": "propaplanchweakconv",
           "heading": false
         }
       ],

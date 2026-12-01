@@ -593,11 +593,11 @@
           "heading": false
         },
         {
-          "term": "weyl chamber",
+          "term": "alpha ell",
           "heading": false
         },
         {
-          "term": "alpha ell",
+          "term": "weyl chamber",
           "heading": false
         },
         {
@@ -701,11 +701,11 @@
           "heading": false
         },
         {
-          "term": "aﬃne weyl",
+          "term": "tensor ideals",
           "heading": false
         },
         {
-          "term": "tensor ideals",
+          "term": "aﬃne weyl",
           "heading": false
         },
         {
@@ -717,7 +717,7 @@
           "heading": false
         },
         {
-          "term": "weyl groups",
+          "term": "reine angew",
           "heading": false
         }
       ],
@@ -747,12 +747,12 @@
       "heading": false
     },
     {
-      "term": "negligible ideals",
-      "heading": false
-    },
-    {
       "term": "tilting modules",
       "heading": true
+    },
+    {
+      "term": "negligible ideals",
+      "heading": false
     },
     {
       "term": "bbbk mathfrak",
@@ -775,12 +775,12 @@
       "heading": false
     },
     {
-      "term": "quantum tilting",
-      "heading": true
-    },
-    {
       "term": "define tilting",
       "heading": false
+    },
+    {
+      "term": "quantum tilting",
+      "heading": true
     }
   ],
   "pageLabels": [

@@ -623,8 +623,8 @@
           "heading": false
         },
         {
-          "term": "jump",
-          "heading": false
+          "term": "asymmetric",
+          "heading": true
         }
       ],
       "extract": "Now we consider the asymmetric simple exclusion process with 2 species of particles, first and second class particles. Both species of particles evolve according to ASEP dynamics obeying the exclusion rule within their own class, with first class particles viewing second class as ‘holes’. That is if, •a second class particle tries to jump into a space occupied by a first class particle the jump is blocked and",

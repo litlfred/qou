@@ -361,11 +361,11 @@
           "heading": false
         },
         {
-          "term": "stokes constants",
+          "term": "perturbative series",
           "heading": false
         },
         {
-          "term": "perturbative series",
+          "term": "stokes constants",
           "heading": false
         }
       ],
@@ -587,7 +587,7 @@
           "heading": false
         },
         {
-          "term": "conifold point",
+          "term": "boldsymbol kappa",
           "heading": false
         }
       ],
@@ -631,11 +631,11 @@
           "heading": true
         },
         {
-          "term": "moduli space",
+          "term": "mass parameter",
           "heading": false
         },
         {
-          "term": "mass parameter",
+          "term": "moduli space",
           "heading": false
         }
       ],
@@ -663,6 +663,10 @@
           "heading": true
         },
         {
+          "term": "sauto end",
+          "heading": false
+        },
+        {
           "term": "stokes rays",
           "heading": false
         },
@@ -671,15 +675,11 @@
           "heading": false
         },
         {
-          "term": "sauto end",
+          "term": "begin pmatrix",
           "heading": false
         },
         {
           "term": "caption stokes",
-          "heading": false
-        },
-        {
-          "term": "begin pmatrix",
           "heading": false
         },
         {
@@ -807,11 +807,11 @@
           "heading": false
         },
         {
-          "term": "diﬀerence equation",
+          "term": "q-hypergeometric function",
           "heading": false
         },
         {
-          "term": "q-hypergeometric function",
+          "term": "diﬀerence equation",
           "heading": false
         },
         {
@@ -1019,11 +1019,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "borel resummation",
+          "term": "begin pmatrix",
           "heading": false
         },
         {
-          "term": "begin pmatrix",
+          "term": "borel resummation",
           "heading": false
         },
         {
@@ -1323,12 +1323,12 @@
       "heading": true
     },
     {
-      "term": "singularities stokes",
-      "heading": false
-    },
-    {
       "term": "string series",
       "heading": true
+    },
+    {
+      "term": "singularities stokes",
+      "heading": false
     },
     {
       "term": "asymptotic series",
@@ -1359,7 +1359,7 @@
       "heading": true
     },
     {
-      "term": "integer stokes",
+      "term": "conifold expansion",
       "heading": false
     }
   ],

@@ -649,11 +649,11 @@
           "heading": false
         },
         {
-          "term": "label piv",
+          "term": "begin defn",
           "heading": false
         },
         {
-          "term": "begin defn",
+          "term": "label piv",
           "heading": false
         },
         {
@@ -1197,11 +1197,11 @@
           "heading": false
         },
         {
-          "term": "chain eqn",
+          "term": "gamma delta",
           "heading": false
         },
         {
-          "term": "gamma delta",
+          "term": "chain eqn",
           "heading": false
         },
         {
@@ -1299,11 +1299,11 @@
       "heading": true
     },
     {
-      "term": "canonical pivotal",
+      "term": "label fusion",
       "heading": false
     },
     {
-      "term": "label fusion",
+      "term": "canonical pivotal",
       "heading": false
     },
     {

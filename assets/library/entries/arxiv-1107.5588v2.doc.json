@@ -996,7 +996,7 @@
           "heading": false
         },
         {
-          "term": "dimer cover",
+          "term": "minimal bipartite",
           "heading": false
         }
       ],
@@ -1024,15 +1024,15 @@
           "heading": false
         },
         {
-          "term": "onnections",
-          "heading": false
-        },
-        {
           "term": "imer",
           "heading": false
         },
         {
           "term": "non-technical",
+          "heading": false
+        },
+        {
+          "term": "onnections",
           "heading": false
         }
       ],
@@ -1654,11 +1654,11 @@
           "heading": false
         },
         {
-          "term": "teichm uller",
+          "term": "poisson varieties",
           "heading": false
         },
         {
-          "term": "poisson varieties",
+          "term": "teichm uller",
           "heading": false
         },
         {
@@ -1666,11 +1666,11 @@
           "heading": false
         },
         {
-          "term": "harnack curve",
+          "term": "real tropical",
           "heading": false
         },
         {
-          "term": "real tropical",
+          "term": "harnack curve",
           "heading": false
         }
       ],
@@ -2367,7 +2367,7 @@
           "heading": false
         },
         {
-          "term": "prope",
+          "term": "strands",
           "heading": false
         }
       ],
@@ -2471,11 +2471,11 @@
           "heading": false
         },
         {
-          "term": "rhombus",
+          "term": "non-trivial loops",
           "heading": false
         },
         {
-          "term": "non-trivial loops",
+          "term": "trivial loops",
           "heading": false
         }
       ],
@@ -2937,11 +2937,11 @@
           "heading": true
         },
         {
-          "term": "face weights",
+          "term": "perfect matchings",
           "heading": false
         },
         {
-          "term": "perfect matchings",
+          "term": "face weights",
           "heading": false
         },
         {
@@ -2949,11 +2949,11 @@
           "heading": false
         },
         {
-          "term": "edge weights",
+          "term": "cluster poisson",
           "heading": false
         },
         {
-          "term": "cluster poisson",
+          "term": "edge weights",
           "heading": false
         },
         {
@@ -3053,11 +3053,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "conductances",
+          "term": "line bundle",
           "heading": false
         },
         {
-          "term": "line bundle",
+          "term": "conductances",
           "heading": false
         },
         {
@@ -3456,11 +3456,11 @@
           "heading": false
         },
         {
-          "term": "generic symplectic",
+          "term": "poisson bracket",
           "heading": false
         },
         {
-          "term": "poisson bracket",
+          "term": "generic symplectic",
           "heading": false
         },
         {
@@ -4061,11 +4061,11 @@
           "heading": false
         },
         {
-          "term": "white",
+          "term": "orientation",
           "heading": false
         },
         {
-          "term": "orientation",
+          "term": "white",
           "heading": false
         },
         {
@@ -4136,10 +4136,6 @@
           "heading": false
         },
         {
-          "term": "kenyon",
-          "heading": false
-        },
-        {
           "term": "cluster algebras",
           "heading": false
         },
@@ -4149,6 +4145,10 @@
         },
         {
           "term": "perfect matchings",
+          "heading": false
+        },
+        {
+          "term": "kenyon",
           "heading": false
         }
       ],
@@ -4223,16 +4223,16 @@
       "heading": true
     },
     {
-      "term": "bipartite ribbon",
-      "heading": true
-    },
-    {
       "term": "cluster integrable",
       "heading": true
     },
     {
       "term": "oriented zig-zag",
       "heading": false
+    },
+    {
+      "term": "bipartite ribbon",
+      "heading": true
     }
   ],
   "pageLabels": [

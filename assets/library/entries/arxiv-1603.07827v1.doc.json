@@ -297,15 +297,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "sisj sjsi",
-          "heading": false
-        },
-        {
           "term": "braids",
           "heading": true
         },
         {
           "term": "artin braid",
+          "heading": false
+        },
+        {
+          "term": "sisj sjsi",
           "heading": false
         },
         {
@@ -483,12 +483,12 @@
           "heading": false
         },
         {
-          "term": "quantum",
-          "heading": true
-        },
-        {
           "term": "tensor product",
           "heading": false
+        },
+        {
+          "term": "quantum",
+          "heading": true
         },
         {
           "term": "unitary",

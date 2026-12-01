@@ -485,11 +485,11 @@
           "heading": true
         },
         {
-          "term": "deformation bsym",
+          "term": "twisted poisson",
           "heading": false
         },
         {
-          "term": "twisted poisson",
+          "term": "deformation bsym",
           "heading": false
         },
         {
@@ -549,7 +549,7 @@
           "heading": false
         },
         {
-          "term": "diﬀerential operators",
+          "term": "shifted hochschild",
           "heading": false
         }
       ],

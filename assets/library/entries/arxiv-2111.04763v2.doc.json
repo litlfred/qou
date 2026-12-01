@@ -363,11 +363,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "stokes constants",
+          "term": "borel resummation",
           "heading": false
         },
         {
-          "term": "borel resummation",
+          "term": "stokes constants",
           "heading": false
         },
         {
@@ -449,15 +449,15 @@
           "heading": false
         },
         {
-          "term": "stokes phenomenon",
-          "heading": false
-        },
-        {
           "term": "perturbative series",
           "heading": false
         },
         {
           "term": "peacock pattern",
+          "heading": false
+        },
+        {
+          "term": "stokes phenomenon",
           "heading": false
         }
       ],
@@ -705,23 +705,23 @@
           "heading": false
         },
         {
-          "term": "stokes",
-          "heading": true
-        },
-        {
           "term": "mathfrak theta",
           "heading": false
+        },
+        {
+          "term": "stokes",
+          "heading": true
         },
         {
           "term": "arg iota",
           "heading": false
         },
         {
-          "term": "stokes discontinuity",
+          "term": "quad mathfrak",
           "heading": false
         },
         {
-          "term": "quad mathfrak",
+          "term": "stokes discontinuity",
           "heading": false
         },
         {
@@ -897,23 +897,23 @@
           "heading": false
         },
         {
-          "term": "stokes",
-          "heading": true
-        },
-        {
           "term": "mathfrak theta",
           "heading": false
+        },
+        {
+          "term": "stokes",
+          "heading": true
         },
         {
           "term": "arg iota",
           "heading": false
         },
         {
-          "term": "stokes discontinuity",
+          "term": "quad mathfrak",
           "heading": false
         },
         {
-          "term": "quad mathfrak",
+          "term": "stokes discontinuity",
           "heading": false
         },
         {
@@ -1484,15 +1484,15 @@
       "heading": false
     },
     {
+      "term": "mathbf knot",
+      "heading": false
+    },
+    {
       "term": "matrix mathbf",
       "heading": false
     },
     {
       "term": "habiro series",
-      "heading": false
-    },
-    {
-      "term": "mathbf knot",
       "heading": false
     },
     {

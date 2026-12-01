@@ -898,8 +898,8 @@
           "heading": false
         },
         {
-          "term": "model",
-          "heading": true
+          "term": "neutrino",
+          "heading": false
         }
       ],
       "extract": "In this section and in the one that follows we show that the full Lagrangian of the standard model with neutrino mixing and Majorana mass terms, minimally coupled to gravity, is obtained as the asymptotic expansion of the spectral action for the product of the ﬁnite geometry (AF , HF , DF ) described above and a spectral triple associated to 4-dimensional spacetime.",
@@ -1250,12 +1250,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "standard model",
-          "heading": true
-        },
-        {
           "term": "neutrino mixing",
           "heading": false
+        },
+        {
+          "term": "standard model",
+          "heading": true
         },
         {
           "term": "cλκ",

@@ -3726,6 +3726,24 @@
       "dcterms:publisher": "Hermann"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/boutillier-detiliere-raschel2017",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The Z-invariant massive Laplacian on isoradial graphs",
+      "dcterms:creator": [
+        "Boutillier, Cédric",
+        "de Tilière, Béatrice",
+        "Raschel, Kilian"
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:isPartOf": "Inventiones Mathematicae",
+      "bibo:volume": "208",
+      "bibo:pages": "109-189",
+      "dcterms:identifier": "https://arxiv.org/abs/1504.00792"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/bowen1979",
       "@type": [
         "fabio:Work",
@@ -14050,6 +14068,23 @@
       "bibo:pages": "413-414"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/kenyon2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The Laplacian and Dirac operators on critical planar graphs",
+      "dcterms:creator": [
+        "Kenyon, Richard"
+      ],
+      "dcterms:issued": "2002",
+      "dcterms:isPartOf": "Inventiones Mathematicae",
+      "bibo:volume": "150",
+      "bibo:pages": "409-439",
+      "bibo:doi": "10.1007/s00222-002-0249-4",
+      "dcterms:identifier": "https://arxiv.org/abs/math-ph/0202018"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kenyon2012",
       "@type": [
         "fabio:Work",
@@ -21549,6 +21584,21 @@
       "dcterms:publisher": "European Mathematical Society",
       "bibo:doi": "10.4171/063",
       "bibo:isbn": "978-3-03719-063-0"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/seifert1935",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Über das Geschlecht von Knoten",
+      "dcterms:creator": [
+        "Seifert, Herbert"
+      ],
+      "dcterms:issued": "1935",
+      "dcterms:isPartOf": "Mathematische Annalen",
+      "bibo:volume": "110",
+      "bibo:pages": "571-592"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/selinger2007",

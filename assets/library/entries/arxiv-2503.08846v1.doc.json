@@ -571,11 +571,11 @@
           "heading": false
         },
         {
-          "term": "simple transposition",
+          "term": "temperley-lieb algebra",
           "heading": false
         },
         {
-          "term": "temperley-lieb algebra",
+          "term": "simple transposition",
           "heading": false
         },
         {
@@ -755,11 +755,11 @@
           "heading": false
         },
         {
-          "term": "wilson lines",
+          "term": "net zero",
           "heading": false
         },
         {
-          "term": "net zero",
+          "term": "wilson lines",
           "heading": false
         }
       ],
@@ -1388,12 +1388,12 @@
       "heading": false
     },
     {
-      "term": "quantum mechanics",
-      "heading": true
-    },
-    {
       "term": "entangled states",
       "heading": false
+    },
+    {
+      "term": "quantum mechanics",
+      "heading": true
     }
   ],
   "pageLabels": [

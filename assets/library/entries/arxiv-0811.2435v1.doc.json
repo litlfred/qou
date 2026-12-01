@@ -849,11 +849,11 @@
           "heading": false
         },
         {
-          "term": "space cal",
+          "term": "manifold cal",
           "heading": false
         },
         {
-          "term": "manifold cal",
+          "term": "space cal",
           "heading": false
         },
         {
@@ -1795,11 +1795,11 @@
           "heading": false
         },
         {
-          "term": "constructible isomorphism",
+          "term": "cal eff",
           "heading": false
         },
         {
-          "term": "cal eff",
+          "term": "constructible isomorphism",
           "heading": false
         },
         {
@@ -2448,11 +2448,11 @@
           "heading": false
         },
         {
-          "term": "category b-mod",
+          "term": "oplus alpha",
           "heading": false
         },
         {
-          "term": "oplus alpha",
+          "term": "category b-mod",
           "heading": false
         },
         {
@@ -2619,12 +2619,12 @@
           "heading": false
         },
         {
-          "term": "orientation data",
-          "heading": true
-        },
-        {
           "term": "ext bullet",
           "heading": false
+        },
+        {
+          "term": "orientation data",
+          "heading": true
         },
         {
           "term": "let cal",

@@ -359,12 +359,12 @@
           "heading": false
         },
         {
-          "term": "drinfeld center",
-          "heading": true
-        },
-        {
           "term": "align hom",
           "heading": false
+        },
+        {
+          "term": "drinfeld center",
+          "heading": true
         },
         {
           "term": "half-braiding",
@@ -471,11 +471,11 @@
           "heading": false
         },
         {
-          "term": "cell label",
+          "term": "combinatorial manifold",
           "heading": false
         },
         {
-          "term": "combinatorial manifold",
+          "term": "cell label",
           "heading": false
         }
       ],
@@ -634,11 +634,11 @@
           "heading": false
         },
         {
-          "term": "framed embedded",
+          "term": "tube subset",
           "heading": false
         },
         {
-          "term": "tube subset",
+          "term": "framed embedded",
           "heading": false
         },
         {

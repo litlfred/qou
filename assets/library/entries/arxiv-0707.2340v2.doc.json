@@ -327,15 +327,15 @@
           "heading": false
         },
         {
-          "term": "pemantle cite",
-          "heading": false
-        },
-        {
           "term": "cite fkg",
           "heading": false
         },
         {
           "term": "exchangeable measures",
+          "heading": false
+        },
+        {
+          "term": "pemantle cite",
           "heading": false
         },
         {
@@ -658,11 +658,11 @@
           "heading": false
         },
         {
-          "term": "multi-affine",
+          "term": "frac partial",
           "heading": false
         },
         {
-          "term": "frac partial",
+          "term": "multi-affine",
           "heading": false
         },
         {

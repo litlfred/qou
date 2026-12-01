@@ -1265,12 +1265,12 @@
           "heading": false
         },
         {
-          "term": "sect",
-          "heading": false
-        },
-        {
           "term": "asymptotics",
           "heading": true
+        },
+        {
+          "term": "sect",
+          "heading": false
         },
         {
           "term": "observables",
@@ -1373,11 +1373,11 @@
           "heading": false
         },
         {
-          "term": "finite-dimensional laws",
+          "term": "geq converges",
           "heading": false
         },
         {
-          "term": "geq converges",
+          "term": "finite-dimensional laws",
           "heading": false
         }
       ],

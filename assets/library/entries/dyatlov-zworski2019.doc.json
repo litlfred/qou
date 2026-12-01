@@ -1304,11 +1304,11 @@
           "heading": false
         },
         {
-          "term": "meromorphic continuation",
+          "term": "wave equation",
           "heading": false
         },
         {
-          "term": "wave equation",
+          "term": "meromorphic continuation",
           "heading": false
         },
         {
@@ -1683,12 +1683,12 @@
           "heading": false
         },
         {
-          "term": "reﬂection coeﬃcient",
-          "heading": false
-        },
-        {
           "term": "dimension",
           "heading": true
+        },
+        {
+          "term": "reﬂection coeﬃcient",
+          "heading": false
         },
         {
           "term": "schwartz kernel",
@@ -1871,11 +1871,11 @@
           "heading": false
         },
         {
-          "term": "semiclassical approximation",
+          "term": "resonance width",
           "heading": false
         },
         {
-          "term": "resonance width",
+          "term": "semiclassical approximation",
           "heading": false
         },
         {
@@ -2319,11 +2319,11 @@
           "heading": false
         },
         {
-          "term": "log det",
+          "term": "bnλn",
           "heading": false
         },
         {
-          "term": "bnλn",
+          "term": "log det",
           "heading": false
         },
         {
@@ -3566,11 +3566,11 @@
           "heading": false
         },
         {
-          "term": "meromorphic continuation",
+          "term": "geodesic ﬂow",
           "heading": false
         },
         {
-          "term": "geodesic ﬂow",
+          "term": "meromorphic continuation",
           "heading": false
         }
       ],
@@ -3621,12 +3621,12 @@
           "heading": false
         },
         {
-          "term": "semiclassical",
-          "heading": false
-        },
-        {
           "term": "chapter",
           "heading": true
+        },
+        {
+          "term": "semiclassical",
+          "heading": false
         },
         {
           "term": "thp",
@@ -3721,11 +3721,11 @@
           "heading": false
         },
         {
-          "term": "semiclassical outgoing",
+          "term": "ellh",
           "heading": false
         },
         {
-          "term": "ellh",
+          "term": "semiclassical outgoing",
           "heading": false
         },
         {
@@ -4189,11 +4189,11 @@
           "heading": false
         },
         {
-          "term": "analytic continuation",
+          "term": "wave front",
           "heading": false
         },
         {
-          "term": "wave front",
+          "term": "analytic continuation",
           "heading": false
         },
         {
@@ -5689,7 +5689,7 @@
           "heading": false
         },
         {
-          "term": "black box",
+          "term": "box scattering",
           "heading": false
         },
         {

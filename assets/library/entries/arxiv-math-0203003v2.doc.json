@@ -310,7 +310,7 @@
           "heading": false
         },
         {
-          "term": "step gamma",
+          "term": "otimes text",
           "heading": false
         }
       ],
@@ -330,11 +330,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "highest weight",
+          "term": "widehat mathfrak",
           "heading": false
         },
         {
-          "term": "widehat mathfrak",
+          "term": "highest weight",
           "heading": false
         },
         {
@@ -500,15 +500,15 @@
       "heading": false
     },
     {
-      "term": "felder elliptic",
-      "heading": false
-    },
-    {
       "term": "mathfrak module",
       "heading": false
     },
     {
       "term": "end mathfrak",
+      "heading": false
+    },
+    {
+      "term": "felder elliptic",
       "heading": false
     },
     {

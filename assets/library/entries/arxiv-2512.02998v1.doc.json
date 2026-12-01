@@ -445,11 +445,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "local distortion",
+          "term": "fractional semi-norms",
           "heading": false
         },
         {
-          "term": "fractional semi-norms",
+          "term": "local distortion",
           "heading": false
         },
         {
@@ -601,15 +601,15 @@
           "heading": false
         },
         {
-          "term": "arclength parametrized",
-          "heading": false
-        },
-        {
           "term": "frac sqrt",
           "heading": false
         },
         {
           "term": "frac rho",
+          "heading": false
+        },
+        {
+          "term": "arclength parametrized",
           "heading": false
         },
         {
@@ -964,12 +964,12 @@
       "heading": false
     },
     {
-      "term": "distortion below",
-      "heading": true
-    },
-    {
       "term": "frac epsilon",
       "heading": false
+    },
+    {
+      "term": "distortion below",
+      "heading": true
     }
   ],
   "pageLabels": [

@@ -686,11 +686,11 @@
           "heading": false
         },
         {
-          "term": "symb lemma",
+          "term": "cstab subsect",
           "heading": false
         },
         {
-          "term": "cstab subsect",
+          "term": "symb lemma",
           "heading": false
         }
       ],
@@ -814,11 +814,11 @@
           "heading": false
         },
         {
-          "term": "convex regions",
+          "term": "proj conv",
           "heading": false
         },
         {
-          "term": "proj conv",
+          "term": "convex regions",
           "heading": false
         },
         {
@@ -1246,11 +1246,11 @@
           "heading": false
         },
         {
-          "term": "rops sect",
+          "term": "stability preserving",
           "heading": false
         },
         {
-          "term": "stability preserving",
+          "term": "rops sect",
           "heading": false
         },
         {
@@ -1398,7 +1398,7 @@
           "heading": false
         },
         {
-          "term": "stability characterization",
+          "term": "stable polynomials",
           "heading": false
         }
       ],

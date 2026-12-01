@@ -1125,11 +1125,11 @@
           "heading": false
         },
         {
-          "term": "edges form",
+          "term": "least points",
           "heading": false
         },
         {
-          "term": "least points",
+          "term": "edges form",
           "heading": false
         }
       ],
@@ -1257,15 +1257,15 @@
           "heading": false
         },
         {
-          "term": "bipartite isomorphism",
-          "heading": false
-        },
-        {
           "term": "𝐺and",
           "heading": false
         },
         {
           "term": "degree profile",
+          "heading": false
+        },
+        {
+          "term": "bipartite isomorphism",
           "heading": false
         },
         {

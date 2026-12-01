@@ -1163,12 +1163,12 @@
           "heading": true
         },
         {
-          "term": "spin glasses",
-          "heading": false
-        },
-        {
           "term": "matrix moments",
           "heading": true
+        },
+        {
+          "term": "spin glasses",
+          "heading": false
         },
         {
           "term": "overlap functions",
@@ -1359,11 +1359,11 @@
           "heading": false
         },
         {
-          "term": "int limits",
+          "term": "omega overline",
           "heading": false
         },
         {
-          "term": "omega overline",
+          "term": "int limits",
           "heading": false
         },
         {

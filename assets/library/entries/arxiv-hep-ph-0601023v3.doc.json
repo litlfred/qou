@@ -1223,11 +1223,11 @@
           "heading": false
         },
         {
-          "term": "higgs sector",
+          "term": "higgs triplets",
           "heading": false
         },
         {
-          "term": "higgs triplets",
+          "term": "higgs sector",
           "heading": false
         },
         {
@@ -1331,11 +1331,11 @@
           "heading": false
         },
         {
-          "term": "visible sector",
+          "term": "radiative breaking",
           "heading": false
         },
         {
-          "term": "radiative breaking",
+          "term": "spontaneous breaking",
           "heading": false
         }
       ],
@@ -1811,11 +1811,11 @@
           "heading": false
         },
         {
-          "term": "higgs sector",
+          "term": "eqnarray label",
           "heading": false
         },
         {
-          "term": "eqnarray label",
+          "term": "higgs sector",
           "heading": false
         }
       ],
@@ -3302,11 +3302,11 @@
           "heading": false
         },
         {
-          "term": "period",
+          "term": "project",
           "heading": false
         },
         {
-          "term": "project",
+          "term": "period",
           "heading": false
         }
       ],
@@ -3557,11 +3557,11 @@
           "heading": false
         },
         {
-          "term": "decay beqn",
+          "term": "beqn alpha",
           "heading": false
         },
         {
-          "term": "beqn alpha",
+          "term": "decay beqn",
           "heading": false
         }
       ],
@@ -3825,12 +3825,12 @@
       "heading": true
     },
     {
-      "term": "decay operators",
-      "heading": false
-    },
-    {
       "term": "decay scale",
       "heading": true
+    },
+    {
+      "term": "decay operators",
+      "heading": false
     }
   ],
   "pageLabels": [

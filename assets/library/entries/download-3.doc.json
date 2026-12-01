@@ -837,8 +837,8 @@
           "heading": false
         },
         {
-          "term": "ential",
-          "heading": false
+          "term": "application",
+          "heading": true
         }
       ],
       "extract": "Section 7. An Application In this section we shall prove a conjecture of B. Feigin. Let M be a complex analytic manifold, £^^/-the sheaf of holomorphic differ- ential operators on M. Consider the double complex C*(M, CC*(^/)). This is a complex of modules over C*(M, (C). Brylinski proved that In particular, H0 ~ // 2/7(M,C), where /z = dim^M. On the other hand, one has the obvious cycle",
@@ -1025,11 +1025,11 @@
           "heading": false
         },
         {
-          "term": "flato",
+          "term": "getzler",
           "heading": false
         },
         {
-          "term": "getzler",
+          "term": "brylinski",
           "heading": false
         }
       ],
@@ -1075,12 +1075,12 @@
       "heading": false
     },
     {
-      "term": "periodic cyclic",
-      "heading": false
-    },
-    {
       "term": "index theorem",
       "heading": true
+    },
+    {
+      "term": "periodic cyclic",
+      "heading": false
     },
     {
       "term": "algebraic index",

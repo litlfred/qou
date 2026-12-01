@@ -184,11 +184,11 @@
           "heading": false
         },
         {
-          "term": "stokes rays",
+          "term": "laplace transform",
           "heading": false
         },
         {
-          "term": "laplace transform",
+          "term": "stokes rays",
           "heading": false
         },
         {
@@ -674,15 +674,15 @@
           "heading": false
         },
         {
-          "term": "sibuya",
-          "heading": false
-        },
-        {
           "term": "braaksma",
           "heading": false
         },
         {
           "term": "ecalle",
+          "heading": false
+        },
+        {
+          "term": "sibuya",
           "heading": false
         },
         {

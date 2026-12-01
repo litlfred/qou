@@ -182,12 +182,12 @@
           "heading": false
         },
         {
-          "term": "form factor",
-          "heading": true
-        },
-        {
           "term": "momentum transfers",
           "heading": false
+        },
+        {
+          "term": "form factor",
+          "heading": true
         },
         {
           "term": "off-shell form",

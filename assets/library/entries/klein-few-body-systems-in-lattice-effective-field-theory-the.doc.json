@@ -713,11 +713,11 @@
           "heading": false
         },
         {
-          "term": "lattice improvement",
+          "term": "tjon band",
           "heading": false
         },
         {
-          "term": "tjon band",
+          "term": "lattice improvement",
           "heading": false
         },
         {
@@ -776,12 +776,12 @@
           "heading": false
         },
         {
-          "term": "chromodynamics",
-          "heading": true
-        },
-        {
           "term": "weak force",
           "heading": false
+        },
+        {
+          "term": "chromodynamics",
+          "heading": true
         },
         {
           "term": "strong coupling",
@@ -1347,11 +1347,11 @@
           "heading": true
         },
         {
-          "term": "lattice spacings",
+          "term": "angular momentum",
           "heading": false
         },
         {
-          "term": "angular momentum",
+          "term": "lattice spacings",
           "heading": false
         },
         {
@@ -1415,11 +1415,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite volume",
+          "term": "wave function",
           "heading": false
         },
         {
-          "term": "wave function",
+          "term": "ﬁnite volume",
           "heading": false
         }
       ],
@@ -1809,11 +1809,11 @@
           "heading": false
         },
         {
-          "term": "lattice spacings",
+          "term": "one-pion-exchange potential",
           "heading": false
         },
         {
-          "term": "one-pion-exchange potential",
+          "term": "lattice spacings",
           "heading": false
         }
       ],
@@ -1909,7 +1909,7 @@
           "heading": false
         },
         {
-          "term": "smeared contact",
+          "term": "regularization scheme",
           "heading": false
         }
       ],
@@ -2119,7 +2119,7 @@
           "heading": false
         },
         {
-          "term": "phase shifts",
+          "term": "phase shift",
           "heading": false
         },
         {
@@ -2499,11 +2499,11 @@
           "heading": false
         },
         {
-          "term": "lattice spacing",
+          "term": "lec errors",
           "heading": false
         },
         {
-          "term": "lec errors",
+          "term": "lattice spacing",
           "heading": false
         }
       ],

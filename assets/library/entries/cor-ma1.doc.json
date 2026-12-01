@@ -954,11 +954,11 @@
           "heading": false
         },
         {
-          "term": "nes",
+          "term": "nese",
           "heading": false
         },
         {
-          "term": "nese",
+          "term": "nes",
           "heading": false
         },
         {
@@ -1269,12 +1269,12 @@
       "heading": false
     },
     {
-      "term": "nes peaks",
-      "heading": true
-    },
-    {
       "term": "overlined otherwise",
       "heading": false
+    },
+    {
+      "term": "nes peaks",
+      "heading": true
     },
     {
       "term": "nese peaks",

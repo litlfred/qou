@@ -891,12 +891,12 @@
           "heading": false
         },
         {
-          "term": "random variables",
-          "heading": true
-        },
-        {
           "term": "frac sigma",
           "heading": false
+        },
+        {
+          "term": "random variables",
+          "heading": true
         },
         {
           "term": "frac alpha",
@@ -1246,12 +1246,12 @@
           "heading": false
         },
         {
-          "term": "unbounded",
-          "heading": true
-        },
-        {
           "term": "mathrm var",
           "heading": false
+        },
+        {
+          "term": "unbounded",
+          "heading": true
         },
         {
           "term": "kol left",

@@ -588,7 +588,7 @@
           "heading": false
         },
         {
-          "term": "quantum symmetric",
+          "term": "tom dieck",
           "heading": false
         }
       ],
@@ -636,7 +636,7 @@
           "heading": false
         },
         {
-          "term": "cylinder twist",
+          "term": "symmetric pairs",
           "heading": false
         }
       ],
@@ -732,7 +732,7 @@
           "heading": false
         },
         {
-          "term": "gln",
+          "term": "sl2n",
           "heading": false
         }
       ],
@@ -771,11 +771,11 @@
           "heading": false
         },
         {
-          "term": "qext",
+          "term": "ext",
           "heading": false
         },
         {
-          "term": "ext",
+          "term": "qext",
           "heading": false
         },
         {
@@ -1499,11 +1499,11 @@
           "heading": false
         },
         {
-          "term": "cartan matrix",
+          "term": "parameters satisfy",
           "heading": false
         },
         {
-          "term": "parameters satisfy",
+          "term": "cartan matrix",
           "heading": false
         },
         {
@@ -1543,7 +1543,7 @@
           "heading": true
         },
         {
-          "term": "gln",
+          "term": "sl2n",
           "heading": false
         }
       ],
@@ -2030,7 +2030,7 @@
           "heading": false
         },
         {
-          "term": "ﬁnite case",
+          "term": "proves formula",
           "heading": false
         }
       ],
@@ -2246,11 +2246,11 @@
           "heading": false
         },
         {
-          "term": "quantum groups",
+          "term": "symmetric pairs",
           "heading": false
         },
         {
-          "term": "symmetric pairs",
+          "term": "quantum groups",
           "heading": false
         }
       ],

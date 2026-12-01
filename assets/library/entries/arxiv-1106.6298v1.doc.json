@@ -547,11 +547,11 @@
           "heading": false
         },
         {
-          "term": "framed",
+          "term": "meridian",
           "heading": false
         },
         {
-          "term": "meridian",
+          "term": "framed",
           "heading": false
         },
         {
@@ -907,12 +907,12 @@
           "heading": true
         },
         {
-          "term": "diagonalization",
-          "heading": true
-        },
-        {
           "term": "unified invariant",
           "heading": false
+        },
+        {
+          "term": "diagonalization",
+          "heading": true
         },
         {
           "term": "homology sphere",
@@ -1279,11 +1279,11 @@
           "heading": false
         },
         {
-          "term": "reshetikhin turaev",
+          "term": "beliakova",
           "heading": false
         },
         {
-          "term": "beliakova",
+          "term": "reshetikhin turaev",
           "heading": false
         },
         {

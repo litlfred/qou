@@ -313,6 +313,10 @@
           "heading": true
         },
         {
+          "term": "rkz",
+          "heading": false
+        },
+        {
           "term": "grt",
           "heading": false
         },
@@ -326,10 +330,6 @@
         },
         {
           "term": "ass",
-          "heading": false
-        },
-        {
-          "term": "associators",
           "heading": false
         }
       ],
@@ -920,11 +920,11 @@
           "heading": false
         },
         {
-          "term": "leningrad math",
+          "term": "springer-verlag gtm",
           "heading": false
         },
         {
-          "term": "springer-verlag gtm",
+          "term": "leningrad math",
           "heading": false
         },
         {

@@ -88,11 +88,11 @@
           "heading": false
         },
         {
-          "term": "rational maps",
+          "term": "smale",
           "heading": false
         },
         {
-          "term": "smale",
+          "term": "rational maps",
           "heading": false
         },
         {
@@ -449,7 +449,7 @@
           "heading": false
         },
         {
-          "term": "monodromy",
+          "term": "conjugacy",
           "heading": false
         }
       ],
@@ -594,11 +594,11 @@
           "heading": false
         },
         {
-          "term": "petals",
+          "term": "basin",
           "heading": false
         },
         {
-          "term": "basin",
+          "term": "petals",
           "heading": false
         },
         {

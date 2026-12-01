@@ -582,7 +582,7 @@
           "heading": false
         },
         {
-          "term": "graded",
+          "term": "widetilde",
           "heading": false
         }
       ],
@@ -622,16 +622,16 @@
           "heading": false
         },
         {
-          "term": "kostant",
-          "heading": true
-        },
-        {
           "term": "blowup operatorname",
           "heading": false
         },
         {
           "term": "times mathbb",
           "heading": false
+        },
+        {
+          "term": "kostant",
+          "heading": true
         }
       ],
       "extract": "[]{#Kostant label=\"Kostant\"} We now proceed to define a functor ${\\kappa_\\hbar}:\\HC_\\hbar\\to QCoh^{{\\mathbb G}_m}((\\check{\\mathfrak t}{}^*/W)^2\\times {\\mathbb A}^1)$. Let $\\psi:U_\\hbar (\\check{\\mathfrak n}{}_-)\\to\\mathsf k[\\hbar]$ be a homomorphism such that $\\psi(f_\\alpha)=1$ for any simple root $\\alpha$, and a root generator $f_\\alpha\\in\\check{\\mathfrak n}{}_-\\subset U_\\hbar(\\check{\\mathfrak n}{}_-)$. Define",
@@ -1527,11 +1527,11 @@
       "heading": false
     },
     {
-      "term": "graded hbar",
+      "term": "bullet mathbb",
       "heading": false
     },
     {
-      "term": "bullet mathbb",
+      "term": "graded hbar",
       "heading": false
     },
     {

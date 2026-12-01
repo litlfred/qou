@@ -295,11 +295,11 @@
           "heading": false
         },
         {
-          "term": "consistency equations",
+          "term": "truncated tetrahedra",
           "heading": false
         },
         {
-          "term": "truncated tetrahedra",
+          "term": "consistency equations",
           "heading": false
         },
         {
@@ -494,12 +494,12 @@
           "heading": false
         },
         {
-          "term": "geometric",
-          "heading": true
-        },
-        {
           "term": "sufﬁcient",
           "heading": false
+        },
+        {
+          "term": "geometric",
+          "heading": true
         },
         {
           "term": "hyperbolic structure",
@@ -610,7 +610,7 @@
           "heading": false
         },
         {
-          "term": "edges",
+          "term": "conditions",
           "heading": false
         }
       ],
@@ -1030,12 +1030,12 @@
           "heading": true
         },
         {
-          "term": "thurston",
-          "heading": true
-        },
-        {
           "term": "hyperbolic structure",
           "heading": false
+        },
+        {
+          "term": "thurston",
+          "heading": true
         }
       ],
       "extract": "Let U be a sufﬁciently small neighbourhood of x0 in Ω(T ) and let x ∈U. For j = 1, . . . , k, we deﬁne the j–Dehn ﬁlling coefﬁcient (pj(x), qj(x)) ∈R2 ∪{∞} as follows: if uj(x) = 0, then (pj(x), qj(x)) = ∞; otherwise, pj(x), qj(x) are the unique real solutions of the equation pj(x)uj(x) + qj(x)vj(x) = 2πi. (Existence and uniqueness of such solutions near x0 can be easily deduced from Theorem 2.2 and Lemma 3.1.) Let",

@@ -265,8 +265,8 @@
           "heading": false
         },
         {
-          "term": "satisﬁed",
-          "heading": false
+          "term": "limit",
+          "heading": true
         }
       ],
       "extract": "JEHANNE DOUSSE AND VALENTIN F´ERAY Thus |κβ,0 (σj; j ∈A) | ≤Dre −cdβℓT (A) 2 , as claimed. □ 3.3. With a strong magnetic ﬁeld. The last regime we consider is the Ising model with a strong magnetic ﬁeld, i.e. h is bigger than some value h1 > 0 (h1 is to be determined later). The case of negative h (smaller than −h1 < 0) is obviously symmetric. In this regime, there is also a well-known cluster expansion for the",

@@ -44,11 +44,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "penrose trees",
+          "term": "improved dobrushin",
           "heading": false
         },
         {
-          "term": "improved dobrushin",
+          "term": "penrose trees",
           "heading": false
         },
         {
@@ -60,19 +60,19 @@
           "heading": false
         },
         {
-          "term": "planar rooted",
-          "heading": false
-        },
-        {
           "term": "polymer models",
           "heading": false
         },
         {
-          "term": "tree expansions",
+          "term": "planar rooted",
           "heading": false
         },
         {
           "term": "compatible polymers",
+          "heading": false
+        },
+        {
+          "term": "tree expansions",
           "heading": false
         }
       ],

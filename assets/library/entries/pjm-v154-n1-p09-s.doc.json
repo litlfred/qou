@@ -129,11 +129,11 @@
           "heading": false
         },
         {
-          "term": "polygon",
+          "term": "tessellated",
           "heading": false
         },
         {
-          "term": "tessellated",
+          "term": "polygon",
           "heading": false
         },
         {
@@ -843,6 +843,10 @@
           "heading": false
         },
         {
+          "term": "tetsuji",
+          "heading": false
+        },
+        {
           "term": "michio",
           "heading": false
         },
@@ -852,10 +856,6 @@
         },
         {
           "term": "oertel",
-          "heading": false
-        },
-        {
-          "term": "kei",
           "heading": false
         }
       ],

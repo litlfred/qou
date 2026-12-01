@@ -506,11 +506,11 @@
           "heading": false
         },
         {
-          "term": "disc",
+          "term": "closed curve",
           "heading": false
         },
         {
-          "term": "closed curve",
+          "term": "disc",
           "heading": false
         },
         {
@@ -1258,7 +1258,7 @@
           "heading": false
         },
         {
-          "term": "opposite sides",
+          "term": "digon",
           "heading": false
         }
       ],
@@ -1526,11 +1526,11 @@
           "heading": false
         },
         {
-          "term": "event",
+          "term": "fibers",
           "heading": false
         },
         {
-          "term": "fibers",
+          "term": "event",
           "heading": false
         }
       ],

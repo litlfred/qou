@@ -209,11 +209,11 @@
           "heading": false
         },
         {
-          "term": "carleson problem",
+          "term": "hörmander calculus",
           "heading": false
         },
         {
-          "term": "hörmander calculus",
+          "term": "carleson problem",
           "heading": false
         },
         {
@@ -353,11 +353,11 @@
           "heading": false
         },
         {
-          "term": "hilbert space",
+          "term": "idz",
           "heading": false
         },
         {
-          "term": "idz",
+          "term": "hilbert space",
           "heading": false
         }
       ],
@@ -437,11 +437,11 @@
           "heading": false
         },
         {
-          "term": "umd lattice",
+          "term": "lmx",
           "heading": false
         },
         {
-          "term": "lmx",
+          "term": "umd lattice",
           "heading": false
         },
         {
@@ -669,11 +669,11 @@
           "heading": false
         },
         {
-          "term": "fourier multipliers",
+          "term": "schrödinger operators",
           "heading": false
         },
         {
-          "term": "schrödinger operators",
+          "term": "fourier multipliers",
           "heading": false
         },
         {
@@ -755,8 +755,8 @@
       "heading": false
     },
     {
-      "term": "schrödinger maximal",
-      "heading": true
+      "term": "multiplier operator",
+      "heading": false
     }
   ],
   "pageLabels": [

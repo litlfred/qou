@@ -401,11 +401,11 @@
           "heading": false
         },
         {
-          "term": "sigmaq big",
+          "term": "phi alpha",
           "heading": false
         },
         {
-          "term": "phi alpha",
+          "term": "sigmaq big",
           "heading": false
         }
       ],
@@ -517,11 +517,11 @@
           "heading": false
         },
         {
-          "term": "bloc diagonal",
+          "term": "end pmatrix",
           "heading": false
         },
         {
-          "term": "end pmatrix",
+          "term": "bloc diagonal",
           "heading": false
         },
         {
@@ -1089,11 +1089,11 @@
       "heading": false
     },
     {
-      "term": "let phi",
+      "term": "widetilde phi",
       "heading": false
     },
     {
-      "term": "widetilde phi",
+      "term": "let phi",
       "heading": false
     },
     {

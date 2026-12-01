@@ -188,11 +188,11 @@
           "heading": false
         },
         {
-          "term": "nonlinear solution",
+          "term": "petrov type",
           "heading": false
         },
         {
-          "term": "petrov type",
+          "term": "nonlinear solution",
           "heading": false
         },
         {
@@ -595,8 +595,8 @@
           "heading": false
         },
         {
-          "term": "uniqueness",
-          "heading": true
+          "term": "obstruction",
+          "heading": false
         }
       ],
       "extract": "Equation (14) gives the ﬁrst three orders in the ϵ-expansion of metrics satisfying the Einstein equations with the prescribed boundary data. These solutions are constructed from nonlinear solutions of the incompressible Navier-Stokes equations. The latter are in turn, assuming existence and uniqueness for Navier-Stokes, speciﬁed by a divergence-free vector ﬁeld vi(x,τ∗) at a moment of time τ∗. One may ask whether or",
@@ -671,12 +671,12 @@
           "heading": false
         },
         {
-          "term": "wherei",
+          "term": "througho",
           "heading": false
         },
         {
-          "term": "type",
-          "heading": true
+          "term": "wherei",
+          "heading": false
         }
       ],
       "extract": "Interestingly, this geometry is of an algebraically special type. We consider the case of p = 2 to connect to the well-studied Petrov classiﬁcation of spacetimes [37]). A geometry is Petrov type II if there exists a real null vector kµ such that the Weyl tensor satisﬁes Wµνρ[σkλ]kνkρ = 0. (39) This happens if the invariantI 3−27J 2 vanishes whereI,J are both speciﬁc combinations of Weyl tensor components which can",

@@ -658,11 +658,11 @@
           "heading": false
         },
         {
-          "term": "flat connections",
+          "term": "bps states",
           "heading": false
         },
         {
-          "term": "bps states",
+          "term": "flat connections",
           "heading": false
         },
         {
@@ -933,11 +933,11 @@
           "heading": true
         },
         {
-          "term": "flat connections",
+          "term": "mathbb times",
           "heading": false
         },
         {
-          "term": "mathbb times",
+          "term": "flat connections",
           "heading": false
         },
         {
@@ -1809,11 +1809,11 @@
           "heading": false
         },
         {
-          "term": "ﬂat connections",
+          "term": "homological blocks",
           "heading": false
         },
         {
-          "term": "homological blocks",
+          "term": "ﬂat connections",
           "heading": false
         }
       ],
@@ -1901,12 +1901,12 @@
           "heading": false
         },
         {
-          "term": "links",
-          "heading": true
-        },
-        {
           "term": "qquad mathbb",
           "heading": false
+        },
+        {
+          "term": "links",
+          "heading": true
         },
         {
           "term": "mathbb times",
@@ -1941,11 +1941,11 @@
           "heading": false
         },
         {
-          "term": "lambda atop",
+          "term": "mathcal gamma",
           "heading": false
         },
         {
-          "term": "mathcal gamma",
+          "term": "lambda atop",
           "heading": false
         },
         {
@@ -2005,7 +2005,7 @@
           "heading": false
         },
         {
-          "term": "wilson loops",
+          "term": "lambda square",
           "heading": false
         }
       ],

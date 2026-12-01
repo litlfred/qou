@@ -492,11 +492,11 @@
           "heading": false
         },
         {
-          "term": "physical spins",
+          "term": "two-index tensor",
           "heading": false
         },
         {
-          "term": "two-index tensor",
+          "term": "physical spins",
           "heading": false
         },
         {
@@ -1071,15 +1071,15 @@
           "heading": false
         },
         {
-          "term": "erasure probability",
-          "heading": false
-        },
-        {
           "term": "greedy entanglement",
           "heading": false
         },
         {
           "term": "triangle code",
+          "heading": false
+        },
+        {
+          "term": "erasure probability",
           "heading": false
         }
       ],
@@ -1455,11 +1455,11 @@
           "heading": false
         },
         {
-          "term": "tensor network",
+          "term": "unitary circuit",
           "heading": false
         },
         {
-          "term": "unitary circuit",
+          "term": "tensor network",
           "heading": false
         },
         {

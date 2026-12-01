@@ -216,12 +216,12 @@
           "heading": false
         },
         {
-          "term": "growth series",
-          "heading": true
-        },
-        {
           "term": "unimodular triangulation",
           "heading": false
+        },
+        {
+          "term": "growth series",
+          "heading": true
         },
         {
           "term": "coordinator polynomial",
@@ -424,11 +424,11 @@
           "heading": false
         },
         {
-          "term": "generating function",
+          "term": "assemble",
           "heading": false
         },
         {
-          "term": "assemble",
+          "term": "generating function",
           "heading": false
         }
       ],

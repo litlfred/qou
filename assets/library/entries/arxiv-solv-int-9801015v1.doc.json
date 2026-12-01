@@ -488,12 +488,12 @@
           "heading": false
         },
         {
-          "term": "attach",
-          "heading": false
-        },
-        {
           "term": "electric",
           "heading": true
+        },
+        {
+          "term": "attach",
+          "heading": false
         }
       ],
       "extract": "It has been shown in paper [1] that the “electric” model described in the Introduction and in subsection 3.5 is connected with the well known integrable Miwa mode l [7]. In terms of the present paper, this connection reads as follows. Let us consider, in the three-dimensional space R3 ∋ (x,y,z ), the cubic lattice planes whose equations are x = l, y = m, and z = n, where l,m,n take all integer values. Consider also",

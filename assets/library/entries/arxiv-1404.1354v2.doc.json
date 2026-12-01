@@ -162,11 +162,11 @@
           "heading": false
         },
         {
-          "term": "rhombus",
+          "term": "tilings",
           "heading": false
         },
         {
-          "term": "tilings",
+          "term": "rhombus",
           "heading": false
         },
         {
@@ -210,11 +210,11 @@
           "heading": false
         },
         {
-          "term": "rhombus tilings",
+          "term": "laurent polynomials",
           "heading": false
         },
         {
-          "term": "laurent polynomials",
+          "term": "rhombus tilings",
           "heading": false
         },
         {
@@ -306,11 +306,11 @@
           "heading": false
         },
         {
-          "term": "rhombi",
+          "term": "stepped",
           "heading": false
         },
         {
-          "term": "stepped",
+          "term": "rhombi",
           "heading": false
         },
         {
@@ -414,15 +414,15 @@
           "heading": false
         },
         {
-          "term": "rhombi",
-          "heading": false
-        },
-        {
           "term": "subdeterminant spanning",
           "heading": false
         },
         {
           "term": "jth path",
+          "heading": false
+        },
+        {
+          "term": "rhombi",
           "heading": false
         },
         {
@@ -458,11 +458,11 @@
           "heading": false
         },
         {
-          "term": "domino tilings",
+          "term": "dodgson condensation",
           "heading": false
         },
         {
-          "term": "dodgson condensation",
+          "term": "domino tilings",
           "heading": false
         },
         {
@@ -690,11 +690,11 @@
           "heading": false
         },
         {
-          "term": "kenyon",
+          "term": "qdet",
           "heading": false
         },
         {
-          "term": "qdet",
+          "term": "muir",
           "heading": false
         }
       ],
@@ -728,15 +728,11 @@
       "heading": false
     },
     {
-      "term": "hexahedron relations",
-      "heading": false
-    },
-    {
       "term": "hermitian network",
       "heading": false
     },
     {
-      "term": "hexahedron recurrence",
+      "term": "hexahedron relations",
       "heading": false
     },
     {
@@ -744,11 +740,11 @@
       "heading": false
     },
     {
-      "term": "so-called hexahedron",
+      "term": "hexahedron recurrence",
       "heading": false
     },
     {
-      "term": "rhombus tilings",
+      "term": "so-called hexahedron",
       "heading": false
     },
     {
@@ -757,6 +753,10 @@
     },
     {
       "term": "almost principal",
+      "heading": false
+    },
+    {
+      "term": "hermitian matrices",
       "heading": false
     }
   ],

@@ -28,7 +28,14 @@
      },
      "usedBy": []
     }
-   ]
+   ],
+   "pages": "2377-2378 (journal)",
+   "block": "equ-f12-3-7",
+   "excerpt": {
+    "text": "Coordination sequence of the root lattice A_d: S(x) = Σ_k C(d,k)² x^k / (1−x)^d (coordinator polynomial with coefficients C(d,k)²) (3.7); equivalently S(n) = Σ_k C(d,k)² C(n−k+d−1, d−1) (3.8), proof due to C. L. Mallows. For d = 3: (1+9x+9x²+x³)/(1−x)³, S(n) = 10n²+2.",
+    "truncated": false,
+    "layer": "L1"
+   }
   },
   {
    "claim": "conway-sloane1997#theorem:2.4",
@@ -55,7 +62,14 @@
      },
      "usedBy": []
     }
-   ]
+   ],
+   "pages": "2372-2373 (journal)",
+   "block": "the-f12-2-4",
+   "excerpt": {
+    "text": "(Immediate from Ehrhart reciprocity.) For integral n > 0, the crystal-ball counts G′(n) and I′(n) of a lattice Λ of dimension d (points of fractional height ≤ n, resp. < n) are polynomials g′(n), i′(n) of degree d with g′(−n) = (−1)^d i′(n) (2.7); S′(0) = 1 and for n > 0 S′(n) is a polynomial of degree d−1.",
+    "truncated": false,
+    "layer": "L1"
+   }
   }
  ]
 }

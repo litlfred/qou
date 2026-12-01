@@ -641,11 +641,11 @@
           "heading": false
         },
         {
-          "term": "continuous functions",
+          "term": "jordan",
           "heading": false
         },
         {
-          "term": "jordan",
+          "term": "continuous functions",
           "heading": false
         },
         {
@@ -1425,12 +1425,12 @@
       "heading": true
     },
     {
-      "term": "series ˆeq",
-      "heading": false
-    },
-    {
       "term": "confluence",
       "heading": true
+    },
+    {
+      "term": "series ˆeq",
+      "heading": false
     },
     {
       "term": "gevrey series",

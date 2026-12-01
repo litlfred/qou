@@ -422,16 +422,16 @@
           "heading": true
         },
         {
+          "term": "complex chern-simons",
+          "heading": true
+        },
+        {
           "term": "stokes ray",
           "heading": false
         },
         {
           "term": "stokes discontinuity",
           "heading": false
-        },
-        {
-          "term": "complex chern-simons",
-          "heading": true
         },
         {
           "term": "trans-series phi",
@@ -848,7 +848,7 @@
           "heading": false
         },
         {
-          "term": "stokes constants",
+          "term": "chern-simons theory",
           "heading": false
         }
       ],
@@ -990,11 +990,11 @@
           "heading": false
         },
         {
-          "term": "acta math",
+          "term": "arxiv",
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "acta math",
           "heading": false
         },
         {

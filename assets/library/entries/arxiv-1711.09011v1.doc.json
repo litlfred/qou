@@ -201,11 +201,11 @@
           "heading": false
         },
         {
-          "term": "quantum groups",
+          "term": "xjtlu",
           "heading": false
         },
         {
-          "term": "xjtlu",
+          "term": "quantum groups",
           "heading": false
         }
       ],
@@ -364,11 +364,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "artin braid",
+          "term": "clifford algebra",
           "heading": true
         },
         {
-          "term": "clifford algebra",
+          "term": "artin braid",
           "heading": true
         },
         {

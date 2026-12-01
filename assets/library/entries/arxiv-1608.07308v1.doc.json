@@ -1163,11 +1163,11 @@
           "heading": false
         },
         {
-          "term": "hilbert scheme",
+          "term": "fhilbdg",
           "heading": false
         },
         {
-          "term": "fhilbdg",
+          "term": "hilbert scheme",
           "heading": false
         },
         {
@@ -1913,11 +1913,11 @@
           "heading": false
         },
         {
-          "term": "jucys-murphy elements",
+          "term": "mathbf",
           "heading": false
         },
         {
-          "term": "mathbf",
+          "term": "jucys-murphy elements",
           "heading": false
         }
       ],
@@ -2061,7 +2061,7 @@
           "heading": false
         },
         {
-          "term": "upgrade",
+          "term": "label eqn",
           "heading": false
         }
       ],
@@ -2185,11 +2185,11 @@
           "heading": false
         },
         {
-          "term": "markov move",
+          "term": "n-x",
           "heading": false
         },
         {
-          "term": "n-x",
+          "term": "markov move",
           "heading": false
         }
       ],
@@ -3305,11 +3305,11 @@
           "heading": false
         },
         {
-          "term": "map iota",
+          "term": "stackrel alpha",
           "heading": false
         },
         {
-          "term": "stackrel alpha",
+          "term": "map iota",
           "heading": false
         },
         {
@@ -3572,12 +3572,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "blacksquare square",
-          "heading": false
-        },
-        {
           "term": "charts",
           "heading": true
+        },
+        {
+          "term": "blacksquare square",
+          "heading": false
         },
         {
           "term": "weight blacksquare",

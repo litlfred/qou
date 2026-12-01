@@ -134,11 +134,11 @@
           "heading": false
         },
         {
-          "term": "let ℓbe",
+          "term": "l-function",
           "heading": false
         },
         {
-          "term": "l-function",
+          "term": "let ℓbe",
           "heading": false
         },
         {
@@ -203,11 +203,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite",
+          "term": "number",
           "heading": false
         },
         {
-          "term": "number",
+          "term": "ﬁnite",
           "heading": false
         }
       ],
@@ -252,11 +252,11 @@
           "heading": false
         },
         {
-          "term": "tame",
+          "term": "loc",
           "heading": false
         },
         {
-          "term": "loc",
+          "term": "tame",
           "heading": false
         },
         {
@@ -438,11 +438,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "involutions",
+          "term": "conjugacy-closed",
           "heading": false
         },
         {
-          "term": "conjugacy-closed",
+          "term": "involutions",
           "heading": false
         },
         {

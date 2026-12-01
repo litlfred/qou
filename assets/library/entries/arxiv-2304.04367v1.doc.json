@@ -347,7 +347,7 @@
           "heading": false
         },
         {
-          "term": "diﬀerential cross",
+          "term": "arbitrary frame",
           "heading": false
         }
       ],
@@ -640,11 +640,11 @@
       "heading": true
     },
     {
-      "term": "transverse polarization",
+      "term": "longitudinal polarization",
       "heading": true
     },
     {
-      "term": "longitudinal polarization",
+      "term": "transverse polarization",
       "heading": true
     },
     {

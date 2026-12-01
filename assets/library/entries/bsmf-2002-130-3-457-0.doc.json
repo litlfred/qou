@@ -169,15 +169,15 @@
           "heading": false
         },
         {
-          "term": "convex polyhedron",
-          "heading": false
-        },
-        {
           "term": "xiliang bao",
           "heading": false
         },
         {
           "term": "acute angled",
+          "heading": false
+        },
+        {
+          "term": "convex polyhedron",
           "heading": false
         },
         {
@@ -437,11 +437,11 @@
           "heading": false
         },
         {
-          "term": "four faces",
+          "term": "open neighborhood",
           "heading": false
         },
         {
-          "term": "open neighborhood",
+          "term": "four faces",
           "heading": false
         },
         {
@@ -537,11 +537,11 @@
           "heading": false
         },
         {
-          "term": "dihedral angle",
+          "term": "hyperbolic planes",
           "heading": false
         },
         {
-          "term": "hyperbolic planes",
+          "term": "dihedral angle",
           "heading": false
         }
       ],
@@ -691,11 +691,11 @@
       "heading": false
     },
     {
-      "term": "projective polyhedron",
+      "term": "consider hyperideal",
       "heading": false
     },
     {
-      "term": "consider hyperideal",
+      "term": "projective polyhedron",
       "heading": false
     },
     {

@@ -1966,12 +1966,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "deformation",
-          "heading": true
-        },
-        {
           "term": "defg",
           "heading": false
+        },
+        {
+          "term": "deformation",
+          "heading": true
         },
         {
           "term": "deformation functor",
@@ -1982,11 +1982,11 @@
           "heading": false
         },
         {
-          "term": "diﬀerential graded",
+          "term": "maurer-cartan equation",
           "heading": false
         },
         {
-          "term": "maurer-cartan equation",
+          "term": "diﬀerential graded",
           "heading": false
         },
         {
@@ -2464,7 +2464,7 @@
           "heading": false
         },
         {
-          "term": "vertex",
+          "term": "indices",
           "heading": false
         }
       ],
@@ -2611,7 +2611,7 @@
           "heading": false
         },
         {
-          "term": "horizontal",
+          "term": "connecting",
           "heading": false
         }
       ],
@@ -2695,7 +2695,7 @@
           "heading": false
         },
         {
-          "term": "graph",
+          "term": "sgn",
           "heading": false
         }
       ],
@@ -2843,11 +2843,11 @@
           "heading": false
         },
         {
-          "term": "diﬀerential form",
+          "term": "normal crossings",
           "heading": false
         },
         {
-          "term": "normal crossings",
+          "term": "diﬀerential form",
           "heading": false
         },
         {
@@ -3186,11 +3186,11 @@
           "heading": true
         },
         {
-          "term": "inﬁnite jets",
+          "term": "families tsaff",
           "heading": false
         },
         {
-          "term": "families tsaff",
+          "term": "inﬁnite jets",
           "heading": false
         },
         {

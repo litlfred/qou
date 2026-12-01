@@ -1488,11 +1488,11 @@
           "heading": false
         },
         {
-          "term": "spectral density",
+          "term": "unfolded spectrum",
           "heading": false
         },
         {
-          "term": "unfolded spectrum",
+          "term": "spectral density",
           "heading": false
         },
         {
@@ -1908,12 +1908,12 @@
           "heading": false
         },
         {
-          "term": "critical exponents",
-          "heading": false
-        },
-        {
           "term": "chiral",
           "heading": true
+        },
+        {
+          "term": "critical exponents",
+          "heading": false
         }
       ],
       "extract": "[]{#modelT label=\"modelT\"} The original motivation for introducing chiral random matrix models was to obtain a better understanding of the QCD Dirac spectrum for temperatures around the critical temperature for the chiral phase transition [@JV; @tilot]. The idea is to split the Dirac operator into the time derivative and a remainder that will be replaced by a chRMT, $${\\cal D} = \\gamma_0 \\partial_0 + R\\:.$$ In a",
@@ -2055,19 +2055,19 @@
           "heading": false
         },
         {
-          "term": "chemical potential",
-          "heading": false
-        },
-        {
           "term": "lattice sites",
           "heading": false
         },
         {
-          "term": "qcd model",
+          "term": "chemical potential",
           "heading": false
         },
         {
           "term": "zrandommu",
+          "heading": false
+        },
+        {
+          "term": "qcd model",
           "heading": false
         },
         {
@@ -2143,11 +2143,11 @@
           "heading": false
         },
         {
-          "term": "effective partition",
+          "term": "cal dagger",
           "heading": false
         },
         {
-          "term": "cal dagger",
+          "term": "effective partition",
           "heading": false
         },
         {

@@ -795,23 +795,23 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "rooted trees",
-      "heading": true
-    },
-    {
       "term": "cal otimes",
       "heading": false
+    },
+    {
+      "term": "rooted trees",
+      "heading": true
     },
     {
       "term": "delta otimes",
       "heading": false
     },
     {
-      "term": "undecorated rooted",
+      "term": "circ delta",
       "heading": false
     },
     {
-      "term": "circ delta",
+      "term": "undecorated rooted",
       "heading": false
     },
     {

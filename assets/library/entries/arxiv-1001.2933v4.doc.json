@@ -670,19 +670,19 @@
           "heading": false
         },
         {
-          "term": "continued g-valued",
-          "heading": false
-        },
-        {
           "term": "complex lie",
           "heading": true
         },
         {
-          "term": "g-valued theory",
+          "term": "continued g-valued",
           "heading": false
         },
         {
           "term": "lefschetz thimbles",
+          "heading": false
+        },
+        {
+          "term": "g-valued theory",
           "heading": false
         },
         {
@@ -797,11 +797,11 @@
           "heading": false
         },
         {
-          "term": "stokes ray",
+          "term": "perfect morse",
           "heading": false
         },
         {
-          "term": "perfect morse",
+          "term": "stokes ray",
           "heading": false
         }
       ],
@@ -829,11 +829,11 @@
           "heading": false
         },
         {
-          "term": "stokes ray",
+          "term": "critical points",
           "heading": false
         },
         {
-          "term": "critical points",
+          "term": "stokes ray",
           "heading": false
         },
         {
@@ -1033,11 +1033,11 @@
           "heading": false
         },
         {
-          "term": "critical point",
+          "term": "gauge theory",
           "heading": false
         },
         {
-          "term": "gauge theory",
+          "term": "critical point",
           "heading": false
         },
         {
@@ -1085,11 +1085,11 @@
           "heading": false
         },
         {
-          "term": "flat connection",
+          "term": "gauge-fixing condition",
           "heading": false
         },
         {
-          "term": "gauge-fixing condition",
+          "term": "flat connection",
           "heading": false
         }
       ],
@@ -1273,11 +1273,11 @@
           "heading": false
         },
         {
-          "term": "stokes phenomena",
+          "term": "real axis",
           "heading": false
         },
         {
-          "term": "real axis",
+          "term": "stokes phenomena",
           "heading": false
         },
         {
@@ -1477,11 +1477,11 @@
       "heading": false
     },
     {
-      "term": "real critical",
+      "term": "chern-simons gauge",
       "heading": false
     },
     {
-      "term": "chern-simons gauge",
+      "term": "real critical",
       "heading": false
     },
     {
@@ -1493,12 +1493,12 @@
       "heading": false
     },
     {
-      "term": "critical points",
-      "heading": false
-    },
-    {
       "term": "chern-simons theory",
       "heading": true
+    },
+    {
+      "term": "critical points",
+      "heading": false
     },
     {
       "term": "complex chern-simons",

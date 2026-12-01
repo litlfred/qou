@@ -259,11 +259,11 @@
           "heading": false
         },
         {
-          "term": "isotypic algebras",
+          "term": "mathcal rigid",
           "heading": false
         },
         {
-          "term": "mathcal rigid",
+          "term": "isotypic algebras",
           "heading": false
         }
       ],
@@ -572,12 +572,12 @@
       "heading": true
     },
     {
-      "term": "algebraic varieties",
-      "heading": true
-    },
-    {
       "term": "aut leq",
       "heading": false
+    },
+    {
+      "term": "algebraic varieties",
+      "heading": true
     },
     {
       "term": "algebraic logic",

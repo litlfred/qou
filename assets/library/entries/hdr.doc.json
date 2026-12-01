@@ -510,11 +510,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "tits deformation",
+          "term": "valuation ring",
           "heading": false
         },
         {
-          "term": "valuation ring",
+          "term": "tits deformation",
           "heading": false
         },
         {
@@ -862,7 +862,7 @@
           "heading": false
         },
         {
-          "term": "hreg",
+          "term": "complex reﬂection",
           "heading": false
         }
       ],
@@ -1070,6 +1070,10 @@
           "heading": true
         },
         {
+          "term": "l-tuple",
+          "heading": false
+        },
+        {
           "term": "young diagram",
           "heading": false
         },
@@ -1079,10 +1083,6 @@
         },
         {
           "term": "l-partition",
-          "heading": false
-        },
-        {
-          "term": "bcs",
           "heading": false
         }
       ],
@@ -1238,16 +1238,16 @@
           "heading": false
         },
         {
-          "term": "αij",
-          "heading": false
-        },
-        {
           "term": "grf",
           "heading": false
         },
         {
           "term": "cherednik",
           "heading": true
+        },
+        {
+          "term": "αij",
+          "heading": false
         },
         {
           "term": "idv",
@@ -1338,11 +1338,11 @@
           "heading": false
         },
         {
-          "term": "modules killed",
+          "term": "irr",
           "heading": false
         },
         {
-          "term": "irr",
+          "term": "modules killed",
           "heading": false
         },
         {

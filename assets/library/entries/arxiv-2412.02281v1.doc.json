@@ -765,16 +765,16 @@
           "heading": false
         },
         {
-          "term": "connection matrix",
-          "heading": true
-        },
-        {
           "term": "theta left",
           "heading": false
         },
         {
           "term": "lambda right",
           "heading": false
+        },
+        {
+          "term": "connection matrix",
+          "heading": true
         },
         {
           "term": "neq theta",

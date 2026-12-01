@@ -448,11 +448,11 @@
           "heading": false
         },
         {
-          "term": "line width",
+          "term": "pattern color",
           "heading": false
         },
         {
-          "term": "pattern color",
+          "term": "line width",
           "heading": false
         },
         {
@@ -1660,12 +1660,12 @@
           "heading": false
         },
         {
-          "term": "groups",
-          "heading": true
-        },
-        {
           "term": "bass-serre theory",
           "heading": false
+        },
+        {
+          "term": "groups",
+          "heading": true
         },
         {
           "term": "every edge",

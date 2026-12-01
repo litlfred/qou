@@ -1550,11 +1550,11 @@
           "heading": false
         },
         {
-          "term": "downarrow textup",
+          "term": "textup hspace",
           "heading": false
         },
         {
-          "term": "textup hspace",
+          "term": "downarrow textup",
           "heading": false
         },
         {
@@ -2592,11 +2592,11 @@
           "heading": false
         },
         {
-          "term": "octonionic imaginary",
+          "term": "sqrt big",
           "heading": false
         },
         {
-          "term": "sqrt big",
+          "term": "octonionic imaginary",
           "heading": false
         },
         {
@@ -3832,7 +3832,7 @@
           "heading": false
         },
         {
-          "term": "arxiv version",
+          "term": "higgs boson",
           "heading": false
         }
       ],

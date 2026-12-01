@@ -357,12 +357,12 @@
           "heading": false
         },
         {
-          "term": "masses",
-          "heading": true
-        },
-        {
           "term": "delta omega",
           "heading": false
+        },
+        {
+          "term": "masses",
+          "heading": true
         },
         {
           "term": "esr",
@@ -651,12 +651,12 @@
       "heading": false
     },
     {
-      "term": "cabibbo angle",
-      "heading": true
-    },
-    {
       "term": "deformed mass",
       "heading": false
+    },
+    {
+      "term": "cabibbo angle",
+      "heading": true
     }
   ],
   "pageLabels": [

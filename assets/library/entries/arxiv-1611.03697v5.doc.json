@@ -1188,12 +1188,12 @@
           "heading": false
         },
         {
-          "term": "riemann-hilbert",
-          "heading": true
-        },
-        {
           "term": "active ray",
           "heading": false
+        },
+        {
+          "term": "riemann-hilbert",
+          "heading": true
         },
         {
           "term": "gamma circ",
@@ -1340,7 +1340,7 @@
           "heading": false
         },
         {
-          "term": "partial log",
+          "term": "colon times",
           "heading": false
         }
       ],
@@ -1991,11 +1991,11 @@
           "heading": false
         },
         {
-          "term": "asymptotic expansion",
+          "term": "b2g",
           "heading": false
         },
         {
-          "term": "b2g",
+          "term": "asymptotic expansion",
           "heading": false
         },
         {
@@ -2686,11 +2686,11 @@
           "heading": false
         },
         {
-          "term": "ell subset",
+          "term": "phi colon",
           "heading": false
         },
         {
-          "term": "phi colon",
+          "term": "ell subset",
           "heading": false
         }
       ],
@@ -2734,7 +2734,7 @@
           "heading": false
         },
         {
-          "term": "deﬁnes",
+          "term": "invertible",
           "heading": false
         }
       ],
@@ -2766,11 +2766,11 @@
           "heading": false
         },
         {
-          "term": "map germ",
+          "term": "subset delta",
           "heading": false
         },
         {
-          "term": "subset delta",
+          "term": "map germ",
           "heading": false
         },
         {

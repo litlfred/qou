@@ -81,7 +81,17 @@
      },
      "usedBy": []
     }
-   ]
+   ],
+   "name": "Ehrhart’s theorem",
+   "pages": "80-87",
+   "section": "Integer-Point Transforms for Rational Cones",
+   "sectionFile": "sections/sec-022-33-integer-point-transforms-for-rational-cones.md",
+   "block": "thm-sec-022-02",
+   "excerpt": {
+    "text": "(Ehrhart's theorem.) If P is an integral convex d-polytope, then L_P(t) = #(tP ∩ Z^d) is a polynomial in t of degree d. (Author-posted 2nd-edition text dated 19 June 2020, PDF p. 84.)",
+    "truncated": false,
+    "layer": "L1"
+   }
   },
   {
    "claim": "beck-robins2015#theorem:4.1",
@@ -108,7 +118,16 @@
      },
      "usedBy": []
     }
-   ]
+   ],
+   "pages": "109-110",
+   "section": "Ehrhart–Macdonald Reciprocity for Rational Polytopes",
+   "sectionFile": "sections/sec-033-43-ehrhartmacdonald-reciprocity-for-rational-pol.md",
+   "block": "thm-sec-033-02",
+   "excerpt": {
+    "text": "(Ehrhart–Macdonald reciprocity.) If P is a convex rational polytope, then L_P(−t) = (−1)^{dim P} L_{P°}(t), where P° is the relative interior. (PDF p. 106; proof on p. 110 via Theorem 4.4.)",
+    "truncated": false,
+    "layer": "L1"
+   }
   }
  ]
 }

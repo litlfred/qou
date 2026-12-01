@@ -1722,11 +1722,11 @@
           "heading": false
         },
         {
-          "term": "basis complete",
+          "term": "neq",
           "heading": false
         },
         {
-          "term": "neq",
+          "term": "basis complete",
           "heading": false
         }
       ],

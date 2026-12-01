@@ -539,11 +539,11 @@
           "heading": false
         },
         {
-          "term": "discrete measures",
+          "term": "eλnφ",
           "heading": false
         },
         {
-          "term": "eλnφ",
+          "term": "discrete measures",
           "heading": false
         },
         {
@@ -851,11 +851,11 @@
           "heading": false
         },
         {
-          "term": "random variable",
+          "term": "λnm",
           "heading": false
         },
         {
-          "term": "λnm",
+          "term": "random variable",
           "heading": false
         },
         {
@@ -1255,19 +1255,19 @@
           "heading": false
         },
         {
-          "term": "discrete measures",
-          "heading": false
-        },
-        {
           "term": "factorization property",
           "heading": false
         },
         {
-          "term": "limn",
+          "term": "discrete measures",
           "heading": false
         },
         {
           "term": "order asymptotics",
+          "heading": false
+        },
+        {
+          "term": "limn",
           "heading": false
         },
         {
@@ -1487,11 +1487,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "eth zürich",
+          "term": "poisson approximations",
           "heading": false
         },
         {
-          "term": "poisson approximations",
+          "term": "eth zürich",
           "heading": false
         },
         {

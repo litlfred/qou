@@ -1688,11 +1688,11 @@
           "heading": false
         },
         {
-          "term": "tree",
+          "term": "incompressible",
           "heading": false
         },
         {
-          "term": "incompressible",
+          "term": "tree",
           "heading": false
         },
         {
@@ -2295,11 +2295,11 @@
           "heading": false
         },
         {
-          "term": "universal coeﬃcient",
+          "term": "exact sequence",
           "heading": false
         },
         {
-          "term": "exact sequence",
+          "term": "universal coeﬃcient",
           "heading": false
         },
         {
@@ -2671,11 +2671,11 @@
           "heading": false
         },
         {
-          "term": "non trivial",
+          "term": "irreducible representation",
           "heading": false
         },
         {
-          "term": "irreducible representation",
+          "term": "non trivial",
           "heading": false
         }
       ],
@@ -2929,15 +2929,15 @@
           "heading": false
         },
         {
-          "term": "claudio procesi",
-          "heading": false
-        },
-        {
           "term": "michael heusener",
           "heading": false
         },
         {
           "term": "leo benard",
+          "heading": false
+        },
+        {
+          "term": "claudio procesi",
           "heading": false
         },
         {

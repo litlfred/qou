@@ -161,11 +161,11 @@
           "heading": false
         },
         {
-          "term": "principal graph",
+          "term": "jones subfactors",
           "heading": false
         },
         {
-          "term": "jones subfactors",
+          "term": "principal graph",
           "heading": false
         },
         {
@@ -185,7 +185,7 @@
           "heading": false
         },
         {
-          "term": "fusion graph",
+          "term": "tensor categories",
           "heading": false
         }
       ],
@@ -651,11 +651,11 @@
       "heading": true
     },
     {
-      "term": "principal graph",
-      "heading": true
+      "term": "type subfactors",
+      "heading": false
     },
     {
-      "term": "type subfactors",
+      "term": "fusion tensor",
       "heading": false
     }
   ],

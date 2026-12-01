@@ -814,11 +814,11 @@
           "heading": false
         },
         {
-          "term": "weak quasi",
+          "term": "quasi-tensor structures",
           "heading": false
         },
         {
-          "term": "quasi-tensor structures",
+          "term": "weak quasi",
           "heading": false
         }
       ],
@@ -866,7 +866,7 @@
           "heading": false
         },
         {
-          "term": "semisimple pre-tensor",
+          "term": "pre-tensor categories",
           "heading": false
         }
       ],
@@ -1202,7 +1202,7 @@
           "heading": false
         },
         {
-          "term": "quasi bialgebra",
+          "term": "weak quasi",
           "heading": false
         }
       ],
@@ -1294,11 +1294,11 @@
           "heading": false
         },
         {
-          "term": "semisimple tensor",
+          "term": "integral weak",
           "heading": false
         },
         {
-          "term": "integral weak",
+          "term": "semisimple tensor",
           "heading": false
         }
       ],
@@ -1370,12 +1370,12 @@
           "heading": false
         },
         {
-          "term": "involution",
-          "heading": true
-        },
-        {
           "term": "unitary ribbon",
           "heading": false
+        },
+        {
+          "term": "involution",
+          "heading": true
         },
         {
           "term": "classical limit",
@@ -1654,11 +1654,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "sln",
+          "term": "ribbon equivalence",
           "heading": true
         },
         {
-          "term": "ribbon equivalence",
+          "term": "sln",
           "heading": true
         },
         {
@@ -2398,11 +2398,11 @@
           "heading": false
         },
         {
-          "term": "operator algebras",
+          "term": "doplicher",
           "heading": false
         },
         {
-          "term": "doplicher",
+          "term": "operator algebras",
           "heading": false
         }
       ],

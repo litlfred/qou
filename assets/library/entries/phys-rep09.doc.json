@@ -2087,15 +2087,15 @@
           "heading": true
         },
         {
-          "term": "nonlinear equation",
-          "heading": false
-        },
-        {
           "term": "differential equation",
           "heading": false
         },
         {
           "term": "dexp",
+          "heading": false
+        },
+        {
+          "term": "yoe",
           "heading": false
         }
       ],
@@ -3304,11 +3304,11 @@
           "heading": false
         },
         {
-          "term": "exponentials appearing",
+          "term": "schemes based",
           "heading": false
         },
         {
-          "term": "schemes based",
+          "term": "exponentials appearing",
           "heading": false
         },
         {

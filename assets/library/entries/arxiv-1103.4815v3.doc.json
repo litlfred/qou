@@ -792,11 +792,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "cover mathscr",
+          "term": "mathcal mathscr",
           "heading": false
         },
         {
-          "term": "mathcal mathscr",
+          "term": "cover mathscr",
           "heading": false
         },
         {
@@ -1032,6 +1032,10 @@
           "heading": false
         },
         {
+          "term": "gerbe mathscr",
+          "heading": false
+        },
+        {
           "term": "bundle gerbes",
           "heading": true
         },
@@ -1041,10 +1045,6 @@
         },
         {
           "term": "erf defmu",
-          "heading": false
-        },
-        {
-          "term": "mathcal circ",
           "heading": false
         }
       ],

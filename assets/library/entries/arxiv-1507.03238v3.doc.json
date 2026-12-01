@@ -1223,11 +1223,11 @@
           "heading": false
         },
         {
-          "term": "onetoonegeneral",
+          "term": "cocycle tau",
           "heading": false
         },
         {
-          "term": "cocycle tau",
+          "term": "onetoonegeneral",
           "heading": false
         },
         {
@@ -1575,12 +1575,12 @@
           "heading": false
         },
         {
-          "term": "embeddings",
-          "heading": true
-        },
-        {
           "term": "choppedcocycle",
           "heading": false
+        },
+        {
+          "term": "embeddings",
+          "heading": true
         }
       ],
       "extract": "::: definition []{#def:VirtualEdges label=\"def:VirtualEdges\"} A *virtual edge* of $M$ is an element in the set $$V(M) =\\big(I(\\widetilde M)\\times I(\\widetilde M)\\big)\\big/\\pi_1(M)$$ of pairs of ideal points in $\\widetilde M$ up to the $\\pi_1(M)$-action. ::: Given an ideal triangulation $\\mathcal T$, each oriented edge $e$ of $\\mathcal T$ determines a virtual edge, namely the orbit of $(e_0,e_1)$. Hence, $\\mathcal T$",
@@ -1739,11 +1739,11 @@
           "heading": false
         },
         {
-          "term": "transitive edge",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "transitive edge",
           "heading": false
         },
         {

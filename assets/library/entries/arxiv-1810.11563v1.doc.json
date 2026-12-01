@@ -1876,11 +1876,11 @@
           "heading": true
         },
         {
-          "term": "original shock",
+          "term": "thermal photon",
           "heading": false
         },
         {
-          "term": "thermal photon",
+          "term": "original shock",
           "heading": false
         },
         {
@@ -2753,8 +2753,8 @@
       "heading": false
     },
     {
-      "term": "black hole",
-      "heading": true
+      "term": "complexity space",
+      "heading": false
     }
   ],
   "pageLabels": [

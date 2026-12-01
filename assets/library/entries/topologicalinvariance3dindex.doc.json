@@ -998,7 +998,7 @@
           "heading": false
         },
         {
-          "term": "ned",
+          "term": "integer basis",
           "heading": false
         }
       ],
@@ -1632,11 +1632,11 @@
           "heading": true
         },
         {
-          "term": "vertex linking",
+          "term": "oriented multi-curve",
           "heading": false
         },
         {
-          "term": "oriented multi-curve",
+          "term": "vertex linking",
           "heading": false
         },
         {

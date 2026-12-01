@@ -205,11 +205,11 @@
           "heading": false
         },
         {
-          "term": "chiral condensate",
+          "term": "quark mass",
           "heading": false
         },
         {
-          "term": "quark mass",
+          "term": "chiral condensate",
           "heading": false
         },
         {
@@ -389,11 +389,11 @@
           "heading": false
         },
         {
-          "term": "det left",
+          "term": "array right",
           "heading": false
         },
         {
-          "term": "array right",
+          "term": "det left",
           "heading": false
         },
         {
@@ -655,11 +655,11 @@
       "heading": false
     },
     {
-      "term": "microscopic quantities",
+      "term": "lambda prime",
       "heading": false
     },
     {
-      "term": "lambda prime",
+      "term": "microscopic quantities",
       "heading": false
     },
     {
@@ -679,8 +679,8 @@
       "heading": false
     },
     {
-      "term": "quark masses",
-      "heading": true
+      "term": "vdots lambda",
+      "heading": false
     }
   ],
   "pageLabels": [

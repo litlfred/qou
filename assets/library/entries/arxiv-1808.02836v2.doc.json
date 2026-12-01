@@ -793,12 +793,12 @@
           "heading": false
         },
         {
-          "term": "edges b'c",
-          "heading": false
-        },
-        {
           "term": "minimal ideal",
           "heading": true
+        },
+        {
+          "term": "edges b'c",
+          "heading": false
         },
         {
           "term": "partial operatorname",
@@ -997,7 +997,7 @@
           "heading": false
         },
         {
-          "term": "opposite edges",
+          "term": "delta emptyset",
           "heading": false
         }
       ],
@@ -1193,11 +1193,11 @@
           "heading": false
         },
         {
-          "term": "monodromy ideal",
+          "term": "fold cyclic",
           "heading": false
         },
         {
-          "term": "fold cyclic",
+          "term": "monodromy ideal",
           "heading": false
         },
         {
@@ -1371,12 +1371,12 @@
       "heading": true
     },
     {
-      "term": "punctured torus",
-      "heading": true
-    },
-    {
       "term": "tetrahedra delta",
       "heading": false
+    },
+    {
+      "term": "punctured torus",
+      "heading": true
     }
   ],
   "pageLabels": [

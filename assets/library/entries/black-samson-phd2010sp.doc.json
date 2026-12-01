@@ -936,11 +936,11 @@
           "heading": false
         },
         {
-          "term": "braid groups",
+          "term": "starkey rule",
           "heading": false
         },
         {
-          "term": "starkey rule",
+          "term": "braid groups",
           "heading": false
         },
         {
@@ -996,11 +996,11 @@
       "heading": false
     },
     {
-      "term": "link diagram",
+      "term": "temperley-lieb diagrams",
       "heading": false
     },
     {
-      "term": "temperley-lieb diagrams",
+      "term": "link diagram",
       "heading": false
     },
     {
@@ -1020,12 +1020,12 @@
       "heading": true
     },
     {
-      "term": "braid generators",
-      "heading": false
-    },
-    {
       "term": "alexander polynomial",
       "heading": true
+    },
+    {
+      "term": "braid generators",
+      "heading": false
     },
     {
       "term": "chapter iii",

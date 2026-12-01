@@ -186,11 +186,11 @@
           "heading": false
         },
         {
-          "term": "ideal vertex",
+          "term": "right-angled",
           "heading": false
         },
         {
-          "term": "right-angled",
+          "term": "ideal vertex",
           "heading": false
         }
       ],
@@ -230,12 +230,12 @@
           "heading": false
         },
         {
-          "term": "non-isometric",
-          "heading": true
-        },
-        {
           "term": "truncated tetrahedra",
           "heading": false
+        },
+        {
+          "term": "non-isometric",
+          "heading": true
         },
         {
           "term": "closed surface",
@@ -258,11 +258,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "beardon",
+          "term": "tokyo",
           "heading": false
         },
         {
-          "term": "tokyo",
+          "term": "beardon",
           "heading": false
         },
         {

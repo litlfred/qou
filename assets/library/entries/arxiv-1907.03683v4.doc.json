@@ -1254,11 +1254,11 @@
           "heading": false
         },
         {
-          "term": "point processes",
+          "term": "borodin",
           "heading": false
         },
         {
-          "term": "borodin",
+          "term": "point processes",
           "heading": false
         },
         {
@@ -1316,16 +1316,16 @@
       "heading": false
     },
     {
-      "term": "determinantal point",
-      "heading": true
-    },
-    {
       "term": "end aligned",
       "heading": false
     },
     {
       "term": "aligned frac",
       "heading": false
+    },
+    {
+      "term": "determinantal point",
+      "heading": true
     },
     {
       "term": "ensemble mathbb",

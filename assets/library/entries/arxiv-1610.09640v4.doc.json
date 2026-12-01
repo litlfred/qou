@@ -1700,11 +1700,11 @@
           "heading": false
         },
         {
-          "term": "dualizing complex",
+          "term": "triangulated functors",
           "heading": false
         },
         {
-          "term": "triangulated functors",
+          "term": "dualizing complex",
           "heading": false
         },
         {
@@ -3289,11 +3289,11 @@
           "heading": false
         },
         {
-          "term": "idn",
+          "term": "homa",
           "heading": false
         },
         {
-          "term": "homa",
+          "term": "idn",
           "heading": false
         },
         {
@@ -4245,11 +4245,11 @@
           "heading": false
         },
         {
-          "term": "left resolutions",
+          "term": "localization functor",
           "heading": false
         },
         {
-          "term": "localization functor",
+          "term": "left resolutions",
           "heading": false
         }
       ],
@@ -5536,11 +5536,11 @@
           "heading": false
         },
         {
-          "term": "minimal injective",
+          "term": "essential monomorphism",
           "heading": false
         },
         {
-          "term": "essential monomorphism",
+          "term": "minimal injective",
           "heading": false
         },
         {
@@ -5820,11 +5820,11 @@
           "heading": false
         },
         {
-          "term": "k-ﬂat objects",
+          "term": "triangulated subcategory",
           "heading": false
         },
         {
-          "term": "triangulated subcategory",
+          "term": "k-ﬂat objects",
           "heading": false
         }
       ],
@@ -7000,7 +7000,7 @@
           "heading": false
         },
         {
-          "term": "connected ﬁltration",
+          "term": "rigid localization",
           "heading": false
         }
       ],
@@ -7230,7 +7230,7 @@
       "heading": false
     },
     {
-      "term": "ring isomorphism",
+      "term": "functor homa",
       "heading": false
     }
   ],

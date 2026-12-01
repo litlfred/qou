@@ -720,11 +720,11 @@
           "heading": false
         },
         {
-          "term": "seifert graph",
+          "term": "seifert circles",
           "heading": false
         },
         {
-          "term": "seifert circles",
+          "term": "seifert graph",
           "heading": false
         },
         {
@@ -2346,7 +2346,7 @@
           "heading": false
         },
         {
-          "term": "a-decomposition",
+          "term": "jones polynomial",
           "heading": false
         }
       ],
@@ -2431,11 +2431,11 @@
       "heading": false
     },
     {
-      "term": "alternating braid",
+      "term": "mwf inequality",
       "heading": true
     },
     {
-      "term": "mwf inequality",
+      "term": "unsharp mwf",
       "heading": true
     }
   ],

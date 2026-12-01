@@ -1263,11 +1263,11 @@
           "heading": false
         },
         {
-          "term": "analytic combinatorics",
+          "term": "chapters",
           "heading": false
         },
         {
-          "term": "chapters",
+          "term": "analytic combinatorics",
           "heading": false
         }
       ],
@@ -2338,11 +2338,11 @@
           "heading": false
         },
         {
-          "term": "phase function",
+          "term": "gradient ﬂow",
           "heading": false
         },
         {
-          "term": "gradient ﬂow",
+          "term": "phase function",
           "heading": false
         },
         {
@@ -2662,11 +2662,11 @@
           "heading": false
         },
         {
-          "term": "zeros poles",
+          "term": "inside minus",
           "heading": false
         },
         {
-          "term": "inside minus",
+          "term": "zeros poles",
           "heading": false
         },
         {
@@ -2810,11 +2810,11 @@
           "heading": false
         },
         {
-          "term": "legendre transform",
+          "term": "mik",
           "heading": false
         },
         {
-          "term": "mik",
+          "term": "legendre transform",
           "heading": false
         },
         {
@@ -2962,11 +2962,11 @@
           "heading": false
         },
         {
-          "term": "critical values",
+          "term": "delannoy generating",
           "heading": false
         },
         {
-          "term": "delannoy generating",
+          "term": "critical values",
           "heading": false
         }
       ],
@@ -3094,15 +3094,15 @@
           "heading": false
         },
         {
-          "term": "amoeba",
-          "heading": false
-        },
-        {
           "term": "morse theory",
           "heading": false
         },
         {
           "term": "cpd",
+          "heading": false
+        },
+        {
+          "term": "amoeba",
           "heading": false
         },
         {
@@ -3150,11 +3150,11 @@
           "heading": false
         },
         {
-          "term": "amoeba",
+          "term": "whitney",
           "heading": false
         },
         {
-          "term": "whitney",
+          "term": "amoeba",
           "heading": false
         },
         {
@@ -3582,11 +3582,11 @@
           "heading": false
         },
         {
-          "term": "quantum walk",
+          "term": "qrw",
           "heading": false
         },
         {
-          "term": "qrw",
+          "term": "quantum walk",
           "heading": false
         },
         {
@@ -3718,11 +3718,11 @@
           "heading": false
         },
         {
-          "term": "intersection asymptotics",
+          "term": "zπd",
           "heading": false
         },
         {
-          "term": "zπd",
+          "term": "intersection asymptotics",
           "heading": false
         },
         {
@@ -4322,12 +4322,12 @@
           "heading": false
         },
         {
-          "term": "time spent",
-          "heading": false
-        },
-        {
           "term": "transfer matrices",
           "heading": true
+        },
+        {
+          "term": "time spent",
+          "heading": false
         },
         {
           "term": "spent among",
@@ -4822,11 +4822,11 @@
           "heading": false
         },
         {
-          "term": "coordinate-free",
+          "term": "smooth point",
           "heading": false
         },
         {
-          "term": "smooth point",
+          "term": "coordinate-free",
           "heading": false
         }
       ],
@@ -5913,20 +5913,20 @@
       "heading": false
     },
     {
-      "term": "minimal critical",
-      "heading": false
-    },
-    {
       "term": "morse function",
       "heading": false
     },
     {
-      "term": "near critical",
+      "term": "minimal critical",
       "heading": false
     },
     {
       "term": "algebraic generating",
       "heading": true
+    },
+    {
+      "term": "near critical",
+      "heading": false
     }
   ],
   "pageLabels": [

@@ -923,11 +923,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "distinguished ﬂat",
+          "term": "charged i-triangulations",
           "heading": false
         },
         {
-          "term": "charged i-triangulations",
+          "term": "distinguished ﬂat",
           "heading": false
         },
         {
@@ -1223,12 +1223,12 @@
           "heading": false
         },
         {
-          "term": "ﬁlling along",
-          "heading": false
-        },
-        {
           "term": "cusped",
           "heading": true
+        },
+        {
+          "term": "ﬁlling along",
+          "heading": false
         }
       ],
       "extract": "manifold triangulations T used in [5] (see Deﬁnition 6.2 and Deﬁnition 6.3 in that paper) to deﬁne the quantum hyperbolic invariant trace tensors HN(T ) for oriented cusped hyperbolic manifolds. Let M be a cusped manifold. Denote Z the pseudo-manifold obtained by taking the one point compactiﬁcation of each cusp of M. M admits a triangulation by positively embedded hyperbolic ideal tetrahedra, possibly including",

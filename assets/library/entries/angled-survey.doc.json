@@ -521,12 +521,12 @@
       "heading": false
     },
     {
-      "term": "dihedral angles",
-      "heading": true
-    },
-    {
       "term": "angled triangulations",
       "heading": false
+    },
+    {
+      "term": "dihedral angles",
+      "heading": true
     },
     {
       "term": "metric tetrahedra",

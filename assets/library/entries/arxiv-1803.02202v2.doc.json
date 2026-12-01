@@ -294,11 +294,11 @@
           "heading": false
         },
         {
-          "term": "artin braid",
+          "term": "chained octonions",
           "heading": false
         },
         {
-          "term": "chained octonions",
+          "term": "artin braid",
           "heading": false
         },
         {
@@ -418,11 +418,11 @@
           "heading": false
         },
         {
-          "term": "twisting ﬁrst",
+          "term": "charges written",
           "heading": false
         },
         {
-          "term": "charges written",
+          "term": "twisting ﬁrst",
           "heading": false
         },
         {
@@ -856,11 +856,11 @@
           "heading": false
         },
         {
-          "term": "braid word",
+          "term": "σ1σ",
           "heading": false
         },
         {
-          "term": "σ1σ",
+          "term": "braid word",
           "heading": false
         }
       ],
@@ -932,11 +932,11 @@
           "heading": false
         },
         {
-          "term": "geoﬀrey dixon",
+          "term": "cohl furey",
           "heading": false
         },
         {
-          "term": "cohl furey",
+          "term": "geoﬀrey dixon",
           "heading": false
         },
         {
@@ -1002,12 +1002,12 @@
       "heading": true
     },
     {
-      "term": "braid groupbc",
-      "heading": false
-    },
-    {
       "term": "helon model",
       "heading": true
+    },
+    {
+      "term": "braid groupbc",
+      "heading": false
     },
     {
       "term": "artin braid",

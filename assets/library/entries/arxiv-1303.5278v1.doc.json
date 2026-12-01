@@ -978,11 +978,11 @@
           "heading": false
         },
         {
-          "term": "pick edges",
+          "term": "neq epsilon",
           "heading": false
         },
         {
-          "term": "neq epsilon",
+          "term": "pick edges",
           "heading": false
         },
         {
@@ -1130,11 +1130,11 @@
           "heading": false
         },
         {
-          "term": "edge widetilde",
+          "term": "sum widetilde",
           "heading": false
         },
         {
-          "term": "sum widetilde",
+          "term": "edge widetilde",
           "heading": false
         },
         {
@@ -1181,11 +1181,11 @@
           "heading": false
         },
         {
-          "term": "natural semi-angle",
+          "term": "semi-angle structure",
           "heading": false
         },
         {
-          "term": "semi-angle structure",
+          "term": "natural semi-angle",
           "heading": false
         },
         {
@@ -1696,11 +1696,11 @@
           "heading": true
         },
         {
-          "term": "vertex linking",
+          "term": "oriented multi-curve",
           "heading": false
         },
         {
-          "term": "oriented multi-curve",
+          "term": "vertex linking",
           "heading": false
         },
         {

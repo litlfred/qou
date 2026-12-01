@@ -497,11 +497,11 @@
           "heading": false
         },
         {
-          "term": "following amps",
+          "term": "omega rangle",
           "heading": false
         },
         {
-          "term": "omega rangle",
+          "term": "following amps",
           "heading": false
         }
       ],
@@ -945,11 +945,11 @@
           "heading": true
         },
         {
-          "term": "erasure channel",
+          "term": "b'b rangle",
           "heading": false
         },
         {
-          "term": "b'b rangle",
+          "term": "erasure channel",
           "heading": false
         },
         {
@@ -1473,12 +1473,12 @@
       "heading": false
     },
     {
-      "term": "schwarzschild black",
-      "heading": false
-    },
-    {
       "term": "alice computation",
       "heading": true
+    },
+    {
+      "term": "schwarzschild black",
+      "heading": false
     },
     {
       "term": "hole down",

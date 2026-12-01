@@ -749,15 +749,15 @@
           "heading": false
         },
         {
-          "term": "polyhedra",
-          "heading": false
-        },
-        {
           "term": "icosahedron",
           "heading": false
         },
         {
           "term": "euler characteristic",
+          "heading": false
+        },
+        {
+          "term": "polyhedra",
           "heading": false
         },
         {
@@ -1747,7 +1747,7 @@
           "heading": true
         },
         {
-          "term": "inscribed",
+          "term": "tesselations",
           "heading": false
         }
       ],
@@ -2071,11 +2071,11 @@
           "heading": false
         },
         {
-          "term": "half-space model",
+          "term": "hyperbolic distance",
           "heading": false
         },
         {
-          "term": "hyperbolic distance",
+          "term": "half-space model",
           "heading": false
         },
         {
@@ -3126,11 +3126,11 @@
           "heading": false
         },
         {
-          "term": "bisect",
+          "term": "g2l",
           "heading": false
         },
         {
-          "term": "g2l",
+          "term": "bisect",
           "heading": false
         },
         {
@@ -3538,11 +3538,11 @@
           "heading": false
         },
         {
-          "term": "opposite corners",
+          "term": "pushed down",
           "heading": false
         },
         {
-          "term": "pushed down",
+          "term": "opposite corners",
           "heading": false
         },
         {
@@ -3881,11 +3881,11 @@
           "heading": false
         },
         {
-          "term": "deformation space",
+          "term": "hyperbolic structures",
           "heading": false
         },
         {
-          "term": "hyperbolic structures",
+          "term": "deformation space",
           "heading": false
         },
         {
@@ -4173,11 +4173,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite volume",
+          "term": "compute gromov",
           "heading": false
         },
         {
-          "term": "compute gromov",
+          "term": "ﬁnite volume",
           "heading": false
         },
         {
@@ -4313,11 +4313,11 @@
           "heading": false
         },
         {
-          "term": "dihedral angles",
+          "term": "commensurable",
           "heading": false
         },
         {
-          "term": "commensurable",
+          "term": "dihedral angles",
           "heading": false
         },
         {
@@ -4681,15 +4681,15 @@
           "heading": false
         },
         {
-          "term": "covering translates",
-          "heading": false
-        },
-        {
           "term": "wire",
           "heading": false
         },
         {
-          "term": "line segment",
+          "term": "covering translates",
+          "heading": false
+        },
+        {
+          "term": "kleinian groups",
           "heading": false
         }
       ],
@@ -4773,11 +4773,11 @@
           "heading": false
         },
         {
-          "term": "convex hull",
+          "term": "fuchsian group",
           "heading": false
         },
         {
-          "term": "fuchsian group",
+          "term": "convex hull",
           "heading": false
         },
         {
@@ -4917,15 +4917,15 @@
           "heading": false
         },
         {
-          "term": "train route",
-          "heading": false
-        },
-        {
           "term": "laminations carried",
           "heading": false
         },
         {
           "term": "uncrumpled surface",
+          "heading": false
+        },
+        {
+          "term": "train route",
           "heading": false
         },
         {
@@ -5220,19 +5220,19 @@
           "heading": false
         },
         {
-          "term": "train path",
-          "heading": false
-        },
-        {
           "term": "uncrumpled surfaces",
           "heading": false
         },
         {
-          "term": "oriented train",
+          "term": "train path",
           "heading": false
         },
         {
-          "term": "cyclic train",
+          "term": "geodesic lamination",
+          "heading": false
+        },
+        {
+          "term": "oriented train",
           "heading": false
         }
       ],
@@ -5280,7 +5280,7 @@
           "heading": false
         },
         {
-          "term": "convex hull",
+          "term": "tame end",
           "heading": false
         }
       ],
@@ -5304,12 +5304,12 @@
           "heading": true
         },
         {
-          "term": "train track",
-          "heading": false
-        },
-        {
           "term": "stereographic coordinates",
           "heading": true
+        },
+        {
+          "term": "train track",
+          "heading": false
         },
         {
           "term": "unrealizable laminations",
@@ -5488,6 +5488,10 @@
           "heading": false
         },
         {
+          "term": "ϕjk ϕij",
+          "heading": false
+        },
+        {
           "term": "triangle orbifold",
           "heading": false
         },
@@ -5497,10 +5501,6 @@
         },
         {
           "term": "kleinian manifolds",
-          "heading": false
-        },
-        {
-          "term": "orbifold structure",
           "heading": false
         }
       ],
@@ -5528,11 +5528,11 @@
           "heading": false
         },
         {
-          "term": "convex hull",
+          "term": "hyperbolic manifold",
           "heading": false
         },
         {
-          "term": "hyperbolic manifold",
+          "term": "convex hull",
           "heading": false
         },
         {
@@ -5544,11 +5544,11 @@
           "heading": false
         },
         {
-          "term": "train track",
+          "term": "dehn ﬁlling",
           "heading": false
         },
         {
-          "term": "dehn ﬁlling",
+          "term": "uncrumpled surface",
           "heading": false
         }
       ],

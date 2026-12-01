@@ -604,12 +604,12 @@
           "heading": true
         },
         {
-          "term": "ouville",
-          "heading": false
-        },
-        {
           "term": "chern-simons",
           "heading": true
+        },
+        {
+          "term": "ouville",
+          "heading": false
         }
       ],
       "extract": "8 [FKV01] L. D. Faddeev, R. M. Kashaev, and A. Y. Volkov, “Strongly coupled quantum discrete Li- ouville theory. I: Algebraic approach and dual- ity”. arXiv doi 3. State integrals for the quantized Chern-Simons invariant",
@@ -880,12 +880,12 @@
           "heading": false
         },
         {
-          "term": "asymptotics",
-          "heading": true
-        },
-        {
           "term": "gamma passes",
           "heading": false
+        },
+        {
+          "term": "asymptotics",
+          "heading": true
         },
         {
           "term": "point gamma",

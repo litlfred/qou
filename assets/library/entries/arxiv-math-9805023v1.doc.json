@@ -239,8 +239,8 @@
           "heading": false
         },
         {
-          "term": "n-extremal",
-          "heading": false
+          "term": "resolution",
+          "heading": true
         }
       ],
       "extract": "In case |t| > q 1 2 we see V t−1(x) is ℓ2 for k →∞by Lemma 2.2(ii). From now on we assume that |t| > q 1 2 . In case |t| ≥q−1 2 we moreover have that L is self-adjoint. The domain of L is given by {u ∈ℓ2(Z) | Lu ∈ℓ2(Z)}. In case, q 1 2 < |t| < q−1 2 , t̸ = ±1, the deﬁciency indices of L are (1, 1), so that all extensions of L to a self-adjoint operator are parametrised by U(1) = T. In this case, we ﬁx the",

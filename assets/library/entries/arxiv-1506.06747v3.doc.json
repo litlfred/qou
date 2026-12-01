@@ -500,11 +500,11 @@
           "heading": false
         },
         {
-          "term": "cross sections",
+          "term": "kernphysik",
           "heading": false
         },
         {
-          "term": "kernphysik",
+          "term": "cross sections",
           "heading": false
         },
         {
@@ -776,12 +776,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "subtraction function",
-          "heading": true
-        },
-        {
           "term": "unsubtracted dispersion",
           "heading": false
+        },
+        {
+          "term": "subtraction function",
+          "heading": true
         },
         {
           "term": "regge amplitude",
@@ -1285,11 +1285,11 @@
           "heading": false
         },
         {
-          "term": "cross section",
+          "term": "parameterization",
           "heading": false
         },
         {
-          "term": "parameterization",
+          "term": "cross section",
           "heading": false
         },
         {
@@ -2161,11 +2161,11 @@
           "heading": false
         },
         {
-          "term": "forward direction",
+          "term": "decompo sition",
           "heading": false
         },
         {
-          "term": "decompo sition",
+          "term": "forward direction",
           "heading": false
         },
         {
@@ -2388,11 +2388,11 @@
       "heading": true
     },
     {
-      "term": "self-energy diﬀerence",
+      "term": "proton compton",
       "heading": false
     },
     {
-      "term": "proton compton",
+      "term": "self-energy diﬀerence",
       "heading": false
     },
     {

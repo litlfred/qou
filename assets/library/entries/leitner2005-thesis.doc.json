@@ -436,11 +436,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "skewed-poisson structure",
+          "term": "poisson bracket",
           "heading": false
         },
         {
-          "term": "poisson bracket",
+          "term": "skewed-poisson structure",
           "heading": false
         },
         {
@@ -1066,11 +1066,11 @@
           "heading": false
         },
         {
-          "term": "formal variety",
+          "term": "iss",
           "heading": false
         },
         {
-          "term": "iss",
+          "term": "formal variety",
           "heading": false
         },
         {
@@ -1190,11 +1190,11 @@
           "heading": false
         },
         {
-          "term": "formal group",
+          "term": "fp-algebra",
           "heading": false
         },
         {
-          "term": "fp-algebra",
+          "term": "formal group",
           "heading": false
         },
         {
@@ -1305,11 +1305,11 @@
       "heading": true
     },
     {
-      "term": "non-commutative formal",
+      "term": "identify dist",
       "heading": false
     },
     {
-      "term": "identify dist",
+      "term": "non-commutative formal",
       "heading": false
     },
     {

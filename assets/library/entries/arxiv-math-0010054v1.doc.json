@@ -552,11 +552,11 @@
           "heading": false
         },
         {
-          "term": "square root",
+          "term": "orbit",
           "heading": false
         },
         {
-          "term": "orbit",
+          "term": "square root",
           "heading": false
         },
         {
@@ -604,11 +604,11 @@
           "heading": false
         },
         {
-          "term": "vector space",
+          "term": "λ3w",
           "heading": false
         },
         {
-          "term": "λ3w",
+          "term": "vector space",
           "heading": false
         }
       ],
@@ -1057,11 +1057,11 @@
           "heading": false
         },
         {
-          "term": "critical point",
+          "term": "nondegenerate transverse",
           "heading": false
         },
         {
-          "term": "nondegenerate transverse",
+          "term": "critical point",
           "heading": false
         },
         {
@@ -1160,12 +1160,12 @@
           "heading": false
         },
         {
-          "term": "surjectivity",
-          "heading": false
-        },
-        {
           "term": "derivative",
           "heading": true
+        },
+        {
+          "term": "surjectivity",
+          "heading": false
         },
         {
           "term": "d2f",
@@ -1569,11 +1569,11 @@
       "heading": false
     },
     {
-      "term": "vector space",
+      "term": "closed forms",
       "heading": false
     },
     {
-      "term": "closed forms",
+      "term": "ahler metric",
       "heading": false
     }
   ],

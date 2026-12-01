@@ -833,12 +833,12 @@
           "heading": false
         },
         {
-          "term": "tangent space",
-          "heading": false
-        },
-        {
           "term": "integrals",
           "heading": true
+        },
+        {
+          "term": "tangent space",
+          "heading": false
         },
         {
           "term": "moduli space",

@@ -769,11 +769,11 @@
           "heading": false
         },
         {
-          "term": "quantum",
+          "term": "standard",
           "heading": true
         },
         {
-          "term": "standard",
+          "term": "quantum",
           "heading": true
         }
       ],
@@ -1656,11 +1656,11 @@
           "heading": false
         },
         {
-          "term": "topological quantum",
+          "term": "quaternionic",
           "heading": false
         },
         {
-          "term": "quaternionic",
+          "term": "topological quantum",
           "heading": false
         },
         {

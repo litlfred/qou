@@ -194,11 +194,11 @@
           "heading": false
         },
         {
-          "term": "jordan algebra",
+          "term": "exceptional jordan",
           "heading": false
         },
         {
-          "term": "exceptional jordan",
+          "term": "jordan algebra",
           "heading": false
         },
         {
@@ -334,11 +334,11 @@
           "heading": false
         },
         {
-          "term": "tits",
+          "term": "lie algebras",
           "heading": false
         },
         {
-          "term": "lie algebras",
+          "term": "tits",
           "heading": false
         },
         {
@@ -374,23 +374,23 @@
           "heading": false
         },
         {
-          "term": "lie",
-          "heading": true
-        },
-        {
           "term": "mkern-4mu",
           "heading": false
+        },
+        {
+          "term": "lie",
+          "heading": true
         },
         {
           "term": "non-compact form",
           "heading": false
         },
         {
-          "term": "tits construction",
+          "term": "vert",
           "heading": false
         },
         {
-          "term": "vert",
+          "term": "tits construction",
           "heading": false
         }
       ],

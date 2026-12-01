@@ -504,11 +504,11 @@
           "heading": false
         },
         {
-          "term": "unipotent character",
+          "term": "monoidal trace",
           "heading": false
         },
         {
-          "term": "monoidal trace",
+          "term": "unipotent character",
           "heading": false
         },
         {
@@ -588,6 +588,10 @@
           "heading": false
         },
         {
+          "term": "category algc",
+          "heading": false
+        },
+        {
           "term": "tft valued",
           "heading": false
         },
@@ -605,10 +609,6 @@
         },
         {
           "term": "dualizable objects",
-          "heading": false
-        },
-        {
-          "term": "category alg",
           "heading": false
         }
       ],

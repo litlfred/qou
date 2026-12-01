@@ -883,11 +883,11 @@
           "heading": true
         },
         {
-          "term": "t2u",
+          "term": "hc-model",
           "heading": false
         },
         {
-          "term": "hc-model",
+          "term": "t2u",
           "heading": false
         }
       ],

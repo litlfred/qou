@@ -1938,11 +1938,11 @@
           "heading": false
         },
         {
-          "term": "irregular case",
+          "term": "difference equations",
           "heading": false
         },
         {
-          "term": "difference equations",
+          "term": "irregular case",
           "heading": false
         },
         {
@@ -2517,11 +2517,11 @@
           "heading": false
         },
         {
-          "term": "lemm",
+          "term": "cyclicvector",
           "heading": false
         },
         {
-          "term": "cyclicvector",
+          "term": "lemm",
           "heading": false
         }
       ],
@@ -2876,11 +2876,11 @@
           "heading": false
         },
         {
-          "term": "badquotient",
+          "term": "begin pmatrix",
           "heading": false
         },
         {
-          "term": "begin pmatrix",
+          "term": "badquotient",
           "heading": false
         }
       ],
@@ -3131,11 +3131,11 @@
           "heading": true
         },
         {
-          "term": "text ker",
+          "term": "underline text",
           "heading": false
         },
         {
-          "term": "underline text",
+          "term": "text ker",
           "heading": false
         }
       ],
@@ -4030,12 +4030,12 @@
           "heading": false
         },
         {
-          "term": "gevrey",
-          "heading": true
-        },
-        {
           "term": "ell leq",
           "heading": false
+        },
+        {
+          "term": "gevrey",
+          "heading": true
         },
         {
           "term": "label eqn",
@@ -4102,7 +4102,7 @@
           "heading": false
         },
         {
-          "term": "theo",
+          "term": "theta lambda",
           "heading": false
         }
       ],
@@ -4605,11 +4605,11 @@
           "heading": false
         },
         {
-          "term": "birkhoff-guenther normal",
+          "term": "leq delta",
           "heading": false
         },
         {
-          "term": "leq delta",
+          "term": "birkhoff-guenther normal",
           "heading": false
         }
       ],
@@ -4712,11 +4712,11 @@
           "heading": false
         },
         {
-          "term": "stokes phenomenon",
+          "term": "algebraicirregularity",
           "heading": false
         },
         {
-          "term": "algebraicirregularity",
+          "term": "stokes phenomenon",
           "heading": false
         },
         {
@@ -5478,11 +5478,11 @@
           "heading": false
         },
         {
-          "term": "diﬀerence",
+          "term": "isoformal",
           "heading": false
         },
         {
-          "term": "isoformal",
+          "term": "diﬀerence",
           "heading": false
         }
       ],
@@ -6037,12 +6037,12 @@
           "heading": false
         },
         {
-          "term": "glm",
-          "heading": false
-        },
-        {
           "term": "extensions",
           "heading": true
+        },
+        {
+          "term": "glm",
+          "heading": false
         }
       ],
       "extract": "We now assume E, F to be free of ﬁnite rank over K and accordingly identify them with M = (Km, ΦA), A ∈GLm(K) and N = (Kn, ΦB), B ∈GLn(K). An extension of N by M then takes the form R = (Km+n, ΦC), where C = \u0012 A U 0n,m B \u0013 for some rectangular matrix U ∈Matm,n(K); we shall write 150 APPENDIX A. CLASSIFICATION OF ISOGRADED FILTERED DIFFERENCE MODULES C = CU. The injection M →R and the projection R →N have as",
@@ -6133,8 +6133,8 @@
           "heading": false
         },
         {
-          "term": "moduli",
-          "heading": true
+          "term": "commutative",
+          "heading": false
         }
       ],
       "extract": "To simplify, herebelow, instead of saying “the functor F is represented by an aﬃne space over C (with dimension d)”, we shall say “the functor F is an aﬃne space over C (with dimension d)”. This is just the usual identiﬁcation of a scheme with the space it represents. Theorem A.6.1. — Assume that, for 1 ≤i < j ≤k, one has Hom(Pj, Pi) = 0 and that the C-module Ext(Pj, Pi) is free of ﬁnite rank δi,j. Then the functor",

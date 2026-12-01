@@ -441,11 +441,11 @@
           "heading": false
         },
         {
-          "term": "principal g-bundle",
+          "term": "fundamental categorical",
           "heading": false
         },
         {
-          "term": "fundamental categorical",
+          "term": "principal g-bundle",
           "heading": false
         },
         {
@@ -522,12 +522,12 @@
           "heading": false
         },
         {
-          "term": "principal",
-          "heading": true
-        },
-        {
           "term": "forall",
           "heading": false
+        },
+        {
+          "term": "principal",
+          "heading": true
         },
         {
           "term": "lie algebra",
@@ -1036,15 +1036,15 @@
           "heading": false
         },
         {
-          "term": "connection form",
-          "heading": false
-        },
-        {
           "term": "curvature form",
           "heading": false
         },
         {
           "term": "principal bundle",
+          "heading": false
+        },
+        {
+          "term": "lie group",
           "heading": false
         }
       ],
@@ -1783,11 +1783,11 @@
           "heading": false
         },
         {
-          "term": "orientation preserving",
+          "term": "aligned frac",
           "heading": false
         },
         {
-          "term": "aligned frac",
+          "term": "orientation preserving",
           "heading": false
         },
         {

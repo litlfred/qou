@@ -436,12 +436,12 @@
           "heading": false
         },
         {
-          "term": "trivial representation",
-          "heading": true
-        },
-        {
           "term": "space dua",
           "heading": false
+        },
+        {
+          "term": "trivial representation",
+          "heading": true
         }
       ],
       "extract": "Since the counit of a WHA is in general not an algebra map, weak Hopf algebras may be lacking of any 1-dimensional representation. Nevertheless the axioms ensure that any WHA $A$ has a distinguished representation providing a unit object for the (relaxed) monoidal category of left $A$-modules. We shall discuss this category in detail in \\cite{BNSzII}. Now we concentrate only on the properties of this representation.",
@@ -924,11 +924,11 @@
       "heading": false
     },
     {
-      "term": "dual dua",
+      "term": "ket eps",
       "heading": false
     },
     {
-      "term": "ket eps",
+      "term": "dual dua",
       "heading": false
     },
     {

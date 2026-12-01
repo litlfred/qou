@@ -446,11 +446,11 @@
           "heading": false
         },
         {
-          "term": "int sigma",
+          "term": "delta phi",
           "heading": false
         },
         {
-          "term": "delta phi",
+          "term": "int sigma",
           "heading": false
         }
       ],

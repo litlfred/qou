@@ -371,11 +371,11 @@
           "heading": false
         },
         {
-          "term": "ﬂat connections",
+          "term": "irred",
           "heading": false
         },
         {
-          "term": "irred",
+          "term": "ﬂat connections",
           "heading": false
         },
         {
@@ -559,12 +559,12 @@
           "heading": false
         },
         {
-          "term": "ﬂat connection",
-          "heading": false
-        },
-        {
           "term": "enhancement",
           "heading": true
+        },
+        {
+          "term": "ﬂat connection",
+          "heading": false
         }
       ],
       "extract": "SO(3)/SU(2) enhancement From the relation between T 6d irred and T DGG in (2.84), we understand the symmetry breaking mechanism of su(2)A to U(1)XA. For the symmetry breaking to happen, we need the su(2) moment map operator µ in T 6d irred theory. Otherwise, the su(2)A is not broken by the mechanism and the resulting T DGG is expected to have an su(2) symmetry. Therefore, we need to know when µ is absent. This",

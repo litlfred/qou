@@ -629,7 +629,7 @@
           "heading": false
         },
         {
-          "term": "laplacian",
+          "term": "cycle-rooted",
           "heading": false
         }
       ],
@@ -1232,15 +1232,15 @@
           "heading": false
         },
         {
-          "term": "conductances",
-          "heading": false
-        },
-        {
           "term": "det",
           "heading": false
         },
         {
           "term": "detd",
+          "heading": false
+        },
+        {
+          "term": "conductances",
           "heading": false
         },
         {
@@ -1292,11 +1292,11 @@
           "heading": true
         },
         {
-          "term": "circular planar",
+          "term": "detls",
           "heading": false
         },
         {
-          "term": "detls",
+          "term": "circular planar",
           "heading": false
         }
       ],
@@ -1483,11 +1483,11 @@
           "heading": false
         },
         {
-          "term": "same medial",
+          "term": "y-delta moves",
           "heading": false
         },
         {
-          "term": "y-delta moves",
+          "term": "same medial",
           "heading": false
         },
         {
@@ -1587,11 +1587,11 @@
           "heading": false
         },
         {
-          "term": "across",
+          "term": "potential",
           "heading": false
         },
         {
-          "term": "potential",
+          "term": "across",
           "heading": false
         }
       ],
@@ -1655,7 +1655,7 @@
           "heading": true
         },
         {
-          "term": "conductances",
+          "term": "conductance",
           "heading": false
         },
         {
@@ -1827,15 +1827,15 @@
           "heading": false
         },
         {
-          "term": "forests",
-          "heading": false
-        },
-        {
           "term": "surfaces",
           "heading": true
         },
         {
           "term": "response",
+          "heading": false
+        },
+        {
+          "term": "forests",
           "heading": false
         }
       ],
@@ -1867,7 +1867,7 @@
           "heading": false
         },
         {
-          "term": "reconstruction",
+          "term": "embe",
           "heading": false
         }
       ],
@@ -2059,7 +2059,7 @@
           "heading": false
         },
         {
-          "term": "strip",
+          "term": "network",
           "heading": false
         }
       ],
@@ -2574,11 +2574,11 @@
           "heading": false
         },
         {
-          "term": "cclw order",
+          "term": "homology class",
           "heading": false
         },
         {
-          "term": "homology class",
+          "term": "cclw order",
           "heading": false
         },
         {
@@ -2782,7 +2782,7 @@
       "heading": true
     },
     {
-      "term": "bundle laplacian",
+      "term": "medial strands",
       "heading": true
     }
   ],

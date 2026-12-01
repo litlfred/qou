@@ -888,7 +888,7 @@
           "heading": false
         },
         {
-          "term": "bigg",
+          "term": "mathbf otimes",
           "heading": false
         }
       ],
@@ -1354,7 +1354,7 @@
           "heading": false
         },
         {
-          "term": "asymptotic expansion",
+          "term": "langle rangle",
           "heading": false
         }
       ],
@@ -1936,11 +1936,11 @@
           "heading": false
         },
         {
-          "term": "label bianalnegliampli",
+          "term": "theta mathrm",
           "heading": false
         },
         {
-          "term": "theta mathrm",
+          "term": "label bianalnegliampli",
           "heading": false
         },
         {

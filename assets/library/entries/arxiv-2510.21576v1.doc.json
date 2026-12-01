@@ -312,12 +312,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "cross section",
-          "heading": true
-        },
-        {
           "term": "boldsymbol prime",
           "heading": false
+        },
+        {
+          "term": "cross section",
+          "heading": true
         },
         {
           "term": "diff cross",
@@ -892,11 +892,11 @@
           "heading": false
         },
         {
-          "term": "alamos national",
+          "term": "gev",
           "heading": false
         },
         {
-          "term": "gev",
+          "term": "alamos national",
           "heading": false
         },
         {

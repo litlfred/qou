@@ -233,11 +233,11 @@
           "heading": false
         },
         {
-          "term": "ravi",
+          "term": "discretization",
           "heading": false
         },
         {
-          "term": "discretization",
+          "term": "ravi",
           "heading": false
         }
       ],
@@ -536,11 +536,11 @@
           "heading": false
         },
         {
-          "term": "discrete primal",
+          "term": "primal triangle",
           "heading": false
         },
         {
-          "term": "primal triangle",
+          "term": "discrete primal",
           "heading": false
         },
         {
@@ -584,11 +584,11 @@
           "heading": false
         },
         {
-          "term": "ﬂows",
+          "term": "discretization",
           "heading": false
         },
         {
-          "term": "discretization",
+          "term": "ﬂows",
           "heading": false
         },
         {
@@ -980,12 +980,12 @@
           "heading": true
         },
         {
-          "term": "boundary contribution",
-          "heading": true
-        },
-        {
           "term": "incompressible ﬂow",
           "heading": false
+        },
+        {
+          "term": "boundary contribution",
+          "heading": true
         },
         {
           "term": "unstructured staggered",

@@ -801,11 +801,11 @@
           "heading": false
         },
         {
-          "term": "captionsetup width",
+          "term": "emph ordered",
           "heading": false
         },
         {
-          "term": "emph ordered",
+          "term": "captionsetup width",
           "heading": false
         },
         {
@@ -841,7 +841,7 @@
           "heading": false
         },
         {
-          "term": "vertex",
+          "term": "goerner",
           "heading": false
         }
       ],
@@ -1865,11 +1865,11 @@
           "heading": false
         },
         {
-          "term": "distinct vertices",
+          "term": "v0v",
           "heading": false
         },
         {
-          "term": "v0v",
+          "term": "distinct vertices",
           "heading": false
         }
       ],
@@ -2093,7 +2093,7 @@
           "heading": false
         },
         {
-          "term": "diamond coordinates",
+          "term": "n-decoration",
           "heading": false
         }
       ],

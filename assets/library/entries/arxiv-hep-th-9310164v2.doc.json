@@ -174,11 +174,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "iterated natural",
+          "term": "iterated functors",
           "heading": false
         },
         {
-          "term": "iterated functors",
+          "term": "iterated natural",
           "heading": false
         },
         {
@@ -474,7 +474,7 @@
           "heading": false
         },
         {
-          "term": "data deﬁning",
+          "term": "trace maps",
           "heading": false
         }
       ],
@@ -847,11 +847,11 @@
       "heading": false
     },
     {
-      "term": "iterated natural",
+      "term": "iterated functor",
       "heading": false
     },
     {
-      "term": "iterated functor",
+      "term": "iterated natural",
       "heading": false
     }
   ],
