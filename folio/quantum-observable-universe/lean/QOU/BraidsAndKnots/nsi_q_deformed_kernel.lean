@@ -3,6 +3,7 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic
 import HeckeTemperleyLieb.QIntegerCanonical
+import QOU.Core.QStep
 
 /-!
 # QOU.BraidsAndKnots.nsi_q_deformed_kernel — Algebraic Ordered-Field Core (`qou-dk7p`)
@@ -28,7 +29,7 @@ The `Filter.Tendsto ... Filter.atTop` specialisation over `ℝ` lives in
 namespace QOU.BraidsAndKnots
 
 /-- Substrate `q`-Planck constant `ℏ_q = 1 − q⁻¹` over a field `K`. -/
-def hbarQ {K : Type*} [Field K] (q : K) : K := 1 - q⁻¹
+def hbarQ {K : Type*} [Field K] (q : K) : K := QOU.Core.QStep.stepBwd q⁻¹
 
 /-- The `q`-integer `[2]_q = q + q⁻¹` over a field `K`. -/
 def qInt2 {K : Type*} [Field K] (q : K) : K := q + q⁻¹

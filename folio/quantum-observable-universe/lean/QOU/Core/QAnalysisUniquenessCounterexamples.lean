@@ -72,7 +72,7 @@ noncomputable section
 /-- A pentagon-satisfying `QDilogarithm ℕ` whose `Li2` first component is
     `c`.  Every field other than `Li2` is independent of `c`, and
     `pentagon` holds because `Li2_eval` is constantly `0`. -/
-def dilog (c : ℕ) : QDilogarithm ℕ where
+def qDilogWitness (c : ℕ) : QDilogarithm ℕ where
   Li2 := (c, 0)
   log_q := 0
   Li2_eval := fun _ => 0
@@ -106,14 +106,14 @@ def qlog (c : ℕ) : QLogarithm ℕ where
 /-! ## §2  The five uniqueness refutations -/
 
 /-- **`QDilogarithm.unique_axiom` is false**, and so is its verbatim twin
-    `QDilogarithm.unique_up_to_shift_axiom`: `dilog 0` and `dilog 1`
+    `QDilogarithm.unique_up_to_shift_axiom`: `qDilogWitness 0` and `qDilogWitness 1`
     agree on `log_q`, `mul`, `compl` and `div` and differ in `Li2.1`. -/
 theorem not_qDilogarithm_unique :
     ¬ (∀ {H : Type} [Add H] (L₁ L₂ : QDilogarithm H),
         L₁.log_q = L₂.log_q → L₁.mul = L₂.mul → L₁.compl = L₂.compl →
         L₁.div = L₂.div → L₁.Li2.1 = L₂.Li2.1) := by
   intro h
-  exact absurd (h (dilog 0) (dilog 1) rfl rfl rfl rfl) (by decide)
+  exact absurd (h (qDilogWitness 0) (qDilogWitness 1) rfl rfl rfl rfl) (by decide)
 
 /-- **`QExponential.unique_axiom` is false** -- in both files that
     declared it: `qexp 0` and `qexp 1` agree on `coprod`, `counit` and

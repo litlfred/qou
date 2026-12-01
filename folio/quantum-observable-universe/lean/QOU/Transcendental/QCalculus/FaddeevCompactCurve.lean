@@ -1,5 +1,5 @@
 import QOU.Transcendental.QCalculus.FaddeevRatioPeriodic
-import MathlibExt.DoublyPeriodicLiouville
+import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal
 
 /-!
 # Faddeev–Volkov rigidity against a compact-curve function class

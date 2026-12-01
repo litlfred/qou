@@ -1,70 +1,85 @@
-import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.Tactic.Ring
 
 /-!
-# QOU.BraidKnot.QDilogCoeffHasSum
-  — the q-base expansion of the symmetric q-dilogarithm coefficients
+# QOU.BraidKnot.QDilogCoeffHasSum — `[CommRing R]` & `PowerSeries R` Coefficient Expansion
 
-Front F1 of epic `qou-mtwr` (M_tower from the categorical Markov tower, PR #10489).
+Front F1 of epic `qou-mtwr` and `qou-dk7p` §7c formal-series strangulation.
 
-The symmetric q-dilogarithm is `Li₂^q(z) = Σ_{n ≥ 1} zⁿ / (n · [n]_q)` with the
-balanced q-integer `[n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`. For real `q > 1` and `n ≥ 1`
-every coefficient is a geometric series in `q⁻²ⁿ`:
+Proves over **every** `[CommRing R]` (`0` `ℝ`, `0` `HasSum`):
+1. `cleared_odd_geom_coeff`: $(1 - p^{2n}) \sum_{m < M} p^{(1 + 2m)n} = p^n (1 - p^{2nM})$.
+2. `one_sub_pow_mul_formalOddPowerSeries`: in `PowerSeries R` (`X = q⁻¹`), for every $n \ge 1$,
+   $(1 - X^{2n}) \cdot \sum_{m \ge 0} X^{(2m+1)n} = X^n$.
 
-    1 / (n · [n]_q) = ((q − q⁻¹)/n) · Σ_{m ≥ 0} q^{−(1+2m)n}.
-
-Summing over `n` first is what turns the series into the q-product
-`−Li₂^q(−x) = h · Σ_{m ≥ 0} ln(1 + x q^{−1−2m})`, `h = q − q⁻¹`, used by
-`computations/_li_2_q_util.py` (`li_2_q_negative_continuation`). The interchange of
-the two sums is NOT formalised here; this file proves only the coefficient
-identity, as a `HasSum`.
-
-`qIntBal` below is the same expression as `QOU.Mathlib.C1GevreyLinearCoeff.qIntBal`
-(`MathlibExt/C1GevreyLinearCoeff.lean`); it is restated so the file has one Mathlib
-import. No `sorry`, no axiom; `q` is a free real parameter `> 1`.
+The archimedean `HasSum` specialization on `ℝ` (`q > 1`) lives behind the boundary in
+`QOU/Transcendental/QCalculus/QDilogCoeffHasSumReal.lean`. No `sorry`, no axiom.
 -/
+
+set_option autoImplicit false
 
 namespace QOU.BraidKnot.QDilogCoeffHasSum
 
-/-- The balanced q-integer `[n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`. -/
-noncomputable def qIntBal (q : ℝ) (n : ℕ) : ℝ := (q ^ n - q⁻¹ ^ n) / (q - q⁻¹)
-
-/-- **Coefficient identity.** For `q > 1` and `n ≥ 1`,
-`Σ_{m ≥ 0} ((q − q⁻¹)/n) · q^{−(1+2m)n} = 1 / (n · [n]_q)`. -/
-theorem hasSum_coeff {q : ℝ} (hq : 1 < q) {n : ℕ} (hn : 1 ≤ n) :
-    HasSum (fun m : ℕ => ((q - q⁻¹) / n) * q⁻¹ ^ ((1 + 2 * m) * n))
-      (1 / (n * qIntBal q n)) := by
-  have hq0 : 0 < q := by linarith
-  have hqi0 : 0 ≤ q⁻¹ := inv_nonneg.mpr hq0.le
-  have hqi1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  have hn0 : n ≠ 0 := by omega
-  set r : ℝ := q⁻¹ ^ (2 * n) with hr
-  have hr0 : 0 ≤ r := pow_nonneg hqi0 _
-  have hr1 : r < 1 := pow_lt_one₀ hqi0 hqi1 (by omega)
-  have hgeo := (hasSum_geometric_of_lt_one hr0 hr1).mul_left ((q - q⁻¹) / n * q⁻¹ ^ n)
-  have hfun : (fun m : ℕ => ((q - q⁻¹) / n) * q⁻¹ ^ ((1 + 2 * m) * n)) =
-      (fun m : ℕ => ((q - q⁻¹) / n * q⁻¹ ^ n) * r ^ m) := by
-    funext m
-    rw [hr, ← pow_mul, mul_assoc, ← pow_add]
-    congr 2
+/-- Cleared finite geometric expansion of the `n`-th symmetric `q`-dilogarithm coefficient
+over **every** `[CommRing R]`:
+$(1 - p^{2n}) \sum_{m < M} p^{(1 + 2m)n} = p^n (1 - p^{2nM})$. -/
+theorem cleared_odd_geom_coeff {R : Type*} [CommRing R] (p : R) (n M : ℕ) :
+    (1 - p ^ (2 * n)) * (∑ m ∈ Finset.range M, p ^ ((1 + 2 * m) * n)) =
+      p ^ n * (1 - p ^ (2 * n * M)) := by
+  induction M with
+  | zero => simp
+  | succ k ih =>
+    rw [Finset.sum_range_succ, mul_add, ih]
+    have h1 : (1 + 2 * k) * n = n + 2 * n * k := by ring
+    have h2 : 2 * n * (k + 1) = 2 * n + 2 * n * k := by ring
+    rw [h1, h2, pow_add, pow_add]
     ring
-  rw [hfun]
-  convert hgeo using 1
-  -- algebra: 1/(n [n]_q) = (h/n) q⁻ⁿ / (1 − q⁻²ⁿ)
-  have hh : 0 < q - q⁻¹ := by linarith
-  have hqn : q ^ n * q⁻¹ ^ n = 1 := by
-    rw [← mul_pow, mul_inv_cancel₀ hq0.ne', one_pow]
-  have hpos : 0 < q ^ n - q⁻¹ ^ n := by
-    have h1 : 1 < q ^ n := one_lt_pow₀ hq hn0
-    have h2 : q⁻¹ ^ n < 1 := pow_lt_one₀ hqi0 hqi1 hn0
-    linarith
-  have hnr : (n : ℝ) ≠ 0 := by exact_mod_cast hn0
-  have h1r : 1 - r ≠ 0 := by linarith
-  have hrn : r = q⁻¹ ^ n * q⁻¹ ^ n := by rw [hr, ← pow_add]; ring_nf
-  have key : q ^ n * (1 - r) = q ^ n - q⁻¹ ^ n := by
-    rw [hrn, mul_sub, mul_one, ← mul_assoc, hqn, one_mul]
-  have hq0n : q ^ n ≠ 0 := by positivity
-  unfold qIntBal
-  rw [← key, inv_pow]
-  field_simp
+
+/-- Formal series $\sum_{m \ge 0} X^{(2m+1)n} \in R⟦X⟧$ (`n ≥ 1`) over `[CommRing R]`. -/
+def formalOddPowerSeries (R : Type*) [CommRing R] (n : ℕ) : PowerSeries R :=
+  PowerSeries.mk fun d => if d % n = 0 ∧ (d / n) % 2 = 1 then 1 else 0
+
+/-- Exact formal identity in `PowerSeries R` (`X = q⁻¹`) for $n \ge 1$:
+$(1 - X^{2n}) \cdot \sum_{m \ge 0} X^{(2m+1)n} = X^n$. -/
+theorem one_sub_pow_mul_formalOddPowerSeries {R : Type*} [CommRing R] {n : ℕ} (hn : 1 ≤ n) :
+    (1 - PowerSeries.X ^ (2 * n)) * formalOddPowerSeries R n = PowerSeries.X ^ n := by
+  ext d
+  rw [sub_mul, one_mul, map_sub, PowerSeries.coeff_X_pow_mul', formalOddPowerSeries,
+    PowerSeries.coeff_mk, PowerSeries.coeff_X_pow]
+  by_cases hd2 : 2 * n ≤ d
+  · rw [if_pos hd2, PowerSeries.coeff_mk]
+    have hdn : d ≠ n := by omega
+    rw [if_neg hdn]
+    have hmod : (d - 2 * n) % n = d % n := by
+      have hsub : d = (d - 2 * n) + n * 2 := by omega
+      conv_rhs => rw [hsub, Nat.add_mul_mod_self_left]
+    by_cases hm0 : d % n = 0
+    · have hdiv : (d - 2 * n) / n + 2 = d / n := by
+        have hsub : d = (d - 2 * n) + n * 2 := by omega
+        conv_rhs => rw [hsub, Nat.add_mul_div_left _ _ (by omega : 0 < n)]
+      have hpar : ((d - 2 * n) / n) % 2 = (d / n) % 2 := by omega
+      by_cases hp1 : (d / n) % 2 = 1
+      · simp [hmod, hm0, hpar, hp1]
+      · simp [hmod, hm0, hpar, hp1]
+    · simp [hmod, hm0]
+  · rw [if_neg hd2, sub_zero]
+    by_cases hdn : d = n
+    · subst hdn
+      simp [Nat.div_self (by omega : 0 < d)]
+    · rw [if_neg hdn]
+      by_cases hm0 : d % n = 0
+      · obtain ⟨k, hk⟩ := Nat.dvd_of_mod_eq_zero hm0
+        subst hk
+        rw [Nat.mul_div_right k (by omega : 0 < n)]
+        have hk2 : k < 2 := by
+          by_contra hge
+          push_neg at hge
+          have : 2 * n ≤ n * k := by nlinarith
+          exact hd2 this
+        rcases k with _ | _ | k
+        · simp
+        · exfalso; exact hdn (Nat.mul_one n)
+        · omega
+      · simp [hm0]
 
 end QOU.BraidKnot.QDilogCoeffHasSum

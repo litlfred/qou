@@ -3,6 +3,7 @@ import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import QOU.Core.QStep
 
 /-!
 # Pion words from the typed crossing operator: closed forms, mirror = bar, and the forced C-average
@@ -42,7 +43,7 @@ def mul (h : K) (x y : K × K) : K × K :=
 def tr (z : K) (x : K × K) : K := x.1 + x.2 * z
 
 /-- `h = q − q⁻¹`. -/
-def hq (q : K) : K := q - q⁻¹
+def hq (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
 
 /-- Convention-D Ocneanu parameter `z_D = q³/(q²+1)`. -/
 def zD (q : K) : K := q ^ 3 / (q ^ 2 + 1)

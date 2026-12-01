@@ -1,5 +1,6 @@
 import QOU.Core.ReebHamiltonianChartBridge
 import QOU.Core.AffineCausalityCone
+import QOU.Transcendental.Core.CategoricalHamiltonianLegendreReal
 
 /-!
 # Archimedean half of the Reeb ↔ Legendre Hamiltonian bridge

@@ -451,7 +451,7 @@ theorem kashaevSurreal_volume_transcendental_of_gpc
     {K : Type*} [SurrealField K]
     {KnotType : Type} (kashaevLogModulus : KnotType → K) (vol : KnotType → ℝ)
     (k41 k52 : KnotType) (catalanG : ℝ)
-    [hk : KashaevSurreal K KnotType kashaevLogModulus vol]
+    [hk : KashaevSurreal K Real.pi KnotType kashaevLogModulus vol]
     [GrothendieckPeriodConjecture ℝ
       (qouFourKnotMotiveWitness Real.pi (vol k41) catalanG (vol k52))] :
     Transcendental ℚ

@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Real.Basic
+import MathlibExt.QStep
 
 /-!
 # QOU.BraidsKnots.skein_mass_from_linking
@@ -108,7 +109,7 @@ A definition rather than a data field with a `hbar_q_def` hypothesis: as a
 field an instance chooses `hbar_q` and the constraint merely records the
 choice, whereas here the manuscript's relation holds by construction. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/skein-mass-from-linking.md
-noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
+noncomputable def hbarQ (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd q⁻¹
 
 /-- **The claim of `lem:skein-mass-from-linking`**, as a proposition over
 caller-supplied data:
