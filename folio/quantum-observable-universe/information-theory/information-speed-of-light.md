@@ -5,3 +5,5 @@ $$
   =  \frac{q^{-1}}{1 - q^{-1}}
   =  \frac{1}{q - 1}.
 $$
+
+Equivalently $c_q = 1/\Delta_+$, the inverse of the forward [$q$-step](#def:q-step), whereas the Reeb tick $t_P = 1/\Delta_-$ uses the backward step.
