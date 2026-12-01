@@ -16,7 +16,12 @@ Formalised first: `QOU/Nuclear/SymmetryEnergyShape.lean`. Probe: `computations/p
 | `normalised_ratio_scale_invariant` | φ(1)φ(W†W)/φ(W)² is invariant under φ → cφ | The sector weight count C(N,k) is the normaliser of the T_z-sector state, so it **cancels** from R̂_k. The multiplicity can enter M(W) only through *which* blocks the state averages over, never as an additive ln C(N,k) |
 | `braid_channel_needed_writhe` | κe/(N(N−1)) ≥ c/A ⇔ e ≥ 3c(3A−1)/κ (N = 3A) | The writhe a braid word would need to reach a given symmetry coefficient |
 
-These sit alongside the existing `IsospinWeightMultiplicity` (the weight count is Gaussian in T_z with variance ∝ N) and `IsospinTwistWrithe` (#9747).
+**Prior corpus (not restated):**
+- `IsospinWeightMultiplicity`: the weight count is Gaussian in T_z, with variance ∝ N.
+- `IsospinCountLogShape` (route F, `docs/audits/2026-11-29-nucleus-routes-formalised.md`): two-sided bounds on ln(count), which has the shape −(N−Z)²/(6A)·(1 + O(\|N−Z\|/A)). It names the energy map as the hypothesis class `FlavourCountEnergy`, with no corpus instance, and leaves open (**[S]**) whether any trace functional realises it.
+- `IsospinTwistWrithe` (#9747).
+
+**New here:** `normalised_ratio_scale_invariant` answers that [S] item for the adopted M(W). It does **not** realise it additively, because the count is the normaliser of the sector state and cancels from R̂_k. The (2/3)·T²/A below is that file's −(N−Z)²/(6A) in T notation. The bond identities assume characteristic 0 (`[CharZero K]`); they are false in characteristic 2.
 
 ## Route 1: block multiplicity
 
