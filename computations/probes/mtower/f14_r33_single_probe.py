@@ -91,10 +91,21 @@ def main():
     import mass_at_3A_proper as M
 
     def fq(x, qq):
+        """f_q(x) = h Sum_m ln(1 + x q^-(2m+1)): terms with x q^-(2m+1) > 1/2 summed directly, the rest by the
+        exact series Sum_j (-1)^(j+1) y^j / (j (1 - q^-2j)) (|y| <= 1/2). mp.nsum alone fails for x > 1 near q = 1."""
         if qq == 1:
             return -mp.polylog(2, -x)
         hq = qq - 1 / qq
-        return hq * mp.nsum(lambda m: mp.log(1 + x * qq ** (-(2 * m + 1))), [0, mp.inf])
+        tot, m = mp.mpf(0), 0
+        while x * qq ** (-(2 * m + 1)) > mp.mpf(1) / 2:
+            tot += mp.log(1 + x * qq ** (-(2 * m + 1)))
+            m += 1
+        y = x * qq ** (-(2 * m + 1))
+        tot += mp.nsum(lambda j: (-1) ** (j + 1) * y ** j / (j * (1 - qq ** (-2 * j))), [1, mp.inf])
+        return hq * tot
+
+    print("  f_q check at q0 (production f vs the split series): "
+          + "  ".join(f"x = {x}: {e(f(mp.mpf(x)) - fq(mp.mpf(x), q), 3)}" for x in ("0.3", "1", "20", "1e4")))
 
     def run(qq, kmax):
         E.set_q(mp.nstr(qq, 90))
@@ -128,7 +139,7 @@ def main():
         print(f"  k = {k}: kappa(R33) = {e(rf / r1, 12)}  kappa(R33^2) = {e(rf / r2, 12)}  "
               f"w_k[f(R^_W) - f(prod R^)]: R33 {e(w(k) * (f(r1) - f(rf)))}  R33^2 {e(w(k) * (f(r2) - f(rf)))}")
     print("\n== 2H q -> 1 (k = 1; nucleon words rebuilt at each q; f at that q) ==")
-    for qq in (q, mp.mpf("1.01"), mp.mpf("1.001"), mp.mpf("1.0001"), mp.mpf("1.00001")):
+    for qq in (q, mp.mpf("1.01"), mp.mpf("1.001"), mp.mpf("1.0001"), mp.mpf("1.00001")):  # f at that q
         (_, rf, r1, r2), = run(qq, 1)
         wq = 1  # w_1 = [2]/[2] = 1 at every q
         print(f"  q = {e(qq, 8)}: kappa(R33) = {e(rf / r1, 12)}  kappa(R33^2) = {e(rf / r2, 12)}  "
