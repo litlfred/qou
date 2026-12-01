@@ -33,3 +33,5 @@ q0 = 1.109978582751380807591669; mirror d -> -h - d; k = 1 by the TL route (per-
     ppn(3He)    B3-Bor: t_1 =   -0.858728993  c_1 =     0.76772204  wr =     7  sig(coupler) = 0  rho_1 = R^/prod R^ = 2.04543724  ln rho = 0.715612  Delta|t| = 0.480946
     ppn(3He)    B3-Com: t_1 =   -0.858728993  c_1 =     0.76772204  wr =     7  sig(coupler) = 0  rho_1 = R^/prod R^ = 2.04543724  ln rho = 0.715612  Delta|t| = 0.480946
     ppn(3He)  f2c-bond: t_1 =   -0.833151772  c_1 =    0.346391863  wr =     7  sig(coupler) = 0  rho_1 = R^/prod R^ = 0.996774692  ln rho = -0.00323052  Delta|t| = 0.455369
+   pnpn(4He)        T1: t_1 =           -1.0  c_1 =    0.693198343  wr =   116  sig(coupler) = 55  rho_1 = R^/prod R^ = 0.51648946  ln rho = -0.6607  Delta|t| = 0.646172
+   pnpn(4He)        T2: t_1 =   -0.999999993  c_1 =    0.415542513  wr =    62  sig(coupler) = 27  rho_1 = R^/prod R^ = 0.524508101  ln rho = -0.645294  Delta|t| = 0.646172

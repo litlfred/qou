@@ -63,3 +63,14 @@ complete; the run then stopped on a spherogram error, a signature of a split dia
    coincide, as seen. The first-listed coupler is kept: T1 before T2, B3-Bor before B3-Com. Rows are still printed.
 3. Signature of a split braid closure is computed additively over its split components (runs of connected
    generators).
+
+## Amendment 2 (2026-12-01): formalise first (owner, owner-rulings #10604)
+
+`computations/probes/mtower/f14b2_torsion.lean` defines the measures and proves their basic properties. It is sorry-free and depends only on
+propext, Classical.choice and Quot.sound.
+- `mirror` is an involution and commutes with concatenation and shift; it fixes the midpoint letter.
+- `wr` is additive and mirror-odd.
+- `T` and `tRel` are mirror-odd and vanish on amphichiral words; `|tRel| ≤ 1`.
+- `T` is bilinear, not additive, under a multiplicative split union (`T_split`).
+- The log-chirality is additive under split union (`logChi_split`); `c_k` is this log-chirality with J = R̂.
+No measure, test or decision rule changes. No fitted or selected quantity is added.
