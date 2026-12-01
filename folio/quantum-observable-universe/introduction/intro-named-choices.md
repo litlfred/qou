@@ -40,7 +40,7 @@ Each named choice below, numbered N1 to N29, is adopted rather than derived. Its
 
 **Gravity.**
 
-27. **N27**: the gravity term is taken to be the Palatini four-form $\tfrac12\,\varepsilon_{abcd}\, e^a \wedge e^b \wedge R^{cd}$, with a central frame; this is a choice, not derived from the categorical action ([trace-reversal contraction](#prop:palatini-trace-reversal)).
+27. **N27**: the gravity term is taken to be the Palatini four-form $\tfrac14\,\varepsilon_{abcd}\, e^a \wedge e^b \wedge R^{cd}$, with a central frame; this is a choice, not derived from the categorical action ([trace-reversal contraction](#prop:palatini-trace-reversal)).
 
 29. **N29**: the categorical gravity term $\mathrm{tr}(q \cdot R_{\int})$ is the Palatini four-form of N27; this reads in a rank-four frame with its volume form, reads $\mathrm{tr}_A R_{\int}$ as the scalar curvature, and takes $q$ as the normalisation. It is a choice: the axioms supply no such frame ([variational equations](#prop:variational-equations)).
 
