@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+qou-gg-cli",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-01T00:03:20.101892+00:00",
-  "commitSha": "58256810215bf2291b3a7a3577dc071506cbbfcb",
+  "computedAt": "2026-12-01T00:11:18.875982+00:00",
+  "commitSha": "2c628aee207407a41005165e787a4621a921f40c",
   "assertions": [
     {
       "name": "q0_and_e0_match_mpmath_80dps",
@@ -6229,11 +6229,11 @@
     "upstream_witness_hashes": [
       {
         "path": "gg-deuteron-bond.witness.json",
-        "sha256": "f3a75e93a5d5b3590831cd1c63cb4de81286b687e9e38511592c50a3a375841e",
-        "size_bytes": 9674,
-        "commitSha": "58256810215bf2291b3a7a3577dc071506cbbfcb",
-        "scriptCommitSha": "0b134b8de30f36a350b3bdabc73de54b3dc79431",
-        "computedAt": "2026-12-01T00:01:10.156587+00:00"
+        "sha256": "21d99eb9cffd1a8d0372273b14df2d133c7ceebc15359021955e7fbb5e444a35",
+        "size_bytes": 9571,
+        "commitSha": "7692cdf8deeffe09236033935725458b43868f5d",
+        "scriptCommitSha": "7692cdf8deeffe09236033935725458b43868f5d",
+        "computedAt": "2026-11-27T18:57:40.801219+00:00"
       }
     ]
   },
