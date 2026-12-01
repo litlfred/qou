@@ -144,7 +144,6 @@ import BraidKnotOctonion.JonquiereCyclotomicTateRationality
 import BraidKnotOctonion.CyclotomicOrbitSumAllDepths
 import BraidKnotOctonion.CyclotomicDimensionSynthesisAllDepths
 import QOU.BraidsAndKnots.QHeckeSeminormalCharacterClosure
-import QOU.Transcendental.BraidKnotOctonion.BringTrilogImaginaryTateRational
 import BraidKnotOctonion.Cl3Zeta5OrbitSum
 import BraidKnotOctonion.BringTrilogDepth3Witness
 import BraidKnotOctonion.Cl3Zeta5GeometricRealization
@@ -154,7 +153,6 @@ import BraidKnotOctonion.KeystonePerronFrobeniusGroundState
 import BraidKnotOctonion.KeystonePFTwoBlockWitness
 import BraidKnotOctonion.KeystonePFGroundStateIsingInstance
 import BraidKnotOctonion.KeystoneValueMapSynthesis
-import QOU.BraidsAndKnots.Cl3Zeta5PslqIndependence
 import QOU.BraidsAndKnots.KnotIndexedConvolutionGrid
 import QOU.BraidsAndKnots.ConfinedParticle
 import QOU.BraidsAndKnots.ConfinementCategory

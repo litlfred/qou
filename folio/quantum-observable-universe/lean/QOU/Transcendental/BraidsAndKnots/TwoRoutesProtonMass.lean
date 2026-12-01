@@ -181,7 +181,7 @@ theorem mpOverMe_factored (G : ℝ) :
     universal scalar, and only ONE effective crossing carries the
     operator-valued binding information. -/
 -- Ref: [iwahori1964] https://doi.org/10.1007/BF01691006
-theorem averaged_crossing_squared_scalar (q : ℝ) (hq : q ≠ 0)
+theorem averaged_crossing_squared_scalar (q : ℝ) (_hq : q ≠ 0)
     (σ : ℝ) (hecke : σ ^ 2 = (q - 1/q) * σ + 1) :
     (σ - (q - 1/q) / 2) ^ 2 = 1 + (q - 1/q) ^ 2 / 4 := by
   have h_def : q - 1/q = q - 1/q := rfl

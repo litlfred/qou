@@ -356,7 +356,6 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Reindex
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
 import QOU.Transcendental.BraidsAndKnots.Flat2D
-import QOU.BraidsAndKnots.FuchsianAnalytic
 import QOU.BraidsAndKnots.FuchsianConvergence
 import QOU.BraidsAndKnots.FuchsianFormal
 import QOU.Transcendental.BraidsAndKnots.FuchsianParam
@@ -887,7 +886,6 @@ import BraidKnotOctonion.CentralIdempotentLaurent
 import BraidKnotOctonion.ContentSqSumBridge
 import BraidKnotOctonion.PlancherelSnDataGeneral
 import BraidKnotOctonion.KeystoneDefectGeneral
-import QOU.BraidsAndKnots.KeystoneN5LevelSixSuffices
 import BraidKnotOctonion.SecondMomentKernelVanishes
 import QOU.Confinement.FlavorDressing
 import QOU.MassTheory.ArchimedeanMassFormula
@@ -2441,3 +2439,39 @@ import QOU.Transcendental.MassTheory.A4InterfaceMagnitude
 import QOU.Transcendental.MassTheory.BlockMeasureBindingFormArchimedean
 import QOU.Transcendental.MassTheory.RelativeReebDatum
 import QOU.Transcendental.MassTheory.KohnoTwoPoint
+
+-- Batch W3b QOU/BraidsAndKnots transcendental strangulation (qou-dk7p)
+import QOU.Transcendental.BraidsAndKnots.FuchsianAnalytic
+import QOU.Transcendental.BraidsAndKnots.KeystoneN5LevelSixSuffices
+import QOU.Transcendental.BraidKnotOctonion.BringTrilogImaginaryTateRational
+import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
+import QOU.BraidsAndKnots.QBetaCanonicalMarkovWeightsInstance
+import QOU.BraidsAndKnots.QBetaDeltaTauSurrogateOrder2
+import QOU.BraidsAndKnots.SubstrateEWHypotheses
+import QOU.BraidsAndKnots.HiggsCategoricalMassFormula
+import QOU.BraidsAndKnots.mobius_frobenius_kernel
+import QOU.BraidsAndKnots.nsi_q_deformed_kernel
+import QOU.BraidsAndKnots.eigenvalue_product_expansion
+import QOU.Transcendental.BraidsAndKnots.Cl3Zeta5PslqIndependence
+import QOU.Transcendental.BraidsAndKnots.BondCutSymmetryLogBound
+import QOU.Transcendental.BraidsAndKnots.BondCutSymmetryFibreTowerBound
+import QOU.Transcendental.BraidsAndKnots.BondCutSymmetryNoSignDefiniteLogBound
+import QOU.Transcendental.BraidsAndKnots.BringFiberActionInstance
+import QOU.Transcendental.BraidsAndKnots.BarSymmetricBarAntiSymmetricIdentities
+import QOU.Transcendental.BraidsAndKnots.BindingScaleCandidates
+import QOU.Transcendental.BraidsAndKnots.LadderConventionLocalisation
+import QOU.Transcendental.BraidsAndKnots.MuonKashaevReading
+import QOU.Transcendental.BraidsAndKnots.QBetaQStarClosedFormExclusion
+import QOU.Transcendental.BraidsAndKnots.TwoRoutesProtonMass
+import QOU.Transcendental.BraidsAndKnots.WeakVertexCouplingNormalisationArchimedean
+import QOU.Transcendental.BraidsAndKnots.YoungDiagramKernelA2MomentSkeleton
+import QOU.Transcendental.BraidsAndKnots.RationalAssociator.ZetaCoefficients
+import QOU.Transcendental.BraidsAndKnots.DeltaLambdaSignRuleReal
+import QOU.Transcendental.BraidsAndKnots.InterNucleonChannelColorTubeReal
+import QOU.Transcendental.BraidsAndKnots.QBetaCategoricalPrecisionLadderReal
+import QOU.Transcendental.BraidsAndKnots.QBetaPerBlockChiClosedFormsReal
+import QOU.Transcendental.BraidsAndKnots.QBetaReebSinhParityReal
+import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal
+import QOU.Transcendental.BraidsAndKnots.MobiusFrobeniusKernelReal
+import QOU.Transcendental.BraidsAndKnots.NsiQDeformedKernelReal
+import QOU.Transcendental.BraidsAndKnots.EigenvalueProductExpansionReal
