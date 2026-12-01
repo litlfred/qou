@@ -14,7 +14,7 @@ violation.
 
 Pure tower formula for absolute M(isotope) — no CODATA m_p, m_n inputs.
 
-Per prop:mass-endomorphism-tower:
+Per conj:mass-endomorphism-tower:
   𝔪(ρ) = |Π_i V̂_i^full|  +  Σ_i Φ_q(|V̂_i^full|)
          +  z² · Σ_{|i-j|=1} Φ_q(|V̂_i^full · V̂_j^full|)
 

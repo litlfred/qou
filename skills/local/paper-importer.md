@@ -70,7 +70,13 @@ content objects (.ts + .md triples), ready for formalization.
 | LaTeX file(s) | Store in `library/<paper-id>/` preserving structure |
 | arXiv ID | Fetch metadata via API, extract sections/candidates to `library/<paper-id>/` |
 
-**Preferred fetch path (added 2026-05-22):** when the session
+**Sandboxed cloud sessions: fetch arXiv through `export.arxiv.org` (owner, 2026-11-30).**
+It is reachable where `arxiv.org` is not; see
+[`sandbox-egress.md §arXiv via export.arxiv.org`](sandbox-egress.md#arxiv-via-exportarxivorg-owner-2026-11-30)
+for the recipe (API metadata, `/pdf/`, `/src/`, 3 s between requests).
+Use it before queueing anything on a normal-network machine.
+
+**MCP fetch path (added 2026-05-22):** when the session
 network allows `arxiv.org`, use the `paper-search-mcp` MCP server
 rather than raw `curl` / `WebFetch`:
 
@@ -83,7 +89,8 @@ rather than raw `curl` / `WebFetch`:
 
 Sandboxed sessions (Claude-Code-on-the-web with the github-only
 allowlist) cannot reach `arxiv.org` / `api.openalex.org`; the MCP
-servers stay configured but fail soft. In those sessions, queue
+servers stay configured but fail soft. In those sessions, fetch arXiv
+papers from `export.arxiv.org` (above); for non-arXiv sources only, queue
 the actual fetch onto `scripts/upload-bib-papers.sh` running on a
 normal-network machine (handoff documented in
 [`bib-qa.md §Batch intake pipeline`](bib-qa.md#batch-intake-pipeline)).
@@ -308,8 +315,10 @@ Returns Atom XML with title, authors, abstract, categories.
 ### Source download
 
 ```
-GET https://arxiv.org/e-print/2301.12345
+GET https://export.arxiv.org/src/2301.12345
 ```
+
+(`/e-print/` on export.arxiv.org redirects to `/src/`; `arxiv.org` is blocked in cloud sessions.)
 
 Returns `.tar.gz` of LaTeX source (when available).
 

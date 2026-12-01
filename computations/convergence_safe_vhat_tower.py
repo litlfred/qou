@@ -31,7 +31,7 @@ BECAUSE it converges/fits is a FIT (RED). Each candidate's categorical
 justification is stated, THEN finiteness is checked. The {e-, p, n}
 masses are the FALSIFICATION TEST, never fit targets. All values RAW.
 
-The canonical mass tower per prop:mass-endomorphism-tower uses
+The canonical mass tower per conj:mass-endomorphism-tower uses
 −Li_2^q(−|V̂_i|) (NEGATIVE argument); the production
 compute_t2_t3_from_vols uses +|V̂_i|. Both have radius |z| < q₀, so the
 proton σ₀ divergence is sign-independent for finiteness; we report both.
@@ -132,7 +132,7 @@ def li_2_q_continued(z, q, qi):
     """Analytic continuation of Li_2^q(z) past |z|=q via path integration of
     d/dz Li_2^q = −ln_q(1−z)/z, deforming the contour around the pole at u=q.
 
-    Li_2^q(z) = −∫_0^z ln_q(1−u)/u du (prop:mass-endomorphism-tower proof).
+    Li_2^q(z) = −∫_0^z ln_q(1−u)/u du (conj:mass-endomorphism-tower proof).
     For real z>q the segment [0,z] crosses the simple pole of ln_q at u=q;
     we deform into the UPPER half plane (semicircle radius eps) — the +i0
     principal-branch prescription standard for the dilogarithm. ZERO free

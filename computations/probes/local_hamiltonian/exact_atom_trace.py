@@ -168,7 +168,7 @@ def slot_expectation(ps, g):
 
 
 def tower_li2q(V):
-    """The paper's tower (prop:mass-endomorphism-tower; the default term of
+    """The paper's tower (conj:mass-endomorphism-tower; the default term of
     mass_at_3A_proper.mass_from_tower_safe): |prod V| + sum T(|V_i|) + z^2 sum_{i<j} T(|V_i V_j|),
     with T(x) = -Li_2^q(-x) (tower_term_li2q). No clip enters."""
     n = len(V)

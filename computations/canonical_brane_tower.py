@@ -1,6 +1,6 @@
 """Canonical T_2 / T_3 brane-tower replacement — Markov-trace form.
 
-Per `prop:mass-endomorphism-tower §Algebraic form`, T_2 / T_3 should
+Per `conj:mass-endomorphism-tower §Algebraic form`, T_2 / T_3 should
 NOT use the archimedean Φ_q(|V̂_i|) specialisation (which the paper
 flags as PATHOLOGICAL: Φ_q(0.99) ≈ 6.7e5, amplifies tiny p/n
 asymmetries by ~10^5×, predicts T-³He ≈ -737 MeV vs CODATA +0.019 MeV).
@@ -78,7 +78,7 @@ def vol_q_S(word: list, S: set[int], n_total_gens: int,
             q_val: float) -> mp.mpf:
     """Markov trace Vol_q^(S)(β) of the sub-word supported on S.
 
-    Per `prop:mass-endomorphism-tower §Algebraic form`, this is the
+    Per `conj:mass-endomorphism-tower §Algebraic form`, this is the
     canonical Markov-invariant form of the per-subset volume — a
     Laurent polynomial in q^(1/2) by construction.
 

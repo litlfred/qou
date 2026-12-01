@@ -33,7 +33,7 @@
     "reproduce": "python3 -u computations/habiro/habiro_exact_mass_endomorphism.py"
   },
   "description": "Habiro-everywhere mass-endomorphism: mpmath at 50 dps throughout (q_0, V̂_i Hecke recursion, Φ_q infinite product, Wedderburn weights). Eliminates f64 numerical noise from the baseline f64 pipeline. Quantifies how much of the m_p/m_e residual is f64 vs structural. MEASURED 2026-09-06: 0.00182 percentage points of a 407% residual, so essentially NONE of it is precision -- it is structural. The block previously compared against a hardcoded 1.84% that mass_endomorphism does not produce, and reported 405.218.",
-  "contentBlock": "prop:mass-endomorphism-tower",
+  "contentBlock": "conj:mass-endomorphism-tower",
   "parameters": {
     "q_0_mpf50": "1.1099785956427390391632225954426977052808226110852",
     "m_e_MeV": "0.5109989506900000000000000000000000000000000000000005654434719000544678",

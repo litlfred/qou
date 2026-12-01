@@ -31,7 +31,7 @@ are constant. A physical theory usually takes its constants as fixed
 numbers, measured once and then held still. If they are allowed to
 vary, not arbitrarily but in a controlled, algebraic way, how does
 that change the mechanics of observation? That is the question the paper asks, and the
-[aether parameter](#sec:introduction-aether-parameter) below is
+[aether parameter](#prose:intro-aether-parameter) in the physics section below is
 the form it takes.
 
 Einstein taught that geometry and mass are bound together: spacetime
