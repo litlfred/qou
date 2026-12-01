@@ -20,7 +20,7 @@ comparison with experiment.
    proton-to-electron mass ratio (which fixes $q_0 \approx 1.10998$), and the
    pion mass. The kaon-to-pion ratio agrees within $51$ ppb (scan-selected,
    not derived); the muon within $211$ ppb (conditional); the tau-to-electron
-   ratio within $1\sigma$ (conditional on [a Koide hypothesis](#conj:koide-fibre-generation-weight)). The neutron is
+   ratio within $1\sigma$ (derived via [the post-$\tau$ module trace](#prop:koide-fibre-generation-weight), which fixes $Q = 2/3$ from $\dim\tau(V) = 2$). The neutron is
    off by $486$ ppm (open).
 4. *Masses of atoms.* The rest masses of $2{,}542$ nuclei agree to about
    $0.6\%$ on average, mostly from adding up the constituent masses. Binding

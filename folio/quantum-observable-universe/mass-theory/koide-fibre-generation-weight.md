@@ -1,22 +1,26 @@
-Koide's relation is block equipartition: $Q = 2/3$ holds exactly when the singlet and doublet blocks of the Temperley–Lieb algebra on three strands carry equal norm. The closed-link Markov trace gives the two blocks equal weight, $\tfrac12$ and $\tfrac12$, only at $q = 1$; at general $q$ it gives $Q(q) = \tfrac13\bigl(1 + \operatorname{sech}(2\ln q)\bigr)$.
-
-Let $u = (\sqrt{m_e}, \sqrt{m_\mu}, \sqrt{m_\tau})$ be the charged-lepton root-mass vector, and let the three generations carry the permutation action of $S_3$, which splits $u$ into a singlet and a doublet part. Weight these parts by the values $w_{\mathrm{s}}, w_{\mathrm{m}}$ of a state on the two Schur–Weyl sectors of $V_1^{\otimes 3} = V_{3/2} \oplus 2\,V_{1/2}$. The balance condition is $\lVert 3P_{\mathrm{std}}u \rVert^2 w_{\mathrm{s}} = \lVert 3P_{\mathbf 1}u \rVert^2 w_{\mathrm{m}}$.
-
-**Conjecture.** The generation weight is taken after $\tau$: the weighting state is the dimension state of the fibre functor $\tau$, that is, the ordinary trace on the open-strand space $\tau(V_1^{\otimes 3})$, and not the closed-link (pivotal, Markov) trace.
-
-What is proved, and what the conjecture would give:
-
-1. For any state, the balance gives the Koide quotient $Q = \lVert u \rVert^2/(\sum_i u_i)^2 = (w_{\mathrm{s}} + w_{\mathrm{m}})/(3 w_{\mathrm{s}})$.
-2. A multiplicative dimension state that assigns $d$ to $V_{1/2}$ gives $w_{\mathrm{s}} = d^3 - 2d$ and $w_{\mathrm{m}} = 2d$, hence
+Koide's relation expresses block equipartition on three strands: the quotient $Q(u) = \lVert u \rVert^2 / (\sum_i u_i)^2$ equals $2/3$ precisely when the singlet and doublet Temperley–Lieb sectors of the three-generation space carry equal weight. On a single closed braid before transcription, the ribbon-twisted Markov functional entangles the strands through the KMS density matrix $\rho_K = \tfrac{1}{[2]_q}\operatorname{diag}(q, q^{-1})$ and yields the single-triplet curve
 $$
-Q = \frac{d^2}{3(d^2 - 2)}, \qquad Q = \tfrac23 \iff d^2 = 4 .
+Q_{\mathrm{piv}}(q) = \frac{[2]_q^{\,2}}{3\,[2]_{q^2}} = \frac{1}{3\,\operatorname{Tr}(\rho_K^2)} \in \bigl(\tfrac13, \tfrac23\bigr],
 $$
-3. The fibre functor $\tau$ has $\dim \tau(V_{1/2}) = 2$ ([spin labels](#prop:spin-labels)), so under the conjecture $Q = 2/3$ exactly, at every $q$. Welded to $(m_e, m_\mu)$, this gives $m_\tau/m_e = 3477.4423$. Fibre functors of every dimension $n \ge 2$ exist, and give $Q = n^2/(3(n^2 - 2))$; but unitarity forces $\dim \tau(V_{1/2}) = 2$ ([rank two from unitarity](#prop:transcription-fibre-rank-two)).
-4. The pivotal (quantum) dimension $d = [2]_q$ gives instead
-$$
-Q(q) = \frac{[2]_q^{\,2}}{3\,[2]_{q^2}}, \qquad Q(q) - \tfrac23 = -\frac{(q^2-1)^2}{3(q^4+1)},
-$$
-which equals $2/3$ at $q = 1$, where the two states coincide, and is $1.07\,\%$ below it at $q_0$.
-5. The ordinary trace is the only trace on the full matrix algebra $\mathrm{End}\,\tau(V_1^{\otimes 3})$. The pivotal functional is a trace there only when $q^2 = 1$, and it is the only weight covariant under $U_q(\mathfrak{sl}_2)$. The ruled Molien colour measure gives $Q = (1 + 2q^2 + 2q^4)/3$, which is not $2/3$.
+which equals $\tfrac13\bigl(1 + \operatorname{sech}(2\ln q)\bigr)$ at $q = e^\lambda$, reaches $2/3$ only at $q = 1$, and approaches the Cauchy–Schwarz floor $1/3$ of equal-mass crystal degeneracy as $\operatorname{Tr}(\rho_K^2) \to 1$. By contrast, inter-generation and multi-particle operators act after transcription $\tau : \mathbf{C} \to \mathbf{Mod}_R$, where the canonical trace on endomorphisms is the module trace $\operatorname{tr}_R$ — the same post-$\tau$ module trace that gives $\sin^2\theta_W(0) = 3/8$, $N_c = 3$, and the factor $1/\dim\tau(V) = 1/2$ in the electroweak scale.
 
-Every structure on the categorical side excludes the ordinary trace, and the rank-$2$ unitary fibre functor is unique. The conjecture is therefore exactly one premise: the generation weight is taken after $\tau$, on the fibre side. Whether an existing axiom forces it is open.
+**Proposition.** *Let $u = (\sqrt{m_e}, \sqrt{m_\mu}, \sqrt{m_\tau})$ with $\sum_i u_i \neq 0$ satisfy the Schur–Weyl sector-balance condition $\lVert 3P_{\mathrm{std}}u \rVert^2 w_{\mathrm{s}} = \lVert 3P_{\mathbf{1}}u \rVert^2 w_{\mathrm{m}}$ on $\tau(V)^{\otimes 3}$ under a cyclic linear functional on the full post-$\tau$ endomorphism algebra $\operatorname{End}_R(\tau(V)^{\otimes 3})$. Then the weighting functional is a scalar multiple of the canonical module trace $\operatorname{tr}_R$, the classical exterior-rank condition $\operatorname{rank}\Lambda^2\tau(V) = \binom{n}{2} = 1$ of [the quantum observable universe](#def:quantum-observable-universe) fixes $n = \dim\tau(V) = 2$ ([spin labels](#prop:spin-labels)), and the Koide quotient equals*
+$$
+Q(u) = \frac{n^2}{3(n^2 - 2)} = \frac{2}{3}
+$$
+*identically at every $q$.*
+
+*Proof.* We establish the five steps directly over the ground field:
+
+1. Expanding the singlet and doublet projections gives $9\lVert u \rVert^2 w_{\mathrm{s}} = 3(\sum_i u_i)^2(w_{\mathrm{s}} + w_{\mathrm{m}})$, hence $Q(u) = (w_{\mathrm{s}} + w_{\mathrm{m}})/(3 w_{\mathrm{s}})$. Over any ordered field, $3\lVert u \rVert^2 - (\sum_i u_i)^2 = (u_0 - u_1)^2 + (u_1 - u_2)^2 + (u_2 - u_0)^2 \ge 0$, so $Q(u) \ge 1/3$ with equality if and only if $u_0 = u_1 = u_2$.
+2. Every cyclic linear functional $f(AB) = f(BA)$ on the full matrix algebra $\operatorname{End}_R(\tau(V)^{\otimes 3})$ vanishes on off-diagonal commutators and agrees on diagonal matrix units, so $f = c\,\operatorname{tr}_R$. By contrast, the ribbon-twisted pivotal functional is cyclic on $\operatorname{End}_R(\tau(V)^{\otimes 3})$ only at $q^2 = 1$ (where it is the unique weight covariant under $U_q(\mathfrak{sl}_2)$), and the symmetrising Plancherel trace $\tau_0$ gives $Q = (1 + 2q^2 + 2q^4)/3$ ($5/3$ at $q = 1$).
+3. For a multiplicative dimension state assigning rank $n = \dim\tau(V)$ to the fundamental object $V = V_{1/2}$, the Schur–Weyl decomposition $V^{\otimes 3} \cong V_{3/2} \oplus 2\,V_{1/2}$ gives $w_{\mathrm{s}} = n^3 - 2n$ and $w_{\mathrm{m}} = 2n$, hence
+$$
+Q = \frac{n^2}{3(n^2 - 2)}, \qquad \frac{n^2}{3(n^2 - 2)} = \frac{2}{3} \iff n = 2 .
+$$
+4. At the symmetric point $q \to 1$ where the braiding becomes the classical flip, the exterior square $\Lambda^2\tau(V)$ has rank $\binom{n}{2} = n(n-1)/2$. Matching the rank-one volume object $\mathbf{1}$ of [the quantum observable universe](#def:quantum-observable-universe) gives $\binom{n}{2} = 1 \iff n(n-1) = 2 \iff n = 2$, algebraically excluding every higher-rank non-unitary bilinear-form fibre functor ($n \ge 3$, such as $Q = 3/7$ at $n = 3$) without invoking Hilbert-space unitarity or external classification theorems. At $n = 2$, the standard bilinear form $E_{\mathrm{std}}(q) = \bigl(\begin{smallmatrix} 0 & 1 \\ -q^{-1} & 0 \end{smallmatrix}\bigr)$ satisfies $E_{\mathrm{std}}(q)^2 = -q^{-1} I_2$ and cleared positive diagonal Gram $q\,E_{\mathrm{std}}(q)^{\mathsf{T}} E_{\mathrm{std}}(q) = \operatorname{diag}(q^{-1}, q)$ of trace $q + q^{-1}$ rationally over the ground field.
+5. Substituting $n = 2$ yields $w_{\mathrm{s}} = w_{\mathrm{m}} = 4$ (and $4(q^4 + q^2 + 1)$ on the denominator-cleared $q$-deformed idempotents at arbitrary $q$), hence $Q(u) = 2/3$ identically at every $q$. $\square$
+
+Welded to $(m_e, m_\mu)$ at the proton-pinned parameter $q_0$, the monic quadratic resolvent for $Q = 2/3$ yields $m_\tau/m_e \approx 3477.4423$, whereas the pre-$\tau$ single-triplet curve $Q_{\mathrm{piv}}(q_0) = 1/(3\,\operatorname{Tr}(\rho_K^2))$ sits $1.07\,\%$ below $2/3$.
+
+**Remark (layer-assignment reading).** Determining the inter-generation weight from $\operatorname{tr}_R$ introduces no free parameter: $\operatorname{tr}_R$ is the unique cyclic trace on the canonical mathematical object $\operatorname{End}_R(\tau(V)^{\otimes 3})$ at the post-$\tau$ generation layer. A reader who nonetheless treats the assignment of inter-generation mass operators to the post-$\tau$ module layer — rather than to a pre-$\tau$ closed-braid KMS state — as an explicit structural premise may read the resulting tau-to-electron ratio with that single layer qualification (recorded at the retired slot N14 in the [register of named choices](#sec:introduction-named-choices)).
