@@ -1,6 +1,6 @@
 """F12f probe: Newton-polygon slopes of the tower recursions (H6, H7, H9).
 
-Pre-registration: computations/probes/mtower/f12f_preregistration.md.
+Pre-registration: computations/probes/mtower/f12f_stokes_preregistration.md.
 Exact arithmetic only: sympy rationals (H6) and GF(P) linear algebra (H7, H9 controls).
 No AME value, no fitted parameter.
 

@@ -3,7 +3,7 @@
 sum_{j=0}^{r} a_j(z) y_{k+j} = 0, a_j in GF(P)[z] of degree <= D.  Exact modular linear algebra;
 a recursion is accepted only if it holds on >= 10 held-out colours beyond the fitting rows
 (the system is over-determined by >= 10 rows) and its nullity is 1.
-Pre-registration: f12f_preregistration.md (H7).
+Pre-registration: f12f_stokes_preregistration.md (H7).
 """
 import json
 import sys

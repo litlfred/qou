@@ -1,8 +1,8 @@
 # M_tower F12f: Newton-polygon slopes and non-abelian Stokes data of the tower recursions
 
-2026-12-01. Follow-on to F12e (#10554, `2026-12-01-mtower-f12e-stokes-orientation-s2.md`),
+2026-12-01. Lead front F16 (files carry the `f12f_` prefix; the separate F12f mirror test is `f12f_mirror_probe.py` with `f12f_preregistration.md`). Follow-on to F12e (#10554, `2026-12-01-mtower-f12e-stokes-orientation-s2.md`),
 items H3/H4 OPEN-with-route. Owner directives, verbatim: *"Non-abelian Stokes"*, *"Go on all"*,
-*"Include Stokes etc"*. Pre-registered in `computations/probes/mtower/f12f_preregistration.md`
+*"Include Stokes etc"*. Pre-registered in `computations/probes/mtower/f12f_stokes_preregistration.md`
 (H6–H9) before any computation. Probe only; no paper content changed. F12's mirror test
 (R⁻¹ / q⁻¹ trace) is not duplicated.
 

@@ -1,6 +1,6 @@
 """F12f exact coloured Jones engine for 3-braid closures (all strands colour k).
 
-Pre-registration: computations/probes/mtower/f12f_preregistration.md (H7).
+Pre-registration: computations/probes/mtower/f12f_stokes_preregistration.md (H7).
 
 Recoupling engine for U_q(sl2) at an exact field value q (Fraction, or mpmath for cross-checks).
 No square roots: the unitary 6j matrix U = G R G (G diagonal, R rational) is conjugated by G,

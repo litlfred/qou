@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-29T17:13:52.552026+00:00",
-  "commitSha": "3fe863b3cdfd89af9956d084154e15268bbc43d8",
+  "computedAt": "2026-11-30T22:56:59.440394+00:00",
+  "commitSha": "d8357dddb0d48c91846cd86ba3c1df54197f81df",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "cc7b4a316c96",
-  "scriptCommitSha": "df1d47b64d9b15a20795077369b2b7859a8991e0",
+  "scriptHash": "3e334f345325",
+  "scriptCommitSha": "8160322caf4598313d654865913ac6069dbe441d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -178,6 +178,14 @@
         "basis_excerpt": "tower factor ruled, not derived",
         "gloss": "gamma-gamma bond V(2)^3 picked by the cheapest-passing rule, not by the binding; the tower E_0 factor is ruled, not derived; p = n in this cell, so flavour is not resolved"
       },
+      "colour_fidelity_tower": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "docs/audits/2026-11-30-mtower-colour-fidelity-production.md",
+        "basis_excerpt": "adopted provisionally",
+        "gloss": "derived colour-fidelity tower, adopted provisionally; conditional on the bond premise P and on the provisional measure and vacuum choices; MeV unit not derived"
+      },
       "hecke_1d_chain": {
         "status": "Unclassified",
         "derivation_status": "unclassified",
@@ -303,7 +311,7 @@
       "Calibration": 3,
       "Derived": 1,
       "Selected": 4,
-      "Conditional": 12,
+      "Conditional": 13,
       "Unclassified": 6
     }
   },

@@ -68,6 +68,7 @@ EW_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakB
 SEIFERT = "computations/alpha/alpha-em-seifert-kappa-pairing.witness.json"
 U1 = "computations/u1-hypercharge-assignment.witness.json"
 BLFE = "computations/binding-log-free-energy.witness.json"
+COLOUR_FIDELITY = "docs/audits/2026-11-30-mtower-colour-fidelity-production.md"
 MUON_RELATION = "docs/audits/2026-11-28-muon-mass-relation.md"
 MASTER_ATLAS = "computations/master_atlas_jacobian_80dps.py"
 MOL_TABLE = "computations/molecular_angle_master_table.py"
@@ -112,6 +113,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "ruled_trace_2h": ("Conditional", BLFE, "tower factor ruled, not derived",
                        "gamma-gamma bond V(2)^3 picked by the cheapest-passing rule, not by the binding; "
                        "the tower E_0 factor is ruled, not derived; p = n in this cell, so flavour is not resolved"),
+    "colour_fidelity_tower": ("Conditional", COLOUR_FIDELITY, "adopted provisionally",
+                              "derived colour-fidelity tower, adopted provisionally; conditional on the bond premise P "
+                              "and on the provisional measure and vacuum choices; MeV unit not derived"),
     "hecke_1d_chain": ("Unclassified", MASS_TABLE, "Comprehensive mass/binding table",
                        "no corpus artefact classifies this row yet"),
     # Table 3.3a

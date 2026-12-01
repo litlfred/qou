@@ -1,6 +1,6 @@
 """F12f: tabulate framed J_k mod P (q = 2 and q = 3) for the 6 distinct nucleon lift words.
 
-Writes f12f_jk_table_q{q}_P{P}.json.  Pre-registration: f12f_preregistration.md (H7).
+Writes f12f_jk_table_q{q}_P{P}.json.  Pre-registration: f12f_stokes_preregistration.md (H7).
 Usage: python3 f12f_jk_table.py Q P KMAX
 """
 import json

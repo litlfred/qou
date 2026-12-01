@@ -1,6 +1,6 @@
 /-
 F12f H6: the F3c colour ladder is Fuchsian in z = q^k (single Newton slope 0), so it has no
-Stokes data.  Pre-registration: computations/probes/mtower/f12f_preregistration.md.
+Stokes data.  Pre-registration: computations/probes/mtower/f12f_stokes_preregistration.md.
 
 The pivot-normalised eigen-recursion D^{-1/2} T D^{-1/2} ψ = E ψ is, with φ = D^{-1/2} ψ,
   φ_{k+1} = ([2] − E r_k) φ_k − φ_{k−1},   r_k = [k+1]/[k].

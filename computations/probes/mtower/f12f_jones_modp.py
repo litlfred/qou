@@ -2,7 +2,7 @@
 
 Same recoupling engine as f12f_coloured_jones_exact.py (sqrt-free G R G form), specialised to
 Python ints mod P and numpy-free. Used only to guess recursions in k; every guessed recursion is
-re-verified on held-out colours and with a second prime.  Pre-registration: f12f_preregistration.md.
+re-verified on held-out colours and with a second prime.  Pre-registration: f12f_stokes_preregistration.md.
 """
 import sys
 
