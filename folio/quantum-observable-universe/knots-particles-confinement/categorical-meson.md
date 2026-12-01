@@ -12,7 +12,7 @@ where:
 - $T_{10} = \sigma_1\sigma_0 = L_-$ is the down-type crossing pair.
 - $\mathcal{B} = \sigma_0\sigma_1$ is the binding pair. It is the same word as $L_+$, so its closure in $B_3$ is the unknot, not the Hopf link $\mathcal{L}_H$ ([knot notation](#sec:knot-notation-convention)).
 
-The full braid word is $(\sigma_0\sigma_1)^2 \cdot \sigma_1\sigma_0$, containing 6 crossings on 3 strands. Its closure is the cinquefoil $T(2,5)$ (Alexander polynomial $t^4 - t^3 + t^2 - t + 1$, from the reduced Burau representation).
+The full braid word is $(\sigma_0\sigma_1)^2 \cdot \sigma_1\sigma_0$, containing 6 crossings on 3 strands. Its closure is the cinquefoil $T(2,5)$ (Alexander polynomial $t^4 - t^3 + t^2 - t + 1$, from the reduced Burau representation). The [two-photon hadron table](#tbl:intro-gg-hadron-highlights) lists the meson instead as $\sigma_0^2 \in B_2$; which word is the meson is open.
 
 **Normal form (step-by-step Hecke reduction).**
 One writes $h = h_{\mathrm{A}} = q - q^{-1}$ and applies the Hecke relation $\sigma_i^2 = h\sigma_i + \mathbf{1}$ and the braid relation $\sigma_0\sigma_1\sigma_0 = \sigma_1\sigma_0\sigma_1$.
