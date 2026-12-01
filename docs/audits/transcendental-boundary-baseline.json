@@ -525,36 +525,10 @@
     "QOU/MassTheory/B4NonSaturatingBracket.lean": [
       "transcendental-function"
     ],
-    "QOU/MassTheory/BalancedKernelConfluence.lean": [
-      "analysis"
-    ],
-    "QOU/MassTheory/BalancedKernelTightness.lean": [
-      "analysis"
-    ],
-    "QOU/MassTheory/BalancedMomentConfluence.lean": [
-      "analysis",
-      "real-completion",
-      "transcendental-function"
-    ],
-    "QOU/MassTheory/BalancedThetaLimit.lean": [
-      "transcendental-function"
-    ],
-    "QOU/MassTheory/BindingLawClassInvariants.lean": [
-      "analysis"
-    ],
-    "QOU/MassTheory/BindingMassRung.lean": [
-      "analysis"
-    ],
     "QOU/MassTheory/BlockMeasureBindingFormArchimedean.lean": [
       "transcendental-function"
     ],
-    "QOU/MassTheory/BranchIntegerPinning.lean": [
-      "transcendental-function"
-    ],
     "QOU/MassTheory/ChainTraceFactor.lean": [
-      "transcendental-function"
-    ],
-    "QOU/MassTheory/ClassicalLogBindingCycleCount.lean": [
       "transcendental-function"
     ],
     "QOU/MassTheory/ClosureNormalisationDefect.lean": [
@@ -564,9 +538,6 @@
       "transcendental-function"
     ],
     "QOU/MassTheory/ComplexVolumeZeta4Partner.lean": [
-      "transcendental-function"
-    ],
-    "QOU/MassTheory/ConvolutionFlowFibre.lean": [
       "transcendental-function"
     ],
     "QOU/MassTheory/CoordinationBulkCriterion.lean": [
@@ -587,19 +558,10 @@
     "QOU/MassTheory/EmCouplingBringZeroMode.lean": [
       "transcendental-function"
     ],
-    "QOU/MassTheory/FHWExponentWindow.lean": [
-      "transcendental-function"
-    ],
     "QOU/MassTheory/FreeEnergyReadingIsSigned.lean": [
       "transcendental-function"
     ],
     "QOU/MassTheory/GammaGammaEscapesSingleCrossing.lean": [
-      "transcendental-function"
-    ],
-    "QOU/MassTheory/GammaGammaIsospinChannel.lean": [
-      "transcendental-function"
-    ],
-    "QOU/MassTheory/GammaGammaVertexEigenvalues.lean": [
       "transcendental-function"
     ],
     "QOU/MassTheory/InterfaceVertexArity.lean": [
@@ -608,33 +570,9 @@
     "QOU/MassTheory/IntraOrderingInvariance.lean": [
       "transcendental-function"
     ],
-    "QOU/MassTheory/KZUnitModulusPrune.lean": [
-      "transcendental-function"
-    ],
-    "QOU/MassTheory/KappaWritheAsymptote.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
     "QOU/MassTheory/KohnoTwoPoint.lean": [
       "analysis",
       "transcendental-function"
-    ],
-    "QOU/MassTheory/LinearChainBondFactorization.lean": [
-      "transcendental-function"
-    ],
-    "QOU/MassTheory/MarginalRatioExtensivity.lean": [
-      "transcendental-function"
-    ],
-    "QOU/MassTheory/MassVolDensity.lean": [
-      "transcendental-function"
-    ],
-    "QOU/MassTheory/MobiusMutualChannel.lean": [
-      "analysis",
-      "real-completion",
-      "transcendental-function"
-    ],
-    "QOU/MassTheory/MobiusRegulator.lean": [
-      "analysis"
     ],
     "QOU/MassTheory/MultiplicityNotExtensive.lean": [
       "real-completion",
@@ -678,9 +616,6 @@
     "QOU/MassTheory/ThreeDividesKBreaks.lean": [
       "transcendental-function"
     ],
-    "QOU/MassTheory/TorusInflection.lean": [
-      "transcendental-function"
-    ],
     "QOU/MassTheory/TropicalClassTransport.lean": [
       "analysis",
       "transcendental-function"
@@ -695,9 +630,6 @@
       "transcendental-function"
     ],
     "QOU/MassTheory/UICPerBlockLogSymmetryCurvature.lean": [
-      "transcendental-function"
-    ],
-    "QOU/MassTheory/tau_leptonic_universality.lean": [
       "transcendental-function"
     ],
     "QOU/Nuclear/ArgUPhaseBranchSelection.lean": [

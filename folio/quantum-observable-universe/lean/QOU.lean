@@ -152,7 +152,7 @@ import QOU.Observations.LeptonLinkLadderReadings
 import QOU.Observations.LeptonMassGrowthBound
 import QOU.Transcendental.MassTheory.EnergyScaleBridge
 import QOU.Observations.EnergyScaleOrientation
-import QOU.MassTheory.BranchIntegerPinning
+import QOU.Transcendental.MassTheory.BranchIntegerPinning
 import QOU.MassTheory.NucleusBondValence
 import QOU.MassTheory.StrandEndMergeCeiling
 -- Weierstrass primary-factor estimate ‖1 - E_p(z)‖ ≤ ‖z‖^{p+1}: the Mathlib-gap
@@ -501,7 +501,7 @@ import QOU.MassTheory.LinkingWeightWedderburn
 -- imported it, so it was invisible to blueprint/doc-gen import walks.
 import QOU.MassTheory.IntraOrderingInvariance
 import QOU.MassTheory.FreeEnergyReadingIsSigned
-import QOU.MassTheory.MarginalRatioExtensivity
+import QOU.Transcendental.MassTheory.MarginalRatioExtensivity
 import QOU.MassTheory.BondFactorClassicalFloor
 import QOU.MassTheory.TwoRowTwoColumnCollision
 import QOU.MassTheory.TraceConventionGate
@@ -534,7 +534,12 @@ import QOU.MassTheory.A4PrecisionOrderSeparation
 import QOU.MassTheory.A3UnitsConsistency
 import QOU.MassTheory.BindingWeightMarkovPinning
 import QOU.MassTheory.CKnotNonUniversal
-import QOU.MassTheory.MassVolDensity
+import QOU.Transcendental.MassTheory.MassVolDensity
+import QOU.MassTheory.InteractionFactorAlgebraicCore
+import QOU.MassTheory.TorusInflection
+import QOU.Transcendental.MassTheory.TorusInflectionReal
+import QOU.MassTheory.tau_leptonic_universality
+import QOU.Transcendental.MassTheory.TauLeptonicUniversalityReal
 import QOU.MassTheory.MixedMultibondMuBarIntegrality
 import QOU.MassTheory.BindingRecurrenceSpectral
 import QOU.MassTheory.BindingClassicalKernel
@@ -620,8 +625,8 @@ import HeckeTemperleyLieb.YoungLatticeExchange
 import BraidKnotOctonion.YoungLatticeCornerCount
 import QOU.MassTheory.LinearChainBondCount
 import QOU.MassTheory.WedderburnMassFormulaCoefficients
-import QOU.MassTheory.KappaWritheAsymptote
-import QOU.MassTheory.LinearChainBondFactorization
+import QOU.Transcendental.MassTheory.KappaWritheAsymptote
+import QOU.Transcendental.MassTheory.LinearChainBondFactorization
 import BraidKnotOctonion.MilnorSignRepObstruction
 import BraidKnotOctonion.MilnorIndeterminacyGate
 import QOU.MassTheory.BondChannelClassSelection
@@ -1374,9 +1379,10 @@ import QOU.MassTheory.BorelProperTimeMoment
 import QOU.Transcendental.MassTheory.BorelProperTimeMomentAnalytic
 import QOU.Transcendental.FrechetShohat
 import QOU.Transcendental.StieltjesCompactDeterminacy
-import QOU.MassTheory.BalancedKernelConfluence
+import QOU.Transcendental.MassTheory.BalancedKernelConfluence
 import QOU.MassTheory.BalancedMomentConfluence
-import QOU.MassTheory.BalancedKernelTightness
+import QOU.Transcendental.MassTheory.BalancedMomentConfluenceReal
+import QOU.Transcendental.MassTheory.BalancedKernelTightness
 import QOU.MassTheory.BalancedCarrierJacobi
 import QOU.MassTheory.SWJacksonMomentFactorization
 import QOU.MassTheory.SWGaussianLogNormalMoments
@@ -1981,7 +1987,7 @@ import QOU.MassTheory.CrossTermFixedPointCount
 import QOU.LiftingDescent.CrossedModuleSurfaceHolonomy
 import QOU.MassTheory.CrossTermOrderZeroComponentCount
 import HeckeTemperleyLieb.HeckeQuadraticClassicalShadow
-import QOU.MassTheory.KZUnitModulusPrune
+import QOU.Transcendental.MassTheory.KZUnitModulusPrune
 import HeckeTemperleyLieb.HeckeMonodromy
 import QOU.MassTheory.BraidedStrands
 import MathlibExt.ColourCubicDiscriminant
@@ -2002,7 +2008,7 @@ import QOU.MassTheory.CompositionFeasibilityProgram
 import QOU.MassTheory.RelativeReebDatum
 import QOU.MassTheory.SegmentCollisionDatum
 import QOU.MassTheory.ConvolutionFlowParity
-import QOU.MassTheory.ConvolutionFlowFibre
+import QOU.Transcendental.MassTheory.ConvolutionFlowFibre
 import BraidKnotOctonion.BringResidueEnergy
 import QOU.MassTheory.DeuteronKappaThreeSixteenthsReconciliation
 import QOU.MassTheory.XbotBottomEdgeLemmas
