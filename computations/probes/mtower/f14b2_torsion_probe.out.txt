@@ -35,3 +35,68 @@ q0 = 1.109978582751380807591669; mirror d -> -h - d; k = 1 by the TL route (per-
     ppn(3He)  f2c-bond: t_1 =   -0.833151772  c_1 =    0.346391863  wr =     7  sig(coupler) = 0  rho_1 = R^/prod R^ = 0.996774692  ln rho = -0.00323052  Delta|t| = 0.455369
    pnpn(4He)        T1: t_1 =           -1.0  c_1 =    0.693198343  wr =   116  sig(coupler) = 55  rho_1 = R^/prod R^ = 0.51648946  ln rho = -0.6607  Delta|t| = 0.646172
    pnpn(4He)        T2: t_1 =   -0.999999993  c_1 =    0.415542513  wr =    62  sig(coupler) = 27  rho_1 = R^/prod R^ = 0.524508101  ln rho = -0.645294  Delta|t| = 0.646172
+   pnpn(4He)     chain: t_1 =   -0.999578775  c_1 =    -4.79743932  wr =    35  sig(coupler) = 12  rho_1 = R^/prod R^ = 21.3760653  ln rho = 3.06227  Delta|t| = 0.645751
+   pnpn(4He)  complete: t_1 =   -0.999999928  c_1 =    -3.45948284  wr =    62  sig(coupler) = 27  rho_1 = R^/prod R^ = 1.08702765  ln rho = 0.083447  Delta|t| = 0.646172
+   pnpn(4He)    B4-Com: t_1 =   -0.894718652  c_1 =    0.776778699  wr =     8  sig(coupler) = 0  rho_1 = R^/prod R^ = 0.85033011  ln rho = -0.162131  Delta|t| = 0.540891
+   pnpn(4He)    B4-sub: t_1 =   -0.918335628  c_1 =      1.2922654  wr =     8  sig(coupler) = 0  rho_1 = R^/prod R^ = 2.04944192  ln rho = 0.717568  Delta|t| = 0.564508
+   pnpn(4He)  f2c-bond: t_1 =    -0.90292539  c_1 =    0.863474135  wr =     8  sig(coupler) = 0  rho_1 = R^/prod R^ = 0.993832535  ln rho = -0.00618656  Delta|t| = 0.549097
+
+== H1: Spearman rank correlation vs ln rho_1 over 33 distinct bound words (one-sided permutation p, 1e5 perms, seed 20261201) ==
+  (equal braid elements counted once: [('nn', 'T2'), ('pn(2H)', 'T2'), ('pnn(3H)', 'B3-Com'), ('pp', 'T2'), ('ppn(3He)', 'B3-Com')] printed above, not ranked)
+   |t_1| (PRIMARY): rho_S = -0.4855  p(rho >= obs) = 0.99512  p(rho <= obs) = 0.00490
+        Delta|t_1|: rho_S = -0.4280  p(rho >= obs) = 0.98834  p(rho <= obs) = 0.01185
+             |c_1|: rho_S = +0.6897  p(rho >= obs) = 0.00007  p(rho <= obs) = 0.99994
+              |wr|: rho_S = -0.4209  p(rho >= obs) = 0.98679  p(rho <= obs) = 0.01327
+         Delta|wr|: rho_S = -0.4264  p(rho >= obs) = 0.98783  p(rho <= obs) = 0.01225
+  (ties broken by order; the rank statistic is exact, the floats above are display only)
+  decision rule (register): supported iff rho_S > 0 and p(rho >= obs) < 0.05; refuted iff rho_S < 0 and p(rho <= obs) < 0.05; else undecided.
+
+== H2: pp / pn / nn order by |t_1| vs by rho_1, per coupler ==
+         T1: by |t| ['pp', 'pn(2H)', 'nn']  by rho ['pp', 'pn(2H)', 'nn']  matches  pp: |t| 0.99867 rho 0.82621  pn(2H): |t| 0.99811 rho 0.74549  nn: |t| 0.99731 rho 0.67715
+         T2: by |t| ['pp', 'pn(2H)', 'nn']  by rho ['pp', 'pn(2H)', 'nn']  matches  pp: |t| 0.99867 rho 0.82621  pn(2H): |t| 0.99811 rho 0.74549  nn: |t| 0.99731 rho 0.67715
+      chain: by |t| ['pp', 'pn(2H)', 'nn']  by rho ['pp', 'pn(2H)', 'nn']  matches  pp: |t| 0.95656 rho 1.5428  pn(2H): |t| 0.92098 rho 1.2387  nn: |t| 0.85841 rho 0.98628
+   f2c-bond: by |t| ['pp', 'pn(2H)', 'nn']  by rho ['pp', 'pn(2H)', 'nn']  matches  pp: |t| 0.72059 rho 0.99973  pn(2H): |t| 0.63162 rho 0.99705  nn: |t| 0.52215 rho 0.99705
+
+== H3: 3H vs 3He ==
+         T1: t_1 -0.99999997 vs -0.99999998  c_1 0.47953909 vs 0.16842541  wr 59 vs 61  rho 0.489135 vs 0.601459
+         T2: t_1 -0.99999555 vs -0.99999692  c_1 0.49431383 vs 0.19828339  wr 41 vs 43  rho 0.572045 vs 0.68042
+      chain: t_1 -0.98908069 vs -0.99285573  c_1 -3.8945694 vs -4.2683769  wr 23 vs 25  rho 8.9716 vs 9.58168
+   complete: t_1 -0.99979926 vs -0.99985764  c_1 -1.3330533 vs -1.8312942  wr 32 vs 34  rho 0.980035 vs 1.06049
+     B3-Bor: t_1 -0.81189944 vs -0.85872899  c_1 1.3933211 vs 0.76772204  wr 5 vs 7  rho 2.07235 vs 2.04544
+     B3-Com: t_1 -0.81189944 vs -0.85872899  c_1 1.3933211 vs 0.76772204  wr 5 vs 7  rho 2.07235 vs 2.04544
+   f2c-bond: t_1 -0.77534202 vs -0.83315177  c_1 0.95023841 vs 0.34639186  wr 5 vs 7  rho 0.994105 vs 0.996775
+
+== k = 1..3, 6-strand words, F7 engine (k = 1 rows check the TL route) ==
+  k = 1: nucleons p: t = -0.425692719 R^ = 4.03908098  n: t = -0.281963281 R^ = 5.4490633
+         pp        T1: t_k =   -0.998667501  rho_k = 0.826211024
+         pp     chain: t_k =   -0.956557672  rho_k = 1.54276106
+         pp  f2c-bond: t_k =   -0.720591159  rho_k = 0.99972556
+     pn(2H)        T1: t_k =   -0.998107614  rho_k = 0.74549417
+     pn(2H)     chain: t_k =   -0.920976996  rho_k = 1.23874682
+     pn(2H)  f2c-bond: t_k =   -0.631618557  rho_k = 0.997048322
+         nn        T1: t_k =   -0.997312813  rho_k = 0.677148395
+         nn     chain: t_k =   -0.858413773  rho_k = 0.986280013
+         nn  f2c-bond: t_k =   -0.522151969  rho_k = 0.997048322
+    k = 1 Spearman |t_k| vs ln rho_k over 9 words: -0.4500 (p+ 0.8946, p- 0.1139; diagnostic, not the registered H1)
+  k = 2: nucleons p: t = -0.819073473 R^ = 8.59314563  n: t = -0.585503688 R^ = 20.8421507
+         pp        T1: t_k =   -0.999999977  rho_k = 0.701454698
+         pp     chain: t_k =   -0.999929397  rho_k = 1.25836892
+         pp  f2c-bond: t_k =    -0.98020597  rho_k = 0.982795937
+     pn(2H)        T1: t_k =   -0.999999946  rho_k = 0.318859197
+     pn(2H)     chain: t_k =     -0.9996992  rho_k = 0.806841299
+     pn(2H)  f2c-bond: t_k =   -0.949098256  rho_k = 0.922517903
+         nn        T1: t_k =   -0.999999872  rho_k = 0.151978527
+         nn     chain: t_k =   -0.998761604  rho_k = 0.543438048
+         nn  f2c-bond: t_k =   -0.871531272  rho_k = 0.922517903
+    k = 2 Spearman |t_k| vs ln rho_k over 9 words: -0.5167 (p+ 0.9261, p- 0.0813; diagnostic, not the registered H1)
+  k = 3: nucleons p: t = -0.964163065 R^ = 14.2162991  n: t = -0.737208006 R^ = 109.602939
+         pp        T1: t_k =           -1.0  rho_k = 0.540622363
+         pp     chain: t_k =   -0.999999991  rho_k = 1.44524898
+         pp  f2c-bond: t_k =   -0.999314634  rho_k = 1.0092258
+     pn(2H)        T1: t_k =           -1.0  rho_k = 0.0629331336
+     pn(2H)     chain: t_k =   -0.999999904  rho_k = 0.696734951
+     pn(2H)  f2c-bond: t_k =   -0.994719429  rho_k = 0.823167617
+         nn        T1: t_k =           -1.0  rho_k = 0.00815529374
+         nn     chain: t_k =   -0.999999007  rho_k = 0.364478312
+         nn  f2c-bond: t_k =    -0.95704566  rho_k = 0.823167617
+    k = 3 Spearman |t_k| vs ln rho_k over 9 words: -0.5167 (p+ 0.9261, p- 0.0813; diagnostic, not the registered H1)
