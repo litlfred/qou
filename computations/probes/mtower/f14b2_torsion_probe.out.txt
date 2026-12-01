@@ -19,3 +19,4 @@ q0 = 1.109978582751380807591669; mirror d -> -h - d; k = 1 by the TL route (per-
           nn     chain: t_1 =   -0.858413773  c_1 =    -1.72542248  wr =    11  sig(coupler) = 4  rho_1 = R^/prod R^ = 0.986280013  ln rho = -0.013815  Delta|t| = 0.57645
           nn  complete: identical to an earlier word (chain = complete for pairs); counted once
           nn  f2c-bond: t_1 =   -0.522151969  c_1 =     1.03885007  wr =     2  sig(coupler) = 0  rho_1 = R^/prod R^ = 0.997048322  ln rho = -0.00295604  Delta|t| = 0.240189
+     pnn(3H)        T1: t_1 =   -0.999999971  c_1 =    0.479539092  wr =    59  sig(coupler) = 28  rho_1 = R^/prod R^ = 0.489134807  ln rho = -0.715117  Delta|t| = 0.670127
