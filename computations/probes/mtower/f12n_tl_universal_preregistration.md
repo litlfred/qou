@@ -51,3 +51,39 @@ What the proved parts give:
 
 P-TL in its universal-property form stays cited. That form says TL(δ) is the free rigid monoidal
 category on a self-dual object of dimension δ, and Rep U_q(sl₂) is its idempotent completion.
+
+## Extension (2026-12-01, owner: "Three premises remain cited, --> start lean proof"; "need lit?")
+
+The finite core of P-TL at small n is now proved in Lean (§2 of the file; standard axioms, no
+sorry).
+
+- `cap_invariant`, `cup_invariant`, `U_std_commutes`, `rank_one_commutes`: the standard cap and
+  cup are U_q(sl₂)-invariant, using Δ(E) = E⊗K + 1⊗E and Δ(F) = F⊗1 + K⁻¹⊗F. So TL maps into
+  End_{U_q}(V^{⊗n}).
+- `TL3_faithful`: 1, U₁, U₂, U₁U₂ and U₂U₁ are linearly independent on V^{⊗3}. The 5×5 minor has
+  determinant q⁴.
+- Together with dim End_{U_q}(V^{⊗3}) = 1² + 2² = 5 (Clebsch–Gordan, cited), this gives
+  TL₃ ≅ End_{U_q}(V^{⊗3}).
+
+Residual premise **R-TL (general n)**, split into two cited parts:
+
+- **(i) faithfulness.** The kernel of TL(δ) → Rep U_q(sl₂) is a tensor ideal, and TL(δ) has no
+  proper tensor ideal at generic δ (Goodman–Wenzl, Thm 1).
+- **(ii) fullness and the universal property.** Quantum Schur–Weyl duality makes TL_n →
+  End_{U_q}(V^{⊗n}) surjective (Catalan dimension count). The Karoubi-envelope universal property
+  then follows: Etingof–Ostrik Thm "turaev1" (Turaev Ch. XII.8).
+
+## Literature (each checked against export.arxiv.org metadata, source read where noted)
+
+| source | arXiv | verified | role |
+|---|---|---|---|
+| Etingof–Ostrik, "Module categories over representations of SL_q(2) and graphs" | math/0302130 | metadata + tree2.tex read; Thm "turaev1" (l. 336) and Remark "four" (l. 372) | the exact universal-property statement of P-TL |
+| Goodman–Wenzl, "Ideals in the Temperley Lieb Category" | math/0206301 | metadata + TLcat-note.tex read; Thm (l. 237) | faithfulness (residual i) |
+| Elias, "Light ladders and clasp conjectures" | 1510.06840 | metadata + Introduction.tex read (l. 144: the Karoubi envelope of Fund is the tilting modules) | general-type context |
+| Kuperberg, "Spiders for rank 2 Lie algebras" | q-alg/9712003 | metadata only | context (sl₂ = TL) |
+| Turaev, *Quantum invariants of knots and 3-manifolds*, Ch. XII | — (book) | **not on arXiv** | the proof EO cite (XII.8) |
+| Jimbo 1986, q-analogue of Schur–Weyl duality (Lett. Math. Phys.) | — | **not on arXiv** | residual (ii) |
+| Du, "A note on quantized Weyl reciprocity at roots of unity" | — | **not on arXiv** | EO's [D] |
+
+**Owner PDF uploads needed:** Turaev Ch. XII (essential); Jimbo 1986 and Du (optional, for
+residual ii).

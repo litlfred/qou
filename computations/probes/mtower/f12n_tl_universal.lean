@@ -21,6 +21,7 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 namespace F12nTL
 
@@ -115,5 +116,126 @@ theorem loop_scale (E X : Matrix (Fin n) (Fin n) ℂ) (t : ℂ) (ht : t ≠ 0) :
   simp only [loop, Matrix.smul_apply, smul_eq_mul]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   field_simp
+
+/-! ## §2 The finite core of P-TL at small n (standard rank-2 form)
+
+U_q(sl₂) on V₁ = 𝕜²: K = diag(q, q⁻¹), E = e₁₂, F = e₂₁, with Δ(K) = K⊗K, Δ(E) = E⊗K + 1⊗E,
+Δ(F) = F⊗1 + K⁻¹⊗F. The cap is E_std = antidiag(1, −q⁻¹), the cup X_std = E_std⁻¹.
+* `cap_invariant`, `cup_invariant`: the cap and cup are U_q-invariant, so U = cup·cap commutes
+  with Δ(K), Δ(E), Δ(F) (`rank_one_commutes`); TL_n maps INTO End_{U_q}(V^{⊗n}).
+* `TL3_faithful`: 1, U₁, U₂, U₁U₂, U₂U₁ are linearly independent on V^{⊗3} for q ≠ 0
+  (a 5×5 minor with determinant q⁴). With dim TL₃ = 5 = Catalan(3) = dim End_{U_q}(V^{⊗3})
+  (V^{⊗3} = V_{3/2} ⊕ 2V_{1/2}, so 1² + 2²; Clebsch–Gordan, cited), TL₃ ≅ End_{U_q}(V^{⊗3}).
+At n = 2: 1, U are independent (U is not scalar), and dim End_{U_q}(V^{⊗2}) = 1 + 1 = 2.
+For general n: the kernel of TL → Rep U_q(sl₂) is a tensor ideal, and at generic parameter the
+TL category has no proper tensor ideal (Goodman–Wenzl, arXiv math/0206301, Thm 1), so the
+functor is faithful; fullness is the Catalan dimension count (quantum Schur–Weyl duality,
+Jimbo 1986; Turaev Ch. XII.8). Those stay cited.
+-/
+
+section SmallN
+
+variable {𝕜 : Type*} [Field 𝕜]
+
+/-- If row·M = ε·row and M·col = ε·col, the rank-one operator col·row commutes with M. -/
+theorem rank_one_commutes {ι : Type*} [Fintype ι] [DecidableEq ι] (col row : ι → 𝕜)
+    (M : Matrix ι ι 𝕜) (ε : 𝕜) (hr : Matrix.vecMul row M = ε • row)
+    (hc : M.mulVec col = ε • col) :
+    Matrix.vecMulVec col row * M = M * Matrix.vecMulVec col row := by
+  ext i j
+  have h1 := congrFun hr j
+  have h2 := congrFun hc i
+  simp only [Matrix.vecMul, Matrix.mulVec, dotProduct, Pi.smul_apply, smul_eq_mul] at h1 h2
+  simp only [Matrix.mul_apply, Matrix.vecMulVec_apply]
+  calc ∑ x, col i * row x * M x j = col i * ∑ x, row x * M x j := by
+        rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun x _ => by ring
+    _ = col i * (ε * row j) := by rw [h1]
+    _ = (∑ x, M i x * col x) * row j := by rw [h2]; ring
+    _ = ∑ x, M i x * (col x * row j) := by
+        rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun x _ => by ring
+
+def Kq (q : 𝕜) : Matrix (Fin 2) (Fin 2) 𝕜 := !![q, 0; 0, q⁻¹]
+def Eg : Matrix (Fin 2) (Fin 2) 𝕜 := !![0, 1; 0, 0]
+def Fg : Matrix (Fin 2) (Fin 2) 𝕜 := !![0, 0; 1, 0]
+
+def dK (q : 𝕜) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) 𝕜 := Kq q ⊗ₖ Kq q
+def dE (q : 𝕜) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) 𝕜 := Eg ⊗ₖ Kq q + 1 ⊗ₖ Eg
+def dF (q : 𝕜) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) 𝕜 := Fg ⊗ₖ 1 + (Kq q⁻¹) ⊗ₖ Fg
+
+/-- cap_std(a,b) = E_std a b, E_std = antidiag(1, −q⁻¹). -/
+def capStd (q : 𝕜) : Fin 2 × Fin 2 → 𝕜 := fun p => (!![0, 1; -q⁻¹, 0] : Matrix (Fin 2) (Fin 2) 𝕜) p.1 p.2
+/-- cup_std(a,b) = X_std a b, X_std = E_std⁻¹ = antidiag(−q, 1). -/
+def cupStd (q : 𝕜) : Fin 2 × Fin 2 → 𝕜 := fun p => (!![0, -q; 1, 0] : Matrix (Fin 2) (Fin 2) 𝕜) p.1 p.2
+
+theorem cap_invariant (q : 𝕜) (hq : q ≠ 0) :
+    Matrix.vecMul (capStd q) (dK q) = (1 : 𝕜) • capStd q ∧
+    Matrix.vecMul (capStd q) (dE q) = (0 : 𝕜) • capStd q ∧
+    Matrix.vecMul (capStd q) (dF q) = (0 : 𝕜) • capStd q := by
+  refine ⟨?_, ?_, ?_⟩ <;> ext ⟨a, b⟩ <;> fin_cases a <;> fin_cases b <;>
+    simp [Matrix.vecMul, dotProduct, Fintype.sum_prod_type, capStd, dK, dE, dF, Kq, Eg, Fg,
+      Matrix.kroneckerMap_apply, Matrix.one_apply, hq]
+
+theorem cup_invariant (q : 𝕜) (hq : q ≠ 0) :
+    (dK q).mulVec (cupStd q) = (1 : 𝕜) • cupStd q ∧
+    (dE q).mulVec (cupStd q) = (0 : 𝕜) • cupStd q ∧
+    (dF q).mulVec (cupStd q) = (0 : 𝕜) • cupStd q := by
+  refine ⟨?_, ?_, ?_⟩ <;> ext ⟨a, b⟩ <;> fin_cases a <;> fin_cases b <;>
+    simp [Matrix.mulVec, dotProduct, Fintype.sum_prod_type, cupStd, dK, dE, dF, Kq, Eg, Fg,
+      Matrix.kroneckerMap_apply, Matrix.one_apply, hq]
+
+/-- U = cup·cap commutes with the U_q(sl₂) action on V ⊗ V. -/
+theorem U_std_commutes (q : 𝕜) (hq : q ≠ 0) :
+    let U := Matrix.vecMulVec (cupStd q) (capStd q)
+    U * dK q = dK q * U ∧ U * dE q = dE q * U ∧ U * dF q = dF q * U := by
+  intro U
+  obtain ⟨r1, r2, r3⟩ := cap_invariant q hq
+  obtain ⟨c1, c2, c3⟩ := cup_invariant q hq
+  exact ⟨rank_one_commutes _ _ _ _ r1 c1, rank_one_commutes _ _ _ _ r2 c2,
+    rank_one_commutes _ _ _ _ r3 c3⟩
+
+/-- Operators on V^{⊗3} as functions of (a,b,c) and (a',b',c'). -/
+abbrev Op3 (𝕜 : Type*) := Fin 2 → Fin 2 → Fin 2 → Fin 2 → Fin 2 → Fin 2 → 𝕜
+
+def dl (i j : Fin 2) : 𝕜 := if i = j then 1 else 0
+
+def Xs (q : 𝕜) : Matrix (Fin 2) (Fin 2) 𝕜 := !![0, -q; 1, 0]
+def Es (q : 𝕜) : Matrix (Fin 2) (Fin 2) 𝕜 := !![0, 1; -q⁻¹, 0]
+
+def id3 : Op3 𝕜 := fun a b c a' b' c' => dl a a' * dl b b' * dl c c'
+def U1s (q : 𝕜) : Op3 𝕜 := fun a b c a' b' c' => Xs q a b * Es q a' b' * dl c c'
+def U2s (q : 𝕜) : Op3 𝕜 := fun a b c a' b' c' => dl a a' * (Xs q b c * Es q b' c')
+def comp3 (M N : Op3 𝕜) : Op3 𝕜 :=
+  fun a b c a' b' c' => ∑ x, ∑ y, ∑ z, M a b c x y z * N x y z a' b' c'
+
+/-- **TL₃ acts faithfully** on V^{⊗3}: the five TL₃ words are linearly independent (q ≠ 0). -/
+theorem TL3_faithful (q : 𝕜) (hq : q ≠ 0) (c0 c1 c2 c3 c4 : 𝕜)
+    (h : ∀ a b c a' b' c', c0 * id3 a b c a' b' c' + c1 * U1s q a b c a' b' c'
+      + c2 * U2s q a b c a' b' c' + c3 * comp3 (U1s q) (U2s q) a b c a' b' c'
+      + c4 * comp3 (U2s q) (U1s q) a b c a' b' c' = 0) :
+    c0 = 0 ∧ c1 = 0 ∧ c2 = 0 ∧ c3 = 0 ∧ c4 = 0 := by
+  have e1 := h 0 0 0 0 0 0
+  have e2 := h 0 0 1 0 0 1
+  have e3 := h 0 0 1 0 1 0
+  have e4 := h 0 1 0 0 0 1
+  have e5 := h 0 1 0 0 1 0
+  simp [id3, U1s, U2s, comp3, dl, Xs, Es, Fin.sum_univ_two, mul_inv_cancel₀ hq,
+    inv_mul_cancel₀ hq] at e1 e2 e3 e4 e5
+  have h0 : c0 = 0 := by linear_combination e1
+  have h2 : c2 = 0 := by
+    have : q * c2 = 0 := by linear_combination -e2 + e1
+    exact (mul_eq_zero.1 this).resolve_left hq
+  have h4 : c4 = 0 := by
+    have : q * c4 = 0 := by linear_combination -e3 + h2
+    exact (mul_eq_zero.1 this).resolve_left hq
+  have h3 : c3 = 0 := by
+    have : q * c3 = 0 := by linear_combination -e4 + h2
+    exact (mul_eq_zero.1 this).resolve_left hq
+  have h1 : c1 = 0 := by
+    have : q * c1 = 0 := by
+      linear_combination -e5 + h0 - q⁻¹ * h2 + h3 + h4
+    exact (mul_eq_zero.1 this).resolve_left hq
+  exact ⟨h0, h1, h2, h3, h4⟩
+
+end SmallN
 
 end F12nTL
