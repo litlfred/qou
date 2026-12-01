@@ -34,3 +34,50 @@ Coordinated with F14, who does the Bianchi identity for R_∫.
 **Decision rule.** Every lemma is reported as proved or not proved. Each premise the categorical
 setting does not supply (the definition of T_q, the symmetry action, the pairing, the Bianchi identity)
 is named. Nothing is adopted. If T_q turns out underdefined, that is the finding.
+
+## 1. Results
+
+Lean: [`QOU/Gravity/StressEnergyConservation.lean`](../../folio/quantum-observable-universe/lean/QOU/Gravity/StressEnergyConservation.lean)
+(`scripts/lean-verify.sh` exit 0, sorry-free).
+
+**Q1. T_q is underdefined: this is the main finding.**
+- `prop:variational-equations` says T_q is "constructed from the gauge and matter terms", and the proof says
+  it "collects the ∫_A-dependence of the gauge and matter terms". No formula is given.
+- In Lean, `QOU.Core.VariationalEquationsContext.T_q` is an abstract field.
+- A variational derivative needs a parametrisation of δ∫_A. ∫_A is a functional A → 1, so a variation lives
+  in A^∨, while R_∫ and T_q live in End(A).
+- It also needs a pairing that turns δS/δ∫_A into an element of End(A). Neither is fixed.
+- The gauge term's ∫_A-dependence runs through ⋆_q and ∧_q, which are not defined; the proof of
+  `prop:variational-equations` says ∧_q "is not defined in this setting".
+
+**Q2. No divergence on End(A) is defined.** So ∇·T_q = 0 has no meaning in the corpus as it stands. The
+weak (Noether) form below replaces it: T_q pairs to zero with every infinitesimal symmetry.
+
+**Q3. Conditional yes** (`noether_weak_conservation`). Conservation follows from the gauge and transport
+equations given three premises the corpus does not supply:
+- (P1) a definition of T_q as the ∫-variation through a pairing;
+- (P2) a symmetry algebra 𝔤 acting on (∫_A, ∇, ψ) that leaves the gauge+matter action invariant (the
+  "diffeomorphism" analogue);
+- (P3) the identification of the gauge and transport equations with the vanishing of the ∇- and
+  ψ-variations. This is the corpus's own derivation, so it is not new.
+
+`noether_off_shell` shows the equations are needed: off shell, ⟨T, ρξ⟩ = −(dS_∇ + dS_ψ)(ρξ).
+
+**Q4. Conditional, and possibly empty.** With conservation and a Bianchi-type identity
+⟨R, X⟩ = ½·τ(R)·⟨1, X⟩ (premise P4, F14's front), `trace_reversal_constraint` gives (½ − c)·τ(R)·⟨1, X⟩ = 0
+for every generator. `trace_reversal_forced` then gives c = ½ if some generator has τ(R)·⟨1, X⟩ ≠ 0.
+`trace_reversal_free_of_zero` gives that every c is consistent if none has.
+- τ(R_∫) = tr(R_∫) is a single scalar. So the forcing rests entirely on ⟨1, X⟩ for the symmetry generators,
+  together with τ(R) ≠ 0.
+- With the trace pairing, ⟨1, X⟩ = tr X. A commutator generator has trace 0
+  (`commutator_pairs_trivially_with_one`).
+- So if the symmetry generators are traceless, the Bianchi route forces nothing about c. This is the
+  categorical form of the classical caveat that the contracted Bianchi argument fixes −½ only "wherever R
+  is not constant": here tr(R_∫) is constant by construction.
+
+**Verdict.**
+- Conservation of T_q cannot be established in the corpus as written, because T_q and the divergence are
+  undefined. In weak form it holds conditionally on (P1)–(P3).
+- The Bianchi route then derives −½ only under (P4) and the existence of a symmetry generator with
+  tr(R_∫)·⟨1, X⟩ ≠ 0. The obstruction lemma shows that traceless (commutator) generators give no constraint.
+- Nothing is adopted. N26 (Choice.PalatiniAction4D) stays registered.
