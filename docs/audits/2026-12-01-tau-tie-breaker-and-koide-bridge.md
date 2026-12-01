@@ -50,7 +50,7 @@ Checked, as pre-registered, whether the corpus already forces the untwisted weig
 
 | Candidate reason | Verdict |
 |---|---|
-| A paper definition fixes the generation measure as a trace on a multiplicity space | **No such definition.** No content block defines a Koide or generation-trace measure; only `intro-sm-26-parameters` mentions Koide. |
+| A paper definition fixes the generation measure as a trace on a multiplicity space | **Not stated.** The paper uses Koide in ten blocks: the conditional Q = 2/3 singlet–doublet equipartition resolvent for m_τ, in `conj:lepton-mass-tower-canonical`, `prose:sm-params-lepton-masses`, `rem:m-tau-knot-prediction`, the terminal-resolution table (`observations/terminal-resolution-cz`), `predicted-spectra/topology-geometry-boundary`, the intro key results, `intro-sm-26-parameters` and three tables. None of them states which trace (untwisted rank or K^⊗3-twisted Markov) weights the generation norms, so the bridge is not fixed by a definition. (Corrected 2026-12-01: an earlier draft said no block defines Koide at all; that search covered only the `.ts` files.) |
 | Rank protection (the trace of an idempotent is its rank, constant in q) | Proved, but it explains why Q is q-independent *given* the untwisted trace; it does not select that trace. |
 | Positivity / faithfulness | Does not select: the convention-D Markov trace is also positive and faithful at real q > 0 (Wenzl), so both candidates qualify. |
 | The closed-link mass identity (def:mass-identity uses the Markov trace) | Points the other way: closed-link observables carry the twisted trace, which is the falsified alternative. |
