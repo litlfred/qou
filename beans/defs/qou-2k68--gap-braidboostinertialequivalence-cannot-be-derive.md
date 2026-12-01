@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
-updated_at: 2026-12-01T18:10:36Z
+updated_at: 2026-12-01T18:47:07Z
 parent: qou-s028
 ---
 
@@ -94,3 +94,6 @@ Tooling: quoted the YAML titles of 9 beans (qou-cpgt, qou-hvis, qou-splp, qou-sb
 
 
 2026-12-01: U2 part 2 merged (#10751, c8027dfd935): the 18 held modules now use QOU.Core.QStep. Verified with lean-direct after building the restructured libs; 9 unfolding importers compile. nsi_q_deformed_kernel and ElectroweakBringSchwingerBridge dropped (main rewrote them). Open: about 22 local step defs remain in libs below QOU (HeckeTemperleyLieb, BraidKnotOctonion, MathlibExt) that cannot import QOU.Core.QStep; relocation is an owner decision. Step (1) of the conjecture stays OPEN.
+
+
+2026-12-01 ~19Z: PR #10759 ready (QStep moved to MathlibExt under namespace QOU.Core.QStep; QOU/Core/QStep.lean is an import shim; 18 local step copies point at it, owner cards Migrate-now + R-A). lean-direct: 35 targets + 400 deps = 435 modules compile; 4 first-pass failures were stale shadow oleans from the restructure on main. Awaiting owner merge go. Separate: #10755 (ACCURACY.md regen) blocks post-merge site rebuild; merge was refused without the owner's go.
