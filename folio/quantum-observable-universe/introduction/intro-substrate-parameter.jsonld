@@ -12,6 +12,7 @@
   ],
   "label": "prose:intro-aether-parameter",
   "kind": "prose",
+  "title": "The aether parameter",
   "text": "intro-substrate-parameter.md",
   "provenance": "authored"
 }

@@ -22,7 +22,7 @@ stopping rule is needed.
 | this form | 0.4826 | 0.5600 | 0.5669 |
 | experiment (MeV) | 1.112 | 7.074 | 7.680 |
 
-The form binds for every nucleus, with no tuning, and gets the ordering right. At the E₀ scale it is
+The form binds for every nucleus, with no tuning, and gets the ordering right. At the Q_β(n) scale (0.78233 MeV, the CAL-2 proxy; label corrected 2026-11-30) it is
 5–15 times too small for ⁴He and ¹²C. Diagnostic only.
 
 ## Steps and verdicts

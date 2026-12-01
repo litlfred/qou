@@ -5,12 +5,12 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/sec-introduction-overview",
+  "@id": "papers/quantum-observable-universe/blocks/sec-introduction-philosophical-ramblings",
   "@type": [
     "folio-assistant-core:Prose",
     "doco:Section"
   ],
-  "label": "sec:introduction-overview",
+  "label": "sec:introduction-philosophical-ramblings",
   "kind": "prose",
   "cites": [
     "references/wigner1960",

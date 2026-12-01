@@ -1,0 +1,732 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-0801.0129v3",
+ "source": {
+  "file": "arxiv-0801.0129v3.pdf",
+  "sha256": "9bfbc3fdc8c09cdcffb95f4766a4fca046b7affc25cfb2e712c58ac666689c4c",
+  "bytes": 513683,
+  "pages": 27,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T17:44:26Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "0801.0129",
+   "version": "3",
+   "primary_class": "hep-th",
+   "stamp_date": "9 May 2008"
+  },
+  "doi": null,
+  "title": "Quantum geometry of 3-dimensional lattices",
+  "authors_raw": "Vladimir V. Bazhanov, Vladimir V. Mangazeev and Sergey M. Sergeev",
+  "title_lines": [
+   "Quantum geometry of 3-dimensional lattices"
+  ],
+  "abstract": "We study geometric consistency relations between angles on 3-dime nsional (3D) circu- lar quadrilateral lattices \u2014 lattices whose faces are planar quadrilat erals inscribable into a circle. We show that these relations generate canonical transfo rmations of a remarkable \u201cultra-local\u201d Poisson bracket algebra de\ufb01ned on discrete 2D surfa ces consisting of circu- lar quadrilaterals. Quantization of this structure leads to new solut ions of the tetrahedron equation (the 3D analog of the Yang-Baxter equation). These solu tions generate an in\ufb01nite number of non-trivial solutions of the Yang-Baxter equation and a lso de\ufb01ne integrable 3D models of statistical mechanics and quantum \ufb01eld theory. The latte r can be thought of as describing quantum \ufb02uctuations of lattice geometry. The classic al geometry of the 3D circular lattices arises as a stationary con\ufb01guration giving the leadin g contribution to the partition function in the quasi-classical limit. 1",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20181024135435-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "Quantum geometry of 3-dimensional lattices",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "Quantum geometry of 3-dimensional lattices",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "Discrete differential geometry: ``Existence as integrability''",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "Quadrilateral lattices",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "Discrete evolution systems: ``Existence as integrability''",
+   "page": 7,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 1,
+   "title": "Variational principle for the 3D circular lattices",
+   "page": 9,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "Poisson structure of circular lattices",
+   "page": 9,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "Variational principle: the Lagrangian and action.",
+   "page": 11,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 1,
+   "title": "Quantization.",
+   "page": 14,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "Tetrahedron equation",
+   "page": 14,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "Fock space representation model",
+   "page": 15,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 2,
+   "title": "Modular double model",
+   "page": 17,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "17"
+  },
+  {
+   "level": 2,
+   "title": "The ``interaction-round-a-cube'' formulation of the modular model",
+   "page": 21,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "21"
+  },
+  {
+   "level": 1,
+   "title": "Conclusion",
+   "page": 23,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "23"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "An elementary hexahedron of a cubic quadrilateral lattice",
+   "page": 4,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "4"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "The \u201cfront\u201d (a) and \u201cback\u201d (b) faces of the cube in Fig. 1 and their angles",
+   "page": 4,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "4"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "The angles A = {\u03b1, \u03b2, \u03b3, \u03b4} and sides \u2113p, \u2113q, \u2113p\u2032 , \u2113q\u2032 of a quadrilateral and the oriented rapidity",
+   "page": 5,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "5"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "The \u201cfront\u201d (a) and \u201cback\u201d (b) faces of the cube in Fig. 1 and \u201crapidity\u201d lines",
+   "page": 6,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "6"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "Visualization of the 3D \u201cstaircase\u201d evolution",
+   "page": 7,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "7"
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "Two dissections of the rhombic dodecahedron into four quadrilateral hexahedra",
+   "page": 8,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "8"
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "Miquel con\ufb01guration of circles in 3D space, an elementary hexahedron and its circumsphere",
+   "page": 9,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "9"
+  },
+  {
+   "kind": "figure",
+   "number": "8",
+   "title": "Graphical visualization of three-dimensional R-matrix (58) and its matrix elements. The orientation of the axes is consistent with Fig. 2",
+   "page": 16,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "16"
+  },
+  {
+   "kind": "figure",
+   "number": "9",
+   "title": "The arrangement of corner spins around a cube",
+   "page": 21,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "21"
+  },
+  {
+   "kind": "figure",
+   "number": "10",
+   "title": "Graphical representation for the tetrahedron equations for interaction-round-a-cube models",
+   "page": 22,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "22"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 1268,
+   "n_words": 184,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-000-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 5960,
+   "n_words": 932,
+   "label_start": "2",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-001-discrete-differential-geometry-existence-as-inte",
+   "number": null,
+   "title": "Discrete differential geometry: ``Existence as integrability''",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 382,
+   "n_words": 56,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-002-quadrilateral-lattices",
+   "number": null,
+   "title": "Quadrilateral lattices",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 7,
+   "n_chars": 7187,
+   "n_words": 1485,
+   "label_start": "3",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-003-discrete-evolution-systems-existence-as-integrab",
+   "number": null,
+   "title": "Discrete evolution systems: ``Existence as integrability''",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 9,
+   "n_chars": 4983,
+   "n_words": 909,
+   "label_start": "7",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-004-variational-principle-for-the-3d-circular-lattic",
+   "number": null,
+   "title": "Variational principle for the 3D circular lattices",
+   "level": 1,
+   "page_start": 9,
+   "page_end": 9,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "9",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-005-poisson-structure-of-circular-lattices",
+   "number": null,
+   "title": "Poisson structure of circular lattices",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 11,
+   "n_chars": 4401,
+   "n_words": 901,
+   "label_start": "9",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-006-variational-principle-the-lagrangian-and-action",
+   "number": null,
+   "title": "Variational principle: the Lagrangian and action.",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 14,
+   "n_chars": 5141,
+   "n_words": 1232,
+   "label_start": "11",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-007-quantization",
+   "number": null,
+   "title": "Quantization.",
+   "level": 1,
+   "page_start": 14,
+   "page_end": 14,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "14",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-008-tetrahedron-equation",
+   "number": null,
+   "title": "Tetrahedron equation",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 15,
+   "n_chars": 2875,
+   "n_words": 585,
+   "label_start": "14",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-009-fock-space-representation-model",
+   "number": null,
+   "title": "Fock space representation model",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 17,
+   "n_chars": 3563,
+   "n_words": 744,
+   "label_start": "15",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-010-modular-double-model",
+   "number": null,
+   "title": "Modular double model",
+   "level": 2,
+   "page_start": 17,
+   "page_end": 21,
+   "n_chars": 8254,
+   "n_words": 1769,
+   "label_start": "17",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-011-the-interaction-round-a-cube-formulation-of-the",
+   "number": null,
+   "title": "The ``interaction-round-a-cube'' formulation of the modular model",
+   "level": 2,
+   "page_start": 21,
+   "page_end": 23,
+   "n_chars": 3965,
+   "n_words": 850,
+   "label_start": "21",
+   "label_end": "23"
+  },
+  {
+   "id": "sec-012-conclusion",
+   "number": null,
+   "title": "Conclusion",
+   "level": 1,
+   "page_start": 23,
+   "page_end": 27,
+   "n_chars": 12955,
+   "n_words": 2037,
+   "label_start": "23",
+   "label_end": "27"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 13,
+  "toc_inferred_entries": 0,
+  "figure_entries": 10,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 14,
+  "chars_total": 60934,
+  "furniture_lines_stripped": 0
+ }
+}
