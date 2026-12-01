@@ -96,3 +96,10 @@ theorem leading_gap_pos (k : ℕ) (hk : 1 ≤ k) :
   positivity
 
 end QOU.MTowerF10o2
+
+/-
+CHECK (f10o2_check.py → f10o2_check.out.txt, run AFTER this file was committed): s_k = (R̂_k/(k+1)² − 1)/ℏ at
+q = 1.00001 gives n: 3.0001, 8.0007, 15.0023, 24.0058, 35.0124, 48.0232 (predicted k(k+2) = 3, 8, 15, 24, 35, 48);
+e: the negatives; p: 5e-5 … 1e-2 → 0 linearly in ℏ (predicted 0), for k = 1…6. At q₀ the first order has the right sign
+for k ≤ 6 but underestimates the gap (k = 3: 25.0 vs 95.4), so the theorem is leading-order only, not uniform in k.
+-/
