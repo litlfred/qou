@@ -201,6 +201,16 @@ def main() -> int:
                 row[f"B_MeV_{u}"] = fmt(b * val)
                 row[f"err_MeV_{u}"] = fmt(err * val)
                 row[f"rel_dev_vs_AME_{u}"] = fmt((b * val - ame) / ame, 12)
+            # Unscored backups (owner 2026-11-30, "Keep alternatives as backups in flagged in audit"): the
+            # unsubtracted F = Sum tau f and S = Sum tau (f - f(1)) = -M_D. The f(1) terms cancel in B, so
+            # B_F = B_S = -B_D exactly; their truncation bounds are T(K) (F, f <= 1) and f(1) T(K) (S).
+            row["backup_vacuum_forms"] = {
+                "F_unsubtracted": {"B_dimensionless": fmt(-b), "B_MeV_Q_beta(n)": fmt(-b * qbeta),
+                                   "tail_error_bound_dimensionless": fmt((A - 1) * T_lean),
+                                   "role": "unscored backup"},
+                "S_le_0": {"B_dimensionless": fmt(-b), "B_MeV_Q_beta(n)": fmt(-b * qbeta),
+                           "tail_error_bound_dimensionless": fmt(err), "role": "unscored backup"}}
+            row["scored_vacuum_form"] = "D = -S (vacuum 0, masses >= 0)"
             rows.append(row)
     ratios = {}
     for cell in cs:
@@ -242,6 +252,8 @@ def main() -> int:
           })
           .add_data("pieces", {nm: {"n": X.strands(X.shift(w)[0]),
                                     "M_K": fmt(M[nm][-1]),
+                                    "backup_M_F_K": fmt(f1 * mp.fsum(tau[1:]) - M[nm][-1]),
+                                    "backup_M_S_K": fmt(-M[nm][-1]),
                                     "M_by_K": [fmt(v, 20) for v in M[nm]],
                                     "R_hat_by_k": [fmt(v, 20) for v in R[nm]]} for nm, w in pieces.items()})
           .add_data("rows", rows)

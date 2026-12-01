@@ -9,6 +9,8 @@ Owner, 2026-11-30 (~22:45Z, relayed by the M_tower lead): the derived mass tower
 - R̂_k(W) = [k+1]ⁿ J_k(W†W)/J_k(W)², the coloured trace in the normalised Markov state (F10h).
 - B = M(free) − M(bound) = Σ_{i≥2}[M(Y_i) − M(bond.Y_i)]. The bound pieces use the γγ bond V(s)³, cells P (typed p/n words) and G (bare V³ nucleon, p = n).
 
+**Backups.** The owner, 2026-11-30: *"Keep alternatives as backups in flagged in audit"*. The witness keeps the unsubtracted form F = Σ τ(P_k) f(1/R̂_k) and S = −D (≤ 0) as flagged, **unscored** backups (`rows[].backup_vacuum_forms`, `pieces.*.backup_M_*`). The f(1) terms cancel in B, so B_F = B_S = −B_D. The units E₀ (tower, posited) and m_e are kept the same way; Q_β(n) is the scored unit.
+
 ## Truncation and error bar
 
 1/R̂_k ≤ 1 (Cauchy–Schwarz) and f is increasing, so each term lies in [0, τ(P_k) f(1)]. Each M is therefore under-estimated by at most f(1)·Σ_{k>K} τ(P_k) ≤ f(1)·T(K), with T(K) = ((q²+1)/(q²−1)) q² ρ^{K+1} and ρ = q²/(q²+1). The bound is Lean-proved for the subtracted form: `QOU/MassTheory/MTower/ColourTailBound.lean` (PR #10534). Each bond term is off by at most f(1)·T(K), and B by at most (A−1)·f(1)·T(K).
