@@ -59,7 +59,12 @@ def main():
     f1 = f(mp.mpf(1))
     print("\n== cumulative ratios to 2H under stretch (L_K = Sum_{k<=K} w_k L_k; AME 3H 3.81, 3He 3.47, 4He 12.72) ==")
     for K in ks:
-        for cp in ("T1", "T2", "T2+B"):
+        for cp in ("T1", "T2", "T2+B", "R33c", "R33K"):
+            need = [(nm, (cp if cp != "T2+B" else ("T2+B3-Bor" if len(NUCS[nm]) == 3 else "T2+B4-Com" if len(NUCS[nm]) == 4
+                    else "T2")), k) for nm in NUCS for k in range(1, K + 1)]
+            if not all(x in R for x in need):
+                print(f"  K={K} {cp:>5}: incomplete (rows missing), skipped")
+                continue
             def tot(nm, kind):
                 c = cp if cp != "T2+B" else ("T2+B3-Bor" if len(NUCS[nm]) == 3 else "T2+B4-Com" if len(NUCS[nm]) == 4 else "T2")
                 acc = mp.mpf(0)
