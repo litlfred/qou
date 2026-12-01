@@ -81,4 +81,35 @@ theorem rhat_q1 (d : ℝ) (hd : d ≠ 0) (n c : ℕ) (hc : c ≤ n) :
   congr 1
   omega
 
+/-! ### P3 (KMS free energy), obligations of docs/audits/2026-12-01-qbeta-calibration-or-prediction.md §4,
+formalised BEFORE any comparison (owner rule #10604).
+
+Premise names (not proved here; each is a definition/choice the memo lists):
+* `P3_i`  the decay energy is the KMS free-energy difference F = −Λ ln Z of the nucleon words (a definition);
+* `P3_ii` the energy unit Λ for decay is α_bind = 8G·m_e (`WedderburnMassFormula.alpha_bind`, defined in the
+  binding chain, not derived for decay: using it here is a transfer, i.e. a choice);
+* `RestEnergy` F(W) is the model's rest energy of the particle W (what "a mass" of a nucleon word means).
+What IS proved: the difference is normalisation-free and equals 2Λ ln q (given Z_n = q⁻² Z_p, already proved in
+`kms_spectator_cancellation_and_free_energy_sign`); and, by kinematics, under `RestEnergy` a nucleon-only
+difference is m_n − m_p, which exceeds Q_β by m_e + m_ν > 0, so it can never be Q_β. -/
+
+theorem kms_free_energy_diff {Λ q Zp : ℝ} (hq : 0 < q) (hZ : 0 < Zp) :
+    (-Λ * Real.log (q⁻¹ ^ 2 * Zp)) - (-Λ * Real.log Zp) = 2 * Λ * Real.log q := by
+  have h1 : (q⁻¹ ^ 2 : ℝ) ≠ 0 := by positivity
+  rw [Real.log_mul h1 hZ.ne', Real.log_pow, Real.log_inv]
+  push_cast
+  ring
+
+theorem kms_normalisation_free {Λ c Zp Zn : ℝ} (hc : 0 < c) (hp : 0 < Zp) (hn : 0 < Zn) :
+    (-Λ * Real.log (c * Zn)) - (-Λ * Real.log (c * Zp)) = (-Λ * Real.log Zn) - (-Λ * Real.log Zp) := by
+  rw [Real.log_mul hc.ne' hn.ne', Real.log_mul hc.ne' hp.ne']
+  ring
+
+/-- Kinematics of n → p e⁻ ν̄: m_n = m_p + m_e + m_ν + Q (Q the kinetic release). A rest-energy difference of the two
+nucleon words is m_n − m_p = Q + m_e + m_ν, strictly larger than Q whenever m_e > 0 ≤ m_ν. -/
+theorem nucleon_difference_is_not_qbeta {mn mp me mν Q ΔF : ℝ}
+    (hkin : mn = mp + me + mν + Q) (hrest : ΔF = mn - mp) (he : 0 < me) (hν : 0 ≤ mν) :
+    ΔF = Q + me + mν ∧ Q < ΔF := by
+  constructor <;> [linarith; linarith]
+
 end QOU.MTowerF10o

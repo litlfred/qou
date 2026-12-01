@@ -19,3 +19,19 @@ statement below was formalised before any further q → 1 numerics.
 **Nothing is adopted and no ACCURACY row moves.** The only number near a target is Δ_D·E₀ = 0.677 MeV against Q_β = 0.782 MeV. It
 rests on two choices: the E₀ unit, and reading Δ_D as Q_β rather than m_n − m_p. Under the owner rule "only reduce fittings … do not add"
 (#10604) neither choice may be made here. They are recorded as choices.
+
+## P3 (KMS free energy), obligations of `docs/audits/2026-12-01-qbeta-calibration-or-prediction.md` §4
+
+Lead addition 2026-12-01 ~09:22Z. Formalised before any comparison (Lean `kms_free_energy_diff`, `kms_normalisation_free`,
+`nucleon_difference_is_not_qbeta`, standard axioms).
+
+| Obligation | Status | Detail |
+|---|---|---|
+| (i) the decay energy is a KMS free-energy difference | **a definition: CHOICE, not made** | named premise `P3_i`; needs an owner card |
+| (ii) Λ = α_bind = 8G·m_e for decay | **a transfer from the binding chain: CHOICE, not made** | named premise `P3_ii`; α_bind is defined in `WedderburnMassFormula.lean` for binding, never derived for decay |
+| (iii) observable assignment, by kinematics | **settled: Δm_np** | proved: ΔF is normalisation-free and = 2Λ ln q. If F is the rest energy (`RestEnergy`), a nucleon-only difference is m_n − m_p = Q_β + m_e + m_ν > Q_β (`nucleon_difference_is_not_qbeta`). The only way to get Q_β is to put the lepton into the functional (P2), and P3 does not do that |
+
+Comparison, made only after (iii): granting (i) and (ii), 2·α_bind·ln q₀ = 0.781399 MeV against m_n − m_p = 1.293333 MeV is a
+**−39.58 %** miss. The −0.12 % agreement with Q_β requires the assignment that kinematics excludes, so it is not evidence.
+The Λ that would close Δm_np, 1.29333/(2 ln q₀), would be a new fitted scale; it is not computed as a candidate and not
+proposed. P3 stops here, as instructed: (i) and (ii) are choices.
