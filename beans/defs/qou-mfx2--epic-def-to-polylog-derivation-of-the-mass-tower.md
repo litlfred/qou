@@ -4,9 +4,9 @@ title: 'EPIC: def → polylog derivation of the mass tower (links 1–4, sign, c
 status: in-progress
 type: epic
 priority: critical
-parent: qou-mfx1
 created_at: 2026-11-30T12:45:00Z
-updated_at: 2026-11-30T12:45:00Z
+updated_at: 2026-12-01T20:04:20Z
+parent: qou-mfx1
 ---
 
 Gap, recorded 2026-11-30 (owner: "Record the gap as open and keep production on S"): Li₂^q is NOT derived from def:mass-identity. The proof of prop:mass-endomorphism-tower inserts it through conj:topological-mass plus a chosen abelian flow integral. F1 proved −Li₂^q(−x) = h·ln∏_m(1 + xq^{−(2m+1)}) (Lean QDilogCoeffHasSum.lean): h × log of a q-exponential.
@@ -39,3 +39,5 @@ Production stays on S until the owner rules on a card.
 - OPEN: see docs/audits/2026-11-30-mtower-open-questions.md (binding magnitude / the γγ bond ~0; conjugation via a Kron-only ratio (F8 test); carried form (F11); cut convention; colour tail; why M(−ρ)).
 - Merge of #10489 to main requested (owner: "merge to main").
 - F13 polylog/pexp/formal group: session_01EucfRmtpjjRPsRJyvZqsJR
+
+Progress update (post-merge, 2026-12-01T20:04:20Z): Landed PR #10780 (5f87e0666085, Move RTL.Pairs lemmas from Injective to Diagrams) and PR #10799 (907be05c023b, Register N28 categorical gravity term = Palatini & record two routes to -1/2).

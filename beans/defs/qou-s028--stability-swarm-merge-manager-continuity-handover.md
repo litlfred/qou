@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-12-01T19:55:07Z
+updated_at: 2026-12-01T20:04:20Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -48,10 +48,10 @@ blocked_by:
 ---
 
 <!-- BEGIN_LIVE_RELAY_SNAPSHOT -->
-## LIVE RELAY SNAPSHOT (`2026-12-01T19:55:07Z` — Dec 01 Swarm Revival @ `origin/main` `be7c96d621a80641b3e93fa738bca8ecbf4adff8`)
+## LIVE RELAY SNAPSHOT (`2026-12-01T20:04:20Z` — Dec 01 Swarm Revival @ `origin/main` `907be05c023b7eb04ea84f8646997977f020bc7d`)
 
 ### §A. Continuity & Mainline QA State (`origin/main` `131f41e9a464`)
-- **`origin/main` Tip:** `be7c96d621a80641b3e93fa738bca8ecbf4adff8` (landed `#10755` `ACCURACY.md` sync + `#10748` `be7c96d621a8` Batch W3d completing `Nuclear`/`Confinement`/`ToricConicOpt` `77->52`, `outside boundary: 125, new 73, gone 0`, `cut_edges=7`)
+- **`origin/main` Tip:** `907be05c023b7eb04ea84f8646997977f020bc7d` (landed `#10755`, `#10748` Batch W3d `77->52`, `#10780` `5f87e0666085` `RTL.Pairs`, and `#10799` `907be05c023b` `N28` Palatini register; `baseline 52, new 73, gone 0, cut_edges=7`)
 - **Transcendental Boundary Baseline (`docs/audits/transcendental-boundary-baseline.json`):** `52` baseline entries (`377 -> 303 -> 282 -> 258 -> 235 -> 211 -> 186 -> 175 -> 150 -> 149 -> 124 -> 100 -> 77 -> 52` after Nov 29 strangler PRs `#10286, #10291, #10292, #10293`; reconcile concurrent strangler PRs via set-intersection of surviving `modules`).
 - **Disk & Fetch Guard:** ALWAYS use explicit refspec `git fetch origin` (`+refs/heads/main:refs/remotes/origin/main` etc.), NEVER bare `git fetch origin`, NEVER squash (`merge_method: "squash"` forbidden), NEVER `--delete-branch`.
 
