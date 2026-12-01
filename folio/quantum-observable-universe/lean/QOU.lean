@@ -1014,6 +1014,13 @@ import QOU.BraidsAndKnots.CFromColorFlavorSwap
 -- Post-τ q-Rogers pentagon: α/β substitution algebra, the log² correction
 -- term, and the q≠1 analytic-continuation conjecture-class.
 import BraidKnotOctonion.QRogersPentagonArchimedean
+import QOU.Transcendental.BraidKnotOctonion.QRogersPentagonArchimedeanReal
+import BraidKnotOctonion.terms_2_6_higher_operations
+import QOU.Transcendental.BraidKnotOctonion.terms_2_6_higher_operationsReal
+import QOU.Transcendental.MathlibExt.ClausenSeries
+import QOU.Transcendental.BraidKnotOctonion.nonabelian_stokes_surface_boundary_stokes
+import QOU.Transcendental.BraidKnotOctonion.YoungDiagramKernelPincerReal
+import QOU.Transcendental.HeckeTemperleyLieb.ChannelRangeGrowthClassReal
 import QOU.InformationTheory.p_bandwidth_bound
 import QOU.InformationTheory.DimqRegularisationIdentities
 import QOU.InformationTheory.EulerCharacteristicOfHochschild
@@ -1975,7 +1982,7 @@ import QOU.MassTheory.CompositionFeasibilityProgram
 import QOU.MassTheory.RelativeReebDatum
 import QOU.MassTheory.SegmentCollisionDatum
 import QOU.MassTheory.ConvolutionFlowParity
-import BraidKnotOctonion.BringResidueEnergy
+import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.MassTheory.DeuteronKappaThreeSixteenthsReconciliation
 import QOU.MassTheory.XbotBottomEdgeLemmas
 import BraidKnotOctonion.DepthOneHookClassification

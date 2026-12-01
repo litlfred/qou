@@ -24,7 +24,7 @@ power series, with the summability that makes the `tsum` definitions honest.
 
 -- Ref: [dlmf] §9.2, §9.4.1, §10.2.2.
 
-Consumer: `BraidKnotOctonion/JohanssonBesselEdge.lean`, which states Johansson's Lemma 3.9
+Consumer: `QOU/Transcendental/BraidKnotOctonion/JohanssonBesselEdge.lean`, which states Johansson's Lemma 3.9
 (Airy-scale asymptotics of `J_x(2√α)`) over these definitions.
 
 §7c: the Bessel and Airy functions of the cited lemma are real-analytic functions of a real

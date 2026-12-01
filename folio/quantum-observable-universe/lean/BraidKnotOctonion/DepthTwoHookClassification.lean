@@ -570,8 +570,8 @@ theorem hookCount_eq_zero_of_not_mem (n : ℕ) (hn : 6 ≤ n) (l : List ℕ)
 depth-2 shapes, each counted once. -/
 theorem depthTwo_mixedMoment_eq_shapes_sum (n : ℕ) (hn : 6 ≤ n) :
     ((partsOf n).map
-        (fun l => tilt 0 (sytDim l) * (hookCount l (n - 2) : ℝ) * (omega3 n l : ℝ))).sum
-      = ((depthTwoShapes n).map (fun l => tilt 0 (sytDim l) * (omega3 n l : ℝ))).sum := by
+        (fun l => tiltZero (sytDim l) * (hookCount l (n - 2) : ℝ) * (omega3 n l : ℝ))).sum
+      = ((depthTwoShapes n).map (fun l => tiltZero (sytDim l) * (omega3 n l : ℝ))).sum := by
   have hnd : (partsOf n).Nodup := partsFuel_nodup n n n
   rw [← List.sum_toFinset _ hnd, ← List.sum_toFinset _ (depthTwoShapes_nodup n hn)]
   symm
