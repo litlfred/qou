@@ -8,13 +8,14 @@ Probe only; no paper content changed.
 ## Result
 
 Library module `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/RTL/Injective.lean`
-(imports F20's `RTL.Rho` and `RTL.Triangular`), theorems **`RTL.rho_linearIndependent`** (functions of (x, y), F20’s requested form) and **`RTL.Inj.rho_linearIndependent`** (matrices):
+(imports F20's `RTL.Rho` and `RTL.Triangular`), theorem **`RTL.Inj.rho_linearIndependent`**:
 
 > `∀ q ≠ 0, ∀ n, LinearIndependent 𝕜 (fun d : TLDiagram n n => RTL.rho q d)`.
 > For every n and every q ≠ 0 in any field 𝕜, F20's matrices ρ(d), over all TL_n diagrams d
 > (F18's planar matchings), are linearly independent.
 
-Built with `lean -o` into `.lake/build/lib/lean/HeckeTemperleyLieb/RTL/`, as F20 specified. A standalone probe version (`F16uTL.TL_injective`, with its own
+Built with `lean -o` into `.lake/build/lib/lean/HeckeTemperleyLieb/RTL/`, as F20 specified. This PR
+is stacked on F20's #10763 (ρ). A standalone probe version (`F16uTL.TL_injective`, with its own
 copy of ρ) was used first; it is superseded and removed.
 
 - lean-direct: no errors.
