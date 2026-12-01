@@ -9299,7 +9299,7 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/braids-and-knots.ts",
-          "bytes": 15210,
+          "bytes": 15255,
           "size": "14.9 KB"
         },
         {
@@ -9836,6 +9836,21 @@
           "path": "quantum-observable-universe/braids-and-knots/enveloping-algebras-intro.ts",
           "bytes": 144,
           "size": "144 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/exclusion-forces-convention-d.jsonld",
+          "bytes": 1006,
+          "size": "1006 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/exclusion-forces-convention-d.md",
+          "bytes": 2703,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/exclusion-forces-convention-d.ts",
+          "bytes": 2228,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/f-bor-borromean-observable.jsonld",
@@ -25249,7 +25264,7 @@
         },
         {
           "path": "quantum-observable-universe/introduction/chapter-overview.md",
-          "bytes": 16369,
+          "bytes": 16356,
           "size": "16.0 KB"
         },
         {
@@ -25294,8 +25309,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-model-and-measurement.jsonld",
-          "bytes": 445,
-          "size": "445 B"
+          "bytes": 487,
+          "size": "487 B"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-model-and-measurement.md",
@@ -25304,12 +25319,27 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-model-and-measurement.ts",
-          "bytes": 121,
-          "size": "121 B"
+          "bytes": 161,
+          "size": "161 B"
+        },
+        {
+          "path": "quantum-observable-universe/introduction/intro-overview-key-results.jsonld",
+          "bytes": 495,
+          "size": "495 B"
+        },
+        {
+          "path": "quantum-observable-universe/introduction/intro-overview-key-results.md",
+          "bytes": 2644,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/introduction/intro-overview-key-results.ts",
+          "bytes": 622,
+          "size": "622 B"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-particles-as-knots.jsonld",
-          "bytes": 1185,
+          "bytes": 1221,
           "size": "1.2 KB"
         },
         {
@@ -25324,8 +25354,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-particles-as-knots.ts",
-          "bytes": 657,
-          "size": "657 B"
+          "bytes": 691,
+          "size": "691 B"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-reference-assets.jsonld",
@@ -25359,8 +25389,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-structure-to-numbers.jsonld",
-          "bytes": 442,
-          "size": "442 B"
+          "bytes": 482,
+          "size": "482 B"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-structure-to-numbers.md",
@@ -25369,13 +25399,13 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-structure-to-numbers.ts",
-          "bytes": 216,
-          "size": "216 B"
+          "bytes": 254,
+          "size": "254 B"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-substrate-parameter.jsonld",
-          "bytes": 433,
-          "size": "433 B"
+          "bytes": 468,
+          "size": "468 B"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-substrate-parameter.md",
@@ -25384,13 +25414,13 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-substrate-parameter.ts",
-          "bytes": 168,
-          "size": "168 B"
+          "bytes": 201,
+          "size": "201 B"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-why-not-the-reals.jsonld",
-          "bytes": 433,
-          "size": "433 B"
+          "bytes": 472,
+          "size": "472 B"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-why-not-the-reals.md",
@@ -25399,17 +25429,17 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-why-not-the-reals.ts",
-          "bytes": 117,
-          "size": "117 B"
+          "bytes": 154,
+          "size": "154 B"
         },
         {
           "path": "quantum-observable-universe/introduction/intro.jsonld",
-          "bytes": 760,
-          "size": "760 B"
+          "bytes": 790,
+          "size": "790 B"
         },
         {
           "path": "quantum-observable-universe/introduction/intro.md",
-          "bytes": 9292,
+          "bytes": 9310,
           "size": "9.1 KB"
         },
         {
@@ -25419,13 +25449,13 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro.ts",
-          "bytes": 1019,
-          "size": "1019 B"
+          "bytes": 1438,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/introduction.ts",
-          "bytes": 2897,
-          "size": "2.8 KB"
+          "bytes": 3165,
+          "size": "3.1 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/lean-coverage.json",
@@ -39051,6 +39081,11 @@
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/Hecke.lean",
           "bytes": 1689,
           "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HeckeASEP.lean",
+          "bytes": 6825,
+          "size": "6.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HeckeAlgebra.lean",
