@@ -27,8 +27,10 @@
 #              .docx (document-export.ts docx), plus an index.html listing them.
 #   accuracy   (site) the 80-dps accuracy scorecard QA gate + HTML, /en/accuracy/
 #              (no redirect from /accuracy/: owner, 2026-11-28, a clean break).
-#   beans      (site) the work plan, /beans/ (cat-harness-tools beans-board.ts).
-#   qa         (site) the integrated QA panel, /qa/ (qa-page-standalone.ts).
+#   beans      (site) the work plan, /en/beans/ with /beans/ redirecting there
+#              (cat-harness-tools beans-board.ts, reading cat/cat-harness/beans).
+#   qa         (site) the integrated QA panel, /en/qa/ with /qa/ redirecting there
+#              (qa-page-standalone.ts, reading cat/cat-harness/qa-reports).
 #   lean       (site) the Lean library render, one sub-KG per Lake package
 #              (owner, 2026-11-24, "separate qou, UGB and Leitner2005 into own
 #              lean sub-KGs"): /en/lean/qou/, /en/lean/ugb/, /en/lean/leitner2005/,
@@ -222,21 +224,41 @@ accuracy)
 beans)
   BOARD="$TOOLS/beans-board.ts"
   if [ ! -f "$BOARD" ]; then
-    echo "== site-step beans SKIPPED: the mounted cat-harness-tools has no scripts/beans-board.ts (cat-harness-tools#2511; re-pin), so the site has no beans/."
+    echo "== site-step beans SKIPPED: the mounted cat-harness-tools has no scripts/beans-board.ts (cat-harness-tools#2511; re-pin), so the site has no en/beans/."
     exit 0
   fi
-  [ -d beans/defs ] || bun "$TOOLS/state-mount.ts" >/dev/null || true
-  set +e; bun run "$BOARD" --repo . --out "$DIR/beans" --title "Work plan"; rc=$?; set -e
+  [ -d beans/defs ] || bun "$TOOLS/branch-store.ts" mount --id beans >/dev/null 2>&1 || bun "$TOOLS/state-mount.ts" >/dev/null || true
+  set +e; bun run "$BOARD" --repo . --out "$DIR/en/beans" --title "Work plan"; rc=$?; set -e
   [ "$rc" = 3 ] && { echo "== site-step beans SKIPPED: no bean store is mounted."; exit 0; }
-  exit "$rc"
+  [ "$rc" -ne 0 ] && exit "$rc"
+  mkdir -p "$DIR/beans"
+  cat > "$DIR/beans/index.html" <<'HTML'
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Work plan</title>
+<meta name="folio-navbar" content="none">
+<meta http-equiv="refresh" content="0; url=../en/beans/">
+<link rel="canonical" href="../en/beans/">
+<script>location.replace("../en/beans/"+location.search+location.hash)</script>
+</head><body><p>Moved to <a href="../en/beans/">en/beans/</a>.</p></body></html>
+HTML
   ;;
 qa)
   QAPAGE="$TOOLS/qa-page-standalone.ts"
   if [ ! -f "$QAPAGE" ]; then
-    echo "== site-step qa SKIPPED: the mounted cat-harness-tools has no scripts/qa-page-standalone.ts (cat-harness-tools#2512; re-pin), so the site has no qa/."
+    echo "== site-step qa SKIPPED: the mounted cat-harness-tools has no scripts/qa-page-standalone.ts (cat-harness-tools#2512; re-pin), so the site has no en/qa/."
     exit 0
   fi
-  bun run "$QAPAGE" --repo . --out "$DIR/qa"
+  bun run "$QAPAGE" --repo . --out "$DIR/en/qa"
+  mkdir -p "$DIR/qa"
+  cat > "$DIR/qa/index.html" <<'HTML'
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>QA</title>
+<meta name="folio-navbar" content="none">
+<meta http-equiv="refresh" content="0; url=../en/qa/">
+<link rel="canonical" href="../en/qa/">
+<script>location.replace("../en/qa/"+location.search+location.hash)</script>
+</head><body><p>Moved to <a href="../en/qa/">en/qa/</a>.</p></body></html>
+HTML
   ;;
 lean)
   case "${QOU_LEAN_RENDERER:-store}" in
