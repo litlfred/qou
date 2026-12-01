@@ -304,7 +304,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 
 | Upstream Witness / Dataset | SHA-256 (`[:12]`) | Gate Status | Scorecard Sections Fed |
 |---|---:|---|---|
-| [`computations/master-atlas-80dps.witness.json`](computations/master-atlas-80dps.witness.json) | `34eae1faf69b` | `allPassed: true` | §1, §2, §3.1, §3.3, §3.4 |
+| [`computations/master-atlas-80dps.witness.json`](computations/master-atlas-80dps.witness.json) | `1011b5e07e95` | `allPassed: true` | §1, §2, §3.1, §3.3, §3.4 |
 | [`computations/per-observable-100x-status.witness.json`](computations/per-observable-100x-status.witness.json) | `d23402ff5cf4` | `allPassed: true` | §2, §3.1a, §3.2a (tower E_0), §3.4a |
 | [`computations/alpha-em-schwinger-ladder.witness.json`](computations/alpha-em-schwinger-ladder.witness.json) | `ea2dde2dea79` | `allPassed: true` | §1, §2, §3.3a, §5.1 |
 | [`computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.witness.json`](computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.witness.json) | `648a4b8f74ff` | `allPassed: true` | §1, §2, §3.3a, §5.1 |
