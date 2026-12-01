@@ -1,6 +1,7 @@
 import HeckeTemperleyLieb.HeckeH2AlgebraInstance
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import QOU.Core.QStep
 
 /-!
 # The pair Skein mass formula under convention D, derived
@@ -58,8 +59,7 @@ open QOU.Machinery.H3
 variable {R : Type*} [Field R]
 
 /-- The Hecke parameter `h = q − q⁻¹`. -/
-def hD (q : R) : R := q - q⁻¹
-
+def hD (q : R) : R := QOU.Core.QStep.stepTwo q q⁻¹
 /-- The convention-D Markov parameter `z_D = q³/(q² + 1)`. -/
 def zD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
 

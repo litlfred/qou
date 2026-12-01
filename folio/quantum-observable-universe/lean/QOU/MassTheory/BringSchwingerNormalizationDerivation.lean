@@ -1,6 +1,7 @@
 import Mathlib.Tactic
 import QOU.MassTheory.EmCouplingBringZeroMode
 import HeckeTemperleyLieb.QIntegerCanonical
+import QOU.Core.QStep
 
 /-!
 # Tiling Derivation of the Bring 1-Loop Normalization, Single-Period Ratios, and Bar-Hermitian Skein Contraction
@@ -142,13 +143,11 @@ variable {K : Type*} [Field K]
 /-- Asymmetric Iwahori–Hecke deformation parameter `ℏ_q = 1 - q⁻¹`
 (used in `ElectroweakBringSchwingerBridge.ewHbarQ`; `em-coupling-fixed-point.lean` used it until
 2026-11-29 and now uses `q - q⁻¹`). -/
-def hbarQ (q : K) : K := 1 - q⁻¹
-
+def hbarQ (q : K) : K := QOU.Core.QStep.stepBwd q⁻¹
 /-- Balanced Hecke skein parameter `h = q - q⁻¹` from the quadratic relation `σ² = (q - q⁻¹)σ + 1`
 (used in `EmCouplingBringZeroMode.lean`, `FormLadderAnchorDominance.lean` and
 `em-coupling-fixed-point.lean`). -/
-def hHecke (q : K) : K := q - q⁻¹
-
+def hHecke (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
 /-- Habiro's symmetric cyclotomic norm `δ_{\mathrm{Hab}}² = (q + q⁻¹) - 2 = -(1 - q)(1 - q⁻¹)`
 (`= (q^{1/2} - q^{-1/2})² = [2]_q - 2`). -/
 def deltaHabiroSq (q : K) : K := (q + q⁻¹) - 2
