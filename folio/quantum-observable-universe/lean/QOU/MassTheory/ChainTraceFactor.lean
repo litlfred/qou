@@ -135,7 +135,7 @@ theorem mirror_pos {q : ℝ} (hq : 0 < q) : 0 < markovZ q - heckeH q := by
   positivity
 
 theorem heckeH_nonneg {q : ℝ} (hq : 1 ≤ q) : 0 ≤ heckeH q := by
-  unfold heckeH
+  unfold heckeH QOU.Core.QStep.stepTwo
   have hq0 : 0 < q := by linarith
   have : q - q⁻¹ = (q ^ 2 - 1) / q := by
     field_simp
