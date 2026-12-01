@@ -40,7 +40,7 @@ Each named choice below, numbered N1 to N27, is adopted rather than derived. Its
 
 **Gravity.**
 
-27. **N27**: the gravity term is taken to be the Palatini four-form $\tfrac12\,\varepsilon_{abcd}\, e^a \wedge e^b \wedge R^{cd}$, with a central frame; this is a choice, not derived from the categorical action ([trace-reversal contraction](#prop:palatini-trace-reversal)).
+27. **N27**: the gravity term is taken to be the Palatini four-form $\tfrac14\,\varepsilon_{abcd}\, e^a \wedge e^b \wedge R^{cd}$, with a central frame; this is a choice, not derived from the categorical action ([trace-reversal contraction](#prop:palatini-trace-reversal)).
 
 **Cited premises.** These are published results used as inputs, not choices.
 
