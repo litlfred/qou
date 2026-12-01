@@ -28,3 +28,38 @@ adopted):
 
 Any derived `W₂` must then pass `needs_face_ratio` against AME (`b_f/b_e ≥ 1.68`) to have a chance
 at ⁴He.
+
+## Stop-condition test (the lead's 14:07Z rule: corpus constants and topological counts only)
+
+- Pre-registration: `f15e_stop_preregistration.md` (5f66ce77a, before any computation).
+- Probe: `f15e_stop_probe.py`, with output in `f15e_stop_probe.out.txt` (mpmath, 50 digits).
+- Lean: `FaceTerms.lean`. No `sorry`; standard axioms only.
+
+**The parameter-free model.** The slot modes are the edge modes of the unit-weight Hodge
+1-Laplacian on the 2-skeleton of the nucleon simplex. Unit weights are the corpus convention for
+its Bring cochain complexes, so no per-face constant enters.
+- **Spectrum (S1, Lean `hodge_K3`, `hodge_K4`).** With all faces, `L₁ = A·I`. So
+  `B(2) = g(2c)`, `B(3) = 3g(3c)` and `B(4) = 6g(4c)`.
+- **Caps (S2, Lean `hodge_faces_caps`).** `B(3)/B(2) < 4.5` and `B(4)/B(2) < 12` at EVERY
+  scale. The ⁴He ratio in this reading is therefore capped at 12, below AME's 12.72.
+
+**The ratios exactly as they come out, at `q₀`, at the three corpus scales (no tuning):**
+
+| scale `(s, c)` | faces: ³H/²H | faces: ⁴He/²H | edges only: ³H/²H | edges only: ⁴He/²H |
+|---|---|---|---|---|
+| `(m², 1)`, T's normalisation | 4.0517 | 9.9060 | 2.7011 | 4.9530 |
+| `(2t, 1/t)`, Kenyon strip | 3.6184 | 8.1990 | 2.4122 | 4.0995 |
+| `(0, 1)`, ungrounded | 4.0501 | 9.8994 | 2.7001 | 4.9497 |
+| AME (comparison only) | 3.8128 | 12.7196 | 3.8128 | 12.7196 |
+
+**Verdict under the stop condition.**
+- The faces roughly double the ⁴He ratio (from about 5 to about 10) and push ³H past 3 (to
+  3.6–4.1). No parameter-free reading reaches the measured values.
+- ⁴He is capped at 12 for every scale.
+- ³H brackets 3.813 across the scales but does not hit it at any of them.
+
+So the ⁴He binding stays **OPEN**. For positive semidefinite 2-cells, the bound is now recorded
+as a proved negative:
+- `resolvent_convex` and `sub_edges_faces` give the edges-plus-faces cap.
+- With the corpus's unit cell weights, `hodge_faces_caps` gives `< 12`.
+- A larger ⁴He ratio would need a derived face weight with `b_f/b_e ≥ 1.68` (`needs_face_ratio`).

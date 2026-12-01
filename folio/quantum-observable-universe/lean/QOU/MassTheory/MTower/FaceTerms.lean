@@ -1,4 +1,5 @@
 import QOU.MassTheory.MTower.LogDetSubmodular
+import QOU.MassTheory.MTower.ContactSpectralFunctional
 
 /-!
 # F15e: faces, not edges — 2-cell terms on the nucleon simplex
@@ -75,5 +76,56 @@ theorem tetra_two_cycle : bd123 - bd023 + bd013 - bd012 = 0 := by
 /-- Hence `∂f₁₂₃` lies in the span of the other three: the four face terms span ≤ 3 directions. -/
 theorem tetra_face_dependent : bd123 = bd023 - bd013 + bd012 := by
   funext i; fin_cases i <;> rfl
+
+end QOU.MassTheory.MTower.FaceTerms
+
+/-! ### Stop-condition test: unit-weight Hodge 1-Laplacian on the nucleon simplex
+
+Pre-registration `computations/probes/mtower/mx0b/f15e_stop_preregistration.md`. Unit cell weights
+(the corpus convention for its Bring cochain complexes), so no per-face constant enters. With all
+faces, `L₁ = B₁ᵀB₁ + B₂B₂ᵀ = A·I` on the edges of `Δ²` and of the 2-skeleton of `Δ³`
+(`hodge_K3`, `hodge_K4`), so `B(3) = 3g(3c)`, `B(4) = 6g(4c)` against `B(2) = g(2c)`. Per slot
+level `g` is `ln(1 + yz)`, and `triangle_sub_pairwise`, `tetra_sub_pairwise` give
+`B(3) < 4.5 B(2)` and `B(4) < 12 B(2)` at every scale (`hodge_faces_caps`): the ⁴He ratio of this
+reading is capped at `12`. -/
+
+namespace QOU.MassTheory.MTower.FaceTerms
+
+open Matrix
+
+/-- `K₃`: vertices × edges `01, 02, 12`. -/
+def B1K3 : Matrix (Fin 3) (Fin 3) ℤ := !![-1, -1, 0; 1, 0, -1; 0, 1, 1]
+/-- `K₃`: edges × the face `[0,1,2]` (`∂ = [1,2] − [0,2] + [0,1]`). -/
+def B2K3 : Matrix (Fin 3) (Fin 1) ℤ := !![1; -1; 1]
+
+theorem hodge_K3 : B1K3ᵀ * B1K3 + B2K3 * B2K3ᵀ = 3 • (1 : Matrix (Fin 3) (Fin 3) ℤ) := by
+  decide
+
+/-- `K₄`: vertices × edges `01, 02, 03, 12, 13, 23`. -/
+def B1K4 : Matrix (Fin 4) (Fin 6) ℤ :=
+  !![-1, -1, -1, 0, 0, 0; 1, 0, 0, -1, -1, 0; 0, 1, 0, 1, 0, -1; 0, 0, 1, 0, 1, 1]
+/-- `K₄`: edges × faces `012, 013, 023, 123` (columns are `bd012 … bd123`). -/
+def B2K4 : Matrix (Fin 6) (Fin 4) ℤ :=
+  !![1, 1, 0, 0; -1, 0, 1, 0; 0, -1, -1, 0; 1, 0, 0, 1; 0, 1, 0, -1; 0, 0, 1, 1]
+
+theorem hodge_K4 : B1K4ᵀ * B1K4 + B2K4 * B2K4ᵀ = 4 • (1 : Matrix (Fin 6) (Fin 6) ℤ) := by
+  decide
+
+/-- **The caps of the unit-weight face reading.** Per slot level with coupling `z > 0`,
+`3 ln(1+3z) < 4.5 ln(1+2z)` and `6 ln(1+4z) < 12 ln(1+2z)`; summed over any nonempty set of
+levels the same strict caps hold for `B(3)/B(2)` and `B(4)/B(2)`. -/
+theorem hodge_faces_caps {ι : Type*} (S : Finset ι) (hS : S.Nonempty) (z : ι → ℝ)
+    (hz : ∀ i ∈ S, 0 < z i) :
+    ∑ i ∈ S, 3 * Real.log (1 + 3 * z i) < (9 / 2) * ∑ i ∈ S, Real.log (1 + 2 * z i) ∧
+      ∑ i ∈ S, 6 * Real.log (1 + 4 * z i) < 12 * ∑ i ∈ S, Real.log (1 + 2 * z i) := by
+  have h3 := QOU.MassTheory.MTower.ContactSpectralFunctional.sum_triangle_sub_pairwise S hS z hz
+  have h4 := QOU.MassTheory.MTower.ContactSpectralFunctional.sum_tetra_sub_pairwise S hS z hz
+  constructor
+  · have e : ∑ i ∈ S, 3 * Real.log (1 + 3 * z i) = (3 / 2) * ∑ i ∈ S, 2 * Real.log (1 + 3 * z i) := by
+      rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun i _ => by ring)
+    rw [e]; linarith
+  · have e : ∑ i ∈ S, 6 * Real.log (1 + 4 * z i) = 2 * ∑ i ∈ S, 3 * Real.log (1 + 4 * z i) := by
+      rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun i _ => by ring)
+    rw [e]; linarith
 
 end QOU.MassTheory.MTower.FaceTerms
