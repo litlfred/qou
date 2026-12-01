@@ -68,6 +68,7 @@ EW_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakB
 SEIFERT = "computations/alpha/alpha-em-seifert-kappa-pairing.witness.json"
 U1 = "computations/u1-hypercharge-assignment.witness.json"
 BLFE = "computations/binding-log-free-energy.witness.json"
+COLOUR_FIDELITY = "docs/audits/2026-11-30-mtower-colour-fidelity-production.md"
 MUON_RELATION = "docs/audits/2026-11-28-muon-mass-relation.md"
 MASTER_ATLAS = "computations/master_atlas_jacobian_80dps.py"
 MOL_TABLE = "computations/molecular_angle_master_table.py"
@@ -101,10 +102,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "m_k": ("Selected", MK_AUDIT, "selected", "dependent row, not an independent test: m_K = (m_K/m_pi) x m_pi pin, so its error is the "
                     "m_K/m_pi error; inherits the selection"),
     "m_n": ("Conditional", PER_OBS, "INHERITS A CONDITIONAL Q_beta",
-            "m_p + m_e + Q_beta; Q_beta conditional on C1-C3. The gap sits in the C1 trace normalisation "
+            "CAL-2 cross-check (Q_beta is the CAL-2 proxy, owner ruling 2026-06-26; the reproduced value is a cross-check of the overdetermined modulus), fails x2.404; m_p + m_e + Q_beta; Q_beta conditional on C1-C3. The gap sits in the C1 trace normalisation "
             "|tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it"),
     "delta_m_np": ("Conditional", PER_OBS, "INHERITS A CONDITIONAL Q_beta",
-                   "inherits the conditional Q_beta (C1-C3); the gap sits in the C1 trace normalisation "
+                   "CAL-2 cross-check (Q_beta is the CAL-2 proxy, owner ruling 2026-06-26; the reproduced value is a cross-check of the overdetermined modulus), fails x2.404; inherits the conditional Q_beta (C1-C3); the gap sits in the C1 trace normalisation "
                    "|tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it"),
     # Table 3.2a (K_A rows: owner ruling 2026-11-25 scope note)
     "ka_rows": ("Selected", RULINGS, "is the cell nearest AME out of a 6",
@@ -112,6 +113,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "ruled_trace_2h": ("Conditional", BLFE, "tower factor ruled, not derived",
                        "gamma-gamma bond V(2)^3 picked by the cheapest-passing rule, not by the binding; "
                        "the tower E_0 factor is ruled, not derived; p = n in this cell, so flavour is not resolved"),
+    "colour_fidelity_tower": ("Conditional", COLOUR_FIDELITY, "adopted provisionally",
+                              "derived colour-fidelity tower, adopted provisionally; conditional on the bond premise P "
+                              "and on the provisional measure and vacuum choices; MeV unit is a measured anchor (Q_beta(n), "
+                              "the CAL-2 modulus; owner B-prime 2026-12-01), so only the chart-free ratios test the tower"),
     "hecke_1d_chain": ("Unclassified", MASS_TABLE, "Comprehensive mass/binding table",
                        "no corpus artefact classifies this row yet"),
     # Table 3.3a
@@ -160,7 +165,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                      "q-weighted channel model of qvalue-derivation-chain.md, is a separate unadopted model. The "
                      "scale constant c = hbar_q m_e/(3 ln q) is chosen, not derived (LogFormUniqueness leaves c free)"),
     "q_beta_free_neutron": ("Conditional", PER_OBS, "qbeta_conditional_t3_split",
-                            "T^3 weight-trace split on V^3; conditional on C1-C3"),
+                            "CAL-2 cross-check (Q_beta is the CAL-2 proxy, owner ruling 2026-06-26; the reproduced value is a cross-check of the overdetermined modulus), fails x2.404; T^3 weight-trace split on V^3; conditional on C1-C3"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
                "conditional on ElectroweakVevFixedPointClass"),
 }

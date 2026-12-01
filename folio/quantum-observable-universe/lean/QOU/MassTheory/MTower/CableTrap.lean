@@ -35,11 +35,13 @@ open Algebra
 
 variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
-/-- Hecke generators: far commutation, braid relation, Hecke relation. -/
+/-- Hecke generators `s 1, s 2, …`: far commutation, braid relation, Hecke relation. Index `0` is
+not a generator (the strands are 1-indexed), so no relation is asked of `s 0`; this lets the
+shifted generators `s i = g (i − 1)` of a 0-indexed tower satisfy the hypotheses. -/
 structure HeckeGens (s : ℕ → A) (h : K) : Prop where
-  far : ∀ i j, i + 2 ≤ j → s i * s j = s j * s i
-  braid : ∀ i, s i * s (i + 1) * s i = s (i + 1) * s i * s (i + 1)
-  hecke : ∀ i, s i * s i = h • s i + 1
+  far : ∀ i j, 1 ≤ i → i + 2 ≤ j → s i * s j = s j * s i
+  braid : ∀ i, 1 ≤ i → s i * s (i + 1) * s i = s (i + 1) * s i * s (i + 1)
+  hecke : ∀ i, 1 ≤ i → s i * s i = h • s i + 1
 
 /-- The product of the generators along a word. -/
 def w (s : ℕ → A) (l : List ℕ) : A := (l.map s).prod
@@ -53,36 +55,37 @@ theorem w_cons (i : ℕ) (l : List ℕ) : w s (i :: l) = s i * w s l := by simp 
 theorem w_append (l₁ l₂ : List ℕ) : w s (l₁ ++ l₂) = w s l₁ * w s l₂ := by simp [w]
 theorem w_single (i : ℕ) : w s [i] = s i := by simp [w]
 
-theorem w_comm (G : HeckeGens s h) (l₁ l₂ : List ℕ) (i j : ℕ) (hij : i + 2 ≤ j ∨ j + 2 ≤ i) :
+theorem w_comm (G : HeckeGens s h) (l₁ l₂ : List ℕ) (i j : ℕ) (hij : i + 2 ≤ j ∨ j + 2 ≤ i)
+    (hpos : 1 ≤ i ∧ 1 ≤ j) :
     w s (l₁ ++ i :: j :: l₂) = w s (l₁ ++ j :: i :: l₂) := by
   rw [w_append, w_append, w_cons, w_cons, w_cons, w_cons, ← mul_assoc (s i), ← mul_assoc (s j)]
   rcases hij with hij | hij
-  · rw [G.far i j hij]
-  · rw [G.far j i hij]
+  · rw [G.far i j hpos.1 hij]
+  · rw [G.far j i hpos.2 hij]
 
-theorem w_braid (G : HeckeGens s h) (l₁ l₂ : List ℕ) (i : ℕ) :
+theorem w_braid (G : HeckeGens s h) (l₁ l₂ : List ℕ) (i : ℕ) (hi : 1 ≤ i) :
     w s (l₁ ++ i :: (i + 1) :: i :: l₂) = w s (l₁ ++ (i + 1) :: i :: (i + 1) :: l₂) := by
   simp only [w_append, w_cons]
   congr 1
   simp only [← mul_assoc]
-  rw [G.braid i]
+  rw [G.braid i hi]
 
 end Words
 
 -- One far swap or braid move, stated on literal lists (unhygienic: uses the local `G`).
 set_option hygiene false in
 macro "wcomm" pre:term:max i:term:max j:term:max post:term:max : tactic =>
-  `(tactic| (have hh := w_comm G $pre $post $i $j (by omega); simp only [List.cons_append,
+  `(tactic| (have hh := w_comm G $pre $post $i $j (by omega) ⟨by omega, by omega⟩; simp only [List.cons_append,
       List.nil_append] at hh; rw [hh]))
 
 set_option hygiene false in
 macro "wbraid" pre:term:max i:term:max post:term:max : tactic =>
-  `(tactic| (have hh := w_braid G $pre $post $i; simp only [List.cons_append, List.nil_append,
+  `(tactic| (have hh := w_braid G $pre $post $i (by omega); simp only [List.cons_append, List.nil_append,
       Nat.reduceAdd] at hh; rw [hh]))
 
 set_option hygiene false in
 macro "wbraid'" pre:term:max i:term:max post:term:max : tactic =>
-  `(tactic| (have hh := (w_braid G $pre $post $i).symm; simp only [List.cons_append,
+  `(tactic| (have hh := (w_braid G $pre $post $i (by omega)).symm; simp only [List.cons_append,
       List.nil_append, Nat.reduceAdd] at hh; rw [hh]))
 
 /-- The bundle crossing in descending-block form `D₁D₂D₃`. -/
@@ -111,25 +114,25 @@ theorem R_D_eq_U : RD s = w s [3, 4, 5, 2, 3, 4, 1, 2, 3] := by
   wcomm [3, 4, 5, 2, 3] 1 4 [2, 3]
 
 /-- Ascending block shift: `U_a s_a = s_{a+1} U_a`, `U_a = s_a s_{a+1} s_{a+2}`. -/
-theorem U_shift_a (a : ℕ) : w s [a, a + 1, a + 2] * s a = s (a + 1) * w s [a, a + 1, a + 2] := by
+theorem U_shift_a (a : ℕ) (ha : 1 ≤ a) : w s [a, a + 1, a + 2] * s a = s (a + 1) * w s [a, a + 1, a + 2] := by
   rw [← w_single (s := s) a, ← w_append, ← w_single (s := s) (a + 1), ← w_append]
   simp only [List.cons_append, List.nil_append]
-  have h1 := w_comm G [a, a + 1] [] (a + 2) a (by omega)
+  have h1 := w_comm G [a, a + 1] [] (a + 2) a (by omega) ⟨by omega, by omega⟩
   simp only [List.cons_append, List.nil_append] at h1
   rw [h1]
-  have h2 := w_braid G [] [a + 2] a
+  have h2 := w_braid G [] [a + 2] a ha
   simp only [List.nil_append] at h2
   rw [h2]
 
 /-- Ascending block shift: `U_a s_{a+1} = s_{a+2} U_a`. -/
-theorem U_shift_b (a : ℕ) :
+theorem U_shift_b (a : ℕ) (ha : 1 ≤ a) :
     w s [a, a + 1, a + 2] * s (a + 1) = s (a + 2) * w s [a, a + 1, a + 2] := by
   rw [← w_single (s := s) (a + 1), ← w_append, ← w_single (s := s) (a + 2), ← w_append]
   simp only [List.cons_append, List.nil_append]
-  have h1 := w_braid G [a] [] (a + 1)
+  have h1 := w_braid G [a] [] (a + 1) (by omega)
   simp only [List.cons_append, List.nil_append, show a + 1 + 1 = a + 2 by ring] at h1
   rw [h1]
-  have h2 := w_comm G [] [a + 1, a + 2] a (a + 2) (by omega)
+  have h2 := w_comm G [] [a + 1, a + 2] a (a + 2) (by omega) ⟨ha, by omega⟩
   simp only [List.nil_append] at h2
   rw [h2]
 
@@ -140,17 +143,17 @@ theorem R_U_split : w s [3, 4, 5, 2, 3, 4, 1, 2, 3] =
 
 /-- **`R₃₃ s₁ = s₄ R₃₃`.** -/
 theorem R_conj_one : RD s * s 1 = s 4 * RD s := by
-  rw [R_D_eq_U G, R_U_split, mul_assoc, U_shift_a G 1, ← mul_assoc, mul_assoc (w s [3, 4, 5])]
-  rw [show (1 : ℕ) + 1 = 2 from rfl, U_shift_a G 2, ← mul_assoc, ← mul_assoc]
-  rw [show (2 : ℕ) + 1 = 3 from rfl, U_shift_a G 3]
+  rw [R_D_eq_U G, R_U_split, mul_assoc, U_shift_a G 1 le_rfl, ← mul_assoc, mul_assoc (w s [3, 4, 5])]
+  rw [show (1 : ℕ) + 1 = 2 from rfl, U_shift_a G 2 (by norm_num), ← mul_assoc, ← mul_assoc]
+  rw [show (2 : ℕ) + 1 = 3 from rfl, U_shift_a G 3 (by norm_num)]
   simp only [mul_assoc]
 
 /-- **`R₃₃ s₂ = s₅ R₃₃`.** -/
 theorem R_conj_two : RD s * s 2 = s 5 * RD s := by
-  rw [R_D_eq_U G, R_U_split, mul_assoc, show (2 : ℕ) = 1 + 1 from rfl, U_shift_b G 1,
+  rw [R_D_eq_U G, R_U_split, mul_assoc, show (2 : ℕ) = 1 + 1 from rfl, U_shift_b G 1 le_rfl,
     ← mul_assoc, mul_assoc (w s [3, 4, 5])]
-  rw [show (1 : ℕ) + 2 = 2 + 1 from rfl, U_shift_b G 2, ← mul_assoc, ← mul_assoc]
-  rw [show (2 : ℕ) + 2 = 3 + 1 from rfl, U_shift_b G 3]
+  rw [show (1 : ℕ) + 2 = 2 + 1 from rfl, U_shift_b G 2 (by norm_num), ← mul_assoc, ← mul_assoc]
+  rw [show (2 : ℕ) + 2 = 3 + 1 from rfl, U_shift_b G 3 (by norm_num)]
   simp only [mul_assoc]
 
 
@@ -230,7 +233,7 @@ theorem E3_step : M.E 3 (w s [3, 2, 1, 3, 3, 2, 3]) = z • w s [1, 2, 1, 2, 1, 
   have e : w s [3, 2, 1, 3, 3, 2, 3] = h • w s [3, 2, 1, 3, 2, 3] + w s [3, 2, 1, 2, 3] := by
     have : w s [3, 2, 1, 3, 3, 2, 3] = w s [3, 2, 1] * (s 3 * s 3) * w s [2, 3] := by
       simp only [w_cons, w_nil]; noncomm_ring
-    rw [this, G.hecke 3]
+    rw [this, G.hecke 3 (by norm_num)]
     simp only [w_cons, w_nil, mul_add, add_mul, mul_one, Algebra.mul_smul_comm, Algebra.smul_mul_assoc]
     noncomm_ring
   have t1 : w s [3, 2, 1, 3, 2, 3] = w s [1, 2] * s 3 * w s [2, 1, 2] := by
@@ -253,7 +256,7 @@ theorem E3_step : M.E 3 (w s [3, 2, 1, 3, 3, 2, 3]) = z • w s [1, 2, 1, 2, 1, 
   have hk : h • w s [1, 2, 2, 1, 2] + w s [1, 2, 2, 1] = w s [1, 2, 2, 1, 2, 2] := by
     have : w s [1, 2, 2, 1, 2, 2] = w s [1, 2, 2, 1] * (s 2 * s 2) := by
       simp only [w_cons, w_nil]; noncomm_ring
-    rw [this, G.hecke 2]
+    rw [this, G.hecke 2 (by norm_num)]
     simp only [w_cons, w_nil, mul_add, mul_one, Algebra.mul_smul_comm]
     noncomm_ring
   have hb : w s [1, 2, 2, 1, 2, 2] = w s [1, 2, 1, 2, 1, 2] := by

@@ -73,6 +73,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json", "§3.2a (ruled trace-pipeline A=2 cross-check)"),
     ("computations/gg-hadron-datum-table.witness.json", "§3.2a (ruled trace-pipeline A=2..4 K_A rows)"),
     ("computations/scorecard-epistemic-status.witness.json", "§2, §3.1a, §3.2a, §3.3a, §3.4a (row labels)"),
+    ("computations/mtower-colour-fidelity.witness.json", "§3.2a (derived colour-fidelity tower, provisional)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -359,6 +360,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     es_rows = loaded["computations/scorecard-epistemic-status.witness.json"]["data"]["rows"]
     gg_bond = loaded["computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json"]["data"]
     gg_datum = loaded["computations/gg-hadron-datum-table.witness.json"]["data"]
+    cf = loaded["computations/mtower-colour-fidelity.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -593,16 +595,18 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`—` | `{_fmt_rel_human(mtau_rel_cod)}` (`{_fmt_rel_human(mtau_rel_p24)}` PDG-24) | "
             f"`{_fmt_ppq(mtau_rel_cod)}` | "
             f"**`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ`** (`{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24) | "
-            f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}, on `KoideTopologicalProtectionHypothesis` (`< 1σ`) and on the muon-ratio relation "
-            f"$m_\\mu/m_e = \\operatorname{{Vol}}(4_1)/\\hbar_q^2$ (ruled a calibration), which feeds the scored resolvent `R2a`; no record says why `R2a` is "
-            f"scored over the measured-$m_\\mu$ resolvent `R1`, which shows the same Koide residual (`{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm`) |"
+            f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}, on `KoideTopologicalProtectionHypothesis` (`< 1σ`; narrowed to `UntwistedYukawaProjectorBridge`, which reduces to one premise, that the generation weight is tracial on all open-strand operators: `OpenStrandTraceUniqueness.tracial_weight_balance`) and on the muon-ratio relation "
+            f"$m_\\mu/m_e = \\operatorname{{Vol}}(4_1)/\\hbar_q^2$ (ruled a calibration), which feeds the scored resolvent `R2a`. `R2a` is scored over the measured-$m_\\mu$ resolvent `R1` by the "
+            f"owner's proton-default directive (a row that evaluates an observable pins $q_0$ on the proton and predicts $m_\\mu$; "
+            f"`docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md`); `R1` shows the same Koide residual "
+            f"(`{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm`) |"
         ),
         _elem_row("Charged pion $m_{\\pi^\\pm}$", "m_pi_pm_MeV", None, _st("m_pi") + ": calibration input 3", rid="m_pi"),
         _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`)", rid="mk_over_mpi"),
         _elem_row("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", None, _st("m_k") + " (dependent row, not an independent test: $m_K/m_\\pi$ times the $m_\\pi$ pin, same error; `< 0.002σ`)", rid="m_k"),
         _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input 2 ($q_0$ pin)", rid="m_p"),
-        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="m_n"),
-        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="delta_m_np"),
+        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); **calibration cross-check**, fails $\\times 2.404$ ($Q_\\beta$ is the numerical proxy of the second calibration, the neutron $\\beta$-decay width, owner ruling 2026-06-26; that calibration's modulus is pinned here by $m_p/m_e$, so reproducing $Q_\\beta$ from $q_0$ is a cross-check, not an independent prediction); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="m_n"),
+        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); **calibration cross-check**, fails $\\times 2.404$ ($Q_\\beta$ is the numerical proxy of the second calibration, the neutron $\\beta$-decay width, owner ruling 2026-06-26; that calibration's modulus is pinned here by $m_p/m_e$, so reproducing $Q_\\beta$ from $q_0$ is a cross-check, not an independent prediction); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="delta_m_np"),
     ]
 
     # ── Representative nuclide benchmarks (3.1c) ──────────────────────────────
@@ -710,6 +714,31 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     else:
         ruled_minimax = mpf(0)
 
+    # Derived colour-fidelity tower (provisional, owner 2026-11-30): M(W) = Sum_k tau(P_k) f(1/R^_k), B = M(free) -
+    # M(bound) over the gamma-gamma V^3 bond pieces; the p = n cell (G), as the ruled row. The MeV unit is chosen in
+    # ONE place, the producer's scorecard_mev_unit (owner call); the chart-free ratios do not depend on it.
+    cf_unit = loaded["computations/mtower-colour-fidelity.witness.json"]["parameters"]["scorecard_mev_unit"]
+    cf_rows = {(r["nucleus"], r["cell"]): r for r in cf["rows"]}
+    def _cf(nuc: str, key: str = "B") -> mpf:
+        r = cf_rows[(nuc, "G")]
+        return _m(r[f"{key}_MeV_{cf_unit}"])
+    b2_cf, b3_cf, b4_cf = _cf("2H"), _cf("3H"), _cf("4He")
+    cf_err2, cf_err4 = _cf("2H", "err"), _cf("4He", "err")
+    cf_r3 = _m(cf["chart_free_ratios"]["G"]["B3H_over_B2"])
+    cf_r4 = _m(cf["chart_free_ratios"]["G"]["B4_over_B2"])
+    cf_r3_p = _m(cf["chart_free_ratios"]["P"]["B3H_over_B2"])
+    cf_r4_p = _m(cf["chart_free_ratios"]["P"]["B4_over_B2"])
+    cf_b2_p = _m(cf_rows[("2H", "P")][f"B_MeV_{cf_unit}"])
+    cf_K = int(cf["truncation"]["K"])
+    cf_T = _m(cf["truncation"]["per_bond_bound_f1_times_T"])
+    cf_alt = {u: (_m(cf_rows[("2H", "G")][f"B_MeV_{u}"]), _m(cf_rows[("4He", "G")][f"B_MeV_{u}"]))
+              for u in ("E0_tower", "m_e") if u != cf_unit}
+    cf_alt_tex = "; ".join(
+        f"{ {'E0_tower': 'tower $E_0$ (posited; the ruled row unit)', 'm_e': '$m_e$'}[u]}: "
+        f"${{}}^2\\mathrm{{H}}$ `{_fmt_fixed(v2, 4)}`, ${{}}^4\\mathrm{{He}}$ `{_fmt_fixed(v4, 4)}` MeV"
+        for u, (v2, v4) in cf_alt.items())
+    cf_unit_tex = {"Q_beta(n)": "$Q_\\beta(n) = m_n - m_p - m_e$", "E0_tower": "tower $E_0$"}[cf_unit]
+
     fewbody_rows = [
         (
             f"| AME2020 Experimental Reference | `{_fmt_fixed(b2_ame, 5)}` | `{_fmt_fixed(b3h_ame, 5)}` | "
@@ -726,6 +755,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"{_fb_cell(b3_gg, b3he_ame)} | {_fb_cell(b4_gg, b4_ame)} | "
             f"`{_fmt_fixed(ruled_r3, 3)}` (`{_fmt_fixed((ruled_r3 - ame_r3h) / ame_r3h * HUNDRED, 2, signed=True)}%`, `3H`) | "
             f"`{_fmt_fixed(ruled_r4, 3)}` (`{_fmt_fixed((ruled_r4 - ame_r4) / ame_r4 * HUNDRED, 2, signed=True)}%`) |"
+        ),
+        (
+            f"| Derived colour-fidelity tower (provisional; γγ $V^3$ bonds, $p=n$ cell) | "
+            f"{_fb_cell(b2_cf, b2_ame)} | {_fb_cell(b3_cf, b3h_ame)} | "
+            f"{_fb_cell(b3_cf, b3he_ame)} | {_fb_cell(b4_cf, b4_ame)} | "
+            f"`{_fmt_fixed(cf_r3, 3)}` (`{_fmt_fixed((cf_r3 - ame_r3h) / ame_r3h * HUNDRED, 2, signed=True)}%`, `3H`) | "
+            f"`{_fmt_fixed(cf_r4, 3)}` (`{_fmt_fixed((cf_r4 - ame_r4) / ame_r4 * HUNDRED, 2, signed=True)}%`) |"
         ),
         (
             f"| 3D $K_A$ Plaquette Exact (`M3a`, $E_{{\\mathrm{{osc}}}}$) | {_fb_cell(b2_m3a, b2_ame)} | "
@@ -752,9 +788,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(_m(j_un['scaling_ratios_vs_A2']['A4_over_A2']), 3)}` |"
         ),
     ]
-    _fb_status = ["Reference", _st("hecke_1d_chain"), _st("ruled_trace_2h")] + [_st("ka_rows")] * (
-        len(fewbody_rows) - 3
-    )
+    _fb_status = ["Reference", _st("hecke_1d_chain"), _st("ruled_trace_2h"), _st("colour_fidelity_tower")] + [
+        _st("ka_rows")
+    ] * (len(fewbody_rows) - 4)
     fewbody_rows = [row + f" {st} |" for row, st in zip(fewbody_rows, _fb_status)]
 
     # ── Category 3: Charge, EM, Coulomb, Molecular ────────────────────────────
@@ -859,7 +895,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     nv_crossing = _m(bd["G_F_decomposition"]["N_v_crossing_count"])
 
     beta_bench_specs = [
-        ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`)"),
+        ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`); **calibration cross-check**, fails $\\times 2.404$ (owner ruling 2026-06-26)"),
         ("${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$", "Bare monotone transfer-matrix skein shift", "qbeta_3H_MeV", "Zero-fit TM proxy"),
         ("${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$", "Bare monotone transfer-matrix skein shift", "qbeta_14C_MeV", "Zero-fit TM proxy (`-8.11%`)"),
         ("${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$", "Bare monotone transfer-matrix skein shift", "qbeta_60Co_MeV", "Zero-fit TM proxy"),
@@ -1214,6 +1250,32 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "FEWBODY_BINDING_ROWS": "\n".join(fewbody_rows),
         "BINDING_BAND_ROWS": "\n".join(binding_band_rows),
         "RULED_R3": _fmt_fixed(ruled_r3, 3),
+        "CF_NOTE": (
+            f"**Derived colour-fidelity tower (provisional, owner 2026-11-30).** "
+            f"$M(W) = \\sum_{{k \\ge 1}} \\tau(P_k)\\,\\bigl(f(1/\\hat R_k(W)) - f(1)\\bigr) \\le 0$ with $\\tau(P_k) = [k+1]/[2]^k$, "
+            f"$f(x) = -\\mathrm{{Li}}_2^q(-x)$, vacuum $0$ (the form $S$, ruled 2026-12-01 to match the adopted stretch principle), and $\\hat R_k = [k+1]^n J_k(W^\\dagger W)/J_k(W)^2$; "
+            f"$B = M(\\text{{free}}) - M(\\text{{bound}})$ over the γγ $V^3$ bond pieces, in the $p = n$ cell, unit {cf_unit_tex}. "
+            f"The unit is a **measured anchor**: $Q_\\beta(n)$, the second calibration's modulus, taken at its measured value (owner 2026-11-30; declared a measured anchor under option B′, 2026-12-01), so the MeV binding does not test the scale and only the chart-free ratios test the tower; the same $B$ in two unscored alternative units: {cf_alt_tex}. "
+            f"The fidelity chart $\\hat R_k$ is presentation-dependent, not a braid-class invariant (it is not conjugation-invariant at real $q$), "
+            f"so these values hold for the fixed nucleon and bond words recorded in the witness; no stabilisation move occurs in them. "
+            f"The scored vacuum form is $S$; the form $D = -S$ (masses $\\ge 0$, scored until 2026-12-01) and the unsubtracted form $F$ are kept in the witness as flagged, unscored backups, with $B_S = B_F = -B_D$. "
+            f"In this cell $S$ binds every nucleus and $D$ would unbind every one: the sign of the tower functional is ruled, not derived. "
+            f"Every ruled-but-underived principle used here (the stretch principle, the vacuum form, the measure $\\tau(P_k)$, the normalised Markov state, the bond premise, the energy unit) is a relaxable assumption. "
+            f"Proved no-go (PR #10573): under cluster decomposition, no choice of sign or energy unit reaches ${{}}^4\\mathrm{{He}}$ at $28.3\\;\\mathrm{{MeV}}$ together with ${{}}^2\\mathrm{{H}}$. "
+            f"Rulings carried with the row: the binding obeys cluster decomposition bond by bond (hence the ratios $2$ and $3$ below); "
+            f"the stretch principle (binding grows with the excess resistance of the bound word) is adopted and under test; "
+            f"the cable full-twist couplers T1/T2, the candidate route to non-pairwise binding, fail decisively (PR #10560). "
+            f"Nothing is fitted. The sum is cut at $K = {cf_K}$; the Lean bound "
+            f"`QOU.MassTheory.MTower.ColourTailBound` gives a truncation error of at most "
+            f"`{_fmt_sci(cf_T * mpf(1), 2)}` per bond, i.e. `{_fmt_sci(cf_err2, 2)}` MeV on ${{}}^2\\mathrm{{H}}$ and "
+            f"`{_fmt_sci(cf_err4, 2)}` MeV on ${{}}^4\\mathrm{{He}}$. The binding is piece-local, a sum of per-bond terms, so in this cell "
+            f"$B_3/B_2 = 2$ and $B_4/B_2 = 3$ exactly at every $K$, so the chart-free test fails by construction "
+            f"(`QOU.MassTheory.AmeBindingNotPairwise`: no sum of pairwise terms reproduces light-nuclear binding); "
+            f"the typed $p/n$ cell gives ${{}}^2\\mathrm{{H}}$ "
+            f"`{_fmt_fixed(cf_b2_p, 4)}` MeV with ratios `{_fmt_fixed(cf_r3_p, 3)}` and `{_fmt_fixed(cf_r4_p, 3)}`. "
+            f"Witness `computations/mtower-colour-fidelity.witness.json`; derivation note "
+            f"`docs/audits/2026-11-30-mtower-colour-fidelity-production.md`."
+        ),
         "RULED_R4": _fmt_fixed(ruled_r4, 3),
         "AME_R3H": _fmt_fixed(ame_r3h, 3),
         "AME_R4": _fmt_fixed(ame_r4, 3),
@@ -1343,6 +1405,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         _bind_row("Deuteron binding (MeV)", b2_m3a, b2_ame, 3, "ka_rows", 1, 1),
         _bind_row("Deuteron binding, ruled trace pipeline (MeV)", b2_gg, b2_ame, 5, "ruled_trace_2h", 1, 1),
+        _bind_row("Deuteron binding, derived colour-fidelity tower, provisional (MeV)", b2_cf, b2_ame, 4,
+                  "colour_fidelity_tower", 1, 1),
         _bind_row("Helium-4 binding (MeV)", b4_m3a, b4_ame, 2, "ka_rows", 2, 2),
         _bind_row("Iron-56 binding (MeV)", b56_pred, b56_ame, 1, "hecke_1d_chain", 26, 30),
         (
