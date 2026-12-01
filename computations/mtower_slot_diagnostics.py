@@ -51,9 +51,25 @@ TOL = "1e-60"
 ROWS: list[dict] = []
 
 
+LEAN_MT = "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/"
+PR_MT = "computations/probes/mtower/"
+# Per section: (verdict, canonical citation). Owner ruling #10637: a rendered row carries only verdict, key number and
+# the canonical file; the explanation lives there, not here.
+CANON = {
+    "V": ("DERIVED", LEAN_MT + "MassStatesDownstream.lean (colour_weight_sum); " + PR_MT + "f10k_levels_vacuum.lean (vacuum_forced_zero)"),
+    "Fr": ("DERIVED", PR_MT + "f12g_framed_slot.lean"),
+    "P+": ("DERIVED", PR_MT + "f12e_slot_statistics.lean"),
+    "Mo": ("DERIVED", PR_MT + "f12i_molien_onerow.lean"),
+    "Ka": ("NEGATIVE", LEAN_MT + "WholeWordRatioBound.lean; docs/audits/2026-12-01-mtower-f17-relaxable-principles.md"),
+}
+VERDICT_OVERRIDE = {"M_F(unknot)": "NEGATIVE", "fB(1)/f(1)": "DIAGNOSTIC", "kappa_1_2H_crosscheck": "DIAGNOSTIC"}
+
+
 def row(section, name, value, check, passed, source):
-    ROWS.append({"section": section, "name": name, "value": value, "check": check, "passed": bool(passed),
-                 "status": "diagnostic-unscored", "source": source})
+    verdict, canonical = CANON[section]
+    ROWS.append({"section": section, "name": name, "verdict": VERDICT_OVERRIDE.get(name, verdict), "value": value,
+                 "canonical": canonical, "check": check, "passed": bool(passed), "status": "diagnostic-unscored",
+                 "source": source})
     print(f"  [{'PASS' if passed else 'FAIL'}] {section} {name}: {value}  ({check})")
 
 
