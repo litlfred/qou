@@ -3,3 +3,5 @@ Let $\nabla$ be a :refterm[categorical connection]{#categorical-connection} on $
 $$
   \nabla_q =  q^{-1}\nabla + (1 - q^{-1})(\iota_\xi \nabla)\varTheta_A.
 $$
+
+Its two weights are $q^{-1}$ and the backward [$q$-step](#def:q-step) $\Delta_- = 1 - q^{-1}$, and they sum to $1$.

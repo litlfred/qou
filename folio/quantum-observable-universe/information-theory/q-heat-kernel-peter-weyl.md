@@ -10,7 +10,7 @@ The sum ranges over irreducible Wedderburn blocks of the Hecke algebra $H_n(q)$,
 $$
   \mu_\lambda(q) = \sum_{\square \in \lambda}  [c(\square)]_q \, [c(\square) + 1]_q,
 $$
-where $[k]_q = (q^k - q^{-k})/(q - q^{-1})$ is the symmetric quantum integer. It is the eigenvalue on $V_\lambda$ of the Reeb-holonomy Laplacian
+where $[k]_q = (q^k - q^{-k})/(q - q^{-1})$ is the [symmetric $q$-integer](#def:q-step), and $q - q^{-1}$ is the two-sided $q$-step. It is the eigenvalue on $V_\lambda$ of the Reeb-holonomy Laplacian
 $$
   \Delta_\xi^{(q)} = (q - q^{-1})^{-2} \sum_{k=0}^{n-1} \bigl( q\,H_k + q^{-1} H_k^{-1} - (q + q^{-1}) \bigr), \qquad H_k = (\Delta^2_{k-1})^{-1}\Delta^2_k,
 $$
