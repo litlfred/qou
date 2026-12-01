@@ -39,7 +39,7 @@ F16n's a priori bound is ~10²¹ (Garoufalidis–Lê), so it gives no useful K. 
 
 **Newton slopes via q-degrees (exact for k = 1..20, verified at every k).**
 
-| word | δ_min(k) | δ_max(k) | outer slopes at ∞ |
+| word | δ_min(k) | δ_max(k) | slopes read off (−2a_min at z = 0, 2a_max at z = ∞) |
 |---|---|---|---|
 | **p** | −7k² − 11k | 4k² + 4k | **{14, 8}** |
 | **n** | −7k² − 11k | 6k² + 6k | **{14, 12}** |
@@ -49,14 +49,21 @@ F16n's a priori bound is ~10²¹ (Garoufalidis–Lê), so it gives no useful K. 
 | d = e | −5k² − 7k | 4k² + 4k | {10, 8} |
 | f | irregular to k = 20 (not yet quasi-polynomial) | 6k² + 6k | {?, 12} |
 
-These match F16n's predictions from k ≤ 7 exactly (p {8, 14}, n {12, 14}). The 20-colour range confirms them on 13 further
+These match F16n's predictions from k ≤ 7 exactly (p {8, 14}, n {12, 14}); see the correction below for which end each slope sits at. The 20-colour range confirms them on 13 further
 colours. Word a's period 2 is confirmed. f's δ_min has not stabilised by k = 20 and is left open.
 
-**Second slope c ≠ 0: SHOWN for p and n.** Both outer slopes are nonzero and distinct. On every control one slope was 0;
-here none is.
-- The δ_max side is a slope by Garoufalidis's theorem ("the degree of a q-holonomic sequence is a quadratic
-  quasi-polynomial", EJC 2011, cited, not proved here). That gives slope 8 for p and 12 for n.
-- The δ_min side (14) uses F16n's degree rule. It is calibrated on 3/3 controls but is not a theorem.
+**Correction (2026-12-01, after merge; F16p, PR #10676).** By Garoufalidis's theorem (Thm 1.2/1.4, cited), the
+δ_max quadratic gives a slope at z = ∞ and the δ_min quadratic gives a slope at **z = 0**. An earlier version of this
+section placed both at ∞, following F16n's empirical rule. F16p reports the δ formulas proven for all k ≥ 1 by the
+state-sum bound plus adequacy (Lickorish Lemma 5.4 / Kalfagianni–Lee): δ_max for b, c, d = e and f, and δ_min for a and
+b, with a replaced by its min-adequate 9-crossing equivalent a′. They are cited here, not re-checked.
+
+**A nonzero slope c ≠ 0: SHOWN for p and n.** z = ∞: 8 (p), 12 (n). z = 0: 14 (both). Every control had slope 0 at
+each end; here neither end shows 0.
+- **NOT shown by degrees:** two distinct slopes at the SAME end, which is what Stokes data at that end needs.
+  - On the three controls the guessed polygon was symmetric, so each end carried the same slope set.
+  - If p's polygon is symmetric too, both ends carry {8, 14}. That is an expectation, not a result.
+  - Only an accepted recursion settles it, and none exists below the K = 450 bound.
 - A coefficient divisible by the prime would hide a term, so the exact degrees hold modulo that event. The extreme
   coefficients are tracked, and each sequence's quadratic holds at all 20 colours.
 
