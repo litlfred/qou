@@ -46,7 +46,7 @@ written **MSD**.
 | **v_weak**: 1/α_v = T_EW − α_v H(1 − ℏ_q²α_v), T_EW = q([2]/2)[4][6][8] + 1/π | V₁ ⊗ V₃ ⊗ V₅ ⊗ V₇ | q · qdim(V₁V₃V₅V₇) / **dim(V₁)** | qdim: pivotal (forced). The **/2 is the classical dimension of V₁**: forced only at q = 1. q: half a curl, none (F8l) | Conditional. **MISMATCH (two states):** the tree divides a quantum-dimension value by a classical-dimension value. The Markov normalisation, qdim(V₁) = [2], would give [4][6][8] and change the value, so it is not a reduction. The corpus already lists q[2]/2 among the four underived choices | MSD `ew_pair_cg`, `ew_half_is_state_ratio`, `ew_half_ne_markov`; `HalfCrossing.prefactor_sq_eq_curl` |
 | **Charge** Q(p), Q(n) = +1, 0; Q = ½ writhe(H) | the hadron word H ∈ B₃ | the writhe character | **forced up to scale**: every homomorphism B₃ → ℤ is c·writhe, because σ₁ and σ₂ are conjugate. The scale ½ is the unit Q(p) = 1, not a fit | Derived; the state is forced. Caveat: at quark level the charge does not factor through the writhe (`QuarkBraidChargeObstruction`), so the state applies to hadron words only | MSD `braid_character_generators_eq`, `braid_character_eq_writhe` |
 | Binding, ruled trace pipeline (K_A γγ V³ bonds, tower E₀) | V³ bonds on K_A | tr_M (z_D) | convention D (derived) | Conditional. The state is forced; the γγ bond word, E₀ and the log binding law are the choices | `MarkovTraceTLUniqueness` |
-| **Binding, colour-fidelity tower** M = Σ_k w_k(f(x_k) − f(1)) | colour-k towers, P_k | (i) w_k = τ(P_k) = [k+1]/[2]^k: tr_M on P_k. (ii) ω̂_k = J_k/[k+1]^n: the colour-k Markov state. (iii) inside the slot f: τ₀ = Molien | (i) convention D, evaluated at the first appearance of V_k (the ruled one-row choice); (ii) pivotal, normalised by qdim(V_k)^n; (iii) symmetrising axiom (ruled Molien, extended to the slot 2026-12-01) | Conditional (provisional). States consistent with the rulings: **no mismatch.** The def lists w_k as a separate "named choice", but it is the derived tr_M at the ruled first-appearance level. **Reduction opportunity (§4, card)** | MSD `colour_weight_is_qdim_ratio`, `markov_level_independent`, `SuqStates.markovState_eq_qdim`, `markov_isotypic_level`, `colour_weight_partial_sum`; F12c, F12i |
+| **Binding, colour-fidelity tower** M = Σ_k w_k(f(x_k) − f(1)) | colour-k towers, P_k | (i) w_k = τ(P_k) = [k+1]/[2]^k: tr_M on P_k. (ii) ω̂_k = J_k/[k+1]^n: the colour-k Markov state. (iii) inside the slot f: τ₀ = Molien | (i) convention D, evaluated at the first appearance of V_k (the ruled one-row choice); (ii) pivotal, normalised by qdim(V_k)^n; (iii) symmetrising axiom (ruled Molien, extended to the slot 2026-12-01) | Conditional (provisional). States consistent with the rulings: **no mismatch.** The def lists w_k as a separate "named choice", but it is the derived tr_M at the ruled first-appearance level. **Reduction opportunity (§4, card)** | MSD `colour_weight_is_qdim_ratio`, `markov_level_independent`, `SuqStates.markovState_eq_qdim`, `markov_isotypic_level`, `colour_weight_sum`, `colour_weight_partial_sum`; `ColourFidelity.colourWeight_hasSum`; F12c, F12i |
 | Binding, K_A plaquette / Hoefsmit / Jacobi (M3a, M5a, η) | K_A graphs | oscillator and variational charts, not trace states | none | Selected (grid cells and charts) | — |
 | Nuclear rest masses A ≥ 2; Q-CLT binding; Q_β table; derived Q_α | the 1D Hecke chain | tr_M second moment | convention D | Unclassified (proxy) | `QCltMarkovSecondMoment` |
 | Coulomb, VSEPR, L_vap, WKB α-decay | — | q-weights (q bond against q³ lone pair) or none | none | Selected / Unclassified; outside the K₀ mass view | — |
@@ -94,11 +94,16 @@ that level is exactly the ruled one-row choice. So "w_k" can be relabelled from 
 to "derived, given the ruled one-row sector". No value changes. This removes one named choice from
 the colour-fidelity row; it adds none.
 
-Not covered by this card: Σ_k w_k = [2]² needs the limit of the exact finite partial sum
-(`colour_weight_partial_sum`), i.e. [N+1]/δ^N → 0 for q > 1. That limit is not formalised here.
+The sum Σ_k w_k = [2]² was already proved in the corpus as `ColourFidelity.colourWeight_hasSum`
+(this audit first missed it). MSD `colour_weight_sum` states it in the state form, through
+`SuqStates.markovState_eq_qdim`.
+
+**Owner answer (relayed by the lead, ~09:56Z): "Relabel + Lean the sum".** Applied in PR #10656:
+item 3 of `def:mass-tower-colour-fidelity` now reads "derived, given the ruled one-row sector", with
+links to `prop:mass-states-classification` and `rem:mtower-assumed-principles` (item 1). Value
+unchanged.
 
 ## 5. Not formalised
 
-The volume-conjecture limit behind m_μ; the Bloch-regulator term of Form C; the infinite sum
-Σ w_k = [2]²; the general-n Frobenius = Molien identity (F12i, checked n ≤ 7). Each is named in the
+The volume-conjecture limit behind m_μ; the Bloch-regulator term of Form C; the general-n Frobenius = Molien identity (F12i, checked n ≤ 7). Each is named in the
 table above.
