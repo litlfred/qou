@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-math-0011062v2/blocks/lem-sec-001-14",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "kind": "lemma",
+  "pageStart": 11,
+  "pageEnd": 23,
+  "text": "lem-sec-001-14.md",
+  "derivedFrom": "library/arxiv-math-0011062v2/sections/sec-001",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-math-0011062v2",
+  "provenance": "ingested",
+  "meta": {
+    "source_number": "33",
+    "source_kind": "lemma"
+  }
+}

@@ -440,6 +440,7 @@ whose abstract did not extract get a structural brief instead.
 | [`arxiv-2202.01613v1`](arxiv-2202.01613v1/) | The neutron-proton mass difference — 9 sections: Front matter; QCD+QED at LO; Introduction |
 | [`arxiv-2202.03067v4`](arxiv-2202.03067v4/) | QUANTUM JET BUNDLES — We formulate a notion of jet bundles over a possibly noncommutative algebra A equipped with a torsion free connection. |
 | [`arxiv-2202.06733v1`](arxiv-2202.06733v1/) | Received <day> <Month>, <year> — Diﬀerent ways of representing the group 푆푈(3) within a Geometric Algebra approach are explored. |
+| [`arxiv-2202.10298v2`](arxiv-2202.10298v2/) | STOKES PHENOMENA, POISSON–LIE GROUPS AND — Let g be a complex semisimple Lie algebra, b± ⊂g a pair of opposite Borel subalgebras, and r ∈b−⊗b+ the corresponding solution of the classical Yang–Baxter |
 | [`arxiv-2203.06568v4`](arxiv-2203.06568v4/) | Semideﬁnite programming bounds for binary codes from a split Terwilliger algebra — We study the upper bounds for A(n, d), the maximum size of codewords with length n and Hamming distance at least d. |
 | [`arxiv-2204.12175v1`](arxiv-2204.12175v1/) | Beyond the Standard Model with Lepton Flavor Universality Violation — In recent years, exciting (indirect) hints for physics beyond the Standard Model (SM) have been accumulated. |
 | [`arxiv-2205.01282v2`](arxiv-2205.01282v2/) | WITTEN–RESHETIKHIN–TURAEV INVARIANTS AND HOMOLOGICAL BLOCKS FOR PLUMBED HOMOLOGY SPHERES — In this paper, we prove a conjecture by Gukov–Pei–Putrov–Vafa for a wide class of plumbed 3-manifolds. |
@@ -610,6 +611,7 @@ whose abstract did not extract get a structural brief instead.
 | [`arxiv-math-0008027v1`](arxiv-math-0008027v1/) | arXiv:math/0008027v1 [math.GT] 3 Aug 2000 — I follow Y. |
 | [`arxiv-math-0008040v1`](arxiv-math-0008040v1/) | Rectangle diagrams for the Lusztig cones of quantized enveloping algebras of type A — Let U be the quantum group associated to a Lie algebra g of type An. |
 | [`arxiv-math-0010054v1`](arxiv-math-0010054v1/) | arXiv:math/0010054v1 [math.DG] 5 Oct 2000 — We study the special algebraic properties of alternating 3-forms in 6 and 7 dimensions and introduce a diﬀeomorphism-invariant functional on the space of |
+| [`arxiv-math-0011062v2`](arxiv-math-0011062v2/) | arXiv:math/0011062v2 [math.DG] 10 Nov 2000 — 3 sections: Front matter; The matrix of functions Σi( bF) ca; The monodromy (in the usual sense) |
 | [`arxiv-math-0102098v1`](arxiv-math-0102098v1/) | Skein theory and the Murphy operators — The Murphy operators in the Hecke algebra Hn of type A are ex- plicit commuting elements whose sum generates the centre. |
 | [`arxiv-math-0103228v2`](arxiv-math-0103228v2/) | arXiv:math/0103228v2 [math.QA] 9 Apr 2002 — Coideal subalgebras of the quantized enveloping algebra ar e sur- veyed, with selected proofs included. |
 | [`arxiv-math-0104104v3`](arxiv-math-0104104v3/) | Geometry of Four-Vector Fields on Quaternionic Flag Manifolds — The purpose of this paper is to describe certain natural 4-vector ﬁelds on quaternionic ﬂag manifolds, which geometrically determine |
@@ -617,6 +619,7 @@ whose abstract did not extract get a structural brief instead.
 | [`arxiv-math-0105186v2`](arxiv-math-0105186v2/) | A long exact sequence for symplectic Floer cohomology — 17 sections: Front matter; Introduction; Dehn twists, and all that |
 | [`arxiv-math-0108011v1`](arxiv-math-0108011v1/) | The Homfly polynomial of the decorated Hopf link — The main goal is to ﬁnd the Homﬂy polynomial of a link formed by decorating each component of the Hopf link with the closure of a directly oriented |
 | [`arxiv-math-0108046v3`](arxiv-math-0108046v3/) | Presenting Schur algebras — Motivated by work of R.M. Green, we obtain a pre- sentation of Schur algebras (both the classical and quantized ver- sions) in terms of generators and relations. |
+| [`arxiv-math-0108152v4`](arxiv-math-0108152v4/) | arXiv:math/0108152v4 [math.DG] 28 Jan 2002 — 30 sections: Page 1; Page 2; Page 3 |
 | [`arxiv-math-0108215v1`](arxiv-math-0108215v1/) | arXiv:math/0108215v1 [math.GT] 30 Aug 2001 — The M¨obius energy of a knot is an energy functional for smooth curves based on an idea of self-repelling. |
 | [`arxiv-math-0110009v3`](arxiv-math-0110009v3/) | arXiv:math/0110009v3 [math.MG] 3 Sep 2003 — We develop an analogue for sphere packing of the linear programming bounds for error-correcting codes, and use it to prove upper bounds for the density of |
 | [`arxiv-math-0110119v1`](arxiv-math-0110119v1/) | Idempotents of the Hecke algebra become Schur functions in the skein of the annulus — The Hecke algebra Hn contains well known idempotents Eλ which are indexed by Young diagrams with n cells. |
@@ -628,6 +631,7 @@ whose abstract did not extract get a structural brief instead.
 | [`arxiv-math-0203194v1`](arxiv-math-0203194v1/) | Period mappings and differential equations. From C to Cp — 101 sections: Front matter; Purpose of this book.; Contents of this book. |
 | [`arxiv-math-0203206v1`](arxiv-math-0203206v1/) | arXiv:math/0203206v1 [math.QA] 20 Mar 2002 — We give a pedagogical survey of those aspects of the abstract representation theory of quantum groups which are related to the Tannaka-Krein |
 | [`arxiv-math-0203273v3`](arxiv-math-0203273v3/) | Nilpotence, radicaux et structures monoïdales — 302 sections: YVES ANDR ´E ET BRUNO KAHN; Introduction; YVES ANDR ´E ET BRUNO KAHN |
+| [`arxiv-math-0205185v1`](arxiv-math-0205185v1/) | arXiv:math/0205185v1 [math.QA] 16 May 2002 — We review the Kohno–Drinfeld theorem and a conjectural analogue relating quantum Weyl groups to the monodromy of a ﬂat connection ∇C on the Cartan |
 | [`arxiv-math-0209324v1`](arxiv-math-0209324v1/) | Cyclotomic completions of polynomial rings — The main object of study in this paper is the completion Z[q]N = lim←− n Z[q]/ ((1− q)(1− q2)···(1− qn)) of the polynomial ring Z[q], which arises from |
 | [`arxiv-math-0302267v2`](arxiv-math-0302267v2/) | Groupes fondamentaux motiviques de Tate mixte — We deﬁne the category of mixed Tate motives over the ring of S-integers of a number ﬁeld. |
 | [`arxiv-math-0304010v1`](arxiv-math-0304010v1/) | Kerov's central limit theorem for the Plancherel measure on Young diagrams — Consider random Young diagrams with ﬁxed number n of boxes, dis- tributed according to the Plancherel measure Mn. |
