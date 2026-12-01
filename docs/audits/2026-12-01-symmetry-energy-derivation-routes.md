@@ -57,3 +57,16 @@ A (N−Z)²/A term needs either a **whole-nucleus state** or a **1/A-normalised 
 - A 1/A-normalised all-pairs coupling is a mean-field normalisation, which the corpus does not derive.
 
 Even with a whole-nucleus state, the count cancels in the normalised ratio. The T dependence would have to come from the block characters χ_T(W) of the whole-nucleus word, which is not computed here (3A strands, and the weight assignment per strand is a choice).
+
+## Option 3 (scoped, not run): energy functionals beyond M(W) for the isospin count
+
+Owner, 2026-12-01: *"New functional"*. Scope only. Each candidate is listed with what it would **derive** and what it would **choose**. Nothing is run or adopted before the owner rules.
+
+| # | functional | what it derives | what it must choose |
+|---|---|---|---|
+| F1 | **Unnormalised sector trace (log-partition):** E = −u·ln φ_un(W on the T_z sector) | The count enters additively as ln C(N,k), so the −(N−Z)²/(6A) shape of `IsospinCountLogShape` follows with no further assumption | (a) Drop the normalisation φ(1) = 1, which conflicts with the F12k state axiom. (b) The energy per nat, u. The tower's own h·Q_β(n) gives 1/844 of classical; the log-law α gives 1/37. About 138 MeV per nat would match, but that is a numerical coincidence near m_π and is **not derived** |
+| F2 | **Relative entropy of the sector state against the Markov state:** D(ψ_{T_z} ‖ τ) = −ln(sector weight) | Built from two states the corpus already classifies (F12k). The sector weight is C(N,k)q^{N−2k}/[2]^N (`markov_sector_sum`). The even part gives the T² shape; the odd part q^{2T_z} gives a term **linear in T_z**, which is charge-asymmetric (`markov_sector_mirror`) | The energy per nat, u (same as F1). Whether an information quantity is an energy at all (a new principle) |
+| F3 | **Whole-nucleus M(W) in the weight-space state** (option 1, running) | A T dependence through block selection only. The count cancels (`normalised_ratio_scale_invariant`), so there is no ln C term | The strand weights u = +1, d = −1 (named). Slot 1 only, or a lift of the weights to slot k. Leaving cluster decomposition (#10573) |
+| F4 | **Jucys–Murphy / Casimir ground state:** the lowest block compatible with T_z, energy from the content sum c(λ) = T(T+1) + N(N−4)/4 | T(T+1) exactly (the Casimir) | A normalisation. Unnormalised it is the full twist (no 1/A); per letter of the Murphy product (÷N(N−1)) it is Θ(1/A²); and **÷N** would give T(T+1)/A, which has the classical shape but is a choice that needs a derivation |
+
+**Recommendation for the scope.** F2 is the only candidate built entirely from states the corpus already has. Its one open choice is the energy-per-nat unit, the same unit question that is already open for the mass tower. F4's ÷N normalisation is the cleanest route to the T²/A shape, but it is currently a choice. F1 conflicts with a state axiom.
