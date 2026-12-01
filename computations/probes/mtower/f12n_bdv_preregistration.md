@@ -41,3 +41,35 @@ All statements are about E ∈ GL_n(ℂ), with ‖E‖² = Σ_ij |E_ij|².
   Thm "fiberao" / Cor. "moneqao": unitary fibre functors are the A_o(F₁) with F₁F̄₁ = c₁·1.
 
 Numbers checked by these steps: none fitted; q₀ is the existing anchor. No new choice is made.
+
+## Results (2026-12-01)
+
+Lean: `f12n_bdv_rank_two.lean` (namespace `F12nBDV`). lean-direct exit 0, standard axioms only, no
+sorry. All of B1–B6 are proved as pre-registered.
+
+| claim | Lean |
+|---|---|
+| B1 | `zigzag_left`, `zigzag_right`, `loop_eq_trace`, `U_sq`, `TL_relation` |
+| B2 | `dagger_gives_conj_condition` |
+| B3 | `inv_eq_conj`, `loop_frob` |
+| B4 | `cross_le`, `rank_le_frob` |
+| B5 | `c_ne_zero`, `det_conj_condition`, `bdv_rank_bound`, `bdv_rank_two` |
+| B6 | `bdv_rank_two_q0` |
+| consistency | `standard_E_satisfies`: E = antidiag(1, −q⁻¹) meets every hypothesis, with c = −q⁻¹ |
+
+How the proofs go:
+
+- **B4** needs no spectral theorem. Use n = tr(E·E⁻¹) and E⁻¹ = c⁻¹Ē, then the entrywise bound
+  |E_ij||E_ji| ≤ (|E_ij|² + |E_ji|²)/2.
+- **B5** uses n ≥ 1 only. Evenness (from c^n = |det E|² > 0 with c real and negative) excludes
+  n = 1, so the separate EO bound n ≥ 2 is not needed.
+- **BDV's normalisation is derived, not cited.** The relation Tr(F*F) = [2]_q ⇔ c = −1 comes out
+  of B3: c = −‖E‖²/[2]_q.
+
+Still cited, exactly the three named premises above:
+
+- **P-EO**: every fibre functor arises from some E;
+- **P-TL**: TL universality;
+- **P-dag**: a unitary functor's cap is λ times the conjugate of its cup.
+
+The matrix and arithmetic content of BDV's rank bound is now fully in Lean.
