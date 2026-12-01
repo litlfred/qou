@@ -1,7 +1,7 @@
 ---
 # qou-uptl
 title: '(a-0): the slot is the framed one-strand gas'
-status: todo
+status: completed
 type: task
 created_at: 2026-11-30T23:11:02Z
 updated_at: 2026-12-01T09:30:00Z
@@ -21,3 +21,7 @@ Owner directive 2026-11-30: 'acknowledge inconsistencies or open questions where
 - So (a-0) is DERIVED from the Molien ruling, provided its scope (Phi_k) is extended to the slot. That scope extension is an owner card, sent via the lead.
 - Status stays open until the owner rules on the scope.
 
+
+## Closed 2026-12-01
+
+(a-0) DERIVED by the owner's extension of the Molien ruling to the slot (card answer ~09:18Z "Extend Molien to the slot (Recommended)"): E(x) = Σ_j (x/h)^j/P_{S_j}(q²) (F12g #10582); the cable weight is the Frobenius trace τ₀ (F12h #10587); the Molien colour weight = τ₀ Plancherel, one-row mass 1/P_{S_j}(q²) (F12i #10592). Paper updated on F9f (rem:mtower-derivation-gap, conj:mtower-verma-origin, def:mass-tower-colour-fidelity, rem:mtower-assumed-principles item 11).
