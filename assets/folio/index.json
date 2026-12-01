@@ -35440,9 +35440,19 @@
           "size": "21.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/RTL/Bridge.lean",
+          "bytes": 5252,
+          "size": "5.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/RTL/Diagrams.lean",
           "bytes": 25755,
           "size": "25.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/RTL/Generator.lean",
+          "bytes": 10388,
+          "size": "10.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/RTL/Injective.lean",
@@ -40060,6 +40070,11 @@
           "size": "6.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/TLBlockCatalan.lean",
+          "bytes": 2732,
+          "size": "2.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/Term6BindingDensity.lean",
           "bytes": 4051,
           "size": "4.0 KB"
@@ -43288,6 +43303,11 @@
           "path": "quantum-observable-universe/lean/QOU/Gravity/EinsteinBianchiHalf.lean",
           "bytes": 5762,
           "size": "5.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Gravity/PalatiniFrameVariation.lean",
+          "bytes": 11818,
+          "size": "11.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Gravity/PalatiniTraceReversal.lean",
@@ -106216,13 +106236,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/palatini-trace-reversal.md",
-          "bytes": 2067,
-          "size": "2.0 KB"
+          "bytes": 2905,
+          "size": "2.8 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/palatini-trace-reversal.ts",
-          "bytes": 1615,
-          "size": "1.6 KB"
+          "bytes": 1998,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/particles-intro.jsonld",
