@@ -1,5 +1,5 @@
 import QOU.Nuclear.FiveTwoDeformedSaddle
-import MathlibExt.ImplicitScalar
+import QOU.Transcendental.MathlibExt.ImplicitScalar
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 
 /-!

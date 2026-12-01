@@ -36,7 +36,7 @@
   Ref: lemmas in QOU/Archimedean/BlochWignerMathlibFiller.lean (block appendix-formalisation-notes/bloch-wigner-mathlib-filler.md)
   Ref: [suslin1991], [bloch2000] for the Bloch-Suslin K-theory framework
 -/
-import MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 
 namespace QOU.Archimedean
 

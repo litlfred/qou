@@ -1,5 +1,5 @@
 import QOU.Transcendental.MathlibExt.KZHolonomy.FlatTransport
-import MathlibExt.LocalCocycleTransport
+import QOU.Transcendental.MathlibExt.LocalCocycleTransport
 
 /-!
 # A flat connection on an open set is a local cocycle

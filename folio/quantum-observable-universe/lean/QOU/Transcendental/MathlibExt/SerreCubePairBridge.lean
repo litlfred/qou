@@ -1,5 +1,5 @@
 import MathlibExt.HomotopyLifting
-import MathlibExt.FibrationExactness
+import QOU.Transcendental.MathlibExt.FibrationExactness
 import Mathlib.Topology.Order.Basic
 import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Topology.Instances.Real.Lemmas
