@@ -80,3 +80,107 @@ The vacuum x = 1 is self-dual (F10f), so it selects nothing either.
 - Whether a word in the production set can produce a fugacity ≥ q in the 1/r orientation
   outside the G pieces depends on the presentation, and F10l shows R̂ is
   presentation-dependent.
+
+---
+
+# Part 2 — NON-ABELIAN Stokes (owner clarification: *"Non-abelian Stokes"*)
+
+Pre-registered as H1–H5 in the addendum to `f12e_preregistration.md`, before any reading
+or computation. Lean: `computations/probes/mtower/f12e_stokes_hecke_block.lean`
+(lean-direct exit 0; `#print axioms` on the four key theorems gives `propext`,
+`Classical.choice`, `Quot.sound` only; no sorry).
+
+Ingested under the document-intake route (export.arxiv.org; `pdf-structure.py`,
+`extract-candidates.py`, `l1-blocks.ts`, `gen-library-jsonld --entry`; each passes
+`check:l1-complete`):
+- `arxiv-2202.10298v2`: Toledano Laredo–Xu, *Stokes phenomena, Poisson–Lie groups and
+  quantum groups*.
+- `arxiv-math-0011062v2`: Boalch, *Stokes matrices and Poisson Lie groups*.
+- `arxiv-math-0108152v4`: Boalch, *G-bundles, isomonodromy and quantum Weyl groups*.
+- `arxiv-math-0205185v1`: Toledano Laredo, *Flat connections and quantum groups*
+  (Kohno–Drinfeld).
+- Already held: Ramis–Sauloy–Zhang `arxiv-0903.0853v3`.
+
+## H2 (literature): CONFIRMED, cited and read
+
+Toledano Laredo–Xu §1.2 and §4.2 (Theorem, p. 17).
+- The two-point dynamical KZ connection d − (hΩ/z + ad μ⁽¹⁾)dz has an irregular singularity
+  at ∞, with canonical solutions Υ± on the half-planes Im z ≷ 0.
+- The regularised holonomies J± are twists that kill the KZ associator, and give
+  quasitriangular Hopf algebras isomorphic to Drinfeld–Jimbo U_ℏg.
+- The quantum Stokes matrices satisfy R± = e^{πιhΩ₀}·S∓⁻¹: **the R-matrix is the inverse
+  quantum Stokes matrix of the opposite half-plane.**
+- By (3.5), R₋ = R⁰_KZ·R₊²¹·(R⁰_KZ)⁻¹, and R₋ quantises r²¹.
+
+Boalch (math/0108152, Introduction): the classical actions of quantum Weyl groups arise from
+isomonodromy, via G-valued Stokes multipliers. Boalch (math/0011062): the Stokes-data Poisson
+structure on G* carries a braid-group action. Toledano Laredo (math/0205185): Kohno–Drinfeld
+says KZ monodromy = the quantum-group braiding.
+
+## H1 (Stokes factorisation of our braid generator): the pre-registered rule PASSES, but its intended reading is REFUTED
+
+On the weight-zero block of V⊗V the Hecke generator is Ř = [[0,1],[1,h]], h = q − q⁻¹. It
+satisfies Ř² = hŘ + 1 (`hecke_rel`).
+- It has the upper-first Stokes form Ř = U(1/h)·diag(−1/h, h)·L(1/h): Stokes multipliers
+  1/h (`rhat_udl`).
+- It has no lower-first form at all (`rhat_no_ldu`).
+- Ř⁻¹ has only the lower-first form (`rinv_ldu`, `rinv_no_udl`).
+
+So the pre-registered rule is met. **But the rule was too weak.** Flipping the sector
+reverses the weight order, which is conjugation by the leg swap J. JŘJ also has the
+lower-first form (`swapped_ldu`), and JŘJ ≠ Ř⁻¹ whenever 2h ≠ 0
+(`sector_flip_ne_inverse`: their (0,0) entries are h and −h). This matches TL–Xu (3.5): the
+two sectors give R₊ and R₋ ≅ R₊²¹, which have the same braiding spectrum {q, −q⁻¹}. The
+inverse braiding has {q⁻¹, −q}.
+
+**Verdict: "sector = R vs R⁻¹" is REFUTED.** The sector flip gives the leg-swapped
+(opposite) R-matrix, not its inverse. What is true is `bar_eq_conj_inv`:
+Ř(q⁻¹) = J·Ř⁻¹·J. So inversion = (bar involution q ↦ q⁻¹) ∘ (sector flip). The sector
+choice is one datum and the bar involution is the other.
+
+## H3 (does the tower's own system carry non-abelian Stokes data?): NONE for the objects checked; OPEN for two
+
+Rule (RSZ, dim 𝓕 = Σ_{i<j} rᵢrⱼ(μⱼ−μᵢ)): a system with a single slope has no analytic
+Stokes moduli.
+- **E(x):** E(q²x) = (1+qx)E(x), rank 1, so none (Part 1; Lean `exclusion_qshift`).
+- **The F12c Doob ladder / q-Chebyshev recursion [k+2] = [2][k+1] − [k]:** in z = q^k it is
+  the constant-coefficient system Y(qz) = [[δ, −1],[1, 0]]·Y(z). That is Fuchsian (slope 0),
+  with exponents q^{±1}. Single slope, so none. Its 0-to-∞ data is a connection matrix in
+  Sauloy's regular-singular sense (library `aif-2000-50-4-1021-0`), not a Stokes matrix.
+- **OPEN-with-route:**
+  - The coloured J_k ladder of the pieces: needs each piece's q-holonomic recursion in q^k,
+    to count its slopes.
+  - F3c's colour-ladder transfer matrix (#10536): not read here.
+  A Stokes structure needs ≥ 2 distinct slopes. The test is to compute the Newton polygon of
+  each recursion.
+
+## H4 (does the sector datum equal the scalar orientation f(r̃) ↔ f(1/r̃), or S2?): OPEN-with-route, with one constraint proved
+
+- Part 1 showed that, modulo Θ, the scalar orientation acts as f ↦ −f.
+- The sector flip preserves the braiding spectrum (it is J-conjugation).
+- So any route from the sector flip to f ↦ −f has to go through a functional that is odd
+  under J-conjugation. Traces and spectral functionals of Ř are J-invariant, so they cannot
+  do it.
+- Route: the TL–Xu μ-dependence (Prop 4.1(3), the Casimir-connection flow of S±) applied to
+  a matrix system whose scalar reduction is E. No such system is in hand.
+- S2 (x ↦ −x) has no counterpart in H1.
+
+## H5 (non-commutative Stokes data as the missing NON-PAIRWISE binding): REFUTED as a new invariant mechanism, scope (a)
+
+- The genuinely three-point object in this theory is the KZ associator Φ_KZ (from
+  Ω₁₂/z + Ω₂₃/(z−1)). TL–Xu §1.2: the Stokes twist J± kills it.
+- Drinfeld's theory says the same in general: the associator is twist-equivalent to the
+  trivial one, giving a quasitriangular structure with Yang–Baxter.
+- So the three-point Stokes content is a gauge (twist) artefact. What survives is the
+  pairwise R-matrix, composed by Yang–Baxter. Non-commutativity of products of R's is
+  already in the braid closure and the trace.
+- Scope (a): this refutes the Stokes route as a *new* source of non-pairwise terms. It does
+  not exclude non-pairwise terms in the mass functional itself. For example, ln of a trace
+  of a product of three non-commuting factors has a nonzero connected three-body cumulant.
+  That is the existing Ursell/Mayer object, not a Stokes one.
+
+## Card
+
+The orientation and S2 cards from Part 1 still stand. Part 2 needs no owner decision; it
+removes one hypothesis ("sector = R vs R⁻¹") and records the exact relation:
+inversion = bar ∘ sector flip.
