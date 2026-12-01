@@ -7,7 +7,7 @@ priority: high
 tags:
     - constructive
 created_at: 2026-11-27T14:50:12Z
-updated_at: 2026-12-01T20:35:50Z
+updated_at: 2026-12-01T20:45:57Z
 ---
 
 Owner request (Carl/litlfred, 2026-11-27, verbatim): "open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic"
@@ -82,3 +82,6 @@ Handover update (2026-12-01T20:04:20Z): Landed PR #10780 (5f87e0666085, RTL.Pair
 Progress update (post-merge, 2026-12-01T20:22:32Z): Batch S3 landed in PR #10810 (51f588bb0b1b — divided-power R-matrix 5-term pentagon, formal polylog/pexp ColourFidelity bridge, HabiroAdicCutAndHahnTransseriesError, QCltTouchardRiordanMarkovTower), dropping -20 outside-boundary files (125 -> 105: baseline 52 -> 50, NEW 73 -> 55 across MTower 16->1 & QCalculus/BraidKnot 3->0, gone 0).
 
 Progress update (post-merge, 2026-12-01T20:35:50Z): Batch W3c landed in PR #10811 (19f5af417ee2), completing 100% of MathlibExt/* (27 -> 0 remaining) and shrinking transcendental-boundary baseline by -27 from 50 -> 23 (outside boundary: 78, new 55, gone 0).
+
+
+- **2026-12-01T20:43Z (`merge-steward`):** Landed **`PR #10812`** (`Batch W3f`, `dba88c46bfa9` -> `52c79192a1c2` -> **`fc9a93a32f82f26c38053b4747c849adb5ab8ea6`**). Reconciled `QOU.lean` + set-intersected `docs/audits/transcendental-boundary-baseline.json` (`23 ∩ 27 = 0` -> `"modules": {}`), completing **100% elimination of all 377 baseline entries (`baseline: 0`)**! Remaining outside-boundary count: `55` post-Nov-28 `NEW` modules (`gone 0`, `cut_edges: 7`).

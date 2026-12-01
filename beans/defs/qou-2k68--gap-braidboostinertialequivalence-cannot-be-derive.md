@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
-updated_at: 2026-12-01T18:47:07Z
+updated_at: 2026-12-01T20:45:58Z
 parent: qou-s028
 ---
 
@@ -97,3 +97,6 @@ Tooling: quoted the YAML titles of 9 beans (qou-cpgt, qou-hvis, qou-splp, qou-sb
 
 
 2026-12-01 ~19Z: PR #10759 ready (QStep moved to MathlibExt under namespace QOU.Core.QStep; QOU/Core/QStep.lean is an import shim; 18 local step copies point at it, owner cards Migrate-now + R-A). lean-direct: 35 targets + 400 deps = 435 modules compile; 4 first-pass failures were stale shadow oleans from the restructure on main. Awaiting owner merge go. Separate: #10755 (ACCURACY.md regen) blocks post-merge site rebuild; merge was refused without the owner's go.
+
+
+- **2026-12-01T20:45Z (`merge-steward`):** Landed **`PR #10759`** (`02435d3c2fa5` -> **`efc3bdec6625854587550fdd70e44418a2a5c8ca`**, `rebase`): `QStep` moved to `MathlibExt/QStep.lean` under namespace `QOU.Core.QStep` with `QOU/Core/QStep.lean` shim and 18 local `q`-step copies wired to it. Keeping `qou-2k68` `in-progress` as Step (1) (`BraidBoostInertialEquivalence`) remains open.
