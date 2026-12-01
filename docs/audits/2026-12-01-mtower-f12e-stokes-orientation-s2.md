@@ -184,3 +184,30 @@ Stokes moduli.
 The orientation and S2 cards from Part 1 still stand. Part 2 needs no owner decision; it
 removes one hypothesis ("sector = R vs R⁻¹") and records the exact relation:
 inversion = bar ∘ sector flip.
+
+---
+
+# Part 3: the SIGN of the tower functional (S ≤ 0 vs D = −S ≥ 0)
+
+Lead item (2026-12-01). F10k (#10550) defines S = Σ w_k (f(x_k) − f(1)) ≤ 0 with
+x_k = 1/R̂_k ≤ 1, and D = −S. With bond-by-bond binding, D unbinds every nucleus and S binds
+them. Question: is this sign the same datum as the orientation, S2, the Stokes sector, or
+R vs R⁻¹? Probe: `f12e_sign_probe.py`, 5/5 PASS. Lean: `theta_diff_nonneg` and `rinv_hecke`,
+sorry-free.
+
+| datum | relation to the sign S ↔ D | verdict |
+|---|---|---|
+| **orientation** f(r̃) vs f(1/r̃) | Exact: g(1/x) = −g(x) + [Θ(x) − Θ(1)], with g = f − f(1). So S evaluated in the other orientation = **D + ΔΘ**, where ΔΘ = Σ w_k[Θ(x_k) − Θ(1)] ≥ 0 and is zero only when all x_k = 1 (Lean `theta_diff_nonneg`, truncated). | **SAME datum, modulo the Gaussian ΔΘ.** ΔΘ is not a sign; on the F11 chart its bond part is −0.85 (p) and −1.30 (n), so the r orientation unbinds more than D. |
+| **S2** exclusion vs bosonic | Both are ≤ 0 on x ∈ (0,1]: bosonic g_B(x) = −f(−x) + f(−1), e.g. −1.2504 at x = 0.3 against exclusion −0.5429. | **NOT the sign.** S2 changes magnitude, not sign. |
+| **Stokes sector** | Part 2: the sector flip is J-conjugation, and it keeps the braiding spectrum and h. | **NOT the sign.** |
+| **R vs R⁻¹** | Ř⁻¹ satisfies X² = −hX + 1 (Lean `rinv_hecke`). So choosing R⁻¹ flips the sign of h, and h is the tower prefactor (f = h·ln E). | **Same sign at the prefactor only, OPEN-with-route.** The mirror (q ↦ q⁻¹) also changes E's levels K_m and the R̂_k, so it is not just the sign. Route: evaluate the tower on the mirror words with the q⁻¹ trace and compare with D. |
+
+**Does any principle fix it?**
+- **Markov / mass positivity** (masses ≥ 0) selects **D**, which then unbinds every nucleus.
+  That is a conflict, not a resolution.
+- **The Doob walk** has no link to the fugacity (Part 1).
+- **The Stokes convention** cannot fix it, because the sector flip does not change h.
+
+So the sign is ONE choice together with the orientation (modulo the Gaussian), and S2 and the
+Stokes sector are separate. The only candidate selectors are the R vs R⁻¹ convention (open)
+and mass positivity, and mass positivity picks the unbinding sign.

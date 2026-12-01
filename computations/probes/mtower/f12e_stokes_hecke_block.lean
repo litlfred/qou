@@ -101,4 +101,9 @@ theorem swapped_ldu (h : R) (hh : h ≠ 0) :
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [J, rhat, U, D, L, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
 
+/-- Ř⁻¹ satisfies the Hecke relation with the opposite parameter: X² = −hX + 1. So R vs R⁻¹ is
+the sign of h, the same h that is the tower prefactor (f = h·ln E). -/
+theorem rinv_hecke (h : R) : rinv h * rinv h = (-h) • rinv h + 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [rinv, Matrix.mul_apply, Fin.sum_univ_two]
+
 end F12eStokes

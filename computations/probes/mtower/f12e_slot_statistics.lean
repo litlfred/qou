@@ -80,4 +80,19 @@ theorem bosonic_factor_neg (q x : ℝ) (hq : 1 < q) (hx : q < x) : 1 - x * Kk q 
   rw [show 2 * 0 + 1 = 1 by rfl, pow_one, sub_neg, ← div_eq_mul_inv, one_lt_div hq0]
   exact hx
 
+/-- Truncated theta difference: for x > 0 and nonnegative coefficients c (c_n = p^{n²/2}),
+Σ c_n (x^{n+1} + x^{−(n+1)} − 2) ≥ 0. This is θ_N(x) − θ_N(1) ≥ 0 for the symmetric truncation.
+So the Gaussian term ΔΘ in "S in the other orientation = D + ΔΘ" is ≥ 0, and vanishes only at
+x = 1. -/
+theorem theta_diff_nonneg (x : ℝ) (hx : 0 < x) (c : ℕ → ℝ) (hc : ∀ n, 0 ≤ c n) (N : ℕ) :
+    0 ≤ ∑ n ∈ range N, c n * (x ^ (n + 1) + (x ^ (n + 1))⁻¹ - 2) := by
+  apply sum_nonneg
+  intro n _
+  have ha : 0 < x ^ (n + 1) := pow_pos hx _
+  have key : 0 ≤ x ^ (n + 1) + (x ^ (n + 1))⁻¹ - 2 := by
+    have : x ^ (n + 1) + (x ^ (n + 1))⁻¹ - 2 = (x ^ (n + 1) - 1) ^ 2 / x ^ (n + 1) := by
+      field_simp; ring
+    rw [this]; positivity
+  exact mul_nonneg (hc n) key
+
 end F12e
