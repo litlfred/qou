@@ -1,4 +1,4 @@
-Each named choice below, numbered N1 to N25, is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **25** named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
+Each named choice below, numbered N1 to N26, is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **26** named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
 
 **Particle words.**
 
@@ -33,6 +33,10 @@ Each named choice below, numbered N1 to N25, is adopted rather than derived. Its
 23. **N23**, fixed presentations (item 8).
 24. **N24**, vacuum form (item 9).
 25. **N25**, orientation (item 10).
+
+**Hadron words.**
+
+26. **N26**: the number of closure components equals the number of constituents, with the fewest crossings. Applied to the [meson](#def:categorical-meson) (a quark and an antiquark), it selects the Hopf class $\sigma_0^{\pm 2}$.
 
 **Cited premises.** These are published results used as inputs, not choices.
 
