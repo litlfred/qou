@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-spgf",
+  "dcterms:title": "Elastic/inelastic braid-network rewrites (Y-Delta, series-parallel), cushion-saturation rebound forces, Quadratic Dirichlet separation & FusionResonance paper integration",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-01T21:05:11Z",
+  "dcterms:modified": "2026-12-01T21:05:11Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ijm3/",
+    "dcterms:identifier": "qou-ijm3",
+    "dcterms:title": "Quantum Electrical Networks, SU_q(2) Electrodynamics, Network Rerouting & Collisions"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-spgf--elasticinelastic-braid-network-rewrites-y-delta-se.md"
+  },
+  "dcterms:description": "Assigned: **S14**\nParent Epic: `qou-ijm3` (under Milestone `qou-0uga`).\nRelated Beans: `qou-8kr1` (`ToricConicOpt/FusionResonance.lean`), `qou-mx0b`.\n\n## Scope\n1. **Elastic vs. inelastic braid-network rewrites (`0 sorry`):** Formalize `Y-Δ` (star-mesh / Yang-Baxter electrical-braid move) and series-parallel network reductions, separating conservative (elastic) conductance-preserving rewrites from dissipative / inelastic channel transitions.\n2. **Cushion-saturation rebound forces & Quadratic Dirichlet separation:** Prove exact Dirichlet energy decomposition across interior vs. boundary nodes and rebound force emergence at cushion saturation (`F15d`).\n3. **`FusionResonance` integration:** Connect `ToricConicOpt/FusionResonance.lean` collision-landscape theorems cleanly with the monograph mathematical-model and comparison-boundary conventions (`0` internal leaks, `0` fits)."
+}

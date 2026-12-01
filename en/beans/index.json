@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1776,
+      "count": 1783,
       "unit": "open beans"
     }
   },
@@ -10146,8 +10146,8 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:09:56Z",
-      "updatedAt": "2026-11-28T17:23:42Z",
-      "preview": "Standard-Model / eightfold-way derivation and physics-claim scope audits.\n\n2026-11-27 (thread 'Get QOU site running on harness'): owner asked that stability, eightfold+SM and accuracy show on the work-plan milestones dashboard (milestone-rollup.ts rolls up milestones only). Status todo -> in-progress: its child epics qou-8lxd and qou-sm8w are in progress.",
+      "updatedAt": "2026-12-01T21:08:38Z",
+      "preview": "Standard-Model / eightfold-way derivation and physics-claim scope audits.\n\n2026-11-27 (thread 'Get QOU site running on harness'): owner asked that stability, eightfold+SM and accuracy show on the work-plan milestones dashboard (milestone-rollup.ts rolls up milestones only). Status todo -> in-progress: its child epics qou-8lxd and qou-sm8w are in progress.\n\n\n- **2026-12-01:** Added child Epic **`qo",
       "file": "beans/defs/qou-0uga--sm-eightfold-way-and-physics-scope.md",
       "page": "qou-0uga/"
     },
@@ -11881,6 +11881,21 @@
       "preview": "## The question\n\nThe four H_9 A-operator witnesses are 80,578 raw float64 fields — 63 % of the\nlive backlog after the 2026-08-28/29 drain arc took the corpus from 487,597 to\n127,388. They are `engine: numpy`, `np.linalg.lstsq` on dense complex systems\nwith residual ~1e-14: a genuine float64 COMPUTATION, not a float64 exit.\n\n    A-operator-extract-h9-pp                22,750\n    A-operator-extract-",
       "file": "beans/defs/qou-1lr8--a-operator-h-9-extracts-precision-tier-float64-and.md",
       "page": "qou-1lr8/"
+    },
+    {
+      "id": "qou-1ltn",
+      "title": "Section 5 of quantum-networks-and-entanglement (SU_q(2) x H_4(q) projection onto Q_EM = T_3 + Y/2 & DEC Reeb Hodge-star discrete Maxwell / Poynting / continuum wave limit)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-ijm3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-01T21:08:38Z",
+      "updatedAt": "2026-12-01T21:08:38Z",
+      "preview": "Assigned: **S13** (`ws4-mathlib-infra`)\nParent Epic: `qou-ijm3` (under Milestone `qou-0uga`).\nRelated PR: `#10814` (`H4Blocks` & `H4Octet` `(3,1)` gluon octet).\n\n## Scope (`0 sorry`, algebraic `[CommRing K]` / `[Field K]` outside `QOU/Transcendental/`)\n1. **Electroweak-colour Cartan projection onto $Q_{\\mathrm{EM}} = T_3 + Y/2$:** Project $SU_q(2) \\times H_4(q)$ onto the colour-blind abelian elect",
+      "file": "beans/defs/qou-1ltn--section-5-of-quantum-networks-and-entanglement-su.md",
+      "page": "qou-1ltn/"
     },
     {
       "id": "qou-1mrn",
@@ -26722,7 +26737,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T21:18:54Z",
-      "updatedAt": "2026-11-29T16:44:59Z",
+      "updatedAt": "2026-12-01T21:05:13Z",
       "preview": "Owner 2026-11-28 (thread Derive light-nucleus fusion resonances, not for paper). Branch claude/fusion-resonance-2026-11-28 (commits d5c5227de + audit). Audit docs/audits/2026-11-28-fusion-resonance-bond-landscape.md; Lean ToricConicOpt/FusionResonance.lean sorry-free; probe computations/probes/fusion_resonance/. Results: chain count gives Q=0 for every 2->2 reaction (Lean); T3 cap gives mass-5/8 g",
       "file": "beans/defs/qou-8kr1--derive-light-nucleus-fusion-resonances-from-the-co.md",
       "page": "qou-8kr1/"
@@ -27949,6 +27964,21 @@
       "preview": "## Reasons for Scrapping\n\nDuplicate of `qou-dvlt` (work-plan reorganisation 2026-10-04). Evidence: empty milestone (07-18) c_k^odd fibre attack; superseded by c_3 front qou-dvlt + qou-avt3; EMPTY body\nContent is untouched; only this work item is closed.",
       "file": "beans/defs/qou-93jy--milestone-c-kodd-fibre-attack-a1-a6-5-2-target.md",
       "page": "qou-93jy/"
+    },
+    {
+      "id": "qou-94jv",
+      "title": "Non-abelian SU_q(2) loop rerouting on K_3 / K_4 (beta_1 = 1, 3 skein cycles) vs classical Kirchhoff concavity (D(4) <= 3 D(2)) against AME2020 super-pairwise binding",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-ijm3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-01T21:05:12Z",
+      "updatedAt": "2026-12-01T21:05:12Z",
+      "preview": "Tracks: **F7 (`PR #10804`)**\nParent Epic: `qou-ijm3` (under Milestone `qou-0uga`).\nRelated Beans: `qou-v2om`, `qou-8kr1`.\n\n## Scope\n1. **Classical Kirchhoff / Schur-complement concavity ceiling:** Formalize why scalar abelian resistor networks on $K_A$ satisfy $D(4) \\le 3 D(2)$ (pairwise/tree-averaged ceiling) and therefore underbind ${}^4\\mathrm{He}$ relative to `AME2020` (`B_AME / B_allpairs = 1",
+      "file": "beans/defs/qou-94jv--non-abelian-su-q2-loop-rerouting-on-k-3-k-4-beta-1.md",
+      "page": "qou-94jv/"
     },
     {
       "id": "qou-94yt",
@@ -32459,6 +32489,21 @@
       "page": "qou-asp8/"
     },
     {
+      "id": "qou-aspu",
+      "title": "Bovier-Doyle-Snell state-space effective resistance to minimax saddle, parameter-free exact penalty rho_star, d+d Coulomb mirror splitting & fair-use literature ingest",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-ijm3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-01T21:05:11Z",
+      "updatedAt": "2026-12-01T21:05:11Z",
+      "preview": "Assigned: **S15**\nParent Epic: `qou-ijm3` (under Milestone `qou-0uga`).\nRelated Beans: `qou-8kr1`, `qou-mx0b`.\n\n## Scope\n1. **Bovier-Doyle-Snell effective resistance $\\to$ minimax saddle (`0 sorry`):** Formalize the Thomson / Dirichlet dual variational principles on reversible Markov / electrical state networks and their exact minimax saddle equivalence for collision/transition barriers.\n2. **Para",
+      "file": "beans/defs/qou-aspu--bovier-doyle-snell-state-space-effective-resistanc.md",
+      "page": "qou-aspu/"
+    },
+    {
       "id": "qou-aspz",
       "title": "NOT-LEAN-PROVED: Rademacher Phi((RL)^n)=0 rests on three agreeing computations",
       "status": "completed",
@@ -34084,6 +34129,21 @@
       "preview": "## What was measured\n\nThe raw-float64 baseline (`computations/raw-float64-baseline.json`) keys witnesses by **path**. For **21 dirty entries totalling 1,550 fields**, that path is one **no producer writes to**. Every producer here uses the `Path(__file__).parent / \"<stem>.witness.json\"` idiom and lives in a *different* directory — almost all in `computations/probes/`, with `substrate/` and `alpha/",
       "file": "beans/defs/qou-baye--21-dirty-witnesses-sit-at-a-path-no-producer-write.md",
       "page": "qou-baye/"
+    },
+    {
+      "id": "qou-bb5h",
+      "title": "Endpoint gamma-gamma pair-production confinement re-scoped onto two-layer q-dependent confinement & Hopf meson sigma_0^{+-2}",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-ijm3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-01T21:05:12Z",
+      "updatedAt": "2026-12-01T21:19:43Z",
+      "preview": "Tracks: **PR #10153 re-scope**\nParent Epic: `qou-ijm3` (under Milestone `qou-0uga`).\nRelated Rulings / PRs: `#10685`, `#10702`, `#10809` (`qou-mfx2`).\n\n## Scope\nRe-scope `#10153` (endpoint $\\gamma\\gamma$ pair-production & rerouting confinement) onto:\n1. The ruled **two-layer $q$-dependent confinement** mechanism (`#10685`, `#10702`), and\n2. The ruled **Hopf-link meson carrier $\\sigma_0^{\\pm 2} \\in",
+      "file": "beans/defs/qou-bb5h--endpoint-gamma-gamma-pair-production-confinement-r.md",
+      "page": "qou-bb5h/"
     },
     {
       "id": "qou-bbdr",
@@ -47798,6 +47858,21 @@
       "page": "qou-h8rx/"
     },
     {
+      "id": "qou-h8wz",
+      "title": "SU_q(2) spin-network electrodynamics from QOU axioms (Kirchhoff current law, 3D q-cross product & Right-Hand Rule, Tellegen gyrator / Faraday-Lenz & Hopf-Ampere law)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-ijm3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-01T21:05:12Z",
+      "updatedAt": "2026-12-01T21:05:12Z",
+      "preview": "Assigned: **S04** (`ws2-bridge-hecke`)\nParent Epic: `qou-ijm3` (under Milestone `qou-0uga`).\n\n## Scope (`0 sorry`, algebraic `[CommRing K]` / `[Field K]` outside `QOU/Transcendental/`)\n1. **Kirchhoff current law from $U_q(\\mathfrak{sl}_2)$ Cartan weight conservation:** Prove that every $U_q(\\mathfrak{sl}_2)$-equivariant intertwiner at a directed spin-network vertex preserves total $K$-weight ($\\su",
+      "file": "beans/defs/qou-h8wz--su-q2-spin-network-electrodynamics-from-qou-axioms.md",
+      "page": "qou-h8wz/"
+    },
+    {
       "id": "qou-h8yc",
       "title": "W9: B2 angle-structure LP <-> confinement SDP dual dictionary (GHHR Prop A.3)",
       "status": "completed",
@@ -50901,6 +50976,21 @@
       "preview": "",
       "file": "beans/defs/qou-ijhk--redesign-surrealparalleltransportbound-shadows-as.md",
       "page": "qou-ijhk/"
+    },
+    {
+      "id": "qou-ijm3",
+      "title": "Quantum Electrical Networks, SU_q(2) Electrodynamics, Network Rerouting & Collisions",
+      "status": "in-progress",
+      "type": "epic",
+      "priority": "high",
+      "parent": "qou-0uga",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-01T21:05:11Z",
+      "updatedAt": "2026-12-01T21:08:38Z",
+      "preview": "## Owner Directive (2026-12-01 15:58 EST)\n\n> *\"lean prove all we can around network rerouting and collision. make it an epic under aphyscis milestone. what does suq2 do here? i guess we get right hand rule, other current/electricty type equations for free from QOU axioms once we settlte a few open issues..\"*\n\n## Charter & Guardrails\n- **Milestone:** `qou-0uga` (`Physics scope (SM / eightfold way)`",
+      "file": "beans/defs/qou-ijm3--quantum-electrical-networks-su-q2-electrodynamics.md",
+      "page": "qou-ijm3/"
     },
     {
       "id": "qou-ijnu",
@@ -59785,7 +59875,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-30T12:45:00Z",
-      "updatedAt": "2026-12-01T20:22:33Z",
+      "updatedAt": "2026-12-01T21:28:51Z",
       "preview": "Gap, recorded 2026-11-30 (owner: \"Record the gap as open and keep production on S\"): Li₂^q is NOT derived from def:mass-identity. The proof of prop:mass-endomorphism-tower inserts it through conj:topological-mass plus a chosen abelian flow integral. F1 proved −Li₂^q(−x) = h·ln∏_m(1 + xq^{−(2m+1)}) (Lean QDilogCoeffHasSum.lean): h × log of a q-exponential.\n\nLinks of the def → polylog map, with thei",
       "file": "beans/defs/qou-mfx2--epic-def-to-polylog-derivation-of-the-mass-tower.md",
       "page": "qou-mfx2/"
@@ -60934,13 +61024,13 @@
       "title": "Massive Kenyon chain: find the critical planar graph realising the colour ladder",
       "status": "todo",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "qou-mfx2",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-30T23:13:36Z",
-      "updatedAt": "2026-11-30T23:13:36Z",
-      "preview": "Owner directive 2026-11-30: 'acknowledge inconsistencies or open questions where appropriate in the text. And make sure they are also work items.' Front F9 open-flags sweep. Block: prop:colour-ladder-massive-kenyon-chain (PR #10536, F3c H3). Open: no critical (isoradial) planar graph is identified for the massive chain. Task: construct it or refute existence.",
+      "updatedAt": "2026-12-01T21:05:13Z",
+      "preview": "Owner directive 2026-11-30: 'acknowledge inconsistencies or open questions where appropriate in the text. And make sure they are also work items.' Front F9 open-flags sweep. Block: prop:colour-ladder-massive-kenyon-chain (PR #10536, F3c H3). Open: no critical (isoradial) planar graph is identified for the massive chain. Task: construct it or refute existence.\n\n\n- **2026-12-01 (`merge-steward`):** ",
       "file": "beans/defs/qou-mx0b--massive-kenyon-chain-find-the-critical-planar-grap.md",
       "page": "qou-mx0b/"
     },
@@ -74013,7 +74103,7 @@
         "qou-ziag"
       ],
       "createdAt": "2026-11-24T08:06:16Z",
-      "updatedAt": "2026-12-01T20:45:58Z",
+      "updatedAt": "2026-12-01T21:28:50Z",
       "preview": "<!-- BEGIN_LIVE_RELAY_SNAPSHOT -->\n## LIVE RELAY SNAPSHOT (`2026-12-01T20:35:50Z` — Dec 01 Swarm Revival @ `origin/main` `19f5af417ee25626ec93d141e390b7048179c227`)\n\n### §A. Continuity & Mainline QA State (`origin/main` `131f41e9a464`)\n- **`origin/main` Tip:** `19f5af417ee25626ec93d141e390b7048179c227` (landed `#10755..#10810` + `#10811` `19f5af417ee2` Batch W3c completing `MathlibExt/*` `27->0`: ",
       "file": "beans/defs/qou-s028--stability-swarm-merge-manager-continuity-handover.md",
       "page": "qou-s028/"
@@ -75802,6 +75892,21 @@
       "preview": "Cross-check the folio's colored Jones / Markov-trace values for (sigma_1 sigma_2^{-1})^2 and (sigma_1 sigma_2^{-1})^3 against the arc-graph state-sum this paper computes for 3-braid closures. A disagreement would be a real finding; an agreement is a corroboration only.\n\nSource: `library/arxiv-2209.06973v1/On_the_geometry_of_two_state_models_for_the_colore.pdf` — no `references.ts` entry yet\nReleva",
       "file": "beans/defs/qou-spds--cross-check-on-the-geometry-of-two-state-models-fo.md",
       "page": "qou-spds/"
+    },
+    {
+      "id": "qou-spgf",
+      "title": "Elastic/inelastic braid-network rewrites (Y-Delta, series-parallel), cushion-saturation rebound forces, Quadratic Dirichlet separation & FusionResonance paper integration",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-ijm3",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-01T21:05:11Z",
+      "updatedAt": "2026-12-01T21:05:11Z",
+      "preview": "Assigned: **S14**\nParent Epic: `qou-ijm3` (under Milestone `qou-0uga`).\nRelated Beans: `qou-8kr1` (`ToricConicOpt/FusionResonance.lean`), `qou-mx0b`.\n\n## Scope\n1. **Elastic vs. inelastic braid-network rewrites (`0 sorry`):** Formalize `Y-Δ` (star-mesh / Yang-Baxter electrical-braid move) and series-parallel network reductions, separating conservative (elastic) conductance-preserving rewrites from ",
+      "file": "beans/defs/qou-spgf--elasticinelastic-braid-network-rewrites-y-delta-se.md",
+      "page": "qou-spgf/"
     },
     {
       "id": "qou-splp",
@@ -98921,15 +99026,15 @@
         "title": "Physics scope (SM / eightfold way)",
         "file": "beans/defs/qou-0uga--sm-eightfold-way-and-physics-scope.md",
         "status": "in-progress",
-        "epics": 10,
-        "total": 273,
+        "epics": 11,
+        "total": 280,
         "closed": 92,
-        "open": 181,
-        "inProgress": 5,
+        "open": 188,
+        "inProgress": 12,
         "todo": 176,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.336996336996337,
+        "share": 0.32857142857142857,
         "page": "qou-0uga/"
       },
       {
@@ -98950,8 +99055,8 @@
       }
     ],
     "orphanOpen": 18,
-    "openTotal": 1776,
-    "coveredOpen": 1749,
+    "openTotal": 1783,
+    "coveredOpen": 1756,
     "duplicateIds": 0
   }
 }

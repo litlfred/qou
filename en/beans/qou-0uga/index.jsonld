@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-10-04T15:09:56Z",
-  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:modified": "2026-12-01T21:08:38Z",
   "dcterms:isRequiredBy": [
     {
       "@id": "../qou-s028/",
@@ -22,5 +22,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0uga--sm-eightfold-way-and-physics-scope.md"
   },
-  "dcterms:description": "Standard-Model / eightfold-way derivation and physics-claim scope audits.\n\n2026-11-27 (thread 'Get QOU site running on harness'): owner asked that stability, eightfold+SM and accuracy show on the work-plan milestones dashboard (milestone-rollup.ts rolls up milestones only). Status todo -> in-progress: its child epics qou-8lxd and qou-sm8w are in progress."
+  "dcterms:description": "Standard-Model / eightfold-way derivation and physics-claim scope audits.\n\n2026-11-27 (thread 'Get QOU site running on harness'): owner asked that stability, eightfold+SM and accuracy show on the work-plan milestones dashboard (milestone-rollup.ts rolls up milestones only). Status todo -> in-progress: its child epics qou-8lxd and qou-sm8w are in progress.\n\n\n- **2026-12-01:** Added child Epic **`qou-ijm3`** (*Quantum Electrical Networks, SU_q(2) Electrodynamics, Network Rerouting & Collisions*) with children `qou-spgf`, `qou-aspu`, `qou-h8wz`, `qou-94jv`, `qou-bb5h`.\n\n- **2026-12-01 (`16:05 EST`):** Added Child F **`qou-1ltn`** (`S13`, Section 5 `Q_EM` projection & DEC Reeb Hodge-star Maxwell/Poynting) under Epic **`qou-ijm3`**."
 }
