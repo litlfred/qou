@@ -2404,3 +2404,4 @@ import QOU.Transcendental.MassTheory.BalancedMomentConfluenceReal
 import QOU.Transcendental.MassTheory.BalancedKernelTightness
 import QOU.Transcendental.MassTheory.KZUnitModulusPrune
 import QOU.Transcendental.MassTheory.ConvolutionFlowFibre
+import HeckeTemperleyLieb.HeckeCarrierInstancesAndFormalDischarge

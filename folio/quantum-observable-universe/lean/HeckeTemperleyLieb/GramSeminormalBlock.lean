@@ -1,6 +1,7 @@
+import BraidKnotOctonion.IdentityIContentDecomposition
 import Mathlib.Data.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.NormNum
 
 /-!
 # QOU.BraidKnot.GramSeminormalBlock — per-block Hoefsmit-seminormal data
@@ -100,8 +101,11 @@ structure Partition (n : ℕ) where
 
 /-- The dimension of the irreducible representation `V_λ` of the
     symmetric group `S_n` (and of `H_n(q)` over a commutative ring
-    `R`), equal to the number of standard Young tableaux of shape `λ`. -/
-opaque dimLambda : ∀ {n : ℕ}, Partition n → ℕ
+    `R`), equal to the number of standard Young tableaux of shape `λ`,
+    realized via the computable Frame–Robinson–Thrall hook-length formula
+    `QOU.BraidKnot.IdentityI.dimHLF`. -/
+def dimLambda {n : ℕ} (lam : Partition n) : ℕ :=
+  QOU.BraidKnot.IdentityI.dimHLF lam.parts
 
 /-- **Per-block Hoefsmit-seminormal representation data** for a
     partition `λ ⊢ n` of the Iwahori–Hecke algebra `H_n(q)`,
