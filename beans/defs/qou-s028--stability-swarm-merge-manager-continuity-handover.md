@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-12-01T16:43:16Z
+updated_at: 2026-12-01T16:56:31Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -48,11 +48,11 @@ blocked_by:
 ---
 
 <!-- BEGIN_LIVE_RELAY_SNAPSHOT -->
-## LIVE RELAY SNAPSHOT (`2026-12-01T16:43:16Z` — Dec 01 Swarm Revival @ `origin/main` `d6942d5c029fcd1cf249ffd28f19200f1488efcc`)
+## LIVE RELAY SNAPSHOT (`2026-12-01T16:56:31Z` — Dec 01 Swarm Revival @ `origin/main` `3dfa11f37745a2a51ca2d17c3bd3c87a51bc07de`)
 
 ### §A. Continuity & Mainline QA State (`origin/main` `131f41e9a464`)
-- **`origin/main` Tip:** `d6942d5c029fcd1cf249ffd28f19200f1488efcc` (landed `#10725` `303->282`, `#10734` Pkg A, `#10735` `282->258`, `#10736` `258->235`, `#10737` Pkg D closing `qou-9d8p`, `#10738` `235->211`, and `#10740` `d6942d5c029f` Batch W3a `-25` drops `211->186` + `-1 NEW` `77->76`)
-- **Transcendental Boundary Baseline (`docs/audits/transcendental-boundary-baseline.json`):** `186` baseline entries (`377 -> 303 -> 282 -> 258 -> 235 -> 211 -> 186` after Nov 29 strangler PRs `#10286, #10291, #10292, #10293`; reconcile concurrent strangler PRs via set-intersection of surviving `modules`).
+- **`origin/main` Tip:** `3dfa11f37745a2a51ca2d17c3bd3c87a51bc07de` (landed `#10725` `303->282`, `#10734` Pkg A, `#10735` `282->258`, `#10736` `258->235`, `#10737` Pkg D closing `qou-9d8p`, `#10738` `235->211`, `#10740` `211->186`, `#10739` `c613e247981f` `186->175` closing `qou-cpgt, qou-6a2z`, and `#10741` `3dfa11f37745` `175->150`)
+- **Transcendental Boundary Baseline (`docs/audits/transcendental-boundary-baseline.json`):** `150` baseline entries (`377 -> 303 -> 282 -> 258 -> 235 -> 211 -> 186 -> 175 -> 150` after Nov 29 strangler PRs `#10286, #10291, #10292, #10293`; reconcile concurrent strangler PRs via set-intersection of surviving `modules`).
 - **Disk & Fetch Guard:** ALWAYS use explicit refspec `git fetch origin` (`+refs/heads/main:refs/remotes/origin/main` etc.), NEVER bare `git fetch origin`, NEVER squash (`merge_method: "squash"` forbidden), NEVER `--delete-branch`.
 
 ### §B. Open Ready PR Queue for Merge Steward (`c6fa3383` in `merge-runner`)

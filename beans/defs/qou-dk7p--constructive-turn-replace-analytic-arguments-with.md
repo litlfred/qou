@@ -7,7 +7,7 @@ priority: high
 tags:
     - constructive
 created_at: 2026-11-27T14:50:12Z
-updated_at: 2026-11-29T10:35:26Z
+updated_at: 2026-12-01T16:56:32Z
 ---
 
 Owner request (Carl/litlfred, 2026-11-27, verbatim): "open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic"
@@ -62,3 +62,5 @@ Transcendental-boundary items surfaced today (stay outside R): Faddeev's noncomp
 ## 2026-11-30 22:05Z — F8 declarations (PRs #10527 CommRing retarget, #10525 Coev push; both green, awaiting the owner's merge go)
 - CommRing layer, QOU.MTower.F8.CommRingSpectra (#10527 @ 72ba04b71): wrap_plus, wrap_minus, zD, hecke₁, hecke₂, braid, S2_mul_inv, V_det, V_trace, V_cayley, disc_h, four_sub_disc, lam_sq, lam_mul_mu, hlam_sq, lamIntPoly, lamInt_spec, cayley_cleared, lamInt_balanced (λⁿ[n+1]_λ = qInt(λ²)(n+1): λ-divided powers are the corpus QDividedPowerFamily at q = λ², with no division by [n]_λ!), lamInt_two (λ = 1 fibre = classical HurwitzSeries). Cost of tan θ as an element: exactly Φ₁₂(q)⁻¹ (owner choice, not added).
 - Coev push (#10525 @ 469a376ec, 5 modules + 20 dependants green): Cut.WithinResolution.abs_sub_le, convergesTo_of_located, braidObservable_withinResolution_of_located, braidObservable_unique_of_located, braidObservable_abs_sub_le, ewNvProton_cut_certified (conjunct 3 now finite-resolution). No theorem takes [Coev E]; Coev remains only as the hook for named exact-identity conjectures.
+
+Progress update (post-merge, 2026-12-01): Strangler baseline cut in half from 303 -> 282 (#10725) -> 258 (#10735) -> 235 (#10736) -> 211 (#10738) -> 186 (#10740) -> 175 (#10739, c613e247981f) -> 150 (#10741, 3dfa11f37745; new 77 -> 75, gone 0).
