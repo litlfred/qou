@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import QOU.Core.QStep
 
 /-!
 # The energy reading of a jet-level weight `ℏ_q^k`
@@ -38,8 +39,7 @@ variable {k F : Type*} [CommRing k] [Field F] [Algebra k F]
 def energy (D : Derivation k F F) (q m : F) : F := -(q * D m / m)
 
 /-- `ℏ_q = 1 − q⁻¹`. -/
-def hbarQ (q : F) : F := 1 - q⁻¹
-
+def hbarQ (q : F) : F := QOU.Core.QStep.stepBwd q⁻¹
 /-- **`U` is additive on products** of nonzero factors. -/
 theorem energy_mul (D : Derivation k F F) (q : F) {m n : F} (hm : m ≠ 0) (hn : n ≠ 0) :
     energy D q (m * n) = energy D q m + energy D q n := by

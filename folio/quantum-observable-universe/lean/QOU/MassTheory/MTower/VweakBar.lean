@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import QOU.Core.QStep
 
 /-!
 # F8h: bar parity of the v_weak fixed point, and the size of its bar defect
@@ -25,8 +26,7 @@ namespace QOU.MTower.VweakBar
 variable {K : Type*} [Field K]
 
 /-- `ħ_q = 1 − q⁻¹`. -/
-def hbarq (q : K) : K := 1 - q⁻¹
-
+def hbarq (q : K) : K := QOU.Core.QStep.stepBwd q⁻¹
 theorem hbar_bar (q : K) : hbarq q⁻¹ = hbarq q ↔ q = q⁻¹ := by
   unfold hbarq; rw [inv_inv]; constructor <;> intro h <;> linear_combination -h
 
