@@ -300,7 +300,7 @@ section WorldlineLegendreMassEnergy
 def diracSpaceWeight {K : Type*} [Field K] (q : K) : K := q⁻¹
 
 /-- Temporal (Reeb) weight `α_time(q) = 1 - q⁻¹ = ħ_q` in `𝒟_∇ = q⁻¹ ∇ + (1 - q⁻¹) ι_ξ∇`. -/
-def diracTimeWeight {K : Type*} [Field K] (q : K) : K := 1 - q⁻¹
+def diracTimeWeight {K : Type*} [Field K] (q : K) : K := QOU.Core.QStep.stepBwd q⁻¹
 
 /-- Causal-cone / Lieb–Robinson lightcone speed `c_q = 1 / (q - 1)`. -/
 def lightconeSpeed {K : Type*} [Field K] (q : K) : K := 1 / (q - 1)

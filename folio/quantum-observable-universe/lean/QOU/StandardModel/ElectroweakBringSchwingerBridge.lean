@@ -3,6 +3,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic
 import QOU.MassTheory.EmCouplingBringZeroMode
 import HeckeTemperleyLieb.QIntegerCanonical
+import QOU.Core.QStep
 
 /-!
 # `QOU.StandardModel.ElectroweakBringSchwingerBridge` — Algebraic Torus-Link Trace Polynomials,
@@ -195,7 +196,7 @@ noncomputable def ewDressedTreeComplexity {K : Type*} [Field K] (q : K) : K :=
   ewBareCrossingComplexity q * (qIntBal q 2 / 2)
 
 /-- Asymmetric Habiro deformation parameter `ℏ_q = 1 - q⁻¹` over `[Field K]`. -/
-def hbarQ {K : Type*} [Field K] (q : K) : K := 1 - q⁻¹
+def hbarQ {K : Type*} [Field K] (q : K) : K := QOU.Core.QStep.stepBwd q⁻¹
 
 section SymbolicPeriodFixedPoint
 
