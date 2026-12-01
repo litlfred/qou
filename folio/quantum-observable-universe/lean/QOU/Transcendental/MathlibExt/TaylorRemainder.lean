@@ -28,8 +28,16 @@
 -/
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Tactic
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
+/-!
+# TaylorRemainder
+
+Second-order Taylor formula with explicit integral remainder.
+-/
 namespace QOU.MathlibExt
 
 open Real MeasureTheory intervalIntegral

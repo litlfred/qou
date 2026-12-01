@@ -23,8 +23,14 @@
 -/
 import Mathlib.Analysis.SumIntegralComparisons
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
+/-!
+# GaussianSumBound
+
+Uniform `O(1 / √a)` sum-integral comparison bound for discrete Gaussians.
+-/
 namespace QOU.MathlibExt
 
 open Real MeasureTheory

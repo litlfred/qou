@@ -40,7 +40,7 @@ with the auxiliary polynomial's per-degree cost", which is Roth's *choose the `q
 exactly the form the estimate consumes.  `log_condition_of_cost` then closes the additive
 inequality against `(1+θ)·m·L' < K(μ−ν)`.
 -/
-import MathlibExt.RothContradiction
+import QOU.Transcendental.MathlibExt.RothContradiction
 
 namespace MvPolynomial
 

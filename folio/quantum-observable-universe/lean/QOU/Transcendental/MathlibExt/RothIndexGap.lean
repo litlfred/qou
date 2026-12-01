@@ -43,6 +43,12 @@ with the estimate.
 import MathlibExt.RothTaylorBound
 import Mathlib.Analysis.SpecialFunctions.Exp
 
+/-!
+# RothIndexGap
+
+Exponential index-gap smallness bound for translated multivariate polynomials.
+-/
+
 namespace MvPolynomial
 
 open Finset

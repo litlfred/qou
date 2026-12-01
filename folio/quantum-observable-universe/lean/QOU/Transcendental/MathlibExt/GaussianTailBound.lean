@@ -26,7 +26,13 @@
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianThetaBound.lean
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianTiltedSum.lean
 -/
-import MathlibExt.GaussianThetaBound
+import QOU.Transcendental.MathlibExt.GaussianThetaBound
+
+/-!
+# GaussianTailBound
+
+Exponential tail bound for shifted discrete Gaussian sums outside a symmetric window.
+-/
 
 namespace QOU.MathlibExt
 

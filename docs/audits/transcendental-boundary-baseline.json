@@ -131,21 +131,8 @@
     "MathlibExt/ClausenFunctionMathlibFiller.lean": [
       "transcendental-function"
     ],
-    "MathlibExt/ComplexGaussianSumNonCancellation.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/CompositeEulerMaclaurin.lean": [
-      "analysis"
-    ],
     "MathlibExt/ConstantOffOnePoint.lean": [
       "analysis"
-    ],
-    "MathlibExt/CorrectedTrapezoid.lean": [
-      "analysis"
-    ],
-    "MathlibExt/CoshCosSeparation.lean": [
-      "transcendental-function"
     ],
     "MathlibExt/DirichletL.lean": [
       "analysis",
@@ -161,56 +148,16 @@
       "real-completion",
       "transcendental-function"
     ],
-    "MathlibExt/ExponentialGrowthRate.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
     "MathlibExt/FibrationExactness.lean": [
       "analysis"
     ],
     "MathlibExt/FiveTwoSaddleSumRule.lean": [
       "transcendental-function"
     ],
-    "MathlibExt/GaussianShearIntegral.lean": [
-      "analysis",
-      "real-completion",
-      "transcendental-function"
-    ],
-    "MathlibExt/GaussianSumBound.lean": [
-      "analysis",
-      "real-completion",
-      "transcendental-function"
-    ],
-    "MathlibExt/GaussianTailBound.lean": [
-      "analysis",
-      "real-completion",
-      "transcendental-function"
-    ],
-    "MathlibExt/GaussianThetaBound.lean": [
-      "analysis",
-      "real-completion",
-      "transcendental-function"
-    ],
-    "MathlibExt/GaussianThetaSum.lean": [
-      "analysis",
-      "real-completion",
-      "transcendental-function"
-    ],
-    "MathlibExt/GaussianTiltedSum.lean": [
-      "real-completion",
-      "transcendental-function"
-    ],
-    "MathlibExt/GaussianWindowSum.lean": [
-      "real-completion",
-      "transcendental-function"
-    ],
     "MathlibExt/GermStabiliserCyclic.lean": [
       "analysis"
     ],
     "MathlibExt/GibbsRatioMonotonicity.lean": [
-      "transcendental-function"
-    ],
-    "MathlibExt/H4VertexEnergy.lean": [
       "transcendental-function"
     ],
     "MathlibExt/HalfPlaneNonCancellation.lean": [
@@ -255,50 +202,14 @@
     "MathlibExt/RootsOfUnityProduct.lean": [
       "transcendental-function"
     ],
-    "MathlibExt/RothContradiction.lean": [
-      "real-completion",
-      "transcendental-function"
-    ],
-    "MathlibExt/RothFinalAssembly.lean": [
-      "transcendental-function"
-    ],
-    "MathlibExt/RothIndexGap.lean": [
-      "transcendental-function"
-    ],
-    "MathlibExt/RothIntegerChain.lean": [
-      "transcendental-function"
-    ],
-    "MathlibExt/RothNormalisation.lean": [
-      "transcendental-function"
-    ],
     "MathlibExt/RpowAlgebra.lean": [
       "real-completion"
     ],
     "MathlibExt/SelectionBound.lean": [
       "transcendental-function"
     ],
-    "MathlibExt/SinCubeBounds.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/StirlingRobbins.lean": [
-      "analysis",
-      "real-completion",
-      "transcendental-function"
-    ],
-    "MathlibExt/StirlingUpperBound.lean": [
-      "real-completion",
-      "transcendental-function"
-    ],
     "MathlibExt/StrictConcaveOnSegments.lean": [
       "analysis"
-    ],
-    "MathlibExt/TaylorRemainder.lean": [
-      "analysis"
-    ],
-    "MathlibExt/TrapezoidRule.lean": [
-      "analysis",
-      "transcendental-function"
     ],
     "QCalculus/PhiBFibreExtension.lean": [
       "transcendental-function"
