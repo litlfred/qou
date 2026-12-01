@@ -28,8 +28,8 @@ first, a4815c05003). **Outcome C (choice).** Nothing is adopted here.
 tr(q·R_∫) can be read as the Palatini density only through three identifications the axioms do not
 supply: (i) a rank-4 frame with a volume form, (ii) tr_A(R_∫) as the frame scalar curvature, and (iii)
 the factor q as the normalisation. With them, check 3 makes the two agree up to a constant. Without
-them, the statement has no content to prove. So the identification is a **choice**. It is not N26:
-N26 says the gravity term is taken to be the Palatini form; this choice would say the categorical
+them, the statement has no content to prove. So the identification is a **choice**. It is not N27:
+N27 says the gravity term is taken to be the Palatini form; this choice would say the categorical
 term **is** that term. It would be a new register entry if adopted.
 
 ## Options (for the owner)
