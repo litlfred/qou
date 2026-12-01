@@ -20,7 +20,7 @@
 
 | Statement | Scope | Lean |
 |---|---|---|
-| card TLDiagram n m = catalan((n+m)/2) if n + m is even, else 0 | n, m ≤ 4 (`decide`) | `card_small` |
+| card TLDiagram n m = catalan((n+m)/2) if n + m is even, else 0 | **general**, all n, m (bijection `equivDyck` with Mathlib's Dyck words of semilength (n+m)/2; `balGo_iff` characterises the encoding) | `card_general` (and `card_small` by `decide`) |
 | Stacking stays planar (`comp` is `some`) | n, m, k ≤ 4 (`decide`) | `comp_closed_small` |
 | The identity is a two-sided unit with 0 loops | n, m ≤ 4 (`decide`) | `diag_id_small` |
 | Associativity: diagram parts equal, loop counts add | n, m, k, l ≤ 3 (`decide`) | `diag_assoc_small` |
@@ -43,10 +43,9 @@ A separate run also checked associativity for all sizes ≤ 4 (the `assocOK` che
 
 - **G-planar:** stacking two non-crossing matchings gives a non-crossing matching, for all sizes.
 - **G-assoc:** associativity, with loop counts adding, for all sizes.
+- G-card is now closed (`card_general`).
 - **G-capcup:** F20's (cup, cap) left-end map is injective for all sizes. The general `openSet_injective`
   covers all left ends, through-strands included; dropping the through ends is checked only for ≤ 4.
-- **G-card:** the Catalan count for all n, m. Mathlib has `DyckWord.card_dyckWord_semilength_eq_catalan`.
-  What is missing is the bridge between `balanced` words and Mathlib's `DyckWord`.
 
 These are the general versions of the `decide` checks. With them, `compLin_assoc` and
 `compLin_id_left/right` give the full category TL(δ) at once.
