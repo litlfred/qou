@@ -74,6 +74,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/gg-hadron-datum-table.witness.json", "§3.2a (ruled trace-pipeline A=2..4 K_A rows)"),
     ("computations/scorecard-epistemic-status.witness.json", "§2, §3.1a, §3.2a, §3.3a, §3.4a (row labels)"),
     ("computations/mtower-colour-fidelity.witness.json", "§3.2a (derived colour-fidelity tower, provisional)"),
+    ("computations/mtower-diagnostics.witness.json", "§3.2a diagnostic routes (unscored)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -323,6 +324,33 @@ def render_scorecard(root: Path) -> tuple[str, list[str]]:
     return scorecard, errors
 
 
+def _diag_routes_block(dg: dict) -> str:
+    """Unscored diagnostic routes table (F7b). One row per route: verdict, key number, canonical source, Lean.
+    No prose re-explanation (owner ruling #10637: cite the canonical text, do not repeat it)."""
+    lines = [
+        "#### Diagnostic routes for light-nuclear binding (unscored)",
+        "",
+        "Unscored: no value below enters a count. Each row cites its canonical source. "
+        "Witness `computations/mtower-diagnostics.witness.json`.",
+        "",
+        "| Route | PR | Verdict | Key number | Canonical source | Lean |",
+        "|---|---|---|---|---|---|",
+    ]
+    for d in dg["diagnostic_routes"] + dg["side_rows"]:
+        (k, v), = d["numbers"].items()
+        vv = ", ".join(v) if isinstance(v, list) else v
+        lean = d["lean"].replace("folio/quantum-observable-universe/lean/", "")
+        lines.append(f"| {d['route']} | {d['pr']} | {d['verdict']} | {k}: `{vv}` | `{d['canonical']}` | `{lean}` |")
+    return "\n".join(lines)
+
+
+def _diag_dashboard_line(dg: dict) -> str:
+    n = len(dg["diagnostic_routes"])
+    names = "; ".join(d["route"] for d in dg["diagnostic_routes"])
+    return (f"*Diagnostic, unscored.* {n} further routes to light-nuclear binding have been tried and recorded with "
+            f"their verdicts in the full scorecard; all are negative: {names}.")
+
+
 def render_all(root: Path) -> tuple[str, str, list[str]]:
     """Render ACCURACY.md and the authors'-note accuracy-dashboard block.
 
@@ -361,6 +389,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     gg_bond = loaded["computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json"]["data"]
     gg_datum = loaded["computations/gg-hadron-datum-table.witness.json"]["data"]
     cf = loaded["computations/mtower-colour-fidelity.witness.json"]["data"]
+    dg = loaded["computations/mtower-diagnostics.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -1254,6 +1283,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "REPRESENTATIVE_NUCLIDE_ROWS": "\n".join(rep_rows),
         "FEWBODY_BINDING_ROWS": "\n".join(fewbody_rows),
         "BINDING_BAND_ROWS": "\n".join(binding_band_rows),
+        "DIAG_ROUTES": _diag_routes_block(dg),
         "RULED_R3": _fmt_fixed(ruled_r3, 3),
         "CF_NOTE": (
             f"**Derived colour-fidelity tower (provisional, owner 2026-11-30).** "
@@ -1422,6 +1452,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ]
     dash_replacements: dict[str, str] = {
         "DASHBOARD_ROWS": "\n".join(dash_rows),
+        "DASHBOARD_DIAG": _diag_dashboard_line(dg),
         "BINDING_MEDIAN_PCT": _fmt_fixed(_median(all_b_rels) * HUNDRED, 0),
     }
     dashboard = dash_tmpl
