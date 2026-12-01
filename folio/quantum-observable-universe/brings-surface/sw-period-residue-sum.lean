@@ -26,6 +26,8 @@ genuinely complex-analytic). NOT part of the pre-archimedean formal chain.
 See `GroundRingAnnotations.lean`.
 -/
 
+set_option autoImplicit false
+
 namespace QOU.Brings
 
 open scoped BigOperators
@@ -127,5 +129,33 @@ residue family at level `n` is indexed one-to-one by the Wedderburn blocks
 theorem total_residue_ne_zero_of_period_ne_zero {k : ℕ} (S : SWPeriodResidue k)
     (h : S.period ≠ 0) : ∑ p, S.residues p ≠ 0 := fun hz =>
   h (period_eq_zero_of_total_residue_vanishes S hz)
+
+/-- **Constructive `SWPeriodResidue` from enclosed branch-pole residues (`k` poles):**
+given any residue assignment `res : Fin k → ℂ` on the enclosed contour poles and `twoPiI : ℂ`,
+packages the exact residue-sum period `twoPiI * ∑ p, res p`. -/
+def swPeriodResidueOfResidues {k : ℕ} (jetLevel : ℕ) (twoPiI : ℂ) (res : Fin k → ℂ) :
+    SWPeriodResidue k where
+  jetLevel := jetLevel
+  residues := res
+  period := twoPiI * ∑ p, res p
+  twoPiI := twoPiI
+  period_eq := rfl
+
+/-- **Global `ℙ¹` bipolar cancellation witness (`k = 2`):** a differential with simple-pole
+residues `(+r, -r)` enclosed by the full `ℙ¹` contour has `∑ p, residues p = 0`, so its
+period vanishes identically (`period_eq_zero_of_total_residue_vanishes`). -/
+def swPeriodResidueBipolarFull (jetLevel : ℕ) (twoPiI r : ℂ) : SWPeriodResidue 2 :=
+  swPeriodResidueOfResidues jetLevel twoPiI (fun i : Fin 2 => if i.val = 0 then r else -r)
+
+theorem swPeriodResidueBipolarFull_period_eq_zero (jetLevel : ℕ) (twoPiI r : ℂ) :
+    (swPeriodResidueBipolarFull jetLevel twoPiI r).period = 0 := by
+  apply period_eq_zero_of_total_residue_vanishes
+  have huniv : (Finset.univ : Finset (Fin 2)) = insert (0 : Fin 2) {(1 : Fin 2)} := by
+    ext ⟨v, hv⟩
+    simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff,
+      Fin.val_zero, Fin.val_one, true_iff]
+    omega
+  rw [huniv, Finset.sum_insert (by decide), Finset.sum_singleton]
+  simp [swPeriodResidueBipolarFull, swPeriodResidueOfResidues]
 
 end QOU.Brings

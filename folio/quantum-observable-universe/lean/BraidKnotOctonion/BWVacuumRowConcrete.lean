@@ -159,13 +159,13 @@ theorem bwS0Concrete_eq_hecke_forces_trivial_twist
     (q : ℝ) (hq : 1 < q) (P : Finset (List ℕ))
     (hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·))
     (hconj : ∀ l ∈ P, Partition.conjugate l ∈ P)
-    (hP : P.Nonempty) (f : ℤ)
+    (hP : P.Nonempty) (D : ℝ) (hD : 0 < D) (hDsq : D ^ 2 = ∑ m ∈ P, qDim q m ^ 2) (f : ℤ)
     (hgate : ∀ l ∈ P,
-      bwS0Concrete (heckeVerlindeData q hq P hsorted hconj hP) (theta q) f l
-        = (heckeVerlindeData q hq P hsorted hconj hP).S0 l) :
+      bwS0Concrete (heckeVerlindeData q hq P hsorted hconj hP D hD hDsq) (theta q) f l
+        = (heckeVerlindeData q hq P hsorted hconj hP D hD hDsq).S0 l) :
     ∀ l ∈ P, (theta q l) ^ f = 1 := by
   intro l hl
-  set h := heckeVerlindeData q hq P hsorted hconj hP with hh
+  set h := heckeVerlindeData q hq P hsorted hconj hP D hD hDsq with hh
   have hS0ne : h.S0 l ≠ 0 := div_ne_zero (qDim_pos hq l).ne' h.D_ne
   exact bwS0Concrete_eq_S0_forces_trivial_twist h (theta q) f l hS0ne (hgate l hl)
 

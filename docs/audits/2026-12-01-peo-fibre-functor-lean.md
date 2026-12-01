@@ -5,8 +5,8 @@ Pre-registered in `computations/probes/mtower/peo_preregistration.md`.
 - Lean: `computations/probes/mtower/peo_fibre_functor_core.lean`. lean-direct exit 0, no sorry,
   standard axioms only.
 - Sources, ingested from export.arxiv.org:
-  - `library/math0302130/` (Etingof–Ostrik, ref `etingof-ostrik2004`);
-  - `library/math0111114/` (Bichon, ref `bichon2003`).
+  - `uploads/arxiv-source/math0302130/` (Etingof–Ostrik, ref `etingof-ostrik2004`);
+  - `uploads/arxiv-source/math0111114/` (Bichon, ref `bichon2003`).
 
 ## The statement and its split
 

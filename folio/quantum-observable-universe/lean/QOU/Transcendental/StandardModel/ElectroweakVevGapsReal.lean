@@ -1,4 +1,7 @@
 import QOU.StandardModel.ElectroweakVevGaps
+import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeReal
+import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
+import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionReal
 
 /-!
 # QOU.Transcendental.StandardModel.ElectroweakVevGapsReal
@@ -15,6 +18,9 @@ namespace QOU.StandardModel.EwVevGaps
 open QOU.Archimedean (gaussBonnetArea bringZeroModeValue)
 open QOU.StandardModel.EwVevDecomposition
   (EwVevHypotheses carrierRuleZeroMode carrierRule_ew)
+
+/-- Per-carrier rule on `ℝ` (`p = Real.pi`): `Z = n · g / Area(Σ_g)`. -/
+noncomputable def perCarrierZeroMode (n g : ℝ) : ℝ := n * g / gaussBonnetArea g
 
 /-- At the two EM carriers on `Σ₄` the per-carrier rule gives `2/(3π)`. -/
 theorem perCarrier_em : perCarrierZeroMode 2 4 = bringZeroModeValue := by

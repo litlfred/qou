@@ -5,8 +5,6 @@ import QOU.BringsSurface.QGenericBaseReal
 import QOU.BringsSurface.TwistSignTorsor
 import BraidKnotOctonion.CoveringDegreeRamification
 import MathlibExt.GermStabiliserCyclic
-import QOU.BringsSurface.ChartStep
-import QOU.BringsSurface.IdentityTheorem
 import MathlibExt.CombinatorialMapQuotient
 import MathlibExt.CombinatorialMapEuler
 import MathlibExt.CycleCountSwap
@@ -56,6 +54,8 @@ import QOU.Core.PhotonConeSpeed
 import QOU.Core.QStep
 import QOU.Core.TarskiSign
 import QOU.Core.QStepIdentities
+import QOU.Core.CharPDenominatorCountermodels
+import MathlibExt.FormalWeierstrassLaurentODE
 import QOU.MassTheory.MTower.KenyonLambdaDividedPower
 import QOU.MassTheory.MTower.ColourTailBound
 import QOU.Core.TarskiSignKashaev
@@ -97,7 +97,6 @@ import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral
 import QCalculus.ModularDoubleShiftCocycle
 import QOU.Transcendental.QCalculus.PhiBProd
 import QOU.Transcendental.MathlibExt.PolylogarithmReal
-import QCalculus.PhiBFibreExtension
 import MathlibExt.YekutieliIntegration
 import CompactQuantumMetrics.SDP
 import CompactQuantumMetrics.SDPEmptyConstraints
@@ -152,7 +151,6 @@ import QOU.Observations.LeptonLinkLadderReadings
 import QOU.Observations.LeptonMassGrowthBound
 import QOU.Transcendental.MassTheory.EnergyScaleBridge
 import QOU.Observations.EnergyScaleOrientation
-import QOU.MassTheory.BranchIntegerPinning
 import QOU.MassTheory.NucleusBondValence
 import QOU.MassTheory.StrandEndMergeCeiling
 -- Weierstrass primary-factor estimate ‖1 - E_p(z)‖ ≤ ‖z‖^{p+1}: the Mathlib-gap
@@ -250,7 +248,6 @@ import QOU.Core.SelfDualityDegree
 import QOU.StandardModel.ColourStabilizerAction
 import QOU.StandardModel.ColourBridge
 import QOU.StandardModel.ThetaQcdFramingCp
-import QOU.StandardModel.StrongCPWritheCancellationAndStringTension
 import QOU.StandardModel.SecondCrossingInvariant
 -- Information content of the eightfold-way hypercharge battery: the RH half
 -- is entailed by Q (GMN at I3=0 pins Y uniquely, so it discriminates nothing);
@@ -358,7 +355,6 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Reindex
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
 import QOU.Transcendental.BraidsAndKnots.Flat2D
-import QOU.BraidsAndKnots.FuchsianAnalytic
 import QOU.BraidsAndKnots.FuchsianConvergence
 import QOU.BraidsAndKnots.FuchsianFormal
 import QOU.Transcendental.BraidsAndKnots.FuchsianParam
@@ -442,7 +438,6 @@ import QOU.Transcendental.BraidKnotOctonion.PLScaling
 import QOU.Transcendental.BraidKnotOctonion.PLMoiseAssembly
 import BraidKnotOctonion.PLSlice
 import QOU.Transcendental.BraidKnotOctonion.PLTies
-import BraidKnotOctonion.PLTies
 import QOU.Transcendental.BraidKnotOctonion.PLConical
 import QOU.Transcendental.BraidKnotOctonion.PLDoublePoint
 import QOU.Transcendental.BraidKnotOctonion.PLDropStraight
@@ -499,9 +494,6 @@ import QOU.Transcendental.MassTheory.MassDerivationReal
 import QOU.MassTheory.LinkingWeightWedderburn
 -- Also brings QOU.Mass.ChainTraceFactor under the umbrella; nothing had
 -- imported it, so it was invisible to blueprint/doc-gen import walks.
-import QOU.MassTheory.IntraOrderingInvariance
-import QOU.MassTheory.FreeEnergyReadingIsSigned
-import QOU.MassTheory.MarginalRatioExtensivity
 import QOU.MassTheory.BondFactorClassicalFloor
 import QOU.MassTheory.TwoRowTwoColumnCollision
 import QOU.MassTheory.TraceConventionGate
@@ -534,7 +526,6 @@ import QOU.MassTheory.A4PrecisionOrderSeparation
 import QOU.MassTheory.A3UnitsConsistency
 import QOU.MassTheory.BindingWeightMarkovPinning
 import QOU.MassTheory.CKnotNonUniversal
-import QOU.MassTheory.MassVolDensity
 import QOU.MassTheory.MixedMultibondMuBarIntegrality
 import QOU.MassTheory.BindingRecurrenceSpectral
 import QOU.MassTheory.BindingClassicalKernel
@@ -620,8 +611,6 @@ import HeckeTemperleyLieb.YoungLatticeExchange
 import BraidKnotOctonion.YoungLatticeCornerCount
 import QOU.MassTheory.LinearChainBondCount
 import QOU.MassTheory.WedderburnMassFormulaCoefficients
-import QOU.MassTheory.KappaWritheAsymptote
-import QOU.MassTheory.LinearChainBondFactorization
 import BraidKnotOctonion.MilnorSignRepObstruction
 import BraidKnotOctonion.MilnorIndeterminacyGate
 import QOU.MassTheory.BondChannelClassSelection
@@ -896,7 +885,6 @@ import BraidKnotOctonion.CentralIdempotentLaurent
 import BraidKnotOctonion.ContentSqSumBridge
 import BraidKnotOctonion.PlancherelSnDataGeneral
 import BraidKnotOctonion.KeystoneDefectGeneral
-import QOU.BraidsAndKnots.KeystoneN5LevelSixSuffices
 import BraidKnotOctonion.SecondMomentKernelVanishes
 import QOU.Confinement.FlavorDressing
 import QOU.MassTheory.ArchimedeanMassFormula
@@ -931,27 +919,16 @@ import QOU.MassTheory.MassEndomorphism
 import MathlibExt.PhiQPiece
 import QOU.Transcendental.BraidKnotOctonion.Kashaev
 import QOU.BraidsAndKnots.PhiQJSJ
-import QOU.Core.Infra
 import CompactQuantumMetrics.AlgebraicGnsEmbedding
 import QOU.Observations.InhomogeneousLeptonLoopResolvent
 import QOU.Transcendental.QCltNonCommutative
 import QOU.Observations.QCltMarkovSecondMoment
 import QOU.Observations.TraceLocalityMeetsGsNonLocality
 import MathlibExt.RootsOfUnityProduct
-import MathlibExt.GaussianThetaSum
-import MathlibExt.GaussianShearIntegral
-import MathlibExt.StirlingRobbins
-import MathlibExt.TrapezoidRule
-import MathlibExt.CorrectedTrapezoid
-import MathlibExt.CompositeEulerMaclaurin
-import MathlibExt.SinCubeBounds
-import MathlibExt.TaylorRemainder
-import MathlibExt.GaussianSumBound
-import MathlibExt.GaussianThetaBound
-import MathlibExt.GaussianTiltedSum
-import MathlibExt.GaussianTailBound
 import MathlibExt.GaussianWindowSum
-import MathlibExt.RpowAlgebra
+import QOU.Transcendental.MathlibExt.RpowAlgebra
+import QOU.Transcendental.Nuclear.UnitaryLineNoEnergy
+import QOU.MassTheory.WeierstrassProjection
 import HeckeTemperleyLieb.HnMarkovTrace
 import BraidKnotOctonion.TrMHopfSigma1SqClosedForm
 import BraidKnotOctonion.JonesMobiusDiagonal
@@ -1032,6 +1009,13 @@ import QOU.BraidsAndKnots.CFromColorFlavorSwap
 -- Post-τ q-Rogers pentagon: α/β substitution algebra, the log² correction
 -- term, and the q≠1 analytic-continuation conjecture-class.
 import BraidKnotOctonion.QRogersPentagonArchimedean
+import QOU.Transcendental.BraidKnotOctonion.QRogersPentagonArchimedeanReal
+import BraidKnotOctonion.terms_2_6_higher_operations
+import QOU.Transcendental.BraidKnotOctonion.terms_2_6_higher_operationsReal
+import QOU.Transcendental.MathlibExt.ClausenSeries
+import QOU.Transcendental.BraidKnotOctonion.nonabelian_stokes_surface_boundary_stokes
+import QOU.Transcendental.BraidKnotOctonion.YoungDiagramKernelPincerReal
+import QOU.Transcendental.HeckeTemperleyLieb.ChannelRangeGrowthClassReal
 import QOU.InformationTheory.p_bandwidth_bound
 import QOU.InformationTheory.DimqRegularisationIdentities
 import QOU.InformationTheory.EulerCharacteristicOfHochschild
@@ -1046,7 +1030,6 @@ import QOU.FluidDynamics.LambCalculus
 import QOU.FluidDynamics.LambCalculusArchimedean
 import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.FluidDynamics.IntegerSpin
-import QOU.Nuclear.BarOddLadderShape
 -- Anchor-followups cluster (beans qou-o3ta / qou-4g4a): the interface scalar,
 -- the Markov-Gram signature, and the Temperley-Lieb tower. Added to the root
 -- import list 2026-08-09 -- all three were ORPHANS, compiling only when named
@@ -1078,7 +1061,7 @@ import QOU.Transcendental.MassTheory.BlochRigidity.Reflection
 import QOU.Transcendental.Nuclear.DilogTheoryArchimedean
 import QOU.Nuclear.ToddDilogExpansion
 import QOU.Nuclear.BarEvenJet
-import QOU.Nuclear.BarEvenJetArchimedean
+import QOU.Transcendental.Nuclear.BarEvenJetArchimedean
 import QOU.Transcendental.QCalculus.FaddeevCompactCurve
 import QOU.MassTheory.IdealTetVolumeRigidity
 -- The Li₂-continuation / scalar-IFT chain this lane rests on is wired at the
@@ -1121,17 +1104,19 @@ import QCalculus.HabiroTailStar
 import QCalculus.HabiroTailCorollaries
 import QOU.Nuclear.LevelMixingBridge
 import QOU.Nuclear.LevelMapValuation
-import QOU.Nuclear.LeverLogDerivative
 import QOU.Nuclear.MeridianLinearBarOdd
 import QOU.Nuclear.ImQDecayLinearResponse
 import QOU.Nuclear.RationalCoeffRecurrence
 import QOU.Nuclear.SilverAnchorGrounding
 import QOU.Nuclear.ReebTowerJacobiAnger
 import QOU.Nuclear.PhiBSArgumentIdentification
+import QOU.Transcendental.Nuclear.PhiBSArgumentIdentificationReal
+import QOU.Transcendental.Nuclear.DeltaLambdaBindingAssemblyReal
+import QOU.Transcendental.Nuclear.PhiBProdUniquenessMeromorphic
 import QOU.Nuclear.TauNormalizationChoice
 import QOU.Nuclear.ModularRayDiagonalPrune
 import QOU.Transcendental.Nuclear.OhtsukiNZBridgeScale
-import QOU.Nuclear.WindingGFTransform
+import QOU.Transcendental.Nuclear.WindingGFTransform
 import QOU.Nuclear.ThetaRealityBound
 import QOU.Nuclear.AfreeThetaConstraint
 import QOU.Transcendental.Nuclear.AfreeThetaConstraintReal
@@ -1174,7 +1159,7 @@ import QOU.Nuclear.LadderRungAmplification
 import QOU.Nuclear.QBetaZeta4ResidueRefutation
 import MathlibExt.BarParityZeta4Swap
 import MathlibExt.CuspShapeBarParity
-import QOU.Nuclear.ArgUPhaseBranchSelection
+import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection
 import QOU.Nuclear.CAL3AnchorStructure
 import QOU.Nuclear.SRigidityPrune
 import QOU.Nuclear.HolonomySpectrumSignObstruction
@@ -1186,12 +1171,10 @@ import QOU.Nuclear.TracelessDifferenceEllipticity
 import QOU.Nuclear.DiscriminantCurveInQ
 import QOU.Nuclear.TraceBlindSector
 import QOU.Nuclear.TermCompleteness
-import QOU.Nuclear.BondDecayRates
+import QOU.Transcendental.Nuclear.BondDecayRates
 import QOU.Nuclear.DeuteronBondDrop
 import QOU.Nuclear.BondWordOptions
-import QOU.Nuclear.EigenphaseCarrierClassicalLimit
 import QOU.Nuclear.MonodromyTraceInvariance
-import QOU.Nuclear.CosineParametrisationUnfalsifiable
 import QOU.Nuclear.DecayFunctionalUnification
 import QOU.Nuclear.DeltaSTwoRowCharacterVanishes
 import QOU.Nuclear.SLeakZeroCrossing
@@ -1374,12 +1357,9 @@ import QOU.MassTheory.BorelProperTimeMoment
 import QOU.Transcendental.MassTheory.BorelProperTimeMomentAnalytic
 import QOU.Transcendental.FrechetShohat
 import QOU.Transcendental.StieltjesCompactDeterminacy
-import QOU.MassTheory.BalancedKernelConfluence
 import QOU.MassTheory.BalancedMomentConfluence
-import QOU.MassTheory.BalancedKernelTightness
 import QOU.MassTheory.BalancedCarrierJacobi
 import QOU.MassTheory.SWJacksonMomentFactorization
-import QOU.MassTheory.SWGaussianLogNormalMoments
 import QOU.MassTheory.SWCoreJacobi
 import QOU.MassTheory.TropicalClassTransport
 import QOU.MassTheory.AwZeroLocalization
@@ -1396,7 +1376,6 @@ import HeckeTemperleyLieb.SchurInvariantFormProportional
 import QOU.MassTheory.InvariantFormTransport
 import QOU.MassTheory.GaugeGroupThreeScale
 import QOU.MassTheory.GramDetRatioCongruence
-import QOU.MassTheory.SchwingerMeasureShape
 import QOU.Observations.KnotConvolutedTensor
 import QOU.Observations.PalindromicityOrbitalType
 import QOU.Observations.ShellCapacitySelfSquare
@@ -1536,7 +1515,6 @@ import BraidKnotOctonion.BrunnianDeficitLeadingOrderDerived
 -- A=4 interface-operator magnitude: the derived -ln det(I+G) form (spectrum {±√5,±1})
 -- is surjective onto (0,∞) in its one free scalar m ⇒ WALL(scope-(a)); naive z scope-(b)
 -- excluded. Formalize-first, 0-fit, sorry-free.
-import QOU.MassTheory.A4InterfaceMagnitude
 import QOU.MassTheory.BindingSaturationCapA4
 import QOU.MassTheory.BraneGeometricResummation
 -- front-1: the radial handle C_knot = Vol(K)·ρ(K)/ℏ_q² with ρ = tr_M is refuted
@@ -1772,7 +1750,6 @@ import MathlibExt.RothTaylorBound
 -- and r_h * T_h >= K is exactly what converts one into the other.  That is Roth's
 -- normalisation r_h log q_h ~ L in the only form the estimate needs -- the same fact
 -- RothGammaProducer discharges for Gamma_m's growth clause.
-import MathlibExt.RothIndexGap
 -- Step 4: steps 2 and 3 collide.  Both bound the SAME number -- the index of the
 -- auxiliary polynomial at the rational point -- one from below, one from above, and
 -- Roth's theorem is that for the right parameters they cannot both hold.  Nothing was
@@ -1780,14 +1757,12 @@ import MathlibExt.RothIndexGap
 -- one place, so nothing forced their interfaces to agree (algebraMap vs Int.castRingHom,
 -- and Gamma_m's p,q against the numerators and denominators of the approximations, which
 -- are unrelated despite the shared letters).
-import MathlibExt.RothContradiction
 -- The two-sided normalisation step 4's inequality needs -- and the finding that
 -- rothDegrees already satisfies it.  r_h = log_{H_h} N puts r_h log H_h within
 -- log H_h of log N on BOTH sides, so Gamma_m's growth clause (which consumes the
 -- lower half) and step 4's inequality (which needs both) were never using different
 -- normalisations.  The worry that opened qou-ujl8 was unfounded; recording that they
 -- coincide is the fix, not a record reconciling them.
-import MathlibExt.RothNormalisation
 -- O_K's replacement for "a non-zero integer has absolute value at least one".
 -- Over Z smallness at the one place forces vanishing; over O_K it does not -- an
 -- algebraic integer can be tiny at one place and enormous elsewhere with |N(x)| >= 1
@@ -1817,7 +1792,6 @@ import MathlibExt.RothAuxiliaryInt
 -- and step 1 proves the index over K while step 2 consumes it over R, so it transports
 -- along a real embedding -- which is a real hypothesis, being the statement that the
 -- alpha_h are REAL algebraic numbers, and the composition refuses to typecheck without one.
-import MathlibExt.RothIntegerChain
 -- THE PARAMETER SELECTION -- the one piece of the arc that CONSTRUCTS data rather
 -- than composing supplied hypotheses, and the only place the "infinitely many
 -- solutions" assumption is consumed.  Greedy recursion: pick a denominator past a
@@ -1838,7 +1812,6 @@ import MathlibExt.RothSiegelBound
 -- or a POWER of them below N -- exactly the selection's own parameters.  The normalisation
 -- slack eta is 1/k from (H h)^k <= N, and height_le_mul_den is what makes a floor on the
 -- heights serve as a floor on the DENOMINATORS, which is what hpt actually constrains.
-import MathlibExt.RothFinalAssembly
 -- Multivariate content over ℤ and the primitive part — Mathlib has Polynomial.content and
 -- IsPrimitive for ONE variable only.  Half of Mahler §6's Gauss step, which is what lets the
 -- induction hypothesis (about INTEGER polynomials) reach the factors of a minimum separated
@@ -1981,7 +1954,6 @@ import QOU.MassTheory.CrossTermFixedPointCount
 import QOU.LiftingDescent.CrossedModuleSurfaceHolonomy
 import QOU.MassTheory.CrossTermOrderZeroComponentCount
 import HeckeTemperleyLieb.HeckeQuadraticClassicalShadow
-import QOU.MassTheory.KZUnitModulusPrune
 import HeckeTemperleyLieb.HeckeMonodromy
 import QOU.MassTheory.BraidedStrands
 import MathlibExt.ColourCubicDiscriminant
@@ -1996,26 +1968,20 @@ import QOU.Nuclear.PretzelLevelTwoBlockFactorization
 import QOU.Transcendental.MassTheory.VolumeTranscendental
 import TwistedFrobeniusHopf.BlockMeasureFromFrobeniusPairing
 import HeckeTemperleyLieb.BranchingPushforwardMultiplicativity
-import QOU.MassTheory.BlockMeasureBindingFormArchimedean
 import QOU.MassTheory.InterfaceLetterCrossingMixture
 import QOU.MassTheory.CompositionFeasibilityProgram
-import QOU.MassTheory.RelativeReebDatum
-import QOU.MassTheory.SegmentCollisionDatum
 import QOU.MassTheory.ConvolutionFlowParity
-import QOU.MassTheory.ConvolutionFlowFibre
-import BraidKnotOctonion.BringResidueEnergy
+import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.MassTheory.DeuteronKappaThreeSixteenthsReconciliation
 import QOU.MassTheory.XbotBottomEdgeLemmas
 import BraidKnotOctonion.DepthOneHookClassification
 import BraidKnotOctonion.BringConjugationChirality
 import BraidKnotOctonion.BringCoverTower
 import BraidKnotOctonion.BringDescendingTower
-import QOU.BringsSurface.BringUTContactChirality
 import QOU.MassTheory.YangMillsVacuumFlat
 import QOU.MassTheory.InfinitesimalPureBraid
 import QOU.MassTheory.LagrangianKZIdentification
 import QOU.MassTheory.KZPullbackHypothesis
-import QOU.MassTheory.KohnoTwoPoint
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands
 import QOU.MassTheory.LagrangianKZInputs
 import QOU.MassTheory.BridgeADeligneGauge
@@ -2125,7 +2091,7 @@ import QOU.StandardModel.ComplexVolumeSignPlacement
 import QOU.Confinement.HopfElectronTwoTermMass
 import QOU.Nuclear.LeptonTwoTermStokesCovariance
 import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
-import QOU.Nuclear.CrossNucleonPairWedderburnZRemoval
+import QOU.Transcendental.Nuclear.CrossNucleonPairWedderburnZRemoval
 import QOU.Nuclear.EntangledLeptonPairTrace
 import QOU.Nuclear.LogTraceAdditiveEnergy
 import QOU.Nuclear.ChargeSectorWeights
@@ -2256,7 +2222,6 @@ import QOU.Transcendental.MassTheory.DilogPartBAECapstone
 import QOU.Core.CatalanConstantTermPeriodResidues
 import QOU.MassTheory.GradedBindingFunctionalPairTerm
 import QOU.MassTheory.UICPerBlockLogPairTerm
-import QOU.EightfoldWay.MesonKaonPionSchwingerBridge
 import QOU.EightfoldWay.MesonH4StrandPairAndUvGate
 import QOU.Transcendental.StandardModel.ElectroweakGmPeriodZeroModeScaleReal
 import QOU.Transcendental.EightfoldWay.MesonTwoGateConditionalBridgeReal
@@ -2382,8 +2347,6 @@ import HeckeTemperleyLieb.MixedCumulantTiltBounds
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramPincerRemainderBounds
 import HeckeTemperleyLieb.DeterminantalMayaBesselDepoissonization
 import QOU.BraidsAndKnots.HookEvenPowerContentAndA2Bounds
-import BraidKnotOctonion.CechGenus4PoincareHopf
-import BraidKnotOctonion.CechSimplicialComparison
 import QOU.Transcendental.MathlibExt.CechPrincipalCircleClassification
 import QOU.MassTheory.H4GPMTCumulantRatio
 import QOU.MassTheory.ThreeRowSpringerFintypeAndBraidTwist
@@ -2399,3 +2362,118 @@ import QOU.FluidDynamics.q_ns_peter_weyl_haar_complete
 import QOU.Transcendental.Nuclear.QHankelOrthogonalityAndInversionReal
 import QOU.Transcendental.MathlibExt.MultiplicativeEllipticLiouville
 import QOU.Transcendental.Nuclear.C1ConnectionAnalyticDischarge
+import QOU.Transcendental.MassTheory.BranchIntegerPinning
+import QOU.Transcendental.MassTheory.MarginalRatioExtensivity
+import QOU.Transcendental.MassTheory.MassVolDensity
+import QOU.MassTheory.InteractionFactorAlgebraicCore
+import QOU.MassTheory.TorusInflection
+import QOU.Transcendental.MassTheory.TorusInflectionReal
+import QOU.MassTheory.tau_leptonic_universality
+import QOU.Transcendental.MassTheory.TauLeptonicUniversalityReal
+import QOU.Transcendental.MassTheory.KappaWritheAsymptote
+import QOU.Transcendental.MassTheory.LinearChainBondFactorization
+import QOU.Transcendental.MassTheory.BalancedKernelConfluence
+import QOU.Transcendental.MassTheory.BalancedMomentConfluenceReal
+import QOU.Transcendental.MassTheory.BalancedKernelTightness
+import QOU.Transcendental.MassTheory.KZUnitModulusPrune
+import QOU.Transcendental.MassTheory.ConvolutionFlowFibre
+import HeckeTemperleyLieb.HeckeCarrierInstancesAndFormalDischarge
+import QOU.Transcendental.Nuclear.BarOddLadderShape
+import QOU.Transcendental.Nuclear.LeverLogDerivative
+import QOU.Transcendental.Nuclear.EigenphaseCarrierClassicalLimit
+import QOU.Transcendental.Nuclear.CosineParametrisationUnfalsifiable
+import QOU.Nuclear.ToroidalHarmonicsBasis
+import QOU.Transcendental.Nuclear.InterfaceScalarReal
+import QOU.Transcendental.Nuclear.ToroidalHarmonicsBasisReal
+import QOU.Transcendental.Nuclear.WeightSpaceNucleonReal
+import QOU.Transcendental.Nuclear.E0WeightCandidatesReal
+import QOU.Transcendental.MathlibExt.GaussianThetaSum
+import QOU.Transcendental.MathlibExt.GaussianShearIntegral
+import QOU.Transcendental.MathlibExt.StirlingRobbins
+import QOU.Transcendental.MathlibExt.TrapezoidRule
+import QOU.Transcendental.MathlibExt.CorrectedTrapezoid
+import QOU.Transcendental.MathlibExt.CompositeEulerMaclaurin
+import QOU.Transcendental.MathlibExt.SinCubeBounds
+import QOU.Transcendental.MathlibExt.TaylorRemainder
+import QOU.Transcendental.MathlibExt.GaussianSumBound
+import QOU.Transcendental.MathlibExt.GaussianThetaBound
+import QOU.Transcendental.MathlibExt.GaussianTiltedSum
+import QOU.Transcendental.MathlibExt.GaussianTailBound
+import QOU.Transcendental.MathlibExt.RothIndexGap
+import QOU.Transcendental.MathlibExt.RothContradiction
+import QOU.Transcendental.MathlibExt.RothNormalisation
+import QOU.Transcendental.MathlibExt.RothIntegerChain
+import QOU.Transcendental.MathlibExt.RothFinalAssembly
+import MathlibExt.H4VertexEnergy
+import QOU.Transcendental.MathlibExt.H4VertexEnergyReal
+import QOU.Transcendental.MathlibExt.GaussianWindowSumReal
+import QOU.Transcendental.MathlibExt.ComplexGaussianSumNonCancellation
+import QOU.Transcendental.MathlibExt.StirlingUpperBound
+import QOU.Transcendental.MathlibExt.CoshCosSeparation
+import QOU.Transcendental.MathlibExt.ExponentialGrowthRate
+import QOU.Transcendental.BringsSurface.ChartStep
+import QOU.Transcendental.BringsSurface.IdentityTheorem
+import QOU.Transcendental.StandardModel.StrongCPWritheCancellationAndStringTension
+import QOU.Transcendental.BringsSurface.BringLatticeSpanReal
+import QOU.Transcendental.StandardModel.QuaternionicElectroweakReal
+import QOU.Core.Infra
+import QOU.Transcendental.BringsSurface.Zeta5ResidueMonodromyReal
+import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeReal
+import QOU.Transcendental.MassTheory.SchwingerMeasureShape
+import QOU.Transcendental.MassTheory.SegmentCollisionDatum
+import QOU.Transcendental.BringsSurface.BringUTContactChirality
+import QOU.StandardModel.Su3Su2U1Z6GroupAndCommutant
+import QOU.Transcendental.StandardModel.Su3Su2U1Z6ComplexGroupIso
+import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
+import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionReal
+import QOU.Transcendental.EightfoldWay.MesonKaonPionSchwingerBridge
+import QOU.Transcendental.StandardModel.QuaternionicSpectralResolventsReal
+import QOU.BraidsAndKnots.HAdicDrinfeld.Sl2HeckeAndMassTrace
+import QOU.Transcendental.MassTheory.IntraOrderingInvariance
+import QOU.Transcendental.MassTheory.FreeEnergyReadingIsSigned
+import QOU.Transcendental.MassTheory.A4InterfaceMagnitude
+import QOU.Transcendental.MassTheory.BlockMeasureBindingFormArchimedean
+import QOU.Transcendental.MassTheory.RelativeReebDatum
+import QOU.Transcendental.MassTheory.KohnoTwoPoint
+
+-- Batch W3b QOU/BraidsAndKnots transcendental strangulation (qou-dk7p)
+import QOU.Transcendental.BraidsAndKnots.FuchsianAnalytic
+import QOU.Transcendental.BraidsAndKnots.KeystoneN5LevelSixSuffices
+import QOU.Transcendental.BraidKnotOctonion.BringTrilogImaginaryTateRational
+import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
+import QOU.BraidsAndKnots.QBetaCanonicalMarkovWeightsInstance
+import QOU.BraidsAndKnots.QBetaDeltaTauSurrogateOrder2
+import QOU.BraidsAndKnots.SubstrateEWHypotheses
+import QOU.BraidsAndKnots.HiggsCategoricalMassFormula
+import QOU.BraidsAndKnots.mobius_frobenius_kernel
+import QOU.BraidsAndKnots.nsi_q_deformed_kernel
+import QOU.BraidsAndKnots.eigenvalue_product_expansion
+import QOU.Transcendental.BraidsAndKnots.Cl3Zeta5PslqIndependence
+import QOU.Transcendental.BraidsAndKnots.BondCutSymmetryLogBound
+import QOU.Transcendental.BraidsAndKnots.BondCutSymmetryFibreTowerBound
+import QOU.Transcendental.BraidsAndKnots.BondCutSymmetryNoSignDefiniteLogBound
+import QOU.Transcendental.BraidsAndKnots.BringFiberActionInstance
+import QOU.Transcendental.BraidsAndKnots.BarSymmetricBarAntiSymmetricIdentities
+import QOU.Transcendental.BraidsAndKnots.BindingScaleCandidates
+import QOU.Transcendental.BraidsAndKnots.LadderConventionLocalisation
+import QOU.Transcendental.BraidsAndKnots.MuonKashaevReading
+import QOU.Transcendental.BraidsAndKnots.QBetaQStarClosedFormExclusion
+import QOU.Transcendental.BraidsAndKnots.TwoRoutesProtonMass
+import QOU.Transcendental.BraidsAndKnots.WeakVertexCouplingNormalisationArchimedean
+import QOU.Transcendental.BraidsAndKnots.YoungDiagramKernelA2MomentSkeleton
+import QOU.Transcendental.BraidsAndKnots.RationalAssociator.ZetaCoefficients
+import QOU.Transcendental.BraidsAndKnots.DeltaLambdaSignRuleReal
+import QOU.Transcendental.BraidsAndKnots.InterNucleonChannelColorTubeReal
+import QOU.Transcendental.BraidsAndKnots.QBetaCategoricalPrecisionLadderReal
+import QOU.Transcendental.BraidsAndKnots.QBetaPerBlockChiClosedFormsReal
+import QOU.Transcendental.BraidsAndKnots.QBetaReebSinhParityReal
+import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal
+import QOU.Transcendental.BraidsAndKnots.MobiusFrobeniusKernelReal
+import QOU.Transcendental.BraidsAndKnots.NsiQDeformedKernelReal
+import QOU.Transcendental.BraidsAndKnots.EigenvalueProductExpansionReal
+import QOU.Transcendental.QCalculus.PhiBFibreExtension
+import QOU.Transcendental.MassTheory.SWGaussianLogNormalMoments
+import QOU.Transcendental.MassTheory.TropicalClassTransportReal
+import QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf
+import QOU.Transcendental.BraidKnotOctonion.CechSimplicialComparison
+import QOU.Transcendental.MassTheory.TwoBodyInterfaceBondReal

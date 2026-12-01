@@ -12,6 +12,7 @@ import Mathlib.Tactic.Ring
 import QOU.BringsSurface.BringMapChain
 import QOU.Core.LawvereCut
 import QOU.MassTheory.EmCouplingBringZeroMode
+import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeReal
 import QOU.MassTheory.EmFermionLoopFourTopology
 import QOU.MassTheory.EmFormBLoopMeasure
 import QOU.MassTheory.EmPerLoopMeasureConditional
