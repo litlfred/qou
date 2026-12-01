@@ -627,7 +627,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`—` | `{_fmt_rel_human(mtau_rel_cod)}` (`{_fmt_rel_human(mtau_rel_p24)}` PDG-24) | "
             f"`{_fmt_ppq(mtau_rel_cod)}` | "
             f"**`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ`** (`{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24) | "
-            f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}, on `KoideTopologicalProtectionHypothesis` (`< 1σ`; narrowed to `UntwistedYukawaProjectorBridge`, which reduces to one premise, that the generation weight is tracial on all open-strand operators: `OpenStrandTraceUniqueness.tracial_weight_balance`) and on the muon-ratio relation "
+            f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}, on `KoideTopologicalProtectionHypothesis` (`< 1σ`; narrowed to `UntwistedYukawaProjectorBridge`, which reduces to one named premise, that the generation weight is taken after the fibre functor τ (`conj:koide-fibre-generation-weight`; dim τ(V₁) = 2 derived from unitarity, F12n) and on the muon-ratio relation "
             f"$m_\\mu/m_e = \\operatorname{{Vol}}(4_1)/\\hbar_q^2$ (ruled a calibration), which feeds the scored resolvent `R2a`. `R2a` is scored over the measured-$m_\\mu$ resolvent `R1` by the "
             f"owner's proton-default directive (a row that evaluates an observable pins $q_0$ on the proton and predicts $m_\\mu$; "
             f"`docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md`); `R1` shows the same Koide residual "
