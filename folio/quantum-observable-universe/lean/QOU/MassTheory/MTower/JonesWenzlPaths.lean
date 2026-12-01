@@ -2,6 +2,7 @@ import HeckeTemperleyLieb.MarkovTraceOnHecke
 import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic
+import QOU.Core.QStep
 
 /-!
 # `P_k ⊗ 1` as the sum of the Gelfand–Tsetlin path idempotents through the one-row vertex
@@ -208,7 +209,7 @@ open QOU.Machinery.H3
 variable {K : Type*} [Field K] (q : K)
 
 /-- `h = q − q⁻¹`. -/
-noncomputable def hh : K := q - q⁻¹
+noncomputable def hh : K := QOU.Core.QStep.stepTwo q q⁻¹
 
 /-- `N = (1 + q²)(1 + q² + q⁴) = Σ_w q^{2ℓ(w)}` over `S₃`. -/
 def N3 : K := (1 + q ^ 2) * (1 + q ^ 2 + q ^ 4)
