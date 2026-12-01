@@ -405,9 +405,10 @@ end S2
 /-! ### S4 — the general Clebsch–Gordan intertwiner `V_{j+1} ⊕ V_{j−1} → V_j ⊗ V₁` (`j = n+1`)
 
 Columns (derived from the `F`-strings, pre-registered): `v_m ↦ v_m⊗u₀ + q^{m−1−j} v_{m−1}⊗u₁`,
-`v'_m ↦ [m+1] v_{m+1}⊗u₀ − q^{m+1}[j−m] v_m⊗u₁`. Intertwining is checked here for `j = 2, 3`
-(`cgj_intertwines_two`, `cgj_intertwines_three`); `j = 1` is S2 (`cg11`, up to the sign of the
-singlet column). -/
+`v'_m ↦ [m+1] v_{m+1}⊗u₀ − q^{m+1}[j−m] v_m⊗u₁`. Intertwining is proved here for `j = 2`
+(`cgj_intertwines_two`); `j = 1` is S2 (`cg11`, up to the sign of the singlet column). General `j`
+(intertwining and invertibility) is OPEN: the case split grows with `j`, so a symbolic proof over
+`Fin (n+2) × Fin 2` is the next step. -/
 
 section S4
 
