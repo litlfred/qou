@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-calibration-inputs",
     "papers/quantum-observable-universe/blocks/rem-cal2-carrier-stokes-relation",
-    "papers/quantum-observable-universe/blocks/def-photon"
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-calibration-inputs",
   "tags": [

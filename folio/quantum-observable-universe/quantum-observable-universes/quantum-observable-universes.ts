@@ -73,6 +73,7 @@ export default chapter({
             "spin-labels",
             "spin-labels-proof",
             "spin-labels-su2",
+            "su2-clebsch-gordan",
             "sym2-adjoint-traceless-spin-two",
             "spin-half-representation",
           ],

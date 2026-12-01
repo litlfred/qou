@@ -22,6 +22,7 @@ export default proposition({
   // direct edge was transitively redundant (uses-editorial-hygiene warn).
   uses: [
     "prop:a2-from-three-strands",
+    "prop:quantum-schur-weyl-duality",
   ],
   // Lean backs the OBSTRUCTION half of this block, not the affirmative half.
   // RowCapObstruction proves sorry-free that the alternating channel (1³)

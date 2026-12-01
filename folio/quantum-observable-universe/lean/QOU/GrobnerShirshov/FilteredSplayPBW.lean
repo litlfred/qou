@@ -354,7 +354,7 @@ noncomputable def derivWord (x : G) : List G → MA G k
   | y :: w => F.P x y * ofW w + ofW [y] * derivWord x w
 
 /-- `D_x` extended linearly. -/
-noncomputable def deriv (x : G) (X : MA G k) : MA G k := termSum X (F.derivWord x)
+noncomputable def splayDeriv (x : G) (X : MA G k) : MA G k := termSum X (F.derivWord x)
 
 variable [Nontrivial k]
 
@@ -412,8 +412,8 @@ theorem comm_word {v : Monomial G} (x : G) (w : List G) : ∀ a b : List G,
     every monomial of `X`, with `x`, is lighter than `v`. -/
 theorem comm_elt {v : Monomial G} (x : G) {X : MA G k}
     (hX : ∀ p ∈ X.support, F.wt x + wsum F.wt (FreeMonoid.toList p) < wsum F.wt v) :
-    JM ord F.quad.sys v (ofW [x] * X - X * ofW [x] - F.deriv x X) := by
-  rw [deriv, ← termSum_left, ← termSum_right, termSum_sub, termSum_sub]
+    JM ord F.quad.sys v (ofW [x] * X - X * ofW [x] - F.splayDeriv x X) := by
+  rw [splayDeriv, ← termSum_left, ← termSum_right, termSum_sub, termSum_sub]
   refine JM.sum _ _ (fun p hp => JM.smul _ ?_)
   have := F.comm_word (v := v) x (FreeMonoid.toList p) [] [] (by simpa using hX p hp)
   simp only [ofW_nil, one_mul, mul_one] at this
@@ -447,8 +447,8 @@ theorem wtLt_derivWord (x : G) (w : List G) :
     refine (((F.wtLt_P x y).mul (wtLe_ofW w)).mono ?_).add
       ((WtLt.mul' (wtLe_ofW [y]) ih).mono ?_) <;> simp <;> omega
 
-theorem wtLt_deriv (x : G) {n : ℕ} {X : MA G k} (hX : WtLt F.wt n X) :
-    WtLt F.wt (F.wt x + n) (F.deriv x X) :=
+theorem wtLt_splayDeriv (x : G) {n : ℕ} {X : MA G k} (hX : WtLt F.wt n X) :
+    WtLt F.wt (F.wt x + n) (F.splayDeriv x X) :=
   WtLt.termSum _ _ (fun p hp => (F.wtLt_derivWord x _).mono (by have := hX p hp; omega))
 
 theorem wtLt_commR {c : G} {B : ι} (hB : F.blk c < B) {n : ℕ} {X : MA G k}
@@ -541,8 +541,8 @@ theorem q_derivWord (x : G) (w : List G) :
     rw [FilteredData.derivWord, map_add, map_mul, map_mul, ih, M.q_P, FilteredData.ofW_cons y w,
       map_mul, M.leib]
 
-theorem q_deriv (x : G) (X : MA G k) :
-    M.q (F.deriv x X) = M.br (M.q (ofW [x])) (M.q X) :=
+theorem q_splayDeriv (x : G) (X : MA G k) :
+    M.q (F.splayDeriv x X) = M.br (M.q (ofW [x])) (M.q X) :=
   M.q_termSum (M.br (M.q (ofW [x]))) X _ (fun _ _ => M.q_derivWord x _)
 
 theorem q_commR {c : G} {B : ι} (hB : F.blk c < B) {n : ℕ} {X : MA G k}
@@ -610,20 +610,20 @@ theorem jacobiCondition : F.toBlockData.JacobiCondition := by
   have hb := F.comm_elt (v := [a, b, c]) b (X := F.π a c)
     (fun p hp => by have := F.π_wt a c hca p hp; simp; omega)
   have hE : JM ord F.quad.sys [a, b, c]
-      (F.deriv a (F.π b c) + F.deriv c (F.π a b) - F.deriv b (F.π a c)) := by
+      (F.splayDeriv a (F.π b c) + F.splayDeriv c (F.π a b) - F.splayDeriv b (F.π a c)) := by
     apply M.jm_of_q
-    · rw [map_sub, map_add, M.q_deriv, M.q_deriv, M.q_deriv, M.qπ b c hcb, M.qπ a b hba,
+    · rw [map_sub, map_add, M.q_splayDeriv, M.q_splayDeriv, M.q_splayDeriv, M.qπ b c hcb, M.qπ a b hba,
         M.qπ a c hca, M.skew (M.q (ofW [a])) (M.q (ofW [c])), map_neg, sub_neg_eq_add,
         add_right_comm]
       exact M.jacobi _ _ _
-    · refine (((F.wtLt_deriv a (F.π_wtLt hcb)).mono ?_).add
-        ((F.wtLt_deriv c (F.π_wtLt hba)).mono ?_)).sub
-        ((F.wtLt_deriv b (F.π_wtLt hca)).mono ?_) <;> simp <;> omega
+    · refine (((F.wtLt_splayDeriv a (F.π_wtLt hcb)).mono ?_).add
+        ((F.wtLt_splayDeriv c (F.π_wtLt hba)).mono ?_)).sub
+        ((F.wtLt_splayDeriv b (F.π_wtLt hca)).mono ?_) <;> simp <;> omega
   have e : F.toBlockData.jacobi a b c =
-      (ofW [a] * F.π b c - F.π b c * ofW [a] - F.deriv a (F.π b c))
-        + (ofW [c] * F.π a b - F.π a b * ofW [c] - F.deriv c (F.π a b))
-        - (ofW [b] * F.π a c - F.π a c * ofW [b] - F.deriv b (F.π a c))
-        + (F.deriv a (F.π b c) + F.deriv c (F.π a b) - F.deriv b (F.π a c)) := by
+      (ofW [a] * F.π b c - F.π b c * ofW [a] - F.splayDeriv a (F.π b c))
+        + (ofW [c] * F.π a b - F.π a b * ofW [c] - F.splayDeriv c (F.π a b))
+        - (ofW [b] * F.π a c - F.π a c * ofW [b] - F.splayDeriv b (F.π a c))
+        + (F.splayDeriv a (F.π b c) + F.splayDeriv c (F.π a b) - F.splayDeriv b (F.π a c)) := by
     unfold BlockData.jacobi; abel
   rw [e]; exact ((ha.add hc).sub hb).add hE
 

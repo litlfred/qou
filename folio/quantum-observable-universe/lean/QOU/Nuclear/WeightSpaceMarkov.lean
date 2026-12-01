@@ -2,7 +2,10 @@ import QOU.Nuclear.WeightSpaceNucleon
 import BraidKnotOctonion.FibreDimensionForcesTL
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Positivity
+
+set_option autoImplicit false
 
 /-!
 # The weight-space trace of β_Bor and the convention-D Markov trace (owner "1y")
@@ -164,10 +167,11 @@ theorem D_moments_force_weights (q a b c : R) (hq : q ≠ 0) (hs : q + q⁻¹ �
 
 end Generic
 
-section Real
+section OrderedField
 
-/-- `T > 0` for `1 ≤ q` and `q² ≤ 2`. -/
-theorem T_pos (q : ℝ) (h1 : 1 ≤ q) (h2 : q ^ 2 ≤ 2) : 0 < Tpoly q := by
+/-- `T > 0` for `1 ≤ q` and `q² ≤ 2` over any strict linear ordered field. -/
+theorem T_pos {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+    (q : R) (h1 : 1 ≤ q) (h2 : q ^ 2 ≤ 2) : 0 < Tpoly q := by
   unfold Tpoly
   have hq6 : 0 < q ^ 6 := by positivity
   rw [neg_div, neg_pos, div_neg_iff]
@@ -179,8 +183,8 @@ theorem T_pos (q : ℝ) (h1 : 1 ≤ q) (h2 : q ^ 2 ≤ 2) : 0 < Tpoly q := by
       = x ^ 6 - 3 * x ^ 5 + 3 * x ^ 4 - 5 * x ^ 3 + 3 * x ^ 2 - 3 * x + 1 := by rw [hx]; ring
   rw [e]
   nlinarith [mul_nonneg (sub_nonneg.2 hx1) (sub_nonneg.2 h2), pow_le_pow_left₀ (by linarith) h2 2,
-    sq_nonneg (x - 1), sq_nonneg (x ^ 2 - 2), mul_nonneg (by linarith : (0:ℝ) ≤ x) (sub_nonneg.2 hx1)]
+    sq_nonneg (x - 1), sq_nonneg (x ^ 2 - 2), mul_nonneg (by linarith : (0 : R) ≤ x) (sub_nonneg.2 hx1)]
 
-end Real
+end OrderedField
 
 end QOU.QBeta.WeightSpaceMarkov
