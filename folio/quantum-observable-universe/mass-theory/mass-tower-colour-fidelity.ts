@@ -3,7 +3,7 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:mass-tower-colour-fidelity",
   title: "The mass tower in the colour--fidelity chart",
-  lean: { ref: "qou:QOU.MTower.ColourFidelity.towerMassD", validation: "validated" },
+  lean: { ref: "qou:QOU.MTower.ColourFidelity.towerMassS", validation: "validated" },
   uses: ["prop:mtower-radial-trace-log", "conj:mtower-verma-origin", "def:mtower-slot-ratio"],
   tags: ["mass-tower", "q-dilogarithm", "colour-tower", "definition"],
   authorNotes: [
@@ -16,5 +16,6 @@ export default definition({
     { kind: "note", date: "2026-11-30", body: "Unchosen alternatives are kept as backups (owner, verbatim: \"Keep alternatives as backups in flagged in audit\"): docs/audits/2026-11-30-mtower-open-flags.md §Backups (vacuum F and S; units E₀, m_e; fidelity alternatives; level readings; bosonic statistic)." },
     { kind: "note", date: "2026-12-01", body: "Level sum: A3 is now a theorem (`run_law`, `run_exit`, `expected_run_cost`) plus the ruled one-row colour-tower choice; infinite limit closed (`tail_sum_limit`), PR #10557 merged 169129f2e; bean qou-8yo1 closed. P+ adopted (F12e #10554): S2 = exclusion derived." },
     { kind: "note", date: "2026-12-01", body: "Cluster decomposition ADOPTED (owner card answer ~00:10Z 2026-12-01, \"Adopt cluster decomposition (Recommended)\", owner-rulings row 2026-12-01): M(A⊔B) = M(A) + M(B); binding iff κ_k = x_k(bound)/Π x_k(pieces) > 1; connected sum κ = 1 (R̂ multiplicative, `ratio_mul`/`Z_mul`). The resistance reading is an interpretation, not a claim." },
+    { kind: "status", date: "2026-12-01", body: "Scored vacuum form switched from D to S (owner, verbatim ~09:00Z 2026-12-01: \"try recommended swutces'\", the lead's recommendation \"switch to S\"; owner-rulings row 2026-12-01 \"Rulings without derivation are relaxable; switch the scored vacuum form to S\"): M = S = Σ_k τ(P_k)(f(x_k) − f(1)) ≤ 0, consistent with the stretch principle (owner-rulings row 2026-12-01 \"Stretch principle adopted\"); binding B = M(pieces) − M(bound) > 0 iff κ_k < 1. D (= −S, the 2026-12-01 ~00:02Z ruling) and F (unsubtracted) are flagged backups (docs/audits/2026-11-30-mtower-open-flags.md §Backups). Lean: `towerMassS`, `towerMassS_eq_neg_D`, `towerMassS_vacuum`, `towerMassS_bounds` (−f(1)[2]² ≤ S ≤ 0) in `QOU/MassTheory/MTower/ColourFidelity.lean`. The no-go for the whole-word chart (#10573) holds under both signs. Earlier notes calling the form D record the state before this ruling." },
   ],
 });
