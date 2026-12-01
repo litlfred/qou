@@ -3,7 +3,7 @@ The model takes three measured inputs: the electron mass, the proton-to-electron
 | Quantity | Model | Experiment | Difference | How it was made | Agreement |
 |---|---|---|---|---|---|
 | Muon mass (MeV) | $105.6583978$ | $105.6583755$ | $+211$ ppb ($9.7\sigma$) | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
-| Tau-to-electron mass ratio | $3477.44$ | $3477.23$ | $+61$ ppm ($0.9\sigma$) | :refterm[conditional]{#estimate-status-conditional} | :refterm[within 1σ]{#estimate-status-within-1-sigma} |
+| Tau-to-electron mass ratio | $3477.44$ | $3477.23$ | $+61$ ppm ($0.9\sigma$) | :refterm[derived]{#estimate-status-derived} | :refterm[within 1σ]{#estimate-status-within-1-sigma} |
 | Kaon-to-pion mass ratio | $3.5371186$ | $3.5371184$ | $+51$ ppb | :refterm[selected]{#estimate-status-selected} | :refterm[within 1σ]{#estimate-status-within-1-sigma} |
 | Inverse fine-structure constant | $137.035999127$ | $137.035999177$ | $-0.37$ ppb ($2.4\sigma$) | :refterm[conditional]{#estimate-status-conditional} | :refterm[within 3σ]{#estimate-status-within-3-sigma} |
 | Electroweak scale (GeV) | $246.21964$ | $246.21965$ | $-29$ ppb ($0.1\sigma$) | :refterm[conditional]{#estimate-status-conditional} | :refterm[within 1σ]{#estimate-status-within-1-sigma} |

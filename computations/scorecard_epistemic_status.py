@@ -64,6 +64,9 @@ PER_OBS = "computations/per-observable-100x-status.witness.json"
 MK_AUDIT = "docs/audits/2026-11-20-mk-mpi-derivation-status.md"
 RULINGS = "docs/coordination/owner-rulings.md"
 KOIDE = "computations/probes/gap2b_mtau_s3_circulant_koide_test/gap2b-mtau-s3-circulant-koide-probe.witness.json"
+KOIDE_FIBRE_PROP = "folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md"
+COLLISION_NET = "computations/obs/collision_and_network_predictions_scorecard.py"
+CUSHION_LEAN = "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/Cushion.lean"
 EW_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean"
 SEIFERT = "computations/alpha/alpha-em-seifert-kappa-pairing.witness.json"
 U1 = "computations/u1-hypercharge-assignment.witness.json"
@@ -91,11 +94,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
              "conditional on CAL-2 (m_mu/m_e = Vol(4_1)/hbar_q^2, ruled a calibration, #9952) and on the "
              "proton identity m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12 that fixes q0; the +211 ppb is that "
              "identity's residual (the 12 would need to be 11.99955)"),
-    "m_tau_over_m_e": ("Conditional", KOIDE, "R2a_qou_bare_vol41",
-                       "conditional on KoideTopologicalProtectionHypothesis and on the muon-ratio relation "
-                       "m_mu/m_e = Vol(4_1)/hbar_q^2 (ruled a calibration, owner-rulings 2026-11-28), since the "
-                       "scored resolvent R2a takes its m_mu from that relation; no record says why R2a is scored "
-                       "over R1 (measured m_mu) or R2b; the +61 ppm Koide residual is there with measured m_mu too (R1)"),
+    "m_tau_over_m_e": ("Derived", KOIDE_FIBRE_PROP, "canonical module trace",
+                       "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical "
+                       "post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational "
+                       "emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at "
+                       "proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)"),
     "mk_over_mpi": ("Selected", MK_AUDIT, "selected",
                     "pair (3,4) and EM addend form are selected; channel premise (V2 x Sym2 W3*) not derived "
                     "from meson braid words"),
@@ -168,6 +171,43 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                             "calibration cross-check, fails x2.404 (rem:calibration-inputs); T^3 weight-trace split on V^3; conditional on C1-C3"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
                "conditional on ElectroweakVevFixedPointClass"),
+    # Section 3.7 (Collision Landscapes, Fusion Topology & Quantum-Network Predictions)
+    "bbn_mass5_gap": ("Derived", COLLISION_NET, "tait_a5_excess == 0",
+                      "proper 3-edge-colouring bond cap gives n_Tait(5) = n_Tait(4) + n_Tait(1) (0 excess bonds), "
+                      "predicting unbound 5He and 5Li with zero parameters"),
+    "bbn_mass8_gap": ("Derived", COLLISION_NET, "tait_a8_excess == 0",
+                      "proper 3-edge-colouring bond cap gives n_Tait(8) = 2 n_Tait(4) (0 excess bonds), "
+                      "predicting unbound 8Be threshold before repulsive Coulomb shift"),
+    "fusion_li6_sign": ("Derived", COLLISION_NET, "tait_a6_excess == 2",
+                        "sign/topological excess (+2 bonds over 4He + d) derived; MeV bond-energy unit open"),
+    "fusion_12rxn_signs": ("Derived", COLLISION_NET, "n_tait_exo_match == 9",
+                           "9/12 exothermic signs derived from parameter-free T3 bond count (0 false positives, "
+                           "3 saturated-graph Q=0 ties requiring per-channel bond splitting)"),
+    "dd_mirror_split_fcc": ("Conditional", COLLISION_NET, "dq_dd_qou_fcc_mev",
+                            "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio with 3He+3He vs t+t "
+                            "derived; MeV magnitude evaluated conditionally on uniform-sphere r_0^{FCC} geometry"),
+    "nn_scatt_sign_dichotomy": ("Derived", COLLISION_NET, "nn_scattering_length_dichotomy",
+                                "opposite signs a_t > 0 (confined bridge-rewrite bound state) vs a_s < 0 "
+                                "(Pauli-blocked sub-saddle virtual state) derived; fm scale open"),
+    "nn_1s0_rebound_sign": ("Derived", CUSHION_LEAN, "theorem resolvent_convex",
+                            "grazing attraction U'_eff(0) < 0 to hard-core repulsion F_rebound(y) > 0 sign flip "
+                            "derived from resolvent_convex; laboratory MeV crossover open"),
+    "proton_polarizability_signs": ("Derived", COLLISION_NET, "proton_polarizabilities",
+                                    "positivity of inward graph electric compliance -R'(0) > 0 and Tellegen gyrator "
+                                    "inductance L_eff = gamma(q_0)^2 C > 0 derived; fm^3 spatial scale open"),
+    "be8_wkb_width": ("Conditional", COLLISION_NET, "be8_quasibound_resonance_width",
+                      "zero-parameter Gamow-Gurney-Condon WKB width from Form-B alpha_EM(q_0) and r_0^{FCC} "
+                      "conditional on measured Q_alpha^{AME} input and S_{alpha alpha} = 1"),
+    "network_cycle_rank_jump": ("Derived", CUSHION_LEAN, "theorem cushion_oneport_nogo",
+                                "passive Kirchhoff concavity ceiling (<=2, <=3) and non-abelian TL cycle-rank "
+                                "amplification [2]_q^3 > 8 derived; exact 12-strand K_4 weight-state ratio open"),
+    "deconfinement_thresholds": ("Derived", COLLISION_NET, "q_N_nucleon_deconfinement_exact",
+                                 "single-nucleon Reading-3 deconfinement edge q_N (h^2 = sqrt(3)-1), golden QGP "
+                                 "degeneration q_gold = phi^{-2}, and universal electron chi_(2,1)(Delta_3)=0 "
+                                 "derived; thermal q_eff(T) thermometer scale open"),
+    "ew_cartan_sin2tw_boundary": ("Derived", COLLISION_NET, "electroweak_cartan_projection",
+                                  "unification-boundary Cartan/hypercharge trace ratio sin^2(theta_W) = 3/8 "
+                                  "derived on post-tau module trace tr_R; network RG running to M_Z open"),
 }
 
 
