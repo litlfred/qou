@@ -73,6 +73,7 @@ def B2 (q c2 : R) : Matrix (Fin 6) (Fin 6) R :=
      (0), (0), (0), (q^4), (q^6 - q^2), (0);
      (0), (0), (0), (0), (0), (q^6)]
 
+set_option maxHeartbeats 4000000 in
 theorem blk2_braid (q c2 : R) (hc : c2 * (q ^ 2 + 1) = (q ^ 2 - 1) ^ 2) :
     A2 q c2 * B2 q c2 * A2 q c2 = B2 q c2 * A2 q c2 * B2 q c2 := by
   ext i j
@@ -103,6 +104,7 @@ def B3 (q c2 : R) : Matrix (Fin 7) (Fin 7) R :=
      (0), (0), (0), (0), (0), (0), (q^4);
      (0), (0), (0), (0), (0), (q^4), (q^6 - q^2)]
 
+set_option maxHeartbeats 4000000 in
 theorem blk3_braid (q c2 : R) (hc : c2 * (q ^ 2 + 1) = (q ^ 2 - 1) ^ 2) :
     A3 q c2 * B3 q c2 * A3 q c2 = B3 q c2 * A3 q c2 * B3 q c2 := by
   ext i j
@@ -130,6 +132,7 @@ def B4 (q c2 : R) : Matrix (Fin 6) (Fin 6) R :=
      (0), (0), (0), (0), (q^4), (q^6 - q^2);
      (0), (0), (0), (q^2), (q^4 - 1), (c2*q^4 + 2*c2*q^2 + c2)]
 
+set_option maxHeartbeats 4000000 in
 theorem blk4_braid (q c2 : R) (hc : c2 * (q ^ 2 + 1) = (q ^ 2 - 1) ^ 2) :
     A4 q c2 * B4 q c2 * A4 q c2 = B4 q c2 * A4 q c2 * B4 q c2 := by
   ext i j

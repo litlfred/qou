@@ -107,7 +107,9 @@ def main():
         lines.append(mat(A, f"A{s}"))
         lines.append(mat(B, f"B{s}"))
         tac = ["ring1"] + [f"linear_combination ({lean_expr(-c)}) * hc" for c in sorted(coefs, key=str)]
-        lines.append(f"theorem blk{s}_braid (q c2 : R) (hc : c2 * (q ^ 2 + 1) = (q ^ 2 - 1) ^ 2) :\n"
+        # 6x6/7x7 blocks exceed the default 200000 heartbeats in the entrywise simp (measured 2026-12-01)
+        hb = "set_option maxHeartbeats 4000000 in\n" if n >= 6 else ""
+        lines.append(hb + f"theorem blk{s}_braid (q c2 : R) (hc : c2 * (q ^ 2 + 1) = (q ^ 2 - 1) ^ 2) :\n"
                      f"    A{s} q c2 * B{s} q c2 * A{s} q c2 = B{s} q c2 * A{s} q c2 * B{s} q c2 := by\n"
                      f"  ext i j\n  fin_cases i <;> fin_cases j <;>\n"
                      f"    simp [A{s}, B{s}, Matrix.mul_apply, Fin.sum_univ_succ] <;>\n"
