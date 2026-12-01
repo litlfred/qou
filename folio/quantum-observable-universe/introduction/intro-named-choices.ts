@@ -7,5 +7,6 @@ export default introduction({
   label: "sec:introduction-named-choices",
   authorNotes: [
     { kind: "status", date: "2026-12-01", body: "Register built by F12 (epic qou-mfx2, owner #10666 Phase 1). Sources: rem:mtower-assumed-principles items 1–10 (item 11, the Molien measure on the slot, is derived given positivity of the slot product: owner-rulings 2026-12-01, F18d #10673); particle-word statuses from owner-rulings rows OR:55, 69, 81, 91, 96, 97, 253, 312, 366–367, 512 (line numbers in docs/coordination/owner-rulings.md at 2026-12-01); state choices from rem:mass-roles-as-states, F19 #10650/#10677, F3c #10682. Cited premises from F20 (#10667, #10681; computations/probes/mtower/f12n_bdv_preregistration.md). Total named choices: 25. Not counted: the calibrations CAL-1/2/3 (a separate class, three-calibration discipline) and the meson word, whose two statements disagree (reported as open)." },
+    { kind: "status", date: "2026-12-01", body: "N26 added (component principle; the meson is the Hopf class σ₀^{±2}). Owner ruling 2026-12-01, verbatim \"Meson = Hopf (Rec.),Seek swap-breaker\" (#10757). Total named choices: 26. The gluon's colour block ((3,1) vs (2,1,1) in H₄, exchanged by ψ) stays open and is not counted." },
   ],
 });
