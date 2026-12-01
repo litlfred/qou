@@ -92,3 +92,16 @@ Consequence:
 | (3) injectivity | all n, any field, q ≠ 0 (F16u `TL_injective`, #10753); the restatement for the library `RTL.rho` is pending |
 | (4) surjectivity | n ≤ 3 (#10715); general n via weight spaces is open |
 | (2b, 2c, 5) | open |
+
+## Step (2b) bridge, pre-registered 2026-12-01 (F20)
+
+Claim B: for 0 ≤ i, i + 2 ≤ n, let Uᵢ be the TL diagram with Dyck word
+`true^i ++ [true, false] ++ true^r ++ false^r ++ [true, false] ++ false^i` (r = n − i − 2).
+Then:
+- **B1 (arcs):** `(Uᵢ).arcs` is a permutation of `[cap (i, i+1), cup (i, i+1)] ++ [through (k, k) | k ∉ {i, i+1}]`.
+- **B2 (ρ):** `RTL.rho q Uᵢ x y = cupX q (xᵢ) (xᵢ₊₁) · capE q (yᵢ) (yᵢ₊₁) · [x k = y k for every k ∉ {i, i+1}]`.
+- **B3 (bridge):** with A² = q, the corpus `temperleyLiebOp 𝕜 A (n−2) i` acts on `TensorSpace 𝕜 2 n` as the matrix `RTL.rho q Uᵢ`.
+
+Consequence: F16's `jw_TL` (Jones–Wenzl on the corpus generators, #10775) and the corpus TL relations
+transfer to the library ρ. That is step (2b) on generators; full functoriality on all diagrams follows
+from these together with G-assoc and the Jones normal form.
