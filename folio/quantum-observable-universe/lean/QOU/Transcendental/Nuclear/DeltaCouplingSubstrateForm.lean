@@ -26,7 +26,7 @@ Ref: probe_delta_coupling_q_edgeworth.py (refutes q-Edgeworth κ_3 alternative)
 Ref: docs/audits/2026-05-17-delta-coupling-substrate-derivation.md
 -/
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import QOU.InformationTheory.HeckeLogDecomposition
+import QOU.Transcendental.InformationTheory.HeckeLogDecompositionReal
 
 namespace QOU.MagicShell
 
