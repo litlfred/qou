@@ -26,6 +26,7 @@ import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.List.Basic
 import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.DyckWord
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.FinCases
@@ -472,5 +473,124 @@ theorem capCupCheck_small : ∀ n m : Fin 5, capCupCheck n m = true := by
 theorem capCupLefts_injective_small (n m : Fin 5) {d1 d2 : TLDiagram n m}
     (h : d1.capCupLefts = d2.capCupLefts) : d1 = d2 :=
   capCup_of_check (capCupCheck_small n m) h
+
+/-! ### G-card: the Catalan count for all n, m (via Mathlib's `DyckWord`) -/
+
+/-- `balGo c w` ⇔ every prefix has at most `c +` #opens closes, and the total closes = `c +` #opens. -/
+theorem balGo_iff : ∀ (w : List Bool) (c : ℕ), balGo c w = true ↔
+    (∀ i, (w.take i).count false ≤ c + (w.take i).count true) ∧ w.count false = c + w.count true
+  | [], c => by
+    simp only [balGo, beq_iff_eq, List.take_nil, List.count_nil, add_zero, zero_le, implies_true,
+      true_and]
+    omega
+  | true :: w, c => by
+    rw [balGo, balGo_iff w (c + 1)]
+    constructor
+    · rintro ⟨h1, h2⟩
+      refine ⟨fun i => ?_, ?_⟩
+      · cases i with
+        | zero => simp
+        | succ i => simpa [List.take_succ_cons, List.count_cons, add_assoc, add_comm 1] using h1 i
+      · simp [List.count_cons]; omega
+    · rintro ⟨h1, h2⟩
+      refine ⟨fun i => ?_, ?_⟩
+      · have := h1 (i + 1)
+        simp [List.take_succ_cons, List.count_cons] at this; omega
+      · simp [List.count_cons] at h2; omega
+  | false :: w, 0 => by
+    simp only [balGo, Bool.false_eq_true, false_iff, not_and]
+    intro h1
+    have := h1 1
+    simp at this
+  | false :: w, c + 1 => by
+    rw [balGo, balGo_iff w c]
+    constructor
+    · rintro ⟨h1, h2⟩
+      refine ⟨fun i => ?_, ?_⟩
+      · cases i with
+        | zero => simp
+        | succ i =>
+          have := h1 i
+          simp [List.take_succ_cons, List.count_cons]; omega
+      · simp [List.count_cons]; omega
+    · rintro ⟨h1, h2⟩
+      refine ⟨fun i => ?_, ?_⟩
+      · have := h1 (i + 1)
+        simp [List.take_succ_cons, List.count_cons] at this; omega
+      · simp [List.count_cons] at h2; omega
+
+def toStep : Bool → DyckStep
+  | true => DyckStep.U
+  | false => DyckStep.D
+
+def ofStep : DyckStep → Bool
+  | DyckStep.U => true
+  | DyckStep.D => false
+
+theorem toStep_injective : Function.Injective toStep := by
+  intro a b h; cases a <;> cases b <;> simp_all [toStep]
+
+theorem count_U (w : List Bool) : (w.map toStep).count DyckStep.U = w.count true := by
+  rw [show DyckStep.U = toStep true from rfl, List.count_map_of_injective _ _ toStep_injective]
+
+theorem count_D (w : List Bool) : (w.map toStep).count DyckStep.D = w.count false := by
+  rw [show DyckStep.D = toStep false from rfl, List.count_map_of_injective _ _ toStep_injective]
+
+theorem ofStep_toStep (w : List Bool) : (w.map toStep).map ofStep = w := by
+  rw [List.map_map]; conv_rhs => rw [← List.map_id w]
+  congr 1; funext b; cases b <;> rfl
+
+theorem toStep_ofStep (l : List DyckStep) : (l.map ofStep).map toStep = l := by
+  rw [List.map_map]; conv_rhs => rw [← List.map_id l]
+  congr 1; funext s; cases s <;> rfl
+
+/-- A balanced Bool word gives a Dyck word. -/
+def toDyck (w : List Bool) (h : balGo 0 w = true) : DyckWord where
+  toList := w.map toStep
+  count_U_eq_count_D := by
+    rw [count_U, count_D]; have := ((balGo_iff w 0).mp h).2; omega
+  count_D_le_count_U i := by
+    rw [← List.map_take, count_U, count_D]; have := ((balGo_iff w 0).mp h).1 i; omega
+
+theorem balGo_of_dyck (p : DyckWord) : balGo 0 (p.toList.map ofStep) = true := by
+  rw [balGo_iff]
+  have hU : ∀ l : List DyckStep, (l.map ofStep).count true = l.count DyckStep.U := fun l => by
+    conv_rhs => rw [← toStep_ofStep l]
+    rw [count_U]
+  have hD : ∀ l : List DyckStep, (l.map ofStep).count false = l.count DyckStep.D := fun l => by
+    conv_rhs => rw [← toStep_ofStep l]
+    rw [count_D]
+  refine ⟨fun i => ?_, ?_⟩
+  · rw [← List.map_take, hU, hD]; simpa using p.count_D_le_count_U i
+  · rw [hU, hD]; simpa using p.count_U_eq_count_D.symm
+
+
+/-- Diagrams n → m with n + m = 2k are exactly the Dyck words of semilength k. -/
+def equivDyck {n m k : ℕ} (hk : n + m = 2 * k) : TLDiagram n m ≃ {p : DyckWord // p.semilength = k} where
+  toFun d := ⟨toDyck d.w d.bal, by
+    have h1 := (toDyck d.w d.bal).two_mul_semilength_eq_length
+    have h2 : (toDyck d.w d.bal).toList.length = n + m := by simp [toDyck, d.len]
+    omega⟩
+  invFun p := ⟨p.1.toList.map ofStep, by
+    have h1 := p.1.two_mul_semilength_eq_length
+    rw [List.length_map, ← h1, p.2, hk], balGo_of_dyck p.1⟩
+  left_inv d := TLDiagram.ext' (by
+    show (d.w.map toStep).map ofStep = d.w
+    exact ofStep_toStep d.w)
+  right_inv p := Subtype.ext (DyckWord.ext (by
+    show (p.1.toList.map ofStep).map toStep = p.1.toList
+    exact toStep_ofStep _))
+
+/-- G-card, general: card (TLDiagram n m) = catalan ((n+m)/2) if n + m is even, else 0. -/
+theorem card_general (n m : ℕ) : Fintype.card (TLDiagram n m) =
+    if (n + m) % 2 = 0 then catalan ((n + m) / 2) else 0 := by
+  split_ifs with h
+  · rw [Fintype.card_congr (equivDyck (k := (n + m) / 2) (by omega)),
+      DyckWord.card_dyckWord_semilength_eq_catalan]
+  · rw [Fintype.card_eq_zero_iff]
+    refine ⟨fun d => ?_⟩
+    have h1 := (toDyck d.w d.bal).two_mul_semilength_eq_length
+    have h2 : (toDyck d.w d.bal).toList.length = n + m := by simp [toDyck, d.len]
+    omega
 
 end RTL
