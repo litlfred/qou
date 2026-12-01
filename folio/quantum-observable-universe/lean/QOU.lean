@@ -97,7 +97,6 @@ import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral
 import QCalculus.ModularDoubleShiftCocycle
 import QOU.Transcendental.QCalculus.PhiBProd
 import QOU.Transcendental.MathlibExt.PolylogarithmReal
-import QCalculus.PhiBFibreExtension
 import MathlibExt.YekutieliIntegration
 import CompactQuantumMetrics.SDP
 import CompactQuantumMetrics.SDPEmptyConstraints
@@ -1361,7 +1360,6 @@ import QOU.Transcendental.StieltjesCompactDeterminacy
 import QOU.MassTheory.BalancedMomentConfluence
 import QOU.MassTheory.BalancedCarrierJacobi
 import QOU.MassTheory.SWJacksonMomentFactorization
-import QOU.MassTheory.SWGaussianLogNormalMoments
 import QOU.MassTheory.SWCoreJacobi
 import QOU.MassTheory.TropicalClassTransport
 import QOU.MassTheory.AwZeroLocalization
@@ -2349,8 +2347,6 @@ import HeckeTemperleyLieb.MixedCumulantTiltBounds
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramPincerRemainderBounds
 import HeckeTemperleyLieb.DeterminantalMayaBesselDepoissonization
 import QOU.BraidsAndKnots.HookEvenPowerContentAndA2Bounds
-import BraidKnotOctonion.CechGenus4PoincareHopf
-import BraidKnotOctonion.CechSimplicialComparison
 import QOU.Transcendental.MathlibExt.CechPrincipalCircleClassification
 import QOU.MassTheory.H4GPMTCumulantRatio
 import QOU.MassTheory.ThreeRowSpringerFintypeAndBraidTwist
@@ -2475,3 +2471,9 @@ import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal
 import QOU.Transcendental.BraidsAndKnots.MobiusFrobeniusKernelReal
 import QOU.Transcendental.BraidsAndKnots.NsiQDeformedKernelReal
 import QOU.Transcendental.BraidsAndKnots.EigenvalueProductExpansionReal
+import QOU.Transcendental.QCalculus.PhiBFibreExtension
+import QOU.Transcendental.MassTheory.SWGaussianLogNormalMoments
+import QOU.Transcendental.MassTheory.TropicalClassTransportReal
+import QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf
+import QOU.Transcendental.BraidKnotOctonion.CechSimplicialComparison
+import QOU.Transcendental.MassTheory.TwoBodyInterfaceBondReal

@@ -1,5 +1,5 @@
-import QCalculus.PhiBProdUniquenessComplete
-import QCalculus.PhiBProdDivisor
+import QOU.Transcendental.QCalculus.PhiBProdUniquenessComplete
+import QOU.Transcendental.QCalculus.PhiBProdDivisor
 import MathlibExt.PeriodicDense
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 

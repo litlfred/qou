@@ -1,5 +1,5 @@
-import QCalculus.PhiBProdUniquenessFinal
-import QCalculus.PhiBProdHrRatio
+import QOU.Transcendental.QCalculus.PhiBProdUniquenessFinal
+import QOU.Transcendental.QCalculus.PhiBProdHrRatio
 
 /-!
 # `phiBProd` uniqueness — `hr_ratio` and `hΦ₂_iso` both discharged (G5 near-final)

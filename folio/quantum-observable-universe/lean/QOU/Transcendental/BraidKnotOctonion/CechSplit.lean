@@ -1,4 +1,4 @@
-import BraidKnotOctonion.CechNerveValues
+import QOU.Transcendental.BraidKnotOctonion.CechNerveValues
 
 /-!
 # Splitting one set of a cover leaves Čech `H²` unchanged

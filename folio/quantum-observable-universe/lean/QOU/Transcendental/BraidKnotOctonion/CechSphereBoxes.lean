@@ -1,5 +1,5 @@
-import BraidKnotOctonion.CechSameNerve
-import BraidKnotOctonion.CechSphereHemispheres
+import QOU.Transcendental.BraidKnotOctonion.CechSameNerve
+import QOU.Transcendental.BraidKnotOctonion.CechSphereHemispheres
 
 /-!
 # Linear-cone pieces of `S²` and bounded boxes inside the hemispheres

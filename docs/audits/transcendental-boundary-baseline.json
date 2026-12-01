@@ -1,22 +1,7 @@
 {
+ "schema": "transcendental-boundary/v1",
  "boundary": "QOU/Transcendental/",
  "modules": {
-  "BraidKnotOctonion/CechEdgeSubdiv.lean": [
-   "analysis"
-  ],
-  "BraidKnotOctonion/CechGenus4Good.lean": [
-   "analysis"
-  ],
-  "BraidKnotOctonion/CechNerveTetrahedron.lean": [
-   "analysis"
-  ],
-  "BraidKnotOctonion/CechSphereComparison.lean": [
-   "analysis"
-  ],
-  "BraidKnotOctonion/CyclotomicTrilogImaginary.lean": [
-   "analysis",
-   "transcendental-function"
-  ],
   "CompactQuantumMetrics/AlgebraicGnsEmbedding.lean": [
    "analysis"
   ],
@@ -112,31 +97,6 @@
   "MathlibExt/StrictConcaveOnSegments.lean": [
    "analysis"
   ],
-  "QCalculus/PhiBFibreExtension.lean": [
-   "transcendental-function"
-  ],
-  "QCalculus/PhiBProdDivisor.lean": [
-   "transcendental-function"
-  ],
-  "QCalculus/PhiBProdFactorAnalytic.lean": [
-   "transcendental-function"
-  ],
-  "QCalculus/PhiBProdLociDensity.lean": [
-   "transcendental-function"
-  ],
-  "QCalculus/PhiBProdProductConvergence.lean": [
-   "analysis",
-   "transcendental-function"
-  ],
-  "QCalculus/PhiBProdUniquenessComplete.lean": [
-   "transcendental-function"
-  ],
-  "QCalculus/PhiBProdUniquenessFinal.lean": [
-   "transcendental-function"
-  ],
-  "QCalculus/PhiBProdZeroIsolation.lean": [
-   "transcendental-function"
-  ],
   "QOU/Confinement/FigureEightVolumeBridge.lean": [
    "transcendental-function"
   ],
@@ -191,39 +151,6 @@
   ],
   "QOU/LiftingDescent/tm_dilogarithm_evaluation.lean": [
    "analysis"
-  ],
-  "QOU/MassTheory/MultiplicityNotExtensive.lean": [
-   "real-completion",
-   "transcendental-function"
-  ],
-  "QOU/MassTheory/NZBarEvenVolumeFace.lean": [
-   "real-completion",
-   "transcendental-function"
-  ],
-  "QOU/MassTheory/QReebEigenphaseCompact.lean": [
-   "transcendental-function"
-  ],
-  "QOU/MassTheory/SWGaussianLogNormalMoments.lean": [
-   "analysis"
-  ],
-  "QOU/MassTheory/ThreeDividesKBreaks.lean": [
-   "transcendental-function"
-  ],
-  "QOU/MassTheory/TropicalClassTransport.lean": [
-   "analysis",
-   "transcendental-function"
-  ],
-  "QOU/MassTheory/TwistedPeriodEigenvalueRatio.lean": [
-   "transcendental-function"
-  ],
-  "QOU/MassTheory/TwoBodyInterfaceBond.lean": [
-   "transcendental-function"
-  ],
-  "QOU/MassTheory/UICLogSummandEven.lean": [
-   "transcendental-function"
-  ],
-  "QOU/MassTheory/UICPerBlockLogSymmetryCurvature.lean": [
-   "transcendental-function"
   ],
   "QOU/Nuclear/DeltaCouplingSubstrateForm.lean": [
    "transcendental-function"
@@ -324,6 +251,5 @@
   "ToricConicOpt/LagrangianCollisionFlow.lean": [
    "analysis"
   ]
- },
- "schema": "transcendental-boundary/v1"
+ }
 }

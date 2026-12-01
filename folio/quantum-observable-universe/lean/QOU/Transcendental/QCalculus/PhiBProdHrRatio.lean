@@ -1,4 +1,4 @@
-import QCalculus.PhiBProdProductConvergence
+import QOU.Transcendental.QCalculus.PhiBProdProductConvergence
 import QCalculus.FaddeevPhiStripGrowth
 import MathlibExt.MeromorphicPuncturedBounded
 import Mathlib.Analysis.Meromorphic.NormalForm

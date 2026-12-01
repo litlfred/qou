@@ -1,4 +1,4 @@
-import BraidKnotOctonion.CechNerveTetrahedron
+import QOU.Transcendental.BraidKnotOctonion.CechNerveTetrahedron
 
 /-!
 # Čech 2-cochains on a cover with connected intersections are nerve values

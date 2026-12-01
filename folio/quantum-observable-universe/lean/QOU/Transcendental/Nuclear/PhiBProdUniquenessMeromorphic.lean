@@ -1,6 +1,6 @@
-import QCalculus.PhiBProdUniquenessFinal
-import QCalculus.PhiBProdHrRatio
-import QCalculus.PhiBProdLociDensity
+import QOU.Transcendental.QCalculus.PhiBProdUniquenessFinal
+import QOU.Transcendental.QCalculus.PhiBProdHrRatio
+import QOU.Transcendental.QCalculus.PhiBProdLociDensity
 
 /-!
 # `phiBProd` uniqueness for a merely-meromorphic, continuous second solution (broadening)

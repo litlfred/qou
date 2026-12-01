@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import BraidKnotOctonion.CechGenus4Good
+import QOU.Transcendental.BraidKnotOctonion.CechGenus4Good
 
 /-!
 # Explicit Tangent $U(1)$ 1-Cocycle, Discrete Gauss–Bonnet Degree $-6$, and Unconditional Kummer Divisibility on `Genus4.Surf`

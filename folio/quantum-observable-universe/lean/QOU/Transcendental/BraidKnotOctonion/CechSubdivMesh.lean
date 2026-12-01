@@ -1,4 +1,4 @@
-import BraidKnotOctonion.CechSubdivCover
+import QOU.Transcendental.BraidKnotOctonion.CechSubdivCover
 
 /-!
 # Fine star covers by longest-edge bisection (route R3, step S3d)

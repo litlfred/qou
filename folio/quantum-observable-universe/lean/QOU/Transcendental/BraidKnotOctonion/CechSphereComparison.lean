@@ -1,4 +1,4 @@
-import BraidKnotOctonion.CechSphereHemispheres
+import QOU.Transcendental.BraidKnotOctonion.CechSphereHemispheres
 import MathlibExt.CechGoodRefinement
 
 /-!
