@@ -5,27 +5,26 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-koide-fibre-generation-weight",
+  "@id": "papers/quantum-observable-universe/blocks/prop-koide-fibre-generation-weight",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:koide-fibre-generation-weight",
-  "kind": "conjecture",
-  "title": "The lepton generation weight is the fibre-functor trace (the Koide condition)",
+  "label": "prop:koide-fibre-generation-weight",
+  "kind": "proposition",
+  "title": "The post-transcription module trace fixes the Koide quotient at two thirds",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-spin-labels",
-    "papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity",
-    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/prop-spin-labels"
   ],
   "tags": [
     "koide",
     "tau-lepton",
     "fibre-functor",
-    "conditional",
+    "derived",
     "schur-weyl"
   ],
-  "leanRef": "qou:QOU.StandardModel.KoideIdempotentRankProtectionAndWhiteheadBridge.UntwistedYukawaProjectorBridge",
+  "leanRef": "qou:QOU.StandardModel.KoideQVersion.koide_classical_match_forces_two",
   "text": "koide-fibre-generation-weight.md",
   "provenance": "authored"
 }
