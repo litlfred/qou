@@ -54,7 +54,7 @@ Audit: `docs/audits/2026-08-19-l41-was-already-proved-on-main.md`.
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import BraidKnotOctonion.LogFactorialStirling
+import QOU.Transcendental.BraidKnotOctonion.LogFactorialStirling
 
 namespace QOU.Knot.FigureEightVolume
 

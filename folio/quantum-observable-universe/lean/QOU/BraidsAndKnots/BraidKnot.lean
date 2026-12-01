@@ -210,7 +210,6 @@ import QOU.BraidsAndKnots.AllKnownIsotopesUniqueness
 import QOU.BraidsAndKnots.PerNucleusMassDerivation
 import TwistedFrobeniusHopf.frobenius_antipode_unifies
 import QOU.BraidsAndKnots.CommutativeCrossingEnergy
-import BraidKnotOctonion.nonabelian_stokes_surface_boundary_stokes
 -- Sibling-import cluster wire-in (2026-06-01): content-tree extracts
 -- migrated into the Lake build (see
 -- docs/audits/2026-06-01-sibling-import-cluster-wire-in-plan.md).
