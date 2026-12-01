@@ -12,7 +12,7 @@ the cap β : W ⊗ W → K to a bilinear form (matrix E). Proved here:
 * `gauge_invariant`    tr((MᵗEM)⁻¹(MᵗEM)ᵗ) = tr(E⁻¹Eᵗ) for invertible M (Bichon's isomorphism classes);
 * `standard_solution`  E = [[0,1],[−q,0]] (EO's φ: x ↦ δ_y, y ↦ −q δ_x) has tr(E⁻¹Eᵗ) = −(q + q⁻¹).
 The category-level statement that tensor functors out of Rep U_q(sl₂) are exactly such data (Turaev's
-universal property, EO Thm "turaev1", q not a root of unity) is NOT proved here: premise P-TL (F20's name).
+universal property, EO Thm "turaev1", q not a root of unity) is NOT proved here: premise R-TL (F20): Rep U_q(sl₂) ≃ Karoubi(TL(−[2])) with Turaev's universal property.
 -/
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Trace
