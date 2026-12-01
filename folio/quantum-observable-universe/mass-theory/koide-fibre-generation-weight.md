@@ -1,3 +1,5 @@
+Koide's relation is block equipartition: $Q = 2/3$ holds exactly when the singlet and doublet blocks of the Temperley–Lieb algebra on three strands carry equal norm. The closed-link Markov trace gives the two blocks equal weight, $\tfrac12$ and $\tfrac12$, only at $q = 1$; at general $q$ it gives $Q(q) = \tfrac13\bigl(1 + \operatorname{sech}(2\ln q)\bigr)$.
+
 Let $u = (\sqrt{m_e}, \sqrt{m_\mu}, \sqrt{m_\tau})$ be the charged-lepton root-mass vector, and let the three generations carry the permutation action of $S_3$, which splits $u$ into a singlet and a doublet part. Weight these parts by the values $w_{\mathrm{s}}, w_{\mathrm{m}}$ of a state on the two Schur–Weyl sectors of $V_1^{\otimes 3} = V_{3/2} \oplus 2\,V_{1/2}$. The balance condition is $\lVert 3P_{\mathrm{std}}u \rVert^2 w_{\mathrm{s}} = \lVert 3P_{\mathbf 1}u \rVert^2 w_{\mathrm{m}}$.
 
 **Conjecture.** The weighting state is the dimension state of the fibre functor $\tau$, that is, the ordinary trace on the open-strand space $\tau(V_1^{\otimes 3})$, and not the closed-link (pivotal, Markov) trace.

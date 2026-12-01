@@ -13,5 +13,8 @@
   "label": "sec:mass-endomorphism-opener-intro",
   "kind": "prose",
   "text": "mass-endomorphism-opener-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

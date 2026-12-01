@@ -1,6 +1,6 @@
 The three-calibration discipline ([Three-calibration discipline ($m_e$, $m_\mu$, $m_\pi$) aligned to (co)homological data](#def:three-calibration-discipline)) uses $m_e$, $m_\mu/m_e$, and $m_\pi$ as CODATA/PDG inputs. It maps them bijectively to three cohomological data of the Bring Hodge structure $H^1 = 2(W \otimes \mathrm{sgn})$ ([sign-twisted module](#rem:equivariant-hodge-moduli-calibration-reading)): the $W$-plane scale, the $W$-plane modulus, and the orthogonal $\mathrm{Vol}(\mathrm{Hopf})=0$ :refterm[meson]{#categorical-meson} class. This remark states the epistemic status of each input.
 
-The parameter $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ proxies CAL-2 (the :refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$). It is not a fourth calibration. The CAL-2 modulus is most precisely pinned by $m_\mu/m_e$. Reproducing $\mathfrak{Q}_\beta$ from $q_0$ provides a $0.17\%$ cross-check. CAL-3 is the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (proxy $m_\pi$).
+The parameter $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ proxies CAL-2 (the :refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$). It is not a fourth calibration. The CAL-2 modulus is most precisely pinned by $m_\mu/m_e$. Reproducing $\mathfrak{Q}_\beta$ from $q_0$ is a calibration cross-check ([calibration inputs](#rem:calibration-inputs)). CAL-3 is the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (proxy $m_\pi$).
 
 No fourth calibration or numerological substitution is introduced. The clauses of [Exactly three calibration inputs](#conj:three-calibration-inputs) remain in force.
 
@@ -53,8 +53,7 @@ CAL-3 is the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (proxy $m_\pi
 
 The derived $\mathfrak{Q}_\beta$ fixes the hadronic scale $\mathfrak{E}_0$ via $\mathfrak{Q}_\beta = |\Delta(\mathrm{net})| \cdot \mathfrak{E}_0$.
 
-- The leading-order $\Delta$ base $\mathfrak{Q}_\beta = |\varepsilon(\Delta)| \cdot \mathfrak{E}_0$ evaluates $\varepsilon$ as the Markov trace at $z = q^3/(q^2+1)$. With the tower-summed $\mathfrak{E}_0$ this gives $0.4491$ MeV, a $-42.59\%$ residual ($0.4447$ MeV with the order-zero $\mathfrak{E}_0$), with the $z = q^3/(q^2+1)$ $c_k$ ladder still open. The scored value applies the $T^3$ weight split of the $z = q^3/(q^2+1)$ trace to the $\gamma\gamma$ base $V^3 = (\sigma_0\sigma_1^{-1})^3$ and gives $\mathfrak{Q}_\beta \approx 0.3254$ MeV ($-58.40\%$) ([Symbolic $Q$-value of free neutron decay](../nuclear-interactions/neutron-qvalue-symbolic.md)). The $\Delta$ value is kept as an unscored comparison.
-- The +0.17% match of the retired Form A ($\varepsilon$ weighting every basis element by $1$, the trace at $z = 1$) is either a truncation residual or an aether artefact. It is kept only as a historical cross-check.
+- Values and status of the reproduction: see [calibration inputs](#rem:calibration-inputs).
 - Higher-order corrections correspond to traces over Khovanov-Rozansky strata.
 
 ## Summary table
