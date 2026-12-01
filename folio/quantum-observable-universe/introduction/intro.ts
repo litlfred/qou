@@ -1,7 +1,13 @@
 import { prose } from "../../schema/builders";
 
+// §0.1 Philosophical Ramblings (owner, 2026-11-30): the observations and the
+// motivation (Einstein, Heisenberg, Wigner, Leibniz, Noether) for the
+// axiomatic definitions and the choice of mathematical tools. This is the
+// whole opening of the former Overview (sec:introduction-overview), moved
+// unchanged (owner card 2026-12-01, "All in ramblings").
 export default prose({
-  label: "sec:introduction-overview",
+  label: "sec:introduction-philosophical-ramblings",
+  renamedFrom: ["sec:introduction-overview"],
   meta: { position: "opening" },
   cites: [
     "wigner1960",

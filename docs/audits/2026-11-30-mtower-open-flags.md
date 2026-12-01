@@ -37,6 +37,6 @@ Owner, verbatim (2026-11-30): *"Keep alternatives as backups in flagged in audit
 | fidelity chart | **conjugation averaging** | same | pending front F10m; not yet tested |
 | level reading | **w_k-normalised** combination (one level per path) | F10k #10550 | violates per-level additivity (A1), which is owner-ruled |
 | level reading | **top-block only** | F10k #10550 | violates per-level additivity (A1) |
-| slot statistic | **bosonic** −h Σ ln(1 − xK) = Li₂^q(x) = −f(−x) | owner "Merge as is" on the gap-1 card (#10543) | not forced either way: it meets every derived constraint (bar-invariant coefficients, levels, log, h). Exclusion is the chosen statistic (bean qou-uptl) |
+| slot statistic | **bosonic** −h Σ ln(1 − xK) = Li₂^q(x) = −f(−x) | **superseded by P+** (owner "Adopt P+ (Recommended)", F12e #10554) | the bosonic product turns negative past x = q₀ (Lean `bosonic_factor_neg`), violating P+ (the slot product is positive for every positive fugacity). Exclusion is derived |
 
 The fidelity alternatives of #10551 are marked as backups here, and the chart in use is the presentation-dependent R̂ (def:mass-tower-colour-fidelity).
