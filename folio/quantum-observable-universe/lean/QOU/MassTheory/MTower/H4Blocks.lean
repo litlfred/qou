@@ -720,9 +720,9 @@ theorem E31_idem : mulNF (q - q⁻¹) (E31 q) (E31 q) = E31 q := by
   rw [mulNF_smul_right, mul_N31 q hq, chain4 _ _ _ _ _ _ _ (E31_eigen q hq), smul_smul]
   conv_rhs => rw [← one_smul K (E31 q)]
   congr 1
-  unfold D31 at h31 ⊢
-  field_simp
-  ring
+  have e : (c31 q q⁻¹ - c1111 q q⁻¹) * (c31 q q⁻¹ - c211 q q⁻¹) * (c31 q q⁻¹ - c22 q q⁻¹) *
+      (c31 q q⁻¹ - c4 q q⁻¹) = D31 q := by unfold D31; ring
+  rw [e, inv_mul_cancel₀ h31]
 
 include h211 in
 /-- **`E₂₁₁² = E₂₁₁`.** -/
@@ -731,9 +731,9 @@ theorem E211_idem : mulNF (q - q⁻¹) (E211 q) (E211 q) = E211 q := by
   rw [mulNF_smul_right, mul_N211 q hq, chain4 _ _ _ _ _ _ _ (E211_eigen q hq), smul_smul]
   conv_rhs => rw [← one_smul K (E211 q)]
   congr 1
-  unfold D211 at h211 ⊢
-  field_simp
-  ring
+  have e : (c211 q q⁻¹ - c1111 q q⁻¹) * (c211 q q⁻¹ - c22 q q⁻¹) * (c211 q q⁻¹ - c31 q q⁻¹) *
+      (c211 q q⁻¹ - c4 q q⁻¹) = D211 q := by unfold D211; ring
+  rw [e, inv_mul_cancel₀ h211]
 
 /-- **`E₃₁ E₂₁₁ = 0`.** -/
 theorem E31_E211 : mulNF (q - q⁻¹) (E31 q) (E211 q) = 0 := by
@@ -762,7 +762,8 @@ theorem psi_E31 : psiNF (q - q⁻¹) (E31 q) = E211 q := by
     simp only [Pi.smul_apply, smul_eq_mul, mul_smul, Finset.smul_sum]
   rw [E31, hlin, hpsi, smul_smul, E211]
   congr 1
-  rw [D31_eq q hq, mul_inv, mul_assoc, inv_mul_cancel₀ (pow_ne_zero 6 hq), mul_one]
+  rw [D31_eq q hq]
+  field_simp
 
 end Field
 
