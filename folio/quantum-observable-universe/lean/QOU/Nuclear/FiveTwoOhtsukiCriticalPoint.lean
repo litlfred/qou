@@ -81,7 +81,8 @@
 
   -- Ref: [ohtsuki2016] https://doi.org/10.4171/QT/83
 -/
-import MathlibExt.FiveTwoSaddleSumRule
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 namespace QOU.QBeta.FiveTwo.Ohtsuki
 

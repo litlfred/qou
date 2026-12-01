@@ -1,5 +1,5 @@
 import QOU.Transcendental.MassTheory.KZHolonomy.BraidGauge
-import MathlibExt.PathLebesgue
+import QOU.Transcendental.MathlibExt.PathLebesgue
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Data.Prod.Lex
 

@@ -1,4 +1,4 @@
-import BraidKnotOctonion.CechKummerSurface
+import QOU.Transcendental.BraidKnotOctonion.CechKummerSurface
 
 /-!
 # Covers with a dominant member, and `KummerSurfaceData` for a point

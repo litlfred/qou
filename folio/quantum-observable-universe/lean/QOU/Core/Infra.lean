@@ -1,5 +1,5 @@
 import MathlibExt.Polylogarithm
-import MathlibExt.DirichletL
+import QOU.Transcendental.MathlibExt.DirichletL
 import MathlibExt.BorelRank
 
 /-!

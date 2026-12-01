@@ -1,4 +1,4 @@
-import MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
 
 /-!

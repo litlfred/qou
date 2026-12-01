@@ -1,5 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import MathlibExt.EDCoherentLocality
+import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal
 import ToricConicOpt.EDMultiplier
 import QOU.Transcendental.ToricConicOpt.LagrangianCollisionFlowReal
 import Mathlib.Analysis.SpecificLimits.Basic

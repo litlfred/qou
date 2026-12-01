@@ -1,5 +1,5 @@
-import MathlibExt.DoublyPeriodicLiouville
-import MathlibExt.PeriodicDense
+import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal
+import QOU.Transcendental.MathlibExt.PeriodicDenseReal
 
 /-!
 # Route-B assembly (brick d): meromorphic Faddeev rigidity from the entire ratio

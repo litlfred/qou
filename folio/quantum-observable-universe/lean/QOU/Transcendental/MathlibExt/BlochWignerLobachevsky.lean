@@ -1,6 +1,6 @@
 import Mathlib.Tactic
 import Mathlib.Analysis.PSeries
-import MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 
 /-!
 # The general Bloch–Wigner `D` via Lobachevsky — reaching `5₂`
