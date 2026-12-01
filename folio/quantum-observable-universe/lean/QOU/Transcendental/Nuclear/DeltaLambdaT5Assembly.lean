@@ -1,5 +1,5 @@
-import QOU.Nuclear.DeltaLambdaBindingAssembly
-import QOU.Nuclear.PhiBSArgumentIdentification
+import QOU.Transcendental.Nuclear.DeltaLambdaBindingAssemblyReal
+import QOU.Transcendental.Nuclear.PhiBSArgumentIdentificationReal
 
 /-!
 # T5 partial assembly: S_K = A_ω · κ · (ln²q₀ − ϑ_K²)

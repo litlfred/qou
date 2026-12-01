@@ -1059,7 +1059,7 @@ import QOU.Transcendental.MassTheory.BlochRigidity.Reflection
 import QOU.Transcendental.Nuclear.DilogTheoryArchimedean
 import QOU.Nuclear.ToddDilogExpansion
 import QOU.Nuclear.BarEvenJet
-import QOU.Nuclear.BarEvenJetArchimedean
+import QOU.Transcendental.Nuclear.BarEvenJetArchimedean
 import QOU.Transcendental.QCalculus.FaddeevCompactCurve
 import QOU.MassTheory.IdealTetVolumeRigidity
 -- The Li₂-continuation / scalar-IFT chain this lane rests on is wired at the
@@ -1108,10 +1108,13 @@ import QOU.Nuclear.RationalCoeffRecurrence
 import QOU.Nuclear.SilverAnchorGrounding
 import QOU.Nuclear.ReebTowerJacobiAnger
 import QOU.Nuclear.PhiBSArgumentIdentification
+import QOU.Transcendental.Nuclear.PhiBSArgumentIdentificationReal
+import QOU.Transcendental.Nuclear.DeltaLambdaBindingAssemblyReal
+import QOU.Transcendental.Nuclear.PhiBProdUniquenessMeromorphic
 import QOU.Nuclear.TauNormalizationChoice
 import QOU.Nuclear.ModularRayDiagonalPrune
 import QOU.Transcendental.Nuclear.OhtsukiNZBridgeScale
-import QOU.Nuclear.WindingGFTransform
+import QOU.Transcendental.Nuclear.WindingGFTransform
 import QOU.Nuclear.ThetaRealityBound
 import QOU.Nuclear.AfreeThetaConstraint
 import QOU.Transcendental.Nuclear.AfreeThetaConstraintReal
@@ -1154,7 +1157,7 @@ import QOU.Nuclear.LadderRungAmplification
 import QOU.Nuclear.QBetaZeta4ResidueRefutation
 import MathlibExt.BarParityZeta4Swap
 import MathlibExt.CuspShapeBarParity
-import QOU.Nuclear.ArgUPhaseBranchSelection
+import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection
 import QOU.Nuclear.CAL3AnchorStructure
 import QOU.Nuclear.SRigidityPrune
 import QOU.Nuclear.HolonomySpectrumSignObstruction
@@ -1166,7 +1169,7 @@ import QOU.Nuclear.TracelessDifferenceEllipticity
 import QOU.Nuclear.DiscriminantCurveInQ
 import QOU.Nuclear.TraceBlindSector
 import QOU.Nuclear.TermCompleteness
-import QOU.Nuclear.BondDecayRates
+import QOU.Transcendental.Nuclear.BondDecayRates
 import QOU.Nuclear.DeuteronBondDrop
 import QOU.Nuclear.BondWordOptions
 import QOU.Nuclear.MonodromyTraceInvariance
@@ -2094,7 +2097,7 @@ import QOU.StandardModel.ComplexVolumeSignPlacement
 import QOU.Confinement.HopfElectronTwoTermMass
 import QOU.Nuclear.LeptonTwoTermStokesCovariance
 import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
-import QOU.Nuclear.CrossNucleonPairWedderburnZRemoval
+import QOU.Transcendental.Nuclear.CrossNucleonPairWedderburnZRemoval
 import QOU.Nuclear.EntangledLeptonPairTrace
 import QOU.Nuclear.LogTraceAdditiveEnergy
 import QOU.Nuclear.ChargeSectorWeights

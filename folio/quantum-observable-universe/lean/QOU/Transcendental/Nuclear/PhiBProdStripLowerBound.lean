@@ -1,4 +1,4 @@
-import QOU.Nuclear.PhiBProdStripBound
+import QOU.Transcendental.Nuclear.PhiBProdStripBound
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.Topology.Algebra.InfiniteSum.Field
 
