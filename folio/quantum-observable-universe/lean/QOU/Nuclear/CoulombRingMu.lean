@@ -1,4 +1,5 @@
 import QOU.Nuclear.CoulombRingLedger
+import QOU.Core.QStep
 
 /-!
 # A pre-registered EM ring factor `μ` from the photon vertex pair — gap G3
@@ -41,8 +42,7 @@ open QOU.Nuclear.CoulombIsospinChannel QOU.Nuclear.CoulombRingLedger
 variable {K : Type*} [Field K]
 
 /-- `h = q − q⁻¹`. -/
-def hq (q : K) : K := q - q⁻¹
-
+def hq (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
 /-- The one-exchange EM ring factor `μ₁ = 1 − α h²`. -/
 def mu1 (α q : K) : K := 1 - α * hq q ^ 2
 

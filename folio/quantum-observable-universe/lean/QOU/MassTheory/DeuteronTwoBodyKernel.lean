@@ -6,6 +6,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.GCongr
+import QOU.Core.QStep
 
 /-!
 # QOU.MassTheory.DeuteronTwoBodyKernel
@@ -138,8 +139,7 @@ open Real
 noncomputable def zD (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)
 
 /-- Hecke skein parameter `h(q) = q − q⁻¹`. -/
-noncomputable def hq (q : ℝ) : ℝ := q - q⁻¹
-
+noncomputable def hq (q : ℝ) : ℝ := QOU.Core.QStep.stepTwo q q⁻¹
 /-- Leading flavour split `δ(q) = (q−1)²·(1 − q⁻⁴)/3`
 (`conj:flavor-split-aether-mass`, `_li_2_q_util.flavor_split_leading`). -/
 noncomputable def flavorDelta (q : ℝ) : ℝ := (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
