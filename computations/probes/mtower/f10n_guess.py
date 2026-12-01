@@ -64,14 +64,22 @@ def guess(seq, q, P, rmax=8, extra=10, rmin=1):
         zp = np.ones((nrow, max(Dmax + 1, 1)), dtype=np.int64)
         for d in range(1, Dmax + 1):
             zp[:, d] = (zp[:, d - 1] * zs[:nrow]) % P
-        for D in range(0, Dmax + 1):
+        def solve(D):
             blocks = [(zp[:, :D + 1] * y[j:j + nrow, None]) % P for j in range(r + 1)]
-            A = np.concatenate(blocks, axis=1)
-            ns = nullspace_modp(A, P)
-            if ns:
-                v = ns[0]
-                coeffs = [[int(v[j * (D + 1) + d]) for d in range(D + 1)] for j in range(r + 1)]
-                return r, D, coeffs, len(ns), nrow - (r + 1) * (D + 1)
+            return nullspace_modp(np.concatenate(blocks, axis=1), P)
+        if Dmax < 0 or not solve(Dmax):
+            continue   # a degree-D recursion is also one of degree Dmax: none at Dmax => none for this r
+        lo, hi = -1, Dmax   # smallest D with a nonzero nullspace (monotone in D)
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            if solve(mid):
+                hi = mid
+            else:
+                lo = mid
+        ns = solve(hi)
+        v = ns[0]
+        coeffs = [[int(v[j * (hi + 1) + d]) for d in range(hi + 1)] for j in range(r + 1)]
+        return r, hi, coeffs, len(ns), nrow - (r + 1) * (hi + 1)
     return None
 
 
