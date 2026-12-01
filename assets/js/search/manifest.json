@@ -2,7 +2,7 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "e7449a2caf74b1ae83000392111b2743f35a9a3094091f43c48462c5e67a104c",
+    "sha256": "acc649d9f9ff36b648800d1c0b77ba4c83af3dd03ea6e1228156e0eb879c48d1",
     "entries": 11966,
     "bytes": 69876486
   },
@@ -22,7 +22,7 @@
       "bytes": 19112306,
       "index": {
         "path": "assets/js/search/cat-harness.idx.json",
-        "bytes": 52284645
+        "bytes": 52283676
       }
     },
     {
@@ -47,7 +47,7 @@
       "bytes": 7762739,
       "index": {
         "path": "assets/js/search/doc-ar-quantum-observable-universe.idx.json",
-        "bytes": 22871132
+        "bytes": 22871244
       }
     },
     {
@@ -93,7 +93,7 @@
       "bytes": 7797466,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 23090098
+        "bytes": 23090110
       }
     },
     {
@@ -139,7 +139,7 @@
       "bytes": 7736882,
       "index": {
         "path": "assets/js/search/doc-es-quantum-observable-universe.idx.json",
-        "bytes": 23280248
+        "bytes": 23280349
       }
     },
     {
@@ -185,7 +185,7 @@
       "bytes": 7745673,
       "index": {
         "path": "assets/js/search/doc-fr-quantum-observable-universe.idx.json",
-        "bytes": 23263122
+        "bytes": 23263219
       }
     },
     {
@@ -231,7 +231,7 @@
       "bytes": 7829499,
       "index": {
         "path": "assets/js/search/doc-ru-quantum-observable-universe.idx.json",
-        "bytes": 22878738
+        "bytes": 22878845
       }
     },
     {
@@ -277,7 +277,7 @@
       "bytes": 7690184,
       "index": {
         "path": "assets/js/search/doc-zh-quantum-observable-universe.idx.json",
-        "bytes": 22799299
+        "bytes": 22799396
       }
     },
     {
@@ -309,7 +309,7 @@
       "bytes": 1533000,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 4730613
+        "bytes": 4717434
       }
     },
     {
