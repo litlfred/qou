@@ -129,5 +129,7 @@
         }
       }
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic h-adic series in sympy; no q0 is read"
 }

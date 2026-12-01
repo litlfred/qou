@@ -420,7 +420,7 @@ def main():
     wb.add_data("width_decimal", dec(U - L, 5))
     wb.add_data("argmin_lower", res["argL"])
     wb.add_data("all_checks_pass", ok)
-    print(f"witness -> {wb.save()}")
+    print(f"witness -> {wb.save({"q0Anchor": "independent", "q0AnchorReason": "exact fmpq/arb character arithmetic over Hecke tableaux; no q0 is read"})}")
     return 0 if ok else 1
 
 

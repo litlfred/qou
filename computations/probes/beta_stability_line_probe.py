@@ -195,7 +195,8 @@ def main() -> int:
             "preview_mean_signed_dZ": mp.nstr(mp.fsum(sgn) / len(sgn), 6) if sgn else None,
         }.items():
             wb.add_data(k, v)
-        wb.save()
+        from q_parameter import Q_50_DIGIT_STR
+        wb.save({"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})  # q_at() serves the proton pin
     return 0
 
 
