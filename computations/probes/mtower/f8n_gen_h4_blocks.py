@@ -38,12 +38,24 @@ def P(e):
     return sp.sstr(sp.expand(e)).replace("**", " ^ ")
 
 
+def laurent(e):
+    """Reduce modulo q*qi = 1: q^a qi^b -> q^(a-b) or qi^(b-a)."""
+    e = sp.expand(e)
+    if e == 0:
+        return e
+    out = 0
+    for (a, b), c in sp.Poly(e, q, qi).terms():
+        out += c * (q ** (a - b) if a >= b else qi ** (b - a))
+    return sp.expand(out)
+
+
 def vecs(lam):
+    """Laurent-reduced intermediate vectors of prod_{mu != lam} (T - c_mu)(1)."""
     v, out = e0, []
     for mu in ORDERB:
         if mu == lam:
             continue
-        v = [sp.expand(a - C[mu] * b) for a, b in zip(T(v), v)]
+        v = [laurent(a - C[mu] * b) for a, b in zip(T(v), v)]
         out.append((mu, v))
     return out
 
@@ -81,19 +93,24 @@ def emit():
         for n, (mu, v) in enumerate(vs, start=1):
             o.append(f"set_option maxHeartbeats 4000000 in\ndef N{lam}_{n} (q qi : R) : Fin 24 → R := ![{', '.join(P(x) for x in v)}]")
         o.append("")
-        prev = "e0"
+        prev, prevv = "e0", e0
         for n, (mu, v) in enumerate(vs, start=1):
+            tv = T(prevv)
             o.append("set_option maxHeartbeats 4000000 in")
-            o.append(f"theorem N{lam}_step{n} : stepZ (q - qi) ({NAME[mu]} q qi) {prev} = N{lam}_{n} q qi := by")
-            o.append(f"  funext k; fin_cases k <;> simp [stepZ, zR, LZ2, LZ3, LZ4, act, ms, ms0, ms1, ms2, e0, "
-                     f"{'N' + lam + '_' + str(n - 1) + ', ' if n > 1 else ''}N{lam}_{n}, {NAME[mu]}] <;> ring\n")
-            prev = f"(N{lam}_{n} q qi)"
+            o.append(f"theorem N{lam}_step{n} (hqi : q * qi = 1) : stepZ (q - qi) ({NAME[mu]} q qi) {prev} = N{lam}_{n} q qi := by")
+            o.append("  funext k; fin_cases k")
+            for k in range(24):
+                o.append(f"  · simp [stepZ, zR, LZ2, LZ3, LZ4, act, ms, ms0, ms1, ms2, e0, "
+                         f"{'N' + lam + '_' + str(n - 1) + ', ' if n > 1 else ''}N{lam}_{n}, {NAME[mu]}] <;> "
+                         f"linear_combination ({coeff(tv[k] - C[mu] * prevv[k], v[k])}) * hqi")
+            o.append("")
+            prev, prevv = f"(N{lam}_{n} q qi)", v
         chain = "e0"
         for mu, _ in vs:
             chain = f"stepZ (q - qi) ({NAME[mu]} q qi) ({chain})"
         o.append(f"/-- `N_{lam}` is the Lagrange numerator `Π_{{μ ≠ {lam}}} (z − c_μ)`. -/")
-        o.append(f"theorem N{lam}_eq : {chain} = N{lam}_4 q qi := by")
-        o.append(f"  rw [N{lam}_step1, N{lam}_step2, N{lam}_step3, N{lam}_step4]\n")
+        o.append(f"theorem N{lam}_eq (hqi : q * qi = 1) : {chain} = N{lam}_4 q qi := by")
+        o.append(f"  rw [N{lam}_step1 q qi hqi, N{lam}_step2 q qi hqi, N{lam}_step3 q qi hqi, N{lam}_step4 q qi hqi]\n")
         # eigen (mod hqi)
         v = vs[-1][1]
         tv = T(v)
