@@ -21,5 +21,11 @@ export default proposition({
       body:
         "Open flag as a work item: the critical (massless) isoradial planar graph whose Kron reduction gives the massive chain, bean qou-mx0b (parent qou-mfx2).",
     },
+    {
+      kind: "status",
+      date: "2026-12-01",
+      body:
+        "Owner 2026-12-01 (card, relayed by the M_tower lead, verbatim \"A-E 1\"): replace the open sentence with the square-strip theorem, the no-ground theorem and the rhombic-strip exclusion; keep the lattice-class dependence open. Bean qou-mx0b, PR #10565. Lean, sorry-free, standard axioms only: `QOU/MassTheory/MTower/KenyonChainKron.lean` (item 5 `strip_dirichlet_eq_ladder`, `strip_angle_sum`; item 6 `lapM_row_sum`, `lapM_partial_row_sum`, `ladder_ne_lapM`, `colour_ladder_ne_lapM`; item 7 `flat_strip_gap`, `step_decrease_gap`, `step_limit_gap`, `one_add_tan_sq_step`) and its §7c evaluation layer `KenyonChainKronReal.lean` (item 5 `stripTan_mass`, `stripTan_pos`, `cos_sq_stripAngle`; item 7 `cos_sq_stepAngle`, `stepAngle_add_gt`, `turning_pos`, `stepAngle_lt`, `turning_tendsto`, `turning_limit_pos`; direct-rung face closure fails for 1 < q ≤ 3/2: `direct_rung_closure_fails_q`). The triangular-strip family is argued, not in Lean. Memo: `computations/probes/mtower/mx0b/result.md`.",
+    },
   ],
 });

@@ -47,3 +47,10 @@ subtracts.
 - `tsum` (infinite level sum) versions: the Lean statements are over any finite nonempty set
   of levels. The infinite sum inherits the strict inequality from the first level plus
   monotone limits. Argued, not formalised.
+
+## Owner ruling (2026-12-01)
+
+The owner answered the card with option 1 (verbatim *"A-E 1"*, relayed by the M_tower lead):
+record Construction B as a **proved negative**. Concavity makes the functional sub-pairwise at
+every bond scale, and no further variant is to be tried. See
+`docs/coordination/owner-rulings.md`.
