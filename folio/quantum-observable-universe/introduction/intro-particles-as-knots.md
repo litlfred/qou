@@ -12,7 +12,7 @@ Particles are modelled as knots and links in this setting. The
 dictionary is a naming convention for constructions inside the model,
 in the way a topologist calls a particular knot "the trefoil": a loop
 with no crossings is the lightest, most elusive particle, the
-:refterm[neutrino]{#neutrino-knot}; a single over–under knot, the trefoil, is the :refterm[electron]{#electron-knot}; two
+:refterm[neutrino]{#neutrino-knot}; the three-strand braid $\sigma_0\sigma_1\sigma_0$, whose closure is a Hopf link, is the :refterm[electron]{#electron-knot}; two
 loops linked once, the Hopf link, is the strong binding of quarks;
 three loops linked so that no two are directly joined, the Borromean
 rings, is the :refterm[proton]{#categorical-proton} or :refterm[neutron]{#categorical-neutron}. The same objects can be read as
