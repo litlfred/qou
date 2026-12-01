@@ -35,6 +35,7 @@ $$
   D_q f(z) = \frac{f(qz) - f(q^{-1}z)}{(q - q^{-1})z},
 $$
 
+whose denominator is the two-sided [$q$-step](#def:q-step) $h = q - q^{-1}$ times $z$,
 and $\Delta_q = -zD_q \circ zD_q$ (composing the radial part of the $q$-Casimir). Operating on the monomial $z^k$ yields
 
 $$
