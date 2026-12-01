@@ -24,7 +24,7 @@
     "colour-tower",
     "definition"
   ],
-  "leanRef": "qou:QOU.MTower.ColourFidelity.towerMassD",
+  "leanRef": "qou:QOU.MTower.ColourFidelity.towerMassS",
   "text": "mass-tower-colour-fidelity.md",
   "provenance": "authored"
 }

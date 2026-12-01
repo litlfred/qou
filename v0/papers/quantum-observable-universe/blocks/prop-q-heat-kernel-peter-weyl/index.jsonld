@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Peter--Weyl decomposition of the $q$-heat kernel (archimedean)",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-q-step",
     "papers/quantum-observable-universe/blocks/def-categorical-fourier",
     "papers/quantum-observable-universe/blocks/prop-q-gaussian-solves-q-heat"
   ],

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/pr1727",
+  "@type": [
+    "fabio:Work",
+    "bibo:Webpage"
+  ],
+  "dcterms:title": "Q_β radius-of-convergence gate: §4(a) simple-pole-at-u_substrate test for candidate Habiro elements",
+  "dcterms:creator": [
+    "QOU project (litlfred/qou)"
+  ],
+  "dcterms:issued": "2026",
+  "dcterms:identifier": "https://github.com/litlfred/qou/pull/1727"
+}
