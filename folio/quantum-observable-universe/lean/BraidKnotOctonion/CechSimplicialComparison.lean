@@ -430,9 +430,7 @@ theorem hasGoodRefinement_gtri (𝒱 : Cover.{0} (⊤ : Opens Ω)) (h𝒱 : IsOp
       obtain ⟨i, hi⟩ := hleb p (Set.mem_univ p)
       refine ⟨i, fun q hq => hi ?_⟩
       rw [Metric.mem_ball]
-      refine S.dist_lt_of_mem_fam hB ?_ hq hp
-      rw [← lt_div_iff₀' (by norm_num : (0 : ℝ) < 2), Real.sqrt_lt' (by positivity)]
-      nlinarith
+      exact S.dist_lt_of_mem_fam (by positivity) hB (by linarith) hq hp
     · push_neg at hj
       exact ⟨hne.some, fun q hq => absurd hq (hj q)⟩
   choose ρ hρ using hsub
