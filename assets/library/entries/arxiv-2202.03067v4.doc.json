@@ -1014,11 +1014,11 @@
           "heading": true
         },
         {
-          "term": "lower degree",
+          "term": "higher degrees",
           "heading": false
         },
         {
-          "term": "higher degrees",
+          "term": "lower degree",
           "heading": false
         }
       ],

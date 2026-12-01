@@ -584,10 +584,6 @@
       "heading": false
     },
     {
-      "term": "recursion relation",
-      "heading": true
-    },
-    {
       "term": "nonzero initial",
       "heading": false
     },
@@ -596,15 +592,19 @@
       "heading": false
     },
     {
+      "term": "recursion relation",
+      "heading": true
+    },
+    {
       "term": "initial data",
       "heading": false
     },
     {
-      "term": "laborious recursion",
+      "term": "mathbb left",
       "heading": false
     },
     {
-      "term": "mathbb left",
+      "term": "laborious recursion",
       "heading": false
     }
   ],

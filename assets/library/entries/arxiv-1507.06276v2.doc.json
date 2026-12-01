@@ -1931,7 +1931,7 @@
           "heading": false
         },
         {
-          "term": "ﬁnite dimensional",
+          "term": "ﬁnite type",
           "heading": false
         }
       ],
@@ -1978,12 +1978,12 @@
           "heading": false
         },
         {
-          "term": "satisﬁes",
-          "heading": false
-        },
-        {
           "term": "choosing",
           "heading": true
+        },
+        {
+          "term": "satisﬁes",
+          "heading": false
         }
       ],
       "extract": "the function γ : I → K(q1/d) given by (7.7). Extend the function γ to a group homomorphism γ :P → K(q1/d)×. Depending on the choice of coeﬃcients c ∈ C , it may be necessary to replace K(q1/d) by a ﬁnite extension to do this. We will illustrate the situation and comment on the ﬁeld extension in Subsect ion 8.4. For any λ ∈P write λ+ = λ + Θ(λ) 2 , ˜λ = λ − Θ(λ) 2 . Observe that both ( λ+,λ +) and ( ˜λ, ˜λ) are",

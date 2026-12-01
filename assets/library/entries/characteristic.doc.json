@@ -669,15 +669,15 @@
           "heading": false
         },
         {
-          "term": "qzeil",
-          "heading": false
-        },
-        {
           "term": "recursion relation",
           "heading": false
         },
         {
           "term": "clearing denominators",
+          "heading": false
+        },
+        {
+          "term": "qzeil",
           "heading": false
         }
       ],
@@ -817,6 +817,10 @@
       "heading": true
     },
     {
+      "term": "jones function",
+      "heading": true
+    },
+    {
       "term": "q-holonomic function",
       "heading": false
     },
@@ -850,10 +854,6 @@
     },
     {
       "term": "every knot",
-      "heading": false
-    },
-    {
-      "term": "ﬁgure knot",
       "heading": false
     }
   ],

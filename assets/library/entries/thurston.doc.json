@@ -753,11 +753,11 @@
           "heading": false
         },
         {
-          "term": "euler characteristic",
+          "term": "polyhedra",
           "heading": false
         },
         {
-          "term": "polyhedra",
+          "term": "euler characteristic",
           "heading": false
         },
         {
@@ -3170,11 +3170,11 @@
           "heading": false
         },
         {
-          "term": "closed form",
+          "term": "similarities",
           "heading": false
         },
         {
-          "term": "similarities",
+          "term": "closed form",
           "heading": false
         },
         {
@@ -4821,6 +4821,10 @@
           "heading": false
         },
         {
+          "term": "straight line",
+          "heading": false
+        },
+        {
           "term": "line segments",
           "heading": false
         },
@@ -4830,10 +4834,6 @@
         },
         {
           "term": "closed geodesic",
-          "heading": false
-        },
-        {
-          "term": "hyperbolic three-manifold",
           "heading": false
         }
       ],

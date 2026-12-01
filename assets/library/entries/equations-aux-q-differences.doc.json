@@ -256,11 +256,11 @@
           "heading": false
         },
         {
-          "term": "q-diﬀ erences",
+          "term": "diﬀ erentielle",
           "heading": false
         },
         {
-          "term": "diﬀ erentielle",
+          "term": "q-diﬀ erences",
           "heading": false
         },
         {
@@ -320,11 +320,11 @@
           "heading": false
         },
         {
-          "term": "q-diﬀ erences",
+          "term": "des constantes",
           "heading": false
         },
         {
-          "term": "des constantes",
+          "term": "q-diﬀ erences",
           "heading": false
         },
         {
@@ -849,12 +849,12 @@
       "heading": false
     },
     {
-      "term": "q-diﬀ erences",
-      "heading": true
-    },
-    {
       "term": "qui est",
       "heading": false
+    },
+    {
+      "term": "q-diﬀ erences",
+      "heading": true
     },
     {
       "term": "par une",

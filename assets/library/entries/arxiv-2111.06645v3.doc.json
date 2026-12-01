@@ -2021,12 +2021,12 @@
           "heading": false
         },
         {
-          "term": "same holonomic",
-          "heading": false
-        },
-        {
           "term": "power series",
           "heading": true
+        },
+        {
+          "term": "same holonomic",
+          "heading": false
         },
         {
           "term": "qholo",

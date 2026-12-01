@@ -989,12 +989,12 @@
       "heading": false
     },
     {
-      "term": "sta elements",
-      "heading": true
-    },
-    {
       "term": "sig left",
       "heading": false
+    },
+    {
+      "term": "sta elements",
+      "heading": true
     },
     {
       "term": "quad sig",
@@ -1005,19 +1005,19 @@
       "heading": false
     },
     {
-      "term": "sta assignments",
-      "heading": false
-    },
-    {
       "term": "phi sig",
       "heading": false
     },
     {
-      "term": "unit sta",
+      "term": "sta assignments",
       "heading": false
     },
     {
-      "term": "ordinary sta",
+      "term": "sig right",
+      "heading": false
+    },
+    {
+      "term": "unit sta",
       "heading": false
     }
   ],

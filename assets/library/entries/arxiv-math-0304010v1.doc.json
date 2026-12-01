@@ -945,6 +945,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "s1x",
+          "heading": false
+        },
+        {
           "term": "inequality",
           "heading": false
         },
@@ -954,10 +958,6 @@
         },
         {
           "term": "partitions",
-          "heading": false
-        },
-        {
-          "term": "completes",
           "heading": false
         }
       ],

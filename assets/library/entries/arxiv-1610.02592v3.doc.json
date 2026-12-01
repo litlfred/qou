@@ -1792,11 +1792,11 @@
           "heading": true
         },
         {
-          "term": "convex hull",
+          "term": "every polyhedron",
           "heading": false
         },
         {
-          "term": "every polyhedron",
+          "term": "convex hull",
           "heading": false
         }
       ],

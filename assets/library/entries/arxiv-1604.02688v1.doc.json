@@ -1054,11 +1054,11 @@
           "heading": false
         },
         {
-          "term": "textstyle sum",
+          "term": "begin rmk",
           "heading": false
         },
         {
-          "term": "begin rmk",
+          "term": "textstyle sum",
           "heading": false
         },
         {
@@ -1893,7 +1893,7 @@
           "heading": false
         },
         {
-          "term": "atz",
+          "term": "rotational holonomy",
           "heading": false
         }
       ],

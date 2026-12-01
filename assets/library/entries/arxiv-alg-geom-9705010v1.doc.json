@@ -634,11 +634,11 @@
           "heading": true
         },
         {
-          "term": "coupling constant",
+          "term": "lagrangian density",
           "heading": false
         },
         {
-          "term": "lagrangian density",
+          "term": "coupling constant",
           "heading": false
         },
         {
@@ -1350,11 +1350,11 @@
           "heading": false
         },
         {
-          "term": "distinct eigenvalues",
+          "term": "centralizer",
           "heading": false
         },
         {
-          "term": "centralizer",
+          "term": "distinct eigenvalues",
           "heading": false
         },
         {
@@ -1398,11 +1398,11 @@
           "heading": false
         },
         {
-          "term": "locus",
+          "term": "maple",
           "heading": false
         },
         {
-          "term": "maple",
+          "term": "locus",
           "heading": false
         },
         {
@@ -1800,12 +1800,12 @@
       "heading": false
     },
     {
-      "term": "seiberg-witten diﬀerential",
-      "heading": false
-    },
-    {
       "term": "seiberg-witten solution",
       "heading": true
+    },
+    {
+      "term": "seiberg-witten diﬀerential",
+      "heading": false
     },
     {
       "term": "stringy integrable",

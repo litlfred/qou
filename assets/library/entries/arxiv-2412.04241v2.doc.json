@@ -1586,16 +1586,16 @@
           "heading": false
         },
         {
-          "term": "q-holonomic",
-          "heading": false
-        },
-        {
           "term": "improves",
           "heading": false
         },
         {
           "term": "bloch",
           "heading": true
+        },
+        {
+          "term": "denominator",
+          "heading": false
         }
       ],
       "extract": "part (b) of Corollary 1.11 of Section 1.7 with the matrix A = \u0012 8 5 5 4 \u0013 (255) (symmetric and positive definite) taken from the survey article [50]. The Nahm equations for z = (z1, z2) 1 −z1 = z8 1z5 2, 1 −z2 = z5 1z4 2 , (256) have eight solutions in two Galois orbits defined over two quartic fields, one given by z4 1 + z3 1 + 3z2 1 −3z1 −1 = 0 , z2 = 1 5(−9z3 1 −6z2 1 −25z1 + 37) (257) and the other by z4 1 −z3 1",

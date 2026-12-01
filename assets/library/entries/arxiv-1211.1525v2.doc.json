@@ -353,12 +353,12 @@
           "heading": false
         },
         {
-          "term": "dist",
-          "heading": false
-        },
-        {
           "term": "permutations",
           "heading": true
+        },
+        {
+          "term": "dist",
+          "heading": false
         },
         {
           "term": "piotr sniady",
@@ -876,7 +876,7 @@
           "heading": false
         },
         {
-          "term": "q2r",
+          "term": "right-hand side",
           "heading": false
         }
       ],

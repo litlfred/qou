@@ -420,11 +420,11 @@
           "heading": true
         },
         {
-          "term": "mle",
+          "term": "theta",
           "heading": false
         },
         {
-          "term": "theta",
+          "term": "mle",
           "heading": false
         },
         {

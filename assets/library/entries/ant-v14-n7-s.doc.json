@@ -2622,11 +2622,11 @@
           "heading": false
         },
         {
-          "term": "primes",
+          "term": "p-adic",
           "heading": false
         },
         {
-          "term": "p-adic",
+          "term": "primes",
           "heading": false
         },
         {
@@ -2825,7 +2825,7 @@
           "heading": false
         },
         {
-          "term": "operators",
+          "term": "modulo",
           "heading": false
         }
       ],
@@ -3704,11 +3704,11 @@
           "heading": false
         },
         {
-          "term": "dirichlet l-series",
+          "term": "bianchi modular",
           "heading": false
         },
         {
-          "term": "bianchi modular",
+          "term": "dirichlet l-series",
           "heading": false
         },
         {

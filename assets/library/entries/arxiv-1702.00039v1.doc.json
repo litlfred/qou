@@ -1514,10 +1514,6 @@
           "heading": false
         },
         {
-          "term": "cong otimes",
-          "heading": false
-        },
-        {
           "term": "alpha otimes",
           "heading": false
         },
@@ -1535,6 +1531,10 @@
         },
         {
           "term": "rightarrow otimes",
+          "heading": false
+        },
+        {
+          "term": "otimes mapsto",
           "heading": false
         }
       ],
