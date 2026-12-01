@@ -56,3 +56,16 @@ sub-pairwise in general. The data need super-pairwise binding.
 - A slot function that is **not a log-det**, i.e. convex in the spectrum.
 - Binding read from **removed modes**, not added ones: for example Dirichlet conditions created
   by the glue (a Schur complement onto the unglued sites), which lowers rather than raises.
+
+## Under the owner rule of 2026-12-01 (#10604)
+
+The rule, verbatim: *"formalize first.... only reduce fittings from here on out.. do not add"*.
+
+- **Formalisation.** The gluing and its spectrum split are in Lean (`det_blockDiag_sub_J`,
+  `det_glued_level`, `det_rank_one`). The block Sylvester identity is the Schur-complement form
+  of the shift. In this front the exact probe ran before the Lean was written; the
+  pre-registration came before both. The cross-site sub-pairwise bound (submodularity of
+  log det) is argued, not in Lean.
+- **Attachment points.** They are NOT derived from the coupler word. They are reported as a
+  CHOICE and swept as a grid, and no point is adopted. The verdict is a negative over the whole
+  grid, so no fitted or selected quantity is added.
