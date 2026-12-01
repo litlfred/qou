@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-mass-tower-coefficient-stratification",
+  "@id": "papers/quantum-observable-universe/blocks/conj-mass-tower-coefficient-stratification",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:mass-tower-coefficient-stratification",
-  "kind": "proposition",
+  "label": "conj:mass-tower-coefficient-stratification",
+  "kind": "conjecture",
   "title": "Mass-tower coefficients $(\\lambda_V, \\lambda_S, \\lambda_{\\mathrm{pair}}, \\alpha_k)$ as Wedderburn-block projections",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula",

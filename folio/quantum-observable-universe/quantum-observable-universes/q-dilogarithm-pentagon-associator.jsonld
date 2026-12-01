@@ -15,7 +15,7 @@
   "title": "The $q$-dilogarithm pentagon as the monoidal associator axiom",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
-    "papers/quantum-observable-universe/blocks/prop-phi-q-aj-machinery-identification",
+    "papers/quantum-observable-universe/blocks/conj-phi-q-aj-machinery-identification",
     "papers/quantum-observable-universe/blocks/prop-dilog-pentagon-is-associator",
     "papers/quantum-observable-universe/blocks/prop-q-dilogarithm-unique"
   ],

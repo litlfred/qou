@@ -29,7 +29,6 @@ export default proposition({
   title:
     "Partial formal proof of $\\mathrm{conj}:\\mathrm{confinement\\text{-}nf\\text{-}structure\\text{-}forcing}$: $T_1$ and $T_3$ from standard LP duality; $T_2$ reduces to Sub-lemma 2.1",
   uses: [
-    "conj:crystal-graph-realization",
     "def:lp-duality-hypothesis-class",
     "prop:alpha-shift-torus-knot",
   ],
@@ -50,6 +49,7 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:crystal-graph-realization` from uses: T1 and T3 are LP duality and T2 is proved as a reduction to Sub-lemma 2.1; the conjecture is cited only for the operator-valued strengthening of Sub-lemma 2.1, which the proof does not use." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): — Lean side now consumes the `HasFiniteLPDuality` class instance rather than carrying a free-standing `sorry`." },
     {
       kind: "note",

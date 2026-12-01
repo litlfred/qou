@@ -1,0 +1,568 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-math-9804015v2",
+ "source": {
+  "file": "9804015v2.pdf",
+  "sha256": "005691aece0a9e69d1144a816e9cd56425d796c1ef1c5020f551935f78e01530",
+  "bytes": 316620,
+  "pages": 39,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-01T18:06:08Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "math/9804015",
+   "version": "2",
+   "primary_class": null,
+   "stamp_date": "28 Oct 1998"
+  },
+  "doi": null,
+  "title": "arXiv:math/9804015v2 [math.QA] 28 Oct 1998",
+  "authors_raw": "Teodor Banica",
+  "title_lines": [
+   "Representations of compact quantum groups",
+   "and subfactors"
+  ],
+  "abstract": "We associate Popa systems (= standard invariants of subfactors ) to the \ufb01nite dimensional representations of compact quantum gro ups. We characterise the systems arising in this way: these are the ones wh ich can be \u201crepresented\u201d on \ufb01nite dimensional Hilbert spaces. This is prove d by a universal construction. We explicitely compute (in terms of some f ree products) the operation of going from representations of compa ct quantum groups to Popa systems and then back via the universal construc tion. We prove a Kesten type result for the co-amenability of compact quantum groups, which allows us to compare it with the amenability of subfactors.",
+  "docinfo": {
+   "Producer": "GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20181024143155-04'00'",
+   "Creator": "dvips(k) 5.86 Copyright 1999 Radical Eye Software",
+   "Title": "arXiv:math/9804015v2  [math.QA]  28 Oct 1998"
+  },
+  "title_raw": "Representations of compact quantum groups and subfactors",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "arXiv:math/9804015v2 [math.QA] 28 Oct 1998",
+   "text": "Representations of compact quantum groups and subfactors",
+   "corroborated_by": [
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.65,
+   "evidence": [
+    "style",
+    "numbered-style",
+    "stock-name"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Duality for corepresentations",
+   "page": 6,
+   "source": "inferred",
+   "number": "1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Algebras of symmetries",
+   "page": 12,
+   "source": "inferred",
+   "number": "2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Representations of Popa systems",
+   "page": 16,
+   "source": "inferred",
+   "number": "3",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "The universal monoidal category associated to a Popa system",
+   "page": 21,
+   "source": "inferred",
+   "number": "4",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "From Woronowicz algebras to Popa systems and back",
+   "page": 27,
+   "source": "inferred",
+   "number": "5",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Amenability",
+   "page": 33,
+   "source": "inferred",
+   "number": "6",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 37,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.65,
+   "evidence": [
+    "style",
+    "numbered-style",
+    "stock-name"
+   ],
+   "page_label": null
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 17,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 18,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 19,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 20,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 21,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 22,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 23,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 24,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 25,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 26,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 27,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 28,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 29,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 30,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 31,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 32,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 33,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 34,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 35,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 36,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 37,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 38,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 39,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 847,
+   "n_words": 130,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 6,
+   "n_chars": 9703,
+   "n_words": 1789,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-1-duality-for-corepresentations",
+   "number": "1",
+   "title": "Duality for corepresentations",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 12,
+   "n_chars": 13349,
+   "n_words": 2637,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-2-algebras-of-symmetries",
+   "number": "2",
+   "title": "Algebras of symmetries",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 16,
+   "n_chars": 6693,
+   "n_words": 1236,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-003-3-representations-of-popa-systems",
+   "number": "3",
+   "title": "Representations of Popa systems",
+   "level": 1,
+   "page_start": 16,
+   "page_end": 21,
+   "n_chars": 8595,
+   "n_words": 1658,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-004-4-the-universal-monoidal-category-associated-to",
+   "number": "4",
+   "title": "The universal monoidal category associated to a Popa system",
+   "level": 1,
+   "page_start": 21,
+   "page_end": 27,
+   "n_chars": 11637,
+   "n_words": 2417,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-005-5-from-woronowicz-algebras-to-popa-systems-and-b",
+   "number": "5",
+   "title": "From Woronowicz algebras to Popa systems and back",
+   "level": 1,
+   "page_start": 27,
+   "page_end": 33,
+   "n_chars": 13329,
+   "n_words": 2626,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-006-6-amenability",
+   "number": "6",
+   "title": "Amenability",
+   "level": 1,
+   "page_start": 33,
+   "page_end": 37,
+   "n_chars": 7985,
+   "n_words": 1502,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-007-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 37,
+   "page_end": 39,
+   "n_chars": 4386,
+   "n_words": 718,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 8,
+  "toc_inferred_entries": 8,
+  "toc_inferred_mean_confidence": 0.725,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "font",
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 9,
+  "chars_total": 76524,
+  "furniture_lines_stripped": 0
+ }
+}

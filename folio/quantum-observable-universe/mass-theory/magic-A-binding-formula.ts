@@ -13,7 +13,7 @@ export default proposition({
     // transitively reachable, so neither is redundant under
     // `prune-transitive-deps.ts`.
     "conj:magic-numbers-bring",
-    "prop:gravity-spectral-prefactor",
+    "conj:gravity-spectral-prefactor",
     "prop:binding-alpha-shift-extension",
     "conj:diagrammatic-double-magic-lr-fusion",
     "rem:strutinsky-from-graded-trace",

@@ -15,7 +15,7 @@
   "title": "$\\Phi_q$ resums an infinite series of Markov traces",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-six-term-mass-formula-complete",
-    "papers/quantum-observable-universe/blocks/prop-phi-q-aj-machinery-identification"
+    "papers/quantum-observable-universe/blocks/conj-phi-q-aj-machinery-identification"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-six-term-mass-formula-complete",
   "tags": [

@@ -15,8 +15,7 @@
   "title": "Trace field equation in contact dimension $3$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-yang-mills-levi",
-    "papers/quantum-observable-universe/blocks/rem-gravitational-coupling-routes",
-    "papers/quantum-observable-universe/blocks/conj-gravitational-coupling-fefferman"
+    "papers/quantum-observable-universe/blocks/rem-gravitational-coupling-routes"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-gravity-trace-equation-dim3"

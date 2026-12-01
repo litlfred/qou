@@ -23,6 +23,6 @@ export default conjecture({
     "quantum-observable-universe:prop:crossing-energy-gap",
     "quantum-observable-universe:rem:aether-gm-torsion",
     "quantum-observable-universe:rem:kummer-filtration-obstruction",
-    "quantum-observable-universe:thm:qou-obstruction-reduction",
+    "quantum-observable-universe:conj:qou-obstruction-reduction",
   ],
 });

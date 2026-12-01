@@ -1,7 +1,8 @@
-import { theorem } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default theorem({
-  label: "thm:qou-obstruction-reduction",
+export default conjecture({
+  label: "conj:qou-obstruction-reduction",
+  renamedFrom: ["thm:qou-obstruction-reduction"],
   title:
     "Conditional on the Wigner-axiom inputs: the obstruction is a single integer $\\chi_A$",
   lean: { ref: "qou:QOU.BringsSurface.qou_obstruction_reduction",
@@ -30,6 +31,7 @@ export default theorem({
   ],
   cites: ["yekutieli2010", "brown-zhang-2008", "feng-tsygan-1991", "hadfield-krahmer-2005", "weibel1994"],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Demoted from theorem to conjecture: uses `conj:wigner-axiom` (owner: propagation runs both ways). Flip back when `conj:wigner-axiom` is proved." },
     {
       kind: "caveat",
       date: "2026-11-22",
