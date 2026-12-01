@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-12-01T21:07:44Z
+updated_at: 2026-12-01T21:12:20Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -286,3 +286,6 @@ Handover update (2026-12-01T19:46:51Z, Merge Steward S05 post-quota-reset): Resu
 
 
 - **2026-12-01T21:06Z (`merge-steward`):** Landed **`PR #10814`** (`F8n+F8o`: `H4Blocks.lean` & `H4Octet.lean` — $H_4$ Jucys-Murphy block idempotents and `(3,1)` gluon octet, `d0f3db6a11ba` -> **`b73be63cd52cb1a51204fa1ca7f19ce56a46788f`**, `merge`, `merge:guard 10814` & `lean-kg-detangler` `PASS`).
+
+
+- **2026-12-01T21:11Z (`merge-steward`):** Landed **`PR #10809`** (`meson` Hopf-link $\sigma_0^{\pm 2} \in B_2$ rewrite across monograph + `pion-mass-hyperbolic-threshold.md` $\beta$-decay skew anchor / 3-strand electron alignment, `d18e3b595b30` -> **`ce8e040145722a591c27f6b93aabca6e25b9584b`**, `merge`, `run-validate.ts`, `negative-voice-audience-audit.ts` & `merge:guard 10809` `PASS`).
