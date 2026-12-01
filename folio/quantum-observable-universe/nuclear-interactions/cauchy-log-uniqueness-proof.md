@@ -1,0 +1,1 @@
+Put $G(t) = F(e^t)$ for $t \in \mathbb{R}$. Then $G(s + t) = F(e^s e^t) = G(s) + G(t)$, so $G$ is additive, and it is continuous because $F$ is continuous on $(0, \infty)$ and the exponential is continuous. A continuous additive map $\mathbb{R} \to \mathbb{R}$ is $\mathbb{R}$-linear, so $G(t) = t\,G(1)$. For $x > 0$ this gives $F(x) = G(\ln x) = F(e) \ln x$.
