@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 /-!
 # QOU.LiftingDescent.tm_dilogarithm_evaluation
 
-**Conjecture** ([`conj:topological-mass-dilogarithm`](../../../quantum-observable-universe/mass-endomorphism/topological-mass-dilogarithm.md)).
+**Conjecture** ([`conj:topological-mass-dilogarithm`](../../../../quantum-observable-universe/mass-endomorphism/topological-mass-dilogarithm.md)).
 
 *Each exceptional-divisor summand evaluates to the symmetric q-dilogarithm:*
 

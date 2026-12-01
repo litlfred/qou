@@ -113,9 +113,6 @@
   "QOU/Core/QBetaEnergyDictionary.lean": [
    "transcendental-function"
   ],
-  "QOU/Core/QExpEntire.lean": [
-   "analysis"
-  ],
   "QOU/Core/observation_energy.lean": [
    "analysis"
   ],
@@ -132,9 +129,6 @@
   "QOU/LiftingDescent/MultiplicativeIntegralCurvature.lean": [
    "analysis",
    "transcendental-function"
-  ],
-  "QOU/LiftingDescent/tm_dilogarithm_evaluation.lean": [
-   "analysis"
   ],
   "QOU/Observations/CasimirEpsilonVacuum.lean": [
    "analysis",
