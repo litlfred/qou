@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 import HeckeTemperleyLieb.Common
+import QOU.Core.QStep
 
 /-!
 # QOU.HeckeAlgebra.QSubstrate — q_0 specialisation
@@ -91,8 +92,7 @@ theorem c_q_pos : 0 < c_q := by
   exact div_pos one_pos q_0_sub_one_pos
 
 /-- **Planck constant in cat units**: `ℏ_q := 1 - q_0⁻¹` (`qou-6bla`). -/
-noncomputable def hbarQ : ℝ := 1 - q_0⁻¹
-
+noncomputable def hbarQ : ℝ := QOU.Core.QStep.stepBwd q_0⁻¹
 /-- `ℏ_q > 0`. -/
 theorem hbarQ_pos : 0 < hbarQ := by
   unfold hbarQ

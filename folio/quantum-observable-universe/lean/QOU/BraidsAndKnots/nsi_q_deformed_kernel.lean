@@ -2,6 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Topology.Algebra.Order.Field
 import HeckeTemperleyLieb.QIntegerCanonical
+import QOU.Core.QStep
 
 /-!
 # QOU.BraidsAndKnots.nsi_q_deformed_kernel
@@ -62,8 +63,7 @@ namespace QOU.BraidsAndKnots
 open Filter Topology
 
 /-- Substrate `q`-Planck constant `ℏ_q = 1 − q⁻¹`. -/
-noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
-
+noncomputable def hbarQ (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd q⁻¹
 /-- The `q`-integer `[2]_q = q + q⁻¹`. -/
 noncomputable def qInt2 (q : ℝ) : ℝ := q + q⁻¹
 

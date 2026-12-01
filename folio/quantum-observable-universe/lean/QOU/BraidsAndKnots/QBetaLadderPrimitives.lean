@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import QOU.Core.QStep
 
 /-!
 # Q_β precision ladder: the algebraic primitives
@@ -25,8 +26,7 @@ LaTeX label: `prop:q-beta-categorical-precision-ladder`
 namespace QOU.BraidKnot
 
 /-- Quantum Planck constant `ℏ_q = 1 − q⁻¹` (canonical division-free form, `qou-6bla`). -/
-noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
-
+noncomputable def hbarQ (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd q⁻¹
 /-- Markov-Jones parameter in **convention D**, `z = q³/(q² + 1)`.
 
     **Migrated from convention C 2026-08-26 (bean `qou-cxjq`).** This read

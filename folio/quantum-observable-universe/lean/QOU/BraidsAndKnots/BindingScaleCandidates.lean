@@ -75,6 +75,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import QOU.Core.QStep
 
 namespace QOU.Hecke.BindingScaleCandidates
 
@@ -90,8 +91,7 @@ variable {R : Type*} [Field R]
 def cQ (q : R) : R := 1 / (q - 1)
 
 /-- `ℏ_q = 1 − q⁻¹`, the substrate Planck parameter (`qou-6bla`). -/
-def hbarQ (q : R) : R := 1 - q⁻¹
-
+def hbarQ (q : R) : R := QOU.Core.QStep.stepBwd q⁻¹
 /-- Quantum integer `[2]_q = q + q⁻¹`. -/
 def quantumTwo (q : R) : R := q + q⁻¹
 
