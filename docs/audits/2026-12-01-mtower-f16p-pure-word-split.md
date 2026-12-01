@@ -42,10 +42,12 @@ sequence is a quadratic quasi-polynomial*.
 
 ## (2–3) Per-word recursions + lclm: not reachable at this cost
 
-- No word a–f has a recursion of order ≤ 8 within K = 100 (F12f) or K = 247 (F10).
-- So "order ≤ ~4 each" does not hold at these sizes. For example, order 4 at K = 247 would need
-  z-degree > 45.
-- lclm has nothing to combine. Per the owner's low-cost scope I did not extend the colours.
+- No word a–f has a recursion of order ≤ 8 within K = 100 (F12f) or K = 450 (F10, merged
+  #10634: `f10n_jk_lift_q2_P1073741789.txt`).
+- The K = 450 search excludes, for orders r = 1..8, z-degrees D up to 218, 145, 108, 86, 71, 61,
+  53 and 47 respectively.
+- So "order ≤ ~4 each" fails. lclm has nothing to combine.
+- Per the owner's low-cost scope I did not extend the colours.
 
 ## (4) Extreme degrees from the state sum: PROVEN for every k ≥ 1
 
@@ -140,7 +142,7 @@ is the lower hull of the points (i, δ_M a_i), with M = qⁿ.
 | item | verdict |
 |---|---|
 | (1) expansion into pure words, corpus letter σ − (h/2)·1 | **DERIVED** (c_w = ¼) |
-| (2–3) per-word recursions, lclm | **OPEN** at this cost: none of order ≤ 8 within K = 247 |
+| (2–3) per-word recursions, lclm | **OPEN** at this cost: none of order ≤ 8 within K = 450 (F10) |
 | (4) extreme degrees of p and n for all k | **PROVEN** (adequacy lemma cited; finite comparisons in Lean) |
 | outer slopes p: 8 at ∞, 14 at 0; n: 12 at ∞, 14 at 0 | **DERIVED** (Garoufalidis Thm 1.2/1.4) |
 | ≥ 2 slopes at one end, so q-Stokes data | **OPEN-with-route**: the k ↦ −k−2 symmetry for these links |
