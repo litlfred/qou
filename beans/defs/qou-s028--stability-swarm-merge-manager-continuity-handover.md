@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-12-01T19:46:51Z
+updated_at: 2026-12-01T19:55:07Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -48,11 +48,11 @@ blocked_by:
 ---
 
 <!-- BEGIN_LIVE_RELAY_SNAPSHOT -->
-## LIVE RELAY SNAPSHOT (`2026-12-01T19:46:51Z` — Dec 01 Swarm Revival @ `origin/main` `187c06657f8a53df9ccc0020dc2f9eb8f6d57225`)
+## LIVE RELAY SNAPSHOT (`2026-12-01T19:55:07Z` — Dec 01 Swarm Revival @ `origin/main` `be7c96d621a80641b3e93fa738bca8ecbf4adff8`)
 
 ### §A. Continuity & Mainline QA State (`origin/main` `131f41e9a464`)
-- **`origin/main` Tip:** `187c06657f8a53df9ccc0020dc2f9eb8f6d57225` (post-quota-reset restart; `/en/beans/` & `/en/qa/` live on `gh-pages`; landed `#10755` `187c06657f8a` syncing `ACCURACY.md` witness hash; strangler baseline at `77`, `new 73, gone 0`, `cut_edges=7`)
-- **Transcendental Boundary Baseline (`docs/audits/transcendental-boundary-baseline.json`):** `77` baseline entries (`377 -> 303 -> 282 -> 258 -> 235 -> 211 -> 186 -> 175 -> 150 -> 149 -> 124 -> 100 -> 77` after Nov 29 strangler PRs `#10286, #10291, #10292, #10293`; reconcile concurrent strangler PRs via set-intersection of surviving `modules`).
+- **`origin/main` Tip:** `be7c96d621a80641b3e93fa738bca8ecbf4adff8` (landed `#10755` `ACCURACY.md` sync + `#10748` `be7c96d621a8` Batch W3d completing `Nuclear`/`Confinement`/`ToricConicOpt` `77->52`, `outside boundary: 125, new 73, gone 0`, `cut_edges=7`)
+- **Transcendental Boundary Baseline (`docs/audits/transcendental-boundary-baseline.json`):** `52` baseline entries (`377 -> 303 -> 282 -> 258 -> 235 -> 211 -> 186 -> 175 -> 150 -> 149 -> 124 -> 100 -> 77 -> 52` after Nov 29 strangler PRs `#10286, #10291, #10292, #10293`; reconcile concurrent strangler PRs via set-intersection of surviving `modules`).
 - **Disk & Fetch Guard:** ALWAYS use explicit refspec `git fetch origin` (`+refs/heads/main:refs/remotes/origin/main` etc.), NEVER bare `git fetch origin`, NEVER squash (`merge_method: "squash"` forbidden), NEVER `--delete-branch`.
 
 ### §B. Open Ready PR Queue for Merge Steward (`c6fa3383` in `merge-runner`)
