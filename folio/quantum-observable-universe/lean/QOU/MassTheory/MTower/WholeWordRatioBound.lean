@@ -1,6 +1,7 @@
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
 # M_tower front F3d — an all-colour bound on the whole-word binding ratio (F10j(c))
@@ -14,6 +15,8 @@ Setting: `M(w) = Σ_k w_k f(x_k(w))` with weights `w_k ≥ 0`, `Σ_k w_k` summab
 * `tail_le`: a tail `Σ_{k} w_{k+K+1} g_{k+K+1}` with `0 ≤ g ≤ c` is at most `c · Σ_k w_{k+K+1}`.
 * `tail_nonneg`: and it is nonnegative.
 * `whole_le_free`: dropping the bound word's own (nonnegative) mass can only increase `B = M(free) − M(W)`.
+* `cluster_binding_le`: under cluster decomposition, `B_cd = Σ_k w_k (f(Π x) − f(x_W))` is at most
+  `Σ_k w_k f(Π x)` for every whole word, because `f(x_W) ≥ 0` (any coupler).
 * `ratio_le`: if `0 ≤ B_A ≤ U` and `0 < L ≤ B_2`, then `B_A / B_2 ≤ U / L`.
 
 The numbers `U` (nucleons exact to colour `K_N`, tail `A f(1) T(K_N)`) and `L` (²H exact to `K_D`, tail
@@ -44,6 +47,15 @@ theorem tail_nonneg (w g : ℕ → ℝ) (K : ℕ) (hw : ∀ k, 0 ≤ w k) (hg0 :
 
 /-- `B = M(free) − M(W) ≤ M(free)` when the bound word's mass is nonnegative. -/
 theorem whole_le_free (Mfree MW : ℝ) (hMW : 0 ≤ MW) : Mfree - MW ≤ Mfree := by linarith
+
+/-- **Coupler-independent cluster bound.** For nonnegative weights and `f(x_W) ≥ 0`,
+`Σ_{k<N} w_k (a_k − b_k) ≤ Σ_{k<N} w_k a_k` with `a_k = f(Π_Y x_k(Y))`, `b_k = f(x_k(W))`. -/
+theorem cluster_binding_le (w a b : ℕ → ℝ) (N : ℕ) (hw : ∀ k, 0 ≤ w k) (hb : ∀ k, 0 ≤ b k) :
+    ∑ k ∈ Finset.range N, w k * (a k - b k) ≤ ∑ k ∈ Finset.range N, w k * a k := by
+  apply Finset.sum_le_sum
+  intro k _
+  have := mul_nonneg (hw k) (hb k)
+  nlinarith
 
 /-- **Ratio bound.** `0 ≤ B_A ≤ U` and `0 < L ≤ B_2` give `B_A / B_2 ≤ U / L`. -/
 theorem ratio_le (BA B2 U L : ℝ) (hBA : 0 ≤ BA) (hU : BA ≤ U) (hL : 0 < L) (hLB : L ≤ B2) :

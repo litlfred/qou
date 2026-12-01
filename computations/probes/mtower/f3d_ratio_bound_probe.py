@@ -1,5 +1,8 @@
 """Front F3d (splay bound), part 2: a rigorous all-K bound on the whole-word ratio 4He/2H (F10j(c)).
 
+SUPERSEDED for the binding measure by the owner's cluster-decomposition ruling (2026-12-01): see
+f3d_cluster_upper_probe.py. Kept because its engine wrappers are imported by the cluster probes.
+
 Objects as in F10j(c) (PR #10540 @ c63da54e5): M(w) = Sum_{k>=0} w_k f(x_k(w)), x_k = 1/R^_k, x_0 = 1,
 w_k = [k+1]/[2]^k (Sum_{k>=0} w_k = [2]^2), f = -Li_2^q(-.). Variant V keeps the k = 0 vacuum term; variant N drops it.
 
