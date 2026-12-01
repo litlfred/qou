@@ -1,6 +1,6 @@
-import BraidKnotOctonion.CechSubdivMesh
-import BraidKnotOctonion.CechGenus4Cover
-import BraidKnotOctonion.CechSphereComparison
+import QOU.Transcendental.BraidKnotOctonion.CechSubdivMesh
+import QOU.Transcendental.BraidKnotOctonion.CechGenus4Cover
+import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison
 import BraidKnotOctonion.CechKummerSurface
 
 /-!

@@ -1,4 +1,4 @@
-import BraidKnotOctonion.CechSplit
+import QOU.Transcendental.BraidKnotOctonion.CechSplit
 
 /-!
 # Shrinking a cover without changing its nerve leaves Čech `H²` unchanged

@@ -1,5 +1,5 @@
 import QOU.Transcendental.QCalculus.FaddeevStripGrowthUniqueness
-import QCalculus.PhiBProdZeroIsolation
+import QOU.Transcendental.QCalculus.PhiBProdZeroIsolation
 
 /-!
 # `phiBProd` uniqueness up to scalar (G5 specialization, `hΦ₂_iso` discharged)

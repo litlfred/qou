@@ -1,4 +1,4 @@
-import BraidKnotOctonion.CechSphereBoxes
+import QOU.Transcendental.BraidKnotOctonion.CechSphereBoxes
 
 /-!
 # Fine box covers of `S²` reached from the hemispheres by splits

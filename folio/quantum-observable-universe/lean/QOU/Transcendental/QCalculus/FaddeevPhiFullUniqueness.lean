@@ -1,4 +1,4 @@
-import QCalculus.PhiBProdLociDensity
+import QOU.Transcendental.QCalculus.PhiBProdLociDensity
 import QOU.Transcendental.QCalculus.FaddeevQuantumDilogarithm
 
 /-!

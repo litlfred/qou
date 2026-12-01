@@ -1,5 +1,5 @@
-import QCalculus.PhiBProdProductConvergence
-import QCalculus.PhiBProdDivisor
+import QOU.Transcendental.QCalculus.PhiBProdProductConvergence
+import QOU.Transcendental.QCalculus.PhiBProdDivisor
 import QCalculus.PhiBProdOrderNeTop
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Analytic.Uniqueness

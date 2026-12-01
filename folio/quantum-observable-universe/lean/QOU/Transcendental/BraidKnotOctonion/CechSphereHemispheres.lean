@@ -1,4 +1,4 @@
-import BraidKnotOctonion.CechNerveTetrahedron
+import QOU.Transcendental.BraidKnotOctonion.CechNerveTetrahedron
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Convex.Topology
 

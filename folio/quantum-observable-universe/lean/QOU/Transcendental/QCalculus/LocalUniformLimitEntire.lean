@@ -1,5 +1,5 @@
 import Mathlib.Analysis.Complex.LocallyUniformLimit
-import QCalculus.PhiBProdFactorAnalytic
+import QOU.Transcendental.QCalculus.PhiBProdFactorAnalytic
 
 /-!
 # Local-uniform limit of analytic functions is analytic (infinite-product-analyticity infra)

@@ -1,4 +1,4 @@
-import BraidKnotOctonion.CechNerveValues
+import QOU.Transcendental.BraidKnotOctonion.CechNerveValues
 import Mathlib.Analysis.Convex.PathConnected
 
 /-!

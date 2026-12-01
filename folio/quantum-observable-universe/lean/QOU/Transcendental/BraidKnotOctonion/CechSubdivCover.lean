@@ -1,5 +1,5 @@
-import BraidKnotOctonion.CechEdgeSubdiv
-import BraidKnotOctonion.CechSameNerve
+import QOU.Transcendental.BraidKnotOctonion.CechEdgeSubdiv
+import QOU.Transcendental.BraidKnotOctonion.CechSameNerve
 
 /-!
 # Subdividing an edge keeps Čech `H²` of the star cover (route R3, step S3c)
