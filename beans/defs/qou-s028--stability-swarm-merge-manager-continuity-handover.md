@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-12-01T16:25:42Z
+updated_at: 2026-12-01T16:43:16Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -48,11 +48,11 @@ blocked_by:
 ---
 
 <!-- BEGIN_LIVE_RELAY_SNAPSHOT -->
-## LIVE RELAY SNAPSHOT (`2026-12-01T16:25:42Z` — Dec 01 Swarm Revival @ `origin/main` `8520c99019f212844298b9774bf22b5433f9a319`)
+## LIVE RELAY SNAPSHOT (`2026-12-01T16:43:16Z` — Dec 01 Swarm Revival @ `origin/main` `d6942d5c029fcd1cf249ffd28f19200f1488efcc`)
 
 ### §A. Continuity & Mainline QA State (`origin/main` `131f41e9a464`)
-- **`origin/main` Tip:** `8520c99019f212844298b9774bf22b5433f9a319` (landed `#10725` `303->282`, `#10734` Pkg A, `#10735` `282->258`, `#10736` `258->235`, `#10737` Pkg D, and `#10738` `8520c99019f2` Batch W2b `-24` drops `235->211`)
-- **Transcendental Boundary Baseline (`docs/audits/transcendental-boundary-baseline.json`):** `211` baseline entries (`377 -> 303 -> 282 -> 258 -> 235 -> 211` after Nov 29 strangler PRs `#10286, #10291, #10292, #10293`; reconcile concurrent strangler PRs via set-intersection of surviving `modules`).
+- **`origin/main` Tip:** `d6942d5c029fcd1cf249ffd28f19200f1488efcc` (landed `#10725` `303->282`, `#10734` Pkg A, `#10735` `282->258`, `#10736` `258->235`, `#10737` Pkg D closing `qou-9d8p`, `#10738` `235->211`, and `#10740` `d6942d5c029f` Batch W3a `-25` drops `211->186` + `-1 NEW` `77->76`)
+- **Transcendental Boundary Baseline (`docs/audits/transcendental-boundary-baseline.json`):** `186` baseline entries (`377 -> 303 -> 282 -> 258 -> 235 -> 211 -> 186` after Nov 29 strangler PRs `#10286, #10291, #10292, #10293`; reconcile concurrent strangler PRs via set-intersection of surviving `modules`).
 - **Disk & Fetch Guard:** ALWAYS use explicit refspec `git fetch origin` (`+refs/heads/main:refs/remotes/origin/main` etc.), NEVER bare `git fetch origin`, NEVER squash (`merge_method: "squash"` forbidden), NEVER `--delete-branch`.
 
 ### §B. Open Ready PR Queue for Merge Steward (`c6fa3383` in `merge-runner`)
