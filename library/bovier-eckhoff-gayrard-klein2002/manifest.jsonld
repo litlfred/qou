@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/bovier-eckhoff-gayrard-klein2002",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Metastability and low lying spectra in reversible Markov chains",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "stated-restricted",
+    "basis": "arXiv:math/0007160v1 (2000) / Springer CMP 228:219-255 (2002). Full PDF held in litlfred/qou-private@dc17d28b05a1:library/arxiv-math-0007160v1/0007160v1.pdf; only fair-use directly cited claim metadata and cropped theorem snapshot are held in public qou.",
+    "written_by": "S15 collision-electrical ingest (2026-12-01)"
+  },
+  "meta": {
+    "doc_id": "bovier-eckhoff-gayrard-klein2002",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private@dc17d28b05a1:library/arxiv-math-0007160v1/0007160v1.pdf",
+    "source_sha256": "43b20161a2213a0e72eae21a5a3f701348acd46dd3a4d1922a34e6517eeeb042",
+    "disposition": "referenced source \u2014 fair-use directly cited claims + cropped snapshot in folio/bib-qa-images/"
+  }
+}

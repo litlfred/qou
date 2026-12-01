@@ -1,0 +1,56 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "kenyon-wilson2011",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 553,
+      "entry": {
+        "id": "kenyon-wilson2011",
+        "source": {
+          "kind": "upload",
+          "file": "litlfred/qou-private@dc17d28b05a1:library/arxiv-math-0608422v4/0608422v4.pdf"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-12-01T21:15:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-6"
+        },
+        "note": "Primary PDF verified directly (SHA-256 6beb500f0f20, 46 pp.) and stored in litlfred/qou-private@dc17d28b05a1:library/arxiv-math-0608422v4/0608422v4.pdf; fair-use cited passage and cropped snapshot saved to folio/bib-qa-images/kenyon-wilson2011.png.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Expresses circular-planar grove and double-dimer boundary partition probabilities as explicit polynomials in the electrical response (Dirichlet-to-Neumann Schur complement) matrix entries L_{i,j} via the Temperley-Lieb meander matrix M_q, bridging planar resistor networks to QOU's TL_n / Kenyon ladder operators.",
+          "keyResults": [
+            {
+              "locator": "Thm 1.1 (pp. 3-4, 41)",
+              "statement": "For any circular-planar resistor network (G, N) with Dirichlet-to-Neumann response matrix L = Delta / K (Schur complement), every planar boundary grove partition probability Pr(sigma) is a universal integer-coefficient polynomial in the response entries L_{i,j}, inverted via the Temperley-Lieb meander matrix M_q.",
+              "useForFolio": "Connects circular-planar electrical Schur-complement reductions to Temperley-Lieb pairings.",
+              "targets": [
+                "ToricConicOpt.ElectricalCollisionSaddle",
+                "QOU.MassTheory.MTower.KenyonChainKron"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "cite-in-block",
+              "rationale": "Connects circular-planar electrical Schur-complement reductions to Temperley-Lieb pairings.",
+              "target": "ToricConicOpt.ElectricalCollisionSaddle"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-6"
+          },
+          "assessed_at": "2026-12-01T21:15:00Z",
+          "source_sha": "6beb500f0f20"
+        }
+      }
+    }
+  ]
+}

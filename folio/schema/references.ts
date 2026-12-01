@@ -3458,6 +3458,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "toen-vaquie2009" },
   { id: "bigelow1999" },
   { id: "cooper-long1997" },
+  // Electrical networks, Kramers/Bovier metastability, & reactance (collision open issues, 2026-12-01)
+  { id: "doyle-snell1984" },
+  { id: "bovier-eckhoff-gayrard-klein2002" },
+  { id: "bovier-eckhoff-gayrard-klein2004" },
+  { id: "kenyon-wilson2011" },
+  { id: "foster1924" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
