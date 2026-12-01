@@ -80,6 +80,7 @@ sys.argv = sys.argv[:1]
 import f2c_gg_bond_links_probe as F2C  # noqa: E402
 sys.argv = _saved_argv
 mp.mp.dps = WORK_DPS
+from _precision import set_compute_dps  # noqa: E402
 import codata_2022_source as CODATA  # noqa: E402
 from codata_constants import (  # noqa: E402  (comparison only)
     AME_B_DEUTERON_MEV_VALIDATION,
@@ -206,17 +207,15 @@ def make_slot1_engine(q: mp.mpf):
     A_fr = 1 / mp.sqrt(kp * km)
     B_fr = mp.sqrt(km / kp)
 
-    def word_mats(shifted_word, n: int):
-        letters = []
-        for _c, d, g in shifted_word:
-            dm = d if isinstance(d, mp.mpf) else mp.mpf(str(d))
-            beta = -dm / h
-            letters.append((int(g), (1 - beta) * B_fr, beta / B_fr))
+    def _step_mats(init_mats, sub_letters, n: int):
         mats = {}
         for J, plist in paths1(n).items():
             d_dim = len(plist)
-            P = [[mp.mpf(1 if r == j else 0) for r in range(d_dim)] for j in range(d_dim)]
-            for g, cp, cm in letters:
+            if init_mats is None:
+                P = [[mp.mpf(1 if r == j else 0) for r in range(d_dim)] for j in range(d_dim)]
+            else:
+                P = [col[:] for col in init_mats[J]]
+            for g, cp, cm in sub_letters:
                 op_p = ops1_sparse(n, g, 1)[J]
                 op_m = ops1_sparse(n, g, -1)[J]
                 newP = []
@@ -239,16 +238,31 @@ def make_slot1_engine(q: mp.mpf):
             mats[J] = P
         return mats
 
+    prefix_cache: dict = {}
+
+    def word_mats(shifted_word, n: int, split_at: int = 0):
+        letters = []
+        for _c, d, g in shifted_word:
+            dm = d if isinstance(d, mp.mpf) else mp.mpf(str(d))
+            beta = -dm / h
+            letters.append((int(g), (1 - beta) * B_fr, beta / B_fr))
+        if 0 < split_at < len(letters):
+            psig = (n, tuple((mp.nstr(d, WORK_DPS - 5), int(g)) for _c, d, g in shifted_word[:split_at]))
+            if psig not in prefix_cache:
+                prefix_cache[psig] = _step_mats(None, letters[:split_at], n)
+            return _step_mats(prefix_cache[psig], letters[split_at:], n)
+        return _step_mats(None, letters, n)
+
     word_sector_cache: dict = {}
 
-    def sector_data(word):
+    def sector_data(word, split_at: int = 0):
         """Returns (n, {J: dim_J}, {J: A^n tr_{M_J}(W)}, {J: A^{2n} tr_{M_J}(W^dag W)}), cached per word."""
-        sh = X.shift(word)[0]
+        sh, sh_off = X.shift(word)
         n = X.strands(sh)
         sig = (n, tuple((mp.nstr(d, WORK_DPS - 5), int(g)) for _c, d, g in sh))
         if sig in word_sector_cache:
             return word_sector_cache[sig]
-        mats = word_mats(sh, n)
+        mats = word_mats(sh, n, split_at=split_at if sh_off == 0 else 0)
         an = A_fr ** n
         a2n = A_fr ** (2 * n)
         dims = {J: mp.mpf(len(P)) for J, P in mats.items()}
@@ -271,34 +285,54 @@ def transported_G3(i: int, j: int, variant: str, h: mp.mpf) -> list:
     return [(up[0], up[1], g) for g in gens] + g3 + [(down[0], down[1], g) for g in reversed(gens)]
 
 
-def build_k_complete_word(
-    order: list[str],
-    bonds: list[tuple[int, int]],
-    variant: str,
-    cell: str,
-    h: mp.mpf,
-    appended: bool = False,
-) -> list:
-    """Whole-nucleus word on 3A strands with bond list `bonds` (he4_gg_all_pairs_probe convention)."""
-    A = len(order)
-    blocks = []
-    for k, fl in enumerate(order):
-        base = F2C.WG if cell == "G" else (F2C.WP if fl == "p" else F2C.WN)
-        blocks.append(F2C.shifted(base, 3 * k))
-    if appended:
-        w = [let for blk in blocks for let in blk]
-        for i, j in bonds:
-            w += transported_G3(i, j, variant, h)
+def build_90dps_nucleons(q: mp.mpf, h: mp.mpf):
+    """Construct WP, WN, WG and chain nucleus_word directly at WORK_DPS = 90 (zero 50-dps F2C truncation)."""
+    mp.mp.dps = WORK_DPS
+    one, zero = mp.mpf(1), mp.mpf(0)
+    wp = F2C.M.atom_braid_word_3A(1, 0, q=q)
+    wn = F2C.M.atom_braid_word_3A(0, 1, q=q)
+    wg = [(one, zero, 0), (one, -h, 1)] * 3
+
+    def base_word(cell: str, fl: str) -> list:
+        return wg if cell == "G" else (wp if fl == "p" else wn)
+
+    def bond_90(s: int) -> list:
+        return [(one, zero, s), (one, -h, s + 1)] * 3
+
+    def chain_word_90(order: list[str], cell: str) -> list:
+        w = []
+        for j, fl in enumerate(order):
+            if j > 0:
+                w += bond_90(3 * j - 1)
+            w += F2C.shifted(base_word(cell, fl), 3 * j)
         return w
-    after: dict[int, list] = {k: [] for k in range(A)}
-    j_max = 0
-    for i, j in bonds:
-        j_max = max(j_max, j)
-        after[j_max] += transported_G3(i, j, variant, h)
-    w = []
-    for k in range(A):
-        w += blocks[k] + after[k]
-    return w
+
+    def k_complete_word_90(
+        order: list[str],
+        bonds: list[tuple[int, int]],
+        variant: str,
+        cell: str,
+        appended: bool = True,
+    ) -> tuple[list, int]:
+        A = len(order)
+        blocks = [F2C.shifted(base_word(cell, fl), 3 * k) for k, fl in enumerate(order)]
+        free_len = sum(len(blk) for blk in blocks)
+        if appended:
+            w = [let for blk in blocks for let in blk]
+            for i, j in bonds:
+                w += transported_G3(i, j, variant, h)
+            return w, free_len
+        after: dict[int, list] = {k: [] for k in range(A)}
+        j_max = 0
+        for i, j in bonds:
+            j_max = max(j_max, j)
+            after[j_max] += transported_G3(i, j, variant, h)
+        w = []
+        for k in range(A):
+            w += blocks[k] + after[k]
+        return w, 0
+
+    return base_word, chain_word_90, k_complete_word_90
 
 
 def main() -> int:
@@ -307,12 +341,15 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="skip writing witness JSON")
     args = ap.parse_args()
 
+    set_compute_dps(WORK_DPS)
     mp.mp.dps = WORK_DPS
+    wb = WitnessBuilder("whole-nucleus-weight-state", engine="mpmath (90-dps quantum-6j slot-1 recoupling)")
     q = mp.mpf(Q_50_DIGIT_STR)
     h = q - 1 / q
     LN_Q = mp.log(q)
 
     qint, paths1, word_mats, sector_data, A_fr = make_slot1_engine(q)
+    base_word_90, chain_word_90, k_complete_word_90 = build_90dps_nucleons(q, h)
 
     def f_tower(x: mp.mpf) -> mp.mpf:
         tot, t, step = mp.mpf(0), x / q, q ** -2
@@ -334,8 +371,8 @@ def main() -> int:
     def weight_w(w: int):
         return lambda J: mp.mpf(1) if (J >= abs(w) and (J - w) % 2 == 0) else mp.mpf(0)
 
-    def eval_M1(word, w_fn):
-        _n, dims, tr_w, tr_dw = sector_data(word)
+    def eval_M1(word, w_fn, split_at: int = 0):
+        _n, dims, tr_w, tr_dw = sector_data(word, split_at=split_at)
         one = mp.fsum(w_fn(J) * dims[J] for J in dims if w_fn(J) != 0)
         a = mp.fsum(w_fn(J) * tr_w[J] for J in dims if w_fn(J) != 0)
         b = mp.fsum(w_fn(J) * tr_dw[J] for J in dims if w_fn(J) != 0)
@@ -348,7 +385,7 @@ def main() -> int:
     q_str_hi = mp.nstr(q, WORK_DPS + 5)
     schur_weyl_max_dev = mp.mpf(0)
     for cell_chk in ("G", "P"):
-        sh_chk = X.shift(F2C.nucleus_word(["p", "n"], cell_chk))[0]
+        sh_chk = X.shift(chain_word_90(["p", "n"], cell_chk))[0]
         _n6, _d6, tr_w6, _ = sector_data(sh_chk)
         scale = mp.mpf(1)
         signed, shifts = [], []
@@ -369,8 +406,8 @@ def main() -> int:
 
     frob_max_dev = mp.mpf(0)
     for var_chk in ("over", "under"):
-        wk3 = build_k_complete_word(["p", "p", "n"], [(0, 1), (1, 2), (0, 2)], var_chk, "P", h)
-        _n9, _d9, _tw9, tr_dw9 = sector_data(wk3)
+        wk3, wk3_sp = k_complete_word_90(["p", "p", "n"], [(0, 1), (1, 2), (0, 2)], var_chk, "P", appended=True)
+        _n9, _d9, _tw9, tr_dw9 = sector_data(wk3, split_at=wk3_sp)
         sh_full = X.shift(X.dag(wk3) + wk3)[0]
         mats_full = word_mats(sh_full, 9)
         a2n9 = A_fr ** 18
@@ -387,7 +424,7 @@ def main() -> int:
     def free_M1(cell: str, fl: str, sname: str) -> mp.mpf:
         key = (cell, fl, sname)
         if key not in free_cache:
-            base = F2C.WG if cell == "G" else (F2C.WP if fl == "p" else F2C.WN)
+            base = base_word_90(cell, fl)
             ws = markov_w if sname == "markov" else weight_w(1 if fl == "p" else -1)
             free_cache[key] = eval_M1(base, ws)[0]
         return free_cache[key]
@@ -401,7 +438,7 @@ def main() -> int:
             w = Z - N
             order = ["p"] * Z + ["n"] * N
             for cell in ("G", "P"):
-                W = F2C.nucleus_word(order, cell)
+                W = chain_word_90(order, cell)
                 out = {}
                 for sname, sw in (("markov", markov_w), ("weight", weight_w(w))):
                     Mb, Rb = eval_M1(W, sw)
@@ -444,15 +481,15 @@ def main() -> int:
 
     for cell in ("G", "P"):
         order_d = ["p", "n"]
-        wk2 = build_k_complete_word(order_d, [(0, 1)], "over", cell, h)
-        wp2 = F2C.nucleus_word(order_d, cell)
-        _, _, tr_wk2, _ = sector_data(wk2)
+        wk2, wk2_sp = k_complete_word_90(order_d, [(0, 1)], "over", cell, appended=True)
+        wp2 = chain_word_90(order_d, cell)
+        _, _, tr_wk2, _ = sector_data(wk2, split_at=wk2_sp)
         _, _, tr_wp2, _ = sector_data(wp2)
         for J in tr_wk2:
             k2_trace_cyclicity_dev = max(k2_trace_cyclicity_dev, abs(tr_wk2[J] - tr_wp2[J]))
         out_d = {}
         for sname, sw in (("markov", markov_w), ("weight", weight_w(0))):
-            Mb_k2, Rb_k2 = eval_M1(wk2, sw)
+            Mb_k2, Rb_k2 = eval_M1(wk2, sw, split_at=wk2_sp)
             Mb_p2, _ = eval_M1(wp2, sw)
             free = mp.fsum(free_M1(cell, fl, sname) for fl in order_d)
             B_d = free - Mb_k2
@@ -474,10 +511,10 @@ def main() -> int:
 
     if args.max_a >= 3:
         for var_chk in ("over", "under"):
-            wk3_int = build_k_complete_word(["p", "p", "n"], [(0, 1), (1, 2), (0, 2)], var_chk, "P", h, appended=False)
-            wk3_app = build_k_complete_word(["p", "p", "n"], [(0, 1), (1, 2), (0, 2)], var_chk, "P", h, appended=True)
+            wk3_int, _ = k_complete_word_90(["p", "p", "n"], [(0, 1), (1, 2), (0, 2)], var_chk, "P", appended=False)
+            wk3_app, wk3_sp = k_complete_word_90(["p", "p", "n"], [(0, 1), (1, 2), (0, 2)], var_chk, "P", appended=True)
             m_int, _ = eval_M1(wk3_int, markov_w)
-            m_app, _ = eval_M1(wk3_app, markov_w)
+            m_app, _ = eval_M1(wk3_app, markov_w, split_at=wk3_sp)
             k3_arrangement_dev = max(k3_arrangement_dev, abs(m_int - m_app))
         log(f"Part 2 algebra OK: K2 vs P2 single-trace cyclicity dev = {mp.nstr(k2_trace_cyclicity_dev, 5)}, "
             f"K3 interleaved vs appended dev = {mp.nstr(k3_arrangement_dev, 5)}")
@@ -492,10 +529,10 @@ def main() -> int:
                 for cell in ("G", "P"):
                     for variant in variants:
                         v_arg = "over" if variant == "-" else variant
-                        wk3 = build_k_complete_word(order, bonds, v_arg, cell, h)
+                        wk3, wk3_sp = k_complete_word_90(order, bonds, v_arg, cell, appended=True)
                         out_k3 = {}
                         for sname, sw in (("markov", markov_w), ("weight", weight_w(w))):
-                            Mb, Rb = eval_M1(wk3, sw)
+                            Mb, Rb = eval_M1(wk3, sw, split_at=wk3_sp)
                             free = mp.fsum(free_M1(cell, fl, sname) for fl in order)
                             B = free - Mb
                             Bd = deuteron_ref[(cell, sname)]
@@ -528,10 +565,10 @@ def main() -> int:
             for graph_lbl, edges_cnt, b1_loops, route_name, bonds, variants in he4_specs:
                 for variant in variants:
                     v_arg = "over" if variant == "-" else variant
-                    wk4 = build_k_complete_word(order_he4, bonds, v_arg, cell, h)
+                    wk4, wk4_sp = k_complete_word_90(order_he4, bonds, v_arg, cell, appended=True)
                     out_k4 = {}
                     for sname, sw in (("markov", markov_w), ("weight", weight_w(0))):
-                        Mb, Rb = eval_M1(wk4, sw)
+                        Mb, Rb = eval_M1(wk4, sw, split_at=wk4_sp)
                         free = mp.fsum(free_M1(cell, fl, sname) for fl in order_he4)
                         B = free - Mb
                         Bd = deuteron_ref[(cell, sname)]
@@ -576,10 +613,10 @@ def main() -> int:
     comparison_boundary = {
         "status": "COMPARISON ONLY — never fed back into any computation (calibration-and-fitting.md)",
         "AME2020_MeV": {
-            "2H": str(AME_B_DEUTERON_MEV_VALIDATION),
-            "3H": str(AME_B_TRITIUM_MEV_VALIDATION),
-            "3He": str(AME_B_HE3_MEV_VALIDATION),
-            "4He": str(AME_B_HE4_MEV_VALIDATION),
+            "2H": mp.nstr(b_d_ame, 12),
+            "3H": mp.nstr(b_t_ame, 12),
+            "3He": mp.nstr(b_he3_ame, 12),
+            "4He": mp.nstr(b_he4_ame, 12),
         },
         "AME2020_ratios_over_2H": {
             "3H_over_2H": mp.nstr(b_t_ame / b_d_ame, 12),
@@ -606,7 +643,6 @@ def main() -> int:
     if args.dry_run:
         return 0
 
-    wb = WitnessBuilder("whole-nucleus-weight-state", engine="mpmath (90-dps quantum-6j slot-1 recoupling)")
     wb.set_description(
         "Whole-nucleus gamma-gamma words at A <= 4 (up to 12 strands), fundamental slot k = 1: "
         "Markov state vs T_z weight-space state (named choice u = +1, d = -1) on BOTH chain P_A "
