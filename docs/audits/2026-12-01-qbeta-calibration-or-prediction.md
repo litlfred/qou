@@ -132,6 +132,32 @@ cross-check (Recommended, with B); (B) also mark the tower's Q_β unit as a decl
 
 ---
 
+## 7. Under the owner rule of 2026-12-01: "formalize first.... only reduce fittings from here on out.. do not add"
+
+The rule (owner-rulings #10604) changes how §2–§5 rank. An option that relabels or removes an input is allowed. An option
+that adds a definition, scale or identification is reported as a choice and not adopted.
+
+| option / path | adds or reduces fitting? | verdict under the rule |
+|---|---|---|
+| A (CAL-2 proxy everywhere, relabel the −58 % row as the cross-check) | relabel only; reduces overclaiming | **allowed** |
+| B′ (A + declare the tower's Q_β unit a measured anchor) | relabel only; exposes an existing measured input | **allowed**, recommended |
+| C (leave) | neutral | allowed, but keeps a hidden input |
+| D (pin q₀ on Q_β) | impossible under C1–C3 | — |
+| E (derived tower unit: m_e or E₀) | **reduces fitting**: removes a measured anchor (Q_β^exp) in favour of CAL-1 or a q₀-derived scale | allowed, and now favoured over the ruled Q_β unit. But *which* derived unit is a choice between two existing objects. Picking it by binding accuracy would be selection. The 2026-11-30 card ruled the Q_β unit before this rule; it needs an owner re-ruling. |
+| F (score Q_β/m_e instead of m_n) | implements the 2026-08-11 excision; removes a double count of m_e | **allowed** |
+| P1 normalisation | — | closed (negative) |
+| P2 lepton in the word | adds a word and a functional | each variant is a choice; the pre-registered ones are negatives |
+| P3 KMS free energy | **adds** the identification "decay energy = KMS free-energy difference" and uses an existing scale (α_bind = 8G·m_e, already defined in `WedderburnMassFormula`) in a new role | **a choice, not adoptable as is.** Formalise-first work that *is* allowed: prove in Lean what the existing objects imply. Is the KMS ratio Z_n/Z_p = q⁻² already a theorem? (Yes: `kms_spectator_cancellation_and_free_energy_sign`.) Does any existing definition force F = −Λ ln Z? (Not found.) Does any existing definition force Λ = α_bind on the decay channel? (Not found: α_bind is defined for binding.) Until one does, P3 is reported, not used. |
+| P4 derive the scale | adds a scale unless forced | allowed only as a derivation from CAL-1/2/3 (owner 2026-11-22); no candidate is forced today |
+
+**Revised recommendation:**
+1. Labels: **B′ + F**. Both only reduce.
+2. Put to the owner whether **E replaces the ruled Q_β unit**, since E now reduces fitting where the 2026-11-30 unit adds an anchor.
+3. Derivation: formalise-first on P3's three premises (search for an existing definition that forces each). Report any premise
+   not forced as a choice. No new functional is adopted.
+
+---
+
 ## 6. Corpus-grep record
 
 - `skills/local/calibration-and-fitting.md`: the CAL table, the 2026-06-26 ruling, the two-layer rule of 2026-06-16, the
