@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-01T10:00:05.654828+00:00",
-  "commitSha": "911b512d3b42e4fa638f8bb7559d900f9d38c6da",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-01T21:28:00.485512+00:00",
+  "commitSha": "21ca11278da8298b2a8238a6ea935dd88bb64f12",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "0d45a257dc1b",
-  "scriptCommitSha": "0420d0b7d5b48fbcf460ec8a7f0610551801acec",
+  "scriptHash": "34ae06f91d9a",
+  "scriptCommitSha": "47465a0e3cc98cd5d0416de605717c23773b55bb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
@@ -123,12 +126,12 @@
         "gloss": "conditional on CAL-2 (m_mu/m_e = Vol(4_1)/hbar_q^2, ruled a calibration, #9952) and on the proton identity m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12 that fixes q0; the +211 ppb is that identity's residual (the 12 would need to be 11.99955)"
       },
       "m_tau_over_m_e": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/probes/gap2b_mtau_s3_circulant_koide_test/gap2b-mtau-s3-circulant-koide-probe.witness.json",
-        "basis_excerpt": "R2a_qou_bare_vol41",
-        "gloss": "conditional on KoideTopologicalProtectionHypothesis and on the muon-ratio relation m_mu/m_e = Vol(4_1)/hbar_q^2 (ruled a calibration, owner-rulings 2026-11-28), since the scored resolvent R2a takes its m_mu from that relation; no record says why R2a is scored over R1 (measured m_mu) or R2b; the +61 ppm Koide residual is there with measured m_mu too (R1)"
+        "status": "Derived",
+        "derivation_status": "derived",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "basis": "folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md",
+        "basis_excerpt": "canonical module trace",
+        "gloss": "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)"
       },
       "mk_over_mpi": {
         "status": "Selected",
@@ -305,13 +308,109 @@
         "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean",
         "basis_excerpt": "ElectroweakVevFixedPointClass",
         "gloss": "conditional on ElectroweakVevFixedPointClass"
+      },
+      "bbn_mass5_gap": {
+        "status": "Derived",
+        "derivation_status": "derived",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
+        "basis_excerpt": "tait_a5_excess == 0",
+        "gloss": "proper 3-edge-colouring bond cap gives n_Tait(5) = n_Tait(4) + n_Tait(1) (0 excess bonds), predicting unbound 5He and 5Li with zero parameters"
+      },
+      "bbn_mass8_gap": {
+        "status": "Derived",
+        "derivation_status": "derived",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
+        "basis_excerpt": "tait_a8_excess == 0",
+        "gloss": "proper 3-edge-colouring bond cap gives n_Tait(8) = 2 n_Tait(4) (0 excess bonds), predicting unbound 8Be threshold before repulsive Coulomb shift"
+      },
+      "fusion_li6_sign": {
+        "status": "Derived",
+        "derivation_status": "derived",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
+        "basis_excerpt": "tait_a6_excess == 2",
+        "gloss": "sign/topological excess (+2 bonds over 4He + d) derived; MeV bond-energy unit open"
+      },
+      "fusion_12rxn_signs": {
+        "status": "Derived",
+        "derivation_status": "derived",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
+        "basis_excerpt": "n_tait_exo_match == 9",
+        "gloss": "9/12 exothermic signs derived from parameter-free T3 bond count (0 false positives, 3 saturated-graph Q=0 ties requiring per-channel bond splitting)"
+      },
+      "dd_mirror_split_fcc": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
+        "basis_excerpt": "dq_dd_qou_fcc_mev",
+        "gloss": "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio with 3He+3He vs t+t derived; MeV magnitude evaluated conditionally on uniform-sphere r_0^{FCC} geometry"
+      },
+      "nn_scatt_sign_dichotomy": {
+        "status": "Derived",
+        "derivation_status": "derived",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
+        "basis_excerpt": "nn_scattering_length_dichotomy",
+        "gloss": "opposite signs a_t > 0 (confined bridge-rewrite bound state) vs a_s < 0 (Pauli-blocked sub-saddle virtual state) derived; fm scale open"
+      },
+      "nn_1s0_rebound_sign": {
+        "status": "Derived",
+        "derivation_status": "derived",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/Cushion.lean",
+        "basis_excerpt": "theorem resolvent_convex",
+        "gloss": "grazing attraction U'_eff(0) < 0 to hard-core repulsion F_rebound(y) > 0 sign flip derived from resolvent_convex; laboratory MeV crossover open"
+      },
+      "proton_polarizability_signs": {
+        "status": "Derived",
+        "derivation_status": "derived",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
+        "basis_excerpt": "proton_polarizabilities",
+        "gloss": "positivity of inward graph electric compliance -R'(0) > 0 and Tellegen gyrator inductance L_eff = gamma(q_0)^2 C > 0 derived; fm^3 spatial scale open"
+      },
+      "be8_wkb_width": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
+        "basis_excerpt": "be8_quasibound_resonance_width",
+        "gloss": "zero-parameter Gamow-Gurney-Condon WKB width from Form-B alpha_EM(q_0) and r_0^{FCC} conditional on measured Q_alpha^{AME} input and S_{alpha alpha} = 1"
+      },
+      "network_cycle_rank_jump": {
+        "status": "Derived",
+        "derivation_status": "derived",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/Cushion.lean",
+        "basis_excerpt": "theorem cushion_oneport_nogo",
+        "gloss": "passive Kirchhoff concavity ceiling (<=2, <=3) and non-abelian TL cycle-rank amplification [2]_q^3 > 8 derived; exact 12-strand K_4 weight-state ratio open"
+      },
+      "deconfinement_thresholds": {
+        "status": "Derived",
+        "derivation_status": "derived",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
+        "basis_excerpt": "q_N_nucleon_deconfinement_exact",
+        "gloss": "single-nucleon Reading-3 deconfinement edge q_N (h^2 = sqrt(3)-1), golden QGP degeneration q_gold = phi^{-2}, and universal electron chi_(2,1)(Delta_3)=0 derived; thermal q_eff(T) thermometer scale open"
+      },
+      "ew_cartan_sin2tw_boundary": {
+        "status": "Derived",
+        "derivation_status": "derived",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
+        "basis_excerpt": "electroweak_cartan_projection",
+        "gloss": "unification-boundary Cartan/hypercharge trace ratio sin^2(theta_W) = 3/8 derived on post-tau module trace tr_R; network RG running to M_Z open"
       }
     },
     "counts": {
       "Calibration": 3,
-      "Derived": 1,
+      "Derived": 12,
       "Selected": 4,
-      "Conditional": 13,
+      "Conditional": 14,
       "Unclassified": 6
     }
   },
