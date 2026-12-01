@@ -3,7 +3,6 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
 import QOU.MassTheory.EmCouplingBringZeroMode
 import HeckeTemperleyLieb.QIntegerCanonical
-import QOU.Core.QStep
 
 /-!
 # QOU.StandardModel.ElectroweakBringSchwingerBridge — Electroweak Analog of the Bring Genus
@@ -304,7 +303,8 @@ noncomputable def ewHabiroNorm (q : ℝ) : ℝ :=
   qIntBal q 2 / (8 * Real.pi)
 
 /-- The Habiro deformation parameter `ℏ_q = 1 - q⁻¹`. -/
-noncomputable def hbarQ (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd q⁻¹
+noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
+
 /-- **Electroweak self-consistency (fixed-point) relation** for the inverse weak-scale crossing
 count `α_v = 1 / N_v = m_p / v` at substrate parameter `q`:
 `1 / α_v = T_EW(q) - α_v · H · (1 - ℏ_q² · α_v)`. -/
