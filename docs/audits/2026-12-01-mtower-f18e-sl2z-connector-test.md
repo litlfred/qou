@@ -109,7 +109,7 @@ not in the table.
   sister's class.
 - The photon vertex V (trace 3) is the 4₁ class as a word (`ρ V = RL`, corpus). β_Bor = V³ has trace 18:
   hyperbolic, in the class of (RL)³.
-- The parabolic connectors are e, K₇, C0, Δ⁵ (trace +2) and Δ³ (trace −2).
+- The parabolic connectors are e, K₇, C0, σ₀σ₁, Δ⁵ (trace +2) and Δ³ (trace −2).
 - The elliptic connectors are σ₀, σ₁ and σ₀²σ₁⁻¹ (trace 1), and V, V³ and the binding full word
   (trace 0).
 - The hyperbolic connectors are μ (3) and K₅ (5).
