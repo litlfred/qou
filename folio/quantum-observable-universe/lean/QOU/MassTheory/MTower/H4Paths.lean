@@ -125,6 +125,7 @@ theorem P4_idem : mulNF (hh q) (P4 q) (P4 q) = P4 q := by
   simp [P4, X4, N4, len, Fin.sum_univ_succ]
   field_simp; ring
 
+omit h4 in
 theorem P4_P3 : mulNF (hh q) (P4 q) (P3 q) = P4 q := by
   rw [mulNF_eigen (hh q) q _ _ (P4_right q hq)]
   conv_rhs => rw [← one_smul K (P4 q)]
@@ -132,6 +133,7 @@ theorem P4_P3 : mulNF (hh q) (P4 q) (P3 q) = P4 q := by
   simp [P3, X3, N3, len, Fin.sum_univ_succ]
   field_simp; ring
 
+omit h4 in
 theorem P3_P4 : mulNF (hh q) (P3 q) (P4 q) = P4 q := by
   rw [mulNF_left_eigen (hh q) q _ _ (P4_left q hq)]
   conv_rhs => rw [← one_smul K (P4 q)]
@@ -139,6 +141,7 @@ theorem P3_P4 : mulNF (hh q) (P3 q) (P4 q) = P4 q := by
   simp [P3, X3, N3, len, Fin.sum_univ_succ]
   field_simp; ring
 
+omit h4 in
 theorem P3_idem : mulNF (hh q) (P3 q) (P3 q) = P3 q := by
   have hv : ∀ j, j ∉ S3set → P3 q j = 0 := by
     intro j hj; fin_cases j <;> simp_all [S3set, P3, X3]
@@ -174,11 +177,13 @@ def L2 : List (Fin 3) := [0, 0]
 def L3 : List (Fin 3) := [1, 0, 0, 1]
 def L4 : List (Fin 3) := [2, 1, 0, 0, 1, 2]
 
+omit h2 h3 h4 in
 theorem jm_P4 : act (hh q) (P4 q) L2 = q ^ 2 • P4 q ∧ act (hh q) (P4 q) L3 = q ^ 4 • P4 q ∧
     act (hh q) (P4 q) L4 = q ^ 6 • P4 q := by
   have e := act_eigen (hh q) q (P4 q) (P4_right q hq)
   exact ⟨e L2, e L3, e L4⟩
 
+omit h2 h3 h4 in
 theorem jm_Q4_L2 : act (hh q) (Q4 q) L2 = q ^ 2 • Q4 q := by
   unfold Q4
   rw [act_sub, act_eigen (hh q) q (P4 q) (P4_right q hq),
@@ -186,6 +191,7 @@ theorem jm_Q4_L2 : act (hh q) (Q4 q) L2 = q ^ 2 • Q4 q := by
     smul_sub]
   rfl
 
+omit h2 h3 h4 in
 theorem jm_Q4_L3 : act (hh q) (Q4 q) L3 = q ^ 4 • Q4 q := by
   unfold Q4
   rw [act_sub, act_eigen (hh q) q (P4 q) (P4_right q hq),
@@ -193,6 +199,7 @@ theorem jm_Q4_L3 : act (hh q) (Q4 q) L3 = q ^ 4 • Q4 q := by
     smul_sub]
   rfl
 
+set_option maxHeartbeats 4000000 in
 /-- The one computation: `X₃ L₄ = q⁻² X₃ + (q⁶ − q⁻²)(N₃/N₄) X₄`. -/
 theorem X3_L4 : act (hh q) (X3 q) L4 =
     (q⁻¹) ^ 2 • X3 q + ((q ^ 6 - (q⁻¹) ^ 2) * N3 q / N4 q) • X4 q := by
