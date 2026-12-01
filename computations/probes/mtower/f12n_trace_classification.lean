@@ -31,6 +31,7 @@ Proved here, sorry-free, standard axioms only.
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
@@ -548,5 +549,77 @@ theorem paper_colourWeight (q : K) (hq : q ≠ 0) (hd : q - q⁻¹ ≠ 0) (k : �
         rw [ih (m + 1) (by omega), ih m (by omega)]
         field_simp; ring
   exact key (k + 1)
+
+/-! ## §9 Does any paper structure force rank τ(V₁) = 2?  (lead's items (4)/(7))
+
+(a) **Braided** fibre functors: none at q⁴ ≠ 1. A braided functor to Vect sends the braiding
+c = λ·T (any normalisation λ) to a symmetric flip, so both eigenvalues λq and −λq⁻¹ square to 1.
+(b) **Unitary** (dagger, positive-definite) fibre functors: by Bichon–De Rijdt–Vaes
+(arXiv math/0502018, Cor. "moneqao", "largemult"; premise BDV), they are the A_o(F₁) with
+F₁F̄₁ = c·1, c < 0 for q > 0 (normalised |c| = 1) and Tr(F₁*F₁) = q + q⁻¹. The eigenvalues of
+F₁*F₁ are positive with product |det F₁|² = 1, so n ≤ Tr = [2]_q (`n_le_sum_of_prod_one`), and
+c < 0 with c^n = |det F₁|² > 0 forces n even (`even_of_neg_pow_pos`). With 2 ≤ n (EO), any
+q with [2]_q < 4 forces **n = 2** (`unitary_rank_two`); q₀ qualifies (`q0_qtwo_lt_four`).
+-/
+
+/-- AM–GM in the form needed: positive reals with product 1 sum to at least their number. -/
+theorem n_le_sum_of_prod_one {n : ℕ} (x : Fin n → ℝ) (hx : ∀ i, 0 < x i)
+    (hp : ∏ i, x i = 1) : (n : ℝ) ≤ ∑ i, x i := by
+  have hlog : ∑ i, Real.log (x i) = 0 := by
+    rw [← Real.log_prod Finset.univ x (fun i _ => (hx i).ne'), hp, Real.log_one]
+  have : ∑ i, Real.log (x i) ≤ ∑ i, (x i - 1) :=
+    Finset.sum_le_sum fun i _ => Real.log_le_sub_one_of_pos (hx i)
+  rw [hlog, Finset.sum_sub_distrib] at this
+  simpa using this
+
+/-- c < 0 and c^n > 0 (c^n = |det F|²) force n even. -/
+theorem even_of_neg_pow_pos {c : ℝ} (hc : c < 0) {n : ℕ} (h : 0 < c ^ n) : Even n := by
+  rcases Nat.even_or_odd n with he | ho
+  · exact he
+  · exact absurd h (not_lt.2 (Odd.pow_nonpos ho hc.le))
+
+/-- **Unitarity forces rank 2 whenever [2]_q < 4.** -/
+theorem unitary_rank_two (n : ℕ) (q : ℝ) (h2 : 2 ≤ n) (he : Even n)
+    (hle : (n : ℝ) ≤ q + q⁻¹) (h4 : q + q⁻¹ < 4) : n = 2 := by
+  have : (n : ℝ) < 4 := lt_of_le_of_lt hle h4
+  have hn : n < 4 := by exact_mod_cast this
+  obtain ⟨k, rfl⟩ := he
+  omega
+
+theorem q0_qtwo_lt_four : (110998 / 100000 : ℝ) + (110998 / 100000 : ℝ)⁻¹ < 4 := by norm_num
+
+/-- (a) A braided fibre functor needs (λq)² = 1 and (λq⁻¹)² = 1, hence q⁴ = 1. -/
+theorem braided_fibre_forces (q l : K) (hq : q ≠ 0) (h1 : (l * q) ^ 2 = 1)
+    (h2 : (l * q⁻¹) ^ 2 = 1) : q ^ 4 = 1 := by
+  have hl : l ^ 2 = q⁻¹ ^ 2 := by
+    have := h1; rw [mul_pow] at this
+    field_simp; linear_combination this
+  rw [mul_pow, hl] at h2
+  have h4 : q⁻¹ ^ 4 = 1 := by rw [← h2]; ring
+  have := congrArg (·⁻¹) h4
+  simpa [inv_pow] using this
+
+/-! ## §10 Further classes (lead's list) -/
+
+/-- dim HH₀(TL_n) = #{two-row shapes} = ⌊n/2⌋ + 1 (TL_n is the 2-row quotient of H_n). -/
+theorem TL_HH0_dim (n : ℕ) :
+    ((Finset.range (n + 1)).filter (fun j => 2 * j ≤ n)).card = n / 2 + 1 := by
+  have : (Finset.range (n + 1)).filter (fun j => 2 * j ≤ n) = Finset.range (n / 2 + 1) := by
+    ext j; simp only [Finset.mem_filter, Finset.mem_range]; omega
+  rw [this, Finset.card_range]
+
+/-- The derivative trace at z_D: W_111 has a SIMPLE zero at z_D, so d/dz tr_z |_{z_D} has a
+nonzero weight on the ℓ(λ) = 3 block. At generic q it is an ordinary trace (a point of the
+p(n)-dim space), a choice, not a modified trace. -/
+theorem W111_simple_zero (q z : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h4 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
+    W111 q 1 z (z ^ 2) = q ^ 2 * (q ^ 2 + 1) * (q - z) * (q ^ 3 / (q ^ 2 + 1) - z) / D3 q ∧
+    q - q ^ 3 / (q ^ 2 + 1) = q / (q ^ 2 + 1) := by
+  refine ⟨?_, ?_⟩
+  · rw [(markov_weights q z hq h2 h4).2.2]
+    unfold D3
+    generalize hP : q ^ 4 + q ^ 2 + 1 = P at *
+    generalize hQ : q ^ 2 + 1 = Q at *
+    field_simp; try (subst hP hQ; ring)
+  · field_simp; ring
 
 end F12n

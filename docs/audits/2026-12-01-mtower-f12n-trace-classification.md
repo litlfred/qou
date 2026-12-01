@@ -30,6 +30,11 @@ These are cited, not proved here.
   as cited by EO). The moduli of pairs with dim V = a has dimension ⌊a/2⌋.
 - **(U) Pivotal structures.** They form a torsor over Aut_⊗(Id) ≅ Hom(U_C, k^×) (EGNO). The
   universal grading group U_C = ℤ/2 itself is proved here.
+- **(BDV) Unitary fibre functors.** Bichon–De Rijdt–Vaes, arXiv math/0502018 (source read:
+  Thm "fiberao", Cor. "moneqao", Cor. "largemult"). The unitary fibre functors on SU_q(2) are, up
+  to isomorphism, the A_o(F₁) with F₁ ∈ GL(n, ℂ), F₁F̄₁ = c₁·1, and c/Tr(F*F) = c₁/Tr(F₁*F₁).
+  For q > 0, c < 0 and, normalised (|c| = 1), Tr(F₁*F₁) = q + q⁻¹. A continuous family first
+  appears once q + q⁻¹ ≥ 4.
 - **(SS) Semisimplicity at generic q.** By Tits deformation, H_n(q) ≅ ⊕_λ M_{d_λ}. This gives
   dim HH₀(H_n) = p(n) for every n. Lean covers n = 2 and n = 3.
 
@@ -47,7 +52,12 @@ These are cited, not proved here.
 | 3a | the twisted pivotal structure ε = −1 (loop value −[2]) | **the same normalised trace on every V₁^{⊗n}** | invisible to normalised states | (the Kauffman sign) | `twisted_pivotal_same_normalised`, `twisted_dim_neg` |
 | 4 | **ring states on K₀ = ℤ[V₁]** | [k+1]_δ, one for each δ (forced by δ; F12k) | affine line in δ; **positive iff δ ≥ 2** (proved for δ ≥ 2; the converse is cited, Chebyshev zeros) | δ = [2]_q | F12k `multiplicative_state_forced`; `qi_pos_mono`, `two_le_qtwo` |
 | 5 | **fibre functors** (EO / Bichon) | the dimension state δ = n = dim F(V₁), giving [k+1]_n | n ≥ 2 (n = 1 forces q² + q + 1 = 0); **n = 2: unique**; n = 3: unique (cosquare spectrum {μ, μ⁻¹, 1}); n ≥ 4: ⌊n/2⌋ − 1 continuous moduli, one state | n = 2 (τ, prop:spin-labels) | `Estd_fibre`, `fibre_dim_one`, `cosquare_det`, `dim2_cosquare_charpoly`, `E3_fibre`; F3e `KoideFibreDimension` |
+| 5a | **unitary (dagger, positive-definite) fibre functors** (BDV) | δ = n with n even and n ≤ [2]_q | **exactly one (n = 2) whenever [2]_q < 4, so at q₀** | — (hypothesis of `lem:su2-emergence-dagger-unitarity`) | `n_le_sum_of_prod_one`, `even_of_neg_pow_pos`, `unitary_rank_two`, `q0_qtwo_lt_four` |
+| 5b | **braided fibre functors** (into symmetric Vect) | — | **none at q⁴ ≠ 1** | — | `braided_fibre_forces` |
 | 6 | **symmetrising forms** on H_n | τ₀(c·), c ∈ Z(H_n)^× = traces with all W_λ ≠ 0 | torsor over (k^×)^{p(n)} | τ₀ | `H2_gram_det`, `H2_symmetrising_iff` |
+| 6b | derivative trace d/dz tr_z at z_D (lead, from an owner-reviewed paste) | an ordinary trace: W₁₁₁ has a simple zero at z_D, so its ℓ(λ) = 3 weight is nonzero | 1 (a choice) | **no** | `W111_simple_zero` |
+| 7 | traces on TL_n = H_n/(ℓ(λ) ≥ 3) | (HH₀ TL_n)*, the two-row characters | dim ⌊n/2⌋ + 1 | z_D factors through it | `TL_HH0_dim` |
+| 8 | σ-twisted traces on O_q(SU(2)) (twisted HH₀, σ = modular automorphism) | the Haar state; by Peter–Weyl and Woronowicz orthogonality it is tr(K·)/[k+1] on each End(V_k), i.e. **the normalised X = K pivotal trace** | the twisted HH₀ that carries the Haar state is cited (Hadfield–Krähmer), not re-checked | = the mass state | cited only |
 | 6a | normalised by the Markov property | **τ₀ is the unique Markov trace vanishing on T₁** | 1 | τ₀ = Molien (F12i) | `tau0_unique_markov` |
 
 On H₃ the Ocneanu weights are, in closed form:
@@ -114,7 +124,8 @@ with D = (q² + 1)(q⁴ + q² + 1).
   pivotal structure, no Markov trace, no symmetrising form and no ring state with δ ≠ ±2 gives
   2/3 at q ≠ ±1.
 - **Across the complete list, exactly one structure type yields X = 1 at generic q: a fibre
-  functor of dimension 2.** This is the class of the paper's τ, and it is unique up to
+  functor of dimension 2.** The "derivative trace" adds nothing here: it lies in the same
+  p(n)-dimensional space and is not Markov. This is the class of the paper's τ, and it is unique up to
   isomorphism: the cosquare has det 1 and trace −[2], so its spectrum is {−q, −q⁻¹}, which is
   distinct for q² ≠ 1 (Lean `dim2_cosquare_charpoly` + EO/Bourbaki). Its ordinary trace is the
   unique tracial state on End_Vect(τ(V₁)^{⊗3}) = M₈ (OpenStrandTraceUniqueness).
@@ -122,13 +133,22 @@ with D = (q² + 1)(q⁴ + q² + 1).
   axiom is the paper's fibre functor τ.
   - **(i)** dim τ(V₁) = 2. This is `prop:spin-labels`, but `lem:su2-emergence-dagger-unitarity`
     states it as a hypothesis. Dimension 2 is also the only fibre dimension giving 2/3 (F3e).
+    **New (§9): (i) is not independent.** The same lemma also assumes that the dagger on τ(V) is
+    a positive-definite Hermitian form preserved by the tensor structure, i.e. that τ is a
+    *unitary* fibre functor. By BDV, every unitary fibre functor has even rank n ≤ [2]_q. At q₀,
+    [2]_{q₀} = 2.0109 < 4, so n = 2 (Lean `unitary_rank_two`, `q0_qtwo_lt_four`). So (i) is
+    DERIVED from the lemma's unitarity hypothesis plus BDV. The plain axioms do not force rank 2
+    (F12m, #10643: Axiom 5 holds for every δ), and a braided fibre functor does not exist at
+    q⁴ ≠ 1 (`braided_fibre_forces`). The route that works is unitarity, not braiding. This
+    REDUCES the named premises by one and adds none.
   - **(ii)** The generation weight is evaluated on the fibre (post-τ) side, as a state on
     End_Vect rather than on End_C. This is F3e's layering question to the owner.
 - **The classification removes the "missing one or two" worry.** There is no unknown trace class
   that could give X = 1 by another route. What remains open is not "which trace?" but the single
   layering premise (ii). If the owner rules that the paper's observable layer (post-τ) covers the
-  generation norm, the τ row can leave Conditional, with dim τ(V) = 2 as its one cited
-  hypothesis. This is a card, not a change.
+  generation norm, the τ row can leave Conditional. Its cited hypothesis is then unitarity of τ
+  (the dagger hypothesis of `lem:su2-emergence-dagger-unitarity`), with dim τ(V) = 2 derived.
+  This is a card, not a change.
 
 ## The mass tower in this language (§8 of the Lean)
 
