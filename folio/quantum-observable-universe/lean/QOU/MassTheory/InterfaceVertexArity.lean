@@ -223,17 +223,29 @@ here, which is why nothing below is scope-(b).
 **Do not read this as `MarkovTraceMultiplicative`.** That models the **disjoint union**, and
 bean `qou-bsfg` exists because the two were once conflated. The *free* two-nucleon trace is a
 disjoint union (supports `{0,1}` and `{3,4}` share no strand); the *bonded* one is a connected
-sum (the bond reaches across strand 3). Different properties. -/
+sum (the bond reaches across strand 3). Different properties.
+
+`junctionRightRatio tRb tR0 b := tRb b / tR0 b` cancels the non-zero left-nucleon
+connected-sum factor `tL a` constructively (choice-free, `qou-9d8p`). -/
+noncomputable def junctionRightRatio (tRb tR0 : Nucleon → ℝ) (b : Nucleon) : ℝ :=
+  tRb b / tR0 b
+
+theorem eq_junctionRightRatio
+    {tL tRb tR0 : Nucleon → ℝ} (hL : ∀ a, tL a ≠ 0)
+    (f : Nucleon → Nucleon → ℝ)
+    (hf : ∀ a b, f a b = (tL a * tRb b) / (tL a * tR0 b)) (a b : Nucleon) :
+    f a b = junctionRightRatio tRb tR0 b := by
+  rw [hf, junctionRightRatio]
+  rcases eq_or_ne (tR0 b) 0 with h0 | h0
+  · simp [h0]
+  · rw [mul_div_mul_left _ _ (hL a)]
+
 theorem response_oneBody_of_junctionFactorisation
     {tL tRb tR0 : Nucleon → ℝ} (hL : ∀ a, tL a ≠ 0)
     (f : Nucleon → Nucleon → ℝ)
     (hf : ∀ a b, f a b = (tL a * tRb b) / (tL a * tR0 b)) :
-    ∃ g : Nucleon → ℝ, ∀ a b, f a b = g b := by
-  refine ⟨fun b => tRb b / tR0 b, fun a b => ?_⟩
-  rw [hf]
-  rcases eq_or_ne (tR0 b) 0 with h0 | h0
-  · simp [h0]
-  · rw [mul_div_mul_left _ _ (hL a)]
+    ∃ g : Nucleon → ℝ, ∀ a b, f a b = g b :=
+  ⟨junctionRightRatio tRb tR0, eq_junctionRightRatio hL f hf⟩
 
 /-- **The chain, end to end.** Junction factorisation ⇒ one-body ⇒ not sign-mixed. So the
 isospin pattern's failure is a *consequence* of the connected-sum structure of the two-nucleon
@@ -250,8 +262,7 @@ theorem no_signMixed_of_junctionFactorisation
     {f : Nucleon → Nucleon → ℝ}
     (hf : ∀ a b, f a b = (tL a * tRb b) / (tL a * tR0 b)) :
     ¬ SignMixed f :=
-  no_signMixed_of_rightDependent
-    (Classical.choose_spec (response_oneBody_of_junctionFactorisation hL f hf))
+  no_signMixed_of_rightDependent (eq_junctionRightRatio hL f hf)
 
 /-! ## The placement record: the sign is not a function of the channel -/
 
