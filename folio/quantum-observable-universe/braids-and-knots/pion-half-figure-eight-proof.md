@@ -14,10 +14,10 @@ $\rho(\sigma_1)$, with two distinct eigenvalues, would have invariant
 eigenlines contradicting irreducibility. So $Y$ is a non-scalar root of
 the separable polynomial $x^2 - c$, hence has eigenvalues $\pm\sqrt{c}$
 and $\det Y = -c$. Since $\det Y = (\det\rho(\sigma_1))^2\det\rho(\sigma_2) = -1$,
-we get $c = 1$: $\rho(\Delta^2) = I$.
+so $c = 1$ and $\rho(\Delta^2) = I$.
 
 **Step 2: the two braids agree on $V_{(2,1)}$.** From
-$\sigma_1\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2$ we have
+$\sigma_1\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2$ it follows that
 $\sigma_1^{-1}\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2^{-1}$, so in $B_3$
 $$
   \beta_6 = (\sigma_1\sigma_2)^2\sigma_2\sigma_1

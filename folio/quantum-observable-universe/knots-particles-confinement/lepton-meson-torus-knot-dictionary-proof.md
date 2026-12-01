@@ -6,7 +6,7 @@ The :refterm[meson]{#categorical-meson} assignment uses the quark flavour–lept
 - $K$: $\bar{u}s = 3 + 5 = 8$
 - $\phi$: $s\bar{s} = 5 + 5 = 10$; $\eta$ sits at the same rung but is an $\mathrm{SU}(3)_{\mathrm{f}}$-octet mixture of $u\bar{u}$, $d\bar{d}$ and $s\bar{s}$ rather than pure $s\bar{s}$
 
-The meson's braid word is the Hopf class $\sigma_0^{\pm 2} \in B_2$ ([meson](#def:categorical-meson)), with normal forms $\sigma_0^2 = \mathbf{1} + h\sigma_0$ and $\sigma_0^{-2} = (1+h^2)\mathbf{1} - h\sigma_0$ in $H_2(q)$. The label sums above index the meson rows; they are not crossing counts of the word.
+The meson's braid word is the Hopf class $\sigma_0^{\pm 2} \in B_2$ (:refterm[meson]{#categorical-meson}), with normal forms $\sigma_0^2 = \mathbf{1} + h\sigma_0$ and $\sigma_0^{-2} = (1+h^2)\mathbf{1} - h\sigma_0$ in $H_2(q)$. The label sums above index the meson rows; they are not crossing counts of the word.
 
 ## Lepton and meson words
 

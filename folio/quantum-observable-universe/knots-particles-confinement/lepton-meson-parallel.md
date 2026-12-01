@@ -1,6 +1,6 @@
 Within the preserved two-strand torus-knot comparison model, leptons and mesons occupy dual positions in the Hecke hierarchy (whereas the primary three-strand charged-lepton ladder closes odd three-braids in $B_3$ to the two-component links $2^2_1 = T(2,2)$, $4^2_1 = T(2,4)$, and $5^2_1$ Whitehead). In the two-strand comparison tower, both sectors are indexed by the torus-knot family $T(2,n)$, participate in a mass-ratio tower governed by hyperbolic volume, and feature the winding transition $3 \to 5$ (two-strand :refterm[electron]{#electron-knot} $\to$ muon; $d$-quark $\to$ $s$-quark).
 
-The meson word is the Hopf class $\sigma_0^{\pm 2} \in B_2$ ([meson](#def:categorical-meson)), so both sectors now sit in the same two-strand family $\sigma_0^n \in H_2(q)$: the lepton at odd $n$, the meson at $n = \pm 2$.
+The meson word is the Hopf class $\sigma_0^{\pm 2} \in B_2$ (:refterm[meson]{#categorical-meson}), so both sectors now sit in the same two-strand family $\sigma_0^n \in H_2(q)$: the lepton at odd $n$, the meson at $n = \pm 2$.
 
 ## The two-strand torus-knot comparison dictionary
 
