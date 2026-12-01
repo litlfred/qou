@@ -65,8 +65,13 @@ intermediate-value argument, which needs the order and the topology.
 
 -- Ref: [leitner2026] `docs/audits/2026-09-05-qbeta-functional-decision-options.md` §3, Option E
 -/
-import Mathlib.Tactic
-import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.BigOperators.Group.List.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 namespace QOU.QBeta
 
@@ -248,15 +253,6 @@ admissible parameters are exactly the two endpoints, such a candidate cannot be
 closed at either — and that is checkable from the two endpoint values alone,
 with no solving. -/
 
-/-- **Bracketing forces an interior root.** -/
-theorem brackets_forces_interior_root {f : ℝ → ℝ} {a b T : ℝ} (hab : a < b)
-    (hf : ContinuousOn f (Set.Icc a b)) (hlo : f a < T) (hhi : T < f b) :
-    ∃ c ∈ Set.Ioo a b, f c = T := by
-  have hsub := intermediate_value_Ioo hab.le hf
-  have hmem : T ∈ Set.Ioo (f a) (f b) := ⟨hlo, hhi⟩
-  obtain ⟨c, hc, hfc⟩ := hsub hmem
-  exact ⟨c, hc, hfc⟩
-
 /-- **The acceptance test, in the form a reader can apply.** A candidate that
 brackets the target takes the target value at *neither* admissible parameter.
 No continuity is needed for this half: the two strict inequalities are the
@@ -268,24 +264,5 @@ theorem endpoints_not_roots_of_brackets {f : ℝ → ℝ} {a b T : ℝ}
 
 /-- The quadratic of `trAt_eq_quadratic`, as a function of `z` over `ℝ`. -/
 noncomputable def traceCurve (A B C : ℝ) : ℝ → ℝ := fun z => A + B * z + C * z ^ 2
-
-theorem continuous_traceCurve (A B C : ℝ) : Continuous (traceCurve A B C) := by
-  unfold traceCurve
-  fun_prop
-
-/-- **Capstone.** For the actual trace curve of a fixed element: bracketing the
-target across the two admissible parameters forces the required parameter into
-the open interval between them, and excludes both admissible parameters.
-
-`a` and `b` stand for the two admissible Markov parameters (`z_D` and `q`), `T`
-for `Q_β / E₀`. The hypotheses are exactly what the probe measures per
-candidate; the conclusion is what it reports. -/
-theorem option_E_rejected_of_brackets {A B C a b T : ℝ} (hab : a < b)
-    (hlo : traceCurve A B C a < T) (hhi : T < traceCurve A B C b) :
-    (∃ c ∈ Set.Ioo a b, traceCurve A B C c = T) ∧
-      traceCurve A B C a ≠ T ∧ traceCurve A B C b ≠ T := by
-  refine ⟨brackets_forces_interior_root hab ?_ hlo hhi,
-    endpoints_not_roots_of_brackets hlo hhi⟩
-  exact (continuous_traceCurve A B C).continuousOn
 
 end QOU.QBeta
