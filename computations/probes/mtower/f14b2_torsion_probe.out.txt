@@ -8,15 +8,14 @@ q0 = 1.109978582751380807591669; mirror d -> -h - d; k = 1 by the TL route (per-
           pp        T2: t_1 =   -0.998667501  c_1 =   -0.166907252  wr =    24  sig(coupler) = 9  rho_1 = R^/prod R^ = 0.826211024  ln rho = -0.190905  Delta|t| = 0.572975
           pp     chain: t_1 =   -0.956557672  c_1 =    -1.71701823  wr =    15  sig(coupler) = 4  rho_1 = R^/prod R^ = 1.54276106  ln rho = 0.433574  Delta|t| = 0.530865
           pp  complete: identical to an earlier word (chain = complete for pairs); counted once
-          pp  Brunnian: t_1 =   -0.720591159  c_1 =   -0.170690409  wr =     6  sig(coupler) = 0  rho_1 = R^/prod R^ = 0.99972556  ln rho = -0.000274478  Delta|t| = 0.294898
+          pp  f2c-bond: t_1 =   -0.720591159  c_1 =   -0.170690409  wr =     6  sig(coupler) = 0  rho_1 = R^/prod R^ = 0.99972556  ln rho = -0.000274478  Delta|t| = 0.294898
       pn(2H)        T1: t_1 =   -0.998107614  c_1 =    0.268024814  wr =    22  sig(coupler) = 9  rho_1 = R^/prod R^ = 0.74549417  ln rho = -0.293708  Delta|t| = 0.64428
       pn(2H)        T2: t_1 =   -0.998107614  c_1 =    0.268024814  wr =    22  sig(coupler) = 9  rho_1 = R^/prod R^ = 0.74549417  ln rho = -0.293708  Delta|t| = 0.64428
       pn(2H)     chain: t_1 =   -0.920976996  c_1 =    -1.72249217  wr =    13  sig(coupler) = 4  rho_1 = R^/prod R^ = 1.23874682  ln rho = 0.2141  Delta|t| = 0.567149
       pn(2H)  complete: identical to an earlier word (chain = complete for pairs); counted once
-      pn(2H)  Brunnian: t_1 =   -0.631618557  c_1 =    0.433156137  wr =     4  sig(coupler) = 0  rho_1 = R^/prod R^ = 0.997048322  ln rho = -0.00295604  Delta|t| = 0.277791
+      pn(2H)  f2c-bond: t_1 =   -0.631618557  c_1 =    0.433156137  wr =     4  sig(coupler) = 0  rho_1 = R^/prod R^ = 0.997048322  ln rho = -0.00295604  Delta|t| = 0.277791
           nn        T1: t_1 =   -0.997312813  c_1 =    0.705111925  wr =    20  sig(coupler) = 9  rho_1 = R^/prod R^ = 0.677148395  ln rho = -0.389865  Delta|t| = 0.71535
           nn        T2: t_1 =   -0.997312813  c_1 =    0.705111925  wr =    20  sig(coupler) = 9  rho_1 = R^/prod R^ = 0.677148395  ln rho = -0.389865  Delta|t| = 0.71535
           nn     chain: t_1 =   -0.858413773  c_1 =    -1.72542248  wr =    11  sig(coupler) = 4  rho_1 = R^/prod R^ = 0.986280013  ln rho = -0.013815  Delta|t| = 0.57645
           nn  complete: identical to an earlier word (chain = complete for pairs); counted once
-          nn  Brunnian: t_1 =   -0.522151969  c_1 =     1.03885007  wr =     2  sig(coupler) = 0  rho_1 = R^/prod R^ = 0.997048322  ln rho = -0.00295604  Delta|t| = 0.240189
-     pnn(3H)        T1: t_1 =   -0.999999971  c_1 =    0.479539092  wr =    59  sig(coupler) = 28  rho_1 = R^/prod R^ = 0.489134807  ln rho = -0.715117  Delta|t| = 0.670127
+          nn  f2c-bond: t_1 =   -0.522151969  c_1 =     1.03885007  wr =     2  sig(coupler) = 0  rho_1 = R^/prod R^ = 0.997048322  ln rho = -0.00295604  Delta|t| = 0.240189

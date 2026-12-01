@@ -31,7 +31,23 @@ import f10j_unframed_rerun_probe as U  # noqa: E402
 mp, C, F2C = P.mp, P.C, P.F2C
 q, h = P.q, P.h
 SETS = {"pp": "pp", "pn(2H)": "pn", "nn": "nn", "pnn(3H)": "pnn", "ppn(3He)": "ppn", "pnpn(4He)": "pnpn"}
-COUPLERS = ("T1", "T2", "chain", "complete", "Brunnian")
+COUPLERS = ("T1", "T2", "chain", "complete", "B3-Bor", "B3-Com", "B4-Com", "B4-sub", "f2c-bond")
+# F9c cable words (PR #10576, f9c_brunnian_probe.py): (gen, +-1) on cables; A(a) = X_a^2, comm(x, y) = x y x^-1 y^-1
+def _inv(w):
+    return [(g, -sg) for g, sg in reversed(w)]
+
+
+def _A(a):
+    return [(a, 1), (a, 1)]
+
+
+def _comm(x, y):
+    return x + y + _inv(x) + _inv(y)
+
+
+F9C = {"B3-Bor": (3, [(0, 1), (1, -1)] * 3), "B3-Com": (3, _comm(_A(0), _A(1))),
+       "B4-Com": (4, _comm(_comm(_A(0), _A(1)), _A(2))), "B4-sub": (4, [(0, 1), (1, -1)] * 3)}
+H1_SKIP = {("pp", "T2"), ("pn(2H)", "T2"), ("nn", "T2"), ("pnn(3H)", "B3-Com"), ("ppn(3He)", "B3-Com")}  # equal elements
 W3 = {"p": F2C.WP, "n": F2C.WN}
 
 
@@ -68,13 +84,23 @@ def coupler_word(kind, s):
     elif kind == "complete":
         seq = {2: [0], 3: [0, 3, 0], 4: [0, 3, 6, 0, 3, 0]}[A]
         coup = [x for a in seq for x in C.R33(a)]
-    elif kind == "Brunnian":  # f2c nucleus_word, cell P: bond V(3j-1)^3 before nucleon j
-        w = []
+    elif kind in F9C:
+        m, cw = F9C[kind]
+        if m != A:
+            return None
+        coup = []
+        for g, sg in cw:  # f9c cable(): X_g = R33(3g), X_g^-1 = reversed inverse letters
+            X = C.R33(3 * g)
+            coup += X if sg == 1 else [C.SINV(gg) for _, _, gg in reversed(X)]
+    elif kind == "f2c-bond":  # f2c nucleus_word, cell P: bond V(3j-1)^3 before nucleon j
+        w, coup = [], []
         for j, Y in enumerate(s):
             if j > 0:
-                w += [C.SIG(3 * j - 1), C.SINV(3 * j)] * 3
+                bd = [C.SIG(3 * j - 1), C.SINV(3 * j)] * 3
+                w += bd
+                coup += bd
             w += U.shifted(W3[Y], 3 * j)
-        return w, [], n
+        return w, coup, n
     return base + coup, coup, n
 
 
@@ -90,12 +116,22 @@ def signature_of(braid_word, n):
             gens.append(-(g + 1))
         else:
             return None
-    if not gens:
-        return 0
-    V = S.ClosedBraid(gens).seifert_matrix()
-    m = len(V)
-    M = [[Fraction(V[i][j] + V[j][i]) for j in range(m)] for i in range(m)]
-    return inertia(M)
+    tot = 0
+    used = sorted(set(abs(x) for x in gens))
+    runs, cur = [], []
+    for u in used:  # split components: maximal runs of consecutive generator indices
+        if cur and u != cur[-1] + 1:
+            runs.append(cur)
+            cur = []
+        cur.append(u)
+    if cur:
+        runs.append(cur)
+    for run in runs:
+        sub = [(abs(x) - run[0] + 1) * (1 if x > 0 else -1) for x in gens if abs(x) in run]
+        V = S.ClosedBraid(sub).seifert_matrix()
+        m = len(V)
+        tot += inertia([[Fraction(V[i][j] + V[j][i]) for j in range(m)] for i in range(m)])
+    return tot
 
 
 def inertia(M):
@@ -182,7 +218,10 @@ def main():
     print("\n== bound words, k = 1 ==")
     for sn, s in SETS.items():
         for kind in COUPLERS:
-            word, coup, n = coupler_word(kind, s)
+            cw = coupler_word(kind, s)
+            if cw is None:
+                continue
+            word, coup, n = cw
             key = tuple((mp.nstr(d / h, 6), g) for c, d, g in word)
             if key in seen:
                 print(f"  {sn:>10} {kind:>9}: identical to an earlier word (chain = complete for pairs); counted once")
@@ -196,8 +235,7 @@ def main():
             row = dict(set=sn, kind=kind, t=t, c=mp.log(r / rb), wr=wr(word), rho=r / Rp,
                        dt=abs(t) - mp.fsum(abs(piece[Y]["t"]) for Y in s) / len(s),
                        dwr=abs(wr(word)) - sum(abs(piece[Y]["wr"]) for Y in s),
-                       sig=signature_of(coup, n) if kind not in ("Brunnian",) else signature_of(
-                           [x for j in range(1, len(s)) for x in [C.SIG(3 * j - 1), C.SINV(3 * j)] * 3], n))
+                       sig=signature_of(coup, n), h1=(sn, kind) not in H1_SKIP)
             rows.append(row)
             print(f"  {sn:>10} {kind:>9}: t_1 = {e(t, 9):>14}  c_1 = {e(row['c'], 9):>14}  wr = {str(row['wr']):>5}  "
                   f"sig(coupler) = {row['sig']}  rho_1 = R^/prod R^ = {e(row['rho'], 9)}  ln rho = {e(mp.log(row['rho']), 6)}  "
@@ -205,6 +243,9 @@ def main():
 
     print(f"\n== H1: Spearman rank correlation vs ln rho_1 over {len(rows)} distinct bound words "
           f"(one-sided permutation p, 1e5 perms, seed 20261201) ==")
+    rows_all = rows
+    rows = [r for r in rows_all if r["h1"]]
+    print(f"  (equal braid elements counted once: {sorted(H1_SKIP)} printed above, not ranked)")
     y = [mp.log(r["rho"]) for r in rows]
     for lab, x in (("|t_1| (PRIMARY)", [abs(r["t"]) for r in rows]), ("Delta|t_1|", [r["dt"] for r in rows]),
                    ("|c_1|", [abs(r["c"]) for r in rows]), ("|wr|", [abs(r["wr"]) for r in rows]),
@@ -217,7 +258,7 @@ def main():
 
     print("\n== H2: pp / pn / nn order by |t_1| vs by rho_1, per coupler ==")
     for kind in COUPLERS:
-        pr = [r for r in rows if r["kind"] == kind and r["set"] in ("pp", "pn(2H)", "nn")]
+        pr = [r for r in rows_all if r["kind"] == kind and r["set"] in ("pp", "pn(2H)", "nn")]
         if len(pr) < 3:
             continue
         by_t = [r["set"] for r in sorted(pr, key=lambda r: -abs(r["t"]))]
@@ -227,8 +268,10 @@ def main():
 
     print("\n== H3: 3H vs 3He ==")
     for kind in COUPLERS:
-        a = next(r for r in rows if r["kind"] == kind and r["set"] == "pnn(3H)")
-        b = next(r for r in rows if r["kind"] == kind and r["set"] == "ppn(3He)")
+        a = next((r for r in rows_all if r["kind"] == kind and r["set"] == "pnn(3H)"), None)
+        b = next((r for r in rows_all if r["kind"] == kind and r["set"] == "ppn(3He)"), None)
+        if a is None or b is None:
+            continue
         print(f"  {kind:>9}: t_1 {e(a['t'], 8)} vs {e(b['t'], 8)}  c_1 {e(a['c'], 8)} vs {e(b['c'], 8)}  "
               f"wr {a['wr']} vs {b['wr']}  rho {e(a['rho'], 6)} vs {e(b['rho'], 6)}")
 
@@ -265,7 +308,7 @@ def main():
         out = []
         for sn in ("pp", "pn(2H)", "nn"):
             s = SETS[sn]
-            for kind in ("T1", "T2", "chain", "Brunnian"):
+            for kind in ("T1", "chain", "f2c-bond"):
                 word, _, n = coupler_word(kind, s)
                 j1, jb = J(word, k, n), J(mirror(word), k, n)
                 t = (j1 - jb) / (abs(j1) + abs(jb))
