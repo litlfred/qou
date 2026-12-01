@@ -1,0 +1,75 @@
+From afcfd0559b1010617eb7560e26a7211bedef8fab Mon Sep 17 00:00:00 2001
+From: claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 09:15:33 +0000
+Subject: [PATCH 2/2] compose-docs: a shell leaves out the host's provenance
+ logs
+
+Owner ruling 2026-12-01, "2B". A shell copies the host's assets/ as chrome,
+which included assets/prov/*.prov.jsonld: the host's PROV logs of its own
+work, under the old shared @base https://litlfred.github.io/folio/. On qou's
+site they minted 149 IRIs on another site (check-site-iris foreign-base).
+They are not chrome; a shell now leaves assets/prov/ out, and the host's own
+whole-site build keeps them.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EucfRoMQB5ovb298uxMRvb
+---
+ scripts/compose-docs.ts            | 12 +++++++++++-
+ scripts/tests/compose-docs.test.ts |  4 ++++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/scripts/compose-docs.ts b/scripts/compose-docs.ts
+index 8463ed3c..99481fc5 100644
+--- a/scripts/compose-docs.ts
++++ b/scripts/compose-docs.ts
+@@ -906,6 +906,16 @@ export interface ComposeOptions {
+ }
+ 
+ /** Is `rel` part of the site's chrome — Jekyll machinery or a static asset — rather than a page? */
++/**
++ * The host's provenance logs, `assets/prov/<id>.prov.jsonld` (`prov-qaqc.ts`):
++ * PROV traces of the host's own work, not chrome. A shell carried them onto
++ * every site it framed, where their `@base` (the old shared
++ * `https://litlfred.github.io/folio/`) minted IRIs that site does not own
++ * (check-site-iris on qou, 2026-12-01: 149 `foreign-base`; owner ruling "2B":
++ * stop publishing them there). They stay on the host's own, whole-site build.
++ */
++export const isHostProvenance = (rel: string): boolean => /^assets[\\/]prov[\\/]/.test(rel);
++
+ export const isChrome = (rel: string): boolean => {
+   const first = rel.split(/[\\/]/)[0]!;
+   return first.startsWith("_") || first === "assets";
+@@ -932,7 +942,7 @@ export function compose(out: string, repo = REPO, opts: ComposeOptions = {}): Co
+ 
+   for (const [i, layer] of layers.entries()) {
+     for (const rel of filesUnder(layer.dir)) {
+-      if (opts.shell && !isChrome(rel)) continue;
++      if (opts.shell && (!isChrome(rel) || isHostProvenance(rel))) continue;
+       const isOverlay = i > 0;
+       // Withheld BEFORE anything else touches `rel`, so a staging-only page
+       // cannot be recorded as supplied, overridden or added. A report that
+diff --git a/scripts/tests/compose-docs.test.ts b/scripts/tests/compose-docs.test.ts
+index bcad49c5..cf1ea047 100644
+--- a/scripts/tests/compose-docs.test.ts
++++ b/scripts/tests/compose-docs.test.ts
+@@ -40,6 +40,7 @@ import {
+   docsLayers,
+   instanceStub,
+   isChrome,
++  isHostProvenance,
+   isWithheld,
+   mergeConfig,
+   OUTPUT_LAYER_SUFFIX,
+@@ -702,6 +703,9 @@ describe("--shell: the chrome only", () => {
+       const gen = paths.filter((p) => /^_includes[\\/]generated[\\/]/.test(p));
+       expect(gen.length).toBeGreaterThan(0);
+       for (const g of gen) expect(readFileSync(join(out, g), "utf-8")).toBe("");
++      // The host's provenance logs are not chrome (owner ruling 2026-12-01, 2B).
++      expect(paths.filter(isHostProvenance)).toEqual([]);
++      expect(existsSync(join(out, "assets", "prov"))).toBe(false);
+     } finally {
+       rmSync(out, { recursive: true, force: true });
+     }
+-- 
+2.43.0
+
