@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
-updated_at: 2026-12-01T09:02:37Z
+updated_at: 2026-12-01T09:46:02Z
 parent: qou-s028
 ---
 
@@ -84,3 +84,10 @@ Lean photonVertex_velocity_sq: u² = (q−q⁻¹)² ω² for σ1σ2⁻¹ on V_(2
 ## 2026-12-01 — U1 opened (#10581); #10520 ready
 U1: def:q-step + QOU/Core/QStep.lean name Δ₊ = q−1, Δ₋ = ħ_q, h = q−q⁻¹, [n]_q and their relations; six sites (ħ_q, q-connection, c_q, Jackson, Kelvin, q-heat kernel) cite it; no value changes. Flagged: q-heat-kernel uses h for ln q. U2 (84 local Lean copies) next tranche; U3 = bean qou-pa4q. #10520 (photon cone speed, single-knot pressure) merged main, Lean re-checked, ready. Site rebuild after #10496 pushed gh-pages (exit 0). Step (1) OPEN.
 Tooling: quoted the YAML titles of 9 beans (qou-cpgt, qou-hvis, qou-splp, qou-sbpl, qou-rgy5, qou-rtec, qou-bbr4, qou-bwtf, qou-qstp, qou-abvn) whose unquoted ': ' broke the beans CLI for every command; text unchanged.
+
+## 2026-12-01 — U1 merged (#10581), #10520 merged, U2 part 1 merged (#10614)
+- Owner: fix the h collision → q-heat-kernel-peter-weyl now writes the logarithmic step as ln q (λ avoided: partitions).
+- U2 part 1 (#10614, merge f67a4e92922): 59 modules' local ħ_q / q−q⁻¹ now are QStep.stepBwd / stepTwo; QStep steps are abbrev (pilot: E0MuonUnit needs it); ChainTraceFactor needed one extra unfold. Verified from source in a shadow against the restored snapshot; no migration error.
+- Sibling module QStepIdentities (dPlus/dMinus/hStep) is in the held 19.
+- Held 19 (need restructured libs MathlibExt…BraidKnotOctonion, no current oleans): branch claude/q-step-lean-migration-rest-2026-12-01; owner V1 build running in background (log scratchpad v1.log).
+- Infra: restored lake cache predates the Q3 restructure; 7 libs have no/partial oleans here.
