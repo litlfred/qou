@@ -30,13 +30,12 @@ Degree rule, calibrated here: the outer Newton slopes at ∞ are 2a_max and −2
 
 ## Results
 
-**Recursions (lower bound so far).** At q = 2 there is no recursion of order ≤ 8:
-- for p or n within K = 210;
-- for any single lift word a–f within K = 247.
-
-This is exact over GF(P). It excludes every (r, D) with (r+1)(D+1) ≤ K − r − 10, modulo the specialisation caveat: a
-recursion over ℚ(q) could reduce to zero at (q = 2, P), which is unlikely but possible. The run continues to K = 450.
-F16n's a priori bound is ~10²¹ (Garoufalidis–Lê), so it gives no useful K.
+**Recursions: none found; final lower bound at K = 450** (owner card "Record, finish 450"; q = 2, P = 1073741789,
+file `f10n_guess_K450.out.txt`, table `f10n_jk_lift_q2_P1073741789.txt`). No recursion of order ≤ 8 exists for p, n or
+any single lift word a–f with (r+1)(D+1) ≤ K − r − 10. That excludes z-degree D ≤ 219, 145, 108, 86, 71, 61, 53, 47 for
+order r = 1, …, 8 respectively. The exclusion is exact over GF(P), modulo the specialisation caveat: a recursion over ℚ(q)
+could reduce to zero at (q = 2, P), which is unlikely but possible, and no second (q, P) was run, per the owner's card.
+F16n's a priori bound is ~10²¹ (Garoufalidis–Lê), so it gives no useful K. Compute stopped here, as instructed.
 
 **Newton slopes via q-degrees (exact for k = 1..20, verified at every k).**
 
@@ -63,7 +62,7 @@ here none is.
 
 ## Open
 
-- The minimal recursion order and z-degree of p and n. F16n's lower bounds are r ≥ 2 and D ≥ 22 (p), 26 (n); this
-  front's exact exclusion is above. If the recursion has order 4–8 with D ≈ 40–60, it needs K ≈ 250–500 colours
-  (F16n's heuristic). The q = 2 run is at k ≈ 330.
+- The minimal recursion order and z-degree of p and n. F16n's lower bounds are r ≥ 2 and D ≥ 22 (p), 26 (n). This
+  front's exact exclusion at K = 450 is stated above. F16n's heuristic (order 4–8, D ≈ 40–60) is already excluded up to
+  D ≤ 47–86 for r ≤ 8. The recursion is therefore larger than that heuristic, or of order > 8.
 - The interior slopes. The degree route cannot see them; only an accepted recursion can.
