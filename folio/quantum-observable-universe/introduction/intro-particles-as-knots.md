@@ -104,7 +104,9 @@ $$
 $$
 
 an element of $H_3(q)$, the Iwahori–Hecke algebra of three-strand braids: the identity together with the elementary crossings $\sigma_0$,
-$\sigma_1$ and the pair-production vertex $\sigma_0\sigma_1^{-1}$. This is what lets light build matter:
+$\sigma_1$ and the pair-production vertex $\sigma_0\sigma_1^{-1}$. So $\gamma$ lies on the affine
+$3$-plane $1 + W$ through the identity, with $(\varphi_0, \varphi_1, \varphi_{01})$ linear
+coordinates on $W = \mathrm{span}(\sigma_0, \sigma_1, \sigma_0\sigma_1^{-1})$; $W$ is the tangent space at $1$ of the photon family, where infinitesimal photons multiply by adding their weights. This is what lets light build matter:
 when two photons meet, their terms multiply out under the quadratic
 relation and reach every operator of a six-element basis of
 $H_3(q)$ ([pair production](#prop:gamma-gamma-generates-particles)).
