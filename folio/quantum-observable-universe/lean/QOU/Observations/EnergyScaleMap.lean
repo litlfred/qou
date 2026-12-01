@@ -240,7 +240,7 @@ theorem carrier_mul_sq (V q : ℝ) (hq : 1 < q) :
     V / hbarQ q ^ 2 * (q - 1) ^ 2 = V * q ^ 2 := by
   have hq0 : q ≠ 0 := by positivity
   have hq1 : q - 1 ≠ 0 := sub_ne_zero.2 (ne_of_gt hq)
-  unfold hbarQ QOU.QBeta.E0WeightAllWords.hbarQ
+  unfold hbarQ QOU.QBeta.E0WeightAllWords.hbarQ QOU.Core.QStep.stepBwd
   have : (1 : ℝ) - q⁻¹ = (q - 1) / q := by field_simp
   rw [this]
   field_simp
@@ -363,7 +363,7 @@ theorem carrier_const_mem_of_rational (K : Subfield ℝ) (a b c d : K[X]) (hc : 
     have hq1 : q - 1 ≠ 0 := sub_ne_zero.2 (ne_of_gt hq)
     simp only [Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_sub, Polynomial.map_X,
       Polynomial.map_one, eval_mul, eval_pow, eval_sub, eval_X, eval_one]
-    unfold hbarQ QOU.QBeta.E0WeightAllWords.hbarQ at e
+    unfold hbarQ QOU.QBeta.E0WeightAllWords.hbarQ QOU.Core.QStep.stepBwd at e
     have : (1 : ℝ) - q⁻¹ = (q - 1) / q := by field_simp
     rw [this] at e
     field_simp at e

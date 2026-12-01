@@ -278,7 +278,7 @@ theorem habiro_skein_parameter_hierarchy_of_one_lt (q : R) (hq1 : 1 < q) :
   have hqne : q ≠ 0 := ne_of_gt hq0
   have hqsub : 0 < q - 1 := sub_pos.mpr hq1
   have hhbar_pos : 0 < hbarQ q := by
-    unfold hbarQ
+    unfold hbarQ QOU.Core.QStep.stepBwd
     have : 1 - q⁻¹ = (q - 1) / q := by field_simp
     rw [this]
     exact div_pos hqsub hq0
