@@ -151,7 +151,8 @@ def Qbeta(q, me=m_e):
 
 assert abs(eps_V3(q0) - eps_factored(q0)) < mpf("1e-70"), "eps factorisation fails"
 Qp = Qbeta(q0)
-assert abs(Qp - mpf("0.3254339287346917072909656")) < mpf("1e-24"), Qp
+_MP_SUBSTRATE = json.loads((ROOT / "computations" / "m-p-substrate-identity-50dps.witness.json").read_text())
+assert abs(Qp - mpf(_MP_SUBSTRATE["data"]["predictions"]["Q_beta_MeV"])) < mpf("1e-24"), Qp  # read, not retyped
 F_req = Q_EXP / Qp
 links = dict(
     h_prefactor=h0,
