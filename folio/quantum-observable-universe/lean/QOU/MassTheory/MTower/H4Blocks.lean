@@ -716,7 +716,7 @@ variable (h31 : D31 q ≠ 0) (h211 : D211 q ≠ 0)
 include h31 in
 /-- **`E₃₁² = E₃₁`.** -/
 theorem E31_idem : mulNF (q - q⁻¹) (E31 q) (E31 q) = E31 q := by
-  conv_lhs => rw [show E31 q = (D31 q)⁻¹ • N31_4 q q⁻¹ from rfl]
+  show mulNF (q - q⁻¹) (E31 q) ((D31 q)⁻¹ • N31_4 q q⁻¹) = E31 q
   rw [mulNF_smul_right, mul_N31 q hq, chain4 _ _ _ _ _ _ _ (E31_eigen q hq), smul_smul]
   conv_rhs => rw [← one_smul K (E31 q)]
   congr 1
@@ -727,7 +727,7 @@ theorem E31_idem : mulNF (q - q⁻¹) (E31 q) (E31 q) = E31 q := by
 include h211 in
 /-- **`E₂₁₁² = E₂₁₁`.** -/
 theorem E211_idem : mulNF (q - q⁻¹) (E211 q) (E211 q) = E211 q := by
-  conv_lhs => rw [show E211 q = (D211 q)⁻¹ • N211_4 q q⁻¹ from rfl]
+  show mulNF (q - q⁻¹) (E211 q) ((D211 q)⁻¹ • N211_4 q q⁻¹) = E211 q
   rw [mulNF_smul_right, mul_N211 q hq, chain4 _ _ _ _ _ _ _ (E211_eigen q hq), smul_smul]
   conv_rhs => rw [← one_smul K (E211 q)]
   congr 1
@@ -745,6 +745,13 @@ theorem E211_E31 : mulNF (q - q⁻¹) (E211 q) (E31 q) = 0 := by
   rw [E31, mulNF_smul_right, mul_N31 q hq, chain4 _ _ _ _ _ _ _ (E211_eigen q hq)]
   simp
 
+omit h31 h211 in
+/-- `D₃₁ = q⁶ D₂₁₁`. -/
+theorem D31_eq : D31 q = q ^ 6 * D211 q := by
+  unfold D31 D211 c31 c211 c4 c22 c1111
+  field_simp
+  ring
+
 include h31 h211 in
 /-- **`ψ(E₃₁) = E₂₁₁`**: the involution `σ ↦ h − σ` swaps the two `M₃` block idempotents. -/
 theorem psi_E31 : psiNF (q - q⁻¹) (E31 q) = E211 q := by
@@ -755,9 +762,7 @@ theorem psi_E31 : psiNF (q - q⁻¹) (E31 q) = E211 q := by
     simp only [Pi.smul_apply, smul_eq_mul, mul_smul, Finset.smul_sum]
   rw [E31, hlin, hpsi, smul_smul, E211]
   congr 1
-  unfold D31 D211 c31 c211 c4 c22 c1111 at *
-  field_simp
-  ring
+  rw [D31_eq q hq, mul_inv, mul_assoc, inv_mul_cancel₀ (pow_ne_zero 6 hq), mul_one]
 
 end Field
 
