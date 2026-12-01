@@ -61,9 +61,20 @@ the untwisted trace was isolated after the twisted one failed against measuremen
 owner choice, and whether that row then reads Derived (a defining premise) or Selected (a choice made against
 the measurement) is itself the owner's call under `glossary-estimate-status`.
 
+## 3. Reduction of the bridge to one premise (Lean, 2026-12-01)
+
+Owner: *"can we prove open strand hilbeert trace?"* `QOU/StandardModel/OpenStrandTraceUniqueness.lean` (sorry-free,
+standard axioms) proves that a trace on a full matrix algebra is unique up to scale (`tracial_eq_smul_trace`). It
+also proves that the Markov functional trace(K₈(q)·) is tracial on End(V₁^⊗3) only when q⁶ = 1 and q² = 1
+(`pivotalK_tracial_forces`). Finally, every tracial weight balances Π_sym and Π_mixed at every q
+(`tracial_weight_balance`), which is the bridge's assumption. The bridge therefore reduces to one premise: **the
+generation weight is tracial on all open-strand operators**, not only on the braid centraliser. Owner card
+(2026-12-01): *"Record reduction, stay Conditional"*. The row stays Conditional on that premise.
+
 ## Outcome
 
 - Tie-breaker: **decided by ruling** (corpus-derived); text fix proposed, not applied.
 - Conditional → Derived: **not achievable by a small derivation**; the row stays Conditional on
   `UntwistedYukawaProjectorBridge` unless the owner rules a premise.
+- Bridge reduced (Lean) to the traciality premise; recorded, row stays Conditional (owner).
 - Value: unchanged (no fitting).
