@@ -2567,3 +2567,6 @@ import QOU.Transcendental.Observations.h2_lp_dual_bindingReal
 import QOU.MassTheory.MTower.H4Octet
 import QOU.Core.FunctorialQOUModelsAndNaturality
 import MathlibExt.Electrical.CartanMaxwellContinuumLimit
+-- Child Bean C (qou-h8wz / epic qou-ijm3): Kron-Groebner elimination & SU_q(2) electrodynamics
+import MathlibExt.Electrical.KronGroebnerElimination
+import QOU.Core.Suq2NetworkElectrodynamics
