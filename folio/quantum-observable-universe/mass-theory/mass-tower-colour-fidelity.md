@@ -29,4 +29,6 @@ Premise $P_f$ follows from the identification of the slot with the framed one-st
 
 With $x_k \in [0,1]$ the series converges absolutely and $-f(1)\,[2]_q^2 \le \mathcal M(W) \le 0$, because $f$ is increasing and $0 \le f(x) \le x$ for $x \ge 0$. The vacuum, with every $x_k = 1$, has $\mathcal M = 0$.
 
+The colour slots $f(x_k) - f(1)$ are the coefficients of a mass with values in the representation ring of $U_q(\mathfrak{sl}_2)$, and $\mathcal M$ is its image under the Markov state; that $K_0$-valued mass is defined next.
+
 Several of the principles used here are adopted by ruling rather than derived. They are listed, as relaxable assumptions, in the remark that follows.
