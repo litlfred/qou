@@ -1,100 +1,32 @@
 /-
-F16u: R-TL injectivity for ALL n, on F18's `TLDiagram` (pre-registration
-`f16u_tl_alln_glue_preregistration.md`). Lead: *"Goal: all-n injectivity as a Lean theorem."*
+R-TL step (3), glue (C): **TL_n → End((𝕜²)^{⊗n}) is injective for every n and every q ≠ 0.**
 
-**Main theorem `TL_injective`.** For every n and every q ≠ 0, over any field 𝕜, the operators ρ(d),
-with d ranging over the TL_n diagrams, are linearly independent. No genericity hypothesis is used.
+Owner (2026-12-01): *"prove R-TL as a theorem"*. Front coordinated by F20; diagrams by F18
+(`HeckeTemperleyLieb.RTL.Diagrams`), ρ by F20 (`HeckeTemperleyLieb.RTL.Rho`), triangular core by F16
+(`HeckeTemperleyLieb.RTL.Triangular`). Pre-registration:
+`computations/probes/mtower/f16u_tl_alln_glue_preregistration.md`.
 
-ρ is defined from F18's `arcs` with the formula agreed with F20 (F20's own ρ is not yet on main):
-  ρ d x y = Π_cups X[x_j, x_j′] · Π_caps E[y_i, y_i′] · Π_through [x_j = y_i],
-with X = !![0,−q;1,0] (cup) and E = !![0,1;−q⁻¹,0] (cap) on Bool labels (false = 0, true = 1).
-Checked by `#eval` at n = 2: the U diagram gives the block [[−q,1],[1,−q⁻¹]] = X·E, and the identity
-diagram gives 1.
+**Main theorem `RTL.Inj.rho_linearIndependent`.** For every n and every q ≠ 0 in any field 𝕜, the
+matrices `rho q d`, with d ranging over `TLDiagram n n`, are linearly independent. No genericity, and
+no basis/dimension citation (TL_n is the diagram algebra).
 
-F18's encoding (`balGo`, `balanced`, `TLDiagram`, `pairsGo`, `pairs`, `ArcType`, `arcs`, the
-`Fintype` instance) is copied verbatim from `rtl_tl_diagrams.lean` (#10718), because probe files are
-standalone.
-
-Proof structure (sorry-free, standard axioms):
-* `pairsGo` facts, all lengths: `acc_split`, `pos_inv`, `bit_inv` (first ends carry true bits,
-  second ends false), `fst_nodup`, `snd_nodup`, `complete` (under balance, every true position is a
-  first end and every false position a second end).
-* Diagram level: `dsound`, `dpair_disj`; the zero sets `topZ` (first ends of cups) and `botZ`
-  (second ends of caps); `recover`: a diagram is determined by (topZ, botZ).
-* Pick: x_d = 0 at cup right ends, y_d = 0 at cap right ends. `rho_diag`: the diagonal is ≠ 0.
-  `rho_tri`: off the diagonal the key (#cups + #caps)·K + Σ cup first ends − Σ cap second ends
-  strictly drops, using B1 (#cups ≤ #zeros) and B2 (first/second-end sums with equality cases).
-* `linearIndependent_of_triangular` (F16t, #10729, generalised to any linearly ordered key).
+Proof, sorry-free with standard axioms:
+* General `pairsGo` facts for all word lengths: `acc_split`, `pos_inv`, `bit_inv`, `fst_nodup`,
+  `snd_nodup`, `complete`.
+* `recover`: a diagram is determined by (cup first ends, cap second ends).
+* The pick x_d = 0 at cup right ends and y_d = 0 at cap right ends. The diagonal is ≠ 0
+  (`rho_diag`); off the diagonal the key (#cups + #caps)·K + Σ cup first ends − Σ cap second ends
+  strictly drops (`rho_tri`). Both use B1/B2, the ℕ-position form of the Triangular lemmas.
+* `linearIndependent_of_triangular'`: `F16tTL.linearIndependent_of_triangular` generalised to any
+  linearly ordered key.
 -/
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.List.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Field.Basic
+import HeckeTemperleyLieb.RTL.Rho
+import HeckeTemperleyLieb.RTL.Triangular
 import Mathlib.Tactic
 
-namespace F16uTL
+namespace RTL
 
-/-! ## F18's encoding (copied verbatim from `rtl_tl_diagrams.lean`, #10718) -/
-
-def balGo : ℕ → List Bool → Bool
-  | c, [] => c == 0
-  | c, true :: w => balGo (c + 1) w
-  | 0, false :: _ => false
-  | c + 1, false :: w => balGo c w
-
-def balanced (w : List Bool) : Bool := balGo 0 w
-
-structure TLDiagram (n m : ℕ) where
-  w : List Bool
-  len : w.length = n + m
-  bal : balanced w = true
-
-theorem TLDiagram.ext' {n m : ℕ} {a b : TLDiagram n m} (h : a.w = b.w) : a = b := by
-  cases a; cases b; simp_all
-
-instance (n m : ℕ) : DecidableEq (TLDiagram n m) := fun a b =>
-  if h : a.w = b.w then isTrue (TLDiagram.ext' h) else isFalse (fun e => h (e ▸ rfl))
-
-def allLists : ℕ → List (List Bool)
-  | 0 => [[]]
-  | n + 1 => (allLists n).flatMap fun w => [true :: w, false :: w]
-
-theorem mem_allLists : ∀ w : List Bool, w ∈ allLists w.length
-  | [] => by simp [allLists]
-  | b :: w => by
-    simp only [List.length_cons, allLists, List.mem_flatMap, List.mem_cons]
-    refine ⟨w, mem_allLists w, ?_⟩
-    cases b <;> simp
-
-def elemsList (n m : ℕ) : List (TLDiagram n m) :=
-  (allLists (n + m)).filterMap fun w =>
-    if h : w.length = n + m ∧ balanced w = true then some ⟨w, h.1, h.2⟩ else none
-
-theorem mem_elemsList (n m : ℕ) (d : TLDiagram n m) : d ∈ elemsList n m := by
-  simp only [elemsList, List.mem_filterMap]
-  refine ⟨d.w, d.len ▸ mem_allLists d.w, ?_⟩
-  simp [d.len, d.bal]
-
-instance (n m : ℕ) : Fintype (TLDiagram n m) := Fintype.ofList (elemsList n m) (mem_elemsList n m)
-
-def pairsGo : List Bool → ℕ → List ℕ → List (ℕ × ℕ) → List (ℕ × ℕ)
-  | [], _, _, acc => acc
-  | true :: w, i, st, acc => pairsGo w (i + 1) (i :: st) acc
-  | false :: w, i, [], acc => pairsGo w (i + 1) [] acc
-  | false :: w, i, s :: st, acc => pairsGo w (i + 1) st ((s, i) :: acc)
-
-def pairs (w : List Bool) : List (ℕ × ℕ) := pairsGo w 0 [] []
-
-inductive ArcType | cap | cup | through
-  deriving DecidableEq, Repr
-
-/-- F18's arcs: `(cap, i, i')` bottom–bottom, `(cup, j, j')` top–top, `(through, i, j)`. -/
-def TLDiagram.arcs {n m : ℕ} (d : TLDiagram n m) : List (ArcType × ℕ × ℕ) :=
-  (pairs d.w).map fun (a, b) =>
-    if b < n then (ArcType.cap, a, b)
-    else if n ≤ a then (ArcType.cup, n + m - 1 - b, n + m - 1 - a)
-    else (ArcType.through, a, n + m - 1 - b)
+namespace Inj
 
 /-! ## Facts about `pairsGo` -/
 
@@ -276,7 +208,7 @@ theorem complete : ∀ (w : List Bool) (i : ℕ) (st : List ℕ), balGo st.lengt
 
 /-! ## (A) triangular ⇒ independent (F16t, for any linearly ordered key) -/
 
-theorem linearIndependent_of_triangular {ι P 𝕜 β : Type*} [Fintype ι] [Field 𝕜] [LinearOrder β]
+theorem linearIndependent_of_triangular' {ι P 𝕜 β : Type*} [Fintype ι] [Field 𝕜] [LinearOrder β]
     (v : ι → P → 𝕜) (p : ι → P) (κ : ι → β) (hdiag : ∀ d, v d (p d) ≠ 0)
     (htri : ∀ d d', v d' (p d) ≠ 0 → d' = d ∨ κ d' < κ d) : LinearIndependent 𝕜 v := by
   classical
@@ -516,7 +448,7 @@ theorem sum_snd_le (d : TLDiagram n n) (C : Finset (ℕ × ℕ)) (hC : ∀ e ∈
 
 end Diagram
 
-/-! ## ρ (formula agreed with F20) and the triangular pick -/
+/-! ## The pick on F20's ρ -/
 
 section Rho
 
@@ -524,78 +456,69 @@ open Finset
 
 variable {𝕜 : Type*} [Field 𝕜] {n : ℕ}
 
-/-- cup X = !![0,−q;1,0] and cap E = !![0,1;−q⁻¹,0] on Bool labels (false = 0, true = 1). -/
-def Xf (q : 𝕜) : Bool → Bool → 𝕜
-  | false, true => -q
-  | true, false => 1
-  | _, _ => 0
+theorem cupX_ne_zero (q : 𝕜) (hq : q ≠ 0) (u v : Fin 2) : cupX q u v ≠ 0 ↔ u ≠ v := by
+  fin_cases u <;> fin_cases v <;> simp [cupX, hq]
 
-def Ef (q : 𝕜) : Bool → Bool → 𝕜
-  | false, true => 1
-  | true, false => -q⁻¹
-  | _, _ => 0
+theorem capE_ne_zero (q : 𝕜) (hq : q ≠ 0) (u v : Fin 2) : capE q u v ≠ 0 ↔ u ≠ v := by
+  fin_cases u <;> fin_cases v <;> simp [capE, hq]
 
-theorem Xf_ne_zero (q : 𝕜) (hq : q ≠ 0) (u v : Bool) : Xf q u v ≠ 0 ↔ u ≠ v := by
-  cases u <;> cases v <;> simp [Xf, hq]
+/-- The pick: 0 at cup right ends (top word), 0 at cap right ends (bottom word). -/
+def xP (d : TLDiagram n n) : Fin n → Fin 2 := fun j => if n + n - 1 - j.val ∈ topZ d then 0 else 1
+def yP (d : TLDiagram n n) : Fin n → Fin 2 := fun i => if i.val ∈ botZ d then 0 else 1
 
-theorem Ef_ne_zero (q : 𝕜) (hq : q ≠ 0) (u v : Bool) : Ef q u v ≠ 0 ↔ u ≠ v := by
-  cases u <;> cases v <;> simp [Ef, hq]
+theorem wordAt_xP (d : TLDiagram n n) (k : ℕ) (hk : k < n) :
+    wordAt (xP d) k = if n + n - 1 - k ∈ topZ d then 0 else 1 := by simp [wordAt, hk, xP]
 
-def factor (q : 𝕜) (x y : ℕ → Bool) : ArcType × ℕ × ℕ → 𝕜
-  | (ArcType.cap, i, i') => Ef q (y i) (y i')
-  | (ArcType.cup, j, j') => Xf q (x j) (x j')
-  | (ArcType.through, i, j) => if x j = y i then 1 else 0
+theorem wordAt_yP (d : TLDiagram n n) (k : ℕ) (hk : k < n) :
+    wordAt (yP d) k = if k ∈ botZ d then 0 else 1 := by simp [wordAt, hk, yP]
 
-/-- ρ(d)[x, y] = Π_cups X[x_j, x_j′] · Π_caps E[y_i, y_i′] · Π_through [x_j = y_i]. -/
-def rho (q : 𝕜) (d : TLDiagram n n) (x y : ℕ → Bool) : 𝕜 := (d.arcs.map (factor q x y)).prod
-
-/-- The pick: 0 (false) at cup right ends on top, at cap right ends on the bottom. -/
-def xP (d : TLDiagram n n) (j : ℕ) : Bool := decide (n + n - 1 - j ∉ topZ d)
-def yP (d : TLDiagram n n) (i : ℕ) : Bool := decide (i ∉ botZ d)
-
-/-- A pair's factor, unfolded. -/
-theorem factor_pair (q : 𝕜) (x y : ℕ → Bool) (a b : ℕ) :
-    factor q x y (if b < n then (ArcType.cap, a, b)
+/-- A pair's arc weight, unfolded. -/
+theorem arcVal_pair (q : 𝕜) (x y : Fin n → Fin 2) (a b : ℕ) :
+    arcVal q x y (if b < n then (ArcType.cap, a, b)
       else if n ≤ a then (ArcType.cup, n + n - 1 - b, n + n - 1 - a)
       else (ArcType.through, a, n + n - 1 - b)) =
-    if b < n then Ef q (y a) (y b) else if n ≤ a then Xf q (x (n + n - 1 - b)) (x (n + n - 1 - a))
-      else if x (n + n - 1 - b) = y a then 1 else 0 := by
-  split_ifs <;> simp [factor, *]
+    if b < n then capE q (wordAt y a) (wordAt y b) else if n ≤ a then
+      cupX q (wordAt x (n + n - 1 - b)) (wordAt x (n + n - 1 - a))
+      else if wordAt y a = wordAt x (n + n - 1 - b) then 1 else 0 := by
+  split_ifs <;> simp [arcVal, *]
 
-theorem rho_factor_ne_zero (q : 𝕜) (d : TLDiagram n n) (x y : ℕ → Bool) (h : rho q d x y ≠ 0)
+theorem rho_arc_ne_zero (q : 𝕜) (d : TLDiagram n n) (x y : Fin n → Fin 2) (h : rho q d x y ≠ 0)
     (e : ℕ × ℕ) (he : e ∈ pairs d.w) :
-    (if e.2 < n then Ef q (y e.1) (y e.2) else if n ≤ e.1 then
-      Xf q (x (n + n - 1 - e.2)) (x (n + n - 1 - e.1))
-      else if x (n + n - 1 - e.2) = y e.1 then 1 else 0) ≠ 0 := by
+    (if e.2 < n then capE q (wordAt y e.1) (wordAt y e.2) else if n ≤ e.1 then
+      cupX q (wordAt x (n + n - 1 - e.2)) (wordAt x (n + n - 1 - e.1))
+      else if wordAt y e.1 = wordAt x (n + n - 1 - e.2) then 1 else 0) ≠ 0 := by
   intro h0
   apply h
+  rw [rho_apply]
   apply List.prod_eq_zero
   simp only [TLDiagram.arcs, List.map_map, List.mem_map, Function.comp]
   refine ⟨e, he, ?_⟩
   obtain ⟨a, b⟩ := e
-  rw [← h0, ← factor_pair]
+  rw [← h0, ← arcVal_pair]
 
 theorem rho_diag (q : 𝕜) (hq : q ≠ 0) (d : TLDiagram n n) : rho q d (xP d) (yP d) ≠ 0 := by
+  rw [rho_apply]
   apply List.prod_ne_zero
   simp only [TLDiagram.arcs, List.map_map, List.mem_map, Function.comp, not_exists, not_and]
   intro e he h0
   obtain ⟨a, b⟩ := e
-  rw [factor_pair] at h0
+  rw [arcVal_pair] at h0
   obtain ⟨hab, hbN, hba, hbb⟩ := dsound d (a, b) he
-  simp only at hab hbN hba hbb
-  -- a is a first end (bit true), b a second end (bit false)
+  simp only at hab hbN hba hbb h0
   have ha_top : n ≤ a → a ∈ topZ d := fun h => (mem_topZ d a).mpr ⟨h, by omega, hba⟩
   have hb_ntop : b ∉ topZ d := fun h => by have := ((mem_topZ d b).mp h).2.2; simp_all
   have ha_nbot : a ∉ botZ d := fun h => by have := ((mem_botZ d a).mp h).2; simp_all
   have hb_bot : b < n → b ∈ botZ d := fun h => (mem_botZ d b).mpr ⟨h, hbb⟩
   have e1 : n + n - 1 - (n + n - 1 - b) = b := by omega
   have e2 : n + n - 1 - (n + n - 1 - a) = a := by omega
-  simp only at h0
   split_ifs at h0 with h1 h2 h3
-  · exact (Ef_ne_zero q hq _ _).mpr (by simp [yP, ha_nbot, hb_bot h1]) h0
-  · exact (Xf_ne_zero q hq _ _).mpr (by simp [xP, e1, e2, hb_ntop, ha_top h2]) h0
+  · rw [wordAt_yP d a (by omega), wordAt_yP d b h1] at h0
+    exact (capE_ne_zero q hq _ _).mpr (by simp [ha_nbot, hb_bot h1]) h0
+  · rw [wordAt_xP d _ (by omega), wordAt_xP d _ (by omega), e1, e2] at h0
+    exact (cupX_ne_zero q hq _ _).mpr (by simp [hb_ntop, ha_top h2]) h0
   · simp at h0
-  · exact h3 (by simp [xP, yP, e1, hb_ntop, ha_nbot])
+  · rw [wordAt_yP d a (by omega), wordAt_xP d _ (by omega), e1] at h3
+    exact h3 (by simp [hb_ntop, ha_nbot])
 
 /-- The key: (#cups + #caps)·K + Σ cup first ends − Σ cap second ends. -/
 def key (d : TLDiagram n n) : ℤ :=
@@ -604,24 +527,24 @@ def key (d : TLDiagram n n) : ℤ :=
 
 theorem rho_tri (q : 𝕜) (hq : q ≠ 0) (d d' : TLDiagram n n)
     (h : rho q d' (xP d) (yP d) ≠ 0) : d' = d ∨ key d' < key d := by
-  -- every cup of d' meets topZ d once, every cap of d' meets botZ d once
   have hcup : OneZero (topZ d) (cups d') := by
     intro e he
     obtain ⟨hep, hn⟩ := (mem_cups d' e).mp he
     have s := dsound d' e hep
-    have hf := rho_factor_ne_zero q d' (xP d) (yP d) h e hep
-    rw [if_neg (by omega), if_pos hn, Xf_ne_zero q hq] at hf
+    have hf := rho_arc_ne_zero q d' (xP d) (yP d) h e hep
+    rw [if_neg (by omega), if_pos hn, cupX_ne_zero q hq,
+      wordAt_xP d _ (by omega), wordAt_xP d _ (by omega)] at hf
     have e1 : n + n - 1 - (n + n - 1 - e.2) = e.2 := by omega
     have e2 : n + n - 1 - (n + n - 1 - e.1) = e.1 := by omega
-    simp only [xP, e1, e2, ne_eq, decide_eq_decide] at hf
-    tauto
+    rw [e1, e2] at hf
+    by_cases h1 : e.1 ∈ topZ d <;> by_cases h2 : e.2 ∈ topZ d <;> simp_all
   have hcap : OneZero (botZ d) (caps d') := by
     intro e he
     obtain ⟨hep, hn⟩ := (mem_caps d' e).mp he
-    have hf := rho_factor_ne_zero q d' (xP d) (yP d) h e hep
-    rw [if_pos hn, Ef_ne_zero q hq] at hf
-    simp only [yP, ne_eq, decide_eq_decide] at hf
-    tauto
+    have s := dsound d' e hep
+    have hf := rho_arc_ne_zero q d' (xP d) (yP d) h e hep
+    rw [if_pos hn, capE_ne_zero q hq, wordAt_yP d _ (by omega), wordAt_yP d _ hn] at hf
+    by_cases h1 : e.1 ∈ botZ d <;> by_cases h2 : e.2 ∈ botZ d <;> simp_all
   have dc' := disj_sub d' (cups d') fun e he => ((mem_cups d' e).mp he).1
   have dk' := disj_sub d' (caps d') fun e he => ((mem_caps d' e).mp he).1
   have ltc' : ∀ c ∈ cups d', c.1 < c.2 := fun c hc => (dsound d' c ((mem_cups d' c).mp hc).1).1
@@ -646,8 +569,7 @@ theorem rho_tri (q : 𝕜) (hq : q ≠ 0) (d d' : TLDiagram n n)
     have hKpos : (0 : ℤ) ≤ 2 * ((n + n) * (n + n)) + 1 := by positivity
     have hprod := mul_nonneg (sub_nonneg.mpr hK) hKpos
     nlinarith
-  · -- equal counts
-    have hc : (cups d').card = (topZ d).card := by rw [card_topZ]; omega
+  · have hc : (cups d').card = (topZ d).card := by rw [card_topZ]; omega
     have hk : (caps d').card = (botZ d).card := by rw [card_botZ]; omega
     obtain ⟨st, steq⟩ := B2fst dc' hcup ltc' hc
     obtain ⟨sk, skeq⟩ := B2snd dk' hcap ltk' hk
@@ -655,9 +577,7 @@ theorem rho_tri (q : 𝕜) (hq : q ≠ 0) (d d' : TLDiagram n n)
     rw [sum_botZ] at sk skeq
     by_cases heq : ∑ c ∈ cups d', c.1 = ∑ c ∈ cups d, c.1 ∧ ∑ c ∈ caps d', c.2 = ∑ c ∈ caps d, c.2
     · left
-      apply recover
-      · exact steq heq.1
-      · exact skeq heq.2
+      exact recover d' d (steq heq.1) (skeq heq.2)
     · right
       unfold key
       have hcc : (cups d').card = (cups d).card := by rw [card_topZ] at hc; exact hc
@@ -674,14 +594,23 @@ theorem rho_tri (q : 𝕜) (hq : q ≠ 0) (d d' : TLDiagram n n)
         have : ((∑ c ∈ caps d, c.2 : ℕ) : ℤ) < (∑ c ∈ caps d', c.2 : ℕ) := by exact_mod_cast h1
         linarith
 
-/-- **R-TL injectivity, all n.** For every n and every q ≠ 0 (any field), the operators ρ(d),
-d ranging over the TL_n diagrams, are linearly independent. -/
-theorem TL_injective (q : 𝕜) (hq : q ≠ 0) (n : ℕ) :
-    LinearIndependent 𝕜 (fun (d : TLDiagram n n) (xy : (ℕ → Bool) × (ℕ → Bool)) =>
-      rho q d xy.1 xy.2) :=
-  linearIndependent_of_triangular _ (fun d => (xP d, yP d)) key
-    (fun d => rho_diag q hq d) (fun d d' h => rho_tri q hq d d' h)
+/-- **R-TL injectivity (all n).** The matrices ρ(d), d over the TL_n diagrams, are linearly
+independent over 𝕜 for every q ≠ 0. -/
+theorem rho_linearIndependent (q : 𝕜) (hq : q ≠ 0) (n : ℕ) :
+    LinearIndependent 𝕜 (fun d : TLDiagram n n => rho q d) := by
+  have hu : LinearIndependent 𝕜 (fun (d : TLDiagram n n) (p : (Fin n → Fin 2) × (Fin n → Fin 2)) =>
+      rho q d p.1 p.2) :=
+    linearIndependent_of_triangular' _ (fun d => (xP d, yP d)) key
+      (fun d => rho_diag q hq d) (fun d d' h => rho_tri q hq d d' h)
+  rw [Fintype.linearIndependent_iff] at hu ⊢
+  intro g hg
+  apply hu g
+  funext p
+  have := congrFun (congrFun hg p.1) p.2
+  simpa [Finset.sum_apply, Matrix.sum_apply] using this
 
 end Rho
 
-end F16uTL
+end Inj
+
+end RTL
