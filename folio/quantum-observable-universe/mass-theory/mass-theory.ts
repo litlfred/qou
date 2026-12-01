@@ -764,6 +764,7 @@ export default chapter({
           title: "The lepton mass tower",
           label: "sec:phi-q-lepton-mass-tower",
           blocks: [
+            "koide-fibre-generation-weight",
             "lepton-mass-tower-canonical",
             "lepton-bring-surface-h3-3channel",
             "conj-lepton-tower-h-n-plus-1-branching",
