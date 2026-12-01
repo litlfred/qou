@@ -42,4 +42,43 @@ theorem termwise_sign (f : ℝ → ℝ) (hf : MonotoneOn f (Set.Ioi 0)) {Rp Rn :
     hf (by simp [hn]) (by simp [hp]) (one_div_le_one_div_of_le hp hpn)
   linarith
 
+/-! ### The q = 1 degeneracy (formalised before the q → 1 numerics, owner rule #10604 "formalize first")
+
+At q = 1 every Hecke letter σ_g − λh becomes the transposition s_g. NAMED PREMISE `P_q1` (not proved here): at q = 1
+the def's unframed coloured trace of a word with permutation image π on n strands is J_k = (k+1)^{c(π)}, c = number of
+cycles, and W†W (reversal) maps to π⁻¹π = 1. Granting it, R̂_k = (k+1)^{2(n − c)} depends only on c, so two words
+with the same cycle count have equal R̂_k for every k, hence equal D, hence Δ_D = 0 at q = 1. The production words
+W_p, W_n (11 letters) and the electron σ₀σ₁σ₀ (3 letters) all have odd length on 3 strands, so all three are
+transpositions (c = 2) and R̂_k → (k+1)². -/
+
+/-- An odd product of transpositions in S₃ is a transposition: sign −1 forces cycle type {2}. -/
+theorem s3_odd_is_transposition : ∀ σ : Equiv.Perm (Fin 3),
+    Equiv.Perm.sign σ = -1 → σ.cycleType = {2} := by
+  decide
+
+/-- The q = 1 images of the three words (letters g ∈ {0, 1} ↦ swap g (g+1)). -/
+def s : Fin 2 → Equiv.Perm (Fin 3)
+  | 0 => Equiv.swap 0 1
+  | 1 => Equiv.swap 1 2
+
+def wordPerm (l : List (Fin 2)) : Equiv.Perm (Fin 3) := (l.map s).prod
+
+/-- Letter generators of W_p, W_n (production, 11 letters each; same generator sequence, different λ) and the
+    electron σ₀σ₁σ₀. -/
+def gP : List (Fin 2) := [0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0]
+def gN : List (Fin 2) := [0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0]
+def gE : List (Fin 2) := [0, 1, 0]
+
+theorem q1_images_transpositions :
+    (wordPerm gP).cycleType = {2} ∧ (wordPerm gN).cycleType = {2} ∧ (wordPerm gE).cycleType = {2} := by
+  decide
+
+/-- Granting `P_q1` (J(W) = d^c, J(W†W) = d^n): R̂ = d^n · d^n / (d^c)^2 = d^(2(n−c)), a function of c alone. -/
+theorem rhat_q1 (d : ℝ) (hd : d ≠ 0) (n c : ℕ) (hc : c ≤ n) :
+    d ^ n * d ^ n / (d ^ c) ^ 2 = d ^ (2 * (n - c)) := by
+  have hdc : (d ^ c) ^ 2 ≠ 0 := pow_ne_zero _ (pow_ne_zero _ hd)
+  rw [div_eq_iff hdc, ← pow_mul, ← pow_add, ← pow_add]
+  congr 1
+  omega
+
 end QOU.MTowerF10o
