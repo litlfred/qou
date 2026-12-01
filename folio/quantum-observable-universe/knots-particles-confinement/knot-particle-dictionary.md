@@ -9,7 +9,7 @@ See [Table 1](#tbl:knot-particle-dictionary-table1-data).
 
 **Table 2: Boson sector** (links, 2 components).
 
-See [Table 2](#tbl:knot-particle-dictionary-table2-data).
+See [Table 2](#tbl:knot-particle-dictionary-table2-data). The $Z$ boson and the tau lepton share the $T(2,6)$ link class; they differ by the module and strand data that carry the gauge numbers, not by the link.
 
 **Table 3: Derived knots and mass mechanism.**
 
