@@ -4,7 +4,7 @@ Let $\mathfrak{S}_q$ be the :refterm[categorical action]{#categorical-action}. T
    $$
      R_{\int} - \tfrac{1}{2}\mathrm{tr}(R_{\int})\mathrm{id}_A =  T_q[\nabla, \psi],
    $$
-   where $T_q$ is the stress-energy endomorphism constructed from the gauge and matter terms. The equation remains a hypothesis; its trace coefficient $-\tfrac12$ is derived, given that the gravity term is the Palatini four-form (named choice N27), in [the trace-reversal contraction](#prop:palatini-trace-reversal).
+   where $T_q$ is the stress-energy endomorphism constructed from the gauge and matter terms. The equation remains a hypothesis; its trace coefficient $-\tfrac12$ is derived, given that the gravity term is the Palatini four-form (named choice N27), in [the trace-reversal contraction](#prop:palatini-trace-reversal). If, further, the categorical gravity term $\mathrm{tr}(q \cdot R_{\int})$ is identified with that four-form (named choice N29), the left-hand side is the variation of the gravity term in the frame rather than in $\int_A$; the source $T_q$ is not yet defined as a variation of the gauge and matter terms.
 
 2. **Gauge (vary $\nabla$)**: $\delta\mathfrak{S}_q / \delta\nabla = 0$ yields the *categorical Yang--Mills equation*:
    $$
