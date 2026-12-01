@@ -1,76 +1,63 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import QOU.Core.CharPDenominatorCountermodels
+import QCalculus.BraidKnot.QDilogCoeffHasSum
+import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.Data.Rat.Init
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
-# The mass tower in the colour–fidelity chart (`def:mass-tower-colour-fidelity`)
+# The mass tower in the colour–fidelity chart — `[CommRing R]` & Formal Polylog / `pexp` Core
 
-Owner, 2026-11-30: "i thought polylog work would update mass tower defintion so not jsut the two
-terms...". This file carries the definition
+Algebraic, formal-power-series, and ordered-field core (§7c / `qou-dk7p`) of
+`QOU/MassTheory/MTower/ColourFidelity.lean` (`def:mass-tower-colour-fidelity`), with
+**zero** `Real.log`, **zero** `HasSum`, **zero** `tsum`, and **zero** `[Coev]`:
 
-  `M(W) = Σ_k w_k · f(x_k(W))`,  `w_k = τ(P_k) = [k+1]/[2]^k`,  `f(x) = h Σ_m ln(1 + x q^{−(2m+1)})`,
+1. **Ordered-field colour weights (`colourWeight`, `colourWeight_pos`, `inv_ratio_mem`):**
+   `w_k = τ(P_k) = [k+1]/[2]^k` over any `[Field K]` (`ℝ` specialises automatically).
+2. **Formal Polylog & Fermionic Plethystic Exponential (`pexp`) Bridge (`[CommRing R]` & `[Algebra ℚ R]`):**
+   * `formalLogOneAdd`, `formalSlotLogTrunc`: stage-$M$ slot logarithm $\sum_{m < M} \log(1 + X p^{2m+1})$.
+   * `one_sub_pow_mul_coeff_formalSlotLogTrunc`: cleared finite identity
+     $(1 - p^{2n}) [X^n]\bigl(\sum_{m < M} \log(1 + X p^{2m+1})\bigr) = \frac{(-1)^{n-1}}{n} p^n (1 - p^{2nM})$.
+   * `formalSlotLogSum`, `coeff_formalSlotLogTrunc_stabilizes`: exact $p$-adic coefficient
+     stabilization as $M \to \infty$ in `(PowerSeries R)⟦X⟧` (`p = q⁻¹`, zero `tsum`!).
+   * `one_sub_p_pow_mul_coeff_formalSlotLogSum`: formal Fock–Goncharov symmetric $q$-difference
+     identity $(1 - p^{2n}) [X^n](\mathrm{formalSlotLogSum}) = [X^n] \log(1 + p X)$.
+   * `formalSlotFSeries`, `one_sub_qInv_two_mul_eq_heckeH_bal`: exact formal bridge proving
+     $\mathrm{slotF}(q, X) = -\mathrm{Li}_2^q(-X)$ over `[CommRing R] [Algebra ℚ R]` and
+     $1 - q^{-2n} = q^{-n} (q - q^{-1}) [n]_q^{\mathrm{bal}}$ over `QouUniversalInput R`.
+   * `geomSkipSeries`, `formalExclusionPexp`, `formalExclusionPexp_unique`: computable
+     fermionic plethystic exponential $\Xi_\infty(X, p) = \prod_{m \ge 0} (1 + X p^{2m+1}) \in (R⟦p⟧)⟦X⟧$
+     over **every** `[CommRing R]` (`0` `ℚ` needed!) and uniqueness of the solution to the
+     Fock–Goncharov $q$-difference equation $\Xi(X) = (1 + p X) \Xi(p^2 X)$.
+3. **Universal Base-Ring Truncated Mass Tower (`QouUniversalInput R`, `[CommRing R]`):**
+   * `colourWeightUniv`, `towerMassSTrunc`, `towerMassDTrunc`, `towerMassSTrunc_vacuum`,
+     `towerMassSTrunc_eq_neg_D`, `colourWeightUniv_sum_range`.
 
-with `x_k = 1/R̂_k ∈ [0, 1]` supplied as data (the paired-word fidelities of the colour tower are
-computed by the probes, not here), and its unconditional analytic facts:
-
-* `colourWeight_hasSum`: the colour weights sum to `[2]²` (finite measure). Ported from
-  `computations/probes/mtower/f11_consistency_audit.lean` (`trace_measure_hasSum`, front F11c).
-* `colourWeight_pos`: each weight is positive.
-* `slotF_nonneg`, `slotF_le_self`: `0 ≤ f(x) ≤ x` for `x ≥ 0` (ported from F11 `verma_le_self`).
-* `inv_ratio_mem`: `R ≥ 1 ⇒ 1/R ∈ (0, 1]` (the orientation the Cauchy–Schwarz bound forces).
-* `towerMass_summable`, `towerMass_nonneg`, `towerMass_le`: for fidelities in `[0, 1]` the
-  defining series converges and `0 ≤ M ≤ [2]²`.
-
-What is a CHOICE and not derived (stated in the paper block): the weights `w_k` (the only tested
-candidate meeting the derived constraints, not forced), and the vacuum convention (`towerMass`
-unsubtracted vs `towerMassSubtracted`). The functional `f` is derived conditionally on premise P
-(prop:mtower-radial-trace-log). Provisionally adopted for production (owner, 2026-11-30), with `towerMass` (form F). No `sorry`, no axiom.
+The archimedean `Real.log` / `HasSum` / `tsum` evaluation layer (`slotF`, `towerMass`,
+`towerMassD`, `towerMassS`, `colourWeight_hasSum`, etc.) lives behind the boundary in
+`QOU/Transcendental/MassTheory/MTower/ColourFidelityReal.lean`. No `sorry`, no axiom.
 -/
+
+set_option autoImplicit false
 
 namespace QOU.MTower.ColourFidelity
 
-/-- The colour weight `w_k = τ(P_k) = [k+1]/[2]^k`. -/
-noncomputable def colourWeight (q : ℝ) (k : ℕ) : ℝ :=
+open QOU.Core.DenominatorFreeCommRingFormulations
+open QOU.Core.CharPDenominatorCountermodels
+open QOU.Core.QStepIdentities
+open QOU.BraidKnot.QDilogCoeffHasSum
+
+/-! ## 1. Colour weights & Cauchy–Schwarz orientation over `[Field K]` -/
+
+/-- The colour weight `w_k = τ(P_k) = [k+1]/[2]^k` over any `[Field K]`. -/
+def colourWeight {K : Type*} [Field K] (q : K) (k : ℕ) : K :=
   ((q ^ (k + 1) - (q⁻¹) ^ (k + 1)) / (q - q⁻¹)) / (q + q⁻¹) ^ k
 
-/-- The slot functional `f(x) = h Σ_m ln(1 + x q^{−(2m+1)}) = −Li₂^q(−x)`. -/
-noncomputable def slotF (q x : ℝ) : ℝ :=
-  (q - q⁻¹) * ∑' m : ℕ, Real.log (1 + x * (q ^ (2 * m + 1))⁻¹)
-
-/-- **`def:mass-tower-colour-fidelity`** (unsubtracted): `M = Σ_k w_k f(x_k)`. -/
-noncomputable def towerMass (q : ℝ) (x : ℕ → ℝ) : ℝ :=
-  ∑' k : ℕ, colourWeight q k * slotF q (x k)
-
-/-- The vacuum-subtracted variant `M − f(1) Σ_k w_k = Σ_k w_k (f(x_k) − f(1))`. -/
-noncomputable def towerMassSubtracted (q : ℝ) (x : ℕ → ℝ) : ℝ :=
-  towerMass q x - slotF q 1 * (q + q⁻¹) ^ 2
-
-theorem colourWeight_hasSum {q : ℝ} (hq : 1 < q) :
-    HasSum (colourWeight q) ((q + q⁻¹) ^ 2) := by
-  unfold colourWeight
-  have hq0 : 0 < q := by linarith
-  have hqi : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  have hqi0 : 0 < q⁻¹ := inv_pos.mpr hq0
-  have hb : 0 < q + q⁻¹ := by linarith
-  have hh : q - q⁻¹ ≠ 0 := by linarith
-  set b := q + q⁻¹ with hbdef
-  have r1lt : q / b < 1 := by rw [div_lt_one hb]; linarith
-  have r2lt : q⁻¹ / b < 1 := by rw [div_lt_one hb]; linarith
-  have g1 := (hasSum_geometric_of_lt_one (by positivity) r1lt).mul_left (q / (q - q⁻¹))
-  have g2 := (hasSum_geometric_of_lt_one (by positivity) r2lt).mul_left (q⁻¹ / (q - q⁻¹))
-  have hs := g1.sub g2
-  convert hs using 1
-  · funext k
-    rw [div_pow, div_pow, pow_succ, pow_succ]
-    field_simp
-  · have e1 : 1 - q / b ≠ 0 := by linarith
-    have e2 : 1 - q⁻¹ / b ≠ 0 := by linarith
-    have e3 : q ^ 2 - 1 ≠ 0 := by nlinarith
-    have e4 : -1 + q ^ 2 ≠ 0 := by nlinarith
-    rw [hbdef] at e1 e2 ⊢
-    field_simp
-    ring
-
-theorem colourWeight_pos {q : ℝ} (hq : 1 < q) (k : ℕ) : 0 < colourWeight q k := by
+theorem colourWeight_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 1 < q) (k : ℕ) : 0 < colourWeight q k := by
   have hq0 : 0 < q := by linarith
   have hqi : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
   have hh : 0 < q - q⁻¹ := by linarith
@@ -80,171 +67,351 @@ theorem colourWeight_pos {q : ℝ} (hq : 1 < q) (k : ℕ) : 0 < colourWeight q k
   have : 0 < q ^ (k + 1) - (q⁻¹) ^ (k + 1) := by linarith
   positivity
 
-theorem verma_weights_hasSum {q : ℝ} (hq : 1 < q) :
-    HasSum (fun m : ℕ => (q ^ (2 * m + 1))⁻¹) (1 / (q - q⁻¹)) := by
-  have hq0 : 0 < q := by linarith
-  have hr0 : 0 ≤ (q ^ 2)⁻¹ := by positivity
-  have hr1 : (q ^ 2)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (one_lt_pow₀ hq (by norm_num))
-  have hg := (hasSum_geometric_of_lt_one hr0 hr1).mul_left q⁻¹
-  have hfun : (fun m : ℕ => q⁻¹ * ((q ^ 2)⁻¹) ^ m) = fun m : ℕ => (q ^ (2 * m + 1))⁻¹ := by
-    funext m; rw [inv_pow, ← pow_mul, pow_succ, mul_inv, mul_comm]
-  rw [hfun] at hg
-  convert hg using 1
-  have hq2 : q ^ 2 - 1 ≠ 0 := by nlinarith
-  field_simp
-
-theorem slotF_nonneg {q : ℝ} (hq : 1 < q) {x : ℝ} (hx : 0 ≤ x) : 0 ≤ slotF q x := by
-  have hq0 : 0 < q := by linarith
-  have hh : 0 ≤ q - q⁻¹ := by
-    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-    linarith
-  unfold slotF
-  refine mul_nonneg hh (tsum_nonneg fun m => Real.log_nonneg ?_)
-  have : 0 ≤ x * (q ^ (2 * m + 1))⁻¹ := by positivity
-  linarith
-
-theorem slotF_le_self {q : ℝ} (hq : 1 < q) {x : ℝ} (hx : 0 ≤ x) : slotF q x ≤ x := by
-  have hq0 : 0 < q := by linarith
-  have hh : 0 < q - q⁻¹ := by
-    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-    linarith
-  have hw := verma_weights_hasSum hq
-  have hwx : HasSum (fun m : ℕ => x * (q ^ (2 * m + 1))⁻¹) (x * (1 / (q - q⁻¹))) := hw.mul_left x
-  have hnn : ∀ m : ℕ, 0 ≤ Real.log (1 + x * (q ^ (2 * m + 1))⁻¹) := fun m =>
-    Real.log_nonneg (by have : 0 ≤ x * (q ^ (2 * m + 1))⁻¹ := by positivity
-                        linarith)
-  have hle : ∀ m : ℕ, Real.log (1 + x * (q ^ (2 * m + 1))⁻¹) ≤ x * (q ^ (2 * m + 1))⁻¹ := by
-    intro m
-    have hpos : 0 < 1 + x * (q ^ (2 * m + 1))⁻¹ := by
-      have : 0 ≤ x * (q ^ (2 * m + 1))⁻¹ := by positivity
-      linarith
-    have := Real.log_le_sub_one_of_pos hpos
-    linarith
-  have hs : Summable (fun m : ℕ => Real.log (1 + x * (q ^ (2 * m + 1))⁻¹)) :=
-    Summable.of_nonneg_of_le hnn hle hwx.summable
-  have htsum : ∑' m : ℕ, Real.log (1 + x * (q ^ (2 * m + 1))⁻¹) ≤ x * (1 / (q - q⁻¹)) :=
-    hs.tsum_le_of_sum_le fun s => (sum_le_hasSum s (fun m _ => by positivity) hwx).trans' <|
-      Finset.sum_le_sum fun m _ => hle m
-  unfold slotF
-  calc (q - q⁻¹) * ∑' m : ℕ, Real.log (1 + x * (q ^ (2 * m + 1))⁻¹)
-      ≤ (q - q⁻¹) * (x * (1 / (q - q⁻¹))) := mul_le_mul_of_nonneg_left htsum hh.le
-    _ = x := by rw [mul_one_div, mul_div_assoc', mul_comm, mul_div_assoc, div_self hh.ne', mul_one]
-
 /-- The orientation forced by Cauchy–Schwarz: a fidelity ratio `R ≥ 1` gives `1/R ∈ (0, 1]`. -/
-theorem inv_ratio_mem {R : ℝ} (hR : 1 ≤ R) : 0 < 1 / R ∧ 1 / R ≤ 1 := by
+theorem inv_ratio_mem {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {R : K} (hR : 1 ≤ R) : 0 < 1 / R ∧ 1 / R ≤ 1 := by
   have hR0 : 0 < R := by linarith
   exact ⟨by positivity, by rw [div_le_one hR0]; exact hR⟩
 
-/-- **Convergence.** For fidelities `x_k ∈ [0, 1]` the defining series of the tower mass converges
-(finite colour measure, bounded slot terms). -/
-theorem towerMass_summable {q : ℝ} (hq : 1 < q) {x : ℕ → ℝ} (hx : ∀ k, 0 ≤ x k ∧ x k ≤ 1) :
-    Summable (fun k => colourWeight q k * slotF q (x k)) := by
-  refine Summable.of_norm_bounded ((colourWeight_hasSum hq).summable.mul_right 1) fun k => ?_
-  rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (colourWeight_pos hq k).le,
-    abs_of_nonneg (slotF_nonneg hq (hx k).1)]
-  exact mul_le_mul_of_nonneg_left ((slotF_le_self hq (hx k).1).trans (hx k).2)
-    (colourWeight_pos hq k).le
+/-! ## 2. Formal Polylog & Fermionic Plethystic Exponential (`pexp`) Bridge -/
 
-/-- With fidelities in `[0, 1]` the unsubtracted tower mass is non-negative. -/
-theorem towerMass_nonneg {q : ℝ} (hq : 1 < q) {x : ℕ → ℝ} (hx : ∀ k, 0 ≤ x k ∧ x k ≤ 1) :
-    0 ≤ towerMass q x :=
-  tsum_nonneg fun k => mul_nonneg (colourWeight_pos hq k).le (slotF_nonneg hq (hx k).1)
+section FormalPolylog
 
-/-- With fidelities in `[0, 1]`, `M ≤ Σ_k w_k = [2]²`. -/
-theorem towerMass_le {q : ℝ} (hq : 1 < q) {x : ℕ → ℝ} (hx : ∀ k, 0 ≤ x k ∧ x k ≤ 1) :
-    towerMass q x ≤ (q + q⁻¹) ^ 2 := by
-  have hw := colourWeight_hasSum hq
-  unfold towerMass
-  refine (towerMass_summable hq hx).tsum_le_of_sum_le fun s => ?_
-  calc ∑ k ∈ s, colourWeight q k * slotF q (x k) ≤ ∑ k ∈ s, colourWeight q k :=
-        Finset.sum_le_sum fun k _ => by
-          have h1 := (slotF_le_self hq (hx k).1).trans (hx k).2
-          nlinarith [(colourWeight_pos hq k).le]
-    _ ≤ (q + q⁻¹) ^ 2 := sum_le_hasSum s (fun k _ => (colourWeight_pos hq k).le) hw
+/-- Formal logarithm $\log(1 + c X) = \sum_{n \ge 1} \frac{(-1)^{n-1}}{n} c^n X^n \in S⟦X⟧$
+over `[CommRing S] [Algebra ℚ S]`. -/
+noncomputable def formalLogOneAdd {S : Type*} [CommRing S] [Algebra ℚ S] (c : S) :
+    PowerSeries S :=
+  PowerSeries.mk fun n =>
+    if n = 0 then 0 else algebraMap ℚ S ((-1 : ℚ) ^ (n - 1) / (n : ℚ)) * c ^ n
 
-/-- Summability of the slot series for `x ≥ 0`. -/
-theorem slotF_summable {q : ℝ} (hq : 1 < q) {x : ℝ} (hx : 0 ≤ x) :
-    Summable (fun m : ℕ => Real.log (1 + x * (q ^ (2 * m + 1))⁻¹)) := by
-  have hq0 : 0 < q := by linarith
-  have hwx := (verma_weights_hasSum hq).mul_left x
-  refine Summable.of_nonneg_of_le (fun m => Real.log_nonneg ?_) (fun m => ?_) hwx.summable
-  · have : 0 ≤ x * (q ^ (2 * m + 1))⁻¹ := by positivity
-    linarith
-  · have hpos : 0 < 1 + x * (q ^ (2 * m + 1))⁻¹ := by
-      have : 0 ≤ x * (q ^ (2 * m + 1))⁻¹ := by positivity
-      linarith
-    have := Real.log_le_sub_one_of_pos hpos
-    linarith
+@[simp]
+theorem constantCoeff_formalLogOneAdd {S : Type*} [CommRing S] [Algebra ℚ S] (c : S) :
+    PowerSeries.constantCoeff (formalLogOneAdd c) = 0 := by
+  simp [formalLogOneAdd]
 
-/-- The slot functional is monotone on `[0, ∞)`. -/
-theorem slotF_mono {q : ℝ} (hq : 1 < q) {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) :
-    slotF q x ≤ slotF q y := by
-  have hq0 : 0 < q := by linarith
-  have hh : 0 ≤ q - q⁻¹ := by
-    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-    linarith
-  unfold slotF
-  refine mul_le_mul_of_nonneg_left ?_ hh
-  refine Summable.tsum_le_tsum (fun m => ?_) (slotF_summable hq hx)
-    (slotF_summable hq (hx.trans hxy))
-  have hpos : 0 < 1 + x * (q ^ (2 * m + 1))⁻¹ := by
-    have : 0 ≤ x * (q ^ (2 * m + 1))⁻¹ := by positivity
-    linarith
-  refine Real.log_le_log hpos ?_
-  have : x * (q ^ (2 * m + 1))⁻¹ ≤ y * (q ^ (2 * m + 1))⁻¹ :=
-    mul_le_mul_of_nonneg_right hxy (by positivity)
-  linarith
+theorem coeff_formalLogOneAdd_of_pos {S : Type*} [CommRing S] [Algebra ℚ S] (c : S)
+    {n : ℕ} (hn : 1 ≤ n) :
+    PowerSeries.coeff n (formalLogOneAdd c) =
+      algebraMap ℚ S ((-1 : ℚ) ^ (n - 1) / (n : ℚ)) * c ^ n := by
+  rw [formalLogOneAdd, PowerSeries.coeff_mk, if_neg (by omega : n ≠ 0)]
 
-/-- **The ruled vacuum form `D`** (owner, 2026-11-30, "D = −S, masses ≥ 0"):
-`D(W) = Σ_k w_k (f(1) − f(x_k))`. -/
-noncomputable def towerMassD (q : ℝ) (x : ℕ → ℝ) : ℝ :=
-  ∑' k : ℕ, colourWeight q k * (slotF q 1 - slotF q (x k))
+/-- Stage-$M$ truncated formal slot logarithm $\sum_{m < M} \log(1 + X p^{2m+1}) \in S⟦X⟧$. -/
+noncomputable def formalSlotLogTrunc {S : Type*} [CommRing S] [Algebra ℚ S] (p : S) (M : ℕ) :
+    PowerSeries S :=
+  ∑ m ∈ Finset.range M, formalLogOneAdd (p ^ (2 * m + 1))
 
-/-- The vacuum (all fidelities `1`, the unknot) has `D = 0`. -/
-theorem towerMassD_vacuum (q : ℝ) : towerMassD q (fun _ => 1) = 0 := by
-  simp [towerMassD]
+/-- **Cleared Finite Plethystic Slot Identity (`[CommRing S] [Algebra ℚ S]`):**
+For every $p \in S$, $M \in \mathbb{N}$, and $n \ge 1$,
+$$(1 - p^{2n}) \cdot [X^n]\Bigl(\sum_{m < M} \log(1 + X\,p^{2m+1})\Bigr) =
+  \frac{(-1)^{n-1}}{n} p^n (1 - p^{2nM}).$$ -/
+theorem one_sub_pow_mul_coeff_formalSlotLogTrunc {S : Type*} [CommRing S] [Algebra ℚ S]
+    (p : S) (M : ℕ) {n : ℕ} (hn : 1 ≤ n) :
+    (1 - p ^ (2 * n)) * PowerSeries.coeff n (formalSlotLogTrunc p M) =
+      algebraMap ℚ S ((-1 : ℚ) ^ (n - 1) / (n : ℚ)) * p ^ n * (1 - p ^ (2 * n * M)) := by
+  unfold formalSlotLogTrunc
+  rw [map_sum]
+  simp_rw [coeff_formalLogOneAdd_of_pos _ hn, ← pow_mul,
+    show ∀ m : ℕ, (2 * m + 1) * n = (1 + 2 * m) * n from fun m => by ring]
+  rw [← Finset.mul_sum]
+  calc (1 - p ^ (2 * n)) *
+          (algebraMap ℚ S ((-1 : ℚ) ^ (n - 1) / (n : ℚ)) *
+            ∑ m ∈ Finset.range M, p ^ ((1 + 2 * m) * n))
+      = algebraMap ℚ S ((-1 : ℚ) ^ (n - 1) / (n : ℚ)) *
+          ((1 - p ^ (2 * n)) * ∑ m ∈ Finset.range M, p ^ ((1 + 2 * m) * n)) := by ring
+    _ = algebraMap ℚ S ((-1 : ℚ) ^ (n - 1) / (n : ℚ)) * (p ^ n * (1 - p ^ (2 * n * M))) := by
+          rw [cleared_odd_geom_coeff]
+    _ = algebraMap ℚ S ((-1 : ℚ) ^ (n - 1) / (n : ℚ)) * p ^ n * (1 - p ^ (2 * n * M)) := by
+          ring
 
-/-- With fidelities in `[0, 1]`, `0 ≤ D ≤ f(1)·[2]²`. -/
-theorem towerMassD_bounds {q : ℝ} (hq : 1 < q) {x : ℕ → ℝ} (hx : ∀ k, 0 ≤ x k ∧ x k ≤ 1) :
-    0 ≤ towerMassD q x ∧ towerMassD q x ≤ slotF q 1 * (q + q⁻¹) ^ 2 := by
-  have hw := colourWeight_hasSum hq
-  have hterm : ∀ k, 0 ≤ slotF q 1 - slotF q (x k) ∧ slotF q 1 - slotF q (x k) ≤ slotF q 1 :=
-    fun k => ⟨by linarith [slotF_mono hq (hx k).1 (hx k).2],
-      by linarith [slotF_nonneg hq (hx k).1]⟩
-  have hs : Summable (fun k => colourWeight q k * (slotF q 1 - slotF q (x k))) :=
-    Summable.of_nonneg_of_le (fun k => mul_nonneg (colourWeight_pos hq k).le (hterm k).1)
-      (fun k => mul_le_mul_of_nonneg_left (hterm k).2 (colourWeight_pos hq k).le)
-      (hw.summable.mul_right _)
-  refine ⟨tsum_nonneg fun k => mul_nonneg (colourWeight_pos hq k).le (hterm k).1, ?_⟩
-  unfold towerMassD
-  calc ∑' k, colourWeight q k * (slotF q 1 - slotF q (x k))
-      ≤ ∑' k, colourWeight q k * slotF q 1 :=
-        Summable.tsum_le_tsum (fun k => mul_le_mul_of_nonneg_left (hterm k).2
-          (colourWeight_pos hq k).le) hs (hw.summable.mul_right _)
-    _ = slotF q 1 * (q + q⁻¹) ^ 2 := by rw [(hw.mul_right _).tsum_eq, mul_comm]
+/-- Exact infinite formal slot logarithm $\sum_{m \ge 0} \log(1 + X\,p^{2m+1}) \in (R⟦p⟧)⟦X⟧$
+(`p = PowerSeries.X = q⁻¹`) over `[CommRing R] [Algebra ℚ R]`, defined coefficientwise with
+**zero** `tsum` and **zero** topology. -/
+noncomputable def formalSlotLogSum (R : Type*) [CommRing R] [Algebra ℚ R] :
+    PowerSeries (PowerSeries R) :=
+  PowerSeries.mk fun n =>
+    if n = 0 then 0
+    else PowerSeries.C (algebraMap ℚ R ((-1 : ℚ) ^ (n - 1) / (n : ℚ))) *
+      formalOddPowerSeries R n
 
-/-- The scored vacuum form **S** (owner ruling 2026-12-01, consistent with the stretch principle):
-`S = Σ_k w_k (f(x_k) − f(1)) ≤ 0`, masses measured downward from the vacuum. `D` (= −S) and the unsubtracted
-`towerMass` are kept as backups. -/
-noncomputable def towerMassS (q : ℝ) (x : ℕ → ℝ) : ℝ :=
-  ∑' k : ℕ, colourWeight q k * (slotF q (x k) - slotF q 1)
+private theorem algebraMap_rat_powerSeries {R : Type*} [CommRing R] [Algebra ℚ R] (c : ℚ) :
+    algebraMap ℚ (PowerSeries R) c = PowerSeries.C (algebraMap ℚ R c) :=
+  PowerSeries.algebraMap_apply
 
-theorem towerMassS_eq_neg_D (q : ℝ) (x : ℕ → ℝ) : towerMassS q x = -towerMassD q x := by
-  unfold towerMassS towerMassD
-  rw [← tsum_neg]
+/-- **$p$-Adic Coefficient Stabilization (`coeff_formalSlotLogTrunc_stabilizes`):**
+For every $n \ge 1$, $d \in \mathbb{N}$, and truncation depth $M$ with $d < 2 M + 1$,
+the $(X^n, p^d)$-coefficient of $\sum_{m < M} \log(1 + X\,p^{2m+1})$ equals the exact
+$(X^n, p^d)$-coefficient of `formalSlotLogSum R`. -/
+theorem coeff_formalSlotLogTrunc_stabilizes {R : Type*} [CommRing R] [Algebra ℚ R]
+    {n : ℕ} (hn : 1 ≤ n) (d M : ℕ) (hdM : d < 2 * M + 1) :
+    PowerSeries.coeff d
+        (PowerSeries.coeff n (formalSlotLogTrunc (PowerSeries.X : PowerSeries R) M)) =
+      PowerSeries.coeff d (PowerSeries.coeff n (formalSlotLogSum R)) := by
+  have hn0 : n ≠ 0 := by omega
+  unfold formalSlotLogTrunc formalSlotLogSum
+  rw [PowerSeries.coeff_mk, if_neg hn0, PowerSeries.coeff_C_mul, formalOddPowerSeries,
+    PowerSeries.coeff_mk, map_sum, map_sum]
+  set cR : R := algebraMap ℚ R ((-1 : ℚ) ^ (n - 1) / (n : ℚ))
+  have hterm : ∀ m : ℕ,
+      PowerSeries.coeff d
+          (PowerSeries.coeff n (formalLogOneAdd ((PowerSeries.X : PowerSeries R) ^ (2 * m + 1)))) =
+        cR * (if d = (2 * m + 1) * n then 1 else 0) := by
+    intro m
+    rw [coeff_formalLogOneAdd_of_pos _ hn, ← pow_mul, algebraMap_rat_powerSeries,
+      PowerSeries.coeff_C_mul, PowerSeries.coeff_X_pow]
+  simp_rw [hterm, ← Finset.mul_sum]
   congr 1
-  funext k
-  ring
+  by_cases hcond : d % n = 0 ∧ (d / n) % 2 = 1
+  · rw [if_pos hcond]
+    rcases hcond with ⟨hmod, hpar⟩
+    let m₀ : ℕ := (d / n) / 2
+    have hk_odd : 2 * m₀ + 1 = d / n := by
+      have hk := Nat.div_add_mod (d / n) 2
+      rw [hpar] at hk
+      exact hk
+    have hd_div : n * (d / n) = d := by
+      have hdiv := Nat.div_add_mod d n
+      rw [hmod, add_zero] at hdiv
+      exact hdiv
+    have hd_eq : d = (2 * m₀ + 1) * n := by
+      rw [hk_odd, mul_comm, hd_div]
+    have hm₀_lt : m₀ < M := by
+      have hle : 2 * m₀ + 1 ≤ (2 * m₀ + 1) * n := Nat.le_mul_of_pos_right _ (by omega)
+      omega
+    rw [Finset.sum_eq_single m₀]
+    · simp [hd_eq]
+    · intro m _ hne
+      have hneq : d ≠ (2 * m + 1) * n := by
+        intro heq
+        rw [hd_eq] at heq
+        have h2 : 2 * m₀ + 1 = 2 * m + 1 := Nat.eq_of_mul_eq_mul_right (by omega : 0 < n) heq
+        omega
+      simp [hneq]
+    · intro hnot
+      exact absurd (Finset.mem_range.mpr hm₀_lt) hnot
+  · rw [if_neg hcond]
+    refine Finset.sum_eq_zero fun m _ => ?_
+    have hneq : d ≠ (2 * m + 1) * n := by
+      intro heq
+      apply hcond
+      subst heq
+      rw [Nat.mul_mod_left, Nat.mul_div_left _ (by omega : 0 < n)]
+      exact ⟨rfl, by omega⟩
+    simp [hneq]
 
-/-- The vacuum (all fidelities `1`, the unknot) has `S = 0`. -/
-theorem towerMassS_vacuum (q : ℝ) : towerMassS q (fun _ => 1) = 0 := by
-  simp [towerMassS]
+/-- **Formal Symmetric $q$-Difference Equation (`one_sub_p_pow_mul_coeff_formalSlotLogSum`):**
+In `(PowerSeries R)⟦X⟧` (`p = PowerSeries.X = q⁻¹`), for every $n \ge 1$,
+$$(1 - p^{2n}) \cdot [X^n](\mathrm{formalSlotLogSum}) = [X^n]\,\log(1 + p X),$$
+i.e., $\mathrm{formalSlotLogSum}(X) - \mathrm{formalSlotLogSum}(p^2 X) = \log(1 + p X)$
+(the exact formal counterpart of `towerSum_symm_qdiff`, proved with `0` `Real.log` and `0` `tsum`). -/
+theorem one_sub_p_pow_mul_coeff_formalSlotLogSum {R : Type*} [CommRing R] [Algebra ℚ R]
+    {n : ℕ} (hn : 1 ≤ n) :
+    (1 - (PowerSeries.X : PowerSeries R) ^ (2 * n)) *
+        PowerSeries.coeff n (formalSlotLogSum R) =
+      PowerSeries.coeff n (formalLogOneAdd (PowerSeries.X : PowerSeries R)) := by
+  have hn0 : n ≠ 0 := by omega
+  unfold formalSlotLogSum
+  rw [PowerSeries.coeff_mk, if_neg hn0, coeff_formalLogOneAdd_of_pos _ hn,
+    algebraMap_rat_powerSeries]
+  calc (1 - (PowerSeries.X : PowerSeries R) ^ (2 * n)) *
+          (PowerSeries.C (algebraMap ℚ R ((-1 : ℚ) ^ (n - 1) / (n : ℚ))) *
+            formalOddPowerSeries R n)
+      = PowerSeries.C (algebraMap ℚ R ((-1 : ℚ) ^ (n - 1) / (n : ℚ))) *
+          ((1 - (PowerSeries.X : PowerSeries R) ^ (2 * n)) * formalOddPowerSeries R n) := by ring
+    _ = PowerSeries.C (algebraMap ℚ R ((-1 : ℚ) ^ (n - 1) / (n : ℚ))) *
+          (PowerSeries.X : PowerSeries R) ^ n := by
+          rw [one_sub_pow_mul_formalOddPowerSeries hn]
 
-/-- With fidelities in `[0, 1]`, `−f(1)·[2]² ≤ S ≤ 0`. -/
-theorem towerMassS_bounds {q : ℝ} (hq : 1 < q) {x : ℕ → ℝ} (hx : ∀ k, 0 ≤ x k ∧ x k ≤ 1) :
-    -(slotF q 1 * (q + q⁻¹) ^ 2) ≤ towerMassS q x ∧ towerMassS q x ≤ 0 := by
-  rw [towerMassS_eq_neg_D]
-  obtain ⟨h0, h1⟩ := towerMassD_bounds hq hx
-  exact ⟨by linarith, by linarith⟩
+/-- Formal scaled slot series $p \cdot \mathrm{slotF}(q, X) = (1 - p^2) \sum_{m \ge 0} \log(1 + X p^{2m+1})$
+in `(PowerSeries R)⟦X⟧` (`q - q⁻¹ = p⁻¹(1 - p²)`). -/
+noncomputable def formalSlotFSeries (R : Type*) [CommRing R] [Algebra ℚ R] :
+    PowerSeries (PowerSeries R) :=
+  PowerSeries.C (1 - (PowerSeries.X : PowerSeries R) ^ 2) * formalSlotLogSum R
+
+/-- **Formal $\mathrm{slotF}(q, X) = -\mathrm{Li}_2^q(-X)$ Coefficient Identity:**
+For every $n \ge 1$ over `[CommRing R] [Algebra ℚ R]`,
+$$(1 - p^{2n}) \cdot [X^n](\mathrm{formalSlotFSeries}) =
+  (1 - p^2) \cdot \frac{(-1)^{n-1}}{n} p^n.$$ -/
+theorem one_sub_p_pow_mul_coeff_formalSlotFSeries {R : Type*} [CommRing R] [Algebra ℚ R]
+    {n : ℕ} (hn : 1 ≤ n) :
+    (1 - (PowerSeries.X : PowerSeries R) ^ (2 * n)) *
+        PowerSeries.coeff n (formalSlotFSeries R) =
+      (1 - (PowerSeries.X : PowerSeries R) ^ 2) *
+        PowerSeries.coeff n (formalLogOneAdd (PowerSeries.X : PowerSeries R)) := by
+  unfold formalSlotFSeries
+  rw [PowerSeries.coeff_C_mul]
+  calc (1 - (PowerSeries.X : PowerSeries R) ^ (2 * n)) *
+          ((1 - (PowerSeries.X : PowerSeries R) ^ 2) *
+            PowerSeries.coeff n (formalSlotLogSum R))
+      = (1 - (PowerSeries.X : PowerSeries R) ^ 2) *
+          ((1 - (PowerSeries.X : PowerSeries R) ^ (2 * n)) *
+            PowerSeries.coeff n (formalSlotLogSum R)) := by ring
+    _ = (1 - (PowerSeries.X : PowerSeries R) ^ 2) *
+          PowerSeries.coeff n (formalLogOneAdd (PowerSeries.X : PowerSeries R)) := by
+          rw [one_sub_p_pow_mul_coeff_formalSlotLogSum hn]
+
+/-- **Universal `[CommRing R]` Balanced-Denominator Bridge (`QouUniversalInput R`):**
+Over **every** `[CommRing R]` and `I : QouUniversalInput R`, for every $n \in \mathbb{N}$,
+$$1 - q^{-2n} = q^{-n} \cdot (q - q^{-1}) \cdot [n]_q^{\mathrm{bal}},$$
+identifying the plethystic radial factor $\frac{(q - q^{-1}) q^{-n}}{1 - q^{-2n}}$ with the
+reciprocal balanced $q$-integer $\frac{1}{[n]_q^{\mathrm{bal}}}$ of $-\mathrm{Li}_2^q(-X)$. -/
+theorem one_sub_qInv_two_mul_eq_heckeH_bal {R : Type*} [CommRing R]
+    (I : QouUniversalInput R) (n : ℕ) :
+    1 - ((I.q⁻¹ : Rˣ) : R) ^ (2 * n) =
+      ((I.q⁻¹ : Rˣ) : R) ^ n * I.heckeH * bal (qTwo I) n := by
+  have hqp : (I.q : R) * ((I.q⁻¹ : Rˣ) : R) = 1 := Units.mul_inv I.q
+  have hqn : (I.q : R) ^ n * ((I.q⁻¹ : Rˣ) : R) ^ n = 1 := by
+    rw [← mul_pow, hqp, one_pow]
+  have hbal : (I.q : R) ^ n - ((I.q⁻¹ : Rˣ) : R) ^ n =
+      ((I.q : R) - ((I.q⁻¹ : Rˣ) : R)) * bal (qTwo I) n :=
+    (bal_closed hqp n).symm
+  have hh : I.heckeH = (I.q : R) - ((I.q⁻¹ : Rˣ) : R) := rfl
+  calc 1 - ((I.q⁻¹ : Rˣ) : R) ^ (2 * n)
+      = (I.q : R) ^ n * ((I.q⁻¹ : Rˣ) : R) ^ n -
+          ((I.q⁻¹ : Rˣ) : R) ^ n * ((I.q⁻¹ : Rˣ) : R) ^ n := by
+          rw [hqn, two_mul, pow_add]
+    _ = ((I.q⁻¹ : Rˣ) : R) ^ n * ((I.q : R) ^ n - ((I.q⁻¹ : Rˣ) : R) ^ n) := by ring
+    _ = ((I.q⁻¹ : Rˣ) : R) ^ n * (I.heckeH * bal (qTwo I) n) := by rw [hbal, ← hh]
+    _ = ((I.q⁻¹ : Rˣ) : R) ^ n * I.heckeH * bal (qTwo I) n := by ring
+
+/-! ### Fermionic Plethystic Exponential (`pexp`) $\Xi_\infty(X, p)$ over `[CommRing R]` -/
+
+/-- Explicit inverse $\sum_{m \ge 0} p^{k m} \in R⟦p⟧$ of $1 - p^k$ (`k ≥ 1`)
+over **every** `[CommRing R]` (`0` `ℚ` needed). -/
+noncomputable def geomSkipSeries (R : Type*) [CommRing R] (k : ℕ) : PowerSeries R :=
+  PowerSeries.mk fun d => if d % k = 0 then 1 else 0
+
+theorem one_sub_X_pow_mul_geomSkipSeries {R : Type*} [CommRing R] {k : ℕ} (hk : 1 ≤ k) :
+    (1 - (PowerSeries.X : PowerSeries R) ^ k) * geomSkipSeries R k = 1 := by
+  ext d
+  rw [sub_mul, one_mul, map_sub, PowerSeries.coeff_X_pow_mul', geomSkipSeries,
+    PowerSeries.coeff_mk, PowerSeries.coeff_one]
+  by_cases hkd : k ≤ d
+  · rw [if_pos hkd, PowerSeries.coeff_mk]
+    have hd0 : d ≠ 0 := by omega
+    rw [if_neg hd0]
+    have hmod : (d - k) % k = d % k := by
+      have hsub : d = (d - k) + k * 1 := by omega
+      conv_rhs => rw [hsub, Nat.add_mul_mod_self_left]
+    rw [hmod, sub_self]
+  · rw [if_neg hkd, sub_zero]
+    by_cases hd0 : d = 0
+    · subst hd0; simp
+    · have hmod : d % k ≠ 0 := by
+        rw [Nat.mod_eq_of_lt (by omega : d < k)]
+        exact hd0
+      simp [hd0, hmod]
+
+/-- Coefficient sequence $[X^j]\,\Xi_\infty(X, p) = \frac{p^{j^2}}{\prod_{i=1}^j (1 - p^{2i})} \in R⟦p⟧$
+of the fermionic plethystic exponential $\prod_{m \ge 0} (1 + X p^{2m+1})$ over `[CommRing R]`. -/
+noncomputable def formalExclusionPexpCoeff (R : Type*) [CommRing R] : ℕ → PowerSeries R
+  | 0 => 1
+  | j + 1 =>
+    (PowerSeries.X : PowerSeries R) ^ (2 * j + 1) *
+      geomSkipSeries R (2 * (j + 1)) *
+      formalExclusionPexpCoeff R j
+
+/-- Fermionic plethystic exponential (`pexp`) partition function
+$\Xi_\infty(X, p) = \prod_{m \ge 0} (1 + X\,p^{2m+1}) \in (R⟦p⟧)⟦X⟧$ over **every** `[CommRing R]`. -/
+noncomputable def formalExclusionPexp (R : Type*) [CommRing R] : PowerSeries (PowerSeries R) :=
+  PowerSeries.mk (formalExclusionPexpCoeff R)
+
+@[simp]
+theorem constantCoeff_formalExclusionPexp (R : Type*) [CommRing R] :
+    PowerSeries.constantCoeff (formalExclusionPexp R) = 1 := rfl
+
+/-- Exact Fock–Goncharov / exclusion-gas $q$-difference recurrence on coefficients of `formalExclusionPexp`:
+$(1 - p^{2(j+1)}) \cdot [X^{j+1}]\,\Xi_\infty = p^{2j+1} \cdot [X^j]\,\Xi_\infty$. -/
+theorem formalExclusionPexp_coeff_qdiff (R : Type*) [CommRing R] (j : ℕ) :
+    (1 - (PowerSeries.X : PowerSeries R) ^ (2 * (j + 1))) *
+        PowerSeries.coeff (j + 1) (formalExclusionPexp R) =
+      (PowerSeries.X : PowerSeries R) ^ (2 * j + 1) *
+        PowerSeries.coeff j (formalExclusionPexp R) := by
+  simp only [formalExclusionPexp, PowerSeries.coeff_mk, formalExclusionPexpCoeff]
+  calc (1 - (PowerSeries.X : PowerSeries R) ^ (2 * (j + 1))) *
+          ((PowerSeries.X : PowerSeries R) ^ (2 * j + 1) *
+            geomSkipSeries R (2 * (j + 1)) * formalExclusionPexpCoeff R j)
+      = ((1 - (PowerSeries.X : PowerSeries R) ^ (2 * (j + 1))) *
+          geomSkipSeries R (2 * (j + 1))) *
+          ((PowerSeries.X : PowerSeries R) ^ (2 * j + 1) * formalExclusionPexpCoeff R j) := by
+          ring
+    _ = (PowerSeries.X : PowerSeries R) ^ (2 * j + 1) * formalExclusionPexpCoeff R j := by
+          rw [one_sub_X_pow_mul_geomSkipSeries (by omega : 1 ≤ 2 * (j + 1)), one_mul]
+
+/-- **Uniqueness of the Fermionic Plethystic Exponential (`formalExclusionPexp_unique`):**
+Over **every** `[CommRing R]`, any formal series $A \in (R⟦p⟧)⟦X⟧$ with $A(0) = 1$ satisfying the
+Fock–Goncharov $q$-difference equation $A(X) = (1 + p X)\,A(p^2 X)$ coefficientwise
+(`(1 - p^{2(j+1)}) [X^{j+1}] A = p^{2j+1} [X^j] A`) equals `formalExclusionPexp R`. -/
+theorem formalExclusionPexp_unique {R : Type*} [CommRing R]
+    (A : PowerSeries (PowerSeries R))
+    (h0 : PowerSeries.constantCoeff A = 1)
+    (hqdiff : ∀ j : ℕ,
+      (1 - (PowerSeries.X : PowerSeries R) ^ (2 * (j + 1))) * PowerSeries.coeff (j + 1) A =
+        (PowerSeries.X : PowerSeries R) ^ (2 * j + 1) * PowerSeries.coeff j A) :
+    A = formalExclusionPexp R := by
+  refine PowerSeries.ext fun j => ?_
+  induction j with
+  | zero =>
+    rw [PowerSeries.coeff_zero_eq_constantCoeff, h0, constantCoeff_formalExclusionPexp]
+  | succ k ih =>
+    have hinv := one_sub_X_pow_mul_geomSkipSeries (R := R) (k := 2 * (k + 1)) (by omega)
+    calc PowerSeries.coeff (k + 1) A
+        = (geomSkipSeries R (2 * (k + 1)) *
+            (1 - (PowerSeries.X : PowerSeries R) ^ (2 * (k + 1)))) *
+            PowerSeries.coeff (k + 1) A := by
+            rw [mul_comm (geomSkipSeries R _), hinv, one_mul]
+      _ = geomSkipSeries R (2 * (k + 1)) *
+            ((1 - (PowerSeries.X : PowerSeries R) ^ (2 * (k + 1))) *
+              PowerSeries.coeff (k + 1) A) := by ring
+      _ = geomSkipSeries R (2 * (k + 1)) *
+            ((PowerSeries.X : PowerSeries R) ^ (2 * k + 1) * PowerSeries.coeff k A) := by
+            rw [hqdiff k]
+      _ = (PowerSeries.X : PowerSeries R) ^ (2 * k + 1) *
+            geomSkipSeries R (2 * (k + 1)) *
+            PowerSeries.coeff k (formalExclusionPexp R) := by
+            rw [ih]; ring
+      _ = PowerSeries.coeff (k + 1) (formalExclusionPexp R) := by
+            simp [formalExclusionPexp, formalExclusionPexpCoeff]
+
+end FormalPolylog
+
+/-! ## 3. Universal Base-Ring Truncated Mass Tower (`QouUniversalInput R`, `[CommRing R]`) -/
+
+section UniversalMassTower
+
+variable {R : Type*} [CommRing R]
+
+/-- Universal `[CommRing R]` colour weight $w_k = \tau(P_k) = [k+1]_q / [2]_q^k \in R$
+over `I : QouUniversalInput R` (`0` `[Field]` required). -/
+def colourWeightUniv (I : QouUniversalInput R) (k : ℕ) : R :=
+  tlProjectorTrace I k
+
+/-- Truncated stage-$K$ scored mass tower (`S`-form) over `QouUniversalInput R`:
+$S^{(K)}(x) = \sum_{k < K} w_k (\mathrm{slotVal}(x_k) - \mathrm{slotVal}(1)) \in R$. -/
+def towerMassSTrunc (I : QouUniversalInput R) (slotVal : R → R) (x : ℕ → R) (K : ℕ) : R :=
+  ∑ k ∈ Finset.range K, colourWeightUniv I k * (slotVal (x k) - slotVal 1)
+
+/-- Truncated stage-$K$ downward-subtracted mass tower (`D`-form) over `QouUniversalInput R`. -/
+def towerMassDTrunc (I : QouUniversalInput R) (slotVal : R → R) (x : ℕ → R) (K : ℕ) : R :=
+  ∑ k ∈ Finset.range K, colourWeightUniv I k * (slotVal 1 - slotVal (x k))
+
+theorem towerMassSTrunc_vacuum (I : QouUniversalInput R) (slotVal : R → R) (K : ℕ) :
+    towerMassSTrunc I slotVal (fun _ => 1) K = 0 := by
+  simp [towerMassSTrunc]
+
+theorem towerMassSTrunc_eq_neg_D (I : QouUniversalInput R) (slotVal : R → R)
+    (x : ℕ → R) (K : ℕ) :
+    towerMassSTrunc I slotVal x K = -towerMassDTrunc I slotVal x K := by
+  unfold towerMassSTrunc towerMassDTrunc
+  rw [← Finset.sum_neg_distrib]
+  refine Finset.sum_congr rfl fun k _ => by ring
+
+/-- Exact finite telescoping partial-weight sum in `QouUniversalInput R`:
+$\sum_{k < K} w_k = [2]_q^2 (1 - w_{K+1})$. -/
+theorem colourWeightUniv_sum_range (I : QouUniversalInput R) (K : ℕ) :
+    ∑ k ∈ Finset.range K, colourWeightUniv I k =
+      (qTwo I) ^ 2 * (1 - colourWeightUniv I (K + 1)) :=
+  tlProjectorTrace_sum_range I K
+
+end UniversalMassTower
 
 end QOU.MTower.ColourFidelity
