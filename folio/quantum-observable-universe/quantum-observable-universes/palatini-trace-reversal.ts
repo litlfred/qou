@@ -1,0 +1,12 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:palatini-trace-reversal",
+  title: "The four-dimensional contraction behind the trace reversal",
+  lean: { ref: "qou:QOU.Gravity.PalatiniTraceReversal.palatini_contraction", validation: "validated" },
+  uses: [],
+  tags: ["gravity", "einstein-equation", "named-choice"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Owner ruling #10757 (algebra only, no physics claim); owner, relayed by the M_tower lead (~18:40Z): \"are we using it impleict? if so register and put in paper\". Lean `QOU/Gravity/PalatiniTraceReversal.lean` (PR #10767, merged): `epsEps_contract_one` (Σ_b ε_{abcd}ε_{fbmn} = δ^{fmn}_{acd}, decide over 4⁶ values), `palatini_contraction`, `palatini_trace_reversal`; lean-direct exit 0, axioms propext/Classical.choice/Quot.sound, no sorry. Item (ii) is an implication: the frame variation of the Palatini four-form is a hypothesis of it, not formalised. The choice of that four-form is register entry N26 (Choice.PalatiniAction4D)." },
+  ],
+});

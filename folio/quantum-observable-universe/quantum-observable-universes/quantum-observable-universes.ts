@@ -345,6 +345,7 @@ export default chapter({
       label: "sec:variational-equations",
       blocks: [
         "variational-equations-intro",
+        "palatini-trace-reversal",
         "variational-equations",
         "variational-equations-proof",
         "wavefront-propagation",
