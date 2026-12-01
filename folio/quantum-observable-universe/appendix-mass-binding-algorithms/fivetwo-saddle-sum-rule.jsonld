@@ -15,7 +15,8 @@
   "title": "The $5_2$ saddle sum rule: the dilogarithm trace over the three tetrahedron shapes closes to $-\\pi^2/6 - \\tfrac12\\log^2 t + \\tfrac23(\\arg a - \\pi)^2$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field",
-    "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields"
+    "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields",
+    "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity"
   ],
   "cites": [
     "references/zagier1986",

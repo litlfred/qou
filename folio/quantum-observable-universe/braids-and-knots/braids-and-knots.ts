@@ -125,6 +125,8 @@ export default chapter({
             "markov-moves-brane-tower",
             "polygonal-link-type",
             "topological-vs-pl-link-type",
+            "alexander-theorem",
+            "markov-theorem",
             "markov-trace-ambient-s3",
             "closure-unseen-subword",
             "braid-closure-physical-reading",

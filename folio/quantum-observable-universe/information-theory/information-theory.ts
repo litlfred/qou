@@ -138,6 +138,7 @@ section({
         "toffoli-lp-stability-comparison",
         "toffoli-lp-stability-table2-data",
         "toffoli-lp-stability-table1-data",
+        "toffoli-hadamard-universality",
         "q-game-of-life",
         "q-game-of-life-proof",
         "q-game-of-life-interpretation",
