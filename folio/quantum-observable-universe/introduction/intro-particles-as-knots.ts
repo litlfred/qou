@@ -24,4 +24,7 @@ export default prose({
     "selinger2007",
     "coecke-pavlovic-vicary2013",
   ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-01", body: "Affine-plane clause for the photon (owner card answer 2026-12-01, \"Affine clause (Rec.)\", relayed by the lead): the coordinates are linear because 1, σ₀, σ₁, V = σ₀σ₁⁻¹ are linearly independent over any commutative ring, Lean `QOU.HeckeH3Model.F1_independent` (`lean/QOU/StandardModel/HeckeH3Model.lean`, regular representation of H₃(q)). No tangent wording here: the augmentation (Lie) tangent of H_n(q) vanishes (prop:photon-augmentation-jet); W as the tangent group of the photon family is `QOU.PhotonTangent.photon_mul_photon_of_sq_eq_zero` (owner ruling 2026-11-25), not stated in this sentence." },
+  ],
 });
