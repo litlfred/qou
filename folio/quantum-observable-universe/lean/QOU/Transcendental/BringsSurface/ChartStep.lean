@@ -1,4 +1,4 @@
-import MathlibExt.GermStabiliserCyclic
+import QOU.Transcendental.MathlibExt.GermStabiliserCyclicReal
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Topology.OpenPartialHomeomorph
 import Mathlib.Topology.Algebra.ConstMulAction

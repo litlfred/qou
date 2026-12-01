@@ -1,46 +1,65 @@
-import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Field.Basic
+import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 /-!
-# QOU.BraidKnot.MTowerPrefactor — two finite identities of the M_tower
+# QOU.BraidKnot.MTowerPrefactor — algebraic & formal-series identities of the M_tower
 
-Front F9 of epic `qou-mfx2` (PR #10489). Owner, 2026-11-30: "prove all assertions you can".
+Front F9 of epic `qou-mfx2` (PR #10489) and `qou-dk7p` §7c split.
 
-* `radial_weights_hasSum`: for real `q > 1`, the radial weights `q^{−(2m+1)}`, `m ≥ 0`,
-  sum to `1/(q − q⁻¹)`. So the prefactor `h = q − q⁻¹` of
-  `−Li₂^q(−x) = h · Σ_m ln(1 + x q^{−(2m+1)})` is the reciprocal of the total radial weight.
-  Whether that total is the q-dimension of a Verma module is NOT claimed here.
-* `markov_param_convD`: the convention-D Markov parameter satisfies
-  `q − 1/(q + q⁻¹) = q³/(q² + 1)`.
+* `radial_weights_cleared_geom` (`[CommRing R]`): `(1 - p²) Σ_{m < M} p^{2m+1} = p (1 - p^{2M})`.
+* `radial_weights_powerSeries` (`[CommRing R]`, `PowerSeries R`): in `R⟦p⟧` (`p = q⁻¹`),
+  `(1 - p²) · Σ_{m ≥ 0} p^{2m+1} = p`, i.e., multiplying by `h = p⁻¹(1 - p²) = q - q⁻¹`
+  normalises the total Verma / radial weight to `1` without `ℝ` or `HasSum`.
+* `markov_param_convD` (`[Field K]`): `q − 1/(q + q⁻¹) = q³/(q² + 1)`.
 
-No `sorry`, no axiom.
+The archimedean `HasSum` specialization on `ℝ` (`q > 1`) lives in
+`QOU/Transcendental/QCalculus/MTowerPrefactorReal.lean`. No `sorry`, no axiom.
 -/
+
+set_option autoImplicit false
 
 namespace QOU.BraidKnot.MTowerPrefactor
 
-/-- The radial weights `q^{−(2m+1)}` sum to `1/(q − q⁻¹)` for `q > 1`. -/
-theorem radial_weights_hasSum (q : ℝ) (hq : 1 < q) :
-    HasSum (fun m : ℕ => q⁻¹ ^ (2 * m + 1)) (1 / (q - q⁻¹)) := by
-  have hq0 : 0 < q := by linarith
-  have hr0 : 0 ≤ q⁻¹ ^ 2 := by positivity
-  have hr1 : q⁻¹ ^ 2 < 1 := by
-    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-    have h0 : 0 ≤ q⁻¹ := by positivity
-    nlinarith
-  have hg := (hasSum_geometric_of_lt_one hr0 hr1).mul_left q⁻¹
-  have hfun : (fun m : ℕ => q⁻¹ * (q⁻¹ ^ 2) ^ m) = fun m : ℕ => q⁻¹ ^ (2 * m + 1) := by
-    funext m; rw [← pow_mul, pow_succ]; ring
-  rw [hfun] at hg
-  convert hg using 1
-  have hne : q ≠ 0 := hq0.ne'
-  have h2 : q ^ 2 - 1 ≠ 0 := by nlinarith
-  field_simp
+/-- Cleared finite radial geometric identity over **every** `[CommRing R]`:
+`(1 − p²) · Σ_{m < M} p^{2m+1} = p · (1 − p^{2M})`. -/
+theorem radial_weights_cleared_geom {R : Type*} [CommRing R] (p : R) (M : ℕ) :
+    (1 - p ^ 2) * (∑ m ∈ Finset.range M, p ^ (2 * m + 1)) = p * (1 - p ^ (2 * M)) := by
+  induction M with
+  | zero => simp
+  | succ k ih =>
+    rw [Finset.sum_range_succ, mul_add, ih]
+    ring
 
-/-- The convention-D Markov parameter: `q − 1/[2] = q³/(q² + 1)`, `[2] = q + q⁻¹`. -/
-theorem markov_param_convD (q : ℝ) (hq : 0 < q) :
+/-- Formal radial weight series $\sum_{m \ge 0} p^{2m+1} \in R⟦p⟧$ over `[CommRing R]`. -/
+def formalRadialWeightSeries (R : Type*) [CommRing R] : PowerSeries R :=
+  PowerSeries.mk fun d => if d % 2 = 1 then 1 else 0
+
+/-- Formal Verma / radial normalization over **every** `[CommRing R]`:
+$(1 - X^2) \cdot \sum_{m \ge 0} X^{2m+1} = X$ in `PowerSeries R` (`X = q⁻¹`). -/
+theorem one_sub_sq_mul_formalRadialWeightSeries (R : Type*) [CommRing R] :
+    (1 - PowerSeries.X ^ 2) * formalRadialWeightSeries R = PowerSeries.X := by
+  ext d
+  rw [sub_mul, one_mul, map_sub, PowerSeries.coeff_X_pow_mul', formalRadialWeightSeries,
+    PowerSeries.coeff_mk, PowerSeries.coeff_X]
+  by_cases hd2 : 2 ≤ d
+  · rw [if_pos hd2, PowerSeries.coeff_mk]
+    have hpar : (d - 2) % 2 = d % 2 := by omega
+    have hd1 : d ≠ 1 := by omega
+    rw [hpar, if_neg hd1, sub_self]
+  · rw [if_neg hd2, sub_zero]
+    rcases d with _ | _ | d
+    · simp
+    · simp
+    · omega
+
+/-- The convention-D Markov parameter over any `[Field K]`:
+`q − 1/[2] = q³/(q² + 1)`, `[2] = q + q⁻¹`. -/
+theorem markov_param_convD_field {K : Type*} [Field K] (q : K)
+    (hq : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) (_h2 : q + q⁻¹ ≠ 0) :
     q - 1 / (q + q⁻¹) = q ^ 3 / (q ^ 2 + 1) := by
-  have hne : q ≠ 0 := hq.ne'
-  have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have h2 : q + q⁻¹ ≠ 0 := by positivity
   field_simp
   ring
 

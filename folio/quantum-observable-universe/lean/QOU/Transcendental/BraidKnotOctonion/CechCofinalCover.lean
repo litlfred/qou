@@ -1,4 +1,4 @@
-import BraidKnotOctonion.CechDominantCover
+import QOU.Transcendental.BraidKnotOctonion.CechDominantCover
 import Mathlib.Topology.AlexandrovDiscrete
 
 /-!

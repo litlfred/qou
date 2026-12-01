@@ -1,7 +1,7 @@
 import QOU.Transcendental.MassTheory.KZHolonomy.SmoothGauge
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfConnected
-import MathlibExt.LocalCocycleGenerated
+import QOU.Transcendental.MathlibExt.LocalCocycleGenerated
 
 /-!
 # A smooth gauge to KZ from conjugacy of the braid generators

@@ -1,6 +1,6 @@
 import QOU.Observations.ElectronWeightAdditivity
 import QOU.Transcendental.Nuclear.SpectatorEnergyMap
-import QOU.Core.QBetaEnergyDictionary
+import QOU.Transcendental.Core.QBetaEnergyDictionaryReal
 
 set_option autoImplicit false
 

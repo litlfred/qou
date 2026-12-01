@@ -7,7 +7,7 @@ import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import QOU.Nuclear.C1DeterminantRelation
 import QOU.Nuclear.C1RamifiedLeadingBlocks
-import MathlibExt.QGevreyOrder
+import QOU.Transcendental.MathlibExt.QGevreyOrder
 
 set_option autoImplicit false
 

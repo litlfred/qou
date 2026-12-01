@@ -1,4 +1,4 @@
-import BraidKnotOctonion.CechCofinalCover
+import QOU.Transcendental.BraidKnotOctonion.CechCofinalCover
 
 /-!
 # The degree of Čech `H²` on a four-set cover (nerve of the tetrahedron boundary)

@@ -1,7 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.CechSubdivMesh
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4Cover
 import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison
-import BraidKnotOctonion.CechKummerSurface
+import QOU.Transcendental.BraidKnotOctonion.CechKummerSurface
 
 /-!
 # The star cover of the genus-4 surface computes `Ȟ²` (route R3, steps S3–S4)

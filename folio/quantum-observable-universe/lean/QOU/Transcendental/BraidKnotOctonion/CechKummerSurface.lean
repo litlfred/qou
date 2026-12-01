@@ -1,5 +1,5 @@
 import MathlibExt.CechColimitConverse
-import MathlibExt.CechChernClass
+import QOU.Transcendental.MathlibExt.CechChernClassReal
 
 /-!
 # The Kummer class of a surface in the colimit `Ȟ²` (route R3, conditional)
