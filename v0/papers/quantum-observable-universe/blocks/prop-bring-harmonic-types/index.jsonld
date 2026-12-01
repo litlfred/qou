@@ -15,8 +15,7 @@
   "title": "The harmonics of Bring's surface by S5 type, exhaustively",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-bring-map-euler-characteristic",
-    "papers/quantum-observable-universe/blocks/lem-brings-riemann-hurwitz",
-    "papers/quantum-observable-universe/blocks/conj-bring-isospectrality-question"
+    "papers/quantum-observable-universe/blocks/lem-brings-riemann-hurwitz"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-bring-harmonic-types"

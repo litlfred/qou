@@ -13,9 +13,6 @@
   "label": "thm:grothendieck-period-proton-pin-bridge",
   "kind": "theorem",
   "title": "Unconditional proton-anchor transcendence equivalence and conditional Grothendieck period independence across the Kummer–Bloch tuple",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/rem-transcendental-accounting"
-  ],
   "cites": [
     "references/kontsevich1995",
     "references/zagier1986",

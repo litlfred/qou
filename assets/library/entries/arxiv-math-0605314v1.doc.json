@@ -1768,8 +1768,8 @@
           "heading": false
         },
         {
-          "term": "hopf algebra",
-          "heading": true
+          "term": "eta zzzcolon",
+          "heading": false
         }
       ],
       "extract": "[]{#sec3 label=\"sec3\"} In this section, we recall a ribbon Hopf algebra structure for $U_h$ and show that the associated braided Hopf algebra structure for $U_h$ induces that for $\\tUqv$. ## Ribbon structure for $U_h$ {#sec:ribbon-structure-uh} The Hopf algebra $U_h$ has a ribbon Hopf algebra structure as follows. The universal $R$-matrix and its inverse are given by $$\\begin{gathered} R = D\\Bigl(\\sum_{n\\ge 0}",

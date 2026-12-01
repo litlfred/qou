@@ -1391,7 +1391,7 @@
           "heading": false
         },
         {
-          "term": "closed braid",
+          "term": "saddle singularity",
           "heading": false
         }
       ],
@@ -1835,11 +1835,11 @@
           "heading": false
         },
         {
-          "term": "clasp arcs",
+          "term": "arcs hθi",
           "heading": false
         },
         {
-          "term": "arcs hθi",
+          "term": "clasp arcs",
           "heading": false
         },
         {
@@ -2300,12 +2300,12 @@
       "heading": true
     },
     {
-      "term": "braid isotopy",
-      "heading": true
-    },
-    {
       "term": "clasp annuli",
       "heading": false
+    },
+    {
+      "term": "braid isotopy",
+      "heading": true
     },
     {
       "term": "exchange foliation",

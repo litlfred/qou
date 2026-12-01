@@ -1815,7 +1815,7 @@
           "heading": false
         },
         {
-          "term": "higgs sector",
+          "term": "begin eqnarray",
           "heading": false
         }
       ],
@@ -3302,11 +3302,11 @@
           "heading": false
         },
         {
-          "term": "project",
+          "term": "period",
           "heading": false
         },
         {
-          "term": "period",
+          "term": "project",
           "heading": false
         }
       ],

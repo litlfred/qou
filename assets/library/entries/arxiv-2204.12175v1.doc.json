@@ -288,11 +288,11 @@
           "heading": false
         },
         {
-          "term": "red",
+          "term": "prediction",
           "heading": false
         },
         {
-          "term": "prediction",
+          "term": "boxes",
           "heading": false
         }
       ],

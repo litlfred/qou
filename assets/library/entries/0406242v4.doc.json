@@ -1576,12 +1576,12 @@
       "heading": false
     },
     {
-      "term": "canonical triangulations",
-      "heading": false
-    },
-    {
       "term": "hyperbolic volume",
       "heading": true
+    },
+    {
+      "term": "canonical triangulations",
+      "heading": false
     },
     {
       "term": "farey triangles",

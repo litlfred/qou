@@ -1594,7 +1594,7 @@
           "heading": false
         },
         {
-          "term": "gory",
+          "term": "semisimple",
           "heading": false
         }
       ],
@@ -2863,11 +2863,11 @@
           "heading": false
         },
         {
-          "term": "categories mathcal",
+          "term": "faithfun",
           "heading": false
         },
         {
-          "term": "faithfun",
+          "term": "categories mathcal",
           "heading": false
         },
         {

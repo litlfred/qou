@@ -579,15 +579,15 @@
           "heading": false
         },
         {
+          "term": "ads cft",
+          "heading": false
+        },
+        {
           "term": "ﬂuid dual",
           "heading": false
         },
         {
           "term": "black brane",
-          "heading": false
-        },
-        {
-          "term": "ads cft",
           "heading": false
         },
         {
@@ -799,11 +799,11 @@
           "heading": false
         },
         {
-          "term": "zero modes",
+          "term": "non-uniqueness",
           "heading": false
         },
         {
-          "term": "non-uniqueness",
+          "term": "zero modes",
           "heading": false
         },
         {
@@ -1362,11 +1362,11 @@
           "heading": false
         },
         {
-          "term": "stress tensor",
+          "term": "source term",
           "heading": false
         },
         {
-          "term": "source term",
+          "term": "stress tensor",
           "heading": false
         },
         {

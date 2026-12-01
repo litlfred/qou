@@ -268,11 +268,11 @@
           "heading": false
         },
         {
-          "term": "lie algebras",
+          "term": "gröbner-shirshov bases",
           "heading": false
         },
         {
-          "term": "gröbner-shirshov bases",
+          "term": "lie algebras",
           "heading": false
         }
       ],
@@ -352,11 +352,11 @@
           "heading": true
         },
         {
-          "term": "alsw",
+          "term": "overline mapsto",
           "heading": false
         },
         {
-          "term": "overline mapsto",
+          "term": "alsw",
           "heading": false
         },
         {
@@ -427,12 +427,12 @@
           "heading": true
         },
         {
-          "term": "lie",
-          "heading": true
-        },
-        {
           "term": "mbox",
           "heading": false
+        },
+        {
+          "term": "lie",
+          "heading": true
         }
       ],
       "extract": "Pre-Lie algebras are defined by an identity $(x,y,z)=(x,z,y)$, where $(x,y,z)=(xy)z-x(yz)$. Let $X=\\{x_i|i\\in I\\}$ be a linear basis of the Lie algebra $L$ and $[x_i,x_j]=\\sum\\alpha_{ij}^tx_t=:\\{x_i,x_j\\}$ the multiplication table of the linear basis $X$. Then $L$ has a presentation $$L=Lie(x_i,i\\in I|[x_i,x_j]=\\{x_i,x_j\\},\\ i,j\\in I)=Lie(X|S)$$ and the universal enveloping pre-Lie algebra of $L$ $$U_{\\mbox{{\\small",
@@ -658,12 +658,12 @@
           "heading": false
         },
         {
-          "term": "bokut",
-          "heading": false
-        },
-        {
           "term": "normal",
           "heading": true
+        },
+        {
+          "term": "bokut",
+          "heading": false
         },
         {
           "term": "standard normal",

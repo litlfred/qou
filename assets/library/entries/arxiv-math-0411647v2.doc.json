@@ -547,12 +547,12 @@
           "heading": true
         },
         {
-          "term": "young diagram",
-          "heading": false
-        },
-        {
           "term": "fluctuations",
           "heading": true
+        },
+        {
+          "term": "young diagram",
+          "heading": false
         }
       ],
       "extract": "The methods presented in this article are very useful in the study of the asymptotic properties of symmetric groups. An example of such an application is presented in our subsequent work [@Sniady2005GaussuanFluctuationsofYoungdiagrams] where we study the distribution of a random Young diagram contributing to a given reducible representation of the symmetric group $S_q$ in the limit $q\\to\\infty$. We prove that for a",

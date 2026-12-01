@@ -204,11 +204,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "web",
+          "term": "heb",
           "heading": false
         },
         {
-          "term": "heb",
+          "term": "web",
           "heading": false
         },
         {
@@ -614,16 +614,16 @@
       "heading": false
     },
     {
-      "term": "web exp",
-      "heading": false
-    },
-    {
       "term": "integral operator",
       "heading": false
     },
     {
       "term": "hilbert schmidt",
       "heading": true
+    },
+    {
+      "term": "lim det",
+      "heading": false
     }
   ],
   "pageLabels": [

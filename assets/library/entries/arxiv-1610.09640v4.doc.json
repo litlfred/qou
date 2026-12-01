@@ -1712,7 +1712,7 @@
           "heading": false
         },
         {
-          "term": "triangulated categories",
+          "term": "derived bifunctors",
           "heading": false
         }
       ],
@@ -1772,11 +1772,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "derived categories",
+          "term": "books",
           "heading": false
         },
         {
-          "term": "books",
+          "term": "derived categories",
           "heading": false
         },
         {
@@ -2378,11 +2378,11 @@
           "heading": false
         },
         {
-          "term": "additive subcategory",
+          "term": "abelian category",
           "heading": false
         },
         {
-          "term": "abelian category",
+          "term": "additive subcategory",
           "heading": false
         },
         {
@@ -3373,10 +3373,6 @@
           "heading": false
         },
         {
-          "term": "cohomological functor",
-          "heading": false
-        },
-        {
           "term": "contravariant cohomological",
           "heading": false
         },
@@ -3394,6 +3390,10 @@
         },
         {
           "term": "additive functor",
+          "heading": false
+        },
+        {
+          "term": "every distinguished",
           "heading": false
         }
       ],
@@ -5820,11 +5820,11 @@
           "heading": false
         },
         {
-          "term": "triangulated subcategory",
+          "term": "k-ﬂat objects",
           "heading": false
         },
         {
-          "term": "k-ﬂat objects",
+          "term": "triangulated subcategory",
           "heading": false
         }
       ],
@@ -6692,11 +6692,11 @@
           "heading": false
         },
         {
-          "term": "isomorphism adcm",
+          "term": "quasi-inverse adcm",
           "heading": false
         },
         {
-          "term": "quasi-inverse adcm",
+          "term": "isomorphism adcm",
           "heading": false
         },
         {
@@ -7230,7 +7230,7 @@
       "heading": false
     },
     {
-      "term": "functor homa",
+      "term": "ring isomorphism",
       "heading": false
     }
   ],

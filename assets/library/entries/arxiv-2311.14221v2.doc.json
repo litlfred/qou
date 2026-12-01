@@ -380,7 +380,7 @@
           "heading": false
         },
         {
-          "term": "reconstruction",
+          "term": "coend",
           "heading": false
         }
       ],
@@ -514,11 +514,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "von humboldt",
+          "term": "humboldt foundation",
           "heading": false
         },
         {
-          "term": "humboldt foundation",
+          "term": "von humboldt",
           "heading": false
         },
         {
@@ -1392,11 +1392,11 @@
           "heading": false
         },
         {
-          "term": "tensor category",
+          "term": "vect",
           "heading": false
         },
         {
-          "term": "vect",
+          "term": "tensor category",
           "heading": false
         },
         {
@@ -1496,11 +1496,11 @@
           "heading": false
         },
         {
-          "term": "clr section",
+          "term": "mathcal lambda",
           "heading": false
         },
         {
-          "term": "mathcal lambda",
+          "term": "clr section",
           "heading": false
         },
         {

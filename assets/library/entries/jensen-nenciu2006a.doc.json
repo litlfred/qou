@@ -751,6 +751,10 @@
           "heading": false
         },
         {
+          "term": "expansion",
+          "heading": true
+        },
+        {
           "term": "expansion coeﬃcients",
           "heading": false
         },
@@ -768,10 +772,6 @@
         },
         {
           "term": "p0v",
-          "heading": false
-        },
-        {
-          "term": "s1q",
           "heading": false
         }
       ],

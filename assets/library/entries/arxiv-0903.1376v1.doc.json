@@ -484,12 +484,12 @@
       "heading": true
     },
     {
-      "term": "framed braid",
-      "heading": true
-    },
-    {
       "term": "braid word",
       "heading": false
+    },
+    {
+      "term": "framed braid",
+      "heading": true
     },
     {
       "term": "pure twist-word",
@@ -524,7 +524,7 @@
       "heading": false
     },
     {
-      "term": "braid structure",
+      "term": "twist-word corresponding",
       "heading": false
     }
   ],

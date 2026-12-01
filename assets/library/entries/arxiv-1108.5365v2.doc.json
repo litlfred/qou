@@ -544,11 +544,11 @@
           "heading": false
         },
         {
-          "term": "haar functional",
+          "term": "gns construction",
           "heading": false
         },
         {
-          "term": "gns construction",
+          "term": "haar functional",
           "heading": false
         },
         {
@@ -2197,10 +2197,6 @@
           "heading": false
         },
         {
-          "term": "quantum teichm",
-          "heading": false
-        },
-        {
           "term": "teichm uller",
           "heading": false
         },
@@ -2222,6 +2218,10 @@
         },
         {
           "term": "modular double",
+          "heading": false
+        },
+        {
+          "term": "kustermans",
           "heading": false
         }
       ],

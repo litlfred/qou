@@ -677,12 +677,12 @@
           "heading": false
         },
         {
-          "term": "monochromatic",
-          "heading": true
-        },
-        {
           "term": "sin omega",
           "heading": false
+        },
+        {
+          "term": "monochromatic",
+          "heading": true
         },
         {
           "term": "mathcal alpha",

@@ -198,11 +198,11 @@
           "heading": false
         },
         {
-          "term": "decaying",
+          "term": "integrals",
           "heading": false
         },
         {
-          "term": "integrals",
+          "term": "decaying",
           "heading": false
         },
         {
@@ -254,11 +254,11 @@
           "heading": false
         },
         {
-          "term": "taylor",
+          "term": "smooth",
           "heading": false
         },
         {
-          "term": "smooth",
+          "term": "taylor",
           "heading": false
         }
       ],
@@ -1359,11 +1359,11 @@
           "heading": false
         },
         {
-          "term": "quantum",
+          "term": "hand",
           "heading": false
         },
         {
-          "term": "hand",
+          "term": "quantum",
           "heading": false
         }
       ],
@@ -2229,11 +2229,11 @@
           "heading": false
         },
         {
-          "term": "green functions",
+          "term": "connected feynman",
           "heading": false
         },
         {
-          "term": "connected feynman",
+          "term": "green functions",
           "heading": false
         },
         {
@@ -2485,11 +2485,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "green function",
+          "term": "minkowski setting",
           "heading": false
         },
         {
-          "term": "minkowski setting",
+          "term": "green function",
           "heading": false
         },
         {
@@ -2871,11 +2871,11 @@
           "heading": false
         },
         {
-          "term": "eigenvalues",
+          "term": "quadratic",
           "heading": false
         },
         {
-          "term": "quadratic",
+          "term": "eigenvalues",
           "heading": false
         },
         {
@@ -3953,11 +3953,11 @@
       "heading": false
     },
     {
-      "term": "notions",
+      "term": "feynman integrals",
       "heading": false
     },
     {
-      "term": "feynman integrals",
+      "term": "notions",
       "heading": false
     }
   ],

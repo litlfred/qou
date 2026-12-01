@@ -151,11 +151,11 @@
           "heading": false
         },
         {
-          "term": "tangle diagrams",
+          "term": "detection-condition",
           "heading": false
         },
         {
-          "term": "detection-condition",
+          "term": "gauge-transformations",
           "heading": false
         }
       ],
@@ -175,7 +175,7 @@
       "summary": null,
       "keywords": [
         {
-          "term": "slg coloring",
+          "term": "slg colorings",
           "heading": false
         },
         {

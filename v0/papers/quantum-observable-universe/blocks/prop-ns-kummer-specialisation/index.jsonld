@@ -15,7 +15,6 @@
   "title": "Kummer specialisation: the NS obstruction survives $q = 1$ for $\\gcd(\\chi(A), n) \\neq n$",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-qu-to-qou",
-    "papers/quantum-observable-universe/blocks/rem-three-euler-characteristics",
     "papers/quantum-observable-universe/blocks/lem-bring-cone-reeb-quaternionic-twist",
     "papers/quantum-observable-universe/blocks/def-reeb-bundle",
     "papers/quantum-observable-universe/blocks/rem-aether-gm-torsion",

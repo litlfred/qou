@@ -390,11 +390,11 @@
           "heading": false
         },
         {
-          "term": "braided category",
+          "term": "bimodule maps",
           "heading": false
         },
         {
-          "term": "bimodule maps",
+          "term": "braided category",
           "heading": false
         },
         {
@@ -582,16 +582,16 @@
           "heading": false
         },
         {
-          "term": "tensor product",
-          "heading": false
-        },
-        {
           "term": "product connections",
           "heading": false
         },
         {
           "term": "jet",
           "heading": true
+        },
+        {
+          "term": "alt",
+          "heading": false
         }
       ],
       "extract": "A over a noncommutative algebra We are now ready to construct bimodules Jk A over a possibly noncommutative algebra A for any k. Following the pattern in Section 3, we deﬁne the space of quantum symmetric k-forms Ωk S as the joint kernel of Ω 1⊗Ak = Ω1⊗A/uni22EF⊗A Ω1 when applying ∧in any two adjacent places Ωk S ∶=/uni22C2.disp i<k ker/braceleft.alt3∧i∶Ω1⊗Ak→Ω1⊗A(i−1)⊗ A Ω2⊗ A Ω1⊗A(k−i−1)/braceright.alt3 where ∧i",

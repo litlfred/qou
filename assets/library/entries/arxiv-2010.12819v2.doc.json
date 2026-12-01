@@ -2300,7 +2300,7 @@
           "heading": false
         },
         {
-          "term": "strong duality",
+          "term": "anti-chiral",
           "heading": false
         }
       ],
@@ -2604,12 +2604,12 @@
           "heading": false
         },
         {
-          "term": "commutator",
-          "heading": true
-        },
-        {
           "term": "ejej",
           "heading": false
+        },
+        {
+          "term": "commutator",
+          "heading": true
         },
         {
           "term": "sinγ",

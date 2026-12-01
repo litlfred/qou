@@ -1388,12 +1388,12 @@
           "heading": false
         },
         {
-          "term": "lefschetz duality",
-          "heading": false
-        },
-        {
           "term": "homology",
           "heading": true
+        },
+        {
+          "term": "lefschetz duality",
+          "heading": false
         },
         {
           "term": "isom oplus",
@@ -4619,11 +4619,11 @@
           "heading": false
         },
         {
-          "term": "blue iftoggle",
+          "term": "matc times",
           "heading": false
         },
         {
-          "term": "matc times",
+          "term": "blue iftoggle",
           "heading": false
         },
         {

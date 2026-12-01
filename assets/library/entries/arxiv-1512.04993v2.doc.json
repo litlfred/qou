@@ -1462,7 +1462,7 @@
           "heading": false
         },
         {
-          "term": "isolated black",
+          "term": "static sphere",
           "heading": false
         }
       ],
@@ -2597,11 +2597,11 @@
       "heading": true
     },
     {
-      "term": "rotating black",
+      "term": "complexity growth",
       "heading": true
     },
     {
-      "term": "complexity growth",
+      "term": "rotating black",
       "heading": true
     },
     {

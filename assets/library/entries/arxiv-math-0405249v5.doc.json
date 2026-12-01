@@ -672,12 +672,12 @@
           "heading": false
         },
         {
-          "term": "haar",
-          "heading": true
-        },
-        {
           "term": "quad sigma",
           "heading": false
+        },
+        {
+          "term": "haar",
+          "heading": true
         },
         {
           "term": "functional",

@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 85015,
+ "pages": 85191,
  "unresolved": [
   {
    "page": "en/beans/1j39/index.html",
@@ -4417,6 +4417,14 @@
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1504.00792v2/manifest.jsonld"
   },
   {
+   "page": "v0/references/arxiv-1504.05069v3/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1504.05069v3"
+  },
+  {
+   "page": "v0/references/arxiv-1504.05069v3/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1504.05069v3/manifest.jsonld"
+  },
+  {
    "page": "v0/references/arxiv-1504.07260v3/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1504.07260v3"
   },
@@ -7639,6 +7647,14 @@
   {
    "page": "v0/references/arxiv-math-9804005v3/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-math-9804005v3/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-math-9804015v2/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-math-9804015v2"
+  },
+  {
+   "page": "v0/references/arxiv-math-9804015v2/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-math-9804015v2/manifest.jsonld"
   },
   {
    "page": "v0/references/arxiv-math-9805023v1/index.html",

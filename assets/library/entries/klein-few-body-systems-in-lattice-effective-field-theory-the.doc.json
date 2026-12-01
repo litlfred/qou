@@ -2499,11 +2499,11 @@
           "heading": false
         },
         {
-          "term": "lattice spacing",
+          "term": "lec errors",
           "heading": false
         },
         {
-          "term": "lec errors",
+          "term": "lattice spacing",
           "heading": false
         }
       ],
@@ -2917,8 +2917,8 @@
           "heading": true
         },
         {
-          "term": "algebra",
-          "heading": true
+          "term": "fulﬁll",
+          "heading": false
         }
       ],
       "extract": "The Pauli matrices are the generators of the SU(2) algebra. They are deﬁned as σ1 = 0 1 1 0 ! , σ2 = 0 −i i 0 ! , σ3 = 1 0 0 −1 ! , (A.17) and fulﬁll the following angular momentum algebra, h σi, σj i = 2iϵi jkσk, (A.18) with ϵi jk the totally antisymmetric Levi-Civita tensor. The respective spin matrix is deﬁned as⃗ S = 1 2⃗σ, (A.19) 84",
@@ -3211,7 +3211,7 @@
       "heading": true
     },
     {
-      "term": "lattice artifacts",
+      "term": "eﬀective range",
       "heading": true
     }
   ],

@@ -181,11 +181,11 @@
           "heading": false
         },
         {
-          "term": "tensor factors",
+          "term": "line segment",
           "heading": false
         },
         {
-          "term": "line segment",
+          "term": "tensor factors",
           "heading": false
         },
         {
@@ -537,11 +537,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "basis webs",
+          "term": "trivalent graphs",
           "heading": false
         },
         {
-          "term": "trivalent graphs",
+          "term": "basis webs",
           "heading": false
         },
         {
@@ -1495,15 +1495,15 @@
       "heading": false
     },
     {
+      "term": "clasped spider",
+      "heading": false
+    },
+    {
       "term": "unclasped web",
       "heading": false
     },
     {
       "term": "basis web",
-      "heading": false
-    },
-    {
-      "term": "clasped spider",
       "heading": false
     },
     {
@@ -1519,6 +1519,10 @@
       "heading": false
     },
     {
+      "term": "spider operations",
+      "heading": false
+    },
+    {
       "term": "web principle",
       "heading": false
     },
@@ -1528,10 +1532,6 @@
     },
     {
       "term": "web bounded",
-      "heading": false
-    },
-    {
-      "term": "spider operations",
       "heading": false
     },
     {

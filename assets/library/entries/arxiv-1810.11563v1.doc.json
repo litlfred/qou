@@ -938,12 +938,12 @@
           "heading": true
         },
         {
-          "term": "unitaries",
-          "heading": true
-        },
-        {
           "term": "label ggggv",
           "heading": false
+        },
+        {
+          "term": "unitaries",
+          "heading": true
         },
         {
           "term": "inner product",

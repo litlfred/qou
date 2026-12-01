@@ -618,11 +618,11 @@
       "heading": false
     },
     {
-      "term": "morphism gerbe",
+      "term": "subgroupoid gerbe",
       "heading": false
     },
     {
-      "term": "subgroupoid gerbe",
+      "term": "morphism gerbe",
       "heading": false
     }
   ],

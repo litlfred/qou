@@ -806,12 +806,12 @@
           "heading": false
         },
         {
-          "term": "r-matrix",
-          "heading": true
-        },
-        {
           "term": "spin singlet",
           "heading": false
+        },
+        {
+          "term": "r-matrix",
+          "heading": true
         },
         {
           "term": "six amplitudes",

@@ -3610,11 +3610,11 @@
           "heading": true
         },
         {
-          "term": "subfactors",
+          "term": "temperley-lieb",
           "heading": false
         },
         {
-          "term": "temperley-lieb",
+          "term": "subfactors",
           "heading": false
         }
       ],
@@ -3646,11 +3646,11 @@
           "heading": false
         },
         {
-          "term": "expecta",
+          "term": "algebra generated",
           "heading": false
         },
         {
-          "term": "algebra generated",
+          "term": "expecta",
           "heading": false
         }
       ],

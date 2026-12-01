@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-graded-hecke-energy-truncation-bound",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:graded-hecke-energy-truncation-bound",
+  "kind": "conjecture",
+  "title": "Graded Hecke energy truncation bound: $P_K(q)$ has at most $\\ell(K, q_0) + 1$ nonzero grades",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-mass-spectrum-generating-function",
+    "papers/quantum-observable-universe/blocks/conj-gs-graded-markov-trace-existence"
+  ],
+  "cites": [
+    "references/khovanovlauda2009",
+    "references/brundankleshchev2009"
+  ],
+  "tags": [
+    "graded-hecke-energy",
+    "confinement-level",
+    "truncation",
+    "stratified-cache",
+    "computational-bound",
+    "klr-module"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.graded_hecke_energy_truncation_bound",
+  "text": "graded-hecke-energy-truncation-bound.md",
+  "leanSource": "graded-hecke-energy-truncation-bound.lean",
+  "provenance": "authored"
+}

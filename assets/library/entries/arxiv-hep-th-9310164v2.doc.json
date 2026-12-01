@@ -139,11 +139,11 @@
           "heading": false
         },
         {
-          "term": "functor",
+          "term": "identity map",
           "heading": false
         },
         {
-          "term": "identity map",
+          "term": "functor",
           "heading": false
         },
         {
@@ -174,11 +174,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "iterated functors",
+          "term": "iterated natural",
           "heading": false
         },
         {
-          "term": "iterated natural",
+          "term": "iterated functors",
           "heading": false
         },
         {
@@ -847,11 +847,11 @@
       "heading": false
     },
     {
-      "term": "iterated functor",
+      "term": "iterated natural",
       "heading": false
     },
     {
-      "term": "iterated natural",
+      "term": "iterated functor",
       "heading": false
     }
   ],

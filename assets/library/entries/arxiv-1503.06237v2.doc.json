@@ -1015,12 +1015,12 @@
           "heading": false
         },
         {
-          "term": "reconstruction",
-          "heading": true
-        },
-        {
           "term": "greedy algorithm",
           "heading": false
+        },
+        {
+          "term": "reconstruction",
+          "heading": true
         },
         {
           "term": "bulk operators",

@@ -350,15 +350,15 @@
           "heading": false
         },
         {
-          "term": "braid group",
-          "heading": false
-        },
-        {
           "term": "label eqn",
           "heading": false
         },
         {
-          "term": "braid form",
+          "term": "braid group",
+          "heading": false
+        },
+        {
+          "term": "begin aligned",
           "heading": false
         }
       ],
@@ -953,7 +953,7 @@
       "heading": false
     },
     {
-      "term": "hbar end",
+      "term": "hbar begin",
       "heading": false
     }
   ],

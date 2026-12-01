@@ -3538,11 +3538,11 @@
           "heading": false
         },
         {
-          "term": "pushed down",
+          "term": "opposite corners",
           "heading": false
         },
         {
-          "term": "opposite corners",
+          "term": "pushed down",
           "heading": false
         },
         {
@@ -3586,11 +3586,11 @@
           "heading": false
         },
         {
-          "term": "hexagon",
+          "term": "subcase",
           "heading": false
         },
         {
-          "term": "subcase",
+          "term": "hexagon",
           "heading": false
         },
         {
@@ -5544,11 +5544,11 @@
           "heading": false
         },
         {
-          "term": "dehn ﬁlling",
+          "term": "uncrumpled surface",
           "heading": false
         },
         {
-          "term": "uncrumpled surface",
+          "term": "dehn ﬁlling",
           "heading": false
         }
       ],

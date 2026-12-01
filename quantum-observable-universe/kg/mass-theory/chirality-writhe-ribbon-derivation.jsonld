@@ -13,9 +13,6 @@
   "label": "prop:chirality-writhe-ribbon-derivation",
   "kind": "proposition",
   "title": "Chirality factor $1 + w \\cdot h$ from ribbon-twist framing (writhe $w$)",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/prop-e-infinity-page-identifications"
-  ],
   "tags": [
     "chirality",
     "writhe",

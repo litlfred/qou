@@ -982,11 +982,11 @@
           "heading": true
         },
         {
-          "term": "anti-lexicographical",
+          "term": "ordered",
           "heading": false
         },
         {
-          "term": "ordered",
+          "term": "anti-lexicographical",
           "heading": false
         },
         {

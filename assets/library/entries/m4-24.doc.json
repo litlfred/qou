@@ -1633,11 +1633,11 @@
           "heading": false
         },
         {
-          "term": "finite type",
+          "term": "milnor",
           "heading": false
         },
         {
-          "term": "milnor",
+          "term": "finite type",
           "heading": false
         },
         {
@@ -2040,11 +2040,11 @@
           "heading": false
         },
         {
-          "term": "equivalence relations",
+          "term": "loop moves",
           "heading": false
         },
         {
-          "term": "loop moves",
+          "term": "equivalence relations",
           "heading": false
         },
         {
@@ -2988,7 +2988,7 @@
           "heading": false
         },
         {
-          "term": "vector fields",
+          "term": "kricker",
           "heading": false
         }
       ],
@@ -4441,11 +4441,11 @@
           "heading": false
         },
         {
-          "term": "hecke algebra",
+          "term": "temperley-lieb algebra",
           "heading": false
         },
         {
-          "term": "temperley-lieb algebra",
+          "term": "hecke algebra",
           "heading": false
         },
         {
@@ -5422,11 +5422,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "concrete presentations",
+          "term": "seifert fibered",
           "heading": false
         },
         {
-          "term": "seifert fibered",
+          "term": "concrete presentations",
           "heading": false
         },
         {
@@ -6067,7 +6067,7 @@
           "heading": false
         },
         {
-          "term": "tensor",
+          "term": "lift",
           "heading": false
         }
       ],
@@ -7883,11 +7883,11 @@
           "heading": false
         },
         {
-          "term": "webs",
+          "term": "penrose",
           "heading": false
         },
         {
-          "term": "penrose",
+          "term": "webs",
           "heading": false
         },
         {

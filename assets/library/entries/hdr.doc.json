@@ -474,12 +474,12 @@
           "heading": false
         },
         {
-          "term": "schur elements",
-          "heading": true
-        },
-        {
           "term": "exists symmetrising",
           "heading": false
+        },
+        {
+          "term": "schur elements",
+          "heading": true
         },
         {
           "term": "gepf",
@@ -666,12 +666,12 @@
           "heading": false
         },
         {
-          "term": "irr",
-          "heading": false
-        },
-        {
           "term": "a-function",
           "heading": true
+        },
+        {
+          "term": "irr",
+          "heading": false
         },
         {
           "term": "irreducible representations",
@@ -1058,11 +1058,11 @@
           "heading": true
         },
         {
-          "term": "hook length",
+          "term": "contcλ",
           "heading": false
         },
         {
-          "term": "contcλ",
+          "term": "hook length",
           "heading": false
         },
         {
@@ -1765,12 +1765,12 @@
       "heading": true
     },
     {
-      "term": "iwahori hecke",
-      "heading": true
-    },
-    {
       "term": "hecke algebra",
       "heading": false
+    },
+    {
+      "term": "iwahori hecke",
+      "heading": true
     },
     {
       "term": "cyclotomic hecke",

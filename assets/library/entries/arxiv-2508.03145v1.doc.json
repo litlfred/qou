@@ -455,8 +455,8 @@
           "heading": false
         },
         {
-          "term": "tannakian duality",
-          "heading": true
+          "term": "colon mathsf",
+          "heading": false
         }
       ],
       "extract": "We start by investigating the morphism $\\beta$. ::: thm []{#t1 label=\"t1\"} Let $T^\\Theta$ be a neutralized Tannakian $\\Theta$-category over $k$. Then the following hold. 1. The unit morphism of $\\Theta$-categories $\\beta_{T^\\Theta}\\colon T^\\Theta \\to \\mathsf{QCoh}^{\\mathrm{LSym}}(\\mathsf{Fib}^{\\mathrm{LSym}}_*(T^\\Theta))$ induces an equivalence of symmetric monoidal $\\infty$-categories $$T \\simeq",

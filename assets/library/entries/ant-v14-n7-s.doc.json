@@ -2825,7 +2825,7 @@
           "heading": false
         },
         {
-          "term": "modulo",
+          "term": "operators",
           "heading": false
         }
       ],
@@ -2869,7 +2869,7 @@
           "heading": false
         },
         {
-          "term": "compact",
+          "term": "level",
           "heading": false
         }
       ],
@@ -6422,11 +6422,11 @@
           "heading": false
         },
         {
-          "term": "purity isomorphism",
+          "term": "hoyois",
           "heading": false
         },
         {
-          "term": "hoyois",
+          "term": "purity isomorphism",
           "heading": false
         },
         {
@@ -6614,11 +6614,11 @@
           "heading": false
         },
         {
-          "term": "proper morphism",
+          "term": "line bundle",
           "heading": false
         },
         {
-          "term": "line bundle",
+          "term": "proper morphism",
           "heading": false
         },
         {
@@ -7685,11 +7685,11 @@
           "heading": false
         },
         {
-          "term": "g1h",
+          "term": "nontrivial bound",
           "heading": false
         },
         {
-          "term": "nontrivial bound",
+          "term": "g1h",
           "heading": false
         },
         {
@@ -8526,11 +8526,11 @@
           "heading": false
         },
         {
-          "term": "box",
+          "term": "ordering",
           "heading": false
         },
         {
-          "term": "ordering",
+          "term": "box",
           "heading": false
         }
       ],
@@ -9344,11 +9344,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ﬁrst-named",
+          "term": "residency",
           "heading": false
         },
         {
-          "term": "residency",
+          "term": "ﬁrst-named",
           "heading": false
         },
         {

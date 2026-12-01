@@ -255,12 +255,12 @@
           "heading": false
         },
         {
-          "term": "valued poincare",
-          "heading": true
-        },
-        {
           "term": "intop mathbf",
           "heading": false
+        },
+        {
+          "term": "valued poincare",
+          "heading": true
         }
       ],
       "extract": "In this section we show how to use Matrix valued Poincare inequalities to obtain matrix Bernstein style inequalities. We will need a well-known monotonicity property of the trace exponential \\cite{TroppIntro15} \\begin{lemma} \\label{lem:trMonotone} For any monotone function $f$, for any Hermitian matrices $\\bf{A}$ and $\\bf{H}$ such that $\\bf{A} \\preceq \\bf{H}$, then $\\Tr\\big[f(\\mathbf{A})\\big] \\leq \\Tr\\big[",

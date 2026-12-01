@@ -2180,15 +2180,15 @@
           "heading": false
         },
         {
-          "term": "antipode",
-          "heading": false
-        },
-        {
           "term": "kronecker delta",
           "heading": false
         },
         {
           "term": "antifermion",
+          "heading": false
+        },
+        {
+          "term": "antipode",
           "heading": false
         },
         {
@@ -2622,12 +2622,12 @@
       "heading": true
     },
     {
-      "term": "nht column",
-      "heading": false
-    },
-    {
       "term": "quirk antiquirk",
       "heading": true
+    },
+    {
+      "term": "nht column",
+      "heading": false
     }
   ],
   "pageLabels": [

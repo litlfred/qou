@@ -1370,8 +1370,8 @@
           "heading": false
         },
         {
-          "term": "bolza",
-          "heading": true
+          "term": "rho",
+          "heading": false
         }
       ],
       "extract": "The following block of code helps us to choose the optimal value of L to deﬁne the spectral function h(t) in Section 3.4. We ﬁrst deﬁne “lemult” as the ordered list of lengths of geodesics in the length spectrum, using the formula in Section 3.2, along with their multiplicities. Note that only the multiplicity of the ﬁrst length in the spectrum is precise; all others have been calculated numerically. Also note that",

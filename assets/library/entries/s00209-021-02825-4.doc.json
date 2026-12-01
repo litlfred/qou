@@ -721,11 +721,11 @@
           "heading": true
         },
         {
-          "term": "shorthand",
+          "term": "univariate",
           "heading": false
         },
         {
-          "term": "univariate",
+          "term": "shorthand",
           "heading": false
         }
       ],

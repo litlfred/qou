@@ -765,11 +765,11 @@
           "heading": false
         },
         {
-          "term": "fill red",
+          "term": "dir",
           "heading": false
         },
         {
-          "term": "dir",
+          "term": "fill red",
           "heading": false
         },
         {
@@ -1620,11 +1620,11 @@
           "heading": false
         },
         {
-          "term": "skew howe",
+          "term": "lauda",
           "heading": false
         },
         {
-          "term": "lauda",
+          "term": "skew howe",
           "heading": false
         },
         {
@@ -1690,12 +1690,12 @@
       "heading": true
     },
     {
-      "term": "linear category",
-      "heading": true
-    },
-    {
       "term": "functor modc",
       "heading": false
+    },
+    {
+      "term": "linear category",
+      "heading": true
     },
     {
       "term": "fill blue",

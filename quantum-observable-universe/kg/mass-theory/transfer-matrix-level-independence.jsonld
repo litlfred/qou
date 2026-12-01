@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Transfer matrix level independence",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-crystal-graph-realization",
     "papers/quantum-observable-universe/blocks/def-categorical-transfer-matrix",
     "papers/quantum-observable-universe/blocks/def-bundle-isotopy-equivalence"
   ],

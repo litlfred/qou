@@ -252,11 +252,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "zij zik",
+          "term": "zil zij",
           "heading": false
         },
         {
-          "term": "zil zij",
+          "term": "zij zik",
           "heading": false
         },
         {
@@ -630,11 +630,11 @@
       "heading": false
     },
     {
-      "term": "coordinate zij",
+      "term": "holonomy equations",
       "heading": false
     },
     {
-      "term": "holonomy equations",
+      "term": "coordinate zij",
       "heading": false
     },
     {
@@ -646,7 +646,7 @@
       "heading": false
     },
     {
-      "term": "zij zik",
+      "term": "hyperbolic tetrahedron",
       "heading": false
     }
   ],

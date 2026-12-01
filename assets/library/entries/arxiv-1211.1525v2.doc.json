@@ -876,7 +876,7 @@
           "heading": false
         },
         {
-          "term": "right-hand side",
+          "term": "q2r",
           "heading": false
         }
       ],
@@ -968,6 +968,10 @@
           "heading": false
         },
         {
+          "term": "teodor banica",
+          "heading": false
+        },
+        {
           "term": "wishart matrices",
           "heading": false
         },
@@ -981,10 +985,6 @@
         },
         {
           "term": "cam bridge",
-          "heading": false
-        },
-        {
-          "term": "density matrices",
           "heading": false
         }
       ],

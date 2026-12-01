@@ -636,7 +636,7 @@
           "heading": false
         },
         {
-          "term": "symmetric pairs",
+          "term": "cylinder twist",
           "heading": false
         }
       ],
@@ -1327,11 +1327,11 @@
           "heading": false
         },
         {
-          "term": "braided restricted",
+          "term": "k-matrix",
           "heading": false
         },
         {
-          "term": "k-matrix",
+          "term": "braided restricted",
           "heading": false
         },
         {
@@ -1931,7 +1931,7 @@
           "heading": false
         },
         {
-          "term": "ﬁnite type",
+          "term": "ﬁnite dimensional",
           "heading": false
         }
       ],

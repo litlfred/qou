@@ -2150,11 +2150,11 @@
           "heading": true
         },
         {
-          "term": "fusion tensor",
+          "term": "primary fields",
           "heading": false
         },
         {
-          "term": "primary fields",
+          "term": "fusion tensor",
           "heading": false
         },
         {
@@ -2398,11 +2398,11 @@
           "heading": false
         },
         {
-          "term": "doplicher",
+          "term": "operator algebras",
           "heading": false
         },
         {
-          "term": "operator algebras",
+          "term": "doplicher",
           "heading": false
         }
       ],
@@ -2442,12 +2442,12 @@
       "heading": false
     },
     {
-      "term": "category tensor",
-      "heading": true
-    },
-    {
       "term": "quasi-hopf structure",
       "heading": false
+    },
+    {
+      "term": "category tensor",
+      "heading": true
     },
     {
       "term": "weak hopf",

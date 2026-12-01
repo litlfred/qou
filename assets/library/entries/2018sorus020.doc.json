@@ -877,11 +877,11 @@
           "heading": false
         },
         {
-          "term": "jussieu paris",
+          "term": "paris cedex",
           "heading": false
         },
         {
-          "term": "paris cedex",
+          "term": "jussieu paris",
           "heading": false
         }
       ],
@@ -2671,11 +2671,11 @@
           "heading": false
         },
         {
-          "term": "irreducible representation",
+          "term": "non trivial",
           "heading": false
         },
         {
-          "term": "non trivial",
+          "term": "irreducible representation",
           "heading": false
         }
       ],

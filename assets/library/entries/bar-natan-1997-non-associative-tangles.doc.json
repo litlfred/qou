@@ -1217,7 +1217,7 @@
           "heading": false
         },
         {
-          "term": "orientations",
+          "term": "parenthesized",
           "heading": false
         }
       ],
@@ -1735,7 +1735,7 @@
       "heading": false
     },
     {
-      "term": "oriented strands",
+      "term": "at-valued parenthesized",
       "heading": false
     }
   ],

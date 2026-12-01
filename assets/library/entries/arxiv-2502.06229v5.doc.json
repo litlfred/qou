@@ -323,12 +323,12 @@
           "heading": true
         },
         {
-          "term": "ribbon braided",
-          "heading": false
-        },
-        {
           "term": "quantum groups",
           "heading": true
+        },
+        {
+          "term": "ribbon braided",
+          "heading": false
         },
         {
           "term": "braided tensor",
@@ -683,7 +683,7 @@
           "heading": false
         },
         {
-          "term": "unitary coboundary",
+          "term": "drinfeld-kohno theorem",
           "heading": false
         }
       ],
@@ -1269,11 +1269,11 @@
       "heading": false
     },
     {
-      "term": "tensor equivalence",
+      "term": "vertex tensor",
       "heading": false
     },
     {
-      "term": "vertex tensor",
+      "term": "tensor equivalence",
       "heading": false
     }
   ],

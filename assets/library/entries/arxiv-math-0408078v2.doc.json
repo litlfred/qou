@@ -577,8 +577,8 @@
           "heading": false
         },
         {
-          "term": "entries",
-          "heading": false
+          "term": "relations",
+          "heading": true
         }
       ],
       "extract": "Relations between C and A Two algebra homomorphisms l, r : C →A can be induced by placing an ele- ment of C respectively under or over the simple arc e joining the distinguished boundary points of the annulus. Thus l(X) = X and r(X) = X . The eﬀects of the mirror map and the involution ∗are readily seen to give l(X) = r(X) (4) (l(X))∗ = r(X∗). (5) Then l(hn) = r(hn), where hn ∈C is the closure of the idempotent in",

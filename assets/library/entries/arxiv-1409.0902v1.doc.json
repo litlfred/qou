@@ -777,7 +777,7 @@
           "heading": false
         },
         {
-          "term": "hecke algebras",
+          "term": "density theorem",
           "heading": false
         }
       ],
@@ -809,15 +809,15 @@
           "heading": false
         },
         {
-          "term": "iwahori",
-          "heading": false
-        },
-        {
           "term": "tempered",
           "heading": false
         },
         {
           "term": "preservation",
+          "heading": false
+        },
+        {
+          "term": "iwahori",
           "heading": false
         },
         {
@@ -1545,7 +1545,7 @@
           "heading": false
         },
         {
-          "term": "ction",
+          "term": "dim",
           "heading": false
         }
       ],

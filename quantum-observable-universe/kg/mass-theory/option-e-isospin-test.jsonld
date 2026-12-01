@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-isospin-mass-split-em-localisation"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-crystal-isospin-degeneracy",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-crystal-isospin-degeneracy",
   "cites": [
     "references/kashiwara1991",
     "references/lecouvey2007"

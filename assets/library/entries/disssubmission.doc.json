@@ -2852,12 +2852,12 @@
           "heading": false
         },
         {
-          "term": "symmetric product",
-          "heading": true
-        },
-        {
           "term": "brill-noether sheaves",
           "heading": false
+        },
+        {
+          "term": "symmetric product",
+          "heading": true
         },
         {
           "term": "let h2c",
@@ -2912,11 +2912,11 @@
           "heading": false
         },
         {
-          "term": "cup product",
+          "term": "dense subset",
           "heading": false
         },
         {
-          "term": "dense subset",
+          "term": "cup product",
           "heading": false
         },
         {
@@ -2964,11 +2964,11 @@
           "heading": false
         },
         {
-          "term": "direct sum",
+          "term": "degree shifts",
           "heading": false
         },
         {
-          "term": "degree shifts",
+          "term": "direct sum",
           "heading": false
         },
         {

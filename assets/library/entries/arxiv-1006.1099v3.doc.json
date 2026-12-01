@@ -1528,11 +1528,11 @@
           "heading": false
         },
         {
-          "term": "lefschetz ﬁbration",
+          "term": "lagrangian sphere",
           "heading": false
         },
         {
-          "term": "lagrangian sphere",
+          "term": "lefschetz ﬁbration",
           "heading": false
         },
         {
@@ -1608,12 +1608,12 @@
           "heading": false
         },
         {
-          "term": "idempotents",
-          "heading": true
-        },
-        {
           "term": "homh",
           "heading": false
+        },
+        {
+          "term": "idempotents",
+          "heading": true
         },
         {
           "term": "maps homb",
@@ -1907,12 +1907,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "exterior algebra",
-          "heading": true
-        },
-        {
           "term": "pentagram spheres",
           "heading": false
+        },
+        {
+          "term": "exterior algebra",
+          "heading": true
         },
         {
           "term": "floer cohomology",
