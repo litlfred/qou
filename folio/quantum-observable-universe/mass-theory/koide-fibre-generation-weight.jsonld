@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-spin-labels",
     "papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity"
   ],
+  "cites": [
+    "references/bichon-derijdt-vaes2006"
+  ],
   "tags": [
     "koide",
     "tau-lepton",
