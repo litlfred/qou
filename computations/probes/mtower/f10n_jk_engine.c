@@ -6,7 +6,8 @@
  * product is formed once per channel m; a tail with at most one s1 letter costs O(n^2), and the final trace
  * tr(H T) = sum H_ij T_ji is O(n^2).  Exact integer arithmetic only (uint64, reduction mod P); no floating point.
  *
- * Build:  gcc -O3 -march=native -fopenmp -o f10n_jk_engine f10n_jk_engine.c
+ * Build:  gcc -O3 -march=native -fopenmp [-DPRIME=1073741789] -o f10n_jk_engine f10n_jk_engine.c
+ *         (-DPRIME makes the modulus a compile-time constant: ~5x faster reductions; results identical)
  * Usage:  ./f10n_jk_engine Q P KMIN KMAX WORDFILE      (prints "k J_1 J_2 ..." per line, words in WORDFILE order)
  * WORDFILE: line 1 = prefix letters, then one line per tail; letters "g:s" with g in {0,1}, s in {+1,-1};
  *           an empty line is the empty word.  The engine reduces s s^-1 pairs across prefix|tail like the Python one
@@ -18,7 +19,12 @@
 #include <string.h>
 
 typedef uint64_t u64;
+#ifdef PRIME
+#define P ((u64)PRIME)
+static u64 Q;
+#else
 static u64 P, Q;
+#endif
 static u64 *qint, *fac, *ifac, *qinv_int;
 static int NMAX;
 
@@ -110,7 +116,12 @@ static Word parse_line(char *line) {
 
 int main(int argc, char **argv) {
     if (argc < 6) { fprintf(stderr, "usage: Q P KMIN KMAX WORDFILE\n"); return 1; }
-    Q = strtoull(argv[1], 0, 10); P = strtoull(argv[2], 0, 10);
+    Q = strtoull(argv[1], 0, 10);
+#ifdef PRIME
+    if (strtoull(argv[2], 0, 10) != PRIME) { fprintf(stderr, "binary built for PRIME=%llu\n", (unsigned long long)PRIME); return 1; }
+#else
+    P = strtoull(argv[2], 0, 10);
+#endif
     int kmin = atoi(argv[3]), kmax = atoi(argv[4]);
     if (P >= (1ULL << 30)) { fprintf(stderr, "P must be < 2^30\n"); return 1; }
     FILE *f = fopen(argv[5], "r"); char buf[4096];
