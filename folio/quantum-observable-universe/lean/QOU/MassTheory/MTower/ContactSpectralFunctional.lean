@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Matrix.Block
+import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
 # Construction B: the slot spectral functional on the nucleon contact graph
@@ -25,6 +26,9 @@ for `N ≤ 4`) with shunt `s` and bond conductance `c` is `(s + N c)·1 − c·J
   `sum_tetra_sub_pairwise`). So `B(K₃) < 3 B(K₂)` and `B(K₄) < 6 B(K₂)` for **every** shunt and
   bond scale: the connected three-body (Ursell) part is negative. The connected four-body part
   `3 ln(1+4z) + 6 ln(1+2z) − 8 ln(1+3z)` is positive (`four_body_pos`).
+* **B3, infinite sum.** With `ε_m = q^{−(2m+1)}`, `q > 1`, the level series are summable
+  (`summable_log_level`) and the strict bounds hold for the full slot sum
+  (`tsum_triangle_sub_pairwise`, `tsum_tetra_sub_pairwise`).
 
 No `sorry`, no axiom.
 -/
@@ -124,5 +128,76 @@ theorem sum_tetra_sub_pairwise {ι : Type*} (S : Finset ι) (hS : S.Nonempty) (z
     ∑ i ∈ S, 3 * Real.log (1 + 4 * z i) < 6 * ∑ i ∈ S, Real.log (1 + 2 * z i) := by
   rw [Finset.mul_sum]
   exact Finset.sum_lt_sum_of_nonempty hS (fun i hi => tetra_sub_pairwise (hz i hi))
+
+/-! ### B3 for the infinite slot sum (`tsum`)
+
+The slot levels are `ε_m = q^{−(2m+1)}`. With `z_m = ε_m c/(1 + ε_m s)`, `q > 1`, `s ≥ 0`,
+`c > 0`, every series `Σ_m ln(1 + k z_m)` (`k ≥ 0`) is summable: `0 ≤ ln(1 + k z_m) ≤ k c ε_m`, and
+`ε_m = q⁻¹ (q⁻²)ᵐ` is geometric (`summable_log_level`). The strict bounds hold for the full sums
+(`tsum_triangle_sub_pairwise`, `tsum_tetra_sub_pairwise`). -/
+
+/-- The slot level `ε_m = q^{−(2m+1)}`. -/
+noncomputable def slotEps (q : ℝ) (m : ℕ) : ℝ := q⁻¹ ^ (2 * m + 1)
+
+/-- The per-level coupling `z_m = ε_m c/(1 + ε_m s)`. -/
+noncomputable def slotZ (q s c : ℝ) (m : ℕ) : ℝ := slotEps q m * c / (1 + slotEps q m * s)
+
+theorem slotEps_pos {q : ℝ} (hq : 1 < q) (m : ℕ) : 0 < slotEps q m := by
+  unfold slotEps; have : 0 < q⁻¹ := inv_pos.mpr (by linarith); positivity
+
+theorem slotZ_pos {q s c : ℝ} (hq : 1 < q) (hs : 0 ≤ s) (hc : 0 < c) (m : ℕ) :
+    0 < slotZ q s c m := by
+  have := slotEps_pos hq m
+  unfold slotZ; positivity
+
+theorem slotZ_le {q s c : ℝ} (hq : 1 < q) (hs : 0 ≤ s) (hc : 0 ≤ c) (m : ℕ) :
+    slotZ q s c m ≤ c * slotEps q m := by
+  have he := slotEps_pos hq m
+  unfold slotZ
+  rw [div_le_iff₀ (by positivity)]
+  nlinarith [mul_nonneg (mul_nonneg he.le hc) (mul_nonneg he.le hs)]
+
+theorem summable_slotEps {q : ℝ} (hq : 1 < q) : Summable (slotEps q) := by
+  have hq0 : 0 < q⁻¹ := inv_pos.mpr (by linarith)
+  have hq1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have hg : Summable (fun m : ℕ => q⁻¹ * (q⁻¹ ^ 2) ^ m) :=
+    (summable_geometric_of_lt_one (by positivity) (by nlinarith)).mul_left _
+  convert hg using 1
+  funext m
+  unfold slotEps
+  rw [pow_succ, pow_mul]; ring
+
+theorem summable_log_level {q s c k : ℝ} (hq : 1 < q) (hs : 0 ≤ s) (hc : 0 < c) (hk : 0 ≤ k) :
+    Summable (fun m => Real.log (1 + k * slotZ q s c m)) := by
+  refine Summable.of_nonneg_of_le (fun m => ?_) (fun m => ?_)
+    ((summable_slotEps hq).mul_left (k * c))
+  · have := slotZ_pos hq hs hc m
+    exact Real.log_nonneg (by nlinarith)
+  · have hz := slotZ_pos hq hs hc m
+    have hle := slotZ_le hq hs hc.le m
+    have h1 := Real.log_le_sub_one_of_pos (show 0 < 1 + k * slotZ q s c m by positivity)
+    nlinarith
+
+/-- **B3, infinite sum.** `Σ'_m 2 ln(1 + 3z_m) < 3 Σ'_m ln(1 + 2z_m)`: `B(K₃) < 3 B(K₂)`. -/
+theorem tsum_triangle_sub_pairwise {q s c : ℝ} (hq : 1 < q) (hs : 0 ≤ s) (hc : 0 < c) :
+    ∑' m, 2 * Real.log (1 + 3 * slotZ q s c m) <
+      3 * ∑' m, Real.log (1 + 2 * slotZ q s c m) := by
+  rw [← tsum_mul_left]
+  exact Summable.tsum_lt_tsum (i := 0)
+    (fun m => (triangle_sub_pairwise (slotZ_pos hq hs hc m)).le)
+    (triangle_sub_pairwise (slotZ_pos hq hs hc 0))
+    ((summable_log_level hq hs hc (by norm_num)).mul_left 2)
+    ((summable_log_level hq hs hc (by norm_num)).mul_left 3)
+
+/-- **B3, infinite sum.** `Σ'_m 3 ln(1 + 4z_m) < 6 Σ'_m ln(1 + 2z_m)`: `B(K₄) < 6 B(K₂)`. -/
+theorem tsum_tetra_sub_pairwise {q s c : ℝ} (hq : 1 < q) (hs : 0 ≤ s) (hc : 0 < c) :
+    ∑' m, 3 * Real.log (1 + 4 * slotZ q s c m) <
+      6 * ∑' m, Real.log (1 + 2 * slotZ q s c m) := by
+  rw [← tsum_mul_left]
+  exact Summable.tsum_lt_tsum (i := 0)
+    (fun m => (tetra_sub_pairwise (slotZ_pos hq hs hc m)).le)
+    (tetra_sub_pairwise (slotZ_pos hq hs hc 0))
+    ((summable_log_level hq hs hc (by norm_num)).mul_left 3)
+    ((summable_log_level hq hs hc (by norm_num)).mul_left 6)
 
 end QOU.MassTheory.MTower.ContactSpectralFunctional
