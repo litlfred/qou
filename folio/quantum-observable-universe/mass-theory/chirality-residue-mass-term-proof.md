@@ -1,6 +1,6 @@
 By the unified mass formula, $\mathfrak{m}_{q,\mathcal{K}}(\mathcal{T}) = \sum_{k} \alpha_k \sum_{\lambda} w_\lambda \log\bigl|\int_{A_\lambda}\rho(\beta_\mathcal{K})\cdot\mathcal{T}\bigr|$, the inner sum running over $\lambda \vdash n$ of depth $k$. Each inner sum is a finite sum, so it splits as the sum over the blocks with $c_\lambda = 0$ plus the sum over the blocks with $c_\lambda \neq 0$. Summing over $k$ with the weights $\alpha_k$, the first parts give $\mathfrak{m}^{\mathrm{chir}}_{q,\mathcal{K}}(\mathcal{T})$ as displayed, and the second parts give $\mathfrak{m}^{\neg\mathrm{chir}}_{q,\mathcal{K}}(\mathcal{T})$, defined as the corresponding sum over $c_\lambda \neq 0$. This is the stated decomposition. $\square$
 
-**Remarks.** The following observations are not used in the proof.
+**Remarks.** The following observations are not used in the argument.
 
 *The chirality marker.* If the $q$-deformed second-order Dirac operator $D_q$ acts on the centre $Z(H_n(R, q)) = \bigoplus_\lambda R \cdot e_\lambda$ with eigenvalues
 

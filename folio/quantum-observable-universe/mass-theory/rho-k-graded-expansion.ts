@@ -5,7 +5,7 @@ import { proposition } from "../../schema/builders";
  * LO ansatz from `prop:atomic-mass-gb-nf`.  Categorically derived
  * from Markov multiplicativity (Wenzl 1988) for the constituent
  * piece, plus the Wedderburn-decomposed brane tower for binding
- * corrections matching T_2, T_3, ... of `thm:knot-mass-formula-unified`.
+ * corrections matching T_2, T_3, ... of `conj:knot-mass-formula-unified`.
  *
  * Status:
  *   - constituent (LO) piece: PROVED via Markov multiplicativity
@@ -61,7 +61,7 @@ export default proposition({
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([binding scale](#conj:binding-scale-catalan))" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): Per [atomic braid mass](#thm:wedderburn-mass-formula)," },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): , [Catalan binding](#conj:binding-scale-catalan)" },
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): from the [unified knot mass formula](#thm:knot-mass-formula-unified)" },
+    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): from the [unified knot mass formula](#conj:knot-mass-formula-unified)" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): from [Wedderburn mass](#thm:wedderburn-mass-formula)" },
   ],
 });

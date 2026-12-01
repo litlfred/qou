@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Regime necessity and the $\\rho_F$ prefactor for the doubly-magic binding formula",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-magic-A-binding-formula"
+    "papers/quantum-observable-universe/blocks/conj-magic-A-binding-formula"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-magic-A-binding-formula",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-magic-A-binding-formula",
   "tags": [
     "binding",
     "doubly-magic",
