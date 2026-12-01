@@ -78,6 +78,9 @@ from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 from coulomb_isospin_channel import em_energy_mev, r_rms_cal3_conditional  # noqa: E402  (EM channel, gap G3)
 from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_LI6_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402  (AME registry)
 
+# Isospin twist coefficient (PRs #9685 / #9706): kappa = 2 alpha ln q, alpha = m_e * 8 * Catalan.
+KAPPA_TWIST = 2 * (mp.mpf(M_E_MEV) * 8 * mp.catalan) * mp.log(q_at(95))
+
 # Upstream hash records captured before the WitnessBuilder exists;
 # attached at construction. Owned by this module — see
 # `record_upstream` in qou_substrate.witness for why it is not global.
@@ -745,6 +748,15 @@ def main() -> int:
         E_EM = em_energy_mev(Z, A, r_rms_cal3_conditional(A)) if (rb and Z >= 2) else mp.mpf(0)
         B_ruled_em = (B_ruled - E_EM) if rb else None
         m_ruled_em = (m_unbound_approx - B_ruled_em) if (m_unbound_approx is not None and B_ruled_em is not None) else None
+        # Isospin twist (PRs #9685 / #9706; owner card 2026-12-01 "Wire twist, regenerate"):
+        # B_twist = -kappa*T(T+1), kappa = 2 alpha ln q, alpha = m_e * 8 * Catalan, T = |N-Z|/2.
+        # Kept in its OWN columns so m_ruled_em_MeV (EM only) and its cross-checks are unchanged.
+        # Caveat: qou-o8lo (PR #9747) proves the braid-channel T(T+1) term is 0 on gamma-gamma
+        # words; this is the full-twist term as ruled, not a derivation from those words.
+        T_iso = mp.mpf(abs(N - Z)) / 2
+        B_twist = -KAPPA_TWIST * T_iso * (T_iso + 1) if rb else None
+        B_ruled_em_twist = (B_ruled_em + B_twist) if (B_ruled_em is not None and B_twist is not None) else None
+        m_ruled_em_twist = (m_unbound_approx - B_ruled_em_twist) if (m_unbound_approx is not None and B_ruled_em_twist is not None) else None
         m_symbolic = (m_unbound_approx - B_pred) if (m_unbound_approx is not None and (B_pred > 0 or A == 1)) else None
         m_approx = (m_unbound_approx - B_qCLT) if (m_unbound_approx is not None and (B_qCLT > 0 or A == 1)) else None
         B_AME = AME_BINDING.get(name, mp.mpf(0))
@@ -811,6 +823,11 @@ def main() -> int:
             "E_EM_MeV": _dp(E_EM) if E_EM else None,
             "B_ruled_em_MeV": _dp(B_ruled_em) if B_ruled_em is not None else None,
             "m_ruled_em_MeV": _dp(m_ruled_em) if m_ruled_em is not None else None,
+            # Ruled + EM + isospin twist (PRs #9685 / #9706). Unscored; read by the
+            # beta-stability-line probe. Same conditional status as E_EM.
+            "B_twist_MeV": _dp(B_twist) if B_twist is not None else None,
+            "B_ruled_em_twist_MeV": _dp(B_ruled_em_twist) if B_ruled_em_twist is not None else None,
+            "m_ruled_em_twist_MeV": _dp(m_ruled_em_twist) if m_ruled_em_twist is not None else None,
             "B_AME_MeV": _dp(B_AME),
             "B_err_pct": _dp(B_err_pct, 4) if B_err_pct is not None else None,
             "binding_method": B_method,

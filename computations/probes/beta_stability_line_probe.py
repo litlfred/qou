@@ -56,7 +56,8 @@ THRESH = mp.mpf("0.010")  # MeV
 
 # Most complete ruled-law mass first: + Coulomb (PR #9691, conditional on the
 # CAL-3 length r_rms = sqrt(3/5)*lambda_pi*A^(1/3)), then the ruled law alone.
-MASS_KEYS = ("m_ruled_em_MeV", "m_ruled_MeV", "m_symbolic_MeV")
+# m_ruled_em_twist_MeV: ruled + EM + isospin twist (owner card 2026-12-01 "Wire twist, regenerate").
+MASS_KEYS = ("m_ruled_em_twist_MeV", "m_ruled_em_MeV", "m_ruled_MeV", "m_symbolic_MeV")
 
 
 def _mass_key(row):
