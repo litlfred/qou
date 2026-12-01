@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-01T09:27:26.263558+00:00",
-  "commitSha": "9dbbbd68c650226028ed6335595f88208d4e4b25",
+  "computedAt": "2026-12-01T10:00:05.654828+00:00",
+  "commitSha": "911b512d3b42e4fa638f8bb7559d900f9d38c6da",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "f34b21f84426",
-  "scriptCommitSha": "f9b0d411112dfa6d1ce571148ebf89c60806fc4d",
+  "scriptHash": "0d45a257dc1b",
+  "scriptCommitSha": "0420d0b7d5b48fbcf460ec8a7f0610551801acec",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -152,7 +152,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "INHERITS A CONDITIONAL Q_beta",
-        "gloss": "CAL-2 cross-check (Q_beta is the CAL-2 proxy, owner ruling 2026-06-26; the reproduced value is a cross-check of the overdetermined modulus), fails x2.404; m_p + m_e + Q_beta; Q_beta conditional on C1-C3. The gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it"
+        "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3. The gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it"
       },
       "delta_m_np": {
         "status": "Conditional",
@@ -160,7 +160,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "INHERITS A CONDITIONAL Q_beta",
-        "gloss": "CAL-2 cross-check (Q_beta is the CAL-2 proxy, owner ruling 2026-06-26; the reproduced value is a cross-check of the overdetermined modulus), fails x2.404; inherits the conditional Q_beta (C1-C3); the gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it"
+        "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3); the gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it"
       },
       "ka_rows": {
         "status": "Selected",
@@ -296,7 +296,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "qbeta_conditional_t3_split",
-        "gloss": "CAL-2 cross-check (Q_beta is the CAL-2 proxy, owner ruling 2026-06-26; the reproduced value is a cross-check of the overdetermined modulus), fails x2.404; T^3 weight-trace split on V^3; conditional on C1-C3"
+        "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); T^3 weight-trace split on V^3; conditional on C1-C3"
       },
       "v_weak": {
         "status": "Conditional",
