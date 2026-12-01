@@ -67,3 +67,24 @@ bond-additive chain B_A = (A − 1)b forces **u₃ = −u₂, u₄ = +u₂** (Le
   genuinely non-chain assembly. Point (4) shows that × on fugacities supplies one (connected
   3-body ≈ −1.1 × the 2-body term). Whether the def assembles nucleons by × of fugacities
   rather than bond by bond is the open question it points to (OPEN-with-route).
+
+## Formalisation (owner rule #10604: "formalize first.... only reduce fittings from here on out.. do not add")
+
+The rule arrived while F12j was in progress. Some numerics ran before the corresponding Lean,
+so the finite statements behind each angle are now in `f12j_lambda_ring.lean` and
+`f12j_chain_ursell.lean`. All are sorry-free with standard axioms only.
+
+| angle | Lean | statement |
+|---|---|---|
+| (1) | `chain_ursell` | bond-additive chain ⟹ u₃ = −u₂, u₄ = +u₂ |
+| (2) | `adams_trunc` | (q^k − q^{−k})·Σ_{m<n} q^{−k(2m+1)} = 1 − q^{−2kn}: truncated ψ^k(ch M(−1)) |
+| (2) | `colour_pe_trunc` | (1 − δt + t²)·Σ_{k<n}[k+1]t^k = 1 − [n+1]t^n + [n]t^{n+1}: truncated PE[(q+q⁻¹)t] |
+| (4) | `oplus_additive` | E(s) = E(a)E(c), E > 0 ⟹ f(s) = f(a) + f(c): ⊕_f is interaction-free |
+
+The infinite statements (|q| > 1 limits, q⁻¹-adic integrality of Λ^j) are checked numerically
+and are not formalised.
+
+**Under #10604, F12j adds no fitted or selected quantity.** Every verdict is a reformulation, a
+refutation, or a removal. The non-chain assembly that the card's option 1 proposes to test
+WOULD be a new choice of assembly rule. It is reported as a measurement to run, and is not
+adopted.
