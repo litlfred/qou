@@ -179,4 +179,96 @@ noncomputable def irrep (q : 𝕜) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (k : 
       rw [this, div_eq_inv_mul]
     · simp
 
+/-! ### Column actions on the basis vectors -/
+
+/-- The basis vector `v_c` of `V_k`. -/
+def bv (k : ℕ) (c : Fin (k + 1)) : Fin (k + 1) → 𝕜 := Pi.single c 1
+
+theorem irrepE_bv (q : 𝕜) (k : ℕ) (c : Fin (k + 1)) (r : Fin (k + 1)) :
+    (irrepE q k *ᵥ bv k c) r = if (c : ℕ) = r + 1 then qIntBal q (k - r) else 0 := by
+  simp [bv, mulVec, dotProduct, Pi.single_apply, irrepE]
+
+theorem irrepF_bv (q : 𝕜) (k : ℕ) (c : Fin (k + 1)) (r : Fin (k + 1)) :
+    (irrepF q k *ᵥ bv k c) r = if (r : ℕ) = c + 1 then qIntBal q (c + 1) else 0 := by
+  simp [bv, mulVec, dotProduct, Pi.single_apply, irrepF]
+
+/-! ### S3 — highest-weight vectors in `V_{n+1} ⊗ V_1` -/
+
+open scoped Kronecker
+
+variable (q : 𝕜) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (n : ℕ)
+
+/-- `w = v₀ ⊗ u₀`. -/
+def hwTop : Fin (n + 2) × Fin 2 → 𝕜 :=
+  Pi.single ((0 : Fin (n + 2)), (0 : Fin 2)) (1 : 𝕜)
+
+/-- `x = v₁ ⊗ u₀ − q[n+1] v₀ ⊗ u₁`. -/
+noncomputable def hwLow : Fin (n + 2) × Fin 2 → 𝕜 :=
+  (Pi.single ((1 : Fin (n + 2)), (0 : Fin 2)) (1 : 𝕜) : Fin (n + 2) × Fin 2 → 𝕜) -
+    (q * qIntBal q (n + 1)) •
+      (Pi.single ((0 : Fin (n + 2)), (1 : Fin 2)) (1 : 𝕜) : Fin (n + 2) × Fin 2 → 𝕜)
+
+theorem tensorE_apply (a c : Fin (n + 2)) (b d : Fin 2) :
+    (Rep.tensor hq (irrep q hq hq1 (n + 1)) (irrep q hq hq1 1)).E (a, b) (c, d) =
+      irrepE q (n + 1) a c * irrepKp q 1 b d + (if a = c then 1 else 0) * irrepE q 1 b d := by
+  simp [Rep.tensor, irrep, kroneckerMap_apply, one_apply]
+
+theorem tensorKp_apply (a c : Fin (n + 2)) (b d : Fin 2) :
+    (Rep.tensor hq (irrep q hq hq1 (n + 1)) (irrep q hq hq1 1)).Kp (a, b) (c, d) =
+      irrepKp q (n + 1) a c * irrepKp q 1 b d := by
+  simp [Rep.tensor, irrep, kroneckerMap_apply]
+
+/-- **S3a.** `Δ(E) w = 0`. -/
+theorem E_hwTop :
+    (Rep.tensor hq (irrep q hq hq1 (n + 1)) (irrep q hq hq1 1)).E *ᵥ hwTop n = 0 := by
+  funext ⟨a, b⟩
+  simp only [mulVec, dotProduct, hwTop, Pi.single_apply, Prod.mk.injEq, mul_ite, mul_one,
+    mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true, Pi.zero_apply]
+  rw [tensorE_apply]
+  simp [irrepE]
+
+/-- **S3a.** `Δ(K) w = q^{n+2} w`. -/
+theorem Kp_hwTop :
+    (Rep.tensor hq (irrep q hq hq1 (n + 1)) (irrep q hq hq1 1)).Kp *ᵥ hwTop n =
+      (q ^ (n + 2)) • hwTop n := by
+  funext ⟨a, b⟩
+  simp only [mulVec, dotProduct, hwTop, Pi.single_apply, Prod.mk.injEq, mul_ite, mul_one,
+    mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true, Pi.smul_apply, smul_eq_mul]
+  rw [tensorKp_apply]
+  simp only [irrepKp, diagonal_apply]
+  by_cases ha : a = 0 <;> by_cases hb : b = 0 <;> simp [ha, hb] <;> ring
+
+/-- **S3b.** `Δ(E) x = 0`. -/
+theorem E_hwLow :
+    (Rep.tensor hq (irrep q hq hq1 (n + 1)) (irrep q hq hq1 1)).E *ᵥ hwLow q n = 0 := by
+  funext ⟨a, b⟩
+  simp only [hwLow, mulVec_sub, mulVec_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
+    Pi.zero_apply]
+  simp only [mulVec, dotProduct, Pi.single_apply, Prod.mk.injEq, mul_ite, mul_one,
+    mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  rw [tensorE_apply, tensorE_apply]
+  have h1 : qIntBal q 1 = 1 := by simp [qIntBal, hq1]
+  simp only [irrepE, irrepKp, diagonal_apply]
+  fin_cases b <;> simp [h1] <;>
+  · by_cases ha : (a : ℕ) = 0
+    · have : a = 0 := Fin.ext ha
+      subst this; simp; ring
+    · have h1' : ¬ ((1 : Fin (n + 2)) : ℕ) = (a : ℕ) + 1 := by
+        rw [Fin.val_one]; omega
+      simp [h1', show a ≠ 0 from fun h => ha (by rw [h]; rfl)]
+
+/-- **S3b.** `Δ(K) x = q^n x`. -/
+theorem Kp_hwLow :
+    (Rep.tensor hq (irrep q hq hq1 (n + 1)) (irrep q hq hq1 1)).Kp *ᵥ hwLow q n =
+      (q ^ n) • hwLow q n := by
+  funext ⟨a, b⟩
+  simp only [hwLow, mulVec_sub, mulVec_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [mulVec, dotProduct, Pi.single_apply, Prod.mk.injEq, mul_ite, mul_one,
+    mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  rw [tensorKp_apply, tensorKp_apply]
+  simp only [irrepKp, diagonal_apply]
+  have h3 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  by_cases ha0 : a = 0 <;> by_cases ha1 : a = 1 <;> fin_cases b <;>
+    simp [ha0, ha1] <;> (try field_simp) <;> (try ring1)
+
 end QOU.Mass.QuantumSl2
