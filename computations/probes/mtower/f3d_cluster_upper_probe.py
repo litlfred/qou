@@ -46,6 +46,20 @@ def main():
         U[nm] = head + f1 * T
         print(f"| {nm} | {mp.nstr(U[nm], 10)} | {mp.nstr(f1 * T, 4)} | {mp.nstr(QB * U[nm], 6)} | {mp.nstr(E0 * U[nm], 6)} | "
               f"{AME[nm]} | {mp.nstr(AME[nm] / (QB * U[nm]), 5)} |")
+    # D form (the scored tower sign): M_D = Sum_k w_k (f(1) - f(x_k)), so B_D = Sum_{k>=1} w_k [f(x_k(W)) - f(Prod x_k)]
+    # binds iff kappa_k > 1. Since x_k(W) <= 1 (Cauchy-Schwarz), f(x_k(W)) <= f(1), and for EVERY whole word:
+    #   B_D <= U_D := Sum_{k=1..K_N} w_k [f(1) - f(Prod_Y x_k(Y))] + f(1) T(K_N)   (tail: f(1) - f >= 0, <= f(1)).
+    S1 = RB.br(2) ** 2 - 1
+    print(f"\n  D form (scored sign; binds iff kappa > 1): B_D <= U_D for ANY coupler.  f(1) Sum_(k>=1) w_k = {mp.nstr(f1 * S1, 10)}")
+    print("| nucleus | U_D (tower units) | U_D x Q_beta (MeV) | U_D x E_0 (MeV) | AME (MeV) | AME / (U_D Q_beta) | AME / (U_D E_0) |")
+    print("|---|---|---|---|---|---|---|")
+    UD = {}
+    for nm, s in (("2H", "pn"), ("3H", "pnn"), ("3He", "ppn"), ("4He", "pnpn")):
+        UD[nm] = mp.fsum(w(k + 1) * (f1 - RB.f(1 / mp.fprod(R[Y][k] for Y in s))) for k in range(K_N)) + f1 * T
+        print(f"| {nm} | {mp.nstr(UD[nm], 10)} | {mp.nstr(QB * UD[nm], 6)} | {mp.nstr(E0 * UD[nm], 6)} | {AME[nm]} | "
+              f"{mp.nstr(AME[nm] / (QB * UD[nm]), 5)} | {mp.nstr(AME[nm] / (E0 * UD[nm]), 5)} |")
+    print("  -> 4He: both signs bounded below AME in Q_beta and in E_0." if QB * UD["4He"] < AME["4He"] and E0 * UD["4He"] < AME["4He"]
+          else "  -> 4He: D-form bound does NOT exclude AME in one of the units.")
     print(f"\n  4He: B_cd(4He)/B_cd(2H) >= 12.72/2 = 6.36 would need B_cd(2H) <= U(4He)/6.36 = {mp.nstr(U['4He'] / 6.36, 6)}.")
     print(f"  [{time.time() - t0:.0f}s]")
 
