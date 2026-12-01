@@ -1,6 +1,6 @@
-import { prose } from "../../schema/builders";
+import { introduction } from "../../schema/builders";
 
-export default prose({
+export default introduction({
   label: "sec:models-qou-intro",
   meta: { position: "opening" },
 });
