@@ -74,6 +74,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/gg-hadron-datum-table.witness.json", "§3.2a (ruled trace-pipeline A=2..4 K_A rows)"),
     ("computations/scorecard-epistemic-status.witness.json", "§2, §3.1a, §3.2a, §3.3a, §3.4a (row labels)"),
     ("computations/mtower-colour-fidelity.witness.json", "§3.2a (derived colour-fidelity tower, provisional)"),
+    ("computations/mtower-diagnostics.witness.json", "§3.2a diagnostic routes (unscored)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -323,6 +324,54 @@ def render_scorecard(root: Path) -> tuple[str, list[str]]:
     return scorecard, errors
 
 
+def _diag_routes_block(dg: dict) -> str:
+    """Unscored diagnostic routes table (F7b). Reads only the diagnostics witness; scores nothing."""
+    def _nums(d: dict) -> str:
+        parts = []
+        for k, v in d.items():
+            vv = ", ".join(v) if isinstance(v, list) else v
+            parts.append(f"{k.replace('_', ' ')} `{vv}`")
+        return "; ".join(parts)
+    lines = [
+        "#### Diagnostic routes for light-nuclear binding (unscored)",
+        "",
+        "These rows record what has been tried beyond the scored rows above. They are **diagnostic and unscored**: no "
+        "value below enters a count, and each carries the verdict of its own pre-registered test. Ratios are $B_A/B_2$ "
+        "against AME `3.81` (${}^3\\mathrm{H}$), `3.47` (${}^3\\mathrm{He}$) and `12.72` (${}^4\\mathrm{He}$); tower units "
+        "are dimensionless.",
+        "",
+        "| Route | PR | Key numbers | Verdict | Lean |",
+        "|---|---|---|---|---|",
+    ]
+    for d in dg["diagnostic_routes"]:
+        lean = d["lean"].replace("folio/quantum-observable-universe/lean/", "")
+        lines.append(f"| {d['route']} | {d['pr']} | {_nums(d['numbers'])} | {d['verdict']} | `{lean}` |")
+    kq = dg["q_koide"]
+    nh = dg["neutron_heavier"]
+    sf = dg["slot_function"]
+    rel = mpf(kq["relative_shift_vs_two_thirds"]) * HUNDRED
+    lines += [
+        "",
+        f"*Side quantities (diagnostic).* The slot function $f = -\\mathrm{{Li}}_2^q(-x)$ has the closed-form slot constant "
+        f"$f(1) = h\\,(\\pi^2/(24\\ln q) - \\ln q/24)$ = `{_fmt_fixed(mpf(sf['f_of_1']), 12)}` (Weber function), and "
+        f"$f(x) + f(1/x) = 2f(1) + h\\ln^2 x/(4\\ln q)$, both up to $e^{{-\\pi^2/\\ln q}} \\approx 8\\times10^{{-42}}$. "
+        f"The $q$-Koide value $Q(q) = [2]_q^2/(3[2]_{{q^2}})$ is `{_fmt_fixed(mpf(kq['Q_q0']), 8)}` at $q_0$, "
+        f"`{_fmt_fixed(rel, 2, signed=True)}%` from the untwisted $2/3$ (`QOU.StandardModel.KoideQVersion`). "
+        f"The tower makes the neutron heavier than the proton on every colour tested "
+        f"($\\Delta D = $ `{_fmt_fixed(mpf(nh['Delta_D_K20_F10o']), 6)}` tower units at $K = 20$); all colours only at "
+        f"first order in $\\hbar$. Witness `computations/mtower-diagnostics.witness.json`; note "
+        f"`docs/audits/2026-12-01-mtower-wiring-diagnostics.md`.",
+    ]
+    return "\n".join(lines)
+
+
+def _diag_dashboard_line(dg: dict) -> str:
+    n = len(dg["diagnostic_routes"])
+    names = "; ".join(d["route"] for d in dg["diagnostic_routes"])
+    return (f"*Diagnostic, unscored.* {n} further routes to light-nuclear binding have been tried and recorded with "
+            f"their verdicts in the full scorecard; all are negative: {names}.")
+
+
 def render_all(root: Path) -> tuple[str, str, list[str]]:
     """Render ACCURACY.md and the authors'-note accuracy-dashboard block.
 
@@ -361,6 +410,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     gg_bond = loaded["computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json"]["data"]
     gg_datum = loaded["computations/gg-hadron-datum-table.witness.json"]["data"]
     cf = loaded["computations/mtower-colour-fidelity.witness.json"]["data"]
+    dg = loaded["computations/mtower-diagnostics.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -1249,6 +1299,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "REPRESENTATIVE_NUCLIDE_ROWS": "\n".join(rep_rows),
         "FEWBODY_BINDING_ROWS": "\n".join(fewbody_rows),
         "BINDING_BAND_ROWS": "\n".join(binding_band_rows),
+        "DIAG_ROUTES": _diag_routes_block(dg),
         "RULED_R3": _fmt_fixed(ruled_r3, 3),
         "CF_NOTE": (
             f"**Derived colour-fidelity tower (provisional, owner 2026-11-30).** "
@@ -1417,6 +1468,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ]
     dash_replacements: dict[str, str] = {
         "DASHBOARD_ROWS": "\n".join(dash_rows),
+        "DASHBOARD_DIAG": _diag_dashboard_line(dg),
         "BINDING_MEDIAN_PCT": _fmt_fixed(_median(all_b_rels) * HUNDRED, 0),
     }
     dashboard = dash_tmpl
