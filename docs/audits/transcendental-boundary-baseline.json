@@ -1,12 +1,12 @@
 {
+ "schema": "transcendental-boundary/v1",
  "boundary": "QOU/Transcendental/",
  "modules": {
   "BraidKnotOctonion/CechEdgeSubdiv.lean": [
    "analysis"
   ],
   "BraidKnotOctonion/CechGenus4Good.lean": [
-   "analysis",
-   "real-completion"
+   "analysis"
   ],
   "BraidKnotOctonion/CechNerveTetrahedron.lean": [
    "analysis"
@@ -14,21 +14,9 @@
   "BraidKnotOctonion/CechSphereComparison.lean": [
    "analysis"
   ],
-  "BraidKnotOctonion/CechSubdivMesh.lean": [
-   "real-completion"
-  ],
   "BraidKnotOctonion/CyclotomicTrilogImaginary.lean": [
    "analysis",
    "transcendental-function"
-  ],
-  "BraidKnotOctonion/KeystonePFGroundStateIsingInstance.lean": [
-   "real-completion"
-  ],
-  "BraidKnotOctonion/KeystoneVerlindeSMatrixBridge.lean": [
-   "real-completion"
-  ],
-  "BraidKnotOctonion/PLC1Estimates.lean": [
-   "real-completion"
   ],
   "CompactQuantumMetrics/AlgebraicGnsEmbedding.lean": [
    "analysis"
@@ -113,17 +101,11 @@
    "analysis",
    "transcendental-function"
   ],
-  "MathlibExt/QuadraticIrrationalBadlyApproximable.lean": [
-   "real-completion"
-  ],
   "MathlibExt/RigidityReductionScope.lean": [
    "analysis"
   ],
   "MathlibExt/RootsOfUnityProduct.lean": [
    "transcendental-function"
-  ],
-  "MathlibExt/RpowAlgebra.lean": [
-   "real-completion"
   ],
   "MathlibExt/SelectionBound.lean": [
    "transcendental-function"
@@ -236,49 +218,6 @@
   "QOU/BraidsAndKnots/nsi_q_deformed_kernel.lean": [
    "analysis"
   ],
-  "QOU/BringsSurface/BringHeckeCommensurability.lean": [
-   "real-completion"
-  ],
-  "QOU/BringsSurface/BringHeckeNoOrderThree.lean": [
-   "real-completion"
-  ],
-  "QOU/BringsSurface/BringLatticeSpan.lean": [
-   "real-completion",
-   "transcendental-function"
-  ],
-  "QOU/BringsSurface/BringUTContactChirality.lean": [
-   "transcendental-function"
-  ],
-  "QOU/BringsSurface/ChartStep.lean": [
-   "analysis"
-  ],
-  "QOU/BringsSurface/ConditionalClasses.lean": [
-   "analysis"
-  ],
-  "QOU/BringsSurface/ConditionalCorollaries.lean": [
-   "analysis"
-  ],
-  "QOU/BringsSurface/IdentityTheorem.lean": [
-   "analysis"
-  ],
-  "QOU/BringsSurface/MetallicLPIdentities.lean": [
-   "real-completion"
-  ],
-  "QOU/BringsSurface/MobiusKernel.lean": [
-   "analysis"
-  ],
-  "QOU/BringsSurface/ScratchZeta5.lean": [
-   "real-completion",
-   "transcendental-function"
-  ],
-  "QOU/BringsSurface/collatz_contact_boundary.lean": [
-   "analysis",
-   "transcendental-function"
-  ],
-  "QOU/BringsSurface/zeta5_residue_monodromy.lean": [
-   "real-completion",
-   "transcendental-function"
-  ],
   "QOU/Confinement/FigureEightVolumeBridge.lean": [
    "transcendental-function"
   ],
@@ -316,11 +255,6 @@
   ],
   "QOU/Core/observation_energy.lean": [
    "analysis"
-  ],
-  "QOU/EightfoldWay/MesonKaonPionSchwingerBridge.lean": [
-   "analysis",
-   "real-completion",
-   "transcendental-function"
   ],
   "QOU/InformationTheory/ComputationalHorizon.lean": [
    "transcendental-function"
@@ -379,9 +313,6 @@
   "QOU/MassTheory/DiprotonSecondOrder.lean": [
    "transcendental-function"
   ],
-  "QOU/MassTheory/EmCouplingBringZeroMode.lean": [
-   "transcendental-function"
-  ],
   "QOU/MassTheory/FreeEnergyReadingIsSigned.lean": [
    "transcendental-function"
   ],
@@ -426,13 +357,6 @@
   ],
   "QOU/MassTheory/SWGaussianLogNormalMoments.lean": [
    "analysis"
-  ],
-  "QOU/MassTheory/SchwingerMeasureShape.lean": [
-   "transcendental-function"
-  ],
-  "QOU/MassTheory/SegmentCollisionDatum.lean": [
-   "analysis",
-   "transcendental-function"
   ],
   "QOU/MassTheory/SpuriousClosureBinding.lean": [
    "transcendental-function"
@@ -515,12 +439,6 @@
   "QOU/Nuclear/TwoChannelTotalBindingFloor.lean": [
    "transcendental-function"
   ],
-  "QOU/Nuclear/UnitaryLineNoEnergy.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Observations/Calculations.lean": [
-   "real-completion"
-  ],
   "QOU/Observations/CasimirEpsilonVacuum.lean": [
    "analysis",
    "transcendental-function"
@@ -557,45 +475,6 @@
   "QOU/Observations/h2_lp_dual_binding.lean": [
    "transcendental-function"
   ],
-  "QOU/StandardModel/AlphaEmT35Linchpin.lean": [
-   "analysis",
-   "transcendental-function"
-  ],
-  "QOU/StandardModel/ElectroweakBosonThresholdsAndWeinberg.lean": [
-   "analysis",
-   "transcendental-function"
-  ],
-  "QOU/StandardModel/ElectroweakBringSchwingerBridge.lean": [
-   "transcendental-function"
-  ],
-  "QOU/StandardModel/ElectroweakVevFixedPointDecomposition.lean": [
-   "analysis",
-   "transcendental-function"
-  ],
-  "QOU/StandardModel/FormBVersusCSTowerClassicalLimit.lean": [
-   "analysis",
-   "transcendental-function"
-  ],
-  "QOU/StandardModel/QuaternionicElectroweak.lean": [
-   "transcendental-function"
-  ],
-  "QOU/StandardModel/QuaternionicSpectralResolvents.lean": [
-   "transcendental-function"
-  ],
-  "QOU/StandardModel/RibbonPantBernKosowerGluonVertex.lean": [
-   "analysis",
-   "real-completion",
-   "transcendental-function"
-  ],
-  "QOU/StandardModel/StokesPhaseSignChirality.lean": [
-   "transcendental-function"
-  ],
-  "QOU/StandardModel/StrongCPWritheCancellationAndStringTension.lean": [
-   "transcendental-function"
-  ],
-  "QOU/StandardModel/Su3Su2U1Z6GroupAndCommutant.lean": [
-   "transcendental-function"
-  ],
   "ToricConicOpt/EDMultiplier.lean": [
    "analysis",
    "transcendental-function"
@@ -603,6 +482,5 @@
   "ToricConicOpt/LagrangianCollisionFlow.lean": [
    "analysis"
   ]
- },
- "schema": "transcendental-boundary/v1"
+ }
 }

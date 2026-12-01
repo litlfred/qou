@@ -69,7 +69,7 @@ angle, with the two clauses that make the selection well posed (minimiser, uniqu
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import HeckeTemperleyLieb.DisjointBlockTraceLaw
-import QOU.BringsSurface.BringUTContactChirality
+import QOU.Transcendental.BringsSurface.BringUTContactChirality
 
 namespace QOU.MassTheory.SegmentCollision
 

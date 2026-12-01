@@ -9,6 +9,7 @@ import QOU.BraidsAndKnots.WeakVertexT35TraceClosedForm
 import QOU.Nuclear.HadronChargeLineCoulomb
 import QOU.Nuclear.WeakVertexTwoTerm
 import QOU.MassTheory.EmCouplingBringZeroMode
+import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeReal
 import QOU.MassTheory.BringSchwingerNormalizationDerivation
 
 /-!

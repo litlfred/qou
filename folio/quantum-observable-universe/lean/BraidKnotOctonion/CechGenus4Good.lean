@@ -144,8 +144,7 @@ theorem hasGoodRefinement_genus4 (𝒱 : Cover.{0} (⊤ : Opens Surf)) (h𝒱 : 
     exact ⟨i⟩
   obtain ⟨S, hB, r, hr, hbij⟩ :=
     base.exists_fine (G := G) 2 base_bounded (reach_base G) (show 0 < (δ / 4) ^ 2 by positivity)
-  have hδ' : 2 * Real.sqrt ((δ / 4) ^ 2) < δ := by
-    rw [Real.sqrt_sq (by positivity)]; linarith
+  have hδ' : 2 * (δ / 4) < δ := by linarith
   have hsub : ∀ j, ∃ i, S.T.fam j ≤ 𝒱.obj i := by
     intro j
     by_cases hj : ∃ p, p ∈ S.T.fam j
@@ -153,7 +152,7 @@ theorem hasGoodRefinement_genus4 (𝒱 : Cover.{0} (⊤ : Opens Surf)) (h𝒱 : 
       obtain ⟨i, hi⟩ := hleb p (Set.mem_univ p)
       refine ⟨i, fun q hq => hi ?_⟩
       rw [Metric.mem_ball]
-      exact S.dist_lt_of_mem_fam hB hδ' hq hp
+      exact S.dist_lt_of_mem_fam (by positivity) hB hδ' hq hp
     · push_neg at hj
       exact ⟨hne.some, fun q hq => absurd hq (hj q)⟩
   choose ρ hρ using hsub

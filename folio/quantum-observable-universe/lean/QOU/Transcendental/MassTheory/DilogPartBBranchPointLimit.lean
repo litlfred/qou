@@ -634,10 +634,13 @@ theorem wp1_tendsto_expNegSqrt {D : ℕ} (hD : Irrational (Real.sqrt (D : ℝ)))
       Tendsto (fun j => (1 - q j) * ∑ k ∈ Finset.range (n j),
           Real.log (1 - Real.exp (-Real.sqrt (D : ℝ)) * (q j) ^ k))
         atTop (𝓝 (Real.pi ^ 2 / 6 - LiTwo (Real.exp (-Real.sqrt (D : ℝ))))) := by
-  have hApos : 0 < Real.sqrt (D : ℝ) := by
+  have hDpos : (0 : ℝ) < (D : ℝ) := by
     have hD1 : (D : ℝ) ≠ 0 := fun h => hD (by rw [h, Real.sqrt_zero]; exact ⟨0, by norm_num⟩)
-    exact Real.sqrt_pos.mpr (lt_of_le_of_ne (Nat.cast_nonneg D) (Ne.symm hD1))
-  exact wp1_tendsto_expNeg_of_fractBound hApos (QOU.MathlibExt.sqrt_fract_badlyApproximable hD)
+    exact lt_of_le_of_ne (Nat.cast_nonneg D) (Ne.symm hD1)
+  have hApos : 0 < Real.sqrt (D : ℝ) := Real.sqrt_pos.mpr hDpos
+  exact wp1_tendsto_expNeg_of_fractBound hApos
+    (QOU.MathlibExt.surd_fract_badlyApproximable
+      (fun q hq => hD ⟨q, hq⟩) hApos (Real.sq_sqrt hDpos.le))
 
 /-- **Unconditional Dilog Part B W-P1 limit for `x = e^{−β}`, `β` any quadratic
     irrational.**  If `β > 0` is irrational and satisfies an integer quadratic
@@ -653,6 +656,7 @@ theorem wp1_tendsto_expNeg_quadratic {A B C : ℤ} {β : ℝ} (hA : A ≠ 0)
           Real.log (1 - Real.exp (-β) * (q j) ^ k))
         atTop (𝓝 (Real.pi ^ 2 / 6 - LiTwo (Real.exp (-β)))) :=
   wp1_tendsto_expNeg_of_fractBound hβ0
-    (QOU.MathlibExt.quadratic_irrational_fract_badlyApproximable hA hβ hβ0 hroot)
+    (QOU.MathlibExt.quadratic_irrational_fract_badlyApproximable
+      hA (fun q hq => hβ ⟨q, hq⟩) hβ0 hroot)
 
 end QOU.Archimedean

@@ -23,7 +23,7 @@
     - conj:regularity-breakdown
 -/
 
-import QOU.BringsSurface.ConditionalClasses
+import QOU.Transcendental.BringsSurface.ConditionalClasses
 
 namespace QOU.AlgebraicSubstrate
 

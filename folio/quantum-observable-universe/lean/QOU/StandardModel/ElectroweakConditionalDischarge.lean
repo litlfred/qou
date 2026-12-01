@@ -19,6 +19,8 @@ import QOU.StandardModel.ElectroweakVevGaps
 import QOU.StandardModel.OqSU2HaarYukawaAndPodlesHiggs
 import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent
 import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal
+import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
+import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionReal
 import QOU.Transcendental.StandardModel.ElectroweakVevGapsReal
 
 /-!
