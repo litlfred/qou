@@ -424,4 +424,53 @@ theorem compLin_id_small {𝕜 : Type*} [Field 𝕜] (δ : 𝕜) (n m : Fin 5) (
   ⟨compLin_id_left δ (fun d => (diag_id_small n m d).1) f,
    compLin_id_right δ (fun d => (diag_id_small n m d).2) f⟩
 
+/-! ### Diagrams are determined by their arcs' left ends (for F20 / F16's injectivity glue) -/
+
+/-- The open-bracket positions of the boundary word (every arc's left end, in boundary positions). -/
+def TLDiagram.openSet {n m : ℕ} (d : TLDiagram n m) : Finset ℕ :=
+  ((List.range (n + m)).filter fun i => d.w.getD i false).toFinset
+
+theorem mem_openSet {n m : ℕ} (d : TLDiagram n m) (i : ℕ) :
+    i ∈ d.openSet ↔ i < n + m ∧ d.w.getD i false = true := by
+  simp [TLDiagram.openSet]
+
+/-- General (all n, m): a diagram is determined by the set of its arcs' left ends. -/
+theorem openSet_injective {n m : ℕ} {d1 d2 : TLDiagram n m} (h : d1.openSet = d2.openSet) :
+    d1 = d2 := by
+  apply TLDiagram.ext'
+  apply List.ext_getElem (by rw [d1.len, d2.len])
+  intro i h1 h2
+  have k1 : i < n + m := d1.len ▸ h1
+  have e : d1.w.getD i false = d2.w.getD i false := by
+    have := congrArg (i ∈ ·) h
+    simp only [mem_openSet, k1, true_and, eq_iff_iff] at this
+    cases a : d1.w.getD i false <;> cases b : d2.w.getD i false <;> simp_all
+  simpa [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h1, List.getElem?_eq_getElem h2] using e
+
+/-- F20's map: (left ends of top–top arcs, left ends of bottom–bottom arcs), indices on their own side. -/
+def TLDiagram.capCupLefts {n m : ℕ} (d : TLDiagram n m) : Finset ℕ × Finset ℕ :=
+  (((d.arcs.filter fun a => a.1 == ArcType.cup).map fun a => a.2.1).toFinset,
+   ((d.arcs.filter fun a => a.1 == ArcType.cap).map fun a => a.2.1).toFinset)
+
+def capCupCheck (n m : ℕ) : Bool :=
+  (elemsList n m).all fun d1 => (elemsList n m).all fun d2 =>
+    !(decide (d1.capCupLefts = d2.capCupLefts)) || decide (d1 = d2)
+
+theorem capCup_of_check {n m : ℕ} (hc : capCupCheck n m = true) {d1 d2 : TLDiagram n m}
+    (h : d1.capCupLefts = d2.capCupLefts) : d1 = d2 := by
+  simp only [capCupCheck, List.all_eq_true, Bool.or_eq_true, Bool.not_eq_eq_eq_not, Bool.not_true,
+    decide_eq_false_iff_not, decide_eq_true_eq] at hc
+  rcases hc d1 (mem_elemsList _ _ d1) d2 (mem_elemsList _ _ d2) with h' | h'
+  · exact absurd h h'
+  · exact h'
+
+set_option maxHeartbeats 0 in
+theorem capCupCheck_small : ∀ n m : Fin 5, capCupCheck n m = true := by
+  decide
+
+/-- F20's map is injective on TLDiagram n m for n, m ≤ 4. -/
+theorem capCupLefts_injective_small (n m : Fin 5) {d1 d2 : TLDiagram n m}
+    (h : d1.capCupLefts = d2.capCupLefts) : d1 = d2 :=
+  capCup_of_check (capCupCheck_small n m) h
+
 end RTL
