@@ -2572,3 +2572,4 @@ import MathlibExt.Electrical.KronGroebnerElimination
 import QOU.Core.Suq2NetworkElectrodynamics
 import ToricConicOpt.ElectricalCollisionSaddle
 import ToricConicOpt.FusionResonance
+import ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty

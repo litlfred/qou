@@ -1,0 +1,55 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "bovier-eckhoff-gayrard-klein2002",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 551,
+      "entry": {
+        "id": "bovier-eckhoff-gayrard-klein2002",
+        "source": {
+          "kind": "upload",
+          "file": "litlfred/qou-private@dc17d28b05a1:library/arxiv-math-0007160v1/0007160v1.pdf"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-12-01T21:15:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-6"
+        },
+        "note": "Primary PDF verified directly (SHA-256 43b20161a221, 44 pp.) and stored in litlfred/qou-private@dc17d28b05a1:library/arxiv-math-0007160v1/0007160v1.pdf; fair-use cited passage and cropped snapshot saved to folio/bib-qa-images/bovier-eckhoff-gayrard-klein2002.png.",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Establishes sharp potential-theoretic capacity and mean exit-time asymptotics on finite/discrete reversible Markov state spaces via Dirichlet forms (effective conductances), proving convergence of log R_eff to the minimax communication height (ultrametric disconnectivity saddle).",
+          "keyResults": [
+            {
+              "locator": "Thm 1.2 (pp. 5-7)",
+              "statement": "For a reversible Markov chain on a state space with invariant measure Q_N(x) ~ q^{-n H(x)}, mean metastable transition times and spectral gaps are governed by Newtonian/electrical capacities cap(x, M_N(x)) = R_eff^{-1}, whose logarithmic rate equals the minimax saddle height min_gamma max_{e in gamma} H(e) - H(x).",
+              "useForFolio": "Grounds Open Issue #5 (`tropical_q_power_effective_resistance_sandwich`) on discrete H_6 / H_9 collision graphs.",
+              "targets": [
+                "ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "cite-in-block",
+              "rationale": "Grounds Open Issue #5 (`tropical_q_power_effective_resistance_sandwich`) on discrete H_6 / H_9 collision graphs.",
+              "target": "ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-6"
+          },
+          "assessed_at": "2026-12-01T21:15:00Z",
+          "source_sha": "43b20161a221"
+        }
+      }
+    }
+  ]
+}
