@@ -38,5 +38,15 @@ export default chapter({
         "kenyon-angle-divided-powers-proof",
       ],
     }),
+    section({
+      title: "Electroweak Cartan projection and the continuum Maxwell limit",
+      label: "sec:maxwell-emergence-cartan-hodge",
+      blocks: [
+        "qem-cartan-line-projection",
+        "qem-cartan-line-projection-proof",
+        "reeb-hodge-continuum-maxwell-limit",
+        "reeb-hodge-continuum-maxwell-limit-proof",
+      ],
+    }),
   ],
 });
