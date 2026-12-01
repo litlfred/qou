@@ -46,5 +46,5 @@ reported as a miss rather than tuned away, because only an untuned
 model can be corrected by what its errors teach.
 [Table](#tbl:intro-sm-26-parameters) groups all twenty-six parameters of
 the Standard Model (including massive neutrinos) against these three
-calibration pins, recording which relations are proved algebraically,
-which are conditional on named hypotheses, and which are open.
+calibrations, recording for each value whether it is a calibration,
+derived, conditional on named hypotheses, selected, or open.

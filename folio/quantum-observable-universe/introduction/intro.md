@@ -131,10 +131,13 @@ conjectural
 
 The categorical language then recovers, as internal pieces of the
 structure, the concepts that describe a universe's mechanics. The
-Dirac operator is a connection twisted by the system's own internal
-time-flow ([categorical Dirac operator](#def:categorical-dirac-operator));
-the Lagrangian is an endomorphism built from it, and the action is
-the trace of that endomorphism, the categorical integral
+Dirac operator $\mathcal{D}_\nabla \colon A \to A$ is an endomorphism of
+the :refterm[Frobenius--Hopf aether]{#frobenius-hopf-aether} $A$, a
+connection twisted by the system's own internal time-flow
+([categorical Dirac operator](#def:categorical-dirac-operator)); the
+Lagrangian is an endomorphism of $A$ built from it, and the action is
+the trace of that endomorphism, a scalar in $\mathrm{End}(\mathbf{1})$,
+the categorical integral
 ([categorical action](#def:categorical-action)); curvature, the gauge
 field and the matter current are specific processes in the category.
 Each is a construction the axioms allow, not an entry borrowed from

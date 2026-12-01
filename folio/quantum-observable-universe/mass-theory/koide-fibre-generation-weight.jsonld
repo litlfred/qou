@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity",
     "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
   ],
+  "cites": [
+    "references/bichon-derijdt-vaes2006"
+  ],
   "tags": [
     "koide",
     "tau-lepton",

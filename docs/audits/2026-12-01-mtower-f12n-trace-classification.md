@@ -150,6 +150,37 @@ with D = (q² + 1)(q⁴ + q² + 1).
   (the dagger hypothesis of `lem:su2-emergence-dagger-unitarity`), with dim τ(V) = 2 derived.
   This is a card, not a change.
 
+## Which state Koide uses: the block-weight rule (§11)
+
+- On TL₃ ≅ M₁ ⊕ M₂ a trace takes the value W_λ·d_λ on the central idempotent of block λ. The
+  Koide sector weights are therefore w_s = W₃ and w_m = 2W₂₁.
+- Q = (w_s + w_m)/(3w_s). So **Q = 2/3 iff the two block weights are equal**
+  (`koideQ_two_thirds_iff`).
+- Four weightings compared:
+
+| weighting | block weights (w_s, w_m) | Q | Lean |
+|---|---|---|---|
+| untwisted X = 1 (rank-2 fibre functor) = Markov at q = 1 | (1/2, 1/2) | **2/3** | `koideQ_untwisted` |
+| "plain matrix rank" d_λ | (1, 2) | 1 | `koideQ_rank_weights` |
+| dimension squared d_λ² (Plancherel, τ₀ at q = 1) | (1/6, 4/6) | 5/3 | `koideQ_plancherel` |
+| pivotal Markov z_D | ((q⁴+1)/(q²+1)², 2q²/(q²+1)²) | (q²+1)²/(3(q⁴+1)) | `koideQ_pivotal`, `markov_zD_weights` |
+
+- The claim that "unweighted matrix rank gives 2/3" is wrong: rank weighting gives Q = 1.
+- The correct rule: each block is weighted by (dimension of its U(sl₂) multiplicity space) × d_λ,
+  that is 4·1 and 2·2.
+
+## Haar state (§12)
+
+- The Woronowicz Haar state restricts to tr(F_k·)/Tr F_k on each End(V_k). Here F = K^{±1}
+  (K^{±2} in the half-weight convention), and Tr F_k = [k+1]_q is the pivotal quantum dimension.
+- On the commutant End_C(V₁^{⊗n}), the orientation K vs K⁻¹ drops out, because quantum integers
+  are invariant under q ↦ q⁻¹ (`qint_inv_invariant`).
+- So the Haar state *is* the X = K mass state there. It gives no new n–p split, so no new
+  evaluation is needed.
+- The two orientations differ only off the commutant.
+- This is a classification fact. Nothing is adopted. The orthogonality relations are cited
+  (Woronowicz 1987), not re-proved.
+
 ## The mass tower in this language (§8 of the Lean)
 
 `def:mass-tower-colour-fidelity` is three choices of state, one from each classified family:

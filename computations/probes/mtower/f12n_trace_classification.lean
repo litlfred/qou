@@ -622,4 +622,72 @@ theorem W111_simple_zero (q z : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h4 : q
     field_simp; try (subst hP hQ; ring)
   · field_simp; ring
 
+/-! ## §11 Which state Koide uses: block weights on TL₃ ≅ M₁ ⊕ M₂ (lead, 2026-12-01)
+
+For a trace t = W₃χ₃ + W₂₁χ₂₁ (+ W₁₁₁χ₁₁₁), its value on the central idempotent of the block λ is
+W_λ·d_λ (d₃ = 1, d₂₁ = 2). These are the Koide sector weights w_s = t(Π_sym) = W₃ and
+w_m = t(Π_mixed) = 2W₂₁, and Q = (w_s + w_m)/(3w_s) (KoideQVersion.koide_Q). So Q = 2/3 iff the
+two BLOCK weights are EQUAL. -/
+
+/-- Koide quotient from the character weights. -/
+noncomputable def koideQ (W3v W21v : K) : K := (W3v + 2 * W21v) / (3 * W3v)
+
+section KoideBlocks
+variable [CharZero K]
+
+/-- Q = 2/3 iff equal block weights W₃ = 2W₂₁. -/
+theorem koideQ_two_thirds_iff (a b : K) (ha : a ≠ 0) : koideQ a b = 2 / 3 ↔ a = 2 * b := by
+  unfold koideQ
+  rw [div_eq_div_iff (mul_ne_zero (by norm_num) ha) (by norm_num)]
+  constructor
+  · intro h; linear_combination (-1 / 3 : K) * h
+  · intro h; linear_combination (-3 : K) * h
+
+/-- The untwisted (X = 1, fibre rank 2) point: W = (1/2, 1/4), block weights (1/2, 1/2): Q = 2/3. -/
+theorem koideQ_untwisted : koideQ (1 / 2 : K) (1 / 4) = 2 / 3 := by unfold koideQ; norm_num
+
+/-- "Plain matrix rank" weights (block weights ∝ d_λ = 1, 2): Q = 1, NOT 2/3. -/
+theorem koideQ_rank_weights : koideQ (1 : K) 1 = 1 := by unfold koideQ; norm_num
+
+/-- "Dimension squared" (Plancherel / τ₀ at q = 1: block weights ∝ d_λ² = 1, 4; W_λ = d_λ/6):
+Q = 5/3 (= KoideQVersion.koide_molien_at_one), NOT 2/3. -/
+theorem koideQ_plancherel : koideQ (1 / 6 : K) (2 / 6) = 5 / 3 := by unfold koideQ; norm_num
+
+/-- The pivotal Markov trace at z_D: W₃ = (q⁴+1)/(q²+1)², W₂₁ = q²/(q²+1)²,
+so Q = (q²+1)²/(3(q⁴+1)) = [2]²/(3[2]_{q²}) (= KoideQVersion.koide_pivotal). -/
+theorem koideQ_pivotal (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h4 : q ^ 4 + 1 ≠ 0) :
+    koideQ ((q ^ 4 + 1) / (q ^ 2 + 1) ^ 2) (q ^ 2 / (q ^ 2 + 1) ^ 2)
+      = (q ^ 2 + 1) ^ 2 / (3 * (q ^ 4 + 1)) := by
+  unfold koideQ
+  generalize hQ : q ^ 2 + 1 = Q at *
+  generalize hR : q ^ 4 + 1 = R at *
+  field_simp
+  subst hQ hR; ring
+
+omit [CharZero K] in
+/-- The z_D weights quoted above are the Ocneanu weights. -/
+theorem markov_zD_weights (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h4 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
+    W3 q 1 (q ^ 3 / (q ^ 2 + 1)) ((q ^ 3 / (q ^ 2 + 1)) ^ 2) = (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 ∧
+    W21 q 1 (q ^ 3 / (q ^ 2 + 1)) ((q ^ 3 / (q ^ 2 + 1)) ^ 2) = q ^ 2 / (q ^ 2 + 1) ^ 2 := by
+  unfold W3 W21 D3
+  generalize hP : q ^ 4 + q ^ 2 + 1 = P at *
+  generalize hQ : q ^ 2 + 1 = Q at *
+  refine ⟨?_, ?_⟩ <;> (field_simp; try (subst hP hQ; ring))
+
+end KoideBlocks
+
+/-! ## §12 Woronowicz Haar state = the pivotal X = K trace (up to K ↔ K⁻¹)
+
+The Haar state of SU_q(2) restricts, by Peter–Weyl and the Woronowicz orthogonality relations,
+to tr(F_k ·)/Tr(F_k) on End(V_k), with F_k the Woronowicz matrix (= K^{±1} in the convention where
+K|V₁ = diag(q, q⁻¹), i.e. K^{±2} in the half-weight convention): cited (Woronowicz 1987). Its
+normaliser Tr F_k = [k+1]_q is the quantum dimension, the pivotal one. The orientation K vs K⁻¹
+(q ↔ q⁻¹) does not matter on the commutant End_C(V₁^{⊗n}), where every mass and Koide weight
+lives: there the trace is Σ_λ (dim of the multiplicity space)·[dim V_λ]_q, and the quantum
+integers are invariant under q ↦ q⁻¹. So the Haar state gives NO new state on the commutant: its
+n–p split is the existing X = K split. -/
+theorem qint_inv_invariant (q : K) (n : ℕ) :
+    (q⁻¹ ^ n - (q⁻¹ ^ n)⁻¹) / (q⁻¹ - q⁻¹⁻¹) = (q ^ n - (q ^ n)⁻¹) / (q - q⁻¹) := by
+  rw [inv_inv, inv_pow, inv_inv, ← neg_sub (q ^ n), ← neg_sub q, neg_div_neg_eq]
+
 end F12n

@@ -26,7 +26,7 @@ export default chapter({
   label: "chap:brings-surface",
   sections: [
     section({
-      title: "Why this universe",
+      title: "Bring's surface from three symmetry constraints",
       label: "sec:archimedean-preamble",
       blocks: [
         "archimedean-preamble",

@@ -1944,7 +1944,6 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gunaydin-gursey1973" },
 
   { id: "bichon2003" },
-  { id: "bichon-de-rijdt-vaes2006" },
 
   { id: "etingof-ostrik2004" },
 
@@ -3442,6 +3441,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // Isoradial (critical and massive) Laplacians (F3c, 2026-11-30)
   { id: "kenyon2002" },
   { id: "boutillier-detiliere-raschel2017" },
+  { id: "bichon-derijdt-vaes2006" },
   { id: "eppstein2003" },
   { id: "biggs1993" },
   { id: "ringel-youngs1968" },
