@@ -54,3 +54,25 @@ as diagnostics, not as the decision. The test is decided only when the remainder
 ⁴He/²H lies entirely on one side of the window edges.
 
 No fitting, no choice among forms by result: all of D, S, F and T1, T2 are reported.
+
+## Amendment 1 (2026-12-01, before the high-K run; F14 / F14b from the lead)
+
+Context: the owner adopted cluster decomposition, M(A ⊔ B) = M(A) + M(B), and the stretch principle
+(owner-rulings #10575); F3d (#10573) caps the whole-word f(1/R̂) chart for every coupler. Seen before this
+amendment: the k = 1 validation (V1, V2, V3 passed: n = 9, k = 2 T2 equals F7's engine to 1e-100) and R̂_k for
+the T2 words at k ≤ 8 and T1 at k ≤ 5 while timing the engine; no B or ratio beyond K = 3.
+
+Measures added (all reported; none chosen by result):
+- κ_k = x_k(W)/Π_Y x_k(Y) = Π_Y R̂_k(Y)/R̂_k(W); colour k binds iff κ_k < 1.
+- B_cd = Σ_{k≥1} w_k [f(Π_Y x_k(Y)) − f(x_k(W))]; each term lies in [−f(1), f(1)], so the rigorous
+  remainder after K is ±f(1)·t_K.
+- Stretch chart (F14b): B_str = Σ_{k≥1} w_k [f(R̂_k(W)) − f(Π_Y R̂_k(Y))], positive iff R̂_W > Π R̂_Y.
+  f(R̂) is uncapped, so no a-priori tail bound exists from f alone; the truncation is reported as the
+  partial-sum sequence with the last increment, and stated as NOT rigorously controlled unless a growth
+  bound on R̂_k is proved.
+- R33 single exchange (F14): presentations fixed here. Chain: base · Π_{i<A−1} R33(3i) (each adjacent pair
+  of cables crosses once, left to right). Complete: base · fat positive half twist (A = 2: R33(0);
+  A = 3: R33(0)R33(3)R33(0); A = 4: R33(0)R33(3)R33(6)R33(0)R33(3)R33(0)). Computed at K = 1 by the TL route
+  (per-letter unframing); K = 2 by F7's engine where it finishes. Same κ, B_cd, B_str reported, and the
+  size of B against R33²'s.
+Ratios ³H/²H, ³He/²H, ⁴He/²H against 3.8128, 3.4695, 12.720; MeV via Q_β (E₀ backup). No selection by AME.
