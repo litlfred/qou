@@ -10,7 +10,7 @@ statement below was formalised before any further q → 1 numerics.
 
 | Hypothesis | Verdict | Evidence |
 |---|---|---|
-| H1 sign | **holds, k ≤ 30** (neutron heavier) | R̂_k(n) > R̂_k(p) for every k ≤ 30 at q₀; D(n) > D(p) termwise (Lean `termwise_sign`, given that inequality; the inequality itself is numeric) |
+| H1 sign | **holds on every k tested** (neutron heavier) | R̂_k(n) > R̂_k(p) at q₀ for k = 1…12 and k = 15, 20, 25, 30 (not proved for all k); D(n) > D(p) termwise (Lean `termwise_sign`, given that inequality; the inequality itself is numeric) |
 | H2 unit-free ρ_np = Δ_D/D(e) | **refuted-(a)** for the electron-unit reading | ρ_np = 0.0853250 (K = 30, rigorous ±1e-7) vs 2.531 (m_n−m_p)/m_e or 1.531 Q_β/m_e. Already at K = 3 the rigorous range [−0.26, 0.59] excludes both (Lean `diff_tail_bound`, `ratio_upper`). Cause: D(e) ≈ D(p), so D is not a whole-particle mass |
 | H3 MeV (unscored units) | diagnostic only | Δ_D = 0.1617005 ± 1e-7. × E₀ = 0.6769 MeV (−13.5 % vs Q_β, −47.7 % vs m_n − m_p); × m_e = 0.0826 MeV. Which observable Δ_D·E₀ is (Q_β or m_n − m_p) is the open ruling; E₀ is unscored |
 | H4 q → 1 | **Δ_D → 0 at q = 1** | Lean: at q = 1 all three words are transpositions of S₃ (`q1_images_transpositions`); under the named premise P_q1 (q = 1 trace = (k+1)^cycles) R̂_k = (k+1)^{2(n−c)} (`rhat_q1`), equal for p, n, e. Numerics: Δ_D/h ≈ 0.28–0.33 for q ∈ {1.001, …, q₀}, so Δ_D = O(h) and E₀·Δ_D stays finite as q → 1 |
