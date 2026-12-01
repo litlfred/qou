@@ -34,6 +34,7 @@ export default chapter({
       title: "Archimedean truncation and colour--orbital gates",
       label: "sec:sm-truncation",
       blocks: [
+        "sm-truncation-intro",
         "strand-twist-datum",
         "strand-twist-datum-remark",
         "sm-colour-stabilizer-action",
