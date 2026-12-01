@@ -21,6 +21,11 @@ No `sorry`, no `Coev`.
 -/
 
 set_option autoImplicit false
+-- Generated per-coordinate proofs: some `simp` arguments or trailing `ring` calls are unused in some
+-- coordinates.
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
 
 namespace QOU.MTower.H4Paths
 
@@ -66,21 +71,27 @@ noncomputable def V5 : Fin 24 → K := ![0, 0, 0, 1, 0, q, 0, q, q - q⁻¹, 0, 
 /-- `X₃` after 6 letters of `L₄`. -/
 noncomputable def V6 : Fin 24 → K := ![1, q, q, q - q⁻¹, q ^ 2, q ^ 2 - q*q⁻¹, q ^ 2, q ^ 2 - q*q⁻¹, q ^ 2 - q*q⁻¹, q ^ 3, q ^ 3 - q ^ 2*q⁻¹, q ^ 3 - q ^ 2*q⁻¹, q ^ 3 - q ^ 2*q⁻¹, q ^ 3 - 2*q ^ 2*q⁻¹ + q*q⁻¹ ^ 2 + q - q⁻¹, q ^ 3 - q ^ 2*q⁻¹, q ^ 4 - q ^ 3*q⁻¹, q ^ 4 - 2*q ^ 3*q⁻¹ + q ^ 2*q⁻¹ ^ 2 + q ^ 2 - q*q⁻¹, q ^ 4 - q ^ 3*q⁻¹, q ^ 4 - q ^ 3*q⁻¹, q ^ 4 - 2*q ^ 3*q⁻¹ + q ^ 2*q⁻¹ ^ 2 + q ^ 2 - q*q⁻¹, q ^ 5 - 2*q ^ 4*q⁻¹ + q ^ 3*q⁻¹ ^ 2 + q ^ 3 - q ^ 2*q⁻¹, q ^ 5 - 2*q ^ 4*q⁻¹ + q ^ 3*q⁻¹ ^ 2 + q ^ 3 - 2*q ^ 2*q⁻¹ + q*q⁻¹ ^ 2 + q - q⁻¹, q ^ 5 - 2*q ^ 4*q⁻¹ + q ^ 3*q⁻¹ ^ 2 + q ^ 3 - q ^ 2*q⁻¹, q ^ 6 - 3*q ^ 5*q⁻¹ + 3*q ^ 4*q⁻¹ ^ 2 + 2*q ^ 4 - q ^ 3*q⁻¹ ^ 3 - 4*q ^ 3*q⁻¹ + 2*q ^ 2*q⁻¹ ^ 2 + q ^ 2 - q*q⁻¹]
 
+set_option maxHeartbeats 2000000 in
 theorem step1 : ms (hh q) 2 (X3 q) = V1 q := by
   funext k; fin_cases k <;> simp [ms, ms0, ms1, ms2, X3, V1, hh] <;> ring
 
+set_option maxHeartbeats 2000000 in
 theorem step2 : ms (hh q) 1 (V1 q) = V2 q := by
   funext k; fin_cases k <;> simp [ms, ms0, ms1, ms2, X3, V1, V2, hh] <;> ring
 
+set_option maxHeartbeats 2000000 in
 theorem step3 : ms (hh q) 0 (V2 q) = V3 q := by
   funext k; fin_cases k <;> simp [ms, ms0, ms1, ms2, X3, V2, V3, hh] <;> ring
 
+set_option maxHeartbeats 2000000 in
 theorem step4 : ms (hh q) 0 (V3 q) = V4 q := by
   funext k; fin_cases k <;> simp [ms, ms0, ms1, ms2, X3, V3, V4, hh] <;> ring
 
+set_option maxHeartbeats 2000000 in
 theorem step5 : ms (hh q) 1 (V4 q) = V5 q := by
   funext k; fin_cases k <;> simp [ms, ms0, ms1, ms2, X3, V4, V5, hh] <;> ring
 
+set_option maxHeartbeats 2000000 in
 theorem step6 : ms (hh q) 2 (V5 q) = V6 q := by
   funext k; fin_cases k <;> simp [ms, ms0, ms1, ms2, X3, V5, V6, hh] <;> ring
 
@@ -192,17 +203,17 @@ theorem P3_idem : mulNF (hh q) (P3 q) (P3 q) = P3 q := by
 
 theorem Q4_idem : mulNF (hh q) (Q4 q) (Q4 q) = Q4 q := by
   unfold Q4
-  rw [mulNF_sub_left, mulNF_sub_right, mulNF_sub_right, P3_idem q hq h2 h3 h4,
-    P3_P4 q hq h2 h3 h4, P4_P3 q hq h2 h3 h4, P4_idem q hq h2 h3 h4]
+  rw [mulNF_sub_left, mulNF_sub_right, mulNF_sub_right, P3_idem q hq h2 h3,
+    P3_P4 q hq h2 h3, P4_P3 q hq h2 h3, P4_idem q hq h2 h3 h4]
   abel
 
 theorem Q4_P4 : mulNF (hh q) (Q4 q) (P4 q) = 0 := by
   unfold Q4
-  rw [mulNF_sub_left, P3_P4 q hq h2 h3 h4, P4_idem q hq h2 h3 h4, sub_self]
+  rw [mulNF_sub_left, P3_P4 q hq h2 h3, P4_idem q hq h2 h3 h4, sub_self]
 
 theorem P4_Q4 : mulNF (hh q) (P4 q) (Q4 q) = 0 := by
   unfold Q4
-  rw [mulNF_sub_right, P4_P3 q hq h2 h3 h4, P4_idem q hq h2 h3 h4, sub_self]
+  rw [mulNF_sub_right, P4_P3 q hq h2 h3, P4_idem q hq h2 h3 h4, sub_self]
 
 omit hq h2 h3 h4 in
 /-- `P₃ ⊗ 1 = P₄ + Q₄`. -/
@@ -238,6 +249,7 @@ theorem jm_Q4_L3 : act (hh q) (Q4 q) L3 = q ^ 4 • Q4 q := by
     smul_sub]
   rfl
 
+set_option maxHeartbeats 8000000 in
 /-- The one computation: `X₃ L₄ = q⁻² X₃ + (q⁶ − q⁻²)(N₃/N₄) X₄`. -/
 theorem X3_L4 : act (hh q) (X3 q) L4 =
     (q⁻¹) ^ 2 • X3 q + ((q ^ 6 - (q⁻¹) ^ 2) * N3 q / N4 q) • X4 q := by
