@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-12-01T21:28:50Z
+updated_at: 2026-12-01T21:37:32Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -295,3 +295,6 @@ Handover update (2026-12-01T19:46:51Z, Merge Steward S05 post-quota-reset): Resu
 
 
 - **2026-12-01T21:24Z (`merge-steward`):** Landed **`PR #10818`** (Rulings B & C `confined(P, q)` two-layer $q$-confinement + electron `chi_(2,1)=0` boundary + 3-scale strong/gluonic dictionary + 4 $B_3$ relabellings + `TLBlockCatalan.lean`, `a8146959c8e7` -> **`4aa905f13fadf805985afed505fbecf3c8d348f2`**, `rebase`, `run-validate.ts`, `gen-block-jsonld.sh --check` delta, `negative-voice-audience-audit.ts` & `merge:guard 10818` `PASS`).
+
+
+- **2026-12-01T21:20Z (`merge-steward`):** Landed **`PR #10817`** (`QOU/Core/FunctorialQOUModelsAndNaturality.lean` + Ch. 0-2 `(C, A)` / `(C, A, tau)` functorial-semantics, frame-coaction `delta_X`, two-layer readout & rational emergent unitarity refactor + 12 references + skill updates, Closes `#10816`, `5ba67dc1dd27` -> **`8ddae588abc65b3dc8c4724c0c39380c0cf59f7a`**, `merge`, `run-validate.ts`, `gen-block-jsonld.sh --check` delta, `negative-voice-audience-audit.ts` & `merge:guard 10817` `PASS`).
