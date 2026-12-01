@@ -570,3 +570,10 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 ## 2026-12-01 — f12f_ladder_fuchsian.lean probe (Mathlib.Tactic only)
 - TRAP: root `.lake/` ABSENT, but per-paper `folio/quantum-observable-universe/lean/.lake/packages/mathlib` held **6996** Mathlib oleans (full set, mtime today, written by the SessionStart bg `lake build`, which was mid-run on MathlibExt). `scripts/verify-lean-direct.sh` only globs ROOT `.lake/packages`, so it would find no Mathlib. No 1.7 GB restore needed: set `LEAN_PATH` to each per-paper `.lake/packages/*/.lake/build/lib/lean` and run `lean -DautoImplicit=false -s 65536` directly. 2.9 s wall.
 - Error seen: `field_simp` now closes `a*b = c*d` field goals outright; a trailing `ring` errors `No goals to be solved`.
+
+## 2026-12-01 — mtower F18b/F18c probes (standalone Mathlib-only files)
+- **STABLE** fresh container: `LEAN_CACHE_NO_ADDONS=1 scripts/lean-cache-restore.sh` exit 0 in ~2 min (3698 mathlib + 3465 QOU oleans); LEAN_PATH = every `.lake/packages/*/.lake/build/lib/lean`.
+- **TRAP** `!![…]` needs `import Mathlib.LinearAlgebra.Matrix.Notation` (at mathlib f897ebcf72 there is NO `Mathlib.Data.Matrix.Notation`); without it: `unexpected token ';'; expected ']'` and every later goal shows `sorry () i j`.
+- **TRAP** inside `first | ring | linear_combination …`, `ring` does NOT fail when it can't close the goal (falls back to `ring_nf`, "Try this: ring_nf"), so later alternatives never run. Use `ring1`.
+- **TRAP** entrywise `fin_cases i <;> fin_cases j <;> simp [mul_apply, Fin.sum_univ_*]` on 6x6..8x8 triple products exceeds 200000 heartbeats per declaration; `set_option maxHeartbeats 4000000 in` fixed it (8x8: ~110 s).
+- **TRAP** `simp [Matrix.diagonal]` unfolds to `vecHead fun i j => if …`; use `Matrix.diagonal_apply` (+ `Matrix.vecMul, dotProduct`).
