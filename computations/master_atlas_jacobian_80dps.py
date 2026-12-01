@@ -1027,7 +1027,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$\\mathfrak{n}$ (neutron, $\\mathcal{L}_1$)",
                 "Borromean $(\\sigma_0\\sigma_1^{-1})^3 \\in B_3$ ($\\mathrm{udd}$)",
-                "$m_{\\mathfrak{p}} + m_e + \\mathfrak{Q}_\\beta^{\\mathrm{base}}$; *Conditional (C1--C3, base only)* Calibration cross-check, fails $\\times 2.404$: $\\mathfrak{Q}_\\beta$ is the numerical proxy of the second calibration (the neutron $\\beta$-decay width), so its value reproduced from $q_0$ is a cross-check, not an independent prediction.",
+                "$m_{\\mathfrak{p}} + m_e + \\mathfrak{Q}_\\beta^{\\mathrm{base}}$; *Conditional (C1--C3, base only)* Calibration cross-check ([calibration inputs](#rem:calibration-inputs)).",
                 _pred_cell("atlas_m_n_MeV", "m_n_MeV", "MeV"),
                 "$939.56542194 \\pm 4.8 \\times 10^{-7}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
                 _pull_cell("m_n_MeV", "ppm"),
@@ -1035,7 +1035,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$\\Delta m_{np} = m_{\\mathfrak{n}} - m_{\\mathfrak{p}}$ ($\\mathcal{L}_1$)",
                 "Pivotal $T^3$ weight-space trace difference on $\\mathcal{B}_3$",
-                "$m_e + |\\varepsilon_{\\mathfrak{n}} - \\varepsilon_{\\mathfrak{p}}|\\,\\mathfrak{E}_0^{\\mathrm{full}}$; *Conditional (C1--C3, base only)* Calibration cross-check, fails $\\times 2.404$: $\\mathfrak{Q}_\\beta$ is the numerical proxy of the second calibration (the neutron $\\beta$-decay width), so its value reproduced from $q_0$ is a cross-check, not an independent prediction.",
+                "$m_e + |\\varepsilon_{\\mathfrak{n}} - \\varepsilon_{\\mathfrak{p}}|\\,\\mathfrak{E}_0^{\\mathrm{full}}$; *Conditional (C1--C3, base only)* Calibration cross-check ([calibration inputs](#rem:calibration-inputs)).",
                 _pred_cell("atlas_delta_m_np_MeV", "delta_m_np_MeV", "MeV"),
                 "$1.29333251 \\pm 3.8 \\times 10^{-7}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
                 _pull_cell("delta_m_np_MeV", "pct"),
@@ -1065,7 +1065,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$\\mathfrak{n} \\to \\mathfrak{p} e^- \\bar\\nu_e$ ($\\mathcal{L}_1$ free $\\beta^-$)",
                 "$\\mathcal{B}_3$ ($\\gamma\\gamma$ Borromean $V^3$), pivotal $K^{\\otimes 3}/[2]_{q_0}^3$",
-                "$|\\varepsilon_{\\mathfrak{n}} - \\varepsilon_{\\mathfrak{p}}|\\,\\mathfrak{E}_0^{\\mathrm{full}}$ (zero $c_k$ rungs); *Conditional (C1--C3)* Calibration cross-check, fails $\\times 2.404$: $\\mathfrak{Q}_\\beta$ is the numerical proxy of the second calibration (the neutron $\\beta$-decay width), so its value reproduced from $q_0$ is a cross-check, not an independent prediction.",
+                "$|\\varepsilon_{\\mathfrak{n}} - \\varepsilon_{\\mathfrak{p}}|\\,\\mathfrak{E}_0^{\\mathrm{full}}$ (zero $c_k$ rungs); *Conditional (C1--C3)* Calibration cross-check ([calibration inputs](#rem:calibration-inputs)).",
                 _pred_cell("atlas_q_beta_base_MeV", "q_beta_base_MeV", "MeV"),
                 "$0.78233356 \\pm 3.8 \\times 10^{-7}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
                 _pull_cell("q_beta_base_MeV", "pct"),
