@@ -27,5 +27,15 @@ export default remark({
         "Markov class; options A and D of report E adopted as prose. The " +
         "neutrino-flavour question (option F) stays open.",
     },
+    {
+      kind: "note",
+      date: "2026-12-01",
+      body:
+        "SL(2,Z) connector test (F18e #10683; audit docs/audits/2026-12-01-mtower-f18e-sl2z-connector-test.md; " +
+        "Lean computations/probes/mtower/f18e_sl2z_connector.lean): the connectors of the two T(2,6) words " +
+        "differ (K5 e^-1 trace 5, K7 e^-1 = sigma0^4 parabolic), but the test is not Markov-invariant and selects " +
+        "nothing under the current rulings. Owner card answer 2026-12-01: \"No, keep link class (Rec.)\"; " +
+        "tau stays the T(2,6) class. Statement unchanged.",
+    },
   ],
 });
