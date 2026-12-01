@@ -1,0 +1,18 @@
+== L1 by formula: Molien weight = tau_0 Plancherel block mass, every lambda |- n, n <= 7 ==
+  PASS n = 1: m_lam = mu_lam for all 1 partitions; sum = 1
+  PASS n = 2: m_lam = mu_lam for all 2 partitions; sum = 1
+  PASS n = 3: m_lam = mu_lam for all 3 partitions; sum = 1
+  PASS n = 4: m_lam = mu_lam for all 5 partitions; sum = 1
+  PASS n = 5: m_lam = mu_lam for all 7 partitions; sum = 1
+  PASS n = 6: m_lam = mu_lam for all 11 partitions; sum = 1
+  PASS n = 7: m_lam = mu_lam for all 15 partitions; sum = 1
+  PASS one-row: m_(n) = 1/P_(S_n)(q^2) (premise C), n = 1..7
+
+== L1 directly: tau_0 of explicit idempotents ==
+  PASS H_3: sign symmetriser y'^2 = P(q^-2) y'
+  PASS H_3: tau_0(e_triv) = Molien((n)) and tau_0(e_sign) = Molien((1^n))
+  PASS H_3: tau_0 mass of the (2,1) block = 1 - triv - sign = Molien((2,1))
+  PASS H_4: sign symmetriser y'^2 = P(q^-2) y'
+  PASS H_4: tau_0(e_triv) = Molien((n)) and tau_0(e_sign) = Molien((1^n))
+
+  PASS 13  FAIL 0
