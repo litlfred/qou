@@ -2,7 +2,7 @@
 
 2026-12-01. Owner (relayed): *"prove R-TL as a theorem"*. Coordinator F20; this is step (1).
 - Pre-registration: `computations/probes/mtower/rtl_step1_preregistration.md`.
-- Lean: `computations/probes/mtower/rtl_tl_diagrams.lean` (namespace `RTL`). lean-direct exit 0, no sorry,
+- Lean: `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/RTL/Diagrams.lean` (moved from `computations/probes/mtower/rtl_tl_diagrams.lean`) (namespace `RTL`). lean-direct exit 0, no sorry,
   standard axioms (see the PR for the run).
 
 ## The interface (F20's conventions)

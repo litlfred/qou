@@ -37,7 +37,7 @@ q ≠ 0, minor −q¹⁷). That rework missed the #10714 merge.
   - n = 1..7 (1 to 429 diagrams): no key violations, every diagonal entry nonzero;
   - the minor determinants are −q, q⁴, −q¹⁷, q⁶⁶ for n = 2..5.
 
-## Lean (`computations/probes/mtower/f16t_tl_triangular.lean`)
+## Lean (`folio/quantum-observable-universe/lean/HeckeTemperleyLieb/RTL/Triangular.lean`, moved from `computations/probes/mtower/f16t_tl_triangular.lean`)
 
 lean-direct exit 0. Axioms are `propext`, `Classical.choice`, `Quot.sound` only; no sorry.
 

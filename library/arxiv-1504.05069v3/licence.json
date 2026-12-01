@@ -1,0 +1,6 @@
+{
+ "status": "stated",
+ "id": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+ "basis": "arXiv abstract page (https://export.arxiv.org/abs/1504.05069v3), license link, read 2026-12-01. PDF fetched from https://export.arxiv.org/pdf/1504.05069v3 for ingestion and not committed anywhere (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\"); it is re-fetchable by its arXiv id.",
+ "written_by": "F16 ingest (session_01EucfRnGJKhaT2dpdYA3AsQ)"
+}
