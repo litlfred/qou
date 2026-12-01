@@ -1,30 +1,30 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FinCases
+
+/-
+Copyright (c) 2026 QOU Contributors. All rights reserved.
+-/
+
+set_option autoImplicit false
 
 /-!
-# Nucleon energy from the weight-space trace of β_Bor (prereg Addendum 14)
+# Nucleon weight-space trace of β_Bor (prereg Addendum 14, algebraic core)
 
 `V = ⟨u, d⟩` with `u` of weight `+1`, `d` of weight `−1`. The Hecke-normalised `Ř` is
 `uu ↦ q uu`, `dd ↦ q dd`, `ud ↦ du`, `du ↦ ud + h du`. On `V^{⊗3}` the weight space `m = +1` has
-basis `(uud, udu, duu)` and `m = −1` has basis `(ddu, dud, udd)`. The matrices below are `σ₀`, `σ₁`
-restricted to those spaces (column `j` = image of basis vector `j`). `σ⁻¹ = σ − h` by the Hecke
-relation, and β_Bor = (σ₀σ₁⁻¹)³.
+basis `(uud, udu, duu)` and `m = −1` has basis `(ddu, dud, udd)`.
 
-* `hecke_plus0`, `hecke_plus1`, `hecke_minus0`, `hecke_minus1`: each matrix satisfies
-  `σ² = hσ + 1` when `q² = hq + 1`, so `σ − h` is its inverse.
+* `hecke_plus0`, `hecke_plus1`, `hecke_minus0`, `hecke_minus1`: `σ² = hσ + 1` when `q² = hq + 1`.
 * `braid_plus`, `braid_minus`: `σ₀σ₁σ₀ = σ₁σ₀σ₁` on both spaces.
-* `trace_plus_eq_minus`: the trace of β_Bor on `M_{+1}` equals that on `M_{−1}`, using only
-  `q² = hq + 1`.
-* `trace_plus_closed`: with `h = q − q⁻¹` that trace is
-  `−(q¹² − 3q¹⁰ + 3q⁸ − 5q⁶ + 3q⁴ − 3q² + 1)/q⁶`.
-* `np_eq_cell`: with nucleon weight `q^m · T` and energy `−E₀ log w`, `E_n − E_p = 2 E₀ log q`.
-
-Premise (G), that the nucleon Gibbs weight is this weight-space trace, is a premise, not derived.
-No measured value appears here.
+* `trace_plus_eq_minus`: `tr_{M_{+1}}(β_Bor) = tr_{M_{−1}}(β_Bor)`.
+* `trace_plus_closed`: closed form `−(q¹² − 3q¹⁰ + 3q⁸ − 5q⁶ + 3q⁴ − 3q² + 1)/q⁶` at `h = q − q⁻¹`.
+* `np_ratio_eq_inv_sq`: ring-valued nucleon ratio `(q⁻¹ · T)/(q · T) = q⁻²` (`qou-dk7p`).
+  The archimedean `Real.log` specialization
+  `energy` / `np_eq_cell` lives in `QOU/Transcendental/Nuclear/WeightSpaceNucleonReal.lean`.
 -/
 
 namespace QOU.QBeta.WeightSpaceNucleon
@@ -122,24 +122,11 @@ theorem trace_plus_closed (q : R) (hq : q ≠ 0) :
   field_simp
   ring
 
+/-- Ring-valued nucleon weight ratio `(q⁻¹ · T) / (q · T) = q⁻²`: `T` cancels algebraically. -/
+theorem np_ratio_eq_inv_sq (q T : R) (hq : q ≠ 0) (hT : T ≠ 0) :
+    (q⁻¹ * T) / (q * T) = (q ^ 2)⁻¹ := by
+  field_simp
+
 end Generic
-
-section Real
-
-/-- Nucleon energy `E = −E₀ log(q^m T)`. -/
-noncomputable def energy (E₀ q T : ℝ) (m : ℤ) : ℝ := -E₀ * Real.log (q ^ m * T)
-
-/-- With the same weight-space trace `T > 0` for `p` (`m = +1`) and `n` (`m = −1`),
-`E_n − E_p = 2 E₀ log q`: the n–p cell, with total weight `1` on the quark split. -/
-theorem np_eq_cell (E₀ q T : ℝ) (hq : 0 < q) (hT : 0 < T) :
-    energy E₀ q T (-1) - energy E₀ q T 1 = 2 * E₀ * Real.log q := by
-  unfold energy
-  have h1 : (0 : ℝ) < q ^ (1 : ℤ) := zpow_pos hq _
-  have h2 : (0 : ℝ) < q ^ (-1 : ℤ) := zpow_pos hq _
-  rw [Real.log_mul h2.ne' hT.ne', Real.log_mul h1.ne' hT.ne', Real.log_zpow, Real.log_zpow]
-  push_cast
-  ring
-
-end Real
 
 end QOU.QBeta.WeightSpaceNucleon

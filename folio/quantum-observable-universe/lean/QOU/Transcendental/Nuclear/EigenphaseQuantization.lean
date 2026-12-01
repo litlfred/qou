@@ -1,4 +1,13 @@
-/-
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.IntervalCases
+
+set_option autoImplicit false
+
+/-!
 # The braid-image eigenphase is QUANTIZED, and a bounded rung cannot raise a base
 
 Bean `qou-pdix` (the S1 blocker).  Two independent results, both elementary,
@@ -67,9 +76,6 @@ not a numerical miss.  What it does *not* say: that the ladder is wrong, or that
 no `Q_β` closure exists.  It says the gap lives in the **base**, not in any rung,
 so the `Q_β` L2 residual is not a phase problem and must not be worked as one.
 -/
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.Tactic
 
 namespace QOU.QBeta.EigenphaseQuantization
 

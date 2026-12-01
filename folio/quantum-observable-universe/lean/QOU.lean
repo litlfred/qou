@@ -1040,7 +1040,7 @@ import QOU.FluidDynamics.LambCalculus
 import QOU.FluidDynamics.LambCalculusArchimedean
 import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.FluidDynamics.IntegerSpin
-import QOU.Nuclear.BarOddLadderShape
+import QOU.Transcendental.Nuclear.BarOddLadderShape
 -- Anchor-followups cluster (beans qou-o3ta / qou-4g4a): the interface scalar,
 -- the Markov-Gram signature, and the Temperley-Lieb tower. Added to the root
 -- import list 2026-08-09 -- all three were ORPHANS, compiling only when named
@@ -1115,7 +1115,7 @@ import QCalculus.HabiroTailStar
 import QCalculus.HabiroTailCorollaries
 import QOU.Nuclear.LevelMixingBridge
 import QOU.Nuclear.LevelMapValuation
-import QOU.Nuclear.LeverLogDerivative
+import QOU.Transcendental.Nuclear.LeverLogDerivative
 import QOU.Nuclear.MeridianLinearBarOdd
 import QOU.Nuclear.ImQDecayLinearResponse
 import QOU.Nuclear.RationalCoeffRecurrence
@@ -1183,9 +1183,9 @@ import QOU.Nuclear.TermCompleteness
 import QOU.Nuclear.BondDecayRates
 import QOU.Nuclear.DeuteronBondDrop
 import QOU.Nuclear.BondWordOptions
-import QOU.Nuclear.EigenphaseCarrierClassicalLimit
+import QOU.Transcendental.Nuclear.EigenphaseCarrierClassicalLimit
 import QOU.Nuclear.MonodromyTraceInvariance
-import QOU.Nuclear.CosineParametrisationUnfalsifiable
+import QOU.Transcendental.Nuclear.CosineParametrisationUnfalsifiable
 import QOU.Nuclear.DecayFunctionalUnification
 import QOU.Nuclear.DeltaSTwoRowCharacterVanishes
 import QOU.Nuclear.SLeakZeroCrossing
@@ -2404,3 +2404,9 @@ import QOU.Transcendental.MassTheory.BalancedMomentConfluenceReal
 import QOU.Transcendental.MassTheory.BalancedKernelTightness
 import QOU.Transcendental.MassTheory.KZUnitModulusPrune
 import QOU.Transcendental.MassTheory.ConvolutionFlowFibre
+import HeckeTemperleyLieb.HeckeCarrierInstancesAndFormalDischarge
+import QOU.Nuclear.ToroidalHarmonicsBasis
+import QOU.Transcendental.Nuclear.InterfaceScalarReal
+import QOU.Transcendental.Nuclear.ToroidalHarmonicsBasisReal
+import QOU.Transcendental.Nuclear.WeightSpaceNucleonReal
+import QOU.Transcendental.Nuclear.E0WeightCandidatesReal

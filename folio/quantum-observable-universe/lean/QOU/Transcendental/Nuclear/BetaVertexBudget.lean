@@ -1,5 +1,7 @@
-import QOU.Nuclear.SpectatorEnergyMap
-import QOU.Nuclear.WeightSpaceNucleon
+import QOU.Transcendental.Nuclear.SpectatorEnergyMap
+import QOU.Transcendental.Nuclear.WeightSpaceNucleonReal
+
+set_option autoImplicit false
 
 /-!
 # What the decay vertex must add (prereg Addendum 16)
