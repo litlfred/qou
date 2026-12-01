@@ -1,0 +1,55 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "doyle-snell1984",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 550,
+      "entry": {
+        "id": "doyle-snell1984",
+        "source": {
+          "kind": "upload",
+          "file": "litlfred/qou-private@dc17d28b05a1:library/arxiv-math-0001057v1/0001057v1.pdf"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-12-01T21:15:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-6"
+        },
+        "note": "Primary PDF verified directly (SHA-256 1bb83ea976f4, 120 pp.) and stored in litlfred/qou-private@dc17d28b05a1:library/arxiv-math-0001057v1/0001057v1.pdf; fair-use cited passage and cropped snapshot saved to folio/bib-qa-images/doyle-snell1984.png.",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Foundational electrical-network monograph establishing Thomson's Dirichlet Principle, series/parallel resistance reductions, and Rayleigh's Monotonicity Law for reversible Markov chains; directly underpins QOU's finite-q state-space resistor-network sandwich (ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty).",
+          "keyResults": [
+            {
+              "locator": "Thm 1.4 (pp. 49-53)",
+              "statement": "Increasing any branch resistance R_xy cannot decrease the effective resistance R_eff between source and sink; resistors in series add (R = sum_e r_e) and conductances in parallel add (C_eff = sum_gamma R_gamma^{-1}).",
+              "useForFolio": "Proves series/parallel sandwich bounds connecting finite-q resistor networks to CollisionBarrier minimax saddles.",
+              "targets": [
+                "ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "cite-in-block",
+              "rationale": "Proves series/parallel sandwich bounds connecting finite-q resistor networks to CollisionBarrier minimax saddles.",
+              "target": "ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-6"
+          },
+          "assessed_at": "2026-12-01T21:15:00Z",
+          "source_sha": "1bb83ea976f4"
+        }
+      }
+    }
+  ]
+}

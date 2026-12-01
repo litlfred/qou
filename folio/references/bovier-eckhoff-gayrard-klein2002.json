@@ -1,0 +1,46 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bovier-eckhoff-gayrard-klein2002",
+  "type": "article-journal",
+  "title": "Metastability and low lying spectra in reversible Markov chains",
+  "author": [
+    {
+      "family": "Bovier",
+      "given": "Anton"
+    },
+    {
+      "family": "Eckhoff",
+      "given": "Michael"
+    },
+    {
+      "family": "Gayrard",
+      "given": "Véronique"
+    },
+    {
+      "family": "Klein",
+      "given": "Markus"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "228",
+  "issue": "2",
+  "page": "219-255",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "DOI": "10.1007/s002200200609",
+  "URL": "https://arxiv.org/abs/math/0007160",
+  "note": "Discrete reversible Markov-chain potential-theoretic metastability (arXiv:math/0007160v1); full PDF + TeX source held in litlfred/qou-private@dc17d28b05a1:library/arxiv-math-0007160v1/. Snapshot around Theorem 1.2 / capacity bounds in folio/bib-qa-images/bovier-eckhoff-gayrard-klein2002.png.",
+  "library": {
+    "docId": "bovier-eckhoff-gayrard-klein2002",
+    "dir": "library/bovier-eckhoff-gayrard-klein2002",
+    "stage": "candidates",
+    "pages": 44,
+    "arxiv": "math/0007160v1",
+    "pdf": "library/bovier-eckhoff-gayrard-klein2002/bovier-eckhoff-gayrard-klein2002.pdf"
+  }
+}

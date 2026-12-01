@@ -1,0 +1,55 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "bovier-eckhoff-gayrard-klein2004",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 552,
+      "entry": {
+        "id": "bovier-eckhoff-gayrard-klein2004",
+        "source": {
+          "kind": "upload",
+          "file": "litlfred/qou-private@dc17d28b05a1:library/bovier-eckhoff-gayrard-klein2004/bovier-eckhoff-gayrard-klein2004-jems-6-399.pdf"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-12-01T21:15:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-6"
+        },
+        "note": "Primary PDF verified directly (SHA-256 2d015e365407, 26 pp.) and stored in litlfred/qou-private@dc17d28b05a1:library/bovier-eckhoff-gayrard-klein2004/bovier-eckhoff-gayrard-klein2004-jems-6-399.pdf; fair-use cited passage and cropped snapshot saved to folio/bib-qa-images/bovier-eckhoff-gayrard-klein2004.png.",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Proves sharp Eyring-Kramers asymptotics for Dirichlet capacities cap_{B_x}(B_y) and mean exit times in reversible diffusions with multiple local minima, showing the leading exponential barrier is the minimax communication height hat{F}(A,B) attained at minimal saddle points z*.",
+          "keyResults": [
+            {
+              "locator": "Thm 3.2 (pp. 407-408)",
+              "statement": "In the small-noise regime epsilon -> 0, the Dirichlet capacity between metastable wells concentrates on minimal mountain-pass saddles z* of height hat{F}(x, D) = inf_omega sup_t F(omega(t)), yielding E_{x_i} tau_D ~ (2*pi / |lambda_1(z*)|) sqrt(|det nabla^2 F(z*)| / det nabla^2 F(x_i)) exp((F(z*) - F(x_i)) / epsilon).",
+              "useForFolio": "Continuum reversible-diffusion counterpart of QOU's discrete Kramers/effective-resistance collision barrier.",
+              "targets": [
+                "ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "cite-in-block",
+              "rationale": "Continuum reversible-diffusion counterpart of QOU's discrete Kramers/effective-resistance collision barrier.",
+              "target": "ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-6"
+          },
+          "assessed_at": "2026-12-01T21:15:00Z",
+          "source_sha": "2d015e365407"
+        }
+      }
+    }
+  ]
+}

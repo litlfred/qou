@@ -30,7 +30,7 @@ Because every dimensional mass prediction $O(m_e, q_0, m_{\pi^\pm})$ scales line
 
 ---
 
-## 2. Executive Scorecard Across All Five Categories
+## 2. Executive Scorecard Across All Six Categories
 
 | Category | Regime / Observable Scope | $N$ | Mean $\|\Delta\|/O_{\mathrm{exp}}$ | Median $\|\Delta\|/O_{\mathrm{exp}}$ | Typical `ppQ` Error Scale | Within $\le 1\sigma_{\mathrm{exp}}$ | Within $\le 3\sigma_{\mathrm{exp}}$ | Observational Verdict | `1 ppQ` ($10^{-15}$) Verdict | Epistemic Status | Within $\le 1\sigma_{\mathrm{exp}}$, Derived rows only |
 |---|---|---:|---:|---:|---:|---:|---:|---|---|---|---:|
@@ -50,7 +50,7 @@ Because every dimensional mass prediction $O(m_e, q_0, m_{\pi^\pm})$ scales line
 |---|---:|---:|---:|---:|---:|---:|---|---|
 {{ELEMENTARY_MASS_ROWS}}
 
-*Assessment (Elementary & Hadron Sector):* Holding $q_0$ fixed at the proton-to-electron anchor reproduces the charged-kaon to charged-pion ratio $m_{K^\pm}/m_{\pi^\pm}$ to `{{MK_MPI_REL_PPB}} ppb` (`{{MK_MPI_PULL}}`$\sigma_{\mathrm{exp}}$; no precision credit is taken, owner 2026-12-01) (a **Selected** row: the $(3,4)$ fusion pair and the EM factor were chosen from a scan against this target, `docs/audits/2026-11-20-mk-mpi-derivation-status.md`, so the agreement is not evidence of derivation) and the muon mass $m_\mu$ to `{{MMU_REL_PPB}} ppb` (`{{MMU_PULL}}`$\sigma_{\mathrm{exp}}$; a **Conditional** row on the muon-ratio relation and the proton identity, whose residual this is; equivalent to an `{{DQ_MU_P_PPB}} ppb` shift relative to the on-hold muon-ratio $q_0$ pin). Conditional on topological protection of the classical $q \to 1$ singlet–doublet Koide equipartition ($Q = 2/3$, `KoideTopologicalProtectionHypothesis`), the monic quadratic resolvent welded to $(m_e, m_\mu^{\mathrm{QOU}} = m_e \mathrm{Vol}(4_1)/\hbar_{q_0}^2)$ yields $m_\tau / m_e = {{MTAU_ME_PRED}}$ (`{{MTAU_CODATA_PPM}} ppm`, `{{MTAU_CODATA_PULL}}`$\sigma_{\mathrm{exp}}$ vs CODATA 2022 `3477.23 ± 0.23`; `{{MTAU_PDG24_PPM}} ppm`, `{{MTAU_PDG24_PULL}}`$\sigma_{\mathrm{exp}}$ vs PDG 2024 $1776.93 \pm 0.09\;\mathrm{MeV}$ — within $1\sigma_{\mathrm{exp}}$ across both benchmarks and saturating the $\sim 3.9$-digit experimental uncertainty ceiling), whereas un-dressed finite-$q_0$ Temperley–Lieb trace weights shift $Q(q_0)$ by `-1.07%` and remain falsified without protection. The free neutron mass $m_n$ (`{{MN_REL_PPM}} ppm`) inherits the `-0.4569 MeV` shortfall of the conditional $Q_{\beta^-}$ weight-trace split.
+*Assessment (Elementary & Hadron Sector):* Holding $q_0$ fixed at the proton-to-electron anchor reproduces the charged-kaon to charged-pion ratio $m_{K^\pm}/m_{\pi^\pm}$ to `{{MK_MPI_REL_PPB}} ppb` (`{{MK_MPI_PULL}}`$\sigma_{\mathrm{exp}}$; no precision credit is taken, owner 2026-12-01) (a **Selected** row: the $(3,4)$ fusion pair and the EM factor were chosen from a scan against this target, `docs/audits/2026-11-20-mk-mpi-derivation-status.md`, so the agreement is not evidence of derivation) and the muon mass $m_\mu$ to `{{MMU_REL_PPB}} ppb` (`{{MMU_PULL}}`$\sigma_{\mathrm{exp}}$; a **Conditional** row on the muon-ratio relation and the proton identity, whose residual this is; equivalent to an `{{DQ_MU_P_PPB}} ppb` shift relative to the on-hold muon-ratio $q_0$ pin). On the three-generation lepton sector, the canonical post-$\tau$ module trace $\operatorname{tr}_R$ on $\operatorname{End}_R(\tau(V)^{\otimes 3})$ ([Koide fibre generation weight](folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md), `QOU.StandardModel.OpenStrandTraceUniqueness.tracial_eq_smul_trace`) together with proved $\dim\tau(V) = 2$ and rational emergent unitarity forces block equipartition $Q = 2/3$ identically at every $q$: welded to $(m_e, m_\mu^{\mathrm{QOU}} = m_e \mathrm{Vol}(4_1)/\hbar_{q_0}^2)$, the monic quadratic resolvent gives the **Derived** ratio $m_\tau / m_e = {{MTAU_ME_PRED}}$ (`{{MTAU_CODATA_PPM}} ppm`, `{{MTAU_CODATA_PULL}}`$\sigma_{\mathrm{exp}}$ vs CODATA 2022 `3477.23 ± 0.23`; `{{MTAU_PDG24_PPM}} ppm`, `{{MTAU_PDG24_PULL}}`$\sigma_{\mathrm{exp}}$ vs PDG 2024 $1776.93 \pm 0.09\;\mathrm{MeV}$ — within $1\sigma_{\mathrm{exp}}$ across both benchmarks and saturating the $\sim 3.9$-digit experimental uncertainty ceiling), whereas the pre-$\tau$ closed-braid KMS curve $Q_{\mathrm{piv}}(q_0) = 1/(3\,\operatorname{Tr}(\rho_K^2))$ sits `1.07%` below $2/3$. The free neutron mass $m_n$ (`{{MN_REL_PPM}} ppm`) inherits the `-0.4569 MeV` shortfall of the conditional $Q_{\beta^-}$ weight-trace split.
 
 #### Table 3.1b: Nuclear Rest Masses $M_{\mathrm{nuc}}(Z, N)$ Across Mass-Number Bands ($A \ge 2$)
 
@@ -167,6 +167,32 @@ Both columns are computed by the generator from `pred` and `pred_at_muon_pin` in
 | Observable | Error at proton pin (active) | Error at muon pin (held) | Shift | Note |
 |---|---:|---:|---:|---|
 {{PIN_SENSITIVITY_ROWS}}
+
+---
+
+### 3.7 Category 6 — Collision Landscapes, Light-Ion Fusion & Quantum-Network Predictions
+
+Collision barriers, light-ion fusion reaction signs, sub-saddle elastic rebound, nucleon polarizabilities, cycle-rank loop amplification, and deconfinement thresholds are evaluated at `80` decimal places (`computations/obs/collision_and_network_predictions_scorecard.py`) with **zero fitted parameters**. Each row explicitly separates what is **Derived** today (exact topological stability-gap criteria, exothermic reaction signs, scattering/polarizability positivity, cycle-rank super-additivity, and algebraic $q$-thresholds) from **Conditional** evaluations (using uniform-sphere $r_0^{\mathrm{FCC}}$ geometry or measured $Q_\alpha^{\mathrm{AME}}$) and **Potential Predictions (Open Scale)** whose dimensional $\mathrm{MeV}$, $\mathrm{fm}$, $\mathrm{fm}^3$, thermal $q_{\mathrm{eff}}(T)$, or renormalization-group scale map remains open.
+
+#### Table 3.7a: BBN Stability Gaps & Light-Ion Fusion Bond Topology
+
+| Observable / Topological Criterion | Model Prediction (`80-dps` trunc.) | Experimental Reference (`AME2020`) | Qualitative / Quantitative Comparison | Status & Open Scale Qualification |
+|---|---|---|---|---|
+{{COLLISION_FUSION_ROWS}}
+
+#### Table 3.7b: Sub-Saddle Elastic Rebound, $NN$ Scattering, Nucleon Polarizability & ${}^8\mathrm{Be}$ Resonance Width
+
+| Observable / Mechanism | Model Prediction (`80-dps` trunc.) | Experimental Reference | Qualitative / Quantitative Comparison | Status & Open Scale Qualification |
+|---|---|---|---|---|
+{{COLLISION_REBOUND_ROWS}}
+
+#### Table 3.7c: Quantum-Network Loop Rerouting, Deconfinement Regimes & Electroweak Cartan Projection
+
+| Observable / Network Regime | Model Prediction (`80-dps` trunc.) | Experimental / Physical Benchmark | Qualitative / Quantitative Comparison | Status & Open Scale Qualification |
+|---|---|---|---|---|
+{{NETWORK_REGIME_ROWS}}
+
+*Assessment (Collisions, Fusion & Quantum Networks):* Proper 3-edge-colouring bond saturation (`n_Tait(A) = min(C(A,2), 3 floor(A/2))`, `QOU.Optimization.FusionResonance`) reproduces both primordial nucleosynthesis bottlenecks parameter-free — zero excess bonds at $A = 5$ (`tait_five_gap`, unbound ${}^5\mathrm{He}, {}^5\mathrm{Li}$) and $A = 8$ (`tait_eight_gap`, quasibound ${}^8\mathrm{Be} \to 2\alpha$) — while assigning $+2$ excess bonds to stable ${}^6\mathrm{Li}$ and `9 / 12` exothermic signs (`0` false positives; `3 / 12` saturated-graph $Q = 0$ ties on $t+t$, ${}^3\mathrm{He}+{}^3\mathrm{He}$, and $p+{}^6\mathrm{Li}$; Spearman $\rho_S = {{FUSION_SPEARMAN_TAIT}}$ vs open-chain `2 / 12`). Splitting the `d + d` mirror branches by the single internal $pp$ pair in ${}^3\mathrm{He}$ (`gap_branch_symm`) gives $\Delta Q = +{{DD_SPLIT_FCC_MEV}}\;\mathrm{MeV}$ at the $r_0^{\mathrm{FCC}}$ sphere radius vs `AME2020` `+{{DD_SPLIT_AME_MEV}} MeV` (`{{DD_SPLIT_REL_PCT}}%`) and predicts the exact `2 : 1` Coulomb-pair ratio against ${}^3\mathrm{He}+{}^3\mathrm{He}$ vs $t+t$ (`AME2020` `{{MIRROR_33_DD_RATIO}}`). Below the topological rewrite saddle, strict convexity of the grounded 3-strand Borromean port resistance ($R(0) = {{PROTON_R0}}$, $-R'(0) = {{PROTON_ALPHA_SM}}$, saturation ceiling $D_\infty = {{PROTON_DINF}} < R(0)$, `QOU.MassTheory.MTower.Cushion.resolvent_convex`) together with Tellegen gyrator inductance $L_{\mathrm{eff}} = \gamma(q_0)^2 C = {{PROTON_GAMMA_SQ}}\,C > 0$ (`emergent_inductance_pos`) derives the opposite signs of triplet ($a_t > 0$) vs Pauli-blocked singlet ($a_s < 0$) $NN$ scattering lengths, the ${}^1S_0$ grazing-attraction to hard-core repulsion crossover, and positive static proton electric and magnetic polarizabilities, leaving the dimensional $(\rho_\star, \kappa)$ radial and $\mathrm{fm}^3$ volume maps open. On cycle-rank scaling $\beta_1(K_A) = (0, 1, 3)$, passive Kirchhoff networks hit a proved concavity ceiling ($\le 2, \le 3$ single-port; $\le 3/2, \le 2$ two-port, `cushion_oneport_nogo`), whereas non-abelian $SU_q(2)$ Temperley–Lieb loop rerouting amplifies weights as $[2]_{q_0}^{\beta_1} = (1,\, {{TL_LOOP_K3}},\, {{TL_LOOP_K4}}) > 8$ (`skein_cycle_weight_super_additive`), framing the open 12-strand $K_4$ weight-state calculation toward `AME2020` `12.720`. Finally, single-nucleon Reading-3 character positivity vanishes at $h_N^2 = \sqrt{3}-1$ ($q_N = {{QN_DECONF_6}}$; bonded-pair dissociation edge $q_D = {{QD_PAIR_6}}$ at $h_D^2 = (\sqrt{19}-3)/2$, low-$q$ golden elliptic threshold $q_{\mathrm{gold}} = \varphi^{-2} = {{QGOLD_6}}$) while the electron braid $\Delta_3$ satisfies $\chi_{(2,1)}(\Delta_3; q) = 0$ identically for all $q > 0$, and the post-$\tau$ Cartan/hypercharge trace ratio fixes $\sin^2\theta_W(0) = 3/8 = 0.375$ ahead of open network renormalization-group running to $M_Z$.
 
 ---
 

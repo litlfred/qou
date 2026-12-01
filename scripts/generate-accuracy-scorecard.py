@@ -72,9 +72,10 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json", "§2, §3.5a–b"),
     ("computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json", "§3.2a (ruled trace-pipeline A=2 cross-check)"),
     ("computations/gg-hadron-datum-table.witness.json", "§3.2a (ruled trace-pipeline A=2..4 K_A rows)"),
-    ("computations/scorecard-epistemic-status.witness.json", "§2, §3.1a, §3.2a, §3.3a, §3.4a (row labels)"),
+    ("computations/scorecard-epistemic-status.witness.json", "§2, §3.1a, §3.2a, §3.3a, §3.4a, §3.7a–c (row labels)"),
     ("computations/mtower-colour-fidelity.witness.json", "§3.2a (derived colour-fidelity tower, provisional)"),
     ("computations/mtower-diagnostics.witness.json", "§3.2a diagnostic routes (unscored)"),
+    ("computations/obs/collision_and_network_predictions_scorecard.witness.json", "§2, §3.7a–c"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -390,6 +391,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     gg_datum = loaded["computations/gg-hadron-datum-table.witness.json"]["data"]
     cf = loaded["computations/mtower-colour-fidelity.witness.json"]["data"]
     dg = loaded["computations/mtower-diagnostics.witness.json"]["data"]
+    cn = loaded["computations/obs/collision_and_network_predictions_scorecard.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -627,11 +629,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`—` | `{_fmt_rel_human(mtau_rel_cod)}` (`{_fmt_rel_human(mtau_rel_p24)}` PDG-24) | "
             f"`{_fmt_ppq(mtau_rel_cod)}` | "
             f"**`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ`** (`{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24) | "
-            f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}, on `KoideTopologicalProtectionHypothesis` (`< 1σ`; narrowed to `UntwistedYukawaProjectorBridge`, which reduces to one named premise, that the generation weight is taken after the fibre functor τ (`conj:koide-fibre-generation-weight`; dim τ(V₁) = 2 derived from unitarity, F12n) and on the muon-ratio relation "
-            f"$m_\\mu/m_e = \\operatorname{{Vol}}(4_1)/\\hbar_q^2$ (ruled a calibration), which feeds the scored resolvent `R2a`. `R2a` is scored over the measured-$m_\\mu$ resolvent `R1` by the "
-            f"owner's proton-default directive (a row that evaluates an observable pins $q_0$ on the proton and predicts $m_\\mu$; "
-            f"`docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md`); `R1` shows the same Koide residual "
-            f"(`{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm`) |"
+            f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}: canonical post-$\\tau$ module trace $\\operatorname{{tr}}_R$ on $\\operatorname{{End}}_R(\\tau(V)^{{\\otimes 3}})$ ([Koide fibre generation weight](folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md), `QOU.StandardModel.OpenStrandTraceUniqueness.tracial_eq_smul_trace`) with proved $\\dim\\tau(V) = 2$ and rational emergent unitarity forces $Q = 2/3$ identically at every $q$; welded to $(m_e, m_\\mu^{{\\mathrm{{QOU}}}})$ at proton-pinned $q_0$ (resolvent `R2a`; measured-$m_\\mu$ resolvent `R1` shows the same `{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm` Koide residual; `docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md`) |"
         ),
         _elem_row("Charged pion $m_{\\pi^\\pm}$", "m_pi_pm_MeV", None, _st("m_pi") + ": calibration input 3", rid="m_pi"),
         _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`)", rid="mk_over_mpi"),
@@ -1127,6 +1125,173 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(ppb_muon - ppb_proton, 1, signed=True)} ppb` | {p_note} |"
         )
 
+    # ── Category 6: Collision Landscapes, Light-Ion Fusion & Quantum Networks (3.7a–c) ──
+    ga = cn["group_a_fusion_and_bbn_gaps"]
+    gb = cn["group_b_rebound_scattering_polarizability_and_8be_width"]
+    gc = cn["group_c_network_loops_deconfinement_and_cartan"]
+
+    m5 = ga["mass5_gap"]
+    m8 = ga["mass8_gap"]
+    li6 = ga["li6_excess"]
+    rx12 = ga["twelve_fuel_reactions"]
+    dd_sp = ga["dd_mirror_branch_splitting"]
+
+    sn_5he = _m(m5["Sn_5He_AME2020_MeV"])
+    sp_5li = _m(m5["Sp_5Li_AME2020_MeV"])
+    qa_8be = _m(m8["Q_alpha_8Be_AME2020_MeV"])
+    qa_8be_unc = _m(m8["Q_alpha_8Be_unc_MeV"])
+    sd_6li = _m(li6["Sd_6Li_AME2020_MeV"])
+    sd_6li_unc = _m(li6["Sd_6Li_unc_MeV"])
+    rho_sp_tait = _m(rx12["spearman_tait_vs_AME"])
+    rho_sp_chain = _m(rx12["spearman_chain_vs_AME"])
+    dq_dd_fcc = _m(dd_sp["delta_Q_dd_QOU_FCC_MeV"])
+    dq_dd_ame = _m(dd_sp["delta_Q_dd_AME2020_MeV"])
+    dq_dd_unc = _m(dd_sp["delta_Q_dd_AME2020_unc_MeV"])
+    dq_dd_rel = _m(dd_sp["delta_Q_dd_FCC_rel_err"])
+    dq_dd_pull = _m(dd_sp["delta_Q_dd_FCC_pull_sigma"])
+    dq_dd_rpi = _m(dd_sp["delta_Q_dd_QOU_rpi_pair_MeV"])
+    r3he_fcc = _m(dd_sp["R_3He_FCC_fm"])
+    mir_33_dd = _m(dd_sp["mirror_ratio_3He3He_tt_over_dd_AME"])
+
+    collision_fusion_rows = [
+        (
+            f"| Mass-$5$ BBN stability gap (${{}}^5\\mathrm{{He}}, {{}}^5\\mathrm{{Li}}$ vs ${{}}^4\\mathrm{{He}}+N$) | "
+            f"`0` excess bonds (`n_Tait(5) = 6 = 6 + 0`; **unbound**) | "
+            f"**Unbound**: $S_n({{}}^5\\mathrm{{He}}) = {_fmt_fixed(sn_5he, 3)}\\;\\mathrm{{MeV}}$, $S_p({{}}^5\\mathrm{{Li}}) = {_fmt_fixed(sp_5li, 3)}\\;\\mathrm{{MeV}}$ | "
+            f"**Exact topological match** (`tait_five_gap`) | "
+            f"{_st('bbn_mass5_gap')}, continuous pull {_ag('bbn_mass5_gap', None)}: parameter-free 3-edge-colouring saturation forbids bound $A=5$ |"
+        ),
+        (
+            f"| Mass-$8$ BBN / triple-$\\alpha$ bottleneck (${{}}^8\\mathrm{{Be}}$ vs $2\\,{{}}^4\\mathrm{{He}}$) | "
+            f"`0` excess bonds (`n_Tait(8) = 12 = 6 + 6`; **unbound threshold**) | "
+            f"**Unbound**: $Q_\\alpha = +{_fmt_fixed(qa_8be, 5)} ± {_fmt_fixed(qa_8be_unc, 5)}\\;\\mathrm{{MeV}}$ (`-91.84 keV` bound) | "
+            f"**Exact topological match** (`tait_eight_gap`) | "
+            f"{_st('bbn_mass8_gap')}, continuous pull {_ag('bbn_mass8_gap', None)}: $2\\alpha$ threshold saturated before repulsive $4\\alpha_{{\\mathrm{{EM}}}}\\hbar c/R$ shift |"
+        ),
+        (
+            f"| Stable ${{}}^6\\mathrm{{Li}}$ excess over ${{}}^4\\mathrm{{He}} + d$ | "
+            f"`+{li6['excess_bonds_tait']}` excess bonds (`n_Tait(6) = 9 > 6 + 1`; **bound**) | "
+            f"**Bound**: $S_d({{}}^6\\mathrm{{Li}}) = +{_fmt_fixed(sd_6li, 5)} ± {_fmt_fixed(sd_6li_unc, 5)}\\;\\mathrm{{MeV}}$ | "
+            f"**Bound sign matches** (`+2` vs open chain `+1`, `tait_six`) | "
+            f"{_st('fusion_li6_sign')} (sign/excess), continuous pull {_ag('fusion_li6_sign', None)}; **Potential Prediction (Open MeV bond unit)** |"
+        ),
+        (
+            f"| Preregistered `12`-reaction light-ion fusion sign scorecard | "
+            f"`{rx12['tait_exothermic_matches']} / {rx12['n_reactions']}` exothermic, `0` false pos., `{rx12['tait_zero_ties_on_saturated']}` $Q=0$ ties | "
+            f"`12 / 12` exothermic (`AME2020` standard fuel table) | "
+            f"`9 / 12` signs (`0` false pos.), $\\rho_S = {_fmt_fixed(rho_sp_tait, 4)}$ (vs chain `2 / 12`, $\\rho_S = {_fmt_fixed(rho_sp_chain, 4)}$) | "
+            f"{_st('fusion_12rxn_signs')} (`taitQ_table`), continuous pull {_ag('fusion_12rxn_signs', None)}: `3` $Q=0$ ties on saturated $t+t, {{}}^3\\mathrm{{He}}+{{}}^3\\mathrm{{He}}, p+{{}}^6\\mathrm{{Li}}$ need per-channel bond weights (**Open**) |"
+        ),
+        (
+            f"| `d + d` mirror branch split $Q(d+d\\to t+p) - Q(d+d\\to {{}}^3\\mathrm{{He}}+n)$ | "
+            f"`+{_fmt_fixed(dq_dd_fcc, 4)} MeV` ($R_{{3\\mathrm{{He}}}}^{{\\mathrm{{FCC}}}} = {_fmt_fixed(r3he_fcc, 4)}\\;\\mathrm{{fm}}$); `2 : 1` vs $3\\text{{--}}3$ | "
+            f"`+{_fmt_fixed(dq_dd_ame, 5)} ± {_fmt_fixed(dq_dd_unc, 5)} MeV`; ratio `{_fmt_fixed(mir_33_dd, 6)}` | "
+            f"**Sign & `2:1` ratio exact**; `{_fmt_fixed(dq_dd_rel * HUNDRED, 2, signed=True)}%` (`{_fmt_ppq(dq_dd_rel)} ppQ`, `+{_fmt_fixed(dq_dd_rpi, 4)} MeV` at $r_\\pi 3^{{1/3}}$) | "
+            f"{_st('dd_mirror_split_fcc')}, agreement {_ag('dd_mirror_split_fcc', dq_dd_pull)}: `1` vs `0` internal $pp$ pairs (`gap_branch_symm`); MeV scale conditional on $r_0^{{\\mathrm{{FCC}}}}$ sphere radius |"
+        ),
+    ]
+
+    cush = gb["proton_3strand_cushion"]
+    nn_sc = gb["nn_scattering_length_dichotomy"]
+    nn_1s0 = gb["nn_1s0_rebound_crossover"]
+    pol = gb["proton_polarizabilities"]
+    be8 = gb["be8_quasibound_resonance_width"]
+
+    p_r0 = _m(cush["R_0"])
+    p_alpha = _m(cush["alpha_SM"])
+    p_beta = _m(cush["beta_SM"])
+    p_dinf = _m(cush["D_inf_ceiling"])
+    at_exp = _m(nn_sc["a_t_np_exp_fm"])
+    at_unc = _m(nn_sc["a_t_np_unc_fm"])
+    as_exp = _m(nn_sc["a_s_np_exp_fm"])
+    as_unc = _m(nn_sc["a_s_np_unc_fm"])
+    gam_q0 = _m(pol["gyrator_modulus_gamma_q0"])
+    gam_sq = _m(pol["inductance_factor_gamma_sq_q0"])
+    ae_exp = _m(pol["alpha_E_proton_exp_1e4_fm3"])
+    ae_unc = _m(pol["alpha_E_proton_unc_1e4_fm3"])
+    bm_exp = _m(pol["beta_M_proton_exp_1e4_fm3"])
+    bm_unc = _m(pol["beta_M_proton_unc_1e4_fm3"])
+    g8_wkb = _m(be8["Gamma_WKB_eV"])
+    g8_exp = _m(be8["Gamma_exp_NUBASE2020_eV"])
+    g8_unc = _m(be8["Gamma_unc_NUBASE2020_eV"])
+    g8_rel = _m(be8["Gamma_rel_err"])
+    g8_dex = _m(be8["log10_Gamma_WKB_over_exp_dex"])
+    g8_pull = _m(be8["Gamma_pull_sigma"])
+    g8_s_emp = _m(be8["empirical_2alpha_preformation_ratio"])
+
+    collision_rebound_rows = [
+        (
+            f"| $NN$ triplet (${{}}^3S_1$) vs singlet (${{}}^1S_0$) scattering-length dichotomy | "
+            f"$a_t > 0$ (confined $H_6$ bridge rewrite) vs $a_s < 0$ (Pauli-blocked sub-saddle cushion) | "
+            f"$a_t = +{_fmt_fixed(at_exp, 3)} ± {_fmt_fixed(at_unc, 3)}\\;\\mathrm{{fm}}$, $a_s = {_fmt_fixed(as_exp, 3)} ± {_fmt_fixed(as_unc, 3)}\\;\\mathrm{{fm}}$ (Nijmegen/PDG) | "
+            f"**Opposite signs match (`+` bound / `-` virtual)** | "
+            f"{_st('nn_scatt_sign_dichotomy')} (sign dichotomy), continuous pull {_ag('nn_scatt_sign_dichotomy', None)}; **Potential Prediction (Open $(\\rho_\\star, \\kappa)$ fm map)** |"
+        ),
+        (
+            f"| $NN$ ${{}}^1S_0$ grazing-attraction to hard-core rebound crossover | "
+            f"$U_{{\\mathrm{{eff}}}}'(0) = -{_fmt_fixed(p_alpha, 4)}\\,\\kappa < 0 \\to F_{{\\mathrm{{rebound}}}}(y) > 0$ (`D_∞ = {_fmt_fixed(p_dinf, 4)} < R(0) = {_fmt_fixed(p_r0, 4)}`) | "
+            f"$\\delta({{}}^1S_0) = 0$ crossover at $E_{{\\mathrm{{lab}}}} \\approx 250\\;\\mathrm{{MeV}}$ ($r_c \\approx 0.45\\;\\mathrm{{fm}}$, Nijmegen PWA) | "
+            f"**Attraction-to-repulsion sign flip matches** (`resolvent_convex`) | "
+            f"{_st('nn_1s0_rebound_sign')} (sign flip), continuous pull {_ag('nn_1s0_rebound_sign', None)}; **Potential Prediction (Open MeV / fm crossover scale)** |"
+        ),
+        (
+            f"| Proton static electric & magnetic polarizabilities $(\\alpha_E^{{(p)}}, \\beta_M^{{(p)}})$ | "
+            f"$-R'(0) = +{_fmt_fixed(p_alpha, 4)} > 0$; gyrator $L_{{\\mathrm{{eff}}}} = \\gamma(q_0)^2 C = {_fmt_fixed(gam_sq, 4)}\\,C > 0$ ($\\gamma = {_fmt_fixed(gam_q0, 4)}$) | "
+            f"$\\alpha_E^{{(p)}} = {_fmt_fixed(ae_exp, 1)} ± {_fmt_fixed(ae_unc, 1)}$, $\\beta_M^{{(p)}} = {_fmt_fixed(bm_exp, 1)} ± {_fmt_fixed(bm_unc, 1)}\\;(\\times 10^{{-4}}\\;\\mathrm{{fm}}^3$, PDG 2024) | "
+            f"**Both positive ($\\alpha_E > \\beta_M > 0$ qualitatively)** (`emergent_inductance_pos`) | "
+            f"{_st('proton_polarizability_signs')} (positivity), continuous pull {_ag('proton_polarizability_signs', None)}; **Potential Prediction (Open $\\mathrm{{fm}}^3$ volume conversion)** |"
+        ),
+        (
+            f"| Quasibound ${{}}^8\\mathrm{{Be}} \\to 2\\alpha$ Gamow WKB resonance width $\\Gamma({{}}^8\\mathrm{{Be}})$ | "
+            f"`{_fmt_fixed(g8_wkb, 4)} eV` ($2G = {_fmt_fixed(_m(be8['two_G_WKB']), 3)}$, $T_{{1/2}} = {_fmt_sci(_m(be8['T_half_WKB_s']), 3)}\\;\\mathrm{{s}}$) | "
+            f"`{_fmt_fixed(g8_exp, 2)} ± {_fmt_fixed(g8_unc, 2)} eV` (`81.9 ± 3.7 as`, NUBASE2020) | "
+            f"`{_fmt_fixed(g8_dex, 3, signed=True)} dex` (`{_fmt_fixed(g8_rel * HUNDRED, 1, signed=True)}%`, `{_fmt_fixed(g8_pull, 1, signed=True)}σ`; $2\\alpha$ cluster ratio `{_fmt_fixed(g8_s_emp, 2)}x`) | "
+            f"{_st('be8_wkb_width')}, agreement {_ag('be8_wkb_width', g8_pull)}: Form-B $\\alpha_{{\\mathrm{{EM}}}}(q_0)$ & $r_0^{{\\mathrm{{FCC}}}}$, conditional on measured $Q_\\alpha^{{\\mathrm{{AME}}}}$ and $S_{{\\alpha\\alpha}}=1$ |"
+        ),
+    ]
+
+    cyc = gc["cycle_rank_super_pairwise_ratios"]
+    dec = gc["deconfinement_regimes"]
+    ewc = gc["electroweak_cartan_projection"]
+
+    tl_k3 = _m(cyc["tl_loop_weight_K3"])
+    tl_k4 = _m(cyc["tl_loop_weight_K4"])
+    tl_add = _m(cyc["tl_K4_additive_3loop_bound"])
+    b3_b2_ame_c = _m(cyc["B3H_over_B2_AME2020"])
+    b4_b2_ame_c = _m(cyc["B4He_over_B2_AME2020"])
+    qn_dec = _m(dec["q_N_nucleon_deconfinement_exact"])
+    qd_dec = _m(dec["q_D_bonded_pair_dissociation_exact"])
+    q_gold = _m(dec["q_gold_elliptic_QGP_threshold"])
+    qgp_marg = _m(dec["qgp_stability_margin_q0"])
+    s2w_0 = _m(ewc["sin2_theta_W_unification_pred"])
+    s2w_mz = _m(ewc["sin2_theta_W_MZ_PDG2024"])
+    s2w_unc = _m(ewc["sin2_theta_W_MZ_unc"])
+    s2w_shift = _m(ewc["rg_running_shift_to_MZ"])
+
+    network_regime_rows = [
+        (
+            f"| Cycle-rank super-pairwise binding jump $\\beta_1(K_2,K_3,K_4) = (0,1,3)$ | "
+            f"Kirchhoff ceiling $\\le (2, 3)$ **refuted**; non-abelian TL $[2]_{{q_0}}^{{\\beta_1}} = (1,\\; {_fmt_fixed(tl_k3, 4)},\\; {_fmt_fixed(tl_k4, 4)}) > 8$ | "
+            f"$B(t)/B(d) = {_fmt_fixed(b3_b2_ame_c, 4)}$, $B({{}}^4\\mathrm{{He}})/B(d) = {_fmt_fixed(b4_b2_ame_c, 4)}$ (`AME2020`) | "
+            f"Certifies classical Kirchhoff no-go (`cushion_oneport_nogo`) & super-additive $[2]_{{q_0}}^3 > {_fmt_fixed(tl_add, 4)}$ | "
+            f"{_st('network_cycle_rank_jump')} (no-go & $[2]_{{q_0}}^{{\\beta_1}}$ jump), continuous pull {_ag('network_cycle_rank_jump', None)}; **In Progress / Open** exact 12-strand $K_4$ weight-state ratio |"
+        ),
+        (
+            f"| Hadron deconfinement thresholds vs universal electron stability | "
+            f"Nucleon $q_N = {_fmt_fixed(qn_dec, 6)}$ ($h_N^2 = \\sqrt{{3}}-1$); pair $q_D = {_fmt_fixed(qd_dec, 6)}$; $q_{{\\mathrm{{gold}}}} = {_fmt_fixed(q_gold, 6)}$; $e^-$ $\\chi_{{(2,1)}}(\\Delta_3)=0\\;\\forall q$ | "
+            f"Hadrons deconfine into QGP / dissociate while leptons remain elementary across all $T$ | "
+            f"**Qualitative hadron/lepton separation exact** (stability margin $(q_0 - q_{{\\mathrm{{gold}}}})/q_0 = {_fmt_fixed(qgp_marg, 4)}$) | "
+            f"{_st('deconfinement_thresholds')} ($q_N, q_D, q_{{\\mathrm{{gold}}}}$ & $e^-$ identity), continuous pull {_ag('deconfinement_thresholds', None)}; **Potential Prediction (Open $q_{{\\mathrm{{eff}}}}(T)$ MeV thermometer)** |"
+        ),
+        (
+            f"| Electroweak Cartan neutral-current projection $\\sin^2\\theta_W$ | "
+            f"$\\sin^2\\theta_W(0) = 3/8 = {_fmt_fixed(s2w_0, 5)}$ on post-$\\tau$ module trace $\\operatorname{{tr}}_R$ | "
+            f"$\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}} = {_fmt_fixed(s2w_mz, 5)} ± {_fmt_fixed(s2w_unc, 5)}$ (PDG 2024) | "
+            f"Unification boundary `0.375` vs $M_Z$ `0.23122` (RG shift $-{_fmt_fixed(s2w_shift, 5)}$) | "
+            f"{_st('ew_cartan_sin2tw_boundary')} ($\\sin^2\\theta_W(0)=3/8$ boundary), continuous pull {_ag('ew_cartan_sin2tw_boundary', None)}; **Potential Prediction (Open network RG running to $M_Z$)** |"
+        ),
+    ]
+
     # ── Section 2: Executive Scorecard Rows ───────────────────────────────────
     all_m_rels = [x["m_rel"] for x in nuclide_records]
     all_b_rels = [x["b_rel"] for x in nuclide_records]
@@ -1163,6 +1328,20 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ("q_beta_free_neutron" if k == "q_beta_base_MeV" else "beta_tm_rows", k, _m(obs[k]["pull_exp"]))
         for _l, _f, k, _s in beta_bench_specs
     ]
+    cat6_pairs = [
+        ("bbn_mass5_gap", "$A=5$ gap", None),
+        ("bbn_mass8_gap", "$A=8$ gap", None),
+        ("fusion_li6_sign", "${}^6\\mathrm{Li}$ sign", None),
+        ("fusion_12rxn_signs", "`12`-rxn signs", None),
+        ("dd_mirror_split_fcc", "$d+d$ split", dq_dd_pull),
+        ("nn_scatt_sign_dichotomy", "$a_t/a_s$ signs", None),
+        ("nn_1s0_rebound_sign", "${}^1S_0$ flip", None),
+        ("proton_polarizability_signs", "$\\alpha_E,\\beta_M > 0$", None),
+        ("be8_wkb_width", "$\\Gamma({}^8\\mathrm{Be})$", g8_pull),
+        ("network_cycle_rank_jump", "$[2]_q^{\\beta_1}$ jump", None),
+        ("deconfinement_thresholds", "$q_N, q_D, q_{\\mathrm{gold}}$", None),
+        ("ew_cartan_sin2tw_boundary", "$\\sin^2\\theta_W(0)$", None),
+    ]
     def _group(pairs: list[tuple[str, str, Any]]) -> str:
         seen: dict[str, list[str]] = {}
         for rid, lbl, _p in pairs:
@@ -1177,7 +1356,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| **1. Mass** (Elementary & Hadrons) | $m_\\mu, m_\\tau/m_e, m_K/m_\\pi, m_K, m_n$ (+ 3 pins) | `6` (+3 pins) | "
             f"`81.1 ppm` (`136 ppb` excl. $m_n, m_\\tau$) | `{_fmt_fixed(elem_med_ppm, 1)} ppm` (`211 ppb` $m_\\mu$) | `5.14e+07` to `4.86e+11` | "
             f"**`3 / 6`** ($m_K/m_\\pi, m_K, m_\\tau/m_e$) | **`3 / 6`** ($m_K/m_\\pi, m_K, m_\\tau/m_e$) | "
-            f"**High** on selected $m_K/m_\\pi$ (`{_fmt_fixed(mk_ppb_val, 3, signed=True)} ppb`, `<0.002σ`), $m_\\mu$ (`+211 ppb`), & cond. $m_\\tau/m_e$ (`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ` / `{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24); $m_n$ (`-486 ppm`) open | "
+            f"**High** on selected $m_K/m_\\pi$ (`{_fmt_fixed(mk_ppb_val, 3, signed=True)} ppb`, `<0.002σ`), $m_\\mu$ (`+211 ppb`), & derived $m_\\tau/m_e$ (`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ` / `{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24); $m_n$ (`-486 ppm`) open | "
             f"**Not at `1 ppQ`** (input floor `3.13e5 ppQ`) | {_group(cat1_pairs)} |"
         ),
         (
@@ -1221,6 +1400,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**Strong WKB + $N=126$ preformation** (`10.6%` $T_{{1/2}}$); **derived heavy $Q_\\alpha$ open** (`3–48 dex`) | "
             f"**Not at `1 ppQ`** | WKB/MJ at measured $Q_\\alpha^{{\\mathrm{{AME}}}}$ (input, not derived); Open heavy $Q_\\alpha$ |"
         ),
+        (
+            f"| **6. Collisions, Fusion & Networks** | BBN $A=5,8$ gaps, `12` fusion rxns, $d+d$ split, $NN$ rebound/polariz., $\\Gamma({{}}^8\\mathrm{{Be}})$, $[2]_q^{{\\beta_1}}$, $q_N$ | `12` (10 structural, 2 quant.) | "
+            f"`{_fmt_fixed(abs(dq_dd_rel) * HUNDRED, 1)}%` ($d+d$ FCC), `{_fmt_fixed(g8_dex, 2, signed=True)} dex` ($\\Gamma({{}}^8\\mathrm{{Be}})$) | "
+            f"`0` ($A=5,8$ gaps & `2:1` ratio); `9/12` rxn signs | `{_fmt_ppq(dq_dd_rel)}` ($d+d$ FCC) | "
+            f"`0 / 2` quant. (`2/2` BBN gaps & `9/12` signs exact) | `0 / 2` quant. | "
+            f"**Exact** $A=5,8$ BBN gaps, `9/12` fusion signs (`0` false pos.), $a_t > 0 > a_s$, ${{}}^1S_0$ flip, $\\alpha_E,\\beta_M > 0$, $[2]_{{q_0}}^3 > 8$, $q_N = {_fmt_fixed(qn_dec, 4)}$; MeV/fm/RG scales open | "
+            f"**Not at `1 ppQ`** (topological signs exact; dimensional scales open) | {_group(cat6_pairs)} |"
+        ),
     ]
     _exec_derived = [
         _derived_within(cat1_pairs, 6),
@@ -1229,6 +1416,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _derived_within(cat3_pairs, 22),
         _derived_within(cat4_pairs, len(beta_records) + 1),
         f"`0 / {len(alpha_records)}`",
+        "`0 / 2` quant. (`10` sign/gap derived)",
     ]
     exec_rows = [row + f" {cell} |" for row, cell in zip(exec_rows, _exec_derived, strict=True)]
 
@@ -1337,6 +1525,23 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "VEW_PULL": _fmt_fixed(vew_pull, 2, signed=True),
         "ALPHA_GAMOW_ROWS": "\n".join(alpha_gamow_rows),
         "PIN_SENSITIVITY_ROWS": "\n".join(pin_rows),
+        "COLLISION_FUSION_ROWS": "\n".join(collision_fusion_rows),
+        "COLLISION_REBOUND_ROWS": "\n".join(collision_rebound_rows),
+        "NETWORK_REGIME_ROWS": "\n".join(network_regime_rows),
+        "FUSION_SPEARMAN_TAIT": _fmt_fixed(rho_sp_tait, 4),
+        "DD_SPLIT_FCC_MEV": _fmt_fixed(dq_dd_fcc, 4),
+        "DD_SPLIT_AME_MEV": _fmt_fixed(dq_dd_ame, 5),
+        "DD_SPLIT_REL_PCT": _fmt_fixed(dq_dd_rel * HUNDRED, 2, signed=True),
+        "MIRROR_33_DD_RATIO": _fmt_fixed(mir_33_dd, 6),
+        "PROTON_R0": _fmt_fixed(p_r0, 4),
+        "PROTON_ALPHA_SM": _fmt_fixed(p_alpha, 4),
+        "PROTON_DINF": _fmt_fixed(p_dinf, 4),
+        "PROTON_GAMMA_SQ": _fmt_fixed(gam_sq, 4),
+        "TL_LOOP_K3": _fmt_fixed(tl_k3, 4),
+        "TL_LOOP_K4": _fmt_fixed(tl_k4, 4),
+        "QN_DECONF_6": _fmt_fixed(qn_dec, 6),
+        "QD_PAIR_6": _fmt_fixed(qd_dec, 6),
+        "QGOLD_6": _fmt_fixed(q_gold, 6),
         "N_ALPHA_TOTAL": f"{len(alpha_records):,}",
         "ALPHA_DERIVED_ROWS": "\n".join(alpha_derived_rows),
         "N_TOTAL_ISOTOPES": f"{int(mt['summary']['total_isotopes']):,}",
