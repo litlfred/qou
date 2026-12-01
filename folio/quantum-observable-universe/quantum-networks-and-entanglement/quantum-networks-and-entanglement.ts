@@ -39,6 +39,14 @@ export default chapter({
       ],
     }),
     section({
+      title: "Network collisions, rebound forces, and current rerouting",
+      label: "sec:network-collisions-rebound-rerouting",
+      blocks: [
+        "electrical-collision-rewrite-bridge",
+        "electrical-collision-rewrite-bridge-proof",
+      ],
+    }),
+    section({
       title: "Electroweak Cartan projection and the continuum Maxwell limit",
       label: "sec:maxwell-emergence-cartan-hodge",
       blocks: [
