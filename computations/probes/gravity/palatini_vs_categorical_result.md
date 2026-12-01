@@ -33,9 +33,9 @@ N26 says the gravity term is taken to be the Palatini form; this choice would sa
 term **is** that term. It would be a new register entry if adopted.
 
 ## Options (for the owner)
-1. Record the negative here and keep N26 as the only Palatini choice: the categorical term and the
+1. Record the negative here and keep N27 as the only Palatini choice: the categorical term and the
    Palatini term stay unrelated in the paper. (recommended)
-2. Register the identification as N27 (`Choice.CategoricalGravityIsPalatini`) and state it in
+2. Register the identification as N28 (`Choice.CategoricalGravityIsPalatini`) and state it in
    `prop:variational-equations`.
 3. Formalise R_∫ in Lean first and revisit.
 Default on silence: option 1.
