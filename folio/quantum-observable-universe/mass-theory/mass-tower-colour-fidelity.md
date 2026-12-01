@@ -25,4 +25,6 @@ This form is provisionally adopted for production, with the colour weights $w_k$
 
 Still to be derived: premise $P_f$, which reduces to the identification of the slot with the framed one-strand tower; the exclusion statistic is derived from positivity of the slot product. Chosen: the orientation (the overall sign of $f$) and the sign of the vacuum subtraction. The scale in MeV is not derived but chosen: the binding unit is the calibration $Q_\beta(n)$.
 
+**Cluster decomposition.** For unlinked pieces the mass is additive, $\mathcal M(A \sqcup B) = \mathcal M(A) + \mathcal M(B)$, a ruled principle. Binding is therefore measured against the unlinked baseline: a composite binds at colour $k$ exactly when $\kappa_k = x_k(\text{bound})/\prod x_k(\text{pieces}) > 1$. A connected sum gives $\kappa_k = 1$, because $\hat R_k$ is multiplicative across it, and so it carries no binding. As an interpretation only: the mass is the excess of $\hat R$ over the vacuum, and binding is the relief $\hat R_{AB} < \prod \hat R_{\text{pieces}}$.
+
 With $x_k \in [0,1]$ the series converges absolutely and $0 \le \mathcal M(W) \le f(1)\,[2]_q^2$, because $f$ is increasing and $0 \le f(x) \le x$ for $x \ge 0$. The vacuum, with every $x_k = 1$, has $\mathcal M = 0$.
