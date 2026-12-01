@@ -1,3 +1,4 @@
+import QOU.MassTheory.MTower.SuqStates
 import Mathlib.Tactic
 import Mathlib.GroupTheory.PresentedGroup
 
@@ -11,14 +12,12 @@ first; only reduce fittings. Audit: `docs/audits/2026-12-01-mass-states-downstre
 
 The upstream file (F12k, `computations/probes/mtower/f12k_k0_states.lean`, #10616) classifies the
 states on `K₀(Rep U_q(sl₂))`. This file proves the finite "observable = state(object)" identities
-for the rows of `ACCURACY.md`. It restates F12k's Chebyshev integers `qi` and S1–S3 so that the
-corpus has them; nothing here chooses a state or changes a value.
+for the rows of `ACCURACY.md`, reusing `SuqStates`; nothing here chooses a state or changes a value.
 
 ## What is proved (no `sorry`, no axiom)
 
-* `multiplicative_state_forced`, `qdim_bridge`, `classical_dim`: F12k S1–S3 restated. A state that
-  respects Clebsch–Gordan is `[k+1]_δ`, `δ = φ[V₁]`; pivotal `δ = q + q⁻¹` gives the quantum
-  dimension; `δ = 2` gives the classical dimension.
+* Reused from `QOU.MassTheory.MTower.SuqStates` (F12k in the corpus, #10635): `qi`,
+  `multiplicative_state_forced`, `qdim_bridge`, `classical_dim`.
 * **α_EM tree** (`em_tree_cg`): `[9][10] = Σ_{j<9} [2j+2]`, so `q[9][10] = q · qdim(V₈ ⊗ V₉)` with
   `V₈ ⊗ V₉ = ⊕_{j<9} V_{2j+1}`: the pivotal ring state on an explicit `K₀` element.
 * **v_weak tree** (`ew_pair_cg`, `ew_half_is_state_ratio`, `ew_half_ne_markov`):
@@ -29,8 +28,10 @@ corpus has them; nothing here chooses a state or changes a value.
 * **C1 normalisation of Δm_np / Q_β** (`three_strand_qdim`): `[2]³ = [4] + 2[2]`, the quantum
   dimension of `V₁^{⊗3} = V₃ ⊕ 2V₁`: the denominator of C1 is the Markov normalisation at `n = 3`.
 * **Proton F_Bor factor** (`bor_factor_poincare`): `[3]_q!/q³ = P_{S₃}(q⁻²)`, the Poincaré
-  polynomial of `S₃` at `q⁻²`, i.e. the inverse of the bar-conjugate Frobenius (τ₀) value of the
-  three-strand symmetriser. An identity; reading the factor as that state is not a derivation.
+  polynomial of `S₃` at `q⁻²`; `bor_factor_inv_bar_frobenius`: times the bar-conjugate Frobenius
+  value `1/((1 + q⁻²)(1 + q⁻² + q⁻⁴))` of the three-strand symmetriser (F12i
+  `molien_onerow_three` at `q⁻¹`) it is `1`. An identity; reading the factor as that state is not
+  a derivation.
 * **Colour weights** (`colour_weight_is_qdim_ratio`, `markov_level_independent`,
   `markov_isotypic_level`, `colour_weight_partial_sum`): `w_k = [k+1]/[2]^k = qdim V_k / qdim(V₁)^k`,
   the same value for `P_k ⊗ 1` at every strand level, but `w_k/δ^{2j}` for a copy of `V_k` first
@@ -45,11 +46,7 @@ set_option autoImplicit false
 
 namespace QOU.MTower.MassStatesDownstream
 
-/-- Chebyshev q-integers: `[0] = 0`, `[1] = 1`, `[n+2] = δ[n+1] − [n]` (F12k). -/
-def qi {R : Type*} [CommRing R] (δ : R) : ℕ → R
-  | 0 => 0
-  | 1 => 1
-  | n + 2 => δ * qi δ (n + 1) - qi δ n
+open QOU.MTower.SuqStates (qi qdim_bridge classical_dim multiplicative_state_forced)
 
 section Ring
 
@@ -79,35 +76,6 @@ lemma qi_vals (δ : R) :
   have h10 : qi δ 10 = δ ^ 9 - 8 * δ ^ 7 + 21 * δ ^ 5 - 20 * δ ^ 3 + 5 * δ := by
     rw [qi_add_two, h9, h8]; ring
   exact ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩
-
-/-- F12k S1, restated: a `K₀`-multiplicative state is determined by `δ = φ 1`. -/
-theorem multiplicative_state_forced (φ : ℕ → R) (h0 : φ 0 = 1)
-    (hCG : ∀ k, φ 1 * φ (k + 1) = φ (k + 2) + φ k) : ∀ k, φ k = qi (φ 1) (k + 1) := by
-  intro k
-  induction k using Nat.strong_induction_on with
-  | _ k ih =>
-    match k, ih with
-    | 0, _ => simp [qi, h0]
-    | 1, _ => simp [qi]
-    | n + 2, ih =>
-      have e := hCG n
-      have a := ih n (by omega)
-      have b := ih (n + 1) (by omega)
-      show φ (n + 2) = qi (φ 1) (n + 3)
-      rw [show qi (φ 1) (n + 3) = φ 1 * qi (φ 1) (n + 2) - qi (φ 1) (n + 1) from rfl, ← a, ← b]
-      linear_combination -e
-
-/-- F12k S3, restated: at `δ = 2` (q = 1) the state is the classical dimension. -/
-theorem classical_dim : ∀ n, qi (2 : R) n = n := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n, ih with
-    | 0, _ => simp [qi]
-    | 1, _ => simp [qi]
-    | m + 2, ih =>
-      rw [qi_add_two, ih (m + 1) (by omega), ih m (by omega)]
-      push_cast; ring
 
 /-! ## Clebsch–Gordan expansions of the scored tree objects -/
 
@@ -162,20 +130,6 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- F12k S2, restated: the pivotal value `δ = q + q⁻¹` gives the quantum dimension. -/
-theorem qdim_bridge (q : K) (hq : q ≠ 0) (hd : q - q⁻¹ ≠ 0) :
-    ∀ n, qi (q + q⁻¹) n = (q ^ n - (q ^ n)⁻¹) / (q - q⁻¹) := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n, ih with
-    | 0, _ => simp [qi]
-    | 1, _ => simp [qi, div_self hd]
-    | m + 2, ih =>
-      rw [qi_add_two, ih (m + 1) (by omega), ih m (by omega)]
-      field_simp
-      ring
-
 /-- **Colour weight = Markov state of `P_k`.** `w_k = [k+1]/[2]^k = qdim V_k / qdim(V₁)^k`. -/
 theorem colour_weight_is_qdim_ratio (q : K) (hq : q ≠ 0) (hd : q - q⁻¹ ≠ 0) (k : ℕ) :
     qi (q + q⁻¹) (k + 1) / qi (q + q⁻¹) 2 ^ k =
@@ -219,6 +173,17 @@ theorem bor_factor_poincare (q : K) (hq : q ≠ 0) :
   rw [h1, h2, h3]
   field_simp
   ring
+
+/-- **Proton factor as a state.** `[3]_q!/q³ · τ̄₀(e₊) = 1`, with
+`τ̄₀(e₊) = 1/((1 + q⁻²)(1 + q⁻² + q⁻⁴))` the Frobenius value of the `S₃` symmetriser at `q⁻¹`. -/
+theorem bor_factor_inv_bar_frobenius (q : K) (hq : q ≠ 0) (h2 : 1 + q⁻¹ ^ 2 ≠ 0)
+    (h3 : 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4 ≠ 0) :
+    qi (q + q⁻¹) 1 * qi (q + q⁻¹) 2 * qi (q + q⁻¹) 3 / q ^ 3 *
+      (1 / ((1 + q⁻¹ ^ 2) * (1 + q⁻¹ ^ 2 + q⁻¹ ^ 4))) = 1 := by
+  rw [bor_factor_poincare q hq]
+  have e : (1 : K) + 2 * q⁻¹ ^ 2 + 2 * (q⁻¹ ^ 2) ^ 2 + (q⁻¹ ^ 2) ^ 3 =
+      (1 + q⁻¹ ^ 2) * (1 + q⁻¹ ^ 2 + q⁻¹ ^ 4) := by ring
+  rw [e, one_div, mul_inv_cancel₀ (mul_ne_zero h2 h3)]
 
 end Field
 
