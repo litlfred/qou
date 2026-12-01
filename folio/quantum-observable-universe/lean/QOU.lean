@@ -932,18 +932,6 @@ import QOU.Transcendental.QCltNonCommutative
 import QOU.Observations.QCltMarkovSecondMoment
 import QOU.Observations.TraceLocalityMeetsGsNonLocality
 import MathlibExt.RootsOfUnityProduct
-import QOU.Transcendental.MathlibExt.GaussianThetaSum
-import QOU.Transcendental.MathlibExt.GaussianShearIntegral
-import QOU.Transcendental.MathlibExt.StirlingRobbins
-import QOU.Transcendental.MathlibExt.TrapezoidRule
-import QOU.Transcendental.MathlibExt.CorrectedTrapezoid
-import QOU.Transcendental.MathlibExt.CompositeEulerMaclaurin
-import QOU.Transcendental.MathlibExt.SinCubeBounds
-import QOU.Transcendental.MathlibExt.TaylorRemainder
-import QOU.Transcendental.MathlibExt.GaussianSumBound
-import QOU.Transcendental.MathlibExt.GaussianThetaBound
-import QOU.Transcendental.MathlibExt.GaussianTiltedSum
-import QOU.Transcendental.MathlibExt.GaussianTailBound
 import MathlibExt.GaussianWindowSum
 import MathlibExt.RpowAlgebra
 import HeckeTemperleyLieb.HnMarkovTrace
@@ -1040,7 +1028,6 @@ import QOU.FluidDynamics.LambCalculus
 import QOU.FluidDynamics.LambCalculusArchimedean
 import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.FluidDynamics.IntegerSpin
-import QOU.Nuclear.BarOddLadderShape
 -- Anchor-followups cluster (beans qou-o3ta / qou-4g4a): the interface scalar,
 -- the Markov-Gram signature, and the Temperley-Lieb tower. Added to the root
 -- import list 2026-08-09 -- all three were ORPHANS, compiling only when named
@@ -1115,7 +1102,6 @@ import QCalculus.HabiroTailStar
 import QCalculus.HabiroTailCorollaries
 import QOU.Nuclear.LevelMixingBridge
 import QOU.Nuclear.LevelMapValuation
-import QOU.Nuclear.LeverLogDerivative
 import QOU.Nuclear.MeridianLinearBarOdd
 import QOU.Nuclear.ImQDecayLinearResponse
 import QOU.Nuclear.RationalCoeffRecurrence
@@ -1183,9 +1169,7 @@ import QOU.Nuclear.TermCompleteness
 import QOU.Nuclear.BondDecayRates
 import QOU.Nuclear.DeuteronBondDrop
 import QOU.Nuclear.BondWordOptions
-import QOU.Nuclear.EigenphaseCarrierClassicalLimit
 import QOU.Nuclear.MonodromyTraceInvariance
-import QOU.Nuclear.CosineParametrisationUnfalsifiable
 import QOU.Nuclear.DecayFunctionalUnification
 import QOU.Nuclear.DeltaSTwoRowCharacterVanishes
 import QOU.Nuclear.SLeakZeroCrossing
@@ -1764,7 +1748,6 @@ import MathlibExt.RothTaylorBound
 -- and r_h * T_h >= K is exactly what converts one into the other.  That is Roth's
 -- normalisation r_h log q_h ~ L in the only form the estimate needs -- the same fact
 -- RothGammaProducer discharges for Gamma_m's growth clause.
-import QOU.Transcendental.MathlibExt.RothIndexGap
 -- Step 4: steps 2 and 3 collide.  Both bound the SAME number -- the index of the
 -- auxiliary polynomial at the rational point -- one from below, one from above, and
 -- Roth's theorem is that for the right parameters they cannot both hold.  Nothing was
@@ -1772,14 +1755,12 @@ import QOU.Transcendental.MathlibExt.RothIndexGap
 -- one place, so nothing forced their interfaces to agree (algebraMap vs Int.castRingHom,
 -- and Gamma_m's p,q against the numerators and denominators of the approximations, which
 -- are unrelated despite the shared letters).
-import QOU.Transcendental.MathlibExt.RothContradiction
 -- The two-sided normalisation step 4's inequality needs -- and the finding that
 -- rothDegrees already satisfies it.  r_h = log_{H_h} N puts r_h log H_h within
 -- log H_h of log N on BOTH sides, so Gamma_m's growth clause (which consumes the
 -- lower half) and step 4's inequality (which needs both) were never using different
 -- normalisations.  The worry that opened qou-ujl8 was unfounded; recording that they
 -- coincide is the fix, not a record reconciling them.
-import QOU.Transcendental.MathlibExt.RothNormalisation
 -- O_K's replacement for "a non-zero integer has absolute value at least one".
 -- Over Z smallness at the one place forces vanishing; over O_K it does not -- an
 -- algebraic integer can be tiny at one place and enormous elsewhere with |N(x)| >= 1
@@ -1809,7 +1790,6 @@ import MathlibExt.RothAuxiliaryInt
 -- and step 1 proves the index over K while step 2 consumes it over R, so it transports
 -- along a real embedding -- which is a real hypothesis, being the statement that the
 -- alpha_h are REAL algebraic numbers, and the composition refuses to typecheck without one.
-import QOU.Transcendental.MathlibExt.RothIntegerChain
 -- THE PARAMETER SELECTION -- the one piece of the arc that CONSTRUCTS data rather
 -- than composing supplied hypotheses, and the only place the "infinitely many
 -- solutions" assumption is consumed.  Greedy recursion: pick a denominator past a
@@ -1830,7 +1810,6 @@ import MathlibExt.RothSiegelBound
 -- or a POWER of them below N -- exactly the selection's own parameters.  The normalisation
 -- slack eta is 1/k from (H h)^k <= N, and height_le_mul_den is what makes a floor on the
 -- heights serve as a floor on the DENOMINATORS, which is what hpt actually constrains.
-import QOU.Transcendental.MathlibExt.RothFinalAssembly
 -- Multivariate content over ℤ and the primitive part — Mathlib has Polynomial.content and
 -- IsPrimitive for ONE variable only.  Half of Mahler §6's Gauss step, which is what lets the
 -- induction hypothesis (about INTEGER polynomials) reach the factors of a minimum separated
@@ -2405,6 +2384,32 @@ import QOU.Transcendental.MassTheory.BalancedKernelTightness
 import QOU.Transcendental.MassTheory.KZUnitModulusPrune
 import QOU.Transcendental.MassTheory.ConvolutionFlowFibre
 import HeckeTemperleyLieb.HeckeCarrierInstancesAndFormalDischarge
+import QOU.Transcendental.Nuclear.BarOddLadderShape
+import QOU.Transcendental.Nuclear.LeverLogDerivative
+import QOU.Transcendental.Nuclear.EigenphaseCarrierClassicalLimit
+import QOU.Transcendental.Nuclear.CosineParametrisationUnfalsifiable
+import QOU.Nuclear.ToroidalHarmonicsBasis
+import QOU.Transcendental.Nuclear.InterfaceScalarReal
+import QOU.Transcendental.Nuclear.ToroidalHarmonicsBasisReal
+import QOU.Transcendental.Nuclear.WeightSpaceNucleonReal
+import QOU.Transcendental.Nuclear.E0WeightCandidatesReal
+import QOU.Transcendental.MathlibExt.GaussianThetaSum
+import QOU.Transcendental.MathlibExt.GaussianShearIntegral
+import QOU.Transcendental.MathlibExt.StirlingRobbins
+import QOU.Transcendental.MathlibExt.TrapezoidRule
+import QOU.Transcendental.MathlibExt.CorrectedTrapezoid
+import QOU.Transcendental.MathlibExt.CompositeEulerMaclaurin
+import QOU.Transcendental.MathlibExt.SinCubeBounds
+import QOU.Transcendental.MathlibExt.TaylorRemainder
+import QOU.Transcendental.MathlibExt.GaussianSumBound
+import QOU.Transcendental.MathlibExt.GaussianThetaBound
+import QOU.Transcendental.MathlibExt.GaussianTiltedSum
+import QOU.Transcendental.MathlibExt.GaussianTailBound
+import QOU.Transcendental.MathlibExt.RothIndexGap
+import QOU.Transcendental.MathlibExt.RothContradiction
+import QOU.Transcendental.MathlibExt.RothNormalisation
+import QOU.Transcendental.MathlibExt.RothIntegerChain
+import QOU.Transcendental.MathlibExt.RothFinalAssembly
 import MathlibExt.H4VertexEnergy
 import QOU.Transcendental.MathlibExt.H4VertexEnergyReal
 import QOU.Transcendental.MathlibExt.GaussianWindowSumReal
@@ -2412,9 +2417,3 @@ import QOU.Transcendental.MathlibExt.ComplexGaussianSumNonCancellation
 import QOU.Transcendental.MathlibExt.StirlingUpperBound
 import QOU.Transcendental.MathlibExt.CoshCosSeparation
 import QOU.Transcendental.MathlibExt.ExponentialGrowthRate
-
-/-!
-# QOU
-
-Root umbrella module importing the `QOU` monograph and community Lean libraries.
--/

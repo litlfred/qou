@@ -1,4 +1,6 @@
-import QOU.Nuclear.BarOddLadderShape
+import QOU.Transcendental.Nuclear.BarOddLadderShape
+
+set_option autoImplicit false
 
 /-!
 # One-instanton normalization: the geometric realization of the bar-odd ladder

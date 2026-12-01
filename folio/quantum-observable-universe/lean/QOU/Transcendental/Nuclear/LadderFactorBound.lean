@@ -1,4 +1,8 @@
-/-
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+set_option autoImplicit false
+
+/-!
 # The Q_β ladder's correction factor is bounded by 1 — for every phase
 
 Beans `qou-cds1` (re-derive the `c_k` ladder under convention D) and `qou-pdix`
@@ -48,8 +52,6 @@ diagnostics, no `sorry`, no `axiom`. (A bare `lean` is a weaker check and the
 exit code must not be read after a pipe — both traps are documented in
 AGENTS.md and both were hit while producing this file.)
 -/
-
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 namespace QOU.QBeta.LadderFactorBound
 
@@ -129,7 +131,7 @@ theorem ladder_lt_of_rungs (u a F : ℝ) (hu : 0 < u) (hu2 : u ^ 2 < 1) (hF : 1 
 /-- **Quantitative deficit lower bound**: for any target `F` and rung list `l` with
 entries in `(0, 1]`, the gap `F − cos(α − u/2)(1 − u²) ∏ l` is at least
 `(F − 1) + u² · ∏ l`. -/
-theorem ladder_deficit_ge_of_rungs (u a F : ℝ) (hu : 0 < u) (hu2 : u ^ 2 < 1)
+theorem ladder_deficit_ge_of_rungs (u a F : ℝ) (_hu : 0 < u) (hu2 : u ^ 2 < 1)
     (l : List ℝ) (hl : ∀ x ∈ l, 0 < x ∧ x ≤ 1) :
     (F - 1) + u ^ 2 * l.prod ≤ F - Real.cos (a - u / 2) * (1 - u ^ 2) * l.prod := by
   obtain ⟨hP0, hP1⟩ := prod_pos_le_one l hl

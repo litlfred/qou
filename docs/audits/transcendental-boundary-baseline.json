@@ -1,4 +1,5 @@
 {
+ "schema": "transcendental-boundary/v1",
  "boundary": "QOU/Transcendental/",
  "modules": {
   "BraidKnotOctonion/BorromeanMomentScalingExclusion.lean": [
@@ -554,12 +555,6 @@
   "QOU/Nuclear/BarEvenJetArchimedean.lean": [
    "analysis"
   ],
-  "QOU/Nuclear/BarOddLadderShape.lean": [
-   "analysis"
-  ],
-  "QOU/Nuclear/BetaVertexBudget.lean": [
-   "transcendental-function"
-  ],
   "QOU/Nuclear/BondDecayRates.lean": [
    "transcendental-function"
   ],
@@ -568,12 +563,6 @@
   ],
   "QOU/Nuclear/BoostFactorNZNormalization.lean": [
    "real-completion",
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/BraidImageEigenphaseAlgebraic.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/BraidImageEigenphaseExclusion.lean": [
    "transcendental-function"
   ],
   "QOU/Nuclear/C1ConnectionAlgebraicIdentities.lean": [
@@ -598,16 +587,7 @@
    "real-completion",
    "transcendental-function"
   ],
-  "QOU/Nuclear/CoshHolonomyAndGPMTBaseBridge.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/CosineParametrisationUnfalsifiable.lean": [
-   "transcendental-function"
-  ],
   "QOU/Nuclear/CrossNucleonPairWedderburnZRemoval.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/DEigenphaseRealOrImaginary.lean": [
    "transcendental-function"
   ],
   "QOU/Nuclear/DLadderRadiusAlgebraicity.lean": [
@@ -626,23 +606,8 @@
   "QOU/Nuclear/E0WeightAllWords.lean": [
    "analysis"
   ],
-  "QOU/Nuclear/E0WeightCandidates.lean": [
-   "analysis",
-   "real-completion",
-   "transcendental-function"
-  ],
   "QOU/Nuclear/ECatBlockDecomposition.lean": [
    "analysis"
-  ],
-  "QOU/Nuclear/EigenphaseCarrierClassicalLimit.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/EigenphaseCarrierVacuity.lean": [
-   "real-completion",
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/EigenphaseQuantization.lean": [
-   "transcendental-function"
   ],
   "QOU/Nuclear/EllipticRTheta.lean": [
    "transcendental-function"
@@ -660,29 +625,7 @@
   "QOU/Nuclear/HadronChargeLineCoulomb.lean": [
    "transcendental-function"
   ],
-  "QOU/Nuclear/HolonomySpectrumSignObstruction.lean": [
-   "transcendental-function"
-  ],
   "QOU/Nuclear/ImQAnchorCarrier.lean": [
-   "analysis"
-  ],
-  "QOU/Nuclear/InterfaceScalar.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/LadderCoeffNormalisation.lean": [
-   "analysis",
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/LadderCosClash.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/LadderFactorBound.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/LadderUniformBound.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/LeverLogDerivative.lean": [
    "analysis"
   ],
   "QOU/Nuclear/LogFormUniqueness.lean": [
@@ -710,9 +653,6 @@
   "QOU/Nuclear/NucleonSplitSingleElement.lean": [
    "transcendental-function"
   ],
-  "QOU/Nuclear/OneInstantonNormalization.lean": [
-   "analysis"
-  ],
   "QOU/Nuclear/OptionELevelAcceptanceTest.lean": [
    "analysis"
   ],
@@ -732,36 +672,19 @@
    "real-completion",
    "transcendental-function"
   ],
-  "QOU/Nuclear/PhotonVertexEigenphase.lean": [
-   "transcendental-function"
-  ],
   "QOU/Nuclear/PretzelRemainderFromPtolemy.lean": [
    "analysis"
-  ],
-  "QOU/Nuclear/ReebTowerJacobiAnger.lean": [
-   "transcendental-function"
   ],
   "QOU/Nuclear/SingleCrossingAlwaysBinds.lean": [
    "transcendental-function"
   ],
-  "QOU/Nuclear/SpectatorEnergyMap.lean": [
-   "analysis",
-   "transcendental-function"
-  ],
   "QOU/Nuclear/StrandWeightSplit.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/ToroidalHarmonicsBasis.lean": [
-   "analysis",
    "transcendental-function"
   ],
   "QOU/Nuclear/TwoChannelTotalBindingFloor.lean": [
    "transcendental-function"
   ],
   "QOU/Nuclear/UnitaryLineNoEnergy.lean": [
-   "transcendental-function"
-  ],
-  "QOU/Nuclear/WeightSpaceNucleon.lean": [
    "transcendental-function"
   ],
   "QOU/Nuclear/WindingGFTransform.lean": [
@@ -853,6 +776,5 @@
   "ToricConicOpt/LagrangianCollisionFlow.lean": [
    "analysis"
   ]
- },
- "schema": "transcendental-boundary/v1"
+ }
 }

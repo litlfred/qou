@@ -1,4 +1,11 @@
-/-
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+
+set_option autoImplicit false
+
+/-!
 # What the two carrier fields force at the classical point
 
 Bean `qou-pdix`. Computed in
@@ -48,10 +55,6 @@ conventions, first differing at `t³` — `1/4` vs `5/4`) are **measurements** a
 live in the witness. So does the consequence that the bean's acceptance-test
 part 1, read on the trace, is convention-blind through `t²`.
 -/
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
 
 namespace QOU.QBeta
 

@@ -1,6 +1,8 @@
-import QOU.Nuclear.LeverLogDerivative
+import QOU.Transcendental.Nuclear.LeverLogDerivative
 import Mathlib.Order.Filter.Basic
 import Mathlib.Analysis.Calculus.MeanValue
+
+set_option autoImplicit false
 
 /-!
 # The bar-odd ladder shape — the c₃ S falsification kit as a class

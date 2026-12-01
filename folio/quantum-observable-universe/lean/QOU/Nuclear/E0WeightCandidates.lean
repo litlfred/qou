@@ -1,22 +1,35 @@
-/-
-# Is E₀'s weight `ℏ_q/q²` a convention-D Markov trace?
-
-Companion to `computations/probes/e0_weight/` (prereg commit 89dc8589e37). The probe computes
-six convention-D traces in exact `ℚ(q)` arithmetic; this file proves their closed forms from the
-Ocneanu weights and the 2-dimensional `(2,1)` representation already in
-`QOU.QBeta.WeightSpaceMarkov`, and proves that none of them is the weight
-`w(q) = (q - 1)/q³` as a function of `q > 1`.
-
-It also proves the two limits used in the energy-map audit (§30, §32):
-`log q / (q (q - 1)) → 1` and the n–p cell weight `2 (q - 1) log q / q³ → 0` as `q → 1⁺`.
--/
 import QOU.Nuclear.WeightSpaceMarkov
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/-
+Copyright (c) 2026 QOU Contributors. All rights reserved.
+-/
+
+set_option autoImplicit false
+
+/-!
+# Is E₀'s weight `ℏ_q/q²` a convention-D Markov trace? (Algebraic Core)
+
+Companion to `computations/probes/e0_weight/` (prereg commit 89dc8589e37). Proves the six
+convention-D rational closed forms over any `[Field R]` from the Ocneanu weights and the
+2-dimensional `(2,1)` representation in `QOU.QBeta.WeightSpaceMarkov`, and proves over any
+strict linear ordered field `[Field K] [LinearOrder K] [IsStrictOrderedRing K]` that none of
+them equals `w(q) = (q - 1)/q³` as a function of `q > 1` (`qou-dk7p`).
+
+The archimedean `Real.log` limits at `q = 1⁺` and `Real.sqrt` evaluation live in
+`QOU/Transcendental/Nuclear/E0WeightCandidatesReal.lean`.
+-/
 
 namespace QOU.QBeta.E0WeightCandidates
 
-open QOU.QBeta.WeightSpaceMarkov Filter Topology
+open QOU.QBeta.WeightSpaceMarkov
+
+section GenericField
 
 variable {R : Type*} [Field R]
 
@@ -91,97 +104,66 @@ theorem tau2_inv (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     y2 q * q⁻¹ + y11 q * (-q) = 1 / (q * (q ^ 2 + 1)) := by
   unfold y2 y11; field_simp; ring
 
-/-! ### None of them is the weight -/
+/-- `T` as a rational function of `x = q²`. -/
+def Tx (x : R) : R :=
+  -(x ^ 6 - 3 * x ^ 5 + 3 * x ^ 4 - 5 * x ^ 3 + 3 * x ^ 2 - 3 * x + 1) / x ^ 3
 
-/-- The weight of `E₀` in the units `m_e/ℏ_q²`. -/
-noncomputable def w (q : ℝ) : ℝ := (q - 1) / q ^ 3
+theorem tpoly_eq_tx (q : R) (hq : q ≠ 0) : Tpoly q = Tx (q ^ 2) := by
+  unfold Tpoly Tx
+  field_simp
 
-/-- A function of `q` that agrees with `w` on `q > 1` must agree at `q = 2`; each candidate
-does not. -/
-theorem not_weight_of_two (f : ℝ → ℝ) (h2 : f 2 ≠ 1 / 8) : ¬ ∀ q : ℝ, 1 < q → f q = w q := by
+end GenericField
+
+section OrderedField
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- The weight of `E₀` in the units `m_e/ℏ_q²`: `w(q) = (q - 1) / q ^ 3`. -/
+def w (q : K) : K := (q - 1) / q ^ 3
+
+/-- A function of `q` that agrees with `w` on `q > 1` must agree at `q = 2`. -/
+theorem not_weight_of_two (f : K → K) (h2 : f 2 ≠ 1 / 8) : ¬ ∀ q : K, 1 < q → f q = w q := by
   intro h
   apply h2
   rw [h 2 (by norm_num)]
-  unfold w; norm_num
+  unfold w
+  norm_num
 
-theorem C1_not_weight : ¬ ∀ q : ℝ, 1 < q → 1 / (q * (q ^ 2 + 1)) = w q :=
+theorem c1_not_weight : ¬ ∀ q : K, 1 < q → 1 / (q * (q ^ 2 + 1)) = w q :=
   not_weight_of_two (fun q => 1 / (q * (q ^ 2 + 1))) (by norm_num)
 
-theorem C2a_not_weight : ¬ ∀ q : ℝ, 1 < q → 1 - q ^ 2 / (q ^ 2 + 1) ^ 2 = w q :=
+theorem c2a_not_weight : ¬ ∀ q : K, 1 < q → 1 - q ^ 2 / (q ^ 2 + 1) ^ 2 = w q :=
   not_weight_of_two (fun q => 1 - q ^ 2 / (q ^ 2 + 1) ^ 2) (by norm_num)
 
-theorem C2b_not_weight : ¬ ∀ q : ℝ, 1 < q → q ^ 2 / (q ^ 2 + 1) ^ 2 = w q :=
+theorem c2b_not_weight : ¬ ∀ q : K, 1 < q → q ^ 2 / (q ^ 2 + 1) ^ 2 = w q :=
   not_weight_of_two (fun q => q ^ 2 / (q ^ 2 + 1) ^ 2) (by norm_num)
 
-theorem C3a_not_weight : ¬ ∀ q : ℝ, 1 < q → q ^ 3 * (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 = w q :=
+theorem c3a_not_weight : ¬ ∀ q : K, 1 < q → q ^ 3 * (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 = w q :=
   not_weight_of_two (fun q => q ^ 3 * (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2) (by norm_num)
 
-theorem C3b_not_weight : ¬ ∀ q : ℝ, 1 < q → (q ^ 4 + 1) / (q ^ 3 * (q ^ 2 + 1) ^ 2) = w q :=
+theorem c3b_not_weight : ¬ ∀ q : K, 1 < q → (q ^ 4 + 1) / (q ^ 3 * (q ^ 2 + 1) ^ 2) = w q :=
   not_weight_of_two (fun q => (q ^ 4 + 1) / (q ^ 3 * (q ^ 2 + 1) ^ 2)) (by norm_num)
 
-theorem C4b_not_weight : ¬ ∀ q : ℝ, 1 < q →
-    1 + (Tpoly q - 3) / (q + q⁻¹) ^ 2 = w q :=
+theorem c4b_not_weight : ¬ ∀ q : K, 1 < q → 1 + (Tpoly q - 3) / (q + q⁻¹) ^ 2 = w q :=
   not_weight_of_two (fun q => 1 + (Tpoly q - 3) / (q + q⁻¹) ^ 2) (by unfold Tpoly; norm_num)
 
-/-! ### The limits at `q = 1` -/
-
-/-- `log q / (q (q - 1)) → 1` as `q → 1⁺`: the MeV cell `2 E₀ log q` tends to `2 m_e`. -/
-theorem cell_unit_limit :
-    Tendsto (fun q : ℝ => Real.log q / (q * (q - 1))) (𝓝[>] 1) (𝓝 1) := by
-  have hd : HasDerivAt Real.log 1 1 := by simpa using Real.hasDerivAt_log (one_ne_zero)
-  have hs := hd.tendsto_slope_zero_right
-  have h1 : Tendsto (fun t : ℝ => Real.log (1 + t) / t) (𝓝[>] 0) (𝓝 1) := by
-    refine hs.congr' ?_
-    filter_upwards [self_mem_nhdsWithin] with t ht
-    simp [Real.log_one, div_eq_inv_mul]
-  have h2 : Tendsto (fun q : ℝ => Real.log q / (q - 1)) (𝓝[>] 1) (𝓝 1) := by
-    have hmap : Tendsto (fun q : ℝ => q - 1) (𝓝[>] 1) (𝓝[>] 0) := by
-      refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
-      · have : Tendsto (fun q : ℝ => q - 1) (𝓝 1) (𝓝 (1 - 1)) :=
-          (continuous_id.sub continuous_const).tendsto 1
-        simpa using this.mono_left nhdsWithin_le_nhds
-      · filter_upwards [self_mem_nhdsWithin] with q hq
-        simpa using sub_pos.mpr (show (1 : ℝ) < q from hq)
-    refine (h1.comp hmap).congr' ?_
-    filter_upwards with q
-    simp
-  have h3 : Tendsto (fun q : ℝ => q⁻¹) (𝓝[>] 1) (𝓝 1) := by
-    have : Tendsto (fun q : ℝ => q⁻¹) (𝓝 1) (𝓝 (1 : ℝ)⁻¹) :=
-      (continuousAt_inv₀ one_ne_zero).tendsto
-    simpa using this.mono_left nhdsWithin_le_nhds
-  have := h3.mul h2
-  simp only [one_mul] at this
-  refine this.congr' ?_
-  filter_upwards [self_mem_nhdsWithin] with q hq
-  have hq0 : q ≠ 0 := by linarith [show (1 : ℝ) < q from hq]
-  field_simp
-
-/-- The n–p cell weight `2 (q - 1) log q / q³ → 0` as `q → 1⁺`: the categorical difference
-vanishes at `q = 1`. -/
-theorem cell_weight_limit :
-    Tendsto (fun q : ℝ => 2 * (q - 1) * Real.log q / q ^ 3) (𝓝[>] 1) (𝓝 0) := by
-  have hc : Continuous (fun q : ℝ => 2 * (q - 1)) := by continuity
-  have : Tendsto (fun q : ℝ => 2 * (q - 1) * Real.log q / q ^ 3) (𝓝 1)
-      (𝓝 (2 * (1 - 1) * Real.log 1 / 1 ^ 3)) := by
-    refine ((hc.tendsto 1).mul ?_).div ((continuous_pow 3).tendsto 1) (by norm_num)
-    exact (Real.continuousAt_log one_ne_zero).tendsto
-  simpa using this.mono_left nhdsWithin_le_nhds
-
-/-! ### §25: where `T` changes sign -/
-
-/-- `T` as a function of `x = q²`. -/
-def Tx (x : R) : R := -(x ^ 6 - 3 * x ^ 5 + 3 * x ^ 4 - 5 * x ^ 3 + 3 * x ^ 2 - 3 * x + 1) / x ^ 3
-
-theorem Tpoly_eq_Tx (q : R) (hq : q ≠ 0) : Tpoly q = Tx (q ^ 2) := by
-  unfold Tpoly Tx; field_simp
-
-/-- `T > 0` at `q² = 2.47` and `T < 0` at `q² = 2.48`: the sign change of §25 lies between. -/
-theorem T_sign_change :
-    0 < Tpoly (Real.sqrt (247 / 100)) ∧ Tpoly (Real.sqrt (248 / 100)) < 0 := by
-  have h1 : Real.sqrt (247 / 100) ≠ 0 := by positivity
-  have h2 : Real.sqrt (248 / 100) ≠ 0 := by positivity
-  rw [Tpoly_eq_Tx _ h1, Tpoly_eq_Tx _ h2, Real.sq_sqrt (by norm_num), Real.sq_sqrt (by norm_num)]
+/-- Rational sign change of `Tx`: `Tx(247/100) > 0` and `Tx(248/100) < 0`. -/
+theorem tx_sign_change_rat :
+    0 < Tx (247 / 100 : K) ∧ Tx (248 / 100 : K) < 0 := by
   unfold Tx
   constructor <;> norm_num
+
+/-- Root-parameterized `Tpoly` sign change (`owner-rulings.md:231`): for `a² = 247/100` and
+`b² = 248/100`, `0 < Tpoly a` and `Tpoly b < 0`. -/
+theorem t_sign_change_of_sq {a b : K} (ha : a ^ 2 = 247 / 100) (hb : b ^ 2 = 248 / 100) :
+    0 < Tpoly a ∧ Tpoly b < 0 := by
+  have ha0 : a ≠ 0 := by
+    intro h0; rw [h0] at ha; norm_num at ha
+  have hb0 : b ≠ 0 := by
+    intro h0; rw [h0] at hb; norm_num at hb
+  rw [tpoly_eq_tx a ha0, tpoly_eq_tx b hb0, ha, hb]
+  exact tx_sign_change_rat
+
+end OrderedField
 
 end QOU.QBeta.E0WeightCandidates

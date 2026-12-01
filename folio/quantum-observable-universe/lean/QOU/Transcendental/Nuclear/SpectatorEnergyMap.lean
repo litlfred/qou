@@ -7,6 +7,8 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Matrix.Trace
 
+set_option autoImplicit false
+
 /-!
 # The ε → energy map from spectator invariance
 

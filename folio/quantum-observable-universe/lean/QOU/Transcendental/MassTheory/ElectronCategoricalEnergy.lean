@@ -1,4 +1,10 @@
-/-
+import QOU.Observations.ElectronWeightAdditivity
+import QOU.Transcendental.Nuclear.SpectatorEnergyMap
+import QOU.Core.QBetaEnergyDictionary
+
+set_option autoImplicit false
+
+/-!
 # The electron's categorical energy is `−log_q τ_e`, and CAL-1 then fixes the unit
 
 Thread "Derive the electron's categorical weight" (2026-11-27). Algebraic half:
@@ -34,9 +40,6 @@ The corpus already uses this premise to derive spectator invariance (`spectator_
 No measured value enters. Numbers at `q₀` are in
 `computations/probes/electron_weight/electron_log_weight_probe.py`.
 -/
-import QOU.Observations.ElectronWeightAdditivity
-import QOU.Nuclear.SpectatorEnergyMap
-import QOU.Core.QBetaEnergyDictionary
 
 namespace QOU.Transcendental.MassTheory.ElectronCategoricalEnergy
 

@@ -1,4 +1,18 @@
-/-
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Data.Set.Finite.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Choose
+
+set_option autoImplicit false
+
+/-!
 # No braid-image transfer matrix carries the Q_β ladder phase — in ANY convention
 
 Bean `qou-cds1` (tranche S1).  Companion to
@@ -86,10 +100,6 @@ would seem to have an escape.  It does not: the unimodular-spectrum requirement
 polynomial after all.  (Assertion 11 of the probe, exact.)  The hypothesis below
 lets `P` be **any** real polynomial, so the `±` is already covered.
 -/
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic
 
 namespace QOU.QBeta.BraidImageEigenphase
 
