@@ -99,8 +99,11 @@ def main():
     def run(qq, kmax):
         E.set_q(mp.nstr(qq, 90))
         H = E.Q() - 1 / E.Q()
-        Wp = M.atom_braid_word_3A(1, 0, q=qq)
-        Wn = M.atom_braid_word_3A(0, 1, q=qq)
+        # sweep points 1.01, 1.001, ... are exact decimals read at mp.dps; the guard's float64 round-trip test
+        # cannot tell them from a float64-only q, so the sweep is declared (they are not float64 values).
+        sweep = qq != q
+        Wp = M.atom_braid_word_3A(1, 0, q=qq, allow_float64=sweep)
+        Wn = M.atom_braid_word_3A(0, 1, q=qq, allow_float64=sweep)
 
         def conv(word):
             return [(1, arb(mp.nstr(d, 80)), g) for c, d, g in word]
