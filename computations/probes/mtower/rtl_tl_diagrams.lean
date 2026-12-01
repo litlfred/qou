@@ -257,4 +257,171 @@ theorem cap_cup_loop :
       some (⟨[], rfl, rfl⟩, 1) := by
   decide
 
+/-! ### The linear category TL(δ) -/
+
+section Linear
+
+variable {𝕜 : Type*} [Field 𝕜] (δ : 𝕜)
+
+/-- Morphisms n → m: 𝕜-linear combinations of diagrams. -/
+abbrev Hom (n m : ℕ) := TLDiagram n m → 𝕜
+
+/-- Coefficient of `e` in `d₁ ∘ d₂`: δ^{loops} if stacking gives `e`. -/
+def coef {n m k : ℕ} (d1 : TLDiagram n m) (d2 : TLDiagram m k) (e : TLDiagram n k) : 𝕜 :=
+  match d1.comp d2 with
+  | some (e', L) => if e' = e then δ ^ L else 0
+  | none => 0
+
+def compLin {n m k : ℕ} (f : Hom (𝕜 := 𝕜) n m) (g : Hom (𝕜 := 𝕜) m k) : Hom (𝕜 := 𝕜) n k :=
+  fun e => ∑ d1, ∑ d2, f d1 * g d2 * coef δ d1 d2 e
+
+def idHom (n : ℕ) : Hom (𝕜 := 𝕜) n n := fun d => if d = TLDiagram.id n then 1 else 0
+
+/-- Value of an optional (diagram, loops) at `d`. -/
+def val {n l : ℕ} : Option (TLDiagram n l × ℕ) → TLDiagram n l → 𝕜
+  | some (e, L), d => if e = d then δ ^ L else 0
+  | none, _ => 0
+
+def leftAssoc {n m k l : ℕ} (d1 : TLDiagram n m) (d2 : TLDiagram m k) (d3 : TLDiagram k l) :
+    Option (TLDiagram n l × ℕ) :=
+  (d1.comp d2).bind fun p => (p.1.comp d3).map fun q => (q.1, p.2 + q.2)
+
+def rightAssoc {n m k l : ℕ} (d1 : TLDiagram n m) (d2 : TLDiagram m k) (d3 : TLDiagram k l) :
+    Option (TLDiagram n l × ℕ) :=
+  (d2.comp d3).bind fun p => (d1.comp p.1).map fun q => (q.1, p.2 + q.2)
+
+theorem sum_coef_left {n m k l : ℕ} (d1 : TLDiagram n m) (d2 : TLDiagram m k) (d3 : TLDiagram k l)
+    (d : TLDiagram n l) :
+    ∑ e, coef δ d1 d2 e * coef δ e d3 d = val δ (leftAssoc d1 d2 d3) d := by
+  unfold leftAssoc
+  rcases h : d1.comp d2 with _ | ⟨e', L⟩
+  · simp [coef, h, val]
+  · simp only [coef, h, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true,
+      Option.bind_some]
+    rcases h' : e'.comp d3 with _ | ⟨d'', L'⟩
+    · simp [val]
+    · simp only [Option.map_some, val]
+      split_ifs <;> simp [pow_add]
+
+theorem sum_coef_right {n m k l : ℕ} (d1 : TLDiagram n m) (d2 : TLDiagram m k) (d3 : TLDiagram k l)
+    (d : TLDiagram n l) :
+    ∑ e, coef δ d2 d3 e * coef δ d1 e d = val δ (rightAssoc d1 d2 d3) d := by
+  unfold rightAssoc
+  rcases h : d2.comp d3 with _ | ⟨e', L⟩
+  · simp [coef, h, val]
+  · simp only [coef, h, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true,
+      Option.bind_some]
+    rcases h' : d1.comp e' with _ | ⟨d'', L'⟩
+    · simp [val]
+    · simp only [Option.map_some, val]
+      split_ifs <;> simp [pow_add, mul_comm]
+
+theorem sum4 {α β γ ε : Type*} [Fintype α] [Fintype β] [Fintype γ] [Fintype ε]
+    (F : α → β → γ → ε → 𝕜) :
+    ∑ e, ∑ c, ∑ a, ∑ b, F a b c e = ∑ a, ∑ b, ∑ c, ∑ e, F a b c e := by
+  calc ∑ e, ∑ c, ∑ a, ∑ b, F a b c e = ∑ c, ∑ e, ∑ a, ∑ b, F a b c e := Finset.sum_comm
+  _ = ∑ c, ∑ a, ∑ b, ∑ e, F a b c e := by
+        refine Finset.sum_congr rfl fun c _ => ?_
+        calc ∑ e, ∑ a, ∑ b, F a b c e = ∑ a, ∑ e, ∑ b, F a b c e := Finset.sum_comm
+        _ = ∑ a, ∑ b, ∑ e, F a b c e := Finset.sum_congr rfl fun a _ => Finset.sum_comm
+  _ = ∑ a, ∑ c, ∑ b, ∑ e, F a b c e := Finset.sum_comm
+  _ = ∑ a, ∑ b, ∑ c, ∑ e, F a b c e := Finset.sum_congr rfl fun a _ => Finset.sum_comm
+
+theorem sum3 {β γ ε : Type*} [Fintype β] [Fintype γ] [Fintype ε] (G : β → γ → ε → 𝕜) :
+    ∑ e, ∑ b, ∑ c, G b c e = ∑ b, ∑ c, ∑ e, G b c e := by
+  calc ∑ e, ∑ b, ∑ c, G b c e = ∑ b, ∑ e, ∑ c, G b c e := Finset.sum_comm
+  _ = ∑ b, ∑ c, ∑ e, G b c e := Finset.sum_congr rfl fun b _ => Finset.sum_comm
+
+/-- Diagram-level associativity implies associativity of the linear composition. -/
+theorem compLin_assoc {n m k l : ℕ}
+    (hA : ∀ (d1 : TLDiagram n m) (d2 : TLDiagram m k) (d3 : TLDiagram k l),
+      leftAssoc d1 d2 d3 = rightAssoc d1 d2 d3)
+    (f : Hom (𝕜 := 𝕜) n m) (g : Hom (𝕜 := 𝕜) m k) (h : Hom (𝕜 := 𝕜) k l) :
+    compLin δ (compLin δ f g) h = compLin δ f (compLin δ g h) := by
+  funext d
+  have L : compLin δ (compLin δ f g) h d =
+      ∑ d1, ∑ d2, ∑ d3, f d1 * g d2 * h d3 * val δ (leftAssoc d1 d2 d3) d := by
+    simp only [compLin, Finset.sum_mul]
+    refine (sum4 (fun d1 d2 d3 e => f d1 * g d2 * coef δ d1 d2 e * h d3 * coef δ e d3 d)).trans ?_
+    refine Finset.sum_congr rfl fun d1 _ => Finset.sum_congr rfl fun d2 _ =>
+      Finset.sum_congr rfl fun d3 _ => ?_
+    rw [← sum_coef_left, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun e _ => by ring
+  have R : compLin δ f (compLin δ g h) d =
+      ∑ d1, ∑ d2, ∑ d3, f d1 * g d2 * h d3 * val δ (rightAssoc d1 d2 d3) d := by
+    simp only [compLin, Finset.mul_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun d1 _ => ?_
+    refine (sum3 (fun d2 d3 e => f d1 * (g d2 * h d3 * coef δ d2 d3 e) * coef δ d1 e d)).trans ?_
+    refine Finset.sum_congr rfl fun d2 _ => Finset.sum_congr rfl fun d3 _ => ?_
+    rw [← sum_coef_right, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun e _ => by ring
+  rw [L, R]
+  simp only [hA]
+
+theorem compLin_id_left {n m : ℕ} (hI : ∀ d : TLDiagram n m, (TLDiagram.id n).comp d = some (d, 0))
+    (f : Hom (𝕜 := 𝕜) n m) : compLin δ (idHom n) f = f := by
+  funext e
+  have hc : ∀ x, coef δ (TLDiagram.id n) x e = if x = e then 1 else 0 := fun x => by
+    simp [coef, hI]
+  simp only [compLin, idHom, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ,
+    if_true, Finset.sum_ite_irrel, Finset.sum_const_zero, hc, mul_ite, mul_one, mul_zero]
+
+theorem compLin_id_right {n m : ℕ} (hI : ∀ d : TLDiagram n m, d.comp (TLDiagram.id m) = some (d, 0))
+    (f : Hom (𝕜 := 𝕜) n m) : compLin δ f (idHom m) = f := by
+  funext e
+  have hc : ∀ x, coef δ x (TLDiagram.id m) e = if x = e then 1 else 0 := fun x => by
+    simp [coef, hI]
+  simp only [compLin, idHom, mul_ite, mul_one, mul_zero, ite_mul, zero_mul, Finset.sum_ite_eq',
+    Finset.mem_univ, if_true, hc, one_mul]
+
+end Linear
+
+/-! ### The small-size category axioms, as propositions -/
+
+def assocCheck (n m k l : ℕ) : Bool :=
+  (elemsList n m).all fun d1 => (elemsList m k).all fun d2 => (elemsList k l).all fun d3 =>
+    decide (leftAssoc d1 d2 d3 = rightAssoc d1 d2 d3)
+
+theorem assoc_of_check {n m k l : ℕ} (h : assocCheck n m k l = true) (d1 : TLDiagram n m)
+    (d2 : TLDiagram m k) (d3 : TLDiagram k l) : leftAssoc d1 d2 d3 = rightAssoc d1 d2 d3 := by
+  simp only [assocCheck, List.all_eq_true, decide_eq_true_eq] at h
+  exact h d1 (mem_elemsList _ _ d1) d2 (mem_elemsList _ _ d2) d3 (mem_elemsList _ _ d3)
+
+def idCheck (n m : ℕ) : Bool :=
+  (elemsList n m).all fun d =>
+    decide ((TLDiagram.id n).comp d = some (d, 0) ∧ d.comp (TLDiagram.id m) = some (d, 0))
+
+theorem id_of_check {n m : ℕ} (h : idCheck n m = true) (d : TLDiagram n m) :
+    (TLDiagram.id n).comp d = some (d, 0) ∧ d.comp (TLDiagram.id m) = some (d, 0) := by
+  simp only [idCheck, List.all_eq_true, decide_eq_true_eq] at h
+  exact h d (mem_elemsList _ _ d)
+
+set_option maxHeartbeats 0 in
+theorem assocCheck_small : ∀ n m k l : Fin 4, assocCheck n m k l = true := by
+  decide
+
+set_option maxHeartbeats 0 in
+theorem idCheck_small : ∀ n m : Fin 5, idCheck n m = true := by
+  decide
+
+theorem diag_assoc_small (n m k l : Fin 4) (d1 : TLDiagram n m) (d2 : TLDiagram m k)
+    (d3 : TLDiagram k l) : leftAssoc d1 d2 d3 = rightAssoc d1 d2 d3 :=
+  assoc_of_check (assocCheck_small n m k l) d1 d2 d3
+
+theorem diag_id_small (n m : Fin 5) (d : TLDiagram n m) :
+    (TLDiagram.id n).comp d = some (d, 0) ∧ d.comp (TLDiagram.id m) = some (d, 0) :=
+  id_of_check (idCheck_small n m) d
+
+/-- TL(δ) on objects 0..3: the linear composition is associative. -/
+theorem compLin_assoc_small {𝕜 : Type*} [Field 𝕜] (δ : 𝕜) (n m k l : Fin 4)
+    (f : Hom (𝕜 := 𝕜) n m) (g : Hom (𝕜 := 𝕜) m k) (h : Hom (𝕜 := 𝕜) k l) :
+    compLin δ (compLin δ f g) h = compLin δ f (compLin δ g h) :=
+  compLin_assoc δ (diag_assoc_small n m k l) f g h
+
+/-- TL(δ) on objects 0..4: the identity diagrams are two-sided units. -/
+theorem compLin_id_small {𝕜 : Type*} [Field 𝕜] (δ : 𝕜) (n m : Fin 5) (f : Hom (𝕜 := 𝕜) n m) :
+    compLin δ (idHom n) f = f ∧ compLin δ f (idHom m) = f :=
+  ⟨compLin_id_left δ (fun d => (diag_id_small n m d).1) f,
+   compLin_id_right δ (fun d => (diag_id_small n m d).2) f⟩
+
 end RTL
