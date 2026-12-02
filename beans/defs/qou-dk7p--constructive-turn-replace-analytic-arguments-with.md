@@ -7,7 +7,7 @@ priority: high
 tags:
     - constructive
 created_at: 2026-11-27T14:50:12Z
-updated_at: 2026-12-01T20:45:57Z
+updated_at: 2026-12-02T02:00:22Z
 ---
 
 Owner request (Carl/litlfred, 2026-11-27, verbatim): "open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic"
@@ -85,3 +85,6 @@ Progress update (post-merge, 2026-12-01T20:35:50Z): Batch W3c landed in PR #1081
 
 
 - **2026-12-01T20:43Z (`merge-steward`):** Landed **`PR #10812`** (`Batch W3f`, `dba88c46bfa9` -> `52c79192a1c2` -> **`fc9a93a32f82f26c38053b4747c849adb5ab8ea6`**). Reconciled `QOU.lean` + set-intersected `docs/audits/transcendental-boundary-baseline.json` (`23 ∩ 27 = 0` -> `"modules": {}`), completing **100% elimination of all 377 baseline entries (`baseline: 0`)**! Remaining outside-boundary count: `55` post-Nov-28 `NEW` modules (`gone 0`, `cut_edges: 7`).
+
+
+- **2026-12-02T01:55Z (`merge-steward`):** Landed **`PR #10829`** (Wave 4b constructive strata & divided-power `[CommRing R]` sweep: **`-9` `NEW` outside-boundary drops `55 -> 46`** across `BringH1Standard`, `KIndependenceNearOne`, `GGMFigureEightWronskian`, `GaroufalidisWheeler*`, `MassStatesDownstream`, `SuqStates`, `KhesinHelicity*`, `KoideQVersionReal` + `7x-12x` divided-power Python substrate speedup, `1c0eedd2e3e1` -> **`47e33a5e3bb6eb01ee1b58effd3a7022ebe0d307`**, `merge`, `run-validate.ts` & `merge:guard 10829` `PASS`).
