@@ -2648,5 +2648,4 @@ import QOU.Transcendental.BraidKnotOctonion.SeifertSystem
 import QOU.Transcendental.BraidKnotOctonion.UnknotReal
 import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal
 import QOU.Nuclear.TetrahedronEdgeQWeylBridge
--- Ito–Terwilliger q-tetrahedron algebra (boxtimes_q), 5-edge U_q(L(sl_2)) hinge restriction & Leonard duality:
 import QOU.MassTheory.QTetrahedronAlgebraBridge
