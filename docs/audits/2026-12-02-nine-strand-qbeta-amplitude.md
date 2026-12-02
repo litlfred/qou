@@ -183,3 +183,129 @@ Points 1 and 2 are not contradictory, but they need the same closed object to ca
 in one state and not the other. No mechanism for that is on record. C9-Λ is unchanged: the ruled
 log law (owner 2026-11-25) uses the tower `E₀`, and nothing derives a different temperature for
 the decay core.
+
+## Working the conjectures, round 3: dynamical Stinespring resolution of `R1 vs C9-H`, exact `H₃ ⊗ H₆` unitarity obstructions, and `C9-Λ` / Schwinger comparison
+
+Lean (`0 sorry`, `[CommRing R]`, `[IsStrictOrderedRing S]`, `outside boundary: 0`):
+`QOU/Nuclear/NineStrandConditionalDischarge.lean`.
+85-dps proton-pinned probe & witness (`probe-float64-guard.py` clean):
+`computations/qbeta/qbeta_nine_strand_stinespring_volume_probe.py`,
+`computations/qbeta/qbeta-nine-strand-stinespring-volume.witness.json`.
+
+### 1. Discharging `C9-F` and `C9-H` (`PartialTauBoundaryWeightDrop` + BFLP torus cut) without dropping closure-invariant rest energy
+
+Static `R1` forced `E_Ω = E_L = m_e` only because it assigned the *same* six-strand braid closure
+`V₀²V₁` to both the pre-decay neutral sector and the post-decay lepton pair. Discharging `C9-F` and
+`C9-H` via **post-`τ` boundary tracial uniqueness (`PartialTauBoundaryWeightDrop`)** and **dynamical
+pair creation** from the split six-unknot vacuum `Ω_init = 1₆` through an **isometric Stinespring /
+BFLP torus-cut channel** separates the two closures while forcing `Z_{Ω_init} = Z_ch = 1` (`K_lep = I`,
+eliminating the 2-bit post-hoc closure choice in `C9-F`):
+
+* `partial_tau_boundary_weight_drop` (`PartialTauBoundaryWeightDrop`) and
+  `neutral_lepton_pair_kms_weight_eq_one`: `χ_{(2,1)}(Δ₃) = 0` on `(2,1)`, so colour-singlet leptons
+  factor through `OpenStrandTraceUniqueness.tracial_eq_smul_trace` (`K_lep = I`, `f_lep X = X.trace`),
+  while confined quarks retain the non-tracial pre-`τ` ribbon weight `K_q = diag(q, q⁻¹)` (`kWeight q 2 3 = q² kWeight q 1 3`), and `kmsChargeWeight q (1 + (−1)) = 1 = kWeight q 3 6`.
+
+* `vacuum6_vs_hopf_closure_distinct`: `1₆` closes to `6` unlinked unknots (`2·lk = 0`), whereas
+  `V₀²V₁` closes to `4` components with `2·lk({0,2,3}, {1}) = +2` (`lk = +1`, the Hopf link).
+* `stinespring_isometric_trace_eq`, `bflp_torus_cut_partial_trace_commRing`, and
+  `densityBornNormalized_trace_eq`: `V_BW† V_BW = 1` gives `tr(V_BW ρ_p V_BW†) = tr(ρ_p)` over
+  `[CommRing R]`. Equivalently, under the TQFT torus-cut bipartition `Σ = ∂M_baryon`
+  (`Balasubramanian–Fliss–Leigh–Parrikar 2017`, *JHEP* **04** (2017) 061) into confined baryon bulk
+  `A = {1,2,3}` (KMS weight `K_A`) and escaping colour-singlet boundary `B = {4..9}` (unweighted
+  boundary inner product `K_B = 1_B`), tracing out `B` preserves the bulk KMS state both before and
+  after any boundary isometry `U_B` (`U_Bᵀ U_B = 1`, `U_B ≠ 1`):
+  `tr_B(K_A ⊗ ρ₀) = K_A = tr_B(K_A ⊗ U_B ρ₀ U_Bᵀ)`, instantiating `LeptonClosure` (`Z_Ω = Z_L = 1`)
+  and `NineStrandHopfQuantum` (`E_Ω = 0`) simultaneously. At the density-matrix level
+  `ρ_L = N_L(q)⁻¹ (W_L P₀ W_Lᵀ)` achieves `tr(ρ_L) = 1` purely over `ℚ(q)` without square roots.
+* `stinespring_resolves_r1_vs_hopf`: on one closure-invariant rest-energy map `E` (`E(1₆) = 0` by
+  `omega_massless_of_split`, `E(V₀²V₁) = m_e`), `Z_{Ω_init} = Z_ch = 1` simultaneously satisfies
+  closure-invariant rest energy, `NineStrandHopfQuantum` (`C9-H`), `NineStrandSaddleFactorises`
+  (`C9-F`), and `Q_β = 2Λ·L(q)` (`0.781399 MeV`, `−0.119 %` on `8G·m_e`, vs `0.270400 MeV`,
+  `−65.4 %` under static `R1`).
+
+### 2. Exact `ℚ(q)` operator condition on `H₃ ⊗ H₆` vs non-unitarity (`f_L(q) < 1`) obstruction
+
+* **Seed-whitening condition (`stinespring_seed_whitening_iff`):** For `V_BW = (1_core ⊗ W_L) S₀`,
+  `V_BWᵀ V_BW = 1` holds iff `S₀ᵀ (1_core ⊗ W_Lᵀ W_L) S₀ = 1`, with exact `ℤ[q, q⁻¹]`
+  Hilbert–Schmidt Gram trace (`wl6_hilbert_schmidt_gram_trace_commRing`)
+  `tr_{W_L}(W_Lᵀ W_L) = q⁻⁸ (3q¹⁴ − 2q¹² + 2q¹⁰ + 12q⁸ − 7q⁶ + 10q⁴ − 6q² + 3)` (`= 16.0388` at
+  proton `q₀`, `15` at `q = 1`) and single-seed norm `q⁴ − q² + 1 = 1.2859`.
+* **No-go for raw braid unitarity at real `q > 1` (`no_commRing_metric_isometry_wl6MinMatrix`,
+  `no_ordered_metric_isometry_wl6MinMatrix`):** On the `15`-dimensional `W_L` (`1 ⊕ 4^{⊕2} ⊕ 6`),
+  `W_L(q) = V₀²V₁` is invertible (`wl6MinMatrix_mul_inv`), but
+  `tr(W_L⁻¹) − tr(W_L) = (3q⁴ − 4h²) − (3q⁻⁴ − 4h²) = 3(q⁴ − q⁻⁴) = 2.5775 ≠ 0` at `q₀`
+  (and on `(3,1)`, the eigenvalues have moduli `0.7522 ≠ 1` and `1.1530 ≠ 1`). Since every
+  `G`-isometry (`Mᵀ G M = G`, `G ∈ GL₁₅(R)`) forces `tr(M⁻¹) = tr(M)`, **no `q`-fixing invertible
+  metric makes raw `V₀²V₁` isometric for `q > 1`** (whereas bar conjugation `q ↦ q⁻¹` on `|q| = 1`
+  preserves `J₂(h) = !![2, h; −h, 2]` with `det = [2]_q²`, `bar_jimbo_metric_identity_commRing`).
+  Realizing `Z_ch = 1` at real `q₀` therefore genuinely requires Born/GNS state normalization; that
+  postulate replaces static `R1`.
+* **Negative KMS release under un-normalized linear `f_L(q)` (`onesided_linear_fL_reverses_kms_order`):**
+  With `Z_{Ω_init} = 1`, weighting `L` by the un-normalized linear trace `f_L(q) = tr_{W_L}(V₀²V₁)/N₆(q)`
+  gives `q² tr_{W_L}(V₀²V₁) < 3 < 15` for all `q > 1`, so `q² f_L(q₀) ∈ [0.0272, 0.1480] < 1` across
+  all four canonical normalizations `N₁..N₄` and drives the KMS release negative (`−13.49` to
+  `−7.15 MeV` on `8G·m_e`).
+
+### 3. `C9-Λ` (`8G·m_e` vs `E₀`) and 1-loop Schwinger (`1 + α/(2π)`) comparison
+
+* **Classical `q → 1` separation (`c9_lambda_vs_e0_classical_limit_commRing`, `c9_lambda_scale_hierarchy_rat`):**
+  Every `q`-regular scale `Λ = V·m_e` (including `8G·m_e = 3.744460 MeV`) gives `2Λ ln q → 0` as
+  `q → 1`, preserving classical `SU(2)` isospin degeneracy `F_n(1) = F_p(1)`. By contrast, both
+  `E₀^{(0)} = m_e/(q(q−1))` (`4.185981 MeV`, `+11.66 %`) and `E₀^{tower} = q m_e / ((q−1)(2q−1))`
+  (`4.227483 MeV`, `+12.76 %`) cancel `(q − 1)` against `ln q` to leave a non-zero `q = 1`
+  splitting `2 m_e = 1.0220 MeV ≠ 0`. Over `ℚ`, `1 < 8G < E₀^{(0)}(q₀)/m_e < E₀^{tower}(q₀)/m_e`
+  is certified without floating-point arithmetic. Selecting `V = Vol(𝓑₃) = 8G` among `q`-regular
+  constants remains open (`C9-Λ`).
+* **1-loop Schwinger slot discrimination (`schwinger_slot_discrimination_commRing`,
+  `schwinger_vs_hecke_sinh_sandwich_rat`):** Using QOU's parameter-free Form-B Bring–Schwinger root
+  `α_EM⁻¹ = 137.035999127` (`a_e^{(1)} = α/(2π) = 0.00116140973`), dressing the modular scale
+  `Λ ↦ Λ(1 + a_e^{(1)})` gives **`0.78230676 MeV` (`−34.25 ppm`, `−70.5σ`)**, internal Hopf
+  self-energy excess `ΔF + a_e^{(1)} m_e` gives `0.78199272 MeV` (`−435.7 ppm`), asymptotic
+  `m_e ↦ m_e(1 + a_e^{(1)})` moves the wrong way to `0.78080576 MeV` (`−1952.9 ppm`), and the
+  algebraic Hecke difference `8G·m_e·(q₀ − q₀⁻¹)` gives `0.78281786 MeV` (`+619.0 ppm`). No
+  derivation assigns `1 + α/(2π)` to the modular temperature `Λ`, and `−70.5σ` remains outside
+  CODATA uncertainty, so the `0.782307 MeV` figure stays **unscored**.
+
+### 4. `C9-Λ` Gaussian `ℚ(i)` regulator commensurability vs Eisenstein `ℚ(√−3)` disjointness (owner decision, Option 1)
+
+* `gaussian_torus_and_octahedral_commensurability_commRing` and
+  `gaussian_eisenstein_quadratic_disjoint_rat`: both the Borromean complement `S³ \ 𝓑₃` (built
+  from `2` ideal regular octahedra = `8` right-angled ideal tetrahedra of shape `i ∈ ℚ(i)` with
+  dihedral cross-ratios `(i, (1+i)/2, 1+i) ⊂ ℚ(i)`, hyperbolic volume `8 D₂(i) = 8 L(2, χ₋₄) = 8G`,
+  and square `ℤ[i]` cusps of discriminant `Δ = −4`) and the square Hopf base torus `ℂ / ℤ[i]`
+  (`det !![1, 0; 0, 1] = 1`) live over `ℚ(i)`. By contrast, the regular ideal tetrahedron volume
+  `V_tet = D₂(e^{iπ/3}) = 1.01494161…` lives in the Bloch group `𝓑(ℚ(√−3))` (`X² + X + 1 = 0`,
+  discriminant `Δ = −3`). Over `ℚ` (`0 Real.*`), `∀ r : ℚ, −3 ≠ −4 r²` and no `z ∈ ℚ(i)` satisfies
+  `z² = −3` or `z² + z + 1 = 0`, explaining algebraically why `V_tet` does not enter `C9-Λ`
+  (counterfactual `8 V_tet` gives `0.86585 MeV`, `+10.68 %`; `6 V_tet` gives `0.64939 MeV`,
+  `−16.99 %`). Per owner ruling, the `ACCURACY.md` `0.781399 MeV` row remains **Conditional**.
+
+### 5. Weyl-balanced finite-`q₀` quantum dilogarithm arms — unscored diagnostics, zero circular `ℐ₉` (owner decision, Option 2)
+
+Evaluating `Q_{β⁻} = 2 (8 G_q m_e) ln q₀` at `85 dps` on the proton pin using the Weyl-balanced
+compact quantum dilogarithm `Ψ_{q₀}(i) = ∏_{r≥0} (1 − i q₀^{-(r+1/2)})⁻¹` (verified to `< 10⁻⁸⁵`
+between the `arctan` product sum and the `q`-harmonic series, with **zero** circular `ℐ₉` factor):
+
+| Finite-`q₀` dilogarithm arm | `G_q(q₀)` | `Q_{β⁻}` (MeV) | Rel. error | Status |
+|---|---:|---:|---:|---|
+| Weyl-balanced, `2 sinh(τ/2)`-normalized (`q₀^{1/2} − q₀^{-1/2}`) | `0.9161541678` | `0.78156011` | `−0.0989 %` (`−988.6 ppm`) | **Unscored diagnostic** (pending `M_tower` normalization pin) |
+| Classical `q₀ → 1` limit (`G = L(2, χ₋₄)`) | `0.9159655942` | `0.78139924` | `−0.1194 %` (`−1194.1 ppm`) | **Conditional** (`C9-F`, `C9-H`, `C9-Λ`) |
+| Weyl-balanced, `τ`-normalized (`τ = ln q₀`) | `0.9157387098` | `0.78120568` | `−0.1442 %` (`−1441.7 ppm`) | **Unscored diagnostic** (pending `M_tower` normalization pin) |
+| Unshifted asymmetric `PExp_{r≥0}(i; q₀⁻¹)` (`Im`, `2 sinh(τ/2)` / `q₀ − 1`) | `0.957828` / `1.009125` | `0.81711` / `0.86087` | `+4.45 %` / `+10.04 %` | **Refuted** (`O(τ)` Euler–Maclaurin endpoint drift) |
+| Unshifted asymmetric `|ln PExp_{r≥0}(i; q₀⁻¹)|` (`2 sinh(τ/2)` / `sinh τ`) | `0.983730` / `0.985069` | `0.83921` / `0.84035` | `+7.27 %` / `+7.42 %` | **Refuted** (straddles `0.8398 MeV`, `+7.34 %`; mixes `Re ≠ 0` + `O(τ)` drift) |
+
+### 6. Fifteen-strand `³H → ³He + e⁻ + ν̄ₑ` mirror-doublet reduction (owner decision, Option 3)
+
+* `k3ReducedLaplacian_det_and_full_det_zero`, `mirror_doublet_k3_strong_tellegen_eq`, and
+  `fifteen_strand_tritium_qbeta_reduction`: on the `K₃` three-nucleon triangle over `[CommRing R]`,
+  `³H(nnp)` (`2 np + 1 nn`) and `³He(ppn)` (`2 np + 1 pp`) under strong charge symmetry
+  `χ_pp^{strong} = χ_nn^{strong}` share the exact reduced `2 × 2` Kirchhoff–Tellegen Laplacian and
+  spanning-tree determinant `χ_np (2 χ_nn + χ_np)` (`ΔB_{strong+Tellegen} ≡ 0`). Consequently, the
+  15-strand tritium endpoint reduces algebraically to
+  `Q_{β⁻}(³H) = Q_{β⁻}^{(9)}(n) − ΔE_{Coul}(³He − ³H)`.
+* At `85 dps` (`tritium_qbeta_classical_coulomb_rat`), `781.39924 − 763.76 = 17.63924 keV` (`17.64 keV`,
+  and `781.39924 − 763.75488 = 17.64436 keV` using the exact vendored AME2020 mirror split
+  `B(³H) − B(³He) = 763.75488 keV`, vs measured atomic `18.592 keV`). Because `ΔB_{strong+Tellegen}`
+  cancels identically, the `−0.94 keV` offset is inherited entirely from the single 9-strand vertex,
+  while closing `763.76 keV` from zero-fit 3D nuclear Coulomb geometry remains open.
