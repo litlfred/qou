@@ -7,7 +7,7 @@ priority: high
 tags:
     - constructive
 created_at: 2026-11-27T14:50:12Z
-updated_at: 2026-12-02T02:09:26Z
+updated_at: 2026-12-02T06:10:58Z
 ---
 
 Owner request (Carl/litlfred, 2026-11-27, verbatim): "open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic"
@@ -91,3 +91,9 @@ Progress update (post-merge, 2026-12-01T20:35:50Z): Batch W3c landed in PR #1081
 
 
 - **2026-12-02T02:09Z (`merge-steward`):** Landed **`PR #10830`** (`qou-6rl2` `completed`: `MathlibExt/Electrical/ConstructiveStrataClassification.lean` + Networks §6 `sec:constructive-strata-electrical-networks` + `MathlibExt/*` **`8 -> 0`** sweep driving outside-boundary `NEW` **`46 -> 38`** (`-8` drops), `3e8d885757e7` -> **`864ff2754ed927c4b31cb3291b569a58c3764109`**, `rebase`, `run-validate.ts`, `.jsonld` delta, `QOUBlocks: 923` & `merge:guard 10830` `PASS`).
+
+
+- **2026-12-02T05:42Z (`merge-steward`):** Landed **`PR #10832`** (`S04`, `4a445a3f4d1b` -> **`869c505eb67fdef475dc571fdd69e68b6dddb8f7`**, `merge`): completed `DP-2` (`qou-a2ea`, `GmFormalExp.lean` `[CommRing A]`) & `DP-3` (`qou-vipn`, `ToddDilogExpansion.lean` `[CommRing R]` + `dyadicToddInt`), wired `divided_powers.py` + `mu_p_sigma235_borel_resummation_probe.py` + 90-dps `divided-power-todd-exact-recurrence-probe.witness.json`, and completed Wave 4a `QOU/Observations` `18 -> 0` sweep (outside-boundary `38 -> 20`).
+
+
+- **2026-12-02T06:08Z (`merge-steward`):** Landed **`PR #10838`** (`S13`, `5ea01347243e` -> **`6238c8c1e3656ebf20381dd3856ace8ef35f0e62`**, `merge`): completed `DP-6` (`qou-yn6b`, Formal Borel Divided-Power Basis) and Wave 4d `QOU/MassTheory` `11 -> 0` sweep (driving total outside-boundary `20 -> 9` across the entire repo!).

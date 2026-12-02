@@ -7,7 +7,7 @@ priority: critical
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:54Z
-updated_at: 2026-12-01T22:32:54Z
+updated_at: 2026-12-02T06:10:54Z
 ---
 
 Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.
@@ -52,3 +52,6 @@ Applicability review: ~36 stale in-progress children reset to todo (claims were 
   5. **`PR #10804`** (`749e4fd25a50` -> **`18df0a5863fc68a115f8e8324888c0c24a0f55d9`**): Child D `qou-94jv` `completed` (`whole_nucleus_weight_state_probe` $K_3/K_4$ loop routing + `owner-rulings.md` rescue; follow-up Child G `qou-rmkn` minted).
   6. **`PR #10824`** (`17e4fbc0312e` -> **`eabac6f6f8347f6492b4df4f7f048b43bcbb1878`**): `/en/beans/` & `/en/accuracy/` link fixes.
   7. **`PR #10825`** (`1b18de02c6bd` -> **`b592952fd42fb7beef15ee3a6f8338ed088acd8b`**): Child E `qou-bb5h` `completed` (`GammaGammaEndpointSelection.lean` & Hopf meson $\sigma_0^{\pm 2}$; superseded draft `#10153` closed). All 6 initial child beans (`A..F`) of `qou-ijm3` are now `completed`!
+
+
+- **2026-12-02T05:40Z (`merge-steward`):** Landed **`PR #10831`** (Child H `qou-mpzw` `completed`: `MathlibExt/Electrical/TopologicalFoldingRebound.lean` + `QOU/Core/ElectricalFoldingRebound.lean` + `high-energy-impact-folding-rebound` in Chapter 6 + 80-dps proton witness + `mtower-colour-fidelity.witness.json` refresh + `ACCURACY.md` Table 3.6, `cec404b891e5` -> **`2d3540c8cc9f264e17660a521a3ace7c3bcf2cd6`**, `rebase`).

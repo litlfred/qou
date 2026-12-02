@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-12-02T02:09:26Z
+updated_at: 2026-12-02T06:11:00Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -329,3 +329,21 @@ Handover update (2026-12-01T19:46:51Z, Merge Steward S05 post-quota-reset): Resu
 
 
 - **2026-12-02T02:09Z (`merge-steward`):** Landed **`PR #10830`** (`qou-6rl2` `completed`: `MathlibExt/Electrical/ConstructiveStrataClassification.lean` + Networks §6 `sec:constructive-strata-electrical-networks` + `MathlibExt/*` **`8 -> 0`** sweep driving outside-boundary `NEW` **`46 -> 38`** (`-8` drops), `3e8d885757e7` -> **`864ff2754ed927c4b31cb3291b569a58c3764109`**, `rebase`, `run-validate.ts`, `.jsonld` delta, `QOUBlocks: 923` & `merge:guard 10830` `PASS`).
+
+
+- **2026-12-02T05:40Z (`merge-steward`):** Landed **`PR #10831`** (Child H `qou-mpzw` `completed`: `MathlibExt/Electrical/TopologicalFoldingRebound.lean` + `QOU/Core/ElectricalFoldingRebound.lean` + `high-energy-impact-folding-rebound` in Chapter 6 + 80-dps proton witness + `mtower-colour-fidelity.witness.json` refresh + `ACCURACY.md` Table 3.6, `cec404b891e5` -> **`2d3540c8cc9f264e17660a521a3ace7c3bcf2cd6`**, `rebase`).
+
+
+- **2026-12-02T05:49Z (`merge-steward`):** Landed **`PR #10835`** (Child I `qou-clkh` `completed`, `Closes #10834`: `QOU/Nuclear/ThreeDimTetrahedralVsOneDimChainSaturation.lean` + `tetrahedral-simplicial-network-saturation` monograph blocks + 85-dps `AME2020` benchmark witness + `ACCURACY.md` `41` rows, `2d1c90832766` -> **`f9840a31d9f01ad36c743984bfa2fa2fc0049cab`**, `merge`).
+
+
+- **2026-12-02T05:50Z (`merge-steward`):** Landed **`PR #10837`** (`S07`, `8ff62c8887a7` -> **`49a44830887b2f65d2558c59456bd84bbdb815c2`**, `rebase`): restored `Paper PDF` LaTeX build across all 5 Folio papers (29 bare-`_`/`^` bib titles escaped, per-paper `$OUT` cleanup in `scripts/build-paper-pdf.sh`, curly-quote cleanup).
+
+
+- **2026-12-02T05:52Z (`merge-steward`):** Landed **`PR #10836`** (`S03`, `e3774b072d53` -> **`a3c680763ae7da394c79cdffc12b0b64ef79c45a`**, `rebase`): Chapter 0 `Introduction` overhaul (`A1-A4`) synced to 3D tetrahedral network (`4.8%` median across `2,542` nuclides) + One-Voice Timeless-Present audits & skills.
+
+
+- **2026-12-02T06:08Z (`merge-steward`):** Landed **`PR #10838`** (`S13`, `5ea01347243e` -> **`6238c8c1e3656ebf20381dd3856ace8ef35f0e62`**, `merge`): completed `DP-6` (`qou-yn6b`, Formal Borel Divided-Power Basis) and Wave 4d `QOU/MassTheory` `11 -> 0` sweep (driving total outside-boundary `20 -> 9` across the entire repo!).
+
+
+- **2026-12-02T06:10Z (`merge-steward`):** Landed **`PR #10839`** (Child G `qou-rmkn` `completed` — all `9/9` children `A..I` of `qou-ijm3` now `completed`!: `QOU/Nuclear/TetrahedronPlaquetteAndSpectralBindingBridge.lean` + 85-dps $K_4$ colour-tower probe + `ACCURACY.md` `26` witnesses, `0f93880c2eeb` -> **`dd763bc8c968ddee1b9e85987a3002224ce85611`**, `merge`).

@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:56Z
-updated_at: 2026-12-02T01:29:04Z
+updated_at: 2026-12-02T06:10:59Z
 ---
 
 Standard-Model / eightfold-way derivation and physics-claim scope audits.
@@ -22,3 +22,12 @@ Standard-Model / eightfold-way derivation and physics-claim scope audits.
 - **2026-12-02 (`00:38Z`):** Added Child H **`qou-mpzw`** (`S06`, high-energy impact topological folding & stiffened rebound) under Epic **`qou-ijm3`**.
 
 - **2026-12-02 (`01:25Z`):** Added Child I **`qou-clkh`** (`S08`, 3D $q$-tetrahedral electrical-Stokes simplicial binding network $A = 2..238$) under Epic **`qou-ijm3`**.
+
+
+- **2026-12-02T05:44Z (`merge-steward`):** Landed **`PR #10833`** (`S07`, `cae70a1d39b2` -> **`04dcc49645c437fbe01b23cf9a1d91f4f2bf5ca3`**, `merge`): `QOU/Core/HuygensQGeodesicAndTetrahedralReggeBridge.lean` + Monograph Section 7 (`sec:huygens-q-geodesic-belt-folding` in `quantum-networks-and-entanglement`, `0 sorry`, `0` `ℝ`/`ℂ` imports).
+
+
+- **2026-12-02T05:49Z (`merge-steward`):** Landed **`PR #10835`** (Child I `qou-clkh` `completed`, `Closes #10834`: `QOU/Nuclear/ThreeDimTetrahedralVsOneDimChainSaturation.lean` + `tetrahedral-simplicial-network-saturation` monograph blocks + 85-dps `AME2020` benchmark witness + `ACCURACY.md` `41` rows, `2d1c90832766` -> **`f9840a31d9f01ad36c743984bfa2fa2fc0049cab`**, `merge`).
+
+
+- **2026-12-02T06:10Z (`merge-steward`):** Landed **`PR #10839`** (Child G `qou-rmkn` `completed` — all `9/9` children `A..I` of `qou-ijm3` now `completed`!: `QOU/Nuclear/TetrahedronPlaquetteAndSpectralBindingBridge.lean` + 85-dps $K_4$ colour-tower probe + `ACCURACY.md` `26` witnesses, `0f93880c2eeb` -> **`dd763bc8c968ddee1b9e85987a3002224ce85611`**, `merge`).
