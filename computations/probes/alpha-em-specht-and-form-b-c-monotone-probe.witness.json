@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-02T21:32:16.716917+00:00",
-  "commitSha": "c5ab0394036153d088a1645b837552574a6f8d81",
+  "computedAt": "2026-12-02T21:50:59.616552+00:00",
+  "commitSha": "89bd0842e515ca7b3231c9804bf018ce6f7f30aa",
   "assertions": [
     {
       "name": "specht_30_plus_42_plancherel_and_classical_90_classification",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 588,
+  "durationMs": 736,
   "computation": "alpha-em-specht-and-form-b-c-monotone-probe",
   "scriptFile": "alpha_em_specht_and_form_b_c_monotone_probe.py",
   "scriptHash": "59748de6c561",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "89bd0842e515ca7b3231c9804bf018ce6f7f30aa",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
