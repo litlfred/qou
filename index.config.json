@@ -143,7 +143,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "04c352cf0899c27b299be5d249eb18bb30c9769b",
+          "ref": "4619eb89fad6c889bf775ac86e40ea15dad9c895",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -158,9 +158,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-29",
-              "ref": "04c352cf0899c27b299be5d249eb18bb30c9769b",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 20: re-pin to current mains (sci#256 snapshot bars without Pillow)."
+              "on": "2026-12-01",
+              "ref": "4619eb89fad6c889bf775ac86e40ea15dad9c895",
+              "evidence": "litlfred 2026-12-01 17:07 EST UI feedback (\"the 'what is stuck' block is really long should show 3-4 w/ show more. same for other blocks\"; \"what is stuck should have filters for the badges it shows\"; \"bean pages like this ugly and not nice like main visualizer even through similar data. https://litlfred.github.io/qou/en/beans/qou-dk7p/\") and standing approval (litlfred 2026-11-28T22:50Z: \"repin as needed\"). Re-pins cat-harness to #1447 (4619eb89fad6) and cat-harness-tools to #2598 (45d8c728dc34)."
             }
           }
         }
@@ -171,7 +171,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "8a7188ff6ec0085911656659922aecce83cfbc72",
+          "ref": "45d8c728dc345e753bfedfb0081635001b9b5a3a",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -190,8 +190,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-01",
-              "ref": "8a7188ff6ec0085911656659922aecce83cfbc72",
-              "evidence": "litlfred 2026-12-01 ~09:10Z, typed in the coordinator session: \"927 go, 1B, 2\" then \"2b\". Re-pins cat-harness-tools to #2595, which implements 1B (value nodes in values.jsonld mint no IRI) and 2B (a doc shell leaves out the host's provenance logs)."
+              "ref": "45d8c728dc345e753bfedfb0081635001b9b5a3a",
+              "evidence": "litlfred 2026-12-01 17:07 EST UI feedback (\"the 'what is stuck' block is really long should show 3-4 w/ show more. same for other blocks\"; \"what is stuck should have filters for the badges it shows\"; \"bean pages like this ugly and not nice like main visualizer even through similar data. https://litlfred.github.io/qou/en/beans/qou-dk7p/\") and standing approval (litlfred 2026-11-28T22:50Z: \"repin as needed\"). Re-pins cat-harness to #1447 (4619eb89fad6) and cat-harness-tools to #2598 (45d8c728dc34)."
             }
           }
         }
