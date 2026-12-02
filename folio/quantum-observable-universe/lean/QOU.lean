@@ -2664,3 +2664,5 @@ import QOU.Nuclear.NeutronProtonIsospinTwoRowBridge
 import QOU.BraidsAndKnots.BlockMultiplicativityVFree
 import QOU.Nuclear.KirchhoffTellegenLightBinding
 import QOU.Nuclear.CKMWebPortCapAndModeSum
+import QOU.StandardModel.AlphaEmSpechtHookExclusion90
+import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
