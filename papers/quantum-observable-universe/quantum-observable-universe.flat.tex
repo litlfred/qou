@@ -329,7 +329,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/ef0d0df7276d9d006ae13200314d00af9c5a5630}{\texttt{ef0d0df72}})}
+\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/7ac60c7a3b7a3453e4882e91b72ca8c9c4eda1ce}{\texttt{7ac60c7a3}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -348,7 +348,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/ef0d0df7276d9d006ae13200314d00af9c5a5630}{\texttt{ef0d0df72}})}
+{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/7ac60c7a3b7a3453e4882e91b72ca8c9c4eda1ce}{\texttt{7ac60c7a3}})}
 \end{center}
 
 \vspace{0.8em}
@@ -32271,7 +32271,57 @@ non-degenerate form), or that the antecedent is established (the
 fibre-categorical premise is open). $\blacksquare$
 \end{proof}
 
-\phantomsection\label{rem:h3-markov-wenzl-weights-context}\phantomsection\label{rem:convention-d-chirality-side}\phantomsection\label{rem:trace-ledger}\phantomsection\label{rem:categorical-trace-is-the-markov-trace}\begin{proposition}[{Minimum-Frobenius-norm collapse $T_\beta = S \cdot 1$ on $H_n(R, q)$}]
+\phantomsection\label{rem:h3-markov-wenzl-weights-context}\phantomsection\label{rem:convention-d-chirality-side}\phantomsection\label{rem:trace-ledger}\phantomsection\label{rem:categorical-trace-is-the-markov-trace}\begin{proposition}[{Tensor-picture diagonal-insertion expansion and $\varepsilon$-adic jet truncation}]
+  \label{prop:diagonal-insertion-trace-expansion}
+  \blockannot[compiled]{prop:diagonal-insertion-trace-expansion}{QOU.MassTheory.trace_insertion_truncation_mod_eps_pow}{quantum-observable-universe/mass-theory/diagonal-insertion-trace-expansion.md}
+  \uses{prop:markov-trace-frobenius-selection, rem:categorical-trace-is-the-markov-trace}
+Let $R$ be a commutative ring, $q \in R^{\times}$ a unit with skein parameter $h = q - q^{-1}$, and $A$ a (not necessarily commutative) $R$-algebra equipped with an $R$-linear trace $\tau \colon A \to R$ and pivotal weight $K \in A$.
+
+\begin{enumerate}
+  \item \textbf{Division-free $R$-matrix decomposition.} On $V \otimes V \cong R^{4}$ in the ordered basis $(\vert 00\rangle, \vert 01\rangle, \vert 10\rangle, \vert 11\rangle)$, the Hecke braiding matrix decomposes as $\check{R}(q) =\allowbreak{} P_{\mathrm{swap}} +\allowbreak{} \Delta(q)$ with $\Delta(q) =\allowbreak{} \mathrm{diag}(q -\allowbreak{} 1, 0, h, q -\allowbreak{} 1)$, $\Delta(1) = 0$, $(\check{R}(q) -\allowbreak{} q \cdot 1)(\check{R}(q) +\allowbreak{} q^{-1} \cdot 1) =\allowbreak{} 0$, and cleared pivotal trace $\mathrm{Tr}(q^{2} K^{\otimes 2} \check{R}(q)) =\allowbreak{} q^{3}(1 +\allowbreak{} q^{2})$ \cite{jones1987,reshetikhin-turaev1990}. When $q = 1 + \varepsilon$,
+\end{enumerate}
+
+\[
+  \Delta(1 + \varepsilon) \;=\; \varepsilon\,\mathrm{diag}(1, 0, 2, 1) \;+\; \varepsilon^{2}\,\mathrm{diag}(0, 0, -1, 0) \;+\; \varepsilon^{3}\,\mathrm{diag}(0, 0, q^{-1}, 0) .
+\]
+
+\begin{enumerate}
+  \item \textbf{Ordered subset-deletion expansion and $\varepsilon$-adic truncation.} For any $L \in \mathbb{N}$ and factor pairs $(P_j, D_j) \in A \times A$ ($0 \le j < L$), define the subset-insertion word $W_S(P, D) =\allowbreak{} \prod_{j=0}^{L-1} F_{j,S}$ with $F_{j,S} = D_j$ if $j \in S$ and $F_{j,S} = P_j$ if $j \notin S$. Then
+\end{enumerate}
+
+\[
+  \tau\!\left(K \prod_{j=0}^{L-1} (P_j + D_j)\right) \;=\; \sum_{S \subseteq \{0,\dots,L-1\}} \tau\bigl(K\,W_S(P, D)\bigr) .
+\]
+
+When $D_j = \varepsilon \widetilde{D}_j$ for all $j$, every subset $S$ satisfies $W_S(P, \varepsilon\widetilde{D}) =\allowbreak{} \varepsilon^{\vert S\vert } W_S(P, \widetilde{D})$, and for every $k \in \mathbb{N}$ there exists $r_k \in R$ such that
+
+\[
+  \tau\!\left(K \prod_{j=0}^{L-1} (P_j + \varepsilon \widetilde{D}_j)\right) \;-\; \sum_{\substack{S \subseteq \{0,\dots,L-1\} \\ |S| \le k}} \varepsilon^{|S|}\,\tau\bigl(K\,W_S(P, \widetilde{D})\bigr) \;=\; \varepsilon^{k+1}\,r_k .
+\]
+
+\begin{enumerate}
+  \item \textbf{Coordinate conversions and live interleaved nuclear jet coefficients.} Whenever $(1 - \hbar_q)(1 + \varepsilon) = 1$ in $R$, the $\varepsilon$-jet $\Delta\mathrm{tr} =\allowbreak{} \sum_{j \ge 0} a_j \varepsilon^j$ of $\Delta\mathrm{tr} =\allowbreak{} \mathrm{tr}_M(W_{\mathrm{free}}) -\allowbreak{} \mathrm{tr}_M(W_{\mathrm{atom}})$ (\hyperref[rem:categorical-trace-is-the-markov-trace]{the categorical Markov trace}) converts to the $\hbar_q$-jet $\sum_{k \ge 0} c_k^{(\hbar)} \hbar_q^k$ and quotient jet $(\Delta\mathrm{tr} -\allowbreak{} a_0)/\hbar_q =\allowbreak{} \sum_{k \ge 1} b_k \varepsilon^{k-1}$ via
+\end{enumerate}
+
+\[
+  c_k^{(\hbar)} \;=\; \sum_{j=1}^{k} \binom{k - 1}{j - 1} a_j , \qquad b_k \;=\; a_{k-1} + a_k \quad (k \ge 2), \qquad c_3^{(\hbar)} - b_3 \;=\; a_1 + a_2 \;=\; c_2 .
+\]
+
+On the canonical interleaved nucleon words through $A = 6$, the exact rational coefficients are dyadic for all $k \le 3$: for $(\mathrm{pp}, {}^{2}\mathrm{H}, \mathrm{nn}, {}^{3}\mathrm{H}, {}^{3}\mathrm{He}, {}^{4}\mathrm{He}, {}^{5}\mathrm{He}, {}^{5}\mathrm{Li}, {}^{6}\mathrm{He}, {}^{6}\mathrm{Li})$, one has $c_2 =\allowbreak{} (\tfrac{33}{32}, \tfrac{25}{32}, \tfrac{1}{16}, \tfrac{99}{128}, \tfrac{157}{128}, \tfrac{439}{512}, \tfrac{1001}{2048}, \tfrac{719}{1024}, \tfrac{2287}{8192}, \tfrac{1489}{4096})$ and $b_3 =\allowbreak{} (\tfrac{67}{16}, \tfrac{43}{8}, \tfrac{27}{4}, \tfrac{101}{16}, \tfrac{839}{128}, \tfrac{1329}{256}, \tfrac{6393}{2048}, \tfrac{17445}{4096}, \tfrac{3487}{2048}, \tfrac{38167}{16384})$, whereas at $k = 4$ the flavour-split shift $\delta(q) = (q - 1)^2(1 - q^{-4})/3$ introduces a factor of $3$ into denominators of mixed-species words ($b_4({}^{4}\mathrm{He}) =\allowbreak{} \tfrac{43079}{6144}$) \cite{kassel1995}.
+\end{proposition}
+
+\begin{proof}[{Proof of Tensor-picture diagonal-insertion expansion and $\varepsilon$-adic jet truncation}]
+  \label{prf:diagonal-insertion-trace-expansion}
+  \blockannot[compiled]{prf:diagonal-insertion-trace-expansion}{QOU.MassTheory.hbar_jet_cubic_from_eps}{quantum-observable-universe/mass-theory/diagonal-insertion-trace-expansion-proof.md}
+  \uses{prop:diagonal-insertion-trace-expansion}
+For (1), using $q \cdot q^{-1} = 1$ in $R$, direct $4 \times 4$ matrix multiplication on the basis $(\vert 00\rangle, \vert 01\rangle, \vert 10\rangle, \vert 11\rangle)$ yields $(\check{R}(q) -\allowbreak{} q \cdot 1)(\check{R}(q) +\allowbreak{} q^{-1} \cdot 1) =\allowbreak{} 0$ because the $(\vert 01\rangle, \vert 10\rangle)$ block has trace $h = q - q^{-1}$ and determinant $-1$, while the $\vert 00\rangle$ and $\vert 11\rangle$ entries equal $q$. Multiplying by $q^{2} K^{\otimes 2} =\allowbreak{} \mathrm{diag}(1, q^2, q^2, q^4)$ gives diagonal entries $(q, 0, q^2 h, q^5)$ whose sum is $q + q^3 - q + q^5 = q^3(1 + q^2)$. Substituting $q = 1 + \varepsilon$ into $(1 +\allowbreak{} \varepsilon)(2\varepsilon -\allowbreak{} \varepsilon^2) +\allowbreak{} \varepsilon^3 =\allowbreak{} (1 +\allowbreak{} \varepsilon)^2 -\allowbreak{} 1 =\allowbreak{} q^2 -\allowbreak{} 1$ and multiplying by $q^{-1}$ yields $h =\allowbreak{} 2\varepsilon -\allowbreak{} \varepsilon^2 +\allowbreak{} \varepsilon^3 q^{-1}$, establishing the $\varepsilon$-jet decomposition of $\Delta(1 + \varepsilon)$.
+
+For (2), expand $\prod_{j \in l} (P_j + D_j)$ by induction on any duplicate-free index list $l$. The empty product equals $1 = W_{\emptyset}$. For $a :: l'$ with $a \notin l'$, left-distributing $(P_a + D_a)$ splits the powerset of $\{a\} \cup l'$ into subsets $T \subseteq l'$ (with head factor $P_a$) and subsets $\{a\} \cup T$ (with head factor $D_a$); since $a \notin l'$, membership of every $x \in l'$ is unchanged upon inserting $a$. Specialising to $l = [0, \dots, L-1]$ and applying left multiplication by $K$ and $R$-linearity of $\tau$ gives the subset-sum formula. When $D_j = \varepsilon \widetilde{D}_j$, centrality of the $R$-action in the $R$-algebra $A$ pulls one factor of $\varepsilon$ from each of the $\vert S\vert $ positions in $S$, giving $W_S(P, \varepsilon\widetilde{D}) =\allowbreak{} \varepsilon^{\vert S\vert } W_S(P, \widetilde{D})$. Partitioning the powerset at $\vert S\vert  \le k$ and factoring $\varepsilon^{\vert S\vert } =\allowbreak{} \varepsilon^{k+1}\,\varepsilon^{\vert S\vert -k-1}$ from every term with $\vert S\vert  \ge k + 1$ produces the explicit remainder $r_k \in R$.
+
+For (3), the relation $(1 - \hbar_q)(1 + \varepsilon) = 1$ implies $\varepsilon -\allowbreak{} \hbar_q -\allowbreak{} \hbar_q \varepsilon =\allowbreak{} 0$, hence $\varepsilon =\allowbreak{} \hbar_q(1 +\allowbreak{} \varepsilon)$. Iterating $k$ times yields $\varepsilon =\allowbreak{} \sum_{m=1}^{k} \hbar_q^m +\allowbreak{} \hbar_q^{k+1}(1 +\allowbreak{} \varepsilon)$, and expanding $\varepsilon^j =\allowbreak{} \hbar_q^j (1 -\allowbreak{} \hbar_q)^{-j} \equiv\allowbreak{} \sum_{k \ge j} \binom{k-1}{j-1} \hbar_q^k$ collects the $\hbar_q^k$ coefficient $c_k^{(\hbar)} =\allowbreak{} \sum_{j=1}^{k} \binom{k-1}{j-1} a_j$. Similarly, $\hbar_q^{-1} \varepsilon =\allowbreak{} 1 +\allowbreak{} \varepsilon$ gives $(\Delta\mathrm{tr} -\allowbreak{} a_0)/\hbar_q =\allowbreak{} (1 +\allowbreak{} \varepsilon)\sum_{j \ge 1} a_j \varepsilon^{j-1} =\allowbreak{} a_1 +\allowbreak{} \sum_{k \ge 2} (a_{k-1} +\allowbreak{} a_k)\varepsilon^{k-1}$. Evaluating the finite subset sum over $\vert S\vert  \le 3$ (and $\vert S\vert  \le 4$ for $A \le 4$) on the canonical interleaved braids yields the stated rational tables.
+\end{proof}
+
+\phantomsection\label{rem:diagonal-insertion-cycle-factorization-convergence}\begin{proposition}[{Minimum-Frobenius-norm collapse $T_\beta = S \cdot 1$ on $H_n(R, q)$}]
   \label{prop:t-beta-markov-frobenius-collapse}
   \blockannot[compiled]{prop:t-beta-markov-frobenius-collapse}{QOU.QBeta.MarkovFrobeniusCollapse.t_beta_collapse}{quantum-observable-universe/mass-theory/t-beta-markov-frobenius-collapse.md}
   \uses{prop:markov-trace-frobenius-selection}
