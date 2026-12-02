@@ -68,5 +68,13 @@ export default chapter({
         "reeb-hodge-continuum-maxwell-limit-proof",
       ],
     }),
+    section({
+      title: "Constructive base-ring strata of the network calculus",
+      label: "sec:constructive-strata-electrical-networks",
+      blocks: [
+        "electrical-network-constructive-strata",
+        "electrical-network-constructive-strata-proof",
+      ],
+    }),
   ],
 });
