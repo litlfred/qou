@@ -100,6 +100,8 @@ export default chapter({
         "staged-surreal-lawvere-cuts",
         "stern-brocot-lawvere-cuts",
         "stern-brocot-lawvere-cuts-proof",
+        "homogeneous-lawvere-eudoxus-surreal-cuts",
+        "homogeneous-lawvere-eudoxus-surreal-cuts-proof",
         "all-orders-saddle-and-knot-cut-separation",
         "garoufalidis-zagier-torsion-denominators",
         "denominator-free-commring-formulations",
