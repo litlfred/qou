@@ -15,6 +15,7 @@ export default algorithm({
     "def:hecke-normal-form",
     "prop:markov-trace-axiomatic-closed-form",
     "prop:wedderburn-trace-identity",
+    "prop:block-multiplicativity-v-free",
   ],
   cites: [
     "bokut2001",
