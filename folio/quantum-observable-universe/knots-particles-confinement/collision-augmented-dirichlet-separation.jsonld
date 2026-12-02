@@ -33,5 +33,6 @@
   ],
   "leanRef": "qou:QOU.Confinement.collision_augmented_dirichlet_separation",
   "text": "collision-augmented-dirichlet-separation.md",
+  "leanSource": "collision-augmented-dirichlet-separation.lean",
   "provenance": "authored"
 }
