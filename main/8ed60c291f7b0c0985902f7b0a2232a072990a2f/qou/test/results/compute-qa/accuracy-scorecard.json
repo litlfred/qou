@@ -1,0 +1,19 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "accuracy-scorecard",
+  "node": "Task_Staleness",
+  "title": "Observational accuracy scorecard drift & witness gate",
+  "verdict": "fail",
+  "reason": "gate exited 1",
+  "mode": "strict",
+  "exit_codes": [
+    0,
+    1
+  ],
+  "seconds": 14.1,
+  "output_sha256": "19c66539c2887b2bd9490e365f69cd2265abeaf6ad1f47ad661d445c2bf8dced",
+  "output_head": "PASS accuracy-scorecard: ACCURACY.md and the accuracy-dashboard block byte-identical to 80-dps render (27 upstream inputs verified, 0 hygiene leaks, README.md linked, 1.2s)\nSELFTEST PASS: clean fixture + 5 defect classes (scorecard drift, dashboard drift, hygiene, README link, witness failure) verified.\nFAIL accuracy-scorecard:\n  - ACCURACY.md is out of date with upstream witnesses/template (run `python3 scripts/generate-accuracy-scorecard.py --write`)\nFAIL accuracy-scorecard:\n  - folio/quantum-observable-universe/authors-note/accuracy-dashboard.md is out of date with upstream witnesses/template (run `python3 scripts/generate-accuracy-scorecard.py --write`)\nFAIL accuracy-scorecard:\n  - ACCURACY.md:421: forbidden internal-convention-label token `Convention C`\nFAIL accuracy-scorecard:\n  - ACCURACY.md:421: dimensional `105.658397811 MeV` quotes 12 significant digits (> 11 CODATA m_e precision ceiling; bean qou-zufe)\nFAIL accuracy-scorecard:\n  - README.md does not contain an authored markdown link to `ACCURACY.md` outside `<!-- folio:* -->` blocks\nFAIL accuracy-scorecard:\n  - witness gate failed (`allPassed != True`): computations/u1-hypercharge-assignment.witness.json",
+  "counts": {
+    "fail": 1
+  }
+}
