@@ -2,13 +2,14 @@
 # qou-b86f
 title: 'Divided-power translation: move ℝ / ℚ-field statements to a commutative ring R'
 status: scrapped
-type: milestone
+type: epic
+parent: qou-ifwe
 priority: high
 tags:
     - constructive
     - divided-powers
 created_at: 2026-11-29T14:24:07Z
-updated_at: 2026-12-01T22:32:58Z
+updated_at: 2026-12-02T10:49:17Z
 ---
 
 Owner request (litlfred, 2026-11-29, verbatim): "also plan to see what this lets us move from \R real, \Q k field to R comm ring. it is another stranflation milestone with worktiems i want under beans dashboard show". Earlier the same day: "for reader should often put divided powers then exp() version so they are more comfortable" and "move as much as possible to commm ring R pre archmedian".
@@ -24,3 +25,5 @@ Nothing here is a ruling on content. Each child that edits an existing file wait
 
 ## 2026-12-01 (`17:07 EST`) — Consolidated into `qou-ifwe`
 Per owner directive (*"combine the two milestones: Constructive strata ... / Divided-power translation ... / prioritize to work on gaps"*), all 12 child epics/tasks (['qou-w8fg', 'qou-g48s', 'qou-wka6', 'qou-a2ea', 'qou-vipn', 'qou-xd62', 'qou-n730', 'qou-yn6b', 'qou-5h99', 'qou-u1xy', 'qou-gp24', 'qou-dfrg']) were re-parented onto **`qou-ifwe`** (*Constructive strata & divided-power translation — isolate choice, Zorn, EM & noncomputable defs and move R/Q statements to CommRing R*), and `qou-b86f` is marked `scrapped` so `/en/beans/` displays a single unified milestone.
+
+Hierarchy cleanup (2026-12-02T10:49:17Z): demoted from top-level `type: milestone` to `type: epic` with `parent: qou-ifwe` (`status: scrapped`; all active divided-power children already consolidated onto `qou-ifwe`) so it no longer renders as a duplicate top-level milestone.

@@ -1,13 +1,14 @@
 ---
 # qou-dk7p
 title: Analytic / transcendental stratification
-status: completed
-type: milestone
+status: in-progress
+type: epic
+parent: qou-ifwe
 priority: high
 tags:
     - constructive
 created_at: 2026-11-27T14:50:12Z
-updated_at: 2026-12-02T06:25:20Z
+updated_at: 2026-12-02T10:49:17Z
 ---
 
 Owner request (Carl/litlfred, 2026-11-27, verbatim): "open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic"
@@ -100,3 +101,5 @@ Progress update (post-merge, 2026-12-01T20:35:50Z): Batch W3c landed in PR #1081
 
 
 - **2026-12-02T06:26Z (`merge-steward`):** Completed (100% Transcendental-Boundary Elimination (`380 -> 0` outside-boundary modules across all `5,118` Lean files, `baseline = 0`)) and verified `transcendental-boundary-audit.py --check` == `0` (`outside boundary: 0, baseline: 0`) on `origin/main` via **`PR #10840`** (`d6d34a44ca19` -> **`d5a0d80856d8e2d1bd7ece09b821ccbdb3a2c4de`**, `rebase`).
+
+Milestone consolidation (2026-12-02T10:49:17Z): moved from top-level `type: milestone` to `type: epic` under unified constructive/analytic/divided-power milestone `qou-ifwe`, and reopened to `status: in-progress` while its 15 open constructive/algebraic child tasks remain active.
