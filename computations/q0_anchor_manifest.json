@@ -953,6 +953,7 @@
     "nastokes_surface_curvature_trefoil_probe",
     "native_5_strand_baryon",
     "neutron_prediction_comparison_probe",
+    "neutron_proton_two_row_and_em_bridge_probe",
     "neutron_vector_epsilon_probe",
     "nf-qvalues",
     "nf_channel_exact_repair_options_probe",
