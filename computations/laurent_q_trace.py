@@ -163,15 +163,16 @@ class ZHLaurent:
         arbitrary precision.
         """
         import sympy as sp
-        total = complex(0)
+        total = complex(0)  # float64-ok: explicit legacy f64 cross-check helper; production uses evaluate_mpf
         for (a, b), coef in self.terms.items():
             # LaurentQ stores coefs as a dict {exp: sympy.Expr}; evaluate
             # the Laurent polynomial directly at q_val.
-            c = complex(0)
+            c = complex(0)  # float64-ok: explicit legacy f64 cross-check helper; production uses evaluate_mpf
             for exp, sym_coef in coef.coefs.items():
-                c_val = complex(sp.Float(sym_coef, 50)) if hasattr(
-                    sym_coef, "is_number") and sym_coef.is_number else complex(
-                    sym_coef)
+                if hasattr(sym_coef, "is_number") and sym_coef.is_number:
+                    c_val = complex(sp.Float(sym_coef, 50))  # float64-ok: explicit legacy f64 cross-check helper
+                else:
+                    c_val = complex(sym_coef)  # float64-ok: explicit legacy f64 cross-check helper
                 c += c_val * (q_val ** exp)
             total += c * (z_val ** a) * (h_val ** b)
         return total

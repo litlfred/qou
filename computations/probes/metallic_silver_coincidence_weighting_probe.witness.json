@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T11:08:26.356387+00:00",
-  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
+  "computedAt": "2026-12-02T20:28:04.573867+00:00",
+  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "assertions": [
     {
       "name": "A1_illustration_stale_and_wrong",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 50,
+  "durationMs": 36,
   "computation": "metallic_silver_coincidence_weighting_probe",
   "scriptFile": "metallic_silver_coincidence_weighting_probe.py",
-  "scriptHash": "68c4b95ec839",
-  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "scriptHash": "4f3951a819a9",
+  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

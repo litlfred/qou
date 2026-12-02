@@ -1,8 +1,8 @@
 {
   "engine": "pyhecke_native",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T11:04:06.905980+00:00",
-  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
+  "computedAt": "2026-12-02T20:28:02.857273+00:00",
+  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "assertions": [
     {
       "name": "linearity_gate",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 9,
+  "durationMs": 7,
   "computation": "mu3-frechet-perblock",
   "scriptFile": "mu3_frechet_perblock_probe.py",
-  "scriptHash": "02f5845651a9",
-  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "scriptHash": "ed125b0e9a3f",
+  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

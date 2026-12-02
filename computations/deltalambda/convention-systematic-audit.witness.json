@@ -1,8 +1,8 @@
 {
   "engine": "pyhecke_native",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T11:03:38.450126+00:00",
-  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
+  "computedAt": "2026-12-02T20:27:05.341175+00:00",
+  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "assertions": [
     {
       "name": "all_8_cells_evaluate",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 16,
   "computation": "convention-systematic-audit",
   "scriptFile": "convention_systematic_audit_probe.py",
-  "scriptHash": "3a7ec37a23f3",
-  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "scriptHash": "b22d0e38053b",
+  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

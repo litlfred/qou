@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import json
 import sys
-from math import comb
+from math import comb  # float64-ok: exact integer binomial coefficient
 from pathlib import Path
 import mpmath as mp
 

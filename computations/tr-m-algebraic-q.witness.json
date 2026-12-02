@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-02T11:09:58.001927+00:00",
-  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
+  "computedAt": "2026-12-02T20:30:10.054960+00:00",
+  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "assertions": [
     {
       "name": "algebraic_q0_matches_transfer",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 42,
   "computation": "tr-m-algebraic-q",
   "scriptFile": "tr_m_algebraic_q.py",
-  "scriptHash": "a4b8a19ddaf4",
-  "scriptCommitSha": "d14728640dc6d80db4d88e26c4db985198157228",
+  "scriptHash": "361d4f6e2bac",
+  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

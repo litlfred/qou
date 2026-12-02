@@ -1,8 +1,8 @@
 {
   "engine": "python+numpy+scipy+sympy",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T11:08:19.058050+00:00",
-  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
+  "computedAt": "2026-12-02T20:28:06.071654+00:00",
+  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "assertions": [
     {
       "name": "hoefsmit_chi_finite_per_block_for_n3",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 21,
   "computation": "qbeta-hoefsmit-tbeta-matrix-build-probe",
   "scriptFile": "qbeta_hoefsmit_tbeta_matrix_build_probe.py",
-  "scriptHash": "1136f4074691",
-  "scriptCommitSha": "0bd07128a29a96007567e093878b9455ffbb2f99",
+  "scriptHash": "c7ddb6ed7184",
+  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,

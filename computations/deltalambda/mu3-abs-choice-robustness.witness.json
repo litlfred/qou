@@ -1,8 +1,8 @@
 {
   "engine": "pyhecke_native",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T11:04:02.991029+00:00",
-  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
+  "computedAt": "2026-12-02T20:27:10.023621+00:00",
+  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "assertions": [
     {
       "name": "baseline_gate_vs_4404",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 8,
+  "durationMs": 10,
   "computation": "mu3-abs-choice-robustness",
   "scriptFile": "mu3_abs_choice_robustness_probe.py",
-  "scriptHash": "469d6267d866",
-  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "scriptHash": "fe8226d3ca00",
+  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

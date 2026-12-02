@@ -103,7 +103,7 @@ def main() -> int:
     print("=" * 92)
     print(" Per-block Fréchet test on the μ₃ sign door (adjacent H₉ joint-trace)")
     print("=" * 92)
-    print(f" E₀ = {float(E0):.4f} MeV   q₀ = {float(q0):.6f}   h = {mp.nstr(H, 6)}")
+    print(f" E₀ = {float(E0):.4f} MeV   q₀ = {float(q0):.6f}   h = {mp.nstr(H, 6)}")  # float64-ok: display-only print
     n_neg_y = sum(1 for v in _Y9.values() if v < 0)
     # The verdict follows the COUNT. It used to be appended unconditionally, so
     # under convention D it read "0 with y_λ < 0 → NOT weight-non-negative",
@@ -164,8 +164,8 @@ def main() -> int:
         negw = [r for r in rows if r[1] < 0]
         negw_push = [r for r in negw if r[3] < 0]   # negative weight pushing total submodular
 
-        print(f"\n── {name} ── blocks={len(rows)}  Δ²g(total)={float(d2_total):+.6f}"
-              f"  c₃={float(c3):+.4f} MeV (expect {mp.nstr(expect_c3[name], 4)})")
+        print(f"\n── {name} ── blocks={len(rows)}  Δ²g(total)={float(d2_total):+.6f}"  # float64-ok: display-only print
+              f"  c₃={float(c3):+.4f} MeV (expect {mp.nstr(expect_c3[name], 4)})")  # float64-ok: display-only print
         print(f"   gates: linearity {'OK' if lin_ok else 'FAIL'} |"
               f" factorisation {'OK' if fact_ok else 'FAIL'} |"
               f" baseline c₃ {'OK' if base_ok else 'FAIL'}")
@@ -178,11 +178,11 @@ def main() -> int:
         print(hdr)
         for lam, y, chi2, d2, ra, rb, rab, slack, reg in sorted(rows, key=lambda r: r[3]):
             def f(x):
-                return f"{float(x):>9.5f}" if x is not None else f"{'--':>9}"
-            sl = f"{float(slack):>12.3e}" if slack is not None else f"{'--':>12}"
+                return f"{float(x):>9.5f}" if x is not None else f"{'--':>9}"  # float64-ok: display-only print
+            sl = f"{float(slack):>12.3e}" if slack is not None else f"{'--':>12}"  # float64-ok: display-only print
             mark = "  ← VIOLATES" if reg == "frechet-violating" else ""
-            print(f"   {str(lam):<20}{float(y):>+12.4e}{float(chi2):>+13.4e}"
-                  f"{float(d2):>+13.4e}{f(ra)}{f(rb)}{f(rab)}{sl}  {reg}{mark}")
+            print(f"   {str(lam):<20}{float(y):>+12.4e}{float(chi2):>+13.4e}"  # float64-ok: display-only print
+                  f"{float(d2):>+13.4e}{f(ra)}{f(rb)}{f(rab)}{sl}  {reg}{mark}")  # float64-ok: display-only print
 
         results[name] = {
             "n_blocks": len(rows),

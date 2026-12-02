@@ -153,7 +153,7 @@ def main() -> int:
     print(f"  {'-'*10} {'-'*14} {'-'*16} {'-'*10}")
     regressions_ok = True
     for p in parts:
-        v_now = float(chi_lambda_braid(p, electron_word, q_value=float(Q_PROTON)))
+        v_now = float(chi_lambda_braid(p, electron_word, q_value=float(Q_PROTON)))  # float64-ok: PR #1856 regression test of Python f64 fallback
         v_pub = PR1851_VALUES[p]
         ok = abs(v_now - v_pub) < 1e-7
         regressions_ok = regressions_ok and ok
@@ -169,14 +169,13 @@ def main() -> int:
     per_block = []
     all_stable = True
     for p in parts:
-        chi_p = mp.mpf(str(chi_lambda_braid(p, electron_word, q_value=float(Q_PROTON))))
-        chi_m = mp.mpf(str(chi_lambda_braid(p, electron_word, q_value=float(Q_MUON))))
-        swing = float(mp.fabs(chi_m - chi_p) / mp.fabs(chi_p)) \
-                if chi_p != 0 else float("inf")
+        chi_p = mp.mpf(str(chi_lambda_braid(p, electron_word, q_value=float(Q_PROTON))))  # float64-ok: Python f64 fallback; serialized at 16 dps
+        chi_m = mp.mpf(str(chi_lambda_braid(p, electron_word, q_value=float(Q_MUON))))  # float64-ok: Python f64 fallback; serialized at 16 dps
+        swing = float(mp.fabs(chi_m - chi_p) / mp.fabs(chi_p)) if chi_p != 0 else float("inf")  # float64-ok: f64-bounded chi swing ratio (< 1e-6 threshold)
         stable = swing < SWING_MAX
         all_stable = all_stable and stable
         marker = "✓" if stable else "✗"
-        print(f"  {str(p):<10} {float(chi_p):>+20.14f} {float(chi_m):>+20.14f} "
+        print(f"  {str(p):<10} {float(chi_p):>+20.14f} {float(chi_m):>+20.14f} "  # float64-ok: display-only print
               f"{swing:>12.3e} {marker:>8}")
         per_block.append({
             "lambda": list(p),
@@ -228,7 +227,7 @@ def main() -> int:
     builder.add_data("regression_at_q_proton", {
         "pr_1851_published": {str(p): v for p, v in PR1851_VALUES.items()},
         "now": {
-            str(p): float(chi_lambda_braid(p, electron_word, q_value=float(Q_PROTON)))
+            str(p): float(chi_lambda_braid(p, electron_word, q_value=float(Q_PROTON)))  # float64-ok: PR #1856 regression test of Python f64 fallback
             for p in parts
         },
         "ok": regressions_ok,

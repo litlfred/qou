@@ -128,7 +128,7 @@ def main() -> int:
     print("=" * 84)
     print(f" q_parameter.Q (proton)        = {mp.nstr(Q_PROTON, 20)}")
     print(f" y-lambda cache q₀ (muon)      = {mp.nstr(Q_MUON, 20)}")
-    print(f" separation                    = {float(rel_q)*1e9:.2f} ppb")
+    print(f" separation                    = {float(rel_q)*1e9:.2f} ppb")  # float64-ok: display-only print
 
     y_cached = {tuple(k): mp.mpf(str(v)) for k, v in y_lambda_at(9, Q_PROTON).items()}
     y_proton = y_lambda_at_q0_mpmath(9, Q_PROTON)
@@ -162,7 +162,7 @@ def main() -> int:
             d2 = d2_under(full, ga, gb, ymap, q_mp)
             c3 = -E0 * d2
             door = "OPEN" if d2 < 0 else "CLOSED"
-            print(f"   {label:<24} Δ²g = {float(d2):+.9f}   c₃ = {float(c3):+.6f} MeV"
+            print(f"   {label:<24} Δ²g = {float(d2):+.9f}   c₃ = {float(c3):+.6f} MeV"  # float64-ok: display-only print
                   f"   door {door}")
             row[label.strip()] = {"d2": mp.nstr(d2, 20), "c3_MeV": mp.nstr(c3, 20),
                                   "submodular": bool(d2 < 0)}
@@ -171,7 +171,7 @@ def main() -> int:
         for k in ("pure proton", "pure muon"):
             shift = abs(mp.mpf(row[k]["d2"]) - base) / abs(base)
             row[k]["rel_shift_vs_mixed"] = mp.nstr(shift, 10)
-            print(f"     {k} vs mixed: rel shift {float(shift):.3e}")
+            print(f"     {k} vs mixed: rel shift {float(shift):.3e}")  # float64-ok: display-only print
         results[name] = row
 
     same = len(set(verdicts)) == 1
@@ -179,7 +179,7 @@ def main() -> int:
     print(" RESULT")
     print(f"  * The mixing is REAL, and it is a CALIBRATION-LAYER crossing — not a cache")
     print(f"    bug. y_λ came from the IDEAL 3-CAL layer (muon, CAL-2 via m_μ/m_e) while χ")
-    print(f"    was evaluated at the EXPERIMENTAL layer (proton). The {float(rel_q)*1e9:.2f} ppb gap IS")
+    print(f"    was evaluated at the EXPERIMENTAL layer (proton). The {float(rel_q)*1e9:.2f} ppb gap IS")  # float64-ok: display-only print
     print(f"    the μ–p substrate tension.")
     print(f"  * Its SIZE is ~1e-7 relative on Δ²g — far below the 5–8% |χ| effect and")
     print(f"    utterly below any sign question. Every conclusion is unchanged:"

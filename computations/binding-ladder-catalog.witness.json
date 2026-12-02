@@ -1,7 +1,7 @@
 {
   "computation": "binding-ladder-catalog",
   "description": "29b: Per-isotope binding catalog with ladder corrections. For each light isotope, leading order via mass_table_ppb / cross-fork best knot identification, then ladder correction \u03b1\u00b7m_e\u00b7|(q;q)_r|.  Tests universality of \u03b1 across isotopes at fixed rank.",
-  "timestamp_utc": "2026-12-02T11:03:03.562014+00:00",
+  "timestamp_utc": "2026-12-02T20:26:17.864924+00:00",
   "isotopes": [
     {
       "iso": "D",
@@ -265,11 +265,11 @@
     }
   ],
   "scriptFile": "binding_ladder_catalog.py",
-  "scriptHash": "3b3cb29b9359",
-  "scriptCommitSha": "7d0af73553aa5b427a2f4cbf3e425ca717631771",
-  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
+  "scriptHash": "fda8f198694a",
+  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
+  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "engine": "python",
-  "computedAt": "2026-12-02T11:03:03.789291+00:00",
+  "computedAt": "2026-12-02T20:26:17.906911+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

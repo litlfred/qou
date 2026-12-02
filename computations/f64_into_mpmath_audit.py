@@ -933,7 +933,9 @@ def main() -> int:
     ap.add_argument("--self-test", "--selftest", action="store_true", dest="self_test")
     ap.add_argument(
         "--strict",
+        "--check",
         action="store_true",
+        dest="strict",
         help=(
             "blocking gate mode: fail if LAUNDERED > 0, actionable "
             "F64_ENGINE_ENTRY > 0, or any F64_CAST file is new/grown vs "

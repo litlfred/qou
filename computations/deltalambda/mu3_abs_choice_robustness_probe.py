@@ -86,7 +86,7 @@ def main() -> int:
                      for l in blocks)
             c3 = -E0 * d2
             door = "OPEN (submodular)" if d2 < 0 else "CLOSED (supermodular)"
-            print(f"   {label:<9} Δ²g = {float(d2):+12.6f}   c₃ = {float(c3):+9.4f} MeV"
+            print(f"   {label:<9} Δ²g = {float(d2):+12.6f}   c₃ = {float(c3):+9.4f} MeV"  # float64-ok: display-only print
                   f"   door {door}")
             row[key] = {"d2": mp.nstr(d2, 20), "c3_MeV": mp.nstr(c3, 20),
                         "submodular": bool(d2 < 0)}
@@ -97,7 +97,7 @@ def main() -> int:
                  / abs(mp.mpf(row["abs"]["d2"])))
         row["relative_shift"] = mp.nstr(shift, 10)
         print(f"   baseline gate vs #4404 ({mp.nstr(EXPECT[name], 4)}): "
-              f"{'OK' if base_ok else 'FAIL'}   |Δ| shift = {float(shift):.2%}")
+              f"{'OK' if base_ok else 'FAIL'}   |Δ| shift = {float(shift):.2%}")  # float64-ok: display-only print
         results[name] = row
 
     same = all(results[k]["abs"]["submodular"] == results[k]["raw"]["submodular"]

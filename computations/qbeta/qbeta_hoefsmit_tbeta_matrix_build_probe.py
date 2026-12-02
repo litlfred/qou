@@ -133,8 +133,8 @@ def main() -> int:
             p, hopf_word, q_value=Q0_STR, precision="mpfr_65dps"))
         chi_e_mp = mp.mpf(chi_lambda_braid(
             p, electron_word, q_value=Q0_STR, precision="mpfr_65dps"))
-        print(f"  {str(p):<10} {float(dq_mp):>10.6f} {float(chi_id_mp):>14.10f} "
-              f"{float(chi_hopf_mp):>14.10f} {float(chi_e_mp):>14.10f}")
+        print(f"  {str(p):<10} {float(dq_mp):>10.6f} {float(chi_id_mp):>14.10f} "  # float64-ok: display-only print
+              f"{float(chi_hopf_mp):>14.10f} {float(chi_e_mp):>14.10f}")  # float64-ok: display-only print
         per_block.append({
             "lambda": list(p),
             "dim_q": mp.nstr(dq_mp, 25),

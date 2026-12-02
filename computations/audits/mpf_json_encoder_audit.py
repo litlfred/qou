@@ -129,7 +129,40 @@ def _inside_typeerror_try(node: ast.AST, parents: dict[ast.AST, ast.AST]) -> boo
     return False
 
 
-def _expr_holds_raw_mpf(node: ast.AST, mpf_vars: set[str]) -> bool:
+def _mpmath_aliases(tree: ast.AST) -> set[str]:
+    """Local names bound to the `mpmath` module or `mpmath.mp` context."""
+    aliases = {"mp", "mpmath"}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for a in node.names:
+                if a.name == "mpmath":
+                    aliases.add(a.asname or a.name)
+        elif isinstance(node, ast.ImportFrom) and node.module == "mpmath":
+            for a in node.names:
+                if a.name == "mp":
+                    aliases.add(a.asname or a.name)
+    return aliases
+
+
+def _comp_vars(generators: list[ast.comprehension], mpf_vars: set[str], mp_aliases: set[str]) -> set[str]:
+    """Update `mpf_vars` across comprehension clauses: loop targets shadow outer
+    `mpf_vars` unless a single `Name` target iterates directly over an `mpf`
+    sequence.
+    """
+    cur = set(mpf_vars)
+    for gen in generators:
+        iter_is_mpf = _expr_holds_raw_mpf(gen.iter, cur, mp_aliases)
+        targets = {
+            t.id for t in ast.walk(gen.target) if isinstance(t, ast.Name)
+        }
+        if iter_is_mpf and isinstance(gen.target, ast.Name):
+            cur |= targets
+        else:
+            cur -= targets
+    return cur
+
+
+def _expr_holds_raw_mpf(node: ast.AST, mpf_vars: set[str], mp_aliases: set[str]) -> bool:
     """Conservative intra-scope check: True when `node` is or directly embeds
     an unconverted `mpf` value.
     """
@@ -145,26 +178,32 @@ def _expr_holds_raw_mpf(node: ast.AST, mpf_vars: set[str]) -> bool:
         elif isinstance(f, ast.Attribute):
             if f.attr in ("nstr",):
                 return False
-            if f.attr in ("mpf", "mpc", "sqrt", "exp", "log"):
+            if (
+                f.attr in ("mpf", "mpc", "sqrt", "exp", "log")
+                and isinstance(f.value, ast.Name)
+                and f.value.id in mp_aliases
+            ):
                 return True
         return False
     if isinstance(node, ast.BinOp):
         # String formatting `"%.6f" % x` produces str, not mpf.
         if isinstance(node.op, ast.Mod) and isinstance(node.left, ast.Constant) and isinstance(node.left.value, str):
             return False
-        return _expr_holds_raw_mpf(node.left, mpf_vars) or _expr_holds_raw_mpf(node.right, mpf_vars)
+        return _expr_holds_raw_mpf(node.left, mpf_vars, mp_aliases) or _expr_holds_raw_mpf(node.right, mpf_vars, mp_aliases)
     if isinstance(node, ast.UnaryOp):
         if isinstance(node.op, ast.Not):
             return False
-        return _expr_holds_raw_mpf(node.operand, mpf_vars)
+        return _expr_holds_raw_mpf(node.operand, mpf_vars, mp_aliases)
     if isinstance(node, ast.Dict):
-        return any(v is not None and _expr_holds_raw_mpf(v, mpf_vars) for v in node.values)
+        return any(v is not None and _expr_holds_raw_mpf(v, mpf_vars, mp_aliases) for v in node.values)
     if isinstance(node, (ast.List, ast.Tuple)):
-        return any(_expr_holds_raw_mpf(elt, mpf_vars) for elt in node.elts)
-    if isinstance(node, ast.ListComp):
-        return _expr_holds_raw_mpf(node.elt, mpf_vars)
+        return any(_expr_holds_raw_mpf(elt, mpf_vars, mp_aliases) for elt in node.elts)
+    if isinstance(node, (ast.ListComp, ast.SetComp, ast.GeneratorExp)):
+        inner = _comp_vars(node.generators, mpf_vars, mp_aliases)
+        return _expr_holds_raw_mpf(node.elt, inner, mp_aliases)
     if isinstance(node, ast.DictComp):
-        return _expr_holds_raw_mpf(node.value, mpf_vars)
+        inner = _comp_vars(node.generators, mpf_vars, mp_aliases)
+        return _expr_holds_raw_mpf(node.value, inner, mp_aliases)
     return False
 
 
@@ -172,6 +211,7 @@ def _collect_scope_state(
     stmts: list[ast.stmt],
     inherited_mpf: set[str],
     inherited_sanitized: set[str],
+    mp_aliases: set[str],
 ) -> tuple[set[str], set[str]]:
     """Walk statements in order within one lexical scope to track variables
     bound to raw `mpf` containers vs `_ser(...)`-sanitized containers.
@@ -205,7 +245,7 @@ def _collect_scope_state(
                 ):
                     sanitized_vars.add(tgt)
                     mpf_vars.discard(tgt)
-                elif _expr_holds_raw_mpf(val, mpf_vars):
+                elif _expr_holds_raw_mpf(val, mpf_vars, mp_aliases):
                     mpf_vars.add(tgt)
                     sanitized_vars.discard(tgt)
                 else:
@@ -269,11 +309,12 @@ def _analyse_source(src: str):
                     mpf_names.add(a.name)
 
     parents = _parents_map(tree)
+    mp_aliases = _mpmath_aliases(tree)
     bare_set: set[int] = set()
     proven_set: set[int] = set()
 
     def _scan_scope(stmts: list[ast.stmt], inh_mpf: set[str], inh_san: set[str]) -> None:
-        mpf_vars, sanitized_vars = _collect_scope_state(stmts, inh_mpf, inh_san)
+        mpf_vars, sanitized_vars = _collect_scope_state(stmts, inh_mpf, inh_san, mp_aliases)
         for node in _iter_direct_calls_in_scope(stmts):
             f = node.func
             if not isinstance(f, ast.Attribute) or f.attr not in ("dump", "dumps"):
@@ -296,7 +337,7 @@ def _analyse_source(src: str):
                 # Pre-sanitized variable: `witness = _serialise(witness); json.dump(witness, fp)`
                 if isinstance(arg0, ast.Name) and arg0.id in sanitized_vars:
                     continue
-                if _expr_holds_raw_mpf(arg0, mpf_vars):
+                if _expr_holds_raw_mpf(arg0, mpf_vars, mp_aliases):
                     proven_set.add(node.lineno)
             bare_set.add(node.lineno)
 
@@ -408,7 +449,25 @@ def _selftest() -> int:
     nf, gf, _ = _check_ratchet({"computations/a.py": 3, "computations/c.py": 1}, base)
     assert nf == [("computations/c.py", 1)] and gf == [("computations/a.py", 2, 3)]
 
-    print("self-test: ok (8/8 checks passed)")
+    # 9. Comprehension loop targets shadow outer mpf_vars (do not false-fire on `d` / `r`).
+    b9, _, p9 = _analyse_source(
+        "import json\nimport mpmath as mp\n"
+        "d = mp.mpf('1.25')\n"
+        "out = {'checks': [{'detail': d} for d in ['ok']]}\n"
+        "json.dump(out, fp)\n"
+    )
+    assert b9 == [5] and p9 == [], (b9, p9)
+
+    # 10. `math.exp` / `math.log` return Python floats, NOT mpmath.mpf.
+    b10, _, p10 = _analyse_source(
+        "import json, math\nimport mpmath as mp\n"
+        "f = math.exp(1.0)\n"
+        "out = {'factor': f}\n"
+        "json.dumps(out)\n"
+    )
+    assert b10 == [5] and p10 == [], (b10, p10)
+
+    print("self-test: ok (10/10 checks passed)")
     return 0
 
 
@@ -429,7 +488,9 @@ def main(argv=None) -> int:
     )
     ap.add_argument(
         "--strict",
+        "--check",
         action="store_true",
+        dest="strict",
         help="block on PROVEN_RAW_MPF_DUMP > 0 or any new/grown candidate vs baseline",
     )
     ap.add_argument(

@@ -185,8 +185,8 @@ def main() -> int:
         diff = mp.fabs(v_sym_mp - v_pyh)
         ok = diff < mp.mpf("1e-12")
         all_match = all_match and ok
-        print(f"  {str(label):<10} {float(v_sym_mp):>+18.12f} "
-              f"{float(v_pyh):>+18.12f} "
+        print(f"  {str(label):<10} {float(v_sym_mp):>+18.12f} "  # float64-ok: display-only print
+              f"{float(v_pyh):>+18.12f} "  # float64-ok: display-only print
               f"{'✓' if ok else '✗':>10}")
         per_block.append({
             "lambda": list(label),

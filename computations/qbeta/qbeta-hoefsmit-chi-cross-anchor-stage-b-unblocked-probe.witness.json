@@ -1,8 +1,8 @@
 {
   "engine": "python+numpy+scipy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T11:08:17.763544+00:00",
-  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
+  "computedAt": "2026-12-02T20:28:05.523580+00:00",
+  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "assertions": [
     {
       "name": "stage_b_pass_regression_and_q_stability",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 360,
+  "durationMs": 369,
   "computation": "qbeta-hoefsmit-chi-cross-anchor-stage-b-unblocked-probe",
   "scriptFile": "qbeta_hoefsmit_chi_cross_anchor_stage_b_unblocked_probe.py",
-  "scriptHash": "08b61ebcbfc8",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "487a85335f58",
+  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,

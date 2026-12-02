@@ -217,9 +217,9 @@ def main() -> int:
         m = t1 * t2
         actual = m[0, 0] + m[1, 1]
         claimed = (q - 1 / q) ** 2 - 1
-        bad_chi.append((qs, float(actual), float(claimed)))
-    const_minus_one = all(abs(a + 1) < 1e-40 for _, a, _ in bad_chi)
-    formula_differs = all(abs(a - c) > 1e-3 for _, a, c in bad_chi)
+        bad_chi.append((qs, actual, claimed))
+    const_minus_one = all(abs(a + 1) < mp.mpf("1e-40") for _, a, _ in bad_chi)
+    formula_differs = all(abs(a - c) > mp.mpf("1e-3") for _, a, c in bad_chi)
     # its own curve h^2 - 1 flips sign exactly at the golden rung h = 1
     flips_at_golden = sp.simplify((sp.Symbol("h") ** 2 - 1).subs(
         sp.Symbol("h"), 1)) == 0
@@ -230,8 +230,8 @@ def main() -> int:
     print(f"     (b) chi_std(sigma_1 sigma_2) = -1 exactly at all q: "
           f"{const_minus_one}; its h^2-1 differs: {formula_differs}")
     for qs, a, c in bad_chi:
-        print(f"         q = {qs[:12]:<12}  actual {a:+.6f}   "
-              f"claimed h^2-1 = {c:+.6f}")
+        print(f"         q = {qs[:12]:<12}  actual {mp.nstr(a, 7):>9}   "
+              f"claimed h^2-1 = {mp.nstr(c, 7):>9}")
     print(f"     (c) its own h^2-1 changes sign at h = 1 (golden): "
           f"{bool(flips_at_golden)} — contradicting its own docstring")
     assertions.append(("A1_illustration_stale_and_wrong", ok,
@@ -277,8 +277,8 @@ def main() -> int:
     for n in (2, 3, 4, 5):
         parts, dq = plancherel_weights(n)
         conj_ok[n] = all(
-            abs(complex(dq[p]) ** 2
-                - complex(dq[tuple(partition_conjugate(p))]) ** 2) < 1e-25
+            abs(abs(mp.mpmathify(str(dq[p]))) ** 2
+                - abs(mp.mpmathify(str(dq[tuple(partition_conjugate(p))]))) ** 2) < mp.mpf("1e-25")
             for p in parts)
     # input (ii): chi^lambda(sigma) + chi^lambda'(sigma) = dim(lambda) h, n = 3
     pair_sym_alt = sp.simplify(CHI_SYM[1] + CHI_ALT[1] - 1 * H)
@@ -301,8 +301,8 @@ def main() -> int:
     h_at_silver = sp.simplify(silver - 1 / silver)
     coin3 = sp.factor(sp.numer(sp.cancel(sp.together(t_gamma3 - t_sigma3))))
     coin2 = sp.factor(sp.numer(sp.cancel(sp.together(t_gamma2 - t_sigma2))))
-    root3 = sp.nsimplify(sp.nsolve(coin3, Q, 2.4), [sp.sqrt(2)])
-    root2 = sp.nsimplify(sp.nsolve(coin2, Q, 2.4), [sp.sqrt(2)])
+    root3 = sp.nsimplify(sp.nsolve(coin3, Q, sp.Rational(12, 5)), [sp.sqrt(2)])
+    root2 = sp.nsimplify(sp.nsolve(coin2, Q, sp.Rational(12, 5)), [sp.sqrt(2)])
     hit3 = sp.simplify(root3 - silver) == 0
     hit2 = sp.simplify(root2 - silver) == 0
     # the Lean n=2 cost vector is 2[2]_q * (T(gamma), T(sigma))
@@ -339,7 +339,7 @@ def main() -> int:
                          mp.mpf("1.25"))
     h_second = second - 1 / second
     non_metallic = all(
-        min(abs(float(hv) - n) for n in (1, 2, 3, 4)) > 1e-9
+        min(abs(hv - n) for n in (1, 2, 3, 4)) > mp.mpf("1e-9")
         for hv in (h_psi, h_second))
     ok = bool(not_h_over_2 and non_metallic
               and sp.simplify(gm_num + (Q ** 3 - Q ** 2 - 1)) == 0)
@@ -362,11 +362,11 @@ def main() -> int:
     ge3 = sp.factor(sp.numer(sp.cancel(sp.together(
         t_gamma3 - sum(w * c for w, c in zip(
             w3, [CHI_SYM[5], CHI_STD[5], CHI_ALT[5]]))))))
-    extra = mp.findroot(
-        lambda x: float(sp.lambdify(Q, ge3, "math")(x)), mp.mpf("2.8"))
+    _ge3_mp = sp.lambdify(Q, ge3, "mpmath")
+    extra = mp.findroot(_ge3_mp, mp.mpf("2.8"))
     h_extra = extra - 1 / extra
-    off_ladder = min(abs(float(h_extra) - n) for n in (1, 2, 3, 4)) > 1e-9
-    between = 2.0 < float(h_extra) < 3.0
+    off_ladder = min(abs(h_extra - n) for n in (1, 2, 3, 4)) > mp.mpf("1e-9")
+    between = mp.mpf(2) < h_extra < mp.mpf(3)
     ok = bool(off_ladder and between)
     print(f"     Plancherel S(3) also contains  T(gamma) = T(e-):")
     print(f"       {ge3}  ->  q = {mp.nstr(extra, 17)}, "

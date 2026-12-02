@@ -165,22 +165,22 @@ def _ser(o):
 print("=" * 110)
 print("29b: Per-isotope binding catalog with ladder corrections")
 print("=" * 110)
-print(f"  q_0 = {float(Q0):.10f},  m_e = {float(m_e):.6f} MeV")
+print(f"  q_0 = {float(Q0):.10f},  m_e = {float(m_e):.6f} MeV")  # float64-ok: display-only print
 print()
 
 results = []
 for label, Z, N, B_AME, formula, leading in ISOTOPES:
     print(f"\n──── {label}  (Z={Z}, N={N}, A={Z+N}, B_AME = {mp.nstr(_mp(B_AME), 8)} MeV) ────")
     if leading is not None:
-        print(f"  Leading: {formula} = {float(leading):.6f} MeV")
+        print(f"  Leading: {formula} = {float(leading):.6f} MeV")  # float64-ok: display-only print
         leading_err_pct = (leading - _mp(B_AME)) / _mp(B_AME) * 100
         residual = _mp(B_AME) - leading
-        print(f"  Leading error: {float(leading_err_pct):+.4f}%   residual = {float(residual):+.6f} MeV")
+        print(f"  Leading error: {float(leading_err_pct):+.4f}%   residual = {float(residual):+.6f} MeV")  # float64-ok: display-only print
         fits = find_best_alpha(B_AME, leading)
         print(f"  Per-rank fitted α (residual / m_e·|(q;q)_r|):")
         print(f"    {'r':>3} {'α':>10} {'closure ppb':>14}")
         for f in fits:
-            print(f"    {f['r']:>3} {float(f['alpha']):>+10.4f} {float(f['err_ppb']):>+14.0f}")
+            print(f"    {f['r']:>3} {float(f['alpha']):>+10.4f} {float(f['err_ppb']):>+14.0f}")  # float64-ok: display-only print
         results.append({
             "iso": label, "Z": Z, "N": N, "A": Z+N,
             "B_AME_MeV": _mp(B_AME),
@@ -210,9 +210,9 @@ for r in results:
     f4 = r["best_fit_at_rank_4"]
     if f4 is None: continue
     # display only — the stored values stay mpf and are serialized by _ser()
-    a = float(f4["alpha"]); A = r["A"]; B = float(r["B_AME_MeV"])
-    print(f"  {r['iso']:<6} {A:>3} {B:>10.4f} {float(r['leading_MeV']):>12.4f} "
-          f"{float(r['leading_err_pct']):>+13.4f}% {a:>+12.4f} {a/A:>+10.4f} {a/B:>+14.4f}")
+    a = f4["alpha"]; A = r["A"]; B = r["B_AME_MeV"]
+    print(f"  {r['iso']:<6} {A:>3} {float(B):>10.4f} {float(r['leading_MeV']):>12.4f} "  # float64-ok: display-only print
+          f"{float(r['leading_err_pct']):>+13.4f}% {float(a):>+12.4f} {float(a/A):>+10.4f} {float(a/B):>+14.4f}")  # float64-ok: display-only print
 
 # Compare to n→p α₄ = 0.827
 print()

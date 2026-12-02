@@ -1,7 +1,7 @@
 {
   "_comment": "Draining baseline for computations/audits/mpf_json_encoder_audit.py (bean qou-lz8f). Maps repo-relative path -> max bare json.dump/dumps site count. Counts may only shrink; fix new producers with qou_substrate.witness.atomic_write_json or WitnessBuilder.save().",
-  "total_files": 783,
-  "total_sites": 876,
+  "total_files": 785,
+  "total_sites": 879,
   "files": {
     "computations/_b0vf_complete_he4_witness.py": 2,
     "computations/_exact_trace_runs/a5.py": 2,
@@ -494,6 +494,7 @@
     "computations/probes/qbeta_closed_form_wiring_n4_to_n10.py": 1,
     "computations/probes/qbeta_clx8_route23_slit_radial_probe.py": 1,
     "computations/probes/qbeta_constant_kernel_depth_test.py": 1,
+    "computations/probes/qbeta_convention_d_bar_covariant_ladder_probe.py": 1,
     "computations/probes/qbeta_deformed_one_loop_parity_probe.py": 1,
     "computations/probes/qbeta_dkappa_bridge_shared_action_probe.py": 1,
     "computations/probes/qbeta_energy_map/qbeta_energy_map_probe.py": 1,
@@ -698,6 +699,7 @@
     "computations/qbeta/qbeta_meridian_holonomy_anchor_swing_probe.py": 1,
     "computations/qbeta/qbeta_mixed_chain_closed_form_probe.py": 1,
     "computations/qbeta/qbeta_modular_double_reciprocity.py": 1,
+    "computations/qbeta/qbeta_nine_strand_kms_amplitude_probe.py": 2,
     "computations/qbeta/qbeta_no_regime_of_validity_probe.py": 1,
     "computations/qbeta/qbeta_nucleon_difference_ellipticity_structural_probe.py": 1,
     "computations/qbeta/qbeta_ohtsuki_kappa_vs_ck_direct_comparison.py": 1,

@@ -211,7 +211,7 @@ def main() -> int:
     atoms = [("D", 1, 1), ("T", 1, 2)] + ([("3He", 2, 1)] if args.full else [])
 
     rows = []
-    print(f"algebraic tr_M(q) ∈ ℚ(q)  — q₀ cross-check vs transfer  (q₀={float(q0):.6f})")
+    print(f"algebraic tr_M(q) ∈ ℚ(q)  — q₀ cross-check vs transfer  (q₀={float(q0):.6f})")  # float64-ok: display-only print
     print(f"  intra-nucleon ordering frame: {frame}")
     for nm, Z, N in atoms:
         ta_q = tr_M_algebraic(Z, N, q, include_inter=True)
@@ -226,8 +226,8 @@ def main() -> int:
                      "abs_diff_atom": fmt(d_atom), "abs_diff_free": fmt(d_free)})
         diffs_atom_free = (d_atom, d_free)
         rows[-1]["_d"] = diffs_atom_free
-        print(f"  {nm:>4}: tr_atom {float(ta0):.9f} vs {float(ta_ref):.9f} (Δ={mp.nstr(d_atom, 3)})  "
-              f"tr_free {float(tf0):.9f} vs {float(tf_ref):.9f} (Δ={mp.nstr(d_free, 3)})")
+        print(f"  {nm:>4}: tr_atom {float(ta0):.9f} vs {float(ta_ref):.9f} (Δ={mp.nstr(d_atom, 3)})  "  # float64-ok: display-only print
+              f"tr_free {float(tf0):.9f} vs {float(tf_ref):.9f} (Δ={mp.nstr(d_free, 3)})")  # float64-ok: display-only print
 
     # δ symbolic matches the production helper at q0
     from _li_2_q_util import flavor_split_leading
@@ -247,8 +247,8 @@ def main() -> int:
                                    intra_order="grouped"))
     _ta_ref = mp.mpf(rows[0]["tr_atom_transfer"])
     grouped_gap = abs(g_atom - _ta_ref)
-    print(f"  falsification: grouped {atoms[0][0]} tr_atom {float(g_atom):.9f} "
-          f"vs transfer {float(_ta_ref):.9f} (Δ={mp.nstr(grouped_gap, 3)}, must be ≫ 0)")
+    print(f"  falsification: grouped {atoms[0][0]} tr_atom {float(g_atom):.9f} "  # float64-ok: display-only print
+          f"vs transfer {float(_ta_ref):.9f} (Δ={mp.nstr(grouped_gap, 3)}, must be ≫ 0)")  # float64-ok: display-only print
 
     if WitnessBuilder is not None:
         w = WitnessBuilder("tr-m-algebraic-q", engine="sympy")
