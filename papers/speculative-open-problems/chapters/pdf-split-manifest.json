@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 20,
+  "total_pages": 22,
   "outputs": [
     {
       "slug": "introduction",
@@ -61,7 +61,7 @@
       "title": "Cross-Problem Speculative Tables and Analogies",
       "pages": [
         17,
-        17
+        18
       ],
       "path": "cross-problem-unification.pdf"
     },
@@ -69,8 +69,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        18,
-        20
+        19,
+        22
       ],
       "path": "glossary.pdf"
     },
