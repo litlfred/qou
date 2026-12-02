@@ -69,6 +69,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/charge-coulomb-tn3he-derived.witness.json", "§2, §3.3a"),
     ("computations/mirror-nuclei-coulomb-systematics.witness.json", "§2, §3.3a"),
     ("computations/beta-decay-from-q.witness.json", "§2, §3.4a, §5.1"),
+    ("computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json", "§3.4a (9-strand row beside the T^3 split, conditional)"),
     ("computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json", "§2, §3.5a–b"),
     ("computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json", "§3.2a (ruled trace-pipeline A=2 cross-check)"),
     ("computations/gg-hadron-datum-table.witness.json", "§3.2a (ruled trace-pipeline A=2..4 K_A rows)"),
@@ -1021,6 +1022,31 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| {b_lbl} | {b_form} | `{_fmt_fixed(pred, 5)} MeV` | `{_fmt_fixed(exp, 5)} MeV` | "
             f"`{_fmt_rel_human(rel_frac)}` | `{_fmt_ppq(rel_frac)}` | `{_fmt_fixed(pull, 1, signed=True)}σ` | {_st('q_beta_free_neutron' if b_key == 'q_beta_base_MeV' else 'beta_tm_rows')}: {b_stat} |"
         )
+    # 9-strand n -> p e nubar KMS amplitude (issue #10846): scored beside the
+    # T^3-split free-neutron cell, which stays scored (owner, 2026-12-02). Conditional on conjectures C9-F, C9-H,
+    # C9-Lambda; the scale Lambda = m_e Vol(B3) is one of several corpus scales,
+    # and the (1 + alpha/2pi) arm is an unscored comparison and is not read here.
+    n9w = loaded["computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json"]
+    n9 = n9w["scored"]
+    n9_pred = _m(n9["Q_beta_MeV"])
+    n9_exp = _m(n9w["comparison"]["Q_beta_CODATA2022_MeV"])
+    n9_rel = _m(n9["Q_beta_rel_err_pct"]) / HUNDRED
+    n9_pull = _m(n9["Q_beta_pull_sigma"])
+    n9_dm = _m(n9["Delta_m_np_MeV"])
+    n9_dm_rel = _m(n9["Delta_m_np_rel_err_pct"]) / HUNDRED
+    beta_bench_rows.insert(1,
+        f"| Free neutron, 9-strand amplitude | Release $2\\Lambda \\ln q_0$ on the connected 9-strand saddle, "
+        f"$\\Lambda = m_e \\operatorname{{Vol}}(B_3) = 8G\\,m_e$ | "
+        f"`{_fmt_fixed(n9_pred, 5)} MeV` | `{_fmt_fixed(n9_exp, 5)} MeV` | "
+        f"`{_fmt_rel_human(n9_rel)}` | `{_fmt_ppq(n9_rel)}` | `{_fmt_fixed(n9_pull, 1, signed=True)}σ` | "
+        f"{_st('q_beta_nine_strand')}, not a prediction: on three conjectures, `C9-F` narrowed (the lepton sector is traced "
+        f"without its $K$-weight; with every sector $K$-weighted the weights cancel and the release is "
+        f"`{_fmt_rel_human(_m(n9w['C9F_uniform_K_weight_check']['arms']['alpha_bind_8G_me']['rel_err_pct']) / HUNDRED)}`), "
+        f"`C9-H` (the electron's Hopf quantum is carried through the transition) and `C9-Λ` "
+        f"(the scale $8G\\,m_e$, selected among corpus scales; the ruled tower $E_0$ gives `+12.8%`); "
+        f"gives $\\Delta m_{{np}} = {_fmt_fixed(n9_dm, 6)}\\;\\mathrm{{MeV}}$ (`{_fmt_rel_human(n9_dm_rel)}`); "
+        f"scored beside the $T^3$ split, which stays scored (owner, 2026-12-02); agreement [discrepant]({gl_rel}) |"
+    )
     beta_bench_rows.append(
         f"| Electroweak VEV $v_{{\\mathrm{{weak}}}}$ ($N_v = {_fmt_fixed(nv_pred, 6)}$) | "
         f"Bring–Schwinger fixed point $1/\\alpha_v = T_{{\\mathrm{{EW}}}} - \\alpha_v H(1 - \\hbar_q^2 \\alpha_v)$ | "
@@ -1682,6 +1708,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "MIRROR_MEAN_RATIO": _fmt_fixed(mirror_mean, 4),
         "MIRROR_RMS_PCT": _fmt_fixed(mirror_rms * HUNDRED, 2),
         "BETA_BENCHMARK_ROWS": "\n".join(beta_bench_rows),
+        "QBETA9_MEV": _fmt_fixed(n9_pred, 6),
+        "QBETA9_REL": _fmt_rel_human(n9_rel),
+        "QBETA9_UNIFORM_REL": _fmt_rel_human(_m(n9w["C9F_uniform_K_weight_check"]["arms"]["alpha_bind_8G_me"]["rel_err_pct"]) / HUNDRED),
         "N_BETA_TOTAL": f"{len(beta_records):,}",
         "N_BETA_COMPOSITE": f"{len(beta_records) - 1:,}",
         "N_BETA_COMPOSITE_EXO": f"{sum(1 for x in beta_records if x['exo'] and x['A'] > 1):,}",
