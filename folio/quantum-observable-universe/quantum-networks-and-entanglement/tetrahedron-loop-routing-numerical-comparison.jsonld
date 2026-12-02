@@ -15,8 +15,7 @@
   "title": "Empirical comparison of light-nuclear loop routing, colour-slot summation, and tetrahedral folding",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-tetrahedron-plaquette-hinge-spectral-bridge",
-    "papers/quantum-observable-universe/blocks/prop-electrical-collision-rewrite-bridge",
-    "papers/quantum-observable-universe/blocks/def-mass-tower-colour-fidelity"
+    "papers/quantum-observable-universe/blocks/prop-electrical-collision-rewrite-bridge"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-tetrahedron-plaquette-hinge-spectral-bridge",
   "cites": [

@@ -2609,5 +2609,22 @@ import QOU.Transcendental.Observations.QCltMarkovJonesFaithfulReal
 import QOU.Transcendental.Observations.QCltEsseenSharpMarkov
 import QOU.Core.HuygensQGeodesicAndTetrahedralReggeBridge
 import QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation
--- Child Bean G (qou-rmkn / epic qou-ijm3): K3/K4 plaquette dichotomy, non-abelian Stokes hinge-fold, & spectral binding bridge
+import MathlibExt.FormalBorelDividedPower
+import QOU.Transcendental.MassTheory.BaseilhacBenedettiSurgeryReal
+import QOU.Transcendental.MassTheory.BondRecurrenceReal
+import QOU.Transcendental.MassTheory.CategoricalMassAtOneReal
+import QOU.Transcendental.MassTheory.HeckePairTracesReal
+import QOU.Transcendental.MassTheory.HoefsmitOrth42Real
+import QOU.Transcendental.MassTheory.PairOddBoundReal
+import QOU.Transcendental.MassTheory.PairOddWindowReal
+import QOU.Transcendental.MassTheory.AndersenMistegardBorel
+import QOU.Transcendental.MassTheory.BondCubicY2111
+import QOU.Transcendental.MassTheory.BondCubicY221
+import QOU.Transcendental.MassTheory.BondCubicY311
+import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods
+import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence
+import QOU.Transcendental.MassTheory.TLHecke32
+import QOU.Transcendental.MassTheory.TLHecke33
+import QOU.Transcendental.MassTheory.TLHecke41
+import QOU.Transcendental.MassTheory.TLHecke51
 import QOU.Nuclear.TetrahedronPlaquetteAndSpectralBindingBridge
