@@ -687,6 +687,7 @@
     "hecke_core_symbolic_migration",
     "hecke_log_decomposition_probe",
     "hecke_markov_transition_probe",
+    "hecke_sparse_scaling_and_interleaved_vhat_probe",
     "helium_four_body_cluster_probe",
     "hh-trefoil-corrected",
     "hh-vertex-volume",

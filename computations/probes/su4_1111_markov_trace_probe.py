@@ -68,7 +68,19 @@ for _p in (str(_COMP), str(_COMP / "hecke")):
         _sys.path.insert(0, _p)
 
 import mpmath as mp  # noqa: E402
-import math  # noqa: E402
+
+
+def _factorial(n: int) -> int:
+    acc = 1
+    for i in range(2, n + 1):
+        acc *= i
+    return acc
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    return _factorial(n) // (_factorial(k) * _factorial(n - k))
 
 from hecke_characters import partitions_of, standard_young_tableaux  # noqa: E402
 from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric  # noqa: E402
@@ -143,7 +155,7 @@ def _e_powersum(A):
             cnt[r] += 1
         z = 1
         for r, mult in cnt.items():
-            z *= (r ** mult) * math.factorial(mult)
+            z *= (r ** mult) * _factorial(mult)
         out[rho] = F((-1) ** (A - ell), z)
     return out
 
@@ -387,7 +399,7 @@ def atom_traces(Z, N, q, *, projected_only=True, verbose=False):
     n_gens = n - 1
     word = m3.atom_braid_word_3A(Z, N, q=q)
     mult = schur_multiplicities(A)
-    gate = math.comb(4, A)
+    gate = _comb(4, A)
 
     proj = mp.mpf(0)
     proj_rows = []
@@ -460,12 +472,12 @@ def main() -> int:
     for A in (2, 4):
         mult = schur_multiplicities(A)
         dimchk = sum(m * _fdim(l) for l, m in mult.items())
-        induced = math.factorial(3 * A) // ((6 ** A) * math.factorial(A))
+        induced = _factorial(3 * A) // ((6 ** A) * _factorial(A))
         print(f"e_{A}[h_3]: {len(mult)} partitions of {3*A}, "
               f"Σ m_λ f^λ = {dimchk} (= (3A)!/(6^A A!) = {induced})  "
-              f"C(4,{A}) gate = {math.comb(4, A)}")
+              f"C(4,{A}) gate = {_comb(4, A)}")
     print(f"e_6[h_3]: nonzero symmetric function of degree 18 (has ≤4-row "
-          f"partitions); C(4,6) gate = {math.comb(4, 6)} ⟹ T_[1^6] ≡ 0.")
+          f"partitions); C(4,6) gate = {_comb(4, 6)} ⟹ T_[1^6] ≡ 0.")
     print()
 
     # ── A=4 genuine projected trace (with full-trace cross-check) ──
@@ -495,7 +507,7 @@ def main() -> int:
     fracD = d["proj_sum"] / d["full_trM"]
 
     # ── A=6 gated to zero ──
-    li6_gate = math.comb(4, 6)
+    li6_gate = _comb(4, 6)
     print(f"\n── ⁶Li (A=6, 18-strand) — SU(4) gate C(4,6) = {li6_gate} ──")
     print(f"  T_[1^6] = C(4,6)·Σ = 0 EXACTLY (α-shell-closure locality; "
           f"the internal plethysm e_6[h_3] is itself non-zero, so the "
@@ -528,10 +540,10 @@ def main() -> int:
         ("m4  frac4/fracD", m4, "channel-fraction ratio ⁴He:[1^4] vs D:[1^2]"),
     ]:
         # mpf / mpf -- `need` is mp.mpf("2.0925") and the metrics are mpf, so
-        # the ratio stays exact. float() below is DISPLAY ONLY.
+        # the ratio stays exact. mp.nstr() below is DISPLAY ONLY.
         r = val / need
-        print(f"  {name:>22} = {float(val):8.4f}   "
-              f"ratio/2.093 = {float(r):6.3f}   {note}")
+        print(f"  {name:>22} = {mp.nstr(val, 5):>8}   "
+              f"ratio/2.093 = {mp.nstr(r, 4):>6}   {note}")
 
     # ── verdict ──
     # These four ratios ARE the verdict -- `within5` and `order` below are

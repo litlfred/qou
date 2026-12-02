@@ -151,9 +151,8 @@ def _extract_coo_exact(M, dim: int) -> list[tuple[int, int, object]]:
     data = getattr(M, "_matrix__data", None)
     if isinstance(data, dict):
         return [(int(i), int(j), v) for (i, j), v in data.items() if v != 0]
-    if hasattr(M, "shape") and hasattr(M, "dtype"):
-        import numpy as np
-        ii, jj = np.nonzero(M)
+    if hasattr(M, "shape") and hasattr(M, "dtype") and hasattr(M, "nonzero"):
+        ii, jj = M.nonzero()
         return [(int(i), int(j), M[int(i), int(j)]) for i, j in zip(ii, jj)]
     entries = []
     for i in range(dim):

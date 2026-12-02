@@ -213,9 +213,8 @@ theorem tr_borromean_core_interleaved_sub_grouped (h : R)
     calc T.ginv 1 * T.ginv 1
         = (T.g 1 - h • (1 : A)) * (T.g 1 - h • (1 : A)) := by rw [hinv1]
       _ = T.g 1 * T.g 1 - h • T.g 1 - h • T.g 1 + (h * h) • (1 : A) := by
-            rw [sub_mul, mul_sub, mul_sub, smul_mul_assoc, one_mul, mul_smul_comm, mul_one,
-              smul_smul]
-            abel
+            simp only [sub_mul, mul_sub, smul_mul_assoc, one_mul, mul_smul_comm, mul_one]
+            module
       _ = (h • T.g 1 + 1) - h • T.g 1 - h • T.g 1 + (h * h) • (1 : A) := by rw [hq1]
       _ = letterVal T 0 (1, h ^ 2 + 1, -h) := by
             simp only [letterVal, zero_add]; module
@@ -227,7 +226,7 @@ theorem tr_borromean_core_interleaved_sub_grouped (h : R)
       _ = (h ^ 2 + 1) • T.g 1 - ((h ^ 2 + 1) * h) • (1 : A)
             - h • (T.g 1 * T.g 1) + (h * h) • T.g 1 := by
             simp only [letterVal, zero_add, neg_smul, add_mul, mul_sub, smul_mul_assoc, one_mul,
-              mul_smul_comm, mul_one, smul_smul, neg_mul]
+              mul_smul_comm, mul_one, neg_mul]
             module
       _ = (h ^ 2 + 1) • T.g 1 - ((h ^ 2 + 1) * h) • (1 : A)
             - h • (h • T.g 1 + 1) + (h * h) • T.g 1 := by rw [hq1]
@@ -252,12 +251,13 @@ theorem tr_borromean_core_interleaved_sub_grouped (h : R)
             rw [hinv1]; simp only [mul_assoc]
       _ = (T.g 0 * T.g 1 * T.g 0) * T.ginv 1 - h • ((T.g 0 * T.g 0) * T.ginv 1) := by
             rw [mul_sub, sub_mul, sub_mul, mul_smul_comm, mul_one, smul_mul_assoc, smul_mul_assoc]
-            simp only [mul_assoc]
       _ = T.g 1 * T.g 0 - h • ((h • T.g 0 + 1) * T.ginv 1) := by rw [h_sandwich, hq0]
       _ = T.g 1 * T.g 0 - (h ^ 2) • (T.g 0 * T.ginv 1) - h • T.ginv 1 := by
             rw [add_mul, one_mul, smul_mul_assoc, smul_add, smul_smul, ← pow_two, sub_add_eq_sub_sub]
   have h_tr_g0 : T.tr (T.g 0) = T.z := by
-    simpa [one_smul, zero_smul] using vhat_eq T 0 0 1
+    have h0 := vhat_eq T 0 0 1
+    simp only [zero_smul, one_smul, zero_add, one_mul] at h0
+    exact h0
   have h_tr_ginv1 : T.tr (T.ginv 1) = T.z - h := by
     have heq : T.ginv 1 = (-h) • (1 : A) + (1 : R) • T.g 1 := by
       rw [hinv1, one_smul, neg_smul]; abel

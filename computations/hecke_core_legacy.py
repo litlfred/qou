@@ -1316,7 +1316,7 @@ def _is_sparse_sigma(x):
 def _build_ysn_matrices(partition, sparse_threshold=32, *, q_mp=None):
     """Exact seminormal matrices, computed at the canonical working precision."""
     from _precision import COMPUTE_DPS as _CDPS
-    with _mp.workdps(max(_CDPS, int(_mp.mp.dps))):
+    with _mp.workdps(max(_CDPS, int(_mp.dps))):
         return _build_ysn_matrices_exact(partition, sparse_threshold, q_mp=q_mp)
 
 
@@ -1341,11 +1341,12 @@ def _build_ysn_matrices_exact(partition, sparse_threshold=32, *, q_mp=None):
 
     use_sparse = dim >= sparse_threshold
     if q_mp is None:
-        q_loc, qi_loc, h_loc = _Q_MP, _QI_MP, _H_MP
+        from q_parameter import Q_50_DIGIT_STR as _Q50
+        q_loc = _mp.mpf(_Q50)
     else:
         q_loc = _mp.mpf(q_mp)
-        qi_loc = _mp.mpf(1) / q_loc
-        h_loc = q_loc - qi_loc
+    qi_loc = _mp.mpf(1) / q_loc
+    h_loc = q_loc - qi_loc
 
     matrices = []
     for k in range(1, n):
@@ -1627,7 +1628,7 @@ def _lp_kernel_steps(partition, chains):
         return None
     from mpmath import mp as _mp
     from q_parameter import Q_50_DIGIT_STR as _Q50
-    req_dps = max(70, int(_mp.mp.dps))
+    req_dps = max(70, int(_mp.dps))
     coeff_dps = max(_EXACT_COEFF_DPS, req_dps + 15)
     with _mp.workdps(coeff_dps):
         payload = [[(_mp.nstr(_mp.mpf(c), coeff_dps), _mp.nstr(_mp.mpf(d), coeff_dps), g)
@@ -1652,7 +1653,7 @@ def _exact_sparse_steps(sigmas, dim: int, chains, *, dps: int | None = None, use
     bean ``qou-sv7h``).
     """
     from hoefsmit_mpmath import apply_hoefsmit_chain_steps_exact
-    target_dps = int(dps) if dps is not None else max(70, int(_mp.mp.dps))
+    target_dps = int(dps) if dps is not None else max(70, int(_mp.dps))
     return apply_hoefsmit_chain_steps_exact(
         sigmas, dim, chains, dps=target_dps, use_flint=use_flint)
 
@@ -1666,7 +1667,7 @@ _LP_KERNEL_MEMO_MAX = 4096
 
 def _exact_log(x):
     """`log|x|` without narrowing to float64, at `max(_EXACT_COEFF_DPS, mp.dps + 10)`."""
-    with _mp.workdps(max(_EXACT_COEFF_DPS, int(_mp.mp.dps) + 10)):
+    with _mp.workdps(max(_EXACT_COEFF_DPS, int(_mp.dps) + 10)):
         return _mp.log(_mp.mpf(x))
 
 
@@ -1735,19 +1736,27 @@ def _crossing_in_partition(c, d, gen_index, sigmas, dim):
 _YSN_ATTACHED = False
 
 
-def _ensure_ysn_attached():
+def _ensure_ysn_attached(max_k: int | None = None):
     """Idempotent helper: attach YSN matrices + n_gens to each
-    partition-table entry on first demand."""
+    partition-table entry on first demand (optionally up to ``max_k``)."""
     global _YSN_ATTACHED
     if _YSN_ATTACHED:
         return
+    all_done = True
     for _entry in _partition_table():
-        if _entry['has_ysn']:
-            _entry['ysn'] = _build_ysn_matrices(_entry['partition'])
-        else:
-            _entry['ysn'] = []
-        _entry['n_gens'] = max(0, _entry['k'] - 1)
-    _YSN_ATTACHED = True
+        _entry.setdefault('n_gens', max(0, _entry['k'] - 1))
+        if not _entry['has_ysn']:
+            _entry.setdefault('ysn', [])
+            continue
+        if 'ysn' in _entry and _entry['ysn']:
+            continue
+        if max_k is not None and _entry['k'] > max_k:
+            _entry.setdefault('ysn', [])
+            all_done = False
+            continue
+        _entry['ysn'] = _build_ysn_matrices(_entry['partition'])
+    if all_done:
+        _YSN_ATTACHED = True
 
 
 def _step_chain_generic(nucleon_type, prev_types, n_gens, include_inter=True):
@@ -1863,7 +1872,7 @@ def unified_iterative_correction(Z, N, return_per_step=False,
     the builder's wrapper applied to its consumer.
     """
     from _precision import COMPUTE_DPS as _CDPS
-    with _mp.workdps(_CDPS):
+    with _mp.workdps(max(_CDPS, int(_mp.dps))):
         return _unified_iterative_correction_exact(
             Z, N, return_per_step=return_per_step,
             k_max=k_max, k_exact=k_exact, as_mpf=as_mpf)
@@ -2508,7 +2517,7 @@ def _contrib_single_partition(Z, N, entry):
     precision (see `atom_character_raw` for why the context, not just
     the log type, is what matters)."""
     from _precision import COMPUTE_DPS as _CDPS
-    with _mp.workdps(max(_CDPS, int(_mp.mp.dps))):
+    with _mp.workdps(max(_CDPS, int(_mp.dps))):
         return _contrib_single_partition_exact(Z, N, entry)
 
 

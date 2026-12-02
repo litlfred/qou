@@ -53,13 +53,13 @@ for _p in (str(_COMP), str(_COMP / "hecke")):
 
 import _path_bridge  # noqa: F401, E402
 import mpmath as mp  # noqa: E402
-import numpy as np  # noqa: E402
+import numpy as np  # noqa: E402  # float64-ok: dtype=object container only to benchmark retired legacy COO loop
 
 from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
-    AME_B_TRITON_MEV_VALIDATION,
+    AME_B_TRITIUM_MEV_VALIDATION,
 )
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from qou_substrate.constants import q_at as q_proton_at  # noqa: E402
@@ -183,7 +183,11 @@ def run_fmoi_benchmarks(q85: mp.mpf) -> dict:
             "mpfr_native_sec": mp.nstr(mp.mpf(str(dt_mpfr)), 6),
             "pure_mp_sparse_sec": None if dt_pure is None else mp.nstr(mp.mpf(str(dt_pure)), 6),
             "speedup_arb_over_pure_mp": (
-                None if dt_pure is None else mp.nstr(mp.mpf(str(dt_pure / max(dt_arb, 1e-9))), 6)
+                None
+                if dt_pure is None
+                else mp.nstr(
+                    mp.mpf(str(dt_pure)) / max(mp.mpf(str(dt_arb)), mp.mpf("1e-9")), 6
+                )
             ),
         })
 
@@ -295,14 +299,17 @@ def run_sv7h_benchmarks() -> dict:
                 None if est_legacy_sec is None else mp.nstr(mp.mpf(est_legacy_sec), 6)
             ),
             "speedup_arb_over_legacy_coo": (
-                None if est_legacy_sec is None
-                else mp.nstr(mp.mpf(est_legacy_sec) / mp.mpf(str(max(dt_arb, 1e-9))), 6)
+                None
+                if est_legacy_sec is None
+                else mp.nstr(
+                    mp.mpf(est_legacy_sec) / max(mp.mpf(str(dt_arb)), mp.mpf("1e-9")), 6
+                )
             ),
         })
 
     # End-to-end `_unified_iterative_correction_exact` parity: Rust MPFR vs Python flint.arb_mat
     # across ²H, ³H, ³He, ⁴He at k_exact=8 (includes 12 sparse partitions up to dim=90)
-    hcl._ensure_ysn_attached()
+    hcl._ensure_ysn_attached(max_k=8)
     uic_rows = []
     orig_flag = hcl._HAS_LP_KERNEL
     try:
@@ -318,8 +325,7 @@ def run_sv7h_benchmarks() -> dict:
             val_arb = hcl.unified_iterative_correction(Z, N, k_max=8, k_exact=8, as_mpf=True)
             dt_a = time.perf_counter() - t0
 
-            # Note: default `_PARTITION_TABLE` carries `_Q_MP` (70-dps binary mpf of Q_50_DIGIT_STR),
-            # so agreement is at the 70-dps `_PARTITION_TABLE` precision (~1e-69).
+            # Both arms parse Q_50_DIGIT_STR at >= 85 dps, so agreement is < 1e-80.
             uic_rows.append({
                 "nuclide": label,
                 "Z": Z,
@@ -375,7 +381,7 @@ def run_m45w_measurements(q85: mp.mpf) -> dict:
     # Direct TL sweep on A=2, 3, 4 free words vs tr(w_p)^Z * tr(w_n)^N (`block_multiplicativity_interleaved_pn`)
     ame_map = {
         "2H": AME_B_DEUTERON_MEV_VALIDATION,
-        "3H": AME_B_TRITON_MEV_VALIDATION,
+        "3H": AME_B_TRITIUM_MEV_VALIDATION,
         "3He": AME_B_HE3_MEV_VALIDATION,
         "4He": AME_B_HE4_MEV_VALIDATION,
     }
@@ -450,6 +456,7 @@ def run_m45w_measurements(q85: mp.mpf) -> dict:
 
 
 def main() -> int:
+    t_start = time.monotonic()
     mp.mp.dps = DPS
     q85 = q_proton_at(DPS)
 
@@ -459,8 +466,10 @@ def main() -> int:
 
     builder = WitnessBuilder(
         "hecke-sparse-scaling-and-interleaved-vhat",
-        out_dir=_HERE,
-        script_path=__file__,
+        engine="mpmath",
+        output_dir=_HERE,
+        start_time=t_start,
+        _script_path=__file__,
     )
     builder.set_description(
         "85-dps benchmark and bit-exact parity witness for exact sparse Hoefsmit "
@@ -550,9 +559,13 @@ def main() -> int:
             source="QOU.BraidKnot.block_multiplicativity_interleaved_pn",
         )
 
-    out_path = _HERE / "hecke-sparse-scaling-and-interleaved-vhat.witness.json"
-    builder.q0_anchor = "proton"
-    builder.save(str(out_path))
+    out_path = builder.save(
+        extra={
+            "q0Anchor": "proton",
+            "q0Value": _fmt(q85),
+            "auditOnly": True,
+        }
+    )
     print(f"Saved 85-dps benchmark & parity witness -> {out_path}")
     return 0
 
