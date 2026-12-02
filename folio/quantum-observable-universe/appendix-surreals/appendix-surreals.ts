@@ -106,6 +106,8 @@ export default chapter({
         "divided-power-generating-functions",
         "divided-power-generating-functions-proof",
         "divided-power-jackson-chart",
+        "formal-borel-divided-power-basis",
+        "formal-borel-divided-power-basis-proof",
       ],
     },
     {

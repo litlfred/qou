@@ -1,5 +1,5 @@
 import QOU.MassTheory.BondCubicTL6
-import QOU.MassTheory.HoefsmitOrth42
+import QOU.Transcendental.MassTheory.HoefsmitOrth42Real
 import QOU.MassTheory.HeckeTransport
 
 /-!

@@ -10,7 +10,7 @@ import Mathlib.Algebra.Polynomial.Eval.Defs
 /-!
 # Andersen–Mistegård, Theorem 2: the Borel transform of the Ohtsuki series of `Σ(p₁,…,pₙ)`
 
--- Ref: [arxiv-1811.05376v4] J. E. Andersen, W. E. Mistegård, *Resurgence analysis of quantum
+-- Ref: [andersen-mistegard2020] J. E. Andersen, W. E. Mistegård, *Resurgence analysis of quantum
 --   invariants of Seifert fibered homology spheres*, Thm 2 (= `thm 2.1` of the source),
 --   eqs. (3)–(5), `source/files/Intro.tex` l. 87–103; proof `WRTSeifert.tex` l. 20–50, 489–518.
 
