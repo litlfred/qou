@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/de1c1558ef9063d2bccc5d6946ec85d282b76cc4",
-  "sourceCommitSha": "de1c1558ef9063d2bccc5d6946ec85d282b76cc4",
-  "sourceTree": "29baf2fcc19e1363799cd75a2b099629cb4e81fe",
-  "sourceCommitAt": "2026-12-02T12:04:05+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/3d507a68c7117ed3b23ff8390d6b4595c7069db6",
+  "sourceCommitSha": "3d507a68c7117ed3b23ff8390d6b4595c7069db6",
+  "sourceTree": "527eb3a13faed0b9c5ad253a86de5b8b511f0edc",
+  "sourceCommitAt": "2026-12-02T13:04:24+01:00",
   "sourceTreeDirty": false,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -14830,7 +14830,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 24748,
+      "fileCount": 24750,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -14896,7 +14896,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 12034,
+      "fileCount": 12036,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -15134,7 +15134,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 5127,
+      "fileCount": 5129,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
