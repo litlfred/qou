@@ -295,6 +295,8 @@ export default chapter({
         "gamma-gamma-two-nucleon-tower-vertex",
         "gamma-gamma-two-nucleon-tower-vertex-proof",
         "gamma-gamma-two-nucleon-tower-scope",
+        "nine-strand-conditional-discharge",
+        "nine-strand-conditional-discharge-proof",
         "hecke-anyonic-substrate",
         "root-of-unity-mtc-truncation",
         "kazhdan-lusztig-classical-limit",
