@@ -2075,9 +2075,19 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _obs_row("Neutron–proton mass difference (MeV)", "delta_m_np_MeV", 4, "delta_m_np", with_pull=False),
         _obs_row("Neutron $\\beta$-decay $Q$-value (MeV)", "q_beta_base_MeV", 4, "q_beta_free_neutron", with_pull=False),
         (
-            f"| $\\beta^-$ decays of nuclei, exothermic | ${n_beta_comp_exo}$ of ${n_beta_comp}$ | "
+            f"| Neutron $\\beta$-decay $Q$-value, 9-strand amplitude (MeV) | ${_fmt_fixed(n9_pred, 4)}$ | "
+            f"${_fmt_fixed(n9_exp, 4)}$ | {_pct(n9_rel, 2)} | {_made('q_beta_nine_strand')} | "
+            f"{_agree('q_beta_nine_strand', n9_pull)} |"
+        ),
+        (
+            f"| $\\beta^-$ decays of nuclei, 1D chain | ${n_beta_comp_exo}$ of ${n_beta_comp}$ | "
             f"${n_beta_comp}$ of ${n_beta_comp}$ | median ${_fmt_fixed(beta_comp_med * HUNDRED, 0)}\\%$ in $Q$ | "
             f"{_made('hecke_1d_chain')} | {_agg([x['pull'] for x in beta_records if x['A'] >= 2])} |"
+        ),
+        (
+            f"| $\\beta^-$ decays of nuclei, 3D $q$-tetrahedral | ${int(t3d_qb_b['exothermic'])}$ of ${t3d_qb_n}$ | "
+            f"${t3d_qb_n}$ of ${t3d_qb_n}$ | median ${_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}\\%$ in $Q$ | "
+            f"{_made('tetrahedral_3d_simplicial')} | {_ref('not compared', 'not-compared')} |"
         ),
         _bind_row("Deuteron binding (MeV)", b2_m3a, b2_ame, 3, "ka_rows", 1, 1),
         _bind_row("Deuteron binding, ruled trace pipeline (MeV)", b2_gg, b2_ame, 5, "ruled_trace_2h", 1, 1),

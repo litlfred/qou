@@ -13,7 +13,9 @@ The model takes three measured inputs: the electron mass, the proton-to-electron
 | Neutron mass (MeV) | $939.1085$ | $939.5654$ | $-486$ ppm | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
 | Neutron–proton mass difference (MeV) | $0.8364$ | $1.2933$ | $-35.3\%$ | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
 | Neutron $\beta$-decay $Q$-value (MeV) | $0.3254$ | $0.7823$ | $-58.4\%$ | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
-| $\beta^-$ decays of nuclei, exothermic | $1009$ of $1009$ | $1009$ of $1009$ | median $93\%$ in $Q$ | :refterm[unclassified]{#estimate-status-unclassified} | $5$ :refterm[within 3σ]{#estimate-status-within-3-sigma}, $1004$ :refterm[discrepant]{#estimate-status-discrepant} |
+| Neutron $\beta$-decay $Q$-value, 9-strand amplitude (MeV) | $0.7814$ | $0.7823$ | $-0.12\%$ | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
+| $\beta^-$ decays of nuclei, 1D chain | $1009$ of $1009$ | $1009$ of $1009$ | median $93\%$ in $Q$ | :refterm[unclassified]{#estimate-status-unclassified} | $5$ :refterm[within 3σ]{#estimate-status-within-3-sigma}, $1004$ :refterm[discrepant]{#estimate-status-discrepant} |
+| $\beta^-$ decays of nuclei, 3D $q$-tetrahedral | $1002$ of $1009$ | $1009$ of $1009$ | median $59.9\%$ in $Q$ | :refterm[conditional]{#estimate-status-conditional} | :refterm[not compared]{#estimate-status-not-compared} |
 | Deuteron binding (MeV) | $2.265$ | $2.225$ | $+1.8\%$ | :refterm[selected]{#estimate-status-selected} | :refterm[discrepant]{#estimate-status-discrepant} |
 | Deuteron binding, ruled trace pipeline (MeV) | $0.00636$ | $2.22457$ | $-99.7\%$ | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
 | Deuteron binding, derived colour-fidelity tower, provisional (MeV) | $0.1259$ | $2.2246$ | $-94.3\%$ | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
