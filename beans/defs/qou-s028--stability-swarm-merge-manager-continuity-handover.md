@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-12-02T01:01:03Z
+updated_at: 2026-12-02T01:29:01Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -320,3 +320,6 @@ Handover update (2026-12-01T19:46:51Z, Merge Steward S05 post-quota-reset): Resu
 
 
 - **2026-12-02T01:00Z (`merge-steward`):** Landed **`PR #10827`** (Lean half of Child G `qou-rmkn`: `QOU/MassTheory/MTower/SpectralLoopCurrentBridge.lean` + `prop:spectral-loop-current-scale-bridge` in Networks §4, `9f9e0114130a` -> **`55698bba0e414be081275564b62aa8115b2de108`**, `rebase`, `run-validate.ts`, `.jsonld` delta, `negative-voice-audience-audit.ts` & `merge:guard 10827` `PASS`; `qou-rmkn` kept `in-progress` pending `S01`'s companion 80-dps $K_4$ probe PR).
+
+
+- **2026-12-02T01:25Z (`merge-steward`):** Landed **`PR #10828`** (re-pinned `cat-harness@4619eb89fad6` `#1447` & `cat-harness-tools@45d8c728dc34` `#2598` in `index.config.json` + `index.lock.json` for `/en/beans/` & `/en/beans/<id>/` UI + regenerated all 4 stale `.jsonld` sidecars so `gen-block-jsonld.sh --check` exits `0` repo-wide, `68d7efc0de2d` -> **`4247561f98cc29db2a8e08f35a415978860f7a5e`**, `rebase`, `run-validate.ts` & `merge:guard 10828` `PASS`).

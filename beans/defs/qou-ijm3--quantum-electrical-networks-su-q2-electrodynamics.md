@@ -5,7 +5,7 @@ status: in-progress
 type: epic
 priority: high
 created_at: 2026-12-01T21:05:11Z
-updated_at: 2026-12-02T01:01:03Z
+updated_at: 2026-12-02T01:29:03Z
 parent: qou-0uga
 ---
 
@@ -56,3 +56,5 @@ parent: qou-0uga
 
 
 - **2026-12-02T01:00Z (`merge-steward`):** Landed **`PR #10827`** (Lean half of Child G `qou-rmkn`: `QOU/MassTheory/MTower/SpectralLoopCurrentBridge.lean` + `prop:spectral-loop-current-scale-bridge` in Networks §4, `9f9e0114130a` -> **`55698bba0e414be081275564b62aa8115b2de108`**, `rebase`, `run-validate.ts`, `.jsonld` delta, `negative-voice-audience-audit.ts` & `merge:guard 10827` `PASS`; `qou-rmkn` kept `in-progress` pending `S01`'s companion 80-dps $K_4$ probe PR).
+
+- **Child I (`qou-clkh`, `in-progress`, `S08`, `claude/3d-tetrahedral-electrical-stokes-binding-table-20261201`):** 3D q-tetrahedral electrical-Stokes simplicial binding network across A = 2..238 vs. legacy 1D p..p n..n chain proxy
