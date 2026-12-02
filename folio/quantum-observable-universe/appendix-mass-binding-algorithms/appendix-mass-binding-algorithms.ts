@@ -24,6 +24,7 @@ export default chapter({
         "ecat-radical-shadow-price",
         "confinement-tower-chamber-gs",
         "substrate-period-mass-resolvent",
+        "tetrahedral-simplicial-nuclear-binding",
         "q-beta-chirality-jet-evaluation",
         "rationalized-dual-slack-certificate",
         "lp-sdp-bootstrap-prior-art",

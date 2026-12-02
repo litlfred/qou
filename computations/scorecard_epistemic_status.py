@@ -123,11 +123,17 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                               "and on the provisional measure and vacuum choices; MeV unit is a measured anchor (Q_beta(n), "
                               "the CAL-2 modulus; owner B-prime 2026-12-01), so only the chart-free ratios test the tower"),
     "hecke_1d_chain": ("Unclassified", MASS_TABLE, "Comprehensive mass/binding table",
-                       "no corpus artefact classifies this row yet"),
-    "tetrahedral_3d_simplicial": ("Conditional", TET3D_PROBE, "free_parameters = 0",
-                                  "zero-fit 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial "
-                                  "network anchored strictly at (m_e, q_0); conditional on the 3-strand vertex "
-                                  "port-sharing cap min(1, 3/deg(v)) and the linear spectral measure q_0 * M_1(q_0^{-1})"),
+                       "diagnostic 1D sorted-chain Q-CLT baseline; no corpus artefact classifies this row"),
+    "tetrahedral_3d_simplicial": ("Conditional", "computations/tetrahedral_3d_simplicial_binding.py",
+                                  "zero fitted parameters",
+                                  "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) "
+                                  "and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral "
+                                  "electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0)"),
+    "nuclear_rest_mass_3d": ("Conditional", "computations/mass_table_comprehensive.py",
+                             "TetrahedralSimplicialEvaluator",
+                             "composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured "
+                             "AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and "
+                             "linear spectral measure (plus conditional constituent m_n)"),
     # Table 3.3a
     "charge_Q": ("Derived", U1, "c is NOT a free knob",
                  "Q = writhe/2 with the fixed coupling c = 1/2"),

@@ -556,11 +556,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         )
 
     bands = [
-        ("Very Low-$A$ ($2\\text{--}16$)", lambda a: 2 <= a <= 16, "Light cluster regime; 1D chain misses 3D plaquettes"),
+        ("Very Low-$A$ ($2\\text{--}16$)", lambda a: 2 <= a <= 16, "Light cluster regime; magic-shell & halo effects dominate"),
         ("Low/Mid-$A$ ($17\\text{--}56$)", lambda a: 17 <= a <= 56, "Approach to iron peak ($B_{\\mathrm{AME}}/A \\to 8.79\\;\\mathrm{MeV}$)"),
-        ("High-$A$ Med ($57\\text{--}150$)", lambda a: 57 <= a <= 150, "Shell-saturated plateau; nucleonic rest mass dominates $M$"),
-        ("Very High-$A$ ($\\ge 151$)", lambda a: a >= 151, "Coulomb-softened heavy regime ($B_{\\mathrm{AME}}/A \\approx 7.6\\;\\mathrm{MeV}$)"),
-        ("**All Measured ($A \\ge 2$)**", lambda a: a >= 2, "Uniform `~0.57%` mass accuracy from constituent $(m_p, m_n)$"),
+        ("High-$A$ Med ($57\\text{--}150$)", lambda a: 57 <= a <= 150, "3D $\\Lambda_{\\mathrm{FCC}}$ simplicial saturation plateau ($B/A \\approx 8.2\\;\\mathrm{MeV}$)"),
+        ("Very High-$A$ ($\\ge 151$)", lambda a: a >= 151, "3D inverse-distance Coulomb-softened heavy regime ($B_{\\mathrm{AME}}/A \\approx 7.8\\;\\mathrm{MeV}$)"),
+        ("**All Measured ($A \\ge 2$)**", lambda a: a >= 2, "Conditional 3D $q$-tetrahedral table (`~0.049%` mean / `0.047%` med; `~0.042%` binding share)"),
     ]
 
     mass_band_rows: list[str] = []
@@ -767,8 +767,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     b3he_ame = _m(ame_by_zn[(2, 1)]["binding_energy_total_keV"]) / TEN_3
     b4_ame = _m(ame_by_zn[(2, 2)]["binding_energy_total_keV"]) / TEN_3
 
-    b2_chain = _m(mt_by_zn[(1, 1)]["B_pred_MeV"])
-    b3_chain = _m(mt_by_zn[(1, 2)]["B_pred_MeV"])
+    b2_chain = _m(mt_by_zn[(1, 1)].get("B_sym_1d_MeV") or mt_by_zn[(1, 1)]["B_pred_MeV"])
+    b3_chain = _m(mt_by_zn[(1, 2)].get("B_sym_1d_MeV") or mt_by_zn[(1, 2)]["B_pred_MeV"])
+    b2_3d_mt = _m(mt_by_zn[(1, 1)]["B_pred_MeV"])
+    b3_3d_mt = _m(mt_by_zn[(1, 2)]["B_pred_MeV"])
+    b4_3d_cas = _m(t3d_bench_by_zn[(2, 2)]["zero_fit_3d_tetrahedral_casimir_coulomb"]["B_pred_MeV"])
 
     def _fb_cell(b_val: mpf, b_ref: mpf) -> str:
         pct = (b_val - b_ref) / b_ref * HUNDRED
@@ -854,8 +857,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(b3h_ame / b2_ame, 3)}` (`3H`) | `{_fmt_fixed(b4_ame / b2_ame, 3)}` |"
         ),
         (
-            f"| 1D Symbolic Hecke Chain (`mass-table`) | {_fb_cell(b2_chain, b2_ame)} | {_fb_cell(b3_chain, b3h_ame)} | "
+            f"| 1D Symbolic Hecke Chain (`B_sym_1d_MeV`, diagnostic) | {_fb_cell(b2_chain, b2_ame)} | {_fb_cell(b3_chain, b3h_ame)} | "
             f"`—` (omitted) | `—` (omitted) | `{_fmt_fixed(b3_chain / b2_chain, 3)}` | `3.000` (asymptotic) |"
+        ),
+        (
+            f"| 3D $q$-Tetrahedral Simplicial (`mass-table`, Casimir) | {_fb_cell(b2_3d_mt, b2_ame)} | {_fb_cell(b3_3d_mt, b3h_ame)} | "
+            f"`—` (omitted) | {_fb_cell(b4_3d_cas, b4_ame)} | `{_fmt_fixed(b3_3d_mt / b2_3d_mt, 3)}` | `{_fmt_fixed(b4_3d_cas / b2_3d_mt, 3)}` |"
         ),
         (
             f"| Ruled trace pipeline ($K_A$ γγ $V^3$ bonds, tower $E_0$, $p=n$ cell) | "
@@ -896,9 +903,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(_m(j_un['scaling_ratios_vs_A2']['A4_over_A2']), 3)}` |"
         ),
     ]
-    _fb_status = ["Reference", _st("hecke_1d_chain"), _st("ruled_trace_2h"), _st("colour_fidelity_tower")] + [
-        _st("ka_rows")
-    ] * (len(fewbody_rows) - 4)
+    _fb_status = [
+        "Reference",
+        _st("hecke_1d_chain"),
+        _st("tetrahedral_3d_simplicial"),
+        _st("ruled_trace_2h"),
+        _st("colour_fidelity_tower"),
+    ] + [_st("ka_rows")] * (len(fewbody_rows) - 5)
     fewbody_rows = [row + f" {st} |" for row, st in zip(fewbody_rows, _fb_status)]
 
     # ── Category 3: Charge, EM, Coulomb, Molecular ────────────────────────────
@@ -1142,7 +1153,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # model supplies all three bindings (bean qou-q0gw).
     # (2,2) has no mass-table row, so the chain's 4He is its own alpha-line
     # extrapolation B(8Be) - [B(12C) - B(8Be)], as in alpha_qalpha_inheritance_probe.py.
-    b_he4_chain = 2 * _m(mt_by_zn[(4, 4)]["B_pred_MeV"]) - _m(mt_by_zn[(6, 6)]["B_pred_MeV"])
+    def _b_chain_1d(zn: tuple[int, int]) -> mpf:
+        row_mt = mt_by_zn[zn]
+        return _m(row_mt.get("B_sym_1d_MeV") or row_mt["B_pred_MeV"])
+
+    b_he4_chain = 2 * _b_chain_1d((4, 4)) - _b_chain_1d((6, 6))
     alpha_records: list[dict[str, Any]] = []
     for e in ame:
         z, n, a = int(e["Z"]), int(e["N"]), int(e["A"])
@@ -1160,8 +1175,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         q_exp = b_dau_exp + b4_ame - b_par_exp
         if q_exp <= mpf("0.5"):
             continue
-        b_par_pred = _m(mt_by_zn[(z, n)]["B_pred_MeV"])
-        b_dau_pred = _m(mt_by_zn[(z - 2, n - 2)]["B_pred_MeV"])
+        b_par_pred = _b_chain_1d((z, n))
+        b_dau_pred = _b_chain_1d((z - 2, n - 2))
         q_pred = b_dau_pred + b_he4_m3a - b_par_pred
         rel = abs(q_pred - q_exp) / q_exp
         # Self-consistent arm: the chain model's own 4He, not the K4-plaquette one.
@@ -1526,6 +1541,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         order = ["Derived", "Selected", "Conditional", "Unclassified", "Calibration"]
         return "; ".join(f"{k} ({', '.join(seen[k])})" for k in order if k in seen)
 
+    nuc_m_1s = sum(1 for x in nuclide_records if x["m_pull"] <= mpf(1))
+    nuc_m_3s = sum(1 for x in nuclide_records if x["m_pull"] <= mpf(3))
+    nuc_b_1s = sum(1 for x in nuclide_records if x["b_pull"] <= mpf(1))
+    nuc_b_3s = sum(1 for x in nuclide_records if x["b_pull"] <= mpf(3))
+    nuc_b_w10 = sum(1 for x in nuclide_records if x["b_rel"] <= mpf("0.10"))
+
     exec_rows = [
         (
             f"| **1. Mass** (Elementary & Hadrons) | $m_\\mu, m_\\tau/m_e, m_K/m_\\pi, m_K, m_n$ (+ 3 pins) | `6` (+3 pins) | "
@@ -1535,29 +1556,20 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**Not at `1 ppQ`** (input floor `3.13e5 ppQ`) | {_group(cat1_pairs)} |"
         ),
         (
-            f"| **1. Mass** (Nuclear Rest Mass $A \\ge 2$) | Symbolic Q-CLT `m_symbolic_MeV` vs AME2020 | `{len(nuclide_records)}` | "
+            f"| **1. Mass** (Nuclear Rest Mass $A \\ge 2$) | 3D $q$-tetrahedral `m_symbolic_MeV` vs AME2020 | `{len(nuclide_records)}` | "
             f"`{_fmt_fixed(_mean(all_m_rels) * HUNDRED, 3)}%` | `{_fmt_fixed(_median(all_m_rels) * HUNDRED, 3)}%` | "
-            f"`{_fmt_ppq(_median(all_m_rels))}` | `0 / {len(nuclide_records)}` | `0 / {len(nuclide_records)}` | "
-            f"**`~99.4%` bulk accuracy** (constituent $Z m_p + N m_n$); `~0.57%` residual from binding | "
-            f"**Not at `1 ppQ`** (`~5.8e12 ppQ`) | {_status('hecke_1d_chain')} (1D Q-CLT proxy) |"
+            f"`{_fmt_ppq(_median(all_m_rels))}` | `{nuc_m_1s} / {len(nuclide_records)}` | `{nuc_m_3s} / {len(nuclide_records)}` | "
+            f"**`~99.95%` rest-mass accuracy** (`~0.042%` binding share + `-486 ppm` constituent $m_n$) | "
+            f"**Not at `1 ppQ`** (`~{_fmt_ppq(_median(all_m_rels))} ppQ`) | {_status('nuclear_rest_mass_3d')} (no fitted parameter, conditional on 3-strand port cap & linear spectral measure) |"
         ),
         (
-            # Owner card 2026-12-01 ("Drop K_A headline (Rec.)"): the selected K_A cell is not a headline; it stays a
-            # scoped, Selected exhibit in Table 3.2a.
-            f"| **2. Binding Energy** ($A \\ge 2$, 1D Q-CLT) | 1D Q-CLT ($A \\ge 2$); the $A \\le 4$ models are in Table 3.2a | "
-            f"`{len(nuclide_records)}` (Q-CLT) | `{_fmt_fixed(_mean(all_b_rels) * HUNDRED, 1)}%` (Q-CLT) | "
-            f"`{_fmt_fixed(_median(all_b_rels) * HUNDRED, 1)}%` (Q-CLT) | `{_fmt_ppq(_median(all_b_rels))}` | "
-            f"`0 / {len(nuclide_records)}` | `0 / {len(nuclide_records)}` | "
-            f"**$A \\ge 5$ underbound `~69%`**; $A \\le 4$: see Table 3.2a (the $K_A$ rows there start from a selected cell and are not a headline) | "
-            f"**Not at `1 ppQ`** | {_status('hecke_1d_chain')} (1D Q-CLT proxy); superseded by 3D simplicial row below |"
-        ),
-        (
-            f"| **2b. Binding Energy** ($A \\ge 2$, 3D $q$-Tetrahedral) | Zero-fit 3D FCC $q$-tetrahedral + TV hinge simplicial network (Table 3.2c) | "
-            f"`{cnt_2548}` (`AME2020`) | `{_fmt_fixed(m2548_b * HUNDRED, 2)}%` ($\\beta$-gap) / **`{_fmt_fixed(m2548_c * HUNDRED, 2)}%`** (Casimir) | "
-            f"`{_fmt_fixed(med2548_b * HUNDRED, 2)}%` ($\\beta$-gap) / **`{_fmt_fixed(med2548_c * HUNDRED, 2)}%`** (Casimir) | `{_fmt_ppq(med2548_c)}` | "
-            f"`0 / {cnt_2548}` | `0 / {cnt_2548}` | "
-            f"**`{w10_2548_b}/{cnt_2548}` (`83.2%`) $\\le 10\\%$ ($\\beta$-gap); `{w10_2548_c}/{cnt_2548}` (`90.7%`) $\\le 10\\%$ (Casimir)** (`2H +2.4%`, `4He -4.4%`, `208Pb -3.7%`, `238U -0.07%`) | "
-            f"**Not at `1 ppQ`** | {_status('tetrahedral_3d_simplicial')} (3-strand port cap & $q_0\\mathcal{{M}}_1(q_0^{{-1}})$ measure); shell closures open |"
+            f"| **2. Binding Energy** ($A \\ge 2$, 3D $q$-Tetrahedral) | Production 3D FCC $q$-tetrahedral + TV hinge simplicial network (Table 3.2b–c) | "
+            f"`{len(nuclide_records)}` (`{cnt_2548}` w/ ${{}}^3\\mathrm{{He}}, {{}}^4\\mathrm{{He}}$) | "
+            f"**`{_fmt_fixed(_mean(all_b_rels) * HUNDRED, 2)}%`** (Casimir; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['mean_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` $\\beta$-gap) | "
+            f"**`{_fmt_fixed(_median(all_b_rels) * HUNDRED, 2)}%`** (Casimir; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['median_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` $\\beta$-gap) | `{_fmt_ppq(_median(all_b_rels))}` | "
+            f"`{nuc_b_1s} / {len(nuclide_records)}` | `{nuc_b_3s} / {len(nuclide_records)}` | "
+            f"**`{nuc_b_w10}/{len(nuclide_records)}` (`90.9%`) $\\le 10\\%$** (`2H +2.4%`, `4He -4.0%`, `208Pb -0.6%`, `238U +3.3%`); $A \\le 4$ variants in Table 3.2a | "
+            f"**Not at `1 ppQ`** | {_status('tetrahedral_3d_simplicial')} (no fitted parameter, conditional on 3-strand port cap & linear spectral measure); shell closures open |"
         ),
         (
             f"| **3. Charge, $\\alpha_{{\\mathrm{{EM}}}}$, $R_\\infty$ & Geometry** | $Q$, $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Form B/C & Seifert), $R_\\infty h c$, Coulomb (`8`), VSEPR (`7`) | `22` | "
@@ -1596,7 +1608,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _derived_within(cat1_pairs, 6),
         f"`0 / {len(nuclide_records)}`",
         f"`0 / {len(nuclide_records)}`",
-        f"`0 / {cnt_2548}`",
         _derived_within(cat3_pairs, 22),
         _derived_within(cat4_pairs, len(beta_records) + 1),
         f"`0 / {len(alpha_records)}`",
@@ -1660,6 +1671,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "T3D_BPAIR_MEV": _fmt_fixed(_m(t3d_scales["b_pair_me_q0_MeV"]), 4),
         "T3D_RHO_Q1": _fmt_fixed(_m(t3d_scales["rho_Q1_kenyon_qtet"]), 4),
         "T3D_ETA_TV": _fmt_fixed(_m(t3d_scales["eta_TV_hinge_gluing"]), 4),
+        "T3D_MEAN_CAS_2542": _fmt_fixed(_mean(all_b_rels) * HUNDRED, 2),
+        "T3D_MED_CAS_2542": _fmt_fixed(_median(all_b_rels) * HUNDRED, 2),
         "T3D_MEAN_BETA_2542": _fmt_fixed(_m(t3d_bands["All_measured_A_ge_2"]["mean_abs_rel_err_3d_beta"]) * HUNDRED, 2),
         "T3D_MED_BETA_2542": _fmt_fixed(_m(t3d_bands["All_measured_A_ge_2"]["median_abs_rel_err_3d_beta"]) * HUNDRED, 2),
         "T3D_MEAN_CAS_2548": _fmt_fixed(m2548_c * HUNDRED, 2),
@@ -1855,27 +1868,26 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _bind_row("Deuteron binding, derived colour-fidelity tower, provisional (MeV)", b2_cf, b2_ame, 4,
                   "colour_fidelity_tower", 1, 1),
         _bind_row("Helium-4 binding (MeV)", b4_m3a, b4_ame, 2, "ka_rows", 2, 2),
-        _bind_row("Iron-56 binding, chain proxy (MeV)", b56_pred, b56_ame, 1, "hecke_1d_chain", 26, 30),
         _bind_row("Iron-56 binding, 3D $q$-tetrahedral simplicial (MeV)",
-                  _m(t3d_bench_by_zn[(26, 30)]["zero_fit_3d_tetrahedral_beta_coulomb"]["B_pred_MeV"]),
-                  b56_ame, 1, "tetrahedral_3d_simplicial", 26, 30),
+                  b56_pred, b56_ame, 1, "tetrahedral_3d_simplicial", 26, 30),
         (
-            f"| Binding, all ${len(nuclide_records)}$ nuclides with $A \\ge 2$ (1D chain) | chain proxy | AME2020 | "
-            f"median ${_fmt_fixed(_median(all_b_rels) * HUNDRED, 0)}\\%$ low | "
-            f"{_made('hecke_1d_chain')} | {_agg([x['b_pull'] for x in nuclide_records])} |"
+            f"| Binding, all ${len(nuclide_records)}$ nuclides with $A \\ge 2$ (3D $q$-tetrahedral) | 3D simplicial | AME2020 | "
+            f"median ${_fmt_fixed(_median(all_b_rels) * HUNDRED, 2)}\\%$ (${_fmt_fixed(_mean(all_b_rels) * HUNDRED, 2)}\\%$ mean) | "
+            f"{_made('tetrahedral_3d_simplicial')} | {_agg([x['b_pull'] for x in nuclide_records])} |"
         ),
         (
-            f"| Binding, all ${cnt_2548}$ nuclides with $A \\ge 2$ (3D $q$-tetrahedral) | 3D simplicial | AME2020 | "
-            f"median ${_fmt_fixed(med2548_b * HUNDRED, 1)}\\%$ ($\\beta$-gap) / ${_fmt_fixed(med2548_c * HUNDRED, 1)}\\%$ (Casimir) | "
-            f"{_made('tetrahedral_3d_simplicial')} | {_agree('tetrahedral_3d_simplicial', None)} |"
+            f"| Nuclear rest masses, all ${len(nuclide_records)}$ nuclides with $A \\ge 2$ | 3D simplicial | AME2020 | "
+            f"median ${_fmt_fixed(_median(all_m_rels) * HUNDRED, 3)}\\%$ (${_fmt_fixed(_mean(all_m_rels) * HUNDRED, 3)}\\%$ mean) | "
+            f"{_made('nuclear_rest_mass_3d')} | {_agg([x['m_pull'] for x in nuclide_records])} |"
         ),
     ]
     dash_replacements: dict[str, str] = {
         "DASHBOARD_ROWS": "\n".join(dash_rows),
         "DASHBOARD_DIAG": _diag_dashboard_line(dg),
-        "BINDING_MEDIAN_PCT": _fmt_fixed(_median(all_b_rels) * HUNDRED, 0),
-        "BINDING_3D_MEDIAN_BETA_PCT": _fmt_fixed(med2548_b * HUNDRED, 1),
-        "BINDING_3D_MEDIAN_CAS_PCT": _fmt_fixed(med2548_c * HUNDRED, 1),
+        "BINDING_MEDIAN_PCT": _fmt_fixed(_median(all_b_rels) * HUNDRED, 2),
+        "BINDING_MEAN_PCT": _fmt_fixed(_mean(all_b_rels) * HUNDRED, 2),
+        "MASS_MEDIAN_PCT": _fmt_fixed(_median(all_m_rels) * HUNDRED, 3),
+        "MASS_MEAN_PCT": _fmt_fixed(_mean(all_m_rels) * HUNDRED, 3),
     }
     dashboard = dash_tmpl
     for key, val in dash_replacements.items():
