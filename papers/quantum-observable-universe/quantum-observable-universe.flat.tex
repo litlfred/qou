@@ -329,7 +329,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/772dbd32f4e7eaf3703f67f6fa5045fb627d89ec}{\texttt{772dbd32f}})}
+\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/ef0d0df7276d9d006ae13200314d00af9c5a5630}{\texttt{ef0d0df72}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -348,7 +348,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/772dbd32f4e7eaf3703f67f6fa5045fb627d89ec}{\texttt{772dbd32f}})}
+{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/ef0d0df7276d9d006ae13200314d00af9c5a5630}{\texttt{ef0d0df72}})}
 \end{center}
 
 \vspace{0.8em}
@@ -38083,6 +38083,51 @@ The identification is with the \emph{symmetric} Jackson integral. The bar symmet
 (1) Substituting $qx$ and $x/q$ shifts the index $m$ by one, and the sum telescopes to its first term $h\ln(1+x)$. If $G$ is the difference of two solutions, then $G(qx) = G(x/q)$, so $G(x) = G(x q^{-2n}) \to G(0) = 0$. Comparing coefficients gives $a_n(q^n - q^{-n}) = h\,c_n$. (2) $(q^{-2m} -\allowbreak{} q^{-2m-2})/q^{-2m-1} =\allowbreak{} q -\allowbreak{} q^{-1}$, and $-\lambda-2 = \lambda$ iff $\lambda = -1$. (3) $\mathrm{Tr}\,K =\allowbreak{} \sum_m q^{-(2m+1)} =\allowbreak{} 1/h$ (\hyperref[prop:mtower-q-base]{the $q$-base proposition}, item 2), and $\mathrm{Tr}\ln(1+xK)$ is the sum defining $F/h$.
 \end{proof}
 
+\begin{theorem}[{Formal Jacobi triple product from bilateral Rothe stabilization}]
+  \label{thm:mtower-jacobi-triple-product-rothe}
+  \blockannot[compiled]{thm:mtower-jacobi-triple-product-rothe}{MathlibExt.JacobiTripleProduct.formal_jacobi_triple_product_symmetric}{quantum-observable-universe/mass-theory/mtower-jacobi-triple-product-rothe.md}
+  \uses{prop:mtower-q-base, prop:mtower-radial-trace-log}
+\emph{Let $R$ be a commutative ring, and write $\begin{bmatrix} M \\ r \end{bmatrix}_p \in R$ for the Gaussian $q$-binomial polynomial and $(a; p)_N =\allowbreak{} \prod_{m=0}^{N-1}(1 -\allowbreak{} a p^m)$ for the finite $q$-Pochhammer product \cite{andrews1976,gasper-rahman-2004}.}
+
+\begin{enumerate}
+  \item \emph{(Finite bilateral Rothe identities.) For every integer $N \ge 0$, in the Laurent polynomial ring $R[x, x^{-1}]$ and in $R[t, t^{-1}]$,}
+\end{enumerate}
+
+\[
+  \prod_{m=0}^{N-1} (1 + u^{2m+1} x)(1 + u^{2m+1} x^{-1}) = \sum_{r=0}^{2N} u^{(r - N)^2} \begin{bmatrix} 2N \\ r \end{bmatrix}_{u^2} x^{r - N},
+\]
+
+\[
+  \prod_{m=0}^{N-1} (1 - p^{m+1} t)(1 - p^m t^{-1}) = \sum_{r=0}^{2N} (-1)^{r + N} p^{\binom{r - N + 1}{2}} \begin{bmatrix} 2N \\ r \end{bmatrix}_p t^{r - N}.
+\]
+
+\begin{enumerate}
+  \item \emph{(Denominator-free Pochhammer stabilization.) For every $N \ge 0$ and $0 \le r \le 2N$, with $k = r - N$, the product $\begin{bmatrix}2N \\ r\end{bmatrix}_p (p; p)_N -\allowbreak{} 1$ is divisible in $R[p]$ by $p^{N - \vert k\vert  + 1}$.}
+  \item \emph{(Formal Jacobi triple product.) Passing to formal power series in $(R[x, x^{-1}])[[u]]$ and in $(R[t, t^{-1}])[[p]]$ \cite{andrews1976,garoufalidis-wheeler-modular},}
+\end{enumerate}
+
+\[
+  \left(\prod_{m \ge 0} (1 + u^{2m+1} x)\right)\left(\prod_{m \ge 0} (1 + u^{2m+1} x^{-1})\right)\prod_{m \ge 1} (1 - u^{2m}) = \sum_{n \in \mathbb{Z}} u^{n^2} x^n,
+\]
+
+\[
+  (p t; p)_\infty\,(t^{-1}; p)_\infty\,(p; p)_\infty = \sum_{k \in \mathbb{Z}} (-1)^k p^{k(k+1)/2} t^k.
+\]
+
+For $q > 1$ and $u = q^{-1}$, the two $x$-dependent factors in the symmetric identity of item (3) are the half-line exclusion products of \hyperref[prop:mtower-q-base]{the $q$-base proposition} and \hyperref[prop:mtower-radial-trace-log]{the radial trace-log proposition} evaluated at $x$ and $x^{-1}$. Multiplying $h\ln$ across item (3) expresses the particle--hole sum $-\mathrm{Li}_2^q(-x) -\allowbreak{} \mathrm{Li}_2^q(-x^{-1})$ as $h\ln\sum_{n \in \mathbb{Z}} q^{-n^2} x^n -\allowbreak{} h\ln(q^{-2}; q^{-2})_\infty$, isolating the theta series that governs the $x \leftrightarrow x^{-1}$ inversion duality of the slot functional.
+\end{theorem}
+
+\begin{proof}[{Proof of the formal Jacobi triple product via bilateral Rothe stabilization}]
+  \label{prf:mtower-jacobi-triple-product-rothe}
+  \blockannot[drafted]{prf:mtower-jacobi-triple-product-rothe}{}{quantum-observable-universe/mass-theory/mtower-jacobi-triple-product-rothe-proof.md}
+  \uses{thm:mtower-jacobi-triple-product-rothe}
+The homogeneous Rothe identity $\prod_{j=0}^{M-1}(a +\allowbreak{} Q^j b) =\allowbreak{} \sum_{r=0}^M Q^{\binom{r}{2}} \begin{bmatrix}M \\ r\end{bmatrix}_Q a^{M-r} b^r$ holds over every commutative ring by induction on $M$: peeling the $j = 0$ factor replaces $b$ by $Q b$ in the remaining $M - 1$ factors, and the Pascal recursion $\begin{bmatrix}M \\ r\end{bmatrix}_Q =\allowbreak{} \begin{bmatrix}M-1 \\ r-1\end{bmatrix}_Q +\allowbreak{} Q^r \begin{bmatrix}M-1 \\ r\end{bmatrix}_Q$ recombines each interior degree via $\binom{r-1}{2} +\allowbreak{} (r -\allowbreak{} 1) =\allowbreak{} \binom{r}{2}$. Over the universal integral domain $(\mathbb{Z}[u])[x]$, clearing negative powers of $x$ and reordering the reverse half-product by $j = N - 1 - m$ matches the $M = 2N$ specialization at $Q = u^2$, $a = u^{2N-1}$, and $b = x$ after cancelling the regular power $u^{N(3N-2)}$; the asymmetric identity follows analogously in $(\mathbb{Z}[p])[t]$ at $Q = p$, $a = p^N$, and $b = -p t$. Because $(\mathbb{Z}[u])[x, x^{-1}]$ is free as a commutative algebra on an element $u$ and a unit $x$, the universal ring homomorphism pushes item (1) forward to any commutative ring $R$.
+
+For item (2), induction along Pascal's identity gives $\begin{bmatrix}2N \\ r\end{bmatrix}_p (p; p)_r =\allowbreak{} \prod_{i=0}^{r-1}(1 -\allowbreak{} p^{2N - r + i + 1})$ and $\begin{bmatrix}2N \\ r\end{bmatrix}_p (p; p)_{2N - r} =\allowbreak{} \prod_{i=0}^{2N - r - 1}(1 -\allowbreak{} p^{r + i + 1})$ without division. When $r \le N$ ($k \le 0$), multiplying the first identity by $\prod_{j=r}^{N-1}(1 - p^{j+1})$ expresses $\begin{bmatrix} 2N \\ r \end{bmatrix}_p (p; p)_N$ as a finite product of factors congruent to $1$ modulo $p^{N + k + 1}$; when $r > N$ ($k > 0$), multiplying the second identity by $\prod_{j=2N-r}^{N-1}(1 - p^{j+1})$ leaves every factor congruent to $1$ modulo $p^{N - k + 1}$.
+
+For item (3), fix a power-series degree $d \ge 0$ in $u$ (or $p$) and choose a truncation horizon $N > d$. Every factor with $m \ge N$ in the infinite products agrees with $1$ modulo $u^{d+1}$ (respectively $p^{d+1}$). Multiplying item (1) by $(u^2; u^2)_N$ (respectively $(p; p)_N$) and reducing modulo degree $d + 1$, item (2) replaces each surviving factor $\begin{bmatrix} 2N \\ N + k \end{bmatrix}_{u^2}(u^2; u^2)_N$ with $\vert k\vert  \le d$ by $1$ modulo $u^{2(N - \vert k\vert  + 1)}$, while terms with $\vert k\vert  > d$ carry exponent $k^2 > d$ (or $\binom{k+1}{2} > d$) and vanish at degree $d$. Since $d$ is arbitrary, equality holds coefficient by coefficient in $(R[x, x^{-1}])[[u]]$ and $(R[t, t^{-1}])[[p]]$.
+\end{proof}
+
 \begin{conjecture}[{Premise $P_f$: the slot functional is bar covariant and the radial factor has Verma log-determinant form}]
   \label{conj:mtower-verma-origin}
   \blockannot[drafted]{conj:mtower-verma-origin}{}{quantum-observable-universe/mass-theory/mtower-verma-origin.md}
@@ -38145,7 +38190,64 @@ So the framed traces distinguish the single-crossing letters $\sigma$, $\sigma^{
 The cut hypotheses give $\tau(X\,l\,Y) =\allowbreak{} \tau(X)\,\tau(l\,Y) =\allowbreak{} \tau(X)\,\tau(l)\,\tau(Y)$, and $\tau(l) = a z + b\bar z$. The identity $[2]_q\,(a z +\allowbreak{} b \bar z) =\allowbreak{} a q^2 +\allowbreak{} b q^{-2}$ is a field identity, and the framing powers $[2]_q^{m+n}$ split as $[2]_q^m\,[2]_q^n$. If $q^2 = q^{-2}$ then $q^4 = 1$.
 \end{proof}
 
-\phantomsection\label{rem:mtower-network-reading}\phantomsection\label{rem:mtower-ladder-log-det}\phantomsection\label{rem:mtower-gamma-gamma-bond}\begin{definition}[{The mass tower in the colour--fidelity chart}]
+\phantomsection\label{rem:mtower-network-reading}\phantomsection\label{rem:mtower-ladder-log-det}\begin{proposition}[{Symbolic nucleon coloured Jones polynomials, $q$-Askey degree-span obstructions, and $q$-holonomic recurrence bounds}]
+  \label{prop:mtower-nucleon-colour-recurrence-and-jtp}
+  \blockannot[compiled]{prop:mtower-nucleon-colour-recurrence-and-jtp}{QOU.MassTheory.MTower.NucleonColourTowerRecurrence.nucleon_not_qAskey_or_torus_span}{quantum-observable-universe/mass-theory/mtower-nucleon-colour-recurrence-and-jtp.md}
+  \uses{rem:colour-tower-ladder, thm:mtower-jacobi-triple-product-rothe, prop:mtower-framed-colour-tower, rem:mtower-ladder-log-det}
+\emph{Let $R$ be a commutative ring and $q \in R^\times$ a unit, and write $z_k = q^k$ for the $q$-holonomic shift coordinate \cite{garoufalidis-le-2005}.}
+
+\begin{enumerate}
+  \item \emph{(Denominator-free ladder, Hopf, and Hahn--Exton recurrences.) Every three-term recurrence $C_k J_{k+2} = A_k J_{k+1} - B_k J_k$ in $R$ satisfies the cleared continued-fraction identity $C_k J_k J_{k+2} =\allowbreak{} A_k J_k J_{k+1} -\allowbreak{} B_k J_k^2$ (\hyperref[rem:colour-tower-ladder]{the ladder remark}), while any recurrence of order $r + 1 \ge 3$ lifts to an $(r+1)$-channel linear transfer step on $R^{r+1}$. In particular:}
+\begin{itemize}
+  \item \emph{The unknot character $U_k(q) = \sum_{j=0}^k q^{k-2j}$ satisfies $(q -\allowbreak{} q^{-1})U_k(q) =\allowbreak{} q^{k+1} -\allowbreak{} q^{-(k+1)}$ and $U_{k+2}(q) =\allowbreak{} (q +\allowbreak{} q^{-1})U_{k+1}(q) -\allowbreak{} U_k(q)$ \cite{wenzl1988}.}
+  \item \emph{The positive Hopf link sum $J^{\mathrm{Hopf}}_k(q) =\allowbreak{} \sum_{m=0}^{k(k+2)} q^{-2m}$ satisfies $(q -\allowbreak{} q^{-1})J^{\mathrm{Hopf}}_k(q) =\allowbreak{} q -\allowbreak{} q^{-(2k^2+4k+1)}$ and the order-$2$, $z$-degree-$8$ $q$-holonomic recurrence (Newton slopes $\{4, 0\}$)}
+\end{itemize}
+\end{enumerate}
+
+\[
+  q^{10} z_k^4 (q^6 z_k^4 - 1)\bigl(J^{\mathrm{Hopf}}_{k+2}(q) - J^{\mathrm{Hopf}}_{k+1}(q)\bigr) = (q^{10} z_k^4 - 1)\bigl(J^{\mathrm{Hopf}}_{k+1}(q) - J^{\mathrm{Hopf}}_k(q)\bigr).
+\]
+
+\begin{itemize}
+  \item \emph{For any coefficient family $c_{k,m} \in R$ satisfying $c_{k,m} = (1 - Q^{k+m+1})c_{k+1,m}$ and $(1 -\allowbreak{} Q^{m+1})c_{k,m+1} =\allowbreak{} -Q^{m+1}c_{k+1,m}$, the formal Hahn--Exton $q$-Bessel series $F_k(X) =\allowbreak{} \sum_{m \ge 0} c_{k,m} X^{k+2m} \in R[[X]]$ \cite{koekoek-lesky-swarttouw2010,gasper-rahman-2004} obeys the order-$2$, $Q^k$-degree-$1$ index contiguity relation}
+\end{itemize}
+
+\[
+  X\,F_{k+2}(X) + X\,F_k(X) = \bigl((1 - Q^{k+1}) + X^2\bigr)\,F_{k+1}(X).
+\]
+
+\begin{enumerate}
+  \item \emph{(Colour-one nucleon polynomials and link separation.) For the five eleven-crossing Borromean-core $3$-braid closures $w \in \{a, b, c, d, f\}$ generating $J_k(p; q) =\allowbreak{} \frac{1}{4}\bigl(J_k(a) +\allowbreak{} J_k(b) +\allowbreak{} J_k(c) +\allowbreak{} J_k(d)\bigr)$ and $J_k(n; q) =\allowbreak{} \frac{1}{4}\bigl(J_k(b) +\allowbreak{} 2J_k(d) +\allowbreak{} J_k(f)\bigr)$, every pure closure specializes at $q = 1$ to $2^2 = 4$ (two-component links, versus $2^3 = 8$ for the three-component Borromean core), none coincides with the positive Hopf link or the torus link $T(2, 4)$, and the cleared colour-$1$ polynomials in $R[q]$ are}
+\end{enumerate}
+
+\[
+  \begin{aligned}
+  4\,q^{18} J_1(p; q) &= q^{26} - q^{24} - q^{22} + 3 q^{20} - 2 q^{18} + 9 q^{16} - 3 q^{14} \\
+    &\quad {} + 7 q^{12} + 2 q^{10} - 2 q^8 + 6 q^6 - 6 q^4 + 5 q^2 - 2, \\
+  4\,q^{18} J_1(n; q) &= q^{30} - q^{28} + 2 q^{26} - 4 q^{24} + 2 q^{22} + q^{20} + q^{18} \\
+    &\quad {} + 9 q^{16} - 2 q^{14} + 8 q^{12} - 2 q^{10} + 3 q^6 - 4 q^4 + 3 q^2 - 1.
+  \end{aligned}
+\]
+
+\begin{enumerate}
+  \item \emph{(Framing-invariant degree-span obstruction to $q$-Askey and two-strand torus recurrences.) Under the extreme $q$-degree laws $\delta_{\min}(k) = -7k^2 - 11k$, $\delta_{\max}(p; k) = 4k^2 + 4k$, and $\delta_{\max}(n; k) = 6k^2 + 6k$, the degree spans $\mathrm{span}_q(J_k(p)) =\allowbreak{} 11k^2 +\allowbreak{} 15k$ and $\mathrm{span}_q(J_k(n)) =\allowbreak{} 13k^2 +\allowbreak{} 17k$ are invariant under arbitrary colour-dependent framing twists $q^{\tau(k)}$ (\hyperref[prop:mtower-framed-colour-tower]{the framed colour tower}). Their discrete second differences $\Delta^2\mathrm{span}_q = 22$ (proton, outer Newton slopes $\{8, 14\}$) and $\Delta^2\mathrm{span}_q = 26$ (neutron, outer Newton slopes $\{12, 14\}$) \cite{kalfagianni-tran2015} are unequal to the span curvatures of the little $q$-Jacobi and unknot recurrences ($0$, \hyperref[rem:mtower-ladder-log-det]{the Jackson ladder}), the Hahn--Exton $q$-Bessel recurrence ($\le 2$), the Hopf link ($4$), and the trefoil ($6$) under every framing normalization.}
+\end{enumerate}
+
+Exact dual-prime number-theoretic-transform reconstruction confirms for $1 \le k \le 6$ that $J_k(w; q) \in \mathbb{Z}[q^2, q^{-2}]$ with $J_k(w; 1) = (k+1)^2$, trailing terms $\frac{(-1)^k}{2} q^{-7k^2-11k}$ (proton) and $\frac{(-1)^k}{4} q^{-7k^2-11k}$ (neutron), and leading terms $+\frac{1}{4} q^{4k^2+4k}$ (proton) and $+\frac{1}{4} q^{6k^2+6k}$ (neutron). By the theorem of Garoufalidis and L\textasciicircum{}e \cite{garoufalidis-le-2005}, both nucleon sequences are $q$-holonomic; for eleven crossings the general Wilf--Zeilberger order bound exceeds $8 \times 10^{21}$, any annihilator of order $r \ge 2$ and $z$-degree $D \ge 22$ ($p$) or $D \ge 26$ ($n$) with ten held-out verification rows requires at least $K \ge 81$ ($p$) and $K \ge 93$ ($n$) colours, and finite-field nullspace elimination across $K = 450$ colours excludes every scalar order-$2$ annihilator of $z$-degree $D \le 145$. At the real parameter $q_0 > 1$, the colour-tower ratios $r_k = J_k(q_0)/J_{k-1}(q_0)$ satisfy both identities of \hyperref[thm:mtower-jacobi-triple-product-rothe]{the formal Jacobi triple product} at $u = q_0^{-1}$, $p = q_0^{-2}$ and render the downward slot sums $\sum_{k \ge 1} \bigl(-\mathrm{Li}_2^{q_0}(-1/r_k)\bigr)$ rapidly convergent while excluding single-channel little $q$-Jacobi and $q$-Bessel ladders; any $q$-holonomic annihilator of $J_k(p; q)$ or $J_k(n; q)$ either has order $r \ge 3$ or has order $r = 2$ with $z$-degree $D \ge 146$.
+\end{proposition}
+
+\begin{proof}[{Proof of the symbolic coloured Jones identities, Hahn–Exton contiguity, and $q$-Askey span obstructions}]
+  \label{prf:mtower-nucleon-colour-recurrence-and-jtp}
+  \blockannot[drafted]{prf:mtower-nucleon-colour-recurrence-and-jtp}{}{quantum-observable-universe/mass-theory/mtower-nucleon-colour-recurrence-and-jtp-proof.md}
+  \uses{prop:mtower-nucleon-colour-recurrence-and-jtp}
+For item (1), multiplying $C_k J_{k+2} = A_k J_{k+1} - B_k J_k$ by $J_k$ gives the cleared continued-fraction identity, and defining the state vector $v_k =\allowbreak{} (J_k, J_{k+1}, \dots, J_{k+r})$ converts an order-$(r+1)$ recurrence into a linear companion step on $R^{r+1}$. For the unknot character, peeling the endpoint terms gives $(q -\allowbreak{} q^{-1})U_k(q) =\allowbreak{} q^{k+1} -\allowbreak{} q^{-(k+1)}$ by induction on $k$, and expanding $(q + q^{-1})U_{k+1}(q) - U_k(q)$ cancels the interior weights against $q q^{-1} = 1$ to leave $U_{k+2}(q)$ without dividing by $q - q^{-1}$. For the positive Hopf link, $(q -\allowbreak{} q^{-1})\sum_{m=0}^{k(k+2)} q^{-2m}$ telescopes to $q - q^{-(2k^2+4k+1)}$; taking first differences gives $J^{\mathrm{Hopf}}_{k+1}(q) -\allowbreak{} J^{\mathrm{Hopf}}_k(q) =\allowbreak{} \sum_{j=0}^{2k+2} q^{-2(k^2+2k+1+j)}$ and $J^{\mathrm{Hopf}}_{k+2}(q) -\allowbreak{} J^{\mathrm{Hopf}}_{k+1}(q) =\allowbreak{} \sum_{j=0}^{2k+4} q^{-2(k^2+4k+4+j)}$, whose ratio after clearing denominators by $(1 - q^{-2})$ and $q^{10} z_k^4 (q^6 z_k^4 - 1)$ vanishes identically in $R$ by the unit relation $q q^{-1} = 1$. For the Hahn--Exton $q$-Bessel series in $R[[X]]$, comparing coefficients of $X^e$ vanishes by parity unless $e + 1 = k + 2m$, at which degree $c_{k+2, m-1} +\allowbreak{} c_{k, m} -\allowbreak{} (1 -\allowbreak{} Q^{k+1})c_{k+1, m} -\allowbreak{} c_{k+1, m-1}$ rewrites via $c_{k, m} -\allowbreak{} c_{k+1, m-1} =\allowbreak{} (1 -\allowbreak{} Q^{k+m+1})(c_{k+1, m} -\allowbreak{} c_{k+2, m-1})$ and $(1 -\allowbreak{} Q^m)c_{k+1, m} +\allowbreak{} Q^m c_{k+2, m-1} =\allowbreak{} 0$ to $0$; setting $Q = 0$ and $c_{k,m} = \delta_{m,0}$ gives $F_k(X) = X^k$ and shows the hypotheses are non-vacuous.
+
+For item (2), direct polynomial expansion in $R[q]$ verifies the expressions for $4 q^{18} J_1(p; q)$ and $4 q^{18} J_1(n; q)$ from the five pure closures $a, b, c, d, f$, evaluates each pure closure at $q = 1$ to $4$ versus $8$ for the Borromean rings, and separates the closures at $q = 2$ from $q^{12}(q^2+1)(q^4+1)$ (positive Hopf link) and $q^6(q^2+1)(q^8+q^4-q^2+1)$ ($T(2,4)$).
+
+For item (3), replacing $(\delta_{\max}(k), \delta_{\min}(k))$ by $(\delta_{\max}(k) +\allowbreak{} \tau(k), \delta_{\min}(k) +\allowbreak{} \tau(k))$ leaves $\mathrm{span}_q(k) =\allowbreak{} \delta_{\max}(k) -\allowbreak{} \delta_{\min}(k)$ identically unchanged for every $\tau : \mathbb{Z} \to \mathbb{Z}$. For $k \ge 1$, the unique pure-closure maximizers ($d$ at $4k^2+4k$ in $p$, $f$ at $6k^2+6k$ in $n$) strictly dominate the remaining closures, while $a$ and $b$ share the unique minimum $-7k^2 - 11k$ with non-cancelling trailing signs $(-1)^{7k^2} + (-1)^{7k^2} \ne 0$. Applying $\Delta^2 g(k) =\allowbreak{} g(k+\allowbreak{}2) -\allowbreak{} 2g(k+\allowbreak{}1) +\allowbreak{} g(k)$ gives $\Delta^2(11k^2 + 15k) = 22$ and $\Delta^2(13k^2 + 17k) = 26$, neither of which lies in $(-\infty, 6]$. The sample and nullspace bounds follow from $(r + 1)(D + 1) + r + 10 \le K$.
+\end{proof}
+
+\phantomsection\label{rem:mtower-gamma-gamma-bond}\begin{definition}[{The mass tower in the colour--fidelity chart}]
   \label{def:mass-tower-colour-fidelity}
   \blockannot[compiled]{def:mass-tower-colour-fidelity}{QOU.MTower.ColourFidelity.towerMassS}{quantum-observable-universe/mass-theory/mass-tower-colour-fidelity.md}
   \uses{prop:mtower-radial-trace-log, conj:mtower-verma-origin, def:mtower-slot-ratio}
@@ -84118,6 +84220,12 @@ Jørgen~Ellegaard Andersen and Rinat~M. Kashaev.
 \newblock {A TQFT from Quantum Teichm{\"u}ller Theory}.
 \newblock {\em Communications in Mathematical Physics}, 330(3):887--934, 2014.
 
+\bibitem{andrews1976}
+George~E. Andrews.
+\newblock {\em {The Theory of Partitions}}.
+\newblock Number~2 in Encyclopedia of Mathematics and its Applications.
+  Addison-Wesley, 1976.
+
 \bibitem{arndt1999}
 Markus Arndt, Olaf Nairz, Julian Vos-Andreae, Claudia Keller, Gerbrand van~der
   Zouw, and Anton Zeilinger.
@@ -85021,6 +85129,12 @@ Stavros Garoufalidis and Don Zagier.
 \newblock {\em Symmetry, Integrability and Geometry: Methods and Applications
   (SIGMA)}, 20:055, 2024.
 
+\bibitem{gasper-rahman-2004}
+George Gasper and Mizan Rahman.
+\newblock {\em {Basic Hypergeometric Series}}.
+\newblock Number~96 in Encyclopedia of Mathematics and its Applications.
+  Cambridge University Press, 2nd edition, 2004.
+
 \bibitem{gatermann-parrilo2004}
 Karin Gatermann and Pablo~A. Parrilo.
 \newblock {Symmetry groups, semidefinite programs, and sums of squares}.
@@ -85333,6 +85447,11 @@ Lars Kadison.
   University Lecture Series}.
 \newblock American Mathematical Society, 1999.
 
+\bibitem{kalfagianni-tran2015}
+Efstratia Kalfagianni and Anh~T. Tran.
+\newblock {Knot Cabling and the Degree of the Colored Jones Polynomial}.
+\newblock 2015.
+
 \bibitem{kangleeleeoh2002}
 Seok-Jin Kang, In-Sok Lee, Kyu-Hwan Lee, and Hyekyung Oh.
 \newblock {Hecke algebras, Specht modules and Gr{\"o}bner–Shirshov bases}.
@@ -85480,6 +85599,12 @@ Joachim Kock.
 \newblock {\em {Frobenius Algebras and 2D Topological Quantum Field Theories}}.
 \newblock Number~59 in London Mathematical Society Student Texts. Cambridge
   University Press, 2004.
+
+\bibitem{koekoek-lesky-swarttouw2010}
+Roelof Koekoek, Peter~A. Lesky, and Ren{\'{e}}~F. Swarttouw.
+\newblock {\em {Hypergeometric Orthogonal Polynomials and Their
+  $q$-Analogues}}.
+\newblock Springer Monographs in Mathematics. Springer, 2010.
 
 \bibitem{koelink-swarttouw-1994}
 H.~T. Koelink and R.~F. Swarttouw.
