@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 1208,
+  "total_pages": 1210,
   "outputs": [
     {
       "slug": "introduction",
@@ -133,7 +133,7 @@
       "title": "Nuclear Interactions and Binding",
       "pages": [
         685,
-        741
+        743
       ],
       "path": "nuclear-interactions.pdf"
     },
@@ -141,8 +141,8 @@
       "slug": "gravity-spacetime",
       "title": "Gravity and Spacetime Emergence",
       "pages": [
-        742,
-        746
+        744,
+        748
       ],
       "path": "gravity-spacetime.pdf"
     },
@@ -150,8 +150,8 @@
       "slug": "predicted-spectra",
       "title": "Predicted Particle Spectra",
       "pages": [
-        747,
-        822
+        749,
+        824
       ],
       "path": "predicted-spectra.pdf"
     },
@@ -159,8 +159,8 @@
       "slug": "observations",
       "title": "Physical Observations",
       "pages": [
-        823,
-        884
+        825,
+        886
       ],
       "path": "observations.pdf"
     },
@@ -168,8 +168,8 @@
       "slug": "molecular-construction",
       "title": "Molecular Construction from Nucleon Braids",
       "pages": [
-        885,
-        898
+        887,
+        900
       ],
       "path": "molecular-construction.pdf"
     },
@@ -177,8 +177,8 @@
       "slug": "organic-chemistry",
       "title": "Organic Chemistry from Hopf Chains",
       "pages": [
-        899,
-        903
+        901,
+        905
       ],
       "path": "organic-chemistry.pdf"
     },
@@ -186,8 +186,8 @@
       "slug": "fluid-dynamics",
       "title": "Fluid Dynamics of the Brane",
       "pages": [
-        904,
-        930
+        906,
+        932
       ],
       "path": "fluid-dynamics.pdf"
     },
@@ -195,8 +195,8 @@
       "slug": "stochastic-mechanics",
       "title": "Stochastic Mechanics",
       "pages": [
-        931,
-        948
+        933,
+        950
       ],
       "path": "stochastic-mechanics.pdf"
     },
@@ -204,8 +204,8 @@
       "slug": "information-theory",
       "title": "Information-Theoretic Perspectives",
       "pages": [
-        949,
-        982
+        951,
+        984
       ],
       "path": "information-theory.pdf"
     },
@@ -213,8 +213,8 @@
       "slug": "measurement-observation",
       "title": "Measurement and Observation",
       "pages": [
-        983,
-        987
+        985,
+        989
       ],
       "path": "measurement-observation.pdf"
     },
@@ -222,8 +222,8 @@
       "slug": "q-geometric-langlands",
       "title": "q-Geometric Langlands Correspondence",
       "pages": [
-        988,
-        1003
+        990,
+        1005
       ],
       "path": "q-geometric-langlands.pdf"
     },
@@ -231,8 +231,8 @@
       "slug": "appendix-knot-periodic-table",
       "title": "Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas",
       "pages": [
-        1004,
-        1018
+        1006,
+        1020
       ],
       "path": "appendix-knot-periodic-table.pdf"
     },
@@ -240,8 +240,8 @@
       "slug": "appendix-mass-binding-algorithms",
       "title": "Computational, Dual-Certificate, and Transfer-Matrix Algorithms",
       "pages": [
-        1019,
-        1051
+        1021,
+        1053
       ],
       "path": "appendix-mass-binding-algorithms.pdf"
     },
@@ -249,8 +249,8 @@
       "slug": "appendix-standard-model",
       "title": "Standard Model Parameter and Categorical Gauge Ledger",
       "pages": [
-        1052,
-        1071
+        1054,
+        1073
       ],
       "path": "appendix-standard-model.pdf"
     },
@@ -258,8 +258,8 @@
       "slug": "appendix-surreals",
       "title": "Surreal and Non-Archimedean Aether Lift and Continuum Boundary",
       "pages": [
-        1072,
-        1132
+        1074,
+        1134
       ],
       "path": "appendix-surreals.pdf"
     },
@@ -267,8 +267,8 @@
       "slug": "appendix-formalisation-notes",
       "title": "Lean 4 Formalization Architecture and Reusable Community Libraries",
       "pages": [
-        1133,
-        1140
+        1135,
+        1142
       ],
       "path": "appendix-formalisation-notes.pdf"
     },
@@ -276,8 +276,8 @@
       "slug": "notation",
       "title": "Notation Register, Categorical Glossary, and Index of Definitions",
       "pages": [
-        1141,
-        1160
+        1143,
+        1162
       ],
       "path": "notation.pdf"
     },
@@ -285,8 +285,8 @@
       "slug": "glossary",
       "title": "Glossary of monoidal, rigid, and enriched categorical notions",
       "pages": [
-        1161,
-        1163
+        1163,
+        1165
       ],
       "path": "glossary.pdf"
     },
@@ -294,8 +294,8 @@
       "slug": "index-of-definitions",
       "title": "Index of definitions, theorems, propositions, and conjectures",
       "pages": [
-        1164,
-        1181
+        1166,
+        1183
       ],
       "path": "index-of-definitions.pdf"
     },
@@ -303,8 +303,8 @@
       "slug": "appendix-classical-results",
       "title": "Classical Results Used by Reference",
       "pages": [
-        1182,
-        1208
+        1184,
+        1210
       ],
       "path": "appendix-classical-results.pdf"
     },
