@@ -3485,6 +3485,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "cook-dallacasa1987" },
   { id: "watson1939-triple" },
   { id: "cserti2000" },
+  // ── Arithmetic Chern–Simons theory & multi-boundary link entanglement (2026-12-02) ──
+  { id: "kim2020-arith-cs1" },
+  { id: "chung-kim-kim-park-yoo2024" },
+  { id: "balasubramanian-fliss-leigh-parrikar2017" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

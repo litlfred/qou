@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "balasubramanian-fliss-leigh-parrikar2017",
+  "type": "article-journal",
+  "title": "Multi-Boundary Entanglement in Chern-Simons Theory and Link Invariants",
+  "author": [
+    {
+      "family": "Balasubramanian",
+      "given": "Vijay"
+    },
+    {
+      "family": "Fliss",
+      "given": "Jackson R."
+    },
+    {
+      "family": "Leigh",
+      "given": "Robert G."
+    },
+    {
+      "family": "Parrikar",
+      "given": "Onkar"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "container-title": "Journal of High Energy Physics",
+  "volume": "2017",
+  "issue": "04",
+  "page": "061",
+  "DOI": "10.1007/JHEP04(2017)061",
+  "URL": "https://arxiv.org/abs/1611.05460",
+  "note": "arXiv:1611.05460, JHEP 04 (2017) 061. Computes multi-boundary entanglement states and entropies of link complements (including Hopf and Borromean links) in 3d Chern-Simons gauge theory in terms of colored Jones / Kauffman link invariants."
+}
