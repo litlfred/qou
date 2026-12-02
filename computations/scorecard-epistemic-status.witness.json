@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T21:41:30.955470+00:00",
-  "commitSha": "090cf5fa09d6f79b73212df29355f066cb27eb74",
+  "computedAt": "2026-12-02T21:51:54.888790+00:00",
+  "commitSha": "67a604b27f0963e4976f1d8fe3bbc6932700f196",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "0043b6f1c6f2",
-  "scriptCommitSha": "daf451bbc93ede3709bb2135ebb8f0ec35402ecf",
+  "scriptHash": "8c8590c8bd0a",
+  "scriptCommitSha": "60a0751116e5681f2dbbe210cad348bd4eaf6c64",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -38,9 +38,10 @@
   },
   "invocation": {
     "argv": [
-      "computations/scorecard_epistemic_status.py"
+      "computations/scorecard_epistemic_status.py",
+      "--write"
     ],
-    "reproduce": "python3 -u computations/scorecard_epistemic_status.py"
+    "reproduce": "python3 -u computations/scorecard_epistemic_status.py --write"
   },
   "description": "Per-row derivation status (Calibration / Derived / Selected / Conditional / Unclassified), the first of two axes of the estimate-status SKOS scheme; the second, agreement, is read off each row's pull by the rule in data.vocabulary.agreement_rule. for ACCURACY.md, each with a basis file and a verbatim excerpt that must still occur in it. Owner dispatch 2026-11-27. Consumed by scripts/generate-accuracy-scorecard.py.",
   "data": {
@@ -339,7 +340,23 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",
         "basis_excerpt": "C9-Lambda",
-        "gloss": "9-strand KMS release 2 Lambda ln q0; conditional on conjectures C9-F (narrowed: unweighted lepton trace), C9-H, C9-Lambda; not a prediction (scale 8G m_e selected among corpus scales); scored beside the T^3 split (owner 2026-12-02)"
+        "gloss": "9-strand KMS release 2 Lambda ln q0; C9-F and C9-H discharged in QOU/Nuclear/NineStrandConditionalDischarge.lean (PartialTauBoundaryWeightDrop + neutral_lepton_pair_kms_weight_eq_one + bflp_torus_cut_partial_trace_commRing); conditional on C9-Lambda (scale 8G m_e); scored beside the T^3 split (owner 2026-12-02)"
+      },
+      "q_beta_nine_strand_weyl_sinh": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
+        "basis_excerpt": "class WeylBalancedFiniteQDilogScale",
+        "gloss": "9-strand KMS release 2 (8 G_q^sinh m_e) ln q0 with Weyl-balanced 2 sinh(tau/2)-normalized quantum dilogarithm (bar-even u <-> u^-1, 0 circular I_9); C9-F and C9-H discharged via PartialTauBoundaryWeightDrop; conditional on WeylBalancedFiniteQDilogScale"
+      },
+      "q_beta_tritium_15_strand": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
+        "basis_excerpt": "class TritiumMirrorCoulombClosure",
+        "gloss": "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) (Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on WeylBalancedFiniteQDilogScale and TritiumMirrorCoulombClosure"
       },
       "v_weak": {
         "status": "Conditional",
@@ -506,7 +523,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 4,
-      "Conditional": 25,
+      "Conditional": 27,
       "Unclassified": 6
     }
   },
