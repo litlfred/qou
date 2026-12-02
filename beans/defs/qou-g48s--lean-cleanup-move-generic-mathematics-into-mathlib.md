@@ -8,7 +8,7 @@ tags:
     - constructive
     - lean-cleanup
 created_at: 2026-11-29T14:25:21Z
-updated_at: 2026-12-01T22:32:55Z
+updated_at: 2026-12-02T00:48:02Z
 parent: qou-ifwe
 ---
 
@@ -35,3 +35,6 @@ The two-tier layout (owner 2026-11-23, bean qou-lnkg, landed PR #9364 via qou-lr
 
 
 - **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-parented from retired milestone `qou-b86f` onto unified milestone **`qou-ifwe`**.
+
+
+- **2026-12-02T00:43Z (`merge-steward`):** Landed **`PR #10826`** (Owner Ruling Option 1 on `folio/pl-knot-topology/`: exported to standalone branch `origin/claude/mathlib-contrib-pl-knot-topology-export-20261201` @ `c2703127237a`, removed from `folio/folio.ts` & `folio/`, and added `reidemeister1932` + `alexander1923` primary-source citations in `rem:mathlib-upstreaming-laurent-pl-links`, `26c1010e6564` -> **`8b893d6f553705139c2dedadba6e3a508079e2cb`**, `rebase`, `run-validate.ts`, `negative-voice-audience-audit.ts` & `merge:guard 10826` `PASS`).
