@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:56Z
-updated_at: 2026-12-02T06:25:21Z
+updated_at: 2026-12-02T06:41:05Z
 ---
 
 Standard-Model / eightfold-way derivation and physics-claim scope audits.
@@ -34,3 +34,6 @@ Standard-Model / eightfold-way derivation and physics-claim scope audits.
 
 
 - **2026-12-02T06:26Z (`merge-steward`):** Landed **`PR #10841`** (`S04`, `940d71df6de3` -> **`d2c4efc351c2e3476edc5e18aa4b4f5f9354649a`**, `merge`): `QOU/Nuclear/TetrahedronEdgeQWeylBridge.lean` (`805` lines, `[CommRing R]`, `0` `ℝ`/`ℂ`) + `tetrahedron-edge-q-weyl-bridge` & `tetrahedron-compact-vs-noncompact-duality` blocks + `kashaev1998` & `chekhov-fock1999`.
+
+
+- **2026-12-02T06:41Z (`merge-steward`):** Landed **`PR #10843`** (`S06`, `bef0fa0fc2de` -> **`653da60476a9ef429f38eeed89201ded6f9f4828`**, `merge`): `QOU/MassTheory/QTetrahedronAlgebraBridge.lean` (`0 sorry`, `0` `ℝ`/`ℂ` imports) + `q-tetrahedron-algebra-leonard-hinge-bridge` monograph blocks + 85-dps $K_4$ Onsager hinge probe (`3/3` assertions) + `hartwig-terwilliger2007`, `ito-terwilliger2007`, `ito-rosengren-terwilliger2014` (`outside boundary: 0`, `26` scorecard witnesses, `.jsonld`, and `QOUBlocks` `100%` green on `origin/main`).
