@@ -206,6 +206,7 @@
       <button id="btnSysA2" class="active">A=2 (H₆, 108 st)</button>
       <button id="btnSysA3">A=3 (H₉, 1944 st)</button>
       <button id="btnDrive" title="Switch between Unitary Reactive (elastic/inelastic rebound) and Pure DC Ohmic (overdamped sticking)">Unitary LC</button>
+      <button id="btnFoldRebound" class="inelastic" title="4th Regime: High-Energy q-Tetrahedron Hinge Folding (ΔE_hinge = 128 h_q²/[2]_q⁴ stored via Non-Abelian Yekutieli Stokes) + 4/3x Stiffened Rebound!">High-Energy Folding + Rebound</button>
     </div>
   </div>
   <div class="ctrl-group">
@@ -318,6 +319,7 @@
     rho: parseFloat(params.get("rho") || "30"),
     sys: params.get("sys") === "A3" ? "A3" : "A2",
     unitary: params.get("drive") !== "ohmic",
+    foldMode: params.get("mode") === "fold",
     r3Star: false,
     r2Pair: false,
     yaw: -0.55,
@@ -356,7 +358,7 @@
     return M.map(row => row[n]);
   }
 
-  function buildAndSolveTait(k0, k1, m, r3Star, r2Pair) {
+  function buildAndSolveTait(k0, k1, m, r3Star, r2Pair, foldMode = false) {
     const letters = [];
     for (let t = 0; t < k0; t++) {
       const sec = t === k0 - 1 ? "core0_contact" : "core0_spectator";
@@ -380,6 +382,7 @@
       { id: 2, strip: 5, layer: 0 }
     ];
     const edges = [];
+    let foldBridgePair = null;
     letters.forEach(([g, sgn, sec], idx) => {
       // For r2_cancel pair, use +c and -c signed cancellation so Laplacian is strictly unchanged
       let cond = sgn > 0 ? C_POS : C_NEG;
@@ -388,15 +391,20 @@
         const r = g + 1;
         const u = active[r];
         const v = verts.length;
-        verts.push({ id: v, strip: r, layer: idx + 1 });
+        verts.push({ id: v, strip: r, layer: idx + 1, pleated: foldMode && sec === "bridge" && !foldBridgePair });
         active[r] = v;
         edges.push({ u, v, g, sgn, cond, sec });
+        if (sec === "bridge" && !foldBridgePair) foldBridgePair = [u, v];
       } else if (sec === "r2_cancel") {
         edges.push({ u: active[1], v: active[3], g: 1, sgn, cond, sec });
       } else {
         edges.push({ u: active[g], v: active[g + 2], g, sgn, cond, sec });
       }
     });
+    // High-energy q-tetrahedron contact pleating: short the bridge hinge pocket & add parallel wing stiffening!
+    if (foldMode && foldBridgePair) {
+      edges.push({ u: foldBridgePair[0], v: foldBridgePair[1], g: 2, sgn: 1, cond: 12.0 * C_POS, sec: "bridge" });
+    }
 
     // Optional Kennelly Y-Delta exact star pocket insertion on active (strip 1, strip 3, strip 5)
     if (r3Star && edges.length >= 3) {
@@ -616,10 +624,23 @@
     document.getElementById("mYsat").textContent = `y > ${ySat.toFixed(4)}`;
     const dH_int = 6.021183;
     const dH_sad = 7.684329;
+    // Non-Abelian Yekutieli Stokes q-tetrahedron hinge-fold quantum ΔE_hinge = 128 h_q² / [2]_q⁴
+    const dE_fold_stokes = 3.421322; // scaled landscape display unit (exact dimensionless 0.34213217 at q₀)
+    const stiffRatio = state.foldMode ? (4.0 / 3.0) : 1.0;
+    const rhoEff = rho * stiffRatio;
     const mRes = document.getElementById("mRestitution");
     if (!state.unitary) {
       mRes.textContent = "0.000 (Ohmic stick)";
       mRes.style.color = "var(--bad)";
+    } else if (state.foldMode) {
+      if (state.E <= dE_fold_stokes) {
+        mRes.textContent = "1.000 (below ΔE_fold)";
+        mRes.style.color = "var(--good)";
+      } else {
+        const e2 = Math.max(0, 1 - dE_fold_stokes / state.E);
+        mRes.textContent = `${e2.toFixed(3)} (fold+4/3x reb!)`;
+        mRes.style.color = "var(--warn)";
+      }
     } else if (state.E < dH_int) {
       mRes.textContent = "1.000 (elastic LC)";
       mRes.style.color = "var(--good)";
@@ -633,13 +654,20 @@
       mRes.style.color = "var(--accent)";
     }
 
+    const foldOffset = (state.foldMode && state.E > dE_fold_stokes) ? 0.04 * dE_fold_stokes : 0.0;
     const samples = [];
     for (let i = 0; i <= 120; i++) {
       const y = (yMax * i) / 120;
-      samples.push({ y, u: uEff(y), d: -(kappa * alpha * y) / (1 + beta * y), w: 0.5 * rho * y * y });
+      samples.push({
+        y,
+        u: uEff(y),
+        ufold: foldOffset + 0.5 * rhoEff * y * y,
+        d: -(kappa * alpha * y) / (1 + beta * y),
+        w: 0.5 * rho * y * y
+      });
     }
     const uMin = Math.min(uEq * 1.35, -0.15, ...samples.map(s => s.d));
-    const uMax = Math.max(0.35, eProbe * 1.35, uEff(yMax));
+    const uMax = Math.max(0.35, eProbe * 1.35, uEff(yMax), foldOffset + 0.35 * rhoEff * yMax * yMax);
     const xOf = y => 56 + (y / yMax) * 590;
     const yOf = u => 255 - ((Math.min(uMax, Math.max(uMin, u)) - uMin) / (uMax - uMin)) * 215;
 
@@ -648,12 +676,17 @@
     const xEq = xOf(yEq), yUeq = yOf(uEq);
     const xSat = xOf(Math.min(yMax, ySat));
     const xTurn = xOf(Math.min(yMax, yTurn)), yTurnPx = yOf(eProbe);
+    const foldBranchSvg = state.foldMode
+      ? `<polyline fill="none" stroke="var(--bridge)" stroke-width="2.6" points="${poly("ufold")}"/>
+         <text x="355" y="42" fill="var(--bridge)" font-size="10" font-weight="700">U_fold = ΔE_hinge + ½(4/3 ρ)y² (na-Stokes)</text>`
+      : "";
 
     let html = `
       <line x1="56" y1="${yZero}" x2="646" y2="${yZero}" stroke="var(--border)" stroke-width="1.2"/>
       <polyline fill="none" stroke="var(--core0)" stroke-dasharray="4,3" stroke-width="1.5" points="${poly("d")}"/>
       <polyline fill="none" stroke="var(--bad)" stroke-dasharray="3,3" stroke-width="1.5" points="${poly("w")}"/>
       <polyline fill="none" stroke="var(--good)" stroke-width="2.8" points="${poly("u")}"/>
+      ${foldBranchSvg}
       <line x1="${xSat}" y1="35" x2="${xSat}" y2="262" stroke="var(--warn)" stroke-dasharray="4,4" stroke-width="1.3"/>
       <text x="${Math.min(530, xSat + 5)}" y="48" fill="var(--warn)" font-size="10" font-weight="700">y_sat = κα/ρ (F_reb &gt; 0 →)</text>
       <circle cx="${xEq}" cy="${yUeq}" r="5.5" fill="var(--accent)"/>
@@ -699,11 +732,26 @@
     const w = cv.width, h = cv.height;
     ctx.clearRect(0, 0, w, h);
 
-    // Compute live bounce separation offset: unitary oscillates cleanly; ohmic sticks at centre!
-    const bounce = state.unitary
-      ? Math.abs(Math.cos(state.animT * 0.85)) * (38 - Math.min(24, state.E * 1.1))
-      : 6 * Math.exp(-((state.animT % 6)));
-    const sep = 86 + bounce;
+    // Compute live bounce separation offset: foldMode shows fast inward approach -> pleat -> slower stiffened rebound!
+    let bounce = 0;
+    let isRebounding = false;
+    if (!state.unitary) {
+      bounce = 6 * Math.exp(-((state.animT % 6)));
+    } else if (state.foldMode) {
+      const cyc = (state.animT * 0.42) % 2.0;
+      const eFold = Math.sqrt(Math.max(0.08, 1.0 - 3.421322 / Math.max(3.6, state.E)));
+      if (cyc < 0.7) {
+        // Fast incoming approach along U_0(s)
+        bounce = (1.0 - cyc / 0.7) * 34;
+      } else {
+        // Stiffened (4/3x C_eff) turnaround + slower outgoing rebound (v_out = e_fold * v_in)
+        isRebounding = true;
+        bounce = Math.min(34, ((cyc - 0.7) / 1.3) * 34 * eFold);
+      }
+    } else {
+      bounce = Math.abs(Math.cos(state.animT * 0.85)) * (38 - Math.min(24, state.E * 1.1));
+    }
+    const sep = (state.foldMode ? 76 : 86) + bounce;
 
     const segments = [];
     // Draw 3 braided strands per particle (left Core0 at -sep, right Core1 at +sep)
@@ -781,31 +829,39 @@
     // Rebound force vectors at contact ports
     const fArrow = project3D(-sep + 34, 0, 0, w, h);
     const fArrowR = project3D(+sep - 34, 0, 0, w, h);
-    ctx.fillStyle = state.unitary ? "#3ddc97" : "#ff6b6b";
+    ctx.fillStyle = !state.unitary ? "#ff6b6b" : (state.foldMode ? "#ff7a45" : "#3ddc97");
     ctx.font = "bold 11px ui-monospace, Menlo, monospace";
-    ctx.fillText(state.unitary ? "← F_rebound" : "Ohmic stick (e=0)", Math.max(12, fArrow.sx - 86), 24);
+    const leftLbl = !state.unitary
+      ? "Ohmic stick (e=0)"
+      : (state.foldMode
+        ? (isRebounding ? "← Stiffened 4/3x Rebound (e_fold < 1)" : "→ Approach → q-Tet Hinge Fold!")
+        : "← F_rebound");
+    ctx.fillText(leftLbl, Math.max(12, fArrow.sx - 86), 24);
     if (state.unitary) {
-      ctx.fillText("F_rebound →", Math.min(w - 95, fArrowR.sx + 8), 24);
+      ctx.fillText(state.foldMode ? "ΔE_hinge = 128 h_q²/[2]_q⁴ →" : "F_rebound →", Math.min(w - 175, fArrowR.sx + 8), 24);
     }
 
     requestAnimationFrame(draw3DFrame);
   }
 
   function refreshAll(msg) {
-    netCache = buildAndSolveTait(state.k0, state.k1, state.m, state.r3Star, state.r2Pair);
+    netCache = buildAndSolveTait(state.k0, state.k1, state.m, state.r3Star, state.r2Pair, state.foldMode);
     document.getElementById("lblE").textContent = state.E.toFixed(2);
     document.getElementById("lblRho").textContent = state.rho.toFixed(1);
     document.getElementById("lblState").textContent =
-      `W(${state.k0}, ${state.k1}; ${state.m})` + (state.r3Star ? " [R3 Y]" : "") + (state.r2Pair ? " [R2]" : "");
+      `W(${state.k0}, ${state.k1}; ${state.m})` +
+      (state.foldMode ? " [Δ³→Δ² Fold]" : "") +
+      (state.r3Star ? " [R3 Y]" : "") +
+      (state.r2Pair ? " [R2]" : "");
     document.getElementById("lblSys").textContent =
-      `${state.sys === "A2" ? "A=2 (H₆)" : "A=3 (H₉)"} · ${state.unitary ? "Unitary LC" : "DC Ohmic"}`;
+      `${state.sys === "A2" ? "A=2 (H₆)" : "A=3 (H₉)"} · ${state.foldMode ? "Fold + Rebound" : (state.unitary ? "Unitary LC" : "DC Ohmic")}`;
     const isConf = (state.k0 % 3 === 0) && (state.k1 % 3 === 0);
     if (msg) {
       document.getElementById("moveStatus").textContent = msg;
     } else {
       document.getElementById("moveStatus").textContent =
-        `State W(${state.k0},${state.k1};${state.m}) [${isConf ? "Confined" : "Unconfined saddle"}]: ` +
-        `R_eff = ${netCache.rEff.toFixed(8)} · Bridge+Contact Thomson share = ${(100 * (netCache.pBridge + netCache.pContact)).toFixed(2)}%.`;
+        `State W(${state.k0},${state.k1};${state.m}) [${state.foldMode ? "q-Tetrahedron Hinge-Folded" : (isConf ? "Confined" : "Unconfined saddle")}]: ` +
+        `R_eff = ${netCache.rEff.toFixed(8)} (C_eff = ${(1 / netCache.rEff).toFixed(6)}) · Bridge+Contact = ${(100 * (netCache.pBridge + netCache.pContact)).toFixed(2)}%.`;
     }
     renderTaitSVG();
     renderTreeSVG();
@@ -821,13 +877,30 @@
     refreshAll();
   });
   document.getElementById("btnReset").addEventListener("click", () => {
-    state.k0 = 3; state.k1 = 3; state.m = 1; state.r3Star = false; state.r2Pair = false;
+    state.k0 = 3; state.k1 = 3; state.m = 1; state.r3Star = false; state.r2Pair = false; state.foldMode = false;
     state.E = 8.5; state.rho = 30; state.sys = "A2"; state.unitary = true;
     rngE.value = state.E; rngRho.value = state.rho;
     document.getElementById("btnSysA2").classList.add("active");
     document.getElementById("btnSysA3").classList.remove("active");
+    document.getElementById("btnFoldRebound").classList.remove("active");
     document.getElementById("btnDrive").textContent = "Unitary LC";
     refreshAll("Reset to ground two-nucleon state W(3,3;1).");
+  });
+  document.getElementById("btnFoldRebound").addEventListener("click", e => {
+    state.foldMode = !state.foldMode;
+    if (state.foldMode) {
+      state.unitary = true;
+      document.getElementById("btnDrive").textContent = "Unitary LC";
+      if (state.E < 10.5) { state.E = 11.5; rngE.value = 11.5; }
+      e.target.classList.add("active");
+      const e2 = Math.max(0, 1 - 3.421322 / state.E);
+      refreshAll(
+        `4th Regime — High-Energy q-Tetrahedron Hinge Folding + Rebound: ΔE_hinge(q₀) = 128 h_q²/[2]_q⁴ = 0.342132 stored via Non-Abelian Yekutieli Stokes; K₄→[1,2,2] stiffens C_eff 4/3x (2→8/3); slower rebound e_fold² = ${e2.toFixed(3)}!`
+      );
+    } else {
+      e.target.classList.remove("active");
+      refreshAll("Exited High-Energy Folding + Rebound preset back to unfolded elastic/inelastic contact.");
+    }
   });
   document.getElementById("btnSysA2").addEventListener("click", () => {
     state.sys = "A2";

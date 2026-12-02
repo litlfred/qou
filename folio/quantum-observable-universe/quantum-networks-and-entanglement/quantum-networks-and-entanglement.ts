@@ -56,6 +56,8 @@ export default chapter({
         "electrical-collision-rewrite-bridge-proof",
         "spectral-loop-current-scale-bridge",
         "spectral-loop-current-scale-bridge-proof",
+        "high-energy-impact-folding-rebound",
+        "high-energy-impact-folding-rebound-proof",
         "tetrahedral-simplicial-network-saturation",
         "tetrahedral-simplicial-network-saturation-proof",
         "tetrahedral-electrical-stokes-binding-benchmark",
@@ -77,6 +79,15 @@ export default chapter({
       blocks: [
         "electrical-network-constructive-strata",
         "electrical-network-constructive-strata-proof",
+      ],
+    }),
+    section({
+      title: "Huygens $q$-geodesics and tetrahedral belt folding",
+      label: "sec:huygens-q-geodesic-belt-folding",
+      blocks: [
+        "huygens-q-geodesic-caustic-and-belt-folding",
+        "huygens-q-geodesic-caustic-and-belt-folding-proof",
+        "huygens-q-geodesic-caustic-and-belt-folding-remark",
       ],
     }),
   ],

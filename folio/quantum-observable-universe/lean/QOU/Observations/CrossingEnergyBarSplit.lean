@@ -42,6 +42,42 @@ import Mathlib.Tactic.Ring
 
 namespace QOU.Observations.CrossingEnergyBarSplit
 
+section CommRingUnits
+
+variable {R : Type*} [CommRing R]
+
+/-- `[CommRing R]` crossing energy for an invertible deformation parameter `q : Rˣ`. -/
+def crossingEnergyR (np nm : R) (q : Rˣ) : R := np * (q : R) - nm * ((q⁻¹ : Rˣ) : R)
+
+/-- Bar-conjugated `[CommRing R]` crossing energy (`q ↦ q⁻¹`). -/
+def crossingEnergyBarR (np nm : R) (q : Rˣ) : R := np * ((q⁻¹ : Rˣ) : R) - nm * (q : R)
+
+theorem crossingEnergyBarR_eq (np nm : R) (q : Rˣ) :
+    crossingEnergyBarR np nm q = crossingEnergyR np nm q⁻¹ := by
+  unfold crossingEnergyBarR crossingEnergyR
+  rw [inv_inv]
+
+/-- **`[CommRing R]` bar-even part carries the writhe `np - nm`.** -/
+theorem bar_even_eq_writhe_ring (np nm : R) (q : Rˣ) :
+    crossingEnergyR np nm q + crossingEnergyBarR np nm q =
+      (np - nm) * ((q : R) + ((q⁻¹ : Rˣ) : R)) := by
+  unfold crossingEnergyR crossingEnergyBarR
+  ring
+
+/-- **`[CommRing R]` bar-odd part carries the crossing number `np + nm`.** -/
+theorem bar_odd_eq_crossing_number_ring (np nm : R) (q : Rˣ) :
+    crossingEnergyR np nm q - crossingEnergyBarR np nm q =
+      (np + nm) * ((q : R) - ((q⁻¹ : Rˣ) : R)) := by
+  unfold crossingEnergyR crossingEnergyBarR
+  ring
+
+theorem mirror_swaps_ring (np nm : R) (q : Rˣ) :
+    -crossingEnergyBarR np nm q = crossingEnergyR nm np q := by
+  unfold crossingEnergyR crossingEnergyBarR
+  ring
+
+end CommRingUnits
+
 variable {K : Type*} [Field K]
 
 /-- The crossing energy of a braid with `np` positive and `nm` negative
