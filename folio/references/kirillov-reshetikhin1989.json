@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "kirillov-reshetikhin1989",
   "type": "chapter",
-  "title": "Representations of the algebra U_q(sl(2)), q-orthogonal polynomials and invariants of links",
+  "title": "Representations of the algebra $U_q(sl(2))$, $q$-orthogonal polynomials and invariants of links",
   "author": [
     {
       "family": "Kirillov",

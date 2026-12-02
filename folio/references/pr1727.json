@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "pr1727",
   "type": "webpage",
-  "title": "Q_β radius-of-convergence gate: §4(a) simple-pole-at-u_substrate test for candidate Habiro elements",
+  "title": "$Q_\\beta$ radius-of-convergence gate: §4(a) simple-pole-at-$u_{\\mathrm{substrate}}$ test for candidate Habiro elements",
   "author": [
     {
       "literal": "QOU project (litlfred/qou)"
