@@ -83,6 +83,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json", "§3.5b, §4"),
     ("computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json", "§3.5a, §4"),
     ("computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json", "§2, §3.4a"),
+    ("computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json", "§2, §3.3a, §3.7a, §4"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -404,6 +405,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     k4w = loaded["computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json"]["data"]
     aqi = loaded["computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json"]["data"]
     asp = loaded["computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json"]["data"]
+    wfcc = loaded["computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -930,6 +932,29 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     mirror_rms = _m(mn["ratio_rms_scatter"])
     mirror_rel = mirror_mean - mpf(1)
 
+    wf_orig = wfcc["constants_and_greens_origin"]
+    wf_3b = wfcc["three_body_and_dd_mirror_coulomb"]
+    wf_mir = wfcc["mirror_nuclei_systematics_a3_to_a39"]
+    wf_dbor = _m(wf_orig["d_Bor_fm"])
+    wf_ifcc0 = _m(wf_orig["I_FCC_000"])
+    wf_3he_ame = _m(wf_3b["coulomb_3He_3H_AME2020_MeV"])
+    wf_3he_cont = _m(wf_3b["coulomb_3He_3H_thomson_continuum_blob_MeV"])
+    wf_3he_cont_rel = _m(wf_3b["coulomb_3He_3H_thomson_continuum_blob_rel_err"])
+    wf_3he_cont_pull = _m(wf_3b["coulomb_3He_3H_thomson_continuum_blob_pull_sigma"])
+    wf_3he_wat = _m(wf_3b["coulomb_3He_3H_thomson_watson_blob_MeV"])
+    wf_3he_wat_rel = _m(wf_3b["coulomb_3He_3H_thomson_watson_blob_rel_err"])
+    wf_dd_ame = _m(wf_3b["dd_mirror_split_AME2020_MeV"])
+    wf_dd_unc = _m(wf_3b["dd_mirror_split_AME2020_unc_MeV"])
+    wf_dd_cont_rel = _m(wf_3b["dd_mirror_split_thomson_continuum_blob_rel_err"])
+    wf_dd_cont_pull = _m(wf_3b["dd_mirror_split_thomson_continuum_blob_pull_sigma"])
+    wf_dd_wat_rel = _m(wf_3b["dd_mirror_split_thomson_watson_blob_rel_err"])
+    wf_mir_mean_w = _m(wf_mir["mean_ratio_pred_over_AME_watson"])
+    wf_mir_rms_w = _m(wf_mir["rms_ratio_pred_over_AME_watson"])
+    wf_mir_mean_err_w = _m(wf_mir["mean_abs_rel_err_watson"])
+    wf_mir_med_w = _m(wf_mir["median_abs_rel_err_watson"])
+    wf_mir_mean_c = _m(wf_mir["mean_ratio_pred_over_AME_continuum"])
+    wf_mir_med_c = _m(wf_mir["median_abs_rel_err_continuum"])
+
     charge_rows = [
         (
             f"| Electric charge quantization $Q(p), Q(n)$ | `+1, 0` ($c = {u1['Q1_c_structural_status']['value']}$) | "
@@ -978,10 +1003,21 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_ppq(coul_rel)}` | `{_fmt_fixed(coul_short, 2)}x` short | {_st('coulomb_3h_3he')}: zero-fit $\\tanh(\\ln q_0) B_{{pp}}$ on the ruled nucleon word; scope-limited negative, nuclear-geometry factor open |"
         ),
         (
+            f"| Watson–FCC Thomson–blob ${{}}^3\\mathrm{{He}}\\text{{--}}{{}}^3\\mathrm{{H}}$ Coulomb | `{_fmt_fixed(wf_3he_cont, 4)} MeV` (`{_fmt_fixed(wf_3he_wat, 4)} MeV` discrete) | "
+            f"`{_fmt_fixed(wf_3he_ame, 4)} MeV` | **`{_fmt_fixed(wf_3he_cont_rel * HUNDRED, 2, signed=True)}%`** (`{_fmt_fixed(wf_3he_wat_rel * HUNDRED, 2, signed=True)}%` discrete) | "
+            f"`{_fmt_ppq(wf_3he_cont_rel)}` | `{_fmt_fixed(wf_3he_cont_pull, 1, signed=True)}σ` | {_st('coulomb_3h_3he_watson_fcc')}: zero-fit $d_{{\\mathrm{{Bor}}}} = 8 G_q \\hbar c / m_p = {_fmt_fixed(wf_dbor, 4)}\\;\\mathrm{{fm}}$ + $q_0^{{-2}}$ annular blob (`WatsonFccThomsonBlobCoulombClass`) |"
+        ),
+        (
             f"| Mirror-nuclei Coulomb systematics ($N={len(mn['mirror_pairs'])}$, $A=3\\text{{--}}39$) | "
             f"Ratio `{_fmt_fixed(mirror_mean, 4)}` | `1.0000` (AME2020 splits) | "
             f"`{_fmt_fixed(mirror_rel * HUNDRED, 2, signed=True)}%` mean | `{_fmt_ppq(mirror_rel)}` | "
             f"`±{_fmt_fixed(mirror_rms * HUNDRED, 2)}%` RMS | {_st('mirror_coulomb')}: derived $0s$ $q$-Hankel shape ($f=0.520011$, $A\\le 4$) and uniform-sphere Coulomb ($f=(3/5)^{{3/2}}$, $A\\ge 5$) with $R=(\\hbar c/m_\\pi)A^{{1/3}}$ (coefficient 1 on $\\hbar c/m_\\pi$ selected, $A^{{1/3}}$ assumed; not $r_0=1.2$ fm); ratio rises with $A$, `{_fmt_fixed(_m(mn['ratio_trend_in_A']['ratio_at_A3']), 3)}` at $A=3$, so quote per $A$ |"
+        ),
+        (
+            f"| Watson–FCC Thomson–blob mirror-nuclei Coulomb ($N={int(wf_mir['n_pairs'])}$, $A=3\\text{{--}}39$) | "
+            f"Ratio `{_fmt_fixed(wf_mir_mean_w, 4)}` (`{_fmt_fixed(wf_mir_mean_c, 4)}` cont.) | `1.0000` (AME2020 splits) | "
+            f"**`{_fmt_fixed(wf_mir_med_w * HUNDRED, 2)}%` med** (`{_fmt_fixed(wf_mir_mean_err_w * HUNDRED, 2)}%` mean; `{_fmt_fixed(wf_mir_med_c * HUNDRED, 2)}%` cont.) | "
+            f"`{_fmt_ppq(wf_mir_med_w)}` | `±{_fmt_fixed(wf_mir_rms_w * HUNDRED, 2)}%` RMS | {_st('mirror_coulomb_watson_fcc')}: zero-parameter Thomson minimization on $\\Lambda_{{\\mathrm{{FCC}}}}$ (`3H/3He +1.29%` / `-0.78%`, `15N/15O -0.04%`, `39K/39Ca +5.64%`; heavy `12C -2.3%`, `16O -1.8%`, `40Ca -2.6%`, `208Pb -7.8%`, conditional on `WatsonFccThomsonBlobCoulombClass`) |"
         ),
     ]
 
@@ -1447,6 +1483,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**Sign & `2:1` ratio exact**; `{_fmt_fixed(dq_dd_rel * HUNDRED, 2, signed=True)}%` (`{_fmt_ppq(dq_dd_rel)} ppQ`, `+{_fmt_fixed(dq_dd_rpi, 4)} MeV` at $r_\\pi 3^{{1/3}}$) | "
             f"{_st('dd_mirror_split_fcc')}, agreement {_ag('dd_mirror_split_fcc', dq_dd_pull)}: `1` vs `0` internal $pp$ pairs (`gap_branch_symm`); MeV scale conditional on $r_0^{{\\mathrm{{FCC}}}}$ sphere radius |"
         ),
+        (
+            f"| `d + d` mirror branch split (Watson–FCC Thomson + $q_0^{{-2}}$ blob) | "
+            f"`+{_fmt_fixed(wf_3he_cont, 4)} MeV` (`+{_fmt_fixed(wf_3he_wat, 4)} MeV` discrete $I_{{\\mathrm{{FCC}}}}(1,1,0)$); `2 : 1` vs $3\\text{{--}}3$ | "
+            f"`+{_fmt_fixed(wf_dd_ame, 5)} ± {_fmt_fixed(wf_dd_unc, 5)} MeV`; ratio `{_fmt_fixed(mir_33_dd, 6)}` | "
+            f"**Sign & `2:1` ratio exact**; **`{_fmt_fixed(wf_dd_cont_rel * HUNDRED, 2, signed=True)}%`** (`{_fmt_fixed(wf_dd_wat_rel * HUNDRED, 2, signed=True)}%` discrete, `{_fmt_ppq(wf_dd_cont_rel)} ppQ`) | "
+            f"{_st('dd_mirror_split_watson_fcc')}, agreement {_ag('dd_mirror_split_watson_fcc', wf_dd_cont_pull)}: zero-fit $d_{{\\mathrm{{Bor}}}} = 8 G_q \\hbar c / m_p$ + $q_0^{{-2}}$ annular blob (`WatsonFccThomsonBlobCoulombClass`) |"
+        ),
     ]
 
     cush = gb["proton_3strand_cushion"]
@@ -1616,6 +1659,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ("alpha_legacy_cs", "CS $\\alpha_{\\mathrm{EM}}$", alpha_cs_pull),
         ("rydberg_form_b", "Form B $R_\\infty$", ry_fb_zcomb),
         ("rydberg_form_c", "Form C $R_\\infty$", ry_fc_zcomb),
+        ("coulomb_3h_3he_watson_fcc", "${}^3\\mathrm{He}\\text{--}{}^3\\mathrm{H}$ Coulomb", wf_3he_cont_pull),
     ] + [("vsepr", "VSEPR", mpf(0))] * mol_1s + [("theta_h2s", "$\\theta(\\mathrm{H_2S})$", None)]
     cat4_pairs = [
         ("v_weak", "$v_{\\mathrm{weak}}$", vew_pull),
@@ -1633,6 +1677,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ("fusion_li6_sign", "${}^6\\mathrm{Li}$ sign", None),
         ("fusion_12rxn_signs", "`12`-rxn signs", None),
         ("dd_mirror_split_fcc", "$d+d$ split", dq_dd_pull),
+        ("dd_mirror_split_watson_fcc", "$d+d$ Watson–FCC", wf_dd_cont_pull),
         ("nn_scatt_sign_dichotomy", "$a_t/a_s$ signs", None),
         ("nn_1s0_rebound_sign", "${}^1S_0$ flip", None),
         ("high_energy_folding_rebound", "$\\Delta_q^3$ fold+reb.", None),
@@ -1707,10 +1752,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| **6. Collisions, Fusion & Networks** | BBN $A=5,8$ gaps, `12` fusion rxns, $d+d$ split, $NN$ rebound/$\\Delta_q^3$ fold/polariz., $\\Gamma({{}}^8\\mathrm{{Be}})$, $[2]_q^{{\\beta_1}}$, $q_N$ | `13` (11 structural, 2 quant.) | "
-            f"`{_fmt_fixed(abs(dq_dd_rel) * HUNDRED, 1)}%` ($d+d$ FCC), `{_fmt_fixed(g8_dex, 2, signed=True)} dex` ($\\Gamma({{}}^8\\mathrm{{Be}})$) | "
-            f"`0` ($A=5,8$ gaps & `2:1` ratio); `9/12` rxn signs | `{_fmt_ppq(dq_dd_rel)}` ($d+d$ FCC) | "
+            f"`{_fmt_fixed(abs(wf_dd_cont_rel) * HUNDRED, 2)}%` ($d+d$ Watson–FCC; `{_fmt_fixed(abs(dq_dd_rel) * HUNDRED, 1)}%` sphere), `{_fmt_fixed(g8_dex, 2, signed=True)} dex` ($\\Gamma({{}}^8\\mathrm{{Be}})$) | "
+            f"`0` ($A=5,8$ gaps & `2:1` ratio); `9/12` rxn signs | `{_fmt_ppq(wf_dd_cont_rel)}` ($d+d$ Watson–FCC) | "
             f"`0 / 2` quant. (`2/2` BBN gaps & `9/12` signs exact) | `0 / 2` quant. | "
-            f"**Exact** $A=5,8$ BBN gaps, `9/12` fusion signs (`0` false pos.), $a_t > 0 > a_s$, ${{}}^1S_0$ flip, $\\Delta_q^3$ na-Stokes fold (`3/2x`–`4/3x`), $\\alpha_E,\\beta_M > 0$, $[2]_{{q_0}}^3 > 8$, $q_N = {_fmt_fixed(qn_dec, 4)}$; MeV/fm/RG scales open | "
+            f"**Exact** $A=5,8$ BBN gaps, `9/12` fusion signs (`0` false pos.), $a_t > 0 > a_s$, ${{}}^1S_0$ flip, $\\Delta_q^3$ na-Stokes fold (`3/2x`–`4/3x`), $\\alpha_E,\\beta_M > 0$, $[2]_{{q_0}}^3 > 8$, $q_N = {_fmt_fixed(qn_dec, 4)}$; cond. $d+d$ Watson–FCC (`{_fmt_fixed(wf_dd_cont_rel * HUNDRED, 2, signed=True)}%`) | "
             f"**Not at `1 ppQ`** (topological signs exact; dimensional scales open) | {_group(cat6_pairs)} |"
         ),
     ]
@@ -1830,6 +1875,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "COULOMB_3H3HE_COVERED_PCT": _fmt_fixed(coul_frac * HUNDRED, 1),
         "MIRROR_MEAN_RATIO": _fmt_fixed(mirror_mean, 4),
         "MIRROR_RMS_PCT": _fmt_fixed(mirror_rms * HUNDRED, 2),
+        "WF_3HE_CONT_MEV": _fmt_fixed(wf_3he_cont, 4),
+        "WF_3HE_CONT_REL_PCT": _fmt_fixed(wf_3he_cont_rel * HUNDRED, 2, signed=True),
+        "WF_3HE_WAT_MEV": _fmt_fixed(wf_3he_wat, 4),
+        "WF_3HE_WAT_REL_PCT": _fmt_fixed(wf_3he_wat_rel * HUNDRED, 2, signed=True),
+        "WF_DBOR_FM": _fmt_fixed(wf_dbor, 4),
+        "WF_IFCC0": _fmt_fixed(wf_ifcc0, 6),
+        "WF_MIR_MED_PCT": _fmt_fixed(wf_mir_med_w * HUNDRED, 2),
         "BETA_BENCHMARK_ROWS": "\n".join(beta_bench_rows),
         "QBETA9_MEV": _fmt_fixed(n9_pred, 6),
         "QBETA9_REL": _fmt_rel_human(n9_rel),
@@ -1990,6 +2042,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _bind_row("Deuteron binding, derived colour-fidelity tower, provisional (MeV)", b2_cf, b2_ame, 4,
                   "colour_fidelity_tower", 1, 1),
         _bind_row("Helium-4 binding (MeV)", b4_m3a, b4_ame, 2, "ka_rows", 2, 2),
+        (
+            f"| Helium-3–tritium Coulomb split, Watson–FCC Thomson–blob (MeV) | ${_fmt_fixed(wf_3he_cont, 4)}$ | "
+            f"${_fmt_fixed(wf_3he_ame, 4)}$ | {_pct(wf_3he_cont_rel)} | {_made('coulomb_3h_3he_watson_fcc')} | "
+            f"{_agree('coulomb_3h_3he_watson_fcc', wf_3he_cont_pull)} |"
+        ),
         _bind_row("Iron-56 binding, 3D $q$-tetrahedral simplicial (MeV)",
                   b56_pred, b56_ame, 1, "tetrahedral_3d_simplicial", 26, 30),
         (

@@ -80,6 +80,7 @@ MASS_TABLE = "computations/mass-table-comprehensive.witness.json"
 TET3D_PROBE = "computations/probes/tetrahedral_3d_electrical_stokes_binding_table_probe.py"
 COULOMB_3H = "computations/charge_coulomb_tn3he_derived.py"
 MIRROR = "computations/mirror-nuclei-coulomb-systematics.witness.json"
+WATSON_FCC_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean"
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
 WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
 # Generated outputs may not be a basis: a label checked against the page it labels is circular.
@@ -162,8 +163,14 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                        "-2x the alpha^-1 error; inherits its hypothesis"),
     "coulomb_3h_3he": ("Unclassified", COULOMB_3H, "nuclear-geometry normalization",
                        "nuclear-geometry factor open; not yet classified"),
+    "coulomb_3h_3he_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
+                                  "zero-fit Borromean d_Bor = 8 G_q hbar c / m_p + q_0^{-2} annular blob & Watson-FCC Green's function; "
+                                  "conditional on WatsonFccThomsonBlobCoulombClass"),
     "mirror_coulomb": ("Unclassified", MIRROR, "coefficient 1 on λ̄_π is a SELECTION",
                        "not yet classified"),
+    "mirror_coulomb_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
+                                  "zero-parameter Thomson electrostatic ground-state minimization on Lambda_FCC with Watson Green's function "
+                                  "& q_0^{-2} annular blob across A=3..39; conditional on WatsonFccThomsonBlobCoulombClass"),
     "vsepr": ("Unclassified", MASTER_ATLAS, 'mpf("458.9")',
               "Table 3.3b rows other than H2S; not yet classified. CH4 and CO2 are the fixed angles "
               "arccos(-1/3) and 180 degrees with no q; L_vap uses the empirical literal E_OH = 458.9 kJ/mol"),
@@ -220,6 +227,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "dd_mirror_split_fcc": ("Conditional", COLLISION_NET, "dq_dd_qou_fcc_mev",
                             "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio with 3He+3He vs t+t "
                             "derived; MeV magnitude evaluated conditionally on uniform-sphere r_0^{FCC} geometry"),
+    "dd_mirror_split_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
+                                   "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio derived; MeV magnitude "
+                                   "evaluated conditionally on WatsonFccThomsonBlobCoulombClass (d_Bor = 8 G_q hbar c / m_p + q_0^{-2} blob)"),
     "nn_scatt_sign_dichotomy": ("Derived", COLLISION_NET, "nn_scattering_length_dichotomy",
                                 "opposite signs a_t > 0 (confined bridge-rewrite bound state) vs a_s < 0 "
                                 "(Pauli-blocked sub-saddle virtual state) derived; fm scale open"),
