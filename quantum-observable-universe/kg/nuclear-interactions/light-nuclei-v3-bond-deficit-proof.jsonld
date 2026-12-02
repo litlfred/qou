@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-light-nuclei-v3-bond-deficit",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:light-nuclei-v3-bond-deficit",
+  "kind": "proof",
+  "title": "Proof of the closed-form two-core $V^3$ Markov bond deficit and $0.0021\\,E$ ceiling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-light-nuclei-v3-bond-deficit",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/prop-markov-stabilisation-needs-a-fresh-generator",
+    "papers/quantum-observable-universe/blocks/prop-binding-functional-is-the-log"
+  ],
+  "leanRef": "qou:QOU.Nuclear.LightNucleiV3BondDeficitClosedForm.lightNuclei_v3_bond_deficit_package",
+  "text": "light-nuclei-v3-bond-deficit-proof.md",
+  "provenance": "authored"
+}

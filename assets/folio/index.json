@@ -3611,7 +3611,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts",
-          "bytes": 4474,
+          "bytes": 4524,
           "size": "4.4 KB"
         },
         {
@@ -3631,17 +3631,17 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/confinement-tower-chamber-gs.jsonld",
-          "bytes": 1310,
-          "size": "1.3 KB"
+          "bytes": 1406,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/confinement-tower-chamber-gs.md",
-          "bytes": 3041,
-          "size": "3.0 KB"
+          "bytes": 3274,
+          "size": "3.2 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/confinement-tower-chamber-gs.ts",
-          "bytes": 1694,
+          "bytes": 1748,
           "size": "1.7 KB"
         },
         {
@@ -3876,18 +3876,18 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/hecke-gs-monotone-transfer.jsonld",
-          "bytes": 1331,
-          "size": "1.3 KB"
+          "bytes": 1415,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/hecke-gs-monotone-transfer.md",
-          "bytes": 2897,
-          "size": "2.8 KB"
+          "bytes": 3915,
+          "size": "3.8 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/hecke-gs-monotone-transfer.ts",
-          "bytes": 1651,
-          "size": "1.6 KB"
+          "bytes": 1693,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.jsonld",
@@ -3926,7 +3926,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/mba-intro.md",
-          "bytes": 1897,
+          "bytes": 1977,
           "size": "1.9 KB"
         },
         {
@@ -4003,6 +4003,21 @@
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/substrate-period-mass-resolvent.ts",
           "bytes": 1840,
           "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.jsonld",
+          "bytes": 1535,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.md",
+          "bytes": 4878,
+          "size": "4.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.ts",
+          "bytes": 1954,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-general-form.jsonld",
@@ -8421,7 +8436,7 @@
         },
         {
           "path": "quantum-observable-universe/authors-note/accuracy-dashboard.md",
-          "bytes": 6163,
+          "bytes": 6125,
           "size": "6.0 KB"
         },
         {
@@ -13196,8 +13211,8 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/brings-surface.ts",
-          "bytes": 12764,
-          "size": "12.5 KB"
+          "bytes": 12878,
+          "size": "12.6 KB"
         },
         {
           "path": "quantum-observable-universe/brings-surface/c-from-color-flavor-swap.jsonld",
@@ -13748,6 +13763,36 @@
           "path": "quantum-observable-universe/brings-surface/colour-ratio-mobius-matrix.ts",
           "bytes": 365,
           "size": "365 B"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/complexified-cartan-modular-double-hitchin-proof.jsonld",
+          "bytes": 721,
+          "size": "721 B"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/complexified-cartan-modular-double-hitchin-proof.md",
+          "bytes": 3799,
+          "size": "3.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/complexified-cartan-modular-double-hitchin-proof.ts",
+          "bytes": 314,
+          "size": "314 B"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/complexified-cartan-modular-double-hitchin.jsonld",
+          "bytes": 1418,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/complexified-cartan-modular-double-hitchin.md",
+          "bytes": 4745,
+          "size": "4.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/complexified-cartan-modular-double-hitchin.ts",
+          "bytes": 2193,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/brings-surface/cyclotomic-reduction.jsonld",
@@ -36810,6 +36855,11 @@
           "size": "12.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/JacobiTripleProduct.lean",
+          "bytes": 65460,
+          "size": "63.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/JetModuleSplitting.lean",
           "bytes": 5787,
           "size": "5.7 KB"
@@ -37956,8 +38006,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 151111,
-          "size": "147.6 KB"
+          "bytes": 151424,
+          "size": "147.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -38046,8 +38096,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/BlockMultiplicativityVFree.lean",
-          "bytes": 6689,
-          "size": "6.5 KB"
+          "bytes": 17295,
+          "size": "16.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/BondCutSymmetry.lean",
@@ -40223,6 +40273,11 @@
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/ChainTraceProduct.lean",
           "bytes": 4426,
           "size": "4.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/ComplexifiedCartanModularDoubleHitchinBridge.lean",
+          "bytes": 61073,
+          "size": "59.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/ConstructiveRRAndCellularHodgeBridge.lean",
@@ -44780,6 +44835,11 @@
           "size": "20.3 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/DiagonalInsertionExpansionCommRing.lean",
+          "bytes": 24823,
+          "size": "24.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/DilationBranchLocusRigidity.lean",
           "bytes": 7059,
           "size": "6.9 KB"
@@ -45643,6 +45703,11 @@
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/MassiveKenyonChain.lean",
           "bytes": 11933,
           "size": "11.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/NucleonColourTowerRecurrence.lean",
+          "bytes": 32498,
+          "size": "31.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/RibbonBond.lean",
@@ -48015,6 +48080,11 @@
           "size": "3.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/FramingSpinOrbitBeltScaleBridge.lean",
+          "bytes": 23749,
+          "size": "23.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/G3RealnessConjugationBrick.lean",
           "bytes": 8017,
           "size": "7.8 KB"
@@ -48265,6 +48335,11 @@
           "size": "5.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/LightNucleiV3BondDeficitClosedForm.lean",
+          "bytes": 38537,
+          "size": "37.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/MBetaV21Spectrum.lean",
           "bytes": 6974,
           "size": "6.8 KB"
@@ -48333,6 +48408,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/NeutronHeavierSign.lean",
           "bytes": 17959,
           "size": "17.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/NeutronProtonIsospinTwoRowBridge.lean",
+          "bytes": 67718,
+          "size": "66.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/NineStrandBetaAmplitude.lean",
@@ -48718,6 +48798,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/SelfDualLocusTargetSpec.lean",
           "bytes": 8731,
           "size": "8.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/SeniorityAlphaPreformation.lean",
+          "bytes": 17158,
+          "size": "16.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/SeparableInterfaceHypothesesHaveContent.lean",
@@ -49808,6 +49893,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/AlphaEmConditionalReduction.lean",
           "bytes": 31373,
           "size": "30.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/AlphaEmParabolicCosetDim.lean",
+          "bytes": 29678,
+          "size": "29.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/AnomalyFreeHyperchargeUniqueness.lean",
@@ -51723,6 +51813,11 @@
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ChartStep.lean",
           "bytes": 6117,
           "size": "6.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ComplexifiedCartanHitchinArchimedean.lean",
+          "bytes": 5568,
+          "size": "5.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ConditionalClasses.lean",
@@ -62331,8 +62426,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/block-multiplicativity-v-free.md",
-          "bytes": 1719,
-          "size": "1.7 KB"
+          "bytes": 1958,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/block-multiplicativity-v-free.qa.json",
@@ -62341,8 +62436,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/block-multiplicativity-v-free.ts",
-          "bytes": 3715,
-          "size": "3.6 KB"
+          "bytes": 4197,
+          "size": "4.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/body-number-expansion-classical-floor.jsonld",
@@ -65988,6 +66083,61 @@
           "path": "quantum-observable-universe/mass-theory/deuteron-fusion-frame.ts",
           "bytes": 1948,
           "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/diagonal-insertion-cycle-factorization-convergence.jsonld",
+          "bytes": 1188,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/diagonal-insertion-cycle-factorization-convergence.md",
+          "bytes": 3527,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/diagonal-insertion-cycle-factorization-convergence.ts",
+          "bytes": 1382,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/diagonal-insertion-trace-expansion-proof.jsonld",
+          "bytes": 802,
+          "size": "802 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/diagonal-insertion-trace-expansion-proof.lean",
+          "bytes": 683,
+          "size": "683 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/diagonal-insertion-trace-expansion-proof.md",
+          "bytes": 2720,
+          "size": "2.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/diagonal-insertion-trace-expansion-proof.ts",
+          "bytes": 388,
+          "size": "388 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/diagonal-insertion-trace-expansion.jsonld",
+          "bytes": 1139,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/diagonal-insertion-trace-expansion.lean",
+          "bytes": 823,
+          "size": "823 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/diagonal-insertion-trace-expansion.md",
+          "bytes": 3505,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/diagonal-insertion-trace-expansion.ts",
+          "bytes": 1592,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/dilog-saddle-regime.jsonld",
@@ -72371,8 +72521,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-theory.ts",
-          "bytes": 52531,
-          "size": "51.3 KB"
+          "bytes": 52911,
+          "size": "51.7 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-tower-coefficient-stratification-comparison.jsonld",
@@ -72935,6 +73085,36 @@
           "size": "1.2 KB"
         },
         {
+          "path": "quantum-observable-universe/mass-theory/mtower-jacobi-triple-product-rothe-proof.jsonld",
+          "bytes": 661,
+          "size": "661 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-jacobi-triple-product-rothe-proof.md",
+          "bytes": 2450,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-jacobi-triple-product-rothe-proof.ts",
+          "bytes": 266,
+          "size": "266 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-jacobi-triple-product-rothe.jsonld",
+          "bytes": 1032,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-jacobi-triple-product-rothe.md",
+          "bytes": 1981,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-jacobi-triple-product-rothe.ts",
+          "bytes": 1304,
+          "size": "1.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/mass-theory/mtower-ladder-log-det.jsonld",
           "bytes": 926,
           "size": "926 B"
@@ -72993,6 +73173,36 @@
           "path": "quantum-observable-universe/mass-theory/mtower-network-reading.ts",
           "bytes": 1262,
           "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-nucleon-colour-recurrence-and-jtp-proof.jsonld",
+          "bytes": 716,
+          "size": "716 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-nucleon-colour-recurrence-and-jtp-proof.md",
+          "bytes": 2654,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-nucleon-colour-recurrence-and-jtp-proof.ts",
+          "bytes": 313,
+          "size": "313 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-nucleon-colour-recurrence-and-jtp.jsonld",
+          "bytes": 1381,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-nucleon-colour-recurrence-and-jtp.md",
+          "bytes": 4965,
+          "size": "4.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/mtower-nucleon-colour-recurrence-and-jtp.ts",
+          "bytes": 2499,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mtower-pairing-telescope-proof.jsonld",
@@ -86775,6 +86985,41 @@
           "size": "410 B"
         },
         {
+          "path": "quantum-observable-universe/nuclear-interactions/framing-spin-orbit-belt-scale-proof.jsonld",
+          "bytes": 1156,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/framing-spin-orbit-belt-scale-proof.md",
+          "bytes": 3426,
+          "size": "3.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/framing-spin-orbit-belt-scale-proof.ts",
+          "bytes": 1274,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/framing-spin-orbit-belt-scale.jsonld",
+          "bytes": 1631,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/framing-spin-orbit-belt-scale.lean",
+          "bytes": 856,
+          "size": "856 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/framing-spin-orbit-belt-scale.md",
+          "bytes": 4141,
+          "size": "4.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/framing-spin-orbit-belt-scale.ts",
+          "bytes": 2178,
+          "size": "2.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/nuclear-interactions/frobenius-positivity-filter-context.jsonld",
           "bytes": 868,
           "size": "868 B"
@@ -87655,6 +87900,41 @@
           "size": "375 B"
         },
         {
+          "path": "quantum-observable-universe/nuclear-interactions/light-nuclei-v3-bond-deficit-proof.jsonld",
+          "bytes": 1081,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/light-nuclei-v3-bond-deficit-proof.md",
+          "bytes": 3481,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/light-nuclei-v3-bond-deficit-proof.ts",
+          "bytes": 1205,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/light-nuclei-v3-bond-deficit.jsonld",
+          "bytes": 1398,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/light-nuclei-v3-bond-deficit.lean",
+          "bytes": 816,
+          "size": "816 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/light-nuclei-v3-bond-deficit.md",
+          "bytes": 3446,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/light-nuclei-v3-bond-deficit.ts",
+          "bytes": 1976,
+          "size": "1.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/nuclear-interactions/lp-confined.jsonld",
           "bytes": 750,
           "size": "750 B"
@@ -87885,6 +88165,61 @@
           "size": "479 B"
         },
         {
+          "path": "quantum-observable-universe/nuclear-interactions/neutron-proton-cottingham-kms-comparison.jsonld",
+          "bytes": 1302,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/neutron-proton-cottingham-kms-comparison.md",
+          "bytes": 8207,
+          "size": "8.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/neutron-proton-cottingham-kms-comparison.ts",
+          "bytes": 1715,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/neutron-proton-isospin-two-row-em-bridge-proof.jsonld",
+          "bytes": 1240,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/neutron-proton-isospin-two-row-em-bridge-proof.lean",
+          "bytes": 2450,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/neutron-proton-isospin-two-row-em-bridge-proof.md",
+          "bytes": 5317,
+          "size": "5.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/neutron-proton-isospin-two-row-em-bridge-proof.ts",
+          "bytes": 1661,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/neutron-proton-isospin-two-row-em-bridge.jsonld",
+          "bytes": 1633,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/neutron-proton-isospin-two-row-em-bridge.lean",
+          "bytes": 2418,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/neutron-proton-isospin-two-row-em-bridge.md",
+          "bytes": 5796,
+          "size": "5.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/neutron-proton-isospin-two-row-em-bridge.ts",
+          "bytes": 2718,
+          "size": "2.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/nuclear-interactions/neutron-qvalue-symbolic.jsonld",
           "bytes": 867,
           "size": "867 B"
@@ -88056,8 +88391,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts",
-          "bytes": 11677,
-          "size": "11.4 KB"
+          "bytes": 12200,
+          "size": "11.9 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-operator-regimes-interpretation.jsonld",
@@ -88798,6 +89133,56 @@
           "path": "quantum-observable-universe/nuclear-interactions/root-of-unity-mtc-truncation.ts",
           "bytes": 704,
           "size": "704 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/seniority-alpha-preformation-and-qalpha-split-benchmark.jsonld",
+          "bytes": 1160,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/seniority-alpha-preformation-and-qalpha-split-benchmark.md",
+          "bytes": 4212,
+          "size": "4.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/seniority-alpha-preformation-and-qalpha-split-benchmark.ts",
+          "bytes": 1175,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/seniority-alpha-preformation-and-qalpha-split-proof.jsonld",
+          "bytes": 899,
+          "size": "899 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/seniority-alpha-preformation-and-qalpha-split-proof.md",
+          "bytes": 2613,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/seniority-alpha-preformation-and-qalpha-split-proof.ts",
+          "bytes": 1304,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/seniority-alpha-preformation-and-qalpha-split.jsonld",
+          "bytes": 1284,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/seniority-alpha-preformation-and-qalpha-split.lean",
+          "bytes": 1015,
+          "size": "1015 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/seniority-alpha-preformation-and-qalpha-split.md",
+          "bytes": 3672,
+          "size": "3.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/seniority-alpha-preformation-and-qalpha-split.ts",
+          "bytes": 1823,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/shell-closure-stability-interprets.jsonld",
