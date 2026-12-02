@@ -1,5 +1,5 @@
 import QOU.MassTheory.MTower.ChebyshevStates
-import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal
+import QOU.MassTheory.MTower.ColourFidelity
 
 /-!
 # The su_q(2)-valued mass and its states (`def:mass-tower-su-q2-valued`, `prop:mass-states-classification`)

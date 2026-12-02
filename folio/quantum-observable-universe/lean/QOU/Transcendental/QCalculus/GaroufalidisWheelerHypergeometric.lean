@@ -1,5 +1,5 @@
 import MathlibExt.QPochhammerTheta
-import QCalculus.GaroufalidisWheelerSlash
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerSlashReal
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Topology.Basic
@@ -7,7 +7,7 @@ import Mathlib.Topology.Basic
 /-!
 # QCalculus.GaroufalidisWheelerHypergeometric — the generalised q-hypergeometric equation is modular (Theorem 1.4)
 
--- Ref: [garoufalidis-wheeler-modular-q-holonomic] Theorem 1.4 (§1.4, pp. 6–7), eqs. (11)–(18);
+-- Ref: [garoufalidis-wheeler-modular] Theorem 1.4 (§1.4, pp. 6–7), eqs. (11)–(18);
 -- proof §3, eqs. (111)–(139), pp. 24–29.
 
 For `r = n + 1` the generalised q-hypergeometric equation (11) is

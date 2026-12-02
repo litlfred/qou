@@ -1,4 +1,5 @@
 import QOU.MassTheory.MTower.SuqStates
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal
 
 /-!
 # Archimedean `∑'` Specialisation of `SuqStates` (`ℝ`)

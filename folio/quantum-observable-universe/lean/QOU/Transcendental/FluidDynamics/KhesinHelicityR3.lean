@@ -1,3 +1,4 @@
+import QOU.FluidDynamics.KhesinHelicityAlgebraic
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Pi
