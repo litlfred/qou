@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-02T12:02:27.887879+00:00",
-  "commitSha": "a4645eee7e130bca1ad84a9baf37abbd26ff86ef",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-02T19:59:36.466954+00:00",
+  "commitSha": "39a4a74d15bdf08e183a2155ad951d152be012f1",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 9,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "c28307c54ea5",
-  "scriptCommitSha": "5d6f01384e348e4554db099e0284dc27fe306067",
+  "scriptHash": "4ab51a6d4fdf",
+  "scriptCommitSha": "0a23766f19a3d7c58478c4e7dd8cb181a79aa2a5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
@@ -192,15 +195,23 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
         "basis": "computations/mass-table-comprehensive.witness.json",
         "basis_excerpt": "Comprehensive mass/binding table",
-        "gloss": "no corpus artefact classifies this row yet"
+        "gloss": "diagnostic 1D sorted-chain Q-CLT baseline; no corpus artefact classifies this row"
       },
       "tetrahedral_3d_simplicial": {
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/probes/tetrahedral_3d_electrical_stokes_binding_table_probe.py",
-        "basis_excerpt": "free_parameters = 0",
-        "gloss": "zero-fit 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial network anchored strictly at (m_e, q_0); conditional on the 3-strand vertex port-sharing cap min(1, 3/deg(v)) and the linear spectral measure q_0 * M_1(q_0^{-1})"
+        "basis": "computations/tetrahedral_3d_simplicial_binding.py",
+        "basis_excerpt": "zero fitted parameters",
+        "gloss": "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0)"
+      },
+      "nuclear_rest_mass_3d": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "computations/mass_table_comprehensive.py",
+        "basis_excerpt": "TetrahedralSimplicialEvaluator",
+        "gloss": "composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and linear spectral measure (plus conditional constituent m_n)"
       },
       "charge_Q": {
         "status": "Derived",
@@ -431,7 +442,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 4,
-      "Conditional": 16,
+      "Conditional": 17,
       "Unclassified": 6
     }
   },
