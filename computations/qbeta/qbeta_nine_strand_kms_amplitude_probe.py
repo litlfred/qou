@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""85-dps proton-pinned probe: the 9-strand n -> p e- nubar KMS amplitude (issue #10846).
+
+Owner, 2026-12-02: "promote 9 strand w/ conjectures if needed. work conjectures".
+
+Lean:
+  - folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandBetaAmplitude.lean
+  - folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/NineStrandBetaAmplitudeReal.lean
+
+What it computes (no fitted constant; every arm is pre-registered below, before any comparison):
+
+  release = 2 * Lambda * ln q0         (nine_strand_release, Lean-proved given C9-F)
+  Q_beta  = release                    (with C9-H: the electron's Hopf quantum is carried through)
+  Q_beta  = release - m_e              (without C9-H: the log-law reading, owner 2026-11-28)
+
+for each corpus scale Lambda:
+  alpha_bind = m_e * Vol(B3) = 8 G m_e   (C9-Lambda, the arm this issue promotes)
+  E0_tower   = 4.22748... MeV            (ruled binding log-law scale; posited, per-observable witness)
+  E0_order0  = m_e / (q0 (q0 - 1))       (C3 scale)
+  m_e                                    (CAL-1)
+
+The (1 + alpha/(2 pi)) dressing is reported as an UNSCORED comparison: it is not derived.
+
+Comparison values (CODATA 2022) enter only at the comparison boundary, never in a step above.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+_HERE = Path(__file__).resolve()
+_ROOT = _HERE.parents[2]
+for _p in (
+    _ROOT / "tools" / "qou-substrate" / "python",
+    _ROOT / "schemas" / "witness-schema" / "python",
+    _ROOT / "computations",
+):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+from mpmath import mp  # noqa: E402
+from qou_substrate.codata import codata  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
+from qou_substrate.witness import WitnessBuilder  # noqa: E402
+
+WORK_DPS = 85
+OUT_DPS = 50
+
+# Ruled binding log-law scale, read from the per-observable witness (posited, not derived).
+_E0_TOWER_SOURCE = "computations/per-observable-100x-status.witness.json"
+
+
+def _e0_tower() -> mp.mpf:
+    data = json.loads((_ROOT / _E0_TOWER_SOURCE).read_text(encoding="utf-8"))
+    found: list[str] = []
+
+    def walk(node: object) -> None:
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if k == "E0_MeV" and isinstance(v, str):
+                    found.append(v)
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+
+    walk(data)
+    if not found:
+        raise RuntimeError(f"E0_MeV not found in {_E0_TOWER_SOURCE}")
+    if len(set(found)) != 1:
+        raise RuntimeError(f"E0_MeV is not unique in {_E0_TOWER_SOURCE}: {sorted(set(found))}")
+    return mp.mpf(found[0])
+
+
+def _entry(name: str) -> tuple[mp.mpf, mp.mpf]:
+    e = codata(name)
+    return mp.mpf(e.value_str), mp.mpf(e.uncertainty_str if e.has_uncertainty else "0")
+
+
+def run_probe() -> dict[str, object]:
+    set_compute_dps(WORK_DPS + 5)
+    mp.dps = WORK_DPS + 5
+
+    q0 = q_at(WORK_DPS + 5)
+    ln_q0 = mp.log(q0)
+    me, _ = _entry("electron mass energy equivalent in MeV")
+    alpha = 1 / _entry("inverse fine-structure constant")[0]
+
+    vol_b3 = 8 * mp.catalan  # Vol(Borromean rings) = 8 G
+    scales = {
+        "alpha_bind_8G_me": (me * vol_b3, "C9-Lambda: m_e * Vol(B3) = 8 G m_e (promoted arm)"),
+        "E0_tower": (_e0_tower(), "ruled binding log-law scale (posited; per-observable witness)"),
+        "E0_order0": (me / (q0 * (q0 - 1)), "C3 scale m_e / (q0 (q0 - 1))"),
+        "m_e": (me, "CAL-1"),
+    }
+
+    # ---- comparison boundary (CODATA 2022); nothing above reads these ----
+    dnp_exp, dnp_sig = _entry("neutron-proton mass difference energy equivalent in MeV")
+    me_sig = _entry("electron mass energy equivalent in MeV")[1]
+    qb_exp = dnp_exp - me
+    qb_sig = mp.sqrt(dnp_sig**2 + me_sig**2)
+
+    def cmp(val: mp.mpf, ref: mp.mpf, sig: mp.mpf) -> dict[str, str]:
+        return {
+            "value_MeV": fmt(val, OUT_DPS),
+            "rel_err_pct": fmt((val / ref - 1) * 100, 12),
+            "rel_err_ppm": fmt((val / ref - 1) * mp.mpf(10) ** 6, 12),
+            "pull_sigma": fmt((val - ref) / sig, 12),
+        }
+
+    arms = {}
+    for key, (lam, label) in scales.items():
+        release = 2 * lam * ln_q0
+        arms[key] = {
+            "scale_label": label,
+            "Lambda_MeV": fmt(lam, OUT_DPS),
+            "release_2Lambda_ln_q0_MeV": fmt(release, OUT_DPS),
+            "with_C9H": {
+                "Q_beta": cmp(release, qb_exp, qb_sig),
+                "Delta_m_np": cmp(me + release, dnp_exp, dnp_sig),
+                "Q_beta_over_me": fmt(release / me, OUT_DPS),
+            },
+            "without_C9H_log_law_reading": {
+                "Q_beta": cmp(release - me, qb_exp, qb_sig),
+                "Delta_m_np": cmp(release, dnp_exp, dnp_sig),
+            },
+        }
+
+    lam_b = me * vol_b3
+    rel_b = 2 * lam_b * ln_q0
+    schwinger = rel_b * (1 + alpha / (2 * mp.pi))
+
+    # Scale that would be needed for exact agreement (diagnostic only; not used anywhere).
+    lam_needed = qb_exp / (2 * ln_q0)
+
+    scored = arms["alpha_bind_8G_me"]["with_C9H"]
+    return {
+        "q0Anchor": "proton",
+        "q0_proton": fmt(q0, OUT_DPS),
+        "ln_q0": fmt(ln_q0, OUT_DPS),
+        "Vol_B3_8G": fmt(vol_b3, OUT_DPS),
+        "m_e_MeV_CAL1": fmt(me, 15),
+        "comparison": {
+            "Q_beta_CODATA2022_MeV": fmt(qb_exp, 15),
+            "Q_beta_sigma_MeV": fmt(qb_sig, 6),
+            "Delta_m_np_CODATA2022_MeV": fmt(dnp_exp, 15),
+            "Delta_m_np_sigma_MeV": fmt(dnp_sig, 6),
+        },
+        "scored": {
+            "status": "Conditional",
+            "conditional_on": ["C9-F", "C9-H", "C9-Lambda"],
+            "Q_beta_MeV": scored["Q_beta"]["value_MeV"],
+            "Q_beta_rel_err_pct": scored["Q_beta"]["rel_err_pct"],
+            "Q_beta_pull_sigma": scored["Q_beta"]["pull_sigma"],
+            "Delta_m_np_MeV": scored["Delta_m_np"]["value_MeV"],
+            "Delta_m_np_rel_err_pct": scored["Delta_m_np"]["rel_err_pct"],
+            "Q_beta_over_me": scored["Q_beta_over_me"],
+            "Q_beta_over_me_exp": fmt(qb_exp / me, 30),
+            "agreement": "discrepant (pull >> 3 sigma)",
+        },
+        "arms": arms,
+        "unscored_comparison": {
+            "schwinger_dressed_release_MeV": fmt(schwinger, OUT_DPS),
+            "schwinger_rel_err_ppm": fmt((schwinger / qb_exp - 1) * mp.mpf(10) ** 6, 12),
+            "note": "(1 + alpha/(2 pi)) is not derived for this release; reported, not scored.",
+        },
+        "diagnostic": {
+            "Lambda_needed_for_exact_Q_beta_MeV": fmt(lam_needed, 30),
+            "Lambda_needed_over_me": fmt(lam_needed / me, 30),
+            "Vol_B3": fmt(vol_b3, 30),
+            "note": "Diagnostic only: the scale that would close the gap. Not used anywhere.",
+        },
+        "steps": [
+            {"id": "S1", "claim": "KMS energy additive over split unions",
+             "status": "lean-proved", "decl": "QOU.Nuclear.NineStrandBetaAmplitude.kmsEnergy_split"},
+            {"id": "S2", "claim": "core weights: eps_p = q^2 eps_n for every spectator",
+             "status": "lean-proved", "decl": "QOU.Nuclear.NineStrandBetaAmplitude.epsPc_eq_sq_mul_epsNc"},
+            {"id": "S3", "claim": "cost-minimal six-strand gamma-gamma lepton words share one W_L trace",
+             "status": "lean-proved", "decl": "QOU.Nuclear.NineStrandBetaAmplitude.lepton_minimal_words_equal_trace"},
+            {"id": "S4", "claim": "factorised saddle releases 2 Lambda L(q), independent of coupling and lepton trace",
+             "status": "lean-proved", "decl": "QOU.Nuclear.NineStrandBetaAmplitude.nine_strand_release"},
+            {"id": "S5", "claim": "connected 9-strand saddle factorises with a common coupling; release = pole - split threshold",
+             "status": "conjecture", "label": "C9-F", "class": "NineStrandSaddleFactorises"},
+            {"id": "S6", "claim": "electron Hopf quantum carried through: m_n - m_p = m_e + Delta F (release is Q_beta, not Delta m_np)",
+             "status": "conjecture", "label": "C9-H", "class": "NineStrandHopfQuantum"},
+            {"id": "S7", "claim": "Q_beta = 2 Lambda L(q) under C9-F and C9-H",
+             "status": "lean-proved (conditional)", "decl": "QOU.Nuclear.NineStrandBetaAmplitude.qbeta_eq_release"},
+            {"id": "S8", "claim": "without C9-H the same release gives Q_beta = 2 Lambda L(q) - m_e",
+             "status": "lean-proved (conditional)", "decl": "QOU.Nuclear.NineStrandBetaAmplitude.qbeta_without_hopf"},
+            {"id": "S9", "claim": "escape from monotone_excluded: lepton pair m_e > 0 and Q_beta > 0 together",
+             "status": "lean-proved (conditional)",
+             "decl": "QOU.Transcendental.Nuclear.NineStrandBetaAmplitudeReal.nine_strand_escapes_monotone"},
+            {"id": "S10", "claim": "KMS scale of the core is Lambda = m_e Vol(B3) = 8 G m_e",
+             "status": "conjecture (selected among corpus scales)", "label": "C9-Lambda",
+             "class": "NineStrandKMSScale"},
+            {"id": "S11", "claim": "Q_beta / m_e = 2 Vol(B3) ln q under C9-F, C9-H, C9-Lambda",
+             "status": "lean-proved (conditional)",
+             "decl": "QOU.Transcendental.Nuclear.NineStrandBetaAmplitudeReal.qbeta_over_me"},
+        ],
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write-witness", action="store_true",
+                        help="Write the proton-pinned witness next to this script.")
+    args = parser.parse_args()
+
+    payload = run_probe()
+    if args.write_witness:
+        witness = {
+            "schema": "probe-witness/v1",
+            "probe": "qbeta_nine_strand_kms_amplitude_probe",
+            "issue": 10846,
+            "lean": [
+                "QOU/Nuclear/NineStrandBetaAmplitude.lean",
+                "QOU/Transcendental/Nuclear/NineStrandBetaAmplitudeReal.lean",
+            ],
+            "scriptFile": os.path.basename(__file__),
+            **payload,
+        }
+        WitnessBuilder.stamp_staleness_metadata(
+            witness, script_path=str(_HERE), engine="mpmath", q0_anchor="proton"
+        )
+        out_path = _HERE.with_name("qbeta-nine-strand-kms-amplitude.witness.json")
+        out_path.write_text(json.dumps(witness, indent=2) + "\n", encoding="utf-8")
+
+    print(json.dumps(payload, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
