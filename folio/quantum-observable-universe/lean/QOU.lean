@@ -2599,3 +2599,10 @@ import QOU.Transcendental.MathlibExt.CitedLatticeCountsReal
 import QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking
 import QOU.Transcendental.MathlibExt.NeumannChernSimonsRogers
 import QOU.Transcendental.MathlibExt.MultipleZetaSum
+-- Milestone qou-ifwe (DP-2 qou-a2ea, DP-3 qou-vipn, & Wave 4a Observations boundary sweep)
+import QOU.LiftingDescent.GmFormalExp
+import QOU.Nuclear.ToddDilogExpansion
+import QOU.Transcendental.Observations.ConnectorVol41ChainReal
+import QOU.Transcendental.Observations.ConnectorStokesJacobianReal
+import QOU.Transcendental.Observations.QCltMarkovJonesFaithfulReal
+import QOU.Transcendental.Observations.QCltEsseenSharpMarkov

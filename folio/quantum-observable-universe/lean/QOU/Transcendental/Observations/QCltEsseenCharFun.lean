@@ -1,7 +1,7 @@
 import Mathlib.Probability.Moments.MGFAnalytic
 import Mathlib.Probability.Moments.ComplexMGF
 import Mathlib.Analysis.Analytic.OfScalars
-import QOU.Observations.QCltBerryEsseenCited
+import QOU.Transcendental.Observations.QCltBerryEsseenCited
 
 /-!
 # The characteristic function of a law with uniform cumulant bounds

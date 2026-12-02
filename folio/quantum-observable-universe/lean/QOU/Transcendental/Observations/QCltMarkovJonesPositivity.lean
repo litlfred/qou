@@ -1,5 +1,5 @@
-import QOU.Observations.QCltMarkovJonesSymmetric
-import QOU.Observations.QCltMarkovBerryEsseen
+import QOU.Transcendental.Observations.QCltMarkovJonesSymmetric
+import QOU.Transcendental.Observations.QCltMarkovBerryEsseen
 
 /-!
 # Berry–Esseen for the Temperley–Lieb generator sum at the Jones parameter, `δ ≥ 2`
