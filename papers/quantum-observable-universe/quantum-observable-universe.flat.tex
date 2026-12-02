@@ -329,7 +329,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/daf451bbc93ede3709bb2135ebb8f0ec35402ecf}{\texttt{daf451bbc}})}
+\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/6df42b6f1d6e01482e4f2c26d8b2e4f613266143}{\texttt{6df42b6f1}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -348,7 +348,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/daf451bbc93ede3709bb2135ebb8f0ec35402ecf}{\texttt{daf451bbc}})}
+{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/6df42b6f1d6e01482e4f2c26d8b2e4f613266143}{\texttt{6df42b6f1}})}
 \end{center}
 
 \vspace{0.8em}
@@ -52633,6 +52633,131 @@ Consequently, for every positive energy scale $E > 0$ in $K$ and every binding r
 proves $(h^2 +\allowbreak{} 4)(z^2 -\allowbreak{} h z -\allowbreak{} 1) =\allowbreak{} -(3 +\allowbreak{} h^2)$ without division. Multiplying the generic-$(z, h)$ identities of Item 1 by $h^2 + 4$ gives $(h^2 +\allowbreak{} 4) t_3 =\allowbreak{} (h^2 +\allowbreak{} 4) -\allowbreak{} h^4(3 +\allowbreak{} h^2) =\allowbreak{} 4 +\allowbreak{} h^2 -\allowbreak{} 3h^4 -\allowbreak{} h^6$ and $(h^2 +\allowbreak{} 4) t_4 =\allowbreak{} (h^2 +\allowbreak{} 4) -\allowbreak{} h^4(2 +\allowbreak{} h^2)(3 +\allowbreak{} h^2) =\allowbreak{} 4 +\allowbreak{} h^2 -\allowbreak{} 6h^4 -\allowbreak{} 5h^6 -\allowbreak{} h^8$. Over a field $F$ where $h^2 + 4 = (q^2 + 1)^2 / q^2 \ne 0$ and $4 + h^2 - 3h^4 - h^6 \ne 0$, cancelling $h^2 + 4$ in $1 - t_4 / t_3 = (t_3 - t_4) / t_3$ gives $h^4(1 +\allowbreak{} h^2)(3 +\allowbreak{} h^2) / (4 +\allowbreak{} h^2 -\allowbreak{} 3h^4 -\allowbreak{} h^6)$, and clearing $4(4 + h^2 - 3h^4 - h^6)$ establishes the $h^6$ remainder.
 
 \emph{Item 3.} On $q_L :=\allowbreak{} \frac{110997}{100000} \le\allowbreak{} q \le\allowbreak{} \frac{110998}{100000} =\allowbreak{}: q_U$ in a strict ordered field $K$, inversion monotonicity gives $q_L -\allowbreak{} q_L^{-1} \le\allowbreak{} h \le\allowbreak{} q_U -\allowbreak{} q_U^{-1}$, whence $\frac{20904}{100000} <\allowbreak{} h <\allowbreak{} \frac{20907}{100000}$ and $x_L :=\allowbreak{} \bigl(\frac{20904}{100000}\bigr)^2 <\allowbreak{} x :=\allowbreak{} h^2 <\allowbreak{} \bigl(\frac{20907}{100000}\bigr)^2 =\allowbreak{}: x_U$. Monotone termwise bounding of $N(x) := x^2(1 + x)(3 + x)$, $D_{\mathrm{free}}(x) :=\allowbreak{} 4 +\allowbreak{} x -\allowbreak{} 3x^2 -\allowbreak{} x^3$, and $D_{\mathrm{bond}}(x) :=\allowbreak{} 4 +\allowbreak{} x -\allowbreak{} 6x^2 -\allowbreak{} 5x^3 -\allowbreak{} x^4$ on $[x_L, x_U]$ yields $D_{\mathrm{free}}(x) > 0$, $D_{\mathrm{bond}}(x) > 0$, $\frac{1501}{1000000} <\allowbreak{} N(x_L)/D_{\mathrm{free}}(x_U) \le\allowbreak{} 1 -\allowbreak{} r_2 \le\allowbreak{} N(x_U)/D_{\mathrm{free}}(x_L) <\allowbreak{} \frac{1504}{1000000}$, and $\frac{1503}{1000000} <\allowbreak{} N(x_L)/D_{\mathrm{bond}}(x_U) \le\allowbreak{} (1 -\allowbreak{} r_2)/r_2 \le\allowbreak{} N(x_U)/D_{\mathrm{bond}}(x_L) <\allowbreak{} \frac{1507}{1000000} <\allowbreak{} \frac{21}{10000}$. Multiplying $L(1 / r_2) \le (1 - r_2) / r_2$ (\hyperref[prop:binding-functional-is-the-log]{logarithmic binding functional}) by $E > 0$ gives $E\,L(1 / r_2) < \frac{21}{10000}\,E$.
+\end{proof}
+
+\begin{proposition}[{Cautis--Kamnitzer--Morrison $\mathfrak{sl}_3$ web port-cap discharge, $S_3/S_4$ permutation invariance, and division-free $\mathrm{Li}_{-2}$ orbital mode sum}]
+  \label{prop:ckm-web-port-cap-and-mode-sum}
+  \blockannot[compiled]{prop:ckm-web-port-cap-and-mode-sum}{QOU.Nuclear.CKMWebPortCapAndModeSum.ckm_discharges_three_strand_port_cap}{quantum-observable-universe/nuclear-interactions/ckm-web-port-cap-and-mode-sum.md}
+  \uses{def:aether-parameter}
+Let $R$ be a commutative ring with invertible parameter $q \in R^\times$ ($q q^{-1} = 1$), $[2]_q := q + q^{-1}$, and $[3]_q := q^2 + 1 + q^{-2}$, and let $K$ be a strict ordered field.
+
+\begin{enumerate}
+  \item \textbf{$\mathfrak{sl}_3$ web valence and $3A$ port-cap discharge.} A colour-singlet baryon ket in $\mathrm{Inv}_{\mathfrak{sl}_3}(V^{\otimes 3})$ is a trivalent $(0, 3)$-web with $3$ fundamental ports (handshaking bound $\lfloor 3A / 2\rfloor \ge\allowbreak{} 3\lfloor A / 2\rfloor$ across $A$ nodes), whereas a baryon density operator in $\mathrm{End}_{\mathfrak{sl}_3}(V^{\otimes 3})$ is a $(3, 3)$-web with $6 = 2 \times 3$ fundamental ports ($3$ conjugate quark--antiquark strand-pair ports), both satisfying the $\mathfrak{sl}_3$ neutrality congruence $(\text{out} -\allowbreak{} \text{in}) \equiv\allowbreak{} 0 \pmod 3$. For every symmetric zero-diagonal matrix $W \in M_A(R)$,
+\end{enumerate}
+
+\[
+\sum_{i=1}^A \sum_{j=1}^A W_{ij} = 2 \sum_{1 \le i < j \le A} W_{ij}.
+\]
+
+Over $K$, both the $6$-port vertex budget $\sum_j W_{ij} \le 6$ and the $3$-strand-pair port-sharing rule $\mathrm{cap}(d) := \min(1, 3/d)$ on any nonnegative symmetric zero-diagonal adjacency matrix $A_{\mathrm{adj}}$ ($d_i :=\allowbreak{} \sum_k (A_{\mathrm{adj}})_{ik}$, $W^{\mathrm{eff}}_{ij} \le\allowbreak{} (A_{\mathrm{adj}})_{ij}(\mathrm{cap}(d_i) +\allowbreak{} \mathrm{cap}(d_j))/2$) enforce
+
+\[
+\sum_{1 \le i < j \le A} W^{\mathrm{eff}}_{ij} \le 3A.
+\]
+
+On $K_A$ where each inter-nucleon bond consumes one conjugate strand pair ($2(A - 1)$ ports per node), $A = 4$ achieves exact $6$-port saturation ($2(4 - 1) = 6$), whereas $A = 5$ requires $2(5 - 1) = 8 > 6$ ports and is excluded.
+
+\begin{enumerate}
+  \item \textbf{Elliptic $\mathfrak{sl}_3$ web reductions and $S_3 / S_4$ permutation invariance.} Over $R$, $[2]_q^2 - [3]_q = 1$; with pivotal weights $K_{\mathrm{piv}} =\allowbreak{} \mathrm{diag}(q^2, 1, q^{-2})$ on $R^3$, every off-diagonal Chevalley root stem $E_{ij}$ ($i \neq j$) satisfies $\mathrm{tr}_q(E_{ij}) = 0$ (tadpole vanishing), $\mathrm{tr}_q(I_3) = [3]_q$ (circle evaluation), the meridian bigon generator satisfies $U_{\mathrm{mer}}^2 =\allowbreak{} [2]_q U_{\mathrm{mer}}$, and on $R^3 \otimes R^3$ the meridian cup-cap operator $E_{\mathrm{mer}}$ satisfies $E_{\mathrm{mer}}^2 =\allowbreak{} [3]_q E_{\mathrm{mer}}$ while double-cap contraction evaluates the elliptic square resolution $I_{\parallel} + E_{\mathrm{mer}}$ to $[3]_q + [3]_q^2 = [2]_q^2 [3]_q$ [cautis-kamnitzer-morrison2014]. Every spherical pairwise web functional and port determinant $\det(I_A + M)$ on $K_3$ and $K_4$ is invariant under all $\vert S_3\vert  = 6$ and $\vert S_4\vert  = 24$ vertex permutations [morrison-peters-snyder2017], eliminating the $6! \times 2 = 1{,}440$ sequential braid-word bond orderings on $K_4$.
+  \item \textbf{Division-free 3D orbital mode-sum moment.} For every $N \in \mathbb{N}$ and $p \in R$ [bressler-nest-tsygan2002a],
+\end{enumerate}
+
+\[
+(1 - p)^3 \sum_{n=1}^N n^2 p^n = p(1 + p) - p^{N+1}\bigl((N + 1)^2 - (2N^2 + 2N - 1)p + N^2 p^2\bigr).
+\]
+
+In the formal power-series ring $\mathbb{Q}[[X]]$, $(1 -\allowbreak{} X)^3 \sum_{n \ge 1} n^2 X^n =\allowbreak{} X(1 +\allowbreak{} X)$ and $\sum_{n \ge 1} n^2 X^n =\allowbreak{} X(1 +\allowbreak{} X) \sum_{k \ge 0} \frac{(k + 1)(k + 2)}{2} X^k$. Over $K$ at $p = q^{-1}$ ($q \neq 0, 1$, $\hbar_q := 1 - q^{-1}$) for the \hyperref[def:aether-parameter]{substrate parameter}, $\mathrm{Li}_{-2}(p) :=\allowbreak{} p(1 +\allowbreak{} p)/(1 -\allowbreak{} p)^3$ and $\mathcal{M}_1(q) :=\allowbreak{} q\,\mathrm{Li}_{-2}(q^{-1}) =\allowbreak{} (1 +\allowbreak{} q^{-1})/\hbar_q^3$; whenever $\frac{1109978}{1000000} \le\allowbreak{} q \le\allowbreak{} \frac{1109979}{1000000}$, $1760 <\allowbreak{} \mathrm{Li}_{-2}(q^{-1}) <\allowbreak{} 1761$ and $1954 < \mathcal{M}_1(q) < 1955$.
+\end{proposition}
+
+\begin{proof}[{Proof of the CKM web port-cap, $S_3/S_4$ invariance, and $\mathrm{Li}_{-2}$ mode-sum proposition}]
+  \label{prf:ckm-web-port-cap-and-mode-sum}
+  \blockannot[compiled]{prf:ckm-web-port-cap-and-mode-sum}{QOU.Nuclear.CKMWebPortCapAndModeSum.ckm_discharges_three_strand_port_cap}{quantum-observable-universe/nuclear-interactions/ckm-web-port-cap-and-mode-sum-proof.md}
+  \uses{prop:ckm-web-port-cap-and-mode-sum, def:aether-parameter}
+\emph{Item 1.} A $(0, 3)$ ket web has $0 + 3 = 3$ fundamental ports and a $(3, 3)$ density-operator web has $3 + 3 = 6 = 2 \times 3$ ports, with $(3 - 0) \bmod 3 = 0$ and $(3 - 3) \bmod 3 = 0$. Splitting each row sum $\sum_j W_{ij}$ of a symmetric zero-diagonal matrix $W \in M_A(R)$ across the strict lower triangle ($j < i$), zero diagonal ($j = i$), and strict upper triangle ($i < j$), and applying Fubini summation with $W_{ij} = W_{ji}$ to identify the lower and upper sums, yields $\sum_{i,j} W_{ij} =\allowbreak{} 2 \sum_{i < j} W_{ij}$. Summing $\sum_j W_{ij} \le 6$ over $1 \le i \le A$ gives $2 \sum_{i < j} W_{ij} \le 6A$, hence $\sum_{i < j} W_{ij} \le 3A$. Under $3$-strand-pair port sharing $\mathrm{cap}(d) = \min(1, 3/d)$ for $d \ge 0$, $d \cdot \mathrm{cap}(d) \le\allowbreak{} d \cdot (3/d) =\allowbreak{} 3$ for $d > 0$ and $0 \cdot 1 = 0 \le 3$ for $d = 0$, so
+
+\[
+2 \sum_{1 \le i < j \le A} W^{\mathrm{eff}}_{ij} \le \frac{1}{2} \sum_{i,j} (A_{\mathrm{adj}})_{ij}\bigl(\mathrm{cap}(d_i) + \mathrm{cap}(d_j)\bigr) = \sum_{i=1}^A d_i\,\mathrm{cap}(d_i) \le 3A.
+\]
+
+On $K_A$, each nucleon participates in $A - 1$ bonds of $2$ ports each, giving $2(4 - 1) = 6$ at $A = 4$ and $2(5 - 1) = 8 > 6$ at $A = 5$.
+
+\emph{Item 2.} Expanding $(q +\allowbreak{} q^{-1})^2 -\allowbreak{} (q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2}) =\allowbreak{} 2 q q^{-1} -\allowbreak{} 1 =\allowbreak{} 1$ establishes $[2]_q^2 - [3]_q = 1$. On $R^3$, off-diagonal matrix units $E_{ij}$ ($i \neq j$) have zero diagonal entries, so $\mathrm{tr}_q(E_{ij}) = 0$, while $\mathrm{tr}_q(I_3) =\allowbreak{} q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2} =\allowbreak{} [3]_q$. Direct $2 \times 2$ multiplication gives $U_{\mathrm{mer}}^2 =\allowbreak{} [2]_q U_{\mathrm{mer}}$. On $R^3 \otimes R^3$, $(E_{\mathrm{mer}}^2)_{(i,i),(k,k)} =\allowbreak{} \bigl(\sum_{a=1}^3 (K_{\mathrm{piv}})_a\bigr) (K_{\mathrm{piv}})_k =\allowbreak{} [3]_q (E_{\mathrm{mer}})_{(i,i),(k,k)}$, and double-cap contraction evaluates $I_{\parallel}$ to $\sum_i (K_{\mathrm{piv}})_i = [3]_q$ and $E_{\mathrm{mer}}$ to $\bigl(\sum_i (K_{\mathrm{piv}})_i\bigr)\bigl(\sum_k (K_{\mathrm{piv}})_k\bigr) =\allowbreak{} [3]_q^2$, whose sum is $[3]_q(1 + [3]_q) = [2]_q^2 [3]_q$. Reindexing off-diagonal pairs and matrix rows/columns by any bijection $\sigma \in S_A$ preserves both $\sum_{i \neq j} w(x_i, x_j)$ and $\det(I_A + M)$ by simultaneous row and column permutation invariance of the determinant, with $\vert S_3\vert  = 3! = 6$, $\vert S_4\vert  = 4! = 24$, and $6! \times 2 = 1{,}440$.
+
+\emph{Item 3.} The finite-$N$ polynomial identity holds at $N = 0$ (both sides equal $0$) and advances from $N$ to $N + 1$ by polynomial ring arithmetic after adding $(1 - p)^3 (N + 1)^2 p^{N+1}$. In $\mathbb{Q}[[X]]$, multiplying $\sum_{n \ge 1} n^2 X^n$ successively three times by $(1 - X)$ produces coefficients $(2n - 1)_{n \ge 1}$, $(1, 2, 2, \dots)$, and finally $X + X^2 = X(1 + X)$; similarly $(1 -\allowbreak{} X)^3 \sum_{k \ge 0} \frac{(k+1)(k+2)}{2} X^k =\allowbreak{} 1$. At $p = q^{-1}$, $q \cdot \frac{q^{-1}(1 + q^{-1})}{(1 - q^{-1})^{3}} =\allowbreak{} \frac{1 + q^{-1}}{\hbar_{q}^{3}}$, and strict monotonicity of $x \mapsto (1 + x)/(1 - x)^3$ on $[0, 1)$ (via $(1 +\allowbreak{} y)(1 -\allowbreak{} x)^3 -\allowbreak{} (1 +\allowbreak{} x)(1 -\allowbreak{} y)^3 =\allowbreak{} (y -\allowbreak{} x)\bigl[(1 -\allowbreak{} x)^3 +\allowbreak{} (1 +\allowbreak{} x)((1 -\allowbreak{} x)^2 +\allowbreak{} (1 -\allowbreak{} x)(1 -\allowbreak{} y) +\allowbreak{} (1 -\allowbreak{} y)^2)\bigr] \ge\allowbreak{} 0$) transports exact rational endpoint arithmetic at $q = 1109978/1000000$ and $q = 1109979/1000000$ across the interval.
+\end{proof}
+
+\begin{conjecture}[{Microscopic $3A$-strand Hecke and $\mathfrak{sl}_3$ web reduction to $A$-port Kirchhoff--Tellegen determinants}]
+  \label{conj:kirchhoff-tellegen-port-reduction-hypothesis}
+  \blockannot[spec]{conj:kirchhoff-tellegen-port-reduction-hypothesis}{QOU.Nuclear.KirchhoffTellegenLightBinding.KirchhoffTellegenPortReductionHypothesis}{quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-port-reduction-hypothesis.md}
+  \uses{prop:ckm-web-port-cap-and-mode-sum}
+For $A \in \{2, 3, 4\}$ baryon $(3, 3)$-web density nodes (\hyperref[prop:ckm-web-port-cap-and-mode-sum]{the $\mathfrak{sl}_3$ web port-cap proposition}) at \hyperref[def:aether-parameter]{substrate parameter} $q > 0$ ($q \neq 1$), integrating out intra-nucleon quark degrees of freedom reduces the $3A$-strand resolvent determinant to the $A \times A$ Kirchhoff--Tellegen port matrix
+
+\[
+\mathcal{L}_A = I_A + L(\delta\chi) + G_{\mathrm{Tellegen}},
+\]
+where $L(\delta\chi)$ is the symmetric graph Laplacian with singlet reciprocal shift $\delta\chi_{nn}(q) :=\allowbreak{} \frac{2}{q + q^{-1}} -\allowbreak{} 1$ on $S = 0$ like-nucleon pairs and triplet shift $\delta\chi_{np}(q) :=\allowbreak{} -\frac{5}{3}\delta\chi_{nn}(q)$ on $S = 1, T = 0$ proton--neutron pairs, $G_{\mathrm{Tellegen}}$ is the skew-symmetric Tellegen gyrator coupling with $g_{np}(q) := q - q^{-1}$ (compounded in quadrature across active orthogonal Borromean cheeks on closed simplices), and the binding functional is $B_A =\allowbreak{} E_{\mathrm{port}}\,L(\det \mathcal{L}_A)$ for positive energy unit $E_{\mathrm{port}} > 0$ and a strictly increasing dimensionless port-energy map $L$ satisfying $L(1) = 0$ [foster1924, weyl1923, cautis-kamnitzer-morrison2014].
+\end{conjecture}
+
+\begin{proposition}[{Kirchhoff--Tellegen port determinants for $A \in \{2, 3, 4\}$: dineutron unbinding, deuteron gyrator boost, $P_3$ versus $K_3$ three-body residual dichotomy, and FCC Gershgorin positivity}]
+  \label{prop:kirchhoff-tellegen-ckm-light-binding}
+  \blockannot[compiled]{prop:kirchhoff-tellegen-ckm-light-binding}{QOU.Nuclear.KirchhoffTellegenLightBinding.kirchhoff_tellegen_conditional_light_signs}{quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-ckm-light-binding.md}
+  \uses{conj:kirchhoff-tellegen-port-reduction-hypothesis}
+Let $R$ be a commutative ring and let $K$ be a strict ordered field.
+
+\begin{enumerate}
+  \item \textbf{Dineutron ($A = 2$, $S = 0$ reciprocal port) and FCC Gershgorin positivity.} For every $q \in K$ with $q > 0$ and $q \neq 1$, $(q - 1)^2 > 0$ implies $q + q^{-1} > 2$, so the singlet susceptibility $\chi_{nn}(q) :=\allowbreak{} \frac{2}{q + q^{-1}}$ satisfies $0 < \chi_{nn}(q) < 1$ and $\delta\chi_{nn}(q) :=\allowbreak{} \chi_{nn}(q) -\allowbreak{} 1 =\allowbreak{} -\frac{(q - 1)^{2}}{q^{2} + 1} <\allowbreak{} 0$, with $2 \times 2$ port determinant $\det \mathcal{L}_{2n} =\allowbreak{} 1 +\allowbreak{} 2\delta\chi_{nn}(q) <\allowbreak{} 1$. Whenever $\frac{1109978}{1000000} \le\allowbreak{} q \le\allowbreak{} \frac{1109979}{1000000}$, $\frac{99458}{100000} <\allowbreak{} \chi_{nn}(q) <\allowbreak{} \frac{99459}{100000}$, $-\frac{1}{24} <\allowbreak{} \delta\chi_{nn}(q) <\allowbreak{} 0$, and every lattice vertex of coordination degree $d \le 12$ satisfies strict Gershgorin diagonal dominance $(1 +\allowbreak{} d\,\delta\chi_{nn}(q)) -\allowbreak{} d\,(-\delta\chi_{nn}(q)) =\allowbreak{} 1 +\allowbreak{} 2 d\,\delta\chi_{nn}(q) >\allowbreak{} 0$.
+  \item \textbf{Deuteron ($A = 2$, $S = 1, T = 0$ Tellegen gyrator port).} Over $R$, the skew-symmetric two-port Tellegen gyrator $G_{\mathrm{gyr}}(g) =\allowbreak{} \begin{pmatrix}0 & g \\ -g & 0\end{pmatrix}$ satisfies $G_{\mathrm{gyr}}(g)^T =\allowbreak{} -G_{\mathrm{gyr}}(g)$, lossless zero power $x^T G_{\mathrm{gyr}}(g) x = 0$, $\det(I_2 +\allowbreak{} G_{\mathrm{gyr}}(g)) =\allowbreak{} 1 +\allowbreak{} g^2$, and $\det \mathcal{L}_{2\mathrm{H}} =\allowbreak{} 1 +\allowbreak{} 2\delta\chi_{np} +\allowbreak{} g_{np}^2$ [foster1924]. Over $K$, every $g_{np} \neq 0$ with $\delta\chi_{np} \ge 0$ gives $\det \mathcal{L}_{2\mathrm{H}} > 1$.
+  \item \textbf{Three-body residual $b_3$ sign dichotomy ($P_3$ versus $K_3$) and tetrahedral $K_4$ Pfaffian.} Over $R$:
+\begin{itemize}
+  \item On the open $2$-edge chain $P_3$ (no closed $3$-cycle), $\det(I_3 +\allowbreak{} G_{P_3}(g_{12}, g_{23})) =\allowbreak{} 1 +\allowbreak{} g_{12}^2 +\allowbreak{} g_{23}^2 =\allowbreak{} (1 +\allowbreak{} g_{12}^2)(1 +\allowbreak{} g_{23}^2) -\allowbreak{} g_{12}^2 g_{23}^2$, and for the full Laplacian-plus-gyrator chain matrix $\mathcal{L}_{3,\mathrm{chain}}$,
+\end{itemize}
+\end{enumerate}
+
+\[
+\det \mathcal{L}_{3,\mathrm{chain}} - (\det \mathcal{L}_{2\mathrm{H}})^2 = -\delta\chi_{np}^2 - g_{np}^4 - 2\delta\chi_{np} g_{np}^2 = -(\delta\chi_{np} + g_{np}^2)^2.
+\]
+
+\begin{itemize}
+  \item On the closed triangle $K_3$, because $(1, 1, 1)^T$ lies in the kernel of both the graph Laplacian and the cyclic Tellegen circulation $G_\triangle(g_{\mathrm{tri}})$, all $\delta\chi \cdot g_{\mathrm{tri}}^2$ cross-terms cancel identically:
+\end{itemize}
+
+\[
+\det \mathcal{L}_{K_3} = (1 + 2\delta\chi_{nn} + \delta\chi_{np})(1 + 3\delta\chi_{np}) + 3 g_{\mathrm{tri}}^2.
+\]
+
+At orthogonal Borromean cheek quadrature $k^2 = 2$ ($g_{\mathrm{tri}}^2 = 2 g_{np}^2$), $(1 +\allowbreak{} 4 g_{np}^2) -\allowbreak{} (1 +\allowbreak{} g_{np}^2)^2 =\allowbreak{} g_{np}^2(2 -\allowbreak{} g_{np}^2) >\allowbreak{} 0$ for $0 < g_{np}^2 < 2$ over $K$.
+
+\begin{itemize}
+  \item On the tetrahedral graph $K_4$, $\det(I_4 +\allowbreak{} G_{K_4}) =\allowbreak{} 1 +\allowbreak{} \sum_{0 \le i < j \le 3} g_{ij}^2 +\allowbreak{} (g_{01} g_{23} -\allowbreak{} g_{02} g_{13} +\allowbreak{} g_{03} g_{12})^2$ [weyl1923, cautis-kamnitzer-morrison2014].
+\end{itemize}
+
+\begin{enumerate}
+  \item \textbf{Conditional light-binding signs.} Conditional on \hyperref[conj:kirchhoff-tellegen-port-reduction-hypothesis]{the port-reduction conjecture} over $K$, the reduced observables satisfy $B({}^2n) < 0$, $B({}^2\mathrm{H}) > 0$, $b_3(P_3) < 0$, and $b_3(K_3) > 0$.
+\end{enumerate}
+
+\paragraph{Comparison with experiment}
+
+Evaluating the port matrices at 85 decimal places at the proton-anchored \hyperref[def:aether-parameter]{substrate parameter} $q_0 \approx 1.10997858$ with base-$q_0$ energy scale $\Lambda_q / \ln q_0 =\allowbreak{} 8 G_q^{\sinh}(q_0) m_e / \ln q_0 \approx\allowbreak{} 35.8942\;\mathrm{MeV}$ ($G_q^{\sinh}(q_0) \approx 0.916154$, $\Lambda_q \approx\allowbreak{} 3.74523\;\mathrm{MeV}$ versus classical $8 G m_e \approx\allowbreak{} 3.74446\;\mathrm{MeV}$), $\delta\chi_{np} =\allowbreak{} -\frac{5}{3}\delta\chi_{nn} \approx\allowbreak{} +0.009032$, and $g_{np} =\allowbreak{} q_0 -\allowbreak{} q_0^{-1} \approx\allowbreak{} 0.209060$, conditional on \hyperref[conj:kirchhoff-tellegen-port-reduction-hypothesis]{the port-reduction conjecture} with zero fitted parameters:
+
+\begin{itemize}
+  \item \textbf{Dineutron (${}^2n$):} $\chi_{nn}(q_0) \approx 0.994581$, $\vert \delta\chi_{nn}(q_0)\vert \approx\allowbreak{} 0.005419 <\allowbreak{} 1/24$, $\det \mathcal{L}_{2n} \approx\allowbreak{} 0.989162 <\allowbreak{} 1$, and $B({}^2n) \approx\allowbreak{} -0.3911\;\mathrm{MeV} <\allowbreak{} 0$, consistent with the absence of a bound dineutron state.
+  \item \textbf{Deuteron (${}^2\mathrm{H}$):} $\det \mathcal{L}_{2\mathrm{H}} \approx\allowbreak{} 1.061764 >\allowbreak{} 1$ and $B({}^2\mathrm{H}) \approx\allowbreak{} 2.1514\;\mathrm{MeV}$ ($-3.29\%$ relative to AME2020 $2.2246\;\mathrm{MeV}$; $2.1546\;\mathrm{MeV}$, $-3.15\%$, under the $\frac{5}{3}([2]_{q_0}/2 - 1)$ susceptibility shift).
+  \item \textbf{Three-body residual ($P_3$ versus $K_3$ in ${}^3\mathrm{H}$):} On the open chain $P_3$, $B(P_3) \approx 4.2141\;\mathrm{MeV}$ and $b_3(P_3) =\allowbreak{} B(P_3) -\allowbreak{} 2 B({}^2\mathrm{H}) \approx\allowbreak{} -0.0887\;\mathrm{MeV} <\allowbreak{} 0$ (strictly sub-additive). Closing $K_3$ yields $B({}^3\mathrm{H}) \approx\allowbreak{} 5.2145\;\mathrm{MeV}$ ($-38.52\%$) at unenhanced $k = 1$, $B({}^3\mathrm{H}) \approx\allowbreak{} 9.0699\;\mathrm{MeV}$ ($+6.93\%$ relative to AME2020 $8.4818\;\mathrm{MeV}$, with super-additive $b_3 \approx\allowbreak{} +5.1583\;\mathrm{MeV} >\allowbreak{} 0$) under orthogonal Borromean cheek quadrature $k = \sqrt{2}$, and $15.7242\;\mathrm{MeV}$ ($+85.39\%$ overshoot) under excluded coherent amplitude addition $k = 2$.
+  \item \textbf{Tetrahedral $K_4$ (${}^4\mathrm{He}$):} Evaluating the $6$-edge tetrahedral gyrator matrix at three-face quadrature $k = \sqrt{3}$ gives $B({}^4\mathrm{He}) \approx\allowbreak{} 25.1048\;\mathrm{MeV}$ ($-11.28\%$ relative to AME2020 $28.2957\;\mathrm{MeV}$ prior to $3$-cell volume terms).
+\end{itemize}
+\end{proposition}
+
+\begin{proof}[{Proof of the Kirchhoff--Tellegen port-determinant light-binding proposition}]
+  \label{prf:kirchhoff-tellegen-ckm-light-binding}
+  \blockannot[compiled]{prf:kirchhoff-tellegen-ckm-light-binding}{QOU.Nuclear.KirchhoffTellegenLightBinding.kirchhoff_tellegen_conditional_light_signs}{quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-ckm-light-binding-proof.md}
+  \uses{prop:kirchhoff-tellegen-ckm-light-binding, conj:kirchhoff-tellegen-port-reduction-hypothesis}
+\emph{Item 1.} For $q > 0$ with $q \neq 1$, $(q - 1)^2 > 0$ and $(q + q^{-1} - 2)q = (q - 1)^2$ force $q + q^{-1} > 2$, whence $0 < \frac{2}{q + q^{-1}} < 1$ and $\delta\chi_{nn}(q) =\allowbreak{} \frac{2 q - (q^{2} + 1)}{q^{2} + 1} =\allowbreak{} -\frac{(q - 1)^{2}}{q^{2} + 1} <\allowbreak{} 0$. Expanding $\det \begin{pmatrix}1 + \delta\chi_{nn}&-\delta\chi_{nn}\\ -\delta\chi_{nn}&1 + \delta\chi_{nn}\end{pmatrix} = (1 +\allowbreak{} \delta\chi_{nn})^2 -\allowbreak{} \delta\chi_{nn}^2 =\allowbreak{} 1 +\allowbreak{} 2\delta\chi_{nn} <\allowbreak{} 1$. Because $q \mapsto q + q^{-1}$ is strictly increasing on $[1, \infty)$, bounding $q + q^{-1}$ at the rational endpoints $1109978/1000000$ and $1109979/1000000$ yields $\frac{99458}{100000} <\allowbreak{} \chi_{nn}(q) <\allowbreak{} \frac{99459}{100000}$, so $0 <\allowbreak{} 1 -\allowbreak{} \chi_{nn}(q) <\allowbreak{} \frac{542}{100000} <\allowbreak{} \frac{1}{24}$ and $1 +\allowbreak{} 2 d\,\delta\chi_{nn}(q) \ge\allowbreak{} 1 -\allowbreak{} 24(1 -\allowbreak{} \chi_{nn}(q)) >\allowbreak{} 0$ for all $0 \le d \le 12$.
+
+\emph{Item 2.} Direct $2 \times 2$ matrix calculation gives $G_{\mathrm{gyr}}(g)^T =\allowbreak{} -G_{\mathrm{gyr}}(g)$, $x_0(g x_1) + x_1(-g x_0) = 0$, and $\det \mathcal{L}_{2\mathrm{H}} =\allowbreak{} (1 +\allowbreak{} \delta\chi_{np})^2 -\allowbreak{} (-\delta\chi_{np} +\allowbreak{} g_{np})(-\delta\chi_{np} -\allowbreak{} g_{np}) =\allowbreak{} 1 +\allowbreak{} 2\delta\chi_{np} +\allowbreak{} g_{np}^2 >\allowbreak{} 1$ when $\delta\chi_{np} \ge 0$ and $g_{np}^2 > 0$.
+
+\emph{Item 3.} Cofactor expansion of the $3 \times 3$ open-chain matrix gives $\det \mathcal{L}_{3,\mathrm{chain}} =\allowbreak{} (1 +\allowbreak{} \delta\chi_{np})(1 +\allowbreak{} 3\delta\chi_{np} +\allowbreak{} 2 g_{np}^2)$, so subtracting $(1 + 2\delta\chi_{np} + g_{np}^2)^2$ leaves $-\delta\chi_{np}^2 -\allowbreak{} 2\delta\chi_{np} g_{np}^2 -\allowbreak{} g_{np}^4 =\allowbreak{} -(\delta\chi_{np} +\allowbreak{} g_{np}^2)^2$. Expanding $\det \mathcal{L}_{K_3}$ cancels every $\delta\chi \cdot g_{\mathrm{tri}}^2$ monomial by polynomial ring arithmetic, leaving $(1 +\allowbreak{} 2\delta\chi_{nn} +\allowbreak{} \delta\chi_{np})(1 +\allowbreak{} 3\delta\chi_{np}) +\allowbreak{} 3 g_{\mathrm{tri}}^2$, while $(1 +\allowbreak{} 4 g_{np}^2) -\allowbreak{} (1 +\allowbreak{} g_{np}^2)^2 =\allowbreak{} g_{np}^2(2 -\allowbreak{} g_{np}^2) >\allowbreak{} 0$ for $0 < g_{np}^2 < 2$. Laplace expansion along row $0$ of $I_4 + G_{K_4}$ yields $1 +\allowbreak{} \sum_{i < j} g_{ij}^2 +\allowbreak{} (g_{01} g_{23} -\allowbreak{} g_{02} g_{13} +\allowbreak{} g_{03} g_{12})^2$.
+
+\emph{Item 4.} Under \hyperref[conj:kirchhoff-tellegen-port-reduction-hypothesis]{the port-reduction conjecture}, strict monotonicity of $L$ on $(0, \infty)$ with $L(1) = 0$ and $E_{\mathrm{port}} > 0$ maps $\chi_{nn}(q) \in (0, 1)$ to $B({}^2n) < 0$, $1 + g_{np}^2 > 1$ to $B({}^2\mathrm{H}) > 0$, the open-chain determinant ratio $< 1$ to $b_3(P_3) < 0$, and the quadrature closed-triangle determinant ratio $> 1$ to $b_3(K_3) > 0$.
 \end{proof}
 
 \section{Nuclear Binding Regimes and Magic Numbers}
