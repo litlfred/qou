@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1766,
+      "count": 1768,
       "unit": "open beans"
     }
   },
@@ -33879,13 +33879,13 @@
       "id": "qou-b86f",
       "title": "Divided-power translation: move ℝ / ℚ-field statements to a commutative ring R",
       "status": "scrapped",
-      "type": "milestone",
+      "type": "epic",
       "priority": "high",
-      "parent": "",
+      "parent": "qou-ifwe",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T14:24:07Z",
-      "updatedAt": "2026-12-01T22:32:58Z",
+      "updatedAt": "2026-12-02T10:49:17Z",
       "preview": "Owner request (litlfred, 2026-11-29, verbatim): \"also plan to see what this lets us move from \\R real, \\Q k field to R comm ring. it is another stranflation milestone with worktiems i want under beans dashboard show\". Earlier the same day: \"for reader should often put divided powers then exp() version so they are more comfortable\" and \"move as much as possible to commm ring R pre archmedian\".\n\nSib",
       "file": "beans/defs/qou-b86f--divided-power-translation-move-ℝ-ℚ-field-state.md",
       "page": "qou-b86f/"
@@ -39701,14 +39701,14 @@
     {
       "id": "qou-dk7p",
       "title": "Analytic / transcendental stratification",
-      "status": "completed",
-      "type": "milestone",
+      "status": "in-progress",
+      "type": "epic",
       "priority": "high",
-      "parent": "",
+      "parent": "qou-ifwe",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-27T14:50:12Z",
-      "updatedAt": "2026-12-02T06:25:20Z",
+      "updatedAt": "2026-12-02T10:49:17Z",
       "preview": "Owner request (Carl/litlfred, 2026-11-27, verbatim): \"open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic\"\n\nTracking epic for replacing analytic arguments (limits, real/complex analysis, integrals, asymptotics, Classical.choose in definition",
       "file": "beans/defs/qou-dk7p--constructive-turn-replace-analytic-arguments-with.md",
       "page": "qou-dk7p/"
@@ -50784,15 +50784,15 @@
     },
     {
       "id": "qou-ifwe",
-      "title": "Constructive strata & divided-power translation — isolate choice, Zorn, EM & noncomputable defs and move R/Q statements to CommRing R",
-      "status": "completed",
+      "title": "Constructive, analytic & divided-power stratification — isolate choice, Zorn, EM & noncomputable/analytic defs and move R/Q statements to CommRing R",
+      "status": "in-progress",
       "type": "milestone",
       "priority": "high",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T17:05:00Z",
-      "updatedAt": "2026-12-02T06:25:21Z",
+      "updatedAt": "2026-12-02T10:49:17Z",
       "preview": "Owner request (litlfred, 2026-11-29, dictated, verbatim): \"Also, I expected on the beans work plan page to see the milestones for a strangulation of the constructivist side of things as well. In there, I think there should be some epics related to things like sorens, Loma and axiom of choice. We need to do a scan of lean to see what we can isolate.\" (Read as: Zorn's lemma.)\n\nSibling of qou-dk7p (a",
       "file": "beans/defs/qou-ifwe--constructive-strata-isolate-choice-zorn-excluded-m.md",
       "page": "qou-ifwe/"
@@ -98939,22 +98939,6 @@
   "plan": {
     "milestones": [
       {
-        "id": "qou-dk7p",
-        "title": "Analytic / transcendental stratification",
-        "file": "beans/defs/qou-dk7p--constructive-turn-replace-analytic-arguments-with.md",
-        "status": "completed",
-        "epics": 0,
-        "total": 25,
-        "closed": 8,
-        "open": 17,
-        "inProgress": 2,
-        "todo": 15,
-        "draft": 0,
-        "unclassified": 0,
-        "share": 0.32,
-        "page": "qou-dk7p/"
-      },
-      {
         "id": "qou-10v9",
         "title": "Compute & accuracy",
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
@@ -98972,35 +98956,19 @@
       },
       {
         "id": "qou-ifwe",
-        "title": "Constructive strata & divided-power translation — isolate choice, Zorn, EM & noncomputable defs and move R/Q statements to CommRing R",
+        "title": "Constructive, analytic & divided-power stratification — isolate choice, Zorn, EM & noncomputable/analytic defs and move R/Q statements to CommRing R",
         "file": "beans/defs/qou-ifwe--constructive-strata-isolate-choice-zorn-excluded-m.md",
-        "status": "completed",
-        "epics": 7,
-        "total": 21,
-        "closed": 9,
-        "open": 12,
-        "inProgress": 1,
-        "todo": 11,
+        "status": "in-progress",
+        "epics": 9,
+        "total": 48,
+        "closed": 18,
+        "open": 30,
+        "inProgress": 4,
+        "todo": 26,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.42857142857142855,
+        "share": 0.375,
         "page": "qou-ifwe/"
-      },
-      {
-        "id": "qou-b86f",
-        "title": "Divided-power translation: move ℝ / ℚ-field statements to a commutative ring R",
-        "file": "beans/defs/qou-b86f--divided-power-translation-move-ℝ-ℚ-field-state.md",
-        "status": "scrapped",
-        "epics": 0,
-        "total": 0,
-        "closed": 0,
-        "open": 0,
-        "inProgress": 0,
-        "todo": 0,
-        "draft": 0,
-        "unclassified": 0,
-        "share": null,
-        "page": "qou-b86f/"
       },
       {
         "id": "qou-lpep",
@@ -99100,8 +99068,8 @@
       }
     ],
     "orphanOpen": 18,
-    "openTotal": 1766,
-    "coveredOpen": 1742,
+    "openTotal": 1768,
+    "coveredOpen": 1743,
     "duplicateIds": 0
   }
 }

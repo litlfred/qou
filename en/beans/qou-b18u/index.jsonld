@@ -15,7 +15,7 @@
   "dcterms:isPartOf": {
     "@id": "../qou-ifwe/",
     "dcterms:identifier": "qou-ifwe",
-    "dcterms:title": "Constructive strata & divided-power translation — isolate choice, Zorn, EM & noncomputable defs and move R/Q statements to CommRing R"
+    "dcterms:title": "Constructive, analytic & divided-power stratification — isolate choice, Zorn, EM & noncomputable/analytic defs and move R/Q statements to CommRing R"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b18u--choice-inside-proofs-versus-choice-in-data.md"
