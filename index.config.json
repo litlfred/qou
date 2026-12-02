@@ -72,7 +72,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "aab7e4fdf27504e0d7862948b8f9cc65885d4a44",
+          "ref": "5497739b1115f206545e9a4186ca1f591323153f",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -96,9 +96,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-01",
-              "ref": "aab7e4fdf27504e0d7862948b8f9cc65885d4a44",
-              "evidence": "litlfred 2026-12-01 ~09:10Z, typed in the coordinator session: \"927 go, 1B, 2b\", in reply to \"type go here and I'll merge [core#927], re-pin the platform layers in qou, and publish\". Re-pins cat-harness-tools to #2594 (link check decodes entities; QA page links only drawn sections), core to #927 (each bibliography reference served at its IRI, ruling 2A) and sci to #258 (a Lean declaration's IRI is its page, ruling 3A)."
+              "on": "2026-12-02",
+              "ref": "5497739b1115f206545e9a4186ca1f591323153f",
+              "evidence": "litlfred 2026-12-01 21:56 EST (\"also repin abd rebuild site\") and standing approval 2026-11-28T22:50Z (\"repin as needed\"). Re-pins folio-assistant-sci to #261 (5497739b1115), cat-harness to #1448 (e6649a75c7b2), and bootstrap-tools to main (979b33c8ec50)."
             }
           }
         }
@@ -143,7 +143,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "4619eb89fad6c889bf775ac86e40ea15dad9c895",
+          "ref": "e6649a75c7b20b6fe9f02943fc1d5f3f0f431d3b",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -158,9 +158,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-01",
-              "ref": "4619eb89fad6c889bf775ac86e40ea15dad9c895",
-              "evidence": "litlfred 2026-12-01 17:07 EST UI feedback (\"the 'what is stuck' block is really long should show 3-4 w/ show more. same for other blocks\"; \"what is stuck should have filters for the badges it shows\"; \"bean pages like this ugly and not nice like main visualizer even through similar data. https://litlfred.github.io/qou/en/beans/qou-dk7p/\") and standing approval (litlfred 2026-11-28T22:50Z: \"repin as needed\"). Re-pins cat-harness to #1447 (4619eb89fad6) and cat-harness-tools to #2598 (45d8c728dc34)."
+              "on": "2026-12-02",
+              "ref": "e6649a75c7b20b6fe9f02943fc1d5f3f0f431d3b",
+              "evidence": "litlfred 2026-12-01 21:56 EST (\"also repin abd rebuild site\") and standing approval 2026-11-28T22:50Z (\"repin as needed\"). Re-pins folio-assistant-sci to #261 (5497739b1115), cat-harness to #1448 (e6649a75c7b2), and bootstrap-tools to main (979b33c8ec50)."
             }
           }
         }
@@ -224,7 +224,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/bootstrap-tools",
-          "ref": "60e5ffc23b88137c0d9eaef00601da89237df094",
+          "ref": "979b33c8ec50d1d1150b22a3ad44a9c343fb9761",
           "overrides": {
             "bootstrap-tools": {
               "whole": true
@@ -236,9 +236,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-24",
-              "ref": "60e5ffc23b88137c0d9eaef00601da89237df094",
-              "evidence": "litlfred 2026-11-24, owner rulings answering the four site questions: \"1 qou is platform later\" (qou becomes a standard platform layer, set up as the dth-hrh folio is). Refs are those qou's platform pin 42bd8d6 (.folio-assistant-pin) already locks, except cat-harness-tools at main 856f1e9, which carries cat-harness-tools#2510 (the `qa` declaration qou.json now uses)."
+              "on": "2026-12-02",
+              "ref": "979b33c8ec50d1d1150b22a3ad44a9c343fb9761",
+              "evidence": "litlfred 2026-12-01 21:56 EST (\"also repin abd rebuild site\") and standing approval 2026-11-28T22:50Z (\"repin as needed\"). Re-pins folio-assistant-sci to #261 (5497739b1115), cat-harness to #1448 (e6649a75c7b2), and bootstrap-tools to main (979b33c8ec50)."
             }
           }
         }
