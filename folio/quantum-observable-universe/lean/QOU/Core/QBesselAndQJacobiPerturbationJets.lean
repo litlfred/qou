@@ -3,7 +3,11 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license.
 -/
 import MathlibExt.CategoricalPolyJets
+import Mathlib.RingTheory.DividedPowers.RatAlgebra
+import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # Bi-Graded Surreal Perturbation Jets `R[[ε]][[X]]` at `q = 1 + ε`, Rescaled Jackson `q`-Bessel, and Little `q`-Jacobi Eigenvalue Perturbations
@@ -821,6 +825,132 @@ theorem littleQJacobiLambda_eps_two (n : ℕ) :
   linear_combination (n : ℚ) * hp2 + ((n : ℚ) + 1) * hn2
 
 end LittleQJacobiEigenvaluePerturbation
+
+/-! ## Part 4: Double Divided-Power Bessel–Siegel Series & Cleared Casimir Shift over `[CommRing A]` (`DP-8`, `qou-5h99`) -/
+
+noncomputable section DividedPowerBesselJets
+
+/-- **Double Divided-Power Bessel–Siegel Series (`dpBesselJet`):**
+over **any** `[CommRing A]` with divided-power ideal `(I, hI)` and `a, b ∈ I`, defines
+`∑_{k ≥ 0} (-1)^k γ_k(a) γ_{ν + k}(b) X^k ∈ A[[X]]` with **zero factorial division**. -/
+def dpBesselJet {A : Type*} [CommRing A] {I : Ideal A} (hI : DividedPowers I)
+    (ν : ℕ) (a b : A) : PowerSeries A :=
+  PowerSeries.mk fun k => (-1 : A) ^ k * hI.dpow k a * hI.dpow (ν + k) b
+
+@[simp]
+theorem coeff_dpBesselJet {A : Type*} [CommRing A] {I : Ideal A} (hI : DividedPowers I)
+    (ν : ℕ) (a b : A) (k : ℕ) :
+    PowerSeries.coeff k (dpBesselJet hI ν a b) =
+      (-1 : A) ^ k * hI.dpow k a * hI.dpow (ν + k) b :=
+  PowerSeries.coeff_mk k _
+
+/-- Constant term `[X^0] (dpBesselJet hI ν a b) = γ_ν(b)` over `[CommRing A]`. -/
+theorem coeff_zero_dpBesselJet {A : Type*} [CommRing A] {I : Ideal A} (hI : DividedPowers I)
+    (ν : ℕ) {a : A} (ha : a ∈ I) (b : A) :
+    PowerSeries.coeff 0 (dpBesselJet hI ν a b) = hI.dpow ν b := by
+  simp [coeff_dpBesselJet, hI.dpow_zero ha]
+
+private lemma succ_mul_dpow_eq {A : Type*} [CommRing A] {I : Ideal A} (hI : DividedPowers I)
+    {c : A} (hc : c ∈ I) (m : ℕ) :
+    ((m + 1 : ℕ) : A) * hI.dpow (m + 1) c = c * hI.dpow m c := by
+  have h := hI.mul_dpow (m := m) (n := 1) hc
+  rw [hI.dpow_one hc, Nat.choose_succ_self_right] at h
+  push_cast at h ⊢
+  linear_combination -h
+
+/-- **Contiguous Bessel Shift-Derivative Identity over `[CommRing A]` (`derivative_dpBesselJet`):**
+`d/dX (dpBesselJet hI ν a b) = -a · dpBesselJet hI (ν + 1) a b` with **zero division**. -/
+theorem derivative_dpBesselJet {A : Type*} [CommRing A] {I : Ideal A} (hI : DividedPowers I)
+    (ν : ℕ) {a : A} (ha : a ∈ I) (b : A) :
+    PowerSeries.derivative A (dpBesselJet hI ν a b) =
+      -PowerSeries.C a * dpBesselJet hI (ν + 1) a b := by
+  ext k
+  rw [PowerSeries.coeff_derivative, neg_mul, map_neg, PowerSeries.coeff_C_mul,
+    coeff_dpBesselJet, coeff_dpBesselJet]
+  have ha_step := succ_mul_dpow_eq hI ha k
+  have hidx : ν + (k + 1) = ν + 1 + k := by omega
+  rw [hidx, pow_succ (-1 : A) k]
+  push_cast at ha_step ⊢
+  linear_combination ((-1 : A) ^ k * (-1 : A) * hI.dpow (ν + 1 + k) b) * ha_step
+
+/-- **Second-Order Bessel–Siegel Differential Equation over `[CommRing A]` (`bessel_siegel_dp_ode`):**
+`X · E_ν'' + (ν + 1) · E_ν' + (a b) · E_ν = 0` holds in `A[[X]]` over **every commutative ring `A`**
+(including characteristic `p > 0`), with no factorial inverted. -/
+theorem bessel_siegel_dp_ode {A : Type*} [CommRing A] {I : Ideal A} (hI : DividedPowers I)
+    (ν : ℕ) {a b : A} (ha : a ∈ I) (hb : b ∈ I) :
+    PowerSeries.X * PowerSeries.derivative A (PowerSeries.derivative A (dpBesselJet hI ν a b)) +
+      PowerSeries.C ((ν + 1 : ℕ) : A) * PowerSeries.derivative A (dpBesselJet hI ν a b) +
+      PowerSeries.C (a * b) * dpBesselJet hI ν a b = 0 := by
+  rw [derivative_dpBesselJet hI ν ha b]
+  have hd2 : PowerSeries.derivative A (-PowerSeries.C a * dpBesselJet hI (ν + 1) a b) =
+      -PowerSeries.C a * PowerSeries.derivative A (dpBesselJet hI (ν + 1) a b) := by
+    ext k
+    simp [PowerSeries.coeff_derivative, PowerSeries.coeff_C_mul]
+  rw [hd2, derivative_dpBesselJet hI (ν + 1) ha b]
+  ext k
+  simp only [map_add, map_zero]
+  cases k with
+  | zero =>
+    rw [PowerSeries.coeff_zero_X_mul, zero_add, neg_mul, map_neg, PowerSeries.coeff_C_mul,
+      PowerSeries.coeff_C_mul, PowerSeries.coeff_C_mul, coeff_dpBesselJet, coeff_dpBesselJet]
+    have hb_step := succ_mul_dpow_eq hI hb ν
+    simp only [Nat.add_zero]
+    rw [hI.dpow_zero ha]
+    push_cast at hb_step ⊢
+    linear_combination -a * hb_step
+  | succ m =>
+    rw [PowerSeries.coeff_succ_X_mul]
+    simp only [neg_mul, mul_neg, neg_neg, map_neg, PowerSeries.coeff_C_mul, coeff_dpBesselJet]
+    have hb_step := succ_mul_dpow_eq hI hb (ν + 1 + m)
+    have ha_step := succ_mul_dpow_eq hI ha m
+    have hidx1 : ν + 1 + 1 + m = (ν + 1 + m) + 1 := by omega
+    have hidx2 : ν + (m + 1) = ν + 1 + m := by omega
+    rw [hidx1, hidx2, pow_succ (-1 : A) m]
+    push_cast at ha_step hb_step ⊢
+    linear_combination
+      -(a * (-1 : A) ^ m * (-1 : A) * hI.dpow m a) * hb_step -
+        (a * b * (-1 : A) ^ m * (-1 : A) * hI.dpow (ν + 1 + m) b) * ha_step
+
+/-- **Denominator-Cleared `q = 1 + ε` Double `q`-Factorial Casimir Shift over `ℤ` (`qFactEps_mul_cleared_zero_one`):**
+`[k]_{1+ε}! · [ν + k]_{1+ε}! ∈ ℤ[ε]` has constant term `k! (ν + k)!` and `4`-cleared linear term
+`k! (ν + k)! · (k(k - 1) + (ν + k)(ν + k - 1))` with **zero `ℚ` division**. -/
+theorem qFactEps_mul_cleared_zero_one (ν k : ℕ) :
+    (qFactEps k * qFactEps (ν + k)).coeff 0 =
+        (k.factorial : ℤ) * ((ν + k).factorial : ℤ) ∧
+      4 * (qFactEps k * qFactEps (ν + k)).coeff 1 =
+        (k.factorial : ℤ) * ((ν + k).factorial : ℤ) *
+          ((k : ℤ) * ((k : ℤ) - 1) + ((ν + k : ℕ) : ℤ) * (((ν + k : ℕ) : ℤ) - 1)) := by
+  refine ⟨?_, ?_⟩
+  · rw [Polynomial.coeff_zero_eq_eval_zero, Polynomial.eval_mul,
+      ← Polynomial.coeff_zero_eq_eval_zero, ← Polynomial.coeff_zero_eq_eval_zero,
+      qFact_eps_zero_eq_factorial, qFact_eps_zero_eq_factorial]
+  · have ha1 : Finset.antidiagonal 1 = ({(0, 1), (1, 0)} : Finset (ℕ × ℕ)) := by decide
+    have hc1 : (qFactEps k * qFactEps (ν + k)).coeff 1 =
+        (qFactEps k).coeff 0 * (qFactEps (ν + k)).coeff 1 +
+          (qFactEps k).coeff 1 * (qFactEps (ν + k)).coeff 0 := by
+      rw [Polynomial.coeff_mul, ha1]
+      simp
+    rw [hc1, qFact_eps_zero_eq_factorial k, qFact_eps_zero_eq_factorial (ν + k)]
+    have hk1 := qFact_eps_one_coeff k
+    have hnk1 := qFact_eps_one_coeff (ν + k)
+    linear_combination (k.factorial : ℤ) * hnk1 + ((ν + k).factorial : ℤ) * hk1
+
+/-- **`ℚ`-Specialization Bridge (`dpBesselJet_rat_one_eq_classicalBesselSiegelJet`):**
+evaluating `dpBesselJet` on `DividedPowers.RatAlgebra.dividedPowers (⊤ : Ideal ℚ)` at `a = 1, b = 1`
+recovers `classicalBesselSiegelJet ν`. -/
+theorem dpBesselJet_rat_one_eq_classicalBesselSiegelJet (ν : ℕ) :
+    (by
+      classical
+      exact dpBesselJet (DividedPowers.RatAlgebra.dividedPowers (⊤ : Ideal ℚ)) ν 1 1) =
+      classicalBesselSiegelJet ν := by
+  classical
+  ext k
+  rw [coeff_dpBesselJet, classicalBesselSiegelJet, PowerSeries.coeff_mk]
+  simp only [DividedPowers.RatAlgebra.dpow_apply, Submodule.mem_top, ↓reduceIte, one_pow, mul_one,
+    Ring.inverse_eq_inv']
+  ring
+
+end DividedPowerBesselJets
 
 end QBesselAndQJacobiPerturbationJets
 end QOU.Core

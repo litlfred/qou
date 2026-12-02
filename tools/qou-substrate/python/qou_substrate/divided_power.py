@@ -484,3 +484,147 @@ def q_fact_poly_int(q_int: int, n_max: int) -> list[int]:
         out.append(acc)
     return out
 
+
+# ── 6. Divided-Power Series Composition & Bessel Evaluators (DP-1, DP-7, DP-8) ──
+
+
+def exp_series_dp_coeffs(
+    kappa_dp: list[int | Fraction], n_max: int | None = None
+) -> list[int | Fraction]:
+    """Return divided-power coefficients `[M_0, ..., M_N]` of `hurwitzExp(K)` for `K_0 = 0`.
+
+    Computes `M_0 = 1`, `M_{n+1} = sum_{i=0}^n C(n, i) * K_{i+1} * M_{n-i}` with **zero divisions**
+    whenever `kappa_dp` consists of integers (`Lean: MathlibExt.PowerSeriesDividedPowers.coeff_succ_hurwitzExp`).
+    """
+    if not kappa_dp:
+        return [1]
+    limit = (len(kappa_dp) - 1) if n_max is None else n_max
+    if limit < 0:
+        return []
+    zero = 0 if all(isinstance(x, int) for x in kappa_dp) else Fraction(0, 1)
+    one = 1 if isinstance(zero, int) else Fraction(1, 1)
+    out: list[int | Fraction] = [one]
+    row = [1]
+    k_len = len(kappa_dp)
+    for n in range(limit):
+        if n > 0:
+            row = [1] + [row[j - 1] + row[j] for j in range(1, n)] + [1]
+        acc: int | Fraction = zero
+        i_hi = min(n, k_len - 2)
+        for i in range(i_hi + 1):
+            ki = kappa_dp[i + 1]
+            if ki != 0:
+                acc = acc + row[i] * ki * out[n - i]
+        out.append(acc)
+    return out
+
+
+def log1p_series_dp_coeffs(
+    f_dp: list[int | Fraction], n_max: int | None = None
+) -> list[int | Fraction]:
+    """Return divided-power coefficients `[0, L_1, ..., L_N]` of `hurwitzPdLog(F)` (`log(1 + F)`, `F_0 = 0`).
+
+    Solves `(1 + F) * dpDeriv(L) = dpDeriv(F)` via the exact division-free integer recurrence
+    `L_{n+1} = F_{n+1} - sum_{i=0}^{n-1} C(n, i) * L_{i+1} * F_{n-i}`, satisfying
+    `exp_series_dp_coeffs(log1p_series_dp_coeffs(F)) == 1 + F` and
+    `log1p_series_dp_coeffs(exp_series_dp_coeffs(K) - 1) == K` over `Z`
+    (`Lean: MathlibExt.PowerSeriesDividedPowers.hurwitzExp_hurwitzPdLog`,
+    `hurwitzPdLog_hurwitzExp_sub_one`).
+    """
+    if not f_dp:
+        return [0]
+    limit = (len(f_dp) - 1) if n_max is None else n_max
+    if limit < 0:
+        return []
+    zero = 0 if all(isinstance(x, int) for x in f_dp) else Fraction(0, 1)
+    out: list[int | Fraction] = [zero]
+    row = [1]
+    f_len = len(f_dp)
+    for n in range(limit):
+        if n > 0:
+            row = [1] + [row[j - 1] + row[j] for j in range(1, n)] + [1]
+        fn1 = f_dp[n + 1] if (n + 1) < f_len else zero
+        sub_acc: int | Fraction = zero
+        for i in range(n):
+            fj = n - i
+            if fj < f_len:
+                li = out[i + 1]
+                ff = f_dp[fj]
+                if li != 0 and ff != 0:
+                    sub_acc = sub_acc + row[i] * li * ff
+        out.append(fn1 - sub_acc)
+    return out
+
+
+def bessel_siegel_jet_exact(nu: int, z_num: int, z_den: int, n_terms: int) -> Fraction:
+    """Exact `Fraction` value of `E_nu(z) = sum_{k=0..n_terms-1} (-1)^k z^k / (k! (nu + k)!)` at `z = z_num / z_den`.
+
+    Uses backward Horner evaluation of the cleared `[CommRing A]` Bessel ratio
+    `(k + 1)(nu + 1 + k) t_{k+1} = -z t_k` (`Lean: QBesselAndQJacobiPerturbationJets.bessel_siegel_dp_ode`),
+    performing only one final `Fraction` reduction.
+    """
+    if nu < 0:
+        raise ValueError(f"nu must be >= 0, got {nu}")
+    if n_terms <= 0:
+        return Fraction(0, 1)
+    nu_fact = 1
+    for j in range(2, nu + 1):
+        nu_fact *= j
+    acc_num = 1
+    acc_den = 1
+    for k in range(n_terms - 2, -1, -1):
+        step_den = (k + 1) * (nu + 1 + k) * z_den
+        new_den = acc_den * step_den
+        acc_num = new_den - z_num * acc_num
+        acc_den = new_den
+    return Fraction(acc_num, nu_fact * acc_den)
+
+
+def bessel_dp_eval_mp(
+    nu: int,
+    x_val: mpf,
+    max_k: int = 2000,
+    eps: mpf | None = None,
+) -> mpf:
+    """Evaluate `J_nu(x) = (x / 2)^nu * sum_{k>=0} (-1)^k (x^2 / 4)^k / (k! (nu + k)!)` in arbitrary-precision `mpf`.
+
+    Uses the homogeneous divided-power step `(k + 1)(nu + 1 + k) t_{k+1} = -(x^2 / 4) t_k`
+    (`Lean: QOU.Core.QBesselAndQJacobiPerturbationJets.bessel_siegel_dp_ode`) with zero per-term
+    factorial or Gamma evaluations (`0` `float64`).
+    """
+    if nu < 0:
+        raise ValueError(f"nu must be >= 0, got {nu}")
+    if eps is None:
+        eps = mpf(10) ** -(mp.dps + 5)
+    half_x = x_val / mpf(2)
+    if half_x == 0:
+        return mpf(1) if nu == 0 else mpf(0)
+    neg_z = -(half_x * half_x)
+    nu_fact = 1
+    for j in range(2, nu + 1):
+        nu_fact *= j
+    pref = mp.power(half_x, nu) / mpf(nu_fact)
+    term = mpf(1)
+    total = mpf(1)
+    for k in range(max_k):
+        term = (term * neg_z) / mpf((k + 1) * (nu + 1 + k))
+        total = total + term
+        if mp.fabs(term) < eps:
+            return pref * total
+    raise RuntimeError(
+        f"bessel_dp_eval_mp did not converge within max_k={max_k} at nu={nu}, x={mp.nstr(x_val, 8)}"
+    )
+
+
+def chen_dp_segment_sig_int(t_dpow: list[int], x_vec: list[int], word: list[int]) -> int:
+    """Evaluate `[CommRing R]` divided-power Chen signature `gamma_{|w|}(t) * wordProd(x, w)`.
+
+    `Lean: QOU.Torsion.ChenMultiplicativeIntegralBridge.dpSegmentSig` &
+    `isShuffleGroupLike_dpSegmentSig`.
+    """
+    prod = 1
+    for letter in word:
+        prod *= x_vec[letter]
+    return t_dpow[len(word)] * prod
+
+

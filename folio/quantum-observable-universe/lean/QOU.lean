@@ -2648,5 +2648,7 @@ import QOU.Transcendental.BraidKnotOctonion.LinkingCount
 import QOU.Transcendental.BraidKnotOctonion.SeifertSystem
 import QOU.Transcendental.BraidKnotOctonion.UnknotReal
 import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal
+-- DP-1 (qou-w8fg): DividedPowers & series composition on augIdeal A ⊂ HurwitzSeries A:
+import MathlibExt.PowerSeriesDividedPowers
 import QOU.Nuclear.TetrahedronEdgeQWeylBridge
 import QOU.MassTheory.QTetrahedronAlgebraBridge

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-divided-power-series-composition-and-jets",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:divided-power-series-composition-and-jets",
+  "kind": "proof",
+  "title": "Proof of the divided-power augmentation structure, series composition, Chen signatures, and Bessel--Siegel differential equations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-divided-power-series-composition-and-jets",
+    "papers/quantum-observable-universe/blocks/thm-divided-power-exp-log",
+    "papers/quantum-observable-universe/blocks/thm-divided-power-generating-functions",
+    "papers/quantum-observable-universe/blocks/thm-formal-borel-divided-power-basis"
+  ],
+  "cites": [
+    "references/berthelot1974",
+    "references/keigher1997",
+    "references/koelink-swarttouw-1994",
+    "references/drinfeld1991"
+  ],
+  "text": "divided-power-series-composition-and-jets-proof.md",
+  "provenance": "authored"
+}

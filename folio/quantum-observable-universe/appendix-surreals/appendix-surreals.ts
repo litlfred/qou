@@ -113,6 +113,8 @@ export default chapter({
         "divided-power-jackson-chart",
         "formal-borel-divided-power-basis",
         "formal-borel-divided-power-basis-proof",
+        "divided-power-series-composition-and-jets",
+        "divided-power-series-composition-and-jets-proof",
       ],
     },
     {

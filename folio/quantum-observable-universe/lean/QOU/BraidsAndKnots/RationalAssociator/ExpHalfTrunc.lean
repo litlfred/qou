@@ -1,4 +1,5 @@
 import QOU.BraidsAndKnots.RationalAssociator.FurushoSingleLevel
+import Mathlib.RingTheory.DividedPowers.RatAlgebra
 
 /-!
 # The per-level exponential `exp(X/2)` truncated at degree `N`
@@ -279,5 +280,51 @@ theorem pentagonLiftVanishes_expHalfTrunc_of_tower
     (hT : GroupLikeKAssociatorTower K expHalfTrunc) {d : ℕ} (hd : 3 ≤ d) :
     PentagonLiftVanishes (expHalfTrunc (d + 1)) d :=
   pentagonLiftVanishes_of_tower expFamily_expHalfTrunc hT hd
+
+/-! ### 5. `[CommRing A]` Divided-Power Hexagon Exponential Family (`DP-7`, `qou-wka6`) -/
+
+section CommRingDividedPowerExpHalf
+
+/-- **Divided-Power Per-Level Hexagon Exponential over `[CommRing A]` (`dpExpHalfTrunc`):**
+`∑_{k < N} γ_k(a) • X^k ∈ FreeAlgebra A (Fin 2)` for `a ∈ I` (`a` representing the half-step `t/2`),
+requiring **zero `2^k k!` division**. -/
+noncomputable def dpExpHalfTrunc {A : Type*} [CommRing A] {I : Ideal A} (hI : DividedPowers I)
+    (a : A) (N : ℕ) : FreeAlgebra A (Fin 2) :=
+  ∑ k ∈ Finset.range N, hI.dpow k a • FreeAlgebra.ι A (0 : Fin 2) ^ k
+
+/-- Consecutive divided-power levels differ by the single homogeneous degree-`N` monomial
+`γ_N(a) • X^N` over every `[CommRing A]`. -/
+theorem dpExpHalfTrunc_succ_sub {A : Type*} [CommRing A] {I : Ideal A} (hI : DividedPowers I)
+    (a : A) (N : ℕ) :
+    dpExpHalfTrunc hI a (N + 1) - dpExpHalfTrunc hI a N =
+      hI.dpow N a • FreeAlgebra.ι A (0 : Fin 2) ^ N := by
+  rw [dpExpHalfTrunc, dpExpHalfTrunc, Finset.sum_range_succ, add_sub_cancel_left]
+
+/-- Augmentation `ε(dpExpHalfTrunc hI a N) = 1` for `N ≥ 1` and `a ∈ I` over `[CommRing A]`. -/
+theorem algebraMapInv_dpExpHalfTrunc {A : Type*} [CommRing A] {I : Ideal A} (hI : DividedPowers I)
+    {a : A} (ha : a ∈ I) {N : ℕ} (hN : 1 ≤ N) :
+    FreeAlgebra.algebraMapInv (dpExpHalfTrunc hI a N) = 1 := by
+  obtain ⟨M, rfl⟩ : ∃ M, N = M + 1 := ⟨N - 1, by omega⟩
+  rw [dpExpHalfTrunc, map_sum, Finset.sum_range_succ', Finset.sum_eq_zero (fun i _ => ?_), zero_add]
+  · simp [hI.dpow_zero ha, FreeAlgebra.algebraMapInv]
+  · simp [pow_succ, FreeAlgebra.algebraMapInv]
+
+/-- **`ℚ`-Specialization Bridge (`dpExpHalfTrunc_rat_half_eq_expHalfTrunc`):**
+evaluating `dpExpHalfTrunc` on `DividedPowers.RatAlgebra.dividedPowers (⊤ : Ideal ℚ)` at `a = 1/2`
+recovers `expHalfTrunc N = ∑_{k < N} X^k / (2^k k!)`. -/
+theorem dpExpHalfTrunc_rat_half_eq_expHalfTrunc (N : ℕ) :
+    (by
+      classical
+      exact dpExpHalfTrunc (DividedPowers.RatAlgebra.dividedPowers (⊤ : Ideal ℚ)) (1 / 2 : ℚ) N) =
+      expHalfTrunc N := by
+  classical
+  unfold dpExpHalfTrunc expHalfTrunc
+  refine Finset.sum_congr rfl fun k _ => ?_
+  congr 1
+  simp only [DividedPowers.RatAlgebra.dpow_apply, Submodule.mem_top, ↓reduceIte,
+    Ring.inverse_eq_inv', one_div, inv_pow, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
+  ring
+
+end CommRingDividedPowerExpHalf
 
 end QOU.BraidsAndKnots.RationalAssociator

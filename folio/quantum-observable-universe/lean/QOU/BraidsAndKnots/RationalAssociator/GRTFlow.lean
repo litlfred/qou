@@ -2,6 +2,7 @@ import QOU.BraidsAndKnots.RationalAssociator.GRTComposite
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.RingTheory.DividedPowers.RatAlgebra
 
 /-!
 # Stage 4: the (5.16)-exponential, the `grt` predicate, and the doubling induction
@@ -410,5 +411,101 @@ theorem grt1U4_expPoly_of_doubling {y : FreeAlgebra ℚ (Fin 2)} (hy : GrtU4 N y
     exact sub_eq_zero.1 this
 
 end U4
+
+/-! ### `[CommRing A]` Divided-Power `(5.16)`-Flow & Noncommutative Leibniz Exponential (`DP-7`, `qou-wka6`) -/
+
+section CommRingDividedPower516Flow
+
+/-- Upper-triangular `2 × 2` Leibniz algebra map on `FreeAlgebra A (Fin 2)` over **any** `[CommRing A]`. -/
+noncomputable def triHomR {A : Type*} [CommRing A] (d : Fin 2 → FreeAlgebra A (Fin 2)) :
+    FreeAlgebra A (Fin 2) →ₐ[A] Matrix (Fin 2) (Fin 2) (FreeAlgebra A (Fin 2)) :=
+  FreeAlgebra.lift A (fun i => !![FreeAlgebra.ι A i, d i; 0, FreeAlgebra.ι A i])
+
+/-- `[CommRing A]` Leibniz derivation on `FreeAlgebra A (Fin 2)` with `D(ι i) = d i`. -/
+noncomputable def leibDR {A : Type*} [CommRing A] (d : Fin 2 → FreeAlgebra A (Fin 2))
+    (p : FreeAlgebra A (Fin 2)) : FreeAlgebra A (Fin 2) :=
+  triHomR d p 0 1
+
+theorem triHomR_entries {A : Type*} [CommRing A] (d : Fin 2 → FreeAlgebra A (Fin 2))
+    (p : FreeAlgebra A (Fin 2)) :
+    triHomR d p 0 0 = p ∧ triHomR d p 1 0 = 0 ∧ triHomR d p 1 1 = p := by
+  induction p using FreeAlgebra.induction with
+  | grade0 r => simp [Matrix.algebraMap_matrix_apply]
+  | grade1 i => simp [triHomR]
+  | mul p q hp hq =>
+    obtain ⟨p0, p1, p2⟩ := hp
+    obtain ⟨q0, q1, q2⟩ := hq
+    simp only [map_mul, Matrix.mul_apply, Fin.sum_univ_two, p0, p1, p2, q0, q1, q2]
+    simp
+  | add p q hp hq =>
+    obtain ⟨p0, p1, p2⟩ := hp
+    obtain ⟨q0, q1, q2⟩ := hq
+    simp [map_add, p0, p1, p2, q0, q1, q2]
+
+/-- **Leibniz Rule over `[CommRing A]` (`leibDR_mul`):**
+`leibDR d (p * q) = p * leibDR d q + leibDR d p * q` with **zero `ℚ` hypotheses**. -/
+theorem leibDR_mul {A : Type*} [CommRing A] (d : Fin 2 → FreeAlgebra A (Fin 2))
+    (p q : FreeAlgebra A (Fin 2)) :
+    leibDR d (p * q) = p * leibDR d q + leibDR d p * q := by
+  obtain ⟨p0, -, -⟩ := triHomR_entries d p
+  obtain ⟨-, -, q2⟩ := triHomR_entries d q
+  simp only [leibDR, map_mul, Matrix.mul_apply, Fin.sum_univ_two, p0, q2]
+
+theorem leibDR_smul {A : Type*} [CommRing A] (d : Fin 2 → FreeAlgebra A (Fin 2))
+    (r : A) (p : FreeAlgebra A (Fin 2)) :
+    leibDR d (r • p) = r • leibDR d p := by
+  simp [leibDR, map_smul]
+
+/-- `[CommRing A]` values `D_y(A) = [y, A]`, `D_y(B) = 0`. -/
+noncomputable def dYR {A : Type*} [CommRing A] (y : FreeAlgebra A (Fin 2)) :
+    Fin 2 → FreeAlgebra A (Fin 2) :=
+  ![y * FreeAlgebra.ι A 0 - FreeAlgebra.ι A 0 * y, 0]
+
+/-- `[CommRing A]` generator `L_y(z) = D_y(z) + z · y` of Drinfeld's `(5.16)`-flow. -/
+noncomputable def LyR {A : Type*} [CommRing A] (y z : FreeAlgebra A (Fin 2)) :
+    FreeAlgebra A (Fin 2) :=
+  leibDR (dYR y) z + z * y
+
+theorem lyR_smul_right {A : Type*} [CommRing A] (y : FreeAlgebra A (Fin 2))
+    (r : A) (z : FreeAlgebra A (Fin 2)) :
+    LyR y (r • z) = r • LyR y z := by
+  rw [LyR, LyR, leibDR_smul, smul_mul_assoc, smul_add]
+
+/-- **Divided-Power `(5.16)`-Exponential over `[CommRing A]` (`dpExp516Poly`, `DP-7` `qou-wka6`):**
+`∑_{k < K} γ_k(t) • L_y^k(1) ∈ A⟨A, B⟩` for `hI : DividedPowers I` and `t ∈ I`, replacing `1/k!`
+by `γ_k(t)` so the `(5.16)`-exponential is defined over every commutative ring `A`. -/
+noncomputable def dpExp516Poly {A : Type*} [CommRing A] {I : Ideal A} (hI : DividedPowers I)
+    (t : A) (y : FreeAlgebra A (Fin 2)) (K : ℕ) : FreeAlgebra A (Fin 2) :=
+  ∑ k ∈ Finset.range K, hI.dpow k t • (LyR y)^[k] 1
+
+/-- **Denominator-Free `(5.16)`-Flow Differential Recurrence over `[CommRing A]` (`dpExp516_step_ode`):**
+for `t ∈ I`, `(k + 1) • (γ_{k+1}(t) • L_y^{k+1}(1)) = t • L_y(γ_k(t) • L_y^k(1))`. -/
+theorem dpExp516_step_ode {A : Type*} [CommRing A] {I : Ideal A} (hI : DividedPowers I)
+    {t : A} (ht : t ∈ I) (y : FreeAlgebra A (Fin 2)) (k : ℕ) :
+    ((k + 1 : ℕ) : A) • (hI.dpow (k + 1) t • (LyR y)^[k + 1] 1) =
+      t • LyR y (hI.dpow k t • (LyR y)^[k] 1) := by
+  have hdp := hI.mul_dpow (m := k) (n := 1) ht
+  rw [hI.dpow_one ht, Nat.choose_succ_self_right] at hdp
+  have hstep : ((k + 1 : ℕ) : A) * hI.dpow (k + 1) t = t * hI.dpow k t := by
+    push_cast at hdp ⊢
+    linear_combination -hdp
+  rw [lyR_smul_right, smul_smul, smul_smul, hstep, Function.iterate_succ_apply']
+
+/-- **`ℚ`-Specialization Bridge (`dpExp516Poly_rat_one_eq_expPoly`):**
+over `ℚ` with `DividedPowers.RatAlgebra.dividedPowers (⊤ : Ideal ℚ)` at `t = 1`, `dpExp516Poly`
+coincides term-by-term with `expPoly y K = ∑_{k < K} L_y^k(1) / k!`. -/
+theorem dpExp516Poly_rat_one_eq_expPoly (y : FreeAlgebra ℚ (Fin 2)) (K : ℕ) :
+    (by
+      classical
+      exact dpExp516Poly (DividedPowers.RatAlgebra.dividedPowers (⊤ : Ideal ℚ)) 1 y K) =
+      expPoly y K := by
+  classical
+  have hL : LyR y = Ly y := rfl
+  unfold dpExp516Poly expPoly expTerm
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [hL]
+  simp [DividedPowers.RatAlgebra.dpow_apply, Ring.inverse_eq_inv']
+
+end CommRingDividedPower516Flow
 
 end QOU.BraidsAndKnots.RationalAssociator

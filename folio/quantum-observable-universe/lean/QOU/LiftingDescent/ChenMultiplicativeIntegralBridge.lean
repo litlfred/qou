@@ -3,6 +3,7 @@ import MathlibExt.YekutieliIntegration
 import QOU.Core.CategoricalLagrangianTwoTermBridge
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.RingTheory.DividedPowers.RatAlgebra
 
 set_option autoImplicit false
 
@@ -356,6 +357,19 @@ def wordProd (x : α → R) : List α → R
   | [] => 1
   | a :: w => x a * wordProd x w
 
+/-- Multiplicativity of `wordProd` under word concatenation over `[CommRing R]`. -/
+theorem wordProd_append (x : α → R) (u v : List α) :
+    wordProd x (u ++ v) = wordProd x u * wordProd x v := by
+  induction u with
+  | nil => simp [wordProd]
+  | cons a u ih => simp [wordProd, ih, mul_assoc]
+
+/-- **Divided-Power Chen Segment Signature over `[CommRing R]` (`dpSegmentSig`, `DP-7` `qou-wka6`):**
+for any divided-power ideal `(I, hI)`, segment scale `t ∈ I`, and step vector `x : α → R`,
+`dpSegmentSig hI t x w = γ_{|w|}(t) · wordProd x w` requires **zero factorial division**. -/
+def dpSegmentSig {I : Ideal R} (hI : DividedPowers I) (t : R) (x : α → R) (w : List α) : R :=
+  hI.dpow w.length t * wordProd x w
+
 /-- **Division-free binomial shuffle identity over `[CommRing R]`:**
     `⟨wordProd x, u ⊔⊔ v⟩ = C(|u| + |v|, |u|) · wordProd x u · wordProd x v`. -/
 theorem shuffleEval_wordProd (x : α → R) :
@@ -381,6 +395,73 @@ theorem shuffleEval_wordProd (x : α → R) :
     rw [hlen1, hlen2, hchoose]
     push_cast
     ring
+
+/-- **Every divided-power linear segment signature is shuffle-group-like over `[CommRing R]`
+(`isShuffleGroupLike_dpSegmentSig`, `DP-7` `qou-wka6`):**
+requires **zero `[Field]` or `[CharZero]` hypotheses**, replacing `1/|w|!` by `hI.mul_dpow`. -/
+theorem isShuffleGroupLike_dpSegmentSig {I : Ideal R} (hI : DividedPowers I)
+    {t : R} (ht : t ∈ I) (x : α → R) :
+    IsShuffleGroupLike (dpSegmentSig hI t x) := by
+  refine ⟨by simp [dpSegmentSig, wordProd, hI.dpow_zero ht], fun u v => ?_⟩
+  have hlen_sh : ∀ w ∈ shuffles u v, w.length = u.length + v.length := by
+    intro w hw
+    have aux : ∀ (p q : List α) (z : List α), z ∈ shuffles p q → z.length = p.length + q.length := by
+      intro p
+      induction p with
+      | nil => intro q z hz; simp [shuffles] at hz; subst hz; simp
+      | cons a p ihp =>
+        intro q
+        induction q with
+        | nil => intro z hz; simp [shuffles] at hz; subst hz; simp
+        | cons b q ihq =>
+          intro z hz
+          simp only [shuffles, List.mem_append, List.mem_map] at hz
+          rcases hz with ⟨z', hz', rfl⟩ | ⟨z', hz', rfl⟩
+          · have := ihp (b :: q) z' hz'; simp at this ⊢; omega
+          · have := ihq z' hz'; simp at this ⊢; omega
+    exact aux u v w hw
+  have hmap : (shuffles u v).map (dpSegmentSig hI t x) =
+      (shuffles u v).map (fun w => hI.dpow (u.length + v.length) t * wordProd x w) := by
+    refine List.map_congr_left fun w hw => ?_
+    rw [dpSegmentSig, hlen_sh w hw]
+  unfold shuffleEval
+  rw [hmap, list_map_sum_const_mul]
+  change hI.dpow (u.length + v.length) t * shuffleEval (wordProd x) u v = _
+  rw [shuffleEval_wordProd x u v, dpSegmentSig, dpSegmentSig]
+  have hdp := hI.mul_dpow (m := u.length) (n := v.length) ht
+  linear_combination -(wordProd x u * wordProd x v) * hdp
+
+/-- **Collinear One-Parameter Group Law over `[CommRing R]` (`chenSigMul_dpSegmentSig_same_dir`):**
+for `s, t ∈ I`, `chenSigMul (dpSegmentSig hI s x) (dpSegmentSig hI t x) = dpSegmentSig hI (s + t) x`. -/
+theorem chenSigMul_dpSegmentSig_same_dir {I : Ideal R} (hI : DividedPowers I)
+    {s t : R} (hs : s ∈ I) (ht : t ∈ I) (x : α → R) (w : List α) :
+    chenSigMul (dpSegmentSig hI s x) (dpSegmentSig hI t x) w =
+      dpSegmentSig hI (s + t) x w := by
+  unfold chenSigMul dpSegmentSig
+  rw [hI.dpow_add' hs ht, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun k hk => ?_
+  have hle : k ≤ w.length := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+  have htk : (w.take k).length = k := List.length_take_of_le hle
+  have hdp : (w.drop k).length = w.length - k := List.length_drop
+  have hsplit : wordProd x (w.take k) * wordProd x (w.drop k) = wordProd x w := by
+    rw [← wordProd_append, List.take_append_drop]
+  rw [htk, hdp]
+  calc (hI.dpow k s * wordProd x (w.take k)) * (hI.dpow (w.length - k) t * wordProd x (w.drop k))
+      = hI.dpow k s * hI.dpow (w.length - k) t * (wordProd x (w.take k) * wordProd x (w.drop k)) := by
+          ring
+    _ = hI.dpow k s * hI.dpow (w.length - k) t * wordProd x w := by rw [hsplit]
+
+/-- **`ℚ`-Specialization Bridge (`dpSegmentSig_rat_one_eq_segmentSig`):**
+over `ℚ` with `DividedPowers.RatAlgebra.dividedPowers (⊤ : Ideal ℚ)` at `t = 1`, `dpSegmentSig`
+recovers `segmentSig x w = wordProd x w / |w|!`. -/
+theorem dpSegmentSig_rat_one_eq_segmentSig (x : α → ℚ) (w : List α) :
+    (by
+      classical
+      exact dpSegmentSig (DividedPowers.RatAlgebra.dividedPowers (⊤ : Ideal ℚ)) 1 x w) =
+      wordProd x w / (Nat.factorial w.length : ℚ) := by
+  classical
+  simp only [dpSegmentSig, DividedPowers.RatAlgebra.dpow_apply, Submodule.mem_top, ↓reduceIte,
+    one_pow, mul_one, Ring.inverse_eq_inv', div_eq_mul_inv, mul_comm]
 
 /-- Exponential Chen signature of a linear segment `x : α → K`:
     `segmentSig x w = wordProd x w / |w|!`. -/

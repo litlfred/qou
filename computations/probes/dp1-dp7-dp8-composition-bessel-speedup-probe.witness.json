@@ -1,0 +1,258 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-02T10:58:56.826687+00:00",
+  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
+  "assertions": [
+    {
+      "name": "dp1_hurwitz_exp_add_law_exact_int_deg48",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "MathlibExt.PowerSeriesDividedPowers.hurwitzExp_add over Z through degree 48"
+    },
+    {
+      "name": "dp1_hurwitz_exp_after_pdlog_exact_int_deg48",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "MathlibExt.PowerSeriesDividedPowers.hurwitzExp_hurwitzPdLog over Z through degree 48"
+    },
+    {
+      "name": "dp1_hurwitz_pdlog_after_exp_exact_int_deg48",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "MathlibExt.PowerSeriesDividedPowers.hurwitzPdLog_hurwitzExp_sub_one over Z through degree 48"
+    },
+    {
+      "name": "dp1_exp_composition_85dps_parity_N16",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "exp_series_dp_coeffs vs 95-dps Cauchy-power exp at N=16: max_rel_err=1.37081e-96"
+    },
+    {
+      "name": "dp1_exp_composition_85dps_parity_N32",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "exp_series_dp_coeffs vs 95-dps Cauchy-power exp at N=32: max_rel_err=4.10888e-96"
+    },
+    {
+      "name": "dp1_exp_composition_85dps_parity_N64",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "exp_series_dp_coeffs vs 95-dps Cauchy-power exp at N=64: max_rel_err=7.39637e-96"
+    },
+    {
+      "name": "dp1_exp_composition_85dps_parity_N96",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "exp_series_dp_coeffs vs 95-dps Cauchy-power exp at N=96: max_rel_err=1.14822e-95"
+    },
+    {
+      "name": "dp8_bessel_85dps_parity_nu0_x_1_3",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QBesselAndQJacobiPerturbationJets.bessel_siegel_dp_ode at nu=0, x=1/3"
+    },
+    {
+      "name": "dp8_bessel_85dps_parity_nu1_x_7_5",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QBesselAndQJacobiPerturbationJets.bessel_siegel_dp_ode at nu=1, x=7/5"
+    },
+    {
+      "name": "dp8_bessel_85dps_parity_nu2_x_5_2",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QBesselAndQJacobiPerturbationJets.bessel_siegel_dp_ode at nu=2, x=5/2"
+    },
+    {
+      "name": "dp8_bessel_85dps_parity_nu5_x_7_5",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QBesselAndQJacobiPerturbationJets.bessel_siegel_dp_ode at nu=5, x=7/5"
+    },
+    {
+      "name": "dp7_chen_dp_segment_shuffle_grouplike_hurwitz_int",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "ChenMultiplicativeIntegralBridge.isShuffleGroupLike_dpSegmentSig over HurwitzSeries Z"
+    },
+    {
+      "name": "dp7_chen_dp_segment_collinear_concat_hurwitz_int",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "ChenMultiplicativeIntegralBridge.chenSigMul_dpSegmentSig_same_dir over HurwitzSeries Z"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 4072,
+  "computation": "dp1-dp7-dp8-composition-bessel-speedup-probe",
+  "scriptFile": "dp1_dp7_dp8_composition_bessel_speedup_probe.py",
+  "scriptHash": "9a7329b32f7c",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/dp1_dp7_dp8_composition_bessel_speedup_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/dp1_dp7_dp8_composition_bessel_speedup_probe.py"
+  },
+  "description": "85-dps exactness & speedup benchmark for DP-1 divided-power exp/log composition, DP-8 Bessel-Siegel jets, and DP-7 Chen segment signatures (Refs: qou-w8fg, qou-5h99, qou-wka6).",
+  "data": {
+    "output_dps": 85,
+    "working_dps": 95,
+    "dp1_composition_benchmarks": [
+      {
+        "order": 16,
+        "dp_median_ns": 28125,
+        "naive_cauchy_median_ns": 2410791,
+        "speedup_multiple": "85.717013",
+        "max_rel_err_85dps": "1.3708127e-96"
+      },
+      {
+        "order": 32,
+        "dp_median_ns": 105417,
+        "naive_cauchy_median_ns": 14840708,
+        "speedup_multiple": "140.78097",
+        "max_rel_err_85dps": "4.1088771e-96"
+      },
+      {
+        "order": 64,
+        "dp_median_ns": 404291,
+        "naive_cauchy_median_ns": 101128125,
+        "speedup_multiple": "250.13697",
+        "max_rel_err_85dps": "7.3963659e-96"
+      },
+      {
+        "order": 96,
+        "dp_median_ns": 955458,
+        "naive_cauchy_median_ns": 327365375,
+        "speedup_multiple": "342.62665",
+        "max_rel_err_85dps": "1.1482226e-95"
+      }
+    ],
+    "dp8_bessel_benchmarks": [
+      {
+        "nu": 0,
+        "x": "1/3",
+        "J_nu_85dps": "0.9724145291150974903534294993893432488588741668739115582725129705668634215938662828459",
+        "dp_mpf_median_ns": 167333,
+        "naive_fact_div_mpf_median_ns": 500583,
+        "mpf_speedup_vs_fact_div": "2.9915378",
+        "horner_exact_q_median_ns": 13500,
+        "naive_exact_q_median_ns": 227625,
+        "exact_q_speedup_multiple": "16.861111",
+        "exact_q_45term_bit_identical": 1,
+        "rel_err_vs_mpmath_besselj": "1.5871834e-96",
+        "rel_err_vs_naive_fact_div": "0.0",
+        "exact_rational_45term_rel_err": "6.2428611e-97"
+      },
+      {
+        "nu": 1,
+        "x": "7/5",
+        "J_nu_85dps": "0.5419477139308545331528546335129661848549755416459629062886899115078251325728672800168",
+        "dp_mpf_median_ns": 226209,
+        "naive_fact_div_mpf_median_ns": 518209,
+        "mpf_speedup_vs_fact_div": "2.2908417",
+        "horner_exact_q_median_ns": 14125,
+        "naive_exact_q_median_ns": 266250,
+        "exact_q_speedup_multiple": "18.849558",
+        "exact_q_45term_bit_identical": 1,
+        "rel_err_vs_mpmath_besselj": "2.2209368e-96",
+        "rel_err_vs_naive_fact_div": "5.1831676e-96",
+        "exact_rational_45term_rel_err": "4.9321427e-97"
+      },
+      {
+        "nu": 2,
+        "x": "5/2",
+        "J_nu_85dps": "0.4460590584396172267359407998627412276487989956849792160356794638499695462807604481924",
+        "dp_mpf_median_ns": 241209,
+        "naive_fact_div_mpf_median_ns": 361583,
+        "mpf_speedup_vs_fact_div": "1.4990444",
+        "horner_exact_q_median_ns": 13167,
+        "naive_exact_q_median_ns": 254667,
+        "exact_q_speedup_multiple": "19.341308",
+        "exact_q_45term_bit_identical": 1,
+        "rel_err_vs_mpmath_besselj": "1.3846837e-96",
+        "rel_err_vs_naive_fact_div": "2.0991285e-96",
+        "exact_rational_45term_rel_err": "3.3511946e-97"
+      },
+      {
+        "nu": 5,
+        "x": "7/5",
+        "J_nu_85dps": "0.001290125062081034432473659919429582750663477786226310176287665007887356353780502729203",
+        "dp_mpf_median_ns": 215792,
+        "naive_fact_div_mpf_median_ns": 520000,
+        "mpf_speedup_vs_fact_div": "2.4097279",
+        "horner_exact_q_median_ns": 14166,
+        "naive_exact_q_median_ns": 276875,
+        "exact_q_speedup_multiple": "19.545037",
+        "exact_q_45term_bit_identical": 1,
+        "rel_err_vs_mpmath_besselj": "7.126731e-97",
+        "rel_err_vs_naive_fact_div": "2.8350427e-96",
+        "exact_rational_45term_rel_err": "7.126731e-97"
+      }
+    ],
+    "dp7_chen_checks": {
+      "shuffle_grouplike_ok": 1,
+      "collinear_concat_ok": 1,
+      "word_u": [
+        0,
+        2,
+        1
+      ],
+      "word_v": [
+        1,
+        0
+      ],
+      "word_concat": [
+        0,
+        1,
+        2,
+        0,
+        1
+      ]
+    }
+  }
+}
