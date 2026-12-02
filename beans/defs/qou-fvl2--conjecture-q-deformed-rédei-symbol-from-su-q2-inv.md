@@ -3,8 +3,9 @@
 title: 'CONJECTURE: q-deformed Rédei symbol from SU_q(2) invariants of continued-fraction links of three primes'
 status: todo
 type: task
+priority: normal
 created_at: 2026-12-02T12:11:53Z
-updated_at: 2026-12-02T12:11:53Z
+updated_at: 2026-12-02T12:38:46Z
 ---
 
 Owner idea (2026-12-02, thread "Critique Lawvere cuts and continued fractions", issue #10849): for primes p1, p2 (or three primes), use continued fractions and SU_q(2) to say something new about relations between them.
@@ -18,3 +19,5 @@ Candidate conjecture: a 3-component link built from the CFs of three primes whos
 Risks: (1) Jones at q=i already encodes mod-2 linking / Arf (Murasugi), so a q=i version may be classical. (2) Dictionary mismatch: in arithmetic topology a prime is a knot, here a pair of primes is a lens space; choosing the dictionary to make Rédei come out is selection against the target.
 
 Next honest step: fix the dictionary a priori from a structural argument, then test.
+
+2026-12-02: moved into speculative-open-problems as conj:q-redei-triple-symbol (commit 076b05bf7, PR #10851). Still open.
