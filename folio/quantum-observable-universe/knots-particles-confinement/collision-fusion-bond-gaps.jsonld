@@ -31,5 +31,6 @@
   ],
   "leanRef": "qou:QOU.Confinement.collision_fusion_bond_gaps",
   "text": "collision-fusion-bond-gaps.md",
+  "leanSource": "collision-fusion-bond-gaps.lean",
   "provenance": "authored"
 }

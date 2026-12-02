@@ -36,5 +36,6 @@
   ],
   "leanRef": "qou:QOU.QuantumNetworks.electrical_collision_rewrite_bridge",
   "text": "electrical-collision-rewrite-bridge.md",
+  "leanSource": "electrical-collision-rewrite-bridge.lean",
   "provenance": "authored"
 }
