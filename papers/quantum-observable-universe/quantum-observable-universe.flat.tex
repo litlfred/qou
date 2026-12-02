@@ -329,7 +329,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/c91d1b73c29ab7e98eeaec617a88981b1e7a1c91}{\texttt{c91d1b73c}})}
+\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/dec4010644d43a9889fd7091c5d32458d044abff}{\texttt{dec401064}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -348,7 +348,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/c91d1b73c29ab7e98eeaec617a88981b1e7a1c91}{\texttt{c91d1b73c}})}
+{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/dec4010644d43a9889fd7091c5d32458d044abff}{\texttt{dec401064}})}
 \end{center}
 
 \vspace{0.8em}
@@ -13727,7 +13727,43 @@ formula.  The factor $(s^2 + s - 1)$ in $s^3 r(s)$ is verified
 by direct expansion.  $\square$
 \end{proof}
 
-\phantomsection\label{rem:descartes-elliptic-invariants}\phantomsection\label{rem:golden-ratio-degeneration-brings}\phantomsection\label{rem:descartes-elliptic-curve-interpretation}\begin{proof}[{Proof of the complexified Cartan, modular-double, and Fuchsian zero-mode identities on Bring's surface}]
+\phantomsection\label{rem:descartes-elliptic-invariants}\phantomsection\label{rem:golden-ratio-degeneration-brings}\phantomsection\label{rem:descartes-elliptic-curve-interpretation}\begin{proposition}[{Complexified Cartan scaling, the modular-double tetrahedron, and the Fuchsian zero-mode ratio on Bring's surface}]
+  \label{prop:complexified-cartan-modular-double-hitchin}
+  \blockannot[compiled]{prop:complexified-cartan-modular-double-hitchin}{QOU.BringsSurface.ComplexifiedCartanModularDoubleHitchinBridge.gysin_split_exact_bring_g4}{quantum-observable-universe/brings-surface/complexified-cartan-modular-double-hitchin.md}
+  \uses{def:brings-surface, lem:brings-euler-characteristic}
+\emph{Let $R$ be a commutative ring, let $q_{1/2}, \tilde q_{1/2} \in R^{\times}$ be invertible half-twist parameters with $q = q_{1/2}^2$ and $\tilde q = \tilde q_{1/2}^2$, and let $B = \Sigma_4$ denote \hyperref[def:brings-surface]{Bring's surface} of genus $g = 4$ and topological \hyperref[lem:brings-euler-characteristic]{Euler characteristic} $\chi_{\mathrm{eu}}(B) = -6$ \cite{edge1978,riera-rodriguez-1992}.}
+
+\begin{enumerate}
+  \item \emph{(Complexified Cartan root scaling and polar split.) For every unit $z \in R^{\times}$, the diagonal matrix}
+\end{enumerate}
+
+\[
+D(z) \;=\; \begin{pmatrix} z & 0 \\ 0 & z^{-1} \end{pmatrix} \in \mathrm{SL}_2(R)
+\]
+
+\emph{satisfies $\det D(z) = 1$, $D(z)D(w) = D(zw)$, and $\mathrm{tr}\,D(z) = z + z^{-1}$. On the standard Chevalley basis $E = [[0,1],[0,0]]$, $F = [[0,0],[1,0]]$, $H = [[1,0],[0,-1]]$ of $\mathfrak{sl}_2(R)$, adjoint conjugation $\mathrm{Ad}(D(z))(X) =\allowbreak{} D(z) X D(z)^{-1}$ acts with eigenvalues $(z^2, z^{-2}, 1)$. Given an involutive group automorphism $\bar{\cdot} : R^{\times} \to\allowbreak{} R^{\times}$ and a polar factorization $z = r u$ into a radial dilation $\bar r = r$ and a unitary twist $\bar u = u^{-1}$, the factors commute, $D(z) = D(r) D(u) = D(u) D(r)$, and recover $z \bar z = r^2$ and $z (\bar z)^{-1} = u^2$.}
+
+\begin{enumerate}
+  \item \emph{(Unit tangent bundle, Gysin torsion, and triangle-group obstruction.) Under uniformisation by the orientation-preserving $(2,4,5)$ von Dyck triangle group $\Delta^+\allowbreak{}(2,4,5) =\allowbreak{} \langle a, b, c \mid a^2 =\allowbreak{} b^4 =\allowbreak{} c^5 =\allowbreak{} abc =\allowbreak{} 1 \rangle$, the surface subgroup $\Gamma =\allowbreak{} \ker(\Delta^+\allowbreak{}(2,4,5) \twoheadrightarrow S_5)$ has index $[\Delta^+\allowbreak{}(2,4,5) : \Gamma] =\allowbreak{} \vert S_5\vert =\allowbreak{} 120$ on oriented flags of the unit tangent bundle $T^1 B =\allowbreak{} \Gamma \backslash \mathrm{PSL}(2,\mathbb{R})$. The Gysin sequence of $S^1 \to T^1 B \to B$ splits at $g = 4$ to give}
+\end{enumerate}
+
+\[
+H_1(T^1 B; \mathbb{Z}) \;\cong\; \mathbb{Z}^8 \oplus \mathbb{Z}/6\mathbb{Z},
+\]
+
+\emph{with free Betti rank $b_1(B) = 2g = 8$ and fibre Euler torsion order $2g - 2 = -\chi_{\mathrm{eu}}(B) = 6$. Moreover, $\Delta^+(2,4,5)$ admits no surjective homomorphism onto the alternating group $A_5$: every homomorphism $\varphi : \Delta^+(2,4,5) \to A_5$ satisfies $\varphi(b)^2 = 1$ and has image of order at most $10 < 60 = \vert A_5\vert $.}
+
+\begin{enumerate}
+  \item \emph{(Modular-double tetrahedral $q$-Weyl algebra.) Let $\mathcal{W}_q(\Delta) \otimes_R \mathcal{W}_{\tilde q}(\Delta)$ be the Faddeev modular double \cite{kashaev1998,chekhov-fock1999,faddeev-kashaev-volkov2000,dimofte-gaiotto-gukov2013} generated in an $R$-algebra $A$ by opposite-edge units $(z, z', z'')$ at $q_{1/2}$ and $(\tilde z, \tilde z', \tilde z'')$ at $\tilde q_{1/2}$ satisfying $z z' = q z' z$, $z z' z'' = -q_{1/2}$, $\tilde z \tilde z' =\allowbreak{} \tilde q \tilde z' \tilde z$, $\tilde z \tilde z' \tilde z'' =\allowbreak{} -\tilde q_{1/2}$, and pairwise commutativity of $\{z, z'\}$ with $\{\tilde z, \tilde z'\}$. Then the third edge operators $z''$ and $\tilde z''$ commute with the entire opposite sector, the boundary Lagrangian operators $\hat A_{\Delta} = z'' + z^{-1} - 1$ and $\tilde{\hat A}_{\Delta} =\allowbreak{} \tilde z'' +\allowbreak{} \tilde z^{-1} -\allowbreak{} 1$ commute, an involutive modular swap exchanges the $q_{1/2}$ and $\tilde q_{1/2}$ sectors, and the cleared quadratic Casimirs $C_q =\allowbreak{} (q -\allowbreak{} q^{-1})^2 F E +\allowbreak{} q K +\allowbreak{} q^{-1} K^{-1}$ and $C_{\tilde q} =\allowbreak{} (\tilde q -\allowbreak{} \tilde q^{-1})^2 \tilde F \tilde E +\allowbreak{} \tilde q \tilde K +\allowbreak{} \tilde q^{-1} \tilde K^{-1}$ of $U_q(\mathfrak{sl}_2) \otimes_R U_{\tilde q}(\mathfrak{sl}_2)$ satisfy $[C_q, C_{\tilde q}] = 0$.}
+  \item \emph{(Fuchsian saturation, Goldman strata, Verlinde spin count, and zero-mode density.) Every semistable split $\mathrm{SL}(2,\mathbb{C})$ Higgs bundle $E = L \oplus L^{-1}$ with off-diagonal Higgs field $\Phi = [[0,\beta],[\gamma,0]]$ on a smooth curve of genus $g \ge 2$ satisfies the algebraic Milnor--Wood bound $\vert 2 \deg L\vert  \le 2g - 2$. At $g = 4$, the $4g - 3 = 13$ flat $\mathrm{PSL}(2,\mathbb{R})$ Euler strata $e \in \{-6,\dots,6\}$ partition into $7$ even strata with vanishing second Stiefel--Whitney obstruction $w_2 = 0$ and $6$ odd obstructed strata with $w_2 = 1$; the Teichmüller Hitchin locus $E = K_B^{1/2} \oplus K_B^{-1/2}$ saturates $\vert e_{\mathrm{Fuch}}\vert  = 6$ via the Harder--Narasimhan splitting jump $(0,0) \to (3,-3)$ across the $2^{g-1}(2^g + 1) = 136$ even theta characteristics $K_B^{1/2}$ (matching the level-$2$ $\mathrm{SU}(2)$ Verlinde dimension in the genus-$4$ sequence $(16, 136, 800, 3611)$ for $k = 1,2,3,4$ \cite{verlinde1988}), paired with $2^{g-1}(2^g - 1) = 120$ odd theta characteristics. On this extremal Fuchsian stratum, the Chern--Weil curvature integral $2\pi \vert e_{\mathrm{Fuch}}\vert =\allowbreak{} 12\pi$ equals the hyperbolic Gauss--Bonnet area of $B$, so the harmonic Betti density per unit Fuchsian curvature is}
+\end{enumerate}
+
+\[
+\frac{b_1(B)}{2\pi |e_{\mathrm{Fuch}}|} \;=\; \frac{8}{12\pi} \;=\; \frac{2}{3\pi}.
+\]
+\end{proposition}
+
+\begin{proof}[{Proof of the complexified Cartan, modular-double, and Fuchsian zero-mode identities on Bring's surface}]
   \label{prf:complexified-cartan-modular-double-hitchin}
   \blockannot[drafted]{prf:complexified-cartan-modular-double-hitchin}{}{quantum-observable-universe/brings-surface/complexified-cartan-modular-double-hitchin-proof.md}
   \uses{prop:complexified-cartan-modular-double-hitchin}
@@ -30023,7 +30059,7 @@ level of $\mathrm{tr}_M$. $\square$
 
 The proof uses only the trace axioms and the three Hecke relations, over a generic commutative ring. The last identity is the disjoint-block trace law, with each block read at offset $0$ by shift invariance.
 
-\textbf{Scope.} The product formula holds for the \emph{ascending} block word $W_{3k}W_{3k+1}$. When a block's braid word interleaves its two generators, the trace of that word is $\mathrm{tr}(w_p)$ and not $\hat V_0 \hat V_1$, because reordering changes the trace. For example, $\mathrm{tr}(\sigma_1\sigma_2\sigma_1\sigma_2) -\allowbreak{} \mathrm{tr}(\sigma_1^2\sigma_2^2) =\allowbreak{} z^2 -\allowbreak{} hz -\allowbreak{} 1 =\allowbreak{} -(q^4+\allowbreak{}q^2+\allowbreak{}1)/(q^2+\allowbreak{}1)^2$ at $z = q^3/(q^2+1)$. The disjoint-block law still gives $\mathrm{tr}(\mathcal{B}_K^{\mathrm{vac}}) =\allowbreak{} \mathrm{tr}(w_p)^Z\,\mathrm{tr}(w_n)^N$ in that case.
+\textbf{Scope.} The product formula holds for the \emph{ascending} block word $W_{3k}W_{3k+1}$. When a block's braid word interleaves its two generators, the trace of that word is $\mathrm{tr}(w_p)$ and not $\hat V_0 \hat V_1$, because reordering changes the trace. For example, $\mathrm{tr}(\sigma_0\sigma_1\sigma_0\sigma_1) -\allowbreak{} \mathrm{tr}(\sigma_0^2\sigma_1^2) =\allowbreak{} z^2 -\allowbreak{} hz -\allowbreak{} 1 =\allowbreak{} -(q^4+\allowbreak{}q^2+\allowbreak{}1)/(q^2+\allowbreak{}1)^2$ at $z = q^3/(q^2+1)$, and for the six-letter alternating core $(\sigma_0\sigma_1^{-1})^3$ versus its generator-grouped product $\sigma_0^3\sigma_1^{-3}$, $\mathrm{tr}((\sigma_0\sigma_1^{-1})^3) -\allowbreak{} \mathrm{tr}(\sigma_0^3\sigma_1^{-3}) =\allowbreak{} -(2h^2+\allowbreak{}1)(z^2 -\allowbreak{} hz -\allowbreak{} 1)$. The disjoint-block law still gives $\mathrm{tr}(\mathcal{B}_K^{\mathrm{vac}}) =\allowbreak{} \mathrm{tr}(w_p)^Z\,\mathrm{tr}(w_n)^N$ in that case.
 \end{proposition}
 
 \subsection{Bi-filtration and the adelic base ring}
@@ -73305,14 +73341,14 @@ Throughout this annex, standard external algorithms—completed Coxeter/Hecke Gr
 \begin{algorithmblock}[{Completed Hecke Gröbner–Shirshov Reduction and Monotone Fine-Bratteli Transfer Sweep ($\mathcal{L}_0\text{--}\mathcal{L}_2$)}]
   \label{alg:hecke-gs-monotone-transfer}
   \blockannot[compiled]{alg:hecke-gs-monotone-transfer}{QOU.QBeta.TemperleyLiebTower.markov_branching_general}{quantum-observable-universe/appendix-mass-binding-algorithms/hecke-gs-monotone-transfer.md}
-  \uses{def:hecke-normal-form, prop:markov-trace-axiomatic-closed-form, prop:wedderburn-trace-identity}
+  \uses{def:hecke-normal-form, prop:markov-trace-axiomatic-closed-form, prop:wedderburn-trace-identity, prop:block-multiplicativity-v-free}
 \textbf{Prior-art reduction.} Confluence of word reduction in the type-$A_{n-1}$ Iwahori--Hecke algebra $H_n(q)$ ($\sigma_i^2 = h\sigma_i + 1$, $h = q - q^{-1}$) follows \textbf{Seok-Jin Kang}, \textbf{In-Sok Lee}, \textbf{Kyu-Hwan Lee}, and \textbf{Hyekyung Oh} \cite[Prop.~4.3]{kangleeleeoh2002}, extending \textbf{Leonid A. Bokut} and \textbf{L.-S. Shiao} \cite{bokut2001} from $q = 1$ finite Coxeter groups by adjoining the completion family $T_{i+1,j} T_{i+1} \to T_i T_{i+1,j}$ ($i \ge j$, where $T_{a,b} =\allowbreak{} \sigma_a \sigma_{a-1}\cdots \sigma_b$); without that completion family, the three-rule system comprising the quadratic relation, far commutativity, and adjacent braid relation fails confluence at $n \ge 4$. Irreducible Young--Hoefsmit seminormal matrices and Jones--Markov trace weights $y_\lambda(q)$ under $z = q^3/(q^2+1)$ follow \textbf{Peter Norbert Hoefsmit} \cite{hoefsmit1974}, \textbf{Vaughan F. R. Jones} \cite{jones1987}, \textbf{Hans Wenzl} \cite{wenzl1988}, \textbf{Arun Ram} \cite{ram1991,ram1997}, \textbf{Meinolf Geck} and \textbf{Sofia Lambropoulou} \cite{geck-lambropoulou-2004}, and \textbf{Rosa C. Orellana} \cite{orellana1998} (\hyperref[def:hecke-normal-form]{Hecke normal form}, \hyperref[prop:markov-trace-axiomatic-closed-form]{Axiomatic Markov trace}, \hyperref[prop:wedderburn-trace-identity]{Wedderburn trace identity}).
 
 \begin{itemize}
-  \item \textbf{Input:} Multi-nucleon braid element $\beta =\allowbreak{} \prod_{g=0}^{3A-2} (c_g \sigma_g +\allowbreak{} d_g) \in H_{3A}(q)$ with strictly non-decreasing generator index $g$ (intra-nucleon crossings $\sigma_{3k}, \sigma_{3k+1}$ and single-pass inter-nucleon interfaces $\sigma_{3k+2}$), together with two-row partitions $\lambda \vdash 3A$ ($\ell(\lambda) \le 2$) surviving on $TL_{3A}(q)$.
-  \item \textbf{Output:} Exact irreducible characters $\chi^\lambda(\beta) \in \mathbb{Q}(q)$ and normalized Markov trace $\tau_q(\beta) =\allowbreak{} \sum_{\ell(\lambda) \le 2} y_\lambda(q)\,\chi^\lambda(\beta)$, evaluated symbolically over $\mathbb{Q}(q)$ or at 80 decimal digits at $q = q_0$.
-  \item \textbf{QOU delta (monotone fine-Bratteli $2\times 2$ transfer sweep):} Because each factor $O_g = c_g \sigma_g + d_g$ acts on a single step $s_g \subset s_{g+1}$ of the multiplicity-free Gelfand--Tsetlin standard-tableau chain $\varnothing \subset s_1 \subset \cdots \subset s_{3A} =\allowbreak{} \lambda$, trace closure projects $O_g$ onto its $1\times 1$ (same-row/same-column) or $2\times 2$ (axial-distance) diagonal edge block. Contracting the resulting transfer operator sequentially along the fine-Bratteli edge graph computes $\chi^\lambda(\beta)$ in a single sweep without materializing $(3A)!$ Coxeter basis words or $d_\lambda \times d_\lambda$ representation matrices.
-  \item \textbf{Complexity and precision:} $\mathcal{O}(\vert E_{\mathrm{Bratteli}}(3A)\vert )$ exact rational operations in $\mathbb{Q}(q)$, scaling with the Catalan two-row path count $\dim TL_{3A}(q) = C_{3A}$ rather than $(3A)!$; numerical specialization at $q_0$ uses 80-decimal-place arithmetic with truncation bound $\le 10^{-60}$.
+  \item \textbf{Input:} Multi-nucleon affine Hecke element $W =\allowbreak{} \prod_{k=1}^{\vert W\vert } (c_k \sigma_{g_k} +\allowbreak{} d_k) \in H_{3A}(q)$, either in monotone generator order $g_1 \le\allowbreak{} \cdots \le\allowbreak{} g_{\vert W\vert }$ (single-pass inter-nucleon sweep) or with interleaved intra-nucleon crossings on three-strand windows $\{3m, 3m+1\}$ such as $(\sigma_{3m}\sigma_{3m+1}^{-1})^3$, together with partitions $\lambda \vdash 3A$.
+  \item \textbf{Output:} Exact irreducible characters $\chi^\lambda(W)$ and normalized Markov trace $\tau_q(W) =\allowbreak{} \sum_{\ell(\lambda) \le 2} y_\lambda(q)\,\chi^\lambda(W)$, evaluated symbolically over $\mathbb{Q}(q)$ or at $\ge 80$ decimal digits at $q = q_0$.
+  \item \textbf{QOU delta (monotone fine-Bratteli $2\times 2$ transfer sweep and non-monotone sparse Hoefsmit block matching):} When the generator sequence is non-decreasing, each factor $O_g = c_g \sigma_g + d_g$ acts on a single step $s_g \subset s_{g+1}$ of the multiplicity-free Gelfand--Tsetlin standard-tableau chain $\varnothing \subset s_1 \subset \cdots \subset s_{3A} =\allowbreak{} \lambda$, so trace closure projects $O_g$ onto its $1\times 1$ or $2\times 2$ diagonal edge block along the fine-Bratteli graph without materializing $d_\lambda \times d_\lambda$ matrices. When intra-nucleon letters interleave adjacent generators $\sigma_{3m}$ and $\sigma_{3m+1}$, re-bucketing letters by generator changes the Markov trace — $\mathrm{tr}(\sigma_0\sigma_1\sigma_0\sigma_1) -\allowbreak{} \mathrm{tr}(\sigma_0^2\sigma_1^2) =\allowbreak{} z^2 -\allowbreak{} hz -\allowbreak{} 1 =\allowbreak{} -(q^4+\allowbreak{}q^2+\allowbreak{}1)/(q^2+\allowbreak{}1)^2$ and $\mathrm{tr}((\sigma_0\sigma_1^{-1})^3) -\allowbreak{} \mathrm{tr}(\sigma_0^3\sigma_1^{-3}) =\allowbreak{} -(2h^2+\allowbreak{}1)(z^2 -\allowbreak{} hz -\allowbreak{} 1)$ (\hyperref[prop:block-multiplicativity-v-free]{Block-multiplicativity on the disjoint Hecke product}) — while the disjoint-block law preserves $\tau_q(\mathcal{B}_K^{\mathrm{vac}}) =\allowbreak{} \tau_q(w_p)^Z \tau_q(w_n)^N$ on the constituent vacuum. For arbitrary non-monotone words on general partitions $\lambda \vdash 3A$, each Young--Hoefsmit generator decomposes into disjoint $1\times 1$ singletons and $2\times 2$ axial-distance swap pairs ($\le 2$ nonzeros per column), reducing exact arbitrary-precision ball-arithmetic evaluation from $\mathcal{O}(\vert W\vert \cdot d_\lambda^3)$ dense matrix products to an $\mathcal{O}(\vert W\vert \cdot d_\lambda^2)$ column-pair sweep with zero binary64 intermediates.
+  \item \textbf{Complexity and precision:} $\mathcal{O}(\vert E_{\mathrm{Bratteli}}(3A)\vert )$ operations on monotone two-row Temperley--Lieb sweeps ($\dim TL_{3A}(q) = C_{3A}$), and $\mathcal{O}(\vert W\vert \cdot d_\lambda^2)$ certified ball-arithmetic operations per general partition $\lambda \vdash 3A$ at $\ge 85$ decimal digits (guard precision $\ge 120$ decimal digits, certified ball radius $< 10^{-85}$).
 \end{itemize}
 \end{algorithmblock}
 
@@ -85129,6 +85165,12 @@ Jean {\'{E}}calle.
 \newblock Publications Math{\'{e}}matiques d'Orsay 81-05, Universit{\'{e}}
   Paris-Sud, 1981.
 
+\bibitem{edge1978}
+W.~L. Edge.
+\newblock {Bring's curve}.
+\newblock {\em Journal of the London Mathematical Society}, s2-18(3):539--545,
+  1978.
+
 \bibitem{ehrlich2012}
 Philip Ehrlich.
 \newblock {The absolute arithmetic continuum and the unification of all numbers
@@ -86732,6 +86774,12 @@ Augustin Vanrietvelde, Philipp~A. H{\"o}hn, Flaminia Giacomini, and Esteban
 \newblock {A change of perspective: switching quantum reference frames via a
   perspective-neutral framework}.
 \newblock {\em Quantum}, 4:225, 2020.
+
+\bibitem{verlinde1988}
+Erik Verlinde.
+\newblock {Fusion rules and modular transformations in 2D conformal field
+  theory}.
+\newblock {\em Nuclear Physics B}, 300:360--376, 1988.
 
 \bibitem{washington1997}
 Lawrence~C. Washington.
