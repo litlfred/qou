@@ -80,6 +80,8 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/high-energy-folding-rebound.witness.json", "§2, §3.7b"),
     ("computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json", "§2, §3.2c, §3.4b, §3.5b, §3.7a, §4, §5.1"),
     ("computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json", "§3.7c"),
+    ("computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json", "§3.5b, §4"),
+    ("computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json", "§3.5a, §4"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -399,6 +401,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     hf = loaded["computations/probes/high-energy-folding-rebound.witness.json"]["data"]
     t3d = loaded["computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json"]["data"]
     k4w = loaded["computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json"]["data"]
+    aqi = loaded["computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json"]["data"]
+    asp = loaded["computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -976,7 +980,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Mirror-nuclei Coulomb systematics ($N={len(mn['mirror_pairs'])}$, $A=3\\text{{--}}39$) | "
             f"Ratio `{_fmt_fixed(mirror_mean, 4)}` | `1.0000` (AME2020 splits) | "
             f"`{_fmt_fixed(mirror_rel * HUNDRED, 2, signed=True)}%` mean | `{_fmt_ppq(mirror_rel)}` | "
-            f"`±{_fmt_fixed(mirror_rms * HUNDRED, 2)}%` RMS | {_st('mirror_coulomb')}: uniform-sphere Coulomb with $R=(\\hbar c/m_\\pi)A^{{1/3}}$ (coefficient 1 on $\\hbar c/m_\\pi$ selected, $A^{{1/3}}$ assumed; not $r_0=1.2$ fm); ratio rises with $A$, `{_fmt_fixed(_m(mn['ratio_trend_in_A']['ratio_at_A3']), 3)}` at $A=3$, so quote per $A$ |"
+            f"`±{_fmt_fixed(mirror_rms * HUNDRED, 2)}%` RMS | {_st('mirror_coulomb')}: derived $0s$ $q$-Hankel shape ($f=0.520011$, $A\\le 4$) and uniform-sphere Coulomb ($f=(3/5)^{{3/2}}$, $A\\ge 5$) with $R=(\\hbar c/m_\\pi)A^{{1/3}}$ (coefficient 1 on $\\hbar c/m_\\pi$ selected, $A^{{1/3}}$ assumed; not $r_0=1.2$ fm); ratio rises with $A$, `{_fmt_fixed(_m(mn['ratio_trend_in_A']['ratio_at_A3']), 3)}` at $A=3$, so quote per $A$ |"
         ),
     ]
 
@@ -1144,7 +1148,28 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| **`210Po` + Mayer–Jensen $S_\\alpha^{{\\mathrm{{MJ}}}}=1/20$** | `(84, 126, 210)` | "
         f"`{_fmt_fixed(_m(po210_em['Q_alpha_AME_MeV']), 4)}` | `{_fmt_sci(_m(po210_em['T_half_exp_s']), 3)}` | "
         f"`{_fmt_sci(t_po210_mj, 3)}` | **`{_fmt_fixed(dex_po210_mj, 3, signed=True)}`** | "
-        f"**`{_fmt_fixed(mpf(10) ** abs(dex_po210_mj), 2)}x`** | Parameter-free $(1h_{{9/2}}, 3p_{{1/2}}/2g_{{9/2}})$ shell preformation |"
+        f"**`{_fmt_fixed(mpf(10) ** abs(dex_po210_mj), 2)}x`** | Parameter-free $S_{{\\mathrm{{MJ}}}}(9,1)S_{{\\mathrm{{MJ}}}}(1,1)=\\tfrac{{1}}{{10}}\\times\\tfrac{{1}}{{2}}=\\tfrac{{1}}{{20}}$ (`SeniorityAlphaPreformation`) |"
+    )
+    po212_em = [e for e in ad["part_a_baseline_gamow_emitters"]["emitters"] if e["nuclide"] == "212Po"][0]
+    po212_m6 = asp["nuclide_evaluations"]["212Po"]["models"]["M6_discrete_midshell_racah"]
+    po212_1i = asp["nuclide_evaluations"]["212Po"]["models"]["M6_alt_intruder_1i11_2"]
+    dex_po212_m6 = _m(po212_m6["dex_half_life_residual"])
+    dex_po212_1i = _m(po212_1i["dex_half_life_residual"])
+    alpha_gamow_rows.append(
+        f"| **`212Po` + Racah seniority $S_{{\\mathrm{{mid}}}}=25/81$** | `(84, 128, 212)` | "
+        f"`{_fmt_fixed(_m(po212_em['Q_alpha_AME_MeV']), 4)}` | `{_fmt_sci(_m(po212_em['T_half_exp_s']), 3)}` | "
+        f"`{_fmt_sci(_m(po212_m6['T_half_pred_s']), 3)}` | **`{_fmt_fixed(dex_po212_m6, 3, signed=True)}`** | "
+        f"**`{_fmt_fixed(mpf(10) ** abs(dex_po212_m6), 2)}x`** | Open-shell $(1h_{{9/2}}^2, 2g_{{9/2}}^2)$ (`+{_fmt_fixed(dex_po212_1i, 3)} dex` in $1i_{{11/2}}^2$; improves bare `-0.350 dex`) |"
+    )
+    asp_bare = asp["open_shell_cohort_wkb_comparison"]["bare_WKB_S_eq_1"]
+    asp_m6 = asp["open_shell_cohort_wkb_comparison"]["M6_discrete_midshell_racah"]
+    po214_m6 = asp["nuclide_evaluations"]["214Po"]["models"]["M6_discrete_midshell_racah"]
+    alpha_gamow_rows.append(
+        f"| **Open-shell cohort ($N=6$) + Racah $S_{{\\mathrm{{mid}}}}$** | `8Be, 212Po..238U` | "
+        f"AME2020 | — | — | "
+        f"Mean `{_fmt_fixed(_m(asp_m6['mean_abs_dex_open6']), 3)}` / Med `{_fmt_fixed(_m(asp_m6['median_abs_dex_open6']), 3)}` | "
+        f"`{_fmt_fixed(mpf(10) ** _m(asp_m6['median_abs_dex_open6']), 2)}x` med | "
+        f"Worsens vs bare WKB (`{_fmt_fixed(_m(asp_bare['mean_abs_dex_open6']), 3)}` mean / `{_fmt_fixed(_m(asp_bare['median_abs_dex_open6']), 3)}` med): `214Po` `{_fmt_fixed(_m(po214_m6['dex_half_life_residual']), 3, signed=True)}` vs `-0.139`; `222Rn,226Ra,238U` have $S_{{\\mathrm{{req}}}}>1$ |"
     )
 
     # The production mass table (1D chain, Q-CLT) has its own 4He. The rows below
@@ -1184,11 +1209,20 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         alpha_records.append(dict(Z=z, N=n, A=a, q_pred=q_pred, q_exp=q_exp, rel=rel, exo=(q_pred > 0),
                                   q_chain=q_chain, rel_chain=abs(q_chain - q_exp) / q_exp))
 
+    aqi_models = aqi["self_consistent_vs_mixed_models"]
+    aqi_mix = aqi_models["M_mixed_chain_plus_K4"]
+    aqi_ch = aqi_models["M_self_1d_chain"]
+    aqi_rem = aqi_models["M_self_1d_ruled_em"]
+    aqi_3ds = aqi_models["M_self_3d_qtet_smooth"]
+    aqi_3do = aqi_models["M_self_3d_qtet_belt_occ"]
+    aqi_3dh = aqi_models["M_self_3d_qtet_belt_sharp"]
+    mix_bias = _m(aqi["model_mixing"]["constant_mixing_bias_B_M3a_minus_B_chain_MeV"])
+
     alpha_derived_rows: list[str] = []
     for ab_lbl, ab_fn, ab_note in [
-        ("High-$A$ Med ($57\\text{--}150$, mixed: chain + $K_4$ ${}^4\\mathrm{He}$)", lambda a: 57 <= a <= 150, "1D chain underbinds parent/daughter slope $\\Delta B/\\Delta A$"),
-        ("Very High-$A$ ($\\ge 151$, mixed: chain + $K_4$ ${}^4\\mathrm{He}$)", lambda a: a >= 151, "Over-exothermic ($Q_\\alpha^{\\mathrm{pred}} \\approx 21\\;\\mathrm{MeV}$) without shell/Coulomb"),
-        ("**All Measured Exothermic ($A \\ge 6$, mixed)**", lambda a: a >= 6, "All `1,051` exothermic; ~93% of the $Q_\\alpha$ error is inherited from the binding slope"),
+        ("High-$A$ Med ($57\\text{--}150$, **mixed**: chain + $K_4$ ${}^4\\mathrm{He}$)", lambda a: 57 <= a <= 150, f"Model-mixed (`+{_fmt_fixed(mix_bias, 2)} MeV` bias); 1D chain underbinds $\\Delta B$"),
+        ("Very High-$A$ ($\\ge 151$, **mixed**: chain + $K_4$ ${}^4\\mathrm{He}$)", lambda a: a >= 151, "Model-mixed; over-exothermic ($Q_\\alpha^{\\mathrm{pred}} \\approx 21\\;\\mathrm{MeV}$) without shell/Coulomb"),
+        ("**All Measured Exothermic ($A \\ge 6$, mixed)**", lambda a: a >= 6, f"Model-mixed: $\\delta B_\\alpha={_fmt_fixed(_m(aqi_mix['delta_B_alpha_MeV']), 2, signed=True)}$, med $\\delta\\Delta B={_fmt_fixed(_m(aqi_mix['median_delta_dB_MeV']), 2, signed=True)}\\;\\mathrm{{MeV}}$ (`93.1%` slope share)"),
     ]:
         sub = [x for x in alpha_records if ab_fn(x["A"])]
         rels = [x["rel"] for x in sub]
@@ -1205,33 +1239,42 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     rels_ch = [x["rel_chain"] for x in alpha_records]
     exo_ch = sum(1 for x in alpha_records if x["q_chain"] > 0)
     alpha_derived_rows.append(
-        f"| **Chain only, self-consistent ($A \\ge 6$)** | `N = {len(alpha_records)}` | "
+        f"| **1D Chain only, self-consistent ($A \\ge 6$)** | `N = {len(alpha_records)}` | "
         f"`{exo_ch}/{len(alpha_records)}` | "
         f"Med `{_fmt_fixed(_median([x['q_chain'] for x in alpha_records]), 2)}` vs "
         f"`{_fmt_fixed(_median([x['q_exp'] for x in alpha_records]), 2)} MeV` | "
         f"Med `{_fmt_fixed(_median(rels_ch) * HUNDRED, 1)}%` (Mean `{_fmt_fixed(_mean(rels_ch) * HUNDRED, 1)}%`) | "
-        f"`{_fmt_ppq(_median(rels_ch))}` | Chain ${{}}^4\\mathrm{{He}}$ (extrapolated) = `{_fmt_fixed(b_he4_chain, 2)} MeV`; "
-        f"one $\\alpha$-line slope for every pair, so $Q_\\alpha$ is constant (`AlphaQInheritance.lean`) |"
+        f"`{_fmt_ppq(_median(rels_ch))}` | Self-consistent: $\\delta B_\\alpha={_fmt_fixed(_m(aqi_ch['delta_B_alpha_MeV']), 2, signed=True)}$, "
+        f"med $\\delta\\Delta B={_fmt_fixed(_m(aqi_ch['median_delta_dB_MeV']), 2, signed=True)}\\;\\mathrm{{MeV}}$; constant $Q_\\alpha$ (`SeniorityAlphaPreformation`) |"
+    )
+    alpha_derived_rows.append(
+        f"| **1D Ruled Chain + Canonical Coulomb, self-consistent ($A \\ge 6$)** | `N = {int(aqi_rem['n_emitters'])}` | "
+        f"`{int(aqi_rem['exothermic_count'])}/{int(aqi_rem['n_emitters'])}` | "
+        f"Med `{_fmt_fixed(_m(aqi_rem['median_Q_pred_MeV']), 2, signed=True)}` vs "
+        f"`{_fmt_fixed(_m(t3d_qalpha['median_Q_exp_MeV']), 2)} MeV` | "
+        f"Med `{_fmt_fixed(_m(aqi_rem['median_abs_rel_err']) * HUNDRED, 1)}%` (Mean `{_fmt_fixed(_m(aqi_rem['mean_abs_rel_err']) * HUNDRED, 1)}%`) | "
+        f"`{_fmt_ppq(_m(aqi_rem['median_abs_rel_err']))}` | Self-consistent (`0s` $q$-Hankel $A\\le 4$, ball $A\\ge 5$): "
+        f"$\\delta B_\\alpha={_fmt_fixed(_m(aqi_rem['delta_B_alpha_MeV']), 2, signed=True)}$, med $\\delta\\Delta B={_fmt_fixed(_m(aqi_rem['median_delta_dB_MeV']), 2, signed=True)}\\;\\mathrm{{MeV}}$ (Coulomb overwhelms 1D bond) |"
     )
     t3d_qa_b = t3d_qalpha["self_consistent_3d_beta_coulomb"]
     t3d_qa_m = t3d_qalpha["self_consistent_3d_belt_occlusion"]
     t3d_kink = t3d_qalpha["doubly_magic_82_126_shell_kink"]
     t3d_qa_n = int(t3d_qalpha["n_alpha_emitters"])
     alpha_derived_rows.append(
-        f"| **3D $q$-Tetrahedral Simplicial, smooth hinges ($A \\ge 6$, $\\beta$-gap)** | `N = {t3d_qa_n}` | "
+        f"| **3D $q$-Tetrahedral Simplicial, smooth hinges (self-consistent, $\\beta$-gap)** | `N = {t3d_qa_n}` | "
         f"**`{int(t3d_qa_b['exothermic'])}/{t3d_qa_n}`** | "
         f"Med `{_fmt_fixed(_m(t3d_qa_b['median_Q_pred_MeV']), 2)}` vs `{_fmt_fixed(_m(t3d_qalpha['median_Q_exp_MeV']), 2)} MeV` | "
         f"Med `{_fmt_fixed(_m(t3d_qa_b['median_abs_rel_err']) * HUNDRED, 1)}%` (Mean `{_fmt_fixed(_m(t3d_qa_b['mean_abs_rel_err']) * HUNDRED, 1)}%`) | "
         f"`{_fmt_ppq(_m(t3d_qa_b['median_abs_rel_err']))}` | "
-        f"{_st('tetrahedral_3d_simplicial')}: lifts self-consistent exothermic count from `0` (1D chain) to `{int(t3d_qa_b['exothermic'])}`; smooth hinges invert `82/126` kink |"
+        f"{_st('tetrahedral_3d_simplicial')}: $\\delta B_\\alpha={_fmt_fixed(_m(aqi_3ds['delta_B_alpha_MeV']), 2, signed=True)}$, med $\\delta\\Delta B={_fmt_fixed(_m(aqi_3ds['median_delta_dB_MeV']), 2, signed=True)}\\;\\mathrm{{MeV}}$ (`{_fmt_fixed(_m(aqi_3ds['median_l1_slope_error_share']) * HUNDRED, 1)}%` $\\ell_1$ slope share) |"
     )
     alpha_derived_rows.append(
-        f"| **3D $q$-Tetrahedral + Equatorial Belt Folding (`28,50,82,126`)** | `N = {t3d_qa_n}` & `212Po` | "
-        f"**`{int(t3d_qa_m['exothermic'])}/{t3d_qa_n}`** (`212Po`: **Yes**) | "
+        f"| **3D $q$-Tetrahedral + Equatorial Belt (`28,50,82,126`, self-consistent)** | `N = {t3d_qa_n}` & `212Po` | "
+        f"**`{int(t3d_qa_m['exothermic'])}/{t3d_qa_n}`** (`{int(aqi_3dh['exothermic_count'])}` sharp; `212Po`: **Yes**) | "
         f"`212Po`: **`+{_fmt_fixed(_m(t3d_kink['212Po_Q_alpha_belt_sharp_MeV']), 2)}`** vs `+{_fmt_fixed(_m(t3d_kink['212Po_Q_alpha_AME_MeV']), 2)} MeV` | "
-        f"`212Po`: **`-6.9%`** (sharp hoop `26 w_h = +{_fmt_fixed(_m(t3d_kink['belt_bonus_208Pb_sharp_MeV']), 2)} MeV`) | "
+        f"`212Po`: **`-6.9%`** (med $\\delta\\Delta B={_fmt_fixed(_m(aqi_3do['median_delta_dB_MeV']), 2, signed=True)}/{_fmt_fixed(_m(aqi_3dh['median_delta_dB_MeV']), 2, signed=True)}\\;\\mathrm{{MeV}}$) | "
         f"`{_fmt_ppq(abs(_m(t3d_kink['212Po_Q_alpha_belt_sharp_MeV']) - _m(t3d_kink['212Po_Q_alpha_AME_MeV'])) / _m(t3d_kink['212Po_Q_alpha_AME_MeV']))}` | "
-        f"{_st('tetrahedral_3d_simplicial')}: closed $m_K=2(K+1)$ hoop locks `208Pb` (`-4.75 MeV` stable) while loose $\\alpha$-corner in `212Po` (`v=2 < m_K`) restores `+8.44 MeV` kink; bulk `2,542` improves to `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['mean_abs_rel_err_3d_belt']) * HUNDRED, 2)}%` |"
+        f"{_st('tetrahedral_3d_simplicial')}: $\\delta B_\\alpha={_fmt_fixed(_m(aqi_3dh['delta_B_alpha_MeV']), 2, signed=True)}\\;\\mathrm{{MeV}}$; closed $m_K=2(K+1)$ hoop locks `208Pb` (`-4.75 MeV`) & restores `212Po` `+8.44 MeV` kink |"
     )
 
     part_c_by_nuc = {h["nuclide"]: h for h in ad["part_c_derived_qalpha_benchmark"]["heavy_emitters"]}

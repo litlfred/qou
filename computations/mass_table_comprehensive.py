@@ -757,8 +757,10 @@ def main() -> int:
         rb = binding_ruled_tz_even(Z, N, q)
         B_ruled = rb["B_pred_MeV"] if rb else mp.mpf(0)
         m_ruled = (m_unbound_approx - B_ruled) if (m_unbound_approx is not None and (B_ruled > 0 or A == 1)) else None
-        # EM channel (gap G3, PR #9691, owner card 2026-11-27 "wire with the bond-slope fix"):
-        # E_EM = eps*Z(Z-1)/2, eps = 2 f alpha hbar_c / r_rms, f = q-Hankel (PR #9665).
+        # EM channel (gap G3, PR #9691, unified in bean qou-mm2j):
+        # E_EM = eps*Z(Z-1)/2, eps = 2 f(A) alpha hbar_c / r_rms, where f(A) is the
+        # canonical `coulomb_energy.shape_factor(A, "derived")` (derived 0s q-Hankel
+        # f = 0.520011 for A <= 4, classical uniform ball (3/5)^{3/2} for A >= 5).
         # Subtracted from the RULED binding only, whose strong bond is T_z-even, so the
         # T_z dependence is counted once. r_rms is OPEN: the CAL-3 length (coefficient
         # selected, A^{1/3} assumed) is carried as a labelled conditional.
