@@ -76,6 +76,7 @@ MUON_RELATION = "docs/audits/2026-11-28-muon-mass-relation.md"
 MASTER_ATLAS = "computations/master_atlas_jacobian_80dps.py"
 MOL_TABLE = "computations/molecular_angle_master_table.py"
 MASS_TABLE = "computations/mass-table-comprehensive.witness.json"
+TET3D_PROBE = "computations/probes/tetrahedral_3d_electrical_stokes_binding_table_probe.py"
 COULOMB_3H = "computations/charge_coulomb_tn3he_derived.py"
 MIRROR = "computations/mirror-nuclei-coulomb-systematics.witness.json"
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
@@ -122,6 +123,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                               "the CAL-2 modulus; owner B-prime 2026-12-01), so only the chart-free ratios test the tower"),
     "hecke_1d_chain": ("Unclassified", MASS_TABLE, "Comprehensive mass/binding table",
                        "no corpus artefact classifies this row yet"),
+    "tetrahedral_3d_simplicial": ("Conditional", TET3D_PROBE, "free_parameters = 0",
+                                  "zero-fit 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial "
+                                  "network anchored strictly at (m_e, q_0); conditional on the 3-strand vertex "
+                                  "port-sharing cap min(1, 3/deg(v)) and the linear spectral measure q_0 * M_1(q_0^{-1})"),
     # Table 3.3a
     "charge_Q": ("Derived", U1, "c is NOT a free knob",
                  "Q = writhe/2 with the fixed coupling c = 1/2"),

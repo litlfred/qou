@@ -2599,3 +2599,4 @@ import QOU.Transcendental.MathlibExt.CitedLatticeCountsReal
 import QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking
 import QOU.Transcendental.MathlibExt.NeumannChernSimonsRogers
 import QOU.Transcendental.MathlibExt.MultipleZetaSum
+import QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation

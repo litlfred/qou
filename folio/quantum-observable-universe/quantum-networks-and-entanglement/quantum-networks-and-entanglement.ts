@@ -56,6 +56,9 @@ export default chapter({
         "electrical-collision-rewrite-bridge-proof",
         "spectral-loop-current-scale-bridge",
         "spectral-loop-current-scale-bridge-proof",
+        "tetrahedral-simplicial-network-saturation",
+        "tetrahedral-simplicial-network-saturation-proof",
+        "tetrahedral-electrical-stokes-binding-benchmark",
       ],
     }),
     section({
