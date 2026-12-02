@@ -26,9 +26,9 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { defineTool, type ToolDefinition } from "../cat-harness-tools/schemas/tools/tool.js";
-import { toolsFromFolders } from "../cat-harness-tools/schemas/tools/tool-folders.js";
-import { toolTypeIri } from "../cat-harness-tools/schemas/tools/tool-types.js";
+import { defineTool, type ToolDefinition } from "@litlfred/cat-harness-tools/schemas/tools/tool.js";
+import { toolsFromFolders } from "@litlfred/cat-harness-tools/schemas/tools/tool-folders.js";
+import { toolTypeIri } from "@litlfred/cat-harness-tools/schemas/tools/tool-types.js";
 
 interface Producer {
   script: string;
