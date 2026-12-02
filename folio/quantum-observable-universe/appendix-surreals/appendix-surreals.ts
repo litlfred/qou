@@ -98,6 +98,8 @@ export default chapter({
         "hyperreal-limit-transfer",
         "birthday-axioms-do-not-pin-the-birthday",
         "staged-surreal-lawvere-cuts",
+        "stern-brocot-lawvere-cuts",
+        "stern-brocot-lawvere-cuts-proof",
         "all-orders-saddle-and-knot-cut-separation",
         "garoufalidis-zagier-torsion-denominators",
         "denominator-free-commring-formulations",
