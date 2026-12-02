@@ -61,6 +61,9 @@ export default chapter({
         "tetrahedral-simplicial-network-saturation",
         "tetrahedral-simplicial-network-saturation-proof",
         "tetrahedral-electrical-stokes-binding-benchmark",
+        "tetrahedron-plaquette-hinge-spectral-bridge",
+        "tetrahedron-plaquette-hinge-spectral-bridge-proof",
+        "tetrahedron-loop-routing-numerical-comparison",
       ],
     }),
     section({
