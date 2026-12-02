@@ -20,5 +20,7 @@ export default introduction({
     status: "verified",
     script: "scripts/generate-accuracy-scorecard.py",
     witness: "computations/accuracy/accuracy-headlines.witness.json",
+    engine: "python+mpmath",
+    status: "verified",
   },
 });
