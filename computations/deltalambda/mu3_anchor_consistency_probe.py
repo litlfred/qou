@@ -103,15 +103,18 @@ Q_PROTON = mp.mpf(str(Q0))
 Q_MUON = mp.mpf(_q0_value_for_anchor("muon"))
 
 
-def chis(word, qf):
-    f = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
-    return {tuple(s): mp.mpf(repr(c))
-            for s, c in pyhecke_native.chi_q_atomic_all_partitions(9, f, qf)}
+def chis(word, q_mp):
+    dps = mp.mp.dps
+    q_s = mp.nstr(q_mp, dps + 5)
+    f = [(mp.nstr(mp.mpf(c), dps + 5), mp.nstr(mp.mpf(d), dps + 5), int(g) + 1)
+         for (c, d, g) in word]
+    return {tuple(s): mp.mpf(c)
+            for s, c in pyhecke_native.chi_q_atomic_all_partitions_mpfr(9, f, q_s, dps)}
 
 
-def d2_under(word, ga, gb, ymap, qf):
+def d2_under(word, ga, gb, ymap, q_mp):
     def g_of(sub):
-        return chis([x for x in word if x[2] % 3 != 2 or x[2] in sub], qf)
+        return chis([x for x in word if x[2] % 3 != 2 or x[2] in sub], q_mp)
     ce, ca, cb, cab = g_of(set()), g_of({ga}), g_of({gb}), g_of({ga, gb})
     blocks = sorted(set(ce) & set(ca) & set(cb) & set(cab) & set(ymap))
     return sum(ymap[l] * (abs(cab[l]) - abs(ca[l]) - abs(cb[l]) + abs(ce[l]))
@@ -151,12 +154,12 @@ def main() -> int:
         ga, gb = sorted({x[2] for x in full if x[2] % 3 == 2})
         row = {}
         print(f"\n── {name} ──")
-        for label, ymap, qf, E0 in (
-            ("mixed (what #4657 did)", y_cached, float(Q_PROTON), E0p),
-            ("pure proton", y_proton, float(Q_PROTON), E0p),
-            ("pure muon  ", y_muon, float(Q_MUON), E0m),
+        for label, ymap, q_mp, E0 in (
+            ("mixed (what #4657 did)", y_cached, Q_PROTON, E0p),
+            ("pure proton", y_proton, Q_PROTON, E0p),
+            ("pure muon  ", y_muon, Q_MUON, E0m),
         ):
-            d2 = d2_under(full, ga, gb, ymap, qf)
+            d2 = d2_under(full, ga, gb, ymap, q_mp)
             c3 = -E0 * d2
             door = "OPEN" if d2 < 0 else "CLOSED"
             print(f"   {label:<24} Δ²g = {float(d2):+.9f}   c₃ = {float(c3):+.6f} MeV"

@@ -112,7 +112,8 @@ def build_atom_symbolic_q(Z: int, N: int, q=None, *, include_inter: bool = True,
     by concatenating them has the same defect by construction; the mechanical
     detector is `audits/intra_ordering_structural_assembly_audit.py`.
     """
-    from q_parameter import HA as _h_num
+    import mpmath as _mp
+    from q_parameter import HA_MP as _h_mp
     from hecke_symbolic import SymbolicHeckeDivision, SymbolicHeckeElement
     from pyhecke.atom import nucleon_word_letters
 
@@ -123,14 +124,14 @@ def build_atom_symbolic_q(Z: int, N: int, q=None, *, include_inter: bool = True,
         q = sp.Symbol("q", positive=True)
     h = q - 1 / q
     delta = flavor_split_leading_sym(q)
-    h_num = float(_h_num)
 
-    def _intra_d(dn: float):
-        if abs(dn) < 1e-9:
+    def _intra_d(dn):
+        dn_mp = dn if isinstance(dn, _mp.mpf) else _mp.mpf(str(dn))
+        if abs(dn_mp) < _mp.mpf("1e-9"):
             return sp.Integer(0)
-        if abs(dn + h_num) < 1e-5:
+        if abs(dn_mp + _h_mp) < _mp.mpf("1e-5"):
             return -h
-        if abs(dn + h_num / 2) < 1e-5:
+        if abs(dn_mp + _h_mp / 2) < _mp.mpf("1e-5"):
             return -h / 2
         raise ValueError(f"unmapped intra crossing d={dn} (not in 0,−h/2,−h)")
 
@@ -140,7 +141,7 @@ def build_atom_symbolic_q(Z: int, N: int, q=None, *, include_inter: bool = True,
     for k, nuc in enumerate(ordering):
         quarks = ["u", "u", "d"] if nuc == "p" else ["u", "d", "d"]
         for _c, d, off in nucleon_word_letters(quarks, intra_order=intra_order):
-            factors.append((_intra_d(float(d)), 3 * k + off))
+            factors.append((_intra_d(d), 3 * k + off))
         if include_inter and k < A - 1:
             nxt = ordering[k + 1]
             if nuc == "p" and nxt == "p":
@@ -183,7 +184,6 @@ def main() -> int:
                     help="also cross-check ³He (n=9, slower symbolic trace)")
     args = ap.parse_args()
 
-    from q_parameter import Q as Q0
     from tr_m_atom_via_transfer import tr_m_atom_zn
     try:
         from witness_base import WitnessBuilder

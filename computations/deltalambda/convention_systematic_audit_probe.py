@@ -103,10 +103,13 @@ EXPECT_C = {"T": mp.mpf("-1.769"), "3He": mp.mpf("-1.405")}   # #4404 baseline, 
 CANON = ("proton", "abs", "bring_color_weighted")
 
 
-def chis(word, qf):
-    f = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
-    return {tuple(s): mp.mpf(repr(c))
-            for s, c in pyhecke_native.chi_q_atomic_all_partitions(9, f, qf)}
+def chis(word, q_mp):
+    dps = mp.mp.dps
+    q_s = mp.nstr(q_mp, dps + 5)
+    f = [(mp.nstr(mp.mpf(c), dps + 5), mp.nstr(mp.mpf(d), dps + 5), int(g) + 1)
+         for (c, d, g) in word]
+    return {tuple(s): mp.mpf(c)
+            for s, c in pyhecke_native.chi_q_atomic_all_partitions_mpfr(9, f, q_s, dps)}
 
 
 def d2_for(Z, N, anchor, trace, pnconv, ycache):
@@ -117,7 +120,7 @@ def d2_for(Z, N, anchor, trace, pnconv, ycache):
     Y = ycache[anchor]
 
     def g_of(sub):
-        return chis([x for x in full if x[2] % 3 != 2 or x[2] in sub], float(q))
+        return chis([x for x in full if x[2] % 3 != 2 or x[2] in sub], q)
 
     ce, ca, cb, cab = g_of(set()), g_of({ga}), g_of({gb}), g_of({ga, gb})
     blocks = sorted(set(ce) & set(ca) & set(cb) & set(cab) & set(Y))

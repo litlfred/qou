@@ -71,14 +71,16 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 set_compute_dps(40)
 q0 = Q0_MP
-q0f = float(q0)          # float64 only at the pyhecke_native FFI boundary
 _Y9 = y_lambda_at_q0_mpmath(9, q0)
 
 
 def chis(word):
-    f = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
-    return {tuple(s): mp.mpf(repr(c))
-            for s, c in pyhecke_native.chi_q_atomic_all_partitions(9, f, q0f)}
+    dps = mp.mp.dps
+    f = [(mp.nstr(mp.mpf(c), dps + 5), mp.nstr(mp.mpf(d), dps + 5), int(g) + 1)
+         for (c, d, g) in word]
+    return {tuple(s): mp.mpf(c)
+            for s, c in pyhecke_native.chi_q_atomic_all_partitions_mpfr(
+                9, f, mp.nstr(q0, dps + 5), dps)}
 
 
 def main() -> int:

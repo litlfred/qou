@@ -107,6 +107,7 @@ from .precision import (
 from .witness import (
     WitnessBuilder,
     Assertion,
+    atomic_write_json,
     file_content_hash,
     load_and_hash_upstream,
     check_witness_staleness,
@@ -137,6 +138,6 @@ __all__ = [
     "COMPUTE_DPS", "OUTPUT_DPS", "PRECISION_GUARD",
     "COMPUTE_DPS_DEFAULT", "OUTPUT_DPS_DEFAULT", "PRECISION_GUARD_DEFAULT",
     # witness
-    "WitnessBuilder", "Assertion",
+    "WitnessBuilder", "Assertion", "atomic_write_json",
     "file_content_hash", "load_and_hash_upstream", "check_witness_staleness",
 ]

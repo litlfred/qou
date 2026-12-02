@@ -69,11 +69,16 @@ set_compute_dps(65)
 import mpmath as mp  # noqa: E402
 mp.mp.dps = 65
 
+import hecke_characters as _hc  # noqa: E402
 from hecke_characters import (  # noqa: E402
     chi_lambda_braid, partitions_of
 )
+# Force the Python seminormal fallback that this probe explicitly regression-tests
+# (PR #1851/#1856 0-indexed fallback path; Rust `chi_lambda_braid` panics on gen=0).
+_hc._RUST_CHI_AVAILABLE = False
 
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import q0_comparison  # noqa: E402
 
 # The canonical anchor carriers. Both are STRINGS/derivations, not float
 # literals -- that is the point of importing them rather than typing them.
@@ -175,8 +180,8 @@ def main() -> int:
               f"{swing:>12.3e} {marker:>8}")
         per_block.append({
             "lambda": list(p),
-            "chi_at_q_proton": mp.nstr(chi_p, 25),
-            "chi_at_q_muon": mp.nstr(chi_m, 25),
+            "chi_at_q_proton": mp.nstr(chi_p, 16),
+            "chi_at_q_muon": mp.nstr(chi_m, 16),
             "relative_swing": swing,
             "q_stable": stable,
         })
@@ -259,7 +264,15 @@ def main() -> int:
                 "PR #1836's scalar q-stability)."),
     )
 
-    builder.save()
+    builder.save(q0_comparison(
+        muon=mp.nstr(Q_MUON, 50, strip_zeros=False),
+        proton=Q_50_DIGIT_STR,
+        reason=(
+            "Cross-anchor stability test: evaluates per-block Hoefsmit chi at "
+            "both the experimental proton pin (Q_MP) and the ideal CAL-2 muon "
+            "pin (q_muon_at) to verify operator-level q-stability."
+        ),
+    ))
     print(f"  Witness: qbeta-hoefsmit-chi-cross-anchor-stage-b-unblocked-probe.witness.json")
     # Non-zero exit on gate failure so CI/automation can detect the
     # failure by exit code (per Copilot review on PR #1861). Witness

@@ -162,7 +162,7 @@ from pyhecke.wedderburn import (  # noqa: E402
     partitions_of,
     q_dimension,
 )
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import Q_MP as Q0, Q_50_DIGIT_STR  # noqa: E402
 
 mp.mp.dps = 50
 
@@ -178,7 +178,8 @@ CHI_STD = [sp.Integer(2), H, H, sp.Integer(-1), sp.Integer(-1), sp.Integer(0)]
 CHI_ALT = [sp.Integer(1), -1 / Q, -1 / Q, Q ** -2, Q ** -2, -Q ** -3]
 
 # Illustration's hard-coded q_0 (PR #1999 era).
-Q0_STALE = 1.1099785955541805
+Q0_STALE_STR = "1.1099785955541805"
+Q0_STALE = mp.mpf(Q0_STALE_STR)
 
 
 def delta_n(n: int):
@@ -207,7 +208,7 @@ def main() -> int:
 
     # ── A1. the PR #1999 illustration fails three checks under D ──────
     print("\n  1. metallic_q_illustration.py (PR #1999) re-checked at D")
-    stale_gap = abs(float(Q0) - Q0_STALE)
+    stale_gap = abs(Q0 - Q0_STALE)
     bad_chi = []
     for qs in ("1.1099785827513808076", "1.4", "2.0",
                "2.41421356237309504880"):
@@ -222,9 +223,10 @@ def main() -> int:
     # its own curve h^2 - 1 flips sign exactly at the golden rung h = 1
     flips_at_golden = sp.simplify((sp.Symbol("h") ** 2 - 1).subs(
         sp.Symbol("h"), 1)) == 0
-    ok = (stale_gap > 1e-9 and const_minus_one and formula_differs
-          and bool(flips_at_golden))
-    print(f"     (a) stale q_0: |Delta| = {stale_gap:.3e}")
+    ok = bool(stale_gap > mp.mpf("1e-9") and const_minus_one and formula_differs
+              and bool(flips_at_golden))
+    stale_gap_str = mp.nstr(stale_gap, 4)
+    print(f"     (a) stale q_0: |Delta| = {stale_gap_str}")
     print(f"     (b) chi_std(sigma_1 sigma_2) = -1 exactly at all q: "
           f"{const_minus_one}; its h^2-1 differs: {formula_differs}")
     for qs, a, c in bad_chi:
@@ -233,7 +235,7 @@ def main() -> int:
     print(f"     (c) its own h^2-1 changes sign at h = 1 (golden): "
           f"{bool(flips_at_golden)} — contradicting its own docstring")
     assertions.append(("A1_illustration_stale_and_wrong", ok,
-                       f"q0 gap {stale_gap:.3e}; chi_std const -1 "
+                       f"q0 gap {stale_gap_str}; chi_std const -1 "
                        f"{const_minus_one}; formula differs {formula_differs}"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
@@ -422,8 +424,8 @@ def main() -> int:
             "weighting the ratio is z = q^2/[2]_q instead and the coincidence "
             "moves to the supergolden ratio q^3 = q^2+1. S(3) also contains a "
             "non-metallic locus, refuting S(n) subset {delta_1..delta_n}.")
-        wb.add_data("q0_current", str(Q0))
-        wb.add_data("q0_stale_in_illustration", f"{Q0_STALE:.16f}")
+        wb.add_data("q0_current", Q_50_DIGIT_STR)
+        wb.add_data("q0_stale_in_illustration", Q0_STALE_STR)
         wb.add_data("chi_std_on_3cycle_convention_D", "-1 (exact, all q)")
         wb.add_data("D_weights_in_h", {
             "y_sym": "(h^2+2)/(h^2+4)",
