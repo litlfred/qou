@@ -81,6 +81,7 @@ TET3D_PROBE = "computations/probes/tetrahedral_3d_electrical_stokes_binding_tabl
 COULOMB_3H = "computations/charge_coulomb_tn3he_derived.py"
 MIRROR = "computations/mirror-nuclei-coulomb-systematics.witness.json"
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
+WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
 # Generated outputs may not be a basis: a label checked against the page it labels is circular.
 GENERATED = ("ACCURACY.md",)
 
@@ -161,7 +162,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                        "-2x the alpha^-1 error; inherits its hypothesis"),
     "coulomb_3h_3he": ("Unclassified", COULOMB_3H, "nuclear-geometry normalization",
                        "nuclear-geometry factor open; not yet classified"),
-    "mirror_coulomb": ("Unclassified", MIRROR, "the coefficient 1 on λ̄_π is a SELECTION",
+    "mirror_coulomb": ("Unclassified", MIRROR, "coefficient 1 on λ̄_π is a SELECTION",
                        "not yet classified"),
     "vsepr": ("Unclassified", MASTER_ATLAS, 'mpf("458.9")',
               "Table 3.3b rows other than H2S; not yet classified. CH4 and CO2 are the fixed angles "
@@ -187,6 +188,23 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                            "(scale 8G m_e selected among corpus scales); scored beside the T^3 split (owner 2026-12-02)"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
                "conditional on ElectroweakVevFixedPointClass"),
+    "g_a_zero": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
+                 "reflection-depleted axial coupling g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2); no fitted parameter, "
+                 "conditional on WeakAxialAndCabibboCayleyClass ((2,1) reflection-block Markov weight depletion)"),
+    "v_ud_cayley": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
+                    "unitary Cayley Cabibbo weight |V_ud(q_0)| = (1 + 4 P_q^coll)^{-1/2} with exact |V_ud|^2 + |V_us|^2 = 1; "
+                    "no fitted parameter, conditional on WeakAxialAndCabibboCayleyClass"),
+    "gamma_p_kms": ("Conditional", WEAK_KMS_LEAN, "proton_groundState_exact_stability",
+                    "exact Gamma_p = 0 on superselected B = 1 baryon ground state via Pusz-Woronowicz KMS passivity; "
+                    "conditional on B = 1 baryon-number superselection"),
+    "tau_n_bare": ("Conditional", WEAK_KMS_LEAN, "NeutronLifetimeWeakBridgeClass",
+                   "free-neutron lifetime tau_n^bare from Bring-Schwinger G_F, g_A^(0)(q_0), |V_ud(q_0)|, and bare "
+                   "phase space f_0(W_0); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, "
+                   "and NeutronLifetimeWeakBridgeClass"),
+    "tau_n_coulomb": ("Conditional", WEAK_KMS_LEAN, "NeutronLifetimeWeakBridgeClass",
+                      "free-neutron lifetime tau_n^{f_C} with Behrens-Buhring Dirac Coulomb phase space f_C = 1.6887; "
+                      "conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and "
+                      "NeutronLifetimeWeakBridgeClass"),
     # Section 3.7 (Collision Landscapes, Fusion Topology & Quantum-Network Predictions)
     "bbn_mass5_gap": ("Derived", COLLISION_NET, "tait_a5_excess == 0",
                       "proper 3-edge-colouring bond cap gives n_Tait(5) = n_Tait(4) + n_Tait(1) (0 excess bonds), "

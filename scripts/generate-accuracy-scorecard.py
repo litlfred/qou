@@ -82,6 +82,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json", "§3.7c"),
     ("computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json", "§3.5b, §4"),
     ("computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json", "§3.5a, §4"),
+    ("computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json", "§2, §3.4a"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -1069,6 +1070,66 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**`{_fmt_fixed(vew_ppb, 2, signed=True)} ppb`** | `{_fmt_ppq(vew_ppb / TEN_9)}` | "
         f"**`{_fmt_fixed(vew_pull, 2, signed=True)}σ`** | {_st('v_weak')}: Bring–Schwinger fixed point ($G_F$ within $1\\sigma_{{\\mathrm{{exp}}}}$!) |"
     )
+    wkw = loaded["computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json"]["data"]
+    wk_c = wkw["axial_and_cabibbo_couplings"]
+    wk_k = wkw["kms_passivity_and_proton_stability"]
+    wk_n = wkw["neutron_lifetime_and_electroweak_bridge"]
+    ga_pred = _m(wk_c["g_A_zero_pred"])
+    ga_exp = _m(wk_c["g_A_pdg2024"])
+    ga_unc = _m(wk_c["g_A_pdg2024_unc"])
+    ga_rel = _m(wk_c["g_A_rel_err"])
+    ga_pull = _m(wk_c["g_A_z_pull"])
+    vud_pred = _m(wk_c["V_ud_pred"])
+    vud_exp = _m(wk_c["V_ud_pdg2024"])
+    vud_unc = _m(wk_c["V_ud_pdg2024_unc"])
+    vud_rel = _m(wk_c["V_ud_rel_err"])
+    vud_pull = _m(wk_c["V_ud_z_pull"])
+    gp_bound = _m(wk_k["Gamma_p_exp_upper_bound_MeV"])
+    taun_bare_s = _m(wk_n["tau_n_bare_s"])
+    taun_bare_rel = _m(wk_n["tau_n_bare_rel_err"])
+    taun_bare_pull = _m(wk_n["tau_n_bare_z_pull"])
+    taun_bb_s = _m(wk_n["tau_n_behrens_buhring_s"])
+    taun_bb_rel = _m(wk_n["tau_n_behrens_buhring_rel_err"])
+    taun_bb_pull = _m(wk_n["tau_n_behrens_buhring_z_pull"])
+    taun_exp_s = _m(wk_n["tau_n_pdg2024_s"])
+    taun_unc_s = _m(wk_n["tau_n_pdg2024_unc_s"])
+    beta_bench_rows.extend([
+        (
+            f"| Nucleon axial coupling $g_A^{{(0)}}(q_0)$ | "
+            f"$\\tfrac{{5}}{{3}}([3]_{{q_0}}/[2]_{{q_0}}^2)$ (`(2,1)` reflection-depleted $\\operatorname{{Sym}}^3$) | "
+            f"`{_fmt_fixed(ga_pred, 5)}` | `{_fmt_fixed(ga_exp, 4)} ± {_fmt_fixed(ga_unc, 4)}` | "
+            f"`{_fmt_rel_human(ga_rel)}` | `{_fmt_ppq(ga_rel)}` | `{_fmt_fixed(ga_pull, 1, signed=True)}σ` | "
+            f"{_st('g_a_zero')}: `(2,1)` reflection-depleted axial charge (`WeakAxialAndCabibboCayleyClass`; zero fit) |"
+        ),
+        (
+            f"| Cabibbo matrix element $\\|V_{{ud}}(q_0)\\|$ | "
+            f"Unitary Cayley $(1 + 4 P_{{q_0}}^{{\\mathrm{{coll}}}})^{{-1/2}}$ ($\\|V_{{ud}}\\|^2 + \\|V_{{us}}\\|^2 = 1$) | "
+            f"`{_fmt_fixed(vud_pred, 5)}` | `{_fmt_fixed(vud_exp, 5)} ± {_fmt_fixed(vud_unc, 5)}` | "
+            f"`{_fmt_rel_human(vud_rel)}` | `{_fmt_ppq(vud_rel)}` | `{_fmt_fixed(vud_pull, 1, signed=True)}σ` | "
+            f"{_st('v_ud_cayley')}: Unitary Cayley collision weight (`WeakAxialAndCabibboCayleyClass`; zero fit) |"
+        ),
+        (
+            f"| Proton ground-state decay width $\\Gamma_p$ | "
+            f"Pusz–Woronowicz KMS ground-state passivity ($B = 1$ superselected) | "
+            f"`0 MeV` | `< {_fmt_sci(gp_bound, 2)} MeV` ($\\tau_p > 3.6\\times 10^{{29}}\\;\\mathrm{{yr}}$) | "
+            f"**`0` (exact)** | `0` | **`0.0σ`** | "
+            f"{_st('gamma_p_kms')}: Exact $\\Gamma_p = 0$ on $B = 1$ ground state (`proton_groundState_exact_stability`) |"
+        ),
+        (
+            f"| Free-neutron lifetime $\\tau_n^{{\\mathrm{{bare}}}}$ | "
+            f"$\\hbar / \\Gamma_n(f_0)$ (Bring–Schwinger $G_F$, $g_A^{{(0)}}$, $\\|V_{{ud}}\\|$, bare $f_0$) | "
+            f"`{_fmt_fixed(taun_bare_s, 2)} s` | `{_fmt_fixed(taun_exp_s, 1)} ± {_fmt_fixed(taun_unc_s, 1)} s` | "
+            f"`{_fmt_rel_human(taun_bare_rel)}` | `{_fmt_ppq(taun_bare_rel)}` | `{_fmt_fixed(taun_bare_pull, 1, signed=True)}σ` | "
+            f"{_st('tau_n_bare')}: Bare phase space $f_0(W_0)$ (`NeutronLifetimeWeakBridgeClass`; zero fit) |"
+        ),
+        (
+            f"| Free-neutron lifetime $\\tau_n^{{f_C}}$ | "
+            f"$\\hbar / \\Gamma_n(f_C)$ (Behrens–Bühring Dirac Coulomb $f_C = 1.6887$) | "
+            f"`{_fmt_fixed(taun_bb_s, 2)} s` | `{_fmt_fixed(taun_exp_s, 1)} ± {_fmt_fixed(taun_unc_s, 1)} s` | "
+            f"`{_fmt_rel_human(taun_bb_rel)}` | `{_fmt_ppq(taun_bb_rel)}` | `{_fmt_fixed(taun_bb_pull, 1, signed=True)}σ` | "
+            f"{_st('tau_n_coulomb')}: Coulomb phase space $f_C$ (`NeutronLifetimeWeakBridgeClass`; zero fit) |"
+        ),
+    ])
 
     beta_records: list[dict[str, Any]] = []
     for e in ame:
@@ -1556,7 +1617,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ("rydberg_form_b", "Form B $R_\\infty$", ry_fb_zcomb),
         ("rydberg_form_c", "Form C $R_\\infty$", ry_fc_zcomb),
     ] + [("vsepr", "VSEPR", mpf(0))] * mol_1s + [("theta_h2s", "$\\theta(\\mathrm{H_2S})$", None)]
-    cat4_pairs = [("v_weak", "$v_{\\mathrm{weak}}$", vew_pull)] + [
+    cat4_pairs = [
+        ("v_weak", "$v_{\\mathrm{weak}}$", vew_pull),
+        ("g_a_zero", "$g_A^{(0)}$", ga_pull),
+        ("v_ud_cayley", "$|V_{ud}|$", vud_pull),
+        ("gamma_p_kms", "$\\Gamma_p$", mpf(0)),
+        ("tau_n_coulomb", "$\\tau_n$", taun_bb_pull),
+    ] + [
         ("q_beta_free_neutron" if k == "q_beta_base_MeV" else "beta_tm_rows", k, _m(obs[k]["pull_exp"]))
         for _l, _f, k, _s in beta_bench_specs
     ]
@@ -1623,12 +1690,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$Q$ exact (`0 ppQ`); Form B `3.65e5 ppQ`, Form C `2.41e4 ppQ` | {_group(cat3_pairs)}; vertex-pair scalar $-h_A^2$ proved (`barOdd_eq`), its use as the loop factor ruled |"
         ),
         (
-            f"| **4. Weak $\\beta$-Decay & $v_{{\\mathrm{{weak}}}}$** | $v_{{\\mathrm{{weak}}}}$ ($N_v$), free $n$, `6` TM skein, `{len(beta_records) - 1}` composite $\\beta^-$ | `{len(beta_records) + 1}` | "
-            f"`{_fmt_fixed(vew_ppb, 2, signed=True)} ppb` ($v_{{\\mathrm{{weak}}}}$), `-58.4%` ($n$), `{_fmt_fixed(_mean(all_beta_rels) * HUNDRED, 1)}%` (table) | "
-            f"`71.7%` (TM), `{_fmt_fixed(_median(all_beta_rels) * HUNDRED, 1)}%` (table) | `2.94e+07` ($v_{{\\mathrm{{weak}}}}$) to `{_fmt_ppq(_median(all_beta_rels))}` | "
-            f"`1 / {len(beta_records) + 1}` ($v_{{\\mathrm{{weak}}}}$, `-0.11σ`) | `1 / {len(beta_records) + 1}` ($v_{{\\mathrm{{weak}}}}$) | "
-            f"**Sub-`30 ppb` $v_{{\\mathrm{{weak}}}}$ (`-0.11σ`)**; keV–MeV TM (`-8.1%` ${{}}^{{14}}\\mathrm{{C}}$); isobaric table (`{sum(1 for x in beta_records if x["exo"] and x["A"] > 1)}/{len(beta_records)-1}` exo.) | "
-            f"**Not at `1 ppQ`** (`2.94e7 ppQ` on $v_{{\\mathrm{{weak}}}}$) | Cond. ($v_{{\\mathrm{{weak}}}}$, `C1–C3` on $n$); Open ($A \\ge 2$) |"
+            f"| **4. Weak $\\beta$-Decay & $v_{{\\mathrm{{weak}}}}$** | $v_{{\\mathrm{{weak}}}}$, $g_A^{{(0)}}$, $\\|V_{{ud}}\\|$, $\\Gamma_p = 0$, $\\tau_n$, free $n$, `6` TM, `{len(beta_records) - 1}` comp. $\\beta^-$ | `{len(beta_records) + 5}` | "
+            f"`{_fmt_fixed(vew_ppb, 2, signed=True)} ppb` ($v_{{\\mathrm{{weak}}}}$), `+0.55%` ($\\|V_{{ud}}\\|$), `-1.64%` ($g_A^{{(0)}}$), `+5.85%` ($\\tau_n^{{f_C}}$) | "
+            f"`71.7%` (TM), `{_fmt_fixed(_median(all_beta_rels) * HUNDRED, 1)}%` (table) | `0` ($\\Gamma_p$), `2.94e+07` ($v_{{\\mathrm{{weak}}}}$) to `{_fmt_ppq(_median(all_beta_rels))}` | "
+            f"`2 / {len(beta_records) + 5}` ($\\Gamma_p = 0$, $v_{{\\mathrm{{weak}}}}$) | `2 / {len(beta_records) + 5}` ($\\Gamma_p = 0$, $v_{{\\mathrm{{weak}}}}$) | "
+            f"**Exact $\\Gamma_p = 0$**, **sub-`30 ppb` $v_{{\\mathrm{{weak}}}}$ (`-0.11σ`)**, **`+0.55%` $\\|V_{{ud}}\\|$**, **`-1.64%` $g_A^{{(0)}}$**, **`+5.85%` $\\tau_n^{{f_C}}$ (`929.8 s`)** | "
+            f"$\\Gamma_p$ exact (`0 ppQ`); `2.94e7 ppQ` on $v_{{\\mathrm{{weak}}}}$ | Cond. ($v_{{\\mathrm{{weak}}}}$, $g_A^{{(0)}}$, $\\|V_{{ud}}\\|$, $\\Gamma_p$, $\\tau_n$, `C1–C3` on $n$); Open ($A \\ge 2$) |"
         ),
         (
             f"| **5. $\\alpha$-Decay & Fission** | `7` WKB emitters ($Q_{{\\mathrm{{exp}}}}$), $N=126$ ${{}}^{{210}}\\mathrm{{Po}}$, `{len(alpha_records)}` derived $Q_\\alpha$ | `{len(alpha_records)}` (+7 WKB) | "
@@ -1652,7 +1719,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`0 / {len(nuclide_records)}`",
         f"`0 / {len(nuclide_records)}`",
         _derived_within(cat3_pairs, 22),
-        _derived_within(cat4_pairs, len(beta_records) + 1),
+        _derived_within(cat4_pairs, len(beta_records) + 5),
         f"`0 / {len(alpha_records)}`",
         "`0 / 2` quant. (`11` sign/gap derived)",
     ]
@@ -1898,6 +1965,18 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _obs_row("Kaon-to-pion mass ratio", "mk_over_mpi", 7, "mk_over_mpi", with_pull=False),
         _obs_row("Inverse fine-structure constant", "alpha_em_inv_form_b", 9, "alpha_form_b"),
         _obs_row("Electroweak scale (GeV)", "v_ew_GeV", 5, "v_weak"),
+        (
+            f"| Nucleon axial coupling $g_A^{{(0)}}$ | ${_fmt_fixed(ga_pred, 5)}$ | ${_fmt_fixed(ga_exp, 4)}$ | "
+            f"{_rel(ga_rel)}{_sig(ga_pull)} | {_made('g_a_zero')} | {_agree('g_a_zero', ga_pull)} |"
+        ),
+        (
+            f"| Cabibbo matrix element $\\|V_{{ud}}\\|$ | ${_fmt_fixed(vud_pred, 5)}$ | ${_fmt_fixed(vud_exp, 5)}$ | "
+            f"{_rel(vud_rel)}{_sig(vud_pull)} | {_made('v_ud_cayley')} | {_agree('v_ud_cayley', vud_pull)} |"
+        ),
+        (
+            f"| Free-neutron lifetime $\\tau_n^{{f_C}}$ (s) | ${_fmt_fixed(taun_bb_s, 2)}$ | ${_fmt_fixed(taun_exp_s, 1)}$ | "
+            f"{_rel(taun_bb_rel)}{_sig(taun_bb_pull)} | {_made('tau_n_coulomb')} | {_agree('tau_n_coulomb', taun_bb_pull)} |"
+        ),
         _obs_row("Neutron mass (MeV)", "m_n_MeV", 4, "m_n", with_pull=False),
         _obs_row("Neutron–proton mass difference (MeV)", "delta_m_np_MeV", 4, "delta_m_np", with_pull=False),
         _obs_row("Neutron $\\beta$-decay $Q$-value (MeV)", "q_beta_base_MeV", 4, "q_beta_free_neutron", with_pull=False),

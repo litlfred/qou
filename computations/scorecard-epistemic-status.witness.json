@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T19:59:36.466954+00:00",
-  "commitSha": "39a4a74d15bdf08e183a2155ad951d152be012f1",
+  "computedAt": "2026-12-02T21:19:22.392292+00:00",
+  "commitSha": "367b99a4a7ee2c49bb1ae0b8f563d1a35aa6724e",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 7,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "4ab51a6d4fdf",
-  "scriptCommitSha": "0a23766f19a3d7c58478c4e7dd8cb181a79aa2a5",
+  "scriptHash": "d35c1ddb0017",
+  "scriptCommitSha": "4a80f90144664cb3779a13d716a0b4655ff792b0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -282,7 +282,7 @@
         "derivation_status": "unclassified",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
         "basis": "computations/mirror-nuclei-coulomb-systematics.witness.json",
-        "basis_excerpt": "the coefficient 1 on λ̄_π is a SELECTION",
+        "basis_excerpt": "coefficient 1 on λ̄_π is a SELECTION",
         "gloss": "not yet classified"
       },
       "vsepr": {
@@ -332,6 +332,46 @@
         "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean",
         "basis_excerpt": "ElectroweakVevFixedPointClass",
         "gloss": "conditional on ElectroweakVevFixedPointClass"
+      },
+      "g_a_zero": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
+        "basis_excerpt": "WeakAxialAndCabibboCayleyClass",
+        "gloss": "reflection-depleted axial coupling g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2); no fitted parameter, conditional on WeakAxialAndCabibboCayleyClass ((2,1) reflection-block Markov weight depletion)"
+      },
+      "v_ud_cayley": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
+        "basis_excerpt": "WeakAxialAndCabibboCayleyClass",
+        "gloss": "unitary Cayley Cabibbo weight |V_ud(q_0)| = (1 + 4 P_q^coll)^{-1/2} with exact |V_ud|^2 + |V_us|^2 = 1; no fitted parameter, conditional on WeakAxialAndCabibboCayleyClass"
+      },
+      "gamma_p_kms": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
+        "basis_excerpt": "proton_groundState_exact_stability",
+        "gloss": "exact Gamma_p = 0 on superselected B = 1 baryon ground state via Pusz-Woronowicz KMS passivity; conditional on B = 1 baryon-number superselection"
+      },
+      "tau_n_bare": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
+        "basis_excerpt": "NeutronLifetimeWeakBridgeClass",
+        "gloss": "free-neutron lifetime tau_n^bare from Bring-Schwinger G_F, g_A^(0)(q_0), |V_ud(q_0)|, and bare phase space f_0(W_0); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and NeutronLifetimeWeakBridgeClass"
+      },
+      "tau_n_coulomb": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
+        "basis_excerpt": "NeutronLifetimeWeakBridgeClass",
+        "gloss": "free-neutron lifetime tau_n^{f_C} with Behrens-Buhring Dirac Coulomb phase space f_C = 1.6887; conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and NeutronLifetimeWeakBridgeClass"
       },
       "bbn_mass5_gap": {
         "status": "Derived",
@@ -442,7 +482,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 4,
-      "Conditional": 17,
+      "Conditional": 22,
       "Unclassified": 6
     }
   },

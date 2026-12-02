@@ -3473,6 +3473,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "hartwig-terwilliger2007" },
   { id: "ito-terwilliger2007" },
   { id: "ito-rosengren-terwilliger2014" },
+  // ── KMS passivity, Dirac beta-decay phase space, & Feshbach open-channel projection (2026-12-02) ──
+  { id: "pusz-woronowicz1978" },
+  { id: "behrens-buhring1982" },
+  { id: "feshbach1958" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
