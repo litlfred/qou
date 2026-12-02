@@ -1,1 +1,0 @@
-A realization of a :refterm[triangle complex]{#triangle-complex} is an :refterm[embedded realization]{#embedded-realization} when every pair of triangles, a triangle with itself included, :refterm[meets properly]{#meet-properly}. The statement is immediate from the definitions, since every weight is supported in some triangle.

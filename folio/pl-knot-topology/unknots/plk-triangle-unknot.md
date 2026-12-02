@@ -1,1 +1,0 @@
-Let $A, B, C \in \mathbb{R}^3$, write $U = B - A$ and $W = C - A$, and suppose $U_0 W_1 - U_1 W_0 > 0$ and $U_0 + W_1 \ge 0$. Then the triangle $ABC$ is :refterm[Δ-equivalent]{#delta-equivalence} to the :refterm[unknot]{#unknot}.
