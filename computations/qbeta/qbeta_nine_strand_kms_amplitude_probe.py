@@ -162,6 +162,31 @@ def run_probe() -> dict[str, object]:
                  "needs the lepton sector traced WITHOUT its K-weight. Scope (a)."),
     }
 
+    # ---- The extra rule (owner 2026-12-02 "work the extra rule") ----
+    # Fixed-sector core; release = Lambda (2 ln q + ln Z_L - ln Z_Omega)
+    # (Lean: release_decomposition, release_eq_two_log_iff). Three lepton bookkeepings:
+    #  R1 closure: both lepton factors are the full-module quantum (Markov) trace of the same word,
+    #     (q^2+1)^3 (q^4+1)/q^8 for V0^2 V1 on 6 strands, so Z_L = Z_Omega.
+    #  R2 conserved K-charge: Z_L = q^-2 t_L, Z_Omega = t_Omega.
+    #  R3 sector traces without K-weight: Z_L = t_L, Z_Omega = t_Omega.
+    full_qtr = (q2 + 1) ** 3 * (q4 + 1) / q0**8
+    shifts = {
+        "R1_closure_full_quantum_trace": mp.mpf(0),
+        "R2_conserved_K_charge": mp.log(t_L / (q2 * t_Om)),
+        "R3_sector_trace_no_K_weight": mp.log(t_L / t_Om),
+    }
+    extra_rule = {
+        "full_module_quantum_trace_V0sqV1": fmt(full_qtr, OUT_DPS),
+        "release_over_Lambda": {k: fmt(2 * ln_q0 + v, OUT_DPS) for k, v in shifts.items()},
+        "Q_beta_on_8G_me": {
+            k: cmp(me * vol_b3 * (2 * ln_q0 + v), qb_exp, qb_sig) for k, v in shifts.items()
+        },
+        "note": ("Only R1 gives 2 Lambda ln q. R1 makes the lepton factor a closed (Markov) trace, "
+                 "the same for the charged and the neutral sector, so the weight does not conserve "
+                 "the K-charge. R2 conserves it and gives the trace ratio. Which bookkeeping is "
+                 "right is not derived. Scope (a)."),
+    }
+
     scored = arms["alpha_bind_8G_me"]["with_C9H"]
     return {
         "q0Anchor": "proton",
@@ -189,6 +214,7 @@ def run_probe() -> dict[str, object]:
         },
         "arms": arms,
         "C9F_uniform_K_weight_check": uniform,
+        "C9F_extra_rule_candidates": extra_rule,
         "unscored_comparison": {
             "schwinger_dressed_release_MeV": fmt(schwinger, OUT_DPS),
             "schwinger_rel_err_ppm": fmt((schwinger / qb_exp - 1) * mp.mpf(10) ** 6, 12),
@@ -229,6 +255,9 @@ def run_probe() -> dict[str, object]:
             {"id": "S12", "claim": "uniform K-weighting cancels the quark q^2; release = Lambda (L t_L - L t_Omega)",
              "status": "lean-proved",
              "decl": "QOU.Nuclear.NineStrandBetaAmplitude.uniform_release_eq_lepton_ratio"},
+            {"id": "S13", "claim": "fixed-sector core: release = 2 Lambda L q iff the lepton factors have equal log-weight",
+             "status": "lean-proved",
+             "decl": "QOU.Nuclear.NineStrandBetaAmplitude.release_eq_two_log_iff"},
         ],
     }
 
