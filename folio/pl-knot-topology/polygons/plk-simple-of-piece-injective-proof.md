@@ -1,3 +1,0 @@
-Every point of edge $i$ is $s_i(u)$ for some $u \in [0,1]$, and $s_i(1) = s_{i+1}(0)$. So a point of an edge is either $s_i(u)$ with $u < 1$, or the vertex $v_{i+1} = s_{i+1}(0)$. Distinct vertices follow by applying injectivity to $s_i(0)$ and $s_j(0)$.
-
-Let $z$ lie on edges $i$ and $j$ with $i \ne j$. Rewrite each of the two parameters into the half-open form. Injectivity then identifies the two pieces. If both parameters are below $1$, it gives $i = j$, which is excluded. If one parameter equals $1$, the point is a vertex $v_{i+1}$ or $v_{j+1}$, and injectivity forces $j = i+1$ or $i = j+1$ with $z$ the shared vertex. Since $N \ge 3$, no index is its own second successor, which rules out the remaining case for consecutive edges.

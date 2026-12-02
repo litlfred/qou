@@ -22,6 +22,9 @@ nucleon colour towers the order of the recurrence is not determined here; the la
 proved for order-two recurrences only.
 -/
 
+set_option autoImplicit false
+set_option linter.unusedVariables false
+
 namespace MathlibExt.Electrical.Ladder
 
 variable {K : Type*} [Field K]
@@ -83,8 +86,10 @@ theorem qIntBal_two (q : K) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) : qIntBal q 
   rw [div_eq_iff hq1]
   ring
 
-/-- **The unknot ladder is passive:** `p = 1`, `s = [2] − 2 = (q − 1)²/q ≥ 0` for `q > 0`. -/
-theorem unknot_series_nonneg {q : ℝ} (hq : 0 < q) : 0 ≤ q + q⁻¹ - 2 := by
+/-- **The unknot ladder is passive:** `p = 1`, `s = [2] − 2 = (q − 1)²/q ≥ 0` for `q > 0`
+over any strict ordered field `K` (zero `ℝ` dependency). -/
+theorem unknot_series_nonneg {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 0 < q) : 0 ≤ q + q⁻¹ - 2 := by
   have h : q + q⁻¹ - 2 = (q - 1) ^ 2 / q := by
     field_simp
     ring

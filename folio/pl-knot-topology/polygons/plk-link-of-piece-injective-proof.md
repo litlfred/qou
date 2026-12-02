@@ -1,1 +1,0 @@
-Each component is simple by [the previous proposition](#prop:plk-simple-of-piece-injective). A common point of $C_a$ and $C_b$ can be written, after moving a parameter $1$ to the next edge at parameter $0$, as a common value of two half-open pieces, so $a = b$.

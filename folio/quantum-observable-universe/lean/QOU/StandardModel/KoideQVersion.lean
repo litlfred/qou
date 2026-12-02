@@ -499,6 +499,14 @@ theorem estd_rational_suq2_duality {K : Type*} [Field K] (q : K) (hq : q ≠ 0) 
       simp [Estd]
     field_simp
 
+/-- **Cleared `[CommRing R]` Laurent-`cosh` Koide identity (`koide_pivotal_sech` algebraic core):**
+for every unit `q : Rˣ`, `(q² + 1)² · (q² + q⁻²) = (q⁴ + 1) · (q² + q⁻² + 2)`. -/
+theorem koide_pivotal_laurent_cosh_cleared {R : Type*} [CommRing R] (q : Rˣ) :
+    ((q : R) ^ 2 + 1) ^ 2 * ((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2) =
+      ((q : R) ^ 4 + 1) * ((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2 + 2) := by
+  have hq : (q : R) * (↑q⁻¹ : R) = 1 := Units.mul_inv q
+  linear_combination 2 * ((q : R) * (↑q⁻¹ : R) + 1) * hq
+
 end ClassicalFlipExclusion
 
 end QOU.StandardModel.KoideQVersion

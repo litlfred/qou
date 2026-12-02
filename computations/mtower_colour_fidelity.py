@@ -58,6 +58,12 @@ import codata_2022_source as CODATA  # noqa: E402
 import mtower_fusion_engine as E  # noqa: E402
 import qbeta_e0  # noqa: E402
 from flint import arb  # noqa: E402
+from _divided_power_commring import (  # noqa: E402
+    colour_weight_ladder_mpf,
+    colour_weight_tail_closed_mpf,
+    qi_ladder_mpf,
+    slot_f_commring_mpf,
+)
 from _li_2_q_util import load_q_50dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -96,20 +102,17 @@ def main() -> int:
     E.set_q(mp.nstr(q, WORK_DPS))
     H = E.Q() - 1 / E.Q()
 
+    q_inv = mp.mpf(1) / q
+    delta = q + q_inv
+    qis = qi_ladder_mpf(delta, K + 2)
+
     def br(m):
-        return (q ** m - q ** -m) / h
+        return qis[m] if m < len(qis) else (q ** m - q ** -m) / h
 
     def f(x):
-        # h Sum_m ln(1 + x q^-(2m+1)); terms below 10^-(WORK_DPS+5) dropped (geometric, ratio q^-2)
-        tot, m, step = mp.mpf(0), 0, q ** -2
-        t = x / q
-        while True:
-            term = mp.log1p(t)
-            tot += term
-            if term < mp.mpf(10) ** (-(WORK_DPS + 5)):
-                break
-            t *= step; m += 1
-        return h * tot
+        # Lean-backed Fock-Goncharov `[CommRing R]` slot evaluator (`ColourFidelity.formalSlotFSeries`):
+        # uses cached `[n]_q` ladder for |x| < 1/q (zero log1p calls) and slot product for |x| >= 1/q.
+        return slot_f_commring_mpf(x, q, q_inv, eps=mp.mpf(10) ** -(WORK_DPS + 5))
 
     f_li2 = F2C.M.tower_term_li2q  # -Li_2^q(-x), production definition, for the identity check
     f_check = max(abs(f(x) - f_li2(x)) for x in (mp.mpf("0.1"), mp.mpf("0.5"), mp.mpf(1)))
@@ -137,7 +140,7 @@ def main() -> int:
                 xmax = max(xmax, abs(mine - ref) / abs(ref))
     print(f"fusion engine vs F6b (k <= 3): max rel dev {fmt(xmax, 5)}", flush=True)
 
-    tau = [None] + [br(k + 1) / br(2) ** k for k in range(1, K + 1)]
+    tau = colour_weight_ladder_mpf(q, K)
     f1 = f(mp.mpf(1))
     # Optional resume cache (QOU_MTOWER_CACHE=<json path>): J_k values per (piece, k), stored as decimal
     # strings at WORK_DPS. It only saves recomputation after an interrupted run; the witness is the same.
@@ -175,7 +178,8 @@ def main() -> int:
 
     rho = q ** 2 / (q ** 2 + 1)
     T_lean = (q ** 2 + 1) / (q ** 2 - 1) * q ** 2 * rho ** (K + 1)
-    T_exact = mp.nsum(lambda k: br(k + 1) / br(2) ** k, [K + 1, mp.inf])
+    # Exact closed-form tail (`MassStatesDownstreamReal.colour_weight_tail_hasSum`), replacing mp.nsum:
+    T_exact = colour_weight_tail_closed_mpf(q, K)
     qbeta = mp.mpf(str(CODATA.Q_BETA_MEV_DERIVED_FROM_AME))
     e0 = qbeta_e0.tower_summed(q=q)
     m_e = mp.mpf(str(CODATA.M_E_MEV))

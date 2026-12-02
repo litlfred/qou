@@ -54,6 +54,8 @@ export default chapter({
       blocks: [
         "electrical-collision-rewrite-bridge",
         "electrical-collision-rewrite-bridge-proof",
+        "spectral-loop-current-scale-bridge",
+        "spectral-loop-current-scale-bridge-proof",
       ],
     }),
     section({
@@ -64,6 +66,14 @@ export default chapter({
         "qem-cartan-line-projection-proof",
         "reeb-hodge-continuum-maxwell-limit",
         "reeb-hodge-continuum-maxwell-limit-proof",
+      ],
+    }),
+    section({
+      title: "Constructive base-ring strata of the network calculus",
+      label: "sec:constructive-strata-electrical-networks",
+      blocks: [
+        "electrical-network-constructive-strata",
+        "electrical-network-constructive-strata-proof",
       ],
     }),
   ],
