@@ -329,7 +329,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/003c7dcbb30e24d24cb098bcff0edee0e2fdefaf}{\texttt{003c7dcbb}})}
+\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/26866aaec792a79e082d92e0500376fd9d4c6147}{\texttt{26866aaec}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -348,7 +348,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/003c7dcbb30e24d24cb098bcff0edee0e2fdefaf}{\texttt{003c7dcbb}})}
+{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/26866aaec792a79e082d92e0500376fd9d4c6147}{\texttt{26866aaec}})}
 \end{center}
 
 \vspace{0.8em}
@@ -23370,7 +23370,58 @@ where:
 in the aether mass chart, whereas converting to the causal-cone chart ($c_q = 1/(q - 1)$) rescales the rest value by $c_q^2$ to $\mathfrak{E}(K) =\allowbreak{} \mathfrak{m}(K)\,c_q^2 =\allowbreak{} \mathfrak{m}(K)/(q -\allowbreak{} 1)^2$ (\hyperref[def:categorical-hamiltonian]{categorical Hamiltonian}).
 \end{definition}
 
-\phantomsection\label{rem:q-energy-terms-and-limits}\phantomsection\label{rem:noether-theorem-callout}\section{Knot-operator energy}
+\phantomsection\label{rem:q-energy-terms-and-limits}\begin{proposition}[{Algebraic kinematic inertia from the second velocity jet and equivalence criteria for holonomy mass}]
+  \label{prop:kinematic-inertia-dispersion-equivalence}
+  \blockannot[compiled]{prop:kinematic-inertia-dispersion-equivalence}{QOU.BraidsAndKnots.kinematic_inertia_dispersion_equivalence}{quantum-observable-universe/climax-volume-mass/kinematic-inertia-dispersion-equivalence.md}
+  \uses{def:categorical-hamiltonian, def:q-momentum, def:q-energy}
+Let $R$ be a commutative ring, let $q, q^{-1} \in R$ satisfy $q\,q^{-1} = 1$, and write $\hbar_q := 1 - q^{-1}$ (\hyperref[def:quantum-planck-constant]{quantum Planck constant}). Let $\mathcal{B}$ be a class of braid representatives with holonomy mass functional $\mathfrak{m}_{\mathrm{hol}} \colon \mathcal{B} \to\allowbreak{} R$ and formal velocity dispersion series $E(\beta) =\allowbreak{} \sum_{k \ge 0} e_k(\beta)\,v^k \in R[[v]]$. Define the \textbf{kinematic inertia} of $E(\beta)$ over $R$ by the second formal velocity jet at rest:
+
+\[
+\mathfrak{m}_{\mathrm{kin}}\bigl(E(\beta)\bigr)
+  \;:=\;
+  \bigl(\partial_v^2 E(\beta)\bigr)\big|_{v = 0}
+  \;=\;
+  2\,e_2(\beta) \in R.
+\]
+
+Unlike an unconstrained function on $\mathcal{B}$, the equality $\mathfrak{m}_{\mathrm{kin}}(E(\beta)) =\allowbreak{} \mathfrak{m}_{\mathrm{hol}}(\beta)$ is refuted on any velocity-independent series $E(\beta) = e_0(\beta)$ whenever $\mathfrak{m}_{\mathrm{hol}}(\beta_0) \neq\allowbreak{} 0$, and satisfies three algebraic characterizations over $R$:
+
+\begin{enumerate}
+  \item \emph{Causal-cone mass-shell criterion.} Suppose $E(\beta) \in R[[v]]$ satisfies the division-free causal-cone dispersion relation $\bigl(1 -\allowbreak{} (q -\allowbreak{} 1)^2 v^2\bigr)\,E(\beta)^2 =\allowbreak{} e_0(\beta)^2$ in $R[[v]]$ (corresponding to $c_q = 1/(q - 1)$ in the \hyperref[def:categorical-hamiltonian]{categorical Hamiltonian} \cite{connes1994}) with vanishing linear drift $e_1(\beta) = 0$ and left-regular rest term $e_0(\beta)$. Then $\mathfrak{m}_{\mathrm{kin}}(E(\beta)) =\allowbreak{} (q -\allowbreak{} 1)^2\,e_0(\beta)$, and consequently
+\[
+\mathfrak{m}_{\mathrm{kin}}\bigl(E(\beta)\bigr) = \mathfrak{m}_{\mathrm{hol}}(\beta)
+  \quad\Longleftrightarrow\quad
+  (q - 1)^2\,e_0(\beta) = \mathfrak{m}_{\mathrm{hol}}(\beta).
+\]
+  \item \emph{Operator Dirac-trace identity and classical $q = 1$ obstruction.} When $e_0(\beta) =\allowbreak{} (1 -\allowbreak{} q^{-1})^2 A_\beta -\allowbreak{} q^{-2} C_\beta$ is the traced Reeb-velocity Legendre difference of $\mathcal{L}_q$, clearing $q^2$ gives
+\[
+q^2\,(q - 1)^2\,e_0(\beta)
+  \;=\;
+  (q - 1)^2\bigl((q - 1)^2 A_\beta - C_\beta\bigr),
+\]
+which vanishes identically at $q = 1$ for every pair $(A_\beta, C_\beta) \in R^2$. In particular, no dispersion whose rest value is a finite $R$-linear trace at $q = 1$ can match a non-zero classical holonomy mass $\mathfrak{m}_{\mathrm{hol}}(\beta)\big\vert _{q = 1} \neq\allowbreak{} 0$ without the causal-cone rescaling $(q - 1)^{-2} = c_q^2$.
+  \item \emph{Lagrange-resolvent and \hyperref[def:q-momentum]{$q$-momentum} susceptibility criterion.} When $E(\beta)$ arises from the \hyperref[def:q-energy]{$q$-energy} translational term $\hbar_q\,p_q(\beta, v)^2/(2\,[n]_q)$ with linear \hyperref[def:q-momentum]{$q$-momentum} susceptibility $p_q(\beta, v) =\allowbreak{} \mu(\beta)\,v +\allowbreak{} O(v^2)$ so that $[n]_q\,\mathfrak{m}_{\mathrm{kin}}(E(\beta)) =\allowbreak{} \hbar_q\,\mu(\beta)^2$ with $[n]_q \in R$ left-regular,
+\[
+\mathfrak{m}_{\mathrm{kin}}\bigl(E(\beta)\bigr) = \mathfrak{m}_{\mathrm{hol}}(\beta)
+  \quad\Longleftrightarrow\quad
+  \hbar_q\,\mu(\beta)^2 = [n]_q\,\mathfrak{m}_{\mathrm{hol}}(\beta).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \label{prf:kinematic-inertia-dispersion-equivalence}
+  \blockannot[drafted]{prf:kinematic-inertia-dispersion-equivalence}{QOU.BraidsAndKnots.kinematic_inertia_dispersion_equivalence}{quantum-observable-universe/climax-volume-mass/kinematic-inertia-dispersion-equivalence-proof.md}
+Applying the formal derivative twice to $E(\beta) =\allowbreak{} \sum_{k \ge 0} e_k(\beta)\,v^k \in R[[v]]$ sends $e_2(\beta)\,v^2 \mapsto\allowbreak{} 2\,e_2(\beta)\,v \mapsto\allowbreak{} 2\,e_2(\beta)$, whose constant term is $\mathfrak{m}_{\mathrm{kin}}(E(\beta)) =\allowbreak{} 2\,e_2(\beta)$; when $E(\beta) = e_0(\beta)$ has $e_2(\beta) = 0$, $\mathfrak{m}_{\mathrm{kin}}(E(\beta_0)) =\allowbreak{} 0 \neq\allowbreak{} \mathfrak{m}_{\mathrm{hol}}(\beta_0)$.
+
+\emph{Item 1.} Extracting the coefficient of $v^2$ from $\bigl(1 -\allowbreak{} (q -\allowbreak{} 1)^2 v^2\bigr)\,E(\beta)^2 =\allowbreak{} e_0(\beta)^2$ in $R[[v]]$ gives $(2\,e_0(\beta)\,e_2(\beta) +\allowbreak{} e_1(\beta)^2) -\allowbreak{} (q -\allowbreak{} 1)^2 e_0(\beta)^2 =\allowbreak{} 0$. Setting $e_1(\beta) = 0$ yields $e_0(\beta)\,\mathfrak{m}_{\mathrm{kin}}(E(\beta)) =\allowbreak{} e_0(\beta)\bigl((q -\allowbreak{} 1)^2 e_0(\beta)\bigr)$, and left-regularity of $e_0(\beta)$ cancels $e_0(\beta)$ to give $\mathfrak{m}_{\mathrm{kin}}(E(\beta)) =\allowbreak{} (q -\allowbreak{} 1)^2 e_0(\beta)$, from which the equivalence with $\mathfrak{m}_{\mathrm{hol}}(\beta)$ is immediate.
+
+\emph{Item 2.} Using $q(1 - q^{-1}) = q - 1$ and $q\,q^{-1} = 1$, multiplying $(q -\allowbreak{} 1)^2\bigl((1 -\allowbreak{} q^{-1})^2 A_\beta -\allowbreak{} q^{-2} C_\beta\bigr)$ by $q^2$ gives $(q -\allowbreak{} 1)^2\bigl((q(1 -\allowbreak{} q^{-1}))^2 A_\beta -\allowbreak{} (q q^{-1})^2 C_\beta\bigr) =\allowbreak{} (q -\allowbreak{} 1)^2\bigl((q -\allowbreak{} 1)^2 A_\beta -\allowbreak{} C_\beta\bigr)$, which evaluates to $0$ at $q = 1$.
+
+\emph{Item 3.} Given $[n]_q\,\mathfrak{m}_{\mathrm{kin}}(E(\beta)) =\allowbreak{} \hbar_q\,\mu(\beta)^2$, substituting $\mathfrak{m}_{\mathrm{kin}}(E(\beta)) =\allowbreak{} \mathfrak{m}_{\mathrm{hol}}(\beta)$ yields $\hbar_q\,\mu(\beta)^2 =\allowbreak{} [n]_q\,\mathfrak{m}_{\mathrm{hol}}(\beta)$; conversely, left-regularity of $[n]_q$ cancels $[n]_q$ from $[n]_q\,\mathfrak{m}_{\mathrm{kin}}(E(\beta)) =\allowbreak{} [n]_q\,\mathfrak{m}_{\mathrm{hol}}(\beta)$.
+\end{proof}
+
+\phantomsection\label{rem:noether-theorem-callout}\section{Knot-operator energy}
 \label{sec:knot-operator-energy}
 \sectionannot{sec:knot-operator-energy}
 \phantomsection\label{sec:atom-isotope-confinement-intro}
@@ -51669,6 +51720,51 @@ residual (Form A, cos) & $+856.6$ ppm & $1.96\times$ smaller \\
 \end{tabular}
 \end{adjustbox}
 \end{table}
+
+\begin{proposition}[{Bar-parity obstruction of the $\mathfrak{Q}_\beta$ cumulant ladder at $z_D = q^3/(q^2+1)$, bar-covariant state $1/[2]_q$, and two-row Wedderburn parameterisation}]
+  \label{prop:qbeta-convention-d-bar-parity}
+  \blockannot[compiled]{prop:qbeta-convention-d-bar-parity}{QOU.Nuclear.QBetaConventionDBarParity.qbeta_convention_d_bar_parity_package}{quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity.md}
+  \uses{def:bar-involution, def:quantum-planck-constant, prop:q-beta-cos-resummation}
+Let $R$ be a commutative ring, let $q, q^{-1} \in R$ satisfy $q\,q^{-1} = 1$, and write $h := q - q^{-1}$ and $\hbar_q := 1 - q^{-1}$ (\hyperref[def:quantum-planck-constant]{quantum Planck constant}). Under the \refterm{bar-involution}{bar involution} $q \mapsto q^{-1}$, the Temperley--Lieb / Jones Markov parameter $z_D(q) := q^3/(q^2 + 1)$ (\hyperref[prop:q-beta-cos-resummation]{$\mathfrak{Q}_\beta$ cos-resummation}) \cite{jones1985,wenzl1988} satisfies the following cleared-denominator identities over $R$:
+
+\begin{enumerate}
+  \item \emph{Monomial $q^{-4}$ twist and bar-covariant normalized state.} Whereas the symmetric expression $z_C(s) := s/(1 + s^2)$ ($s^2 = q$) is bar-invariant ($z_C(s^{-1}) = z_C(s)$), the parameter $z_D$ transforms with the multiplicative twist and additive defect
+\[
+z_D(q^{-1}) = q^{-4}\,z_D(q) = z_D(q) - h.
+\]
+Factoring out the framing square $q^2$ isolates the \textbf{bar-covariant normalized state}
+\[
+\zeta_{\mathrm{cov}}(q) \;:=\; q^{-2}\,z_D(q) \;=\; \frac{q}{q^2 + 1} \;=\; \frac{1}{[2]_q},
+\]
+which is bar-even ($\zeta_{\mathrm{cov}}(q^{-1}) =\allowbreak{} \zeta_{\mathrm{cov}}(q)$) and yields a strictly bar-odd single-wrap eigenphase $\alpha_{\mathrm{cov}}(q) :=\allowbreak{} (\zeta_{\mathrm{cov}}(q) -\allowbreak{} 1)\,h/2 =\allowbreak{} -(q^2 -\allowbreak{} q +\allowbreak{} 1)(q^2 -\allowbreak{} 1)/\bigl(2q(q^2 +\allowbreak{} 1)\bigr)$ satisfying $\alpha_{\mathrm{cov}}(q^{-1}) =\allowbreak{} -\alpha_{\mathrm{cov}}(q)$.
+  \item \emph{Cumulant rung mixing under bar-odd projection and anchor-swing separation.} Substituting $z_D$ directly into $\alpha_D(q) := (z_D(q) - 1)\,h/2$ introduces the $z$-independent bar-even defect
+\[
+\frac{\alpha_D(q) + \alpha_D(q^{-1})}{2} = \frac{h^2}{4} = \frac{(q + 1)^2}{4}\,\hbar_q^2,
+\]
+leaving the bar-odd projection $\alpha_D^{\mathrm{odd}}(q) :=\allowbreak{} \bigl(\alpha_D(q) -\allowbreak{} \alpha_D(q^{-1})\bigr)/2 =\allowbreak{} \alpha_D(q) -\allowbreak{} h^2/4 =\allowbreak{} (q^2 -\allowbreak{} 1)(q^4 -\allowbreak{} 2q^3 -\allowbreak{} 2q +\allowbreak{} 1)/\bigl(4q^2(q^2 +\allowbreak{} 1)\bigr)$, which differs from $\alpha_{\mathrm{cov}}(q)$ by $(q^2 -\allowbreak{} 1)^3/\bigl(4q^2(q^2 +\allowbreak{} 1)\bigr)$. Writing $\alpha_D =\allowbreak{} \alpha_{\mathrm{odd}} +\allowbreak{} \delta$ with $\delta = h^2/4$ shifts the quadratic phase cumulant $-\bigl(\alpha - u_2\bigr)^2$ by $-2(\alpha_{\mathrm{odd}} -\allowbreak{} u_2)\delta -\allowbreak{} \delta^2$; pairing the leading bar-odd slope $-(q + 1)\hbar_q/4$ with $\delta = (q + 1)^2\hbar_q^2/4$ injects an explicit $\hbar_q^3$ cross-term of lower $\hbar_q$-degree than the quadratic Kashiwara rung $b^2\hbar_q^4$, while every higher power $\bigl((\alpha_{\mathrm{odd}} -\allowbreak{} u_2) +\allowbreak{} \delta\bigr)^m =\allowbreak{} \sum_{j=0}^m \binom{m}{j}(\alpha_{\mathrm{odd}} -\allowbreak{} u_2)^{m-j}\delta^j$ mixes powers of $\delta$ across all cumulant rungs. Across two substrate pins $(p, m)$ with baseline ratios $(R_p, R_m)$ and phase factors $(C_p, C_m)$, the cleared cubic-rung difference decomposes as $(R_m -\allowbreak{} C_m)C_p u_p^3 -\allowbreak{} (R_p -\allowbreak{} C_p)C_m u_m^3 =\allowbreak{} (R_m u_p^3 -\allowbreak{} R_p u_m^3)C_p +\allowbreak{} R_p u_m^3(C_p -\allowbreak{} C_m) -\allowbreak{} C_p C_m(u_p^3 -\allowbreak{} u_m^3)$, isolating the $z$-independent baseline swing $(R_m u_p^3 - R_p u_m^3)C_p$.
+  \item \emph{Two-row Wedderburn parameterisation and rank separation.} On $H_3(q)$ at $z_D$, the three Markov weights $y_{(3)}^D = (q^4 + 1)/(q^2 + 1)^2$, $y_{(2,1)}^D = q^2/(q^2 + 1)^2$, and $y_{(1^3)}^D = 0$ satisfy
+\[
+y_{(2,1)}^D(q) = \zeta_{\mathrm{cov}}(q)^2, \qquad
+y_{(3)}^D(q) = 1 - 2\,\zeta_{\mathrm{cov}}(q)^2, \qquad
+y_{(3)}^D(q) + 2\,y_{(2,1)}^D(q) = 1,
+\]
+so both surviving weights are bar-even polynomials in $\zeta_{\mathrm{cov}}(q)$. Over any strict ordered commutative ring $R$, every $s > 1$ satisfies
+\[
+s^6(1 + s^2) - s(s^4 + 1) = s(s - 1)\bigl(s^6 + s^5 + 2s^4 + s^3 + s^2 + s + 1\bigr) > 0,
+\]
+so $z_D(s^2) > z_C(s)$ throughout $s > 1$ and passing from $z_C$ to $z_D$ collapses the $H_3(q)$ Markov support from three Wedderburn blocks to the two-row Temperley--Lieb quotient.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \label{prf:qbeta-convention-d-bar-parity}
+  \blockannot[compiled]{prf:qbeta-convention-d-bar-parity}{QOU.Nuclear.QBetaConventionDBarParity.qbeta_convention_d_bar_parity_package}{quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity-proof.md}
+\emph{Item 1.} Using $q\,q^{-1} = 1$, cross-multiplying $z_D(q^{-1}) = q^{-3}/(q^{-2} + 1)$ against $z_D(q) = q^3/(q^2 + 1)$ gives $q^{-3}(q^2 +\allowbreak{} 1) =\allowbreak{} q^{-4}\bigl(q^3(q^{-2} +\allowbreak{} 1)\bigr)$, and clearing $q(q^2 + 1)(q^{-2} + 1)$ in $z_D(q^{-1}) - z_D(q)$ gives $q(q^{-3}(q^2 +\allowbreak{} 1) -\allowbreak{} q^3(q^{-2} +\allowbreak{} 1)) =\allowbreak{} -(q^2 -\allowbreak{} 1)(q^2 +\allowbreak{} 1)(q^{-2} +\allowbreak{} 1)$. Writing $q^3 = q^2 \cdot q$ factors $z_D(q) =\allowbreak{} q^2\,\zeta_{\mathrm{cov}}(q)$ with $\zeta_{\mathrm{cov}}(q) =\allowbreak{} q/(q^2 +\allowbreak{} 1)$. Cross-multiplying $\zeta_{\mathrm{cov}}(q^{-1})$ and $\zeta_{\mathrm{cov}}(q)$ yields $q^{-1}(q^2 + 1) = q(q^{-2} + 1)$ from $(q - q^{-1})(q q^{-1} - 1) = 0$. Since $\zeta_{\mathrm{cov}}(q) -\allowbreak{} 1 =\allowbreak{} -(q^2 -\allowbreak{} q +\allowbreak{} 1)/(q^2 +\allowbreak{} 1)$ is bar-even and $h(q^{-1}) = -h(q)$ is bar-odd, their product $\alpha_{\mathrm{cov}}(q)$ satisfies $\alpha_{\mathrm{cov}}(q^{-1}) =\allowbreak{} -\alpha_{\mathrm{cov}}(q)$.
+
+\emph{Item 2.} Clearing denominators by $2q^2(q^2 + 1)$ in $\alpha_D(q) + \alpha_D(q^{-1})$ gives $q(q^3 -\allowbreak{} q^2 -\allowbreak{} 1)(q^2 -\allowbreak{} 1) +\allowbreak{} (1 -\allowbreak{} q -\allowbreak{} q^3)(1 -\allowbreak{} q^2) =\allowbreak{} (q^2 +\allowbreak{} 1)(q^2 -\allowbreak{} 1)^2$, which divides by $2q^2(q^2 + 1)$ to $(q^2 - 1)^2/(2q^2) = h^2/2$. Clearing $4q^2(q^2 + 1)$ in $\alpha_D(q) - h^2/4$ gives $2q(q^3 -\allowbreak{} q^2 -\allowbreak{} 1)(q^2 -\allowbreak{} 1) -\allowbreak{} (q^2 +\allowbreak{} 1)(q^2 -\allowbreak{} 1)^2 =\allowbreak{} (q^2 -\allowbreak{} 1)(q^4 -\allowbreak{} 2q^3 -\allowbreak{} 2q +\allowbreak{} 1)$, whose palindromic quartic factor $q^4 - 2q^3 - 2q + 1$ makes $\alpha_D^{\mathrm{odd}}$ bar-odd, and subtracting $2q(q - q^2 - 1)(q^2 - 1)$ leaves $(q^2 -\allowbreak{} 1)(q^4 -\allowbreak{} 2q^2 +\allowbreak{} 1) =\allowbreak{} (q^2 -\allowbreak{} 1)^3$. The quadratic shift identity, the cubic $\hbar_q^3$ product $-2(-(q +\allowbreak{} 1)\hbar_q)((q +\allowbreak{} 1)^2\hbar_q^2) =\allowbreak{} 2(q +\allowbreak{} 1)^3\hbar_q^3$, the binomial expansion of $((\alpha_{\mathrm{odd}} -\allowbreak{} u_2) +\allowbreak{} \delta)^m$, and the two-anchor identity follow directly in $R$.
+
+\emph{Item 3.} Squaring $\zeta_{\mathrm{cov}}(q) =\allowbreak{} q/(q^2 +\allowbreak{} 1)$ gives $q^2/(q^2 + 1)^2 = y_{(2,1)}^D(q)$, and $(q^2 + 1)^2 - 2q^2 = q^4 + 1$ gives $1 -\allowbreak{} 2\zeta_{\mathrm{cov}}(q)^2 =\allowbreak{} y_{(3)}^D(q)$ with $(q^4 + 1) + 2q^2 = (q^2 + 1)^2$. Expanding $s(s -\allowbreak{} 1)(s^6 +\allowbreak{} s^5 +\allowbreak{} 2s^4 +\allowbreak{} s^3 +\allowbreak{} s^2 +\allowbreak{} s +\allowbreak{} 1)$ produces $s^8 +\allowbreak{} s^6 -\allowbreak{} s^5 -\allowbreak{} s =\allowbreak{} s^6(1 +\allowbreak{} s^2) -\allowbreak{} s(s^4 +\allowbreak{} 1)$, in which $s > 0$, $s - 1 > 0$, and every term of $s^6 +\allowbreak{} s^5 +\allowbreak{} 2s^4 +\allowbreak{} s^3 +\allowbreak{} s^2 +\allowbreak{} s +\allowbreak{} 1$ is strictly positive for $s > 1$.
+\end{proof}
 
 \section{Isospin Selection, Wigner $SU(4)$ Supermultiplets, and the Interface Band}
 \label{sec:nn-isospin-interface}
