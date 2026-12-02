@@ -3477,6 +3477,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "pusz-woronowicz1978" },
   { id: "behrens-buhring1982" },
   { id: "feshbach1958" },
+  // ── Deformation quantization Riemann–Roch, CKM sl_n webs, & MPS trivalent categories (2026-12-02) ──
+  { id: "bressler-nest-tsygan2002a" },
+  { id: "cautis-kamnitzer-morrison2014" },
+  { id: "morrison-peters-snyder2017" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
