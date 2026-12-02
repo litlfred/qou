@@ -267,6 +267,8 @@ export default chapter({
         "hadron-half-life-comparison",
         "hadron-half-life-fermi",
         "hadron-half-life-novelty",
+        "weak-kms-passivity-and-neutron-lifetime",
+        "weak-kms-passivity-and-neutron-lifetime-proof",
         "hadron-q-self-correction",
         "hadron-q-self-correction-table-data",
         "hadron-q-self-correction-proof",
