@@ -76,5 +76,14 @@ export default chapter({
         "electrical-network-constructive-strata-proof",
       ],
     }),
+    section({
+      title: "Huygens $q$-geodesics and tetrahedral belt folding",
+      label: "sec:huygens-q-geodesic-belt-folding",
+      blocks: [
+        "huygens-q-geodesic-caustic-and-belt-folding",
+        "huygens-q-geodesic-caustic-and-belt-folding-proof",
+        "huygens-q-geodesic-caustic-and-belt-folding-remark",
+      ],
+    }),
   ],
 });
