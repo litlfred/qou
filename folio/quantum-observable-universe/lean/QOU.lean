@@ -2628,3 +2628,5 @@ import QOU.Transcendental.MassTheory.TLHecke33
 import QOU.Transcendental.MassTheory.TLHecke41
 import QOU.Transcendental.MassTheory.TLHecke51
 import QOU.Nuclear.TetrahedronPlaquetteAndSpectralBindingBridge
+-- Tetrahedral edge q-Weyl algebra W_q(Delta), tangent shadow, & symplectic gluing:
+import QOU.Nuclear.TetrahedronEdgeQWeylBridge

@@ -3466,6 +3466,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "foster1924" },
   // ── Classical piecewise-linear knot theory (Reidemeister 1932; 2026-12-01) ──
   { id: "reidemeister1932" },
+  // ── Quantum Teichmüller & tetrahedral edge q-Weyl algebras (2026-12-01) ──
+  { id: "kashaev1998" },
+  { id: "chekhov-fock1999" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
