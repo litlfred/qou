@@ -45,6 +45,9 @@ QA_OUT_REL = "test/results/compute-qa/accuracy-scorecard.json"
 DASHBOARD_TEMPLATE_REL = "scripts/templates/accuracy-dashboard.md.tmpl"
 DASHBOARD_MD_REL = "folio/quantum-observable-universe/authors-note/accuracy-dashboard.md"
 DASHBOARD_TS_REL = "folio/quantum-observable-universe/authors-note/accuracy-dashboard.ts"
+# Headline accuracy values for prose (the introduction reads them through the
+# Liquid resolver: {{ qou.computations.accuracy.accuracy-headlines.data.<key> }}).
+HEADLINES_REL = "computations/accuracy/accuracy-headlines.witness.json"
 
 TEN_3 = mpf("1e3")
 TEN_6 = mpf("1e6")
@@ -1178,7 +1181,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{int(t3d_qb_b['exothermic'])}/{t3d_qb_n}` | `{_fmt_fixed(_m(t3d_qb_b['mean_abs_rel_err']) * HUNDRED, 1)}%` | "
         f"**`{_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}%`** | "
         f"`{_fmt_ppq(_m(t3d_qb_b['median_abs_rel_err']))}` | "
-        f"{_st('tetrahedral_3d_simplicial')}: 3D Coulomb + Wigner quartet symmetry cuts median error from `92.7%` to `59.9%`; discrete shell steps remain |"
+        f"{_st('tetrahedral_3d_simplicial')}: 3D Coulomb + Wigner quartet symmetry cuts median error from `{_fmt_fixed(_m(t3d_qbeta['legacy_1d_ruled']['median_abs_rel_err']) * HUNDRED, 1)}%` to `{_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}%`; discrete shell steps remain |"
     )
 
     # ── Category 5: Alpha-decay Gamow WKB & 1,051 derived Q_alpha ────────────
@@ -1333,9 +1336,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| **3D $q$-Tetrahedral + Equatorial Belt (`28,50,82,126`, self-consistent)** | `N = {t3d_qa_n}` & `212Po` | "
         f"**`{int(t3d_qa_m['exothermic'])}/{t3d_qa_n}`** (`{int(aqi_3dh['exothermic_count'])}` sharp; `212Po`: **Yes**) | "
         f"`212Po`: **`+{_fmt_fixed(_m(t3d_kink['212Po_Q_alpha_belt_sharp_MeV']), 2)}`** vs `+{_fmt_fixed(_m(t3d_kink['212Po_Q_alpha_AME_MeV']), 2)} MeV` | "
-        f"`212Po`: **`-6.9%`** (med $\\delta\\Delta B={_fmt_fixed(_m(aqi_3do['median_delta_dB_MeV']), 2, signed=True)}/{_fmt_fixed(_m(aqi_3dh['median_delta_dB_MeV']), 2, signed=True)}\\;\\mathrm{{MeV}}$) | "
+        f"`212Po`: **`{_fmt_fixed((_m(t3d_kink['212Po_Q_alpha_belt_sharp_MeV']) - _m(t3d_kink['212Po_Q_alpha_AME_MeV'])) / _m(t3d_kink['212Po_Q_alpha_AME_MeV']) * HUNDRED, 1, signed=True)}%`** (med $\\delta\\Delta B={_fmt_fixed(_m(aqi_3do['median_delta_dB_MeV']), 2, signed=True)}/{_fmt_fixed(_m(aqi_3dh['median_delta_dB_MeV']), 2, signed=True)}\\;\\mathrm{{MeV}}$) | "
         f"`{_fmt_ppq(abs(_m(t3d_kink['212Po_Q_alpha_belt_sharp_MeV']) - _m(t3d_kink['212Po_Q_alpha_AME_MeV'])) / _m(t3d_kink['212Po_Q_alpha_AME_MeV']))}` | "
-        f"{_st('tetrahedral_3d_simplicial')}: $\\delta B_\\alpha={_fmt_fixed(_m(aqi_3dh['delta_B_alpha_MeV']), 2, signed=True)}\\;\\mathrm{{MeV}}$; closed $m_K=2(K+1)$ hoop locks `208Pb` (`-4.75 MeV`) & restores `212Po` `+8.44 MeV` kink |"
+        f"{_st('tetrahedral_3d_simplicial')}: $\\delta B_\\alpha={_fmt_fixed(_m(aqi_3dh['delta_B_alpha_MeV']), 2, signed=True)}\\;\\mathrm{{MeV}}$; closed $m_K=2(K+1)$ hoop locks `208Pb` (`{_fmt_fixed(_m(t3d_kink['208Pb_Q_alpha_belt_sharp_MeV']), 2, signed=True)} MeV`) & restores `212Po` `{_fmt_fixed(_m(t3d_kink['kink_212Po_minus_208Pb_AME_MeV']), 2, signed=True)} MeV` kink |"
     )
 
     part_c_by_nuc = {h["nuclide"]: h for h in ad["part_c_derived_qalpha_benchmark"]["heavy_emitters"]}
@@ -2018,6 +2021,76 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     if unreplaced_d:
         errors.append(f"unreplaced dashboard placeholders: {', '.join(sorted(set(unreplaced_d)))}")
 
+    # ── Headline values for prose (HEADLINES_REL) ─────────────────────────────
+    # The same mpf values the tables above render, so prose that reads them
+    # cannot drift from ACCURACY.md. Relative errors are magnitudes in the unit
+    # their key names (pct, ppm, ppb); sigmas are |pull|.
+    def _hv(x: Any) -> str:
+        return mp.nstr(_m(x), 20, strip_zeros=False)
+
+    def _abs_ppb(key: str) -> mpf:
+        return abs(_m(obs[key]["rel_ppb"]))
+
+    t3d_all_b = t3d_bands["All_measured_A_ge_2"]
+    po212_q = _m(t3d_kink["212Po_Q_alpha_belt_sharp_MeV"])
+    po212_ame = _m(t3d_kink["212Po_Q_alpha_AME_MeV"])
+    _HEADLINES.clear()
+    _HEADLINES.update({
+        "m_tau_over_m_e_pred": _hv(mtau_pred),
+        "m_tau_over_m_e_err_pct": _hv(abs(mtau_rel_cod) * HUNDRED),
+        "m_tau_over_m_e_err_ppm": _hv(abs(mtau_rel_cod) * TEN_6),
+        "m_mu_err_pct": _hv(_abs_ppb("m_mu_MeV") / TEN_9 * HUNDRED),
+        "m_mu_err_ppb": _hv(_abs_ppb("m_mu_MeV")),
+        "mk_over_mpi_err_pct": _hv(_abs_ppb("mk_over_mpi") / TEN_9 * HUNDRED),
+        "mk_over_mpi_err_ppb": _hv(_abs_ppb("mk_over_mpi")),
+        "delta_m_np_err_pct": _hv(_abs_ppb("delta_m_np_MeV") / TEN_9 * HUNDRED),
+        "m_n_err_ppm": _hv(_abs_ppb("m_n_MeV") / TEN_3),
+        "alpha_inv_form_b_pred": _hv(obs["alpha_em_inv_form_b"]["pred"]),
+        "alpha_inv_form_c_pred": _hv(obs["alpha_em_inv_form_c_bloch_b3"]["pred"]),
+        "alpha_inv_form_b_err_ppb": _hv(_abs_ppb("alpha_em_inv_form_b")),
+        "alpha_inv_form_c_err_ppb": _hv(_abs_ppb("alpha_em_inv_form_c_bloch_b3")),
+        "alpha_inv_form_b_sigma": _hv(abs(_m(obs["alpha_em_inv_form_b"]["pull_exp"]))),
+        "alpha_inv_form_c_sigma": _hv(abs(_m(obs["alpha_em_inv_form_c_bloch_b3"]["pull_exp"]))),
+        "v_weak_err_ppb": _hv(abs(vew_ppb)),
+        "v_weak_sigma": _hv(abs(vew_pull)),
+        "he4_binding_err_pct": _hv(abs((b4_m3a - b4_ame) / b4_ame) * HUNDRED),
+        "binding_3d_n_nuclides": int(t3d_all_b["count"]),
+        "binding_3d_median_err_pct": _hv(_m(t3d_all_b["median_abs_rel_err_3d_cas"]) * HUNDRED),
+        "binding_3d_mean_err_pct": _hv(_m(t3d_all_b["mean_abs_rel_err_3d_cas"]) * HUNDRED),
+        "fusion_n_exothermic": int(t3d_fusion["exothermic_3d_beta"]),
+        "fusion_n_reactions": int(t3d_fusion["n_reactions"]),
+        "po212_qalpha_err_pct": _hv(abs((po212_q - po212_ame) / po212_ame) * HUNDRED),
+        "beta_composite_n": int(t3d_qbeta["n_composite_transitions"]),
+        "beta_composite_median_err_pct": _hv(_m(t3d_qbeta["zero_fit_3d_beta_coulomb"]["median_abs_rel_err"]) * HUNDRED),
+        "alpha_emitters_n": int(t3d_qalpha["n_alpha_emitters"]),
+        # Signed residuals (prediction minus measurement), for tables that quote a sign.
+        "m_tau_over_m_e_rel_ppm": _hv(mtau_rel_cod * TEN_6),
+        "m_tau_over_m_e_pull": _hv(mtau_pull_cod),
+        "m_tau_over_m_e_pull_pdg2024": _hv(mtau_pull_p24),
+        "m_mu_rel_ppb": _hv(obs["m_mu_MeV"]["rel_ppb"]),
+        "m_mu_pull": _hv(obs["m_mu_MeV"]["pull_exp"]),
+        "mk_over_mpi_pred": _hv(obs["mk_over_mpi"]["pred"]),
+        "mk_over_mpi_rel_ppb": _hv(obs["mk_over_mpi"]["rel_ppb"]),
+        "mk_over_mpi_pull": _hv(obs["mk_over_mpi"]["pull_exp"]),
+        "alpha_inv_form_b_rel_ppb": _hv(obs["alpha_em_inv_form_b"]["rel_ppb"]),
+        "alpha_inv_form_b_pull": _hv(obs["alpha_em_inv_form_b"]["pull_exp"]),
+        "alpha_inv_form_c_rel_ppb": _hv(obs["alpha_em_inv_form_c_bloch_b3"]["rel_ppb"]),
+        "alpha_inv_form_c_pull": _hv(obs["alpha_em_inv_form_c_bloch_b3"]["pull_exp"]),
+        "v_weak_pred_GeV": _hv(vew_pred),
+        "v_weak_rel_ppb": _hv(vew_ppb),
+        "v_weak_pull": _hv(vew_pull),
+        "q_beta_t3_rel_pct": _hv(_m(obs["q_beta_base_MeV"]["rel_ppb"]) / TEN_9 * HUNDRED),
+        "delta_m_np_rel_pct": _hv(_m(obs["delta_m_np_MeV"]["rel_ppb"]) / TEN_9 * HUNDRED),
+        "m_n_rel_ppm": _hv(_m(obs["m_n_MeV"]["rel_ppb"]) / TEN_3),
+        "ruled_trace_2h_binding_keV": _hv(b2_gg * TEN_3),
+        "ruled_trace_2h_rel_pct": _hv((b2_gg - b2_ame) / b2_ame * HUNDRED),
+        # 9-strand free-neutron row: Conditional on C9-F, C9-H, C9-Lambda, scale selected.
+        "q_beta_nine_strand_pred_MeV": _hv(n9_pred),
+        "q_beta_nine_strand_exp_MeV": _hv(n9_exp),
+        "q_beta_nine_strand_err_pct": _hv(abs(n9_rel) * HUNDRED),
+        "q_beta_nine_strand_delta_m_np_err_pct": _hv(abs(n9_dm_rel) * HUNDRED),
+    })
+
     return rendered, dashboard, errors
 
 
@@ -2039,6 +2112,27 @@ def dashboard_manifest() -> str:
         "});\n"
     )
 
+
+
+_HEADLINES: dict[str, Any] = {}
+
+
+def headlines_json() -> str:
+    """HEADLINES_REL, from the values the last render_all() computed (deterministic)."""
+    doc = {
+        "computation": "accuracy-headlines",
+        "description": (
+            "Headline accuracy values quoted in prose (the introduction's key results), "
+            "GENERATED by scripts/generate-accuracy-scorecard.py --write from the same "
+            "upstream witnesses and arithmetic as ACCURACY.md. Do not edit by hand; "
+            "--check fails when it drifts. Relative errors are magnitudes in the unit "
+            "the key names; *_sigma keys are |pull| against the experimental sigma."
+        ),
+        "scriptFile": "scripts/generate-accuracy-scorecard.py",
+        "allPassed": True,
+        "data": dict(sorted(_HEADLINES.items())),
+    }
+    return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 
 _MEV_OVERPREC_RE = re.compile(
     r"(?<![0-9A-Za-z_.])([0-9]+\.[0-9]+)(?:\([0-9]+\))?\s*"
@@ -2263,7 +2357,7 @@ def run_check(root: Path, qa_report: bool = False, html_out: Path | None = None)
             errors.append(f"{ACCURACY_REL} does not exist on disk (run `--write`)")
         elif acc_path.read_text(encoding="utf-8") != rendered:
             errors.append(f"{ACCURACY_REL} is out of date with upstream witnesses/template (run `python3 scripts/generate-accuracy-scorecard.py --write`)")
-        for rel, want in ((DASHBOARD_MD_REL, dashboard), (DASHBOARD_TS_REL, dashboard_manifest())):
+        for rel, want in ((DASHBOARD_MD_REL, dashboard), (DASHBOARD_TS_REL, dashboard_manifest()), (HEADLINES_REL, headlines_json())):
             p = root / rel
             if not p.is_file():
                 errors.append(f"{rel} does not exist on disk (run `--write`)")
@@ -2346,6 +2440,8 @@ def run_selftest() -> int:
         dash_md.parent.mkdir(parents=True, exist_ok=True)
         dash_md.write_text(dashboard, encoding="utf-8")
         (td / DASHBOARD_TS_REL).write_text(dashboard_manifest(), encoding="utf-8")
+        (td / HEADLINES_REL).parent.mkdir(parents=True, exist_ok=True)
+        (td / HEADLINES_REL).write_text(headlines_json(), encoding="utf-8")
         (td / README_REL).write_text(
             "# QOU\n\n| **Observational scorecard** | [ACCURACY.md](ACCURACY.md) |\n",
             encoding="utf-8",
@@ -2452,7 +2548,8 @@ def main() -> int:
             print(f"wrote {ACCURACY_REL} ({len(rendered.splitlines())} lines, {len(rendered)} bytes)")
             (REPO_ROOT / DASHBOARD_MD_REL).write_text(dashboard, encoding="utf-8")
             (REPO_ROOT / DASHBOARD_TS_REL).write_text(dashboard_manifest(), encoding="utf-8")
-            print(f"wrote {DASHBOARD_MD_REL} and {DASHBOARD_TS_REL}")
+            (REPO_ROOT / HEADLINES_REL).write_text(headlines_json(), encoding="utf-8")
+            print(f"wrote {DASHBOARD_MD_REL}, {DASHBOARD_TS_REL} and {HEADLINES_REL}")
         if html_path is not None and not args.check:
             html_doc = markdown_to_standalone_html(rendered)
             html_hyg = check_hygiene(html_doc, str(html_path))
