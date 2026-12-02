@@ -2590,3 +2590,12 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight
 import QOU.Transcendental.StandardModel.KoideQVersionReal
+-- Unified milestone qou-ifwe (qou-6rl2) & MathlibExt 8->0 transcendental sweep:
+import MathlibExt.Electrical.ConstructiveStrataClassification
+import MathlibExt.BesselAiry
+import MathlibExt.MultipleZeta
+import QOU.Transcendental.MathlibExt.BesselAiryReal
+import QOU.Transcendental.MathlibExt.CitedLatticeCountsReal
+import QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking
+import QOU.Transcendental.MathlibExt.NeumannChernSimonsRogers
+import QOU.Transcendental.MathlibExt.MultipleZetaSum

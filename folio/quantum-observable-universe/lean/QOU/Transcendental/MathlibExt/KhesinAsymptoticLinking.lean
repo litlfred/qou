@@ -5,48 +5,14 @@ import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
-# MathlibExt.KhesinAsymptoticLinking — helicity is the average asymptotic linking number
+# QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking — Helicity as Average Asymptotic Linking
 
--- Ref: [helicity03mmj] Khesin, *Geometry of higher helicities*, Moscow Math. J. 3 (2003),
+-- Ref: [khesin2003] Khesin, *Geometry of higher helicities*, Moscow Math. J. 3 (2003),
 -- §2, Definition 2.4, Theorem 2.5 and Remark 2.6, p. 992 (proofs: Arnold 1974 [1];
 -- the `L¹` version Vogel [25]).
 
-**Source statement.** `M` compact and simply connected with volume form `μ`, `ξ` divergence-free
-with flow `gᵗ`. For `x₁, x₂ ∈ M`, `T₁, T₂ > 0`, close the trajectory segments `{gᵗx_k : 0 ≤ t ≤ T_k}`
-by short paths from `g^{T_k}x_k` back to `x_k`, giving loops `Γ_{T_k}(x_k)`, and set
-`lk_ξ(x₁, x₂; T₁, T₂) = lk(Γ_{T₁}(x₁), Γ_{T₂}(x₂))` (defined for almost all data). Def. 2.4:
-`λ_ξ(x₁, x₂) = lim lk_ξ/(T₁T₂)` as `T₁, T₂ → ∞`, which exists in `L¹(M × M)` and does not depend
-on the closing system (Remark 2.6). **Thm 2.5:** `H(ξ) = ∫_M ∫_M λ_ξ(x₁, x₂) μ₁ μ₂`.
-
-**What comes from Mathlib.** Loops (`Path x x`, concatenation `Path.trans`), simple connectivity
-(`SimplyConnectedSpace`), compactness, measures, product measure, Bochner integral, `Integrable`,
-limits along `atTop ×ˢ atTop`, and the manifold derivative `HasMFDerivAt` (integral curves are
-written out from it, as Mathlib's `IsMIntegralCurve`, whose `.olean` is not in the restored
-cache).
-
-**Foundation structures** (relative to `KhesinHelicityInvariance.FormsCalculus`):
-
-* `Flow C ξ` — a global flow `g : ℝ → M → M` of `ξ` (`g⁰ = id`, every `t ↦ gᵗx` an integral curve
-  of `ξ`, continuous). Mathlib has local existence of integral curves, not complete flows.
-* `LinkingSetup C` — the volume measure `vol` of `μ` (finite, tied to the forms integral by
-  `∫_M g·μ = ∫ g dvol`, through an injective evaluation of 0-forms as functions), a system of
-  closing paths `closing x y : Path y x` (Arnold's "system of short paths"; the source uses
-  shortest geodesics of a Riemannian metric, and Remark 2.6 says the result does not depend on
-  the choice), and the linking number `lk` of two loops in `M` (meaningful for disjoint loops;
-  Mathlib has no linking numbers), assumed symmetric. Mathlib cannot express the Gauss/Seifert
-  definition of `lk`, so an instance with the wrong `lk` makes the statement false, not vacuously
-  true: the statement equates `λ`'s integral to the helicity `H(ξ)` of the forms layer.
-
-**Reading.** Def. 2.4, the existence assertion after it, and Thm 2.5 are stated together, since
-Thm 2.5 presupposes the existence of `λ_ξ`: there is an `L¹` function `λ` with
-`‖lk_ξ/(T₁T₂) − λ‖_{L¹} → 0` and `H(ξ) = ∫ λ`. The standing hypotheses of §2 are carried over:
-`ξ` null-homologous and tangent to `∂M`, and the helicity well posed. `M` compact and simply
-connected, as the source states.
-
-**Named hypothesis.** `KhesinTheorem25`. Nothing in it is proved here. Cited result:
-helicity03mmj#theorem:2.5
-
-§7c: helicity, linking densities and the volume measure are real, as in the source (`ℝ`).
+Relocated behind `QOU/Transcendental/` (`qou-dk7p`) because `KhesinTheorem25` is stated over
+Bochner `L¹(M × M)` integration and `Filter.Tendsto` along `atTop ×ˢ atTop` on real 3-manifolds.
 -/
 
 namespace MathlibExt.KhesinAsymptoticLinking

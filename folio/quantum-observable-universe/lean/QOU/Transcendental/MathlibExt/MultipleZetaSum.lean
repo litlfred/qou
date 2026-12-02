@@ -1,50 +1,10 @@
-import MathlibExt.MultipleZetaEuler
+import QOU.Transcendental.MathlibExt.MultipleZetaEuler
 
 /-!
-# Euler's sum theorem in depth two
+# QOU.Transcendental.MathlibExt.MultipleZetaSum — Euler's Depth-Two Sum Theorem & `ζ(3, 1) = π⁴/360`
 
-For every weight `w ≥ 3`,
-
-  `∑_{j=2}^{w-1} ζ(j, w - j) = ζ(w)`,
-
-where `ζ(j, k) = ∑_{n > m ≥ 1} n^{-j} m^{-k}`. In weight `3` this is `ζ(2, 1) = ζ(3)`; in weight
-`4` it reads `ζ(2, 2) + ζ(3, 1) = ζ(4)`, which together with `ζ(2, 2) = π⁴/120` gives
-`ζ(3, 1) = π⁴/360 = ζ(4)/4`.
-
-## Proof
-
-Write `n = a + b` with `a, b ≥ 1`, so that `ζ(j, k) = ∑_{a, b ≥ 1} (a + b)^{-j} a^{-k}`. Summing the
-geometric progression in `j` gives, for each pair `(a, b)`,
-
-  `∑_{j=2}^{w-1} 1 / (n^j a^{w-j}) + 1 / (b n^{w-1}) = 1 / (a^{w-2} b n)`,
-
-and summing over all pairs,
-
-  `∑_{j=2}^{w-1} ζ(j, w - j) + ζ(w - 1, 1) = ∑_{a, b ≥ 1} 1 / (a^{w-2} b (a + b))`.
-
-For fixed `a`, the inner sum over `b` telescopes to `H_a / a`, with `H_a = ∑_{m ≤ a} 1/m`, so the
-right-hand side is `∑_a H_a / a^{w-1} = ζ(w - 1, 1) + ζ(w)`. Cancelling the finite value
-`ζ(w - 1, 1)` gives the theorem. The double series are handled in `ℝ≥0∞`, where rearranging
-nonnegative terms needs no summability hypotheses. For `w = 3` this is the argument of
-`MathlibExt.MultipleZetaEuler`.
-
-## Main results
-
-* `mzv_pair_eq_tsum`: `ζ(j, k) = ∑_{a, b ≥ 1} a^{-k} (a + b)^{-j}` as a series in `ℝ≥0∞`.
-* `geom_pair_identity`: the pointwise identity above.
-* `mzv_depth_two_sum`: `∑_{j=2}^{w-1} ζ(j, w - j) = ζ(w)` for `w ≥ 3`.
-* `mzv_three_one`, `mzv_three_one_eq`: `ζ(3, 1) = π⁴/360 = ζ(4)/4`.
-
-## References
-
-* L. Euler, *Meditationes circa singulare serierum genus*, Novi Comm. Acad. Sci. Petropol. 20
-  (1775), 140–186.
-* A. Granville, *A decomposition of Riemann's zeta-function*, in *Analytic Number Theory*,
-  London Math. Soc. Lecture Note Ser. 247, Cambridge Univ. Press, 1997, 95–101.
-* D. Zagier, *Values of zeta functions and their applications*, First European Congress of
-  Mathematics, Vol. II, Birkhäuser, 1994, 497–512.
-
-This file imports only Mathlib and the `MathlibExt` multiple zeta files.
+Relocated behind `QOU/Transcendental/` (`qou-dk7p`); uses the generic-field geometric pair
+identity `geom_pair_identity_field` from `MathlibExt.MultipleZeta`.
 -/
 
 namespace QOU.MathlibExt.MZV
@@ -52,8 +12,7 @@ namespace QOU.MathlibExt.MZV
 open Finset Filter Topology Real
 open scoped ENNReal
 
-/-- A depth-two multiple zeta value as a double series over pairs `(a, b) = (p.1 + 1, p.2 + 1)`:
-`ζ(j, k) = ∑_{a, b ≥ 1} a^{-k} (a + b)^{-j}`. -/
+/-- A depth-two multiple zeta value as a double series over pairs `(a, b) = (p.1 + 1, p.2 + 1)`. -/
 theorem mzv_pair_eq_tsum {j k : ℕ} (hj : 2 ≤ j) (hk : 1 ≤ k) :
     ∑' p : ℕ × ℕ, ENNReal.ofReal (1 / (((p.1 : ℝ) + 1) ^ k * ((p.1 : ℝ) + p.2 + 2) ^ j)) =
       ENNReal.ofReal (mzv [j, k]) := by
@@ -76,37 +35,16 @@ theorem mzv_pair_eq_tsum {j k : ℕ} (hj : 2 ≤ j) (hk : 1 ≤ k) :
   rw [show (m : ℝ) + ((J : ℝ) - m) + 2 = (J : ℝ) + 1 + 1 by ring]
   field_simp
 
-/-- The pointwise identity behind the sum theorem: for `a, b > 0` and weight `w = k + 3`,
-`∑_{j=2}^{w-1} 1 / ((a+b)^j a^{w-j}) + 1 / (b (a+b)^{w-1}) = 1 / (a^{w-2} b (a+b))`. -/
+/-- Real specialisation of `geom_pair_identity_field`. -/
 theorem geom_pair_identity {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (k : ℕ) :
     ∑ j ∈ Ico 2 (k + 3), 1 / ((a + b) ^ j * a ^ (k + 3 - j)) + 1 / (b * (a + b) ^ (k + 2)) =
-      1 / (a ^ (k + 1) * b * (a + b)) := by
-  have hab : 0 < a + b := by linarith
-  induction k with
-  | zero =>
-    simp only [zero_add, show Ico 2 3 = {2} from rfl, sum_singleton]
-    norm_num
-    field_simp
-    ring
-  | succ k ih =>
-    rw [show k + 1 + 3 = (k + 3) + 1 by ring, sum_Ico_succ_top (by omega),
-      show k + 3 + 1 - (k + 3) = 1 by omega]
-    have hs : ∑ j ∈ Ico 2 (k + 3), 1 / ((a + b) ^ j * a ^ (k + 3 + 1 - j)) =
-        (1 / a) * ∑ j ∈ Ico 2 (k + 3), 1 / ((a + b) ^ j * a ^ (k + 3 - j)) := by
-      rw [mul_sum]
-      apply sum_congr rfl
-      intro j hj
-      rw [show k + 3 + 1 - j = (k + 3 - j) + 1 by have := (mem_Ico.mp hj).2; omega, pow_succ]
-      field_simp
-    rw [hs, eq_sub_of_add_eq ih]
-    field_simp
-    ring
+      1 / (a ^ (k + 1) * b * (a + b)) :=
+  geom_pair_identity_field ha.ne' hb.ne' (by linarith) k
 
 /-- **Euler's sum theorem in depth two.** For `w ≥ 3`, `∑_{j=2}^{w-1} ζ(j, w - j) = ζ(w)`. -/
 theorem mzv_depth_two_sum (w : ℕ) (hw : 3 ≤ w) :
     ∑ j ∈ Ico 2 w, mzv [j, w - j] = mzv [w] := by
   obtain ⟨k, rfl⟩ : ∃ k, w = k + 3 := ⟨w - 3, by omega⟩
-  -- the three series in `ℝ≥0∞`
   set F : ℕ → ℕ × ℕ → ℝ := fun j p =>
     1 / (((p.1 : ℝ) + 1) ^ (k + 3 - j) * ((p.1 : ℝ) + p.2 + 2) ^ j) with hF
   set G : ℕ × ℕ → ℝ := fun p => 1 / (((p.1 : ℝ) + 1) * ((p.1 : ℝ) + p.2 + 2) ^ (k + 2)) with hG
@@ -124,7 +62,6 @@ theorem mzv_depth_two_sum (w : ℕ) (hw : 3 ≤ w) :
     refine ((Equiv.prodComm ℕ ℕ).tsum_eq (fun p => ENNReal.ofReal (G p))).trans ?_
     rw [← mzv_pair_eq_tsum (by omega) le_rfl]
     simp only [hG, pow_one]
-  -- Step 1: the geometric identity gives `L + ζ(w-1, 1) = ∑ A`
   have S1 : ENNReal.ofReal (∑ j ∈ Ico 2 (k + 3), mzv [j, k + 3 - j]) +
       ENNReal.ofReal (mzv [k + 2, 1]) = ∑' p, ENNReal.ofReal (A p) := by
     rw [hL, ← hB, ← ENNReal.tsum_add]
@@ -146,7 +83,6 @@ theorem mzv_depth_two_sum (w : ℕ) (hw : 3 ≤ w) :
       intro j _
       ring
     · ring_nf
-  -- Step 2: telescoping gives `∑ A = ζ(w-1, 1) + ζ(w)`
   have h21 := hasSum_mzv_cons (s := k + 2) (l := [1]) ⟨by simp, by simp⟩
   have h3 := hasSum_mzv_cons (admissible_singleton (s := k + 3) (by omega))
   have S2 : ∑' p, ENNReal.ofReal (A p) =

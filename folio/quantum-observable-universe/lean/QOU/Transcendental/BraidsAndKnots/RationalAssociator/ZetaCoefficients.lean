@@ -1,4 +1,4 @@
-import MathlibExt.MultipleZetaSum
+import QOU.Transcendental.MathlibExt.MultipleZetaSum
 
 /-!
 # The coefficients of the explicit rational associators as zeta values

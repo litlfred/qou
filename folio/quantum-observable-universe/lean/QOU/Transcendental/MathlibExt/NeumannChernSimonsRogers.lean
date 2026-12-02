@@ -4,52 +4,13 @@ import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Fin.Tuple.Basic
 
 /-!
-# MathlibExt.NeumannChernSimonsRogers — Neumann's simplicial formula for the complex volume
+# QOU.Transcendental.MathlibExt.NeumannChernSimonsRogers — Neumann's Simplicial Complex Volume
 
--- Ref: [cspaper] Neumann, *Combinatorics of triangulations and the Chern–Simons invariant for
+-- Ref: [neumann-cspaper] Neumann, *Combinatorics of triangulations and the Chern–Simons invariant for
 -- hyperbolic 3-manifolds*, Topology '90 (de Gruyter 1992), §1, Theorem 1 (proof §3).
 
-`M` is an oriented complete hyperbolic 3-manifold with `h` cusps and an ideal triangulation
-`M = Δ₁ ∪ … ∪ Δ_n` with shape parameters `z⁰_j`; `V(M) = Vol(M) + i·CS(M)` is defined mod `iπ²ℤ`
-(Meyerhoff's CS for cusped `M`). The consistency and cusp relations read `U Z⁰ = πi d` with `U`
-an integral `(n + 2h) × 2n` matrix, `d ∈ ℤ^{n+2h}`, `Z⁰ = (log z⁰_j, log(1 − z⁰_j))`.
-
-**Theorem 1.** For every `c = (c′, c″) ∈ ℂ^{2n}` with `U c = d` there is `α = α(c)` such that for
-every hyperbolic Dehn surgery `M′` (shapes `z_ν`, added geodesics of complex length `λ_j`,
-`λ_j = 0` at unfilled cusps)
-`V(M′) ≡ α − (π/2) Σ_j λ_j − i Σ_ν (R(z_ν) − (iπ/2)(c′_ν log(1 − z_ν) − c″_ν log z_ν))`
-mod `iπ²ℤ`; if `c ∈ ℝ^{2n}` then `α` is purely imaginary, and if `c ∈ ℚ^{2n}`, `α ∈ iπ²ℚ`.
-
-**Defined explicitly here.** The dilogarithm on `ℂ ∖ [1, ∞)` as
-`Li₂(z) = −∫₀¹ log(1 − sz)/s ds` (the source's `−∫₀^z log(1 − t)/t dt` along the segment, which
-avoids `[1, ∞)`; principal `log`, the source's "standard branch on `ℂ − (−∞, 0]`", §2), and the
-Rogers dilogarithm `R(z) = ½ log z log(1 − z) + Li₂(z)`. For `Im z > 0` (positively oriented
-tetrahedra) `z`, `1 − z` lie in the slit plane, so this is the source's branch.
-
-**Foundation structures** (Mathlib has no hyperbolic 3-manifolds, ideal triangulations, volume,
-Chern–Simons invariant or Dehn surgery):
-
-* `IdealTriangulatedCusped` — the combinatorial/geometric data of `M`: `n`, `h`, shapes `z⁰`
-  with `Im z⁰ > 0`, the integral gluing matrix `U` and vector `d` with `U Z⁰ = πi d`, and the
-  invariants `Vol(M) > 0`, `CS(M) ∈ ℝ`.
-* `DehnSurgery` — one hyperbolic Dehn surgery `M′`: deformed shapes `z` (`Im z > 0`) still
-  satisfying the `n` edge-consistency rows of `U Z = πi d`, the complex lengths `λ_j`, a flag for
-  which cusps are filled (`λ_j = 0` otherwise), and `Vol(M′) > 0`, `CS(M′)`.
-* `SurgerySpace` — the set of hyperbolic Dehn surgeries on `M`; it contains `M` itself (no cusp
-  filled, shapes `z⁰`, `V(M′) = V(M)`). This rules out the vacuous instance (empty set) and
-  makes `α` determined: `alpha_determined` proves `α ≡ V(M) + iΣ(…)(z⁰)` mod `iπ²ℤ`.
-
-Statements are relative to any instance of these structures. Degenerate instances (with invariants
-not those of a hyperbolic manifold) make `NeumannTheorem1` false, not vacuously true.
-
-**Named hypothesis.** `NeumannTheorem1`. Cited result: cspaper#theorem:1
-
-**Reading.** `λ_j` is defined only mod `2πi` (torsion mod `2π`), and `(π/2)·2πi = iπ²`, so the
-formula is consistent mod `iπ²ℤ`; the "moreover" clauses are read on that class (`Re α = 0` is
-well defined; `α ∈ iπ²ℚ` means some representative is). No source error found.
-
-§7c: complex volume, shapes and logarithms live in `ℂ`; the gluing data are integral (`ℤ`) as in
-the source.
+Relocated behind `QOU/Transcendental/` (`qou-dk7p`) because `dilog`, `rogers`, `logVec`, and
+`ModIPiSq` use `Complex.log`, `Real.pi`, and `intervalIntegral` over `ℂ`.
 -/
 
 namespace MathlibExt.NeumannChernSimonsRogers
