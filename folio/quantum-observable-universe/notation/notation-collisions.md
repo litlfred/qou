@@ -167,7 +167,7 @@ third is the observable.
 |---|---|---|---|
 | $\mathcal{M}(K)$ | the **endomorphism** of the knot object | $\mathrm{End}_{\mathbf{C}}(X_K)$, i.e. $X_K \to X_K$ | **mass endomorphism** |
 | $\Phi_{\mathrm{mass}}(\beta)$ | the **Hecke mass element** | an element of $H_n(R, q)$ | **Hecke mass element** (never "endomorphism") |
-| $\mathfrak{m}(\varrho)$ | the observable mass | a scalar $\lvert\mathrm{tr}_M(\rho(\beta))\rvert\cdot\mathrm{VolDensity} \in \mathbb{R}$ | **categorical mass functional** |
+| $\mathfrak{m}(\varrho)$ | the observable mass | a scalar from $\lvert\mathrm{tr}_M(\rho(\beta))\rvert$ ($\mathrm{VolDensity}$ in relative binding ratios; $\mathrm{Vol}(4_1)/\hbar_q^2$ carrier on nucleons) | **categorical mass functional** |
 
 - **Reserve "mass endomorphism" for $\mathcal{M}(K)$.** It is a genuine
   endomorphism only in the Reshetikhin–Turaev **long-knot (1–1 tangle)** sense

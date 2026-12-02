@@ -83,7 +83,7 @@ const RULES: { criterion: string; re: RegExp }[] = [
   },
   {
     criterion: "commentary-corpus-history",
-    re: /\bearlier\s+(?:statements?|formulations?|versions?|drafts?|wording)\b|\bpreviously\s+(?:stated|written|read|said|claimed|recorded)\b|\b(?:was|were|is)\s+(?:since\s+)?(?:corrected|retracted)\b|\bretraction\b|\bsuperseded\s+(?:by|wording|value)\b|\bold\s+wording\b|\bthis\s+(?:block|paragraph|definition)\s+(?:used\s+to|previously|once)\b/i,
+    re: /\bearlier\s+(?:statements?|formulations?|versions?|drafts?|wording)\b|\b(?:improving\s+on|replacing|compared\s+with)\s+an\s+earlier\s+(?:[\w-]+\s+){0,4}(?:chain|model|ansatz|calculation|treatment|pass|attempt|sweep|table|formulation|version|draft|approximation|prototype)\b(?!\s+(?:of|by|in|due\s+to)\b)|\bin\s+an\s+earlier\s+(?:one-dimensional\s+|two-dimensional\s+)?(?:chain|model|ansatz|calculation|treatment|pass|attempt|sweep|table|approximation|prototype)\b(?!\s+(?:of|by|in|due\s+to)\b)|\bthe\s+older\s+(?:muon\s+)?relation\b|\b(?:deprecated|superseded)\s+(?:model|chain|ansatz|formula|wrapper|pin|prototype)\b|\bpreviously\s+(?:stated|written|read|said|claimed|recorded)\b|\b(?:was|were|is)\s+(?:since\s+)?(?:corrected|retracted)\b|\bretraction\b|\bsuperseded\s+(?:by|wording|value)\b|\bold\s+wording\b|\bthis\s+(?:block|paragraph|definition)\s+(?:used\s+to|previously|once)\b/i,
   },
   {
     criterion: "commentary-repo-ref",

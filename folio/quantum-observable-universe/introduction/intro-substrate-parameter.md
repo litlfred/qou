@@ -46,10 +46,10 @@ $$
 $$
 
 where $\mathrm{Vol}(4_1)$ is the hyperbolic volume of the
-figure-eight knot complement and $F_{\mathrm{Bor}}$ is the Borromean
+figure-eight knot complement, $F_{\mathrm{Bor}}$ is the Borromean
 observable of the proton's braid word
-([Borromean observable](#def:f-bor-borromean-observable)). The older
-relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$ is kept as a
+([Borromean observable](#def:f-bor-borromean-observable)), and the factor $2$ and integer $12$ enter as structural readings rather than proved derivations. The figure-eight
+calibration relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$ is recorded as a
 labelled alternative calibration, not a derivation
 ([calibration inputs](#rem:calibration-inputs)). The volume comes from the connector
 $g = \mu e^{-1}$, the braid that turns the electron into the muon. Used as
@@ -67,7 +67,7 @@ action in the step $\hbar_q$ of the $q$-difference. Written instead in
 $\ln q$, the same leading term is the quantum-dilogarithm (Stokes) form
 $\mathrm{Vol}(4_1)\,q/(\ln q)^{2}$. The carrier sums the same data over the
 lattice of steps, the Stokes form integrates it, and the two differ by the
-Euler–Maclaurin factor $\widehat{A}(\ln q)^{2}$, whose first term is
-$\tfrac{1}{12}$. Which of them truncates cleanly is an open derivation
+Euler–Maclaurin factor $\widehat{A}(\ln q)^{2}$, whose first correction has
+coefficient $-\tfrac{1}{12}$. Which of them truncates cleanly is an open derivation
 ([two carriers](#rem:cal2-carrier-stokes-relation)). The calibration is
 discussed below.

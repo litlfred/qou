@@ -52,9 +52,26 @@ describe("negative-voice-audience-audit", () => {
       expect(hits.some((h) => h.sub === "agent-to-coder" && h.result === "fail")).toBe(true);
       expect(hits.some((h) => h.criterion === "voice-agent-audit-update" && h.result === "warn")).toBe(true);
 
-      // Ordinary mathematical "ruled out" must NOT false-positive as internal ruling jargon.
+      // Ordinary mathematical "ruled out" and cited external historical models must NOT false-positive.
       writeFileSync(md, "A three-dimensional self-dual representation is ruled out by Frobenius--Schur parity.\n");
       expect(scanNarrativeBlock(md, { audienceOverride: ["mathematician"] })).toEqual([]);
+
+      writeFileSync(
+        md,
+        "Unlike Thomson's earlier vortex-atom model \\cite{thomson1867vortexatoms}, closed braids act over $\\mathbb{Q}(q)$.\n",
+      );
+      expect(scanNarrativeBlock(md, { audienceOverride: ["physicist"] })).toEqual([]);
+
+      // Self-referential older/superseded failures of the current paper MUST fail.
+      writeFileSync(
+        md,
+        "Three-dimensional routing binds helium-4, improving on an earlier one-dimensional chain that under-predicted heavy binding by 69%.\n",
+      );
+      expect(
+        scanNarrativeBlock(md, { audienceOverride: ["physicist"] }).some(
+          (h) => h.sub === "agent-to-editor" && h.result === "fail",
+        ),
+      ).toBe(true);
     });
   });
 

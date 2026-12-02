@@ -82,8 +82,8 @@ an $n$-strand braid is normalised by $\delta^{\,n-1}$. The additivity therefore 
 loop factor; precisely,
 additivity holds iff $\delta = 1$, which is excluded for $q > 1$. Two modelling inputs remain named rather than
 derived: that the aether assembly amplitude is the Markov trace (a citable Jones theorem, carried
-as a hypothesis), and the dimensional dressing
-$\mathfrak{m} = \mathfrak{m}_e\,\mathrm{Vol}\,\mathrm{lw}/\hbar_q^2$ (electron-mass scale $\mathfrak{m}_e$, geometric volume,
+as a hypothesis), and the dimensional dressing through the hyperbolic carrier
+$\mathrm{Vol}(4_1)/\hbar_q^2$ together with the dimensionless Markov self-trace observable $\mathrm{lw}$ (electron-mass scale $\mathfrak{m}_e$, geometric volume,
 and cusp deformation parameter $\hbar_q$) — calibration and geometry, not a fit. The exact saturated fraction
 $B/A/\mathfrak{m}_N \approx \hbar_q^2$ is a numerical coincidence, not a prediction: the empirical
 $B/A$ peaks at $0.954\,\hbar_q^2$ near $A \approx 60$ and falls, and the fundamental volume
