@@ -15,7 +15,7 @@
     "fabio:Work",
     "bibo:Webpage"
   ],
-  "dcterms:title": "S(q) = Q_β(q) / E_0(q) vanishes at the classical point q = 1",
+  "dcterms:title": "$S(q) = Q_\\beta(q) / E_0(q)$ vanishes at the classical point $q = 1$",
   "dcterms:creator": [
     "QOU project (litlfred/qou)"
   ],

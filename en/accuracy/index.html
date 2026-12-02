@@ -175,7 +175,7 @@
 <td style="text-align:right"><code>0 / 2542</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>2. Binding Energy</strong> (\(A \ge 2\))</td>
+<td style="text-align:left"><strong>2. Binding Energy</strong> (\(A \ge 2\), 1D Q-CLT)</td>
 <td style="text-align:left">1D Q-CLT (\(A \ge 2\)); the \(A \le 4\) models are in Table 3.2a</td>
 <td style="text-align:right"><code>2542</code> (Q-CLT)</td>
 <td style="text-align:right"><code>68.6%</code> (Q-CLT)</td>
@@ -185,8 +185,22 @@
 <td style="text-align:right"><code>0 / 2542</code></td>
 <td style="text-align:left"><strong>\(A \ge 5\) underbound <code>~69%</code></strong>; \(A \le 4\): see Table 3.2a (the \(K_A\) rows there start from a selected cell and are not a headline)</td>
 <td style="text-align:left"><strong>Not at <code>1 ppQ</code></strong></td>
-<td style="text-align:left">Unclassified (1D Q-CLT proxy); Open saturation (\(A \ge 5\))</td>
+<td style="text-align:left">Unclassified (1D Q-CLT proxy); superseded by 3D simplicial row below</td>
 <td style="text-align:right"><code>0 / 2542</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2b. Binding Energy</strong> (\(A \ge 2\), 3D \(q\)-Tetrahedral)</td>
+<td style="text-align:left">Zero-fit 3D FCC \(q\)-tetrahedral + TV hinge simplicial network (Table 3.2c)</td>
+<td style="text-align:right"><code>2548</code> (<code>AME2020</code>)</td>
+<td style="text-align:right"><code>6.59%</code> (\(\beta\)-gap) / <strong><code>5.98%</code></strong> (Casimir)</td>
+<td style="text-align:right"><code>5.89%</code> (\(\beta\)-gap) / <strong><code>4.79%</code></strong> (Casimir)</td>
+<td style="text-align:right"><code>4.79e+13</code></td>
+<td style="text-align:right"><code>0 / 2548</code></td>
+<td style="text-align:right"><code>0 / 2548</code></td>
+<td style="text-align:left"><strong><code>2120/2548</code> (<code>83.2%</code>) \(\le 10\%\) (\(\beta\)-gap); <code>2312/2548</code> (<code>90.7%</code>) \(\le 10\%\) (Casimir)</strong> (<code>2H +2.4%</code>, <code>4He -4.4%</code>, <code>208Pb -3.7%</code>, <code>238U -0.07%</code>)</td>
+<td style="text-align:left"><strong>Not at <code>1 ppQ</code></strong></td>
+<td style="text-align:left">Conditional (3-strand port cap &amp; \(q_0\mathcal{M}_1(q_0^{-1})\) measure); shell closures open</td>
+<td style="text-align:right"><code>0 / 2548</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>3. Charge, \(\alpha_{\mathrm{EM}}\), \(R_\infty\) &amp; Geometry</strong></td>
@@ -795,7 +809,173 @@
 <td style="text-align:right"><code>8.064</code></td>
 </tr>
 </tbody></table></div>
-<p><em>Assessment (Low-\(A\) vs High-\(A\) Binding):</em> In the few-body regime (\(A \le 4\)), replacing the 1D chain with the 3D complete-graph \(K_A\) colour-flux plaquette (<code>M3a</code> exact Lanczos ground state in the \(E_{\mathrm{osc}}\) chart) captures the tetrahedral jump from deuteron to \(\alpha\)-particle (\(B_4/B_2 = 12.950\) vs AME2020 <code>12.720</code>, giving \(B({}^4\mathrm{He}) = 29.329\;\mathrm{MeV}\), <code>+3.65%</code>). Across \(A \ge 5\), the production mass table falls back to the 1D factorized symbolic Q-CLT chain, whose per-nucleon binding approaches \(b_2 \approx 2.071\;\mathrm{MeV}\) asymptotically rather than the empirical \(\sim 7.5\text{--}8.8\;\mathrm{MeV}\) nuclear saturation curve, producing a uniform <code>-67%</code> to <code>-70%</code> binding deficit across medium and heavy nuclei.</p>
+<h4 id="table-3-2c-zero-fit-3d-q-tetrahedral-electrical-stokes-hinge-fold-simplicial-network-a-2-to-270">Table 3.2c: Zero-Fit 3D \(q\)-Tetrahedral Electrical–Stokes &amp; Hinge-Fold Simplicial Network (\(A = 2 \to 270\))</h4>
+<p>Replacing the sorted 1D path \(p_1 \cdots p_Z n_1 \cdots n_N\) (<code>oneDimSortedChain_linear_deficit</code>, \(n_{pn} = 1\), \(E = A - 1\)) with the 3D \(\Lambda_{\mathrm{FCC}}\) simplicial complex (<code>prop:tetrahedral-simplicial-network-saturation</code>, <a href="https://github.com/litlfred/qou/blob/main/computations/probes/tetrahedral_3d_electrical_stokes_binding_table_probe.py"><code>computations/probes/tetrahedral_3d_electrical_stokes_binding_table_probe.py</code></a>, <code>0</code> fitted parameters) evaluates the \((m_e, q_0)\)-derived pair scale \(b_{\mathrm{pair}} = m_e\,q_0\mathcal{M}_1(q_0^{-1}) B_1^{\mathrm{Markov}}(K_2; q_0) = 2.2783\;\mathrm{MeV}\), Kenyon \(2\)-facet / \(3\)-cell factor \(\rho(q_0) = 1.2204\), Turaev–Viro hinge gluing factor \(\eta_{\mathrm{TV}}(q_0) = 0.1062\), \(3\)-strand vertex port cap \(\min(1, 3/\deg(v))\), and 3D \(\Lambda_{\mathrm{FCC}}\) inverse-distance Coulomb repulsion (\(\beta\)-gap radius \(D_\beta\) vs Casimir radius \(D_{\mathrm{cas}}\)):</p>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:left">Mass-Number Band</th>
+<th style="text-align:right">Nuclides \(N\)</th>
+<th style="text-align:right">Legacy 1D Mean \(|\Delta B|/B\)</th>
+<th style="text-align:right">3D \(\beta\)-Gap Mean / Med (<code>&lt;=10%</code>)</th>
+<th style="text-align:right">3D Casimir Mean / Med (<code>&lt;=10%</code>)</th>
+<th style="text-align:right">Median Error (<code>ppQ</code>)</th>
+<th style="text-align:right">Mean \(B_{3\mathrm{D}}^{(\beta)}/A\) vs \(B_{\mathrm{AME}}/A\) (MeV)</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left">Very Low-\(A\) (\(2\text{--}16\))</td>
+<td style="text-align:right"><code>65</code></td>
+<td style="text-align:right"><code>57.16%</code></td>
+<td style="text-align:right"><code>15.84%</code> / <code>9.77%</code> (<code>33/65</code> \(\le 10\%\))</td>
+<td style="text-align:right"><code>16.21%</code> / <code>9.16%</code> (<code>36/65</code> \(\le 10\%\))</td>
+<td style="text-align:right"><code>9.77e+13</code></td>
+<td style="text-align:right"><code>5.843</code> vs <code>5.510</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Low/Mid-\(A\) (\(17\text{--}56\))</td>
+<td style="text-align:right"><code>327</code></td>
+<td style="text-align:right"><code>69.44%</code></td>
+<td style="text-align:right"><code>10.76%</code> / <code>11.00%</code> (<code>127/327</code> \(\le 10\%\))</td>
+<td style="text-align:right"><code>8.59%</code> / <code>8.75%</code> (<code>220/327</code> \(\le 10\%\))</td>
+<td style="text-align:right"><code>1.10e+14</code></td>
+<td style="text-align:right"><code>7.217</code> vs <code>8.026</code></td>
+</tr>
+<tr>
+<td style="text-align:left">High-\(A\) Med (\(57\text{--}150\))</td>
+<td style="text-align:right"><code>1083</code></td>
+<td style="text-align:right"><code>70.28%</code></td>
+<td style="text-align:right"><code>7.67%</code> / <code>7.73%</code> (<code>892/1083</code> \(\le 10\%\))</td>
+<td style="text-align:right"><code>3.94%</code> / <code>3.44%</code> (<code>1056/1083</code> \(\le 10\%\))</td>
+<td style="text-align:right"><code>7.73e+13</code></td>
+<td style="text-align:right"><code>7.796</code> vs <code>8.446</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Very High-\(A\) (\(\ge 151\))</td>
+<td style="text-align:right"><code>1067</code></td>
+<td style="text-align:right"><code>67.38%</code></td>
+<td style="text-align:right"><code>2.53%</code> / <code>2.15%</code> (<code>1067/1067</code> \(\le 10\%\))</td>
+<td style="text-align:right"><code>5.51%</code> / <code>5.21%</code> (<code>999/1067</code> \(\le 10\%\))</td>
+<td style="text-align:right"><code>2.15e+13</code></td>
+<td style="text-align:right"><code>7.702</code> vs <code>7.844</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>All Table-3.2b (\(A \ge 2\))</strong></td>
+<td style="text-align:right"><code>2542</code></td>
+<td style="text-align:right"><code>68.62%</code></td>
+<td style="text-align:right"><code>6.12%</code> / <code>5.88%</code> (<code>2119/2542</code> \(\le 10\%\))</td>
+<td style="text-align:right"><code>5.51%</code> / <code>4.79%</code> (<code>2311/2542</code> \(\le 10\%\))</td>
+<td style="text-align:right"><code>5.88e+13</code></td>
+<td style="text-align:right"><code>7.632</code> vs <code>8.064</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>All AME2020 Measured (\(A \ge 2\), incl. \({}^3\mathrm{He}, {}^4\mathrm{He}\))</strong></td>
+<td style="text-align:right"><code>2548</code></td>
+<td style="text-align:right"><code>68.56%</code></td>
+<td style="text-align:right"><code>6.59%</code> / <code>5.89%</code> (<code>2120/2548</code> \(\le 10\%\))</td>
+<td style="text-align:right"><strong><code>5.98%</code> / <code>4.79%</code></strong> (<strong><code>2312/2548</code></strong> \(\le 10\%\))</td>
+<td style="text-align:right"><code>4.79e+13</code></td>
+<td style="text-align:right"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong></td>
+</tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:left">Nuclide \((Z, N, A)\)</th>
+<th style="text-align:left">\((E, F, T, H, \beta_1)\)</th>
+<th style="text-align:right">Legacy 1D \(B_{1\mathrm{D}}/B_{\mathrm{AME}}\) (<code>Err</code>)</th>
+<th style="text-align:right">3D \(\beta\)-Gap \(B\) (MeV) [<code>Err</code>]</th>
+<th style="text-align:right">3D Casimir \(B\) (MeV) [<code>Err</code>]</th>
+<th style="text-align:right">\(B_{\mathrm{AME}}\) (MeV)</th>
+<th style="text-align:right">Unit-Free \(B_{3\mathrm{D}}^{(\beta)}/B_{3\mathrm{D}}^{(\beta)}({}^2\mathrm{H})\) vs <code>AME</code></th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left"><code>2H</code> <code>(1,1,2)</code></td>
+<td style="text-align:left"><code>(1,0,0,0,0)</code></td>
+<td style="text-align:right"><code>0.9310</code> (<code>-6.90%</code>)</td>
+<td style="text-align:right"><code>2.278</code> (<code>+2.41%</code>)</td>
+<td style="text-align:right"><code>2.278</code> (<code>+2.41%</code>)</td>
+<td style="text-align:right"><code>2.225</code></td>
+<td style="text-align:right"><code>1.000</code> vs <code>1.000</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>3H</code> <code>(1,2,3)</code></td>
+<td style="text-align:left"><code>(3,1,0,0,1)</code></td>
+<td style="text-align:right"><code>0.6501</code> (<code>-34.99%</code>)</td>
+<td style="text-align:right"><code>9.132</code> (<code>+7.67%</code>)</td>
+<td style="text-align:right"><code>9.132</code> (<code>+7.67%</code>)</td>
+<td style="text-align:right"><code>8.482</code></td>
+<td style="text-align:right"><code>4.008</code> vs <code>3.813</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>4He</code> <code>(2,2,4)</code></td>
+<td style="text-align:left"><code>(6,4,1,0,3)</code></td>
+<td style="text-align:right"><code>0.2196</code> (<code>-78.04%</code>)</td>
+<td style="text-align:right"><code>27.063</code> (<code>-4.35%</code>)</td>
+<td style="text-align:right"><code>27.152</code> (<code>-4.04%</code>)</td>
+<td style="text-align:right"><code>28.296</code></td>
+<td style="text-align:right"><code>11.879</code> vs <code>12.720</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>12C</code> <code>(6,6,12)</code></td>
+<td style="text-align:left"><code>(32,27,4,3,21)</code></td>
+<td style="text-align:right"><code>0.2812</code> (<code>-71.88%</code>)</td>
+<td style="text-align:right"><code>82.419</code> (<code>-10.57%</code>)</td>
+<td style="text-align:right"><code>83.390</code> (<code>-9.52%</code>)</td>
+<td style="text-align:right"><code>92.162</code></td>
+<td style="text-align:right"><code>36.176</code> vs <code>41.429</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>16O</code> <code>(8,8,16)</code></td>
+<td style="text-align:left"><code>(48,44,7,6,33)</code></td>
+<td style="text-align:right"><code>0.2778</code> (<code>-72.22%</code>)</td>
+<td style="text-align:right"><code>114.565</code> (<code>-10.23%</code>)</td>
+<td style="text-align:right"><code>116.294</code> (<code>-8.87%</code>)</td>
+<td style="text-align:right"><code>127.619</code></td>
+<td style="text-align:right"><code>50.286</code> vs <code>57.368</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>40Ca</code> <code>(20,20,40)</code></td>
+<td style="text-align:left"><code>(150,156,29,48,111)</code></td>
+<td style="text-align:right"><code>0.2709</code> (<code>-72.91%</code>)</td>
+<td style="text-align:right"><code>310.352</code> (<code>-9.27%</code>)</td>
+<td style="text-align:right"><code>319.634</code> (<code>-6.55%</code>)</td>
+<td style="text-align:right"><code>342.052</code></td>
+<td style="text-align:right"><code>136.222</code> vs <code>153.761</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>56Fe</code> <code>(26,30,56)</code></td>
+<td style="text-align:left"><code>(222,240,51,102,167)</code></td>
+<td style="text-align:right"><code>0.2744</code> (<code>-72.56%</code>)</td>
+<td style="text-align:right"><code>434.757</code> (<code>-11.68%</code>)</td>
+<td style="text-align:right"><code>449.620</code> (<code>-8.66%</code>)</td>
+<td style="text-align:right"><code>492.260</code></td>
+<td style="text-align:right"><code>190.827</code> vs <code>221.284</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>120Sn</code> <code>(50,70,120)</code></td>
+<td style="text-align:left"><code>(532,608,135,302,413)</code></td>
+<td style="text-align:right"><code>0.2985</code> (<code>-70.15%</code>)</td>
+<td style="text-align:right"><code>933.877</code> (<code>-8.49%</code>)</td>
+<td style="text-align:right"><code>980.573</code> (<code>-3.92%</code>)</td>
+<td style="text-align:right"><code>1020.539</code></td>
+<td style="text-align:right"><code>409.905</code> vs <code>458.758</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>208Pb</code> <code>(82,126,208)</code></td>
+<td style="text-align:left"><code>(961,1122,257,624,754)</code></td>
+<td style="text-align:right"><code>0.3299</code> (<code>-67.01%</code>)</td>
+<td style="text-align:right"><code>1575.376</code> (<code>-3.73%</code>)</td>
+<td style="text-align:right"><code>1685.283</code> (<code>+2.99%</code>)</td>
+<td style="text-align:right"><code>1636.430</code></td>
+<td style="text-align:right"><code>691.476</code> vs <code>735.618</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>238U</code> <code>(92,146,238)</code></td>
+<td style="text-align:left"><code>(1123,1326,302,737,886)</code></td>
+<td style="text-align:right"><code>0.3452</code> (<code>-65.48%</code>)</td>
+<td style="text-align:right"><code>1800.470</code> (<code>-0.07%</code>)</td>
+<td style="text-align:right"><code>1934.037</code> (<code>+7.35%</code>)</td>
+<td style="text-align:right"><code>1801.690</code></td>
+<td style="text-align:right"><code>790.276</code> vs <code>809.906</code></td>
+</tr>
+</tbody></table></div>
+<p><em>Assessment (Low-\(A\) vs High-\(A\) Binding):</em> In the few-body regime (\(A \le 4\)), replacing the 1D chain with the 3D complete-graph \(K_A\) colour-flux plaquette (<code>M3a</code> exact Lanczos ground state in the \(E_{\mathrm{osc}}\) chart) captures the tetrahedral jump from deuteron to \(\alpha\)-particle (\(B_4/B_2 = 12.950\) vs AME2020 <code>12.720</code>, giving \(B({}^4\mathrm{He}) = 29.329\;\mathrm{MeV}\), <code>+3.65%</code>). Across \(A \ge 5\), the legacy mass table falls back to the 1D factorized symbolic Q-CLT chain (<code>~68.6%</code> deficit), whereas the zero-fit 3D \(\Lambda_{\mathrm{FCC}}\) \(q\)-tetrahedral + Turaev–Viro hinge simplicial network (<code>Table 3.2c</code>, <strong>Conditional</strong> on the 3-strand port cap and linear spectral measure \(q_0\mathcal{M}_1(q_0^{-1})\)) closes total binding across the <code>2,542</code>-nuclide cohort to <code>6.12%</code> mean / <code>5.88%</code> median (\(\beta\)-gap Coulomb) and across all <code>2,548</code> measured \(A \ge 2\) nuclides to <strong><code>5.98%</code> mean / <code>4.79%</code> median</strong> (<code>2,312 / 2,548 = 90.7%</code> within <code>&lt;= 10%</code> on Casimir-Coulomb), leaving <code>9–12%</code> magic-shell residuals (<code>12C, 16O, 40Ca, 56Fe</code>) until Mayer–Jensen spin–orbit shell closures are incorporated.</p>
 <hr>
 <h3 id="3-3-category-3-charge-hypercharge-alpha-mathrm-em-coulomb-splits-molecular-geometry">3.3 Category 3 — Charge, Hypercharge, \(\alpha_{\mathrm{EM}}\), Coulomb Splits &amp; Molecular Geometry</h3>
 <h4 id="table-3-3a-electroweak-electromagnetic-couplings-mirror-nuclei-coulomb-systematics">Table 3.3a: Electroweak / Electromagnetic Couplings &amp; Mirror-Nuclei Coulomb Systematics</h4>
@@ -1134,6 +1314,15 @@
 <td style="text-align:right"><code>9.27e+14</code></td>
 <td style="text-align:left">Ruled-law \(B\): sign from the \(T_z\)-even bond, flat \(Q\) until Coulomb / \(T(T+1)\) terms land</td>
 </tr>
+<tr>
+<td style="text-align:left"><strong>3D \(q\)-Tetrahedral Simplicial (\(A \ge 2\), \(\beta\)-gap)</strong></td>
+<td style="text-align:right"><code>1009</code></td>
+<td style="text-align:right"><code>1002/1009</code></td>
+<td style="text-align:right"><code>370.7%</code></td>
+<td style="text-align:right"><strong><code>59.9%</code></strong></td>
+<td style="text-align:right"><code>5.99e+14</code></td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong>: 3D Coulomb + Wigner quartet symmetry cuts median error from <code>92.7%</code> to <code>59.9%</code>; discrete shell steps remain</td>
+</tr>
 </tbody></table></div>
 <p><em>Assessment (\(\beta\)-Decay &amp; Weak Scale):</em> On the single-nucleon baseline, the \(T^3\) weight-trace split on the cost-minimal \(\gamma\gamma\)-reachable Borromean braid \(V^3 = (\sigma_1 \sigma_2^{-1})^3\) (conditional on conjectures <code>C1–C3</code>) gives \(Q_{\beta^-}(n) = 0.325434\;\mathrm{MeV}\) (<code>-58.40%</code> vs <code>0.782334 MeV</code>). For composite nuclei (\(A \ge 2\)), bare monotone transfer-matrix skein shifts (<code>Table 3.4a</code>) land in the physical keV–MeV window (best at \({}^{14}\mathrm{C}\), <code>-8.11%</code>), whereas direct mass-table subtraction \(M(Z,N) - M(Z+1,N-1) - m_e\) (<code>Table 3.4b</code>) predicts <code>1,009 / 1,009</code> exothermic composite transitions on the ruled log-law binding (free baseline subtracted, \(T_z\)-even bond; PR #9675). The sign is fixed but \(Q\) is the same for every nucleus, because the 1D chain still has no Coulomb repulsion \(\propto Z(Z-1)/A^{1/3}\) and no \(T(T+1)\) / neutron-excess term \(\propto (N-Z)^2/A\). Before the repair every composite row gave the same \(-1.793\;\mathrm{MeV}\) (<code>composite_beta_sign_decomposition_probe.py</code>). On the electroweak scale fixing \(G_F\), the Bring–Schwinger fixed point \(1/\alpha_v = T_{\mathrm{EW}}(q_0) - \alpha_v H(q_0)(1 - \hbar_{q_0}^2 \alpha_v)\) (<code>QOU.StandardModel.ElectroweakBringSchwingerBridge</code>) yields \(N_v = 262.418169\) and \(v_{\mathrm{weak}} = 246.219644\;\mathrm{GeV}\) (<code>-29.37 ppb</code>, <code>-0.11</code>\(\sigma_{\mathrm{exp}}\) vs PDG \(G_F\), within \(1\sigma_{\mathrm{exp}}\)), leaving discharge of its conditional hypothesis class and nuclear Fermi / Gamow–Teller matrix elements for unconditional \(\Gamma_\beta\) half-lives.</p>
 <hr>
@@ -1283,6 +1472,24 @@
 <td style="text-align:left">Chain \({}^4\mathrm{He}\) (extrapolated) = <code>6.84 MeV</code>; one \(\alpha\)-line slope for every pair, so \(Q_\alpha\) is constant (<code>AlphaQInheritance.lean</code>)</td>
 </tr>
 <tr>
+<td style="text-align:left"><strong>3D \(q\)-Tetrahedral Simplicial, smooth hinges (\(A \ge 6\), \(\beta\)-gap)</strong></td>
+<td style="text-align:left"><code>N = 1051</code></td>
+<td style="text-align:right"><strong><code>251/1051</code></strong></td>
+<td style="text-align:right">Med <code>-4.56</code> vs <code>4.71 MeV</code></td>
+<td style="text-align:right">Med <code>202.2%</code> (Mean <code>298.8%</code>)</td>
+<td style="text-align:right"><code>2.02e+15</code></td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong>: lifts self-consistent exothermic count from <code>0</code> (1D chain) to <code>251</code>; smooth hinges invert <code>82/126</code> kink</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3D \(q\)-Tetrahedral + Equatorial Belt Folding (<code>28,50,82,126</code>)</strong></td>
+<td style="text-align:left"><code>N = 1051</code> &amp; <code>212Po</code></td>
+<td style="text-align:right"><strong><code>274/1051</code></strong> (<code>212Po</code>: <strong>Yes</strong>)</td>
+<td style="text-align:right"><code>212Po</code>: <strong><code>+8.33</code></strong> vs <code>+8.95 MeV</code></td>
+<td style="text-align:right"><code>212Po</code>: <strong><code>-6.9%</code></strong> (sharp hoop <code>26 w_h = +9.37 MeV</code>)</td>
+<td style="text-align:right"><code>6.95e+13</code></td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong>: closed \(m_K=2(K+1)\) hoop locks <code>208Pb</code> (<code>-4.75 MeV</code> stable) while loose \(\alpha\)-corner in <code>212Po</code> (<code>v=2 &lt; m_K</code>) restores <code>+8.44 MeV</code> kink; bulk <code>2,542</code> improves to <code>5.88%</code></td>
+</tr>
+<tr>
 <td style="text-align:left">FCC \(k=12\) cluster model (<code>H2_FCC_k12_std</code>)</td>
 <td style="text-align:left"><code>210Po</code></td>
 <td style="text-align:right"><code>Yes</code></td>
@@ -1425,6 +1632,13 @@
 <td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Derived</a></strong> (<code>taitQ_table</code>), continuous pull <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">not compared</a>: <code>3</code> \(Q=0\) ties on saturated \(t+t, {}^3\mathrm{He}+{}^3\mathrm{He}, p+{}^6\mathrm{Li}\) need per-channel bond weights (<strong>Open</strong>)</td>
 </tr>
 <tr>
+<td style="text-align:left">3D \(q\)-tetrahedral simplicial <code>12</code>-reaction fusion \(Q\)-values (\(\beta\)-gap)</td>
+<td style="text-align:left"><code>11 / 12</code> exothermic (<code>d+t</code>: <code>+15.65 MeV</code>, <code>d+3He</code>: <code>+15.81 MeV</code>, <code>d+d-&gt;4He+γ</code>: <code>+22.51 MeV</code>)</td>
+<td style="text-align:left"><code>12 / 12</code> exothermic (<code>17.59</code>, <code>18.35</code>, <code>23.85 MeV</code> <code>AME2020</code>)</td>
+<td style="text-align:left"><strong><code>11 / 12</code> signs</strong>, median \(|\Delta Q|/Q = 25.8\%\) (mean <code>42.1%</code>); resolves \(t+t\) (<code>+8.80 MeV</code>) &amp; \({}^3\mathrm{He}+{}^3\mathrm{He}\) (<code>+9.11 MeV</code>) ties</td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong>, continuous pull <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">not compared</a>: compact 6-site octahedron overbinds halo \({}^6\mathrm{Li}\) (\(S_d = +11.55\) vs <code>+1.47 MeV</code>, flipping \(p+{}^6\mathrm{Li}\))</td>
+</tr>
+<tr>
 <td style="text-align:left"><code>d + d</code> mirror branch split \(Q(d+d\to t+p) - Q(d+d\to {}^3\mathrm{He}+n)\)</td>
 <td style="text-align:left"><code>+0.5111 MeV</code> (\(R_{3\mathrm{He}}^{\mathrm{FCC}} = 1.6904\;\mathrm{fm}\)); <code>2 : 1</code> vs \(3\text{--}3\)</td>
 <td style="text-align:left"><code>+0.76375 ± 0.00000 MeV</code>; ratio <code>2.000000</code></td>
@@ -1485,11 +1699,11 @@
 <th style="text-align:left">Status &amp; Open Scale Qualification</th>
 </tr></thead><tbody>
 <tr>
-<td style="text-align:left">Cycle-rank super-pairwise binding jump \(\beta_1(K_2,K_3,K_4) = (0,1,3)\)</td>
-<td style="text-align:left">Kirchhoff ceiling \(\le (2, 3)\) <strong>refuted</strong>; non-abelian TL \([2]_{q_0}^{\beta_1} = (1,\; 2.0109,\; 8.1315) &gt; 8\)</td>
+<td style="text-align:left">Cycle-rank &amp; 2-complex loop rerouting \(\beta_1(K_2,K_3,K_4) = (0,1,3)\), \(F(\Delta^3)=4\)</td>
+<td style="text-align:left">Kirchhoff \(\le (2, 3)\) <strong>refuted</strong>; 1-skeleton \(T_z\) weight: \(K_3 = 3.6855\) (\(K=2\): <code>3.8196</code>), 12-strand \(K_4 = 8.3134\) (\(K=2\): <code>7.6902</code>); 2-complex \((F/\beta_1)r(K_4) = 11.0845\), hinge-fold + cheeks <code>12.4555</code> / <code>12.6268</code></td>
 <td style="text-align:left">\(B(t)/B(d) = 3.8128\), \(B({}^4\mathrm{He})/B(d) = 12.7196\) (<code>AME2020</code>)</td>
-<td style="text-align:left">Certifies classical Kirchhoff no-go (<code>cushion_oneport_nogo</code>) &amp; super-additive \([2]_{q_0}^3 &gt; 4.0327\)</td>
-<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Derived</a></strong> (no-go &amp; \([2]_{q_0}^{\beta_1}\) jump), continuous pull <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">not compared</a>; <strong>In Progress / Open</strong> exact 12-strand \(K_4\) weight-state ratio</td>
+<td style="text-align:left">\(K_3\) <code>+0.18%</code> (\(K=2\) vs \(t/d\)); 1-skeleton \(K_4\) <code>-34.6%</code> (<code>-39.5%</code> at \(K=2\)); \(F/\beta_1 = 4/3\) <code>-12.86%</code>; hinge-fold + cheeks <code>-2.08%</code> / <code>-0.73%</code></td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Derived</a></strong> (<code>TetrahedronPlaquetteAndSpectralBindingBridge</code>), continuous pull <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">not compared</a>; <strong>Open</strong> operator-level \(\partial\Delta^3\) 2-complex readout &amp; Reeb current convention (<code>1954.3</code> vs <code>2169.2</code>)</td>
 </tr>
 <tr>
 <td style="text-align:left">Hadron deconfinement thresholds vs universal electron stability</td>
@@ -1506,7 +1720,7 @@
 <td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Derived</a></strong> (\(\sin^2\theta_W(0)=3/8\) boundary), continuous pull <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">not compared</a>; <strong>Potential Prediction (Open network RG running to \(M_Z\))</strong></td>
 </tr>
 </tbody></table></div>
-<p><em>Assessment (Collisions, Fusion &amp; Quantum Networks):</em> Proper 3-edge-colouring bond saturation (<code>n_Tait(A) = min(C(A,2), 3 floor(A/2))</code>, <code>QOU.Optimization.FusionResonance</code>) reproduces both primordial nucleosynthesis bottlenecks parameter-free — zero excess bonds at \(A = 5\) (<code>tait_five_gap</code>, unbound \({}^5\mathrm{He}, {}^5\mathrm{Li}\)) and \(A = 8\) (<code>tait_eight_gap</code>, quasibound \({}^8\mathrm{Be} \to 2\alpha\)) — while assigning \(+2\) excess bonds to stable \({}^6\mathrm{Li}\) and <code>9 / 12</code> exothermic signs (<code>0</code> false positives; <code>3 / 12</code> saturated-graph \(Q = 0\) ties on \(t+t\), \({}^3\mathrm{He}+{}^3\mathrm{He}\), and \(p+{}^6\mathrm{Li}\); Spearman \(\rho_S = 0.5506\) vs open-chain <code>2 / 12</code>). Splitting the <code>d + d</code> mirror branches by the single internal \(pp\) pair in \({}^3\mathrm{He}\) (<code>gap_branch_symm</code>) gives \(\Delta Q = +0.5111\;\mathrm{MeV}\) at the \(r_0^{\mathrm{FCC}}\) sphere radius vs <code>AME2020</code> <code>+0.76375 MeV</code> (<code>-33.08%</code>) and predicts the exact <code>2 : 1</code> Coulomb-pair ratio against \({}^3\mathrm{He}+{}^3\mathrm{He}\) vs \(t+t\) (<code>AME2020</code> <code>2.000000</code>). Below the topological rewrite saddle, strict convexity of the grounded 3-strand Borromean port resistance (\(R(0) = 1.5589\), \(-R&#x27;(0) = 1.9550\), saturation ceiling \(D_\infty = 1.0314 &lt; R(0)\), <code>QOU.MassTheory.MTower.Cushion.resolvent_convex</code>) together with Tellegen gyrator inductance \(L_{\mathrm{eff}} = \gamma(q_0)^2 C = 0.9034\,C &gt; 0\) (<code>emergent_inductance_pos</code>) derives the opposite signs of triplet (\(a_t &gt; 0\)) vs Pauli-blocked singlet (\(a_s &lt; 0\)) \(NN\) scattering lengths, the \({}^1S_0\) grazing-attraction to hard-core repulsion crossover, and positive static proton electric and magnetic polarizabilities, leaving the dimensional \((\rho_\star, \kappa)\) radial and \(\mathrm{fm}^3\) volume maps open. On cycle-rank scaling \(\beta_1(K_A) = (0, 1, 3)\), passive Kirchhoff networks hit a proved concavity ceiling (\(\le 2, \le 3\) single-port; \(\le 3/2, \le 2\) two-port, <code>cushion_oneport_nogo</code>), whereas non-abelian \(SU_q(2)\) Temperley–Lieb loop rerouting amplifies weights as \([2]_{q_0}^{\beta_1} = (1,\, 2.0109,\, 8.1315) &gt; 8\) (<code>skein_cycle_weight_super_additive</code>), framing the open 12-strand \(K_4\) weight-state calculation toward <code>AME2020</code> <code>12.720</code>. Finally, single-nucleon Reading-3 character positivity vanishes at \(h_N^2 = \sqrt{3}-1\) (\(q_N = 1.515464\); bonded-pair dissociation edge \(q_D = 1.493745\) at \(h_D^2 = (\sqrt{19}-3)/2\), low-\(q\) golden elliptic threshold \(q_{\mathrm{gold}} = \varphi^{-2} = 0.381966\)) while the electron braid \(\Delta_3\) satisfies \(\chi_{(2,1)}(\Delta_3; q) = 0\) identically for all \(q &gt; 0\), and the post-\(\tau\) Cartan/hypercharge trace ratio fixes \(\sin^2\theta_W(0) = 3/8 = 0.375\) ahead of open network renormalization-group running to \(M_Z\).</p>
+<p><em>Assessment (Collisions, Fusion &amp; Quantum Networks):</em> Proper 3-edge-colouring bond saturation (<code>n_Tait(A) = min(C(A,2), 3 floor(A/2))</code>, <code>QOU.Optimization.FusionResonance</code>) reproduces both primordial nucleosynthesis bottlenecks parameter-free — zero excess bonds at \(A = 5\) (<code>tait_five_gap</code>, unbound \({}^5\mathrm{He}, {}^5\mathrm{Li}\)) and \(A = 8\) (<code>tait_eight_gap</code>, quasibound \({}^8\mathrm{Be} \to 2\alpha\)) — while assigning \(+2\) excess bonds to stable \({}^6\mathrm{Li}\) and <code>9 / 12</code> exothermic signs (<code>0</code> false positives; <code>3 / 12</code> saturated-graph \(Q = 0\) ties on \(t+t\), \({}^3\mathrm{He}+{}^3\mathrm{He}\), and \(p+{}^6\mathrm{Li}\); Spearman \(\rho_S = 0.5506\) vs open-chain <code>2 / 12</code>). Splitting the <code>d + d</code> mirror branches by the single internal \(pp\) pair in \({}^3\mathrm{He}\) (<code>gap_branch_symm</code>) gives \(\Delta Q = +0.5111\;\mathrm{MeV}\) at the \(r_0^{\mathrm{FCC}}\) sphere radius vs <code>AME2020</code> <code>+0.76375 MeV</code> (<code>-33.08%</code>) and predicts the exact <code>2 : 1</code> Coulomb-pair ratio against \({}^3\mathrm{He}+{}^3\mathrm{He}\) vs \(t+t\) (<code>AME2020</code> <code>2.000000</code>). Below the topological rewrite saddle, strict convexity of the grounded 3-strand Borromean port resistance (\(R(0) = 1.5589\), \(-R&#x27;(0) = 1.9550\), saturation ceiling \(D_\infty = 1.0314 &lt; R(0)\), <code>QOU.MassTheory.MTower.Cushion.resolvent_convex</code>) together with Tellegen gyrator inductance \(L_{\mathrm{eff}} = \gamma(q_0)^2 C = 0.9034\,C &gt; 0\) (<code>emergent_inductance_pos</code>) derives the opposite signs of triplet (\(a_t &gt; 0\)) vs Pauli-blocked singlet (\(a_s &lt; 0\)) \(NN\) scattering lengths, the \({}^1S_0\) grazing-attraction to hard-core repulsion crossover, and positive static proton electric and magnetic polarizabilities, leaving the dimensional \((\rho_\star, \kappa)\) radial and \(\mathrm{fm}^3\) volume maps open. On cycle-rank scaling \(\beta_1(K_A) = (0, 1, 3)\), passive Kirchhoff networks hit a proved concavity ceiling (\(\le 2, \le 3\) single-port; \(\le 3/2, \le 2\) two-port, <code>cushion_oneport_nogo</code>), whereas non-abelian \(SU_q(2)\) Temperley–Lieb loop rerouting (<code>[2]_{q_0}^{\beta_1} = (1, 2.0109, 8.1315) &gt; 8</code>, <code>skein_cycle_weight_super_additive</code>) yields parameter-free \(T_z\)-projected whole-nucleus ratios \(B(K_3)/B(K_2) = 3.6855\) (<code>3.8196</code> at \(K=2\), <code>+0.18%</code> vs <code>AME2020</code> \(B(t)/B(d)\)) and 12-strand 1-skeleton \(B_1(K_4)/B_1(K_2) = 8.3134\) (<code>7.6902</code> at \(K=2\), showing higher 1-skeleton colour slots bend downward); passing from the 1-skeleton (\(\beta_1 = 3\)) to the 2-complex \(\partial\Delta^3\) (\(F = 4\), <code>QOU.Nuclear.TetrahedronPlaquetteAndSpectralBinding</code>) stiffens the wing conductance by \(F/\beta_1 = 4/3\) to <code>11.0845</code> (<code>-12.86%</code>) and, with the two collapsed Yekutieli Stokes cheek holonomies, reaches <code>12.4555</code> (<code>-2.08%</code>) / <code>12.6268</code> (<code>-0.73%</code> vs <code>AME2020</code> <code>12.7196</code>), while the activated cubic spectral-current pole (<code>QOU.MassTheory.MTower.SpectralLoopCurrent</code>) isolates the <code>~2.15e3</code> deuteron scale factor to \(\mathcal{M}_1(q_0^{-1}) = 1954.26\) (<code>-9.21%</code>) vs \(q_0\mathcal{M}_1(q_0^{-1}) = 2169.19\) (<code>+0.78%</code>). Finally, single-nucleon Reading-3 character positivity vanishes at \(h_N^2 = \sqrt{3}-1\) (\(q_N = 1.515464\); bonded-pair dissociation edge \(q_D = 1.493745\) at \(h_D^2 = (\sqrt{19}-3)/2\), low-\(q\) golden elliptic threshold \(q_{\mathrm{gold}} = \varphi^{-2} = 0.381966\)) while the electron braid \(\Delta_3\) satisfies \(\chi_{(2,1)}(\Delta_3; q) = 0\) identically for all \(q &gt; 0\), and the post-\(\tau\) Cartan/hypercharge trace ratio fixes \(\sin^2\theta_W(0) = 3/8 = 0.375\) ahead of open network renormalization-group running to \(M_Z\).</p>
 <hr>
 <h2 id="4-symbolic-q-clt-proxy-justification-formal-scope-boundary">4. Symbolic Q-CLT Proxy Justification &amp; Formal Scope Boundary</h2>
 <p>Why does the comprehensive nuclear table achieve <code>~0.57%</code> rest-mass accuracy across <code>2,542</code> measured nuclides while missing <code>~68.6%</code> of total nuclear binding energy and failing isobaric \(Q_\beta\) / \(Q_\alpha\) differences? Both the justification of the symbolic proxy and the exact mathematical reason for its \(A \ge 5\) saturation deficit are <strong>machine-checked theorems in Lean 4</strong>:</p>
@@ -1534,6 +1748,11 @@
 <td style="text-align:left"><code>QOU.MassTheory.ChainBindingNoSaturationPeak</code></td>
 <td style="text-align:left"><code>chainPerNucleon_eq_hyperbola</code>, <code>chain_no_saturation_peak</code></td>
 <td style="text-align:left">Proves that any 1D nearest-neighbor chain satisfies \(B_{\mathrm{chain}}(A)/A = b_2(1 - 1/A)\), which is strictly increasing and bounded above by \(b_2 \approx 2.071\;\mathrm{MeV}\) with <strong>no local maximum at \(A \approx 56\)</strong>. Certifies that <code>mass-table-comprehensive</code> (<code>principled-derivation (Q-CLT proxy)</code>) is a rigorous 1D baseline, not a complete 3D nuclear shell/cluster theory.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation</code></td>
+<td style="text-align:left"><code>oneDimSortedChain_linear_deficit</code>, <code>fccUnitCubeHinge_combinatorics</code>, <code>threeDimTetrahedralCluster_saturation</code>, <code>shermanMorrisonSpectralCushion_and_qtet_enclosures</code>, <code>beltFolding_magic_closures_and_alpha_kink</code></td>
+<td style="text-align:left">Proves that the sorted 1D chain \(p_1\cdots p_Z n_1\cdots n_N\) has \(n_{pn}=1\), exact isobaric \(Z\)-flatness, and relative deficit \(&gt; 68\%\) whenever \(B_{\mathrm{sat}} \ge \frac{19}{5}B_2\), whereas \(\Lambda_{\mathrm{FCC}}\) unit-cube \(q\)-tetrahedra with \((\mathbb{Z}/2\mathbb{Z})^2\) Wigner \(\mathrm{SU}(4)\) coloring, \(2\)-vertex Turaev–Viro hinges, \(3\)-strand port sharing, and \(3\mathrm{D}\) inverse-distance Coulomb achieve linear \(O(A)\) saturation (<code>Table 3.2c</code>); further proves that for all \(K \ge 3\) (\(N(N+1) &gt; 6\)), closing major shell \(K\) locks an \(m_K = 2(K+1)\)-tetrahedron equatorial hoop (<code>28, 50, 82, 126</code>) while a \(2p+2n\) \(\alpha\)-corner (\(v=2 &lt; m_K\), \(\beta_1=0\)) cannot close the hoop, raising post-closure \(Q_\alpha(Z^\star+2,N^\star+2)\) by \(\Delta B_p + \Delta B_n &gt; 0\) (<code>212Po</code>: <code>+8.33</code> vs <code>8.95 MeV</code>, <code>Table 3.5b</code>).</td>
 </tr>
 </tbody></table></div>
 <hr>
@@ -1565,9 +1784,9 @@
 </tr>
 <tr>
 <td style="text-align:right"><strong>4</strong></td>
-<td style="text-align:left"><strong>\(A \ge 5\) 3D Cluster, Pauli &amp; Coulomb Saturation</strong></td>
-<td style="text-align:left">1D Q-CLT proxy underbinds \(A \ge 5\) by <code>~68.6%</code> (<code>2.07</code> vs <code>~8.5 MeV/A</code>), leaving composite \(Q_{\beta^-}\) flat at the free-neutron value for every nucleus (sign repaired, PR #9675) and shifting \(Q_\alpha\) by <code>3–45 MeV</code></td>
-<td style="text-align:left">Simultaneously closes medium/heavy nuclear binding \(B(Z,N)\), composite \(\beta\)-stability valleys, and derived heavy-emitter \(\alpha\) half-lives.</td>
+<td style="text-align:left"><strong>\(A \ge 5\) Multi-Strand Port-Sharing &amp; Mayer–Jensen Shell Closures</strong></td>
+<td style="text-align:left">Zero-fit 3D \(\Lambda_{\mathrm{FCC}}\) \(q\)-tetrahedral + TV hinge simplicial network (<code>Table 3.2c</code>) closes total binding from <code>~68.6%</code> (1D chain) to <code>6.12%</code> mean / <code>5.88%</code> median (\(\beta\)-gap) and <code>5.98%</code> / <code>4.79%</code> (Casimir across <code>2,548</code> nuclides), cuts composite \(Q_{\beta^-}\) median error from <code>92.7%</code> to <code>59.9%</code>, and gives <code>11/12</code> exothermic fusion \(Q\)-values (<code>25.8%</code> median), leaving <code>9–12%</code> magic-shell residuals and discrete sub-MeV steps in \(Q_{\beta^-}\) / \(Q_\alpha\)</td>
+<td style="text-align:left">Derives the \(3\)-strand port cap and \(q_0\mathcal{M}_1(q_0^{-1})\) spectral measure from the \(3A\)-strand \(M_{\mathrm{tower}}\) state sum, and incorporates spin–orbit shell closures across \(N = 28, 50, 82, 126\).</td>
 </tr>
 <tr>
 <td style="text-align:right"><strong>5</strong></td>
@@ -1712,7 +1931,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/scorecard-epistemic-status.witness.json"><code>computations/scorecard-epistemic-status.witness.json</code></a></td>
-<td style="text-align:right"><code>1489a45d9769</code></td>
+<td style="text-align:right"><code>304b562e8ef3</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§2, §3.1a, §3.2a, §3.3a, §3.4a, §3.7a–c (row labels)</td>
 </tr>
@@ -1739,6 +1958,18 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 <td style="text-align:right"><code>7f8d4f4ca330</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§2, §3.7b</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json"><code>computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json</code></a></td>
+<td style="text-align:right"><code>af2a117b7de8</code></td>
+<td style="text-align:left"><code>allPassed: true</code></td>
+<td style="text-align:left">§2, §3.2c, §3.4b, §3.5b, §3.7a, §4, §5.1</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json"><code>computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json</code></a></td>
+<td style="text-align:right"><code>02bd0aa938b5</code></td>
+<td style="text-align:left"><code>allPassed: true</code></td>
+<td style="text-align:left">§3.7c</td>
 </tr>
 </tbody></table></div>
 </main>

@@ -16,12 +16,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/McSpiritRolenModularResurgence.lean",
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/McSpiritRolenModularResurgence.lean",
       "line": 314
      },
      "package": "qou",
-     "module": "QOU.MassTheory.McSpiritRolenModularResurgence",
-     "href": "en/lean/qou/#/m/QOU.MassTheory.McSpiritRolenModularResurgence/QOU.MassTheory.McSpiritRolenModularResurgence.McSpiritRolenCor16",
+     "module": "QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence/QOU.MassTheory.McSpiritRolenModularResurgence.McSpiritRolenCor16",
      "description": {
       "layer": "L2",
       "text": "**McSpirit–Rolen, Corollary 1.6** (named hypothesis): (a), (b) and (c)."

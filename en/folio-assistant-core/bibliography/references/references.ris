@@ -2926,7 +2926,7 @@ ER  -
 TY  - JOUR
 ID  - borel1986
 AU  - Borel, Armand
-TI  - Cohomologie de SL_n et valeurs de fonctions zêta aux points entiers
+TI  - Cohomologie de $SL_n$ et valeurs de fonctions zêta aux points entiers
 T2  - Annales Scientifiques de l'École Normale Supérieure
 PY  - 1977
 DA  - 1977
@@ -3342,7 +3342,7 @@ ER  -
 TY  - JOUR
 ID  - brown-motivic-p1-three-points
 AU  - Brown, Francis
-TI  - Motivic periods and P^1 minus 3 points
+TI  - Motivic periods and $P^1$ minus 3 points
 UR  - https://arxiv.org/abs/1407.5165
 ER  - 
 
@@ -4034,6 +4034,22 @@ UR  - https://arxiv.org/abs/1909.06797
 ER  - 
 
 TY  - JOUR
+ID  - chekhov-fock1999
+AU  - Chekhov, Leonid O.
+AU  - Fock, Vladimir V.
+TI  - Quantum Teichmüller spaces
+T2  - Theoretical and Mathematical Physics
+PY  - 1999
+DA  - 1999
+VL  - 120
+IS  - 3
+SP  - 1245
+EP  - 1259
+DO  - 10.1007/BF02557246
+UR  - https://arxiv.org/abs/math/9908165
+ER  - 
+
+TY  - JOUR
 ID  - chen1957
 AU  - Chen, Kuo-Tsai
 TI  - Integration of paths, geometric invariants and a generalized Baker–Hausdorff formula
@@ -4590,7 +4606,7 @@ TY  - JOUR
 ID  - cooper-long1997
 AU  - Cooper, Daryl
 AU  - Long, Darren D.
-TI  - A presentation for the image of Burau(4) tensor Z_2
+TI  - A presentation for the image of Burau(4) tensor $Z_2$
 T2  - Inventiones Mathematicae
 PY  - 1997
 DA  - 1997
@@ -5085,7 +5101,7 @@ ER  -
 TY  - CHAP
 ID  - deligne2007-st
 AU  - Deligne, Pierre
-TI  - La catégorie des représentations du groupe symétrique S_t, lorsque t n'est pas un entier naturel
+TI  - La catégorie des représentations du groupe symétrique $S_t$, lorsque $t$ n'est pas un entier naturel
 T2  - Algebraic Groups and Homogeneous Spaces (TIFR Studies in Mathematics)
 PY  - 2007
 DA  - 2007
@@ -5740,7 +5756,7 @@ TY  - CPAPER
 ID  - du-fu-qschur-survey
 AU  - Du, Jie
 AU  - Fu, Qiang
-TI  - Quantum gl_n, q-Schur algebras and their infinite/infinitesimal counterparts
+TI  - Quantum $gl_n$, $q$-Schur algebras and their infinite/infinitesimal counterparts
 PY  - 2007
 DA  - 2007
 ER  - 
@@ -6313,7 +6329,7 @@ TY  - JOUR
 ID  - etingof-ostrik2004
 AU  - Etingof, Pavel
 AU  - Ostrik, Viktor
-TI  - Module categories over representations of SL_q(2) and graphs
+TI  - Module categories over representations of $SL_q(2)$ and graphs
 T2  - Mathematical Research Letters
 PY  - 2004
 DA  - 2004
@@ -6561,7 +6577,7 @@ AU  - Hashizume, K.
 AU  - Hoshino, A.
 AU  - Shiraishi, Jun'ichi
 AU  - Yanagida, Shintarou
-TI  - A commutative algebra on degenerate CP^1 and Macdonald polynomials
+TI  - A commutative algebra on degenerate $CP^1$ and Macdonald polynomials
 T2  - Journal of Mathematical Physics
 PY  - 2009
 DA  - 2009
@@ -8774,7 +8790,7 @@ ER  -
 TY  - JOUR
 ID  - gresnigt2016
 AU  - Gresnigt, Niels G.
-TI  - Charge specific baryon mass relations with deformed SU_q(3) flavor symmetry
+TI  - Charge specific baryon mass relations with deformed $SU_q(3)$ flavor symmetry
 T2  - The European Physical Journal A
 PY  - 2016
 DA  - 2016
@@ -9492,6 +9508,22 @@ UR  - https://doi.org/10.1007/978-1-4757-3849-0
 ER  - 
 
 TY  - JOUR
+ID  - hartwig-terwilliger2007
+AU  - Hartwig, Brian
+AU  - Terwilliger, Paul
+TI  - The Tetrahedron algebra, the Onsager algebra, and the $\mathfrak{sl}_2$ loop algebra
+T2  - Journal of Algebra
+PY  - 2007
+DA  - 2007
+VL  - 308
+IS  - 2
+SP  - 840
+EP  - 863
+DO  - 10.1016/j.jalgebra.2006.09.011
+UR  - https://arxiv.org/abs/math-ph/0511004
+ER  - 
+
+TY  - JOUR
 ID  - hasse-schmidt1937
 AU  - Hasse, H.
 AU  - Schmidt, F. K.
@@ -10087,7 +10119,7 @@ ER  -
 TY  - JOUR
 ID  - ip2012
 AU  - Ip, Ivan C. H.
-TI  - Representation of the Quantum Plane, its Quantum Double and Harmonic Analysis on GL+_q(2,R)
+TI  - Representation of the Quantum Plane, its Quantum Double and Harmonic Analysis on $GL^+_q(2,R)$
 UR  - https://arxiv.org/abs/1108.5365
 ER  - 
 
@@ -10161,6 +10193,38 @@ SP  - 1063
 EP  - 1088
 DO  - 10.1155/IMRN.2005.1063
 UR  - https://doi.org/10.1155/IMRN.2005.1063
+ER  - 
+
+TY  - JOUR
+ID  - ito-terwilliger2007
+AU  - Ito, Tatsuro
+AU  - Terwilliger, Paul
+TI  - The $q$-tetrahedron algebra and its finite-dimensional irreducible modules
+T2  - Communications in Algebra
+PY  - 2007
+DA  - 2007
+VL  - 35
+IS  - 11
+SP  - 3415
+EP  - 3439
+DO  - 10.1080/00927870701509180
+UR  - https://arxiv.org/abs/math/0602199
+ER  - 
+
+TY  - JOUR
+ID  - ito-rosengren-terwilliger2014
+AU  - Ito, Tatsuro
+AU  - Rosengren, Hjalmar
+AU  - Terwilliger, Paul
+TI  - Evaluation modules for the $q$-tetrahedron algebra
+T2  - Linear Algebra and its Applications
+PY  - 2014
+DA  - 2014
+VL  - 451
+SP  - 107
+EP  - 168
+DO  - 10.1016/j.laa.2014.03.019
+UR  - https://arxiv.org/abs/1308.3480
 ER  - 
 
 TY  - JOUR
@@ -10833,6 +10897,21 @@ DO  - 10.1023/A:1007364912784
 ER  - 
 
 TY  - JOUR
+ID  - kashaev1998
+AU  - Kashaev, Rinat M.
+TI  - Quantization of Teichmüller spaces and the quantum dilogarithm
+T2  - Letters in Mathematical Physics
+PY  - 1998
+DA  - 1998
+VL  - 43
+IS  - 2
+SP  - 105
+EP  - 115
+DO  - 10.1023/A:1007460128279
+UR  - https://arxiv.org/abs/q-alg/9705021
+ER  - 
+
+TY  - JOUR
 ID  - kashiwara1990
 AU  - Kashiwara, Masaki
 TI  - Crystalizing the q-analogue of universal enveloping algebras
@@ -11409,7 +11488,7 @@ ER  -
 TY  - JOUR
 ID  - kirby1978
 AU  - Kirby, Robion
-TI  - A Calculus for Framed Links in S^3
+TI  - A Calculus for Framed Links in $S^3$
 ER  - 
 
 TY  - JOUR
@@ -11448,7 +11527,7 @@ TY  - CHAP
 ID  - kirillov-reshetikhin1989
 AU  - Kirillov, A. N.
 AU  - Reshetikhin, N. Yu.
-TI  - Representations of the algebra U_q(sl(2)), q-orthogonal polynomials and invariants of links
+TI  - Representations of the algebra $U_q(sl(2))$, $q$-orthogonal polynomials and invariants of links
 T2  - New Developments in the Theory of Knots
 PY  - 1990
 DA  - 1990
@@ -11507,7 +11586,7 @@ ID  - 1172-2
 AU  - Kitano, Teruaki
 AU  - Morifuji, Takayuki
 AU  - Takasawa, Mitsuhiko
-TI  - L^2-torsion of 3-manifolds
+TI  - $L^2$-torsion of 3-manifolds
 T2  - RIMS Kôkyûroku
 PY  - 2000
 DA  - 2000
@@ -12063,7 +12142,7 @@ ER  -
 TY  - JOUR
 ID  - kuperberg1991g2
 AU  - Kuperberg, Greg
-TI  - The Quantum G_2 Link Invariant
+TI  - The Quantum $G_2$ Link Invariant
 PY  - 1991
 DA  - 1991
 UR  - https://arxiv.org/abs/math/9201302
@@ -14053,7 +14132,7 @@ AU  - Drenska, S. B.
 AU  - Raychev, P. P.
 AU  - Roussev, R. P.
 AU  - Bonatsos, D.
-TI  - Nuclear beta- and gamma- collective bands in the SU_q(2) rotator model
+TI  - Nuclear beta- and gamma- collective bands in the $SU_q(2)$ rotator model
 T2  - arXiv preprint nucl-th/9605013
 PY  - 1996
 DA  - 1996
@@ -15873,7 +15952,7 @@ ER  -
 TY  - CPAPER
 ID  - portoles-2007-largeNC
 AU  - Portoles, J.
-TI  - Large-N_C estimate of the chiral low-energy constants
+TI  - Large-$N_C$ estimate of the chiral low-energy constants
 PY  - 2007
 DA  - 2007
 UR  - https://arxiv.org/abs/hep-ph/0702179
@@ -15968,16 +16047,70 @@ ER  -
 TY  - ELEC
 ID  - pr1602
 AU  - QOU project (litlfred/qou)
-TI  - c_k precision-ladder recursion from the Habiro q-difference equation; proved seed c_2 = −1
+TI  - $c_k$ precision-ladder recursion from the Habiro $q$-difference equation; proved seed $c_2 = -1$
 PY  - 2026
 DA  - 2026
 UR  - https://github.com/litlfred/qou/pull/1602
 ER  - 
 
 TY  - ELEC
+ID  - pr1889
+AU  - QOU project (litlfred/qou)
+TI  - $Q_\beta$ bar-even kernel §4 formalize-first gate (Track A/B; bundled into the BarEvenKernel typeclass)
+PY  - 2026
+DA  - 2026
+UR  - https://github.com/litlfred/qou/pull/1889
+ER  - 
+
+TY  - ELEC
+ID  - pr1890
+AU  - QOU project (litlfred/qou)
+TI  - $Q_\beta$ bar-even kernel §4 formalize-first gate (Track A/B; bundled into the BarEvenKernel typeclass)
+PY  - 2026
+DA  - 2026
+UR  - https://github.com/litlfred/qou/pull/1890
+ER  - 
+
+TY  - ELEC
+ID  - pr1521
+AU  - QOU project (litlfred/qou)
+TI  - $Q_\beta$ bar-even kernel invariant: the $q \mapsto q^{-1}$ parity obstruction (integer $u$-powers $\Rightarrow$ even-in-$t$; odd-in-$t$ forces a $\sqrt{u}$ branch)
+PY  - 2026
+DA  - 2026
+UR  - https://github.com/litlfred/qou/pull/1521
+ER  - 
+
+TY  - ELEC
+ID  - pr1850
+AU  - QOU project (litlfred/qou)
+TI  - $Q_\beta$ direction-sanity gate: §4(d) order-of-magnitude invariant (refuted the trace-level Markov-stabilization attack)
+PY  - 2026
+DA  - 2026
+UR  - https://github.com/litlfred/qou/pull/1850
+ER  - 
+
+TY  - ELEC
+ID  - pr1727
+AU  - QOU project (litlfred/qou)
+TI  - $Q_\beta$ radius-of-convergence gate: §4(a) simple-pole-at-$u_{\mathrm{substrate}}$ test for candidate Habiro elements
+PY  - 2026
+DA  - 2026
+UR  - https://github.com/litlfred/qou/pull/1727
+ER  - 
+
+TY  - ELEC
+ID  - pr1769
+AU  - QOU project (litlfred/qou)
+TI  - $S(q) = Q_\beta(q) / E_0(q)$ vanishes at the classical point $q = 1$
+PY  - 2026
+DA  - 2026
+UR  - https://github.com/litlfred/qou/pull/1769
+ER  - 
+
+TY  - ELEC
 ID  - pr1786
 AU  - QOU project (litlfred/qou)
-TI  - Leading-bias correction identity for joint-fit c_k extraction
+TI  - Leading-bias correction identity for joint-fit $c_k$ extraction
 PY  - 2026
 DA  - 2026
 UR  - https://github.com/litlfred/qou/pull/1786
@@ -15986,10 +16119,19 @@ ER  -
 TY  - ELEC
 ID  - pr1750
 AU  - QOU project (litlfred/qou)
-TI  - Markov-trace SHAPE collapse: T_β = S · 1 (substrate min-norm Markov–Frobenius collapse theorem)
+TI  - Markov-trace SHAPE collapse: $T_\beta = S \cdot 1$ (substrate min-norm Markov–Frobenius collapse theorem)
 PY  - 2026
 DA  - 2026
 UR  - https://github.com/litlfred/qou/pull/1750
+ER  - 
+
+TY  - ELEC
+ID  - pr1899
+AU  - QOU project (litlfred/qou)
+TI  - Mass-side kernel §4 formalize-first gate ($q=1$ anchor hunt: $\sum f^\lambda/4 = 5/2$)
+PY  - 2026
+DA  - 2026
+UR  - https://github.com/litlfred/qou/pull/1899
 ER  - 
 
 TY  - ELEC
@@ -15999,69 +16141,6 @@ TI  - Mass-side kernel §4 formalize-first gate (mass-side §4 matrix)
 PY  - 2026
 DA  - 2026
 UR  - https://github.com/litlfred/qou/pull/1896
-ER  - 
-
-TY  - ELEC
-ID  - pr1899
-AU  - QOU project (litlfred/qou)
-TI  - Mass-side kernel §4 formalize-first gate (q=1 anchor hunt: Σ f^λ/4 = 5/2)
-PY  - 2026
-DA  - 2026
-UR  - https://github.com/litlfred/qou/pull/1899
-ER  - 
-
-TY  - ELEC
-ID  - pr1889
-AU  - QOU project (litlfred/qou)
-TI  - Q_β bar-even kernel §4 formalize-first gate (Track A/B; bundled into the BarEvenKernel typeclass)
-PY  - 2026
-DA  - 2026
-UR  - https://github.com/litlfred/qou/pull/1889
-ER  - 
-
-TY  - ELEC
-ID  - pr1890
-AU  - QOU project (litlfred/qou)
-TI  - Q_β bar-even kernel §4 formalize-first gate (Track A/B; bundled into the BarEvenKernel typeclass)
-PY  - 2026
-DA  - 2026
-UR  - https://github.com/litlfred/qou/pull/1890
-ER  - 
-
-TY  - ELEC
-ID  - pr1521
-AU  - QOU project (litlfred/qou)
-TI  - Q_β bar-even kernel invariant: the q ↦ q⁻¹ parity obstruction (integer u-powers ⇒ even-in-t; odd-in-t forces a √u branch)
-PY  - 2026
-DA  - 2026
-UR  - https://github.com/litlfred/qou/pull/1521
-ER  - 
-
-TY  - ELEC
-ID  - pr1850
-AU  - QOU project (litlfred/qou)
-TI  - Q_β direction-sanity gate: §4(d) order-of-magnitude invariant (refuted the trace-level Markov-stabilization attack)
-PY  - 2026
-DA  - 2026
-UR  - https://github.com/litlfred/qou/pull/1850
-ER  - 
-
-TY  - ELEC
-ID  - pr1727
-AU  - QOU project (litlfred/qou)
-TI  - Q_β radius-of-convergence gate: §4(a) simple-pole-at-u_substrate test for candidate Habiro elements
-PY  - 2026
-DA  - 2026
-UR  - https://github.com/litlfred/qou/pull/1727
-ER  - 
-
-TY  - ELEC
-ID  - pr1769
-AU  - QOU project (litlfred/qou)
-TI  - S(q) = Q_β(q) / E_0(q) vanishes at the classical point q = 1
-PY  - 2026
-DA  - 2026
-UR  - https://github.com/litlfred/qou/pull/1769
 ER  - 
 
 TY  - JOUR
@@ -16263,7 +16342,7 @@ ER  -
 TY  - JOUR
 ID  - regev2013
 AU  - Regev, Amitai
-TI  - The Murnaghan-Nakayama rule and some virtual S_n characters
+TI  - The Murnaghan-Nakayama rule and some virtual $S_n$ characters
 PY  - 2013
 DA  - 2013
 UR  - https://arxiv.org/abs/1306.3655
@@ -16609,7 +16688,7 @@ ER  -
 TY  - CHAP
 ID  - rouquier2006-categorification-braid-groups
 AU  - Rouquier, Raphaël
-TI  - Categorification of sl_2 and braid groups
+TI  - Categorification of $sl_2$ and braid groups
 T2  - Trends in Representation Theory of Algebras and Related Topics
 PY  - 2006
 DA  - 2006
@@ -19582,7 +19661,7 @@ ID  - yilmaz2012
 AU  - Yilmaz, Erol
 AU  - Ozel, Cenap
 AU  - Ustaoglu, Ugur
-TI  - Groebner-Shirshov basis and reduced words for affine Weyl group A_n
+TI  - Groebner-Shirshov basis and reduced words for affine Weyl group $A_n$
 UR  - https://arxiv.org/abs/1203.6531
 ER  - 
 
@@ -19601,7 +19680,7 @@ ER  -
 TY  - JOUR
 ID  - yuasa-rims2163
 AU  - Yuasa, Wataru
-TI  - Twist formulas for one-row colored A_2 webs and sl_3 tails of (2,2m)-torus links
+TI  - Twist formulas for one-row colored $A_2$ webs and $sl_3$ tails of $(2,2m)$-torus links
 ER  - 
 
 TY  - CHAP

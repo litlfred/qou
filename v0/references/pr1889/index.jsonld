@@ -15,7 +15,7 @@
     "fabio:Work",
     "bibo:Webpage"
   ],
-  "dcterms:title": "Q_β bar-even kernel §4 formalize-first gate (Track A/B; bundled into the BarEvenKernel typeclass)",
+  "dcterms:title": "$Q_\\beta$ bar-even kernel §4 formalize-first gate (Track A/B; bundled into the BarEvenKernel typeclass)",
   "dcterms:creator": [
     "QOU project (litlfred/qou)"
   ],

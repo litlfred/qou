@@ -15,7 +15,7 @@
     "fabio:Work",
     "bibo:Webpage"
   ],
-  "dcterms:title": "c_k precision-ladder recursion from the Habiro q-difference equation; proved seed c_2 = −1",
+  "dcterms:title": "$c_k$ precision-ladder recursion from the Habiro $q$-difference equation; proved seed $c_2 = -1$",
   "dcterms:creator": [
     "QOU project (litlfred/qou)"
   ],

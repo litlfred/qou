@@ -15,7 +15,7 @@
     "fabio:Work",
     "bibo:Webpage"
   ],
-  "dcterms:title": "Q_β radius-of-convergence gate: §4(a) simple-pole-at-u_substrate test for candidate Habiro elements",
+  "dcterms:title": "$Q_\\beta$ radius-of-convergence gate: §4(a) simple-pole-at-$u_{\\mathrm{substrate}}$ test for candidate Habiro elements",
   "dcterms:creator": [
     "QOU project (litlfred/qou)"
   ],

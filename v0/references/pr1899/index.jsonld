@@ -15,7 +15,7 @@
     "fabio:Work",
     "bibo:Webpage"
   ],
-  "dcterms:title": "Mass-side kernel §4 formalize-first gate (q=1 anchor hunt: Σ f^λ/4 = 5/2)",
+  "dcterms:title": "Mass-side kernel §4 formalize-first gate ($q=1$ anchor hunt: $\\sum f^\\lambda/4 = 5/2$)",
   "dcterms:creator": [
     "QOU project (litlfred/qou)"
   ],

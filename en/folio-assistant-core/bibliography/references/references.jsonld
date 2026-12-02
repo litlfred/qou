@@ -3729,7 +3729,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "Cohomologie de SL_n et valeurs de fonctions zêta aux points entiers",
+      "dcterms:title": "Cohomologie de $SL_n$ et valeurs de fonctions zêta aux points entiers",
       "dcterms:creator": [
         "Borel, Armand"
       ],
@@ -4265,7 +4265,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "Motivic periods and P^1 minus 3 points",
+      "dcterms:title": "Motivic periods and $P^1$ minus 3 points",
       "dcterms:creator": [
         "Brown, Francis"
       ],
@@ -5138,6 +5138,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/1909.06797"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/chekhov-fock1999",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Quantum Teichmüller spaces",
+      "dcterms:creator": [
+        "Chekhov, Leonid O.",
+        "Fock, Vladimir V."
+      ],
+      "dcterms:issued": "1999",
+      "dcterms:isPartOf": "Theoretical and Mathematical Physics",
+      "bibo:volume": "120",
+      "bibo:issue": "3",
+      "bibo:pages": "1245-1259",
+      "bibo:doi": "10.1007/BF02557246",
+      "dcterms:identifier": "https://arxiv.org/abs/math/9908165"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/chen1957",
       "@type": [
         "fabio:Work",
@@ -5855,7 +5874,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "A presentation for the image of Burau(4) tensor Z_2",
+      "dcterms:title": "A presentation for the image of Burau(4) tensor $Z_2$",
       "dcterms:creator": [
         "Cooper, Daryl",
         "Long, Darren D."
@@ -6502,7 +6521,7 @@
         "fabio:Work",
         "bibo:Chapter"
       ],
-      "dcterms:title": "La catégorie des représentations du groupe symétrique S_t, lorsque t n'est pas un entier naturel",
+      "dcterms:title": "La catégorie des représentations du groupe symétrique $S_t$, lorsque $t$ n'est pas un entier naturel",
       "dcterms:creator": [
         "Deligne, Pierre"
       ],
@@ -7334,7 +7353,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "Quantum gl_n, q-Schur algebras and their infinite/infinitesimal counterparts",
+      "dcterms:title": "Quantum $gl_n$, $q$-Schur algebras and their infinite/infinitesimal counterparts",
       "dcterms:creator": [
         "Du, Jie",
         "Fu, Qiang"
@@ -8062,7 +8081,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "Module categories over representations of SL_q(2) and graphs",
+      "dcterms:title": "Module categories over representations of $SL_q(2)$ and graphs",
       "dcterms:creator": [
         "Etingof, Pavel",
         "Ostrik, Viktor"
@@ -8375,7 +8394,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "A commutative algebra on degenerate CP^1 and Macdonald polynomials",
+      "dcterms:title": "A commutative algebra on degenerate $CP^1$ and Macdonald polynomials",
       "dcterms:creator": [
         "Feigin, Boris",
         "Hashizume, K.",
@@ -11209,7 +11228,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "Charge specific baryon mass relations with deformed SU_q(3) flavor symmetry",
+      "dcterms:title": "Charge specific baryon mass relations with deformed $SU_q(3)$ flavor symmetry",
       "dcterms:creator": [
         "Gresnigt, Niels G."
       ],
@@ -12091,6 +12110,25 @@
       "dcterms:identifier": "https://doi.org/10.1007/978-1-4757-3849-0"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/hartwig-terwilliger2007",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The Tetrahedron algebra, the Onsager algebra, and the $\\mathfrak{sl}_2$ loop algebra",
+      "dcterms:creator": [
+        "Hartwig, Brian",
+        "Terwilliger, Paul"
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:isPartOf": "Journal of Algebra",
+      "bibo:volume": "308",
+      "bibo:issue": "2",
+      "bibo:pages": "840-863",
+      "bibo:doi": "10.1016/j.jalgebra.2006.09.011",
+      "dcterms:identifier": "https://arxiv.org/abs/math-ph/0511004"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/hasse-schmidt1937",
       "@type": [
         "fabio:Work",
@@ -12863,7 +12901,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "Representation of the Quantum Plane, its Quantum Double and Harmonic Analysis on GL+_q(2,R)",
+      "dcterms:title": "Representation of the Quantum Plane, its Quantum Double and Harmonic Analysis on $GL^+_q(2,R)$",
       "dcterms:creator": [
         "Ip, Ivan C. H."
       ],
@@ -12956,6 +12994,44 @@
       "bibo:pages": "1063-1088",
       "bibo:doi": "10.1155/IMRN.2005.1063",
       "dcterms:identifier": "https://doi.org/10.1155/IMRN.2005.1063"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ito-terwilliger2007",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The $q$-tetrahedron algebra and its finite-dimensional irreducible modules",
+      "dcterms:creator": [
+        "Ito, Tatsuro",
+        "Terwilliger, Paul"
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:isPartOf": "Communications in Algebra",
+      "bibo:volume": "35",
+      "bibo:issue": "11",
+      "bibo:pages": "3415-3439",
+      "bibo:doi": "10.1080/00927870701509180",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0602199"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ito-rosengren-terwilliger2014",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Evaluation modules for the $q$-tetrahedron algebra",
+      "dcterms:creator": [
+        "Ito, Tatsuro",
+        "Rosengren, Hjalmar",
+        "Terwilliger, Paul"
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:isPartOf": "Linear Algebra and its Applications",
+      "bibo:volume": "451",
+      "bibo:pages": "107-168",
+      "bibo:doi": "10.1016/j.laa.2014.03.019",
+      "dcterms:identifier": "https://arxiv.org/abs/1308.3480"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/ito2008",
@@ -13803,6 +13879,24 @@
       "bibo:doi": "10.1023/A:1007364912784"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/kashaev1998",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Quantization of Teichmüller spaces and the quantum dilogarithm",
+      "dcterms:creator": [
+        "Kashaev, Rinat M."
+      ],
+      "dcterms:issued": "1998",
+      "dcterms:isPartOf": "Letters in Mathematical Physics",
+      "bibo:volume": "43",
+      "bibo:issue": "2",
+      "bibo:pages": "105-115",
+      "bibo:doi": "10.1023/A:1007460128279",
+      "dcterms:identifier": "https://arxiv.org/abs/q-alg/9705021"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kashiwara1990",
       "@type": [
         "fabio:Work",
@@ -14542,7 +14636,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "A Calculus for Framed Links in S^3",
+      "dcterms:title": "A Calculus for Framed Links in $S^3$",
       "dcterms:creator": [
         "Kirby, Robion"
       ]
@@ -14591,7 +14685,7 @@
         "fabio:Work",
         "bibo:Chapter"
       ],
-      "dcterms:title": "Representations of the algebra U_q(sl(2)), q-orthogonal polynomials and invariants of links",
+      "dcterms:title": "Representations of the algebra $U_q(sl(2))$, $q$-orthogonal polynomials and invariants of links",
       "dcterms:creator": [
         "Kirillov, A. N.",
         "Reshetikhin, N. Yu."
@@ -14661,7 +14755,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "L^2-torsion of 3-manifolds",
+      "dcterms:title": "$L^2$-torsion of 3-manifolds",
       "dcterms:creator": [
         "Kitano, Teruaki",
         "Morifuji, Takayuki",
@@ -15378,7 +15472,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "The Quantum G_2 Link Invariant",
+      "dcterms:title": "The Quantum $G_2$ Link Invariant",
       "dcterms:creator": [
         "Kuperberg, Greg"
       ],
@@ -17972,7 +18066,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "Nuclear beta- and gamma- collective bands in the SU_q(2) rotator model",
+      "dcterms:title": "Nuclear beta- and gamma- collective bands in the $SU_q(2)$ rotator model",
       "dcterms:creator": [
         "Minkov, N.",
         "Drenska, S. B.",
@@ -20308,7 +20402,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "Large-N_C estimate of the chiral low-energy constants",
+      "dcterms:title": "Large-$N_C$ estimate of the chiral low-energy constants",
       "dcterms:creator": [
         "Portoles, J."
       ],
@@ -20437,7 +20531,7 @@
         "fabio:Work",
         "bibo:Webpage"
       ],
-      "dcterms:title": "c_k precision-ladder recursion from the Habiro q-difference equation; proved seed c_2 = −1",
+      "dcterms:title": "$c_k$ precision-ladder recursion from the Habiro $q$-difference equation; proved seed $c_2 = -1$",
       "dcterms:creator": [
         "QOU project (litlfred/qou)"
       ],
@@ -20445,12 +20539,90 @@
       "dcterms:identifier": "https://github.com/litlfred/qou/pull/1602"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/pr1889",
+      "@type": [
+        "fabio:Work",
+        "bibo:Webpage"
+      ],
+      "dcterms:title": "$Q_\\beta$ bar-even kernel §4 formalize-first gate (Track A/B; bundled into the BarEvenKernel typeclass)",
+      "dcterms:creator": [
+        "QOU project (litlfred/qou)"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:identifier": "https://github.com/litlfred/qou/pull/1889"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/pr1890",
+      "@type": [
+        "fabio:Work",
+        "bibo:Webpage"
+      ],
+      "dcterms:title": "$Q_\\beta$ bar-even kernel §4 formalize-first gate (Track A/B; bundled into the BarEvenKernel typeclass)",
+      "dcterms:creator": [
+        "QOU project (litlfred/qou)"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:identifier": "https://github.com/litlfred/qou/pull/1890"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/pr1521",
+      "@type": [
+        "fabio:Work",
+        "bibo:Webpage"
+      ],
+      "dcterms:title": "$Q_\\beta$ bar-even kernel invariant: the $q \\mapsto q^{-1}$ parity obstruction (integer $u$-powers $\\Rightarrow$ even-in-$t$; odd-in-$t$ forces a $\\sqrt{u}$ branch)",
+      "dcterms:creator": [
+        "QOU project (litlfred/qou)"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:identifier": "https://github.com/litlfred/qou/pull/1521"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/pr1850",
+      "@type": [
+        "fabio:Work",
+        "bibo:Webpage"
+      ],
+      "dcterms:title": "$Q_\\beta$ direction-sanity gate: §4(d) order-of-magnitude invariant (refuted the trace-level Markov-stabilization attack)",
+      "dcterms:creator": [
+        "QOU project (litlfred/qou)"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:identifier": "https://github.com/litlfred/qou/pull/1850"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/pr1727",
+      "@type": [
+        "fabio:Work",
+        "bibo:Webpage"
+      ],
+      "dcterms:title": "$Q_\\beta$ radius-of-convergence gate: §4(a) simple-pole-at-$u_{\\mathrm{substrate}}$ test for candidate Habiro elements",
+      "dcterms:creator": [
+        "QOU project (litlfred/qou)"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:identifier": "https://github.com/litlfred/qou/pull/1727"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/pr1769",
+      "@type": [
+        "fabio:Work",
+        "bibo:Webpage"
+      ],
+      "dcterms:title": "$S(q) = Q_\\beta(q) / E_0(q)$ vanishes at the classical point $q = 1$",
+      "dcterms:creator": [
+        "QOU project (litlfred/qou)"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:identifier": "https://github.com/litlfred/qou/pull/1769"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/pr1786",
       "@type": [
         "fabio:Work",
         "bibo:Webpage"
       ],
-      "dcterms:title": "Leading-bias correction identity for joint-fit c_k extraction",
+      "dcterms:title": "Leading-bias correction identity for joint-fit $c_k$ extraction",
       "dcterms:creator": [
         "QOU project (litlfred/qou)"
       ],
@@ -20463,12 +20635,25 @@
         "fabio:Work",
         "bibo:Webpage"
       ],
-      "dcterms:title": "Markov-trace SHAPE collapse: T_β = S · 1 (substrate min-norm Markov–Frobenius collapse theorem)",
+      "dcterms:title": "Markov-trace SHAPE collapse: $T_\\beta = S \\cdot 1$ (substrate min-norm Markov–Frobenius collapse theorem)",
       "dcterms:creator": [
         "QOU project (litlfred/qou)"
       ],
       "dcterms:issued": "2026",
       "dcterms:identifier": "https://github.com/litlfred/qou/pull/1750"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/pr1899",
+      "@type": [
+        "fabio:Work",
+        "bibo:Webpage"
+      ],
+      "dcterms:title": "Mass-side kernel §4 formalize-first gate ($q=1$ anchor hunt: $\\sum f^\\lambda/4 = 5/2$)",
+      "dcterms:creator": [
+        "QOU project (litlfred/qou)"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:identifier": "https://github.com/litlfred/qou/pull/1899"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/pr1896",
@@ -20482,97 +20667,6 @@
       ],
       "dcterms:issued": "2026",
       "dcterms:identifier": "https://github.com/litlfred/qou/pull/1896"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/references/pr1899",
-      "@type": [
-        "fabio:Work",
-        "bibo:Webpage"
-      ],
-      "dcterms:title": "Mass-side kernel §4 formalize-first gate (q=1 anchor hunt: Σ f^λ/4 = 5/2)",
-      "dcterms:creator": [
-        "QOU project (litlfred/qou)"
-      ],
-      "dcterms:issued": "2026",
-      "dcterms:identifier": "https://github.com/litlfred/qou/pull/1899"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/references/pr1889",
-      "@type": [
-        "fabio:Work",
-        "bibo:Webpage"
-      ],
-      "dcterms:title": "Q_β bar-even kernel §4 formalize-first gate (Track A/B; bundled into the BarEvenKernel typeclass)",
-      "dcterms:creator": [
-        "QOU project (litlfred/qou)"
-      ],
-      "dcterms:issued": "2026",
-      "dcterms:identifier": "https://github.com/litlfred/qou/pull/1889"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/references/pr1890",
-      "@type": [
-        "fabio:Work",
-        "bibo:Webpage"
-      ],
-      "dcterms:title": "Q_β bar-even kernel §4 formalize-first gate (Track A/B; bundled into the BarEvenKernel typeclass)",
-      "dcterms:creator": [
-        "QOU project (litlfred/qou)"
-      ],
-      "dcterms:issued": "2026",
-      "dcterms:identifier": "https://github.com/litlfred/qou/pull/1890"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/references/pr1521",
-      "@type": [
-        "fabio:Work",
-        "bibo:Webpage"
-      ],
-      "dcterms:title": "Q_β bar-even kernel invariant: the q ↦ q⁻¹ parity obstruction (integer u-powers ⇒ even-in-t; odd-in-t forces a √u branch)",
-      "dcterms:creator": [
-        "QOU project (litlfred/qou)"
-      ],
-      "dcterms:issued": "2026",
-      "dcterms:identifier": "https://github.com/litlfred/qou/pull/1521"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/references/pr1850",
-      "@type": [
-        "fabio:Work",
-        "bibo:Webpage"
-      ],
-      "dcterms:title": "Q_β direction-sanity gate: §4(d) order-of-magnitude invariant (refuted the trace-level Markov-stabilization attack)",
-      "dcterms:creator": [
-        "QOU project (litlfred/qou)"
-      ],
-      "dcterms:issued": "2026",
-      "dcterms:identifier": "https://github.com/litlfred/qou/pull/1850"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/references/pr1727",
-      "@type": [
-        "fabio:Work",
-        "bibo:Webpage"
-      ],
-      "dcterms:title": "Q_β radius-of-convergence gate: §4(a) simple-pole-at-u_substrate test for candidate Habiro elements",
-      "dcterms:creator": [
-        "QOU project (litlfred/qou)"
-      ],
-      "dcterms:issued": "2026",
-      "dcterms:identifier": "https://github.com/litlfred/qou/pull/1727"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/references/pr1769",
-      "@type": [
-        "fabio:Work",
-        "bibo:Webpage"
-      ],
-      "dcterms:title": "S(q) = Q_β(q) / E_0(q) vanishes at the classical point q = 1",
-      "dcterms:creator": [
-        "QOU project (litlfred/qou)"
-      ],
-      "dcterms:issued": "2026",
-      "dcterms:identifier": "https://github.com/litlfred/qou/pull/1769"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/quillen1969",
@@ -20823,7 +20917,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "The Murnaghan-Nakayama rule and some virtual S_n characters",
+      "dcterms:title": "The Murnaghan-Nakayama rule and some virtual $S_n$ characters",
       "dcterms:creator": [
         "Regev, Amitai"
       ],
@@ -21272,7 +21366,7 @@
         "fabio:Work",
         "bibo:Chapter"
       ],
-      "dcterms:title": "Categorification of sl_2 and braid groups",
+      "dcterms:title": "Categorification of $sl_2$ and braid groups",
       "dcterms:creator": [
         "Rouquier, Raphaël"
       ],
@@ -25098,7 +25192,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "Groebner-Shirshov basis and reduced words for affine Weyl group A_n",
+      "dcterms:title": "Groebner-Shirshov basis and reduced words for affine Weyl group $A_n$",
       "dcterms:creator": [
         "Yilmaz, Erol",
         "Ozel, Cenap",
@@ -25127,7 +25221,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "Twist formulas for one-row colored A_2 webs and sl_3 tails of (2,2m)-torus links",
+      "dcterms:title": "Twist formulas for one-row colored $A_2$ webs and $sl_3$ tails of $(2,2m)$-torus links",
       "dcterms:creator": [
         "Yuasa, Wataru"
       ]

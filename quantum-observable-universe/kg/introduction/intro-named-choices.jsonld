@@ -12,6 +12,7 @@
   ],
   "label": "sec:introduction-named-choices",
   "kind": "prose",
+  "title": "Named choices",
   "text": "intro-named-choices.md",
   "meta": {
     "position": "opening"

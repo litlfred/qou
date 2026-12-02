@@ -12,6 +12,7 @@
   ],
   "label": "sec:introduction-classification",
   "kind": "prose",
+  "title": "Classification",
   "text": "intro-classification.md",
   "meta": {
     "position": "opening"

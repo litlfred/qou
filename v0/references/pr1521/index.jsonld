@@ -15,7 +15,7 @@
     "fabio:Work",
     "bibo:Webpage"
   ],
-  "dcterms:title": "Q_β bar-even kernel invariant: the q ↦ q⁻¹ parity obstruction (integer u-powers ⇒ even-in-t; odd-in-t forces a √u branch)",
+  "dcterms:title": "$Q_\\beta$ bar-even kernel invariant: the $q \\mapsto q^{-1}$ parity obstruction (integer $u$-powers $\\Rightarrow$ even-in-$t$; odd-in-$t$ forces a $\\sqrt{u}$ branch)",
   "dcterms:creator": [
     "QOU project (litlfred/qou)"
   ],

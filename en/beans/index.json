@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1778,
+      "count": 1766,
       "unit": "open beans"
     }
   },
@@ -10146,7 +10146,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:09:56Z",
-      "updatedAt": "2026-12-02T01:29:04Z",
+      "updatedAt": "2026-12-02T06:41:05Z",
       "preview": "Standard-Model / eightfold-way derivation and physics-claim scope audits.\n\n2026-11-27 (thread 'Get QOU site running on harness'): owner asked that stability, eightfold+SM and accuracy show on the work-plan milestones dashboard (milestone-rollup.ts rolls up milestones only). Status todo -> in-progress: its child epics qou-8lxd and qou-sm8w are in progress.\n\n\n- **2026-12-01:** Added child Epic **`qo",
       "file": "beans/defs/qou-0uga--sm-eightfold-way-and-physics-scope.md",
       "page": "qou-0uga/"
@@ -10718,7 +10718,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:09:54Z",
-      "updatedAt": "2026-12-01T22:32:54Z",
+      "updatedAt": "2026-12-02T06:10:54Z",
       "preview": "Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.\n\n- L1 (compute precision, cross-method agreement <= 1 ppQ) is met.\n- L2 (per-observable accuracy sigma_th <= sigma_exp/100) is 1 of 6 scoreable, 0 of 6 unconditional (2026-09-07 dashboard).\n- Four un-derived objects: the Q_beta functional under convention D, the extensive binding t",
       "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
       "page": "qou-10v9/"
@@ -30149,15 +30149,15 @@
     {
       "id": "qou-a2ea",
       "title": "DP-2 GmFormalExp: state exp(at) as hI.exp a over R, ℚ version second",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-ifwe",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T14:24:41Z",
-      "updatedAt": "2026-12-01T22:32:55Z",
-      "preview": "QOU/LiftingDescent/GmFormalExp.lean proves exp(a t) = Σ aⁿtⁿ/n! over a ℚ-algebra K. Restate over A with a PD ideal using exp_eq_rescale_exp. Small.\n\n\n- **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-parented from retired milestone `qou-b86f` onto unified milestone **`qou-ifwe`**.",
+      "updatedAt": "2026-12-02T06:10:55Z",
+      "preview": "QOU/LiftingDescent/GmFormalExp.lean proves exp(a t) = Σ aⁿtⁿ/n! over a ℚ-algebra K. Restate over A with a PD ideal using exp_eq_rescale_exp. Small.\n\n\n- **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-parented from retired milestone `qou-b86f` onto unified milestone **`qou-ifwe`**.\n\n\n- **2026-12-02T05:42Z (`merge-steward`):** Completed (DP-2 GmFormalExp `[CommRing A]` divided-power e",
       "file": "beans/defs/qou-a2ea--dp-2-gmformalexp-state-expat-as-hiexp-a-over-r-ℚ.md",
       "page": "qou-a2ea/"
     },
@@ -37428,14 +37428,14 @@
     {
       "id": "qou-clkh",
       "title": "3D q-tetrahedral electrical-Stokes simplicial binding network across A = 2..238 vs. legacy 1D p..p n..n chain proxy",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-ijm3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-02T01:29:02Z",
-      "updatedAt": "2026-12-02T01:29:02Z",
+      "updatedAt": "2026-12-02T06:10:56Z",
       "preview": "Assigned: **S08** (`ws12-pr9180`) on branch `claude/3d-tetrahedral-electrical-stokes-binding-table-20261201`\nParent Epic: `qou-ijm3` (under Milestone `qou-0uga`).\nRelated Beans / PRs: `qou-v2om`, `qou-8kr1`, `#10804` (`qou-94jv`), `#10820` (`qou-h8wz`), `#10821` (`qou-spgf`), `#10827` (`qou-rmkn`).\n\n## Scope (`0 sorry`, zero fitted parameters — NO FITTING EXCEPT CAL-1/2/3)\n1. **3D $q$-tetrahedral ",
       "file": "beans/defs/qou-clkh--3d-q-tetrahedral-electrical-stokes-simplicial-bind.md",
       "page": "qou-clkh/"
@@ -39701,14 +39701,14 @@
     {
       "id": "qou-dk7p",
       "title": "Analytic / transcendental stratification",
-      "status": "in-progress",
+      "status": "completed",
       "type": "milestone",
       "priority": "high",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-27T14:50:12Z",
-      "updatedAt": "2026-12-02T02:09:26Z",
+      "updatedAt": "2026-12-02T06:25:20Z",
       "preview": "Owner request (Carl/litlfred, 2026-11-27, verbatim): \"open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic\"\n\nTracking epic for replacing analytic arguments (limits, real/complex analysis, integrals, asymptotics, Classical.choose in definition",
       "file": "beans/defs/qou-dk7p--constructive-turn-replace-analytic-arguments-with.md",
       "page": "qou-dk7p/"
@@ -50785,14 +50785,14 @@
     {
       "id": "qou-ifwe",
       "title": "Constructive strata & divided-power translation — isolate choice, Zorn, EM & noncomputable defs and move R/Q statements to CommRing R",
-      "status": "in-progress",
+      "status": "completed",
       "type": "milestone",
       "priority": "high",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T17:05:00Z",
-      "updatedAt": "2026-12-02T02:09:26Z",
+      "updatedAt": "2026-12-02T06:25:21Z",
       "preview": "Owner request (litlfred, 2026-11-29, dictated, verbatim): \"Also, I expected on the beans work plan page to see the milestones for a strangulation of the constructivist side of things as well. In there, I think there should be some epics related to things like sorens, Loma and axiom of choice. We need to do a scan of lean to see what we can isolate.\" (Read as: Zorn's lemma.)\n\nSibling of qou-dk7p (a",
       "file": "beans/defs/qou-ifwe--constructive-strata-isolate-choice-zorn-excluded-m.md",
       "page": "qou-ifwe/"
@@ -50995,14 +50995,14 @@
     {
       "id": "qou-ijm3",
       "title": "Quantum Electrical Networks, SU_q(2) Electrodynamics, Network Rerouting & Collisions",
-      "status": "in-progress",
+      "status": "completed",
       "type": "epic",
       "priority": "high",
       "parent": "qou-0uga",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-01T21:05:11Z",
-      "updatedAt": "2026-12-02T02:09:26Z",
+      "updatedAt": "2026-12-02T06:41:05Z",
       "preview": "## Owner Directive (2026-12-01 15:58 EST)\n\n> *\"lean prove all we can around network rerouting and collision. make it an epic under aphyscis milestone. what does suq2 do here? i guess we get right hand rule, other current/electricty type equations for free from QOU axioms once we settlte a few open issues..\"*\n\n## Charter & Guardrails\n- **Milestone:** `qou-0uga` (`Physics scope (SM / eightfold way)`",
       "file": "beans/defs/qou-ijm3--quantum-electrical-networks-su-q2-electrodynamics.md",
       "page": "qou-ijm3/"
@@ -60615,14 +60615,14 @@
     {
       "id": "qou-mpzw",
       "title": "High-Energy Impact Topological Folding & Stiffened Rebound (0 < e_fold < 1, Hysteresis, Rayleigh Pleating Stiffening & Sawtooth Staircase)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-ijm3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-02T00:38:17Z",
-      "updatedAt": "2026-12-02T00:38:17Z",
+      "updatedAt": "2026-12-02T06:10:54Z",
       "preview": "Assigned: **S06** (`ws16-stalled-prs`) on branch `claude/high-energy-impact-folding-rebound-20261201`\nParent Epic: `qou-ijm3` (under Milestone `qou-0uga`).\nRelated PRs / Beans: `#10821` (`qou-spgf`, `ElectricalCollisionSaddle.lean`), `#10825` (`qou-bb5h`, `GammaGammaEndpointSelection.lean`), `qou-8kr1`.\n\n## Scope (`0 sorry`, algebraic `[CommRing R]` / ordered-field strata outside `QOU/Transcendent",
       "file": "beans/defs/qou-mpzw--high-energy-impact-topological-folding-stiffened-r.md",
       "page": "qou-mpzw/"
@@ -61626,14 +61626,14 @@
     {
       "id": "qou-n730",
       "title": "DP-5 Moment–cumulant and EGF files onto moment_cumulant_ode",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-ifwe",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T14:24:42Z",
-      "updatedAt": "2026-12-01T22:32:56Z",
+      "updatedAt": "2026-12-02T06:25:20Z",
       "preview": "Nuclear/SecondOrderGPMTCabledAlphaAndCarbon12 (1 + Σ Z_K t^K/K! = exp(Σ μ_m t^m/m!)), MassTheory/GeneralKGPMTGeneratingFunctionAndPadeResummation ((1/r!)∂^r w_λ), Core/GaroufalidisZagierTorsionDenominators (exp(Σ z_k (24v)^k) = Σ (A_k/B_k) v^k/k!; rational coefficients, so only partly integral), QCalculus/QHeatKernelHabiroExpansion (c_m = α^m/m!). Full exp K needs DP-1.\n\n\n- **2026-12-01 (`17:07 ES",
       "file": "beans/defs/qou-n730--dp-5-momentcumulant-and-egf-files-onto-moment-cumu.md",
       "page": "qou-n730/"
@@ -62837,7 +62837,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-23T16:24:49Z",
-      "updatedAt": "2026-11-24T09:03:19Z",
+      "updatedAt": "2026-12-02T06:41:05Z",
       "preview": "Proposed rules for the repo (owner to approve wording; would go in the bibliography skill): (1) first prose mention of a paper with ≤5 authors lists all names, no 'et al.' (92 md files use 'et al.' - measure which are ≤5-author before any sweep). (2) No bib entry is added from an AI-generated list without a DOI or arXiv check - this audit had at least 4 wrong citations. (3) Known fix: finkelstein2",
       "file": "beans/defs/qou-nq4h--citation-hygiene-rules-all-authors-for-5-author-pa.md",
       "page": "qou-nq4h/"
@@ -73347,14 +73347,14 @@
     {
       "id": "qou-rmkn",
       "title": "Deriving persistent internal loop current I^2 & higher colour-slot k >= 2 amplification via spectral transforms & q-averaged activated eigenvalues",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-ijm3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-01T22:32:53Z",
-      "updatedAt": "2026-12-02T01:01:02Z",
+      "updatedAt": "2026-12-02T06:10:59Z",
       "preview": "Assigned: **S01** (`ws1-precision`) & **S13** (`ws4-mathlib-infra`)\nParent Epic: `qou-ijm3` (under Milestone `qou-0uga`).\nFollow-up to: `qou-94jv` (`PR #10804`, `whole_nucleus_weight_state_probe.py`) & `PR #10814` (`H4Blocks` / `H4Octet`).\n\n## Scope (`0 sorry`, zero fitted parameters)\n1. **Persistent internal loop current $I^2$:** Derive the non-abelian persistent loop current $I^2$ on $K_3 / K_4$",
       "file": "beans/defs/qou-rmkn--deriving-persistent-internal-loop-current-i2-highe.md",
       "page": "qou-rmkn/"
@@ -74148,7 +74148,7 @@
         "qou-ziag"
       ],
       "createdAt": "2026-11-24T08:06:16Z",
-      "updatedAt": "2026-12-02T02:09:26Z",
+      "updatedAt": "2026-12-02T06:41:06Z",
       "preview": "<!-- BEGIN_LIVE_RELAY_SNAPSHOT -->\n## LIVE RELAY SNAPSHOT (`2026-12-01T20:35:50Z` — Dec 01 Swarm Revival @ `origin/main` `19f5af417ee25626ec93d141e390b7048179c227`)\n\n### §A. Continuity & Mainline QA State (`origin/main` `131f41e9a464`)\n- **`origin/main` Tip:** `19f5af417ee25626ec93d141e390b7048179c227` (landed `#10755..#10810` + `#10811` `19f5af417ee2` Batch W3c completing `MathlibExt/*` `27->0`: ",
       "file": "beans/defs/qou-s028--stability-swarm-merge-manager-continuity-handover.md",
       "page": "qou-s028/"
@@ -79484,14 +79484,14 @@
     {
       "id": "qou-u1xy",
       "title": "DP-9 Paper: divided powers first, then exp(), in the main paper",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-ifwe",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T14:24:43Z",
-      "updatedAt": "2026-12-01T22:32:57Z",
+      "updatedAt": "2026-12-02T06:25:20Z",
       "preview": "Owner 2026-11-29: \"for reader should often put divided powers then exp() version so they are more comfortable\"; divided powers belong in the main paper and annex, not the intro. Record as a row in docs/coordination/owner-rulings.md, then apply to the .md blocks behind DP-2..DP-8 and to brings-surface/chern-character-and-riemann-roch, appendix-surreals ecalle-borel-* / borel-partial-resolution, cla",
       "file": "beans/defs/qou-u1xy--dp-9-paper-divided-powers-first-then-exp-in-the-ma.md",
       "page": "qou-u1xy/"
@@ -83041,14 +83041,14 @@
     {
       "id": "qou-vipn",
       "title": "DP-3 ToddDilogExpansion: integer Todd recursion over R",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-ifwe",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T14:24:41Z",
-      "updatedAt": "2026-12-01T22:32:56Z",
+      "updatedAt": "2026-12-02T06:10:55Z",
       "preview": "QOU/Nuclear/ToddDilogExpansion.lean: Todd(t)(1 − e^{−t}) = t over ℚ, and the ħ-expansion of log (x;q)_∞ with coefficients B'_n/n!. todd_mul_oneSubExpNeg gives the R form. To do: a Lean bridge proving B'_n solves the recursion (from Mathlib sum_bernoulli' or todd_mul_one_sub_exp_neg); so far checked to n ≤ 11 in exact arithmetic only. Consider the Cayley–Kummer twist (c^{2r} − 1) from qou-dfrg for ",
       "file": "beans/defs/qou-vipn--dp-3-todddilogexpansion-integer-todd-recursion-ove.md",
       "page": "qou-vipn/"
@@ -87335,14 +87335,14 @@
     {
       "id": "qou-xd62",
       "title": "DP-4 Involution EGF files onto involution_ode",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-ifwe",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T14:24:42Z",
-      "updatedAt": "2026-12-01T22:32:56Z",
+      "updatedAt": "2026-12-02T06:25:20Z",
       "preview": "KeystoneBridgeC1Binding (Σ I(m)x^m/m! = exp(x + x²/2), ℚ-heavy), QCalculus/BindingQGaussianHabiro, QCalculus/QDifferenceConfluentObstruction (carrier b n = f n / n!). Restate the classical-limit statements over R with involution_ode; the q-deformed parts are already over R. Prove the involution numbers here equal the files' I(m).\n\n\n- **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-p",
       "file": "beans/defs/qou-xd62--dp-4-involution-egf-files-onto-involution-ode.md",
       "page": "qou-xd62/"
@@ -90469,14 +90469,14 @@
     {
       "id": "qou-yn6b",
       "title": "DP-6 Formal Borel transform as divided-power change of basis over R",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-ifwe",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T14:24:42Z",
-      "updatedAt": "2026-12-01T22:32:56Z",
+      "updatedAt": "2026-12-02T06:10:58Z",
       "preview": "Borel Σ aₙzⁿ ↦ Σ aₙ ζ^[n] is the coefficient map to divided powers and needs no field. Split the formal half to R, keep the Laplace integral over ℝ: Transcendental/MathlibExt/BorelResummation, BorelLaplace, HeckeTemperleyLieb/QBorelResummation, MathlibExt/BorelSingularity, MathlibExt/AlienDerivation, BraidsAndKnots/HabiroJetGsFiltrationBridge. Coordinate with qou-gfsr (constructive 5).\n\n\n- **2026-",
       "file": "beans/defs/qou-yn6b--dp-6-formal-borel-transform-as-divided-power-chang.md",
       "page": "qou-yn6b/"
@@ -98942,7 +98942,7 @@
         "id": "qou-dk7p",
         "title": "Analytic / transcendental stratification",
         "file": "beans/defs/qou-dk7p--constructive-turn-replace-analytic-arguments-with.md",
-        "status": "in-progress",
+        "status": "completed",
         "epics": 0,
         "total": 25,
         "closed": 8,
@@ -98974,16 +98974,16 @@
         "id": "qou-ifwe",
         "title": "Constructive strata & divided-power translation — isolate choice, Zorn, EM & noncomputable defs and move R/Q statements to CommRing R",
         "file": "beans/defs/qou-ifwe--constructive-strata-isolate-choice-zorn-excluded-m.md",
-        "status": "in-progress",
+        "status": "completed",
         "epics": 7,
         "total": 21,
-        "closed": 3,
-        "open": 18,
+        "closed": 9,
+        "open": 12,
         "inProgress": 1,
-        "todo": 17,
+        "todo": 11,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.14285714285714285,
+        "share": 0.42857142857142855,
         "page": "qou-ifwe/"
       },
       {
@@ -99073,13 +99073,13 @@
         "status": "in-progress",
         "epics": 11,
         "total": 283,
-        "closed": 98,
-        "open": 185,
-        "inProgress": 9,
+        "closed": 102,
+        "open": 181,
+        "inProgress": 5,
         "todo": 176,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3462897526501767,
+        "share": 0.36042402826855124,
         "page": "qou-0uga/"
       },
       {
@@ -99100,8 +99100,8 @@
       }
     ],
     "orphanOpen": 18,
-    "openTotal": 1778,
-    "coveredOpen": 1752,
+    "openTotal": 1766,
+    "coveredOpen": 1742,
     "duplicateIds": 0
   }
 }

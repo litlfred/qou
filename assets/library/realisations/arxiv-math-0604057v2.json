@@ -16,12 +16,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/LiWangRegulatorPeriods.lean",
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/LiWangRegulatorPeriods.lean",
       "line": 177
      },
      "package": "qou",
-     "module": "QOU.MassTheory.LiWangRegulatorPeriods",
-     "href": "en/lean/qou/#/m/QOU.MassTheory.LiWangRegulatorPeriods/QOU.MassTheory.LiWangRegulatorPeriods.LiWangThm33",
+     "module": "QOU.Transcendental.MassTheory.LiWangRegulatorPeriods",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.LiWangRegulatorPeriods/QOU.MassTheory.LiWangRegulatorPeriods.LiWangThm33",
      "description": {
       "layer": "L2",
       "text": "**Li–Wang, Theorem 3.3** (named hypothesis): clauses (i) and (ii) together."

@@ -10,7 +10,7 @@
       "title": "One-Voice Style Guide — Author Voice Profile",
       "description": "Author voice profile and narrative style guide. Reference when authoring or editing prose. Pairs with `one-voice-audit` (mechanical sweep for status leaks, emoji, and Unicode crashes).",
       "instructionsPath": "skills/local/one-voice-style-guide.md",
-      "instructionLines": 577,
+      "instructionLines": 595,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
