@@ -73,6 +73,7 @@
     "alpha_em_schwinger_ladder_probe",
     "alpha_em_shift_chain",
     "alpha_em_smatrix_perloop_probe",
+    "alpha_em_specht_and_form_b_c_monotone_probe",
     "alpha_em_t35_linchpin_probe",
     "alpha_em_tau_correspondence_probe",
     "alpha_em_theta_graph_two_loop_probe",
