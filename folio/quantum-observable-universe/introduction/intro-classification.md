@@ -7,14 +7,14 @@ Every structure, state and particle word in the paper falls into one of three cl
 | The category $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ and its spin labels | the axioms of a quantum observable universe | forced | [spin labels](#prop:spin-labels) |
 | Rank two of the transcription functor $\tau$ | unitarity of $\tau$ | forced | [rank two from unitarity](#prop:transcription-fibre-rank-two) |
 | Pivotal structure and quantum dimension | rigidity and the balancing twist | forced | [classification of states](#prop:mass-states-classification), item 2 |
-| The symmetrising trace $\tau_0$ on $H_n(q)$ | the Markov property and $\tau_0(T_i) = 0$; the Frobenius axioms alone admit a family | forced, given positivity of the slot product | [classification of states](#prop:mass-states-classification), item 4 |
+| The symmetrising trace $\tau_0$ on $H_n(q)$ | the Markov property and $\tau_0(T_i) = 0$; the [Frobenius axioms](#prop:mass-states-classification) alone admit a family | forced, given positivity of the slot product | [classification of states](#prop:mass-states-classification), item 4 |
 
 **States.** A scalar observable is a state applied to the [mass with values in the representation ring](#def:mass-tower-su-q2-valued).
 
 | Observable | State | Class | Statement |
 |---|---|---|---|
-| Mass and binding | the Markov trace at $z_D = q^3/(q^2+1)$ | named choice | [Markov-trace selection](#prop:markov-trace-frobenius-selection); [roles of the states](#rem:mass-roles-as-states) |
-| Colour slot | the symmetrising trace $\tau_0$, equal to the Molien colour measure | forced, given positivity of the slot product | [assumed principles](#rem:mtower-assumed-principles), item 11 |
+| Mass and binding | the Markov trace at $z = q^3/(q^2+1)$ | named choice | [Markov trace selection](#prop:markov-trace-frobenius-selection); [roles of the states](#rem:mass-roles-as-states) |
+| Colour slot | the symmetrising trace $\tau_0$, equal to the [Molien colour measure](#rem:mtower-assumed-principles) | forced, given positivity of the slot product | [assumed principles](#rem:mtower-assumed-principles), item 11 |
 | Koide balance of the lepton masses | the canonical post-$\tau$ module trace $\operatorname{tr}_R$ on $\operatorname{End}_R(\tau(V)^{\otimes 3})$ | forced (unique cyclic post-$\tau$ trace; $\dim\tau(V) = 2$) | [post-transcription Koide trace](#prop:koide-fibre-generation-weight) |
 | Electroweak scale | one trace on the tensor product, at a chosen scale | named choice | [accuracy dashboard](#prose:accuracy-dashboard) |
 | Muon-to-electron ratio through $\mathrm{Vol}(4_1)$ | none: the volume of $4_1$ is a limit of coloured invariants, not a state at real $q$ | open | [accuracy dashboard](#prose:accuracy-dashboard) |

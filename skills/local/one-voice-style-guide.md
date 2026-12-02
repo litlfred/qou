@@ -218,6 +218,24 @@ sentences in scholarly voice — on its current status and possible routes.
 
 Check: `bun run folio/pipeline/paper-commentary-audit.ts <chapter-dir>`.
 
+### Timeless present: never narrate superseded prototypes or older failures of this paper (STRICT, owner 2026-12-01)
+
+Paper prose speaks in the **timeless present** about the live mathematical model and its live comparison with experiment (including live open discrepancies, which anti-fit honesty requires). It **never** narrates deprecated internal approximations, abandoned prototypes, or older failures of *this* paper:
+
+- **Forbidden (internal self-history):** *"improving on an earlier one-dimensional chain that under-predicted heavy binding by $69\%$"*, *"replacing an earlier two-parameter ansatz"*, *"the older muon relation"*, *"unlike the former wrapper"*, *"compared with an earlier calculation in this paper"*. Revision history of this manuscript belongs strictly in `.ts` `authorNotes`, git commits, or `docs/audits/`.
+- **Permitted and distinct (external literature):** Contrasting the model in a scholarly remark or historical paragraph with **external** theories or failures in the published literature, explicitly attributed via `\cite{...}` (for example, Thomson's 1867 vortex-atom programme and its abandonment `\cite{thomson1867vortexatoms,kragh2002vortexatom}`, or semi-empirical liquid-drop fits).
+
+Enforced mechanically by `folio/pipeline/paper-commentary-audit.ts` (`commentary-corpus-history`) and `folio/pipeline/negative-voice-audience-audit.ts` (`voice-no-internal-discussion:agent-to-editor`).
+
+### Opening & key-results approachability rule (STRICT, owner 2026-12-01)
+
+Chapter openings (`lead: true`) and overview / key-results sections are the cold reader's entry point and must satisfy four additional constraints:
+
+1. **Concrete geometric picture before machinery (`H2`, `H3`).** Open on the physical/mathematical question and the strand/knot/network picture in plain language — never on unanchored categorical slogans or tables of *particle words* and *states* before those concepts have been introduced.
+2. **Zero `Status:` / `Class:` audit-log fragments.** Weave derivation status (*proved from the axioms*, *conditional on named premises*, *selected across a finite scan*, *still open*) naturally into complete English sentences.
+3. **Zero undefined forward glyphs or internal slang.** Do not drop raw symbols (`\dim\tau(V) = 2`, `Q = 2/3`, `\tau_0(T_i) = 0`, `z_D`) or internal shorthand (`a selected cell`, `the derived mass tower`) ahead of their definitions.
+4. **Unit-free human context alongside precision figures.** Pair parts-per-million / parts-per-billion figures with plain percentages or experimental standard-deviation context so a mathematician or general scientific reader can gauge every comparison immediately.
+
 ## Title Conventions (chapter / section / subsection)
 
 Titles are the table-of-contents face of the paper's story. Three

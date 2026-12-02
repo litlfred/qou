@@ -5,30 +5,22 @@ import { chapter, section } from "../../schema/builders";
  *
  * Written for a mathematically literate reader who has not met category
  * theory or the paper's physics vocabulary. One level of sections, with no
- * subsections (owner, 2026-11-30: the contents showed sections with their
- * own subsections, "They should all be one"; "0.0 is 'Overview' 0.1 is
- * 'Philosophical Ramblings'"; "physics 0.2 and math is 0.3"; "0.0 should be
- * overview and key results"):
- *   0.0  Overview and key results — what the paper is, its key results with
- *                                   their status, and how the introduction
- *                                   is arranged.
- *   0.1  Classification           — structures, states and particle words,
- *                                   each forced, a named choice, or open
- *                                   (owner #10666, Phase 1).
- *   0.2  Named choices            — the single register of named choices
- *                                   (owner card 2026-12-01, "Add register").
- *   0.3  Philosophical Ramblings  — the observations and the motivation
- *                                   (Einstein, Heisenberg, Wigner, Leibniz,
- *                                   Noether) for the axiomatic definitions
- *                                   and the choice of mathematical tools;
- *                                   the whole former Overview opening (owner
- *                                   card 2026-12-01, "All in ramblings").
- *   0.4  Physics                  — the aether parameter, state space and
- *                                   knots, from structure to numbers,
- *                                   mathematics and measurement.
- *   0.5  Mathematics              — why not the real numbers.
- *   0.6  Chapter overview         — chapter-by-chapter walkthrough.
- * The former subsection titles are now the titles of their blocks.
+ * subsections (owner, 2026-11-30; restructured per owner card 2026-12-01,
+ * A1–A3):
+ *   lead Overview              — unheaded 3-paragraph concrete picture,
+ *                                3-calibration discipline, and roadmap.
+ *   0.1  Key results           — plain-English summary of mathematical and
+ *                                empirical results with derivation status.
+ *   0.2  Philosophical Ramblings — observations and motivation (Einstein,
+ *                                Heisenberg, Wigner, Leibniz, Noether).
+ *   0.3  Physics               — the aether parameter, state space and knots,
+ *                                from structure to numbers, mathematics and
+ *                                measurement, and the 26-parameter SM table.
+ *   0.4  For physicists        — two-photon hadron and Eightfold tables,
+ *                                followed by Classification and Named choices
+ *                                once the physics vocabulary is in place.
+ *   0.5  Mathematics           — why commutative rings replace the reals.
+ *   0.6  Chapter overview      — chapter-by-chapter walkthrough.
  * (The authors' note is its own chapter, `authors-note/`, after this one.)
  */
 export default chapter({
@@ -37,32 +29,23 @@ export default chapter({
   label: "chap:introduction",
   sections: [
     section({
-      title: "Overview and key results",
-      label: "sec:introduction-overview-key-results",
+      title: "Introduction",
+      label: "sec:introduction-opening",
+      lead: true,
       blocks: [
-        "intro-overview-key-results",
+        "intro-opening",
       ],
     }),
     section({
-      // Owner, 2026-12-01 (#10666): "Phased reframe (Rec.)", Phase 1; outline card
-      // "Approve, (c) = pointer (Rec.)"; register card "Add register (Rec.)".
-      title: "Classification",
-      label: "sec:introduction-classification",
+      title: "Key results",
+      label: "sec:introduction-key-results",
       blocks: [
-        "intro-classification",
-      ],
-    }),
-    section({
-      title: "Named choices",
-      label: "sec:introduction-named-choices",
-      blocks: [
-        "intro-named-choices",
+        "intro-key-results",
       ],
     }),
     section({
       title: "Philosophical Ramblings",
       label: "sec:introduction-philosophical-ramblings",
-      renamedFrom: ["sec:introduction-overview"],
       blocks: [
         "intro",
       ],
@@ -86,14 +69,13 @@ export default chapter({
       ],
     }),
     section({
-      // Owner, 2026-12-01 (#10666): "table 4 5 is heavy to lead.. put in
-      // "for phsyciscs". put AFTER table 6". The γγ hadron and Eightfold
-      // tables follow the Standard Model parameter table.
       title: "For physicists",
       label: "sec:introduction-for-physicists",
       blocks: [
         "intro-gg-hadron-highlights",
         "intro-eightfold-status",
+        "intro-classification",
+        "intro-named-choices",
       ],
     }),
     section({
