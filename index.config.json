@@ -171,7 +171,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "45d8c728dc345e753bfedfb0081635001b9b5a3a",
+          "ref": "5908e5d0e076ce08b310954d1626b36fecd1a81a",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -189,9 +189,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-01",
-              "ref": "45d8c728dc345e753bfedfb0081635001b9b5a3a",
-              "evidence": "litlfred 2026-12-01 17:07 EST UI feedback (\"the 'what is stuck' block is really long should show 3-4 w/ show more. same for other blocks\"; \"what is stuck should have filters for the badges it shows\"; \"bean pages like this ugly and not nice like main visualizer even through similar data. https://litlfred.github.io/qou/en/beans/qou-dk7p/\") and standing approval (litlfred 2026-11-28T22:50Z: \"repin as needed\"). Re-pins cat-harness to #1447 (4619eb89fad6) and cat-harness-tools to #2598 (45d8c728dc34)."
+              "on": "2026-12-02",
+              "ref": "5908e5d0e076ce08b310954d1626b36fecd1a81a",
+              "evidence": "litlfred 2026-12-02 05:39 EST UI feedback (\"why two milestoes - not combined?\") and standing approval (litlfred 2026-11-28T22:50Z: \"repin as needed\"). Re-pins cat-harness-tools to #2600 (5908e5d0e076: milestoneRollup omits scrapped and cancelled milestones)."
             }
           }
         }
