@@ -3469,6 +3469,10 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Quantum Teichmüller & tetrahedral edge q-Weyl algebras (2026-12-01) ──
   { id: "kashaev1998" },
   { id: "chekhov-fock1999" },
+  // ── Tetrahedron & q-tetrahedron algebras, q-Onsager hinges, & q-Racah Leonard evaluation modules (2026-12-01) ──
+  { id: "hartwig-terwilliger2007" },
+  { id: "ito-terwilliger2007" },
+  { id: "ito-rosengren-terwilliger2014" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

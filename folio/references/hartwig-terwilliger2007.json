@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hartwig-terwilliger2007",
+  "type": "article-journal",
+  "title": "The Tetrahedron algebra, the Onsager algebra, and the $\\mathfrak{sl}_2$ loop algebra",
+  "author": [
+    {
+      "family": "Hartwig",
+      "given": "Brian"
+    },
+    {
+      "family": "Terwilliger",
+      "given": "Paul"
+    }
+  ],
+  "container-title": "Journal of Algebra",
+  "volume": "308",
+  "issue": "2",
+  "page": "840-863",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.jalgebra.2006.09.011",
+  "URL": "https://arxiv.org/abs/math-ph/0511004",
+  "note": "Defines the classical tetrahedron Lie algebra $\\boxtimes$ on the six edges of $K_4$, proves its $S_4$-automorphism action with index-3 dihedral subgroup $[S_4 : D_4] = 3$, and decomposes $\\boxtimes$ into three Onsager subalgebras attached to the three opposite-edge hinge pairs."
+}

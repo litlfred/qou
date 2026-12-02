@@ -7,6 +7,7 @@ import Mathlib.Tactic.LinearCombination
 -- `AWDeformationPath.channel_ladders` below still use them.
 import QOU.MassTheory.rotation_step
 import QOU.MassTheory.AWDeformationPath
+import QOU.MassTheory.QTetrahedronAlgebraBridge
 
 /-!
 # QOU.MassEndomorphism.ComplexVolumeUnification
@@ -210,120 +211,10 @@ Ref: [zhedanov1991] DOI 10.1007/BF01015906 — "Hidden symmetry of
 Askey–Wilson polynomials" (AW(3)).
 Ref: [terwilliger2001] DOI 10.1016/S0024-3795(01)00242-7 — Leonard-pair
 classification. -/
-section LeonardOverlap
-variable {R : Type*} [CommRing R]
-
-/-- The overlap ("rotation-matrix") column: the orthogonal-polynomial
-    sequence of the tridiagonal data `(a, b, c)` evaluated at the spectral
-    value `θ`.  Super-diagonal entries `a` are units so the recursion is
-    division-free-normalisable. -/
-def overlapColumn (a : ℕ → Rˣ) (b c : ℕ → R) (θ : R) : ℕ → R
-  | 0 => 1
-  | 1 => ((a 0)⁻¹ : Rˣ) * (θ - b 0)
-  | n + 2 =>
-      ((a (n + 1))⁻¹ : Rˣ) *
-        ((θ - b (n + 1)) * overlapColumn a b c θ (n + 1)
-          - c (n + 1) * overlapColumn a b c θ n)
-
-/-- `v` is a `θ`-eigencolumn of the tridiagonal (channel-basis) operator
-    with sub/diag/super data `(c, b, a)`: the seed row plus the generic
-    three-term row. -/
-def IsEigencolumn (a : ℕ → Rˣ) (b c : ℕ → R) (θ : R) (v : ℕ → R) : Prop :=
-  ((a 0 : R) * v 1 + b 0 * v 0 = θ * v 0) ∧
-    ∀ n, (a (n + 1) : R) * v (n + 2) + b (n + 1) * v (n + 1)
-        + c (n + 1) * v n = θ * v (n + 1)
-
-/-- **Overlap coefficients are the orthogonal polynomials (rotation-matrix
-    theorem), sorry-free.**  Any `θ`-eigencolumn of the tridiagonal channel
-    operator is `v 0 · p_n(θ)`: the intertwiner between the channel basis
-    and the spectral basis is *forced* to have orthogonal-polynomial
-    entries.  This is the provable half of "the AW polynomials are the
-    rotation between the two channels". -/
-theorem eigencolumn_eq_overlap {a : ℕ → Rˣ} {b c : ℕ → R} {θ : R}
-    {v : ℕ → R} (hv : IsEigencolumn a b c θ v) :
-    ∀ n, v n = v 0 * overlapColumn a b c θ n := by
-  have key : ∀ n, v n = v 0 * overlapColumn a b c θ n
-      ∧ v (n + 1) = v 0 * overlapColumn a b c θ (n + 1) := by
-    intro n
-    induction n with
-    | zero =>
-      refine ⟨by simp [overlapColumn], ?_⟩
-      -- seed row: a₀·v₁ = (θ − b₀)·v₀
-      have h0 := hv.1
-      have : (a 0 : R) * v 1 = (a 0 : R) * (v 0 * overlapColumn a b c θ 1) := by
-        have : (a 0 : R) * (v 0 * overlapColumn a b c θ 1)
-            = v 0 * (θ - b 0) := by
-          show (a 0 : R) * (v 0 * (((a 0)⁻¹ : Rˣ) * (θ - b 0))) = v 0 * (θ - b 0)
-          rw [show (a 0 : R) * (v 0 * (((a 0)⁻¹ : Rˣ) * (θ - b 0)))
-              = ((a 0 : R) * ((a 0)⁻¹ : Rˣ)) * (v 0 * (θ - b 0)) by ring,
-            Units.mul_inv, one_mul]
-        rw [this]
-        linear_combination h0
-      exact (Units.mul_right_inj (a 0)).mp this
-    | succ k ih =>
-      refine ⟨ih.2, ?_⟩
-      -- generic row: a_{k+1}·v_{k+2} = (θ − b_{k+1})·v_{k+1} − c_{k+1}·v_k
-      have hrow := hv.2 k
-      have hval : (a (k + 1) : R) * v (k + 2)
-          = (a (k + 1) : R) * (v 0 * overlapColumn a b c θ (k + 2)) := by
-        have hrhs : (a (k + 1) : R) * (v 0 * overlapColumn a b c θ (k + 2))
-            = v 0 * ((θ - b (k + 1)) * overlapColumn a b c θ (k + 1)
-                - c (k + 1) * overlapColumn a b c θ k) := by
-          show (a (k + 1) : R) * (v 0 * (((a (k + 1))⁻¹ : Rˣ) *
-              ((θ - b (k + 1)) * overlapColumn a b c θ (k + 1)
-                - c (k + 1) * overlapColumn a b c θ k)))
-            = v 0 * ((θ - b (k + 1)) * overlapColumn a b c θ (k + 1)
-                - c (k + 1) * overlapColumn a b c θ k)
-          rw [show ∀ u : R, (a (k + 1) : R) * (v 0 * (((a (k + 1))⁻¹ : Rˣ) * u))
-              = ((a (k + 1) : R) * ((a (k + 1))⁻¹ : Rˣ)) * (v 0 * u) from
-            fun u => by ring, Units.mul_inv, one_mul]
-        rw [hrhs]
-        linear_combination hrow + (θ - b (k + 1)) * ih.2 - c (k + 1) * ih.1
-      exact (Units.mul_right_inj (a (k + 1))).mp hval
-  exact fun n => (key n).1
-
-/-- **Leonard-duality conjecture for the channel pair (§3b class;
-    conjecture — no instance is provided).**  The overlap matrix of the
-    channel tridiagonal data is *self-dual*: there exist dual tridiagonal
-    data and dual eigenvalues with `p_n(θ_m) = p*_m(θ*_n)` — the defining
-    property of a Leonard / tridiagonal pair.  By Terwilliger's
-    classification this forces the overlap coefficients into the
-    Askey–Wilson (q-Racah) family: *the two channels are a Leonard pair
-    and the AW polynomials are the rotation between them.*  Fields carry
-    the conjecture's inputs (the dual data and the quantified duality),
-    per §3b-tax content rules. -/
-class ChannelLeonardDuality (a : ℕ → Rˣ) (b c : ℕ → R) (θ : ℕ → R) where
-  /-- dual super-diagonal (units). -/
-  dualA : ℕ → Rˣ
-  /-- dual diagonal. -/
-  dualB : ℕ → R
-  /-- dual sub-diagonal. -/
-  dualC : ℕ → R
-  /-- dual eigenvalue sequence. -/
-  θstar : ℕ → R
-  /-- Leonard self-duality of the overlap matrix: `p_n(θ_m) = p*_m(θ*_n)`. -/
-  duality : ∀ n m,
-    overlapColumn a b c (θ m) n = overlapColumn dualA dualB dualC (θstar n) m
-
-/-- Derived (proved, conditional on the class): the **rows** of the overlap
-    matrix satisfy the dual three-term recurrence — the second
-    tridiagonalisation that makes the pair "Leonard".  One proof serves
-    both channels, per `recurrence_invol_descent`. -/
-theorem ChannelLeonardDuality.row_three_term
-    {a : ℕ → Rˣ} {b c : ℕ → R} {θ : ℕ → R}
-    [L : ChannelLeonardDuality a b c θ] (n m : ℕ) :
-    (L.dualA (m + 1) : R) * overlapColumn a b c (θ (m + 2)) n
-      = (L.θstar n - L.dualB (m + 1)) * overlapColumn a b c (θ (m + 1)) n
-        - L.dualC (m + 1) * overlapColumn a b c (θ m) n := by
-  rw [L.duality n (m + 2), L.duality n (m + 1), L.duality n m]
-  show (L.dualA (m + 1) : R) * (((L.dualA (m + 1))⁻¹ : Rˣ) *
-      ((L.θstar n - L.dualB (m + 1))
-          * overlapColumn L.dualA L.dualB L.dualC (L.θstar n) (m + 1)
-        - L.dualC (m + 1)
-          * overlapColumn L.dualA L.dualB L.dualC (L.θstar n) m)) = _
-  rw [← mul_assoc, Units.mul_inv, one_mul]
-
-end LeonardOverlap
+-- `overlapColumn`, `IsEigencolumn`, `eigencolumn_eq_overlap`,
+-- `ChannelLeonardDuality`, and `ChannelLeonardDuality.row_three_term` live in
+-- `QOU.MassTheory.QTetrahedronAlgebraBridge` (pure `[CommRing R]`, `0` `ℝ`/`ℂ`
+-- imports) under `namespace QOU.MassEndomorphism`, imported at top of file.
 
 /-! ## AW deformation path — bound ↔ free, the character-variety reading
 
