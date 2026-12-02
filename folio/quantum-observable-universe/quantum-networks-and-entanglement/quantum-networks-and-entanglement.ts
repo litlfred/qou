@@ -58,6 +58,9 @@ export default chapter({
         "spectral-loop-current-scale-bridge-proof",
         "high-energy-impact-folding-rebound",
         "high-energy-impact-folding-rebound-proof",
+        "tetrahedral-simplicial-network-saturation",
+        "tetrahedral-simplicial-network-saturation-proof",
+        "tetrahedral-electrical-stokes-binding-benchmark",
       ],
     }),
     section({

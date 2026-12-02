@@ -2608,3 +2608,4 @@ import QOU.Transcendental.Observations.ConnectorStokesJacobianReal
 import QOU.Transcendental.Observations.QCltMarkovJonesFaithfulReal
 import QOU.Transcendental.Observations.QCltEsseenSharpMarkov
 import QOU.Core.HuygensQGeodesicAndTetrahedralReggeBridge
+import QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation
