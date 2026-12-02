@@ -19,7 +19,14 @@ export default proposition({
   ],
   uses: ["def:brings-surface", "lem:brings-euler-characteristic"],
   proofs: ["prf:complexified-cartan-modular-double-hitchin"],
-  computation: "complexified-cartan-modular-double-hitchin",
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/probes/complexified_cartan_modular_double_hitchin_probe.py",
+    witness:
+      "computations/probes/complexified-cartan-modular-double-hitchin.witness.json",
+    status: "verified",
+  },
   tags: [
     "brings-surface",
     "cartan-decomposition",
