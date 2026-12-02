@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T21:19:22.392292+00:00",
-  "commitSha": "367b99a4a7ee2c49bb1ae0b8f563d1a35aa6724e",
+  "computedAt": "2026-12-02T21:41:30.955470+00:00",
+  "commitSha": "090cf5fa09d6f79b73212df29355f066cb27eb74",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "d35c1ddb0017",
-  "scriptCommitSha": "4a80f90144664cb3779a13d716a0b4655ff792b0",
+  "scriptHash": "0043b6f1c6f2",
+  "scriptCommitSha": "daf451bbc93ede3709bb2135ebb8f0ec35402ecf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,7 +34,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -277,6 +277,14 @@
         "basis_excerpt": "nuclear-geometry normalization",
         "gloss": "nuclear-geometry factor open; not yet classified"
       },
+      "coulomb_3h_3he_watson_fcc": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean",
+        "basis_excerpt": "class WatsonFccThomsonBlobCoulombClass",
+        "gloss": "zero-fit Borromean d_Bor = 8 G_q hbar c / m_p + q_0^{-2} annular blob & Watson-FCC Green's function; conditional on WatsonFccThomsonBlobCoulombClass"
+      },
       "mirror_coulomb": {
         "status": "Unclassified",
         "derivation_status": "unclassified",
@@ -284,6 +292,14 @@
         "basis": "computations/mirror-nuclei-coulomb-systematics.witness.json",
         "basis_excerpt": "coefficient 1 on λ̄_π is a SELECTION",
         "gloss": "not yet classified"
+      },
+      "mirror_coulomb_watson_fcc": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean",
+        "basis_excerpt": "class WatsonFccThomsonBlobCoulombClass",
+        "gloss": "zero-parameter Thomson electrostatic ground-state minimization on Lambda_FCC with Watson Green's function & q_0^{-2} annular blob across A=3..39; conditional on WatsonFccThomsonBlobCoulombClass"
       },
       "vsepr": {
         "status": "Unclassified",
@@ -413,6 +429,14 @@
         "basis_excerpt": "dq_dd_qou_fcc_mev",
         "gloss": "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio with 3He+3He vs t+t derived; MeV magnitude evaluated conditionally on uniform-sphere r_0^{FCC} geometry"
       },
+      "dd_mirror_split_watson_fcc": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean",
+        "basis_excerpt": "class WatsonFccThomsonBlobCoulombClass",
+        "gloss": "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio derived; MeV magnitude evaluated conditionally on WatsonFccThomsonBlobCoulombClass (d_Bor = 8 G_q hbar c / m_p + q_0^{-2} blob)"
+      },
       "nn_scatt_sign_dichotomy": {
         "status": "Derived",
         "derivation_status": "derived",
@@ -482,7 +506,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 4,
-      "Conditional": 22,
+      "Conditional": 25,
       "Unclassified": 6
     }
   },

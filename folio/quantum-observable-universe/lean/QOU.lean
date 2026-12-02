@@ -906,6 +906,7 @@ import HeckeTemperleyLieb.q_oper_hecke
 import BraidKnotOctonion.q_gl_kummer_filtration
 import QOU.InformationTheory.q_gl_classical_limit
 import QOU.Nuclear.ProtonBorromeanAssembly
+import QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice
 import QOU.Observations.AppendixSurreals
 import QOU.Core.AlgebraicSubstrate
 import QOU.Transcendental.BringsSurface.OhtsukiKappaDependence
