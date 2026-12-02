@@ -329,7 +329,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/ea0b98bad2ab1bdd5b84db7248ae93ca057a9dd9}{\texttt{ea0b98bad}})}
+\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/003c7dcbb30e24d24cb098bcff0edee0e2fdefaf}{\texttt{003c7dcbb}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -348,7 +348,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/ea0b98bad2ab1bdd5b84db7248ae93ca057a9dd9}{\texttt{ea0b98bad}})}
+{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/003c7dcbb30e24d24cb098bcff0edee0e2fdefaf}{\texttt{003c7dcbb}})}
 \end{center}
 
 \vspace{0.8em}
@@ -25701,7 +25701,262 @@ mass element norm.
 at $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps).
 \end{proposition}
 
-\phantomsection\label{rem:calibration-inputs}\phantomsection\label{rem:cal2-carrier-stokes-relation}\phantomsection\label{rem:vol41-from-connector}\begin{conjecture}[{Exactly three calibration inputs: every observable factors through $m_e$, $m_\pi$ and $q_0$}]
+\phantomsection\label{rem:calibration-inputs}\phantomsection\label{rem:cal2-carrier-stokes-relation}\phantomsection\label{rem:vol41-from-connector}\begin{proposition}[{Formal $\widehat{A}$-genus carrier factorization, $H_3(q)$ Plancherel partition, and site-versus-bond factor-$2$ handshaking}]
+  \label{prop:proton-muon-stokes-ahat-and-factor-two}
+  \blockannot[compiled]{prop:proton-muon-stokes-ahat-and-factor-two}{QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge.proton_muon_stokes_ahat_and_factor_two_bridge}{quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two.md}
+  \uses{def:aether-parameter}
+The comparison between the discrete Jackson step $\hbar_q = 1 - q^{-1}$
+(\hyperref[def:aether-parameter]{substrate parameter}), the continuum generator
+$X = \ln q$ (\hyperref[rem:cal2-carrier-stokes-relation]{two carriers}), the $H_3(q)$
+generic-degree weights, and finite-graph bond counting rests on four exact
+algebraic identities that require no analytic completion.
+
+\begin{enumerate}
+  \item \textbf{Step-carrier chord identity and proton--muon subtraction residual.}
+For any unit $q \in R^\times$ in a commutative ring $R$, the backward
+step $\hbar_q = 1 - q^{-1}$ and two-sided Hecke step $h_q = q - q^{-1}$
+satisfy $h_q = (q + 1)\hbar_q$ and the bar-symmetric chord factorization
+\[
+  q\,\hbar_q^{2} = q + q^{-1} - 2.
+\]
+Over any field $F$, let $\mathfrak{m}_\mu(q, v) =\allowbreak{} v / \hbar_q^{2}$ and
+$\mathfrak{m}_p(q, v) =\allowbreak{} 2\bigl(\mathfrak{m}_\mu(q, v)\,F_{\mathrm{Bor}}(q) -\allowbreak{} 6\bigr)$
+with $F_{\mathrm{Bor}}(q) =\allowbreak{} \mathrm{tr}_M(\beta_{\mathrm{Bor}})\,[3]_q! / q^{3}$.
+Whenever $\mathfrak{m}_p(q, v) = r_p$ and a comparison pair $(r_p, r_\mu)$
+satisfies $2\,r_\mu\,F_{\mathrm{Bor}}(q) -\allowbreak{} k_{\mathrm{req}} =\allowbreak{} r_p$ with
+$r_\mu \neq 0$ and $F_{\mathrm{Bor}}(q) \neq 0$, the relative muon
+discrepancy equals
+\[
+  \frac{\mathfrak{m}_\mu(q, v) - r_\mu}{r_\mu}
+  = \frac{12 - k_{\mathrm{req}}}{2\,r_\mu\,F_{\mathrm{Bor}}(q)}.
+\]
+  \item \textbf{All-orders formal $\widehat{A}$-genus carrier factorization.}
+In the formal power series ring $\mathbb{Q}[[X]]$ with $q(X) = \exp(X)$,
+$q(X)^{-1} = \exp(-X)$, and $\hbar_q(X) = 1 - \exp(-X)$, define the
+reciprocal squared $\widehat{A}$-genus series
+\[
+  \widehat{A}(X)^{-2}
+  = \sum_{k \ge 0} \frac{2}{(2k + 2)!}\,X^{2k}
+  = 1 + \frac{1}{12}X^{2} + \frac{1}{360}X^{4} + \frac{1}{20160}X^{6} + \cdots
+\]
+and its multiplicative inverse
+$\widehat{A}(X)^{2} =\allowbreak{} (\widehat{A}(X)^{-2})^{-1} \in \mathbb{Q}[[X]]$. Then
+to all orders in $\mathbb{Q}[[X]]$,
+\[
+  \bigl(q(X)\,\hbar_q(X)^{2}\bigr)\,\widehat{A}(X)^{2} = X^{2},
+\]
+with low-degree Bernoulli coefficients
+\[
+  \widehat{A}(X)^{2}
+  = 1 - \frac{1}{12}X^{2} + \frac{1}{240}X^{4} - \frac{1}{6048}X^{6} + \cdots .
+\]
+Moreover, in any commutative ring $R$ equipped with a divided-power
+sequence $\gamma : \mathbb{N} \to R$ ($\gamma_0 = 1$ and
+$\gamma_m \gamma_n =\allowbreak{} \binom{m+n}{m}\gamma_{m+n}$), the cleared-denominator
+product of $2(\gamma_2 +\allowbreak{} \gamma_4 +\allowbreak{} \gamma_6 +\allowbreak{} \gamma_8)$ with
+$210\gamma_0 -\allowbreak{} 35\gamma_2 +\allowbreak{} 21\gamma_4 -\allowbreak{} 25\gamma_6$ equals
+$420\gamma_2 = 210\gamma_1^{2}$ in degree $2$ and vanishes identically in
+degrees $4$, $6$, and $8$.
+  \item \textbf{Site-versus-bond factor-$2$ handshaking.}
+Let $V$ be a finite linearly ordered vertex set and $w : V \to V \to R$ a
+symmetric loopless bond weight ($w(v, v) = 0$ and $w(u, v) = w(v, u)$ for
+all $u, v \in V$) valued in a commutative ring $R$. Summing incident bond
+weights over all sites counts every unordered bond $\{u < v\}$ with exact
+multiplicity $2$:
+\[
+  \sum_{u \in V} \sum_{v \in V} w(u, v)
+  = 2 \sum_{u < v} w(u, v).
+\]
+In particular, if every site carries constant incident bond load $d \in R$,
+then $\vert V\vert \cdot d =\allowbreak{} 2 \sum_{u < v} w(u, v)$. On the polyhedral side, two
+regular ideal octahedra decompose into $2 \times 4 = 8$ quarter-octahedral
+tetrahedra while the figure-eight complement decomposes into $2$ regular
+ideal tetrahedra, and the double-Borromean braid $((\sigma_0\sigma_1^{-1})^{3})^{2}$
+carries $2 \times 6 = 12$ crossings.
+  \item \textbf{$H_3(q)$ Iwahori--Hecke Plancherel partition and bar duality.}
+Over any field $F$ with $q \neq 0$ and $(1 + q)(1 + q + q^{2}) \neq 0$,
+the generic-degree Plancherel weights of the asymmetric Iwahori--Hecke
+algebra $H_3(q)$ ($(T_i - q)(T_i + 1) = 0$),
+\[
+  P_{(3)}^{\mathrm{Iw}}(q) = \frac{1}{(1 + q)(1 + q + q^{2})},
+  \qquad
+  P_{(2,1)}^{\mathrm{Iw}}(q) = \frac{q}{1 + q + q^{2}},
+  \qquad
+  P_{(1^3)}^{\mathrm{Iw}}(q) = \frac{q^{3}}{(1 + q)(1 + q + q^{2})},
+\]
+satisfy the partition of unity and bar-inversion duality
+\[
+  P_{(3)}^{\mathrm{Iw}}(q) + 2\,P_{(2,1)}^{\mathrm{Iw}}(q) + P_{(1^3)}^{\mathrm{Iw}}(q) = 1,
+  \qquad
+  P_{(1^3)}^{\mathrm{Iw}}(q^{-1}) = P_{(3)}^{\mathrm{Iw}}(q),
+\]
+and at $q = 1$ (when $2 \neq 0$ and $3 \neq 0$ in $F$) all four
+one-dimensional weights $P_{(1^3)}^{\mathrm{Iw}}(1)$,
+$P_{(1^3)}^{\mathrm{quad}}(1) =\allowbreak{} 1/\bigl((1+\allowbreak{}1)(1+\allowbreak{}1+\allowbreak{}1)\bigr)$,
+$1/[3]_1!$, and $P_{(3)}^{\mathrm{Iw}}(1)$ equal $1/\vert S_3\vert  = 1/6$.
+\end{enumerate}
+
+\paragraph{Comparison with experiment}
+
+Physics enters when $(r_p, r_\mu)$ are set to CODATA 2022 mass ratios and
+nuclear bond counts are compared with AME2020 binding energies, with zero
+fitted parameters beyond CAL-1/2/3 (\hyperref[rem:calibration-inputs]{calibration inputs}).
+Solving $2\bigl(\mathrm{Vol}(4_1)/\hbar_q^{2}\bigr)F_{\mathrm{Bor}}(q) -\allowbreak{} 12 =\allowbreak{} m_p/m_e$
+with $\mathrm{Vol}(4_1) \approx\allowbreak{} 2.0298832128$ (\hyperref[rem:vol41-from-connector]{connector monodromy})
+determines $q_0 \approx 1.10997858275138$. At this $q_0$, the Bring--Schwinger
+Form B cubic yields $\alpha_{\mathrm{EM}}^{-1}(q_0) \approx\allowbreak{} 137.035999127$
+($-0.37\;\mathrm{ppb}$ from CODATA 2022), while the active discrete carrier
+gives $\mathfrak{m}_\mu(q_0) \approx\allowbreak{} 206.76832637$, which exceeds CODATA 2022
+$m_\mu/m_e \approx 206.7682827(46)$ by $+211.21\;\mathrm{ppb}$ ($+9.49\sigma$).
+By Item 1, exact reconciliation at $q_0$ corresponds to
+$12 -\allowbreak{} k_{\mathrm{req}} \approx\allowbreak{} 3.9034 \times 10^{-4}$
+($k_{\mathrm{req}} \approx\allowbreak{} 11.99960966$).
+
+\textbf{Figure-eight carrier candidates (Item 2).} At $X = \ln q_0 \approx 0.10434072$,
+$\widehat{A}(\ln q_0)^{2} \approx\allowbreak{} 0.99909324$ ($-906.76\;\mathrm{ppm}$ from $1$).
+Replacing the discrete carrier $\mathrm{Vol}(4_1)/\hbar_q^{2}$ by continuum or
+state-integral truncations \cite{dimofte-garoufalidis-2013,andersen-kashaev2014,arxiv-2208.14188v2}
+moves both $m_\mu/m_e$ and Form B $\alpha_{\mathrm{EM}}^{-1}$ onto the
+hundreds-of-ppm scale:
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.238\linewidth}>{\raggedright\arraybackslash}p{0.235\linewidth}r>{\raggedright\arraybackslash}p{0.238\linewidth}}
+\toprule
+Carrier candidate $C(q)$ & $m_\mu/m_e$ residual at $q_0$ & Re-solved $\Delta q/q_0$ & Re-solved Form B $\alpha_{\mathrm{EM}}^{-1}$ residual \\
+\midrule
+$\mathrm{Vol}(4_1)/\hbar_q^{2}$ (active baseline) & $+0.211\;\mathrm{ppm}$ & $0\;\mathrm{ppm}$ & $-0.00037\;\mathrm{ppm}$ \\
+$\mathrm{Vol}(4_1)\,q/(\ln q)^{2}$ (mixed Stokes) & $+907.79\;\mathrm{ppm}$ & $+43.53\;\mathrm{ppm}$ & $+297.56\;\mathrm{ppm}$ \\
+$q\bigl(\mathrm{Vol}(4_1)/(\ln q)^{2} -\allowbreak{} 11/(72\sqrt{3})\bigr)$ (2-loop state integral) & $+434.28\;\mathrm{ppm}$ & $+20.81\;\mathrm{ppm}$ & $+142.25\;\mathrm{ppm}$ \\
+$q\bigl(\mathrm{Vol}(4_1)/(\ln q)^{2} +\allowbreak{} 3/(2\ln q) -\allowbreak{} 11/(72\sqrt{3})\bigr)$ (Kashaev asymptotic) & $+77607.76\;\mathrm{ppm}$ & $+3777.37\;\mathrm{ppm}$ & $+26456.57\;\mathrm{ppm}$ \\
+$\mathrm{Vol}(4_1)/(\ln q)^{2}$ (pure logarithmic) & $-98263.87\;\mathrm{ppm}$ & $-4630.16\;\mathrm{ppm}$ & $-30698.12\;\mathrm{ppm}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\textbf{Parameter-free $H_3(q)$ Plancherel and torsion counterterms (Item 4).}
+Using only the derived Form B coupling $\alpha_q =\allowbreak{} \alpha_{\mathrm{EM}}^{\mathrm{Form\,B}}(q)$
+with $\alpha_q/\pi \approx\allowbreak{} 2.32282 \times 10^{-3}$ at $q_0$, parameter-free
+candidates $\delta_k(q)$ for $12 \mapsto 12 - \delta_k(q)$ fall in the
+$10^{-4}$ window via $1/\vert S_3\vert  = 1/6$, whereas the constant one-loop
+Neumann--Zagier torsion of the Borromean complement \cite{pandey-wong-2023}
+has zero $\hbar_q$-derivative ($\delta_k = 0$) and an unweighted QED
+$\alpha_q/(2\pi)$ factor shifts $m_\mu/m_e$ by $-1161.20\;\mathrm{ppm}$. Every
+$\delta_k \neq 0$ row below is an unproved conditional candidate; the active
+baseline retains $k = 12$:
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.183\linewidth}r>{\raggedright\arraybackslash}p{0.183\linewidth}>{\raggedright\arraybackslash}p{0.183\linewidth}>{\raggedright\arraybackslash}p{0.183\linewidth}}
+\toprule
+Candidate $\delta_k(q)$ & $\delta_k(q_0)$ & Fixed-$q_0$ $m_\mu/m_e$ residual & Proton re-solve $m_\mu/m_e$ residual & Proton re-solve Form B $\alpha_{\mathrm{EM}}^{-1}$ residual \\
+\midrule
+$0$ (active $k = 12$, or constant $B_3$ 1-loop torsion) & $0$ & $+211.21\;\mathrm{ppb}$ ($+9.49\sigma$) & $+211.21\;\mathrm{ppb}$ & $-0.37\;\mathrm{ppb}$ \\
+$(\alpha_q/\pi)\cdot\tfrac{1}{6}$ (classical $S_3$ sign Plancherel) & $3.8714 \times 10^{-4}$ & $+1.73\;\mathrm{ppb}$ ($+0.08\sigma$) & $+28.60\;\mathrm{ppb}$ & $+68.25\;\mathrm{ppb}$ \\
+$(\alpha_q/\pi)/[3]_q!$ (balanced reciprocal $q$-factorial) & $3.7951 \times 10^{-4}$ & $+5.86\;\mathrm{ppb}$ ($+0.26\sigma$) & $+32.20\;\mathrm{ppb}$ & $+66.90\;\mathrm{ppb}$ \\
+$(\alpha_q/\pi)\,P_{(1^3)}^{\mathrm{Iw}}(q)$ ($H_3$ sign Plancherel) & $4.5048 \times 10^{-4}$ & $-32.54\;\mathrm{ppb}$ ($-1.46\sigma$) & $-1.28\;\mathrm{ppb}$ & $+79.48\;\mathrm{ppb}$ \\
+$(\alpha_q/\pi)\,P_{(3)}^{\mathrm{Iw}}(q)$ ($q \mapsto q^{-1}$ trivial Plancherel) & $3.2940 \times 10^{-4}$ & $+32.97\;\mathrm{ppb}$ ($+1.48\sigma$) & $+55.83\;\mathrm{ppb}$ & $+58.02\;\mathrm{ppb}$ \\
+$(\alpha_q/\pi)\,P_{(1^3)}^{\mathrm{quad}}(q)$ (quadratic $H_3$ sign) & $5.1900 \times 10^{-4}$ & $-69.61\;\mathrm{ppb}$ ($-3.13\sigma$) & $-33.60\;\mathrm{ppb}$ & $+91.62\;\mathrm{ppb}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\textbf{Light-nuclear unordered bonds versus site sums (Item 3).} At $q_0$, the
+discrete hadronic step scale is $\mathfrak{E}_0 =\allowbreak{} m_e/\bigl(q_0(q_0 -\allowbreak{} 1)\bigr) \approx\allowbreak{} 4.1860\;\mathrm{MeV}$,
+the two-octahedron Borromean scale is $8G\,m_e \approx\allowbreak{} 3.7445\;\mathrm{MeV}$,
+and the single-octahedron half-scale is $4G\,m_e \approx\allowbreak{} 1.8722\;\mathrm{MeV}$.
+By Item 3, summing incident bond endpoints over $A$ nucleons multiplies the
+unordered clique bond count $\binom{A}{2}$ by the exact handshaking factor $2$,
+overpredicting AME2020 light-nuclear total binding energies across $A \le 4$:
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l r r r r r r}
+\toprule
+Nuclide & AME2020 $B$ ($\mathrm{MeV}$) & Unordered bonds $\binom{A}{2}$ & $\binom{A}{2}\mathfrak{E}_0$ ($\mathrm{MeV}$) & Site-summed $2\binom{A}{2}\mathfrak{E}_0$ ($\mathrm{MeV}$) & $\binom{A}{2}\cdot 8G\,m_e$ ($\mathrm{MeV}$) & $\binom{A}{2}\cdot 4G\,m_e$ ($\mathrm{MeV}$) \\
+\midrule
+${}^{2}\mathrm{H}$ & $2.2246$ & $1$ & $4.1860$ & $8.3720$ & $3.7445$ & $1.8722$ \\
+${}^{3}\mathrm{H}$ & $8.4818$ & $3$ & $12.5579$ & $25.1159$ & $11.2334$ & $5.6167$ \\
+${}^{3}\mathrm{He}$ & $7.7180$ & $3$ & $12.5579$ & $25.1159$ & $11.2334$ & $5.6167$ \\
+${}^{4}\mathrm{He}$ & $28.2957$ & $6$ & $25.1159$ & $50.2318$ & $22.4668$ & $11.2334$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{proposition}
+
+\begin{proof}[{Proof of formal $\widehat{A}$-genus carrier factorization, $H_3(q)$ Plancherel partition, and site-versus-bond handshaking}]
+  \label{prf:proton-muon-stokes-ahat-and-factor-two}
+  \blockannot[compiled]{prf:proton-muon-stokes-ahat-and-factor-two}{QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge.proton_muon_stokes_ahat_and_factor_two_bridge}{quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two-proof.md}
+  \uses{prop:proton-muon-stokes-ahat-and-factor-two}
+We establish the four parts in order.
+
+\begin{enumerate}
+  \item \textbf{Step-carrier chord identity and subtraction residual.}
+For $q \in R^\times$, multiplying $(q + 1)(1 - q^{-1})$ out using
+$q\,q^{-1} = 1$ gives $q - q^{-1} = h_q$, and expanding
+$q(1 -\allowbreak{} q^{-1})^{2} =\allowbreak{} q(1 -\allowbreak{} 2q^{-1} +\allowbreak{} q^{-2})$ with $q\,q^{-1} = 1$ yields
+$q - 2 + q^{-1}$. Over a field $F$, expanding
+$\mathfrak{m}_p(q, v) =\allowbreak{} 2\bigl(\mathfrak{m}_\mu(q, v)\,F_{\mathrm{Bor}}(q) -\allowbreak{} 6\bigr) =\allowbreak{} r_p$
+gives $2\,\mathfrak{m}_\mu(q, v)\,F_{\mathrm{Bor}}(q) -\allowbreak{} 12 =\allowbreak{} r_p$.
+Subtracting $2\,r_\mu\,F_{\mathrm{Bor}}(q) -\allowbreak{} k_{\mathrm{req}} =\allowbreak{} r_p$ leaves
+\[
+  2\bigl(\mathfrak{m}_\mu(q, v) - r_\mu\bigr)F_{\mathrm{Bor}}(q)
+  = 12 - k_{\mathrm{req}},
+\]
+and dividing both sides by the nonzero product $2\,r_\mu\,F_{\mathrm{Bor}}(q)$
+yields the stated relative residual.
+  \item \textbf{Formal $\widehat{A}$-genus series and divided-power jet.}
+In $\mathbb{Q}[[X]]$, $\exp(X)\exp(-X) = 1$, so the chord proof from Item 1
+gives $q(X)\,\hbar_q(X)^{2} =\allowbreak{} \exp(X) +\allowbreak{} \exp(-X) -\allowbreak{} 2$. At degree $n$, the
+coefficient of $\exp(X) + \exp(-X) - 2$ vanishes for $n \in \{0, 1\}$ and for
+all odd $n \ge 3$, while for even $n = 2k + 2$ ($k \ge 0$) it equals
+$2/(2k + 2)!$, which matches the degree-$(2k + 2)$ coefficient of
+$X^{2}\,\widehat{A}(X)^{-2}$. Hence
+\[
+  X^{2}\,\widehat{A}(X)^{-2} = q(X)\,\hbar_q(X)^{2}
+\]
+in $\mathbb{Q}[[X]]$. Because the constant term of $\widehat{A}(X)^{-2}$ is
+$2/2! = 1$, which is a unit in $\mathbb{Q}$, the series $\widehat{A}(X)^{-2}$
+is invertible in $\mathbb{Q}[[X]]$. Multiplying on the right by
+$\widehat{A}(X)^{2} =\allowbreak{} (\widehat{A}(X)^{-2})^{-1}$ gives
+$\bigl(q(X)\,\hbar_q(X)^{2}\bigr)\widehat{A}(X)^{2} =\allowbreak{} X^{2}$. Solving the
+Cauchy-product equations $\widehat{A}(X)^{-2}\widehat{A}(X)^{2} =\allowbreak{} 1$ in
+degrees $0$ through $6$ from $(1, 0, 1/12, 0, 1/360, 0, 1/20160)$ determines
+the inverse coefficients $c_0 = 1$, $c_1 = c_3 = c_5 = 0$, $c_2 = -1/12$,
+$c_4 = (1/12)^{2} - 1/360 = 1/240$, and
+$c_6 =\allowbreak{} -(1/12)(1/240) -\allowbreak{} (1/360)(-1/12) -\allowbreak{} 1/20160 =\allowbreak{} -1/6048$. For any
+divided-power sequence $\gamma$ in a commutative ring $R$, the binomial law
+gives $\gamma_1^{2} = 2\gamma_2$, $\gamma_2^{2} = 6\gamma_4$,
+$\gamma_2\gamma_4 = 15\gamma_6$, $\gamma_2\gamma_6 = 28\gamma_8$, and
+$\gamma_4^{2} = 70\gamma_8$; substituting these products into the homogeneous
+components of degrees $2, 4, 6, 8$ gives $420\gamma_2 = 210\gamma_1^{2}$,
+$-70(6\gamma_4) + 420\gamma_4 = 0$,
+$(42 -\allowbreak{} 70)(15\gamma_6) +\allowbreak{} 420\gamma_6 =\allowbreak{} 0$, and
+$-120(28\gamma_8) +\allowbreak{} 42(70\gamma_8) +\allowbreak{} 420\gamma_8 =\allowbreak{} 0$.
+  \item \textbf{Site-versus-bond handshaking.}
+Partition $V \times V$ by trichotomy of the linear order on $V$ into
+$\{u < v\}$, the diagonal $\{u = v\}$, and $\{u > v\}$. The diagonal sum
+vanishes because $w(v, v) = 0$ for every $v \in V$. Coordinate swap
+$(u, v) \mapsto (v, u)$ bijects $\{u > v\}$ onto $\{u < v\}$, and symmetry
+$w(u, v) = w(v, u)$ identifies the two off-diagonal sums, giving
+$\sum_{u, v} w(u, v) =\allowbreak{} 2\sum_{u < v} w(u, v)$. When $\sum_{v} w(u, v) = d$
+for every $u \in V$, the left-hand side evaluates to $\vert V\vert \cdot d$. The
+octahedral and crossing-count identities $2(4v_{\mathrm{tet}}) =\allowbreak{} 8v_{\mathrm{tet}}$
+and $2 \times 6 = 12$ hold by ring arithmetic.
+  \item \textbf{$H_3(q)$ Plancherel partition and bar duality.}
+Bringing the three rational expressions over the common denominator
+$(1 + q)(1 + q + q^{2})$ gives the numerator
+\[
+  1 + 2q(1 + q) + q^{3}
+  = 1 + 2q + 2q^{2} + q^{3}
+  = (1 + q)(1 + q + q^{2}),
+\]
+so their sum is $1$. Substituting $q \mapsto q^{-1}$ into
+$P_{(1^3)}^{\mathrm{Iw}}(q)$ and multiplying numerator and denominator by
+$q^{3}$ turns $q^{-3}/\bigl((1 +\allowbreak{} q^{-1})(1 +\allowbreak{} q^{-1} +\allowbreak{} q^{-2})\bigr)$ into
+$1/\bigl((q +\allowbreak{} 1)(q^{2} +\allowbreak{} q +\allowbreak{} 1)\bigr) =\allowbreak{} P_{(3)}^{\mathrm{Iw}}(q)$. At
+$q = 1$, each denominator evaluates to $2 \cdot 3 = 6$. $\square$
+\end{enumerate}
+\end{proof}
+
+\begin{conjecture}[{Exactly three calibration inputs: every observable factors through $m_e$, $m_\pi$ and $q_0$}]
   \label{conj:three-calibration-inputs}
   \blockannot[spec]{conj:three-calibration-inputs}{QOU.BraidKnot.ThreeCalibrationFactorisation}{quantum-observable-universe/mass-theory/three-calibration-inputs.md}
 \emph{Beyond the three calibration inputs, no
@@ -84201,6 +84456,11 @@ V.~G. Drinfeld.
 \newblock {Quasi-Hopf algebras}.
 \newblock {\em Leningrad Mathematical Journal}, 1(6):1419--1457, 1990.
 
+\bibitem{arxiv-2208.14188v2}
+Zhihao Duan and Jie Gu.
+\newblock {Resurgence in complex Chern-Simons theory at generic levels}.
+\newblock {\em Journal of High Energy Physics}, 2023(5):086, 2023.
+
 \bibitem{dubois2007}
 J{\'{e}}r{\^{o}}me Dubois, Vu~Huynh, and Yoshikazu Yamaguchi.
 \newblock {Non-abelian Reidemeister torsion for twist knots}.
@@ -85411,6 +85671,12 @@ Udo Pachner.
 Eran Palti.
 \newblock {The Swampland: Introduction and Review}.
 \newblock {\em Fortschritte der Physik}, 67(6):1900037, 2019.
+
+\bibitem{pandey-wong-2023}
+Tushar Pandey and Ka~Ho Wong.
+\newblock {Geometry of fundamental shadow link complements and applications to
+  the 1-loop conjecture}.
+\newblock 2023.
 
 \bibitem{pareigis1971}
 Bodo Pareigis.
