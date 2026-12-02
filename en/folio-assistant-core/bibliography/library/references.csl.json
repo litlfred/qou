@@ -408,6 +408,11 @@
     }
   },
   {
+    "id": "foster1924",
+    "type": "document",
+    "title": "A reactance theorem"
+  },
+  {
     "id": "cherednik1991-kz-dunkl",
     "type": "document",
     "title": "A unification of Knizhnik-Zamolodchikov and Dunkl operators via affine Hecke algebras"
@@ -3070,6 +3075,11 @@
     ],
     "URL": "https://arxiv.org/abs/2608.15898",
     "note": "arXiv:2608.15898"
+  },
+  {
+    "id": "kenyon-wilson2011",
+    "type": "document",
+    "title": "Boundary partitions in trees and dimers"
   },
   {
     "id": "arxiv-2302.02540v3",
@@ -11329,6 +11339,16 @@
     }
   },
   {
+    "id": "bovier-eckhoff-gayrard-klein2002",
+    "type": "document",
+    "title": "Metastability and low lying spectra in reversible Markov chains"
+  },
+  {
+    "id": "bovier-eckhoff-gayrard-klein2004",
+    "type": "document",
+    "title": "Metastability in reversible diffusion processes I: Sharp asymptotics for capacities and exit times"
+  },
+  {
     "id": "arxiv-2205.06874v2",
     "type": "article-journal",
     "title": "State sum models with defects based on spherical fusion categories",
@@ -13258,6 +13278,11 @@
     "URL": "https://arxiv.org/abs/math/0611521",
     "abstract": "We describe an explicit construction of galoisian Stokes operators for irregular linear q-difference equations. These operators are parameterized by the points of an elliptic curve minus a ﬁnite set of singularities. Taking residues at these singularities, one gets q-analogues of alien derivations which freely generate the Lie algebra of the Stokes subgroup of the Galois group.",
     "note": "arXiv:math/0611521"
+  },
+  {
+    "id": "doyle-snell1984",
+    "type": "document",
+    "title": "Random Walks and Electric Networks"
   },
   {
     "id": "arxiv-1504.00792v2",

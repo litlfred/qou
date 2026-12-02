@@ -2,7 +2,7 @@
  "$schema": "site-parity-report/v1",
  "outcome": "published-with-shortfall",
  "shortfall": [
-  "directories the current root serves and the candidate does not: lean/",
+  "directories the current root serves and the candidate does not: lean/, pl-knot-topology/",
   "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, qou/, rust-api/, schema-docs/, simulators/, slices/ (against the last clean publish)"
  ],
  "droppedByRuling": [
@@ -12,12 +12,12 @@
   }
  ],
  "current": {
-  "pages": 85195,
+  "pages": 85201,
   "counts": {
    "siteNav": 0,
-   "search": 75083,
-   "navbarRow": 75083,
-   "rail": 77743,
+   "search": 75089,
+   "navbarRow": 75089,
+   "rail": 77749,
    "translationMeta": 5105
   },
   "dirs": [
@@ -58,13 +58,13 @@
   ]
  },
  "candidate": {
-  "pages": 85192,
+  "pages": 85266,
   "counts": {
    "siteNav": 0,
-   "search": 75080,
-   "navbarRow": 75080,
-   "rail": 77740,
-   "translationMeta": 5099
+   "search": 75111,
+   "navbarRow": 75111,
+   "rail": 77776,
+   "translationMeta": 5120
   },
   "dirs": [
    "ar",
@@ -81,7 +81,6 @@
    "id-lookup",
    "leitner2005-formal-groups",
    "ns",
-   "pl-knot-topology",
    "process",
    "quantum-observable-universe",
    "ru",

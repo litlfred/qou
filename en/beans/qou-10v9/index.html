@@ -21,7 +21,7 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:critical",
   "dcterms:created": "2026-10-04T15:09:54Z",
-  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:modified": "2026-12-01T22:32:54Z",
   "dcterms:isRequiredBy": [
     {
       "@id": "../qou-s028/",
@@ -32,7 +32,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md"
   },
-  "dcterms:description": "Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.\n\n- L1 (compute precision, cross-method agreement <= 1 ppQ) is met.\n- L2 (per-observable accuracy sigma_th <= sigma_exp/100) is 1 of 6 scoreable, 0 of 6 unconditional (2026-09-07 dashboard).\n- Four un-derived objects: the Q_beta functional under convention D, the extensive binding term, the m_mu / proton-pin tension, the alpha_em conditional classes.\n\nPredecessor articulations (cite, do not restate): 1qug, vibo, m2ay, ggdk/65jh, qou-37j2, qou-tonv.\nPhysical-identification conjectures (owner ruling 2026-10-04, decision 1) live here or under P4, never under the formal-conjecture umbrella.\n\n2026-10-10: ofri named this OWNER GOAL #2 (goal #1 is qou-ywyq, trace = multiplicative integral).\n\n\n\n## Progress Update (2026-11-19)\nUpdated 2026-11-19 L1/L2 status: L1 core gate GREEN (`1.82e-49` Markov cross-check, `1.32e-50` clarabel-mpfr duality gap); `m_mu` improved 26x to `8.058 ppb` (`+0.37 sigma_exp`), `v_EW` at `29.37 ppb` (`0.11 sigma_exp`), `m_K/m_pi` at `51.43 ppb` (`5.1x` inside L2), `Delta_pn` within `111 eV` (`86.2 ppm`). Added child tasks for anchor round-trip polish, `q_2t - q_mu` 2-loop dressing, 2-loop `v_EW`, and Dirac-Coulomb-Breit atomic electron binding.\n\n## 2026-11-20 — W2 cross-workstream briefing (owner: \"make sure they know\")\nFull briefing: PR #8526 comment 7047864732 and docs/coordination/2026-11-20-w2-qbeta-ud-briefing.md. Record: docs/audits/2026-11-20-qbeta-epsilon-is-ruled-not-derived.md sections 1-11.\nKey points: Q_beta = (h[2]/2)*y3*E0 and sees only the isospin-3/2 block. The ruled epsilon (z_D, -43%) = label-A round trip = whole-space quantum trace. Label B (J4, strand-4 gamma-gamma) gives +0.33% and is NOT adopted (it labels isospin multiplicity, not n<->p). Label C gives 1/3, 0 and 0.202, none close. The owner made no label ruling (\"3 2\"). u/d are separate lines of the (3,1) rep of H4, not orientation-only (def:up/down-quark are stale). Convention-D volumes lie past the Phi_q pole. The six-term -2.43e15 was a truncated divergent series (fixed). The +0.17% / ~1 ppm Q_beta values and the April BW run are superseded or circular.\n\n\n## 2026-11-22 — coordination pass (thread \"Coordinate the L2 1-ppQ derivation plan\")\n\nPlan, gap list and applicability review: /mnt/project-files/l2-1ppq-coordination/2026-11-22-l2-1ppq-coordination-plan.md (to be committed to docs/coordination/ if the owner approves a PR).\n\nWhere we are (main 46c74c318):\n- p–n: m_p = m_n at q = 1 proved for every braid-built functional (FlipSymmetryAtOne); pp = nn at generic q for within-nucleon braids (Q(q) at n = 6; Lean for the full-twist core in progress, #9123); no Coulomb pair term from Hecke insertions between blocks (α + β = 1 identity, #9103/#9125); charge lives on hadron lines, strand U(1) phase obstructed; colour moves no number (#9107). Numbers (cmp): strong O(h) arm +0.171 MeV, EM α·S −2.30 MeV on the facade, vs 1.293. Structure proved, magnitude not.\n- Q_β: ruled γγ cell 0.3254 MeV (−58 %); Lean bound R ≤ 3/4 ⇒ cell ≤ 0.383 MeV; missing factor must survive at q = 1. Half-life: two-term 𝒲 in Lean, no number (c_em, μ₀ underived).\n- Binding A ≤ 4: every γγ chain unbinds (Lean); A = 3 exact locality and product rule to (1 − z²)h⁶ (#9144 merged). keV-scale, wrong sign.\n- Canonical chain: steps 3 axioms removed (proved false); step 2 Bridge A is circular (hL assumes the conclusion), HeckeMonodromy has only a toy instance, colour cubic needs Bridge A restated; step 5 T_β needs a TwistedPSDTrace instance; step 6 /q³ asserted, k = 2 not found, muon carrier asserted, 𝔈 → MeV open; a false axiom proton_mass_from_substrate_axiom sits in knots-particles-confinement/categorical-proton.lean (outside the build).\nRanked obligations: (1) Bridge A without hL; (2) 𝔈 → MeV and the muon carrier (qou-91w7, qou-6gf9); (3) proton normaliser; (4) two-term trace from the Lagrangian (c_em); (5) Hecke positivity/unification and axiom deletion.\nApplicability review: ~36 stale in-progress children reset to todo (claims were untouched batch PRs); superseded/done/needs-owner lists are in the plan doc, Part 4; no bean closed or scrapped without the owner."
+  "dcterms:description": "Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.\n\n- L1 (compute precision, cross-method agreement <= 1 ppQ) is met.\n- L2 (per-observable accuracy sigma_th <= sigma_exp/100) is 1 of 6 scoreable, 0 of 6 unconditional (2026-09-07 dashboard).\n- Four un-derived objects: the Q_beta functional under convention D, the extensive binding term, the m_mu / proton-pin tension, the alpha_em conditional classes.\n\nPredecessor articulations (cite, do not restate): 1qug, vibo, m2ay, ggdk/65jh, qou-37j2, qou-tonv.\nPhysical-identification conjectures (owner ruling 2026-10-04, decision 1) live here or under P4, never under the formal-conjecture umbrella.\n\n2026-10-10: ofri named this OWNER GOAL #2 (goal #1 is qou-ywyq, trace = multiplicative integral).\n\n\n\n## Progress Update (2026-11-19)\nUpdated 2026-11-19 L1/L2 status: L1 core gate GREEN (`1.82e-49` Markov cross-check, `1.32e-50` clarabel-mpfr duality gap); `m_mu` improved 26x to `8.058 ppb` (`+0.37 sigma_exp`), `v_EW` at `29.37 ppb` (`0.11 sigma_exp`), `m_K/m_pi` at `51.43 ppb` (`5.1x` inside L2), `Delta_pn` within `111 eV` (`86.2 ppm`). Added child tasks for anchor round-trip polish, `q_2t - q_mu` 2-loop dressing, 2-loop `v_EW`, and Dirac-Coulomb-Breit atomic electron binding.\n\n## 2026-11-20 — W2 cross-workstream briefing (owner: \"make sure they know\")\nFull briefing: PR #8526 comment 7047864732 and docs/coordination/2026-11-20-w2-qbeta-ud-briefing.md. Record: docs/audits/2026-11-20-qbeta-epsilon-is-ruled-not-derived.md sections 1-11.\nKey points: Q_beta = (h[2]/2)*y3*E0 and sees only the isospin-3/2 block. The ruled epsilon (z_D, -43%) = label-A round trip = whole-space quantum trace. Label B (J4, strand-4 gamma-gamma) gives +0.33% and is NOT adopted (it labels isospin multiplicity, not n<->p). Label C gives 1/3, 0 and 0.202, none close. The owner made no label ruling (\"3 2\"). u/d are separate lines of the (3,1) rep of H4, not orientation-only (def:up/down-quark are stale). Convention-D volumes lie past the Phi_q pole. The six-term -2.43e15 was a truncated divergent series (fixed). The +0.17% / ~1 ppm Q_beta values and the April BW run are superseded or circular.\n\n\n## 2026-11-22 — coordination pass (thread \"Coordinate the L2 1-ppQ derivation plan\")\n\nPlan, gap list and applicability review: /mnt/project-files/l2-1ppq-coordination/2026-11-22-l2-1ppq-coordination-plan.md (to be committed to docs/coordination/ if the owner approves a PR).\n\nWhere we are (main 46c74c318):\n- p–n: m_p = m_n at q = 1 proved for every braid-built functional (FlipSymmetryAtOne); pp = nn at generic q for within-nucleon braids (Q(q) at n = 6; Lean for the full-twist core in progress, #9123); no Coulomb pair term from Hecke insertions between blocks (α + β = 1 identity, #9103/#9125); charge lives on hadron lines, strand U(1) phase obstructed; colour moves no number (#9107). Numbers (cmp): strong O(h) arm +0.171 MeV, EM α·S −2.30 MeV on the facade, vs 1.293. Structure proved, magnitude not.\n- Q_β: ruled γγ cell 0.3254 MeV (−58 %); Lean bound R ≤ 3/4 ⇒ cell ≤ 0.383 MeV; missing factor must survive at q = 1. Half-life: two-term 𝒲 in Lean, no number (c_em, μ₀ underived).\n- Binding A ≤ 4: every γγ chain unbinds (Lean); A = 3 exact locality and product rule to (1 − z²)h⁶ (#9144 merged). keV-scale, wrong sign.\n- Canonical chain: steps 3 axioms removed (proved false); step 2 Bridge A is circular (hL assumes the conclusion), HeckeMonodromy has only a toy instance, colour cubic needs Bridge A restated; step 5 T_β needs a TwistedPSDTrace instance; step 6 /q³ asserted, k = 2 not found, muon carrier asserted, 𝔈 → MeV open; a false axiom proton_mass_from_substrate_axiom sits in knots-particles-confinement/categorical-proton.lean (outside the build).\nRanked obligations: (1) Bridge A without hL; (2) 𝔈 → MeV and the muon carrier (qou-91w7, qou-6gf9); (3) proton normaliser; (4) two-term trace from the Lagrangian (c_em); (5) Hecke positivity/unification and axiom deletion.\nApplicability review: ~36 stale in-progress children reset to todo (claims were untouched batch PRs); superseded/done/needs-owner lists are in the plan doc, Part 4; no bean closed or scrapped without the owner.\n\n\n- **2026-12-01T22:28Z (`merge-steward`):** Completed 6-PR collision/networks/scorecard/confinement wave + `qou-private#6`:\n  1. **`litlfred/qou-private#6`** (`dc17d28b05a1` -> **`37f1a6428ecc9fd4c9a37a66182d19381f0485f3`**): 8 full-PDF/eprint archive files.\n  2. **`PR #10821`** (`7778a7907a52` -> **`3ca236a3c0882847f2f7d7d82db540ad5f11dbf4`**): Child A `qou-spgf` `completed` (`ElectricalCollisionSaddle` + `FusionResonance` + Networks §4 + 3D visualizer).\n  3. **`PR #10822`** (`16b6735abccf` -> **`f5e98e9b0446f520ca8384fb6cfc4b33e40c3de9`**): Child B `qou-aspu` `completed` (`BovierKramersResistanceAndCanonicalPenalty` + 5 L1 KG packages).\n  4. **`PR #10823`** (`d5ec38cf65c4` -> **`7a0f9abd6b793dbfa8ed7ab21d29db369b817555`**): `ACCURACY.md` Category 6 §3.7a-c + `m_tau/m_e` `Derived` promotion.\n  5. **`PR #10804`** (`749e4fd25a50` -> **`18df0a5863fc68a115f8e8324888c0c24a0f55d9`**): Child D `qou-94jv` `completed` (`whole_nucleus_weight_state_probe` $K_3/K_4$ loop routing + `owner-rulings.md` rescue; follow-up Child G `qou-rmkn` minted).\n  6. **`PR #10824`** (`17e4fbc0312e` -> **`eabac6f6f8347f6492b4df4f7f048b43bcbb1878`**): `/en/beans/` & `/en/accuracy/` link fixes.\n  7. **`PR #10825`** (`1b18de02c6bd` -> **`b592952fd42fb7beef15ee3a6f8338ed088acd8b`**): Child E `qou-bb5h` `completed` (`GammaGammaEndpointSelection.lean` & Hopf meson $\\sigma_0^{\\pm 2}$; superseded draft `#10153` closed). All 6 initial child beans (`A..F`) of `qou-ijm3` are now `completed`!"
 }
 </script>
 <style>
@@ -49,33 +49,1182 @@
   --fa-text-xl: 1.5rem;
   --fa-text-2xl: 2rem;
 }
-body { margin: 0; padding: 1rem 1.5rem 3rem; font-family: var(--fa-font-sans); background: Canvas; color: CanvasText; max-width: 60rem; }
-.bb-head h1 { font-size: var(--fa-text-xl); margin: 0.5rem 0 0.25rem; }
-.bb-head p, .bb-meta { font-size: var(--fa-text-sm); }
-.bb-meta th { text-align: left; padding: 0.2rem 1rem 0.2rem 0; vertical-align: top; font-weight: 600; }
-.bb-meta td { padding: 0.2rem 0; }
-.bb-meta ul { margin: 0; padding-left: 1.1rem; }
-.bb-body { margin-top: 1.5rem; }
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
 </style>
 <link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-10v9/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
-<header class="bb-head">
-<p><a href="../">Work plan</a></p>
-<h1>Compute &amp; accuracy</h1>
-<p><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md">source</a> · <a href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md">edit</a> · <a href="index.jsonld">JSON-LD</a></p>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-10v9</span>
+    <span class="bb-pill is-type is-milestone">milestone</span>
+    <span class="bb-pill is-status is-in-progress">in progress</span>
+    <span class="bb-pill is-priority is-prio-critical">priority: critical</span>
+  </div>
+  <h1>Compute &amp; accuracy</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-10-04T15:09:54Z">2026-10-04 15:09 UTC</time></span>
+      <span>Updated <time datetime="2026-12-01T22:32:54Z">2026-12-01 22:32 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
 </header>
-<table class="bb-meta"><tbody>
-<tr><th scope="row">Id</th><td><code>qou-10v9</code></td></tr>
-<tr><th scope="row">Status</th><td>in-progress</td></tr>
-<tr><th scope="row">Type</th><td>milestone</td></tr>
-<tr><th scope="row">Priority</th><td>critical</td></tr>
-<tr><th scope="row">Part of</th><td>—</td></tr>
-<tr><th scope="row">Blocked by</th><td>none</td></tr>
-<tr><th scope="row">Blocks</th><td><ul><li><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></li></ul></td></tr>
-<tr><th scope="row">Contains</th><td><ul><li><a href="../4f2d/">λ_A excision: per-knot Hecke density across QOU</a> <code>4f2d</code></li><li><a href="../bzry/">Counit/canonical-integral Δ_λ binding — vortex sign + He4 systematics</a> <code>bzry</code></li><li><a href="../naln/">Session-2: AW(3) splice + Casoratian mechanism + new PR</a> <code>naln</code></li><li><a href="../qou-018h/">Star-Gram tr_M(a b*) is POSITIVE -- the Lorentzian reading was a wrong-pairing artifact; metric arc unblocked</a> <code>qou-018h</code></li><li><a href="../qou-08xc/">Wire Lean-proved kappa=3/16 correction into Deuteron gap compute</a> <code>qou-08xc</code></li><li><a href="../qou-0c19/">Missing additive extensive term: is the inter-nucleon COLOR-TUBE channel (conj:inter-nucleon-channel-color-tube) its home? The arc-count diagnostic that motivated this is REFUTED — R²=0.83/0.26 are not in the cited witness (true 0.2653/0.0018, its own verdict &quot;weak&quot;), and arc count = A−1 so the fit is degenerate with A. W_{c1c2} now rests on the categorical argument alone. OPEN Q: does color-tube weighting saturate at A=4 giving ρ_4? Conditional on conj:s5-so3-fiber-action.</a> <code>qou-0c19</code></li><li><a href="../qou-0gbx/">The flavour split's (1+ℏ_q³) is posited, not derived — and summing its whole tail buys 1/323 of the gap</a> <code>qou-0gbx</code></li><li><a href="../qou-0pnj/">GAP: prop:toffoli-lp-stability's t(q) does not exist — G is 6x6 Hecke-NF, P_77/P_76 are 8x8 strand-ordering entries</a> <code>qou-0pnj</code></li><li><a href="../qou-17mq/">EM-linking O2 (neutrality obstruction): on a COMPACT quotient int(Laplacian u)=0 forces total charge zero — 'two like charges alone' is NOT admissible as stated; the Green's fn acquires a -1/vol(M) offset. Re-pose the two-like-charge invariant relative to a neutralizing background (only charge-neutral combinations well-posed; physically the nucleus IS neutral). Blocks/reshapes the STATEMENT of qou-o6ml, not just its solution</a> <code>qou-17mq</code></li><li><a href="../qou-19jc/">2H ATTACK B: test whether the required d = -0.1195h is the sigma^2 stacked crossing or another Hecke-admissible element, NOT a free parameter</a> <code>qou-19jc</code></li><li><a href="../qou-1a69/">D6: assemble nu_{n-1} sign + closed form; check the onset n1=8 against the probe witness</a> <code>qou-1a69</code></li><li><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></li><li><a href="../qou-2pnv/">DERIVE-OR-RETRACT: B = -alpha*ln|tr_M| is posited - no derivation, nothing in Lean, only a notation-table row, and a dead citation</a> <code>qou-2pnv</code></li><li><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></li><li><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></li><li><a href="../qou-4cu3/">EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both</a> <code>qou-4cu3</code></li><li><a href="../qou-4e5k/">The paper claims three tr_M paths agree to machine epsilon; two committed witnesses disagree at 1.4e-4 on the deuteron</a> <code>qou-4e5k</code></li><li><a href="../qou-4f8t/">Pre-register the gamma-gamma pair-creation / two-nucleon tower vertex (owner ask 2026-10-11, undelivered)</a> <code>qou-4f8t</code></li><li><a href="../qou-4q9h/">A6: hypernuclei as a parameter-free flavor test of the derived color-tube weight</a> <code>qou-4q9h</code></li><li><a href="../qou-4qno/">Staircase EW-residual: every testable case is in the TL kernel — rho_k has k rows, so only k=2 is physical at N=2, and the block calls that case untestable</a> <code>qou-4qno</code></li><li><a href="../qou-4tqt/">Ito 0805.1447: the atom-word non-hyperbolicity is an instance of Nielsen-Thurston - closures are periodic/reducible, not pseudo-Anosov</a> <code>qou-4tqt</code></li><li><a href="../qou-4waf/">Nolen-Schiffer: QOU breaks charge symmetry in the TOPOLOGICAL channel, not the flavour channel</a> <code>qou-4waf</code></li><li><a href="../qou-58r5/">Real open content of rho_F=nu_SDP: prove/refute identity SDP-saturating-mult = bar-fixed-block sc(n) = bond count A-1 (NOT which integer)</a> <code>qou-58r5</code></li><li><a href="../qou-59x9/">GAP: prop:content-scaling-correspondence — BoxContent.lean has no theorem; the content ↦ m_j claim is unformalised</a> <code>qou-59x9</code></li><li><a href="../qou-5d6k/">GAP-1 (cheapest): 2H per-bond defect - derived colour weight gives t=0.4997, target needs t=0.1195</a> <code>qou-5d6k</code></li><li><a href="../qou-5ruq/">PPQ-4 (L2): Relativistic Dirac-Coulomb-Breit Neutral Atomic Electron Binding E_e^bind(Z alpha) for Z = 1..118</a> <code>qou-5ruq</code></li><li><a href="../qou-6he8/">Formalize κ-verdict in Lean (residual ≥3-body, deuteron refutation)</a> <code>qou-6he8</code></li><li><a href="../qou-6nd0/">VALUES review pass: adjudicate the 57 C-&gt;D witness value changes, sign flips first</a> <code>qou-6nd0</code></li><li><a href="../qou-726k/">Checkpoint 4: Frobenius-Hopf Aether + Kelvin/Tait/Einstein Sweep &amp; Chapter 1 Axioms</a> <code>qou-726k</code></li><li><a href="../qou-742w/">The M1 leading constants are typed into twelve scripts, not imported</a> <code>qou-742w</code></li><li><a href="../qou-768r/">Derived nucleus-&gt;link map: SLq(2) (N,w,r)-&gt;irrep + Milnor/higher-helicity energy bound — held-lit survey and fetch list</a> <code>qou-768r</code></li><li><a href="../qou-7jok/">Build the JOINT graded tower over 4_1/5_2/B_3 from the Ohtsuki expansions (OhtsukiTowerBarParity.lean) and test for a negative-grade annihilator; kappa_n in Q(sqrt3)*pi^ceil(n/2) so conditions are arithmetic. Blockers: V_0 is COMPLEX volume (Vol + i*CS); each knot expands at its own root of unity</a> <code>qou-7jok</code></li><li><a href="../qou-7zob/">NN sector: open the ell/space index -- a flavour-only interface CANNOT split 3S1 from 1S0, proved degenerate</a> <code>qou-7zob</code></li><li><a href="../qou-85wn/">he4-two-row-dominance quotes pre-regeneration numbers — thesis survives, every table value is stale, one contribution flips sign</a> <code>qou-85wn</code></li><li><a href="../qou-8ffl/">EPIC: Multi-Crossing H_4(q) Full-Twist + Groebner-Shirshov Nuclear Compute &amp; Paper/Lean Derivations (^4He, ^12C, ^56Fe..^238U) &amp; Retirement of alpha_cluster_recursion.py</a> <code>qou-8ffl</code></li><li><a href="../qou-8zjc/">Wenzl level-2 collapses the two-nucleon H6 trace to 4 blocks: 3 unbind, (3,3) sign-flips, and NO conjugate pair survives at n=6</a> <code>qou-8zjc</code></li><li><a href="../qou-93jy/">Milestone: c_k^odd fibre attack (A1-A6, 5_2 target)</a> <code>qou-93jy</code></li><li><a href="../qou-99qc/">OWNER CALL: Delta prose vs epsNPq — one of the two is wrong (fork forced by qou-avt6)</a> <code>qou-99qc</code></li><li><a href="../qou-9bei/">GAP: he_nu_sdp_saturation_obstruction's indefiniteness premise is contradicted by its own witness</a> <code>qou-9bei</code></li><li><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></li><li><a href="../qou-9w1u/">Formalize-first: state the per-loop measure invariant that BOTH L=1 and L=2 terms must satisfy</a> <code>qou-9w1u</code></li><li><a href="../qou-adwi/">Corpus has TWO incompatible Planck lengths (factor t_P ~ 10.1); the Lean hardened a prose '~' into '='</a> <code>qou-adwi</code></li><li><a href="../qou-am5t/">RE-AUDIT 2026-10-10: C-&gt;D migration state measured — 3 of 4 channels DONE, one science blocker, 57 todo beans against 6 live sites</a> <code>qou-am5t</code></li><li><a href="../qou-arc1/">ARC STATUS: A_omega / G3 / Route C — what is settled, what is open, and the four options at the decision point</a> <code>qou-arc1</code></li><li><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></li><li><a href="../qou-az9l/">Working assumption: braid-built n-p vanishes at q=1 (isospin breaking is O(h)); prove and formalise in general</a> <code>qou-az9l</code></li><li><a href="../qou-b5qg/">tau-correspondence proof: sigma-&gt;J functorial =&gt; per-loop a0 (Clause A / the 1/pi wall)</a> <code>qou-b5qg</code></li><li><a href="../qou-c9n8/">Sorry: confinement-phase-stratification locus openness and local constancy of mu</a> <code>qou-c9n8</code></li><li><a href="../qou-cblw/">p-n interface factor: colour-BLIND z - h/2 where canonical is z - h*(1/2 - delta/4)</a> <code>qou-cblw</code></li><li><a href="../qou-cdh4/">H4 (hygiene): convention-label hygiene — history must say it is history</a> <code>qou-cdh4</code></li><li><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></li><li><a href="../qou-ckyw/">D1: carrier classification at v=n-1 — hookLen = n-1 forces two-corner (a,2,1^c) at (0,0), row (n) at (0,1), or column (1^n) at (1,0)</a> <code>qou-ckyw</code></li><li><a href="../qou-d5e8/">2H ATTACK C: check whether B = -alpha*ln(mu) is the right functional at all - qou-kj4v says the degeneracy argues no flavour-only mu can be</a> <code>qou-d5e8</code></li><li><a href="../qou-d6zx/">Checkpoint 4: 418-Table Caption Drain &amp; Deterministic Block Title/Caption QA Guard</a> <code>qou-d6zx</code></li><li><a href="../qou-d8c7/">Mass endomorphism</a> <code>qou-d8c7</code></li><li><a href="../qou-dgpz/">Option B: a DERIVED atom→knot rule at A ≥ 4 (conj:canonical-knot-id-sdp) — the one route that unblocks the EM-linking exponent p</a> <code>qou-dgpz</code></li><li><a href="../qou-dqgp/">TRIAGE: which LAYER each mechanism-5 producer's quantity belongs to</a> <code>qou-dqgp</code></li><li><a href="../qou-dx1t/">Colour-tube selection rule: it does NOT consume t, but it cannot produce it either -- floor overshoots 2H by 3.2%</a> <code>qou-dx1t</code></li><li><a href="../qou-e58e/">FIBRE-D: q-parameterise the atom word builder so tr_M(q0^-1) is computable -- unblocks every bar-parity claim</a> <code>qou-e58e</code></li><li><a href="../qou-e5jf/">BLOCKING: three inconsistent deuteron knot assignments block any Bloch-group magnitude</a> <code>qou-e5jf</code></li><li><a href="../qou-ec5z/">(TAIL) depth-1 — nu_{n-1} carrier formalization + onset n1=8</a> <code>qou-ec5z</code></li><li><a href="../qou-efqx/">GAP: the gamma-gamma character exclusion does not reach the colour-weighted letter (four-letter alphabet)</a> <code>qou-efqx</code></li><li><a href="../qou-eptr/">EP/canonical decomposition as the non-pair-local extensive carrier for b_3 — aim, and the hard blocker at the light end</a> <code>qou-eptr</code></li><li><a href="../qou-ftas/">PPQ-2 (L2): Two-Loop (alpha/pi)^2 Radiative Mass Dressing Between 3-Strand Proton &amp; 4_1 Muon (8.058 ppb -&gt; &lt; 0.22 ppb)</a> <code>qou-ftas</code></li><li><a href="../qou-fv0s/">GAP: canonical tr_M is colour-BLIND for every mixed nucleus — the sign wire format cannot carry R3</a> <code>qou-fv0s</code></li><li><a href="../qou-gcmn/">EM-linking: the B_pp confound is now the limiting systematic. The per-pair Coulomb unit is held at its A=3 H_6 value across the whole A=3..41 series, so any A-dependence of the underlying strong bond is absorbed into kappa and is indistinguishable from the geometric factor under test. Computing B_pp at higher A (H_2A trace, previously called intractable) or bounding its A-dependence would let the ~4% residual actually discriminate coth-saturation from Vol^{-1/3}. This is the single biggest blocker to closing qou-o6ml</a> <code>qou-gcmn</code></li><li><a href="../qou-ggls/">Gluon segment by the gamma-gamma rule: the unit is V = s0 s1^-1, the count is not fixed; whole-word reading 3 admits only V^1</a> <code>qou-ggls</code></li><li><a href="../qou-gpb5/">Implement the multi-level character ratio: quark and nuclear-jet levels are unbuilt</a> <code>qou-gpb5</code></li><li><a href="../qou-hebw/">GAP: derive the muon pin — CAL-2 relation m_μ/m_e = Vol(4₁)/ℏ_q² is a calibration, not a derivation</a> <code>qou-hebw</code></li><li><a href="../qou-i4pz/">GAP: deuteron bare first-order per-bond amplitude Δ¹g is the surviving open magnitude object — the 5.853× deficit is not a DT count (#4601), not uniform-z (#4615), not a structural exponent k (#4615 k=6.16), and NOT a μ₃/submodularity cluster term (proved vacuous at A=2, PR #4617). Derive Δ¹g from first principles or report the honest negative.</a> <code>qou-i4pz</code></li><li><a href="../qou-ijoi/">T4: Physics-tied sorry closure (12 remaining proof gaps)</a> <code>qou-ijoi</code></li><li><a href="../qou-itdn/">Interface is SELECTIVE: V_L(1)=(-2)^{c-1} so leptons trivialise at q=1 but Borromean/Hopf do not — does a q=1 surface separate charge?</a> <code>qou-itdn</code></li><li><a href="../qou-j1e5/">c1: the six values are GROUPED-word — re-derive under Borromean, or scope them (blocks the probe going green)</a> <code>qou-j1e5</code></li><li><a href="../qou-jqhk/">PPQ-3 (L2): Two-Loop Electroweak / Top-Yukawa Threshold Correction to Bring-Schwinger v_EW (29.37 ppb -&gt; &lt; 2.57 ppb)</a> <code>qou-jqhk</code></li><li><a href="../qou-k4f8/">Dual certificate existence for the operator-selection LP: formalize first, then symbolic</a> <code>qou-k4f8</code></li><li><a href="../qou-kok7/">Formalize bond-frustration sign-change window κ∈(3/2,3) (Lean, sorry-free)</a> <code>qou-kok7</code></li><li><a href="../qou-l2vh/">PROVE(lean) queue (P1)</a> <code>qou-l2vh</code></li><li><a href="../qou-lq6k/">EM-linking O1 (antisymmetry obstruction): mu-bar_123 is TOTALLY ANTISYMMETRIC under component permutation, but a per-pair repulsion energy is SYMMETRIC in its pair — so no symmetric pair energy can be read off the triple-linking integral directly. Any Milnor-route construction needs an explicit antisymmetry-breaking charge weighting. Also: the Thm-B helicity is of an AUXILIARY field on the configuration T^3, not a physical ambient field</a> <code>qou-lq6k</code></li><li><a href="../qou-lzoh/">GAP-1: max-contact edge set for A≥5 (primary M_n(K) blocker)</a> <code>qou-lzoh</code></li><li><a href="../qou-m5fy/">Cat Transient Localises Blowup gap (cat_transient_localises_blowup.lean)</a> <code>qou-m5fy</code></li><li><a href="../qou-mdri/">α_EM: derive the two Dyson-chain fields, the Δ_B3 window and the Form C normalisation</a> <code>qou-mdri</code></li><li><a href="../qou-mfx1/">Fix the mass formula</a> <code>qou-mfx1</code></li><li><a href="../qou-mi15/">GAP: m_qclt_approx fails its own assertion after refresh</a> <code>qou-mi15</code></li><li><a href="../qou-mm2j/">BUG: Coulomb shape factor f applied at every A in mass_table EM field; coulomb_energy.py scopes it to A &lt;= 4</a> <code>qou-mm2j</code></li><li><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <code>qou-myts</code></li><li><a href="../qou-niah/">Third live z spelling 1/[2]_q sits at no Wenzl level</a> <code>qou-niah</code></li><li><a href="../qou-o43i/">qou-brng: the Pauli-lock closure has ZERO instantiation sites — its equal-scalars hypothesis is not a corpus claim a D9 witness could settle</a> <code>qou-o43i</code></li><li><a href="../qou-o6ov/">RESEARCH: does |tr(rho_lambda Omega2^P)|/dim decay in b across the &lt;=2-row column? (NOT a truncation blocker)</a> <code>qou-o6ov</code></li><li><a href="../qou-pbwj/">ROAST: red-team the six takeover fronts (observable C, #7092 coboundary, Z-resolved b3, REV Σβ, SandwichReduces, Option B) — fit signatures, hidden DOF, what a referee says</a> <code>qou-pbwj</code></li><li><a href="../qou-qdpz/">EPIC: mass-pipeline derivation gaps and the three-body confinement gap (2026-11-29 explorations)</a> <code>qou-qdpz</code></li><li><a href="../qou-rz0g/">S2 follow-up: scope C-era witnesses that used the Gram inverse</a> <code>qou-rz0g</code></li><li><a href="../qou-sbgk/">Lean: weak vertex cannot raise the neutron R(1) above 3/4 in the linear trace class</a> <code>qou-sbgk</code></li><li><a href="../qou-t6hc/">M1 tranche A+B+C: effective one-sided bound, Lean edge-calculus, and the kappa_n correction exponent</a> <code>qou-t6hc</code></li><li><a href="../qou-tqfm/">a_operator_categorical.py:512 carries the colour-blind -h/2 under an I_pn label</a> <code>qou-tqfm</code></li><li><a href="../qou-ughq/">Fallback: block-resolve the bond over H_2's two Wenzl blocks (3S1 vs 1S0)</a> <code>qou-ughq</code></li><li><a href="../qou-uhx0/">EPIC: Groebner-Shirshov Confluence, Critical Lyapunov alpha_crit = q_0, &amp; Full Monograph Alignment</a> <code>qou-uhx0</code></li><li><a href="../qou-uk8o/">Sweep: 23 producers still weight partitions by dim_q^2/[n]_q!; triage by CROSS-ATOM exposure (c_n cancels within one n)</a> <code>qou-uk8o</code></li><li><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></li><li><a href="../qou-vbyi/">2H ATTACK A: derive the interface offset t from a SPACE index (3S1-3D1 tensor channel) - the only route past the proved flavour-only degeneracy</a> <code>qou-vbyi</code></li><li><a href="../qou-vtlj/">Delta is not a two-way fork: the corpus carries FOUR net values, and the &quot;13 crossings&quot; sentence contradicts its own block</a> <code>qou-vtlj</code></li><li><a href="../qou-vudb/">Level-3 charge asymmetry cannot inherit level-4 symmetry: wrong A-scaling, and no fixed block to restrict to</a> <code>qou-vudb</code></li><li><a href="../qou-vvv4/">The hadronic melt is recorded at three different points, and two of them are in sibling blocks that contradict each other</a> <code>qou-vvv4</code></li><li><a href="../qou-vz5i/">Checkpoint 4: Conjecture-Discharge Lean 4 Modules (MurphyLagrange, BorromeanBrunnian, BraneTower/CPT)</a> <code>qou-vz5i</code></li><li><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></li><li><a href="../qou-wxhi/">EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)</a> <code>qou-wxhi</code></li><li><a href="../qou-xajh/">C: 1/g vs 5g v-level passage — operationalize (q−q⁻¹)=(v−v⁻¹)·[2]_v; test Lean-proven 1/g=5g(1+x/5) as resummed form (likely different gap than −9%)</a> <code>qou-xajh</code></li><li><a href="../qou-xq1q/">Checkpoint 4: Appendix Mass-Binding Algorithms Annex Refresh &amp; Sidecar Consolidation</a> <code>qou-xq1q</code></li><li><a href="../qou-xu6w/">Checkpoint 4: Referee-Response Lanes R1-R4 (BarEvenVacuumDispersion &amp; GPMTSignBlockQBeta)</a> <code>qou-xu6w</code></li><li><a href="../qou-xy5f/">canonical-ordering-dof Part 6: eight C-era readings blocked on qou-eea0 pass 2</a> <code>qou-xy5f</code></li><li><a href="../qou-y5pi/">Session: claude/w4-colour-reconn-stokes-aomega-20261123 (W4 colour-reconnection &amp; A_omega=3)</a> <code>qou-y5pi</code></li><li><a href="../qou-y7ek/">PPQ-1 (L1): 80-dps Newton Anchor Round-Trip Polish (2.85 ppt -&gt; &lt; 1e-80 on m_p/m_e -&gt; q_0, q_2t)</a> <code>qou-y7ek</code></li><li><a href="../qou-zrbv/">Infra: Hecke NF numerical evaluation pipeline</a> <code>qou-zrbv</code></li><li><a href="../r2bf/">fmap-derivation</a> <code>r2bf</code></li><li><a href="../w5tg/">Lever 2: edge-set/occupancy beyond refuted static-integer graph (halo-D + magic-α blockers)</a> <code>w5tg</code></li></ul></td></tr>
-<tr><th scope="row">Created</th><td>2026-10-04T15:09:54Z</td></tr>
-<tr><th scope="row">Updated</th><td>2026-11-28T17:23:42Z</td></tr>
-</tbody></table>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Status</th><td>in progress</td></tr>
+      <tr><th scope="row">Type</th><td>milestone</td></tr>
+      <tr><th scope="row">Priority</th><td>critical</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-10-04T15:09:54Z">2026-10-04 15:09 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-01T22:32:54Z">2026-12-01 22:32 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></li></ul></td></tr>
+    </tbody></table>
+  </section>
+</div>
+<section class="fa-workplan-panel bb-hero" aria-label="Child work items">
+  <h2 class="fa-workplan-panel-title">Contains — 114 work items</h2>
+  <div class="bb-progress-wrap"><div class="bb-progress-head"><span>35 of 114 closed · 12 in progress · 67 open</span><strong>31%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:31%"></span></div></div>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-milestone">milestone</span><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-mfx1/">Fix the mass formula</a> <code>qou-mfx1</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-8ffl/">EPIC: Multi-Crossing H_4(q) Full-Twist + Groebner-Shirshov Nuclear Compute &amp; Paper/Lean Derivations (^4He, ^12C, ^56Fe..^238U) &amp; Retirement of alpha_cluster_recursion.py</a> <code>qou-8ffl</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></li></ul><details class="bb-more"><summary class="fa-workplan-action bb-more-btn"><span class="bb-more-closed">Show all 114 (+110 more)</span><span class="bb-more-open">Show less</span></summary><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <code>qou-myts</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-qdpz/">EPIC: mass-pipeline derivation gaps and the three-body confinement gap (2026-11-29 explorations)</a> <code>qou-qdpz</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-uhx0/">EPIC: Groebner-Shirshov Confluence, Critical Lyapunov alpha_crit = q_0, &amp; Full Monograph Alignment</a> <code>qou-uhx0</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-wxhi/">EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)</a> <code>qou-wxhi</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-az9l/">Working assumption: braid-built n-p vanishes at q=1 (isospin breaking is O(h)); prove and formalise in general</a> <code>qou-az9l</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-4cu3/">EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both</a> <code>qou-4cu3</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-am5t/">RE-AUDIT 2026-10-10: C-&gt;D migration state measured — 3 of 4 channels DONE, one science blocker, 57 todo beans against 6 live sites</a> <code>qou-am5t</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-d8c7/">Mass endomorphism</a> <code>qou-d8c7</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-feature">feature</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-ec5z/">(TAIL) depth-1 — nu_{n-1} carrier formalization + onset n1=8</a> <code>qou-ec5z</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-feature">feature</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-l2vh/">PROVE(lean) queue (P1)</a> <code>qou-l2vh</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-018h/">Star-Gram tr_M(a b*) is POSITIVE -- the Lorentzian reading was a wrong-pairing artifact; metric arc unblocked</a> <code>qou-018h</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-0c19/">Missing additive extensive term: is the inter-nucleon COLOR-TUBE channel (conj:inter-nucleon-channel-color-tube) its home? The arc-count diagnostic that motivated this is REFUTED — R²=0.83/0.26 are not in the cited witness (true 0.2653/0.0018, its own verdict &quot;weak&quot;), and arc count = A−1 so the fit is degenerate with A. W_{c1c2} now rests on the categorical argument alone. OPEN Q: does color-tube weighting saturate at A=4 giving ρ_4? Conditional on conj:s5-so3-fiber-action.</a> <code>qou-0c19</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-0gbx/">The flavour split's (1+ℏ_q³) is posited, not derived — and summing its whole tail buys 1/323 of the gap</a> <code>qou-0gbx</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-17mq/">EM-linking O2 (neutrality obstruction): on a COMPACT quotient int(Laplacian u)=0 forces total charge zero — 'two like charges alone' is NOT admissible as stated; the Green's fn acquires a -1/vol(M) offset. Re-pose the two-like-charge invariant relative to a neutralizing background (only charge-neutral combinations well-posed; physically the nucleus IS neutral). Blocks/reshapes the STATEMENT of qou-o6ml, not just its solution</a> <code>qou-17mq</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-19jc/">2H ATTACK B: test whether the required d = -0.1195h is the sigma^2 stacked crossing or another Hecke-admissible element, NOT a free parameter</a> <code>qou-19jc</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-2pnv/">DERIVE-OR-RETRACT: B = -alpha*ln|tr_M| is posited - no derivation, nothing in Lean, only a notation-table row, and a dead citation</a> <code>qou-2pnv</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-4f8t/">Pre-register the gamma-gamma pair-creation / two-nucleon tower vertex (owner ask 2026-10-11, undelivered)</a> <code>qou-4f8t</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-4q9h/">A6: hypernuclei as a parameter-free flavor test of the derived color-tube weight</a> <code>qou-4q9h</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-4tqt/">Ito 0805.1447: the atom-word non-hyperbolicity is an instance of Nielsen-Thurston - closures are periodic/reducible, not pseudo-Anosov</a> <code>qou-4tqt</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-4waf/">Nolen-Schiffer: QOU breaks charge symmetry in the TOPOLOGICAL channel, not the flavour channel</a> <code>qou-4waf</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-58r5/">Real open content of rho_F=nu_SDP: prove/refute identity SDP-saturating-mult = bar-fixed-block sc(n) = bond count A-1 (NOT which integer)</a> <code>qou-58r5</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-59x9/">GAP: prop:content-scaling-correspondence — BoxContent.lean has no theorem; the content ↦ m_j claim is unformalised</a> <code>qou-59x9</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-5d6k/">GAP-1 (cheapest): 2H per-bond defect - derived colour weight gives t=0.4997, target needs t=0.1195</a> <code>qou-5d6k</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-5ruq/">PPQ-4 (L2): Relativistic Dirac-Coulomb-Breit Neutral Atomic Electron Binding E_e^bind(Z alpha) for Z = 1..118</a> <code>qou-5ruq</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-6he8/">Formalize κ-verdict in Lean (residual ≥3-body, deuteron refutation)</a> <code>qou-6he8</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-6nd0/">VALUES review pass: adjudicate the 57 C-&gt;D witness value changes, sign flips first</a> <code>qou-6nd0</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-742w/">The M1 leading constants are typed into twelve scripts, not imported</a> <code>qou-742w</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-768r/">Derived nucleus-&gt;link map: SLq(2) (N,w,r)-&gt;irrep + Milnor/higher-helicity energy bound — held-lit survey and fetch list</a> <code>qou-768r</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-7jok/">Build the JOINT graded tower over 4_1/5_2/B_3 from the Ohtsuki expansions (OhtsukiTowerBarParity.lean) and test for a negative-grade annihilator; kappa_n in Q(sqrt3)*pi^ceil(n/2) so conditions are arithmetic. Blockers: V_0 is COMPLEX volume (Vol + i*CS); each knot expands at its own root of unity</a> <code>qou-7jok</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-7zob/">NN sector: open the ell/space index -- a flavour-only interface CANNOT split 3S1 from 1S0, proved degenerate</a> <code>qou-7zob</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-8zjc/">Wenzl level-2 collapses the two-nucleon H6 trace to 4 blocks: 3 unbind, (3,3) sign-flips, and NO conjugate pair survives at n=6</a> <code>qou-8zjc</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-99qc/">OWNER CALL: Delta prose vs epsNPq — one of the two is wrong (fork forced by qou-avt6)</a> <code>qou-99qc</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-9bei/">GAP: he_nu_sdp_saturation_obstruction's indefiniteness premise is contradicted by its own witness</a> <code>qou-9bei</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-9w1u/">Formalize-first: state the per-loop measure invariant that BOTH L=1 and L=2 terms must satisfy</a> <code>qou-9w1u</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cblw/">p-n interface factor: colour-BLIND z - h/2 where canonical is z - h*(1/2 - delta/4)</a> <code>qou-cblw</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cdh4/">H4 (hygiene): convention-label hygiene — history must say it is history</a> <code>qou-cdh4</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-d5e8/">2H ATTACK C: check whether B = -alpha*ln(mu) is the right functional at all - qou-kj4v says the degeneracy argues no flavour-only mu can be</a> <code>qou-d5e8</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-dgpz/">Option B: a DERIVED atom→knot rule at A ≥ 4 (conj:canonical-knot-id-sdp) — the one route that unblocks the EM-linking exponent p</a> <code>qou-dgpz</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-dqgp/">TRIAGE: which LAYER each mechanism-5 producer's quantity belongs to</a> <code>qou-dqgp</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-e58e/">FIBRE-D: q-parameterise the atom word builder so tr_M(q0^-1) is computable -- unblocks every bar-parity claim</a> <code>qou-e58e</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-e5jf/">BLOCKING: three inconsistent deuteron knot assignments block any Bloch-group magnitude</a> <code>qou-e5jf</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-efqx/">GAP: the gamma-gamma character exclusion does not reach the colour-weighted letter (four-letter alphabet)</a> <code>qou-efqx</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-eptr/">EP/canonical decomposition as the non-pair-local extensive carrier for b_3 — aim, and the hard blocker at the light end</a> <code>qou-eptr</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-fv0s/">GAP: canonical tr_M is colour-BLIND for every mixed nucleus — the sign wire format cannot carry R3</a> <code>qou-fv0s</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-gcmn/">EM-linking: the B_pp confound is now the limiting systematic. The per-pair Coulomb unit is held at its A=3 H_6 value across the whole A=3..41 series, so any A-dependence of the underlying strong bond is absorbed into kappa and is indistinguishable from the geometric factor under test. Computing B_pp at higher A (H_2A trace, previously called intractable) or bounding its A-dependence would let the ~4% residual actually discriminate coth-saturation from Vol^{-1/3}. This is the single biggest blocker to closing qou-o6ml</a> <code>qou-gcmn</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-ggls/">Gluon segment by the gamma-gamma rule: the unit is V = s0 s1^-1, the count is not fixed; whole-word reading 3 admits only V^1</a> <code>qou-ggls</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-gpb5/">Implement the multi-level character ratio: quark and nuclear-jet levels are unbuilt</a> <code>qou-gpb5</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-hebw/">GAP: derive the muon pin — CAL-2 relation m_μ/m_e = Vol(4₁)/ℏ_q² is a calibration, not a derivation</a> <code>qou-hebw</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-i4pz/">GAP: deuteron bare first-order per-bond amplitude Δ¹g is the surviving open magnitude object — the 5.853× deficit is not a DT count (#4601), not uniform-z (#4615), not a structural exponent k (#4615 k=6.16), and NOT a μ₃/submodularity cluster term (proved vacuous at A=2, PR #4617). Derive Δ¹g from first principles or report the honest negative.</a> <code>qou-i4pz</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-k4f8/">Dual certificate existence for the operator-selection LP: formalize first, then symbolic</a> <code>qou-k4f8</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-lq6k/">EM-linking O1 (antisymmetry obstruction): mu-bar_123 is TOTALLY ANTISYMMETRIC under component permutation, but a per-pair repulsion energy is SYMMETRIC in its pair — so no symmetric pair energy can be read off the triple-linking integral directly. Any Milnor-route construction needs an explicit antisymmetry-breaking charge weighting. Also: the Thm-B helicity is of an AUXILIARY field on the configuration T^3, not a physical ambient field</a> <code>qou-lq6k</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-lzoh/">GAP-1: max-contact edge set for A≥5 (primary M_n(K) blocker)</a> <code>qou-lzoh</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-mdri/">α_EM: derive the two Dyson-chain fields, the Δ_B3 window and the Form C normalisation</a> <code>qou-mdri</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-mi15/">GAP: m_qclt_approx fails its own assertion after refresh</a> <code>qou-mi15</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-bug">bug</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-mm2j/">BUG: Coulomb shape factor f applied at every A in mass_table EM field; coulomb_energy.py scopes it to A &lt;= 4</a> <code>qou-mm2j</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-niah/">Third live z spelling 1/[2]_q sits at no Wenzl level</a> <code>qou-niah</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-o6ov/">RESEARCH: does |tr(rho_lambda Omega2^P)|/dim decay in b across the &lt;=2-row column? (NOT a truncation blocker)</a> <code>qou-o6ov</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-rz0g/">S2 follow-up: scope C-era witnesses that used the Gram inverse</a> <code>qou-rz0g</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-sbgk/">Lean: weak vertex cannot raise the neutron R(1) above 3/4 in the linear trace class</a> <code>qou-sbgk</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-t6hc/">M1 tranche A+B+C: effective one-sided bound, Lean edge-calculus, and the kappa_n correction exponent</a> <code>qou-t6hc</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-tqfm/">a_operator_categorical.py:512 carries the colour-blind -h/2 under an I_pn label</a> <code>qou-tqfm</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-ughq/">Fallback: block-resolve the bond over H_2's two Wenzl blocks (3S1 vs 1S0)</a> <code>qou-ughq</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-vbyi/">2H ATTACK A: derive the interface offset t from a SPACE index (3S1-3D1 tensor channel) - the only route past the proved flavour-only degeneracy</a> <code>qou-vbyi</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-vtlj/">Delta is not a two-way fork: the corpus carries FOUR net values, and the &quot;13 crossings&quot; sentence contradicts its own block</a> <code>qou-vtlj</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-vvv4/">The hadronic melt is recorded at three different points, and two of them are in sibling blocks that contradict each other</a> <code>qou-vvv4</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-xajh/">C: 1/g vs 5g v-level passage — operationalize (q−q⁻¹)=(v−v⁻¹)·[2]_v; test Lean-proven 1/g=5g(1+x/5) as resummed form (likely different gap than −9%)</a> <code>qou-xajh</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-xy5f/">canonical-ordering-dof Part 6: eight C-era readings blocked on qou-eea0 pass 2</a> <code>qou-xy5f</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-zrbv/">Infra: Hecke NF numerical evaluation pipeline</a> <code>qou-zrbv</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../w5tg/">Lever 2: edge-set/occupancy beyond refuted static-integer graph (halo-D + magic-α blockers)</a> <code>w5tg</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../4f2d/">λ_A excision: per-knot Hecke density across QOU</a> <code>4f2d</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../bzry/">Counit/canonical-integral Δ_λ binding — vortex sign + He4 systematics</a> <code>bzry</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../naln/">Session-2: AW(3) splice + Casoratian mechanism + new PR</a> <code>naln</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-arc1/">ARC STATUS: A_omega / G3 / Route C — what is settled, what is open, and the four options at the decision point</a> <code>qou-arc1</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-b5qg/">tau-correspondence proof: sigma-&gt;J functorial =&gt; per-loop a0 (Clause A / the 1/pi wall)</a> <code>qou-b5qg</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-y5pi/">Session: claude/w4-colour-reconn-stokes-aomega-20261123 (W4 colour-reconnection &amp; A_omega=3)</a> <code>qou-y5pi</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-08xc/">Wire Lean-proved kappa=3/16 correction into Deuteron gap compute</a> <code>qou-08xc</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-0pnj/">GAP: prop:toffoli-lp-stability's t(q) does not exist — G is 6x6 Hecke-NF, P_77/P_76 are 8x8 strand-ordering entries</a> <code>qou-0pnj</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-1a69/">D6: assemble nu_{n-1} sign + closed form; check the onset n1=8 against the probe witness</a> <code>qou-1a69</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-bug">bug</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-4e5k/">The paper claims three tr_M paths agree to machine epsilon; two committed witnesses disagree at 1.4e-4 on the deuteron</a> <code>qou-4e5k</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-4qno/">Staircase EW-residual: every testable case is in the TL kernel — rho_k has k rows, so only k=2 is physical at N=2, and the block calls that case untestable</a> <code>qou-4qno</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-726k/">Checkpoint 4: Frobenius-Hopf Aether + Kelvin/Tait/Einstein Sweep &amp; Chapter 1 Axioms</a> <code>qou-726k</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-85wn/">he4-two-row-dominance quotes pre-regeneration numbers — thesis survives, every table value is stale, one contribution flips sign</a> <code>qou-85wn</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-bug">bug</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-adwi/">Corpus has TWO incompatible Planck lengths (factor t_P ~ 10.1); the Lean hardened a prose '~' into '='</a> <code>qou-adwi</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-c9n8/">Sorry: confinement-phase-stratification locus openness and local constancy of mu</a> <code>qou-c9n8</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-ckyw/">D1: carrier classification at v=n-1 — hookLen = n-1 forces two-corner (a,2,1^c) at (0,0), row (n) at (0,1), or column (1^n) at (1,0)</a> <code>qou-ckyw</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-d6zx/">Checkpoint 4: 418-Table Caption Drain &amp; Deterministic Block Title/Caption QA Guard</a> <code>qou-d6zx</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-dx1t/">Colour-tube selection rule: it does NOT consume t, but it cannot produce it either -- floor overshoots 2H by 3.2%</a> <code>qou-dx1t</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-ijoi/">T4: Physics-tied sorry closure (12 remaining proof gaps)</a> <code>qou-ijoi</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-itdn/">Interface is SELECTIVE: V_L(1)=(-2)^{c-1} so leptons trivialise at q=1 but Borromean/Hopf do not — does a q=1 surface separate charge?</a> <code>qou-itdn</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-j1e5/">c1: the six values are GROUPED-word — re-derive under Borromean, or scope them (blocks the probe going green)</a> <code>qou-j1e5</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-kok7/">Formalize bond-frustration sign-change window κ∈(3/2,3) (Lean, sorry-free)</a> <code>qou-kok7</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-o43i/">qou-brng: the Pauli-lock closure has ZERO instantiation sites — its equal-scalars hypothesis is not a corpus claim a D9 witness could settle</a> <code>qou-o43i</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-pbwj/">ROAST: red-team the six takeover fronts (observable C, #7092 coboundary, Z-resolved b3, REV Σβ, SandwichReduces, Option B) — fit signatures, hidden DOF, what a referee says</a> <code>qou-pbwj</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-uk8o/">Sweep: 23 producers still weight partitions by dim_q^2/[n]_q!; triage by CROSS-ATOM exposure (c_n cancels within one n)</a> <code>qou-uk8o</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-vudb/">Level-3 charge asymmetry cannot inherit level-4 symmetry: wrong A-scaling, and no fixed block to restrict to</a> <code>qou-vudb</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-vz5i/">Checkpoint 4: Conjecture-Discharge Lean 4 Modules (MurphyLagrange, BorromeanBrunnian, BraneTower/CPT)</a> <code>qou-vz5i</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-xq1q/">Checkpoint 4: Appendix Mass-Binding Algorithms Annex Refresh &amp; Sidecar Consolidation</a> <code>qou-xq1q</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-xu6w/">Checkpoint 4: Referee-Response Lanes R1-R4 (BarEvenVacuumDispersion &amp; GPMTSignBlockQBeta)</a> <code>qou-xu6w</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-y7ek/">PPQ-1 (L1): 80-dps Newton Anchor Round-Trip Polish (2.85 ppt -&gt; &lt; 1e-80 on m_p/m_e -&gt; q_0, q_2t)</a> <code>qou-y7ek</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-scrapped">scrapped</span><a href="../qou-93jy/">Milestone: c_k^odd fibre attack (A1-A6, 5_2 target)</a> <code>qou-93jy</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-scrapped">scrapped</span><a href="../r2bf/">fmap-derivation</a> <code>r2bf</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-scrapped">scrapped</span><a href="../qou-ftas/">PPQ-2 (L2): Two-Loop (alpha/pi)^2 Radiative Mass Dressing Between 3-Strand Proton &amp; 4_1 Muon (8.058 ppb -&gt; &lt; 0.22 ppb)</a> <code>qou-ftas</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-scrapped">scrapped</span><a href="../qou-jqhk/">PPQ-3 (L2): Two-Loop Electroweak / Top-Yukawa Threshold Correction to Bring-Schwinger v_EW (29.37 ppb -&gt; &lt; 2.57 ppb)</a> <code>qou-jqhk</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-scrapped">scrapped</span><a href="../qou-m5fy/">Cat Transient Localises Blowup gap (cat_transient_localises_blowup.lean)</a> <code>qou-m5fy</code></li></ul></details>
+</section>
+<div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Programme root for the L2 / 1 ppQ target. Anchor document: <code>docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md</code>.</p>
 <ul>
@@ -103,6 +1252,23 @@ Ranked obligations: (1) Bridge A without hL; (2) 𝔈 → MeV and the muon carri
 Applicability review: ~36 stale in-progress children reset to todo (claims were untouched batch PRs); superseded/done/needs-owner lists are in the plan doc, Part 4; no bean closed or scrapped without the owner.</li>
 </ul>
 
+<div class="bb-logs"><h2 class="fa-workplan-panel-title">Progress &amp; handover log (1)</h2><ul class="bb-log-list"><li class="bb-log-item"><ul>
+<li><strong>2026-12-01T22:28Z (<code>merge-steward</code>):</strong> Completed 6-PR collision/networks/scorecard/confinement wave + <code>qou-private#6</code>:
+<ol>
+<li><strong><code>litlfred/qou-private#6</code></strong> (<code>dc17d28b05a1</code> -> <strong><code>37f1a6428ecc9fd4c9a37a66182d19381f0485f3</code></strong>): 8 full-PDF/eprint archive files.</li>
+<li><strong><code>PR #10821</code></strong> (<code>7778a7907a52</code> -> <strong><code>3ca236a3c0882847f2f7d7d82db540ad5f11dbf4</code></strong>): Child A <code>qou-spgf</code> <code>completed</code> (<code>ElectricalCollisionSaddle</code> + <code>FusionResonance</code> + Networks §4 + 3D visualizer).</li>
+<li><strong><code>PR #10822</code></strong> (<code>16b6735abccf</code> -> <strong><code>f5e98e9b0446f520ca8384fb6cfc4b33e40c3de9</code></strong>): Child B <code>qou-aspu</code> <code>completed</code> (<code>BovierKramersResistanceAndCanonicalPenalty</code> + 5 L1 KG packages).</li>
+<li><strong><code>PR #10823</code></strong> (<code>d5ec38cf65c4</code> -> <strong><code>7a0f9abd6b793dbfa8ed7ab21d29db369b817555</code></strong>): <code>ACCURACY.md</code> Category 6 §3.7a-c + <code>m_tau/m_e</code> <code>Derived</code> promotion.</li>
+<li><strong><code>PR #10804</code></strong> (<code>749e4fd25a50</code> -> <strong><code>18df0a5863fc68a115f8e8324888c0c24a0f55d9</code></strong>): Child D <code>qou-94jv</code> <code>completed</code> (<code>whole_nucleus_weight_state_probe</code> $K_3/K_4$ loop routing + <code>owner-rulings.md</code> rescue; follow-up Child G <code>qou-rmkn</code> minted).</li>
+<li><strong><code>PR #10824</code></strong> (<code>17e4fbc0312e</code> -> <strong><code>eabac6f6f8347f6492b4df4f7f048b43bcbb1878</code></strong>): <code>/en/beans/</code> &#x26; <code>/en/accuracy/</code> link fixes.</li>
+<li><strong><code>PR #10825</code></strong> (<code>1b18de02c6bd</code> -> <strong><code>b592952fd42fb7beef15ee3a6f8338ed088acd8b</code></strong>): Child E <code>qou-bb5h</code> <code>completed</code> (<code>GammaGammaEndpointSelection.lean</code> &#x26; Hopf meson $\sigma_0^{\pm 2}$; superseded draft <code>#10153</code> closed). All 6 initial child beans (<code>A..F</code>) of <code>qou-ijm3</code> are now <code>completed</code>!</li>
+</ol>
+</li>
+</ul>
+</li></ul></div>
 </section>
+</div>
+</main>
+</div>
 </body>
 </html>

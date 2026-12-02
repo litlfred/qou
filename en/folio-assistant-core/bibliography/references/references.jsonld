@@ -1857,6 +1857,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/1502.02882"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bartlett-rudolph-spekkens2007",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Reference frames, superselection rules, and quantum information",
+      "dcterms:creator": [
+        "Bartlett, Stephen D.",
+        "Rudolph, Terry",
+        "Spekkens, Robert W."
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:isPartOf": "Reviews of Modern Physics",
+      "bibo:volume": "79",
+      "bibo:issue": "2",
+      "bibo:pages": "555-609",
+      "bibo:doi": "10.1103/RevModPhys.79.555"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/baseilhac-benedetti-fibred",
       "@type": [
         "fabio:Work",
@@ -2684,6 +2703,22 @@
       ],
       "dcterms:issued": "2008",
       "dcterms:identifier": "https://arxiv.org/abs/0806.4741"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bigelow1999",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The Burau representation is not faithful for n = 5",
+      "dcterms:creator": [
+        "Bigelow, Stephen J."
+      ],
+      "dcterms:issued": "1999",
+      "dcterms:isPartOf": "Geometry & Topology",
+      "bibo:volume": "3",
+      "bibo:pages": "397-404",
+      "bibo:doi": "10.2140/gt.1999.3.397"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bigelow2001",
@@ -3774,6 +3809,48 @@
       "bibo:volume": "208",
       "bibo:pages": "109-189",
       "dcterms:identifier": "https://arxiv.org/abs/1504.00792"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bovier-eckhoff-gayrard-klein2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Metastability and low lying spectra in reversible Markov chains",
+      "dcterms:creator": [
+        "Bovier, Anton",
+        "Eckhoff, Michael",
+        "Gayrard, Véronique",
+        "Klein, Markus"
+      ],
+      "dcterms:issued": "2002",
+      "dcterms:isPartOf": "Communications in Mathematical Physics",
+      "bibo:volume": "228",
+      "bibo:issue": "2",
+      "bibo:pages": "219-255",
+      "bibo:doi": "10.1007/s002200200609",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0007160"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bovier-eckhoff-gayrard-klein2004",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Metastability in reversible diffusion processes I: Sharp asymptotics for capacities and exit times",
+      "dcterms:creator": [
+        "Bovier, Anton",
+        "Eckhoff, Michael",
+        "Gayrard, Véronique",
+        "Klein, Markus"
+      ],
+      "dcterms:issued": "2004",
+      "dcterms:isPartOf": "Journal of the European Mathematical Society",
+      "bibo:volume": "6",
+      "bibo:issue": "4",
+      "bibo:pages": "399-424",
+      "bibo:doi": "10.4171/JEMS/14",
+      "dcterms:identifier": "https://doi.org/10.4171/JEMS/14"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bowen1979",
@@ -5773,6 +5850,23 @@
       "bibo:pages": "51-60"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/cooper-long1997",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A presentation for the image of Burau(4) tensor Z_2",
+      "dcterms:creator": [
+        "Cooper, Daryl",
+        "Long, Darren D."
+      ],
+      "dcterms:issued": "1997",
+      "dcterms:isPartOf": "Inventiones Mathematicae",
+      "bibo:volume": "127",
+      "bibo:pages": "535-570",
+      "bibo:doi": "10.1007/s002220050130"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/corteel-mallet2006",
       "@type": [
         "fabio:Work",
@@ -6031,7 +6125,8 @@
       "dcterms:issued": "1998",
       "dcterms:isPartOf": "Linear Algebra and its Applications",
       "bibo:volume": "283",
-      "bibo:pages": "115-150"
+      "bibo:pages": "115-150",
+      "bibo:doi": "10.1016/S0024-3795(98)10087-3"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/czakon-gluza-hejczyk-2003",
@@ -7135,6 +7230,22 @@
       ],
       "dcterms:issued": "2016",
       "dcterms:identifier": "https://arxiv.org/abs/1610.05082"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/doyle-snell1984",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Random Walks and Electric Networks",
+      "dcterms:creator": [
+        "Doyle, Peter G.",
+        "Snell, J. Laurie"
+      ],
+      "dcterms:issued": "1984",
+      "dcterms:publisher": "Mathematical Association of America",
+      "bibo:doi": "10.5948/UPO9781614440222",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0001057"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/dragomir-tomassini2006",
@@ -8779,6 +8890,24 @@
       ],
       "dcterms:issued": "2023",
       "dcterms:identifier": "https://arxiv.org/abs/2302.02540"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/foster1924",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A reactance theorem",
+      "dcterms:creator": [
+        "Foster, Ronald M."
+      ],
+      "dcterms:issued": "1924",
+      "dcterms:isPartOf": "Bell System Technical Journal",
+      "bibo:volume": "3",
+      "bibo:issue": "2",
+      "bibo:pages": "259-267",
+      "bibo:doi": "10.1002/j.1538-7305.1924.tb01358.x",
+      "dcterms:identifier": "https://archive.org/details/bstj3-2-259"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/foth2002",
@@ -10429,6 +10558,24 @@
       "bibo:pages": "247-277",
       "bibo:doi": "10.4171/022-1/11",
       "dcterms:identifier": "https://doi.org/10.4171/022-1/11"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/giacomini-castro-ruiz-brukner2019",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Quantum mechanics and the covariance of physical laws in quantum reference frames",
+      "dcterms:creator": [
+        "Giacomini, Flaminia",
+        "Castro-Ruiz, Esteban",
+        "Brukner, Časlav"
+      ],
+      "dcterms:issued": "2019",
+      "dcterms:isPartOf": "Nature Communications",
+      "bibo:volume": "10",
+      "bibo:pages": "494",
+      "bibo:doi": "10.1038/s41467-018-08155-0"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/giambrone2014",
@@ -14161,6 +14308,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/1404.1354"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/kenyon-wilson2011",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Boundary partitions in trees and dimers",
+      "dcterms:creator": [
+        "Kenyon, Richard W.",
+        "Wilson, David B."
+      ],
+      "dcterms:issued": "2011",
+      "dcterms:isPartOf": "Transactions of the American Mathematical Society",
+      "bibo:volume": "363",
+      "bibo:issue": "3",
+      "bibo:pages": "1325-1364",
+      "bibo:doi": "10.1090/S0002-9947-2010-04964-5",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0608422"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kerov1993",
       "@type": [
         "fabio:Work",
@@ -15298,6 +15464,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/2404.03933"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/lack2004",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Composing PROPs",
+      "dcterms:creator": [
+        "Lack, Stephen"
+      ],
+      "dcterms:issued": "2004",
+      "dcterms:isPartOf": "Theory and Applications of Categories",
+      "bibo:volume": "13",
+      "bibo:issue": "9",
+      "bibo:pages": "147-163",
+      "dcterms:identifier": "http://www.tac.mta.ca/tac/volumes/13/9/13-09abs.html"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/lafont2003",
       "@type": [
         "fabio:Work",
@@ -15598,6 +15781,23 @@
       "bibo:issue": "1",
       "bibo:pages": "93-108",
       "bibo:doi": "10.4310/AJM.1999.v3.n1.a5"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lawvere1963",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Functorial semantics of algebraic theories",
+      "dcterms:creator": [
+        "Lawvere, F. William"
+      ],
+      "dcterms:issued": "1963",
+      "dcterms:isPartOf": "Proceedings of the National Academy of Sciences of the United States of America",
+      "bibo:volume": "50",
+      "bibo:issue": "5",
+      "bibo:pages": "869-872",
+      "bibo:doi": "10.1073/pnas.50.5.869"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/lawvere1969",
@@ -16654,6 +16854,23 @@
       ],
       "dcterms:issued": "2016",
       "dcterms:publisher": "Cambridge University Press"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lyubashenko1995",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Modular transformations for tensor categories",
+      "dcterms:creator": [
+        "Lyubashenko, Volodymyr"
+      ],
+      "dcterms:issued": "1995",
+      "dcterms:isPartOf": "Journal of Pure and Applied Algebra",
+      "bibo:volume": "98",
+      "bibo:issue": "3",
+      "bibo:pages": "279-327",
+      "bibo:doi": "10.1016/0022-4049(94)00045-K"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/maclane1971",
@@ -19555,6 +19772,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0307087"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/pareigis1971",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "When Hopf algebras are Frobenius algebras",
+      "dcterms:creator": [
+        "Pareigis, Bodo"
+      ],
+      "dcterms:issued": "1971",
+      "dcterms:isPartOf": "Journal of Algebra",
+      "bibo:volume": "18",
+      "bibo:issue": "4",
+      "bibo:pages": "588-596",
+      "bibo:doi": "10.1016/0021-8693(71)90165-7"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/parkinson2011",
       "@type": [
         "fabio:Work",
@@ -20643,6 +20877,20 @@
       "bibo:issue": "4",
       "bibo:pages": "383",
       "bibo:doi": "10.1112/blms/23.4.383"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/reidemeister1932",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Knotentheorie",
+      "dcterms:creator": [
+        "Reidemeister, Kurt"
+      ],
+      "dcterms:issued": "1932",
+      "dcterms:publisher": "Julius Springer",
+      "bibo:isbn": "978-3-540-06297-4"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/reshetikhin1991",
@@ -22937,6 +23185,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/1806.09450"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/toen-vaquie2009",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Au-dessous de Spec Z",
+      "dcterms:creator": [
+        "Toën, Bertrand",
+        "Vaquié, Michel"
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:isPartOf": "Journal of K-Theory",
+      "bibo:volume": "3",
+      "bibo:issue": "3",
+      "bibo:pages": "437-500",
+      "bibo:doi": "10.1017/is008004027jkt048"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/toffoli1980",
       "@type": [
         "fabio:Work",
@@ -23300,6 +23566,22 @@
       "dcterms:identifier": "https://doi.org/10.1112/plms/s2-42.1.230"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/ulbrich1990",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On Hopf algebras and rigid monoidal categories",
+      "dcterms:creator": [
+        "Ulbrich, Karl-Heinz"
+      ],
+      "dcterms:issued": "1990",
+      "dcterms:isPartOf": "Israel Journal of Mathematics",
+      "bibo:volume": "72",
+      "bibo:pages": "252-256",
+      "bibo:doi": "10.1007/BF02764622"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/vafa2005",
       "@type": [
         "fabio:Work",
@@ -23346,6 +23628,23 @@
       "bibo:pages": "917-932",
       "bibo:doi": "10.1090/S0002-9947-1994-1220906-5",
       "dcterms:identifier": "https://doi.org/10.1090/S0002-9947-1994-1220906-5"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/vandaele1998",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "An algebraic framework for group duality",
+      "dcterms:creator": [
+        "Van Daele, Alfons"
+      ],
+      "dcterms:issued": "1998",
+      "dcterms:isPartOf": "Advances in Mathematics",
+      "bibo:volume": "140",
+      "bibo:issue": "2",
+      "bibo:pages": "323-366",
+      "bibo:doi": "10.1006/aima.1998.1775"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/van-der-hoeven2006",
@@ -23446,6 +23745,25 @@
         "Vancea, Ion V."
       ],
       "dcterms:identifier": "https://arxiv.org/abs/1911.04486"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/vanrietvelde-hohn-giroud-castro-ruiz2020",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A change of perspective: switching quantum reference frames via a perspective-neutral framework",
+      "dcterms:creator": [
+        "Vanrietvelde, Augustin",
+        "Höhn, Philipp A.",
+        "Giacomini, Flaminia",
+        "Castro-Ruiz, Esteban"
+      ],
+      "dcterms:issued": "2020",
+      "dcterms:isPartOf": "Quantum",
+      "bibo:volume": "4",
+      "bibo:pages": "225",
+      "bibo:doi": "10.22331/q-2020-01-27-225"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/vasselli2014",

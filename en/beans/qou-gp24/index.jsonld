@@ -11,14 +11,14 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:low",
   "dcterms:created": "2026-11-29T14:24:44Z",
-  "dcterms:modified": "2026-11-29T14:24:44Z",
+  "dcterms:modified": "2026-12-01T22:32:57Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-b86f/",
-    "dcterms:identifier": "qou-b86f",
-    "dcterms:title": "Divided-power translation: move ℝ / ℚ-field statements to a commutative ring R"
+    "@id": "../qou-ifwe/",
+    "dcterms:identifier": "qou-ifwe",
+    "dcterms:title": "Constructive strata & divided-power translation — isolate choice, Zorn, EM & noncomputable defs and move R/Q statements to CommRing R"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gp24--dp-10-survey-refresh-re-runnable-count-of-lean-fil.md"
   },
-  "dcterms:description": "Turn the 2026-11-29 survey (57 files) into a re-runnable count so the milestone has a number that goes down. Exclude finite-ratio and growth-bound files by list. Report-only, no gate."
+  "dcterms:description": "Turn the 2026-11-29 survey (57 files) into a re-runnable count so the milestone has a number that goes down. Exclude finite-ratio and growth-bound files by list. Report-only, no gate.\n\n\n- **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-parented from retired milestone `qou-b86f` onto unified milestone **`qou-ifwe`**."
 }

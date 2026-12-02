@@ -205,6 +205,11 @@ DA  - D:20160204
 ER  - 
 
 TY  - GEN
+ID  - foster1924
+TI  - A reactance theorem
+ER  - 
+
+TY  - GEN
 ID  - cherednik1991-kz-dunkl
 TI  - A unification of Knizhnik-Zamolodchikov and Dunkl operators via affine Hecke algebras
 ER  - 
@@ -1490,6 +1495,11 @@ AU  - 2
 AU  - ‡
 TI  - Universality and Kinematic Dependence of Hadronization Effects in DIS Global Event Shapes
 UR  - https://arxiv.org/abs/2608.15898
+ER  - 
+
+TY  - GEN
+ID  - kenyon-wilson2011
+TI  - Boundary partitions in trees and dimers
 ER  - 
 
 TY  - JOUR
@@ -5597,6 +5607,16 @@ TI  - Meromorphic Solutions of Some Difference Equations
 DA  - D:20040312
 ER  - 
 
+TY  - GEN
+ID  - bovier-eckhoff-gayrard-klein2002
+TI  - Metastability and low lying spectra in reversible Markov chains
+ER  - 
+
+TY  - GEN
+ID  - bovier-eckhoff-gayrard-klein2004
+TI  - Metastability in reversible diffusion processes I: Sharp asymptotics for capacities and exit times
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-2205.06874v2
 AU  - Meusburger, Catherine
@@ -6570,6 +6590,11 @@ TI  - The q-analogue of the wild fundamental group
 DA  - D:20211020
 UR  - https://arxiv.org/abs/math/0611521
 AB  - We describe an explicit construction of galoisian Stokes operators for irregular linear q-difference equations. These operators are parameterized by the points of an elliptic curve minus a ﬁnite set of singularities. Taking residues at these singularities, one gets q-analogues of alien derivations which freely generate the Lie algebra of the Stokes subgroup of the Galois group.
+ER  - 
+
+TY  - GEN
+ID  - doyle-snell1984
+TI  - Random Walks and Electric Networks
 ER  - 
 
 TY  - JOUR

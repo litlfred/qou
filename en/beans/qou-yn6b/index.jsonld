@@ -11,14 +11,14 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T14:24:42Z",
-  "dcterms:modified": "2026-11-29T14:24:42Z",
+  "dcterms:modified": "2026-12-01T22:32:56Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-b86f/",
-    "dcterms:identifier": "qou-b86f",
-    "dcterms:title": "Divided-power translation: move ℝ / ℚ-field statements to a commutative ring R"
+    "@id": "../qou-ifwe/",
+    "dcterms:identifier": "qou-ifwe",
+    "dcterms:title": "Constructive strata & divided-power translation — isolate choice, Zorn, EM & noncomputable defs and move R/Q statements to CommRing R"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yn6b--dp-6-formal-borel-transform-as-divided-power-chang.md"
   },
-  "dcterms:description": "Borel Σ aₙzⁿ ↦ Σ aₙ ζ^[n] is the coefficient map to divided powers and needs no field. Split the formal half to R, keep the Laplace integral over ℝ: Transcendental/MathlibExt/BorelResummation, BorelLaplace, HeckeTemperleyLieb/QBorelResummation, MathlibExt/BorelSingularity, MathlibExt/AlienDerivation, BraidsAndKnots/HabiroJetGsFiltrationBridge. Coordinate with qou-gfsr (constructive 5)."
+  "dcterms:description": "Borel Σ aₙzⁿ ↦ Σ aₙ ζ^[n] is the coefficient map to divided powers and needs no field. Split the formal half to R, keep the Laplace integral over ℝ: Transcendental/MathlibExt/BorelResummation, BorelLaplace, HeckeTemperleyLieb/QBorelResummation, MathlibExt/BorelSingularity, MathlibExt/AlienDerivation, BraidsAndKnots/HabiroJetGsFiltrationBridge. Coordinate with qou-gfsr (constructive 5).\n\n\n- **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-parented from retired milestone `qou-b86f` onto unified milestone **`qou-ifwe`**."
 }

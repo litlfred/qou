@@ -12,20 +12,20 @@
   ],
   "label": "prop:transcription-fibre-rank-two",
   "kind": "proposition",
-  "title": "Unitarity forces the transcription functor to have rank two",
+  "title": "Classical specialization forces fibre rank two and rational emergent unitarity",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity"
   ],
   "cites": [
-    "references/bichon-derijdt-vaes2006",
     "references/bichon2003"
   ],
   "tags": [
     "fibre-functor",
-    "unitarity"
+    "unitarity",
+    "volume-constraint"
   ],
-  "leanRef": "qou:QOU.MTower.SuqStatesUpstream.unitary_rank_two",
+  "leanRef": "qou:QOU.Core.FunctorialModels.rank_two_and_emergent_unitarity",
   "text": "transcription-fibre-rank-two.md",
   "provenance": "authored"
 }

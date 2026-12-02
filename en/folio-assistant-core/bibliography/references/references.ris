@@ -1457,6 +1457,22 @@ UR  - https://arxiv.org/abs/1502.02882
 ER  - 
 
 TY  - JOUR
+ID  - bartlett-rudolph-spekkens2007
+AU  - Bartlett, Stephen D.
+AU  - Rudolph, Terry
+AU  - Spekkens, Robert W.
+TI  - Reference frames, superselection rules, and quantum information
+T2  - Reviews of Modern Physics
+PY  - 2007
+DA  - 2007
+VL  - 79
+IS  - 2
+SP  - 555
+EP  - 609
+DO  - 10.1103/RevModPhys.79.555
+ER  - 
+
+TY  - JOUR
 ID  - baseilhac-benedetti-fibred
 AU  - Baseilhac, Stéphane
 AU  - Benedetti, Riccardo
@@ -2104,6 +2120,19 @@ TI  - The deformation quantizations of the hyperbolic plane
 PY  - 2008
 DA  - 2008
 UR  - https://arxiv.org/abs/0806.4741
+ER  - 
+
+TY  - JOUR
+ID  - bigelow1999
+AU  - Bigelow, Stephen J.
+TI  - The Burau representation is not faithful for n = 5
+T2  - Geometry & Topology
+PY  - 1999
+DA  - 1999
+VL  - 3
+SP  - 397
+EP  - 404
+DO  - 10.2140/gt.1999.3.397
 ER  - 
 
 TY  - JOUR
@@ -2961,6 +2990,42 @@ VL  - 208
 SP  - 109
 EP  - 189
 UR  - https://arxiv.org/abs/1504.00792
+ER  - 
+
+TY  - JOUR
+ID  - bovier-eckhoff-gayrard-klein2002
+AU  - Bovier, Anton
+AU  - Eckhoff, Michael
+AU  - Gayrard, Véronique
+AU  - Klein, Markus
+TI  - Metastability and low lying spectra in reversible Markov chains
+T2  - Communications in Mathematical Physics
+PY  - 2002
+DA  - 2002
+VL  - 228
+IS  - 2
+SP  - 219
+EP  - 255
+DO  - 10.1007/s002200200609
+UR  - https://arxiv.org/abs/math/0007160
+ER  - 
+
+TY  - JOUR
+ID  - bovier-eckhoff-gayrard-klein2004
+AU  - Bovier, Anton
+AU  - Eckhoff, Michael
+AU  - Gayrard, Véronique
+AU  - Klein, Markus
+TI  - Metastability in reversible diffusion processes I: Sharp asymptotics for capacities and exit times
+T2  - Journal of the European Mathematical Society
+PY  - 2004
+DA  - 2004
+VL  - 6
+IS  - 4
+SP  - 399
+EP  - 424
+DO  - 10.4171/JEMS/14
+UR  - https://doi.org/10.4171/JEMS/14
 ER  - 
 
 TY  - JOUR
@@ -4522,6 +4587,20 @@ EP  - 60
 ER  - 
 
 TY  - JOUR
+ID  - cooper-long1997
+AU  - Cooper, Daryl
+AU  - Long, Darren D.
+TI  - A presentation for the image of Burau(4) tensor Z_2
+T2  - Inventiones Mathematicae
+PY  - 1997
+DA  - 1997
+VL  - 127
+SP  - 535
+EP  - 570
+DO  - 10.1007/s002220050130
+ER  - 
+
+TY  - JOUR
 ID  - corteel-mallet2006
 AU  - Corteel, Sylvie
 AU  - Mallet, Olivier
@@ -4715,6 +4794,7 @@ DA  - 1998
 VL  - 283
 SP  - 115
 EP  - 150
+DO  - 10.1016/S0024-3795(98)10087-3
 ER  - 
 
 TY  - JOUR
@@ -5577,6 +5657,18 @@ TI  - Weighted dependency graphs and the Ising model
 PY  - 2016
 DA  - 2016
 UR  - https://arxiv.org/abs/1610.05082
+ER  - 
+
+TY  - BOOK
+ID  - doyle-snell1984
+AU  - Doyle, Peter G.
+AU  - Snell, J. Laurie
+TI  - Random Walks and Electric Networks
+PY  - 1984
+DA  - 1984
+PB  - Mathematical Association of America
+DO  - 10.5948/UPO9781614440222
+UR  - https://arxiv.org/abs/math/0001057
 ER  - 
 
 TY  - BOOK
@@ -6881,6 +6973,21 @@ UR  - https://arxiv.org/abs/2302.02540
 ER  - 
 
 TY  - JOUR
+ID  - foster1924
+AU  - Foster, Ronald M.
+TI  - A reactance theorem
+T2  - Bell System Technical Journal
+PY  - 1924
+DA  - 1924
+VL  - 3
+IS  - 2
+SP  - 259
+EP  - 267
+DO  - 10.1002/j.1538-7305.1924.tb01358.x
+UR  - https://archive.org/details/bstj3-2-259
+ER  - 
+
+TY  - JOUR
 ID  - foth2002
 AU  - Foth, Philip
 TI  - Tetraplectic structures, tri-momentum maps, and quaternionic flag manifolds
@@ -8160,6 +8267,20 @@ SP  - 247
 EP  - 277
 DO  - 10.4171/022-1/11
 UR  - https://doi.org/10.4171/022-1/11
+ER  - 
+
+TY  - JOUR
+ID  - giacomini-castro-ruiz-brukner2019
+AU  - Giacomini, Flaminia
+AU  - Castro-Ruiz, Esteban
+AU  - Brukner, Časlav
+TI  - Quantum mechanics and the covariance of physical laws in quantum reference frames
+T2  - Nature Communications
+PY  - 2019
+DA  - 2019
+VL  - 10
+SP  - 494
+DO  - 10.1038/s41467-018-08155-0
 ER  - 
 
 TY  - JOUR
@@ -11104,6 +11225,22 @@ UR  - https://arxiv.org/abs/1404.1354
 ER  - 
 
 TY  - JOUR
+ID  - kenyon-wilson2011
+AU  - Kenyon, Richard W.
+AU  - Wilson, David B.
+TI  - Boundary partitions in trees and dimers
+T2  - Transactions of the American Mathematical Society
+PY  - 2011
+DA  - 2011
+VL  - 363
+IS  - 3
+SP  - 1325
+EP  - 1364
+DO  - 10.1090/S0002-9947-2010-04964-5
+UR  - https://arxiv.org/abs/math/0608422
+ER  - 
+
+TY  - JOUR
 ID  - kerov1993
 AU  - Kerov, Sergei V.
 TI  - Generalized Robinson-Schensted-Knuth correspondence
@@ -11993,6 +12130,20 @@ UR  - https://arxiv.org/abs/2404.03933
 ER  - 
 
 TY  - JOUR
+ID  - lack2004
+AU  - Lack, Stephen
+TI  - Composing PROPs
+T2  - Theory and Applications of Categories
+PY  - 2004
+DA  - 2004
+VL  - 13
+IS  - 9
+SP  - 147
+EP  - 163
+UR  - http://www.tac.mta.ca/tac/volumes/13/9/13-09abs.html
+ER  - 
+
+TY  - JOUR
 ID  - lafont2003
 AU  - Lafont, Yves
 TI  - Towards an algebraic theory of Boolean circuits
@@ -12232,6 +12383,20 @@ IS  - 1
 SP  - 93
 EP  - 108
 DO  - 10.4310/AJM.1999.v3.n1.a5
+ER  - 
+
+TY  - JOUR
+ID  - lawvere1963
+AU  - Lawvere, F. William
+TI  - Functorial semantics of algebraic theories
+T2  - Proceedings of the National Academy of Sciences of the United States of America
+PY  - 1963
+DA  - 1963
+VL  - 50
+IS  - 5
+SP  - 869
+EP  - 872
+DO  - 10.1073/pnas.50.5.869
 ER  - 
 
 TY  - CHAP
@@ -13033,6 +13198,20 @@ TI  - Probability on Trees and Networks
 PY  - 2016
 DA  - 2016
 PB  - Cambridge University Press
+ER  - 
+
+TY  - JOUR
+ID  - lyubashenko1995
+AU  - Lyubashenko, Volodymyr
+TI  - Modular transformations for tensor categories
+T2  - Journal of Pure and Applied Algebra
+PY  - 1995
+DA  - 1995
+VL  - 98
+IS  - 3
+SP  - 279
+EP  - 327
+DO  - 10.1016/0022-4049(94)00045-K
 ER  - 
 
 TY  - BOOK
@@ -15272,6 +15451,20 @@ UR  - https://arxiv.org/abs/math/0307087
 ER  - 
 
 TY  - JOUR
+ID  - pareigis1971
+AU  - Pareigis, Bodo
+TI  - When Hopf algebras are Frobenius algebras
+T2  - Journal of Algebra
+PY  - 1971
+DA  - 1971
+VL  - 18
+IS  - 4
+SP  - 588
+EP  - 596
+DO  - 10.1016/0021-8693(71)90165-7
+ER  - 
+
+TY  - JOUR
 ID  - parkinson2011
 AU  - Parkinson, James
 TI  - On calibrated representations and the Plancherel theorem for affine Hecke algebras
@@ -16111,6 +16304,16 @@ VL  - 23
 IS  - 4
 SP  - 383
 DO  - 10.1112/blms/23.4.383
+ER  - 
+
+TY  - BOOK
+ID  - reidemeister1932
+AU  - Reidemeister, Kurt
+TI  - Knotentheorie
+PY  - 1932
+DA  - 1932
+PB  - Julius Springer
+SN  - 978-3-540-06297-4
 ER  - 
 
 TY  - JOUR
@@ -17888,6 +18091,21 @@ DO  - 10.1142/S0217751X1850118X
 UR  - https://arxiv.org/abs/1806.09450
 ER  - 
 
+TY  - JOUR
+ID  - toen-vaquie2009
+AU  - Toën, Bertrand
+AU  - Vaquié, Michel
+TI  - Au-dessous de Spec Z
+T2  - Journal of K-Theory
+PY  - 2009
+DA  - 2009
+VL  - 3
+IS  - 3
+SP  - 437
+EP  - 500
+DO  - 10.1017/is008004027jkt048
+ER  - 
+
 TY  - CHAP
 ID  - toffoli1980
 AU  - Toffoli, T.
@@ -18175,6 +18393,19 @@ DO  - 10.1112/plms/s2-42.1.230
 UR  - https://doi.org/10.1112/plms/s2-42.1.230
 ER  - 
 
+TY  - JOUR
+ID  - ulbrich1990
+AU  - Ulbrich, Karl-Heinz
+TI  - On Hopf algebras and rigid monoidal categories
+T2  - Israel Journal of Mathematics
+PY  - 1990
+DA  - 1990
+VL  - 72
+SP  - 252
+EP  - 256
+DO  - 10.1007/BF02764622
+ER  - 
+
 TY  - RPRT
 ID  - vafa2005
 AU  - Vafa, Cumrun
@@ -18211,6 +18442,20 @@ SP  - 917
 EP  - 932
 DO  - 10.1090/S0002-9947-1994-1220906-5
 UR  - https://doi.org/10.1090/S0002-9947-1994-1220906-5
+ER  - 
+
+TY  - JOUR
+ID  - vandaele1998
+AU  - Van Daele, Alfons
+TI  - An algebraic framework for group duality
+T2  - Advances in Mathematics
+PY  - 1998
+DA  - 1998
+VL  - 140
+IS  - 2
+SP  - 323
+EP  - 366
+DO  - 10.1006/aima.1998.1775
 ER  - 
 
 TY  - BOOK
@@ -18284,6 +18529,21 @@ ID  - vancea2019
 AU  - Vancea, Ion V.
 TI  - Knots and the Maxwell Equations
 UR  - https://arxiv.org/abs/1911.04486
+ER  - 
+
+TY  - JOUR
+ID  - vanrietvelde-hohn-giroud-castro-ruiz2020
+AU  - Vanrietvelde, Augustin
+AU  - Höhn, Philipp A.
+AU  - Giacomini, Flaminia
+AU  - Castro-Ruiz, Esteban
+TI  - A change of perspective: switching quantum reference frames via a perspective-neutral framework
+T2  - Quantum
+PY  - 2020
+DA  - 2020
+VL  - 4
+SP  - 225
+DO  - 10.22331/q-2020-01-27-225
 ER  - 
 
 TY  - JOUR

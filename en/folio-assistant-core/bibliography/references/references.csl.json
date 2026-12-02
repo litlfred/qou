@@ -2930,6 +2930,37 @@
     "note": "arXiv:1502.02882 [math.QA]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-1502.02882v2/. Rated supporting in the bean qou-jl8h library relevance triage (string-diagram proofs of ENO fusion-category results)."
   },
   {
+    "id": "bartlett-rudolph-spekkens2007",
+    "type": "article-journal",
+    "title": "Reference frames, superselection rules, and quantum information",
+    "author": [
+      {
+        "family": "Bartlett",
+        "given": "Stephen D."
+      },
+      {
+        "family": "Rudolph",
+        "given": "Terry"
+      },
+      {
+        "family": "Spekkens",
+        "given": "Robert W."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "container-title": "Reviews of Modern Physics",
+    "volume": "79",
+    "issue": "2",
+    "page": "555-609",
+    "DOI": "10.1103/RevModPhys.79.555"
+  },
+  {
     "id": "baseilhac-benedetti-fibred",
     "type": "article",
     "title": "On the quantum Teichmüller invariants of fibred cusped 3-manifolds",
@@ -4242,6 +4273,28 @@
     },
     "URL": "https://arxiv.org/abs/0806.4741",
     "note": "PDF library/arxiv-0806.4741v1/"
+  },
+  {
+    "id": "bigelow1999",
+    "type": "article-journal",
+    "title": "The Burau representation is not faithful for n = 5",
+    "author": [
+      {
+        "family": "Bigelow",
+        "given": "Stephen J."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "container-title": "Geometry & Topology",
+    "volume": "3",
+    "page": "397-404",
+    "DOI": "10.2140/gt.1999.3.397"
   },
   {
     "id": "bigelow2001",
@@ -6001,6 +6054,80 @@
     "volume": "208",
     "page": "109-189",
     "URL": "https://arxiv.org/abs/1504.00792"
+  },
+  {
+    "id": "bovier-eckhoff-gayrard-klein2002",
+    "type": "article-journal",
+    "title": "Metastability and low lying spectra in reversible Markov chains",
+    "author": [
+      {
+        "family": "Bovier",
+        "given": "Anton"
+      },
+      {
+        "family": "Eckhoff",
+        "given": "Michael"
+      },
+      {
+        "family": "Gayrard",
+        "given": "Véronique"
+      },
+      {
+        "family": "Klein",
+        "given": "Markus"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "228",
+    "issue": "2",
+    "page": "219-255",
+    "DOI": "10.1007/s002200200609",
+    "URL": "https://arxiv.org/abs/math/0007160",
+    "note": "Discrete reversible Markov-chain potential-theoretic metastability (arXiv:math/0007160v1); full PDF + TeX source held in litlfred/qou-private@dc17d28b05a1:library/arxiv-math-0007160v1/. Snapshot around Theorem 1.2 / capacity bounds in folio/bib-qa-images/bovier-eckhoff-gayrard-klein2002.png."
+  },
+  {
+    "id": "bovier-eckhoff-gayrard-klein2004",
+    "type": "article-journal",
+    "title": "Metastability in reversible diffusion processes I: Sharp asymptotics for capacities and exit times",
+    "author": [
+      {
+        "family": "Bovier",
+        "given": "Anton"
+      },
+      {
+        "family": "Eckhoff",
+        "given": "Michael"
+      },
+      {
+        "family": "Gayrard",
+        "given": "Véronique"
+      },
+      {
+        "family": "Klein",
+        "given": "Markus"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "container-title": "Journal of the European Mathematical Society",
+    "volume": "6",
+    "issue": "4",
+    "page": "399-424",
+    "DOI": "10.4171/JEMS/14",
+    "URL": "https://doi.org/10.4171/JEMS/14",
+    "note": "EMS Press open-access PDF held in litlfred/qou-private@dc17d28b05a1:library/bovier-eckhoff-gayrard-klein2004/bovier-eckhoff-gayrard-klein2004-jems-6-399.pdf. Note: arXiv:math/0207182 is an unrelated sphere-packing paper; JEMS 6(4):399-424 (DOI 10.4171/JEMS/14) is the authoritative primary source. Snapshot: folio/bib-qa-images/bovier-eckhoff-gayrard-klein2004.png."
   },
   {
     "id": "bowen1979",
@@ -9193,6 +9320,32 @@
     "note": "PDF library/18/"
   },
   {
+    "id": "cooper-long1997",
+    "type": "article-journal",
+    "title": "A presentation for the image of Burau(4) tensor Z_2",
+    "author": [
+      {
+        "family": "Cooper",
+        "given": "Daryl"
+      },
+      {
+        "family": "Long",
+        "given": "Darren D."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1997
+        ]
+      ]
+    },
+    "container-title": "Inventiones Mathematicae",
+    "volume": "127",
+    "page": "535-570",
+    "DOI": "10.1007/s002220050130"
+  },
+  {
     "id": "corteel-mallet2006",
     "type": "article",
     "title": "Overpartitions, lattice paths and Rogers-Ramanujan identities",
@@ -9619,6 +9772,7 @@
     "container-title": "Linear Algebra and its Applications",
     "volume": "283",
     "page": "115-150",
+    "DOI": "10.1016/S0024-3795(98)10087-3",
     "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there."
   },
   {
@@ -11408,6 +11562,35 @@
     },
     "URL": "https://arxiv.org/abs/1610.05082",
     "note": "PDF library/arxiv-1610.05082v3/ — registered 2026-08-30 from the cluster-expansion upload drop. Proves that spins in the d-dimensional Ising model carry a weighted-dependency-graph structure, and derives central limit theorems for pattern counts in a growing box. Its working object is the CUMULANT, bounded through the dependency structure. DUPLICATE WARNING: the same drop also carried library/ising/, a LATER revision of this same work (four 2017 cites against two here; 21 sections against 15); the two are adjudicated in docs/audits/library-duplicate-ledger.json, which says read library/ising/ for the text and cite this stem. Two grep hits across the two directories are ONE source."
+  },
+  {
+    "id": "doyle-snell1984",
+    "type": "book",
+    "title": "Random Walks and Electric Networks",
+    "author": [
+      {
+        "family": "Doyle",
+        "given": "Peter G."
+      },
+      {
+        "family": "Snell",
+        "given": "J. Laurie"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1984
+        ]
+      ]
+    },
+    "publisher": "Mathematical Association of America",
+    "DOI": "10.5948/UPO9781614440222",
+    "URL": "https://arxiv.org/abs/math/0001057",
+    "collection-title": "Carus Mathematical Monographs",
+    "collection-number": "22",
+    "publisher-place": "Washington, DC",
+    "note": "Open-access GNU FDL edition (arXiv:math/0001057v1); full PDF + TeX source held in litlfred/qou-private@dc17d28b05a1:library/arxiv-math-0001057v1/. Fair-use KG + snapshot folio/bib-qa-images/doyle-snell1984.png (§1.3–1.4 Series/Parallel & Rayleigh's Monotonicity Law)."
   },
   {
     "id": "dragomir-tomassini2006",
@@ -14045,6 +14228,31 @@
     },
     "URL": "https://arxiv.org/abs/2302.02540",
     "note": "arXiv:2302.02540. Held in full at library/arxiv-2302.02540v3/ (ingested 2026-11-25). Title, authors read from the arXiv metadata record (export.arxiv.org API) on 2026-11-25; nothing added from memory. Preprint; the arXiv record carries no journal reference or DOI, and none is added here (not verified)."
+  },
+  {
+    "id": "foster1924",
+    "type": "article-journal",
+    "title": "A reactance theorem",
+    "author": [
+      {
+        "family": "Foster",
+        "given": "Ronald M."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1924
+        ]
+      ]
+    },
+    "container-title": "Bell System Technical Journal",
+    "volume": "3",
+    "issue": "2",
+    "page": "259-267",
+    "DOI": "10.1002/j.1538-7305.1924.tb01358.x",
+    "URL": "https://archive.org/details/bstj3-2-259",
+    "note": "Public domain (published April 1924 in US). Full PDF held in litlfred/qou-private@dc17d28b05a1:library/foster1924/bstj3-2-259.pdf; cropped snapshot of the Reactance Theorem (pp. 259-260) in folio/bib-qa-images/foster1924.png."
   },
   {
     "id": "foth2002",
@@ -16700,6 +16908,36 @@
     "DOI": "10.4171/022-1/11",
     "URL": "https://doi.org/10.4171/022-1/11",
     "note": "Proc. ICM (Madrid, 2006), Vol. I, EMS Press, Zürich (2007), 247-277. Verified via Crossref REST API (DOI 10.4171/022-1/11) and author open-access text (2026-11-28). Proves modular geodesics in UT(PSL_2(Z)\\H) are isotopic to Lorenz template knots with linking number given by the Rademacher Dedekind-sum cocycle (Section 3.1-3.5)."
+  },
+  {
+    "id": "giacomini-castro-ruiz-brukner2019",
+    "type": "article-journal",
+    "title": "Quantum mechanics and the covariance of physical laws in quantum reference frames",
+    "author": [
+      {
+        "family": "Giacomini",
+        "given": "Flaminia"
+      },
+      {
+        "family": "Castro-Ruiz",
+        "given": "Esteban"
+      },
+      {
+        "family": "Brukner",
+        "given": "Časlav"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "container-title": "Nature Communications",
+    "volume": "10",
+    "page": "494",
+    "DOI": "10.1038/s41467-018-08155-0"
   },
   {
     "id": "giambrone2014",
@@ -22668,6 +22906,35 @@
     "note": "arXiv:1404.1354v2. Journal data from the M_tower bibliography (section E); article number not verified. Uses: Theorems 4.1, 4.3 (hexahedron relations), 6.1 (Kashaev relation). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1404.1354v2.pdf); PDF stays in qou-private."
   },
   {
+    "id": "kenyon-wilson2011",
+    "type": "article-journal",
+    "title": "Boundary partitions in trees and dimers",
+    "author": [
+      {
+        "family": "Kenyon",
+        "given": "Richard W."
+      },
+      {
+        "family": "Wilson",
+        "given": "David B."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "container-title": "Transactions of the American Mathematical Society",
+    "volume": "363",
+    "issue": "3",
+    "page": "1325-1364",
+    "DOI": "10.1090/S0002-9947-2010-04964-5",
+    "URL": "https://arxiv.org/abs/math/0608422",
+    "note": "arXiv:math/0608422v4; full PDF + TeX source held in litlfred/qou-private@dc17d28b05a1:library/arxiv-math-0608422v4/. Connects circular-planar Dirichlet-to-Neumann response matrices (Schur complement Lambda = Delta/K), grove partition polynomials, and Temperley-Lieb meander matrices M_q (Jones 1983). Snapshot: folio/bib-qa-images/kenyon-wilson2011.png."
+  },
+  {
     "id": "kerov1993",
     "type": "article-journal",
     "title": "Generalized Robinson-Schensted-Knuth correspondence",
@@ -24407,6 +24674,29 @@
     "note": "PDF library/arxiv-2404.03933v2/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
   },
   {
+    "id": "lack2004",
+    "type": "article-journal",
+    "title": "Composing PROPs",
+    "author": [
+      {
+        "family": "Lack",
+        "given": "Stephen"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "container-title": "Theory and Applications of Categories",
+    "volume": "13",
+    "issue": "9",
+    "page": "147-163",
+    "URL": "http://www.tac.mta.ca/tac/volumes/13/9/13-09abs.html"
+  },
+  {
     "id": "lafont2003",
     "type": "article-journal",
     "title": "Towards an algebraic theory of Boolean circuits",
@@ -24852,6 +25142,29 @@
     "page": "93-108",
     "DOI": "10.4310/AJM.1999.v3.n1.a5",
     "note": "The Poincare-sphere WRT invariant as an Eichler integral of a weight-3/2 false theta; flat-connection asymptotics via near-modularity. Foundation of the Sigma(2,3,5) keystone false-theta machinery. NOT READ AT FULL TEXT IN-REPO and not needed for it: `hikami2005brieskorn` (library/arxiv-math-ph-0405028v2/0405028v2.pdf) restates the Poincare-sphere result as its Theorem 10, attributed to this paper, and generalises it to all Sigma(p1,p2,p3). Every host carrying this paper is EGRESS_BLOCKED from the remote execution environment (math.huji.ac.il, people.mpim-bonn.mpg.de, arxiv.org, doi.org), so read Hikami instead unless the PDF is uploaded. RELEVANCE TO c_sigma: the Brieskorn asymptotic has the shape sqrt(N) * sum_l S_l e^{i CS N}, with S_l the Reidemeister torsion (Hikami section 6) and the exponential a PHASE only since Vol = 0 -- so it is the non-hyperbolic analogue of c_sigma = k |tau_DG|^{-1/2}, with a different N-power and no Lobachevsky saddle. The two must not be conflated."
+  },
+  {
+    "id": "lawvere1963",
+    "type": "article-journal",
+    "title": "Functorial semantics of algebraic theories",
+    "author": [
+      {
+        "family": "Lawvere",
+        "given": "F. William"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1963
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the National Academy of Sciences of the United States of America",
+    "volume": "50",
+    "issue": "5",
+    "page": "869-872",
+    "DOI": "10.1073/pnas.50.5.869"
   },
   {
     "id": "lawvere1969",
@@ -28307,6 +28620,29 @@
     "publisher": "Cambridge University Press",
     "publisher-place": "Cambridge",
     "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there."
+  },
+  {
+    "id": "lyubashenko1995",
+    "type": "article-journal",
+    "title": "Modular transformations for tensor categories",
+    "author": [
+      {
+        "family": "Lyubashenko",
+        "given": "Volodymyr"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    },
+    "container-title": "Journal of Pure and Applied Algebra",
+    "volume": "98",
+    "issue": "3",
+    "page": "279-327",
+    "DOI": "10.1016/0022-4049(94)00045-K"
   },
   {
     "id": "maclane1971",
@@ -32615,6 +32951,29 @@
     "note": "PDF library/arxiv-math-0307087v1/ — arXiv:math/0307087v1. Connects Chen iterated integrals, Mal'cev completion, and Quillen's associated graded Lie algebra of completed group rings (with applications to pure braid groups and hyperplane arrangements; Pillar 5, bean qou-oaex)."
   },
   {
+    "id": "pareigis1971",
+    "type": "article-journal",
+    "title": "When Hopf algebras are Frobenius algebras",
+    "author": [
+      {
+        "family": "Pareigis",
+        "given": "Bodo"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1971
+        ]
+      ]
+    },
+    "container-title": "Journal of Algebra",
+    "volume": "18",
+    "issue": "4",
+    "page": "588-596",
+    "DOI": "10.1016/0021-8693(71)90165-7"
+  },
+  {
     "id": "parkinson2011",
     "type": "article",
     "title": "On calibrated representations and the Plancherel theorem for affine Hecke algebras",
@@ -34335,6 +34694,30 @@
     "page": "383",
     "DOI": "10.1112/blms/23.4.383",
     "note": "The DOI is the one the citing Lean files give (Archimedean/VolumeTranscendental.lean, HyperbolicVolumeTranscendence.lean). The TITLE is a placeholder: doi.org and Crossref were unreachable from the session that added this entry, and the title was not guessed. Resolve the DOI and replace the title before validating. Added 2026-10-05 so a Lean `-- Ref:` key resolves (C9, issue #7528; owner ruling). Metadata written by an agent from standard bibliographic knowledge and NOT checked against the source in this session; review status stays unreviewed until a human validates it."
+  },
+  {
+    "id": "reidemeister1932",
+    "type": "book",
+    "title": "Knotentheorie",
+    "author": [
+      {
+        "family": "Reidemeister",
+        "given": "Kurt"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1932
+        ]
+      ]
+    },
+    "publisher": "Julius Springer",
+    "ISBN": "978-3-540-06297-4",
+    "publisher-place": "Berlin",
+    "collection-title": "Ergebnisse der Mathematik und ihrer Grenzgebiete",
+    "collection-number": "1(1)",
+    "note": "Foundational monograph introducing polygonal links in R^3, elementary Delta-moves, and the three planar Reidemeister moves (Ergebnisse der Mathematik und ihrer Grenzgebiete, Band 1, Heft 1, Julius Springer, Berlin, 1932; Springer-Verlag reprint 1974, ISBN 978-3-540-06297-4; English transl. by L. F. Boron, C. O. Christenson, and B. A. Smith, BCS Associates, Moscow, ID, 1983)."
   },
   {
     "id": "reshetikhin1991",
@@ -37746,6 +38129,33 @@
     "note": "arXiv:1806.09450; published in Int. J. Mod. Phys. A 33(20) (2018), 1850118 (DOI verified via Crossref 2026-11-23). PDF library/arxiv-1806.09450v1/."
   },
   {
+    "id": "toen-vaquie2009",
+    "type": "article-journal",
+    "title": "Au-dessous de Spec Z",
+    "author": [
+      {
+        "family": "Toën",
+        "given": "Bertrand"
+      },
+      {
+        "family": "Vaquié",
+        "given": "Michel"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "container-title": "Journal of K-Theory",
+    "volume": "3",
+    "issue": "3",
+    "page": "437-500",
+    "DOI": "10.1017/is008004027jkt048"
+  },
+  {
     "id": "toffoli1980",
     "type": "chapter",
     "title": "Reversible Computing",
@@ -38296,6 +38706,28 @@
     "URL": "https://doi.org/10.1112/plms/s2-42.1.230"
   },
   {
+    "id": "ulbrich1990",
+    "type": "article-journal",
+    "title": "On Hopf algebras and rigid monoidal categories",
+    "author": [
+      {
+        "family": "Ulbrich",
+        "given": "Karl-Heinz"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    },
+    "container-title": "Israel Journal of Mathematics",
+    "volume": "72",
+    "page": "252-256",
+    "DOI": "10.1007/BF02764622"
+  },
+  {
     "id": "vafa2005",
     "type": "report",
     "title": "The String Landscape and the Swampland",
@@ -38365,6 +38797,29 @@
     "page": "917-932",
     "DOI": "10.1090/S0002-9947-1994-1220906-5",
     "URL": "https://doi.org/10.1090/S0002-9947-1994-1220906-5"
+  },
+  {
+    "id": "vandaele1998",
+    "type": "article-journal",
+    "title": "An algebraic framework for group duality",
+    "author": [
+      {
+        "family": "Van Daele",
+        "given": "Alfons"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "container-title": "Advances in Mathematics",
+    "volume": "140",
+    "issue": "2",
+    "page": "323-366",
+    "DOI": "10.1006/aima.1998.1775"
   },
   {
     "id": "van-der-hoeven2006",
@@ -38513,6 +38968,40 @@
     ],
     "URL": "https://arxiv.org/abs/1911.04486",
     "note": "PDF library/arxiv-1911.04486v4/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  },
+  {
+    "id": "vanrietvelde-hohn-giroud-castro-ruiz2020",
+    "type": "article-journal",
+    "title": "A change of perspective: switching quantum reference frames via a perspective-neutral framework",
+    "author": [
+      {
+        "family": "Vanrietvelde",
+        "given": "Augustin"
+      },
+      {
+        "family": "Höhn",
+        "given": "Philipp A."
+      },
+      {
+        "family": "Giacomini",
+        "given": "Flaminia"
+      },
+      {
+        "family": "Castro-Ruiz",
+        "given": "Esteban"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "Quantum",
+    "volume": "4",
+    "page": "225",
+    "DOI": "10.22331/q-2020-01-27-225"
   },
   {
     "id": "vasselli2014",

@@ -11,14 +11,14 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T14:24:42Z",
-  "dcterms:modified": "2026-11-29T14:24:42Z",
+  "dcterms:modified": "2026-12-01T22:32:56Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-b86f/",
-    "dcterms:identifier": "qou-b86f",
-    "dcterms:title": "Divided-power translation: move ℝ / ℚ-field statements to a commutative ring R"
+    "@id": "../qou-ifwe/",
+    "dcterms:identifier": "qou-ifwe",
+    "dcterms:title": "Constructive strata & divided-power translation — isolate choice, Zorn, EM & noncomputable defs and move R/Q statements to CommRing R"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n730--dp-5-momentcumulant-and-egf-files-onto-moment-cumu.md"
   },
-  "dcterms:description": "Nuclear/SecondOrderGPMTCabledAlphaAndCarbon12 (1 + Σ Z_K t^K/K! = exp(Σ μ_m t^m/m!)), MassTheory/GeneralKGPMTGeneratingFunctionAndPadeResummation ((1/r!)∂^r w_λ), Core/GaroufalidisZagierTorsionDenominators (exp(Σ z_k (24v)^k) = Σ (A_k/B_k) v^k/k!; rational coefficients, so only partly integral), QCalculus/QHeatKernelHabiroExpansion (c_m = α^m/m!). Full exp K needs DP-1."
+  "dcterms:description": "Nuclear/SecondOrderGPMTCabledAlphaAndCarbon12 (1 + Σ Z_K t^K/K! = exp(Σ μ_m t^m/m!)), MassTheory/GeneralKGPMTGeneratingFunctionAndPadeResummation ((1/r!)∂^r w_λ), Core/GaroufalidisZagierTorsionDenominators (exp(Σ z_k (24v)^k) = Σ (A_k/B_k) v^k/k!; rational coefficients, so only partly integral), QCalculus/QHeatKernelHabiroExpansion (c_m = α^m/m!). Full exp K needs DP-1.\n\n\n- **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-parented from retired milestone `qou-b86f` onto unified milestone **`qou-ifwe`**."
 }

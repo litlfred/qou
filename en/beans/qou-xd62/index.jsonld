@@ -11,14 +11,14 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T14:24:42Z",
-  "dcterms:modified": "2026-11-29T14:24:42Z",
+  "dcterms:modified": "2026-12-01T22:32:56Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-b86f/",
-    "dcterms:identifier": "qou-b86f",
-    "dcterms:title": "Divided-power translation: move ℝ / ℚ-field statements to a commutative ring R"
+    "@id": "../qou-ifwe/",
+    "dcterms:identifier": "qou-ifwe",
+    "dcterms:title": "Constructive strata & divided-power translation — isolate choice, Zorn, EM & noncomputable defs and move R/Q statements to CommRing R"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xd62--dp-4-involution-egf-files-onto-involution-ode.md"
   },
-  "dcterms:description": "KeystoneBridgeC1Binding (Σ I(m)x^m/m! = exp(x + x²/2), ℚ-heavy), QCalculus/BindingQGaussianHabiro, QCalculus/QDifferenceConfluentObstruction (carrier b n = f n / n!). Restate the classical-limit statements over R with involution_ode; the q-deformed parts are already over R. Prove the involution numbers here equal the files' I(m)."
+  "dcterms:description": "KeystoneBridgeC1Binding (Σ I(m)x^m/m! = exp(x + x²/2), ℚ-heavy), QCalculus/BindingQGaussianHabiro, QCalculus/QDifferenceConfluentObstruction (carrier b n = f n / n!). Restate the classical-limit statements over R with involution_ode; the q-deformed parts are already over R. Prove the involution numbers here equal the files' I(m).\n\n\n- **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-parented from retired milestone `qou-b86f` onto unified milestone **`qou-ifwe`**."
 }

@@ -13,14 +13,39 @@
       "nodes": 2,
       "files": [
         {
+          "path": "bib-qa-images/bovier-eckhoff-gayrard-klein2002.png",
+          "bytes": 199374,
+          "size": "194.7 KB"
+        },
+        {
+          "path": "bib-qa-images/bovier-eckhoff-gayrard-klein2004.png",
+          "bytes": 261589,
+          "size": "255.5 KB"
+        },
+        {
+          "path": "bib-qa-images/doyle-snell1984.png",
+          "bytes": 138231,
+          "size": "135.0 KB"
+        },
+        {
+          "path": "bib-qa-images/foster1924.png",
+          "bytes": 444605,
+          "size": "434.2 KB"
+        },
+        {
+          "path": "bib-qa-images/kenyon-wilson2011.png",
+          "bytes": 272260,
+          "size": "265.9 KB"
+        },
+        {
           "path": "bun.lock",
           "bytes": 56776,
           "size": "55.4 KB"
         },
         {
           "path": "folio.ts",
-          "bytes": 3481,
-          "size": "3.4 KB"
+          "bytes": 3065,
+          "size": "3.0 KB"
         },
         {
           "path": "leitner2005-formal-groups/commutative-approximation/bialgebra-on-cx.jsonld",
@@ -2103,501 +2128,6 @@
           "size": "38.3 KB"
         },
         {
-          "path": "pl-knot-topology/braid-closures/braid-closures.ts",
-          "bytes": 582,
-          "size": "582 B"
-        },
-        {
-          "path": "pl-knot-topology/braid-closures/plk-closure-components.jsonld",
-          "bytes": 742,
-          "size": "742 B"
-        },
-        {
-          "path": "pl-knot-topology/braid-closures/plk-closure-components.md",
-          "bytes": 710,
-          "size": "710 B"
-        },
-        {
-          "path": "pl-knot-topology/braid-closures/plk-closure-components.ts",
-          "bytes": 388,
-          "size": "388 B"
-        },
-        {
-          "path": "pl-knot-topology/braid-closures/plk-fixed-strand-unknot-proof.jsonld",
-          "bytes": 565,
-          "size": "565 B"
-        },
-        {
-          "path": "pl-knot-topology/braid-closures/plk-fixed-strand-unknot-proof.md",
-          "bytes": 966,
-          "size": "966 B"
-        },
-        {
-          "path": "pl-knot-topology/braid-closures/plk-fixed-strand-unknot-proof.ts",
-          "bytes": 214,
-          "size": "214 B"
-        },
-        {
-          "path": "pl-knot-topology/braid-closures/plk-fixed-strand-unknot.jsonld",
-          "bytes": 1005,
-          "size": "1005 B"
-        },
-        {
-          "path": "pl-knot-topology/braid-closures/plk-fixed-strand-unknot.md",
-          "bytes": 271,
-          "size": "271 B"
-        },
-        {
-          "path": "pl-knot-topology/braid-closures/plk-fixed-strand-unknot.ts",
-          "bytes": 505,
-          "size": "505 B"
-        },
-        {
-          "path": "pl-knot-topology/braid-closures/plk-geometric-braid-closure.jsonld",
-          "bytes": 873,
-          "size": "873 B"
-        },
-        {
-          "path": "pl-knot-topology/braid-closures/plk-geometric-braid-closure.md",
-          "bytes": 899,
-          "size": "899 B"
-        },
-        {
-          "path": "pl-knot-topology/braid-closures/plk-geometric-braid-closure.ts",
-          "bytes": 460,
-          "size": "460 B"
-        },
-        {
-          "path": "pl-knot-topology/introduction/introduction.ts",
-          "bytes": 296,
-          "size": "296 B"
-        },
-        {
-          "path": "pl-knot-topology/introduction/plk-intro.jsonld",
-          "bytes": 376,
-          "size": "376 B"
-        },
-        {
-          "path": "pl-knot-topology/introduction/plk-intro.md",
-          "bytes": 1533,
-          "size": "1.5 KB"
-        },
-        {
-          "path": "pl-knot-topology/introduction/plk-intro.ts",
-          "bytes": 101,
-          "size": "101 B"
-        },
-        {
-          "path": "pl-knot-topology/pl-knot-topology.ts",
-          "bytes": 1413,
-          "size": "1.4 KB"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-link-of-piece-injective-proof.jsonld",
-          "bytes": 594,
-          "size": "594 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-link-of-piece-injective-proof.md",
-          "bytes": 262,
-          "size": "262 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-link-of-piece-injective-proof.ts",
-          "bytes": 235,
-          "size": "235 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-link-of-piece-injective.jsonld",
-          "bytes": 807,
-          "size": "807 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-link-of-piece-injective.md",
-          "bytes": 265,
-          "size": "265 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-link-of-piece-injective.ts",
-          "bytes": 408,
-          "size": "408 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-piece-injective.jsonld",
-          "bytes": 749,
-          "size": "749 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-piece-injective.md",
-          "bytes": 441,
-          "size": "441 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-piece-injective.ts",
-          "bytes": 388,
-          "size": "388 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-polygon.jsonld",
-          "bytes": 654,
-          "size": "654 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-polygon.md",
-          "bytes": 503,
-          "size": "503 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-polygon.ts",
-          "bytes": 341,
-          "size": "341 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-polygonal-link.jsonld",
-          "bytes": 847,
-          "size": "847 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-polygonal-link.md",
-          "bytes": 838,
-          "size": "838 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-polygonal-link.ts",
-          "bytes": 444,
-          "size": "444 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-simple-of-piece-injective-proof.jsonld",
-          "bytes": 591,
-          "size": "591 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-simple-of-piece-injective-proof.md",
-          "bytes": 742,
-          "size": "742 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-simple-of-piece-injective-proof.ts",
-          "bytes": 228,
-          "size": "228 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-simple-of-piece-injective.jsonld",
-          "bytes": 727,
-          "size": "727 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-simple-of-piece-injective.md",
-          "bytes": 126,
-          "size": "126 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-simple-of-piece-injective.ts",
-          "bytes": 359,
-          "size": "359 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-unknot.jsonld",
-          "bytes": 633,
-          "size": "633 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-unknot.md",
-          "bytes": 284,
-          "size": "284 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/plk-unknot.ts",
-          "bytes": 294,
-          "size": "294 B"
-        },
-        {
-          "path": "pl-knot-topology/polygons/polygons.ts",
-          "bytes": 738,
-          "size": "738 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-closure-cobound.jsonld",
-          "bytes": 880,
-          "size": "880 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-closure-cobound.md",
-          "bytes": 400,
-          "size": "400 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-closure-cobound.ts",
-          "bytes": 455,
-          "size": "455 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-cobound-annulus.jsonld",
-          "bytes": 790,
-          "size": "790 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-cobound-annulus.md",
-          "bytes": 525,
-          "size": "525 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-cobound-annulus.ts",
-          "bytes": 394,
-          "size": "394 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-embedded-of-meets-properly.jsonld",
-          "bytes": 751,
-          "size": "751 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-embedded-of-meets-properly.md",
-          "bytes": 329,
-          "size": "329 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-embedded-of-meets-properly.ts",
-          "bytes": 381,
-          "size": "381 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-separating-function-proof.jsonld",
-          "bytes": 564,
-          "size": "564 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-separating-function-proof.md",
-          "bytes": 379,
-          "size": "379 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-separating-function-proof.ts",
-          "bytes": 213,
-          "size": "213 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-separating-function.jsonld",
-          "bytes": 692,
-          "size": "692 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-separating-function.md",
-          "bytes": 536,
-          "size": "536 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-separating-function.ts",
-          "bytes": 336,
-          "size": "336 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-standard-annulus.jsonld",
-          "bytes": 719,
-          "size": "719 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-standard-annulus.md",
-          "bytes": 497,
-          "size": "497 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-standard-annulus.ts",
-          "bytes": 356,
-          "size": "356 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-triangle-complex.jsonld",
-          "bytes": 760,
-          "size": "760 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-triangle-complex.md",
-          "bytes": 638,
-          "size": "638 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-triangle-complex.ts",
-          "bytes": 413,
-          "size": "413 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-twisted-band-embedded-proof.jsonld",
-          "bytes": 567,
-          "size": "567 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-twisted-band-embedded-proof.md",
-          "bytes": 1634,
-          "size": "1.6 KB"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-twisted-band-embedded-proof.ts",
-          "bytes": 212,
-          "size": "212 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-twisted-band-embedded.jsonld",
-          "bytes": 846,
-          "size": "846 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-twisted-band-embedded.md",
-          "bytes": 276,
-          "size": "276 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-twisted-band-embedded.ts",
-          "bytes": 413,
-          "size": "413 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-twisted-band.jsonld",
-          "bytes": 803,
-          "size": "803 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-twisted-band.md",
-          "bytes": 939,
-          "size": "939 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/plk-twisted-band.ts",
-          "bytes": 413,
-          "size": "413 B"
-        },
-        {
-          "path": "pl-knot-topology/surfaces/surfaces.ts",
-          "bytes": 937,
-          "size": "937 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-drop-collinear-proof.jsonld",
-          "bytes": 537,
-          "size": "537 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-drop-collinear-proof.md",
-          "bytes": 297,
-          "size": "297 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-drop-collinear-proof.ts",
-          "bytes": 196,
-          "size": "196 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-drop-collinear.jsonld",
-          "bytes": 740,
-          "size": "740 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-drop-collinear.md",
-          "bytes": 331,
-          "size": "331 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-drop-collinear.ts",
-          "bytes": 373,
-          "size": "373 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-path-of-simple-polygons-proof.jsonld",
-          "bytes": 593,
-          "size": "593 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-path-of-simple-polygons-proof.md",
-          "bytes": 470,
-          "size": "470 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-path-of-simple-polygons-proof.ts",
-          "bytes": 238,
-          "size": "238 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-path-of-simple-polygons.jsonld",
-          "bytes": 762,
-          "size": "762 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-path-of-simple-polygons.md",
-          "bytes": 268,
-          "size": "268 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-path-of-simple-polygons.ts",
-          "bytes": 381,
-          "size": "381 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-rectangle-unknot-proof.jsonld",
-          "bytes": 542,
-          "size": "542 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-rectangle-unknot-proof.md",
-          "bytes": 703,
-          "size": "703 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-rectangle-unknot-proof.ts",
-          "bytes": 197,
-          "size": "197 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-rectangle-unknot.jsonld",
-          "bytes": 743,
-          "size": "743 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-rectangle-unknot.md",
-          "bytes": 241,
-          "size": "241 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-rectangle-unknot.ts",
-          "bytes": 358,
-          "size": "358 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-triangle-unknot-proof.jsonld",
-          "bytes": 537,
-          "size": "537 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-triangle-unknot-proof.md",
-          "bytes": 502,
-          "size": "502 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-triangle-unknot-proof.ts",
-          "bytes": 194,
-          "size": "194 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-triangle-unknot.jsonld",
-          "bytes": 723,
-          "size": "723 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-triangle-unknot.md",
-          "bytes": 231,
-          "size": "231 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/plk-triangle-unknot.ts",
-          "bytes": 340,
-          "size": "340 B"
-        },
-        {
-          "path": "pl-knot-topology/unknots/unknots.ts",
-          "bytes": 717,
-          "size": "717 B"
-        },
-        {
           "path": "quantum-observable-universe/appendix-classical-results/appendix-classical-results.ts",
           "bytes": 650,
           "size": "650 B"
@@ -3129,18 +2659,18 @@
         },
         {
           "path": "quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.jsonld",
-          "bytes": 968,
-          "size": "968 B"
+          "bytes": 1035,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md",
-          "bytes": 1483,
-          "size": "1.4 KB"
+          "bytes": 1630,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.ts",
-          "bytes": 497,
-          "size": "497 B"
+          "bytes": 534,
+          "size": "534 B"
         },
         {
           "path": "quantum-observable-universe/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.jsonld",
@@ -3419,13 +2949,13 @@
         },
         {
           "path": "quantum-observable-universe/appendix-knot-periodic-table/hecke-operations-table2-data.jsonld",
-          "bytes": 654,
-          "size": "654 B"
+          "bytes": 744,
+          "size": "744 B"
         },
         {
           "path": "quantum-observable-universe/appendix-knot-periodic-table/hecke-operations-table2-data.md",
-          "bytes": 616,
-          "size": "616 B"
+          "bytes": 678,
+          "size": "678 B"
         },
         {
           "path": "quantum-observable-universe/appendix-knot-periodic-table/hecke-operations-table2-data.qa.json",
@@ -3434,8 +2964,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-knot-periodic-table/hecke-operations-table2-data.ts",
-          "bytes": 258,
-          "size": "258 B"
+          "bytes": 302,
+          "size": "302 B"
         },
         {
           "path": "quantum-observable-universe/appendix-knot-periodic-table/hecke-operations.jsonld",
@@ -3899,13 +3429,13 @@
         },
         {
           "path": "quantum-observable-universe/appendix-knot-periodic-table/particle-nf-table-table-data.jsonld",
-          "bytes": 680,
-          "size": "680 B"
+          "bytes": 770,
+          "size": "770 B"
         },
         {
           "path": "quantum-observable-universe/appendix-knot-periodic-table/particle-nf-table-table-data.md",
-          "bytes": 1768,
-          "size": "1.7 KB"
+          "bytes": 1832,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-knot-periodic-table/particle-nf-table-table-data.qa.json",
@@ -3914,18 +3444,18 @@
         },
         {
           "path": "quantum-observable-universe/appendix-knot-periodic-table/particle-nf-table-table-data.ts",
-          "bytes": 293,
-          "size": "293 B"
+          "bytes": 337,
+          "size": "337 B"
         },
         {
           "path": "quantum-observable-universe/appendix-knot-periodic-table/particle-nf-table.jsonld",
-          "bytes": 755,
-          "size": "755 B"
+          "bytes": 845,
+          "size": "845 B"
         },
         {
           "path": "quantum-observable-universe/appendix-knot-periodic-table/particle-nf-table.md",
-          "bytes": 3446,
-          "size": "3.4 KB"
+          "bytes": 3847,
+          "size": "3.8 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-knot-periodic-table/particle-nf-table.qa.json",
@@ -3934,8 +3464,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-knot-periodic-table/particle-nf-table.ts",
-          "bytes": 333,
-          "size": "333 B"
+          "bytes": 377,
+          "size": "377 B"
         },
         {
           "path": "quantum-observable-universe/appendix-knot-periodic-table/per-observable-100x-status-dashboard.jsonld",
@@ -8734,7 +8264,7 @@
         },
         {
           "path": "quantum-observable-universe/authors-note/accuracy-dashboard.md",
-          "bytes": 5464,
+          "bytes": 5456,
           "size": "5.3 KB"
         },
         {
@@ -25389,8 +24919,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/chapter-overview.md",
-          "bytes": 16116,
-          "size": "15.7 KB"
+          "bytes": 16540,
+          "size": "16.2 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/chapter-overview.qa.json",
@@ -25439,8 +24969,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-gg-hadron-highlights.md",
-          "bytes": 4100,
-          "size": "4.0 KB"
+          "bytes": 4183,
+          "size": "4.1 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-gg-hadron-highlights.ts",
@@ -26178,6 +25708,76 @@
           "size": "543 B"
         },
         {
+          "path": "quantum-observable-universe/knots-particles-confinement/collision-augmented-dirichlet-separation-proof.jsonld",
+          "bytes": 920,
+          "size": "920 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/collision-augmented-dirichlet-separation-proof.md",
+          "bytes": 1572,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/collision-augmented-dirichlet-separation-proof.ts",
+          "bytes": 497,
+          "size": "497 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/collision-augmented-dirichlet-separation.jsonld",
+          "bytes": 1391,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/collision-augmented-dirichlet-separation.lean",
+          "bytes": 3017,
+          "size": "2.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/collision-augmented-dirichlet-separation.md",
+          "bytes": 3401,
+          "size": "3.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/collision-augmented-dirichlet-separation.ts",
+          "bytes": 1683,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/collision-fusion-bond-gaps-proof.jsonld",
+          "bytes": 855,
+          "size": "855 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/collision-fusion-bond-gaps-proof.md",
+          "bytes": 1394,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/collision-fusion-bond-gaps-proof.ts",
+          "bytes": 446,
+          "size": "446 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/collision-fusion-bond-gaps.jsonld",
+          "bytes": 1148,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/collision-fusion-bond-gaps.lean",
+          "bytes": 2314,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/collision-fusion-bond-gaps.md",
+          "bytes": 3261,
+          "size": "3.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/collision-fusion-bond-gaps.ts",
+          "bytes": 1311,
+          "size": "1.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/knots-particles-confinement/collision-gap-threshold-proof.jsonld",
           "bytes": 613,
           "size": "613 B"
@@ -26439,13 +26039,13 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/confined-particle-examples.jsonld",
-          "bytes": 756,
-          "size": "756 B"
+          "bytes": 846,
+          "size": "846 B"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/confined-particle-examples.md",
-          "bytes": 1147,
-          "size": "1.1 KB"
+          "bytes": 2292,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/confined-particle-examples.qa.json",
@@ -26454,13 +26054,13 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/confined-particle-examples.ts",
-          "bytes": 338,
-          "size": "338 B"
+          "bytes": 395,
+          "size": "395 B"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/confined-particle.jsonld",
-          "bytes": 791,
-          "size": "791 B"
+          "bytes": 1277,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/confined-particle.lean",
@@ -26469,8 +26069,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/confined-particle.md",
-          "bytes": 1891,
-          "size": "1.8 KB"
+          "bytes": 5158,
+          "size": "5.0 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/confined-particle.qa.json",
@@ -26479,8 +26079,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/confined-particle.ts",
-          "bytes": 421,
-          "size": "421 B"
+          "bytes": 1565,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/confinement-category-atomic-chain.jsonld",
@@ -27613,6 +27213,36 @@
           "size": "8.3 KB"
         },
         {
+          "path": "quantum-observable-universe/knots-particles-confinement/gamma-gamma-endpoint-selection-proof.jsonld",
+          "bytes": 672,
+          "size": "672 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/gamma-gamma-endpoint-selection-proof.md",
+          "bytes": 4123,
+          "size": "4.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/gamma-gamma-endpoint-selection-proof.ts",
+          "bytes": 285,
+          "size": "285 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/gamma-gamma-endpoint-selection.jsonld",
+          "bytes": 1384,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/gamma-gamma-endpoint-selection.md",
+          "bytes": 4424,
+          "size": "4.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/gamma-gamma-endpoint-selection.ts",
+          "bytes": 758,
+          "size": "758 B"
+        },
+        {
           "path": "quantum-observable-universe/knots-particles-confinement/gluon-stabiliser-ledger.jsonld",
           "bytes": 1399,
           "size": "1.4 KB"
@@ -28314,13 +27944,13 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/knot-particle-dictionary-table1-data.jsonld",
-          "bytes": 699,
-          "size": "699 B"
+          "bytes": 805,
+          "size": "805 B"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/knot-particle-dictionary-table1-data.md",
-          "bytes": 1750,
-          "size": "1.7 KB"
+          "bytes": 2838,
+          "size": "2.8 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/knot-particle-dictionary-table1-data.qa.json",
@@ -28329,8 +27959,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/knot-particle-dictionary-table1-data.ts",
-          "bytes": 296,
-          "size": "296 B"
+          "bytes": 384,
+          "size": "384 B"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/knot-particle-dictionary-table2-data.jsonld",
@@ -28499,8 +28129,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts",
-          "bytes": 17221,
-          "size": "16.8 KB"
+          "bytes": 17503,
+          "size": "17.1 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/knotted-particles-history.jsonld",
@@ -36688,6 +36318,11 @@
           "size": "3.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/Electrical/CartanMaxwellContinuumLimit.lean",
+          "bytes": 29837,
+          "size": "29.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
           "bytes": 16373,
           "size": "16.0 KB"
@@ -36711,6 +36346,11 @@
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/Kron.lean",
           "bytes": 16041,
           "size": "15.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/Electrical/KronGroebnerElimination.lean",
+          "bytes": 18389,
+          "size": "18.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/KronSchur.lean",
@@ -38139,8 +37779,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 146107,
-          "size": "142.7 KB"
+          "bytes": 146662,
+          "size": "143.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -38666,6 +38306,11 @@
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/GSReductionOrder.lean",
           "bytes": 8407,
           "size": "8.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/GammaGammaEndpointSelection.lean",
+          "bytes": 53232,
+          "size": "52.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/GapA4MuonBranching.lean",
@@ -39934,8 +39579,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/TLBlockCatalan.lean",
-          "bytes": 2732,
-          "size": "2.7 KB"
+          "bytes": 13137,
+          "size": "12.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/Term6BindingDensity.lean",
@@ -41713,6 +41358,11 @@
           "size": "20.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Core/FunctorialQOUModelsAndNaturality.lean",
+          "bytes": 76704,
+          "size": "74.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Core/GActionOnSubstrate.lean",
           "bytes": 5784,
           "size": "5.6 KB"
@@ -42181,6 +41831,11 @@
           "path": "quantum-observable-universe/lean/QOU/Core/Summary.lean",
           "bytes": 7835,
           "size": "7.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Core/Suq2NetworkElectrodynamics.lean",
+          "bytes": 34890,
+          "size": "34.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/SurrealInfinitesimalTautochroneAndDyadicCuts.lean",
@@ -45831,6 +45486,11 @@
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/SlotTransport.lean",
           "bytes": 6804,
           "size": "6.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/SpectralLoopCurrentBridge.lean",
+          "bytes": 25236,
+          "size": "24.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/SplayDefect.lean",
@@ -54853,6 +54513,11 @@
           "size": "531 B"
         },
         {
+          "path": "quantum-observable-universe/lean/ToricConicOpt/BovierKramersResistanceAndCanonicalPenalty.lean",
+          "bytes": 33830,
+          "size": "33.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/ToricConicOpt/ChainReaction.lean",
           "bytes": 4952,
           "size": "4.8 KB"
@@ -54876,6 +54541,16 @@
           "path": "quantum-observable-universe/lean/ToricConicOpt/EDMultiplier.lean",
           "bytes": 8292,
           "size": "8.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ToricConicOpt/ElectricalCollisionSaddle.lean",
+          "bytes": 44025,
+          "size": "43.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ToricConicOpt/FusionResonance.lean",
+          "bytes": 9090,
+          "size": "8.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/ToricConicOpt/GramNearness.lean",
@@ -55084,7 +54759,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/lakefile.toml",
-          "bytes": 4718,
+          "bytes": 4754,
           "size": "4.6 KB"
         },
         {
@@ -58034,18 +57709,18 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/categorical-mass-markov-comparison.jsonld",
-          "bytes": 715,
-          "size": "715 B"
+          "bytes": 805,
+          "size": "805 B"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/categorical-mass-markov-comparison.md",
-          "bytes": 1562,
-          "size": "1.5 KB"
+          "bytes": 1594,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/categorical-mass-markov-comparison.ts",
-          "bytes": 281,
-          "size": "281 B"
+          "bytes": 325,
+          "size": "325 B"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/categorical-mass-markov-proof.jsonld",
@@ -85644,8 +85319,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/beta-stability.ts",
-          "bytes": 667,
-          "size": "667 B"
+          "bytes": 1668,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/binding-functional-is-the-log.jsonld",
@@ -102733,6 +102408,41 @@
           "size": "454 B"
         },
         {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/electrical-collision-rewrite-bridge-proof.jsonld",
+          "bytes": 898,
+          "size": "898 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/electrical-collision-rewrite-bridge-proof.md",
+          "bytes": 2512,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/electrical-collision-rewrite-bridge-proof.ts",
+          "bytes": 1055,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/electrical-collision-rewrite-bridge.jsonld",
+          "bytes": 1349,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/electrical-collision-rewrite-bridge.lean",
+          "bytes": 3479,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/electrical-collision-rewrite-bridge.md",
+          "bytes": 5472,
+          "size": "5.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/electrical-collision-rewrite-bridge.ts",
+          "bytes": 1705,
+          "size": "1.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/quantum-networks-and-entanglement/electrical-network-bridge.jsonld",
           "bytes": 1141,
           "size": "1.1 KB"
@@ -102823,6 +102533,36 @@
           "size": "1.4 KB"
         },
         {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-groebner-elimination-proof.jsonld",
+          "bytes": 844,
+          "size": "844 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-groebner-elimination-proof.md",
+          "bytes": 1873,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-groebner-elimination-proof.ts",
+          "bytes": 1039,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-groebner-elimination.jsonld",
+          "bytes": 1429,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-groebner-elimination.md",
+          "bytes": 3906,
+          "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-groebner-elimination.ts",
+          "bytes": 1792,
+          "size": "1.8 KB"
+        },
+        {
           "path": "quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction-proof.jsonld",
           "bytes": 680,
           "size": "680 B"
@@ -102883,9 +102623,44 @@
           "size": "1.4 KB"
         },
         {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/qem-cartan-line-projection-proof.jsonld",
+          "bytes": 757,
+          "size": "757 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/qem-cartan-line-projection-proof.md",
+          "bytes": 2367,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/qem-cartan-line-projection-proof.ts",
+          "bytes": 859,
+          "size": "859 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/qem-cartan-line-projection.jsonld",
+          "bytes": 1208,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/qem-cartan-line-projection.lean",
+          "bytes": 3507,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/qem-cartan-line-projection.md",
+          "bytes": 2890,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/qem-cartan-line-projection.ts",
+          "bytes": 1194,
+          "size": "1.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts",
-          "bytes": 1382,
-          "size": "1.3 KB"
+          "bytes": 2485,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-intro.jsonld",
@@ -102903,8 +102678,108 @@
           "size": "161 B"
         },
         {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit-proof.jsonld",
+          "bytes": 833,
+          "size": "833 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit-proof.md",
+          "bytes": 2521,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit-proof.ts",
+          "bytes": 953,
+          "size": "953 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit.jsonld",
+          "bytes": 1285,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit.lean",
+          "bytes": 3886,
+          "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit.md",
+          "bytes": 3577,
+          "size": "3.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit.ts",
+          "bytes": 1361,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/spectral-loop-current-scale-bridge-proof.jsonld",
+          "bytes": 842,
+          "size": "842 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/spectral-loop-current-scale-bridge-proof.md",
+          "bytes": 2430,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/spectral-loop-current-scale-bridge-proof.ts",
+          "bytes": 954,
+          "size": "954 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/spectral-loop-current-scale-bridge.jsonld",
+          "bytes": 1351,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/spectral-loop-current-scale-bridge.lean",
+          "bytes": 3873,
+          "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/spectral-loop-current-scale-bridge.md",
+          "bytes": 3904,
+          "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/spectral-loop-current-scale-bridge.ts",
+          "bytes": 2201,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/suq2-kirchhoff-gyrator-right-hand-rule-proof.jsonld",
+          "bytes": 1133,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/suq2-kirchhoff-gyrator-right-hand-rule-proof.md",
+          "bytes": 3158,
+          "size": "3.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/suq2-kirchhoff-gyrator-right-hand-rule-proof.ts",
+          "bytes": 1929,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/suq2-kirchhoff-gyrator-right-hand-rule.jsonld",
+          "bytes": 1592,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/suq2-kirchhoff-gyrator-right-hand-rule.md",
+          "bytes": 5291,
+          "size": "5.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/suq2-kirchhoff-gyrator-right-hand-rule.ts",
+          "bytes": 2813,
+          "size": "2.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/quantum-observable-universe.ts",
-          "bytes": 12592,
+          "bytes": 12580,
           "size": "12.3 KB"
         },
         {
@@ -108629,18 +108504,18 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.jsonld",
-          "bytes": 1324,
+          "bytes": 1382,
           "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.lean",
-          "bytes": 20522,
-          "size": "20.0 KB"
+          "bytes": 7752,
+          "size": "7.6 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.md",
-          "bytes": 2395,
-          "size": "2.3 KB"
+          "bytes": 3989,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.qa.json",
@@ -108649,7 +108524,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.ts",
-          "bytes": 4397,
+          "bytes": 4434,
           "size": "4.3 KB"
         },
         {
@@ -108674,7 +108549,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts",
-          "bytes": 24541,
+          "bytes": 24586,
           "size": "24.0 KB"
         },
         {
@@ -109274,8 +109149,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/su2-emergence-dagger-unitarity.md",
-          "bytes": 637,
-          "size": "637 B"
+          "bytes": 475,
+          "size": "475 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/su2-emergence-dagger-unitarity.qa.json",
@@ -109284,8 +109159,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/su2-emergence-dagger-unitarity.ts",
-          "bytes": 1331,
-          "size": "1.3 KB"
+          "bytes": 1203,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/su2-emergence-example.jsonld",
@@ -109824,18 +109699,33 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two.jsonld",
-          "bytes": 920,
-          "size": "920 B"
+          "bytes": 934,
+          "size": "934 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two.md",
-          "bytes": 1617,
-          "size": "1.6 KB"
+          "bytes": 2677,
+          "size": "2.6 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two.ts",
-          "bytes": 1453,
-          "size": "1.4 KB"
+          "bytes": 1130,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/two-layer-pre-vs-post-tau-readout.jsonld",
+          "bytes": 1133,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/two-layer-pre-vs-post-tau-readout.md",
+          "bytes": 2500,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/two-layer-pre-vs-post-tau-readout.ts",
+          "bytes": 1154,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/two-observer-parallelogram.jsonld",
@@ -111289,13 +111179,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-axiom-motivation.jsonld",
-          "bytes": 819,
-          "size": "819 B"
+          "bytes": 1276,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-axiom-motivation.md",
-          "bytes": 4499,
-          "size": "4.4 KB"
+          "bytes": 5883,
+          "size": "5.7 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-axiom-motivation.qa.json",
@@ -111304,8 +111194,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-axiom-motivation.ts",
-          "bytes": 386,
-          "size": "386 B"
+          "bytes": 710,
+          "size": "710 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-exists-proof.jsonld",
@@ -111379,8 +111269,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-intro.md",
-          "bytes": 1892,
-          "size": "1.8 KB"
+          "bytes": 2321,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-intro.qa.json",
@@ -111439,18 +111329,18 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe.jsonld",
-          "bytes": 887,
-          "size": "887 B"
+          "bytes": 1314,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe.lean",
-          "bytes": 13396,
-          "size": "13.1 KB"
+          "bytes": 12466,
+          "size": "12.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe.md",
-          "bytes": 4027,
-          "size": "3.9 KB"
+          "bytes": 6469,
+          "size": "6.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe.qa.json",
@@ -111459,8 +111349,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe.ts",
-          "bytes": 830,
-          "size": "830 B"
+          "bytes": 2062,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universes-intro.jsonld",
@@ -111469,8 +111359,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universes-intro.md",
-          "bytes": 2276,
-          "size": "2.2 KB"
+          "bytes": 2834,
+          "size": "2.8 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universes-intro.qa.json",
@@ -111484,8 +111374,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universes.ts",
-          "bytes": 4267,
-          "size": "4.2 KB"
+          "bytes": 4395,
+          "size": "4.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/rendered/categorical-action-0.svg",
@@ -112214,13 +112104,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/tannaka-krein-overview.jsonld",
-          "bytes": 835,
-          "size": "835 B"
+          "bytes": 965,
+          "size": "965 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/tannaka-krein-overview.md",
-          "bytes": 1223,
-          "size": "1.2 KB"
+          "bytes": 2403,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/tannaka-krein-overview.qa.json",
@@ -112229,8 +112119,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/tannaka-krein-overview.ts",
-          "bytes": 360,
-          "size": "360 B"
+          "bytes": 429,
+          "size": "429 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/tau-notation.jsonld",
@@ -112256,6 +112146,41 @@
           "path": "quantum-observable-universe/quantum-universes/topological-mass-formula.lean",
           "bytes": 6772,
           "size": "6.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/transcription-naturality-and-tannakian-comparison-proof.jsonld",
+          "bytes": 693,
+          "size": "693 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/transcription-naturality-and-tannakian-comparison-proof.md",
+          "bytes": 4313,
+          "size": "4.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/transcription-naturality-and-tannakian-comparison-proof.ts",
+          "bytes": 332,
+          "size": "332 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/transcription-naturality-and-tannakian-comparison.jsonld",
+          "bytes": 1219,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/transcription-naturality-and-tannakian-comparison.lean",
+          "bytes": 2661,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/transcription-naturality-and-tannakian-comparison.md",
+          "bytes": 4094,
+          "size": "4.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/transcription-naturality-and-tannakian-comparison.ts",
+          "bytes": 1157,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/unit-simplicity.jsonld",
@@ -114508,6 +114433,11 @@
           "size": "1.2 KB"
         },
         {
+          "path": "references/bartlett-rudolph-spekkens2007.json",
+          "bytes": 621,
+          "size": "621 B"
+        },
+        {
           "path": "references/bartlett2015.json",
           "bytes": 829,
           "size": "829 B"
@@ -114756,6 +114686,11 @@
           "path": "references/bieliavsky.json",
           "bytes": 637,
           "size": "637 B"
+        },
+        {
+          "path": "references/bigelow1999.json",
+          "bytes": 431,
+          "size": "431 B"
         },
         {
           "path": "references/bigelow2001.json",
@@ -115081,6 +115016,16 @@
           "path": "references/boutillier-detiliere-raschel2017.json",
           "bytes": 608,
           "size": "608 B"
+        },
+        {
+          "path": "references/bovier-eckhoff-gayrard-klein2002.json",
+          "bytes": 1334,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "references/bovier-eckhoff-gayrard-klein2004.json",
+          "bytes": 1406,
+          "size": "1.4 KB"
         },
         {
           "path": "references/bowen1979.json",
@@ -115658,6 +115603,11 @@
           "size": "769 B"
         },
         {
+          "path": "references/cooper-long1997.json",
+          "bytes": 501,
+          "size": "501 B"
+        },
+        {
           "path": "references/cooper-rivin1996.json",
           "bytes": 662,
           "size": "662 B"
@@ -115744,8 +115694,8 @@
         },
         {
           "path": "references/curtis-ingerman-morrow1998.json",
-          "bytes": 664,
-          "size": "664 B"
+          "bytes": 706,
+          "size": "706 B"
         },
         {
           "path": "references/czakon-gluza-hejczyk-2003.json",
@@ -116086,6 +116036,11 @@
           "path": "references/dousse2016ising.json",
           "bytes": 1364,
           "size": "1.3 KB"
+        },
+        {
+          "path": "references/doyle-snell1984.json",
+          "bytes": 1121,
+          "size": "1.1 KB"
         },
         {
           "path": "references/dragomir-tomassini2006.json",
@@ -116561,6 +116516,11 @@
           "path": "references/fortierbourque2023.json",
           "bytes": 739,
           "size": "739 B"
+        },
+        {
+          "path": "references/foster1924.json",
+          "bytes": 897,
+          "size": "897 B"
         },
         {
           "path": "references/foth2002.json",
@@ -117056,6 +117016,11 @@
           "path": "references/ghys2007.json",
           "bytes": 871,
           "size": "871 B"
+        },
+        {
+          "path": "references/giacomini-castro-ruiz-brukner2019.json",
+          "bytes": 622,
+          "size": "622 B"
         },
         {
           "path": "references/giambrone2014.json",
@@ -118108,6 +118073,11 @@
           "size": "1.1 KB"
         },
         {
+          "path": "references/kenyon-wilson2011.json",
+          "bytes": 1194,
+          "size": "1.2 KB"
+        },
+        {
           "path": "references/kenyon2002.json",
           "bytes": 496,
           "size": "496 B"
@@ -118463,6 +118433,11 @@
           "size": "873 B"
         },
         {
+          "path": "references/lack2004.json",
+          "bytes": 453,
+          "size": "453 B"
+        },
+        {
           "path": "references/lafont2003.json",
           "bytes": 522,
           "size": "522 B"
@@ -118551,6 +118526,11 @@
           "path": "references/lawrence-zagier-1999.json",
           "bytes": 1532,
           "size": "1.5 KB"
+        },
+        {
+          "path": "references/lawvere1963.json",
+          "bytes": 500,
+          "size": "500 B"
         },
         {
           "path": "references/lawvere1969.json",
@@ -118886,6 +118866,11 @@
           "path": "references/lyons-peres2016.json",
           "bytes": 549,
           "size": "549 B"
+        },
+        {
+          "path": "references/lyubashenko1995.json",
+          "bytes": 473,
+          "size": "473 B"
         },
         {
           "path": "references/macbeath1961.json",
@@ -119798,6 +119783,11 @@
           "size": "1.1 KB"
         },
         {
+          "path": "references/pareigis1971.json",
+          "bytes": 441,
+          "size": "441 B"
+        },
+        {
           "path": "references/parkinson2011.json",
           "bytes": 940,
           "size": "940 B"
@@ -120141,6 +120131,11 @@
           "path": "references/reid1991.json",
           "bytes": 1067,
           "size": "1.0 KB"
+        },
+        {
+          "path": "references/reidemeister1932.json",
+          "bytes": 863,
+          "size": "863 B"
         },
         {
           "path": "references/reshetikhin-turaev1990.json",
@@ -120863,6 +120858,11 @@
           "size": "1.0 KB"
         },
         {
+          "path": "references/toen-vaquie2009.json",
+          "bytes": 485,
+          "size": "485 B"
+        },
+        {
           "path": "references/toffoli1980.json",
           "bytes": 521,
           "size": "521 B"
@@ -120973,6 +120973,11 @@
           "size": "549 B"
         },
         {
+          "path": "references/ulbrich1990.json",
+          "bytes": 435,
+          "size": "435 B"
+        },
+        {
           "path": "references/vafa2005.json",
           "bytes": 421,
           "size": "421 B"
@@ -121003,6 +121008,11 @@
           "size": "526 B"
         },
         {
+          "path": "references/vandaele1998.json",
+          "bytes": 443,
+          "size": "443 B"
+        },
+        {
           "path": "references/vanderput-reversat2007.json",
           "bytes": 874,
           "size": "874 B"
@@ -121021,6 +121031,11 @@
           "path": "references/vanderveen2008cabling.json",
           "bytes": 920,
           "size": "920 B"
+        },
+        {
+          "path": "references/vanrietvelde-hohn-giroud-castro-ruiz2020.json",
+          "bytes": 699,
+          "size": "699 B"
         },
         {
           "path": "references/vasselli2014.json",
@@ -121539,8 +121554,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 134197,
-          "size": "131.1 KB"
+          "bytes": 135099,
+          "size": "131.9 KB"
         },
         {
           "path": "schema/subject-audiences.ts",

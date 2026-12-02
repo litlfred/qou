@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "4d2584862f24a15a7d79bbf1a37d907b9b8b0ad0ab1c4e3c45802371d4466b31",
-    "entries": 11987,
-    "bytes": 70241945
+    "sha256": "5748129f6f82387a70367cc8af278023203eae43956e803fa71a903a379377ac",
+    "entries": 11939,
+    "bytes": 70639019
   },
   "scopes": [
     {
@@ -12,17 +12,17 @@
       "kind": "platform",
       "path": "assets/js/search/_platform.json",
       "entries": 4,
-      "bytes": 2080
+      "bytes": 1930
     },
     {
       "id": "cat-harness",
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
       "entries": 8487,
-      "bytes": 19112514,
+      "bytes": 19113867,
       "index": {
         "path": "assets/js/search/cat-harness.idx.json",
-        "bytes": 52282750
+        "bytes": 52286811
       }
     },
     {
@@ -33,21 +33,14 @@
       "bytes": 236937
     },
     {
-      "id": "doc-ar-pl-knot-topology",
-      "kind": "document",
-      "path": "assets/js/search/doc-ar-pl-knot-topology.json",
-      "entries": 11,
-      "bytes": 19219
-    },
-    {
       "id": "doc-ar-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-ar-quantum-observable-universe.json",
-      "entries": 320,
-      "bytes": 7822560,
+      "entries": 323,
+      "bytes": 7907613,
       "index": {
         "path": "assets/js/search/doc-ar-quantum-observable-universe.idx.json",
-        "bytes": 23019718
+        "bytes": 23293381
       }
     },
     {
@@ -79,21 +72,14 @@
       "bytes": 238787
     },
     {
-      "id": "doc-en-pl-knot-topology",
-      "kind": "document",
-      "path": "assets/js/search/doc-en-pl-knot-topology.json",
-      "entries": 11,
-      "bytes": 19724
-    },
-    {
       "id": "doc-en-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
-      "entries": 305,
-      "bytes": 7859135,
+      "entries": 308,
+      "bytes": 7945217,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 23227040
+        "bytes": 23497218
       }
     },
     {
@@ -125,21 +111,14 @@
       "bytes": 236997
     },
     {
-      "id": "doc-es-pl-knot-topology",
-      "kind": "document",
-      "path": "assets/js/search/doc-es-pl-knot-topology.json",
-      "entries": 11,
-      "bytes": 19262
-    },
-    {
       "id": "doc-es-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-es-quantum-observable-universe.json",
-      "entries": 320,
-      "bytes": 7798022,
+      "entries": 323,
+      "bytes": 7883585,
       "index": {
         "path": "assets/js/search/doc-es-quantum-observable-universe.idx.json",
-        "bytes": 23422856
+        "bytes": 23692950
       }
     },
     {
@@ -171,21 +150,14 @@
       "bytes": 237042
     },
     {
-      "id": "doc-fr-pl-knot-topology",
-      "kind": "document",
-      "path": "assets/js/search/doc-fr-pl-knot-topology.json",
-      "entries": 11,
-      "bytes": 19333
-    },
-    {
       "id": "doc-fr-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-fr-quantum-observable-universe.json",
-      "entries": 320,
-      "bytes": 7806860,
+      "entries": 323,
+      "bytes": 7892417,
       "index": {
         "path": "assets/js/search/doc-fr-quantum-observable-universe.idx.json",
-        "bytes": 23385907
+        "bytes": 23679039
       }
     },
     {
@@ -217,21 +189,14 @@
       "bytes": 237831
     },
     {
-      "id": "doc-ru-pl-knot-topology",
-      "kind": "document",
-      "path": "assets/js/search/doc-ru-pl-knot-topology.json",
-      "entries": 11,
-      "bytes": 19620
-    },
-    {
       "id": "doc-ru-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-ru-quantum-observable-universe.json",
-      "entries": 320,
-      "bytes": 7887630,
+      "entries": 323,
+      "bytes": 7972366,
       "index": {
         "path": "assets/js/search/doc-ru-quantum-observable-universe.idx.json",
-        "bytes": 23029654
+        "bytes": 23280251
       }
     },
     {
@@ -263,21 +228,14 @@
       "bytes": 236413
     },
     {
-      "id": "doc-zh-pl-knot-topology",
-      "kind": "document",
-      "path": "assets/js/search/doc-zh-pl-knot-topology.json",
-      "entries": 11,
-      "bytes": 19094
-    },
-    {
       "id": "doc-zh-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-zh-quantum-observable-universe.json",
-      "entries": 320,
-      "bytes": 7752238,
+      "entries": 323,
+      "bytes": 7837964,
       "index": {
         "path": "assets/js/search/doc-zh-quantum-observable-universe.idx.json",
-        "bytes": 22952149
+        "bytes": 23228245
       }
     },
     {
@@ -306,10 +264,10 @@
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
       "entries": 1271,
-      "bytes": 1534379,
+      "bytes": 1533443,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 4722086
+        "bytes": 4717809
       }
     },
     {

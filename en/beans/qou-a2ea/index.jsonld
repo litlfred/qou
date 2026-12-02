@@ -11,14 +11,14 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T14:24:41Z",
-  "dcterms:modified": "2026-11-29T14:24:41Z",
+  "dcterms:modified": "2026-12-01T22:32:55Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-b86f/",
-    "dcterms:identifier": "qou-b86f",
-    "dcterms:title": "Divided-power translation: move ℝ / ℚ-field statements to a commutative ring R"
+    "@id": "../qou-ifwe/",
+    "dcterms:identifier": "qou-ifwe",
+    "dcterms:title": "Constructive strata & divided-power translation — isolate choice, Zorn, EM & noncomputable defs and move R/Q statements to CommRing R"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a2ea--dp-2-gmformalexp-state-expat-as-hiexp-a-over-r-%E2%84%9A.md"
   },
-  "dcterms:description": "QOU/LiftingDescent/GmFormalExp.lean proves exp(a t) = Σ aⁿtⁿ/n! over a ℚ-algebra K. Restate over A with a PD ideal using exp_eq_rescale_exp. Small."
+  "dcterms:description": "QOU/LiftingDescent/GmFormalExp.lean proves exp(a t) = Σ aⁿtⁿ/n! over a ℚ-algebra K. Restate over A with a PD ideal using exp_eq_rescale_exp. Small.\n\n\n- **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-parented from retired milestone `qou-b86f` onto unified milestone **`qou-ifwe`**."
 }

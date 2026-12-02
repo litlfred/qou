@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/21ca11278da8298b2a8238a6ea935dd88bb64f12",
-  "sourceCommitSha": "21ca11278da8298b2a8238a6ea935dd88bb64f12",
-  "sourceTree": "dfb3bf21e543b456a73577764ae2704df75a273d",
-  "sourceCommitAt": "2026-12-01T22:19:26+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/4247561f98cc29db2a8e08f35a415978860f7a5e",
+  "sourceCommitSha": "4247561f98cc29db2a8e08f35a415978860f7a5e",
+  "sourceTree": "cef9601fe3cdfc1a47bef2fdd563179c15ebee4a",
+  "sourceCommitAt": "2026-12-02T02:27:59+01:00",
   "sourceTreeDirty": false,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 47,
     "TranslationSource": 202,
     "GraphTypology": 20,
-    "QaAttestation": 1065,
+    "QaAttestation": 1070,
     "Subgraph": 22,
     "Tool": 281
   },
@@ -985,7 +985,7 @@
       "title": "Epic Continuity & Bidirectional Stall / Re-Entry Handover",
       "description": "Bidirectional Relay Continuity for multi-agent swarms and long-running QOU research/compute waves: write-ahead checkpointing of the parent epic (`qou-s028`) and `beans/notes/*` AT DISPATCH TIME (never waiting for post-merge, and never mutating claimed child executor beans) paired with the 5-step non-destructive takeover and returning-agent re-entry reconciliation via `scripts/swarm-handover-snapshot.py`.",
       "instructionsPath": "skills/local/epic-continuity-and-stall-handover.md",
-      "instructionLines": 119,
+      "instructionLines": 127,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
@@ -1177,7 +1177,7 @@
       "title": "`/swarm-sibling-launch` — Mandatory Sibling & Merge-Steward Launch Briefing",
       "description": "Mandatory pre-launch checklist and copy-paste prompt templates for any Swarm Manager / Coordinator spawning a Merge Steward or Coding / Proof / Prose / Compute Sibling on litlfred/qou. Ensures every launched sibling receives explicit pointers to .claude/skills/local/*.md, platform SDLC merge-queue / merge-train / merge-to-main processes, CPU throttling, one-voice external reader hygiene, two-step witness SHA stamping, qou-v0t8 contended-witness reversion, and branch / public-release safety fences from turn 0.",
       "instructionsPath": "skills/local/swarm-sibling-launch.md",
-      "instructionLines": 128,
+      "instructionLines": 129,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
@@ -1425,7 +1425,7 @@
       "title": "Calibration and fitting in QOU",
       "description": "\"QOU's instance of the fitting discipline: the model-by-default ruling, no fitting except CAL-1/2/3, the canonical derivation chain cheat sheet, and the ≈ convention with its surreal-equality form.\"",
       "instructionsPath": "skills/local/calibration-and-fitting.md",
-      "instructionLines": 430,
+      "instructionLines": 440,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
@@ -5944,6 +5944,24 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/bovier-eckhoff-gayrard-klein2002",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference bovier-eckhoff-gayrard-klein2002",
+      "description": "The bib-verification judgements recorded for reference bovier-eckhoff-gayrard-klein2002, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/bovier-eckhoff-gayrard-klein2002.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/bovier-eckhoff-gayrard-klein2004",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference bovier-eckhoff-gayrard-klein2004",
+      "description": "The bib-verification judgements recorded for reference bovier-eckhoff-gayrard-klein2004, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/bovier-eckhoff-gayrard-klein2004.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/boyd-vandenberghe-2004",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "bib-verification attestation: reference boyd-vandenberghe-2004",
@@ -6511,6 +6529,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/doyle-snell1984",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference doyle-snell1984",
+      "description": "The bib-verification judgements recorded for reference doyle-snell1984, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/doyle-snell1984.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/dubois-violette-todorov2018",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "bib-verification attestation: reference dubois-violette-todorov2018",
@@ -6769,6 +6796,15 @@
       "description": "The bib-verification judgements recorded for reference fischer2018, each pinned to the hash it attested.",
       "sourceKind": "bib-verification",
       "sourcePath": "test/attestations/bib-verification/reference/fischer2018.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/foster1924",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference foster1924",
+      "description": "The bib-verification judgements recorded for reference foster1924, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/foster1924.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -7759,6 +7795,15 @@
       "description": "The bib-verification judgements recorded for reference kegel2024, each pinned to the hash it attested.",
       "sourceKind": "bib-verification",
       "sourcePath": "test/attestations/bib-verification/reference/kegel2024.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/kenyon-wilson2011",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference kenyon-wilson2011",
+      "description": "The bib-verification judgements recorded for reference kenyon-wilson2011, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/kenyon-wilson2011.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -14785,7 +14830,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 24625,
+      "fileCount": 24628,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -14801,7 +14846,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/library"
       ],
       "description": "L1 source content: one directory per ingested document, and reference DATASETS (e.g. CODATA) whose values are addressable as {{ qou.library.<entry>.<slug> }}.",
-      "fileCount": 101184,
+      "fileCount": 101204,
       "inSubgraph": "https://litlfred.github.io/qou/directory/library"
     },
     {
@@ -14817,7 +14862,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 1532,
+      "fileCount": 1550,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -14851,7 +14896,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 12010,
+      "fileCount": 12020,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -14934,7 +14979,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 1065,
+      "fileCount": 1070,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -15089,7 +15134,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 5083,
+      "fileCount": 5092,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {

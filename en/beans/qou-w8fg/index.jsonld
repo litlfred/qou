@@ -11,14 +11,14 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-11-29T14:24:41Z",
-  "dcterms:modified": "2026-11-29T14:24:41Z",
+  "dcterms:modified": "2026-12-01T22:32:55Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-b86f/",
-    "dcterms:identifier": "qou-b86f",
-    "dcterms:title": "Divided-power translation: move ℝ / ℚ-field statements to a commutative ring R"
+    "@id": "../qou-ifwe/",
+    "dcterms:identifier": "qou-ifwe",
+    "dcterms:title": "Constructive strata & divided-power translation — isolate choice, Zorn, EM & noncomputable defs and move R/Q statements to CommRing R"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w8fg--dp-1-infrastructure-divided-power-structure-on-xax.md"
   },
-  "dcterms:description": "Blocker for everything that needs exp K or log F for a general series K, F (pdLog ∘ ℏ for ln q = Σ (n−1)! ℏ^[n]; exp of a cumulant series; Garoufalidis–Zagier exp(Σ z_k (24v)^k)). Today the toolkit handles these only as ODEs (moment_cumulant_ode). Check whether a newer Mathlib has DividedPowers on power-series ideals before building. Deliverable: a PD structure on X·I[[X]] or on (X) in A[[X]], with composition lemmas. MathlibExt."
+  "dcterms:description": "Blocker for everything that needs exp K or log F for a general series K, F (pdLog ∘ ℏ for ln q = Σ (n−1)! ℏ^[n]; exp of a cumulant series; Garoufalidis–Zagier exp(Σ z_k (24v)^k)). Today the toolkit handles these only as ODEs (moment_cumulant_ode). Check whether a newer Mathlib has DividedPowers on power-series ideals before building. Deliverable: a PD structure on X·I[[X]] or on (X) in A[[X]], with composition lemmas. MathlibExt.\n\n\n- **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-parented from retired milestone `qou-b86f` onto unified milestone **`qou-ifwe`**."
 }

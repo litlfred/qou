@@ -10,7 +10,7 @@
       "title": "Epic Continuity & Bidirectional Stall / Re-Entry Handover",
       "description": "Bidirectional Relay Continuity for multi-agent swarms and long-running QOU research/compute waves: write-ahead checkpointing of the parent epic (`qou-s028`) and `beans/notes/*` AT DISPATCH TIME (never waiting for post-merge, and never mutating claimed child executor beans) paired with the 5-step non-destructive takeover and returning-agent re-entry reconciliation via `scripts/swarm-handover-snapshot.py`.",
       "instructionsPath": "skills/local/epic-continuity-and-stall-handover.md",
-      "instructionLines": 119,
+      "instructionLines": 127,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true

@@ -15,7 +15,7 @@
   "dcterms:isPartOf": {
     "@id": "../qou-ifwe/",
     "dcterms:identifier": "qou-ifwe",
-    "dcterms:title": "Constructive strata: isolate choice, Zorn, excluded middle and noncomputable defs"
+    "dcterms:title": "Constructive strata & divided-power translation — isolate choice, Zorn, EM & noncomputable defs and move R/Q statements to CommRing R"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8h7w--noncomputable-defs-that-do-not-touch-r-or-c.md"

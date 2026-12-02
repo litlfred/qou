@@ -14,7 +14,17 @@
   "kind": "definition",
   "title": "Confined particle",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-q-step",
+    "papers/quantum-observable-universe/blocks/tbl-knot-particle-dictionary-table1-data",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon",
+    "papers/quantum-observable-universe/blocks/prop-brunnian-property-of-borromean",
     "papers/quantum-observable-universe/blocks/def-confinement-level"
+  ],
+  "cites": [
+    "references/kawauchi1996",
+    "references/bokut2001",
+    "references/kangleeleeoh2002"
   ],
   "tags": [
     "confinement",
