@@ -2658,3 +2658,4 @@ import QOU.Core.KinematicInertiaDispersion
 import QOU.Nuclear.LightNucleiV3BondDeficitClosedForm
 import QOU.Nuclear.FramingSpinOrbitBeltScaleBridge
 import QOU.MassTheory.DiagonalInsertionExpansionCommRing
+import QOU.Nuclear.NeutronProtonIsospinTwoRowBridge
