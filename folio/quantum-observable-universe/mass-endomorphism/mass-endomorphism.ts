@@ -170,6 +170,8 @@ export default chapter({
         "complex-volume-intro",
         "binding-qbeta-complex-volume",
         "volume-function-polarization-scope",
+        "q-tetrahedron-algebra-leonard-hinge-bridge",
+        "q-tetrahedron-algebra-leonard-hinge-bridge-proof",
         "channel-rotation-askey-lit",
         "whipple-rotation-intertwining",
         "complex-volume-character-variety-path",
