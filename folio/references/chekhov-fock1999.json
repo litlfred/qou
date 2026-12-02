@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chekhov-fock1999",
+  "type": "article-journal",
+  "title": "Quantum Teichmüller spaces",
+  "author": [
+    {
+      "family": "Chekhov",
+      "given": "Leonid O."
+    },
+    {
+      "family": "Fock",
+      "given": "Vladimir V."
+    }
+  ],
+  "container-title": "Theoretical and Mathematical Physics",
+  "volume": "120",
+  "issue": "3",
+  "page": "1245-1259",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02557246",
+  "URL": "https://arxiv.org/abs/math/9908165",
+  "note": "arXiv:math/9908165, Theor. Math. Phys. 120 (1999) 1245-1259. Constructs the non-commutative multiplicative shear/cross-ratio q-Weyl algebra on ideal triangulations and its flip automorphisms via the non-compact quantum dilogarithm."
+}

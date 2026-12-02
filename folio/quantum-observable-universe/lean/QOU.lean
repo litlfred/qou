@@ -2647,3 +2647,4 @@ import QOU.Transcendental.BraidKnotOctonion.LinkingCount
 import QOU.Transcendental.BraidKnotOctonion.SeifertSystem
 import QOU.Transcendental.BraidKnotOctonion.UnknotReal
 import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal
+import QOU.Nuclear.TetrahedronEdgeQWeylBridge
