@@ -3481,6 +3481,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bressler-nest-tsygan2002a" },
   { id: "cautis-kamnitzer-morrison2014" },
   { id: "morrison-peters-snyder2017" },
+  // ── FCC nuclear lattice, Watson triple integrals, & resistor-network lattice Green's functions (2026-12-02) ──
+  { id: "cook-dallacasa1987" },
+  { id: "watson1939-triple" },
+  { id: "cserti2000" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
