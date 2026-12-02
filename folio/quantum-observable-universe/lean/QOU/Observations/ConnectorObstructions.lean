@@ -46,7 +46,7 @@ or at its image under `ρ : B₃ →* SL(2, ℤ)`, or generically over a group.
   identity in the group `B₃` of `ConnectorVol41Chain`; the two files use different carriers
   (lists vs. the presented group), so it is restated here rather than imported.
 
-No real number enters except in the mass-rule corollary; no measured value, no `q₀`.
+No real number enters anywhere in this file; no measured value, no `q₀`.
 -/
 
 namespace QOU.Observations.ConnectorObstructions
@@ -258,15 +258,18 @@ theorem triangle_rule_factors {A : Type*} [AddCommGroup A] [NoZeroSMulDivisors �
   have h := congrArg Multiplicative.toAdd (hom_eq_expSum (homOfTriangle f htri) x)
   simpa [homOfTriangle] using h
 
-/-- **Corollary (Item 5).** A mass rule `m a / m b = exp f(a b⁻¹)` with `f` triangle
-consistent forces `m μ = m e`. Conjugation invariance of `f` is not even needed. -/
-theorem ratio_rule_mass_eq (m : B3 → ℝ) (f : B3 → ℝ)
+/-- **Corollary (Item 5, generic field & exponential-like map).** Over any field `K` and
+2-torsion-free abelian group `A`, any mass rule `m a / m b = E (f (a b⁻¹))` with `E 0 = 1`
+and `f : B₃ → A` triangle-consistent forces `m μ = m e`. Conjugation invariance of `f` is
+not even needed. -/
+theorem ratio_rule_mass_eq {K A : Type*} [Field K] [AddCommGroup A] [NoZeroSMulDivisors ℕ A]
+    (m : B3 → K) (f : B3 → A) (E : A → K) (hE0 : E 0 = 1)
     (htri : ∀ a b c : B3, f (a * b⁻¹) + f (b * c⁻¹) = f (a * c⁻¹))
-    (hm : ∀ a b : B3, m a / m b = Real.exp (f (a * b⁻¹))) (he : m e ≠ 0) : m μ = m e := by
+    (hm : ∀ a b : B3, m a / m b = E (f (a * b⁻¹))) (he : m e ≠ 0) : m μ = m e := by
   have hg : f (μ * e⁻¹) = 0 := by
     rw [triangle_rule_factors f htri, ← g, expSum_g, zero_smul]
   have := hm μ e
-  rw [hg, Real.exp_zero, div_eq_one_iff_eq he] at this
+  rw [hg, hE0, div_eq_one_iff_eq he] at this
   exact this
 
 /-! ### `SL(2, ℤ)` invariants -/

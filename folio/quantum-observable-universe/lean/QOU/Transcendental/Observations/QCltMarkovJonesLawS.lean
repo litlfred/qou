@@ -1,4 +1,4 @@
-import QOU.Observations.QCltMarkovJonesPositivity
+import QOU.Transcendental.Observations.QCltMarkovJonesPositivity
 
 /-!
 # The law of `S_n` in `TL_{n+1}(δ)` is the spin-chain law, at the Jones parameter

@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-01T21:28:00.485512+00:00",
-  "commitSha": "21ca11278da8298b2a8238a6ea935dd88bb64f12",
+  "computedAt": "2026-12-02T05:47:47.526564+00:00",
+  "commitSha": "5d6f01384e348e4554db099e0284dc27fe306067",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "34ae06f91d9a",
-  "scriptCommitSha": "47465a0e3cc98cd5d0416de605717c23773b55bb",
+  "scriptHash": "39d5b91d2873",
+  "scriptCommitSha": "5d6f01384e348e4554db099e0284dc27fe306067",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -197,6 +197,14 @@
         "basis_excerpt": "Comprehensive mass/binding table",
         "gloss": "no corpus artefact classifies this row yet"
       },
+      "tetrahedral_3d_simplicial": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "computations/probes/tetrahedral_3d_electrical_stokes_binding_table_probe.py",
+        "basis_excerpt": "free_parameters = 0",
+        "gloss": "zero-fit 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial network anchored strictly at (m_e, q_0); conditional on the 3-strand vertex port-sharing cap min(1, 3/deg(v)) and the linear spectral measure q_0 * M_1(q_0^{-1})"
+      },
       "charge_Q": {
         "status": "Derived",
         "derivation_status": "derived",
@@ -365,6 +373,14 @@
         "basis_excerpt": "theorem resolvent_convex",
         "gloss": "grazing attraction U'_eff(0) < 0 to hard-core repulsion F_rebound(y) > 0 sign flip derived from resolvent_convex; laboratory MeV crossover open"
       },
+      "high_energy_folding_rebound": {
+        "status": "Derived",
+        "derivation_status": "derived",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Core/ElectricalFoldingRebound.lean",
+        "basis_excerpt": "theorem qTetrahedron_hinge_yekutieli_stokes",
+        "gloss": "q-tetrahedron hinge-fold non-abelian Yekutieli Stokes energy DeltaE_hinge(q) = 128(q - q^-1)^2/(q + q^-1)^4, directional stiffening (S_perp = 3/2, S_wing = 4/3, S_par = 1), and two-stage fold-then-rebound dichotomy e_fold^2 = 1 - DeltaE_fold/E_cm derived; MeV fold unit open"
+      },
       "proton_polarizability_signs": {
         "status": "Derived",
         "derivation_status": "derived",
@@ -408,9 +424,9 @@
     },
     "counts": {
       "Calibration": 3,
-      "Derived": 12,
+      "Derived": 13,
       "Selected": 4,
-      "Conditional": 14,
+      "Conditional": 15,
       "Unclassified": 6
     }
   },

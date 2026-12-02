@@ -76,6 +76,8 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/mtower-colour-fidelity.witness.json", "§3.2a (derived colour-fidelity tower, provisional)"),
     ("computations/mtower-diagnostics.witness.json", "§3.2a diagnostic routes (unscored)"),
     ("computations/obs/collision_and_network_predictions_scorecard.witness.json", "§2, §3.7a–c"),
+    ("computations/probes/high-energy-folding-rebound.witness.json", "§2, §3.7b"),
+    ("computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json", "§2, §3.2c, §3.4b, §3.5b, §3.7a, §4, §5.1"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -392,6 +394,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     cf = loaded["computations/mtower-colour-fidelity.witness.json"]["data"]
     dg = loaded["computations/mtower-diagnostics.witness.json"]["data"]
     cn = loaded["computations/obs/collision_and_network_predictions_scorecard.witness.json"]["data"]
+    hf = loaded["computations/probes/high-energy-folding-rebound.witness.json"]["data"]
+    t3d = loaded["computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -577,6 +581,77 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| {b_label} | `{len(sub)}` | `{pos_b}/{len(sub)} (100%)` | "
             f"`{_fmt_fixed(_mean(b_rels) * HUNDRED, 2)}%` | `{_fmt_fixed(_median(b_rels) * HUNDRED, 2)}%` | "
             f"`{_fmt_ppq(_median(b_rels))}` | `{_fmt_fixed(bpa_pred, 3)}` | `{_fmt_fixed(bpa_exp, 3)}` |"
+        )
+
+    # ── Zero-Fit 3D q-Tetrahedral Simplicial Network (3.2c) ───────────────────
+    t3d_bands = t3d["ame2020_band_comparison_2542"]
+    t3d_all2548 = t3d["ame2020_all_measured_2548"]
+    t3d_bench = t3d["representative_benchmarks_10"]
+    t3d_qbeta = t3d["downstream_composite_qbeta_1009"]
+    t3d_qalpha = t3d["downstream_derived_qalpha_1051"]
+    t3d_fusion = t3d["downstream_fusion_12_reactions"]
+    t3d_scales = t3d["derived_scales_from_me_q0"]
+
+    t3d_band_specs = [
+        ("Very Low-$A$ ($2\\text{--}16$)", "A_2_to_16"),
+        ("Low/Mid-$A$ ($17\\text{--}56$)", "A_17_to_56"),
+        ("High-$A$ Med ($57\\text{--}150$)", "A_57_to_150"),
+        ("Very High-$A$ ($\\ge 151$)", "A_ge_151"),
+        ("**All Table-3.2b ($A \\ge 2$)**", "All_measured_A_ge_2"),
+    ]
+    binding_3d_band_rows: list[str] = []
+    for t_lbl, t_key in t3d_band_specs:
+        tb = t3d_bands[t_key]
+        cnt = int(tb["count"])
+        m_1d = _m(tb["mean_abs_rel_err_1d"])
+        m_b = _m(tb["mean_abs_rel_err_3d_beta"])
+        med_b = _m(tb["median_abs_rel_err_3d_beta"])
+        w10_b = int(tb["within_10pct_3d_beta"])
+        m_c = _m(tb["mean_abs_rel_err_3d_cas"])
+        med_c = _m(tb["median_abs_rel_err_3d_cas"])
+        w10_c = int(tb["within_10pct_3d_cas"])
+        bpa_b = _m(tb["mean_B_over_A_3d_beta_MeV"])
+        bpa_e = _m(tb["mean_B_over_A_exp_MeV"])
+        binding_3d_band_rows.append(
+            f"| {t_lbl} | `{cnt}` | `{_fmt_fixed(m_1d * HUNDRED, 2)}%` | "
+            f"`{_fmt_fixed(m_b * HUNDRED, 2)}%` / `{_fmt_fixed(med_b * HUNDRED, 2)}%` (`{w10_b}/{cnt}` $\\le 10\\%$) | "
+            f"`{_fmt_fixed(m_c * HUNDRED, 2)}%` / `{_fmt_fixed(med_c * HUNDRED, 2)}%` (`{w10_c}/{cnt}` $\\le 10\\%$) | "
+            f"`{_fmt_ppq(med_b)}` | `{_fmt_fixed(bpa_b, 3)}` vs `{_fmt_fixed(bpa_e, 3)}` |"
+        )
+    cnt_2548 = int(t3d_all2548["count"])
+    m2548_1d = _m(t3d_all2548["mean_abs_rel_err_1d"])
+    m2548_b = _m(t3d_all2548["mean_abs_rel_err_3d_beta"])
+    med2548_b = _m(t3d_all2548["median_abs_rel_err_3d_beta"])
+    w10_2548_b = int(t3d_all2548["within_10pct_3d_beta"])
+    m2548_c = _m(t3d_all2548["mean_abs_rel_err_3d_cas"])
+    med2548_c = _m(t3d_all2548["median_abs_rel_err_3d_cas"])
+    w10_2548_c = int(t3d_all2548["within_10pct_3d_cas"])
+    binding_3d_band_rows.append(
+        f"| **All AME2020 Measured ($A \\ge 2$, incl. ${{}}^3\\mathrm{{He}}, {{}}^4\\mathrm{{He}}$)** | `{cnt_2548}` | "
+        f"`{_fmt_fixed(m2548_1d * HUNDRED, 2)}%` | "
+        f"`{_fmt_fixed(m2548_b * HUNDRED, 2)}%` / `{_fmt_fixed(med2548_b * HUNDRED, 2)}%` (`{w10_2548_b}/{cnt_2548}` $\\le 10\\%$) | "
+        f"**`{_fmt_fixed(m2548_c * HUNDRED, 2)}%` / `{_fmt_fixed(med2548_c * HUNDRED, 2)}%`** (**`{w10_2548_c}/{cnt_2548}`** $\\le 10\\%$) | "
+        f"`{_fmt_ppq(med2548_c)}` | {_st('tetrahedral_3d_simplicial')} |"
+    )
+
+    binding_3d_bench_rows: list[str] = []
+    t3d_bench_by_zn: dict[tuple[int, int], dict[str, Any]] = {}
+    for br in t3d_bench:
+        z_b, n_b, a_b = int(br["Z"]), int(br["N"]), int(br["A"])
+        t3d_bench_by_zn[(z_b, n_b)] = br
+        sc = br["simplicial_counts"]
+        l1 = br["legacy_1d_chain"]
+        b3 = br["zero_fit_3d_tetrahedral_beta_coulomb"]
+        c3 = br["zero_fit_3d_tetrahedral_casimir_coulomb"]
+        am = br["COMPARISON_AME2020"]
+        binding_3d_bench_rows.append(
+            f"| `{br['nuclide']}` `({z_b},{n_b},{a_b})` | "
+            f"`({sc['E_edges']},{sc['F_two_facets']},{sc['T_tetrahedra']},{sc['H_hinges']},{sc['beta_1_cycles']})` | "
+            f"`{_fmt_fixed(_m(l1['pred_over_meas']), 4)}` (`{_fmt_fixed(_m(l1['rel_err']) * HUNDRED, 2, signed=True)}%`) | "
+            f"`{_fmt_fixed(_m(b3['B_pred_MeV']), 3)}` (`{_fmt_fixed(_m(b3['rel_err']) * HUNDRED, 2, signed=True)}%`) | "
+            f"`{_fmt_fixed(_m(c3['B_pred_MeV']), 3)}` (`{_fmt_fixed(_m(c3['rel_err']) * HUNDRED, 2, signed=True)}%`) | "
+            f"`{_fmt_fixed(_m(am['B_exp_MeV']), 3)}` | "
+            f"`{_fmt_fixed(_m(b3['B_over_B2H_unit_free']), 3)}` vs `{_fmt_fixed(_m(am['B_exp_over_B2H_unit_free']), 3)}` |"
         )
 
     # ── Elementary / Hadron table (3.1a) ──────────────────────────────────────
@@ -992,6 +1067,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| {bb_lbl} | `{len(sub)}` | `{exo}/{len(sub)}` | `{_fmt_fixed(_mean(rels) * HUNDRED, 1)}%` | "
             f"`{_fmt_fixed(_median(rels) * HUNDRED, 1)}%` | `{_fmt_ppq(_median(rels))}` | {bb_diag} |"
         )
+    t3d_qb_b = t3d_qbeta["zero_fit_3d_beta_coulomb"]
+    t3d_qb_n = int(t3d_qbeta["n_composite_transitions"])
+    beta_band_rows.append(
+        f"| **3D $q$-Tetrahedral Simplicial ($A \\ge 2$, $\\beta$-gap)** | `{t3d_qb_n}` | "
+        f"`{int(t3d_qb_b['exothermic'])}/{t3d_qb_n}` | `{_fmt_fixed(_m(t3d_qb_b['mean_abs_rel_err']) * HUNDRED, 1)}%` | "
+        f"**`{_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}%`** | "
+        f"`{_fmt_ppq(_m(t3d_qb_b['median_abs_rel_err']))}` | "
+        f"{_st('tetrahedral_3d_simplicial')}: 3D Coulomb + Wigner quartet symmetry cuts median error from `92.7%` to `59.9%`; discrete shell steps remain |"
+    )
 
     # ── Category 5: Alpha-decay Gamow WKB & 1,051 derived Q_alpha ────────────
     alpha_gamow_rows: list[str] = []
@@ -1085,6 +1169,26 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"Med `{_fmt_fixed(_median(rels_ch) * HUNDRED, 1)}%` (Mean `{_fmt_fixed(_mean(rels_ch) * HUNDRED, 1)}%`) | "
         f"`{_fmt_ppq(_median(rels_ch))}` | Chain ${{}}^4\\mathrm{{He}}$ (extrapolated) = `{_fmt_fixed(b_he4_chain, 2)} MeV`; "
         f"one $\\alpha$-line slope for every pair, so $Q_\\alpha$ is constant (`AlphaQInheritance.lean`) |"
+    )
+    t3d_qa_b = t3d_qalpha["self_consistent_3d_beta_coulomb"]
+    t3d_qa_m = t3d_qalpha["self_consistent_3d_belt_occlusion"]
+    t3d_kink = t3d_qalpha["doubly_magic_82_126_shell_kink"]
+    t3d_qa_n = int(t3d_qalpha["n_alpha_emitters"])
+    alpha_derived_rows.append(
+        f"| **3D $q$-Tetrahedral Simplicial, smooth hinges ($A \\ge 6$, $\\beta$-gap)** | `N = {t3d_qa_n}` | "
+        f"**`{int(t3d_qa_b['exothermic'])}/{t3d_qa_n}`** | "
+        f"Med `{_fmt_fixed(_m(t3d_qa_b['median_Q_pred_MeV']), 2)}` vs `{_fmt_fixed(_m(t3d_qalpha['median_Q_exp_MeV']), 2)} MeV` | "
+        f"Med `{_fmt_fixed(_m(t3d_qa_b['median_abs_rel_err']) * HUNDRED, 1)}%` (Mean `{_fmt_fixed(_m(t3d_qa_b['mean_abs_rel_err']) * HUNDRED, 1)}%`) | "
+        f"`{_fmt_ppq(_m(t3d_qa_b['median_abs_rel_err']))}` | "
+        f"{_st('tetrahedral_3d_simplicial')}: lifts self-consistent exothermic count from `0` (1D chain) to `{int(t3d_qa_b['exothermic'])}`; smooth hinges invert `82/126` kink |"
+    )
+    alpha_derived_rows.append(
+        f"| **3D $q$-Tetrahedral + Equatorial Belt Folding (`28,50,82,126`)** | `N = {t3d_qa_n}` & `212Po` | "
+        f"**`{int(t3d_qa_m['exothermic'])}/{t3d_qa_n}`** (`212Po`: **Yes**) | "
+        f"`212Po`: **`+{_fmt_fixed(_m(t3d_kink['212Po_Q_alpha_belt_sharp_MeV']), 2)}`** vs `+{_fmt_fixed(_m(t3d_kink['212Po_Q_alpha_AME_MeV']), 2)} MeV` | "
+        f"`212Po`: **`-6.9%`** (sharp hoop `26 w_h = +{_fmt_fixed(_m(t3d_kink['belt_bonus_208Pb_sharp_MeV']), 2)} MeV`) | "
+        f"`{_fmt_ppq(abs(_m(t3d_kink['212Po_Q_alpha_belt_sharp_MeV']) - _m(t3d_kink['212Po_Q_alpha_AME_MeV'])) / _m(t3d_kink['212Po_Q_alpha_AME_MeV']))}` | "
+        f"{_st('tetrahedral_3d_simplicial')}: closed $m_K=2(K+1)$ hoop locks `208Pb` (`-4.75 MeV` stable) while loose $\\alpha$-corner in `212Po` (`v=2 < m_K`) restores `+8.44 MeV` kink; bulk `2,542` improves to `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['mean_abs_rel_err_3d_belt']) * HUNDRED, 2)}%` |"
     )
 
     part_c_by_nuc = {h["nuclide"]: h for h in ad["part_c_derived_qalpha_benchmark"]["heavy_emitters"]}
@@ -1183,6 +1287,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"{_st('fusion_12rxn_signs')} (`taitQ_table`), continuous pull {_ag('fusion_12rxn_signs', None)}: `3` $Q=0$ ties on saturated $t+t, {{}}^3\\mathrm{{He}}+{{}}^3\\mathrm{{He}}, p+{{}}^6\\mathrm{{Li}}$ need per-channel bond weights (**Open**) |"
         ),
         (
+            f"| 3D $q$-tetrahedral simplicial `12`-reaction fusion $Q$-values ($\\beta$-gap) | "
+            f"`{int(t3d_fusion['exothermic_3d_beta'])} / {int(t3d_fusion['n_reactions'])}` exothermic (`d+t`: `+{_fmt_fixed(_m(t3d_fusion['reactions'][0]['Q_pred_3d_MeV']), 2)} MeV`, `d+3He`: `+{_fmt_fixed(_m(t3d_fusion['reactions'][3]['Q_pred_3d_MeV']), 2)} MeV`, `d+d->4He+γ`: `+{_fmt_fixed(_m(t3d_fusion['reactions'][11]['Q_pred_3d_MeV']), 2)} MeV`) | "
+            f"`12 / 12` exothermic (`17.59`, `18.35`, `23.85 MeV` `AME2020`) | "
+            f"**`11 / 12` signs**, median $\\|\\Delta Q\\|/Q = {_fmt_fixed(_m(t3d_fusion['median_abs_rel_err_Q']) * HUNDRED, 1)}\\%$ (mean `{_fmt_fixed(_m(t3d_fusion['mean_abs_rel_err_Q']) * HUNDRED, 1)}%`); resolves $t+t$ (`+{_fmt_fixed(_m(t3d_fusion['reactions'][4]['Q_pred_3d_MeV']), 2)} MeV`) & ${{}}^3\\mathrm{{He}}+{{}}^3\\mathrm{{He}}$ (`+{_fmt_fixed(_m(t3d_fusion['reactions'][5]['Q_pred_3d_MeV']), 2)} MeV`) ties | "
+            f"{_st('tetrahedral_3d_simplicial')}, continuous pull {_ag('tetrahedral_3d_simplicial', None)}: compact 6-site octahedron overbinds halo ${{}}^6\\mathrm{{Li}}$ ($S_d = +{_fmt_fixed(_m(t3d_fusion['Sd_6Li_pred_MeV']), 2)}$ vs `+{_fmt_fixed(_m(t3d_fusion['Sd_6Li_AME2020_MeV']), 2)} MeV`, flipping $p+{{}}^6\\mathrm{{Li}}$) |"
+        ),
+        (
             f"| `d + d` mirror branch split $Q(d+d\\to t+p) - Q(d+d\\to {{}}^3\\mathrm{{He}}+n)$ | "
             f"`+{_fmt_fixed(dq_dd_fcc, 4)} MeV` ($R_{{3\\mathrm{{He}}}}^{{\\mathrm{{FCC}}}} = {_fmt_fixed(r3he_fcc, 4)}\\;\\mathrm{{fm}}$); `2 : 1` vs $3\\text{{--}}3$ | "
             f"`+{_fmt_fixed(dq_dd_ame, 5)} ± {_fmt_fixed(dq_dd_unc, 5)} MeV`; ratio `{_fmt_fixed(mir_33_dd, 6)}` | "
@@ -1218,6 +1329,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     g8_dex = _m(be8["log10_Gamma_WKB_over_exp_dex"])
     g8_pull = _m(be8["Gamma_pull_sigma"])
     g8_s_emp = _m(be8["empirical_2alpha_preformation_ratio"])
+    hf_stokes = hf["q_tetrahedron_yekutieli_stokes_folding"]["cayley_so2_hinge_fold"]
+    hf_stiff_q0 = hf["rayleigh_pleating_stiffening"]["chiral_q0_K4_hinge_pleat"]
+    hf_pp = hf["fold_then_rebound_staircase_and_nn_threshold"]["pp_to_pp_pi0_threshold_comparison"]
+    de_hinge_q0 = _m(hf_stokes["delta_E_hinge_q0"])
+    s_perp_q0_val = _m(hf_stiff_q0["stiffening_ratio_normal_q0"])
+    tlab_pp_pi0 = _m(hf_pp["T_lab_threshold_MeV"])
 
     collision_rebound_rows = [
         (
@@ -1233,6 +1350,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$\\delta({{}}^1S_0) = 0$ crossover at $E_{{\\mathrm{{lab}}}} \\approx 250\\;\\mathrm{{MeV}}$ ($r_c \\approx 0.45\\;\\mathrm{{fm}}$, Nijmegen PWA) | "
             f"**Attraction-to-repulsion sign flip matches** (`resolvent_convex`) | "
             f"{_st('nn_1s0_rebound_sign')} (sign flip), continuous pull {_ag('nn_1s0_rebound_sign', None)}; **Potential Prediction (Open MeV / fm crossover scale)** |"
+        ),
+        (
+            f"| High-energy $\\Delta_q^3 \\to \\Delta_q^2$ hinge folding, na-Stokes cost & stiffened rebound | "
+            f"$\\Delta E_{{\\mathrm{{hinge}}}}(q_0) = {_fmt_fixed(de_hinge_q0, 4)}$; $K_4 \\to (1,2,2)$ stiffening $S_\\perp = 3/2$, $S_{{\\mathrm{{wing}}}} = 4/3$ ($S_\\perp(q_0) = {_fmt_fixed(s_perp_q0_val, 4)}$); $e_{{\\mathrm{{fold}}}}^2 = 1 - \\Delta E/E_{{\\mathrm{{cm}}}}$ | "
+            f"$pp \\to pp\\pi^0$ onset $T_{{\\mathrm{{lab}}}}^{{\\mathrm{{th}}}} = {_fmt_fixed(tlab_pp_pi0, 2)}\\;\\mathrm{{MeV}}$ ($\\eta = 1$ below, $0 < e^2 < 1$ + stiff core above, PDG/Nijmegen) | "
+            f"**Threshold dichotomy & stiffened rebound match** (`qTetrahedron_hinge_yekutieli_stokes`) | "
+            f"{_st('high_energy_folding_rebound')} (na-Stokes & $4/3\\times$–$3/2\\times$ stiffening), continuous pull {_ag('high_energy_folding_rebound', None)}; **Potential Prediction (Open MeV fold unit)** |"
         ),
         (
             f"| Proton static electric & magnetic polarizabilities $(\\alpha_E^{{(p)}}, \\beta_M^{{(p)}})$ | "
@@ -1336,6 +1460,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ("dd_mirror_split_fcc", "$d+d$ split", dq_dd_pull),
         ("nn_scatt_sign_dichotomy", "$a_t/a_s$ signs", None),
         ("nn_1s0_rebound_sign", "${}^1S_0$ flip", None),
+        ("high_energy_folding_rebound", "$\\Delta_q^3$ fold+reb.", None),
         ("proton_polarizability_signs", "$\\alpha_E,\\beta_M > 0$", None),
         ("be8_wkb_width", "$\\Gamma({}^8\\mathrm{Be})$", g8_pull),
         ("network_cycle_rank_jump", "$[2]_q^{\\beta_1}$ jump", None),
@@ -1369,12 +1494,20 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         (
             # Owner card 2026-12-01 ("Drop K_A headline (Rec.)"): the selected K_A cell is not a headline; it stays a
             # scoped, Selected exhibit in Table 3.2a.
-            f"| **2. Binding Energy** ($A \\ge 2$) | 1D Q-CLT ($A \\ge 2$); the $A \\le 4$ models are in Table 3.2a | "
+            f"| **2. Binding Energy** ($A \\ge 2$, 1D Q-CLT) | 1D Q-CLT ($A \\ge 2$); the $A \\le 4$ models are in Table 3.2a | "
             f"`{len(nuclide_records)}` (Q-CLT) | `{_fmt_fixed(_mean(all_b_rels) * HUNDRED, 1)}%` (Q-CLT) | "
             f"`{_fmt_fixed(_median(all_b_rels) * HUNDRED, 1)}%` (Q-CLT) | `{_fmt_ppq(_median(all_b_rels))}` | "
             f"`0 / {len(nuclide_records)}` | `0 / {len(nuclide_records)}` | "
             f"**$A \\ge 5$ underbound `~69%`**; $A \\le 4$: see Table 3.2a (the $K_A$ rows there start from a selected cell and are not a headline) | "
-            f"**Not at `1 ppQ`** | {_status('hecke_1d_chain')} (1D Q-CLT proxy); Open saturation ($A \\ge 5$) |"
+            f"**Not at `1 ppQ`** | {_status('hecke_1d_chain')} (1D Q-CLT proxy); superseded by 3D simplicial row below |"
+        ),
+        (
+            f"| **2b. Binding Energy** ($A \\ge 2$, 3D $q$-Tetrahedral) | Zero-fit 3D FCC $q$-tetrahedral + TV hinge simplicial network (Table 3.2c) | "
+            f"`{cnt_2548}` (`AME2020`) | `{_fmt_fixed(m2548_b * HUNDRED, 2)}%` ($\\beta$-gap) / **`{_fmt_fixed(m2548_c * HUNDRED, 2)}%`** (Casimir) | "
+            f"`{_fmt_fixed(med2548_b * HUNDRED, 2)}%` ($\\beta$-gap) / **`{_fmt_fixed(med2548_c * HUNDRED, 2)}%`** (Casimir) | `{_fmt_ppq(med2548_c)}` | "
+            f"`0 / {cnt_2548}` | `0 / {cnt_2548}` | "
+            f"**`{w10_2548_b}/{cnt_2548}` (`83.2%`) $\\le 10\\%$ ($\\beta$-gap); `{w10_2548_c}/{cnt_2548}` (`90.7%`) $\\le 10\\%$ (Casimir)** (`2H +2.4%`, `4He -4.4%`, `208Pb -3.7%`, `238U -0.07%`) | "
+            f"**Not at `1 ppQ`** | {_status('tetrahedral_3d_simplicial')} (3-strand port cap & $q_0\\mathcal{{M}}_1(q_0^{{-1}})$ measure); shell closures open |"
         ),
         (
             f"| **3. Charge, $\\alpha_{{\\mathrm{{EM}}}}$, $R_\\infty$ & Geometry** | $Q$, $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Form B/C & Seifert), $R_\\infty h c$, Coulomb (`8`), VSEPR (`7`) | `22` | "
@@ -1401,11 +1534,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**Not at `1 ppQ`** | WKB/MJ at measured $Q_\\alpha^{{\\mathrm{{AME}}}}$ (input, not derived); Open heavy $Q_\\alpha$ |"
         ),
         (
-            f"| **6. Collisions, Fusion & Networks** | BBN $A=5,8$ gaps, `12` fusion rxns, $d+d$ split, $NN$ rebound/polariz., $\\Gamma({{}}^8\\mathrm{{Be}})$, $[2]_q^{{\\beta_1}}$, $q_N$ | `12` (10 structural, 2 quant.) | "
+            f"| **6. Collisions, Fusion & Networks** | BBN $A=5,8$ gaps, `12` fusion rxns, $d+d$ split, $NN$ rebound/$\\Delta_q^3$ fold/polariz., $\\Gamma({{}}^8\\mathrm{{Be}})$, $[2]_q^{{\\beta_1}}$, $q_N$ | `13` (11 structural, 2 quant.) | "
             f"`{_fmt_fixed(abs(dq_dd_rel) * HUNDRED, 1)}%` ($d+d$ FCC), `{_fmt_fixed(g8_dex, 2, signed=True)} dex` ($\\Gamma({{}}^8\\mathrm{{Be}})$) | "
             f"`0` ($A=5,8$ gaps & `2:1` ratio); `9/12` rxn signs | `{_fmt_ppq(dq_dd_rel)}` ($d+d$ FCC) | "
             f"`0 / 2` quant. (`2/2` BBN gaps & `9/12` signs exact) | `0 / 2` quant. | "
-            f"**Exact** $A=5,8$ BBN gaps, `9/12` fusion signs (`0` false pos.), $a_t > 0 > a_s$, ${{}}^1S_0$ flip, $\\alpha_E,\\beta_M > 0$, $[2]_{{q_0}}^3 > 8$, $q_N = {_fmt_fixed(qn_dec, 4)}$; MeV/fm/RG scales open | "
+            f"**Exact** $A=5,8$ BBN gaps, `9/12` fusion signs (`0` false pos.), $a_t > 0 > a_s$, ${{}}^1S_0$ flip, $\\Delta_q^3$ na-Stokes fold (`3/2x`–`4/3x`), $\\alpha_E,\\beta_M > 0$, $[2]_{{q_0}}^3 > 8$, $q_N = {_fmt_fixed(qn_dec, 4)}$; MeV/fm/RG scales open | "
             f"**Not at `1 ppQ`** (topological signs exact; dimensional scales open) | {_group(cat6_pairs)} |"
         ),
     ]
@@ -1413,10 +1546,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _derived_within(cat1_pairs, 6),
         f"`0 / {len(nuclide_records)}`",
         f"`0 / {len(nuclide_records)}`",
+        f"`0 / {cnt_2548}`",
         _derived_within(cat3_pairs, 22),
         _derived_within(cat4_pairs, len(beta_records) + 1),
         f"`0 / {len(alpha_records)}`",
-        "`0 / 2` quant. (`10` sign/gap derived)",
+        "`0 / 2` quant. (`11` sign/gap derived)",
     ]
     exec_rows = [row + f" {cell} |" for row, cell in zip(exec_rows, _exec_derived, strict=True)]
 
@@ -1471,6 +1605,17 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "REPRESENTATIVE_NUCLIDE_ROWS": "\n".join(rep_rows),
         "FEWBODY_BINDING_ROWS": "\n".join(fewbody_rows),
         "BINDING_BAND_ROWS": "\n".join(binding_band_rows),
+        "BINDING_3D_BAND_ROWS": "\n".join(binding_3d_band_rows),
+        "BINDING_3D_BENCHMARK_ROWS": "\n".join(binding_3d_bench_rows),
+        "T3D_BPAIR_MEV": _fmt_fixed(_m(t3d_scales["b_pair_me_q0_MeV"]), 4),
+        "T3D_RHO_Q1": _fmt_fixed(_m(t3d_scales["rho_Q1_kenyon_qtet"]), 4),
+        "T3D_ETA_TV": _fmt_fixed(_m(t3d_scales["eta_TV_hinge_gluing"]), 4),
+        "T3D_MEAN_BETA_2542": _fmt_fixed(_m(t3d_bands["All_measured_A_ge_2"]["mean_abs_rel_err_3d_beta"]) * HUNDRED, 2),
+        "T3D_MED_BETA_2542": _fmt_fixed(_m(t3d_bands["All_measured_A_ge_2"]["median_abs_rel_err_3d_beta"]) * HUNDRED, 2),
+        "T3D_MEAN_CAS_2548": _fmt_fixed(m2548_c * HUNDRED, 2),
+        "T3D_MED_CAS_2548": _fmt_fixed(med2548_c * HUNDRED, 2),
+        "T3D_W10_CAS_2548": f"{w10_2548_c:,}",
+        "T3D_N_2548": f"{cnt_2548:,}",
         "DIAG_ROUTES": _diag_routes_block(dg),
         "RULED_R3": _fmt_fixed(ruled_r3, 3),
         "CF_NOTE": (
@@ -1648,17 +1793,27 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _bind_row("Deuteron binding, derived colour-fidelity tower, provisional (MeV)", b2_cf, b2_ame, 4,
                   "colour_fidelity_tower", 1, 1),
         _bind_row("Helium-4 binding (MeV)", b4_m3a, b4_ame, 2, "ka_rows", 2, 2),
-        _bind_row("Iron-56 binding (MeV)", b56_pred, b56_ame, 1, "hecke_1d_chain", 26, 30),
+        _bind_row("Iron-56 binding, chain proxy (MeV)", b56_pred, b56_ame, 1, "hecke_1d_chain", 26, 30),
+        _bind_row("Iron-56 binding, 3D $q$-tetrahedral simplicial (MeV)",
+                  _m(t3d_bench_by_zn[(26, 30)]["zero_fit_3d_tetrahedral_beta_coulomb"]["B_pred_MeV"]),
+                  b56_ame, 1, "tetrahedral_3d_simplicial", 26, 30),
         (
-            f"| Binding, all ${len(nuclide_records)}$ nuclides with $A \\ge 2$ | chain proxy | AME2020 | "
+            f"| Binding, all ${len(nuclide_records)}$ nuclides with $A \\ge 2$ (1D chain) | chain proxy | AME2020 | "
             f"median ${_fmt_fixed(_median(all_b_rels) * HUNDRED, 0)}\\%$ low | "
             f"{_made('hecke_1d_chain')} | {_agg([x['b_pull'] for x in nuclide_records])} |"
+        ),
+        (
+            f"| Binding, all ${cnt_2548}$ nuclides with $A \\ge 2$ (3D $q$-tetrahedral) | 3D simplicial | AME2020 | "
+            f"median ${_fmt_fixed(med2548_b * HUNDRED, 1)}\\%$ ($\\beta$-gap) / ${_fmt_fixed(med2548_c * HUNDRED, 1)}\\%$ (Casimir) | "
+            f"{_made('tetrahedral_3d_simplicial')} | {_agree('tetrahedral_3d_simplicial', None)} |"
         ),
     ]
     dash_replacements: dict[str, str] = {
         "DASHBOARD_ROWS": "\n".join(dash_rows),
         "DASHBOARD_DIAG": _diag_dashboard_line(dg),
         "BINDING_MEDIAN_PCT": _fmt_fixed(_median(all_b_rels) * HUNDRED, 0),
+        "BINDING_3D_MEDIAN_BETA_PCT": _fmt_fixed(med2548_b * HUNDRED, 1),
+        "BINDING_3D_MEDIAN_CAS_PCT": _fmt_fixed(med2548_c * HUNDRED, 1),
     }
     dashboard = dash_tmpl
     for key, val in dash_replacements.items():

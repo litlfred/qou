@@ -3,7 +3,6 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # QOU.Observations.RydbergScaleDegrees — the two degree inputs are one ratio
@@ -107,28 +106,41 @@ theorem genEnergy_two_one_ge {F : Type*} [Field F] [LinearOrder F] [IsStrictOrde
   have : -κ ^ 2 / (4 * K) = -(κ ^ 2 / (4 * K)) := by ring
   linarith
 
-/-- **Rydberg ladder at every doubled degree.**  For `b ≥ 1` the minimum of
-`τ n² / s^{2b} − κ / s^b` over `s > 0` is `−κ² / (4 τ n²)`: the absolute degree drops out. -/
-theorem rydberg_doubled_degree (b n : ℕ) (hb : b ≠ 0) (hn : 1 ≤ n) (τ κ : ℝ) (hτ : 0 < τ)
-    (hκ : 0 < κ) :
-    IsMinValue (2 * b) b (τ * (n : ℝ) ^ 2) κ (-κ ^ 2 / (4 * τ * (n : ℝ) ^ 2)) := by
-  have hn0 : (0 : ℝ) < (n : ℝ) ^ 2 := by
-    have : (0 : ℝ) < n := by exact_mod_cast hn
+/-- **Rydberg ladder at every doubled degree (generic ordered field).** Over any ordered field `F`,
+for `b ≥ 1`, whenever `2 τ n² / κ` admits a positive `b`-th root `s₀` (`s₀ ^ b = 2 τ n² / κ`),
+the minimum of `τ n² / s^{2b} − κ / s^b` over `s > 0` is `−κ² / (4 τ n²)`: the absolute degree
+drops out. -/
+theorem rydberg_doubled_degree {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+    (b n : ℕ) (hn : 1 ≤ n) (τ κ : F) (hτ : 0 < τ) (hκ : 0 < κ)
+    (hroot : ∃ s₀ : F, 0 < s₀ ∧ s₀ ^ b = 2 * (τ * (n : F) ^ 2) / κ) :
+    IsMinValue (2 * b) b (τ * (n : F) ^ 2) κ (-κ ^ 2 / (4 * τ * (n : F) ^ 2)) := by
+  have hn0 : (0 : F) < (n : F) ^ 2 := by
+    have : (0 : F) < n := by exact_mod_cast hn
     positivity
-  set K := τ * (n : ℝ) ^ 2 with hKdef
+  set K := τ * (n : F) ^ 2 with hKdef
   have hK : 0 < K := mul_pos hτ hn0
-  have hval : -κ ^ 2 / (4 * τ * (n : ℝ) ^ 2) = -κ ^ 2 / (4 * K) := by rw [hKdef]; ring
+  have hval : -κ ^ 2 / (4 * τ * (n : F) ^ 2) = -κ ^ 2 / (4 * K) := by rw [hKdef]; ring
   rw [hval]
-  refine ⟨?_, ?_⟩
-  · set t := 2 * K / κ with ht
-    have ht0 : 0 < t := by positivity
-    refine ⟨t ^ ((b : ℝ)⁻¹), Real.rpow_pos_of_pos ht0 _, ?_⟩
-    rw [genEnergy_doubled, Real.rpow_inv_natCast_pow ht0.le hb]
+  obtain ⟨s₀, hs₀, hs₀_pow⟩ := hroot
+  refine ⟨⟨s₀, hs₀, ?_⟩, ?_⟩
+  · rw [genEnergy_doubled, hs₀_pow]
     unfold genEnergy
-    rw [ht]; field_simp; norm_num
+    field_simp
+    norm_num
   · intro s hs
     rw [genEnergy_doubled]
     exact genEnergy_two_one_ge K κ (s ^ b) hK (pow_pos hs b)
+
+/-- At `b = 1`, `s₀ = 2 τ n² / κ` requires no root extraction, so `rydberg_doubled_degree`
+holds unconditionally over every ordered field `F`. -/
+theorem rydberg_doubled_degree_one {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+    (n : ℕ) (hn : 1 ≤ n) (τ κ : F) (hτ : 0 < τ) (hκ : 0 < κ) :
+    IsMinValue 2 1 (τ * (n : F) ^ 2) κ (-κ ^ 2 / (4 * τ * (n : F) ^ 2)) := by
+  have hn0 : (0 : F) < (n : F) ^ 2 := by
+    have : (0 : F) < n := by exact_mod_cast hn
+    positivity
+  exact rydberg_doubled_degree 1 n hn τ κ hτ hκ
+    ⟨2 * (τ * (n : F) ^ 2) / κ, div_pos (mul_pos zero_lt_two (mul_pos hτ hn0)) hκ, pow_one _⟩
 
 /-- **Virial balance.**  At the minimiser `s = 2K/κ`, the degree `−2` term is half the
 degree `−1` term: `2 (K / s²) = κ / s`. -/
@@ -176,15 +188,21 @@ theorem doubled_degree_of_square {M : Type*} [Monoid M] (deg : M →* Multiplica
 
 /-- An affine function `α (m² + 2m) + β` of the highest weight is `α (m + 1)²` for every `m`
 iff `β = α`, i.e. iff it vanishes at the dot-fixed point `m = -1`. -/
-theorem affine_casimir_eq_sq_iff {F : Type*} [Field F] (α β : F) :
+theorem affine_casimir_eq_sq_iff {F : Type*} [CommRing F] (α β : F) :
     (∀ m : F, α * (m ^ 2 + 2 * m) + β = α * (m + 1) ^ 2) ↔ β = α := by
   constructor
-  · intro h; have := h (-1); linear_combination this
+  · intro h
+    have hm := h (-1)
+    have h1 : α * ((-1 : F) ^ 2 + 2 * (-1)) + β = β - α := by ring
+    have h2 : α * ((-1 : F) + 1) ^ 2 = 0 := by ring
+    rw [h1, h2] at hm
+    exact sub_eq_zero.mp hm
   · intro h m; rw [h]; ring
 
 /-- Equivalently: it is `α (m+1)²` iff its value at the singular weight `m = -1` is zero. -/
-theorem affine_casimir_vanishes_iff {F : Type*} [Field F] (α β : F) :
+theorem affine_casimir_vanishes_iff {F : Type*} [CommRing F] (α β : F) :
     α * ((-1 : F) ^ 2 + 2 * (-1)) + β = 0 ↔ β = α := by
-  constructor <;> intro h <;> linear_combination h
+  have h1 : α * ((-1 : F) ^ 2 + 2 * (-1)) + β = β - α := by ring
+  rw [h1, sub_eq_zero]
 
 end QOU.Observations.RydbergScaleDegrees

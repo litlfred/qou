@@ -67,6 +67,7 @@ KOIDE = "computations/probes/gap2b_mtau_s3_circulant_koide_test/gap2b-mtau-s3-ci
 KOIDE_FIBRE_PROP = "folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md"
 COLLISION_NET = "computations/obs/collision_and_network_predictions_scorecard.py"
 CUSHION_LEAN = "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/Cushion.lean"
+FOLDING_REBOUND_LEAN = "folio/quantum-observable-universe/lean/QOU/Core/ElectricalFoldingRebound.lean"
 EW_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean"
 SEIFERT = "computations/alpha/alpha-em-seifert-kappa-pairing.witness.json"
 U1 = "computations/u1-hypercharge-assignment.witness.json"
@@ -76,6 +77,7 @@ MUON_RELATION = "docs/audits/2026-11-28-muon-mass-relation.md"
 MASTER_ATLAS = "computations/master_atlas_jacobian_80dps.py"
 MOL_TABLE = "computations/molecular_angle_master_table.py"
 MASS_TABLE = "computations/mass-table-comprehensive.witness.json"
+TET3D_PROBE = "computations/probes/tetrahedral_3d_electrical_stokes_binding_table_probe.py"
 COULOMB_3H = "computations/charge_coulomb_tn3he_derived.py"
 MIRROR = "computations/mirror-nuclei-coulomb-systematics.witness.json"
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
@@ -122,6 +124,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                               "the CAL-2 modulus; owner B-prime 2026-12-01), so only the chart-free ratios test the tower"),
     "hecke_1d_chain": ("Unclassified", MASS_TABLE, "Comprehensive mass/binding table",
                        "no corpus artefact classifies this row yet"),
+    "tetrahedral_3d_simplicial": ("Conditional", TET3D_PROBE, "free_parameters = 0",
+                                  "zero-fit 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial "
+                                  "network anchored strictly at (m_e, q_0); conditional on the 3-strand vertex "
+                                  "port-sharing cap min(1, 3/deg(v)) and the linear spectral measure q_0 * M_1(q_0^{-1})"),
     # Table 3.3a
     "charge_Q": ("Derived", U1, "c is NOT a free knob",
                  "Q = writhe/2 with the fixed coupling c = 1/2"),
@@ -192,6 +198,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "nn_1s0_rebound_sign": ("Derived", CUSHION_LEAN, "theorem resolvent_convex",
                             "grazing attraction U'_eff(0) < 0 to hard-core repulsion F_rebound(y) > 0 sign flip "
                             "derived from resolvent_convex; laboratory MeV crossover open"),
+    "high_energy_folding_rebound": ("Derived", FOLDING_REBOUND_LEAN, "theorem qTetrahedron_hinge_yekutieli_stokes",
+                                    "q-tetrahedron hinge-fold non-abelian Yekutieli Stokes energy "
+                                    "DeltaE_hinge(q) = 128(q - q^-1)^2/(q + q^-1)^4, directional stiffening "
+                                    "(S_perp = 3/2, S_wing = 4/3, S_par = 1), and two-stage fold-then-rebound "
+                                    "dichotomy e_fold^2 = 1 - DeltaE_fold/E_cm derived; MeV fold unit open"),
     "proton_polarizability_signs": ("Derived", COLLISION_NET, "proton_polarizabilities",
                                     "positivity of inward graph electric compliance -R'(0) > 0 and Tellegen gyrator "
                                     "inductance L_eff = gamma(q_0)^2 C > 0 derived; fm^3 spatial scale open"),

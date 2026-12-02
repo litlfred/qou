@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-huygens-q-geodesic-caustic-and-belt-folding",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:huygens-q-geodesic-caustic-and-belt-folding",
+  "kind": "proof",
+  "title": "Proof of the Huygens $q$-geodesic, focal caustic, and tetrahedral belt-folding proposition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-huygens-q-geodesic-caustic-and-belt-folding",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb",
+    "papers/quantum-observable-universe/blocks/prop-jet-prolongation",
+    "papers/quantum-observable-universe/blocks/prop-electrical-network-constructive-strata"
+  ],
+  "leanRef": "qou:QOU.Core.HuygensQGeodesicAndTetrahedralReggeBridge.bring_shell_binding_and_tet_belt_magic_bridge",
+  "text": "huygens-q-geodesic-caustic-and-belt-folding-proof.md",
+  "provenance": "authored"
+}
