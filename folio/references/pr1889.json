@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "pr1889",
   "type": "webpage",
-  "title": "Q_β bar-even kernel §4 formalize-first gate (Track A/B; bundled into the BarEvenKernel typeclass)",
+  "title": "$Q_\\beta$ bar-even kernel §4 formalize-first gate (Track A/B; bundled into the BarEvenKernel typeclass)",
   "author": [
     {
       "literal": "QOU project (litlfred/qou)"

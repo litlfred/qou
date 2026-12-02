@@ -6,8 +6,8 @@ import { introduction } from "../../schema/builders";
 // whole opening of the former Overview (sec:introduction-overview), moved
 // unchanged (owner card 2026-12-01, "All in ramblings").
 export default introduction({
-  label: "sec:introduction-philosophical-ramblings",
-  renamedFrom: ["sec:introduction-overview"],
+  label: "prose:intro-philosophical-ramblings",
+  renamedFrom: ["sec:introduction-overview", "sec:introduction-philosophical-ramblings"],
   meta: { position: "opening" },
   cites: [
     "wigner1960",

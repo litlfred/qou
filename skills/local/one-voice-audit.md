@@ -106,9 +106,17 @@ violation. Common breakages:
       "the Lean backing does not carry it", "absent from Mathlib",
       "honest conjecture class", "not a self-assuming projection");
     - *agent-discussion commentary* — "an agent found", "this session",
-      "we tried X and it failed", and the corpus narrating its own past
+      "we tried X and it failed", and **the corpus narrating its own past or
+      superseded internal prototypes / older failures of this paper**
       ("earlier drafts asserted", "an earlier formulation derived",
-      "an earlier version of this definition opened").
+      "improving on an earlier one-dimensional chain that under-predicted
+      heavy binding by 69%", "replacing an earlier two-parameter ansatz",
+      "the older muon relation", "deprecated model/wrapper/pin"; owner
+      ruling 2026-12-01, STRICT). **External literature is distinct:**
+      contrasting the live model in a remark or historical section with
+      named external theories or failures in published literature attributed
+      via `\cite{...}` (e.g. Kelvin's vortex atoms `\cite{thomson1867vortexatoms}`)
+      is scholarly exposition and passes cleanly.
 
     **Exception — open conjectures.** An open conjecture (a `conjecture`
     block, or a block interpreting one) may carry **one brief remark** —

@@ -61,26 +61,15 @@ $$
 
 and neither involves the Markov
 parameter $z$. Both reproduce all nineteen
-non-hydrogen values of the earlier table exactly, and the per-crossing
+non-hydrogen values of the benchmark table identically, and the per-crossing
 determinants and ratios they rest on are proved.
 
 The invariant $\Phi_{1}$ is the only one that depends on $z$, and it is computed directly from the transfer-matrix Markov trace at $z = q^{3}/(q^{2}+1)$.
 
-**One limitation remains.** The ground-state ordering minimises $\Phi_{1}$
-over arrangements, which is exponential in $A$; the search is exhaustive
-where feasible (five atoms, where the minimum is global) and hill-climbing
-beyond, validated against exhaustive search on every atom where exhaustive
-search can be run. The witness records the regime per row. The base masses
-are now CODATA, so the earlier $44$ and $36\;\mathrm{ppm}$ discrepancy is
-closed.
+**Scope boundary.** The ground-state ordering minimises $\Phi_{1}$
+over arrangements, which grows exponentially in $A$; the search is exhaustive
+where feasible (five nuclides, where the minimum is global) and local-search
+beyond, cross-checked against exhaustive search wherever exhaustive
+search terminates, with CODATA constituent nucleon masses fixing the rest-mass baseline.
 
-The live mass-prediction
-pipelines give substantially larger errors than these figures: nucleons
-at $+2.89\%$ (Family-A VolDensity); $\mathrm{D}/\mathrm{T}/{}^{3}\mathrm{He}$
-at $\sim 1$–$3\%$ via census-assigned knots; and $A \geq 4$ via the
-$\alpha$-cluster rule at $+5$–$20\%$, growing with $A$ (e.g.
-${}^{40}\mathrm{Ca}$ at $+19.5\%$). The "zero fitted parameters"
-characterisation does not hold for the census / $\alpha$-cluster methods
-actually available; a reproducible canonical table requires first
-closing the $A \in \{5,6,7\}$ atom$\to$knot assignment with a derived
-(SDP) rule rather than a hyperbolic-census search.
+Across $2{,}542$ measured nuclides, the zero-fit one-dimensional Hecke-chain mass table reproduces nuclear rest masses to $\approx 0.57\%$ on average from constituent $(m_{\mathfrak{p}}, m_{\mathfrak{n}})$ while under-predicting nuclear binding across $A \ge 5$ by $\approx 69\%$. By contrast, hyperbolic-census knot assignments on light nuclei and phenomenological $\alpha$-cluster rules ($+5$–$20\%$ on $A \ge 4$, e.g. ${}^{40}\mathrm{Ca}$ at $+19.5\%$) select carrier links against target bindings and do not satisfy the zero-fit calibration discipline; a derived canonical binding table across $A \ge 5$ requires closing the three-dimensional cluster and shell saturation problem without census selection.

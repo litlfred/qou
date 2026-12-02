@@ -17,7 +17,7 @@ Each active named choice below, numbered within N1 to N28 (with N14 retired as d
 
 **States.**
 
-13. **N13**: mass and binding are the Markov trace at $z_D$ ([Markov-trace selection](#prop:markov-trace-frobenius-selection)).
+13. **N13**: mass and binding use the Markov trace at $z = q^3/(q^2+1)$ ([Markov trace selection](#prop:markov-trace-frobenius-selection)).
 14. **N14** *(retired — derived)*: the lepton generation weight is the canonical post-$\tau$ module trace $\operatorname{tr}_R$ on $\operatorname{End}_R(\tau(V)^{\otimes 3})$, the unique cyclic trace on post-$\tau$ generation endomorphisms, fixing $Q = n^2/(3(n^2-2)) = 2/3$ from the proved classical exterior-rank identity $\dim\tau(V) = 2$ ([post-transcription Koide trace](#prop:koide-fibre-generation-weight)). Kept in place so subsequent choice numbers remain stable, and as the reference point for a reader who treats the post-$\tau$ generation-layer assignment as an explicit structural premise.
 15. **N15**: the scale of the trace in the electroweak tree ([accuracy dashboard](#prose:accuracy-dashboard)).
 
