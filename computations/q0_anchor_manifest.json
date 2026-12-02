@@ -1105,6 +1105,7 @@
     "q_hecke_seminormal_character_closure_probe",
     "q_plancherel_vs_y_lambda_probe",
     "q_pochhammer_seed",
+    "q_schwarz_christoffel_hermite_hadamard_probe",
     "q_volume_carrier_probe",
     "q_weighted_block_swap",
     "qbessel_jackson_contiguity",
