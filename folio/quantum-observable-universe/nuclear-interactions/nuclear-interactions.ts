@@ -135,6 +135,11 @@ export default chapter({
         "weinberg-angle-categorical",
         "light-nuclei-v3-bond-deficit",
         "light-nuclei-v3-bond-deficit-proof",
+        "ckm-web-port-cap-and-mode-sum",
+        "ckm-web-port-cap-and-mode-sum-proof",
+        "kirchhoff-tellegen-port-reduction-hypothesis",
+        "kirchhoff-tellegen-ckm-light-binding",
+        "kirchhoff-tellegen-ckm-light-binding-proof",
       ],
     }),
 

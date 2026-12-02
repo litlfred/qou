@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cautis-kamnitzer-morrison2014",
+  "type": "article-journal",
+  "title": "Webs and quantum skew Howe duality",
+  "author": [
+    {
+      "family": "Cautis",
+      "given": "Sabin"
+    },
+    {
+      "family": "Kamnitzer",
+      "given": "Joel"
+    },
+    {
+      "family": "Morrison",
+      "given": "Scott"
+    }
+  ],
+  "container-title": "Mathematische Annalen",
+  "volume": "360",
+  "issue": "1-2",
+  "page": "351-390",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00208-013-0984-4",
+  "URL": "https://doi.org/10.1007/s00208-013-0984-4",
+  "note": "arXiv:1210.6437 [math.GT]. Crossref-verified DOI 10.1007/s00208-013-0984-4."
+}
