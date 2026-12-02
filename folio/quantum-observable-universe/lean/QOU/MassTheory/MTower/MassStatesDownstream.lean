@@ -1,46 +1,38 @@
 import QOU.MassTheory.MTower.SuqStates
-import Mathlib.Tactic
 import Mathlib.GroupTheory.PresentedGroup
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FinCases
 
 /-!
-# Mass states, downstream: each scored observable as a state applied to an object
+# Mass states, downstream: each scored observable as a state applied to an object (`[CommRing R]` / `[Field K]`)
 
 Owner, 2026-12-01 (verbatim): *"push this viewpoint as far as poisisble (up and downstream ...
 catefgridcal),... Scalar masses become states on that ring: "which trace" turns into "which state",
 each forced by a named structural axiom: lean prove all assertions"*. Owner rule #10604: formalise
 first; only reduce fittings. Audit: `docs/audits/2026-12-01-mass-states-downstream.md`.
 
-The upstream file (F12k, `computations/probes/mtower/f12k_k0_states.lean`, #10616) classifies the
-states on `K₀(Rep U_q(sl₂))`. This file proves the finite "observable = state(object)" identities
-for the rows of `ACCURACY.md`, reusing `SuqStates`; nothing here chooses a state or changes a value.
-
-## What is proved (no `sorry`, no axiom)
+Pure algebraic & field core (§7c / `qou-dk7p`) of `QOU/MassTheory/MTower/MassStatesDownstream.lean`
+with **zero** `Real`, **zero** `HasSum`, **zero** `tsum`, and **zero** `noncomputable`:
 
 * Reused from `QOU.MassTheory.MTower.SuqStates` (F12k in the corpus, #10635): `qi`,
   `multiplicative_state_forced`, `qdim_bridge`, `classical_dim`.
-* **α_EM tree** (`em_tree_cg`): `[9][10] = Σ_{j<9} [2j+2]`, so `q[9][10] = q · qdim(V₈ ⊗ V₉)` with
-  `V₈ ⊗ V₉ = ⊕_{j<9} V_{2j+1}`: the pivotal ring state on an explicit `K₀` element.
+* **α_EM tree** (`em_tree_cg`): `[9][10] = Σ_{j<9} [2j+2]` over any `[CommRing R]`.
 * **v_weak tree** (`ew_pair_cg`, `ew_half_is_state_ratio`, `ew_half_ne_markov`):
-  `[4][6] = [3] + [5] + [7] + [9]`; the factor `[2]/2` is `qdim V₁ / dim V₁`, the ratio of the
-  pivotal and the classical state on `V₁`, and it differs from the Markov normalisation
-  `qdim V₁ / qdim V₁ = 1` at every `q > 0`, `q ≠ 1`. So the EW tree mixes two states.
-* **Kaon ratio core** (`kaon_core_cg`): `[3][4] = [2] + [4] + [6]`, i.e. `qdim(V₂ ⊗ V₃)`.
-* **C1 normalisation of Δm_np / Q_β** (`three_strand_qdim`): `[2]³ = [4] + 2[2]`, the quantum
-  dimension of `V₁^{⊗3} = V₃ ⊕ 2V₁`: the denominator of C1 is the Markov normalisation at `n = 3`.
-* **Proton F_Bor factor** (`bor_factor_poincare`): `[3]_q!/q³ = P_{S₃}(q⁻²)`, the Poincaré
-  polynomial of `S₃` at `q⁻²`; `bor_factor_inv_bar_frobenius`: times the bar-conjugate Frobenius
-  value `1/((1 + q⁻²)(1 + q⁻² + q⁻⁴))` of the three-strand symmetriser (F12i
-  `molien_onerow_three` at `q⁻¹`) it is `1`. An identity; reading the factor as that state is not
-  a derivation.
-* **Colour weights** (`colour_weight_is_qdim_ratio`, `markov_level_independent`,
-  `markov_isotypic_level`, `colour_weight_partial_sum`): `w_k = [k+1]/[2]^k = qdim V_k / qdim(V₁)^k`,
-  the same value for `P_k ⊗ 1` at every strand level, but `w_k/δ^{2j}` for a copy of `V_k` first
-  realised at level `k + 2j` (so `w_k` is the Markov state at first appearance); the sum
-  `colour_weight_sum` (`Σ_k w_k = [2]²`, real `q > 1`, via `ColourFidelity.colourWeight_hasSum`), and the
-  exact finite partial sum
-  `Σ_{k<N} w_k = δ²(1 − [N+1]/δ^N + [N]/δ^{N+1})`.
+  `[4][6] = [3] + [5] + [7] + [9]` over `[CommRing R]`; `[2]/2 = qdim V₁ / dim V₁` over `[Field K]`,
+  differing from `1` whenever `q ≠ 0, q ≠ 1` over `[Field K] [CharZero K]`.
+* **Kaon ratio core** (`kaon_core_cg`) & **C1 normalisation** (`three_strand_qdim`) over `[CommRing R]`.
+* **Proton F_Bor factor** (`bor_factor_poincare`, `bor_factor_inv_bar_frobenius`) over `[Field K]`.
+* **Colour weights** (`colour_weight_gen` over `[CommRing R]`; `colour_weight_is_qdim_ratio`,
+  `markov_level_independent`, `markov_isotypic_level`, `colour_weight_partial_sum` over `[Field K]`).
+  The archimedean infinite-series evaluation `colour_weight_sum` (`HasSum` over `ℝ`) lives in
+  `QOU/Transcendental/MassTheory/MTower/MassStatesDownstreamReal.lean`.
 * **Charge** (`braid_character_generators_eq`, `braid_character_eq_writhe`): every homomorphism
-  `B₃ → ℤ` is `c · writhe`. The additive charge state is forced up to scale; `Q(p) = 1` fixes it.
+  `B₃ → ℤ` is `c · writhe`.
 -/
 
 set_option autoImplicit false
@@ -125,6 +117,37 @@ theorem colour_weight_gen (δ t : R) (N : ℕ) :
     rw [Finset.sum_range_succ, mul_add, ih, show N + 1 + 1 = N + 2 from rfl, qi_add_two]
     ring
 
+/-- Denominator-free homogeneous Chebyshev sequence `U_n(A, B)` over `[CommRing R]`
+for rational `[2]_q = A / B` (`A = p² + r²`, `B = p r` when `q = p / r`):
+`U_0 = 0`, `U_1 = 1`, `U_{n+2} = A · U_{n+1} − B² · U_n`. -/
+def qiHomog (A B : R) : ℕ → R
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => A * qiHomog A B (n + 1) - B ^ 2 * qiHomog A B n
+
+lemma qiHomog_add_two (A B : R) (n : ℕ) :
+    qiHomog A B (n + 2) = A * qiHomog A B (n + 1) - B ^ 2 * qiHomog A B n := rfl
+
+/-- **Cleared `[CommRing R]` colour-weight partial-sum identity (`qiHomog_colour_weight_cleared`):**
+`B² · ∑_{k < N} U_{k+1}(A, B) · A^{N - k} = A² · (A^N − U_{N+1}(A, B)) + A · B² · U_N(A, B)`. -/
+theorem qiHomog_colour_weight_cleared (A B : R) (N : ℕ) :
+    B ^ 2 * (∑ k ∈ Finset.range N, qiHomog A B (k + 1) * A ^ (N - k)) =
+      A ^ 2 * (A ^ N - qiHomog A B (N + 1)) + A * B ^ 2 * qiHomog A B N := by
+  induction N with
+  | zero => simp [qiHomog]
+  | succ N ih =>
+    have hsplit : ∑ k ∈ Finset.range (N + 1), qiHomog A B (k + 1) * A ^ (N + 1 - k) =
+        A * (∑ k ∈ Finset.range N, qiHomog A B (k + 1) * A ^ (N - k)) +
+          qiHomog A B (N + 1) * A := by
+      rw [Finset.sum_range_succ, Nat.add_sub_cancel_left, pow_one, Finset.mul_sum]
+      congr 1
+      refine Finset.sum_congr rfl fun k hk => ?_
+      rw [Finset.mem_range] at hk
+      rw [show N + 1 - k = (N - k) + 1 by omega, pow_succ]
+      ring
+    rw [hsplit, mul_add, show N + 1 + 1 = N + 2 from rfl, qiHomog_add_two, pow_succ A N]
+    linear_combination A * ih
+
 end Ring
 
 section Field
@@ -166,6 +189,42 @@ theorem colour_weight_partial_sum (δ : K) (hδ : δ ≠ 0) (N : ℕ) :
   rw [s, ← mul_inv_cancel_left₀ h2 (∑ k ∈ Finset.range N, qi δ (k + 1) * δ⁻¹ ^ k), g]
   simp only [div_eq_mul_inv, inv_pow]
 
+/-- Bridge between homogeneous `qiHomog A B (k + 1)` and `B^k · qi (A / B) (k + 1)` over `[Field K]`. -/
+theorem qiHomog_eq_pow_mul_qi (A B : K) (hB : B ≠ 0) :
+    ∀ k : ℕ, qiHomog A B (k + 1) = B ^ k * qi (A / B) (k + 1)
+  | 0 => by simp [qiHomog, qi]
+  | 1 => by
+      simp only [qiHomog, pow_one, (qi_vals (A / B)).2.2.1]
+      field_simp
+      ring
+  | k + 2 => by
+      have ih1 := qiHomog_eq_pow_mul_qi A B hB (k + 1)
+      have ih0 := qiHomog_eq_pow_mul_qi A B hB k
+      rw [show k + 2 + 1 = (k + 1) + 2 from rfl, qiHomog_add_two, qi_add_two, ih1, ih0]
+      rw [pow_succ B (k + 1), pow_succ B k]
+      field_simp
+
+/-- Exact rational evaluation of `∑_{k < N} qi(A/B, k+1) / (A/B)^k` from `qiHomog` over `[Field K]`. -/
+theorem colour_weight_partial_sum_homog (A B : K) (hA : A ≠ 0) (hB : B ≠ 0) (N : ℕ) :
+    ∑ k ∈ Finset.range N, qi (A / B) (k + 1) / (A / B) ^ k =
+      (A ^ 2 * (A ^ N - qiHomog A B (N + 1)) + A * B ^ 2 * qiHomog A B N) /
+        (B ^ 2 * A ^ N) := by
+  have hcle := qiHomog_colour_weight_cleared A B N
+  have hden : B ^ 2 * A ^ N ≠ 0 := mul_ne_zero (pow_ne_zero 2 hB) (pow_ne_zero N hA)
+  rw [eq_div_iff hden, ← hcle]
+  have hterm : ∀ k ∈ Finset.range N,
+      qi (A / B) (k + 1) / (A / B) ^ k * (B ^ 2 * A ^ N) =
+        B ^ 2 * (qiHomog A B (k + 1) * A ^ (N - k)) := by
+    intro k hk
+    rw [Finset.mem_range] at hk
+    have hkB : B ^ k ≠ 0 := pow_ne_zero k hB
+    have hkA : A ^ k ≠ 0 := pow_ne_zero k hA
+    rw [qiHomog_eq_pow_mul_qi A B hB k, div_pow, div_div_eq_mul_div,
+      show A ^ N = A ^ k * A ^ (N - k) by rw [← pow_add]; congr 1; omega]
+    field_simp
+  rw [Finset.sum_mul, Finset.mul_sum]
+  exact Finset.sum_congr rfl hterm
+
 /-- **Proton factor.** `[3]_q!/q³ = P_{S₃}(q⁻²)`, `P_{S₃}(x) = 1 + 2x + 2x² + x³`. -/
 theorem bor_factor_poincare (q : K) (hq : q ≠ 0) :
     qi (q + q⁻¹) 1 * qi (q + q⁻¹) 2 * qi (q + q⁻¹) 3 / q ^ 3 =
@@ -174,18 +233,6 @@ theorem bor_factor_poincare (q : K) (hq : q ≠ 0) :
   rw [h1, h2, h3]
   field_simp
   ring
-
-/-- **Σ w_k = [2]², in the state form.** The colour weights written as the Markov state
-`qdim V_k / qdim(V₁)^k` sum to `[2]²` for real `q > 1`. Wires the corpus proof
-`ColourFidelity.colourWeight_hasSum` through `SuqStates.markovState_eq_qdim`. -/
-theorem colour_weight_sum (q : ℝ) (hq : 1 < q) :
-    HasSum (fun k => qi (q + q⁻¹) (k + 1) / qi (q + q⁻¹) 2 ^ k) ((q + q⁻¹) ^ 2) := by
-  have e : (fun k => qi (q + q⁻¹) (k + 1) / qi (q + q⁻¹) 2 ^ k) =
-      QOU.MTower.ColourFidelity.colourWeight q := by
-    funext k
-    exact (QOU.MTower.SuqStates.markovState_eq_qdim q hq k).symm
-  rw [e]
-  exact QOU.MTower.ColourFidelity.colourWeight_hasSum hq
 
 /-- **Proton factor as a state.** `[3]_q!/q³ · τ̄₀(e₊) = 1`, with
 `τ̄₀(e₊) = 1/((1 + q⁻²)(1 + q⁻² + q⁻⁴))` the Frobenius value of the `S₃` symmetriser at `q⁻¹`. -/
@@ -198,23 +245,26 @@ theorem bor_factor_inv_bar_frobenius (q : K) (hq : q ≠ 0) (h2 : 1 + q⁻¹ ^ 2
       (1 + q⁻¹ ^ 2) * (1 + q⁻¹ ^ 2 + q⁻¹ ^ 4) := by ring
   rw [e, one_div, mul_inv_cancel₀ (mul_ne_zero h2 h3)]
 
-end Field
-
 /-! ## The v_weak `[2]/2`: two states on `V₁` -/
 
-/-- `[2]/2 = qdim V₁ / dim V₁`: the pivotal state over the classical state on `V₁`. -/
-theorem ew_half_is_state_ratio (q : ℝ) :
-    (q + q⁻¹) / 2 = qi (q + q⁻¹) 2 / qi (2 : ℝ) 2 := by
-  rw [(qi_vals (q + q⁻¹)).2.2.1, classical_dim]; norm_num
+/-- `[2]/2 = qdim V₁ / dim V₁`: the pivotal state over the classical state on `V₁` over `[Field K]`. -/
+theorem ew_half_is_state_ratio (q : K) :
+    (q + q⁻¹) / 2 = qi (q + q⁻¹) 2 / qi (2 : K) 2 := by
+  rw [(qi_vals (q + q⁻¹)).2.2.1, (qi_vals (2 : K)).2.2.1]
 
-/-- The classical normalisation `[2]/2` is not the Markov normalisation `[2]/[2] = 1` off `q = 1`. -/
-theorem ew_half_ne_markov (q : ℝ) (hq : 0 < q) (h1 : q ≠ 1) : (q + q⁻¹) / 2 ≠ 1 := by
+/-- The classical normalisation `[2]/2` differs from the Markov normalisation `1` for every
+`q ≠ 0, q ≠ 1` over `[Field K] [CharZero K]` (no ordering required). -/
+theorem ew_half_ne_markov [CharZero K] (q : K) (hq0 : q ≠ 0) (h1 : q ≠ 1) :
+    (q + q⁻¹) / 2 ≠ 1 := by
   intro h
-  have hq0 : q ≠ 0 := hq.ne'
-  have : (q - 1) ^ 2 = 0 := by
-    field_simp at h
-    nlinarith [h]
-  exact h1 (by nlinarith [pow_eq_zero_iff (n := 2) (two_ne_zero) |>.mp this])
+  have h2 : (2 : K) ≠ 0 := two_ne_zero
+  have hsq : (q - 1) ^ 2 = 0 := by
+    have h' : q * (q + q⁻¹) = q * (1 * 2) := congrArg (q * ·) ((div_eq_iff h2).mp h)
+    have hqinv : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+    linear_combination h' - hqinv
+  exact h1 (sub_eq_zero.mp (pow_eq_zero hsq))
+
+end Field
 
 /-! ## Charge: the additive state on `B₃` is forced up to scale -/
 

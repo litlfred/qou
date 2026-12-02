@@ -1,5 +1,5 @@
 import MathlibExt.QPochhammerTheta
-import QCalculus.GaroufalidisWheelerSlash
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerSlashReal
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Topology.Basic
