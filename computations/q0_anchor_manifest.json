@@ -1692,6 +1692,7 @@
     "w2_h7_h8_wedderburn_zremoval_probe",
     "w4_colour_reconn_stokes_aomega_probe",
     "w6_inhomogeneous_lepton_resolvent_probe",
+    "watson_cserti_fcc_greens_coulomb_probe",
     "weak_channel_is_a_flavour_flip_probe",
     "weak_kms_passivity_couplings_and_tau_n_probe",
     "weak_scale_crossing_count_nv_probe",
