@@ -133,6 +133,8 @@ export default chapter({
         "wigner-su4-from-spin-isospin",
         "alpha-wigner-supermultiplet-context",
         "weinberg-angle-categorical",
+        "light-nuclei-v3-bond-deficit",
+        "light-nuclei-v3-bond-deficit-proof",
       ],
     }),
 
@@ -147,6 +149,8 @@ export default chapter({
         "nuclear-operator-regimes-interpretation",
         "nuclear-regimes-shadow-price-kinks-prior-art",
         "periodic-table-demand-conjecture",
+        "framing-spin-orbit-belt-scale",
+        "framing-spin-orbit-belt-scale-proof",
       ],
     }),
 

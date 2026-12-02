@@ -2654,3 +2654,5 @@ import QOU.MassTheory.QTetrahedronAlgebraBridge
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.Nuclear.QBetaConventionDBarParity
 import QOU.Core.KinematicInertiaDispersion
+import QOU.Nuclear.LightNucleiV3BondDeficitClosedForm
+import QOU.Nuclear.FramingSpinOrbitBeltScaleBridge
