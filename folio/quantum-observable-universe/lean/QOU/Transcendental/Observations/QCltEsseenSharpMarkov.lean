@@ -1,5 +1,5 @@
-import QOU.Observations.QCltEsseenSharp
-import QOU.Observations.QCltEsseenMarkov
+import QOU.Transcendental.Observations.QCltEsseenSharp
+import QOU.Transcendental.Observations.QCltEsseenMarkov
 
 /-!
 # Sharp (`n^{−1/2}`) Berry–Esseen bounds for the Temperley–Lieb generator sum
