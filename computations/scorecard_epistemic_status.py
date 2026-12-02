@@ -175,6 +175,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                      "scale constant c = hbar_q m_e/(3 ln q) is chosen, not derived (LogFormUniqueness leaves c free)"),
     "q_beta_free_neutron": ("Conditional", PER_OBS, "qbeta_conditional_t3_split",
                             "calibration cross-check, fails x2.404 (rem:calibration-inputs); T^3 weight-trace split on V^3; conditional on C1-C3"),
+    "q_beta_nine_strand": ("Conditional", "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",
+                           "C9-Lambda",
+                           "9-strand KMS release 2 Lambda ln q0; conditional on conjectures C9-F (narrowed: unweighted lepton trace), C9-H, C9-Lambda; not a prediction "
+                           "(scale 8G m_e selected among corpus scales); scored beside the T^3 split (owner 2026-12-02)"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
                "conditional on ElectroweakVevFixedPointClass"),
     # Section 3.7 (Collision Landscapes, Fusion Topology & Quantum-Network Predictions)
