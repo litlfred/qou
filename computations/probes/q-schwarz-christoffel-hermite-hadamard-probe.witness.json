@@ -7,8 +7,8 @@
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "qMuonValue": "1.109978595642739046681795129380001752700065561029011556974045769999095081429031077159",
-  "computedAt": "2026-12-02T21:12:55.965040+00:00",
-  "commitSha": "306b75d76f05c1f763822446334f97449978ed54",
+  "computedAt": "2026-12-02T21:50:37.132256+00:00",
+  "commitSha": "2a3730cf95cfb59615c53c23c03a719b45e235a5",
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
   "scriptFile": "q_schwarz_christoffel_hermite_hadamard_probe.py",
@@ -350,5 +350,5 @@
     ],
     "zero_fit_statement": "Zero fitted parameters; exact algebraic/analytic bounds at 85 dps."
   },
-  "scriptCommitSha": "unknown"
+  "scriptCommitSha": "b34b15513aca0b290a94d525480b388f987b6e51"
 }
