@@ -1,6 +1,6 @@
-import QOU.Observations.QCltEsseenCharFun
-import QOU.Observations.QCltEsseenSmoothing
-import QOU.Observations.QCltMarkovSpectralMeasure
+import QOU.Transcendental.Observations.QCltEsseenCharFun
+import QOU.Transcendental.Observations.QCltEsseenSmoothing
+import QOU.Transcendental.Observations.QCltMarkovSpectralMeasure
 
 /-!
 # A proved Kolmogorov bound from uniform cumulant bounds (finitely supported laws)

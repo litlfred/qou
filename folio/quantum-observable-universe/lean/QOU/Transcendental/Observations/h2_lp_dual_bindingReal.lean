@@ -18,7 +18,7 @@ noncomputable def H2LpDualBindingContext.ofRealLog
     (interleaved separated : Fin 4 → Fin 4)
     (h_inter : Phi1_of_ordering interleaved =
       Real.log |V_hat_H2 0| + (Real.log |V_hat_H2 1| + Real.log |V_hat_H2 2|)) :
-    H2LpDualBindingContext where
+    H2LpDualBindingContext ℝ where
   logMag := Real.log
   V_hat_H2 := V_hat_H2
   Phi1_H2 := Real.log |V_hat_H2 0| + (Real.log |V_hat_H2 1| + Real.log |V_hat_H2 2|)

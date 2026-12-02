@@ -56,6 +56,8 @@ export default chapter({
         "electrical-collision-rewrite-bridge-proof",
         "spectral-loop-current-scale-bridge",
         "spectral-loop-current-scale-bridge-proof",
+        "high-energy-impact-folding-rebound",
+        "high-energy-impact-folding-rebound-proof",
       ],
     }),
     section({

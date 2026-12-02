@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+python-flint-arb",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-01T09:09:14.122166+00:00",
-  "commitSha": "90e33eeeea11e0212a5f9555ab739cd48bc34f57",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-02T03:13:51.574749+00:00",
+  "commitSha": "a7b1683c8670e25339b7cad7e3c8a53a2aafd287",
   "assertions": [
     {
       "name": "fusion_engine_matches_f6b_k_le_3",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 53,
   "computation": "mtower-colour-fidelity",
   "scriptFile": "mtower_colour_fidelity.py",
-  "scriptHash": "fa9072f30580",
-  "scriptCommitSha": "55bd01358e40710ce3bc0d8a4a87e0e1e3bf1539",
+  "scriptHash": "fd5a02a649d6",
+  "scriptCommitSha": "300d51626e8b428fffdacebbe21a01bc4f354351",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,19 +50,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
-      "computations/mtower_colour_fidelity.py",
-      "20"
+      "computations/mtower_colour_fidelity.py"
     ],
-    "reproduce": "python3 -u computations/mtower_colour_fidelity.py 20"
+    "reproduce": "python3 -u computations/mtower_colour_fidelity.py"
   },
   "description": "PROVISIONAL derived colour-fidelity mass tower (owner 2026-11-30): M_S(W) = Sum_k tau(P_k) (f(1/R^_k) - f(1)), R^_k = [k+1]^n J_k(W^dag W)/J_k(W)^2, f = -Li_2^q(-.), vacuum form S (owner 2026-12-01); B = M(free) - M(bound) over the gamma-gamma V^3 bond pieces, cells P and G; truncated at K with the Lean tail bound f(1) T(K) (F8). No fitting.",
   "auditOnly": "docs/audits/2026-11-30-mtower-colour-fidelity-production.md",

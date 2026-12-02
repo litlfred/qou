@@ -1,8 +1,8 @@
-import QOU.Observations.QCltEsseenSharpKernel
-import QOU.Observations.QCltEsseenSharpFourier
-import QOU.Observations.QCltEsseenSmoothing
-import QOU.Observations.QCltEsseenCharFun
-import QOU.Observations.QCltEsseenKolmogorov
+import QOU.Transcendental.Observations.QCltEsseenSharpKernel
+import QOU.Transcendental.Observations.QCltEsseenSharpFourier
+import QOU.Transcendental.Observations.QCltEsseenSmoothing
+import QOU.Transcendental.Observations.QCltEsseenCharFun
+import QOU.Transcendental.Observations.QCltEsseenKolmogorov
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!

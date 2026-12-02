@@ -1,4 +1,4 @@
-import QOU.Observations.QCltBerryEsseenCited
+import QOU.Transcendental.Observations.QCltBerryEsseenCited
 import QOU.Observations.QCltMarkovTreeBound
 import Mathlib.Probability.Moments.MGFAnalytic
 import Mathlib.LinearAlgebra.Lagrange

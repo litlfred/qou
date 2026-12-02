@@ -1,5 +1,5 @@
 import QOU.Observations.QCltMarkovTreeGraph
-import QOU.Observations.QCltMarkovSpectralMeasure
+import QOU.Transcendental.Observations.QCltMarkovSpectralMeasure
 
 /-!
 # Berry–Esseen for the Temperley–Lieb generator sum, with the tree-graph bound discharged
