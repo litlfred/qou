@@ -16,5 +16,10 @@ export default chapter({
         "skein-filtration-trichotomy",
       ],
     }),
+    section({
+      title: "Primes, continued fractions, and triple symbols",
+      label: "sec:primes-continued-fraction-links",
+      blocks: ["q-redei-triple-symbol"],
+    }),
   ],
 });
