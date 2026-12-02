@@ -112,3 +112,33 @@ the lepton sector enters the saddle as an unweighted trace while the quark core 
 No derivation of that rule is on record. C9-F is therefore narrowed to that rule plus
 factorisation, and stays open. It is not refuted: a different neutral-sector word, or a reason
 the asymptotic leptons are traced without the quantum-group pivot, could restore it.
+
+## Working the extra rule (owner 2026-12-02, "work the extra rule")
+
+**The rule stated exactly (Lean, sorry-free).** Keep the core in its fixed weight sector (`n`:
+1 up of 3, `p`: 2 up of 3) and leave the lepton factors `Z_Ω`, `Z_L` arbitrary. Then:
+
+* `release_decomposition`: the release is `Λ·(2·L q + L Z_L − L Z_Ω)`.
+* `release_eq_two_log_iff`: for `Λ` a unit, the release is `2Λ·L q` **iff** `L Z_L = L Z_Ω`.
+
+So the extra rule is exactly: the two lepton factors have equal log-weight. Three bookkeepings
+were tested (witness block `C9F_extra_rule_candidates`; 8G·m_e scale):
+
+| rule | lepton factors | release / Λ | Q_β (MeV) | vs CODATA |
+|---|---|---|---|---|
+| R1 closure | both are the full-module quantum (Markov) trace of `V₀²V₁`, `(q²+1)³(q⁴+1)/q⁸` | 0.20868 | 0.78140 | −0.119 % |
+| R2 conserved K-charge | `Z_L = q⁻²t_L`, `Z_Ω = t_Ω` | 1.57510 | 5.8979 | +654 % |
+| R3 sector trace, no K-weight | `Z_L = t_L`, `Z_Ω = t_Ω` | 1.78378 | 6.6793 | +754 % |
+
+**Only R1 gives the `2Λ·ln q` release.** R1 says the confined core is traced in a fixed weight
+sector while the outgoing leptons are closed: traced over the whole module with the pivotal
+weight, as a knot invariant of their closure. This makes the charged and the neutral lepton
+factor the same number, so the weight bookkeeping does not conserve the K-charge: the core gains
+`q²` and nothing compensates it. R2 conserves the K-charge and loses the release.
+
+**Status, scope (a).** The extra rule is reduced to a single structural postulate, R1
+(asymptotic closure), with a stated cost (K-charge is not conserved by the weights). R1 is not
+derived. Two facts bound it: under R1 the S3 equal-trace lemma is not needed (one closed trace
+for both), and a core traced over the full module too (no fixed sector) would give no release at
+all, so a fixed core sector is required in every route. Nothing here is selected by residual;
+R2 and R3 are recorded beside R1.

@@ -277,4 +277,46 @@ theorem uniform_release_eq_lepton_ratio (L : UnitLog R K) (Λ : K) (q κ tc tΩ 
 
 end UniformKWeight
 
+/-! ## §6 The extra rule, stated exactly
+
+Owner, 2026-12-02: "work the extra rule". Keep the core in its fixed weight sector
+(`n`: 1 up of 3, `p`: 2 up of 3) and let the lepton factors `Z_Ω`, `Z_L` be arbitrary. Then the
+release is `Λ·(2·L q + L Z_L − L Z_Ω)`. So the `2Λ·L(q)` release holds **iff** the two lepton
+factors have equal log-weight, and a lepton weight that carries the conserved K-charge
+(`Z_L = q⁻²·t_L`, `Z_Ω = t_Ω`) shifts it by `Λ·(L t_L − L t_Ω) − 2Λ·L q`. -/
+
+section ExtraRule
+
+variable {R K : Type*} [CommRing R] [CommRing K]
+
+theorem kWeight_p_eq_sq_mul_n (q : Rˣ) : kWeight q 2 3 = q ^ 2 * kWeight q 1 3 := by
+  unfold kWeight
+  rw [show 2 * 2 = 2 + 2 * 1 by rfl, pow_add, mul_assoc]
+
+/-- **Release decomposition.** Fixed-sector core, arbitrary lepton factors. -/
+theorem release_decomposition (L : UnitLog R K) (Λ : K) (q κ tc ZΩ ZL : Rˣ) :
+    kmsEnergy L Λ ((kWeight q 1 3 * tc) * ZΩ * κ) -
+        kmsEnergy L Λ ((kWeight q 2 3 * tc) * ZL * κ) =
+      Λ * (2 * L q + L ZL - L ZΩ) := by
+  rw [kWeight_p_eq_sq_mul_n]
+  unfold kmsEnergy
+  simp only [L.map_mul, L.map_pow]
+  push_cast
+  ring
+
+/-- **The extra rule is exactly equal lepton log-weights.** -/
+theorem release_eq_two_log_iff (L : UnitLog R K) (Λ : K) (hΛ : IsUnit Λ) (q κ tc ZΩ ZL : Rˣ) :
+    kmsEnergy L Λ ((kWeight q 1 3 * tc) * ZΩ * κ) -
+        kmsEnergy L Λ ((kWeight q 2 3 * tc) * ZL * κ) = 2 * Λ * L q ↔ L ZL = L ZΩ := by
+  rw [release_decomposition]
+  constructor
+  · intro h
+    have h' : Λ * (L ZL - L ZΩ) = Λ * 0 := by linear_combination h
+    have := hΛ.mul_left_cancel h'
+    linear_combination this
+  · intro h
+    rw [h]; ring
+
+end ExtraRule
+
 end QOU.Nuclear.NineStrandBetaAmplitude
