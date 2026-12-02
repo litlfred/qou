@@ -268,6 +268,9 @@ export default chapter({
         "frobenius-positivity-filter-context",
         "categorical-quantity-map",
         "b3-local-minimum",
+        "seniority-alpha-preformation-and-qalpha-split",
+        "seniority-alpha-preformation-and-qalpha-split-proof",
+        "seniority-alpha-preformation-and-qalpha-split-benchmark",
       ],
     }),
 

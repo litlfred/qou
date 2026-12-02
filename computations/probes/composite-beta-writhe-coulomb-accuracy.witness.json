@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T11:23:54.956820+00:00",
-  "commitSha": "6a67f93efe28be77d2d22a980d44af3da324f130",
+  "computedAt": "2026-12-02T10:48:17.532039+00:00",
+  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
   "assertions": [
     {
       "name": "composite_transition_count_is_1009",
@@ -21,12 +21,12 @@
       "source": "Reproduces mass-table-comprehensive m_ruled_MeV to 8.794e-7 MeV (< 2e-6 6-dp rounding) and Table 3.4b 92.7% median."
     },
     {
-      "name": "qhankel_c1_reproduces_mass_table_m_ruled_em_to_6dp",
+      "name": "derived_c1_reproduces_mass_table_m_ruled_em_to_6dp",
       "computed": "PASS",
       "expected": "PASS",
       "passed": true,
       "tolerance": "0",
-      "source": "Analytic Coulomb step -Z*eps_qhankel(A) matches mass-table-comprehensive m_ruled_em_MeV across all 1,009 rows to 9.916e-7 MeV."
+      "source": "Canonical derived Coulomb step -Z*eps_armA(A) (q-Hankel for A<=4, uniform ball for A>=5, bean qou-mm2j) matches mass-table-comprehensive m_ruled_em_MeV across all 1,009 rows to 9.592e-7 MeV."
     },
     {
       "name": "lean_casimir4_step_and_wigner_cusp_verified",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 3,
   "computation": "composite-beta-writhe-coulomb-accuracy",
   "scriptFile": "composite_beta_writhe_coulomb_accuracy_probe.py",
-  "scriptHash": "d083ac297a8b",
-  "scriptCommitSha": "6a67f93efe28be77d2d22a980d44af3da324f130",
+  "scriptHash": "a9554c827396",
+  "scriptCommitSha": "c9774bf3e5e27f5be79cb5bbea35a5b6359bac56",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -74,7 +74,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
@@ -100,10 +100,10 @@
     "alpha_catalan_MeV": "3.74445965994161032476174167347547221524495243068204040828447",
     "kappa_writhe_MeV": "0.781399236251381407352403111615717401982987686134342337932533",
     "coulomb_armB_c_factor": "1.14471424255333186780804221193967700891590692078793107209905",
-    "max_coulomb_step_vs_pair_formula_MeV": "5.78240075356307504522196809893272310596865648782934505298648e-71",
+    "max_coulomb_step_vs_pair_formula_MeV": "5.78240084802116861656745618909594660534802679691059903900831e-71",
     "max_armA_armB_cubic_residual_MeV3": "8.63616855509444462538635186280039957111600036443628138502370e-77",
     "max_witness_m_ruled_diff_MeV": "0.000000879424691707291000000000000000000000000000000000000000000000",
-    "max_witness_m_ruled_em_diff_MeV": "0.000000991639854586383401030926121765175551494740276870060309250910",
+    "max_witness_m_ruled_em_diff_MeV": "0.000000959228006043386559871966080255357735608558988505124921190615",
     "matrix": {
       "G2_none_or_gg_e0__G3_none": {
         "g2_arm": "G2_none_or_gg_e0",
