@@ -6,7 +6,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 /-!
 # QCalculus.GaroufalidisWheelerFigureEight — the `4₁` q-difference module (Theorem 1.7)
 
--- Ref: [garoufalidis-wheeler-modular-q-holonomic] Theorem 1.7 (§1.5, pp. 9–10); the solutions
+-- Ref: [garoufalidis-wheeler-modular] Theorem 1.7 (§1.5, pp. 9–10); the solutions
 -- §5.1, eqs. (195)–(209), pp. 37–40; the monodromy §5.2, eqs. (210)–(211), pp. 40–41.
 
 The equation (28) is `tq f(qt) + (1 − 2t) f(t) + tq⁻¹ f(q⁻¹t) = 0`. Everything is a function of

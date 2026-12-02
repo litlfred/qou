@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 /-!
 # QCalculus.GaroufalidisWheelerSlash — algebraic slash operator, cocycle and monodromy law (`[CommRing R]` / `[Field K]`)
 
--- Ref: [garoufalidis-wheeler-modular-q-holonomic] §1.3, eqs. (3)–(7); §2.4, eqs. (69)–(72) (p. 17).
+-- Ref: [garoufalidis-wheeler-modular] §1.3, eqs. (3)–(7); §2.4, eqs. (69)–(72) (p. 17).
 
 Pure algebraic core (§7c / `qou-dk7p`) of `QCalculus.GaroufalidisWheelerSlash`, with **zero**
 complex-analytic or transcendental imports (`0` `Complex.exp`, `0` `Real.pi`, `0` `MeromorphicOn`,

@@ -7,7 +7,7 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # QCalculus.GaroufalidisWheelerPochhammerModule — algebraic q-Pochhammer difference module (`[CommRing R]` / `[Field K]`)
 
--- Ref: [garoufalidis-wheeler-modular-q-holonomic] Theorem 1.5 (§1.5, p. 8); proof §4.1,
+-- Ref: [garoufalidis-wheeler-modular] Theorem 1.5 (§1.5, p. 8); proof §4.1,
 -- eqs. (153)–(164), pp. 31–32.
 
 Pure algebraic core (§7c / `qou-dk7p`) of `QCalculus/GaroufalidisWheelerPochhammerModule.lean`,
