@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "peter-weyl1927",
+  "type": "article-journal",
+  "title": "Die Vollständigkeit der primitiven Darstellungen einer geschlossenen kontinuierlichen Gruppe",
+  "author": [
+    {
+      "family": "Peter",
+      "given": "Fritz"
+    },
+    {
+      "family": "Weyl",
+      "given": "Hermann"
+    }
+  ],
+  "container-title": "Mathematische Annalen",
+  "issued": {
+    "date-parts": [
+      [
+        1927
+      ]
+    ]
+  },
+  "volume": "97",
+  "issue": "1",
+  "page": "737-755",
+  "DOI": "10.1007/BF01447892",
+  "URL": "https://doi.org/10.1007/BF01447892"
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kano-brio-moloney2005",
+  "type": "article-journal",
+  "title": "Application of Weeks Method for the Numerical Inversion of the Laplace Transform to the Matrix Exponential",
+  "author": [
+    {
+      "family": "Kano",
+      "given": "Patrick O."
+    },
+    {
+      "family": "Brio",
+      "given": "Moysey"
+    },
+    {
+      "family": "Moloney",
+      "given": "Jerome V."
+    }
+  ],
+  "container-title": "Communications in Mathematical Sciences",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "volume": "3",
+  "issue": "3",
+  "page": "335-372",
+  "DOI": "10.4310/CMS.2005.v3.n3.a4",
+  "URL": "https://doi.org/10.4310/CMS.2005.v3.n3.a4"
+}

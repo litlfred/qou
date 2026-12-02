@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "baxter1982-exact",
+  "type": "book",
+  "title": "Exactly Solved Models in Statistical Mechanics",
+  "author": [
+    {
+      "family": "Baxter",
+      "given": "Rodney J."
+    }
+  ],
+  "publisher": "Academic Press",
+  "publisher-place": "London",
+  "issued": {
+    "date-parts": [
+      [
+        1982
+      ]
+    ]
+  },
+  "ISBN": "978-0-12-083180-7"
+}

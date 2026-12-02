@@ -3473,6 +3473,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "hartwig-terwilliger2007" },
   { id: "ito-terwilliger2007" },
   { id: "ito-rosengren-terwilliger2014" },
+  // ── Peter–Weyl shell harmonic analysis, Weeks–Cayley matrix resolvents, & 2D CTM partition grading (2026-12-02) ──
+  { id: "peter-weyl1927" },
+  { id: "kano-brio-moloney2005" },
+  { id: "baxter1982-exact" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
