@@ -54,6 +54,8 @@ export default chapter({
       blocks: [
         "electrical-collision-rewrite-bridge",
         "electrical-collision-rewrite-bridge-proof",
+        "spectral-loop-current-scale-bridge",
+        "spectral-loop-current-scale-bridge-proof",
       ],
     }),
     section({
