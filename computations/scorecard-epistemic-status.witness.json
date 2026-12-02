@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-01T21:28:00.485512+00:00",
-  "commitSha": "21ca11278da8298b2a8238a6ea935dd88bb64f12",
+  "computedAt": "2026-12-02T01:31:00.455826+00:00",
+  "commitSha": "b592952fd42fb7beef15ee3a6f8338ed088acd8b",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 6,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "34ae06f91d9a",
-  "scriptCommitSha": "47465a0e3cc98cd5d0416de605717c23773b55bb",
+  "scriptHash": "ebd45fa2b780",
+  "scriptCommitSha": "d5ec38cf65c489d182f6fde289fef23c6bc96738",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -365,6 +365,14 @@
         "basis_excerpt": "theorem resolvent_convex",
         "gloss": "grazing attraction U'_eff(0) < 0 to hard-core repulsion F_rebound(y) > 0 sign flip derived from resolvent_convex; laboratory MeV crossover open"
       },
+      "high_energy_folding_rebound": {
+        "status": "Derived",
+        "derivation_status": "derived",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Core/ElectricalFoldingRebound.lean",
+        "basis_excerpt": "theorem qTetrahedron_hinge_yekutieli_stokes",
+        "gloss": "q-tetrahedron hinge-fold non-abelian Yekutieli Stokes energy DeltaE_hinge(q) = 128(q - q^-1)^2/(q + q^-1)^4, directional stiffening (S_perp = 3/2, S_wing = 4/3, S_par = 1), and two-stage fold-then-rebound dichotomy e_fold^2 = 1 - DeltaE_fold/E_cm derived; MeV fold unit open"
+      },
       "proton_polarizability_signs": {
         "status": "Derived",
         "derivation_status": "derived",
@@ -408,7 +416,7 @@
     },
     "counts": {
       "Calibration": 3,
-      "Derived": 12,
+      "Derived": 13,
       "Selected": 4,
       "Conditional": 14,
       "Unclassified": 6

@@ -76,6 +76,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/mtower-colour-fidelity.witness.json", "§3.2a (derived colour-fidelity tower, provisional)"),
     ("computations/mtower-diagnostics.witness.json", "§3.2a diagnostic routes (unscored)"),
     ("computations/obs/collision_and_network_predictions_scorecard.witness.json", "§2, §3.7a–c"),
+    ("computations/probes/high-energy-folding-rebound.witness.json", "§2, §3.7b"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -392,6 +393,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     cf = loaded["computations/mtower-colour-fidelity.witness.json"]["data"]
     dg = loaded["computations/mtower-diagnostics.witness.json"]["data"]
     cn = loaded["computations/obs/collision_and_network_predictions_scorecard.witness.json"]["data"]
+    hf = loaded["computations/probes/high-energy-folding-rebound.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -1218,6 +1220,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     g8_dex = _m(be8["log10_Gamma_WKB_over_exp_dex"])
     g8_pull = _m(be8["Gamma_pull_sigma"])
     g8_s_emp = _m(be8["empirical_2alpha_preformation_ratio"])
+    hf_stokes = hf["q_tetrahedron_yekutieli_stokes_folding"]["cayley_so2_hinge_fold"]
+    hf_stiff_q0 = hf["rayleigh_pleating_stiffening"]["chiral_q0_K4_hinge_pleat"]
+    hf_pp = hf["fold_then_rebound_staircase_and_nn_threshold"]["pp_to_pp_pi0_threshold_comparison"]
+    de_hinge_q0 = _m(hf_stokes["delta_E_hinge_q0"])
+    s_perp_q0_val = _m(hf_stiff_q0["stiffening_ratio_normal_q0"])
+    tlab_pp_pi0 = _m(hf_pp["T_lab_threshold_MeV"])
 
     collision_rebound_rows = [
         (
@@ -1233,6 +1241,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$\\delta({{}}^1S_0) = 0$ crossover at $E_{{\\mathrm{{lab}}}} \\approx 250\\;\\mathrm{{MeV}}$ ($r_c \\approx 0.45\\;\\mathrm{{fm}}$, Nijmegen PWA) | "
             f"**Attraction-to-repulsion sign flip matches** (`resolvent_convex`) | "
             f"{_st('nn_1s0_rebound_sign')} (sign flip), continuous pull {_ag('nn_1s0_rebound_sign', None)}; **Potential Prediction (Open MeV / fm crossover scale)** |"
+        ),
+        (
+            f"| High-energy $\\Delta_q^3 \\to \\Delta_q^2$ hinge folding, na-Stokes cost & stiffened rebound | "
+            f"$\\Delta E_{{\\mathrm{{hinge}}}}(q_0) = {_fmt_fixed(de_hinge_q0, 4)}$; $K_4 \\to (1,2,2)$ stiffening $S_\\perp = 3/2$, $S_{{\\mathrm{{wing}}}} = 4/3$ ($S_\\perp(q_0) = {_fmt_fixed(s_perp_q0_val, 4)}$); $e_{{\\mathrm{{fold}}}}^2 = 1 - \\Delta E/E_{{\\mathrm{{cm}}}}$ | "
+            f"$pp \\to pp\\pi^0$ onset $T_{{\\mathrm{{lab}}}}^{{\\mathrm{{th}}}} = {_fmt_fixed(tlab_pp_pi0, 2)}\\;\\mathrm{{MeV}}$ ($\\eta = 1$ below, $0 < e^2 < 1$ + stiff core above, PDG/Nijmegen) | "
+            f"**Threshold dichotomy & stiffened rebound match** (`qTetrahedron_hinge_yekutieli_stokes`) | "
+            f"{_st('high_energy_folding_rebound')} (na-Stokes & $4/3\\times$–$3/2\\times$ stiffening), continuous pull {_ag('high_energy_folding_rebound', None)}; **Potential Prediction (Open MeV fold unit)** |"
         ),
         (
             f"| Proton static electric & magnetic polarizabilities $(\\alpha_E^{{(p)}}, \\beta_M^{{(p)}})$ | "
@@ -1336,6 +1351,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ("dd_mirror_split_fcc", "$d+d$ split", dq_dd_pull),
         ("nn_scatt_sign_dichotomy", "$a_t/a_s$ signs", None),
         ("nn_1s0_rebound_sign", "${}^1S_0$ flip", None),
+        ("high_energy_folding_rebound", "$\\Delta_q^3$ fold+reb.", None),
         ("proton_polarizability_signs", "$\\alpha_E,\\beta_M > 0$", None),
         ("be8_wkb_width", "$\\Gamma({}^8\\mathrm{Be})$", g8_pull),
         ("network_cycle_rank_jump", "$[2]_q^{\\beta_1}$ jump", None),
@@ -1401,11 +1417,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**Not at `1 ppQ`** | WKB/MJ at measured $Q_\\alpha^{{\\mathrm{{AME}}}}$ (input, not derived); Open heavy $Q_\\alpha$ |"
         ),
         (
-            f"| **6. Collisions, Fusion & Networks** | BBN $A=5,8$ gaps, `12` fusion rxns, $d+d$ split, $NN$ rebound/polariz., $\\Gamma({{}}^8\\mathrm{{Be}})$, $[2]_q^{{\\beta_1}}$, $q_N$ | `12` (10 structural, 2 quant.) | "
+            f"| **6. Collisions, Fusion & Networks** | BBN $A=5,8$ gaps, `12` fusion rxns, $d+d$ split, $NN$ rebound/$\\Delta_q^3$ fold/polariz., $\\Gamma({{}}^8\\mathrm{{Be}})$, $[2]_q^{{\\beta_1}}$, $q_N$ | `13` (11 structural, 2 quant.) | "
             f"`{_fmt_fixed(abs(dq_dd_rel) * HUNDRED, 1)}%` ($d+d$ FCC), `{_fmt_fixed(g8_dex, 2, signed=True)} dex` ($\\Gamma({{}}^8\\mathrm{{Be}})$) | "
             f"`0` ($A=5,8$ gaps & `2:1` ratio); `9/12` rxn signs | `{_fmt_ppq(dq_dd_rel)}` ($d+d$ FCC) | "
             f"`0 / 2` quant. (`2/2` BBN gaps & `9/12` signs exact) | `0 / 2` quant. | "
-            f"**Exact** $A=5,8$ BBN gaps, `9/12` fusion signs (`0` false pos.), $a_t > 0 > a_s$, ${{}}^1S_0$ flip, $\\alpha_E,\\beta_M > 0$, $[2]_{{q_0}}^3 > 8$, $q_N = {_fmt_fixed(qn_dec, 4)}$; MeV/fm/RG scales open | "
+            f"**Exact** $A=5,8$ BBN gaps, `9/12` fusion signs (`0` false pos.), $a_t > 0 > a_s$, ${{}}^1S_0$ flip, $\\Delta_q^3$ na-Stokes fold (`3/2x`–`4/3x`), $\\alpha_E,\\beta_M > 0$, $[2]_{{q_0}}^3 > 8$, $q_N = {_fmt_fixed(qn_dec, 4)}$; MeV/fm/RG scales open | "
             f"**Not at `1 ppQ`** (topological signs exact; dimensional scales open) | {_group(cat6_pairs)} |"
         ),
     ]
@@ -1416,7 +1432,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _derived_within(cat3_pairs, 22),
         _derived_within(cat4_pairs, len(beta_records) + 1),
         f"`0 / {len(alpha_records)}`",
-        "`0 / 2` quant. (`10` sign/gap derived)",
+        "`0 / 2` quant. (`11` sign/gap derived)",
     ]
     exec_rows = [row + f" {cell} |" for row, cell in zip(exec_rows, _exec_derived, strict=True)]
 
