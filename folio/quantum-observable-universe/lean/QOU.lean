@@ -2628,5 +2628,23 @@ import QOU.Transcendental.MassTheory.TLHecke33
 import QOU.Transcendental.MassTheory.TLHecke41
 import QOU.Transcendental.MassTheory.TLHecke51
 import QOU.Nuclear.TetrahedronPlaquetteAndSpectralBindingBridge
--- Tetrahedral edge q-Weyl algebra W_q(Delta), tangent shadow, & symplectic gluing:
+-- Unified milestone qou-ifwe Wave 4c (QOU/Nuclear 5->0 & BraidKnotOctonion/Topology/PL 4->0) + DP-4/DP-5:
+import BraidKnotOctonion.Topology.PL.GeneralPosition
+import BraidKnotOctonion.Topology.PL.LinkingWellDefined
+import BraidKnotOctonion.Topology.PL.Unknot
+import BraidKnotOctonion.Topology.PL.BraidClosureUnknot
+import QCalculus.BindingQGaussianHabiro
+import QCalculus.QHeatKernelHabiroExpansion
+import QOU.Transcendental.Nuclear.T3BondCountStrandReuseReal
+import QOU.Transcendental.Nuclear.DeuteronBondDropReal
+import QOU.Transcendental.Nuclear.IsospinCountLogShapeReal
+import QOU.Transcendental.Nuclear.BondWordOptionsReal
+import QOU.Transcendental.Nuclear.TransferMatrixNoSurfaceTermReal
+import QOU.Transcendental.BraidKnotOctonion.GeneralPositionReal
+import QOU.Transcendental.BraidKnotOctonion.LinkingWellDefinedReal
+import QOU.Transcendental.BraidKnotOctonion.LinkingInvariant
+import QOU.Transcendental.BraidKnotOctonion.LinkingCount
+import QOU.Transcendental.BraidKnotOctonion.SeifertSystem
+import QOU.Transcendental.BraidKnotOctonion.UnknotReal
+import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal
 import QOU.Nuclear.TetrahedronEdgeQWeylBridge

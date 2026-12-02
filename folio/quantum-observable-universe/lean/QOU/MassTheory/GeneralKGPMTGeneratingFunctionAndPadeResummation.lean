@@ -3,10 +3,12 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license.
 -/
 import QOU.MassTheory.H4GPMTModifiedDimensionCumulants
+import MathlibExt.RingTheory.DividedPowers.ExpLog
 import HeckeTemperleyLieb.QIntegerCanonical
 import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.Algebra.Polynomial.Basic
+import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic.FieldSimp
@@ -1049,5 +1051,163 @@ theorem pade22_cluster_error_formula {F : Type*} [Field F] (c0 c1 c2 c3 c4 u : F
   rw [sub_div' hden, pade22_hankel_order_five_syzygy]
 
 end PadeClusterResummation
+
+/-! ## §5 DP-5 (`qou-n730`): `[CommRing A]` Divided-Power GPMT Generating Series & Hasse–Schmidt Jets -/
+
+section DividedPowerGPMTBridge
+
+/-- **Denominator-Free `[CommRing R]` Hasse–Schmidt Taylor Coefficients (`r = 0, 1, 2`):**
+For any polynomial `P : Polynomial R` over **any** `[CommRing R]` and base point `z0 : R`, the
+shifted polynomial `Q = P.comp (C z0 + X)` has `[X^0] Q = P(z0)`, `[X^1] Q = P'(z0)`, and
+`2 · [X^2] Q = P''(z0)` with no `1 / r!` division. -/
+theorem hasseSchmidt_taylor_coeff_zero_one_two_commring {R : Type*} [CommRing R]
+    (P : Polynomial R) (z0 : R) :
+    (P.comp (Polynomial.C z0 + Polynomial.X)).coeff 0 = P.eval z0 ∧
+      (P.comp (Polynomial.C z0 + Polynomial.X)).coeff 1 = P.derivative.eval z0 ∧
+      2 * (P.comp (Polynomial.C z0 + Polynomial.X)).coeff 2 =
+        P.derivative.derivative.eval z0 := by
+  have hmul : ∀ (Q : Polynomial R),
+      (Q * (Polynomial.C z0 + Polynomial.X)).coeff 0 = Q.coeff 0 * z0 ∧
+      (Q * (Polynomial.C z0 + Polynomial.X)).coeff 1 = Q.coeff 1 * z0 + Q.coeff 0 ∧
+      (Q * (Polynomial.C z0 + Polynomial.X)).coeff 2 = Q.coeff 2 * z0 + Q.coeff 1 := by
+    intro Q
+    refine ⟨?_, ?_, ?_⟩
+    · rw [mul_add, Polynomial.coeff_add, Polynomial.coeff_mul_C]
+      simp
+    · rw [mul_add, Polynomial.coeff_add, Polynomial.coeff_mul_C, Polynomial.coeff_mul_X]
+    · rw [mul_add, Polynomial.coeff_add, Polynomial.coeff_mul_C]
+      change Q.coeff 2 * z0 + (Q * Polynomial.X).coeff (1 + 1) = Q.coeff 2 * z0 + Q.coeff 1
+      rw [Polynomial.coeff_mul_X]
+  have hmon : ∀ (a : R) (n : ℕ),
+      ((Polynomial.C a * Polynomial.X ^ n).comp (Polynomial.C z0 + Polynomial.X)).coeff 0 =
+        (Polynomial.C a * Polynomial.X ^ n).eval z0 ∧
+      ((Polynomial.C a * Polynomial.X ^ n).comp (Polynomial.C z0 + Polynomial.X)).coeff 1 =
+        (Polynomial.C a * Polynomial.X ^ n).derivative.eval z0 ∧
+      2 * ((Polynomial.C a * Polynomial.X ^ n).comp (Polynomial.C z0 + Polynomial.X)).coeff 2 =
+        (Polynomial.C a * Polynomial.X ^ n).derivative.derivative.eval z0 := by
+    intro a n
+    induction n with
+    | zero => simp
+    | succ k ih =>
+      obtain ⟨ih0, ih1, ih2⟩ := ih
+      set M := Polynomial.C a * Polynomial.X ^ k
+      have hM : Polynomial.C a * Polynomial.X ^ (k + 1) = M * Polynomial.X := by
+        rw [pow_succ, ← mul_assoc]
+      rw [hM, Polynomial.mul_comp M Polynomial.X, Polynomial.X_comp]
+      obtain ⟨c0, c1, c2⟩ := hmul (M.comp (Polynomial.C z0 + Polynomial.X))
+      have d1 : (M * Polynomial.X).derivative = M.derivative * Polynomial.X + M := by
+        rw [Polynomial.derivative_mul, Polynomial.derivative_X, mul_one]
+      have d2 : (M * Polynomial.X).derivative.derivative =
+          M.derivative.derivative * Polynomial.X + 2 * M.derivative := by
+        rw [d1, Polynomial.derivative_add, Polynomial.derivative_mul, Polynomial.derivative_X,
+          mul_one]
+        ring
+      refine ⟨?_, ?_, ?_⟩
+      · rw [c0, ih0]; simp [Polynomial.eval_mul]
+      · rw [c1, d1, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_X, ih1, ih0]
+      · rw [c2, d2, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_mul,
+          Polynomial.eval_X, Polynomial.eval_ofNat]
+        linear_combination z0 * ih2 + 2 * ih1
+  induction P using Polynomial.induction_on' with
+  | add p q hp hq =>
+    obtain ⟨hp0, hp1, hp2⟩ := hp
+    obtain ⟨hq0, hq1, hq2⟩ := hq
+    simp only [Polynomial.add_comp, Polynomial.coeff_add, Polynomial.eval_add,
+      Polynomial.derivative_add]
+    exact ⟨by rw [hp0, hq0], by rw [hp1, hq1], by linear_combination hp2 + hq2⟩
+  | monomial n a =>
+    rw [← Polynomial.C_mul_X_pow_eq_monomial]
+    exact hmon a n
+
+/-- **`[CommRing A]` Divided-Power Binomial Generating Series (`sGPMT_dpSeries_eq_exp_mul`):**
+Over **any** `[CommRing A]` (`0` `[Algebra ℚ A]`), for `t ∈ I`,
+`dpSeries hI (fun K => ∑_{j ≤ K} C(K, j) a_j) t = hI.exp t * dpSeries hI a t`. -/
+theorem sGPMT_dpSeries_eq_exp_mul {A : Type*} [CommRing A] {I : Ideal A}
+    (hI : DividedPowers I) {t : A} (ht : t ∈ I) (a : ℕ → A) :
+    DividedPowers.dpSeries hI (fun K => ∑ j ∈ Finset.range (K + 1), (K.choose j : A) * a j) t =
+      hI.exp t * DividedPowers.dpSeries hI a t := by
+  have hexp : hI.exp t = DividedPowers.dpSeries hI (fun _ => (1 : A)) t := by
+    ext K
+    simp [DividedPowers.exp, DividedPowers.dpSeries]
+  rw [mul_comm, hexp, DividedPowers.dpSeries_mul hI ht]
+  congr 1
+  funext K
+  rw [DividedPowers.binConv,
+    Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun j i => (K.choose j : A) * a j * 1) K]
+  refine Finset.sum_congr rfl fun j _ => by ring
+
+/-- 2-body-screened cumulant sequence `μ_scr(K) = 0` for `K < 3`, `μ(K)` for `K ≥ 3` over `[CommRing A]`. -/
+def mGPMTScreenedSeq {A : Type*} [CommRing A] (μ : ℕ → A) (K : ℕ) : A :=
+  if K < 3 then 0 else μ K
+
+/-- Denominator-free `[CommRing A]` 2-body-screened Mayer–Ursell partition sequence `Z_K`. -/
+def zGPMTScreenedSeq {A : Type*} [CommRing A] (μ : ℕ → A) : ℕ → A
+  | 0 => 1
+  | K + 1 =>
+    ∑ m ∈ Finset.range (K + 1),
+      have : K - m < K + 1 := by omega
+      (K.choose m : A) * mGPMTScreenedSeq μ (m + 1) * zGPMTScreenedSeq μ (K - m)
+
+/-- **`[CommRing A]` Divided-Power ODE & `K = 0..8` Bell–Mayer–Ursell Theorem (`0` `[Algebra ℚ A]`):**
+Over **every** `[CommRing A]` with `hI : DividedPowers I` and `t ∈ I`:
+1. `F_Z' = F_M' · F_Z` (`DividedPowers.moment_cumulant_ode`);
+2. `Z_0..Z_8` equal `1, 0, 0, μ_3, μ_4, μ_5, μ_6 + 10 μ_3², μ_7 + 35 μ_3 μ_4, μ_8 + 56 μ_3 μ_5 + 35 μ_4²`
+   with **zero factorial denominators** (`1/6 .. 1/40320` absorbed into `γ_K(t)`). -/
+theorem zGPMT_dpSeries_ode_and_screened_through_eight {A : Type*} [CommRing A] {I : Ideal A}
+    (hI : DividedPowers I) {t : A} (ht : t ∈ I) (μ : ℕ → A) :
+    PowerSeries.derivative A (DividedPowers.dpSeries hI (zGPMTScreenedSeq μ) t) =
+        PowerSeries.derivative A (DividedPowers.dpSeries hI (mGPMTScreenedSeq μ) t) *
+          DividedPowers.dpSeries hI (zGPMTScreenedSeq μ) t ∧
+      zGPMTScreenedSeq μ 0 = 1 ∧
+      zGPMTScreenedSeq μ 1 = 0 ∧
+      zGPMTScreenedSeq μ 2 = 0 ∧
+      zGPMTScreenedSeq μ 3 = μ 3 ∧
+      zGPMTScreenedSeq μ 4 = μ 4 ∧
+      zGPMTScreenedSeq μ 5 = μ 5 ∧
+      zGPMTScreenedSeq μ 6 = μ 6 + 10 * μ 3 ^ 2 ∧
+      zGPMTScreenedSeq μ 7 = μ 7 + 35 * μ 3 * μ 4 ∧
+      zGPMTScreenedSeq μ 8 = μ 8 + 56 * μ 3 * μ 5 + 35 * μ 4 ^ 2 := by
+  have hrec : ∀ K, zGPMTScreenedSeq μ (K + 1) =
+      DividedPowers.binConv (fun m => mGPMTScreenedSeq μ (m + 1)) (zGPMTScreenedSeq μ) K := by
+    intro K
+    rw [zGPMTScreenedSeq, DividedPowers.binConv,
+      Finset.Nat.sum_antidiagonal_eq_sum_range_succ
+        (fun m j => (K.choose m : A) * mGPMTScreenedSeq μ (m + 1) * zGPMTScreenedSeq μ j) K]
+  have hode := DividedPowers.moment_cumulant_ode hI ht (zGPMTScreenedSeq μ) (mGPMTScreenedSeq μ) hrec
+  have hz0 : zGPMTScreenedSeq μ 0 = 1 := by rw [zGPMTScreenedSeq]
+  have hz1 : zGPMTScreenedSeq μ 1 = 0 := by
+    rw [zGPMTScreenedSeq]; simp [mGPMTScreenedSeq]
+  have hz2 : zGPMTScreenedSeq μ 2 = 0 := by
+    rw [zGPMTScreenedSeq]; simp [Finset.sum_range_succ, mGPMTScreenedSeq]
+  have hz3 : zGPMTScreenedSeq μ 3 = μ 3 := by
+    rw [zGPMTScreenedSeq]
+    norm_num [Finset.sum_range_succ, Nat.choose, mGPMTScreenedSeq]
+    simp [hz0]
+  have hz4 : zGPMTScreenedSeq μ 4 = μ 4 := by
+    rw [zGPMTScreenedSeq]
+    norm_num [Finset.sum_range_succ, Nat.choose, mGPMTScreenedSeq]
+    simp [hz0, hz1]
+  have hz5 : zGPMTScreenedSeq μ 5 = μ 5 := by
+    rw [zGPMTScreenedSeq]
+    norm_num [Finset.sum_range_succ, Nat.choose, mGPMTScreenedSeq]
+    simp [hz0, hz1, hz2]
+  have hz6 : zGPMTScreenedSeq μ 6 = μ 6 + 10 * μ 3 ^ 2 := by
+    rw [zGPMTScreenedSeq]
+    norm_num [Finset.sum_range_succ, Nat.choose, mGPMTScreenedSeq]
+    simp only [hz0, hz1, hz2, hz3]
+    ring
+  have hz7 : zGPMTScreenedSeq μ 7 = μ 7 + 35 * μ 3 * μ 4 := by
+    rw [zGPMTScreenedSeq]
+    norm_num [Finset.sum_range_succ, Nat.choose, mGPMTScreenedSeq]
+    simp only [hz0, hz1, hz2, hz3, hz4]
+    ring
+  have hz8 : zGPMTScreenedSeq μ 8 = μ 8 + 56 * μ 3 * μ 5 + 35 * μ 4 ^ 2 := by
+    rw [zGPMTScreenedSeq]
+    norm_num [Finset.sum_range_succ, Nat.choose, mGPMTScreenedSeq]
+    simp only [hz0, hz1, hz2, hz3, hz4, hz5]
+    ring
+  exact ⟨hode, hz0, hz1, hz2, hz3, hz4, hz5, hz6, hz7, hz8⟩
+
+end DividedPowerGPMTBridge
 
 end QOU.MassTheory.GeneralKGPMTGeneratingFunctionAndPadeResummation

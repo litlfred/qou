@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Core.AllOrdersSaddleAndGenericKnotCuts
+import MathlibExt.RingTheory.DividedPowers.ExpLog
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
@@ -437,6 +438,56 @@ theorem oeis_A301732_k2_cumulant_iff (z2 : ℚ) :
     ((11 : ℚ) ^ 2 + 2 * (24 : ℚ) ^ 2 * z2 = 697 ↔ z2 = 1 / 2) := by
   refine ⟨by decide, by decide, ?_⟩
   constructor <;> intro h <;> linarith
+
+/-! ## §4 DP-5 (`qou-n730`): `[CommRing A]` Divided-Power Moment–Cumulant Bridge & `385`-Localisation -/
+
+/-- Generic `[CommRing A]` moment sequence `M_0 = 1`, `M_{n+1} = Σ_{j=0}^n C(n, j) κ_{j+1} M_{n-j}`
+for any divided-power cumulant sequence `κ : ℕ → A`. -/
+def garoufalidisMomentSeq {A : Type*} [CommRing A] (κ : ℕ → A) : ℕ → A
+  | 0 => 1
+  | n + 1 =>
+    ∑ j ∈ Finset.range (n + 1),
+      have : n - j < n + 1 := by omega
+      (Nat.choose n j : A) * κ (j + 1) * garoufalidisMomentSeq κ (n - j)
+
+/-- **`[CommRing A]` Divided-Power ODE (`garoufalidisMomentSeq_moment_cumulant_ode`):**
+Over **every** `[CommRing A]` with `hI : DividedPowers I` and `v ∈ I`, the moment series
+`F_M = dpSeries hI (garoufalidisMomentSeq κ) v` and cumulant series `F_κ = dpSeries hI κ v`
+satisfy `F_M' = F_κ' · F_M` (`DividedPowers.moment_cumulant_ode`). -/
+theorem garoufalidisMomentSeq_moment_cumulant_ode {A : Type*} [CommRing A] {I : Ideal A}
+    (hI : DividedPowers I) {v : A} (hv : v ∈ I) (κ : ℕ → A) :
+    PowerSeries.derivative A (DividedPowers.dpSeries hI (garoufalidisMomentSeq κ) v) =
+      PowerSeries.derivative A (DividedPowers.dpSeries hI κ v) *
+        DividedPowers.dpSeries hI (garoufalidisMomentSeq κ) v := by
+  refine DividedPowers.moment_cumulant_ode hI hv (garoufalidisMomentSeq κ) κ fun n => ?_
+  rw [garoufalidisMomentSeq, DividedPowers.binConv,
+    Finset.Nat.sum_antidiagonal_eq_sum_range_succ
+      (fun j i => (Nat.choose n j : A) * κ (j + 1) * garoufalidisMomentSeq κ i) n]
+
+/-- Specialising `garoufalidisMomentSeq` over `ℚ` to `κ_k = k! · 24^k · z_k` (`k ≥ 1`, `κ_0 = 0`)
+recovers `garoufalidisExpCoeff n` (`= A_n / B_n` of OEIS `A301732 / A301733`) at every `n : ℕ`. -/
+theorem garoufalidisMomentSeq_eq_garoufalidisExpCoeff :
+    ∀ n : ℕ,
+      garoufalidisMomentSeq
+        (fun k => if k = 0 then (0 : ℚ) else (Nat.factorial k : ℚ) * scaledCumulant k) n =
+      garoufalidisExpCoeff n
+  | 0 => by rw [garoufalidisMomentSeq, garoufalidisExpCoeff]
+  | n + 1 => by
+    rw [garoufalidisMomentSeq, garoufalidisExpCoeff]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    have hlt : n - j < n + 1 := by omega
+    rw [if_neg (Nat.succ_ne_zero j), garoufalidisMomentSeq_eq_garoufalidisExpCoeff (n - j)]
+
+/-- **Partly-Integral Localisation Bridge (`garoufalidis_den_dvd_1925`):**
+Through `k = 9`, every `24^k · z_k` denominator (`[1, 1, 5, 1, 35, 5, 25, 35, 385]`) and every
+OEIS `A301733` denominator (`[1, 1, 1, 5, 5, 7, 35, 5, 5, 275]`) divides `1925 = 5² · 7 · 11`
+(coprime to `6`), so `garoufalidisMomentSeq` lives in any `[CommRing A]` inverting `5, 7, 11`
+(including characteristics `2` and `3`). -/
+theorem garoufalidis_den_dvd_1925 :
+    (∀ k ∈ ([1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ), scaled24DenExpected k ∣ 1925) ∧
+      (∀ n ∈ ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ), oeisA301733 n ∣ 1925) ∧
+      Nat.Coprime 1925 6 := by
+  decide
 
 end GaroufalidisZagierTorsionDenominators
 end QOU.Core
