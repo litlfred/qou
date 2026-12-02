@@ -36450,6 +36450,11 @@
           "size": "8.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/Electrical/TopologicalFoldingRebound.lean",
+          "bytes": 34011,
+          "size": "33.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/VoltageLaw.lean",
           "bytes": 3059,
           "size": "3.0 KB"
@@ -37771,8 +37776,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 147996,
-          "size": "144.5 KB"
+          "bytes": 148208,
+          "size": "144.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -41263,6 +41268,11 @@
           "path": "quantum-observable-universe/lean/QOU/Core/Elaboration.lean",
           "bytes": 14935,
           "size": "14.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Core/ElectricalFoldingRebound.lean",
+          "bytes": 80588,
+          "size": "78.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/EndVAntipodeObstruction.lean",
@@ -102565,6 +102575,41 @@
           "size": "1.1 KB"
         },
         {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/high-energy-impact-folding-rebound-proof.jsonld",
+          "bytes": 1001,
+          "size": "1001 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/high-energy-impact-folding-rebound-proof.md",
+          "bytes": 6850,
+          "size": "6.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/high-energy-impact-folding-rebound-proof.ts",
+          "bytes": 2240,
+          "size": "2.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/high-energy-impact-folding-rebound.jsonld",
+          "bytes": 1491,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/high-energy-impact-folding-rebound.lean",
+          "bytes": 6896,
+          "size": "6.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/high-energy-impact-folding-rebound.md",
+          "bytes": 11622,
+          "size": "11.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/high-energy-impact-folding-rebound.ts",
+          "bytes": 2585,
+          "size": "2.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/quantum-networks-and-entanglement/kennelly-stellar-exact-proof.jsonld",
           "bytes": 721,
           "size": "721 B"
@@ -102751,8 +102796,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts",
-          "bytes": 2768,
-          "size": "2.7 KB"
+          "bytes": 2866,
+          "size": "2.8 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-intro.jsonld",
