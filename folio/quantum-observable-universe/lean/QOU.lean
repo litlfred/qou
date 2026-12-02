@@ -2609,3 +2609,5 @@ import QOU.Transcendental.Observations.QCltMarkovJonesFaithfulReal
 import QOU.Transcendental.Observations.QCltEsseenSharpMarkov
 import QOU.Core.HuygensQGeodesicAndTetrahedralReggeBridge
 import QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation
+-- Child Bean G (qou-rmkn / epic qou-ijm3): K3/K4 plaquette dichotomy, non-abelian Stokes hinge-fold, & spectral binding bridge
+import QOU.Nuclear.TetrahedronPlaquetteAndSpectralBindingBridge

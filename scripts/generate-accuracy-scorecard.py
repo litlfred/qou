@@ -78,6 +78,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/obs/collision_and_network_predictions_scorecard.witness.json", "§2, §3.7a–c"),
     ("computations/probes/high-energy-folding-rebound.witness.json", "§2, §3.7b"),
     ("computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json", "§2, §3.2c, §3.4b, §3.5b, §3.7a, §4, §5.1"),
+    ("computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json", "§3.7c"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -396,6 +397,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     cn = loaded["computations/obs/collision_and_network_predictions_scorecard.witness.json"]["data"]
     hf = loaded["computations/probes/high-energy-folding-rebound.witness.json"]["data"]
     t3d = loaded["computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json"]["data"]
+    k4w = loaded["computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -1392,13 +1394,35 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     s2w_unc = _m(ewc["sin2_theta_W_MZ_unc"])
     s2w_shift = _m(ewc["rg_running_shift_to_MZ"])
 
+    k3_g_over = next(
+        r for r in k4w["slot_and_tower_results"]
+        if r["nuclide"] == "3H" and r["graph"] == "K_3" and r["variant"] == "over" and r["cell"] == "G"
+    )
+    k4_g_over = next(
+        r for r in k4w["slot_and_tower_results"]
+        if r["nuclide"] == "4He" and r["graph"] == "K_4" and r["route"] == "D+D pairing a"
+        and r["variant"] == "over" and r["cell"] == "G"
+    )
+    k3_r1 = _m(k3_g_over["per_slot"]["1"]["weight"]["slot_ratio_over_2H"])
+    k3_rk2 = _m(k3_g_over["cumulative_colour_fidelity"]["K=2"]["weight"]["ratio_B_le_K_over_2H"])
+    k4_r1 = _m(k4w["yekutieli_tetrahedron_folding_candidates"]["Y0_baseline_1skeleton_K4"]["predicted_4He_over_2H"])
+    k4_rk2 = _m(k4_g_over["cumulative_colour_fidelity"]["K=2"]["weight"]["ratio_B_le_K_over_2H"])
+    k4_y1a = _m(k4w["yekutieli_tetrahedron_folding_candidates"]["Y1a_facet_over_cycle_4_3"]["predicted_4He_over_2H"])
+    k4_y1a_pct = _m(k4w["yekutieli_tetrahedron_folding_candidates"]["Y1a_facet_over_cycle_4_3"]["rel_err_pct"])
+    k4_y3b = _m(k4w["yekutieli_tetrahedron_folding_candidates"]["Y3b_hinge_4_3_plus_2x_cheek_excess_K3"]["predicted_4He_over_2H"])
+    k4_y3b_pct = _m(k4w["yekutieli_tetrahedron_folding_candidates"]["Y3b_hinge_4_3_plus_2x_cheek_excess_K3"]["rel_err_pct"])
+    k4_y3c = _m(k4w["yekutieli_tetrahedron_folding_candidates"]["Y3c_hinge_4_3_plus_2x_cheek_excess_K4"]["predicted_4He_over_2H"])
+    k4_y3c_pct = _m(k4w["yekutieli_tetrahedron_folding_candidates"]["Y3c_hinge_4_3_plus_2x_cheek_excess_K4"]["rel_err_pct"])
+    spec_s1 = _m(k4w["spectral_current_multipliers"]["S1_reeb_casimir_back"]["M_spec_dimensionless"])
+    spec_s2 = _m(k4w["spectral_current_multipliers"]["S2_reeb_casimir_fwd"]["M_spec_dimensionless"])
+
     network_regime_rows = [
         (
-            f"| Cycle-rank super-pairwise binding jump $\\beta_1(K_2,K_3,K_4) = (0,1,3)$ | "
-            f"Kirchhoff ceiling $\\le (2, 3)$ **refuted**; non-abelian TL $[2]_{{q_0}}^{{\\beta_1}} = (1,\\; {_fmt_fixed(tl_k3, 4)},\\; {_fmt_fixed(tl_k4, 4)}) > 8$ | "
+            f"| Cycle-rank & 2-complex loop rerouting $\\beta_1(K_2,K_3,K_4) = (0,1,3)$, $F(\\Delta^3)=4$ | "
+            f"Kirchhoff $\\le (2, 3)$ **refuted**; 1-skeleton $T_z$ weight: $K_3 = {_fmt_fixed(k3_r1, 4)}$ ($K=2$: `{_fmt_fixed(k3_rk2, 4)}`), 12-strand $K_4 = {_fmt_fixed(k4_r1, 4)}$ ($K=2$: `{_fmt_fixed(k4_rk2, 4)}`); 2-complex $(F/\\beta_1)r(K_4) = {_fmt_fixed(k4_y1a, 4)}$, hinge-fold + cheeks `{_fmt_fixed(k4_y3b, 4)}` / `{_fmt_fixed(k4_y3c, 4)}` | "
             f"$B(t)/B(d) = {_fmt_fixed(b3_b2_ame_c, 4)}$, $B({{}}^4\\mathrm{{He}})/B(d) = {_fmt_fixed(b4_b2_ame_c, 4)}$ (`AME2020`) | "
-            f"Certifies classical Kirchhoff no-go (`cushion_oneport_nogo`) & super-additive $[2]_{{q_0}}^3 > {_fmt_fixed(tl_add, 4)}$ | "
-            f"{_st('network_cycle_rank_jump')} (no-go & $[2]_{{q_0}}^{{\\beta_1}}$ jump), continuous pull {_ag('network_cycle_rank_jump', None)}; **In Progress / Open** exact 12-strand $K_4$ weight-state ratio |"
+            f"$K_3$ `+0.18%` ($K=2$ vs $t/d$); 1-skeleton $K_4$ `-34.6%` (`-39.5%` at $K=2$); $F/\\beta_1 = 4/3$ `{_fmt_fixed(k4_y1a_pct, 2, signed=True)}%`; hinge-fold + cheeks `{_fmt_fixed(k4_y3b_pct, 2, signed=True)}%` / `{_fmt_fixed(k4_y3c_pct, 2, signed=True)}%` | "
+            f"{_st('network_cycle_rank_jump')} (`TetrahedronPlaquetteAndSpectralBindingBridge`), continuous pull {_ag('network_cycle_rank_jump', None)}; **Open** operator-level $\\partial\\Delta^3$ 2-complex readout & Reeb current convention (`{_fmt_fixed(spec_s1, 1)}` vs `{_fmt_fixed(spec_s2, 1)}`) |"
         ),
         (
             f"| Hadron deconfinement thresholds vs universal electron stability | "
@@ -1684,6 +1708,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "PROTON_GAMMA_SQ": _fmt_fixed(gam_sq, 4),
         "TL_LOOP_K3": _fmt_fixed(tl_k3, 4),
         "TL_LOOP_K4": _fmt_fixed(tl_k4, 4),
+        "K3_R1_4": _fmt_fixed(k3_r1, 4),
+        "K3_RK2_4": _fmt_fixed(k3_rk2, 4),
+        "K4_R1_4": _fmt_fixed(k4_r1, 4),
+        "K4_RK2_4": _fmt_fixed(k4_rk2, 4),
+        "K4_Y1A_4": _fmt_fixed(k4_y1a, 4),
+        "K4_Y3B_4": _fmt_fixed(k4_y3b, 4),
+        "K4_Y3C_4": _fmt_fixed(k4_y3c, 4),
+        "SPEC_S1_2": _fmt_fixed(spec_s1, 2),
+        "SPEC_S2_2": _fmt_fixed(spec_s2, 2),
         "QN_DECONF_6": _fmt_fixed(qn_dec, 6),
         "QD_PAIR_6": _fmt_fixed(qd_dec, 6),
         "QGOLD_6": _fmt_fixed(q_gold, 6),
