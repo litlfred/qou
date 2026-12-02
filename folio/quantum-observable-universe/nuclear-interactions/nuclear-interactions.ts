@@ -102,6 +102,8 @@ export default chapter({
             "q-beta-cos-resummation",
             "q-beta-cos-resummation-comparison",
             "q-beta-cos-resummation-table-data",
+            "qbeta-convention-d-bar-parity",
+            "qbeta-convention-d-bar-parity-proof",
           ],
         }),
       ],

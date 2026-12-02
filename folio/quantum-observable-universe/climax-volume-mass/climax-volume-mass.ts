@@ -78,6 +78,8 @@ export default chapter({
         "q-angular-momentum-interpretation",
         "q-energy",
         "q-energy-terms-and-limits",
+        "kinematic-inertia-dispersion-equivalence",
+        "kinematic-inertia-dispersion-equivalence-proof",
         "noether-theorem-callout",
       ],
     }),
