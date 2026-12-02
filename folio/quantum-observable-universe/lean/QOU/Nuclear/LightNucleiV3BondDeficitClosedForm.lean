@@ -101,12 +101,12 @@ def trWord (z h : R) (n : ℕ) (w : List ℕ) : R :=
   ((mulGens h [(1, List.range (n + 1))] w).map fun p => p.1 * trBasis z h (n + 1) p.2).sum
 
 /-- Linear extension of `trBasis` to formal `R`-combinations in `H_N`. -/
-def tsum (z h : R) (N : ℕ) (e : List (R × List ℕ)) : R :=
+def trSum (z h : R) (N : ℕ) (e : List (R × List ℕ)) : R :=
   (e.map fun p => p.1 * trBasis z h N p.2).sum
 
 /-- Plain recursive trace of `e · ∏ (σ_i + b)` without term merging. -/
 def P (z h : R) (N : ℕ) : List (R × List ℕ) → List (R × ℕ) → R
-  | e, [] => tsum z h N e
+  | e, [] => trSum z h N e
   | e, (b, i) :: L => P z h N (mulGen h e i) L + b * P z h N e L
 
 /-- Insert `(c, w)` into a formal sum, merging coefficients on identical permutations. -/
@@ -124,7 +124,7 @@ def stepL (h : R) (e : List (R × List ℕ)) (bi : R × ℕ) : List (R × List �
 
 /-- Merging Ocneanu/Markov evaluator on affine Hecke words `∏ (σ_i + b)`. -/
 def ME (z h : R) (N : ℕ) (e : List (R × List ℕ)) (L : List (R × ℕ)) : R :=
-  tsum z h N (L.foldl (stepL h) e)
+  trSum z h N (L.foldl (stepL h) e)
 
 /-- Expand `∏ (σ_i + b)` into a formal sum of positive words. -/
 def subwords : List (R × ℕ) → List (R × List ℕ)
@@ -153,7 +153,7 @@ private lemma mulGen_scale (h b : R) (i : ℕ) : ∀ e : List (R × List ℕ),
 private lemma P_append (z h : R) (N : ℕ) : ∀ (L : List (R × ℕ)) (e₁ e₂ : List (R × List ℕ)),
     P z h N (e₁ ++ e₂) L = P z h N e₁ L + P z h N e₂ L
   | [], e₁, e₂ => by
-    simp only [P, tsum, List.map_append]
+    simp only [P, trSum, List.map_append]
     induction e₁ with
     | nil => simp
     | cons p e ih =>
@@ -165,7 +165,7 @@ private lemma P_append (z h : R) (N : ℕ) : ∀ (L : List (R × ℕ)) (e₁ e�
 private lemma P_scale (z h : R) (N : ℕ) (b : R) : ∀ (L : List (R × ℕ)) (e : List (R × List ℕ)),
     P z h N (e.map fun p => (b * p.1, p.2)) L = b * P z h N e L
   | [], e => by
-    simp only [P, tsum]
+    simp only [P, trSum]
     induction e with
     | nil => simp
     | cons p e ih =>
@@ -183,7 +183,7 @@ private lemma P_cons (z h : R) (N : ℕ) (L : List (R × ℕ)) (p : R × List �
   rw [← P_append]; rfl
 
 private lemma P_nil (z h : R) (N : ℕ) : ∀ L : List (R × ℕ), P z h N [] L = 0
-  | [] => by simp [P, tsum]
+  | [] => by simp [P, trSum]
   | (_, i) :: L => by simp [P, mulGen, P_nil z h N L]
 
 private lemma P_addTerm (z h : R) (N : ℕ) (L : List (R × ℕ)) (c : R) (w : List ℕ) :
@@ -231,11 +231,11 @@ private lemma sum_map_mul (b : R) (f : R × List ℕ → R) (a : List (R × List
   | nil => simp
   | cons p a ih => simp only [List.map_cons, List.sum_cons, ih]; ring
 
-/-- `P` expands into the sum over positive `subwords` of `tsum`. -/
+/-- `P` expands into the sum over positive `subwords` of `trSum`. -/
 theorem P_subwords (z h : R) (N : ℕ) (init : List (R × List ℕ)) :
     ∀ (L : List (R × ℕ)) (pre : List ℕ),
       P z h N (mulGens h init pre) L =
-        ((subwords L).map fun p => p.1 * tsum z h N (mulGens h init (pre ++ p.2))).sum
+        ((subwords L).map fun p => p.1 * trSum z h N (mulGens h init (pre ++ p.2))).sum
   | [], pre => by simp [P, subwords]
   | (b, i) :: L, pre => by
     simp only [P, subwords]
@@ -290,16 +290,16 @@ private theorem trB_cons (z h : R) (m a : ℕ) (l : List ℕ) :
 
 /-- Decision-assisted `[CommRing R]` unfolding macro for concrete 3- and 4-strand Hecke words. -/
 macro "hecke_me_eval" : tactic => `(tactic| (
-  simp only [trV3Core, trV3TwoBond, ME, v3Word, lPos, lInv,
+  try simp only [trV3Core, trV3TwoBond, ME, v3Word, lPos, lInv,
     List.cons_append, List.nil_append, List.foldl_cons, List.foldl_nil]
-  simp (config := {decide := true}) only [stepL, collect, addTerm, mulGen, swapAt,
+  try simp (config := {decide := true}) only [stepL, collect, addTerm, mulGen, swapAt,
     List.flatMap_cons, List.flatMap_nil, List.map_cons, List.map_nil, List.cons_append,
     List.nil_append, List.foldr_cons, List.foldr_nil, List.getD_cons_zero, List.getD_cons_succ,
     List.set_cons_zero, List.set_cons_succ, List.append_nil, ite_true, ite_false,
     mul_zero, zero_mul, add_zero, zero_add, mul_one, one_mul]
-  simp only [tsum, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+  try simp only [trSum, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
     mul_zero, zero_mul, add_zero, zero_add, mul_one, one_mul]
-  simp (config := {decide := true}) only [trB_zero, trB_cons, mulGens, mulGen, swapAt,
+  try simp (config := {decide := true}) only [trB_zero, trB_cons, mulGens, mulGen, swapAt,
     List.range', List.idxOf, List.take, List.foldl_cons, List.foldl_nil, List.flatMap_cons,
     List.flatMap_nil, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
     List.getD_cons_zero, List.getD_cons_succ, List.set_cons_zero, List.set_cons_succ,
@@ -307,7 +307,7 @@ macro "hecke_me_eval" : tactic => `(tactic| (
     ite_true, ite_false, List.findIdx_cons, List.findIdx_nil, List.take_succ_cons,
     List.take_zero, cond_true, cond_false, Nat.reduceBEq, beq_self_eq_true,
     Nat.reduceSub, Nat.reduceAdd]
-  ring))
+  try ring))
 
 /-- Unit normalization, Hecke quadratic/braid/far relations, embedding stability, and top-strand
 Markov stabilisation of `ME` on `H₄` (`[CommRing R]`). -/
@@ -446,25 +446,25 @@ theorem v3_bond_deficit_closed_form_field {F : Type*} [Field F] (q : F)
       ring
     rw [heq]
     exact div_ne_zero (pow_ne_zero 2 hq2) (pow_ne_zero 2 hq)
-  obtain ⟨hc1, _, hc2, _, _⟩ := v3BondDeficit_convD_commRing q q⁻¹ z h hqi hz rfl
+  obtain ⟨hc1, _, hc2, _, hc4⟩ := v3BondDeficit_convD_commRing q q⁻¹ z h hqi hz rfl
+  generalize ht1_gen : trV3Core z h = t₁ at hc1 hc4 ⊢
+  generalize ht4_gen : trV3TwoBond z h = t₄ at hc2 hc4 ⊢
   have h4h : 4 + h ^ 2 ≠ 0 := by
     intro h0; apply hh2_4; linear_combination h0
-  have ht1 : trV3Core z h = 1 - (h ^ 2) ^ 2 * (3 + h ^ 2) / (4 + h ^ 2) := by
-    rw [eq_sub_iff_add_eq, eq_comm, div_add_iff h4h]
+  have ht1 : t₁ = 1 - (h ^ 2) ^ 2 * (3 + h ^ 2) / (4 + h ^ 2) := by
+    rw [one_sub_div h4h, eq_div_iff h4h]
     linear_combination hc1
-  have ht4 : trV3TwoBond z h = 1 - (h ^ 2) ^ 2 * (3 + h ^ 2) * (2 + h ^ 2) / (4 + h ^ 2) := by
-    rw [eq_sub_iff_add_eq, eq_comm, div_add_iff h4h]
+  have ht4 : t₄ = 1 - (h ^ 2) ^ 2 * (3 + h ^ 2) * (2 + h ^ 2) / (4 + h ^ 2) := by
+    rw [one_sub_div h4h, eq_div_iff h4h]
     linear_combination hc2
   have hd1 : 4 + h ^ 2 - 3 * (h ^ 2) ^ 2 - (h ^ 2) ^ 3 ≠ 0 := by
     intro h0; apply hden; linear_combination h0
-  have hmain := QOU.Nuclear.DeuteronBondDrop.one_sub_ratio (h ^ 2) (trV3Core z h)
-    (trV3TwoBond z h) h4h hd1 ht1 ht4
-  calc
-    1 - trV3TwoBond z h / trV3Core z h
-        = (h ^ 2) ^ 2 * (1 + h ^ 2) * (3 + h ^ 2) /
-            (4 + h ^ 2 - 3 * (h ^ 2) ^ 2 - (h ^ 2) ^ 3) := hmain
-    _ = h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) / (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) := by
-          congr 1 <;> ring
+  have hmain := QOU.Nuclear.DeuteronBondDrop.one_sub_ratio (h ^ 2) t₁ t₄ h4h hd1 ht1 ht4
+  have hnum_pow : (h ^ 2) ^ 2 * (1 + h ^ 2) * (3 + h ^ 2) = h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) := by
+    ring
+  have hden_pow : 4 + h ^ 2 - 3 * (h ^ 2) ^ 2 - (h ^ 2) ^ 3 = 4 + h ^ 2 - 3 * h ^ 4 - h ^ 6 := by
+    ring
+  rw [hmain, hnum_pow, hden_pow]
 
 /-- **`ℝ`-Free `[Field F]` `h⁴, h⁶` Jet Identity for `1 - r₂`:**
 Generalizes `QOU.Nuclear.BondH4Additivity.one_sub_r₂_expansion` to any field `[Field F]` with
@@ -473,7 +473,18 @@ theorem v3_bond_deficit_h4_h6_jet {F : Type*} [Field F] (h : F)
     (h4 : (4 : F) ≠ 0) (hd : 4 + h ^ 2 - 3 * h ^ 4 - h ^ 6 ≠ 0) :
     h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) / (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) - (3 / 4) * h ^ 4 =
       h ^ 6 * (13 + 13 * h ^ 2 + 3 * h ^ 4) / (4 * (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6)) := by
-  field_simp [h4, hd]
+  set D : F := 4 + h ^ 2 - 3 * h ^ 4 - h ^ 6
+  have h4d : 4 * D ≠ 0 := mul_ne_zero h4 hd
+  apply mul_left_cancel₀ h4d
+  have hL1 : (4 * D) * (h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) / D) =
+      4 * (h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2)) := by
+    rw [mul_assoc, mul_div_cancel₀ _ hd]
+  have hL2 : (4 * D) * ((3 / 4 : F) * h ^ 4) = D * (3 * h ^ 4) := by
+    calc
+      (4 * D) * ((3 / 4 : F) * h ^ 4) = D * ((4 * (3 / 4 : F)) * h ^ 4) := by ring
+      _ = D * (3 * h ^ 4) := by rw [mul_div_cancel₀ (3 : F) h4]
+  rw [mul_sub, hL1, hL2, mul_div_cancel₀ _ h4d]
+  unfold D
   ring
 
 end ConventionDSpecialization
@@ -587,6 +598,9 @@ theorem v3_bond_deficit_proton_enclosure {K : Type*} [Field K] [LinearOrder K]
     have hmul_pos : 0 < (h ^ 2 + 4) * trV3TwoBond z h := by rw [hc2, hdb_eq]; exact hdb_pos
     exact (pos_iff_pos_of_mul_pos hmul_pos).mp hh24_pos
   have hr2_pos : 0 < r₂ := div_pos hbond_pos hcore_pos
+  generalize hr2_gen : r₂ = r at hclosed hr2_pos ⊢
+  generalize ht3_gen : trV3Core z h = t₃ at hcore_pos ⊢
+  clear hc1 hc2 hbond_pos hr2_gen ht3_gen
   -- Rational interval bounds on `v3BondDeficit h`
   have hdef_x : v3BondDeficit h =
       (x ^ 2 * ((1 + x) * (3 + x))) / (4 + x - 3 * x ^ 2 - x ^ 3) := by
@@ -610,25 +624,25 @@ theorem v3_bond_deficit_proton_enclosure {K : Type*} [Field K] [LinearOrder K]
             div_le_div_of_nonneg_right hnum_le hdf_pos.le
       _ ≤ (xU ^ 2 * ((1 + xU) * (3 + xU))) / (4 + xL - 3 * xU ^ 2 - xU ^ 3) :=
             div_le_div_of_nonneg_left (by norm_num [xU]) (by norm_num [xL, xU]) hdf_ge
-  have h1_gt : (1501 / 1000000 : K) < 1 - r₂ := by
+  have h1_gt : (1501 / 1000000 : K) < 1 - r := by
     rw [hclosed]
     exact lt_of_lt_of_le (by norm_num [xL, xU]) hdef_lb
-  have h1_lt : 1 - r₂ < (1504 / 1000000 : K) := by
+  have h1_lt : 1 - r < (1504 / 1000000 : K) := by
     rw [hclosed]
     exact lt_of_le_of_lt hdef_ub (by norm_num [xL, xU])
-  have hr2_lt1 : r₂ < 1 := by linarith
-  -- Rational interval bounds on `(1 - r₂) / r₂`
-  have hexc_eq : (1 - r₂) / r₂ =
+  have hr2_lt1 : r < 1 := sub_pos.mp (lt_trans (by norm_num) h1_gt)
+  -- Rational interval bounds on `(1 - r) / r`
+  have hexc_eq : (1 - r) / r =
       (x ^ 2 * ((1 + x) * (3 + x))) / (4 + x - 6 * x ^ 2 - 5 * x ^ 3 - x ^ 4) := by
-    have hr2_val : r₂ = (4 + x - 6 * x ^ 2 - 5 * x ^ 3 - x ^ 4) / (4 + x - 3 * x ^ 2 - x ^ 3) := by
-      have hsub : r₂ = 1 - v3BondDeficit h := by linarith [hclosed]
-      rw [hsub, hdef_x]
-      field_simp [hdf_pos.ne']
+    have hr2_val : r = (4 + x - 6 * x ^ 2 - 5 * x ^ 3 - x ^ 4) / (4 + x - 3 * x ^ 2 - x ^ 3) := by
+      have hsub : r = 1 - v3BondDeficit h := by rw [← hclosed, sub_sub_cancel]
+      rw [hsub, hdef_x, one_sub_div hdf_pos.ne']
+      congr 1
       ring
     rw [hclosed, hdef_x, hr2_val, div_div_div_cancel_right₀ hdf_pos.ne']
   have hexc_lb :
       (xL ^ 2 * ((1 + xL) * (3 + xL))) / (4 + xU - 6 * xL ^ 2 - 5 * xL ^ 3 - xL ^ 4) ≤
-        (1 - r₂) / r₂ := by
+        (1 - r) / r := by
     rw [hexc_eq]
     calc
       (xL ^ 2 * ((1 + xL) * (3 + xL))) / (4 + xU - 6 * xL ^ 2 - 5 * xL ^ 3 - xL ^ 4)
@@ -637,7 +651,7 @@ theorem v3_bond_deficit_proton_enclosure {K : Type*} [Field K] [LinearOrder K]
       _ ≤ (x ^ 2 * ((1 + x) * (3 + x))) / (4 + x - 6 * x ^ 2 - 5 * x ^ 3 - x ^ 4) :=
             div_le_div_of_nonneg_left (by positivity) hdb_pos hdb_le
   have hexc_ub :
-      (1 - r₂) / r₂ ≤
+      (1 - r) / r ≤
         (xU ^ 2 * ((1 + xU) * (3 + xU))) / (4 + xL - 6 * xU ^ 2 - 5 * xU ^ 3 - xU ^ 4) := by
     rw [hexc_eq]
     calc
@@ -646,18 +660,18 @@ theorem v3_bond_deficit_proton_enclosure {K : Type*} [Field K] [LinearOrder K]
             div_le_div_of_nonneg_right hnum_le hdb_pos.le
       _ ≤ (xU ^ 2 * ((1 + xU) * (3 + xU))) / (4 + xL - 6 * xU ^ 2 - 5 * xU ^ 3 - xU ^ 4) :=
             div_le_div_of_nonneg_left (by norm_num [xU]) (by norm_num [xL, xU]) hdb_ge
-  have hexc_gt : (1503 / 1000000 : K) < (1 - r₂) / r₂ :=
+  have hexc_gt : (1503 / 1000000 : K) < (1 - r) / r :=
     lt_of_lt_of_le (by norm_num [xL, xU]) hexc_lb
-  have hexc_lt : (1 - r₂) / r₂ < (1507 / 1000000 : K) :=
+  have hexc_lt : (1 - r) / r < (1507 / 1000000 : K) :=
     lt_of_le_of_lt hexc_ub (by norm_num [xL, xU])
-  have h1_cap : 1 - r₂ < (21 / 10000 : K) := lt_trans h1_lt (by norm_num)
-  have hexc_cap : (1 - r₂) / r₂ < (21 / 10000 : K) := lt_trans hexc_lt (by norm_num)
+  have h1_cap : 1 - r < (21 / 10000 : K) := lt_trans h1_lt (by norm_num)
+  have hexc_cap : (1 - r) / r < (21 / 10000 : K) := lt_trans hexc_lt (by norm_num)
   refine ⟨hcore_pos, hr2_pos, hr2_lt1, hclosed, h1_gt, h1_lt, hexc_gt, hexc_lt, h1_cap, hexc_cap, ?_⟩
   intro E L hE hL
-  have hle : E * L (1 / r₂) ≤ E * ((1 - r₂) / r₂) := mul_le_mul_of_nonneg_left hL hE.le
-  have hlt : E * ((1 - r₂) / r₂) < (21 / 10000 : K) * E := by
+  have hle : E * L (1 / r) ≤ E * ((1 - r) / r) := mul_le_mul_of_nonneg_left hL hE.le
+  have hlt : E * ((1 - r) / r) < (21 / 10000 : K) * E := by
     have hmul := mul_lt_mul_of_pos_left hexc_cap hE
-    linarith
+    rwa [mul_comm E (21 / 10000 : K)] at hmul
   exact lt_of_le_of_lt hle hlt
 
 /-- **Master Package (`lightNuclei_v3_bond_deficit_package`, `qou-7g4i`):**

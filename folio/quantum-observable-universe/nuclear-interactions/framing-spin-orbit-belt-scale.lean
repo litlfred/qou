@@ -13,3 +13,5 @@ matching `lean.ref` `qou:QOU.Nuclear.FramingSpinOrbitBeltScaleBridge.framing_spi
 
 -- Ref: [leitner2026] prop:framing-spin-orbit-belt-scale — content block
 -/
+
+set_option autoImplicit false

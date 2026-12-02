@@ -12,3 +12,5 @@ matching `lean.ref` `qou:QOU.Nuclear.LightNucleiV3BondDeficitClosedForm.lightNuc
 
 -- Ref: [leitner2026] prop:light-nuclei-v3-bond-deficit — content block
 -/
+
+set_option autoImplicit false

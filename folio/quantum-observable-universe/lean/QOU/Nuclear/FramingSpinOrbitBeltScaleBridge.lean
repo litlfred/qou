@@ -84,7 +84,7 @@ theorem dressedRibbonTwist_spinOrbit_ratio_eq {R : Type*} [CommRing R]
         (u_strand * ribbonTwistJWUnit A (2 * ℓ - 1))⁻¹
         = u_strand * (ribbonTwistJWUnit A (2 * ℓ + 1) *
             ((ribbonTwistJWUnit A (2 * ℓ - 1))⁻¹ * u_strand⁻¹)) := by
-          rw [mul_inv_rev, mul_assoc, mul_assoc]
+          rw [mul_inv_rev, mul_assoc]
     _ = (u_strand * u_strand⁻¹) *
           (ribbonTwistJWUnit A (2 * ℓ + 1) * (ribbonTwistJWUnit A (2 * ℓ - 1))⁻¹) := by
           simp only [mul_assoc, mul_comm, mul_left_comm]
@@ -245,30 +245,38 @@ theorem protonPin_spinOrbit_couplings_placement
     (12203 / 10000 : K) < ρ ∧ ρ < (12205 / 10000 : K) ∧
     InMayerJensenIntruderCone (1 : K) (ρ * ((q - 1) / 2)) (11 / 500) ∧
     InZeroFPSevenMagicGapChamber (1 : K) (ρ * ((q - 1) / 2)) (11 / 500) := by
-  obtain ⟨_, _, hsimp_tv⟩ := shermanMorrisonSpectralCushion_and_qtet_enclosures
-  obtain ⟨hsimp_rho, _, _, htv_gt, htv_lt⟩ := hsimp_tv hq_lo hq_hi hρ0 hρsq
-  set qL : K := 110997 / 100000
-  set qU : K := 110998 / 100000
-  have hq43 : (43 / 39 : K) < q := lt_of_lt_of_le (by norm_num [qL]) hq_lo
-  have hq19 : q < (19 / 17 : K) := lt_of_le_of_lt hq_hi (by norm_num [qU])
+  have ⟨hsimp_rho, _, _, htv_gt, htv_lt⟩ :=
+    shermanMorrisonSpectralCushion_and_qtet_enclosures.2.2 hq_lo hq_hi hρ0 hρsq
+  let qL : K := 110997 / 100000
+  let qU : K := 110998 / 100000
+  have hq43 : (43 / 39 : K) < q := lt_of_lt_of_le (by norm_num) hq_lo
+  have hq19 : q < (19 / 17 : K) := lt_of_le_of_lt hq_hi (by norm_num)
   have hmj_dirac : InMayerJensenIntruderCone (1 : K) ((q - 1) / 2) ((q - 1) / 4) := by
-    refine ⟨by linarith, by linarith, by linarith, by linarith, by linarith, by linarith, by linarith⟩
-  have hmj_tv : InMayerJensenIntruderCone (1 : K) (turaevViroHinge q / 2) (turaevViroHinge q / 4) := by
-    refine ⟨by linarith, by linarith, by linarith, by linarith, by linarith, by linarith, by linarith⟩
-  have hcd_lt : (q - 1) / 2 < (41 / 676 : K) := by linarith
-  have hctv_lt : turaevViroHinge q / 2 < (41 / 676 : K) := by linarith
+    refine ⟨by linarith only [hq_lo, hq_hi], by linarith only [hq_lo, hq_hi],
+      by linarith only [hq_lo, hq_hi], by linarith only [hq_lo, hq_hi],
+      by linarith only [hq_lo, hq_hi], by linarith only [hq_lo, hq_hi],
+      by linarith only [hq_lo, hq_hi]⟩
+  generalize htv_gen : turaevViroHinge q = η at htv_gt htv_lt ⊢
+  clear htv_gen
+  have hmj_tv : InMayerJensenIntruderCone (1 : K) (η / 2) (η / 4) := by
+    refine ⟨by linarith only [htv_gt, htv_lt], by linarith only [htv_gt, htv_lt],
+      by linarith only [htv_gt, htv_lt], by linarith only [htv_gt, htv_lt],
+      by linarith only [htv_gt, htv_lt], by linarith only [htv_gt, htv_lt],
+      by linarith only [htv_gt, htv_lt]⟩
+  have hcd_lt : (q - 1) / 2 < (41 / 676 : K) := by linarith only [hq_hi]
+  have hctv_lt : η / 2 < (41 / 676 : K) := by linarith only [htv_lt]
   have hno_dirac : ∀ D : K, ¬ InZeroFPSevenMagicGapChamber (1 : K) ((q - 1) / 2) D := by
     intro D hc
     obtain ⟨hlo, _, _, _⟩ := inZeroFPSevenMagicGapChamber_projection_bounds hc
     rw [div_one] at hlo
-    linarith
-  have hno_tv : ∀ D : K, ¬ InZeroFPSevenMagicGapChamber (1 : K) (turaevViroHinge q / 2) D := by
+    exact lt_asymm hcd_lt hlo
+  have hno_tv : ∀ D : K, ¬ InZeroFPSevenMagicGapChamber (1 : K) (η / 2) D := by
     intro D hc
     obtain ⟨hlo, _, _, _⟩ := inZeroFPSevenMagicGapChamber_projection_bounds hc
     rw [div_one] at hlo
-    linarith
+    exact lt_asymm hctv_lt hlo
   -- Tight rational bounds `(12203 / 10000) < ρ < (12205 / 10000)` via `ρ² = 1 + (q² + (q²)⁻¹)⁻¹`
-  have hq_pos : 0 < q := by linarith
+  have hq_pos : 0 < q := lt_of_lt_of_le (by norm_num) hq_lo
   have hq2_pos : 0 < q ^ 2 := pow_pos hq_pos 2
   have hq2_le : q ^ 2 ≤ qU ^ 2 := pow_le_pow_left₀ hq_pos.le hq_hi 2
   have hq2_ge : qL ^ 2 ≤ q ^ 2 := pow_le_pow_left₀ (by norm_num [qL]) hq_lo 2
@@ -283,13 +291,14 @@ theorem protonPin_spinOrbit_couplings_placement
   have hrho2_le : ρ ^ 2 ≤ 1 + (qL ^ 2 + (qU ^ 2)⁻¹)⁻¹ := by
     rw [hρsq, hsimp_rho]
     exact add_le_add_left (inv_anti₀ (by norm_num [qL, qU]) hs2_lb) 1
+  clear hρsq hsimp_rho
   have hρ_gt : (12203 / 10000 : K) < ρ := by
     by_contra hle
     push_neg at hle
     have hsq : ρ ^ 2 ≤ (12203 / 10000 : K) ^ 2 := pow_le_pow_left₀ hρ0 hle 2
     have hlt_num : (12203 / 10000 : K) ^ 2 < 1 + (qU ^ 2 + (qL ^ 2)⁻¹)⁻¹ := by
       norm_num [qL, qU]
-    linarith
+    exact not_le_of_gt hlt_num (le_trans hrho2_ge hsq)
   have hρ_lt : ρ < (12205 / 10000 : K) := by
     by_contra hge
     push_neg at hge
@@ -297,30 +306,41 @@ theorem protonPin_spinOrbit_couplings_placement
       pow_le_pow_left₀ (by norm_num) hge 2
     have hgt_num : 1 + (qL ^ 2 + (qU ^ 2)⁻¹)⁻¹ < (12205 / 10000 : K) ^ 2 := by
       norm_num [qL, qU]
-    linarith
+    exact not_le_of_gt hgt_num (le_trans hsq hrho2_le)
   -- Bounds on `C_K := ρ * ((q - 1) / 2)`
   have hcK_gt : (12203 / 10000 : K) * ((qL - 1) / 2) < ρ * ((q - 1) / 2) := by
     have h1 : (12203 / 10000 : K) * ((qL - 1) / 2) < ρ * ((qL - 1) / 2) :=
       mul_lt_mul_of_pos_right hρ_gt (by norm_num [qL])
+    have hle_q : (qL - 1) / 2 ≤ (q - 1) / 2 :=
+      div_le_div_of_nonneg_right (sub_le_sub_right hq_lo 1) (by norm_num)
     have h2 : ρ * ((qL - 1) / 2) ≤ ρ * ((q - 1) / 2) :=
-      mul_le_mul_of_nonneg_left (by linarith) hρ0
+      mul_le_mul_of_nonneg_left hle_q hρ0
     exact lt_of_lt_of_le h1 h2
   have hcK_lt : ρ * ((q - 1) / 2) < (12205 / 10000 : K) * ((qU - 1) / 2) := by
+    have hle_q : (q - 1) / 2 ≤ (qU - 1) / 2 :=
+      div_le_div_of_nonneg_right (sub_le_sub_right hq_hi 1) (by norm_num)
     have h1 : ρ * ((q - 1) / 2) ≤ ρ * ((qU - 1) / 2) :=
-      mul_le_mul_of_nonneg_left (by linarith) hρ0
+      mul_le_mul_of_nonneg_left hle_q hρ0
     have h2 : ρ * ((qU - 1) / 2) < (12205 / 10000 : K) * ((qU - 1) / 2) :=
       mul_lt_mul_of_pos_right hρ_lt (by norm_num [qU])
     exact lt_of_le_of_lt h1 h2
-  set cL : K := (12203 / 10000) * ((qL - 1) / 2)
-  set cU : K := (12205 / 10000) * ((qU - 1) / 2)
+  let cL : K := (12203 / 10000) * ((qL - 1) / 2)
+  let cU : K := (12205 / 10000) * ((qU - 1) / 2)
   have hcL_val : (67098 / 1000000 : K) < cL := by norm_num [cL, qL]
   have hcU_val : cU < (67116 / 1000000 : K) := by norm_num [cU, qU]
   have hcK_lo : (67098 / 1000000 : K) < ρ * ((q - 1) / 2) := lt_trans hcL_val hcK_gt
   have hcK_hi : ρ * ((q - 1) / 2) < (67116 / 1000000 : K) := lt_trans hcK_lt hcU_val
-  have hmj_K : InMayerJensenIntruderCone (1 : K) (ρ * ((q - 1) / 2)) (11 / 500) := by
-    refine ⟨by linarith, by norm_num, by linarith, by linarith, by linarith, by linarith, by linarith⟩
-  have hch_K : InZeroFPSevenMagicGapChamber (1 : K) (ρ * ((q - 1) / 2)) (11 / 500) := by
-    refine ⟨by linarith, by linarith, by linarith, by linarith, by linarith, by linarith⟩
+  generalize hcK_gen : ρ * ((q - 1) / 2) = cK at hcK_lo hcK_hi ⊢
+  clear hcK_gen
+  have hmj_K : InMayerJensenIntruderCone (1 : K) cK (11 / 500) := by
+    refine ⟨by linarith only [hcK_lo, hcK_hi], by norm_num,
+      by linarith only [hcK_lo, hcK_hi], by linarith only [hcK_lo, hcK_hi],
+      by linarith only [hcK_lo, hcK_hi], by linarith only [hcK_lo, hcK_hi],
+      by linarith only [hcK_lo, hcK_hi]⟩
+  have hch_K : InZeroFPSevenMagicGapChamber (1 : K) cK (11 / 500) := by
+    refine ⟨by linarith only [hcK_lo, hcK_hi], by linarith only [hcK_lo, hcK_hi],
+      by linarith only [hcK_lo, hcK_hi], by linarith only [hcK_lo, hcK_hi],
+      by linarith only [hcK_lo, hcK_hi], by linarith only [hcK_lo, hcK_hi]⟩
   exact ⟨hq43, hq19, hmj_dirac, hmj_tv, hcd_lt, hctv_lt, hno_dirac, hno_tv,
     hρ_gt, hρ_lt, hmj_K, hch_K⟩
 
