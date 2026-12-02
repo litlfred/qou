@@ -172,6 +172,40 @@
       }
     }
   },
+  "C9F_uniform_K_weight_check": {
+    "t_L_2up": "1.8015206167980029964258338609111652664575056531354",
+    "t_Omega_3up": "0.37289001670898933563309892409662814876453156370492",
+    "ln_tL_over_tOmega": "1.5751028595688122295139938603135486059186643530635",
+    "two_ln_q0": "0.20868144063903902463181255994614479410748856165797",
+    "C9F_needs_tL_eq_q2_tOmega": "3.92129289246312358115600849678",
+    "arms": {
+      "alpha_bind_8G_me": {
+        "value_MeV": "5.8979091179140926430927364577895466995526705793949",
+        "rel_err_pct": "653.886759391",
+        "rel_err_ppm": "6538867.59391",
+        "pull_sigma": "13462039.7504"
+      },
+      "E0_tower": {
+        "value_MeV": "6.6587211222308439958742073176278054501679614956911",
+        "rel_err_pct": "751.135815790",
+        "rel_err_ppm": "7511358.15790",
+        "pull_sigma": "15464176.4264"
+      },
+      "E0_order0": {
+        "value_MeV": "6.5933512154268840361443151106424197396995619393173",
+        "rel_err_pct": "742.780056788",
+        "rel_err_ppm": "7427800.56788",
+        "pull_sigma": "15292150.3711"
+      },
+      "m_e": {
+        "value_MeV": "0.80487590846848147513129031129132577201474980790173",
+        "rel_err_pct": "2.88142428383",
+        "rel_err_ppm": "28814.2428383",
+        "pull_sigma": "59321.9662112"
+      }
+    },
+    "note": "Under uniform K-weighting with Omega neutral the quark q^2 cancels and C9-F's Z_L = Z_Omega fails at q0 (t_L / (q^2 t_Omega) != 1). The 2 Lambda ln q release needs the lepton sector traced WITHOUT its K-weight. Scope (a)."
+  },
   "unscored_comparison": {
     "schwinger_dressed_release_MeV": "0.78230676092901744384236019992450995981136638411025",
     "schwinger_rel_err_ppm": "-34.2544182895",
@@ -252,13 +286,19 @@
       "claim": "Q_beta / m_e = 2 Vol(B3) ln q under C9-F, C9-H, C9-Lambda",
       "status": "lean-proved (conditional)",
       "decl": "QOU.Transcendental.Nuclear.NineStrandBetaAmplitudeReal.qbeta_over_me"
+    },
+    {
+      "id": "S12",
+      "claim": "uniform K-weighting cancels the quark q^2; release = Lambda (L t_L - L t_Omega)",
+      "status": "lean-proved",
+      "decl": "QOU.Nuclear.NineStrandBetaAmplitude.uniform_release_eq_lepton_ratio"
     }
   ],
-  "scriptHash": "b423fba2f101",
-  "scriptCommitSha": "unknown",
-  "commitSha": "de1c1558ef9063d2bccc5d6946ec85d282b76cc4",
+  "scriptHash": "21f21e29be4a",
+  "scriptCommitSha": "e8bd7133bc3ab9f4e08c49d7e133d7facd24cdff",
+  "commitSha": "9978e6da5ec58199fcf1013764eda663b6203af3",
   "engine": "mpmath",
-  "computedAt": "2026-12-02T11:38:02.118504+00:00",
+  "computedAt": "2026-12-02T11:54:45.513557+00:00",
   "durationMs": 0,
   "engineVersion": "mpmath 1.3.0",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

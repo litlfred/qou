@@ -70,3 +70,45 @@ The −0.12 % is not evidence of derivation: the route (P3 of `2026-12-01-qbeta-
 found after the target was known, and both the scale (C9-Λ) and the assignment (C9-H) are the ones that make it agree.
 The row is **Conditional on C9-F, C9-H, C9-Λ** and **discrepant** at −2459σ. Under ruling B′ (2026-12-01) it is a
 CAL-2 cross-check.
+
+## Working C9-F: uniform K-weighting cancels the quark `q²` (added 2026-12-02)
+
+**Result, scope (a).** C9-F as stated is not what a uniformly K-weighted 9-strand trace gives.
+
+Each sector's weight is its K-weight `q^(2u−n)` (`u` up strands of `n`) times its trace. The
+K-weight is multiplicative over a split union (`kWeight_mul`). Both the up count and the strand
+count are conserved across `n ⊗ Ω → p ⊗ L`: `1 + 3 = 2 + 2` ups and `3 + 6` strands on each
+side, with `Ω` neutral (3 of 6 up). So if every sector carries its K-weight, the K-weights cancel
+and the release is the trace ratio alone. Lean, sorry-free, axioms `propext, Quot.sound` only:
+
+* `QOU.Nuclear.NineStrandBetaAmplitude.uniform_release`
+* `QOU.Nuclear.NineStrandBetaAmplitude.uniform_release_eq_lepton_ratio`: with the equal core
+  traces, the release is `Λ·(L t_L − L t_Ω)`. The quark `q²` contributes nothing.
+
+The `q²` of `epsPc_eq_sq_mul_epsNc` is entirely the K-weight prefactor. So the `2Λ·ln q`
+release holds only when the quark core is K-weighted and the lepton sector is not (or carries
+equal K-weights, which charge conservation rules out for neutral `Ω`). `S3`
+(`lepton_minimal_words_equal_trace`) gives equal traces inside the 2-up sector only; `Ω` is in
+the 3-up sector.
+
+Numbers at the proton `q₀` (85 dps; witness block `C9F_uniform_K_weight_check`), cost-minimal
+word `V₀²V₁` (its three cyclic rotations agree):
+
+| quantity | value |
+|---|---|
+| `t_L` (2-up) `= −(4q⁶−8q⁴+4q²−3)/q⁴` | 1.80152 |
+| `t_Ω` (3-up) `= −2(3q⁶−5q⁴+3q²−2)/q⁴` | 0.37289 |
+| `ln(t_L/t_Ω)` | 1.57510 |
+| `2 ln q₀` | 0.20868 |
+| `t_L/(q²t_Ω)` (C9-F needs 1) | 3.92129 |
+
+Uniformly K-weighted release, by scale: `8G·m_e` 5.898 MeV (+654 %); tower `E₀` 6.659 MeV;
+order-zero `E₀` 6.593 MeV; `m_e` 0.8049 MeV (+2.88 %). The `m_e` arm is listed because it was
+computed, not because it is selected: picking it by its residual would be selection against the
+target.
+
+**What this changes.** The 0.7814 MeV score needs, besides C9-H and C9-Λ, a bookkeeping rule:
+the lepton sector enters the saddle as an unweighted trace while the quark core is K-weighted.
+No derivation of that rule is on record. C9-F is therefore narrowed to that rule plus
+factorisation, and stays open. It is not refuted: a different neutral-sector word, or a reason
+the asymptotic leptons are traced without the quantum-group pivot, could restore it.

@@ -138,6 +138,30 @@ def run_probe() -> dict[str, object]:
     # Scale that would be needed for exact agreement (diagnostic only; not used anywhere).
     lam_needed = qb_exp / (2 * ln_q0)
 
+    # ---- C9-F check: uniform K-weighting (issue #10846, working C9-F) ----
+    # Every sector weighted by q^(2u - n) times its trace. Up count and strand count are conserved
+    # across n(x)Omega -> p(x)L (1+3 = 2+2 ups), so the K-weights cancel
+    # (Lean: uniform_release_eq_lepton_ratio) and the release is Lambda*ln(t_L/t_Omega), with t_L the
+    # 2-up and t_Omega the 3-up trace of the cost-minimal six-strand word V0^2 V1 (closed forms
+    # from the Jimbo weight-space action; all three cyclic rotations agree).
+    q2, q4, q6 = q0**2, q0**4, q0**6
+    t_L = -(4 * q6 - 8 * q4 + 4 * q2 - 3) / q4
+    t_Om = -2 * (3 * q6 - 5 * q4 + 3 * q2 - 2) / q4
+    ln_ratio = mp.log(t_L / t_Om)
+    uniform = {
+        "t_L_2up": fmt(t_L, OUT_DPS),
+        "t_Omega_3up": fmt(t_Om, OUT_DPS),
+        "ln_tL_over_tOmega": fmt(ln_ratio, OUT_DPS),
+        "two_ln_q0": fmt(2 * ln_q0, OUT_DPS),
+        "C9F_needs_tL_eq_q2_tOmega": fmt(t_L / (q2 * t_Om), 30),
+        "arms": {
+            key: cmp(lam * ln_ratio, qb_exp, qb_sig) for key, (lam, _label) in scales.items()
+        },
+        "note": ("Under uniform K-weighting with Omega neutral the quark q^2 cancels and C9-F's "
+                 "Z_L = Z_Omega fails at q0 (t_L / (q^2 t_Omega) != 1). The 2 Lambda ln q release "
+                 "needs the lepton sector traced WITHOUT its K-weight. Scope (a)."),
+    }
+
     scored = arms["alpha_bind_8G_me"]["with_C9H"]
     return {
         "q0Anchor": "proton",
@@ -164,6 +188,7 @@ def run_probe() -> dict[str, object]:
             "agreement": "discrepant (pull >> 3 sigma)",
         },
         "arms": arms,
+        "C9F_uniform_K_weight_check": uniform,
         "unscored_comparison": {
             "schwinger_dressed_release_MeV": fmt(schwinger, OUT_DPS),
             "schwinger_rel_err_ppm": fmt((schwinger / qb_exp - 1) * mp.mpf(10) ** 6, 12),
@@ -201,6 +226,9 @@ def run_probe() -> dict[str, object]:
             {"id": "S11", "claim": "Q_beta / m_e = 2 Vol(B3) ln q under C9-F, C9-H, C9-Lambda",
              "status": "lean-proved (conditional)",
              "decl": "QOU.Transcendental.Nuclear.NineStrandBetaAmplitudeReal.qbeta_over_me"},
+            {"id": "S12", "claim": "uniform K-weighting cancels the quark q^2; release = Lambda (L t_L - L t_Omega)",
+             "status": "lean-proved",
+             "decl": "QOU.Nuclear.NineStrandBetaAmplitude.uniform_release_eq_lepton_ratio"},
         ],
     }
 

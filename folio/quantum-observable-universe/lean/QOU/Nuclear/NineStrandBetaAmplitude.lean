@@ -221,4 +221,60 @@ theorem qbeta_without_hopf (L : UnitLog R K) (Λ : K) (q : Rˣ) (mn mp me ΔF : 
 
 end Conjectures
 
+/-! ## §5 Uniform K-weighting cancels the quark `q²`
+
+Issue #10846, working C9-F. Write each sector's weight as its K-weight `q^(2u−n)` (`u` up strands
+out of `n`) times its trace. The K-weight is multiplicative over a split union, and both the up
+count (charge) and the strand count are conserved across `n ⊗ Ω → p ⊗ L` (`1 + 3 = 2 + 2` ups,
+`3 + 6` strands). So if every sector is K-weighted, the K-weights cancel and the release is the
+trace ratio alone; in particular the quark `q²` of `epsPc_eq_sq_mul_epsNc` drops out. C9-F's
+`Z_L = Z_Ω` then needs `t_L = q²·t_Ω`. -/
+
+section UniformKWeight
+
+variable {R K : Type*} [CommRing R] [CommRing K]
+
+/-- The K-weight `q^(2u)·q^(−n)` of a sector with `u` up strands out of `n`. -/
+def kWeight (q : Rˣ) (u n : ℕ) : Rˣ := q ^ (2 * u) * q⁻¹ ^ n
+
+theorem kWeight_mul (q : Rˣ) (u₁ n₁ u₂ n₂ : ℕ) :
+    kWeight q u₁ n₁ * kWeight q u₂ n₂ = kWeight q (u₁ + u₂) (n₁ + n₂) := by
+  unfold kWeight
+  rw [mul_add, pow_add, pow_add]
+  exact mul_mul_mul_comm _ _ _ _
+
+/-- **Uniformly K-weighted release.** With every sector K-weighted, and the up count and strand
+count conserved, the release is `Λ·(L(t_p·t_L) − L(t_n·t_Ω))`: no power of `q` survives. -/
+theorem uniform_release (L : UnitLog R K) (Λ : K) (q κ tn tΩ tp tL : Rˣ)
+    (un nn uΩ nΩ up np uL nL : ℕ) (hu : un + uΩ = up + uL) (hn : nn + nΩ = np + nL) :
+    kmsEnergy L Λ ((kWeight q un nn * tn) * (kWeight q uΩ nΩ * tΩ) * κ) -
+        kmsEnergy L Λ ((kWeight q up np * tp) * (kWeight q uL nL * tL) * κ) =
+      Λ * (L (tp * tL) - L (tn * tΩ)) := by
+  have hw : kWeight q un nn * kWeight q uΩ nΩ = kWeight q up np * kWeight q uL nL := by
+    rw [kWeight_mul, kWeight_mul, hu, hn]
+  have e1 : (kWeight q un nn * tn) * (kWeight q uΩ nΩ * tΩ) * κ =
+      (kWeight q un nn * kWeight q uΩ nΩ) * (tn * tΩ) * κ := by
+    rw [mul_mul_mul_comm]
+  have e2 : (kWeight q up np * tp) * (kWeight q uL nL * tL) * κ =
+      (kWeight q up np * kWeight q uL nL) * (tp * tL) * κ := by
+    rw [mul_mul_mul_comm]
+  rw [e1, e2, hw]
+  unfold kmsEnergy
+  simp only [L.map_mul]
+  ring
+
+/-- **With equal core traces the release is the lepton trace ratio.** The colour-core traces of
+`W_p` and `W_n` are equal (`borromean_two_photon_and_trace_commRing`), so under uniform
+K-weighting the release is `Λ·(L t_L − L t_Ω)`, and the quark sector contributes nothing. -/
+theorem uniform_release_eq_lepton_ratio (L : UnitLog R K) (Λ : K) (q κ tc tΩ tL : Rˣ)
+    (un nn uΩ nΩ up np uL nL : ℕ) (hu : un + uΩ = up + uL) (hn : nn + nΩ = np + nL) :
+    kmsEnergy L Λ ((kWeight q un nn * tc) * (kWeight q uΩ nΩ * tΩ) * κ) -
+        kmsEnergy L Λ ((kWeight q up np * tc) * (kWeight q uL nL * tL) * κ) =
+      Λ * (L tL - L tΩ) := by
+  rw [uniform_release L Λ q κ tc tΩ tc tL un nn uΩ nΩ up np uL nL hu hn]
+  simp only [L.map_mul]
+  ring
+
+end UniformKWeight
+
 end QOU.Nuclear.NineStrandBetaAmplitude
