@@ -2599,3 +2599,6 @@ import QOU.Transcendental.MathlibExt.CitedLatticeCountsReal
 import QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking
 import QOU.Transcendental.MathlibExt.NeumannChernSimonsRogers
 import QOU.Transcendental.MathlibExt.MultipleZetaSum
+-- Child Bean H (qou-mpzw / epic qou-ijm3): q-tetrahedron hinge folding, Yekutieli Stokes cost, & stiffened rebound
+import MathlibExt.Electrical.TopologicalFoldingRebound
+import QOU.Core.ElectricalFoldingRebound
