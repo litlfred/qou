@@ -55,9 +55,10 @@ and transports them into `PowerSeries A` along any divided-power ideal `(I, hI)`
      exact mutual inverse identities in `A[[X]]` with zero `1/n!` division, specialising over any
      `ℚ`-algebra `[Algebra ℚ A]` to standard exponential generating series.
 
--- Ref: [berthelot1974] P. Berthelot, Cohomologie cristalline des schémas de caractéristique p > 0, LNM 407 (1974).
--- Ref: [roby1965] N. Roby, Les algèbres à puissances dividées, Bull. Sci. Math. 89 (1965) 75–91.
--- Ref: [keigher1997] W. F. Keigher, On the ring of Hurwitz series, Comm. Algebra 25 (1997) 1845–1859.
+References:
+- `-- Ref: [berthelot1974]` P. Berthelot, *Cohomologie cristalline des schémas de caractéristique p > 0*, LNM 407 (1974).
+- N. Roby, *Les algèbres à puissances dividées*, Bull. Sci. Math. 89 (1965) 75–91.
+- `-- Ref: [keigher1997]` W. F. Keigher, *On the ring of Hurwitz series*, Comm. Algebra 25 (1997) 1845–1859.
 -/
 
 set_option autoImplicit false
@@ -147,6 +148,7 @@ theorem dpIntegrate_dpDeriv {f : HurwitzSeries A} (hf : f ∈ augIdeal A) :
   | zero => exact (mem_augIdeal_iff.mp hf).symm
   | succ _ => rfl
 
+omit [CommRing A] in
 /-- **Fundamental Differential Uniqueness in `HurwitzSeries A`:**
 two Hurwitz series over **any** `[CommRing A]` (including positive characteristic!) with equal
 constant terms and equal divided-power derivatives are identical.
@@ -344,16 +346,22 @@ theorem hurwitzDpowAux_add (m : ℕ) (f g : HurwitzSeries A) :
         have hj : j = k + 1 := by omega
         subst hj; simp
       | succ i' => simp
-    · rw [dpDeriv_hurwitzDpowAux_succ, dpDeriv_add, ih, add_mul,
+    · rw [dpDeriv_hurwitzDpowAux_succ, dpDeriv_add, ih, mul_add,
         Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => hurwitzDpowAux i f * hurwitzDpowAux j g) k,
         Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => hurwitzDpowAux i f * hurwitzDpowAux j g) (k + 1),
         dpDeriv_sum, sum_congr rfl fun i _ => dpDeriv_mul _ _, sum_add_distrib]
       congr 1
-      · rw [sum_range_succ', dpDeriv_one, zero_mul, zero_add, sum_mul]
+      · symm
+        rw [sum_range_succ', hurwitzDpowAux_zero, dpDeriv_one, zero_mul, add_zero]
+        symm
+        rw [sum_mul]
         refine sum_congr rfl fun i _ => ?_
         rw [dpDeriv_hurwitzDpowAux_succ, Nat.succ_sub_succ_eq_sub]
         ring
-      · rw [sum_range_succ, Nat.sub_self, hurwitzDpowAux_zero, dpDeriv_one, mul_zero, add_zero, sum_mul]
+      · symm
+        rw [sum_range_succ, Nat.sub_self, hurwitzDpowAux_zero, dpDeriv_one, mul_zero, add_zero]
+        symm
+        rw [sum_mul]
         refine sum_congr rfl fun i hi => ?_
         have hik : i ≤ k := Nat.lt_succ_iff.mp (mem_range.mp hi)
         have hsub : k + 1 - i = (k - i) + 1 := by omega
@@ -386,11 +394,10 @@ theorem mul_hurwitzDpowAux (m n : ℕ) (f : HurwitzSeries A) :
       | zero => simp
       | succ b =>
         have hab : a + b + 1 = s := by omega
-        have hmn' : a + 1 + (b + 1) = (s + 1) + 1 := by omega
         apply eq_of_coeff_zero_eq_of_dpDeriv_eq
         · rw [← constCoeffHom_apply, ← constCoeffHom_apply, map_mul, map_mul,
             constCoeffHom_apply (hurwitzDpowAux (a + 1) f), coeff_zero_hurwitzDpowAux_succ,
-            zero_mul, hmn', constCoeffHom_apply (hurwitzDpowAux (s + 1 + 1) f),
+            zero_mul, hmn, constCoeffHom_apply (hurwitzDpowAux (s + 1) f),
             coeff_zero_hurwitzDpowAux_succ, mul_zero]
         · rw [dpDeriv_mul, dpDeriv_hurwitzDpowAux_succ, dpDeriv_hurwitzDpowAux_succ,
             dpDeriv_natCast_mul]
@@ -463,8 +470,8 @@ theorem hurwitzDpowAux_comp (m : ℕ) {n : ℕ} (hn : n ≠ 0) (f : HurwitzSerie
         hmn, dpDeriv_natCast_mul, dpDeriv_hurwitzDpowAux_succ]
       have hmul := mul_hurwitzDpowAux (k * (r + 1)) r f
       have hch : Nat.choose (k * (r + 1) + r) (k * (r + 1)) =
-          Nat.choose (k * (r + 1) + r) r := by
-        simpa using (Nat.choose_symm_add (m := k * (r + 1)) (n := r)).symm
+          Nat.choose (k * (r + 1) + r) r :=
+        Nat.choose_symm_add
       have hbell : Nat.uniformBell (k + 1) (r + 1) =
           Nat.choose (k * (r + 1) + r) r * Nat.uniformBell k (r + 1) := by
         simpa [Nat.add_sub_cancel] using Nat.uniformBell_succ_left k (r + 1)
@@ -486,9 +493,9 @@ noncomputable def dividedPowersAugIdeal (A : Type*) [CommRing A] :
     DividedPowers (augIdeal A) where
   dpow m f := open Classical in if f ∈ augIdeal A then hurwitzDpowAux m f else 0
   dpow_null hf := by classical exact if_neg hf
-  dpow_zero hf := by classical simp [if_pos hf]
-  dpow_one hf := by classical rw [if_pos hf, hurwitzDpowAux_one hf]
-  dpow_mem hm hf := by classical rw [if_pos hf]; exact hurwitzDpowAux_mem_augIdeal hm f
+  dpow_zero {f} hf := by classical rw [if_pos hf]; rfl
+  dpow_one {f} hf := by classical rw [if_pos hf, hurwitzDpowAux_one hf]
+  dpow_mem {m f} hm hf := by classical rw [if_pos hf]; exact hurwitzDpowAux_mem_augIdeal hm f
   dpow_add {m f g} hf hg := by
     classical
     rw [if_pos ((augIdeal A).add_mem hf hg), hurwitzDpowAux_add]
@@ -534,10 +541,9 @@ theorem coeff_hurwitzComp_of_le (G F : HurwitzSeries A) {n N : ℕ} (hnN : n ≤
     (hurwitzComp G F).coeff n =
       ∑ m ∈ range (N + 1), G.coeff m * (hurwitzDpowAux m F).coeff n := by
   change (∑ m ∈ range (n + 1), _) = _
-  symm
-  refine sum_subset (range_mono (Nat.succ_le_succ hnN)) fun m hm hnot => ?_
+  refine sum_subset (Finset.range_mono (Nat.succ_le_succ hnN)) fun m _ hnot => ?_
   have hnm : n < m := by
-    have := mem_range.mp hnot
+    simp only [mem_range, not_lt] at hnot
     omega
   rw [coeff_hurwitzDpowAux_eq_zero_of_lt hnm, mul_zero]
 
@@ -577,7 +583,8 @@ theorem hurwitzComp_one (F : HurwitzSeries A) : hurwitzComp 1 F = 1 :=
     TODO upstream: `Mathlib.RingTheory.DividedPowers.PowerSeries` — `hurwitzComp_zero`. -/
 @[simp]
 theorem hurwitzComp_zero (F : HurwitzSeries A) : hurwitzComp 0 F = 0 := by
-  simpa using hurwitzComp_C (0 : A) F
+  have h0 : (0 : HurwitzSeries A) = HurwitzSeries.C 0 := by ext n; simp
+  rw [h0, hurwitzComp_C]
 
 /-- Left additivity of `hurwitzComp`.
 
@@ -625,7 +632,7 @@ theorem dpDeriv_hurwitzComp (G F : HurwitzSeries A) :
   change (∑ m ∈ range (n + 2), G.coeff m * (hurwitzDpowAux m F).coeff (n + 1)) = _
   rw [sum_range_succ']
   have h0 : (hurwitzDpowAux 0 F).coeff (n + 1) = 0 := by simp
-  rw [h0, mul_zero, zero_add]
+  rw [h0, mul_zero, add_zero]
   calc (∑ k ∈ range (n + 1), G.coeff (k + 1) * (hurwitzDpowAux (k + 1) F).coeff (n + 1))
       = ∑ k ∈ range (n + 1), G.coeff (k + 1) *
           (∑ i ∈ range (n + 1), (Nat.choose n i : A) *
@@ -638,7 +645,7 @@ theorem dpDeriv_hurwitzComp (G F : HurwitzSeries A) :
           simp_rw [mul_sum, ← mul_assoc]
           rw [sum_comm]
           refine sum_congr rfl fun i _ => ?_
-          rw [sum_mul, mul_sum]
+          rw [sum_mul]
           refine sum_congr rfl fun k _ => ?_
           simp only [coeff_dpDeriv]
           ring
@@ -665,8 +672,7 @@ theorem hurwitzComp_mul (G₁ G₂ F : HurwitzSeries A) :
     intro G₁ G₂
     cases n with
     | zero =>
-      rw [coeff_zero_hurwitzComp, ← constCoeffHom_apply, map_mul, map_mul]
-      simp
+      simp [coeff_mul]
     | succ k =>
       rw [← coeff_dpDeriv, dpDeriv_hurwitzComp, dpDeriv_mul G₁ G₂, hurwitzComp_add,
         add_mul, coeff_add, coeff_mul, coeff_mul, ← coeff_dpDeriv, dpDeriv_mul, coeff_add,
@@ -752,17 +758,21 @@ theorem hurwitzExp_add (F₁ F₂ : HurwitzSeries A) :
       simp
     · rw [dpDeriv_mul, dpDeriv_hurwitzExp, dpDeriv_hurwitzExp, dpDeriv_neg, dpDeriv_one]
       ring
-  have hkey : hurwitzExp (-F₁) * hurwitzExp (F₁ + F₂) = hurwitzExp F₂ := by
+  have hQ : hurwitzExp (-F₁) * hurwitzExp (-F₂) * hurwitzExp (F₁ + F₂) = 1 := by
     apply eq_of_coeff_zero_eq_of_dpDeriv_eq
-    · rw [← constCoeffHom_apply, map_mul]
+    · rw [← constCoeffHom_apply, ← constCoeffHom_apply (1 : HurwitzSeries A),
+        map_mul, map_mul, map_one]
       simp
-    · rw [dpDeriv_mul, dpDeriv_hurwitzExp (-F₁), dpDeriv_hurwitzExp (F₁ + F₂),
-        dpDeriv_neg, dpDeriv_add, dpDeriv_hurwitzExp F₂]
+    · rw [dpDeriv_mul, dpDeriv_mul (hurwitzExp (-F₁)) (hurwitzExp (-F₂)),
+        dpDeriv_hurwitzExp (-F₁), dpDeriv_hurwitzExp (-F₂), dpDeriv_hurwitzExp (F₁ + F₂),
+        dpDeriv_neg, dpDeriv_neg, dpDeriv_add, dpDeriv_one]
       ring
   calc hurwitzExp (F₁ + F₂)
-      = (hurwitzExp F₁ * hurwitzExp (-F₁)) * hurwitzExp (F₁ + F₂) := by rw [hinv F₁, one_mul]
-    _ = hurwitzExp F₁ * (hurwitzExp (-F₁) * hurwitzExp (F₁ + F₂)) := by ring
-    _ = hurwitzExp F₁ * hurwitzExp F₂ := by rw [hkey]
+      = (hurwitzExp F₁ * hurwitzExp (-F₁)) * (hurwitzExp F₂ * hurwitzExp (-F₂)) *
+          hurwitzExp (F₁ + F₂) := by rw [hinv F₁, hinv F₂, one_mul, one_mul]
+    _ = (hurwitzExp F₁ * hurwitzExp F₂) *
+          (hurwitzExp (-F₁) * hurwitzExp (-F₂) * hurwitzExp (F₁ + F₂)) := by ring
+    _ = hurwitzExp F₁ * hurwitzExp F₂ := by rw [hQ, mul_one]
 
 /-- Unit inverse `hurwitzExp F * hurwitzExp (-F) = 1`.
 
@@ -843,7 +853,8 @@ theorem hurwitzExp_hurwitzPdLog {F : HurwitzSeries A} (hF : F ∈ augIdeal A) :
   set L := hurwitzPdLog F
   have h1 : hurwitzExp (-L) * (1 + F) = 1 := by
     apply eq_of_coeff_zero_eq_of_dpDeriv_eq
-    · rw [← constCoeffHom_apply, map_mul, map_add, map_one, constCoeffHom_apply F,
+    · rw [← constCoeffHom_apply, ← constCoeffHom_apply (1 : HurwitzSeries A),
+        map_mul, map_add, map_one, constCoeffHom_apply F,
         mem_augIdeal_iff.mp hF, add_zero, constCoeffHom_apply, coeff_zero_hurwitzExp, mul_one]
     · rw [dpDeriv_mul, dpDeriv_hurwitzExp (-L), dpDeriv_neg, dpDeriv_add, dpDeriv_one, zero_add]
       calc hurwitzExp (-L) * -dpDeriv L * (1 + F) + hurwitzExp (-L) * dpDeriv F

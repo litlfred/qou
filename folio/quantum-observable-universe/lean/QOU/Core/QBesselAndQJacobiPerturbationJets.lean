@@ -882,34 +882,25 @@ theorem bessel_siegel_dp_ode {A : Type*} [CommRing A] {I : Ideal A} (hI : Divide
       PowerSeries.C ((ν + 1 : ℕ) : A) * PowerSeries.derivative A (dpBesselJet hI ν a b) +
       PowerSeries.C (a * b) * dpBesselJet hI ν a b = 0 := by
   rw [derivative_dpBesselJet hI ν ha b]
-  have hd2 : PowerSeries.derivative A (-PowerSeries.C a * dpBesselJet hI (ν + 1) a b) =
-      -PowerSeries.C a * PowerSeries.derivative A (dpBesselJet hI (ν + 1) a b) := by
-    ext k
-    simp [PowerSeries.coeff_derivative, PowerSeries.coeff_C_mul]
-  rw [hd2, derivative_dpBesselJet hI (ν + 1) ha b]
   ext k
   simp only [map_add, map_zero]
   cases k with
   | zero =>
-    rw [PowerSeries.coeff_zero_X_mul, zero_add, neg_mul, map_neg, PowerSeries.coeff_C_mul,
-      PowerSeries.coeff_C_mul, PowerSeries.coeff_C_mul, coeff_dpBesselJet, coeff_dpBesselJet]
+    simp only [PowerSeries.coeff_zero_X_mul, neg_mul, mul_neg, map_neg,
+      PowerSeries.coeff_C_mul, coeff_dpBesselJet, Nat.add_zero, pow_zero, one_mul,
+      hI.dpow_zero ha]
     have hb_step := succ_mul_dpow_eq hI hb ν
-    simp only [Nat.add_zero]
-    rw [hI.dpow_zero ha]
     push_cast at hb_step ⊢
     linear_combination -a * hb_step
   | succ m =>
-    rw [PowerSeries.coeff_succ_X_mul]
-    simp only [neg_mul, mul_neg, neg_neg, map_neg, PowerSeries.coeff_C_mul, coeff_dpBesselJet]
+    rw [PowerSeries.coeff_succ_X_mul, PowerSeries.coeff_derivative]
+    simp only [neg_mul, mul_neg, map_neg, PowerSeries.coeff_C_mul, coeff_dpBesselJet]
     have hb_step := succ_mul_dpow_eq hI hb (ν + 1 + m)
-    have ha_step := succ_mul_dpow_eq hI ha m
-    have hidx1 : ν + 1 + 1 + m = (ν + 1 + m) + 1 := by omega
+    have hidx1 : ν + 1 + (m + 1) = (ν + 1 + m) + 1 := by omega
     have hidx2 : ν + (m + 1) = ν + 1 + m := by omega
-    rw [hidx1, hidx2, pow_succ (-1 : A) m]
-    push_cast at ha_step hb_step ⊢
-    linear_combination
-      -(a * (-1 : A) ^ m * (-1 : A) * hI.dpow m a) * hb_step -
-        (a * b * (-1 : A) ^ m * (-1 : A) * hI.dpow (ν + 1 + m) b) * ha_step
+    rw [hidx1, hidx2]
+    push_cast at hb_step ⊢
+    linear_combination -(a * (-1 : A) ^ (m + 1) * hI.dpow (m + 1) a) * hb_step
 
 /-- **Denominator-Cleared `q = 1 + ε` Double `q`-Factorial Casimir Shift over `ℤ` (`qFactEps_mul_cleared_zero_one`):**
 `[k]_{1+ε}! · [ν + k]_{1+ε}! ∈ ℤ[ε]` has constant term `k! (ν + k)!` and `4`-cleared linear term

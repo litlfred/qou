@@ -400,7 +400,16 @@ def main() -> int:
         },
     )
 
-    out_path = wb.save()
+    out_path = wb.save(
+        {
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "Pure algebraic and 85-dps special-function benchmark over Z, Q, and rational test arguments "
+                "(Hurwitz series composition, Bessel-Siegel divided-power ODE jets, and Chen segment signatures); "
+                "never reads q0."
+            ),
+        }
+    )
     print(f"Saved clean 85-dps witness -> {out_path}")
     return 0
 
