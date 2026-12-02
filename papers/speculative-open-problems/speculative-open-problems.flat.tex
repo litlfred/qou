@@ -297,7 +297,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Carl Leitner}
-\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/3d507a68c7117ed3b23ff8390d6b4595c7069db6}{\texttt{3d507a68c}})}
+\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/55c62b679bd0b5a76f1625e3145fcc576ceb98db}{\texttt{55c62b679}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -316,7 +316,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/3d507a68c7117ed3b23ff8390d6b4595c7069db6}{\texttt{3d507a68c}})}
+{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/55c62b679bd0b5a76f1625e3145fcc576ceb98db}{\texttt{55c62b679}})}
 \end{center}
 
 \vspace{0.8em}
@@ -821,7 +821,23 @@ Navier--Stokes ($q$-model) & Fixed enstrophy rate (no $\delta$) & $\asymp \varep
 \end{adjustbox}
 \end{table}
 
-\phantomsection\label{rem:qou-obstruction-millennium-specializations}\phantomsection\label{rem:skein-filtration-trichotomy}%
+\phantomsection\label{rem:qou-obstruction-millennium-specializations}\phantomsection\label{rem:skein-filtration-trichotomy}\section{Primes, continued fractions, and triple symbols}
+\label{sec:primes-continued-fraction-links}
+\sectionannot{sec:primes-continued-fraction-links}
+\begin{conjecture}[{Speculative $q$-deformed Rédei triple symbol from continued-fraction links}]
+  \label{conj:q-redei-triple-symbol}
+  \blockannot[drafted]{conj:q-redei-triple-symbol}{}{speculative-open-problems/cross-problem-unification/q-redei-triple-symbol.md}
+  \uses{quantum-observable-universe:prop:stern-brocot-lawvere-cuts}
+For coprime integers $p_1, p_2 \ge 2$, the continued fraction of $p_2/p_1$ is a word in the Stern–Brocot generators of the \href{quantum-observable-universe:prop:stern-brocot-lawvere-cuts}{Stern–Brocot Lawvere-cut proposition}; closing the associated rational tangle gives the two-bridge link $b(p_2, p_1)$, whose double branched cover is the lens space $L(p_2, p_1)$. The tridiagonal matrix of partial quotients has determinant $\pm p_2$, its inverse gives the linking form $\pm p_1^{\pm 1}/p_2$ of $L(p_2, p_1)$, and for odd primes this form determines the Legendre symbol $(p_1/p_2)$; exchanging $p_1$ and $p_2$ recovers quadratic reciprocity. All of this is classical.
+
+\textbf{Conjecture (speculative).} \emph{There is a three-component link $\Lambda(p_1, p_2, p_3)$, constructed from the continued fractions of the three ratios of distinct odd primes $p_1, p_2, p_3$ by a rule fixed independently of the primes, such that an evaluation of its $\mathrm{SU}_q(2)$ (Jones--Kauffman) invariant at a root of unity recovers the Rédei triple symbol $[p_1, p_2, p_3]$ whenever that symbol is defined, and whose $q$-dependence away from that root refines it.}
+
+\paragraph{Status and obstructions}
+
+In arithmetic topology a prime corresponds to a knot, the Legendre symbol to a linking number modulo $2$, and the Rédei symbol to Milnor's triple linking number, whose model is the Borromean rings. The arithmetic analogues of Chern--Simons and Dijkgraaf--Witten theory use finite gauge groups; no quantum-group invariant of primes is known, so the conjecture is stated on the topological side only.
+
+Two obstructions bound its content. First, the Jones polynomial at $q = i$ already encodes linking numbers modulo $2$ and the Arf invariant, so an evaluation at that root may reproduce a classical invariant rather than a new one. Second, the dictionaries differ: arithmetic topology assigns a knot to a single prime, whereas the continued-fraction construction assigns a lens space to a pair. The rule defining $\Lambda$ must therefore be fixed from a structural argument before any comparison with Rédei symbols; a rule chosen because it reproduces them would be selection against the target.
+\end{conjecture}
  
 \clearpage
 \chapter*{References}

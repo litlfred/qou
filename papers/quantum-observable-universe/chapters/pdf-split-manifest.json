@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 1191,
+  "total_pages": 1192,
   "outputs": [
     {
       "slug": "introduction",
@@ -259,7 +259,7 @@
       "title": "Surreal and Non-Archimedean Aether Lift and Continuum Boundary",
       "pages": [
         1058,
-        1115
+        1116
       ],
       "path": "appendix-surreals.pdf"
     },
@@ -267,8 +267,8 @@
       "slug": "appendix-formalisation-notes",
       "title": "Lean 4 Formalization Architecture and Reusable Community Libraries",
       "pages": [
-        1116,
-        1123
+        1117,
+        1124
       ],
       "path": "appendix-formalisation-notes.pdf"
     },
@@ -276,8 +276,8 @@
       "slug": "notation",
       "title": "Notation Register, Categorical Glossary, and Index of Definitions",
       "pages": [
-        1124,
-        1143
+        1125,
+        1144
       ],
       "path": "notation.pdf"
     },
@@ -285,8 +285,8 @@
       "slug": "glossary",
       "title": "Glossary of monoidal, rigid, and enriched categorical notions",
       "pages": [
-        1144,
-        1146
+        1145,
+        1147
       ],
       "path": "glossary.pdf"
     },
@@ -294,8 +294,8 @@
       "slug": "index-of-definitions",
       "title": "Index of definitions, theorems, propositions, and conjectures",
       "pages": [
-        1147,
-        1164
+        1148,
+        1165
       ],
       "path": "index-of-definitions.pdf"
     },
@@ -303,8 +303,8 @@
       "slug": "appendix-classical-results",
       "title": "Classical Results Used by Reference",
       "pages": [
-        1165,
-        1191
+        1166,
+        1192
       ],
       "path": "appendix-classical-results.pdf"
     },

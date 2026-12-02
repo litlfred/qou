@@ -329,7 +329,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/3d507a68c7117ed3b23ff8390d6b4595c7069db6}{\texttt{3d507a68c}})}
+\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/55c62b679bd0b5a76f1625e3145fcc576ceb98db}{\texttt{55c62b679}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -348,7 +348,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/3d507a68c7117ed3b23ff8390d6b4595c7069db6}{\texttt{3d507a68c}})}
+{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/55c62b679bd0b5a76f1625e3145fcc576ceb98db}{\texttt{55c62b679}})}
 \end{center}
 
 \vspace{0.8em}
@@ -76936,6 +76936,59 @@ Enriched Dedekind–MacNeille cuts as bimodal profunctors are due to Lawvere \ci
 
 Notice what the staged Liouville inequality does and does not yield on its own: at fixed polynomial degree $d$, it constructively excludes rational roots whenever $q_N^d L w_N < 1$, whereas unconditional irrationality or transcendence of a limit period requires $q_N^d w_N \to 0$ — which fails for naive partial-sum denominators unless denominators are compressed below the naive least common multiple, just as Apéry's recurrence compresses denominators for $\zeta(3)$.
 \end{theorem}
+
+\begin{proposition}[{Continued fractions as Stern–Brocot words and their located Lawvere cuts}]
+  \label{prop:stern-brocot-lawvere-cuts}
+  \blockannot[compiled]{prop:stern-brocot-lawvere-cuts}{QOU.Core.SternBrocotCut.limitCut_located}{quantum-observable-universe/appendix-surreals/stern-brocot-lawvere-cuts.md}
+  \uses{thm:staged-surreal-lawvere-cuts}
+Let $R$ be a commutative ring and write a projective pair $(a, b)$ for the quotient $a/b$, so that no field of fractions is assumed. Set
+
+\[
+  \mathsf{R} = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix},
+  \qquad
+  \mathsf{L} = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix},
+  \qquad
+  \mathsf{J} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix},
+\]
+the translation $x \mapsto 1 + x$, the mediant step $x \mapsto x/(1+x)$, and the inversion $x \mapsto 1/x$. For $q \in R$ set $\mathsf{R}_q =\allowbreak{} \begin{pmatrix}q & 1 \\ 0 & 1\end{pmatrix}$, $\mathsf{L}_q =\allowbreak{} \begin{pmatrix}q & 0 \\ q & 1\end{pmatrix}$, and let $\mathsf{L}_q^{\natural} =\allowbreak{} \begin{pmatrix}1 & 0 \\ -q & q\end{pmatrix}$ be the adjugate of $\mathsf{L}_q$.
+
+\textbf{Proposition.} \emph{Over every commutative ring $R$:}
+
+\begin{enumerate}
+  \item \emph{$\mathsf{R}\,\mathsf{L}^{-1}\mathsf{R} =\allowbreak{} \mathsf{L}^{-1}\mathsf{R}\,\mathsf{L}^{-1}$, and $\mathsf{R}\mathsf{L} \neq\allowbreak{} \mathsf{L}\mathsf{R}$ whenever $R$ is nontrivial.}
+  \item \emph{$\mathsf{J}^2 = 1$ and $\mathsf{J}\mathsf{L}\mathsf{J} =\allowbreak{} \mathsf{R}$.}
+  \item \emph{$\mathsf{R}_q \mathsf{L}_q^{\natural} \mathsf{R}_q =\allowbreak{} \mathsf{L}_q^{\natural} \mathsf{R}_q \mathsf{L}_q^{\natural}$ and $\mathsf{L}_q \mathsf{L}_q^{\natural} =\allowbreak{} q \cdot 1$.}
+\end{enumerate}
+
+\emph{Over $\mathbb{Q}$, let $w \in \{\mathsf{L}, \mathsf{R}\}^{\mathbb{N}}$ be an infinite word and let $\begin{pmatrix} a_N & b_N \\ c_N & d_N \end{pmatrix} = \mathsf{L}\,w_0 \cdots w_{N-1}$. Then $a_N d_N - b_N c_N = 1$, the brackets $b_N/d_N$ increase, the brackets $a_N/c_N$ decrease, and}
+
+\[
+  \frac{a_N}{c_N} - \frac{b_N}{d_N} = \frac{1}{c_N d_N} \le \frac{1}{N+1}.
+\]
+
+\emph{Consequently the Lawvere cut whose lower probes lie below some $b_N/d_N$ and whose upper probes lie above some $a_N/c_N$ is located.}
+
+\paragraph{Remarks on the construction}
+
+Item 1 is the braid relation of $B_3$ under $\sigma_1 \mapsto \mathsf{R}$, $\sigma_2 \mapsto \mathsf{L}^{-1}$, and item 3 is the same relation in the reduced Burau representation at $t = -q$, which sends $\sigma_1 \mapsto \mathsf{R}_q$ and $\sigma_2 \mapsto\allowbreak{} \mathsf{L}_q^{\natural}$; with $\mathsf{L}_q^{-1}$ in place of the adjugate the relation holds only up to the scalar $q$. Item 2 says that inversion exchanges the two legs of a cut: it conjugates the mediant step into the translation and reverses the order.
+
+The staged cut of the second part is a \hyperref[thm:staged-surreal-lawvere-cuts]{staged rational Lawvere cut} whose birthday at stage $N$ is the word length $N + 1$ and whose locatedness needs no completeness axiom, because the Farey width $1/(c_N d_N)$ is bounded explicitly.
+
+Stern–Brocot birthdays are not compatible with Conway's genetic arithmetic \cite{conway1976}. In the Stern–Brocot tree $1/3 = \{0 \mid 1/2\}$, so the genetic sum $1/3 + 1/3 = \{1/3 \mid 5/6\}$; the interval $(1/3, 5/6)$ contains no integer and contains $1/2$, while $2/3$ has no representation with denominator at most $2$. The least-denominator filler of the genetic gap is therefore $1/2 \neq 2/3$. Arithmetic on Stern–Brocot words requires a bilinear rather than genetic recursion.
+
+\paragraph{Scope}
+
+Enriched cuts are due to Lawvere \cite{lawvere1973}, the tree to Stern and Brocot, and the $q$-matrices to Morier-Genoud and Ovsienko. What is established here is the division-free matrix package over an arbitrary commutative ring, the counterexample, and the locatedness of every Stern–Brocot cut. That every positive rational is reached by exactly one finite word, and the stabilisation of $q$-deformed limits for irrational arguments, are not formalised here.
+\end{proposition}
+
+\begin{proof}[{Proof of the Stern–Brocot cut proposition}]
+  \label{prf:stern-brocot-lawvere-cuts}
+  \blockannot[drafted]{prf:stern-brocot-lawvere-cuts}{}{quantum-observable-universe/appendix-surreals/stern-brocot-lawvere-cuts-proof.md}
+  \uses{prop:stern-brocot-lawvere-cuts}
+Items 1–3 are identities between products of $2 \times 2$ matrices with entries in $\mathbb{Z}[q]$; multiplying out, both sides of item 1 equal $\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ and both sides of item 3 equal $\begin{pmatrix} 0 & q \\ -q^2 & 0 \end{pmatrix}$. The $(1,1)$ entries of $\mathsf{R}\mathsf{L}$ and $\mathsf{L}\mathsf{R}$ are $2$ and $1$, which differ in a nontrivial ring.
+
+For the staged cut, right multiplication by $\mathsf{R}$ replaces $(b, d)$ by $(a + b, c + d)$ and right multiplication by $\mathsf{L}$ replaces $(a, c)$ by $(a + b, c + d)$; both preserve $ad - bc = 1$, which holds for $\mathsf{L}$. From $ad - bc = 1$ with $c, d \ge 1$ follow $b/d \le (a+b)/(c+d) \le a/c$, so the lower brackets increase and the upper brackets decrease, and $a/c - b/d = 1/(cd)$. Each step adds at least one to $c + d$, which equals $2$ at $N = 0$, so $c_N + d_N \ge N + 2$ and $c_N d_N \ge c_N + d_N - 1 \ge N + 1$. Given $\varepsilon > 0$, choose $N$ with $1/(N+1) < \varepsilon$; the stage-$N$ brackets are accepted probes within $\varepsilon$, so the limit cut is located. $\square$
+\end{proof}
 
 \begin{theorem}[{Three-tier rational saddle growth, amphichiral Galois parity of $4_1$ loop coefficients, and five-knot staged-cut non-isomorphism}]
   \label{thm:all-orders-saddle-and-knot-cut-separation}

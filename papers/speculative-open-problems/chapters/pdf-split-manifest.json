@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 19,
+  "total_pages": 20,
   "outputs": [
     {
       "slug": "introduction",
@@ -70,7 +70,7 @@
       "title": "Glossary of Definitions",
       "pages": [
         18,
-        19
+        20
       ],
       "path": "glossary.pdf"
     },
