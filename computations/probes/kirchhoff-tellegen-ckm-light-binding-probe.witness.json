@@ -1,0 +1,242 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-02T21:36:28.926550+00:00",
+  "commitSha": "941cbe0b3a0533b76970c65755befef70855fc62",
+  "assertions": [
+    {
+      "name": "dineutron_susceptibility_strictly_between_0_and_1_and_unbound",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "KirchhoffTellegenLightBinding.chiNn_pos_and_lt_one + dineutron_binding_neg"
+    },
+    {
+      "name": "dineutron_dchi_rational_identity_and_det_match",
+      "computed": "2.7019650432998686948239128840244461138935586180797e-87",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "KirchhoffTellegenLightBinding.deltaChiNn_eq_neg_sq_div + det_dineutronLaplacianMat"
+    },
+    {
+      "name": "gershgorin_fcc_deg12_strictly_positive_definite",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "KirchhoffTellegenLightBinding.gershgorin_fcc_deg12_pos_def (|dchi_nn| < 1/24)"
+    },
+    {
+      "name": "deuteron_gyrator_det_exceeds_one_and_binds_within_4pct_zero_fit",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "KirchhoffTellegenLightBinding.det_deuteronLaplacianGyratorMat (0 free parameters)"
+    },
+    {
+      "name": "three_body_residual_sign_dichotomy_b3_P3_neg_and_b3_K3_pos",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "KirchhoffTellegenLightBinding.det_openChainP3LaplacianGyrator_sub_sq + det_closedTriangleK3LaplacianGyratorMat"
+    },
+    {
+      "name": "tetrahedral_K4_pfaffian_square_identity_exact",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "KirchhoffTellegenLightBinding.det_one_add_tetrahedralK4Gyrator"
+    },
+    {
+      "name": "ckm_density_port_cap_and_elliptic_web_identities_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "CKMWebPortCapAndModeSum.ckm_discharges_three_strand_port_cap + ckm_elliptic_square_reduction"
+    },
+    {
+      "name": "mps_S3_6_and_S4_24_permutation_invariance_exact",
+      "computed": "6.4344469868350361476736902168396112107604744765433e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "CKMWebPortCapAndModeSum.mps_s3_s4_k3_k4_invariance (|S_3|=6, |S_4|=24 vs 1440 1D words)"
+    },
+    {
+      "name": "orbital_mode_sum_Li_neg2_finite_and_series_identities_exact",
+      "computed": "1.6472184286297692538044646955109404699546814659951e-83",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "CKMWebPortCapAndModeSum.orbitalModeSum_finite_identity + polylogNegTwoSeries_identities"
+    },
+    {
+      "name": "orbital_mode_sum_M1_and_Li_neg2_proton_brackets",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "CKMWebPortCapAndModeSum.modeSumMultiplierM1_proton_bracket"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 120,
+  "computation": "kirchhoff-tellegen-ckm-light-binding-probe",
+  "scriptFile": "kirchhoff_tellegen_ckm_light_binding_probe.py",
+  "scriptHash": "0ff9e45bdd61",
+  "scriptCommitSha": "941cbe0b3a0533b76970c65755befef70855fc62",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/kirchhoff_tellegen_ckm_light_binding_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/kirchhoff_tellegen_ckm_light_binding_probe.py"
+  },
+  "description": "Certified 85-dps Kirchhoff-Tellegen light-binding determinant (A in {2, 3, 4}), Cautis-Kamnitzer-Morrison (0,3) vs (3,3) sl_3 web port-cap discharge, Morrison-Peters-Snyder S_3/S_4 spherical web permutation invariance, and 3D orbital mode-sum Li_{-2}(q_0^{-1}) / M_1(q_0) probe at proton-anchored q_0 (free_parameters = 0).",
+  "contentBlock": "kirchhoff-tellegen-ckm-light-binding",
+  "parameters": {
+    "free_parameters": 0,
+    "compute_dps": 85,
+    "output_dps": 50,
+    "q0_anchor": "proton",
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "p_eq_q0_inv": "0.90091828395574149216082288248109393601474162661055",
+    "hbar_q0": "0.099081716044258507839177117518906063985258373389446",
+    "ln_q0": "0.10434072031951951231590627997307239705374428082898"
+  },
+  "data": {
+    "derived_scales": {
+      "G_q_sinh_q0": "0.91615416781506297548206836377125761585571466690314",
+      "G_catalan_classical": "0.91596559417721901505460351493238411077414937428167",
+      "Lambda_q_MeV": "3.7452305473901388035808490463836628230715304098204",
+      "Lambda_classical_MeV": "3.744459659941610324761741673475472215244952430682",
+      "E_port_Lambda_q_over_ln_q0_MeV": "35.894237033453762746702919102755841860834726952585",
+      "chi_nn_q0": "0.99458109120983111199167846332973926369638146065703",
+      "delta_chi_nn_q0": "-0.005418908790168888008321536670260736303618539342972",
+      "delta_chi_np_q0": "0.0090315146502814800138692277837678938393642322382867",
+      "g_np_q0": "0.20906029879563931543084621312967494385975749526302",
+      "gershgorin_fcc_deg12_margin": "0.86994618903594668780028311991374232871315505576867"
+    },
+    "light_binding_scorecard_ready_85dps": {
+      "2n_dineutron": {
+        "Z": 0,
+        "N": 2,
+        "A": 2,
+        "det_L": "0.98916218241966222398335692665947852739276292131406",
+        "B_pred_MeV": "-0.39113858690989761012848750761879733530021181402344",
+        "bound_predicted": false,
+        "empirical_status": "unbound (AME2020 / scattering resonance)"
+      },
+      "2H_deuteron": {
+        "Z": 1,
+        "N": 1,
+        "A": 2,
+        "det_L": "1.0617692378330849494297577912449240974469424251901",
+        "B_pred_MeV": "2.151378851605256533384130799483595238030246050704",
+        "B_pred_alt_sech_shift_MeV": "2.1547057281914317929861173520724787644324421909842",
+        "B_AME2020_MeV": "2.2245662",
+        "rel_err": "-0.032899604603694628919503137517959574307005990334647",
+        "rel_err_alt_sech_shift": "-0.031404087596299991887803854939233202216035561906745"
+      },
+      "3H_open_chain_P3_diagnostic": {
+        "Z": 1,
+        "N": 2,
+        "A": 3,
+        "topology": "P_3 (open 2-edge chain, beta_1 = 0)",
+        "det_L_P3": "1.1245726469621441054180602490283883148658682315107",
+        "B_P3_MeV": "4.2140944888312774267950571287937001479382341735955",
+        "b3_residual_P3_MeV": "-0.088663214379235639973204470173490328122257927812502",
+        "sub_additive": true
+      },
+      "3H_closed_triangle_K3": {
+        "k_eq_1_unenhanced": {
+          "k_factor": "1.0",
+          "det_L_K3": "1.1563579256642271628423490667274201632439705937638",
+          "B_3H_MeV": "5.2145477261029785288844617911831442465763185441798",
+          "b3_vs_2B2H_plus_B2n_MeV": "1.3029286098023630722446876998347511058160382567952",
+          "b3_vs_2B2H_MeV": "0.91179002289246546211620019221595377051582644277178",
+          "rel_err_vs_AME_3H": "-0.38520714207882305296554262985201834411249841817942",
+          "rel_err_vs_AME_3He_no_coulomb": "-0.32436903225817680270148362056409096206078376577287"
+        },
+        "k_eq_sqrt2_quadrature": {
+          "k_factor": "1.4142135623730950488016887242096980785696718753769",
+          "det_L_K3": "1.2874765512617931310484070737595850925486124759044",
+          "B_3H_MeV": "9.0699044436694715718000178628163313456514113722362",
+          "b3_vs_2B2H_plus_B2n_MeV": "5.1582853273688561151602437714679382048911310848517",
+          "b3_vs_2B2H_MeV": "4.7671467404589585050317562638491408695909192708282",
+          "rel_err_vs_AME_3H": "0.069337700388211587988876443743877192622408372914718",
+          "rel_err_vs_AME_3He_no_coulomb": "0.17515624335494896933254794531423049516032020572757"
+        },
+        "k_eq_2_coherent_overshoot": {
+          "k_factor": "2.0",
+          "det_L_K3": "1.5497138024569250674605230878239149511578962401854",
+          "B_3H_MeV": "15.724198119681846413152245511811602020922587092778",
+          "b3_vs_2B2H_plus_B2n_MeV": "11.812579003381230956512471420463208880162306805393",
+          "b3_vs_2B2H_MeV": "11.42144041647133334638398391284441154486209499137",
+          "rel_err_vs_AME_3H": "0.85387596552742524197318552782624062824364809576273",
+          "rel_err_vs_AME_3He_no_coulomb": "1.0373301292045747188552555600740942937738233167139"
+        }
+      },
+      "4He_tetrahedral_K4": {
+        "k_eq_1": {
+          "k_factor": "1.0",
+          "B_4He_4pn_gyrator_MeV": "7.6648570044800967856841776115499722111406108335803",
+          "B_4He_6edge_tetrahedral_MeV": "10.431106464617204396164690541107335217296352026826",
+          "rel_err_6edge_vs_AME_4He": "-0.63135316229185698808151278546823009814761035504772"
+        },
+        "k_eq_sqrt2": {
+          "k_factor": "1.4142135623730950488016887242096980785696718753769",
+          "B_4He_4pn_gyrator_MeV": "13.094453681509266294778624754902773251894743738493",
+          "B_4He_6edge_tetrahedral_MeV": "18.142252505263868144886618144710120971425539425453",
+          "rel_err_6edge_vs_AME_4He": "-0.35883273383754153976311866992341126562827737775621"
+        },
+        "k_eq_sqrt3_3face_quadrature": {
+          "k_factor": "1.7320508075688772935274463415058723669428052538104",
+          "B_4He_4pn_gyrator_MeV": "18.142054889320355422875636896828695540042816208594",
+          "B_4He_6edge_tetrahedral_MeV": "25.10475468920842289121211926643082882474489238313",
+          "rel_err_6edge_vs_AME_4He": "-0.11277020716756845066075854557726032154154863032541"
+        }
+      }
+    },
+    "ckm_webs_and_mode_sum": {
+      "ket_0_3_ports": 3,
+      "density_3_3_ports": 6,
+      "S3_perm_count": 6,
+      "S4_perm_count": 24,
+      "one_dim_K4_braid_word_orderings": 1440,
+      "max_S3_det_perm_diff": "1.6086117467087590369184225542099028026901186191358e-86",
+      "max_S4_det_perm_diff": "6.4344469868350361476736902168396112107604744765433e-86",
+      "q_two": "2.0108968667071222997524919780918628158892407484841",
+      "q_three": "3.0437062085325219894020193356773883097682139607135",
+      "theta_web_eval": "6.1205792779150634615130607671881930592535688270705",
+      "capped_square_eval": "12.30785369239194222376447192434867807076887622365",
+      "Li_neg2_q0_inv": "1760.6307783650093310978169546796544680870205447856",
+      "M1_eq_q0_Li_neg2_q0_inv": "1954.2624561180535118673730387533981690544415032722",
+      "q0_times_M1_full": "2169.1894713661495642267287326340674040291672536181"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
