@@ -16,12 +16,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/DeTurckGluckHelicityBound.lean",
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckHelicityBound.lean",
       "line": 100
      },
      "package": "qou",
-     "module": "QOU.FluidDynamics.DeTurckGluckHelicityBound",
-     "href": "en/lean/qou/#/m/QOU.FluidDynamics.DeTurckGluckHelicityBound/QOU.FluidDynamics.DeTurckGluck.DeTurckGluckR3",
+     "module": "QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound/QOU.FluidDynamics.DeTurckGluck.DeTurckGluckR3",
      "description": {
       "layer": "L2",
       "text": "**DeTurck–Gluck Thm 7, the `ℝ³` clause** (weakened hypotheses, so a stronger statement; see\nthe module docstring): for `Ω ⊂ ℝ³` compact of positive volume, `R > 0` the radius of a ball of\nthe same volume, and `V` continuous on `Ω`, `|BS(V)|_{L²(Ω)} ≤ R |V|_{L²(Ω)}`."
@@ -44,12 +44,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/DeTurckGluckHelicityBound.lean",
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckHelicityBound.lean",
       "line": 204
      },
      "package": "qou",
-     "module": "QOU.FluidDynamics.DeTurckGluckHelicityBound",
-     "href": "en/lean/qou/#/m/QOU.FluidDynamics.DeTurckGluckHelicityBound/QOU.FluidDynamics.DeTurckGluck.DeTurckGluckS3H3",
+     "module": "QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound/QOU.FluidDynamics.DeTurckGluck.DeTurckGluckS3H3",
      "description": {
       "layer": "L2",
       "text": "**DeTurck–Gluck Thm 7, the `S³` and `H³` clauses**, relative to the space `X`: for `Ω ⊂ X`\ncompact of positive volume (strengthened as in `ℝ³`), `R` the radius of a ball of the same\nvolume, `V` continuous on `Ω`: `|BS(V)| ≤ N(R)|V|` in `L²(Ω)`."

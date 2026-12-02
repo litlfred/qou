@@ -17,7 +17,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightWronskian.lean",
-      "line": 279
+      "line": 421
      },
      "package": "qou",
      "module": "QCalculus.GGMFigureEightWronskian",
@@ -36,14 +36,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightWronskian.lean",
-      "line": 285
+      "line": 425
      },
      "package": "qou",
      "module": "QCalculus.GGMFigureEightWronskian",
      "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightWronskian/QCalculus.GGMFigureEight.W_J_W_transpose",
      "description": {
       "layer": "L2",
-      "text": "**Garoufalidis–Gu–Mariño, Theorem 9, eq. (54)**, cleared of the `1/2`:\n`W_m J W_mᵀ = 2 J`."
+      "text": "**Garoufalidis–Gu–Mariño, Theorem 9, eq. (54)**, cleared of `1/2`: `W_m J W_mᵀ = 2 J`."
      },
      "usedBy": []
     },
@@ -55,14 +55,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QCalculus/GGMFigureEightWronskian.lean",
-      "line": 333
+      "line": 465
      },
      "package": "qou",
      "module": "QCalculus.GGMFigureEightWronskian",
      "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightWronskian/QCalculus.GGMFigureEight.W_J_W_transpose_SL",
      "description": {
       "layer": "L2",
-      "text": "**Garoufalidis–Gu–Mariño, Theorem 9, eq. (55)**, for `m, ℓ ≥ 0`: `½ W_m J W_ℓᵀ` is a matrix\nin `SL(2, ℤ[q])`. Stated cleared of the `½`: `W_m J W_ℓᵀ = 2 P` for a polynomial matrix\n`P` of determinant `1`. (Polynomial entries are a sharpening of the source's `ℤ[q^{±1}]` in\nthis range.)"
+      "text": "**Garoufalidis–Gu–Mariño, Theorem 9, eq. (55)**, for `m, ℓ ≥ 0`: `W_m J W_ℓᵀ = 2 P` for a\npolynomial matrix `P ∈ SL(2, ℤ[q])`."
      },
      "usedBy": []
     }

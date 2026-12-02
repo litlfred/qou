@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1779,
+      "count": 1778,
       "unit": "open beans"
     }
   },
@@ -22795,14 +22795,14 @@
     {
       "id": "qou-6rl2",
       "title": "Electrical networks: which stratum each result needs (ordered field, Q-cuts, R)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "qou-ifwe",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T18:20:00Z",
-      "updatedAt": "2026-11-29T18:20:00Z",
+      "updatedAt": "2026-12-02T02:09:25Z",
       "preview": "Owner 2026-11-29: must the 1-forms (potentials, currents, conductances) be Q-valued, or can they be R-valued? Answer from PR #10391 (MathlibExt/Electrical/): every finite-network theorem (Kirchhoff, Thomson, Foster, Kron, Rayleigh, star-mesh, Royden split) is stated over an arbitrary ordered field K, so R, Q, Q(sqrt 5), real algebraic numbers and Q((t)) all work with no change. Only the limit stat",
       "file": "beans/defs/qou-6rl2--electrical-networks-base-field-strata-q-vs-r.md",
       "page": "qou-6rl2/"
@@ -39708,7 +39708,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-27T14:50:12Z",
-      "updatedAt": "2026-12-01T20:45:57Z",
+      "updatedAt": "2026-12-02T02:09:26Z",
       "preview": "Owner request (Carl/litlfred, 2026-11-27, verbatim): \"open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic\"\n\nTracking epic for replacing analytic arguments (limits, real/complex analysis, integrals, asymptotics, Classical.choose in definition",
       "file": "beans/defs/qou-dk7p--constructive-turn-replace-analytic-arguments-with.md",
       "page": "qou-dk7p/"
@@ -50792,7 +50792,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T17:05:00Z",
-      "updatedAt": "2026-12-01T22:32:57Z",
+      "updatedAt": "2026-12-02T02:09:26Z",
       "preview": "Owner request (litlfred, 2026-11-29, dictated, verbatim): \"Also, I expected on the beans work plan page to see the milestones for a strangulation of the constructivist side of things as well. In there, I think there should be some epics related to things like sorens, Loma and axiom of choice. We need to do a scan of lean to see what we can isolate.\" (Read as: Zorn's lemma.)\n\nSibling of qou-dk7p (a",
       "file": "beans/defs/qou-ifwe--constructive-strata-isolate-choice-zorn-excluded-m.md",
       "page": "qou-ifwe/"
@@ -51002,7 +51002,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-01T21:05:11Z",
-      "updatedAt": "2026-12-02T01:29:03Z",
+      "updatedAt": "2026-12-02T02:09:26Z",
       "preview": "## Owner Directive (2026-12-01 15:58 EST)\n\n> *\"lean prove all we can around network rerouting and collision. make it an epic under aphyscis milestone. what does suq2 do here? i guess we get right hand rule, other current/electricty type equations for free from QOU axioms once we settlte a few open issues..\"*\n\n## Charter & Guardrails\n- **Milestone:** `qou-0uga` (`Physics scope (SM / eightfold way)`",
       "file": "beans/defs/qou-ijm3--quantum-electrical-networks-su-q2-electrodynamics.md",
       "page": "qou-ijm3/"
@@ -74148,7 +74148,7 @@
         "qou-ziag"
       ],
       "createdAt": "2026-11-24T08:06:16Z",
-      "updatedAt": "2026-12-02T01:29:01Z",
+      "updatedAt": "2026-12-02T02:09:26Z",
       "preview": "<!-- BEGIN_LIVE_RELAY_SNAPSHOT -->\n## LIVE RELAY SNAPSHOT (`2026-12-01T20:35:50Z` — Dec 01 Swarm Revival @ `origin/main` `19f5af417ee25626ec93d141e390b7048179c227`)\n\n### §A. Continuity & Mainline QA State (`origin/main` `131f41e9a464`)\n- **`origin/main` Tip:** `19f5af417ee25626ec93d141e390b7048179c227` (landed `#10755..#10810` + `#10811` `19f5af417ee2` Batch W3c completing `MathlibExt/*` `27->0`: ",
       "file": "beans/defs/qou-s028--stability-swarm-merge-manager-continuity-handover.md",
       "page": "qou-s028/"
@@ -98977,13 +98977,13 @@
         "status": "in-progress",
         "epics": 7,
         "total": 21,
-        "closed": 2,
-        "open": 19,
+        "closed": 3,
+        "open": 18,
         "inProgress": 1,
-        "todo": 18,
+        "todo": 17,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.09523809523809523,
+        "share": 0.14285714285714285,
         "page": "qou-ifwe/"
       },
       {
@@ -99100,8 +99100,8 @@
       }
     ],
     "orphanOpen": 18,
-    "openTotal": 1779,
-    "coveredOpen": 1753,
+    "openTotal": 1778,
+    "coveredOpen": 1752,
     "duplicateIds": 0
   }
 }

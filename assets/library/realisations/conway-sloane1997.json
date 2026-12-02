@@ -17,14 +17,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
-      "line": 105
+      "line": 79
      },
      "package": "qou",
      "module": "MathlibExt.CitedLatticeCounts",
      "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.a3_coordinator",
      "description": {
       "layer": "L2",
-      "text": "**Conway–Sloane (3.7)/(3.8) for `A₃`:** `S(n) = Σₖ C(3,k)² C(n−k+2, 2) = 10n² + 2` for `n ≥ 1`.\nThe coefficients `1, 9, 9, 1` are the coordinator polynomial `Σ C(3,k)² xᵏ`, which is also\nArdila–Beck–Hoşten–Pfeifle–Seashore Thm. 13 for `n = 3`."
+      "text": "**Conway–Sloane (3.7)/(3.8) for `A₃`:** `S(n) = Σₖ C(3,k)² C(n−k+2, 2) = 10n² + 2` for `n ≥ 1`."
      },
      "usedBy": []
     }
@@ -51,7 +51,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
-      "line": 98
+      "line": 74
      },
      "package": "qou",
      "module": "MathlibExt.CitedLatticeCounts",

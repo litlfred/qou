@@ -89,12 +89,12 @@
      "keyword": "abbrev",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QCalculus/GaroufalidisWheelerHypergeometric.lean",
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometric.lean",
       "line": 57
      },
      "package": "qou",
-     "module": "QCalculus.GaroufalidisWheelerHypergeometric",
-     "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerHypergeometric/QOU.QCalculus.GaroufalidisWheelerHypergeometric.Param",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric/QOU.QCalculus.GaroufalidisWheelerHypergeometric.Param",
      "usedBy": [
       {
        "label": "rem:phi-q-aj-machinery-identification-details",
@@ -113,12 +113,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QCalculus/GaroufalidisWheelerHypergeometric.lean",
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometric.lean",
       "line": 169
      },
      "package": "qou",
-     "module": "QCalculus.GaroufalidisWheelerHypergeometric",
-     "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerHypergeometric/QOU.QCalculus.GaroufalidisWheelerHypergeometric.GWTheorem14",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric/QOU.QCalculus.GaroufalidisWheelerHypergeometric.GWTheorem14",
      "description": {
       "layer": "L2",
       "text": "**Theorem 1.4** (Garoufalidis–Wheeler): for generic parameters, the monodromy is (18),\nit satisfies the modular law (6) with `κ_U = (0,1,…,1)`, `κ_V = 0` for every `γ ∈ SL(2, ℤ)`, the\ntwo cocycles (4) coincide, and they are modular (Definition 1.1)."
@@ -158,12 +158,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QCalculus/GaroufalidisWheelerPochhammerModule.lean",
-      "line": 95
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal.lean",
+      "line": 56
      },
      "package": "qou",
-     "module": "QCalculus.GaroufalidisWheelerPochhammerModule",
-     "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerPochhammerModule/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15Monodromy",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15Monodromy",
      "description": {
       "layer": "L2",
       "text": "The `M = (1)` clause of Theorem 1.5, on the locus where the fundamental solutions are"
@@ -186,15 +186,15 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QCalculus/GaroufalidisWheelerPochhammerModule.lean",
-      "line": 127
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal.lean",
+      "line": 82
      },
      "package": "qou",
-     "module": "QCalculus.GaroufalidisWheelerPochhammerModule",
-     "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerPochhammerModule/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.OmegaSModular",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.OmegaSModular",
      "description": {
       "layer": "L2",
-      "text": "**Modularity of `Ω_S`** (the \"modular\" clause of Theorem 1.5, after (164)): a function `F`\nagreeing with (163) for `Im τ > 0`, meromorphic in `z` on all of `ℂ` for each `τ` in the cut\nplane, with poles only at `z ∈ ℤ_{≥0} + ℤ_{≥0} τ`. Named hypothesis."
+      "text": "**Modularity of `Ω_S`** (named hypothesis)."
      },
      "usedBy": [
       {
@@ -214,15 +214,15 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QCalculus/GaroufalidisWheelerPochhammerModule.lean",
-      "line": 138
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal.lean",
+      "line": 91
      },
      "package": "qou",
-     "module": "QCalculus.GaroufalidisWheelerPochhammerModule",
-     "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerPochhammerModule/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15",
      "description": {
       "layer": "L2",
-      "text": "**Theorem 1.5** of Garoufalidis–Wheeler, as proved here up to its two named inputs: the\nmonodromy is trivial and the cocycle `Ω_S` is modular."
+      "text": "**Theorem 1.5** of Garoufalidis–Wheeler, up to its two named inputs."
      },
      "usedBy": [
       {
@@ -259,12 +259,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QCalculus/GaroufalidisWheelerFigureEight.lean",
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEight.lean",
       "line": 108
      },
      "package": "qou",
-     "module": "QCalculus.GaroufalidisWheelerFigureEight",
-     "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerFigureEight/QOU.QCalculus.GaroufalidisWheelerFigureEight.qPochFin",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight/QOU.QCalculus.GaroufalidisWheelerFigureEight.qPochFin",
      "usedBy": [
       {
        "label": "prop:habiro-tail-archimedean-action",
@@ -283,12 +283,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QCalculus/GaroufalidisWheelerFigureEight.lean",
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEight.lean",
       "line": 247
      },
      "package": "qou",
-     "module": "QCalculus.GaroufalidisWheelerFigureEight",
-     "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerFigureEight/QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17a",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight/QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17a",
      "description": {
       "layer": "L2",
       "text": "**Theorem 1.7(a)**: the monodromy formula (30)–(31) on the validity locus, and the modular\nlaws (32) for `γ ∈ {T², STS, TST}` (weights `κ = (0, 1)`) wherever (31) is defined at both"
@@ -311,12 +311,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QCalculus/GaroufalidisWheelerFigureEight.lean",
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEight.lean",
       "line": 279
      },
      "package": "qou",
-     "module": "QCalculus.GaroufalidisWheelerFigureEight",
-     "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerFigureEight/QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17b",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight/QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17b",
      "description": {
       "layer": "L2",
       "text": "**Theorem 1.7(b)**: the cocycles of `Av(U)` and `V` are equal (on the validity locus), modular"
@@ -339,12 +339,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QCalculus/GaroufalidisWheelerFigureEight.lean",
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEight.lean",
       "line": 287
      },
      "package": "qou",
-     "module": "QCalculus.GaroufalidisWheelerFigureEight",
-     "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerFigureEight/QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight/QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17",
      "usedBy": [
       {
        "label": "prop:habiro-tail-archimedean-action",

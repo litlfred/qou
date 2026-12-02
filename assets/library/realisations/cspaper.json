@@ -12,40 +12,16 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.NeumannChernSimonsRogers.dilog",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/NeumannChernSimonsRogers.lean",
-      "line": 63
-     },
-     "package": "qou",
-     "module": "MathlibExt.NeumannChernSimonsRogers",
-     "href": "en/lean/qou/#/m/MathlibExt.NeumannChernSimonsRogers/MathlibExt.NeumannChernSimonsRogers.dilog",
-     "usedBy": [
-      {
-       "label": "conj:binding-qbeta-complex-volume",
-       "title": "Complex-volume unification: binding $\\\\mathfrak{E}_{\\\\mathrm{bind}}$ and $\\\\beta$-decay $\\\\mathfrak{Q}_\\\\beta$ are $\\\\operatorname{Re}$/$\\\\operatorname{Im}$ of one $\\\\mathfrak{V}=E_0\\\\,\\\\mathrm{tr}_M((\\\\Pi_{\\\\text{free}}-\\\\mathbf{1})\\\\circ\\\\mathcal{M})$",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/binding-qbeta-complex-volume.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#conj:binding-qbeta-complex-volume"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.NeumannChernSimonsRogers.NeumannTheorem1",
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/NeumannChernSimonsRogers.lean",
-      "line": 152
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/NeumannChernSimonsRogers.lean",
+      "line": 113
      },
      "package": "qou",
-     "module": "MathlibExt.NeumannChernSimonsRogers",
-     "href": "en/lean/qou/#/m/MathlibExt.NeumannChernSimonsRogers/MathlibExt.NeumannChernSimonsRogers.NeumannTheorem1",
+     "module": "QOU.Transcendental.MathlibExt.NeumannChernSimonsRogers",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.NeumannChernSimonsRogers/MathlibExt.NeumannChernSimonsRogers.NeumannTheorem1",
      "usedBy": [
       {
        "label": "conj:binding-qbeta-complex-volume",
