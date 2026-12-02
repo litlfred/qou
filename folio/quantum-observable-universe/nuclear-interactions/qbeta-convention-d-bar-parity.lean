@@ -13,3 +13,5 @@ matching `lean.ref` `qou:QOU.Nuclear.QBetaConventionDBarParity.qbeta_convention_
 
 -- Ref: [leitner2026] prop:qbeta-convention-d-bar-parity — content block
 -/
+
+set_option autoImplicit false

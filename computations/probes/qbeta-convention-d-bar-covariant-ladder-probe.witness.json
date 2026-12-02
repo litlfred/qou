@@ -7,8 +7,8 @@
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "qMuonValue": "1.109978595642739046681795129380001752700065561029011556974045769999095081429031077159",
-  "computedAt": "2026-12-02T10:55:54.726681+00:00",
-  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
+  "computedAt": "2026-12-02T20:21:57.685726+00:00",
+  "commitSha": "414e76d226b180052ab346139c39c096b03b354b",
   "engine": "mpmath+sympy",
   "engineVersion": "mpmath 1.4.1, sympy 1.14.0",
   "scriptFile": "qbeta_convention_d_bar_covariant_ladder_probe.py",
@@ -258,5 +258,5 @@
     "ladder_frame": "u",
     "zero_fit_statement": "Zero fitted parameters; residuals reported directly against CODATA Q_beta."
   },
-  "scriptCommitSha": "unknown"
+  "scriptCommitSha": "414e76d226b180052ab346139c39c096b03b354b"
 }
