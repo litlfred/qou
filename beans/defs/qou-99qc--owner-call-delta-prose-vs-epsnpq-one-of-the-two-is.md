@@ -8,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-08-26T07:35:22Z
-updated_at: 2026-11-27T15:10:00Z
+updated_at: 2026-12-02T22:40:00Z
 parent: qou-10v9
 ---
 
@@ -9062,3 +9062,8 @@ Owner ruling, 2026-11-27, via a decision card in the project thread "C to D migr
 - **A**: rule a second structural criterion beside reading 3 that bounds magnitude. It must come from the decay channel's particle content, not from the residual, because a ceiling chosen so that the target survives would be a fit.
 - **C**: build the H₆→H₃ (one nucleon) and H₁₂→H₆ (two nucleon) ladder with quark letters, and record the γγ residue with no magnitude expectation.
 B (reopening the z_D base) is held.
+
+
+## 2026-12-02 — route 1's "two links, not four" is retracted (sign-erased words)
+
+The 2026-10-10 route-1 entry above said that `gluon_s0_s1` ≅ `nuc11_interleaved`, that only two dressing classes exist, and that A vs B is not separated. All of it concerns **sign-erased** words. It is withdrawn for the corpus element, a signed sum of four braids. See `qou-pzsi` 2026-12-02, #10885 and PR #10886. A per-term signed re-run is next, with no combining, under owner default B4.

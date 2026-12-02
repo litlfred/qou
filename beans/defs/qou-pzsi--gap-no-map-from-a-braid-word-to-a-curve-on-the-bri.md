@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T16:50:05Z
-updated_at: 2026-11-29T10:24:58Z
+updated_at: 2026-12-02T22:40:00Z
 parent: qou-v2om
 ---
 
@@ -416,3 +416,12 @@ EOS 2026-11-23 (PR #9219, HEAD 23ab7c141ec): Proved regInvDistSq_lipschitz, regP
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-02 — route 1: the conjugacy finding is retracted explicitly, and the probe README now says so (#10885, PR #10886)
+
+The 2026-10-11 and 2026-11-18 entries withdrew route 1's candidate results. One claim from my 2026-10-10 entry needs naming on its own, because it reads like topology rather than a candidate row: **"the four 2-crossing gluon dressings close to TWO links"**. That conjugacy was checked on the **positive** words. It says nothing about the corpus element, whose core is `(σ₀σ₁⁻¹)³` and whose ud letters are `½(σ+σ⁻¹)` (`pyhecke.atom.build_nucleon_nf`, checked against source). **Retracted.**
+
+PR #10886 adds a WITHDRAWN banner to `computations/probes/ohara_link_energy/README.md` and a pointer atop both results files. The calibration and the discretisation-bias finding still stand.
+
+**Next (owner choice, 2026-12-02):** re-run route 1 on each of the four signed braid terms for the proton and the neutron, reported **per term with no combining**, consistent with owner default B4: no energy is defined for the sum.
