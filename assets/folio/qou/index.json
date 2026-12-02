@@ -8419,8 +8419,8 @@
         },
         {
           "path": "quantum-observable-universe/authors-note/accuracy-dashboard.md",
-          "bytes": 6125,
-          "size": "6.0 KB"
+          "bytes": 7349,
+          "size": "7.2 KB"
         },
         {
           "path": "quantum-observable-universe/authors-note/accuracy-dashboard.ts",
@@ -25139,8 +25139,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/chapter-overview.md",
-          "bytes": 16862,
-          "size": "16.5 KB"
+          "bytes": 17611,
+          "size": "17.2 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/chapter-overview.qa.json",
@@ -25189,8 +25189,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-gg-hadron-highlights.md",
-          "bytes": 4215,
-          "size": "4.1 KB"
+          "bytes": 4637,
+          "size": "4.5 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-gg-hadron-highlights.ts",
@@ -25204,13 +25204,13 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-key-results.md",
-          "bytes": 4959,
-          "size": "4.8 KB"
+          "bytes": 8107,
+          "size": "7.9 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-key-results.ts",
-          "bytes": 635,
-          "size": "635 B"
+          "bytes": 1055,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-model-and-measurement.jsonld",
@@ -25299,8 +25299,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-sm-26-parameters.md",
-          "bytes": 5646,
-          "size": "5.5 KB"
+          "bytes": 7122,
+          "size": "7.0 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-sm-26-parameters.ts",
@@ -31196,6 +31196,11 @@
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/LaurentHeckeMonodromy.lean",
           "bytes": 10808,
           "size": "10.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/LevelLocalPathSumContraction.lean",
+          "bytes": 20421,
+          "size": "19.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/LevelLocalPathSumSupport.lean",
@@ -37989,8 +37994,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 151424,
-          "size": "147.9 KB"
+          "bytes": 151917,
+          "size": "148.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -41461,6 +41466,11 @@
           "path": "quantum-observable-universe/lean/QOU/Core/ColorAntisymmetric.lean",
           "bytes": 6247,
           "size": "6.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Core/ConcaveHermiteHadamardStagedCut.lean",
+          "bytes": 20285,
+          "size": "19.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/CutLimit.lean",
@@ -47603,6 +47613,11 @@
           "size": "4.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/CKMWebPortCapAndModeSum.lean",
+          "bytes": 38588,
+          "size": "37.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/ChannelMeridianIdentification.lean",
           "bytes": 9253,
           "size": "9.0 KB"
@@ -47958,6 +47973,11 @@
           "size": "1.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/FccUpTetrahedraCounting.lean",
+          "bytes": 5638,
+          "size": "5.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/Fig8CyclotomicBarInvariance.lean",
           "bytes": 6602,
           "size": "6.4 KB"
@@ -48258,6 +48278,16 @@
           "size": "15.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean",
+          "bytes": 27570,
+          "size": "26.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/KirchhoffTellegenLightBinding.lean",
+          "bytes": 34167,
+          "size": "33.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/LadderFrameChange.lean",
           "bytes": 4496,
           "size": "4.4 KB"
@@ -48401,6 +48431,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/NineStrandBetaAmplitude.lean",
           "bytes": 15469,
           "size": "15.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
+          "bytes": 96512,
+          "size": "94.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/NineStrandConjectureReductions.lean",
@@ -49878,9 +49913,24 @@
           "size": "30.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/AlphaEmFormBMonotonicityAndTwoLoop.lean",
+          "bytes": 40551,
+          "size": "39.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/AlphaEmParabolicCosetDim.lean",
           "bytes": 29678,
           "size": "29.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/AlphaEmSpechtHookExclusion90.lean",
+          "bytes": 27064,
+          "size": "26.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/AlphaEmTreeNotSpecht.lean",
+          "bytes": 5975,
+          "size": "5.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/AnomalyFreeHyperchargeUniqueness.lean",
@@ -50501,6 +50551,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/WardFiltrationCounting.lean",
           "bytes": 10388,
           "size": "10.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
+          "bytes": 25194,
+          "size": "24.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/WritheChargeLeavesNoHypercharge.lean",
@@ -51301,6 +51356,11 @@
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/RivinConcavitySimplex.lean",
           "bytes": 8556,
           "size": "8.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/SchwarzChristoffelVolumeSqueeze.lean",
+          "bytes": 38741,
+          "size": "37.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/SeifertSystem.lean",
@@ -86248,6 +86308,46 @@
           "size": "479 B"
         },
         {
+          "path": "quantum-observable-universe/nuclear-interactions/ckm-web-port-cap-and-mode-sum-proof.jsonld",
+          "bytes": 887,
+          "size": "887 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/ckm-web-port-cap-and-mode-sum-proof.lean",
+          "bytes": 370,
+          "size": "370 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/ckm-web-port-cap-and-mode-sum-proof.md",
+          "bytes": 3160,
+          "size": "3.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/ckm-web-port-cap-and-mode-sum-proof.ts",
+          "bytes": 1387,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/ckm-web-port-cap-and-mode-sum.jsonld",
+          "bytes": 1269,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/ckm-web-port-cap-and-mode-sum.lean",
+          "bytes": 748,
+          "size": "748 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/ckm-web-port-cap-and-mode-sum.md",
+          "bytes": 3426,
+          "size": "3.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/ckm-web-port-cap-and-mode-sum.ts",
+          "bytes": 1682,
+          "size": "1.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/nuclear-interactions/color-pairing-binding.jsonld",
           "bytes": 661,
           "size": "661 B"
@@ -87763,6 +87863,56 @@
           "size": "1.3 KB"
         },
         {
+          "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-benchmark.jsonld",
+          "bytes": 1167,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-benchmark.md",
+          "bytes": 2787,
+          "size": "2.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-benchmark.ts",
+          "bytes": 1081,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-proof.jsonld",
+          "bytes": 827,
+          "size": "827 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-proof.md",
+          "bytes": 2083,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-proof.ts",
+          "bytes": 1104,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.jsonld",
+          "bytes": 1371,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.lean",
+          "bytes": 934,
+          "size": "934 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.md",
+          "bytes": 3408,
+          "size": "3.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.ts",
+          "bytes": 1533,
+          "size": "1.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/nuclear-interactions/kazhdan-lusztig-classical-limit.jsonld",
           "bytes": 1186,
           "size": "1.2 KB"
@@ -87781,6 +87931,66 @@
           "path": "quantum-observable-universe/nuclear-interactions/kazhdan-lusztig-classical-limit.ts",
           "bytes": 751,
           "size": "751 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-ckm-light-binding-proof.jsonld",
+          "bytes": 941,
+          "size": "941 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-ckm-light-binding-proof.lean",
+          "bytes": 415,
+          "size": "415 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-ckm-light-binding-proof.md",
+          "bytes": 2385,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-ckm-light-binding-proof.ts",
+          "bytes": 1486,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-ckm-light-binding.jsonld",
+          "bytes": 1356,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-ckm-light-binding.lean",
+          "bytes": 828,
+          "size": "828 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-ckm-light-binding.md",
+          "bytes": 5173,
+          "size": "5.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-ckm-light-binding.ts",
+          "bytes": 2130,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-port-reduction-hypothesis.jsonld",
+          "bytes": 1171,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-port-reduction-hypothesis.lean",
+          "bytes": 624,
+          "size": "624 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-port-reduction-hypothesis.md",
+          "bytes": 1174,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-port-reduction-hypothesis.ts",
+          "bytes": 1361,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/level-sufficiency-interprets.jsonld",
@@ -88223,6 +88433,41 @@
           "size": "4.4 KB"
         },
         {
+          "path": "quantum-observable-universe/nuclear-interactions/nine-strand-conditional-discharge-proof.jsonld",
+          "bytes": 878,
+          "size": "878 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/nine-strand-conditional-discharge-proof.md",
+          "bytes": 6963,
+          "size": "6.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/nine-strand-conditional-discharge-proof.ts",
+          "bytes": 536,
+          "size": "536 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/nine-strand-conditional-discharge.jsonld",
+          "bytes": 1827,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/nine-strand-conditional-discharge.lean",
+          "bytes": 999,
+          "size": "999 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/nine-strand-conditional-discharge.md",
+          "bytes": 10378,
+          "size": "10.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/nine-strand-conditional-discharge.ts",
+          "bytes": 4203,
+          "size": "4.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/nuclear-interactions/nn-isospin-interface-intro.jsonld",
           "bytes": 524,
           "size": "524 B"
@@ -88374,8 +88619,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts",
-          "bytes": 12200,
-          "size": "11.9 KB"
+          "bytes": 12732,
+          "size": "12.4 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-operator-regimes-interpretation.jsonld",
@@ -95813,6 +96058,21 @@
           "size": "2.0 KB"
         },
         {
+          "path": "quantum-observable-universe/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.jsonld",
+          "bytes": 1233,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.md",
+          "bytes": 4884,
+          "size": "4.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.ts",
+          "bytes": 1480,
+          "size": "1.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/predicted-spectra/alpha-em-shift-multiplicative-chain-comparison.jsonld",
           "bytes": 778,
           "size": "778 B"
@@ -95891,6 +96151,46 @@
           "path": "quantum-observable-universe/predicted-spectra/alpha-em-shift-multiplicative-chain.ts",
           "bytes": 3551,
           "size": "3.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone-proof.jsonld",
+          "bytes": 1363,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone-proof.lean",
+          "bytes": 2382,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone-proof.md",
+          "bytes": 4665,
+          "size": "4.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone-proof.ts",
+          "bytes": 1884,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone.jsonld",
+          "bytes": 1683,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone.lean",
+          "bytes": 2390,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone.md",
+          "bytes": 4827,
+          "size": "4.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone.ts",
+          "bytes": 2648,
+          "size": "2.6 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/antineutrino-knot.jsonld",
@@ -100074,8 +100374,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/predicted-spectra.ts",
-          "bytes": 17993,
-          "size": "17.6 KB"
+          "bytes": 18281,
+          "size": "17.9 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/q-chromaticity.jsonld",
@@ -102071,6 +102371,46 @@
           "path": "quantum-observable-universe/predicted-spectra/valley-stability.ts",
           "bytes": 548,
           "size": "548 B"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime-proof.jsonld",
+          "bytes": 906,
+          "size": "906 B"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime-proof.lean",
+          "bytes": 1599,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime-proof.md",
+          "bytes": 2313,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime-proof.ts",
+          "bytes": 803,
+          "size": "803 B"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime.jsonld",
+          "bytes": 1457,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime.lean",
+          "bytes": 3089,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime.md",
+          "bytes": 5544,
+          "size": "5.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime.ts",
+          "bytes": 1893,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/weak-vertex-left-projector-proof.jsonld",
@@ -107894,13 +108234,18 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/q-dilog-habiro-ring.jsonld",
-          "bytes": 811,
-          "size": "811 B"
+          "bytes": 1257,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/q-dilog-habiro-ring.lean",
+          "bytes": 845,
+          "size": "845 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/q-dilog-habiro-ring.md",
-          "bytes": 276,
-          "size": "276 B"
+          "bytes": 2840,
+          "size": "2.8 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/q-dilog-habiro-ring.qa.json",
@@ -107909,8 +108254,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/q-dilog-habiro-ring.ts",
-          "bytes": 352,
-          "size": "352 B"
+          "bytes": 1166,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/q-dilog-heat-partition.jsonld",
@@ -115533,6 +115878,11 @@
           "size": "1.2 KB"
         },
         {
+          "path": "references/balasubramanian-fliss-leigh-parrikar2017.json",
+          "bytes": 1004,
+          "size": "1004 B"
+        },
+        {
           "path": "references/balazs-bowen2018.json",
           "bytes": 1180,
           "size": "1.2 KB"
@@ -115661,6 +116011,11 @@
           "path": "references/beem-dimofte-pasquetti2014.json",
           "bytes": 1135,
           "size": "1.1 KB"
+        },
+        {
+          "path": "references/behrens-buhring1982.json",
+          "bytes": 863,
+          "size": "863 B"
         },
         {
           "path": "references/bekenstein1973.json",
@@ -116283,6 +116638,11 @@
           "size": "473 B"
         },
         {
+          "path": "references/bressler-nest-tsygan2002a.json",
+          "bytes": 729,
+          "size": "729 B"
+        },
+        {
           "path": "references/bretin2003.json",
           "bytes": 725,
           "size": "725 B"
@@ -116483,6 +116843,11 @@
           "size": "725 B"
         },
         {
+          "path": "references/cautis-kamnitzer-morrison2014.json",
+          "bytes": 724,
+          "size": "724 B"
+        },
+        {
           "path": "references/cederwallpreitschopf1995.json",
           "bytes": 539,
           "size": "539 B"
@@ -116658,6 +117023,11 @@
           "size": "986 B"
         },
         {
+          "path": "references/chung-kim-kim-park-yoo2024.json",
+          "bytes": 1101,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/chung2019.json",
           "bytes": 690,
           "size": "690 B"
@@ -116768,6 +117138,11 @@
           "size": "583 B"
         },
         {
+          "path": "references/cook-dallacasa1987.json",
+          "bytes": 577,
+          "size": "577 B"
+        },
+        {
           "path": "references/cook1971.json",
           "bytes": 452,
           "size": "452 B"
@@ -116856,6 +117231,11 @@
           "path": "references/crow1970.json",
           "bytes": 423,
           "size": "423 B"
+        },
+        {
+          "path": "references/cserti2000.json",
+          "bytes": 559,
+          "size": "559 B"
         },
         {
           "path": "references/cui2016thesis.json",
@@ -117596,6 +117976,11 @@
           "path": "references/ferreira2009.json",
           "bytes": 1017,
           "size": "1017 B"
+        },
+        {
+          "path": "references/feshbach1958.json",
+          "bytes": 644,
+          "size": "644 B"
         },
         {
           "path": "references/fetter2009.json",
@@ -119348,6 +119733,11 @@
           "size": "942 B"
         },
         {
+          "path": "references/kim2020-arith-cs1.json",
+          "bytes": 910,
+          "size": "910 B"
+        },
+        {
           "path": "references/kimlee2018.json",
           "bytes": 2242,
           "size": "2.2 KB"
@@ -120523,6 +120913,11 @@
           "size": "714 B"
         },
         {
+          "path": "references/morrison-peters-snyder2017.json",
+          "bytes": 748,
+          "size": "748 B"
+        },
+        {
           "path": "references/morrison-snyder2012.json",
           "bytes": 1105,
           "size": "1.1 KB"
@@ -121231,6 +121626,11 @@
           "path": "references/purcell2008.json",
           "bytes": 747,
           "size": "747 B"
+        },
+        {
+          "path": "references/pusz-woronowicz1978.json",
+          "bytes": 944,
+          "size": "944 B"
         },
         {
           "path": "references/qftnotions2002.json",
@@ -122353,6 +122753,11 @@
           "size": "525 B"
         },
         {
+          "path": "references/watson1939-triple.json",
+          "bytes": 507,
+          "size": "507 B"
+        },
+        {
           "path": "references/weber2005.json",
           "bytes": 982,
           "size": "982 B"
@@ -122749,8 +123154,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 135480,
-          "size": "132.3 KB"
+          "bytes": 136356,
+          "size": "133.2 KB"
         },
         {
           "path": "schema/subject-audiences.ts",
@@ -123023,9 +123428,24 @@
           "size": "452 B"
         },
         {
+          "path": "speculative-open-problems/cross-problem-unification/continued-fraction-prime-claims.jsonld",
+          "bytes": 912,
+          "size": "912 B"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/continued-fraction-prime-claims.md",
+          "bytes": 1788,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/continued-fraction-prime-claims.ts",
+          "bytes": 774,
+          "size": "774 B"
+        },
+        {
           "path": "speculative-open-problems/cross-problem-unification/cross-problem-unification.ts",
-          "bytes": 835,
-          "size": "835 B"
+          "bytes": 897,
+          "size": "897 B"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/millennium-bounds-via-surreals-intro.jsonld",
@@ -123074,18 +123494,18 @@
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/q-redei-triple-symbol.jsonld",
-          "bytes": 749,
-          "size": "749 B"
+          "bytes": 906,
+          "size": "906 B"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/q-redei-triple-symbol.md",
-          "bytes": 2172,
-          "size": "2.1 KB"
+          "bytes": 2487,
+          "size": "2.4 KB"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/q-redei-triple-symbol.ts",
-          "bytes": 704,
-          "size": "704 B"
+          "bytes": 1005,
+          "size": "1005 B"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/qou-obstruction-millennium-specializations.jsonld",
@@ -123131,6 +123551,21 @@
           "path": "speculative-open-problems/cross-problem-unification/surreal-bounds-graded-mikusinski.ts",
           "bytes": 598,
           "size": "598 B"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/two-bridge-shell-volume.jsonld",
+          "bytes": 776,
+          "size": "776 B"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/two-bridge-shell-volume.md",
+          "bytes": 2065,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/two-bridge-shell-volume.ts",
+          "bytes": 847,
+          "size": "847 B"
         },
         {
           "path": "speculative-open-problems/introduction/aether-parameter-conventions.jsonld",
