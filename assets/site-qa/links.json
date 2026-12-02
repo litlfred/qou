@@ -1,7 +1,11 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 85397,
+ "pages": 86952,
  "unresolved": [
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/thurston/"
+  },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
@@ -2116,7 +2120,15 @@
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../folio-assistant-core/bibliography/references/thurston/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/thurston/"
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
@@ -2124,11 +2136,23 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/thurston/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/thurston/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/folio-assistant-core/bibliography/references/thurston/"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
@@ -9402,6 +9426,6 @@
   }
  ],
  "content": [],
- "diagrams": 14,
+ "diagrams": 108,
  "inDiagrams": []
 }
