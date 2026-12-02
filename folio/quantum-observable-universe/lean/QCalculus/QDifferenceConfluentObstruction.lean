@@ -36,6 +36,7 @@
 -/
 
 import Mathlib.Tactic
+import MathlibExt.RingTheory.DividedPowers.ExpLog
 
 namespace QOU.Mass.QDifferenceConfluentObstruction
 
@@ -234,5 +235,58 @@ theorem binding_carrier_satisfies_kernel (f : ℕ → ℕ)
     ((n : ℚ) + 2) * ((f (n + 2) : ℚ) / ((n + 2).factorial))
       = (f (n + 1) : ℚ) / ((n + 1).factorial) + (f n : ℚ) / (n.factorial) :=
   normalized_classical_kernel_exists f hrec n
+
+/-! ### DP-4 (`qou-xd62`): Divided-power restatement over `[CommRing A]` (`0` factorial division) -/
+
+section DividedPowerConfluentKernel
+
+/-- Divided-power absorption `(m + 1) · γ_{m+1}(a) = a · γ_m(a)` over any `[CommRing A]`. -/
+theorem dp_absorption_succ {A : Type*} [CommRing A] {I : Ideal A} (hI : DividedPowers I)
+    {a : A} (ha : a ∈ I) (m : ℕ) :
+    ((m + 1 : ℕ) : A) * hI.dpow (m + 1) a = a * hI.dpow m a := by
+  have h := hI.mul_dpow (m := m) (n := 1) ha
+  rw [hI.dpow_one ha, Nat.choose_succ_self_right] at h
+  push_cast at h ⊢
+  linear_combination -h
+
+/-- **`[CommRing A]` divided-power depth-2 kernel (`dp_normalized_classical_kernel`):**
+for any `f : ℕ → A` satisfying `f(n+2) = f(n+1) + (n+1)·f(n)` and `a ∈ I`, the divided-power
+carrier `b_n(a) = f_n · γ_n(a)` satisfies `(n + 2) · b_{n+2}(a) = a · b_{n+1}(a) + a² · b_n(a)`
+with no factorial inverted. -/
+theorem dp_normalized_classical_kernel {A : Type*} [CommRing A] {I : Ideal A}
+    (hI : DividedPowers I) {a : A} (ha : a ∈ I) (f : ℕ → A)
+    (hrec : ∀ n, f (n + 2) = f (n + 1) + ((n + 1 : ℕ) : A) * f n) (n : ℕ) :
+    ((n + 2 : ℕ) : A) * (f (n + 2) * hI.dpow (n + 2) a) =
+      a * (f (n + 1) * hI.dpow (n + 1) a) + a ^ 2 * (f n * hI.dpow n a) := by
+  have hs1 := dp_absorption_succ hI ha (n + 1)
+  have hs0 := dp_absorption_succ hI ha n
+  have hr := hrec n
+  push_cast at hs1 hs0 hr ⊢
+  linear_combination f (n + 2) * hs1 + a * hI.dpow (n + 1) a * hr + a * f n * hs0
+
+/-- **`[CommRing A]` Gevrey period–carrier strip (`dp_period_carrier_strip`):**
+`(m + 1) · (f_{m+1} γ_{m+1}(a)) = a · (f_{m+1} γ_m(a))`, and multiplying by `m! = ((m+1)−1)!`
+yields `f_{m+1} · a^{m+1}` without dividing by `(m + 1)` or `(m + 1)!`. -/
+theorem dp_period_carrier_strip {A : Type*} [CommRing A] {I : Ideal A}
+    (hI : DividedPowers I) {a : A} (ha : a ∈ I) (f : ℕ → A) (m : ℕ) :
+    ((m + 1 : ℕ) : A) * (f (m + 1) * hI.dpow (m + 1) a) = a * (f (m + 1) * hI.dpow m a) ∧
+      (m.factorial : A) * (((m + 1 : ℕ) : A) * (f (m + 1) * hI.dpow (m + 1) a)) =
+        f (m + 1) * a ^ (m + 1) := by
+  refine ⟨by linear_combination f (m + 1) * dp_absorption_succ hI ha m, ?_⟩
+  have hfac := hI.factorial_mul_dpow_eq_pow (n := m + 1) ha
+  rw [Nat.factorial_succ] at hfac
+  push_cast at hfac ⊢
+  linear_combination f (m + 1) * hfac
+
+/-- **Bridge onto `DividedPowers.involution_ode` (`DP-4`):**
+the divided-power involution series `Σ I(n) γ_n(a) Xⁿ` satisfies `F' = (a + a² X) F` over `[CommRing A]`. -/
+theorem dp_involution_series_ode {A : Type*} [CommRing A] {I : Ideal A}
+    (hI : DividedPowers I) {a : A} (ha : a ∈ I) :
+    PowerSeries.derivative A (DividedPowers.dpSeries hI (fun n => (DividedPowers.involution n : A)) a) =
+      (PowerSeries.C a + PowerSeries.C (a ^ 2) * PowerSeries.X) *
+        DividedPowers.dpSeries hI (fun n => (DividedPowers.involution n : A)) a :=
+  DividedPowers.involution_ode hI ha
+
+end DividedPowerConfluentKernel
 
 end QOU.Mass.QDifferenceConfluentObstruction

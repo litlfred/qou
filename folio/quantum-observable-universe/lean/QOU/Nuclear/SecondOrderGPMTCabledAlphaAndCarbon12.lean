@@ -3,6 +3,7 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license.
 -/
 import QOU.MassTheory.H4GPMTModifiedDimensionCumulants
+import MathlibExt.RingTheory.DividedPowers.ExpLog
 import Mathlib.Algebra.Polynomial.Basic
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -553,6 +554,28 @@ theorem mayerSubsetCumulant_three_and_four {R : Type*} [CommRing R] (s : ℕ →
   · simp only [Finset.sum_range_succ, Finset.sum_range_zero, h0, h1, h2]
     norm_num [Nat.choose]
     ring
+
+/-- **DP-5 (`qou-n730`): Exact Binomial-Convolution Identification (`ursellClusterSeq_eq_binConv`):**
+`ursellClusterSeq μ (K + 1)` equals `DividedPowers.binConv (fun m => μ (m + 1)) (ursellClusterSeq μ) K`
+over every `[CommRing R]`. -/
+theorem ursellClusterSeq_eq_binConv {R : Type*} [CommRing R] (μ : ℕ → R) (K : ℕ) :
+    ursellClusterSeq μ (K + 1) =
+      DividedPowers.binConv (fun m => μ (m + 1)) (ursellClusterSeq μ) K := by
+  rw [ursellClusterSeq_succ, DividedPowers.binConv,
+    Finset.Nat.sum_antidiagonal_eq_sum_range_succ
+      (fun m j => (K.choose m : R) * μ (m + 1) * ursellClusterSeq μ j) K]
+
+/-- **DP-5 (`qou-n730`): Universal `[CommRing A]` Mayer–Ursell Divided-Power ODE (`ursellClusterSeq_moment_cumulant_ode`):**
+Over **every** commutative ring `A` with divided-power structure `hI : DividedPowers I` and `a ∈ I`,
+the Mayer–Ursell cluster series `F_Z = dpSeries hI (ursellClusterSeq μ) a` and cumulant series
+`F_μ = dpSeries hI μ a` satisfy `F_Z' = F_μ' · F_Z`, lifting `1 + Σ Z_K t^K/K! = exp(Σ μ_m t^m/m!)`
+to arbitrary `[CommRing A]` with zero factorial division. -/
+theorem ursellClusterSeq_moment_cumulant_ode {A : Type*} [CommRing A] {I : Ideal A}
+    (hI : DividedPowers I) {a : A} (ha : a ∈ I) (μ : ℕ → A) :
+    PowerSeries.derivative A (DividedPowers.dpSeries hI (ursellClusterSeq μ) a) =
+      PowerSeries.derivative A (DividedPowers.dpSeries hI μ a) *
+        DividedPowers.dpSeries hI (ursellClusterSeq μ) a :=
+  DividedPowers.moment_cumulant_ode hI ha (ursellClusterSeq μ) μ (ursellClusterSeq_eq_binConv μ)
 
 end MayerUrsellClusterRecursions
 
