@@ -407,3 +407,80 @@ def ggm_casoratian_coeffs_int(deg: int) -> list[int]:
     lhs = mul_trunc(g0_0, g1_1)
     rhs = mul_trunc(g1_0, g0_1)
     return [lhs[k] - rhs[k] for k in range(deg)]
+
+
+# ── 5. Formal Borel Divided-Power Basis Evaluators (DP-6, qou-yn6b) ─────────
+
+
+def hurwitz_mul_int(f_coeffs: list[int], g_coeffs: list[int], max_deg: int | None = None) -> list[int]:
+    """Exact integer binomial Borel/Hurwitz convolution `(f * g)_n = sum_{i=0}^n C(n,i) f_i g_{n-i}`.
+
+    Computes the Cauchy product in `HurwitzSeries Z` (`formalBorel Z (borelConv f g)`) with
+    zero factorial divisions (`Lean: MathlibExt.FormalBorelDividedPower.formalBorel_borelConv`).
+    """
+    if not f_coeffs or not g_coeffs:
+        return []
+    limit = (len(f_coeffs) + len(g_coeffs) - 1) if max_deg is None else max_deg
+    if limit <= 0:
+        return []
+    out = [0] * limit
+    row = [1]
+    for n in range(limit):
+        if n > 0:
+            row = [1] + [row[k - 1] + row[k] for k in range(1, n)] + [1]
+        acc = 0
+        i_lo = max(0, n - (len(g_coeffs) - 1))
+        i_hi = min(n, len(f_coeffs) - 1)
+        for i in range(i_lo, i_hi + 1):
+            acc += row[i] * f_coeffs[i] * g_coeffs[n - i]
+        out[n] = acc
+    return out
+
+
+def to_hurwitz_int(monomial_coeffs: list[int]) -> list[int]:
+    """Map `[c_0, c_1, ..., c_{N-1}]` in `Z[[zeta]]` to `[n! * c_n]` in `HurwitzSeries Z`.
+
+    Lean: `MathlibExt.FormalBorelDividedPower.toHurwitz_geomSeries_eq_formalBorel_factorial`.
+    """
+    out: list[int] = []
+    fact = 1
+    for n, c in enumerate(monomial_coeffs):
+        if n > 1:
+            fact *= n
+        out.append(fact * c)
+    return out
+
+
+def to_hurwitz2_int(monomial_coeffs: list[int]) -> list[int]:
+    """Iterated double-Borel basis map `[c_m] -> [(m!)^2 * c_m]` over `Z`.
+
+    Maps `[(-1)^m]` onto the figure-eight leading Vassiliev-Ohtsuki Gevrey-2 jet `(-1)^m (m!)^2`
+    (`Lean: MathlibExt.FormalBorelDividedPower.toHurwitz2_altGeom_eq_ohtsuki_jet`).
+    """
+    out: list[int] = []
+    fact = 1
+    for m, c in enumerate(monomial_coeffs):
+        if m > 1:
+            fact *= m
+        out.append((fact * fact) * c)
+    return out
+
+
+def q_fact_poly_int(q_int: int, n_max: int) -> list[int]:
+    """Exact integer table `[[0]_q!, [1]_q!, ..., [n_max]_q!]` for `[k]_q = sum_{j<k} q^j`.
+
+    At `q_int == 1`, recovers `[k!]` (`Lean: MathlibExt.FormalBorelDividedPower.qFactPoly_one`).
+    """
+    if n_max < 0:
+        return []
+    out = [1]
+    q_int_k = 0
+    q_pow = 1
+    acc = 1
+    for _k in range(1, n_max + 1):
+        q_int_k += q_pow
+        q_pow *= q_int
+        acc *= q_int_k
+        out.append(acc)
+    return out
+

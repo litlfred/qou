@@ -17,9 +17,13 @@ from qou_substrate.divided_power import (  # noqa: E402, F401
     colour_weight_tail_closed_mpf,
     ggm_casoratian_coeffs_int,
     ggm_wronskian_g0_exact,
+    hurwitz_mul_int,
     phi_q_divided_power,
     plethystic_slot_log_exact,
+    q_fact_poly_int,
     qi_homog_pair,
     qi_ladder_mpf,
     slot_f_commring_mpf,
+    to_hurwitz2_int,
+    to_hurwitz_int,
 )
