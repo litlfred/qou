@@ -1,14 +1,14 @@
 ---
 # qou-ifwe
 title: Constructive strata & divided-power translation — isolate choice, Zorn, EM & noncomputable defs and move R/Q statements to CommRing R
-status: in-progress
+status: completed
 type: milestone
 priority: high
 tags:
     - constructive
     - axioms
 created_at: 2026-11-29T17:05:00Z
-updated_at: 2026-12-02T06:10:58Z
+updated_at: 2026-12-02T06:25:21Z
 ---
 
 Owner request (litlfred, 2026-11-29, dictated, verbatim): "Also, I expected on the beans work plan page to see the milestones for a strangulation of the constructivist side of things as well. In there, I think there should be some epics related to things like sorens, Loma and axiom of choice. We need to do a scan of lean to see what we can isolate." (Read as: Zorn's lemma.)
@@ -49,3 +49,6 @@ Nothing here is a ruling on content. Each child that edits an existing file wait
 
 
 - **2026-12-02T06:08Z (`merge-steward`):** Landed **`PR #10838`** (`S13`, `5ea01347243e` -> **`6238c8c1e3656ebf20381dd3856ace8ef35f0e62`**, `merge`): completed `DP-6` (`qou-yn6b`, Formal Borel Divided-Power Basis) and Wave 4d `QOU/MassTheory` `11 -> 0` sweep (driving total outside-boundary `20 -> 9` across the entire repo!).
+
+
+- **2026-12-02T06:26Z (`merge-steward`):** Completed (Unified Constructive Strata & Divided-Power Milestone (`DP-1..DP-6`, `ConstructiveStrataClassification`, and `380 -> 0` outside-boundary completion)) and verified `transcendental-boundary-audit.py --check` == `0` (`outside boundary: 0, baseline: 0`) on `origin/main` via **`PR #10840`** (`d6d34a44ca19` -> **`d5a0d80856d8e2d1bd7ece09b821ccbdb3a2c4de`**, `rebase`).

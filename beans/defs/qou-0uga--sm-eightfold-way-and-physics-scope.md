@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:56Z
-updated_at: 2026-12-02T06:10:59Z
+updated_at: 2026-12-02T06:25:21Z
 ---
 
 Standard-Model / eightfold-way derivation and physics-claim scope audits.
@@ -31,3 +31,6 @@ Standard-Model / eightfold-way derivation and physics-claim scope audits.
 
 
 - **2026-12-02T06:10Z (`merge-steward`):** Landed **`PR #10839`** (Child G `qou-rmkn` `completed` — all `9/9` children `A..I` of `qou-ijm3` now `completed`!: `QOU/Nuclear/TetrahedronPlaquetteAndSpectralBindingBridge.lean` + 85-dps $K_4$ colour-tower probe + `ACCURACY.md` `26` witnesses, `0f93880c2eeb` -> **`dd763bc8c968ddee1b9e85987a3002224ce85611`**, `merge`).
+
+
+- **2026-12-02T06:26Z (`merge-steward`):** Landed **`PR #10841`** (`S04`, `940d71df6de3` -> **`d2c4efc351c2e3476edc5e18aa4b4f5f9354649a`**, `merge`): `QOU/Nuclear/TetrahedronEdgeQWeylBridge.lean` (`805` lines, `[CommRing R]`, `0` `ℝ`/`ℂ`) + `tetrahedron-edge-q-weyl-bridge` & `tetrahedron-compact-vs-noncompact-duality` blocks + `kashaev1998` & `chekhov-fock1999`.
