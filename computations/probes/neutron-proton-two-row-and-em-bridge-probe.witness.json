@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-02T20:27:16.574985+00:00",
-  "commitSha": "93a922f0ad6df74a0305c0e48da39c9fb920a324",
+  "computedAt": "2026-12-02T21:04:48.564928+00:00",
+  "commitSha": "5e0c2bdbeee0782e2e8327e58061df02d2fc20ac",
   "assertions": [
     {
       "name": "hecke_gen_invGen_and_quark_charge_splits_exact",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2022,
+  "durationMs": 586,
   "computation": "neutron-proton-two-row-and-em-bridge-probe",
   "scriptFile": "neutron_proton_two_row_and_em_bridge_probe.py",
   "scriptHash": "c30250a21d2d",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "5e0c2bdbeee0782e2e8327e58061df02d2fc20ac",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
