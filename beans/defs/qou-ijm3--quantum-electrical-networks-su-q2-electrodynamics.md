@@ -5,7 +5,7 @@ status: in-progress
 type: epic
 priority: high
 created_at: 2026-12-01T21:05:11Z
-updated_at: 2026-12-01T22:32:53Z
+updated_at: 2026-12-02T00:38:17Z
 parent: qou-0uga
 ---
 
@@ -51,3 +51,5 @@ parent: qou-0uga
   5. **`PR #10804`** (`749e4fd25a50` -> **`18df0a5863fc68a115f8e8324888c0c24a0f55d9`**): Child D `qou-94jv` `completed` (`whole_nucleus_weight_state_probe` $K_3/K_4$ loop routing + `owner-rulings.md` rescue; follow-up Child G `qou-rmkn` minted).
   6. **`PR #10824`** (`17e4fbc0312e` -> **`eabac6f6f8347f6492b4df4f7f048b43bcbb1878`**): `/en/beans/` & `/en/accuracy/` link fixes.
   7. **`PR #10825`** (`1b18de02c6bd` -> **`b592952fd42fb7beef15ee3a6f8338ed088acd8b`**): Child E `qou-bb5h` `completed` (`GammaGammaEndpointSelection.lean` & Hopf meson $\sigma_0^{\pm 2}$; superseded draft `#10153` closed). All 6 initial child beans (`A..F`) of `qou-ijm3` are now `completed`!
+
+- **Child H (`qou-mpzw`, `in-progress`, `S06`, `claude/high-energy-impact-folding-rebound-20261201`):** High-Energy Impact Topological Folding & Stiffened Rebound (0 < e_fold < 1, Hysteresis, Rayleigh Pleating Stiffening & Sawtooth Staircase)
