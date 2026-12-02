@@ -4,7 +4,7 @@ An ideal or combinatorial $3$-simplex $\Delta$ admits two distinct non-commutati
 |---|---|---|
 | Geometric carrier | $6$ edges of $K_4$ carrying equitable $\mathcal{U}_q(\mathfrak{sl}_2)$ operators | $3$ opposite-edge pairs of $\Delta$ carrying cross-ratio units $\hat{z}, \hat{z}', \hat{z}''$ |
 | Defining relations | Opposite hinges commute; adjacent hinges satisfy $[3]_q$ $q$-Onsager cubic Serre relations | Multiplicative $q$-Weyl law $\hat{z}\hat{z}' = q\hat{z}'\hat{z}$ (cyclic) and $\hat{z}\hat{z}'\hat{z}'' = -\check{q}$ ($q = \check{q}^2$); tangent shadow $[Z, Z'] = \hbar$ |
-| Representation & state | Finite evaluation modules yield $6j$ / $q$-Racah Leonard pairs | $q$-shift representation on $R\llbracket x \rrbracket$; tetrahedral $\hat{A}$-operator $\hat{A}_\Delta = \hat{z}'' + \hat{z}^{-1} - 1$ annihilates $B_\Delta(z; q) = (qz^{-1}; q)_\infty$ |
+| Representation & state | Finite evaluation modules yield $6j$ / $q$-Racah Leonard pairs | $q$-shift representation on $R[[x]]$; tetrahedral $\hat{A}$-operator $\hat{A}_\Delta = \hat{z}'' + \hat{z}^{-1} - 1$ annihilates $B_\Delta(z; q) = (qz^{-1}; q)_\infty$ |
 | Special function & gluing | Terminating ${}_4\phi_3$ Racah polynomials and compact Rogers $\mathrm{Li}_2^q$ | Non-compact quantum dilogarithm; Neumann--Zagier symmetry $A B^{\mathsf{T}} = (A B^{\mathsf{T}})^{\mathsf{T}}$ makes internal glued-edge operators commute \cite{neumann-zagier1985} |
 
 ### Three-dimensional bulk variational Lagrangian versus two-dimensional $\partial\Delta$ symplectic constraint
