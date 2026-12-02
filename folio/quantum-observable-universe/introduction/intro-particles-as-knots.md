@@ -69,8 +69,8 @@ invariants can be read off closed braids through a Markov trace. Four
 scope boundaries fix what is and is not claimed: every Frobenius object
 used in the construction has finite rank; the proton-to-electron ratio
 $m_{\mathfrak{p}}/m_e$ serves as the active calibration pin that fixes
-the evaluation point $q_0$, not as a derived output (the older muon
-relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is kept as a
+the evaluation point $q_0$, not as a derived output (the figure-eight muon
+relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is recorded as a
 labelled calibration, not a derivation;
 [which pin the numbers use](#rem:epistemic-status-of-calibrations)); the overall magnitude
 of nuclear binding energies is open; and a derivation of the

@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "deligne2007-st",
   "type": "chapter",
-  "title": "La catégorie des représentations du groupe symétrique S_t, lorsque t n'est pas un entier naturel",
+  "title": "La catégorie des représentations du groupe symétrique $S_t$, lorsque $t$ n'est pas un entier naturel",
   "author": [
     {
       "family": "Deligne",

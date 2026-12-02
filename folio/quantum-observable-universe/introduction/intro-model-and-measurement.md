@@ -17,8 +17,8 @@ of freedom of the first cohomology of the genus-four state space
 - the electron mass $m_e$ fixes the unit of mass, the *scale*;
 - the proton-to-electron mass ratio $m_{\mathfrak{p}}/m_e$ fixes the
   :refterm[aether parameter]{#aether-parameter} $q_0 \approx 1.10997858$, the *modulus*, through
-  the proton pin above; the older muon relation
-  $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is kept as a labelled
+  the proton pin above; the figure-eight muon relation
+  $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is recorded as a labelled
   calibration, not a derivation, and $m_\mu/m_e$ is scored as a
   forward comparison at $q_0$
   ([which pin the numbers use](#rem:epistemic-status-of-calibrations));

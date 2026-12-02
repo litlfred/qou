@@ -1,3 +1,3 @@
 # Migration Notice
-This skill has migrated to `folio-assistant/src/skills/readability-editing.md`.
-Please read and follow the canonical instructions directly from that location.
+This skill has migrated to `folio-assistant/cat-harness/skills/authoring/authoring-core/readability-editing.md` (with math-specific checks in `folio-assistant-sci/skills/content/authoring-math/math-readability-editing.md`).
+Please read and follow those canonical instructions together with QOU's `skills/local/one-voice-style-guide.md` (§*Timeless present: never narrate superseded prototypes or older failures of this paper* and §*Opening & key-results approachability rule*: forbid `Status:` tag fragments, undefined forward glyphs such as `\dim\tau(V)=2` or `Q=2/3`, internal slang such as `selected cell`, and self-referential comparisons to older prototypes of this paper).
