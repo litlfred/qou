@@ -82,6 +82,35 @@ def _entry(name: str) -> tuple[mp.mpf, mp.mpf]:
     return mp.mpf(e.value_str), mp.mpf(e.uncertainty_str if e.has_uncertainty else "0")
 
 
+def _closure_topology(word: list[tuple[int, int]], n: int) -> dict[str, object]:
+    """Components of the braid closure and twice the pairwise linking numbers (exact, integer)."""
+    p = list(range(n))
+    crossings = []
+    for i, s in word:
+        a, b = p[i], p[i + 1]
+        crossings.append((a, b, s))
+        p[i], p[i + 1] = b, a
+    end = {p[k]: k for k in range(n)}
+    seen: set[int] = set()
+    comps: list[list[int]] = []
+    for j in range(n):
+        if j in seen:
+            continue
+        c, x = [], j
+        while x not in seen:
+            seen.add(x)
+            c.append(x)
+            x = end[x]
+        comps.append(c)
+    cid = {x: i for i, c in enumerate(comps) for x in c}
+    twice_lk: dict[str, int] = {}
+    for a, b, s in crossings:
+        if cid[a] != cid[b]:
+            key = f"{min(cid[a], cid[b])}-{max(cid[a], cid[b])}"
+            twice_lk[key] = twice_lk.get(key, 0) + s
+    return {"components": comps, "twice_linking": twice_lk}
+
+
 def run_probe() -> dict[str, object]:
     set_compute_dps(WORK_DPS + 5)
     mp.dps = WORK_DPS + 5
@@ -187,6 +216,21 @@ def run_probe() -> dict[str, object]:
                  "right is not derived. Scope (a)."),
     }
 
+    # ---- R1 vs C9-H (owner 2026-12-02 "work on conjectures") ----
+    # V0 = s0 s1^-1, V1 = s1 s2^-1; the closure of V0^2 V1 on 6 strands is the lepton object R1
+    # uses for both Omega and L. If it is not split and holds a linking-number-1 pair, a rest
+    # energy that is a closure invariant gives E_Omega = E_L = m_e: the log-law reading
+    # (Lean: closure_rest_refutes_hopf).
+    topo = _closure_topology([(0, 1), (1, -1), (0, 1), (1, -1), (1, 1), (2, -1)], 6)
+    r1_vs_c9h = {
+        "closure_V0sqV1": topo,
+        "Q_beta_log_reading_8G_me": cmp(me * vol_b3 * 2 * ln_q0 - me, qb_exp, qb_sig),
+        "Lambda_needed_log_reading_over_me": fmt((dnp_exp / (2 * ln_q0)) / me, 30),
+        "note": ("Closure = one 3-strand component linked once (lk = 1) with an unknot, plus two "
+                 "idle unknots: not a split union of two massless photons. Under R1 with a "
+                 "closure-invariant rest energy, C9-H fails and Q_beta = 2 Lambda ln q - m_e."),
+    }
+
     scored = arms["alpha_bind_8G_me"]["with_C9H"]
     return {
         "q0Anchor": "proton",
@@ -215,6 +259,7 @@ def run_probe() -> dict[str, object]:
         "arms": arms,
         "C9F_uniform_K_weight_check": uniform,
         "C9F_extra_rule_candidates": extra_rule,
+        "R1_vs_C9H": r1_vs_c9h,
         "unscored_comparison": {
             "schwinger_dressed_release_MeV": fmt(schwinger, OUT_DPS),
             "schwinger_rel_err_ppm": fmt((schwinger / qb_exp - 1) * mp.mpf(10) ** 6, 12),

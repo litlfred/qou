@@ -142,3 +142,44 @@ derived. Two facts bound it: under R1 the S3 equal-trace lemma is not needed (on
 for both), and a core traced over the full module too (no fixed sector) would give no release at
 all, so a fixed core sector is required in every route. Nothing here is selected by residual;
 R2 and R3 are recorded beside R1.
+
+## Working the conjectures, round 2 (owner 2026-12-02, "work on conjectures")
+
+Lean: `QOU/Nuclear/NineStrandConjectureReductions.lean`.
+
+**C9-H becomes a question about the pre-split lepton sector.** Take as a hypothesis
+(`NineStrandEnergyBalance`) that the release is the rest-energy drop across
+`n ⊗ Ω → p ⊗ e⁻ ⊗ ν̄`: `ΔF = m_n + E_Ω − (m_p + m_e + 0)`. Then:
+
+* `hopf_iff_omega_massless`: C9-H iff `E_Ω = 0`.
+* `logReading_iff_omega_carries_me`: the log-law reading `m_n − m_p = ΔF` holds iff `E_Ω = m_e`.
+* `omega_massless_of_split`, `qbeta_eq_release_of_massless_split`: if `Ω` is a split union of
+  two massless components, then `Q_β = ΔF`.
+
+**R1 stated as a class.** `LeptonClosure` (postulate R1) gives the `2Λ·L q` release through
+`release_of_closure`. It is labelled a postulate and is not derived.
+
+**R1 and C9-H pull against each other (scope (b) given the stated hypotheses).** The closure of
+`V₀²V₁` on six strands is computed exactly (witness block `R1_vs_C9H`). It has components
+`{0,3,2}`, `{1}`, `{4}`, `{5}`, and twice the linking number of the first two is `2`. So the
+closure is not split: a 3-strand component is linked once (`lk = 1`, the Hopf quantum) with an
+unknot, plus two idle unknots. `Ω` is therefore not a split union of two massless photons, and
+`omega_massless_of_split` does not apply to it.
+
+R1 makes `Ω` and `L` the same closed object. If rest energy is a function of the closure, then
+`E_Ω = E_L = m_e`. `closure_rest_forces_log_reading` and `closure_rest_refutes_hopf` then give the
+log-law reading, and C9-H fails (for `m_e ≠ 0`). On the `8G·m_e` scale this gives
+`Q_β = 2Λ ln q₀ − m_e = 0.2704 MeV` (−65.4 %). The scale this reading would need is
+`Λ = 12.128·m_e`.
+
+**What the scored 0.7814 MeV now needs, stated exactly:**
+
+1. R1: the lepton factors are the closed (full-module) quantum trace, equal for `Ω` and `L`.
+2. C9-H, i.e. `E_Ω = 0`. Together with 1, the rest energy of the lepton sector must not be a
+   function of its closure: `Ω` and `L` have the same closure but rest energies `0` and `m_e`.
+3. C9-Λ: the scale is `8G·m_e` rather than the ruled tower `E₀`.
+
+Points 1 and 2 are not contradictory, but they need the same closed object to carry rest energy
+in one state and not the other. No mechanism for that is on record. C9-Λ is unchanged: the ruled
+log law (owner 2026-11-25) uses the tower `E₀`, and nothing derives a different temperature for
+the decay core.
