@@ -6016,8 +6016,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/appendix-surreals.ts",
-          "bytes": 8615,
-          "size": "8.4 KB"
+          "bytes": 8805,
+          "size": "8.6 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/archimedean-functor-trace-commutativity.jsonld",
@@ -7255,6 +7255,36 @@
           "size": "1.0 KB"
         },
         {
+          "path": "quantum-observable-universe/appendix-surreals/homogeneous-lawvere-eudoxus-surreal-cuts-proof.jsonld",
+          "bytes": 752,
+          "size": "752 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/homogeneous-lawvere-eudoxus-surreal-cuts-proof.md",
+          "bytes": 5048,
+          "size": "4.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/homogeneous-lawvere-eudoxus-surreal-cuts-proof.ts",
+          "bytes": 363,
+          "size": "363 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/homogeneous-lawvere-eudoxus-surreal-cuts.jsonld",
+          "bytes": 1285,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/homogeneous-lawvere-eudoxus-surreal-cuts.md",
+          "bytes": 6740,
+          "size": "6.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/homogeneous-lawvere-eudoxus-surreal-cuts.ts",
+          "bytes": 1547,
+          "size": "1.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/appendix-surreals/hyperreal-limit-transfer.jsonld",
           "bytes": 835,
           "size": "835 B"
@@ -7828,6 +7858,36 @@
           "path": "quantum-observable-universe/appendix-surreals/standard-part-functor.ts",
           "bytes": 581,
           "size": "581 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/stern-brocot-lawvere-cuts-proof.jsonld",
+          "bytes": 594,
+          "size": "594 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/stern-brocot-lawvere-cuts-proof.md",
+          "bytes": 1108,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/stern-brocot-lawvere-cuts-proof.ts",
+          "bytes": 257,
+          "size": "257 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/stern-brocot-lawvere-cuts.jsonld",
+          "bytes": 986,
+          "size": "986 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/stern-brocot-lawvere-cuts.md",
+          "bytes": 3489,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-surreals/stern-brocot-lawvere-cuts.ts",
+          "bytes": 1014,
+          "size": "1014 B"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/surreal-appendix-conclusion.jsonld",
@@ -16461,8 +16521,8 @@
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts",
-          "bytes": 4758,
-          "size": "4.6 KB"
+          "bytes": 4868,
+          "size": "4.8 KB"
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/commutative-crossing-energy-table1-data.jsonld",
@@ -16698,6 +16758,41 @@
           "path": "quantum-observable-universe/climax-volume-mass/jones-mobius-diagonal.ts",
           "bytes": 871,
           "size": "871 B"
+        },
+        {
+          "path": "quantum-observable-universe/climax-volume-mass/kinematic-inertia-dispersion-equivalence-proof.jsonld",
+          "bytes": 565,
+          "size": "565 B"
+        },
+        {
+          "path": "quantum-observable-universe/climax-volume-mass/kinematic-inertia-dispersion-equivalence-proof.md",
+          "bytes": 1651,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/climax-volume-mass/kinematic-inertia-dispersion-equivalence-proof.ts",
+          "bytes": 278,
+          "size": "278 B"
+        },
+        {
+          "path": "quantum-observable-universe/climax-volume-mass/kinematic-inertia-dispersion-equivalence.jsonld",
+          "bytes": 1265,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/climax-volume-mass/kinematic-inertia-dispersion-equivalence.lean",
+          "bytes": 2995,
+          "size": "2.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/climax-volume-mass/kinematic-inertia-dispersion-equivalence.md",
+          "bytes": 2944,
+          "size": "2.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/climax-volume-mass/kinematic-inertia-dispersion-equivalence.ts",
+          "bytes": 1004,
+          "size": "1004 B"
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/knot-operator-energy-consumers.jsonld",
@@ -37861,8 +37956,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 150885,
-          "size": "147.3 KB"
+          "bytes": 151111,
+          "size": "147.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -41515,6 +41610,11 @@
           "size": "19.1 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Core/HomogeneousLawvereEudoxusSurreal.lean",
+          "bytes": 86497,
+          "size": "84.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Core/HookLengthAndContentCompleteBridges.lean",
           "bytes": 15125,
           "size": "14.8 KB"
@@ -41583,6 +41683,11 @@
           "path": "quantum-observable-universe/lean/QOU/Core/KashaevReflection.lean",
           "bytes": 7141,
           "size": "7.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Core/KinematicInertiaDispersion.lean",
+          "bytes": 20649,
+          "size": "20.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/LawvereCut.lean",
@@ -41903,6 +42008,11 @@
           "path": "quantum-observable-universe/lean/QOU/Core/StagedSurrealLawvereCut.lean",
           "bytes": 46004,
           "size": "44.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Core/SternBrocotCut.lean",
+          "bytes": 15475,
+          "size": "15.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/StrandTowerObstruction.lean",
@@ -46265,6 +46375,11 @@
           "size": "8.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/ProtonMuonCarrierAndFactorTwoBridge.lean",
+          "bytes": 33153,
+          "size": "32.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/ProtonNormaliserBarSchur.lean",
           "bytes": 14888,
           "size": "14.5 KB"
@@ -48225,6 +48340,11 @@
           "size": "15.1 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/NineStrandConjectureReductions.lean",
+          "bytes": 5420,
+          "size": "5.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/NonProductFinalState.lean",
           "bytes": 2487,
           "size": "2.4 KB"
@@ -48448,6 +48568,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/QBeta.lean",
           "bytes": 42,
           "size": "42 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/QBetaConventionDBarParity.lean",
+          "bytes": 15385,
+          "size": "15.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/QBetaCosResummationAndBoostD.lean",
@@ -72246,8 +72371,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-theory.ts",
-          "bytes": 52425,
-          "size": "51.2 KB"
+          "bytes": 52531,
+          "size": "51.3 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-tower-coefficient-stratification-comparison.jsonld",
@@ -74758,6 +74883,46 @@
           "path": "quantum-observable-universe/mass-theory/prop-rigid-monoidal-structural-gap-invariance.ts",
           "bytes": 2649,
           "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two-proof.jsonld",
+          "bytes": 912,
+          "size": "912 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two-proof.lean",
+          "bytes": 2628,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two-proof.md",
+          "bytes": 3941,
+          "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two-proof.ts",
+          "bytes": 1325,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two.jsonld",
+          "bytes": 1303,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two.lean",
+          "bytes": 2771,
+          "size": "2.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two.md",
+          "bytes": 10133,
+          "size": "9.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two.ts",
+          "bytes": 2174,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/q-bessel-c-k-recurrence-cfinite.jsonld",
@@ -87891,8 +88056,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts",
-          "bytes": 11581,
-          "size": "11.3 KB"
+          "bytes": 11677,
+          "size": "11.4 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-operator-regimes-interpretation.jsonld",
@@ -88513,6 +88678,41 @@
           "path": "quantum-observable-universe/nuclear-interactions/q-zero-stokes-region-identification.ts",
           "bytes": 884,
           "size": "884 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity-proof.jsonld",
+          "bytes": 548,
+          "size": "548 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity-proof.md",
+          "bytes": 2117,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity-proof.ts",
+          "bytes": 272,
+          "size": "272 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity.jsonld",
+          "bytes": 1357,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity.lean",
+          "bytes": 783,
+          "size": "783 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity.md",
+          "bytes": 3693,
+          "size": "3.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity.ts",
+          "bytes": 1496,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/qbeta-counit-closed-form.jsonld",
@@ -122456,8 +122656,8 @@
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/cross-problem-unification.ts",
-          "bytes": 656,
-          "size": "656 B"
+          "bytes": 835,
+          "size": "835 B"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/millennium-bounds-via-surreals-intro.jsonld",
@@ -122503,6 +122703,21 @@
           "path": "speculative-open-problems/cross-problem-unification/millennium-unification.ts",
           "bytes": 926,
           "size": "926 B"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/q-redei-triple-symbol.jsonld",
+          "bytes": 749,
+          "size": "749 B"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/q-redei-triple-symbol.md",
+          "bytes": 2172,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/q-redei-triple-symbol.ts",
+          "bytes": 704,
+          "size": "704 B"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/qou-obstruction-millennium-specializations.jsonld",
