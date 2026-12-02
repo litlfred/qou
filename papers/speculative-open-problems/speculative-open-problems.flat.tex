@@ -283,6 +283,12 @@
 \renewcommand{\lean}[1]{\global\leantaggedtrue \texorpdfstring{\folioleanhref{#1}{\textsuperscript{\textcolor{leandraftcolor}{$\boldsymbol{\forall}$}}}}{(Lean: #1)}}
 \makeatother
 \usepackage{multicol}
+\DeclareUnicodeCharacter{201C}{``}
+\DeclareUnicodeCharacter{201D}{''}
+\DeclareUnicodeCharacter{FB01}{fi}
+\DeclareUnicodeCharacter{FB02}{fl}
+\DeclareUnicodeCharacter{021A}{\unitextsafe{\c T}}
+\DeclareUnicodeCharacter{021B}{\unitextsafe{\c t}}
 \InputIfFileExists{lean-doc-links.tex}{}{}
 
 \newcommand{\nn}{\mathfrak{n}}  \newcommand{\frakr}{\mathfrak{r}}  \newcommand{\frakg}{\mathfrak{g}}  \newcommand{\frakb}{\mathfrak{b}}  \newcommand{\frakI}{\mathfrak{I}}  \newcommand{\frakK}{\mathfrak{K}}  \newcommand{\frakP}{\mathfrak{P}}  \newcommand{\ordw}{{\mathrm{ord}_{\omega}}}  
@@ -291,7 +297,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Carl Leitner}
-\date{2026-12-01 (commit \href{https://github.com/litlfred/qou/commit/5996d20972d5a4ad339913a16a737c73397fce1f}{\texttt{5996d2097}})}
+\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/a3c680763ae7da394c79cdffc12b0b64ef79c45a}{\texttt{a3c680763}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -310,7 +316,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-01 (commit \href{https://github.com/litlfred/qou/commit/5996d20972d5a4ad339913a16a737c73397fce1f}{\texttt{5996d2097}})}
+{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/a3c680763ae7da394c79cdffc12b0b64ef79c45a}{\texttt{a3c680763}})}
 \end{center}
 
 \vspace{0.8em}
@@ -385,7 +391,7 @@ Nothing in the Quantum Observable Universe monograph \cite{leitner2026} or in th
 \begin{conjecture}[{Categorical Yang--Mills existence and mass-gap dictionary conjecture}]
   \label{conj:yang-mills-mass-gap}
   \blockannot[drafted]{conj:yang-mills-mass-gap}{QOU.LiftingDescent.MassGap.YangMillsMassGap}{speculative-open-problems/yang-mills-framing/yang-mills-mass-gap.md}
-  \uses{quantum-observable-universe:prop:vacuum-state, quantum-observable-universe:prop:crossing-energy-gap, quantum-observable-universe:rem:aether-gm-torsion, quantum-observable-universe:rem:kummer-filtration-obstruction, quantum-observable-universe:thm:qou-obstruction-reduction}
+  \uses{quantum-observable-universe:prop:vacuum-state, quantum-observable-universe:prop:crossing-energy-gap, quantum-observable-universe:rem:aether-gm-torsion, quantum-observable-universe:rem:kummer-filtration-obstruction, quantum-observable-universe:conj:qou-obstruction-reduction}
 \emph{Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe over a commutative ring $R$ with real specialization $q > 1$. Let $\nabla$ be a categorical connection on the Frobenius--Hopf object $A$ with curvature $F_\nabla = \nabla^2$, let $\mathfrak{S}_q[\nabla]$ be the $q$-weighted curvature--Levi functional, and let $\Omega_0 \colon R \to\allowbreak{} \mathrm{End}_{\mathbf{C}}(A)$ be the $G_q$-invariant vacuum functional on the direct-limit algebra $\mathcal{A}_\infty =\allowbreak{} \varinjlim \mathrm{End}_{\mathbf{C}}(A_n)$. The speculative categorical analogue of the Yang--Mills problem posits:}
 
 \begin{enumerate}
@@ -663,7 +669,7 @@ $\geq 3$ & Higher jet strata & Higher-order path correlations \\
 \begin{conjecture}[{Speculative obstruction-residue formulation of $\mathrm{P} \neq \mathrm{NP}$ at non-torsion $q$}]
   \label{conj:qou-p-neq-np}
   \blockannot[stubbed]{conj:qou-p-neq-np}{QOU.InformationTheory.QouPNeqNp}{speculative-open-problems/p-vs-np-framing/qou-p-neq-np.md}
-  \uses{conj:p-vs-np-boundary, quantum-observable-universe:conj:wigner-axiom, quantum-observable-universe:prop:jvw-tractable-orders, quantum-observable-universe:thm:qou-obstruction-reduction}
+  \uses{conj:p-vs-np-boundary, quantum-observable-universe:conj:wigner-axiom, quantum-observable-universe:prop:jvw-tractable-orders, quantum-observable-universe:conj:qou-obstruction-reduction}
 \emph{Conditional on an unproved faithfulness postulate linking the resolution-tree residue $\mathrm{res}_{\mathcal{R}}(\chi(A))$ to the classical decision boundary, non-vanishing $\mathrm{res}_{\mathcal{R}}(\chi(A)) \neq\allowbreak{} 0$ at a non-torsion real parameter $q_0 > 1$ is proposed as a QOU-internal counterpart of $\mathrm{P} \neq \mathrm{NP}$ \cite{cook1971} (\hyperref[conj:p-vs-np-boundary]{boundary conjecture}).}
 
 \textbf{Cited complexity theorems versus speculative gaps.} For the Jones polynomial $V_L(t)$, exact evaluation is $\#\mathrm{P}$-hard outside six roots of unity of orders $\{1, 2, 3, 4\}$ \cite{jaeger1990}, while additive approximation at primitive roots of unity of orders outside the tractable set is $\mathrm{BQP}$-complete \cite{freedman2003,aharonov2009}. Three structural gaps separate those theorems from the conjecture above:
@@ -725,7 +731,7 @@ undefined when $P(-1) \notin \{0, -1\}$. An element whose entire forward orbit s
 \begin{conjecture}[{The $q$-Collatz conjecture on domain-stable Laurent polynomials}]
   \label{conj:q-collatz}
   \blockannot[stubbed]{conj:q-collatz}{QOU.AppendixSurreals.CollatzSyracuseLift.QCollatzConvergence}{speculative-open-problems/collatz-framing/q-collatz-conjecture.md}
-  \uses{sec:collatz-intro, quantum-observable-universe:rem:aether-gm-torsion, quantum-observable-universe:def:reeb-bundle, quantum-observable-universe:prop:q-syracuse-lift, quantum-observable-universe:prop:balanced-holonomy-exclusion, quantum-observable-universe:thm:qou-obstruction-reduction}
+  \uses{sec:collatz-intro, quantum-observable-universe:rem:aether-gm-torsion, quantum-observable-universe:def:reeb-bundle, quantum-observable-universe:prop:q-syracuse-lift, quantum-observable-universe:prop:balanced-holonomy-exclusion, quantum-observable-universe:conj:qou-obstruction-reduction}
 \emph{Every domain-stable nonzero element $P \in \mathbb{Z}[q^{\pm 1}]$ under the partial map $\mathcal{C}_q$ eventually reaches one of the periodic orbits $\{0\}$, $\{-q^{-2}\}$, or $\{q^{-1}, 1 + q^{-1}\}$ \cite{collatz1937,lagarias2010}.}
 
 \textbf{Direction of implication with classical Collatz.} By the Syracuse-lift theorem of the main monograph, evaluating a domain-stable orbit at $q = 1$ produces the exact classical Syracuse trajectory of $n_0 = P(1)$, and eventual periodicity of that integer trajectory forces $P$ onto one of the three Laurent cycles above. Accordingly, classical Collatz convergence implies this conjecture on all domain-stable lifts with $P(1) > 0$, whereas proving this conjecture would yield classical convergence only for the sparse subset of integers $n_0$ that admit a domain-stable Laurent lift (\hyperref[sec:collatz-intro]{chapter introduction}).

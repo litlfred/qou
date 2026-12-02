@@ -283,6 +283,12 @@
 \renewcommand{\lean}[1]{\global\leantaggedtrue \texorpdfstring{\folioleanhref{#1}{\textsuperscript{\textcolor{leandraftcolor}{$\boldsymbol{\forall}$}}}}{(Lean: #1)}}
 \makeatother
 \usepackage{multicol}
+\DeclareUnicodeCharacter{201C}{``}
+\DeclareUnicodeCharacter{201D}{''}
+\DeclareUnicodeCharacter{FB01}{fi}
+\DeclareUnicodeCharacter{FB02}{fl}
+\DeclareUnicodeCharacter{021A}{\unitextsafe{\c T}}
+\DeclareUnicodeCharacter{021B}{\unitextsafe{\c t}}
 \InputIfFileExists{lean-doc-links.tex}{}{}
 
 \newcommand{\LM}{\mathbf{LM}}  \newcommand{\LC}{\mathbf{LC}}  \newcommand{\LT}{\mathbf{LT}}  
@@ -291,7 +297,7 @@
 
 \title{Unital Gröbner Bases over Arbitrary Commutative Ground Rings}
 \author{Frederick Leitner}
-\date{2026-12-01 (commit \href{https://github.com/litlfred/qou/commit/5996d20972d5a4ad339913a16a737c73397fce1f}{\texttt{5996d2097}})}
+\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/a3c680763ae7da394c79cdffc12b0b64ef79c45a}{\texttt{a3c680763}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -314,7 +320,7 @@
 \else
   {\large Frederick Leitner}\\[0.4em]
 \fi
-{\large 2026-12-01 (commit \href{https://github.com/litlfred/qou/commit/5996d20972d5a4ad339913a16a737c73397fce1f}{\texttt{5996d2097}})}
+{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/a3c680763ae7da394c79cdffc12b0b64ef79c45a}{\texttt{a3c680763}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1024,7 +1030,7 @@ Every definition in the text, alphabetically (11 entries). Each term links to it
 \hangindent=1em\hyperref[def:monomial-basis]{Definition 3.2 (monomial basis)}\dotfill\ref{def:monomial-basis}, p.\,\pageref{def:monomial-basis}\,\folioleanhref{UGB.GrobnerShirshov.AlgElement}{$\forall$}\par
 \hangindent=1em\hyperref[def:leading-term-data]{Definition 3.3 (leading monomial, coefficient and term)}\dotfill\ref{def:leading-term-data}, p.\,\pageref{def:leading-term-data}\,\folioleanhref{QOU.GrobnerShirshov.ContentBlock.LeadingTermData}{$\forall$}\par
 \hangindent=1em\hyperref[def:monomial-ordering]{Definition 3.4 (monomial ordering)}\dotfill\ref{def:monomial-ordering}, p.\,\pageref{def:monomial-ordering}\,\folioleanhref{UGB.GrobnerShirshov.AdmissibleOrder}{$\forall$}\par
-\hangindent=1em\hyperref[def:admissible-system]{Definition 3.1.1 (Monomials, admissible systems, Gröbner–Shirshov bases)}\dotfill\ref{def:admissible-system}, p.\,\pageref{def:admissible-system}\,\folioleanhref{UGB.GrobnerShirshov.AdmissibleOrder}{$\forall$}\par
+\hangindent=1em\hyperref[def:admissible-system]{Definition 3.5 (admissible system)}\dotfill\ref{def:admissible-system}, p.\,\pageref{def:admissible-system}\,\folioleanhref{UGB.GrobnerShirshov.AdmissibleOrder}{$\forall$}\par
 \hangindent=1em\hyperref[def:divisibility]{Definition 3.6 (divisibility)}\dotfill\ref{def:divisibility}, p.\,\pageref{def:divisibility}\,\folioleanhref{QOU.UnitalGroebner.Divides}{$\forall$}\par
 \hangindent=1em\hyperref[def:remainder-module]{Definition 4}\dotfill\ref{def:remainder-module}, p.\,\pageref{def:remainder-module}\,\folioleanhref{UGB.GrobnerShirshov.isNormalForm}{$\forall$}\par
 \hangindent=1em\hyperref[def:groebner-basis]{Definition 5.1 (Gröbner basis)}\dotfill\ref{def:groebner-basis}, p.\,\pageref{def:groebner-basis}\,\folioleanhref{UGB.GrobnerShirshov.IsGrobnerShirshovBasis}{$\forall$}\par

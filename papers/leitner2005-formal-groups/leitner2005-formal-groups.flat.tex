@@ -283,13 +283,19 @@
 \renewcommand{\lean}[1]{\global\leantaggedtrue \texorpdfstring{\folioleanhref{#1}{\textsuperscript{\textcolor{leandraftcolor}{$\boldsymbol{\forall}$}}}}{(Lean: #1)}}
 \makeatother
 \usepackage{multicol}
+\DeclareUnicodeCharacter{201C}{``}
+\DeclareUnicodeCharacter{201D}{''}
+\DeclareUnicodeCharacter{FB01}{fi}
+\DeclareUnicodeCharacter{FB02}{fl}
+\DeclareUnicodeCharacter{021A}{\unitextsafe{\c T}}
+\DeclareUnicodeCharacter{021B}{\unitextsafe{\c t}}
 \InputIfFileExists{lean-doc-links.tex}{}{}
 
 \InputIfFileExists{print-mode.tex}{}{}
 
 \title{Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic}
 \author{Frederick Carl Leitner}
-\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/f9840a31d9f01ad36c743984bfa2fa2fc0049cab}{\texttt{f9840a31d}})}
+\date{2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/a3c680763ae7da394c79cdffc12b0b64ef79c45a}{\texttt{a3c680763}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -312,7 +318,7 @@
 \else
   {\large Frederick Carl Leitner}\\[0.4em]
 \fi
-{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/f9840a31d9f01ad36c743984bfa2fa2fc0049cab}{\texttt{f9840a31d}})}
+{\large 2026-12-02 (commit \href{https://github.com/litlfred/qou/commit/a3c680763ae7da394c79cdffc12b0b64ef79c45a}{\texttt{a3c680763}})}
 \end{center}
 
 \vspace{0.8em}
