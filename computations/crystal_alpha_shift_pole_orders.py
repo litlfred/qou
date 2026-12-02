@@ -34,8 +34,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import mpmath as mp  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import Q_MP as Q0  # noqa: E402
 
 
 def alpha_shift(p: int, k: int) -> int:
@@ -51,14 +53,15 @@ def alpha_shift(p: int, k: int) -> int:
     return k * (p - 1)
 
 
-def q_integer(n: int, q: float) -> float:
+def q_integer(n: int, q: mp.mpf) -> mp.mpf:
     """[n]_q = (q^n − q^{−n}) / (q − q^{−1}) — symmetric q-integer."""
     if n == 0:
-        return 0.0
-    return (q**n - q**(-n)) / (q - 1.0 / q)
+        return mp.mpf(0)
+    return (q**n - q**(-n)) / (q - 1 / q)
 
 
 def main() -> int:
+    set_compute_dps()
     print("Crystal-R-matrix α_shift(T_{p,k}) = k·(p−1)\n")
     # Torus-knot interfaces in the AXKIA chain
     interfaces = [
@@ -76,21 +79,20 @@ def main() -> int:
     print("  " + "-" * 50)
     for name, p, k in interfaces:
         a = alpha_shift(p, k)
-        q_int = q_integer(a, float(Q0))
+        q_int = q_integer(a, Q0)
         rows.append({
             "name": name, "p": p, "k": k,
             "alpha_shift": a,
-            "q_integer_at_q0": q_int,
+            "q_integer_at_q0": fmt(q_int),
         })
-        print(f"  {name:<10} {p:>2} {k:>2} {a:>8} {q_int:>15.6f}")
+        print(f"  {name:<10} {p:>2} {k:>2} {a:>8} {mp.nstr(q_int, 8):>15s}")
 
     # Verify AXKIA chain: q · [9]_q · [10]_q at q_0 should equal
     # the standard fine-structure constant inverse 137.036…
-    q0 = float(Q0)
-    nine = q_integer(9, q0)
-    ten = q_integer(10, q0)
-    chain = q0 * nine * ten
-    print(f"\n  AXKIA chain check: q · [9]_q · [10]_q at q_0 = {chain:.6f}")
+    nine = q_integer(9, Q0)
+    ten = q_integer(10, Q0)
+    chain = Q0 * nine * ten
+    print(f"\n  AXKIA chain check: q · [9]_q · [10]_q at q_0 = {mp.nstr(chain, 9)}")
     from qou_substrate.codata import codata as _codata
     print(f"  Expected (CODATA α_EM⁻¹):  {_codata('inverse fine-structure constant').value_str}")
 
@@ -107,7 +109,7 @@ def main() -> int:
         .add_data("conditional_on", ["conj:crystal-graph-realization"])
         .add_data("reference_audit", "docs/audits/2026-05-08-crystal-r-matrix-sublemma-2-1.md")
         .add_data("interfaces", rows)
-        .add_data("axkia_chain_at_q0", chain)
+        .add_data("axkia_chain_at_q0", fmt(chain))
         .add_assertion(
             "alpha_shift_T_2_9_eq_9",
             computed=alpha_shift(2, 9),
@@ -124,11 +126,11 @@ def main() -> int:
         )
         .add_assertion(
             "axkia_chain_matches_codata_alpha_em_inv",
-            computed=chain,
+            computed=fmt(chain),
             # noqa: P31 - deliberately the CODATA-2018 Cs-recoil value; the
             # `source` field below says so, and the tolerance is 1.0.
-            expected=137.035999084,  # noqa: P31
-            tolerance=1.0,  # broad — closed-form match TBD; v1 sanity gate
+            expected="137.035999084",  # noqa: P31
+            tolerance="1.0",  # broad — closed-form match TBD; v1 sanity gate
             source="CODATA 2018 α_EM⁻¹",
         )
         .save())

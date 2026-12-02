@@ -31,6 +31,7 @@ import re as _re
 import warnings as _warnings
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path, PurePath
@@ -2623,15 +2624,111 @@ class WitnessBuilder:
         _check_nonfinite(witness, out_path.name)
         _check_environment_regression(witness, existing, out_path.name)
 
-        with open(out_path, "w", encoding="utf-8") as f:
-            json.dump(witness, f, indent=2, ensure_ascii=False, default=str)
-            f.write("\n")
+        atomic_write_json(
+            out_path,
+            witness,
+            indent=2,
+            ensure_ascii=False,
+            default=_witness_builder_json_default,
+        )
 
         print(f"✓ Witness: {out_path.name}  "
               f"({len(self.assertions)} assertions, "
               f"{'all passed' if witness['allPassed'] else 'FAILURES'})")
 
         return out_path
+
+
+def _mpf_strict_json_default(obj: Any) -> str:
+    """Strict default encoder for `atomic_write_json`: formats `mpmath.mpf` /
+    `mpmath.mpc` at full `OUTPUT_DPS` via `qou_substrate.precision.fmt` and
+    raises `TypeError` on any other non-JSON-native object.
+    """
+    try:
+        import mpmath as _mp
+    except ImportError:
+        _mp = None
+    if _mp is not None:
+        if isinstance(obj, _mp.mpf):
+            from .precision import fmt as _fmt
+            return _fmt(obj)
+        if isinstance(obj, _mp.mpc):
+            from .precision import fmt as _fmt
+            if obj.imag == 0:
+                return _fmt(obj.real)
+            return f"({_fmt(obj.real)} + {_fmt(obj.imag)}j)"
+    raise TypeError(
+        f"Object of type {type(obj).__name__} is not JSON serializable"
+    )
+
+
+def _witness_builder_json_default(obj: Any) -> str:
+    """`WitnessBuilder.save()` default encoder: formats `mpf`/`mpc` at full
+    `OUTPUT_DPS` via `fmt`, preserving the `json.dump(..., default=str)`
+    contract for `Path` and other custom objects.
+    """
+    try:
+        return _mpf_strict_json_default(obj)
+    except TypeError:
+        return str(obj)
+
+
+def atomic_write_json(
+    out_path: Union[str, Path],
+    payload: Any,
+    *,
+    indent: int = 2,
+    ensure_ascii: bool = False,
+    default: Any = None,
+) -> Path:
+    """Atomically serialize `payload` to `out_path` without truncating on error.
+
+    Fixes bean `qou-lz8f`: `with open(out_path, "w") as fp: json.dump(out, fp)`
+    truncates `out_path` to 0 bytes BEFORE `json.dump` inspects `out`, so a
+    mid-stream `TypeError` (e.g. an unwrapped `mpmath.mpf`) destroys the
+    existing witness on disk.
+
+    1. Serializes in memory first (`json.dumps`), using `_mpf_strict_json_default`
+       (full `OUTPUT_DPS` via `precision.fmt`) when `default is None`. If
+       serialization raises, disk is untouched.
+    2. Writes the complete payload + trailing newline to a sibling temporary
+       file in `out_path.parent`, `fsync`s it, and `os.replace`s `out_path`.
+    """
+    target = Path(out_path)
+    handler = _mpf_strict_json_default if default is None else default
+    serialized = (
+        json.dumps(
+            payload,
+            indent=indent,
+            ensure_ascii=ensure_ascii,
+            default=handler,
+        )
+        + "\n"
+    )
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path: Optional[Path] = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=str(target.parent),
+            prefix=f".{target.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as tf:
+            tmp_path = Path(tf.name)
+            tf.write(serialized)
+            tf.flush()
+            os.fsync(tf.fileno())
+        os.replace(tmp_path, target)
+        tmp_path = None
+    finally:
+        if tmp_path is not None and tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
+    return target
 
 
 # Ephemeral meta fields that change on every validator run regardless of

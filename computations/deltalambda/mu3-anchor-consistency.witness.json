@@ -1,8 +1,8 @@
 {
   "engine": "pyhecke_native",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-04T01:13:23.593640+00:00",
-  "commitSha": "ec597e2e49fc6dcb6758268fc5d14efe387b2ff4",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-02T20:27:52.196588+00:00",
+  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "assertions": [
     {
       "name": "verdict_unchanged_across_anchors",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 28,
   "computation": "mu3-anchor-consistency",
   "scriptFile": "mu3_anchor_consistency_probe.py",
-  "scriptHash": "5e4479032ba8",
-  "scriptCommitSha": "c9c12648e419c9d4b2e75b4a6fbce9cb0471dda0",
+  "scriptHash": "8dd65f0a70f4",
+  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,14 +30,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
@@ -55,40 +56,40 @@
     "results": {
       "T": {
         "mixed (what #4657 did)": {
-          "d2": "0.32783983234711737691",
-          "c3_MeV": "-1.3723314283506188152",
+          "d2": "0.073589402987155901854",
+          "c3_MeV": "-0.30804386944020143899",
           "submodular": false
         },
         "pure proton": {
-          "d2": "0.32783983234711737691",
-          "c3_MeV": "-1.3723314283506188152",
+          "d2": "0.073589402987155901854",
+          "c3_MeV": "-0.30804386944020143899",
           "submodular": false,
           "rel_shift_vs_mixed": "0.0"
         },
         "pure muon": {
-          "d2": "0.32783993519226850379",
-          "c3_MeV": "-1.3723316820595732905",
+          "d2": "0.073589426942809622488",
+          "c3_MeV": "-0.30804393003249852955",
           "submodular": false,
-          "rel_shift_vs_mixed": "3.137054774e-7"
+          "rel_shift_vs_mixed": "3.255312959e-7"
         }
       },
       "3He": {
         "mixed (what #4657 did)": {
-          "d2": "0.24697584011312590171",
-          "c3_MeV": "-1.0338362638975412683",
+          "d2": "0.069581811491642747609",
+          "c3_MeV": "-0.29126816612828593809",
           "submodular": false
         },
         "pure proton": {
-          "d2": "0.24697584011312590171",
-          "c3_MeV": "-1.0338362638975412683",
+          "d2": "0.069581811491642747609",
+          "c3_MeV": "-0.29126816612828593809",
           "submodular": false,
           "rel_shift_vs_mixed": "0.0"
         },
         "pure muon": {
-          "d2": "0.24697591406138527586",
-          "c3_MeV": "-1.0338364402533428065",
+          "d2": "0.069581829865670338669",
+          "c3_MeV": "-0.29126820551723427596",
           "submodular": false,
-          "rel_shift_vs_mixed": "2.994149522e-7"
+          "rel_shift_vs_mixed": "2.640636568e-7"
         }
       }
     }

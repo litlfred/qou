@@ -40,7 +40,7 @@ from murnaghan_nakayama import (
     mn_character,
     permutation_from_braid_word,
 )
-from q_parameter import Q as Q0_FLOAT
+from q_parameter import Q_MP, Q_50_DIGIT_STR
 
 
 def q_int_mp(k, q):
@@ -112,10 +112,13 @@ def markov_trace_mpmath(Z, N, *, q_val=None, precision=50,
 
     Returns (value, partitions_used).  precision = mpmath dps.
     """
-    if q_val is None:
-        q_val = Q0_FLOAT
     mpmath.mp.dps = precision
-    q = mpmath.mpf(str(q_val))
+    if q_val is None:
+        q = mpmath.mpf(Q_50_DIGIT_STR)
+    elif isinstance(q_val, mpmath.mpf):
+        q = q_val
+    else:
+        q = mpmath.mpf(str(q_val))
 
     A = Z + N
     n_strands = 3 * A
@@ -171,9 +174,8 @@ if __name__ == "__main__":
             print(f"  |Σ_λ w_λ χ^λ| = {mag}")
             print(f"  {len(parts)} non-zero partitions")
             print(f"  time: {t:.3f}s")
-            q0_f = float(Q0_FLOAT)
-            convergent = float(mag) < q0_f
-            print(f"  Φ_q convergence (|·| < q_0={q0_f:.4f}):  → {'✅' if convergent else '🔴'}")
+            convergent = bool(mag < Q_MP)
+            print(f"  Φ_q convergence (|·| < q_0={mpmath.nstr(Q_MP, 5)}):  → {'✅' if convergent else '🔴'}")
             results.append({
                 "atom": name,
                 "Z": Z, "N": N, "A": A,
@@ -194,7 +196,7 @@ if __name__ == "__main__":
     witness = {
         "audit": "P2.2b-MN — direct mpmath Schur-Weyl path",
         "generated": datetime.now(timezone.utc).isoformat(),
-        "q_0": str(Q0_FLOAT),
+        "q_0": Q_50_DIGIT_STR,
         # P2.5 marker — pure mpmath numerical path (no symbolic q),
         # so polynomial exposure does not apply. The sibling
         # schur_weyl_optimised.py is the symbolic-q path.
@@ -210,16 +212,15 @@ if __name__ == "__main__":
         ),
     }
 
-    out_path = Path(__file__).parent.parent.parent / "docs/audits/2026-05-01-p2-2b-mn-mpmath.witness.json"
-    # Provenance stamp (bean qou-4un2): this producer writes its
-    # witness directly, so nothing else records which script made
-    # it -- and a re-run of an unstamped producer DELETES the
-    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    out_path = Path(__file__).parent.parent / "docs/audits/2026-05-01-p2-2b-mn-mpmath.witness.json"
+    if not out_path.parent.exists():
+        out_path = Path(__file__).parent.parent.parent / "docs/audits/2026-05-01-p2-2b-mn-mpmath.witness.json"
+    # Provenance stamp (bean qou-4un2) + atomic write (bean qou-lz8f):
     import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out_path.write_text(json.dumps(witness, indent=2, default=str))
+    atomic_write_json(out_path, witness, indent=2, default=str)
     print()
-    print(f"Witness: {out_path.relative_to(Path(__file__).parent.parent.parent)}")
+    print(f"Witness: {out_path}")

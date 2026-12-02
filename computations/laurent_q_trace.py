@@ -163,15 +163,16 @@ class ZHLaurent:
         arbitrary precision.
         """
         import sympy as sp
-        total = complex(0)
+        total = complex(0)  # float64-ok: explicit legacy f64 cross-check helper; production uses evaluate_mpf
         for (a, b), coef in self.terms.items():
             # LaurentQ stores coefs as a dict {exp: sympy.Expr}; evaluate
             # the Laurent polynomial directly at q_val.
-            c = complex(0)
+            c = complex(0)  # float64-ok: explicit legacy f64 cross-check helper; production uses evaluate_mpf
             for exp, sym_coef in coef.coefs.items():
-                c_val = complex(sp.Float(sym_coef, 50)) if hasattr(
-                    sym_coef, "is_number") and sym_coef.is_number else complex(
-                    sym_coef)
+                if hasattr(sym_coef, "is_number") and sym_coef.is_number:
+                    c_val = complex(sp.Float(sym_coef, 50))  # float64-ok: explicit legacy f64 cross-check helper
+                else:
+                    c_val = complex(sym_coef)  # float64-ok: explicit legacy f64 cross-check helper
                 c += c_val * (q_val ** exp)
             total += c * (z_val ** a) * (h_val ** b)
         return total
@@ -421,16 +422,21 @@ def _self_check() -> int:
 
     Returns 0 on success, 1 on failure.
     """
+    import mpmath as mp
     import sympy as sp
-    from q_parameter import Q as Q0
+    from q_parameter import Q_50_DIGIT_STR
     from hecke_symbolic import (
         SymbolicHeckeElement, q as q_sym, z_markov as z_sym
     )
     from markov_trace_canonical import tr_M_element, H_SYMB as h_sym
 
-    q_val = float(Q0)
-    z_val = q_val**3 / (q_val**2 + 1)
-    h_val = q_val - 1.0 / q_val
+    mp.mp.dps = 50
+    q_mp = mp.mpf(Q_50_DIGIT_STR)
+    z_mp = q_mp**3 / (q_mp**2 + 1)
+    h_mp = q_mp - 1 / q_mp
+    q_sp = sp.Float(Q_50_DIGIT_STR, 50)
+    z_sp = q_sp**3 / (q_sp**2 + 1)
+    h_sp = q_sp - 1 / q_sp
 
     # n = max(word) + 2 if word else 1 (per markov_trace_canonical convention)
     tests = [
@@ -443,36 +449,36 @@ def _self_check() -> int:
     ]
     print("=" * 80)
     print("tr_M_element_lq self-check vs markov_trace_canonical.tr_M_element")
-    print(f"q₀ = {q_val:.10f}, z₀ = {z_val:.10f}, h₀ = {h_val:.10f}")
+    print(f"q₀ = {mp.nstr(q_mp, 11)}, z₀ = {mp.nstr(z_mp, 11)}, h₀ = {mp.nstr(h_mp, 11)}")
     print("=" * 80)
 
     n_pass = 0
     n_fail = 0
     for name, word, n in tests:
-        # LaurentQ path
+        # LaurentQ path (exact 50-dps MPFR evaluation)
         lq_elem = LaurentHeckeElement({word: LaurentQ.one()})
         try:
             tr_lq = tr_M_element_lq(lq_elem, n if word else 1)
         except NotImplementedError as e:
             print(f"  {name:<20} SKIP (Case B): {e}")
             continue
-        val_lq = tr_lq.evaluate(q_val, z_val, h_val)
+        val_lq = tr_lq.evaluate_mpf(Q_50_DIGIT_STR, dps=50)
 
-        # Sympy path (reference)
+        # Sympy path (reference at 50 dps)
         sym_elem = SymbolicHeckeElement({word: sp.Integer(1)})
         tr_sym = tr_M_element(sym_elem, n if word else 1, simplify=False)
-        val_sym = complex(tr_sym.subs([(q_sym, q_val),
-                                        (z_sym, z_val),
-                                        (h_sym, h_val)]).evalf(20))
+        val_sym = mp.mpf(str(sp.re(tr_sym.subs([(q_sym, q_sp),
+                                                (z_sym, z_sp),
+                                                (h_sym, h_sp)]).evalf(50))))
 
         diff = abs(val_lq - val_sym)
-        rel = diff / max(abs(val_sym), 1e-30)
-        ok = rel < 1e-12
+        rel = diff / max(abs(val_sym), mp.mpf("1e-50"))
+        ok = rel < mp.mpf("1e-40")
         marker = "pass" if ok else "FAIL"
         n_pass += int(ok)
         n_fail += int(not ok)
-        print(f"  {name:<20} lq={val_lq.real:+.10f} "
-              f"sym={val_sym.real:+.10f} rel={rel:.2e} [{marker}]")
+        print(f"  {name:<20} lq={mp.nstr(val_lq, 11):>14s} "
+              f"sym={mp.nstr(val_sym, 11):>14s} rel={mp.nstr(rel, 3)} [{marker}]")
 
     print(f"\n  {n_pass} pass / {n_fail} fail")
     return 0 if n_fail == 0 else 1

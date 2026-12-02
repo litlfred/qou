@@ -31,28 +31,31 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import mpmath as mp  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from q_parameter import Q as Q_ZERO  # noqa: E402
+from q_parameter import Q_MP as Q_ZERO, Q_50_DIGIT_STR  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
 
 
-def q_beta_substrate(q_0: float, m_e_mev: float) -> float:
+def q_beta_substrate(q_0: mp.mpf, m_e_mev: mp.mpf) -> mp.mpf:
     """Substrate-only Q_β closed form (single-wrap, CAL-1 + CAL-2 only).
 
     Q_β = m_e · |q_0² - 2 q_0 - 1| · (q_0 + 1) / (2 q_0³)
     """
-    numerator = abs(q_0 * q_0 - 2.0 * q_0 - 1.0) * (q_0 + 1.0)
-    denominator = 2.0 * q_0 ** 3
+    numerator = abs(q_0 * q_0 - 2 * q_0 - 1) * (q_0 + 1)
+    denominator = 2 * q_0 ** 3
     return m_e_mev * numerator / denominator
 
 
 def main() -> int:
-    q_beta_pred = q_beta_substrate(float(Q_ZERO), float(M_E_MEV))
-    q_beta_codata = float(Q_BETA_MEV)
+    set_compute_dps()
+    q_beta_pred = q_beta_substrate(Q_ZERO, M_E_MEV)
+    q_beta_codata = Q_BETA_MEV
     abs_residual_mev = q_beta_pred - q_beta_codata
     rel_residual = abs_residual_mev / q_beta_codata
-    rel_residual_ppm = rel_residual * 1e6
-    rel_residual_pct = rel_residual * 100.0
+    rel_residual_ppm = rel_residual * mp.mpf("1e6")
+    rel_residual_pct = rel_residual * mp.mpf(100)
 
     w = WitnessBuilder(
         "q-beta-substrate-prediction",
@@ -95,15 +98,15 @@ def main() -> int:
     )
     w.add_parameter("units", "MeV")
 
-    w.add_data("q_zero", str(Q_ZERO))
-    w.add_data("m_e_MeV_input_CAL1", str(M_E_MEV))
-    w.add_data("Q_beta_substrate_MeV", str(q_beta_pred))
-    w.add_data("Q_beta_codata_MeV_CAL3", str(q_beta_codata))
-    w.add_data("absolute_residual_MeV", str(abs_residual_mev))
-    w.add_data("absolute_residual_keV", str(abs_residual_mev * 1000.0))
-    w.add_data("relative_residual", str(rel_residual))
-    w.add_data("relative_residual_ppm", str(rel_residual_ppm))
-    w.add_data("relative_residual_percent", str(rel_residual_pct))
+    w.add_data("q_zero", Q_50_DIGIT_STR)
+    w.add_data("m_e_MeV_input_CAL1", fmt(M_E_MEV))
+    w.add_data("Q_beta_substrate_MeV", fmt(q_beta_pred))
+    w.add_data("Q_beta_codata_MeV_CAL3", fmt(q_beta_codata))
+    w.add_data("absolute_residual_MeV", fmt(abs_residual_mev))
+    w.add_data("absolute_residual_keV", fmt(abs_residual_mev * mp.mpf(1000)))
+    w.add_data("relative_residual", fmt(rel_residual))
+    w.add_data("relative_residual_ppm", fmt(rel_residual_ppm))
+    w.add_data("relative_residual_percent", fmt(rel_residual_pct))
     w.add_data(
         "residual_attribution",
         "Brane-tower truncation at N=0. Exact tower-summed E_0 "
@@ -133,9 +136,9 @@ def main() -> int:
     w.save()
     print(
         f"q_beta_substrate_prediction: PASS  "
-        f"Q_β_pred = {q_beta_pred:.6f} MeV  "
-        f"vs CODATA {q_beta_codata:.6f} MeV  "
-        f"(rel {rel_residual_pct:+.3f}%, {abs_residual_mev*1000:+.2f} keV)"
+        f"Q_β_pred = {mp.nstr(q_beta_pred, 7)} MeV  "
+        f"vs CODATA {mp.nstr(q_beta_codata, 7)} MeV  "
+        f"(rel {mp.nstr(rel_residual_pct, 4)}%, {mp.nstr(abs_residual_mev * 1000, 4)} keV)"
     )
     return 0
 
