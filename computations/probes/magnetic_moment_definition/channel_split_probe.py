@@ -102,6 +102,6 @@ for lab in ("q0 proton",):
             if abs(float(c["rel_to_req"])) < 0.01:
                 hits.append((op, k, c["rel_to_req"]))
 check("no K1-K4 candidate within 1 % of kappa_req (prediction 2)", not hits, hits)
-json.dump({"preregistration": "PREREGISTRATION_H_provisional_channel_split.md", "target_GM_over_GA": str(sp.N(TARGET, 20)),
-           "results": out, "checks": checks}, open("channel-split.witness.json", "w"), indent=1)
+json.dump({"q0Anchor": "proton", "q0AnchorReason": "evaluates <p|E|p> at the proton pin Q_50_DIGIT_STR", "preregistration": "PREREGISTRATION_H_provisional_channel_split.md", "target_GM_over_GA": str(sp.N(TARGET, 20)),
+           "results": out, "checks": checks}, open("channel-split.witness.json", "w"), indent=1, default=str)
 print(f"{sum(c['pass'] for c in checks)}/{len(checks)}")
