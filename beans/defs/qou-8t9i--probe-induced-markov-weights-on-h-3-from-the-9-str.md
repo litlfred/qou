@@ -29,3 +29,8 @@ Lean `QBetaChiralityMarkovGap.lean` (sorry-free): for a Markov trace on H₃, (q
 Preregistered. Route 1: no corpus scale (8 listed) or admissible γγ element supplies ×1.76. Route 2: Lean QBetaIsospinHalfBlind — a trace on the isospin-½ (2,1) block gives τ(Δ_S) = 0, so label C needs a new Δ. Route 3: cJ/2 +0.33/+1.32 %, non-Markov, not n↔p. Route 4 (reading): Fermi ±3.4 %, worsens best candidate. y₃ not derived; qou-99qc stays open.
 
 2026-12-03 23:10Z: label B as decay channel tested (PR #11150). Not derived: the weak vertex changes the round trip (4(q^4+1)/(q^4+q^2+1)^2, -19.4 %); in C-lep J4 does not commute with the n/p projector; the model own n<->p round trip is (q^2+1)/(q^4+q^2+1) (-33.1 %) or 2/3 (-25.0 %). Class LabelBDecayChannel, no instance.
+
+
+## 2026-12-03T23:20Z 9-strand blind expectation, corpus coupler (PR #11150)
+
+Coupler V0^3 V3^2 V4 (corpus beta word). Induced functional phi(x)=tau(x V^3)/tau(V^3), V=s1 s2^-1. Lean: tau(Delta_S V^3)=tau(Delta_S) for all block weights. At z_D: y_eff=0.506132, Q_beta -43.08% / -42.51%. Scope (a) negative: the Markov value back. Needs tau(V^3)~0.568 to reach 0.889. Bean stays open.
