@@ -1,0 +1,76 @@
+# Preregistration: attack the ³H Coulomb error (issue #10973)
+
+Written 2026-12-03, before the probe in this directory was run. Committed on its own.
+
+## Question
+
+Owner: "How can we attack the Coulomb error? Is the error electromagnetic / Cartan?" and "It's
+something that's stored in the electrical graph — are we making use of at least the classical,
+if not the quantum, version of calculating charge in a graph? Graph circuit."
+
+## What is already known (so it cannot count as a prediction)
+
+* Main: ΔE_C(³He−³H) = 0.94817 MeV (`coulomb_energy.mirror_displacement_mev(2, 1, 3)`),
+  AME split 0.76376 MeV (comparison only), ratio 1.2414. #10932 noted that c = 1.2415 ≈ q₀^{2.07}
+  would close it. So the factor 0.8055 is known, and **q₀⁻² = 0.8116 is known in advance**.
+  #10871 (merged, Conditional) uses exactly q₀⁻² as a postulated "annular holonomy blob" factor.
+  Any candidate below that lands on q₀⁻² is post-hoc and is not evidence.
+* The p-shell shape factors f(Z) of `coulomb_pshell_shape_probe.py` were printed (by running that
+  existing probe) before this file was written: f(6) = 0.509709, f(7) = 0.509190 (n_p = 0).
+  So the p-shell row of E5 is not blind.
+* #10965: every H₆(q) element commutes with U_q(sl₂); the strong mirror shift is exactly 0.
+
+## Expectations (each will be reported as held or failed)
+
+**E1 — decomposition.** On main, ΔE_C(³He−³H) = C_Q · (α·m_π) · f / (√(3/5) · 3^{1/3} · c) with
+C_Q = Δ[Z(Z−1)] = 2, which is α·ħc·⟨1/r_pp⟩ for the single pp pair. Status: C_Q exact; α derived
+(conditional on the Witten-κ Gram `sorry`); m_π = CAL-3; f derived (A ≤ 4); A^{1/3} conditional;
+c selected. Exchange: exactly 0 at A ≤ 4 (two 0s protons have opposite spins). Correlation and
+centre-of-mass corrections: not in the model (unfixed). The EM unit here is α·m_π = 1.0185 MeV,
+not the α·m_N = 6.85 MeV of #10923 (that one belongs to the n−p self-energy). Expect: the
++24.1 % is carried entirely by f/c, the archimedean pair kernel.
+
+**E2 — Cartan vs Hecke (exact identity, Lean).** For any symmetric pair kernel W and charges
+Q = s·𝟙 + μ, E(Q) = Qᵀ W Q satisfies E(s𝟙 + μ) − E(s𝟙 − μ) = 4s · 𝟙ᵀWμ. Mirror nuclei are μ ↦ −μ.
+So the mirror split is linear in the U(1) shift s = B/2, linear in the Cartan weight μ, and the
+Hecke/braid sector enters only through W. Expect it to be proved sorry-free over a generic
+commutative ring. Consequence expected: with W isospin-blind (#10965) the Cartan coefficient is
+exact, and the error is in the size of W, not in the Cartan sector.
+
+**E2q — quantum charge candidates (fixed list).** At A = 3 the factor relative to the classical
+coefficient, for: C1 classical Q = ½ + μ (1); C2 q-number pair count [Z]_q[Z−1]_q / (Z(Z−1));
+C3 q-number Cartan [2μ]_q-type linear weight (the q^{±2μ} pair of #10967 turned into a q-number);
+C4 R-matrix Cartan phase q^{2μ_iμ_j} (quadratic in μ). Predict: C1–C3 within [1, 1.006] of
+classical; C4 gives zero mirror split (even in μ). Needed: 0.8055. None closes it.
+
+**E3 — finite graph circuit.** Charges on the nodes of a finite nuclear graph, unit conductances,
+energy ½ qᵀ L⁺ q. Predict: the total energy is identical for q and 𝟙 − q on **every** graph
+(L⁺𝟙 = 0, a special case of E2), so mirror split = 0 for ³H/³He and for ¹⁴C/¹⁴O. Pair-only
+(self terms removed): mirror split negative on K₃ (wrong sign). Grounded circuit (L + εI)⁻¹:
+non-zero split, but it depends on ε, a capacitance to ground, which is a length. So the finite
+circuit does not remove c. Graphs: K₃ and the path P₃ (the production A = 3 word is a chain),
+K₁₄ for ¹⁴C/¹⁴N; FCC-cluster placement as in #10871.
+
+**E4 — infinite lattice circuit (on main, #10871).** The FCC lattice Green's function is the
+classical circuit with ground at infinity. Predict: at the nearest neighbour it differs from 1/r
+by about 2 %, and it still needs the spacing d (selected) — so it moves c into d, it does not
+remove it.
+
+**E5 — c-free shape test.** Under R = c·λ̄_π·A^{1/3} with one c for all A, the ratio
+ρ = ΔE_C(¹⁴C→¹⁴N) / ΔE_C(³H→³He) does not depend on c. Comparison value: Coulomb displacement
+of the ¹⁴C/¹⁴N(2.313 MeV, T = 1 analog) pair, 2.9387 MeV, over 0.76376 → ρ_cmp ≈ 3.848
+(comparison only; it contains whatever non-Coulomb isospin breaking nature has). Predictions:
+main (q-Hankel at 3, ball at 14) 3.209; all-ball 3.588; p-shell wired ≈ 3.52; FCC lattice circuit
+(#10871 placement) between 3.3 and 4.0. Expect: none within 5 % of ρ_cmp; p-shell wiring moves ρ
+toward it. A clean c-free miss is a shape (or A^{1/3}) defect, not a c defect.
+
+**E6 — derive c.** A circuit Green's function is a pure number; MeV needs α·ħc/ℓ. So c = ℓ/λ̄_π must
+be a pure number fixed by the framework. Candidates on record, listed now and not extended later:
+c = 1 (main); c³ = 3/2 (#10962 arm); d_Bor-based c (#10871, d_Bor = 8 G_q ħc/m_p); the
+resistance-distance length (needs a ruled graph and a ruled unit conductance length).
+Predict: none is forced by a derivation; c stays a selection.
+
+## Rules
+
+No fitting. AME/ENSDF values are comparisons only and enter no formula. mpmath throughout.
+Negatives are results. Nothing is wired; no content block changes.
