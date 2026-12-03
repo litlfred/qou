@@ -1,39 +1,39 @@
 {
   "engine": "mpmath (85-dps boundary-factored q-6j recoupling + 105-digit exact fixed-point core)",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T03:01:10.479975+00:00",
-  "commitSha": "0cba5c416e6fdafb2e4546da46ff54291a7c970f",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-03T13:51:28.022836+00:00",
+  "commitSha": "b33e9a3f5916583ff849ae371561c2f4da683d36",
   "assertions": [
     {
       "name": "fusion_matches_f6b_k_1_to_3",
-      "computed": "5.005636432322219446357792515522933475379622662477494897743841492366939099655099708431e-49",
+      "computed": "5.00563643232221944635779251552293347537962266247749489774384e-49",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-42",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-42",
       "source": "F6b colour-tower engine (f6b_colour_tower_probe.J) on 3-strand nucleon words, k=1..3"
     },
     {
       "name": "boundary_factored_matches_unfactored_mpmath",
-      "computed": "1.25188600575862463289139316858831475716555791415626027157173435923159213455265895158e-81",
+      "computed": "1.25188600575862463289139316858831475716555791415626027157173e-81",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-80",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
       "source": "exact Hecke commutation W = block[0] * block[A-1] * M_core + 105-digit fixed-point core vs pure mpmath on (k=1..3, n=6) and (k=1, n=9)"
     },
     {
       "name": "spectral_closed_forms_match_series_S1_to_S5",
-      "computed": "6.177069107361634701766742608166026762330055497481547392623689272524303295490093511084e-84",
+      "computed": "6.17706910736163470176674260816602676233005549748154739262369e-84",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "exact rational generating identities for S1..S5 vs direct mpmath infinite series"
     },
     {
       "name": "yekutieli_nonabelian_stokes_hinge_identity",
-      "computed": "3.900222675939547134473062050456555396272628324057904284826236295129925798014421778002e-85",
+      "computed": "3.90022267593954713447306205045655539627262832405790428482624e-85",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-78",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-78",
       "source": "exact 2D non-abelian Stokes identity H_1 = K_L^-1 * K_R^(v1) * H_2 on Hoefsmit V_(2,1) and Gluon V_(3,1)"
     },
     {
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7506806,
+  "durationMs": 2228324,
   "computation": "k4-colour-tower-slots-k2",
   "scriptFile": "k4_colour_tower_slots_k2_probe.py",
-  "scriptHash": "89a756741560",
-  "scriptCommitSha": "0cba5c416e6fdafb2e4546da46ff54291a7c970f",
+  "scriptHash": "b72dc3cf322c",
+  "scriptCommitSha": "b33e9a3f5916583ff849ae371561c2f4da683d36",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,15 +58,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
+    "python": "3.13.18",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
