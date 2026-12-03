@@ -236,7 +236,7 @@ waiting for the user to prompt. Walk the priority order:
      script's file content) differs from a freshly-computed
      hash of the current producer script. Refresh by re-running
      the producer with `2>&1 | tee /tmp/<script>.log` per the
-     [`compute-audit` long-compute logging discipline](.claude/skills/local/compute-audit.md).
+     [`compute-audit` long-compute logging discipline](compute-audit.md).
    - **`scriptCommitSha` is NOT a staleness signal** — it was
      criterion (a) here until 2026-08-10. Rebase-merge (AGENTS.md
      rule 8) replays branch commits onto `main` with new shas, so
