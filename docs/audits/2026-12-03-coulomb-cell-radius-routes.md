@@ -83,3 +83,37 @@ by its bar-even part; that choice is stated, not derived.
 mean 1.150 and RMS 0.126 (c = 1 gives 0.934). On ΔE_C: ³H +0.76 %, ⁷Li +3.70 %, then the model falls
 short as A grows (³⁹K −23.9 %). Fixing c fixes the light end, and the rise with A remains. That rise
 sits in the A^{1/3} law, which is still a volume law and the open part.
+
+## 6. Growth law from the quantum pressure (owner: "work growth law quantum pressure angle")
+
+The Coulomb thread's E8 (PR #10975) replaces A^{1/3} by the pressure radius R_Q = 1/√λ₀ of the
+grounded FCC cluster. Work was split: numbers there (E10), Lean and the bound here.
+
+**Lean** [`QOU/Nuclear/PressureRadiusGrowth.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/PressureRadiusGrowth.lean),
+any finite graph, no metric, no q; lean-direct exit 0, no sorryAx:
+- `lam0_anti`: adding sites never raises λ₀, so R_Q never shrinks.
+- `lam0_le_boundary` / `card_div_boundary_le_inv_lam0`: R_Q² ≥ |S|/∂(S), sites over grounded bonds.
+- Class `PressureCellRadius` (no instance): R = q²·λ̄_π·R_Q; `radius_mono`, `coulomb_anti` conditional.
+
+**Bound against the clusters** (probe `computations/probes/pressure_radius_growth/`, preregistered,
+P1–P3 held): the bound is an equality for A ≤ 4 (cliques) and loose by at most ×1.232 up to A = 39.
+So the pressure radius is, to within 23 %, the isoperimetric ratio sites/boundary bonds. Growth
+exponent from A = 3 to 39 is 0.194 (bound alone 0.153), against 1/3 for the volume law.
+
+**Absolute scale (E10, Coulomb thread, comparison only).** With #11007's shape and c = q₀²:
+
+| law | ³H | ¹⁴C | ³⁹K | median, 7 mirror pairs |
+|---|---|---|---|---|
+| A^{1/3} | +0.8 % | −8.2 % | −23.9 % | 13.0 % |
+| N3: R_Q anchored at A = 3 | +0.8 % | +18.6 % | +8.9 % | 10.4 % |
+| N1: anchored at one site | +32.7 % | +56.2 % | +43.3 % | 45.4 % |
+| NL: q²·λ̄_π·R_Q | +360 % | +441 % | +397 % | 404 % |
+
+- NL misses by a constant ×4.6 (R_Q(3) = 1/√10 bond units), so `PressureCellRadius` as stated is a
+  scope-(a) negative and not a wiring candidate. My preregistered "³H within 15 %" failed.
+- N3 removes most of the heavy-end drift, but with the p-shell shape the A = 5–16 pairs now sit
+  +10 to +22 % above the ball pairs (+6 to +9 %). The p-shell f, about 9.5 % above the ball,
+  sticks out under the slower growth law.
+- Open: a derived anchor from the lowest-mode radius to an rms radius (the factor ×4.6, or the A = 3
+  anchor), and whether shapes and the pressure radius must come from the same amplitude (they do
+  not now: f is from the q-Hankel/oscillator shells, R_Q from the cluster Laplacian).
