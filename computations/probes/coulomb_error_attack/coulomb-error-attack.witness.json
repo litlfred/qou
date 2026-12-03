@@ -1,0 +1,216 @@
+{
+ "schema": "qou-probe-witness",
+ "producer": "coulomb_error_attack_probe.py",
+ "issue": 10973,
+ "q0": "1.1099785827513808075916690956107688798744991218736",
+ "dps": 50,
+ "data": {
+  "comparison_only": {
+   "CDE_3H_3He_MeV": "0.763754976",
+   "CDE_14C_14N_T1_MeV": "2.938668546",
+   "rho_cmp": "3.84765878894",
+   "Ex_14N_T1_MeV_ENSDF": "2.312798"
+  },
+  "E1": {
+   "dEC_main_MeV": "0.948167231719",
+   "C_Q": 2,
+   "alpha_m_pi_MeV": "1.01849481966",
+   "f_qhankel": "0.520010562995",
+   "f_ball": "0.464758001545",
+   "geometry_sqrt35_3cuberoot": "1.11716171338",
+   "dEC_ball_MeV": "0.847421839292",
+   "model_over_cmp": "1.2414547355",
+   "pp_effective_distance_fm_c1": "1.51868275105",
+   "pp_effective_distance_needed_fm_cmp": "1.88537589302",
+   "single_factor_needed": {
+    "c": "1.2414547355",
+    "f_at_c1": "0.418871947662",
+    "f_needed_over_ball": "0.901268931939",
+    "unit_alpha_m_pi_scale": "0.805506613654"
+   },
+   "exchange_A_le_4_MeV": "0 (two 0s protons, opposite spins: no Fock term)",
+   "status": {
+    "C_Q": "exact",
+    "alpha": "derived, conditional (Witten-kappa Gram sorry)",
+    "m_pi": "CAL-3",
+    "f": "derived for A<=4 (q-Hankel); ball imported A>=5",
+    "A^(1/3)": "conditional (volume extensivity)",
+    "c": "selected (=1)",
+    "correlation_and_cm": "not in model"
+   }
+  },
+  "E2": {
+   "identity_check_abs": "5.35e-51",
+   "candidates_factor": {
+    "C1_classical": "1.0",
+    "C2_qnumber_pair_count_[Z][Z-1]/(Z(Z-1))": "1.00544843335",
+    "C3a_linear_weight_[2mu]_q_at_mu_half": "1.0",
+    "C3b_linear_weight_[2mu]_{q^2}_from_q^{4mu}": "1.0",
+    "C4_R_matrix_phase_q^{2mu mu}_mirror_split_pp_minus_nn": "0.0"
+   },
+   "needed_factor": "0.805506613654",
+   "q0_inv_sq_known_in_advance_post_hoc": "0.811653754366"
+  },
+  "E3": {
+   "K3": {
+    "3He[1, 1, 0]": {
+     "total_Lplus_split": "3.34095588762e-52",
+     "pair_Lplus_split": "-0.111111111111",
+     "grounded_pair_split": {
+      "0.1": "3.22580645161",
+      "1.0": "0.25",
+      "10.0": "0.00769230769231"
+     }
+    },
+    "3He[1, 0, 1]": {
+     "total_Lplus_split": "3.34095588762e-52",
+     "pair_Lplus_split": "-0.111111111111",
+     "grounded_pair_split": {
+      "0.1": "3.22580645161",
+      "1.0": "0.25",
+      "10.0": "0.00769230769231"
+     }
+    }
+   },
+   "P3": {
+    "3He[1, 1, 0]": {
+     "total_Lplus_split": "6.68191177523e-52",
+     "pair_Lplus_split": "-0.111111111111",
+     "grounded_pair_split": {
+      "0.1": "3.22580645161",
+      "1.0": "0.25",
+      "10.0": "0.00769230769231"
+     }
+    },
+    "3He[1, 0, 1]": {
+     "total_Lplus_split": "1.67047794381e-51",
+     "pair_Lplus_split": "-0.444444444444",
+     "grounded_pair_split": {
+      "0.1": "2.93255131965",
+      "1.0": "0.125",
+      "10.0": "0.000699300699301"
+     }
+    }
+   },
+   "K14_total_Lplus": {
+    "14C": "0.122448979592",
+    "14N": "0.125",
+    "14O": "0.122448979592",
+    "14N_minus_14C": "0.00255102040816"
+   },
+   "K_n_grounded_pair_offdiag_formula": "1/(eps (n+eps)) : depends on eps (capacitance to ground)"
+  },
+  "E4": {
+   "I000": "0.448220394388",
+   "I110": "0.114887061055",
+   "nn_lattice_over_1_over_r": "1.02085952675",
+   "needs": "lattice spacing d (selected: d_Bor = 8 G_q hbar c / m_p in #10871) + q0^-2 factor (postulated)"
+  },
+  "E5": {
+   "rho": {
+    "fcc_thomson_continuum_1_over_r": "4.02456386469",
+    "fcc_thomson_watson_lattice": "3.99304620254",
+    "main_qhankel3_ball14": "3.20895554057",
+    "all_ball": "3.59045088353",
+    "pshell_wired_test_only": "3.50677962662"
+   },
+   "rho_cmp": "3.84765878894",
+   "rho_over_cmp": {
+    "fcc_thomson_continuum_1_over_r": "1.04597732945",
+    "fcc_thomson_watson_lattice": "1.03778594246",
+    "main_qhankel3_ball14": "0.834002107929",
+    "all_ball": "0.933152101183",
+    "pshell_wired_test_only": "0.911406083279"
+   },
+   "dEC_14C_14N_main_c1_MeV": "3.04262649161",
+   "dEC_14C_14N_pshell_c1_MeV": "3.32501353082",
+   "f6_pshell": "0.509708707055",
+   "f7_pshell": "0.509189740826",
+   "prereg_none_within_5pct_held": false,
+   "placement_note": "FCC rows use #10871 shell ordering and Thomson (energy-minimising) proton placement"
+  },
+  "E6": {
+   "c_needed_cmp": "1.2414547355",
+   "candidates_c": {
+    "c=1 (main)": "1.0",
+    "c^3=3/2 (#10962 arm)": "1.14471424255",
+    "d_Bor as pp distance (#10871, no blob)": "1.01558569703",
+    "d_Bor * q0^2 (#10871 with postulated blob)": "1.25125485044"
+   },
+   "candidates_c_over_needed": {
+    "c=1 (main)": "0.805506613654",
+    "c^3=3/2 (#10962 arm)": "0.922074893121",
+    "d_Bor as pp distance (#10871, no blob)": "0.818060995686",
+    "d_Bor * q0^2 (#10871 with postulated blob)": "1.00789405739"
+   },
+   "d_Bor_fm": "1.54235248029",
+   "forced": "none"
+  },
+  "checks": [
+   {
+    "name": "E1 rebuilt C_Q*alpha*m_pi*f/(sqrt(3/5)*3^(1/3)) equals main",
+    "pass": true
+   },
+   {
+    "name": "E2 identity E(s1+mu)-E(s1-mu) = 4 s 1^T W mu (random symmetric W)",
+    "pass": true
+   },
+   {
+    "name": "E2 kernel with W1=0 (graph Laplacian K3) gives zero mirror split",
+    "pass": true
+   },
+   {
+    "name": "E2q C4 quadratic Cartan phase is mirror-even (pp = nn)",
+    "pass": true
+   },
+   {
+    "name": "E2q no candidate C1-C3 within 5% of the needed factor",
+    "pass": true
+   },
+   {
+    "name": "E3 K3 3He[1, 1, 0]: total L+ energy mirror split is 0",
+    "pass": true
+   },
+   {
+    "name": "E3 K3 3He[1, 0, 1]: total L+ energy mirror split is 0",
+    "pass": true
+   },
+   {
+    "name": "E3 P3 3He[1, 1, 0]: total L+ energy mirror split is 0",
+    "pass": true
+   },
+   {
+    "name": "E3 P3 3He[1, 0, 1]: total L+ energy mirror split is 0",
+    "pass": true
+   },
+   {
+    "name": "E3 K3 pair-only L+ split negative (wrong sign)",
+    "pass": true
+   },
+   {
+    "name": "E3 K14 total L+ energy: 14C equals 14O (mirror pair, charge complement)",
+    "pass": true
+   },
+   {
+    "name": "E3 K3 grounded pair split = 1/(eps(3+eps)) at eps=0.1",
+    "pass": true
+   },
+   {
+    "name": "E3 K3 grounded pair split = 1/(eps(3+eps)) at eps=1.0",
+    "pass": true
+   },
+   {
+    "name": "E3 K3 grounded pair split = 1/(eps(3+eps)) at eps=10.0",
+    "pass": true
+   },
+   {
+    "name": "E4 Watson I_FCC(0)-I_FCC(1,1,0) = 1/3",
+    "pass": true
+   },
+   {
+    "name": "E5 main rho reproduces 3.209",
+    "pass": true
+   }
+  ]
+ }
+}
