@@ -88,3 +88,27 @@ p-shell for A ≤ 15) have not been computed for these pairs.
 Predictions: (P1) the lattice circuit has a smaller median |ρ/ρ_cmp − 1| than main's shape
 factor; (P2) main's ratios are all below comparison (main is high at A = 3 because of the q-Hankel
 f, which does not apply above A = 4); (P3) the p-shell rows sit between main and the lattice.
+
+## Addendum E8 (2026-12-03, written before E8 was computed): a pressure-defined radius
+
+Owner: "we need a notion of a radius that is not necessarily tied to a metric or volume … look at
+the new quantum pressure and can we state c in terms of that?" Source: `prop:discrete-quantum-pressure`
+(#10906, merged): Q_A = −(Δa)_A / a_A, which its own text reads as "the conductance to ground that
+makes a satisfy Kirchhoff's law at A". That is the ground conductance E3 found missing.
+
+Graph: the A-site FCC cluster of #10871 (shell ordering), unit conductance on lattice bonds, the
+missing lattice neighbours grounded (Dirichlet). Only adjacency is used: no metric, no volume.
+
+* **V1 spectral radius.** Ground amplitude a₀ of the Dirichlet Laplacian L_D. By Bohm balance
+  (`qp_eq_of_stationary`, U = 0) its pressure is constant, Q = λ₀(A). Define R_Q(A) = 1/√λ₀(A)
+  (bond units) and use it in place of A^{1/3}: ρ_V1 = [Δ(Z(Z−1)f)(A) / Δ(Z(Z−1)f)(3)] ·
+  R_Q(3)/R_Q(A), with f as on main and, separately, the ball at every A.
+* **V2 pressure-grounded circuit.** Coulomb kernel G = L_D⁻¹ (the cluster grounded where the
+  pressure puts its ground conductance), Thomson placement as in #10871, ρ_V2 = ratio of
+  mirror pair energies.
+
+Predictions: (Q1) neither yields c: λ₀ is in units of 1/(bond length)², so c reappears as the bond
+length; only c-free ratios come out. (Q2) V1: on these small clusters R_Q grows more slowly than
+A^{1/3}, so ρ_V1 overshoots the comparison. (Q3) V2: surface grounding screens the kernel, so ρ_V2
+undershoots the comparison. Both are reported against the same AME comparisons as E5/E7
+(¹⁴C/³H and the 7 mirror pairs). No candidate absolute c is adopted.
