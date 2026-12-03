@@ -1,0 +1,167 @@
+# Magnetic moments in QOU: what exists, a definition, and which accuracy rows it touches
+
+2026-12-03. Pre-registration: `PREREGISTRATION.md` (commit `6809deacd`, pushed before
+the probe ran). Producer: `magnetic_moment_definition_probe.py`; output `result.txt`.
+Lean: `QOU/StandardModel/NucleonMagneticMoment.lean`.
+
+## 1. What the corpus has (searched: folio/, ACCURACY.md, computations/, docs/, Lean)
+
+- **No definition.** No content block, Lean declaration or ACCURACY row defines a
+  magnetic moment, a g-factor or g-2, for leptons or nucleons.
+- **One unkept promise.** `observations/precision-tests-intro.md` item 3 says the
+  section evaluates "the electron-muon anomalous magnetic moment ... at q_0". No block
+  delivers it. `lepton-discrepancies.md` is a qualitative remark only.
+- **Classical inputs only.** `|mu_p/mu_n| = 3/2` appears as a classical SU(6) number in
+  two probes. PR #10937 (Test 3) computes `mu_p/mu_n` on the q-CG proton state.
+
+## 2. A mathematical definition (what is derived, what is conjecture)
+
+**Definition (constituent magnetic moment).** On a spin-flavour state `v` of the
+nucleon (H_3(q) acting by the mirror diagonal braid action, PR #10937), spin
+projection `m_s = +1/2` (the standard `mu = <j,j|mu_z|j,j>`), let
+`M = sum_i e_i sigma_z^(i)` with `e_i = 1/6 + tau_3^(i)/2`. Then `mu(v) = <v,Mv>/<v,v>`
+in units of a constituent magneton.
+
+With `S = <sum sigma_z> = 1` (exact, `Delta(H)` eigenvalue) and
+`G = <sum sigma_z tau_3>`:
+
+    mu_p = 1/6 + G/2,   mu_n = 1/6 - G/2,   mu_p/mu_n = (1 + 3G)/(1 - 3G).
+
+The axial coupling reads the same `G`: `g_A = G * [3]_q/[2]_q^2`.
+
+Status of each part:
+
+| part | status |
+|---|---|
+| algebra above (ratio, inverse, joint-closure criterion) | **proved**, sorry-free, generic field (`ratio_eq`, `G_of_ratio`, `both_close_iff`) |
+| the state `v` | derived from the mirror-invariance postulate (PR #10937 Test 1) |
+| `M` is a rank-1 q-tensor operator | **conjecture**: the undeformed operator is not (PR #10937 Test 2a) |
+| one `G` read by both magnetic and axial channels | **conjecture**, class `SharedSpinIsospinElement`, no instance |
+| absolute scale (constituent magneton `m_p/m_q`) | **open**; absolute mass is excised, and no QOU ratio `m_p/m_q` exists |
+| lepton `g` and `g - 2` | **no definition**. It would need the linear response of the lepton trace to the magnetic component of the photon `1 + phi_0 sigma_0 + phi_1 sigma_1 + phi_01 sigma_0 sigma_1^{-1}`; not attempted |
+
+## 3. Results (all pre-registered predictions held)
+
+| `G` | source | `mu_p/mu_n` | vs CODATA `-1.459898` | `g_A` | vs PDG `1.2754` |
+|---|---|---|---|---|---|
+| 5/3 | classical | -1.5 | 2.75 % too large | 1.25450 | -1.64 % |
+| 3 - 4/[3]_q | q-CG spin-up (#10904) | -1.49292 | 2.26 % too large | 1.26891 | -0.51 % |
+| 1.694429 | closes `g_A` | -1.48980 | 2.05 % too large | 1.2754 | 0 |
+| 1.782930 | closes the ratio | -1.459898 | 0 | 1.34202 | +5.22 % |
+
+**The two rows need different `G`, 5.22 % apart.** By `both_close_iff` one `G` closes
+both only if `g_A = d (r - 1)/(3(r + 1))`; at the measured `r` that gives 1.342, not
+1.2754. So under the shared-element conjecture, the magnetic ratio and `g_A` cannot
+both be matched. This is a scope-(a) negative: it is about this one-body operator with
+one shared `G`, not about magnetic moments in QOU in general. The missing ingredient
+must act differently in the two channels (in the standard picture: quark anomalous
+moments, unequal constituent masses, meson cloud).
+
+Absolute `mu_p` with the classical `m_q = m_p/3` is `3 mu_N` (+7.4 %); QOU has no
+derived `m_p/m_q`, so nothing is scored.
+
+Lepton `a_e`: at leading order `delta a_e/a_e = delta alpha/alpha`. Form B alpha moves
+`a_e` by +0.365 ppb (about 3.3 times the 0.11 ppb experimental error), Form C by
++0.024 ppb. Both are dependent on the alpha rows, and CODATA alpha is itself mostly
+extracted from `a_e`, so this is not an independent test.
+
+## 4. Which ACCURACY rows this could close or test
+
+| row | effect | depends on |
+|---|---|---|
+| new row `mu_p/mu_n` | can be **added** (dimensionless). Best value on record misses by 2.05 to 2.75 % | `G`, so the q-CG state (#10904/#10937) and the shared-element conjecture |
+| `g_A^(0)` (Table 3.4a, -1.64 %) | **cannot be closed** by a magnetic definition; it gives an **independent test** of `G`, which fails at 5.2 % | `g_A`; #10904's spin-up -0.51 % is a negative result for the doublet average (-2.48 %) |
+| `tau_n` (+5.85 %) | indirect, through `g_A` only | same |
+| `m_n`, `Delta m_np` | none directly. A magnetic term enters the EM self-energy at higher order only | n/p doublet break (open) |
+| `mu_n` alone, `mu_d`, isospin-breaking in `mu_p/mu_n` | **blocked**: needs the absolute magneton scale and the n/p break | n/p doublet; absolute scale |
+| `alpha^{-1}` Form B/C | `a_e` would be a **dependent** row (same error as alpha) | alpha rows |
+| lepton `a_mu` | **blocked**: hadronic vacuum polarisation has no QOU derivation | — |
+
+## 5. Recommendation (my judgement)
+
+Do not wire anything into ACCURACY.md yet. The useful object is the joint-closure
+criterion: any future axial operator (the rank-(1,1) projection proposed in #10937)
+should be scored against `g_A` **and** `mu_p/mu_n` together, because a fix that closes
+only one of them is a selection between channels.
+
+## 6. What could be resolved (follow-up, 2026-12-03)
+
+**Shared G: settled, negatively, for any operator.** `both_close_iff` is a statement
+about the targets, not about the operator. With the axial depletion `d = [3]_q/[2]_q^2`
+fixed, one shared `G` closes both rows only if `g_A = d (r - 1)/(3(r + 1))`, which is
+1.342 at the measured ratio against 1.2754 measured. So no choice of operator (including
+the rank-(1,1) projection proposed in #10937) can close both while the two channels read
+the same `G` with this `d`. Consequence for the Conditional ratio row: its conjecture,
+taken together with the `g_A` row, already disagrees with data at 5.2 %. A closure needs
+a channel-specific factor: the magnetic isovector part would have to carry
+`d_M / d_A = 1.05223` relative to the axial one. That number is recorded, not searched
+for: matching it to a q-expression after the fact would be selection.
+
+**Magneton scale: open.** Reading the absolute moments through the spin-up q-CG `G`
+requires `m_p/m_q = 2.76636` from `mu_p` and `2.82894` from `mu_n`. These differ (that is
+the ratio miss again), and neither is derived: the corpus has no constituent strand mass.
+The classical `m_q = m_p/3` gives `mu_p = 3 mu_N` (+7.4 %).
+
+**Lepton g: no definition from existing structure.** The alpha sector's one-loop term
+`alpha H (1 - h^2 alpha)`, `H = [2]_q/(8 pi)`, is a vacuum-polarisation-type term, not a
+vertex correction. A lepton g needs the response of the lepton trace to the magnetic
+component of the photon, which is new mathematics. Not attempted without the author's go.
+
+## 7. Follow-up A: rank-projected operators (pre-registered, `PREREGISTRATION_A_rank_projection.md`)
+
+Producer `rank_projected_moment_probe.py`, output `result_A.txt` (mpmath 50 dps, proton
+pin). Both the isoscalar spin sum and the isovector operator are replaced by their
+rank-one components under the q-adjoint action (Casimir Lagrange projector; idempotence
+error 3.4e-49; `q = 1` sanity gives `S' = 1`, `G' = 5/3` as predicted).
+
+| arm | `S'` | `G'` | `mu_p/mu_n` | vs CODATA | `g_A = G' d` | vs PDG |
+|---|---|---|---|---|---|---|
+| primary (isospin at `q`) | 0.896036 | 1.326661 | -1.581097 | magnitude +8.30 % | 0.998581 | -21.7 % |
+| secondary (isospin at `1/q`, reported only) | 0.896036 | 1.606659 | -1.456702 | magnitude -0.22 % | 1.209335 | -5.18 % |
+| needed for joint closure | 0.95040 | 1.69443 | -1.459898 | 0 | 1.2754 | 0 |
+
+Outcome against the predictions:
+
+1. `q = 1` identity: held.
+2. `S' != 1`: held, but the size was wrong. I predicted about 1 %; it is 10.4 % below 1,
+   and overshoots the needed 0.95040.
+3. No closure in either arm: held. Neither arm meets both rows.
+4. m_s dependence: the projected spin sum is **not odd** under spin flip (`S'` = 0.896 up,
+   -1.104 down; the sum is -0.208, not 0). So the rank-one projection of `Delta(H)` is not
+   the spin-odd magnetic operator one wants; the projection mixes in an m_s-even piece.
+
+**The secondary-arm ratio (-0.22 %) is a post-hoc near-match and is not selected.** The
+pre-registration fixed the primary arm; the secondary was reported only. Its `g_A` misses
+by 5.2 %, so even that arm does not close both rows. Scope (a): this projection, alone,
+does not supply the channel factor `d_M/d_A = 1.05223`.
+
+## 8. Follow-up B: constituent strand mass `m_p/m_q`
+
+Searched `folio/`, `docs/audits/`, `computations/`, Lean. **No derived value exists.**
+The only per-quark masses in the corpus are the literals `dressed_mass_up = 311.10` and
+`dressed_mass_down = 312.39` MeV in `HadronicMass.lean`, recorded as hard-coded, not
+derived, in `docs/audits/2026-05-17-mu-u-mu-d-clarification-and-ell-1-investigation.md`.
+They sit at about `m_N/3`, i.e. the classical constituent picture. Absolute mass is
+excised (owner ruling 2026-08-11), so the only admissible object is the dimensionless
+`m_p/m_q`, and nothing derives it. Reading `mu_p` with the up literal would give
+`m_p/m_u = 3.016` and `mu_p ≈ 3.045 mu_N` (+9.0 %); this is **not scored**, because the
+literal is a fit. The magneton scale stays open.
+
+## 9. Follow-up C: lepton response to the photon (definition only)
+
+Lean `QOU/StandardModel/LeptonPhotonResponse.lean` (lean-direct exit 0, axioms
+`propext`, `Quot.sound`). For any `R`-linear trace `tr` on an `R`-algebra and a word `e`
+(intended: the electron `σ₀σ₁σ₀`), with the photon
+`γ(φ) = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹`:
+
+- `response_expand`: `tr(e γ(φ)) = tr e + φ₀ tr(eσ₀) + φ₁ tr(eσ₁) + φ₀₁ tr(e σ₀σ₁⁻¹)`.
+- `response_vertex_only`: the `φ₀₁` coefficient is the vertex amplitude `tr(e σ₀σ₁⁻¹)`.
+- `vertexAmplitude_mul_sigma1`: right-multiplying by `σ₁` turns the vertex amplitude
+  into the `σ₀` amplitude.
+
+**What is not done.** Calling `tr(e σ₀σ₁⁻¹)` "magnetic" and reading a `g` from it needs
+a normalising charge channel (`tr(eσ₀)`, `tr(eσ₁)` or `tr e`), and the choice of trace
+(the convention-D Markov trace is the corpus default). Choosing the channel so that `g`
+lands near 2 would be selection against the target, so no channel is chosen and no
+number is computed. No conjecture class is added: a class whose only content is the
+choice of normaliser would assert nothing.
