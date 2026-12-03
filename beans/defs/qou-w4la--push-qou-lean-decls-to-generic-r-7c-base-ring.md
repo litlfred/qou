@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T23:07:46Z
-updated_at: 2026-12-01T20:22:33Z
+updated_at: 2026-12-03T13:40:00Z
 parent: qou-dk7p
 ---
 
@@ -29,3 +29,7 @@ Progress update (post-merge): Constructive Algebra Package A landed in PR #10734
 Progress update (post-merge): Batch S1 (QDividedPowerFamily lam_pow_mul_qIntBal_eq_qInt + 8 algebraic modules retargeted to [CommRing R], 0 [Field], 0 field_simp, closing qou-6a2z & qou-cpgt) landed in PR #10739 (c613e247981f); remaining §7c slices stay open.
 
 Progress update (post-merge, 2026-12-01T20:22:32Z): HabiroAdicCutAndHahnTransseriesError & Batch S3 [CommRing R] divided-power pentagon / pexp / QCltTouchardRiordanMarkovTower landed in PR #10810 (51f588bb0b1b).
+
+
+## 2026-12-03 — measured (PR #10918, docs/audits/2026-12-03-dk7p-volume-baseRing-triage.md)
+base-ring-audit after a trial --shrink (not kept): 399 algebraic-side files above baseline (MassTheory 71, Nuclear 41, Observations 37, BraidsAndKnots 33, FluidDynamics 27, MathlibExt/Electrical 23). Baseline last changed 2026-12-02. --shrink + drain by directory is mechanical but belongs to the post-merge QA lane; not changed here.
