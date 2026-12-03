@@ -12,6 +12,10 @@ Maintain the paper-wide glossary of defined terms. Builds the
 generates the `chapters/glossary.tex` chapter, and gates CI with
 `--check` mode.
 
+> **Coverage.** Whether every mathematical term a paper uses has a glossary entry, and every
+> entry a Lean link (qou, Mathlib or litlfred/mathlib4), is skill
+> [`glossary-coverage`](glossary-coverage.md) and `scripts/glossary-coverage-qa.py`.
+
 ## When to invoke
 
 - A user mentions: glossary, defined terms, `defterm`, `refterm`,

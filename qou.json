@@ -11,6 +11,25 @@
   "needs": [
     "folio-assistant-sci"
   ],
+  "_externalGraphs_comment": "Owner, 2026-12-03 (issue #11033): the qou knowledge graph depends on the litlfred/mathlib4 fork's knowledge graph. The fork contains upstream Mathlib, so a glossary term linked to a Mathlib or fork declaration in glossary-lean-links.json is defined there, and defterm-forward-ref does not warn on its use (platform rule, litlfred/cat-harness-tools#2605).",
+  "externalGraphs": [
+    {
+      "name": "litlfred-mathlib4",
+      "repository": "https://github.com/litlfred/mathlib4",
+      "includes": [
+        "https://github.com/leanprover-community/mathlib4"
+      ],
+      "termLinks": [
+        {
+          "path": "folio/quantum-observable-universe/glossary-lean-links.json",
+          "sources": [
+            "fork",
+            "mathlib"
+          ]
+        }
+      ]
+    }
+  ],
   "directories": [
     {
       "id": "folio",
@@ -521,6 +540,16 @@
           "block-qa/**"
         ],
         "title": "Per-block QA (agent reviews and scripted checks)"
+      },
+      {
+        "id": "glossary-coverage",
+        "axis": "kg",
+        "run": "bash \"${INSTANCE:-.}/scripts/qa-writer.sh\" glossary",
+        "writes": [
+          "glossary-coverage/**"
+        ],
+        "title": "Glossary coverage and Lean links",
+        "because": "A reader can check what a mathematical term means only if the paper's glossary defines it and links a Lean declaration (qou, Mathlib or the litlfred/mathlib4 fork). Advisory: a gap is a warning. Drawn on the kg axis: the platform axis set (cat-harness-tools schemas/sdlc/qa-axis.ts) has no glossary axis, and glossary coverage is graph coverage."
       }
     ],
     "axes": [

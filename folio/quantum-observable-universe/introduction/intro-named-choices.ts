@@ -10,6 +10,11 @@ export default introduction({
     {
       kind: "status",
       date: "2026-12-03",
+      body: "Brought up to date with main (owner, 2026-12-03: consolidate and show dependencies). Added a Rests-on column and a Derived-given-named-choices table. N9/N10 follow the two-marker ruling (positive crossings for all matter, flavour is the strand weight T3). N13 cites rank two as derived from unitarity. N15 states the choice as the trace scale 1/dim V1, per the electroweak scope note. Dependencies were read off each linked block; ones that could not be confirmed were left blank.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-03",
       body: "The open antecedent `MassTraceIsFibreCategorical` now has an instance: `QOU.BraidsAndKnots.FibreQuantumDimension.fibreQuantumDimensionTrace` (lean/BraidKnotOctonion/FibreQuantumDimensionTrace.lean, sorry-free, axioms propext/Classical.choice/Quot.sound) builds it from the quantum dimensions [dim V_λ]_q/[2]_q^3, checks the three Markov equations at z = q^3/(q^2+1), and composes with the forcing theorem. What remains assumed: the mass channel is read on the closed-diagram layer (named choice N13), and closure = quantum trace is cited (Turaev), not formalised.",
     },
     { kind: "status", date: "2026-12-01", body: "Register built by F12 (epic qou-mfx2, owner #10666 Phase 1). Sources: rem:mtower-assumed-principles items 1–10 (item 11, the Molien measure on the slot, is derived given positivity of the slot product: owner-rulings 2026-12-01, F18d #10673); particle-word statuses from owner-rulings rows OR:55, 69, 81, 91, 96, 97, 253, 312, 366–367, 512 (line numbers in docs/coordination/owner-rulings.md at 2026-12-01); state choices from rem:mass-roles-as-states, F19 #10650/#10677, F3c #10682. Cited premises from F20 (#10667, #10681; computations/probes/mtower/f12n_bdv_preregistration.md). Total named choices: 25. Not counted: the calibrations CAL-1/2/3 (a separate class, three-calibration discipline) and the meson word, whose two statements disagree (reported as open)." },

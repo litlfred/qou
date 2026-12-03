@@ -1,0 +1,1 @@
+The following sections define the standard mathematical terms this paper uses without introducing them. Each definition follows the Lean declaration that fixes it: a Mathlib declaration where one exists, otherwise a declaration of this paper's Lean library.
