@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-03T11:15:47.472832+00:00",
-  "commitSha": "2e3eaab6783c906884e95caf7ecb73241aff641f",
+  "computedAt": "2026-12-03T14:19:19.861331+00:00",
+  "commitSha": "af124bc7c6b2369833a4f63cfea1c266b360d331",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "b563a4fdebb9",
-  "scriptCommitSha": "de088ac584a677532801ec38863521868d7dc6b7",
+  "scriptHash": "1cba8494642c",
+  "scriptCommitSha": "5b061dbd4a006423991d67ee3f9a842fa70f8e00",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,18 +28,15 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
-      "computations/scorecard_epistemic_status.py",
-      "--write"
+      "computations/scorecard_epistemic_status.py"
     ],
-    "reproduce": "python3 -u computations/scorecard_epistemic_status.py --write"
+    "reproduce": "python3 -u computations/scorecard_epistemic_status.py"
   },
   "description": "Per-row derivation status (Calibration / Derived / Selected / Conditional / Unclassified), the first of two axes of the estimate-status SKOS scheme; the second, agreement, is read off each row's pull by the rule in data.vocabulary.agreement_rule. for ACCURACY.md, each with a basis file and a verbatim excerpt that must still occur in it. Owner dispatch 2026-11-27. Consumed by scripts/generate-accuracy-scorecard.py.",
   "data": {
@@ -372,6 +369,14 @@
         "basis_excerpt": "WeakAxialAndCabibboCayleyClass",
         "gloss": "reflection-depleted axial coupling g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2); no fitted parameter, conditional on WeakAxialAndCabibboCayleyClass ((2,1) reflection-block Markov weight depletion)"
       },
+      "mu_p_mu_n": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonMagneticMoment.lean",
+        "basis_excerpt": "class SharedSpinIsospinElement",
+        "gloss": "constituent moment ratio (1+3G)/(1-3G) on the spin-up q-CG proton, G = 3 - 4/[3]_{q_0}; no fitted parameter, conditional on SharedSpinIsospinElement (no instance); shares G with g_A, and both_close_iff shows one G cannot close both rows"
+      },
       "v_ud_cayley": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -521,7 +526,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 4,
-      "Conditional": 27,
+      "Conditional": 28,
       "Unclassified": 6
     }
   },
