@@ -247,6 +247,41 @@ Probe `coulomb_graph_hartree_probe.py`, witness `coulomb-graph-hartree.witness.j
   of L_D, two spins each, so ρ = Σ_k a_k². That is the graph version of the s- and p-shell filling
   #11007 uses, and it needs no new input. Not computed here.
 
+## E12. Pauli filling on the graph (addendum, preregistered in `72ffe8154`)
+
+Probe `coulomb_graph_pauli_probe.py`, witness `coulomb-graph-pauli.witness.json`. Protons fill the
+lowest modes of the grounded cluster Laplacian L_D, two spins each; a partly filled degenerate level
+is filled evenly. The pair density is the Slater one, P(i,j) = n(i)n(j) − Σ_σ g_σ(i,j)², with the
+exchange term ("HF") and without it ("direct"). Kernel and anchor as in E11. No new input.
+
+c-free ratios ρ/ρ_cmp against ³H, 8 mirror pairs:
+
+| pair | HF | direct |
+|---|---|---|
+| ⁷Li/⁷Be | 1.39 | 0.83 |
+| ¹¹B/¹¹C | 1.43 | 0.80 |
+| ¹³C/¹³N | 1.80 | 0.90 |
+| ¹⁴C/¹⁴N(T=1) | 1.76 | 0.89 |
+| ¹⁵N/¹⁵O | 1.52 | 0.83 |
+| ²³Na/²³Mg | 1.55 | 0.82 |
+| ²⁷Al/²⁷Si | 1.56 | 0.82 |
+| ³⁹K/³⁹Ca | 1.68 | 0.87 |
+| **median dev** | **55 %** | **17 %** |
+
+Absolute errors at d = q₀²λ̄_π (HF): ³H −26 % (equal to H2 by construction), ⁷Li +2.5 %,
+¹¹B +5.1 %, ¹⁵N +12 %, ²³Na to ³⁹K +14 to +24 %, ¹³C/¹⁴C +29 to +33 %.
+
+* **P12a held:** HF median 55 % is below H2's 72 %, and the rise in A is weaker (1.39 → 1.68,
+  not monotone).
+* **P12b held:** still above 10 %. Pauli filling is not enough.
+* **P12c held:** d is not derived; the ³H row fixes the scale and it is −26 % / −9 % as in H2.
+* The direct (no exchange) variant is flatter (0.80–0.90) but sits ~17 % low throughout: the
+  exchange hole is what drives the ratio up, because at A = 3 there is a single proton and no
+  exchange, so the ³H reference is the outlier. The ¹³C/¹⁴C bump sits at the p-shell closure,
+  where the graph modes fill unevenly.
+* Post hoc, not a result: the direct variant's near-constant ratio suggests the ³H normalisation,
+  not the A-law, is the remaining miss. That reading is not tested here.
+
 ## What would move this
 
 1. Derive the bond length ℓ (E8) or lattice spacing d (E9): it is now the only absolute length,
