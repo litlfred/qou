@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T21:51:54.888790+00:00",
-  "commitSha": "67a604b27f0963e4976f1d8fe3bbc6932700f196",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-03T11:15:47.472832+00:00",
+  "commitSha": "2e3eaab6783c906884e95caf7ecb73241aff641f",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 2,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "8c8590c8bd0a",
-  "scriptCommitSha": "60a0751116e5681f2dbbe210cad348bd4eaf6c64",
+  "scriptHash": "b563a4fdebb9",
+  "scriptCommitSha": "de088ac584a677532801ec38863521868d7dc6b7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -340,7 +338,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",
         "basis_excerpt": "C9-Lambda",
-        "gloss": "9-strand KMS release 2 Lambda ln q0; C9-F and C9-H discharged in QOU/Nuclear/NineStrandConditionalDischarge.lean (PartialTauBoundaryWeightDrop + neutral_lepton_pair_kms_weight_eq_one + bflp_torus_cut_partial_trace_commRing); conditional on C9-Lambda (scale 8G m_e); scored beside the T^3 split (owner 2026-12-02)"
+        "gloss": "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); QOU/Nuclear/NineStrandConditionalDischarge.lean reduces C9-F/C9-H to postulates, does not discharge them; scored beside the T^3 split (owner 2026-12-02)"
       },
       "q_beta_nine_strand_weyl_sinh": {
         "status": "Conditional",
@@ -348,7 +346,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
         "basis_excerpt": "class WeylBalancedFiniteQDilogScale",
-        "gloss": "9-strand KMS release 2 (8 G_q^sinh m_e) ln q0 with Weyl-balanced 2 sinh(tau/2)-normalized quantum dilogarithm (bar-even u <-> u^-1, 0 circular I_9); C9-F and C9-H discharged via PartialTauBoundaryWeightDrop; conditional on WeylBalancedFiniteQDilogScale"
+        "gloss": "9-strand KMS release 2 (8 G_q^sinh m_e) ln q0 with Weyl-balanced 2 sinh(tau/2)-normalized quantum dilogarithm (bar-even u <-> u^-1, 0 circular I_9); conditional on C9-F, C9-H and WeylBalancedFiniteQDilogScale"
       },
       "q_beta_tritium_15_strand": {
         "status": "Conditional",
