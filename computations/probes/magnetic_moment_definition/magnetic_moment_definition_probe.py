@@ -9,10 +9,15 @@ The axial row uses the same G: g_A = G * [3]_q / [2]_q^2.
 All arithmetic in mpmath (50 dps). Measured values enter only at the comparison.
 """
 from mpmath import mp, mpf
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
+import _path_bridge  # noqa: E402, F401
+from q_parameter import Q_MP  # noqa: E402
 
 mp.dps = 50
 
-Q0 = mpf("1.1099785827513808")  # proton pin (repo default)
+Q0 = +Q_MP  # proton pin (package constant, rounded to mp.dps)
 
 
 def qint(n, q):
