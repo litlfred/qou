@@ -1,0 +1,11 @@
+[package]
+name = "qou-scene"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/litlfred/qou"
+description = "Skeleton: the qou-scene/v1 scene format for the GPU engine, with per-element status (Proved needs a Lean name, Conditional needs its conjectures, DrawnOnly needs a note) and a validator. Pure Rust, builds to wasm32."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
