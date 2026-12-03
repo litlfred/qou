@@ -1,0 +1,81 @@
+# Q_β ε: can label B be derived as the decay channel? (No; the model's own n ↔ p flip gives other numbers)
+
+Date 2026-12-03. Beans `qou-8t9i`, `qou-99qc` (stays open). Owner choice on the y₃ route card:
+"Derive label B as the decay channel".
+Lean: `QOU/Confinement/QBetaLabelBDecayChannel.lean` (sorry-free; lean-direct exit 0 with
+`-DautoImplicit=false -s 65536`; `#print axioms` = propext, Classical.choice, Quot.sound).
+Probe: `computations/qbeta/qbeta_y3_label_b_decay_channel_probe.py` (13/13; every Lean identity
+re-derived in exact sympy arithmetic).
+
+## 1. Preregistration (copied verbatim from `/mnt/project-files/y3-routes/label-b-preregistration.md`)
+
+Obligations: O1 ε(Δ) is the J₄-eigenline round trip through a strand-4 vertex. O2 the value does
+not depend on which strand-4 letter carries it. O3 the (3) ↔ (2,1) multiplicity flip is n ↔ p.
+Expectations: E1 O2 holds on Hecke letters only, not on the weak vertex. E2 O3 cannot hold inside
+H₄. E3 O1 goes into a conjecture class. No CODATA value in Lean. **All three held.**
+
+## 2. Literature and corpus first
+
+* The corpus already states that the J₄ label is three-strand isospin 3/2 vs 1/2, not T³
+  (`FlavourDoubletFourStrands` scoping note; `GammaGammaFourStrandFlavour`, PR #7975: Hecke
+  elements commute with U_q(sl₂) and cannot change T³). That is a Schur–Weyl argument, not a
+  computation in a model that has an n ↔ p label.
+* The model that has one is `NeutronFourStrand` (choice C-lep): four strands, the fourth the lepton,
+  T³_total = 0 block, sectors N = n⊗ν and P = p⊗e, and σ₃ is the only letter that maps N ↔ P.
+  This audit computes there. Standard background: Jimbo Ř on V⊗V, Hecke at generic q
+  (Humphreys 1990 §7.4).
+
+## 3. Results
+
+| obligation | outcome | Lean |
+|---|---|---|
+| O2 vertex independence | **fails for the weak vertex.** σ₃, σ₃⁻¹ and the γγ vertex give cJ/2 (corpus). The weak vertex weakAt σ₃ = diag(q⁻¹, −q⁻¹, q⁻¹) gives 4(q⁴+1)/(q⁴+q²+1)², i.e. cJ/2 · (2/(q²+1))². | `weakAt_s3`, `roundTrip_B_weak`, `roundTrip_B_weak_ratio` |
+| O3 J₄ flip = n ↔ p | **negative, proved in the lepton-strand model.** J₄ has a non-zero N → P block, so the N/P projector does not commute with J₄ (q² ≠ 1). | `J4_NP_block`, `PN_J4_not_comm` |
+| the model's own n ↔ p round trip | (3) sector of the three quarks: (q²+1)/(q⁴+q²+1), the share of the symmetric neutron whose third quark is d. Same through σ₃⁻¹. Not cJ/2. | `eN_idem`, `eN_trace`, `B1_eN`, `B2_eN`, `npRoundTrip_sym`, `npRoundTrip_sym_inv`, `npRoundTrip_sym_ne_cJ` |
+| O1 ε is a round trip | not forced. Class `LabelBDecayChannel`; conditional theorem `y3_of_labelB` gives y₃ = cJ/2. No instance. | `LabelBDecayChannel`, `y3_of_labelB` |
+
+## 4. Numbers (comparison only; reading, not evidence)
+
+Q_β = (h[2]/2)·y₃·E₀ against CODATA 0.78233341 MeV, proton pin.
+
+| y₃ reading | value | order-zero E₀ | tower E₀ |
+|---|---|---|---|
+| y_D (ruled, Markov z_D) | 0.505404 | −43.16 % | −42.59 % |
+| cJ/2 (label B, bare letter) | 0.892057 | +0.33 % | +1.32 % |
+| label B through the weak vertex | 0.716216 | −19.45 % | −18.65 % |
+| n ↔ p round trip, (3) sector | 0.595213 | −33.06 % | −32.39 % |
+| n ↔ p round trip, (2,1) sector | 0.702393 | −21.00 % | −20.22 % |
+| n ↔ p round trip, whole N | 2/3 | −25.02 % | −24.28 % |
+
+Every reading the model forces (the n ↔ p flip it actually has, or label B through the weak
+vertex the decay is supposed to use) misses by 19 % to 43 %. Only the bare-letter label-B value
+lands near, and it is the one whose channel is not n ↔ p. Picking it for that reason would be
+selection against the target.
+
+## 5. Status
+
+* **Derived (Lean):** O2 fails on the weak vertex; O3 is negative in C-lep; the n ↔ p round trips.
+* **Conditional:** y₃ = cJ/2 under `LabelBDecayChannel` (identification not derived).
+* **Not derived:** y₃. `qou-99qc` stays open. Nothing wired.
+
+## 6. Follow-up: the 9-strand blind expectation (owner choice, same day)
+
+Bean `qou-8t9i` asked for `φ_eff(x) = tr₉(x·C)/tr₉(C)` but had no coupler `C`. The corpus now has
+one, the β-decay folding word `betaFinalFold` read out as `V₀³V₃²V₄` (PR #11081). It is fixed by
+the corpus, not chosen. The literature step is the Ocneanu trace's multiplicativity on a split
+pair of subalgebras (Jones 1987, from the Markov property; cited, not re-proved). The lepton part
+`V₃²V₄` uses only `σ₃, σ₄, σ₅`, so it cancels and `φ(x) = τ(x·V³)/τ(V³)` on `H₃`.
+
+Lean `QOU/Confinement/QBetaNineStrandBlindExpectation.lean` (sorry-free, lean-direct exit 0,
+axioms propext / Classical.choice / Quot.sound):
+
+* `V_eq`: the chiral vertex is `1` on the trivial and sign blocks.
+* `tau_deltaS_mul_V3`: for every block-weighted trace, `τ(Δ_S·V³) = τ(Δ_S)`.
+* `tau_V3`, `c21_eq`: `τ(V³) = y₃ + y₁₁₁ + y₂₁·c₂₁`, `c₂₁ = −(q⁴−q²+1)(q⁸−2q⁶−2q²+1)/q⁶`.
+* `blind_y3`: the induced `y₃` satisfies `y_eff·τ(V³) = y₃ − y₁₁₁`.
+
+Probe `computations/qbeta/qbeta_y3_nine_strand_blind_expectation_probe.py` (4/4): at the ruled
+weights `τ_D(V³) = 0.998562`, so `y_eff = 0.506132` and `Q_β` is −43.08 % (order zero) / −42.51 %
+(tower). The coupler moves `y₃` by +0.14 %. With the augmentation weights `y_eff = 1`
+(+12.47 %). **Scope (a): the corpus β word, used as a coupler, does not supply the ×1.76.** To
+reach 0.889 from `y_D` it would need `τ(V³) ≈ 0.568`; it is 0.9986.
