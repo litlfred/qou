@@ -79,6 +79,12 @@ bar-even factor cosh 2η = (q²+q⁻²)/2 = 1.022. `lightcone_gt_barEven` proves
 a real choice. The class takes the light-cone reading, since a length scales by the factor and not
 by its bar-even part; that choice is stated, not derived.
 
+**Ruled 2026-12-03 (~15:59Z): unsigned.** The γγ rule forces the count: one pair-production vertex σᵢσᵢ₊₁⁻¹
+has two letters (`QOU/Nuclear/CoulombCellGammaGammaVertex.lean`, PR #11013). The value depends on the
+sign rule: signed holonomy is 1 on every γγ word, unsigned holonomy of a vertex is q². The owner ruled that
+a length uses the unsigned rule, so c = q₀² stands. The rule is an owner ruling, not a derivation, and the
+row stays Conditional on `CellFibreSteps`.
+
 **Scorecard (Conditional, ACCURACY.md §3.3a).** Across the 8 mirror pairs (A = 3–39), split/ΔE_C has
 mean 1.150 and RMS 0.126 (c = 1 gives 0.934). On ΔE_C: ³H +0.76 %, ⁷Li +3.70 %, then the model falls
 short as A grows (³⁹K −23.9 %). Fixing c fixes the light end, and the rise with A remains. That rise
