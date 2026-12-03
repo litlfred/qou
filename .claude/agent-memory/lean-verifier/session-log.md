@@ -620,3 +620,7 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
   (`_root_.sign_mul` for SignType vs `Perm.sign_mul`) — write `Perm.sign_mul`.
 - TRAP (v4.24 field_simp): `field_simp` now closes `(1+1)/((1+1)*(1+1)) = 1/2`-style goals; a
   trailing `ring` errors "No goals". 
+
+## 2026-12-03 — ReebStepReadings.lean (new; branch claude/project-thread-r9rzzj), Mathlib-only cone + 1 QOU dep
+- BASELINE: mkdir trick + `setup-lean-toolchain.sh` 1m16s (zip from GitHub). Throwaway fetch of head 7c61a1ba876 2m29s; streamed extract excluding `content/*` `folio/*` 1m08s, PIPESTATUS all 0, 3697 mathlib oleans, disk 32%.
+- STABLE: a QOU dep that imports only Mathlib (here `QOU.Core.ReebWeightGrading`, post-Q3 path absent from cache) needs no paper-tree restore: `lean ... -o $SCRATCH/olean/QOU/Core/X.olean`, prepend `$SCRATCH/olean` to LEAN_PATH. 2.5 s.

@@ -20,6 +20,185 @@
    "reference": "litlfred-mathlib4"
   }
  },
+ "_modelTerms_comment": "Owner, 2026-12-03: physical-particle names (photon, electron, ...) must be defined in Lean and indexed. Each is the name of a model construction (AGENTS.md: named terms are model terms), so definedBy names the definition block that constructs it; any physical claim is a reading in a remark, never part of the definition. definedBy values other than an exact-slug match were proposed by the glossary-coverage thread and await the owner's confirmation; null means no such definition exists.",
+ "modelTerms": [
+  {
+   "slug": "photon",
+   "term": "photon",
+   "definedBy": "def:photon"
+  },
+  {
+   "slug": "electron",
+   "term": "electron",
+   "definedBy": "def:electron-knot"
+  },
+  {
+   "slug": "positron",
+   "term": "positron",
+   "definedBy": "def:positron-knot"
+  },
+  {
+   "slug": "muon",
+   "term": "muon",
+   "definedBy": "def:muon"
+  },
+  {
+   "slug": "tau-lepton",
+   "term": "tau lepton",
+   "definedBy": "def:tau-lepton"
+  },
+  {
+   "slug": "neutrino",
+   "term": "neutrino",
+   "definedBy": "def:neutrino-knot"
+  },
+  {
+   "slug": "lepton",
+   "term": "lepton",
+   "definedBy": "def:lepton"
+  },
+  {
+   "slug": "proton",
+   "term": "proton",
+   "definedBy": "def:categorical-proton"
+  },
+  {
+   "slug": "neutron",
+   "term": "neutron",
+   "definedBy": "def:categorical-neutron"
+  },
+  {
+   "slug": "nucleon",
+   "term": "nucleon",
+   "definedBy": "def:nucleon-hecke-element"
+  },
+  {
+   "slug": "quark",
+   "term": "quark",
+   "aliases": [
+    "antiquark"
+   ],
+   "definedBy": "def:quark"
+  },
+  {
+   "slug": "up-quark",
+   "term": "up quark",
+   "definedBy": "def:up-quark"
+  },
+  {
+   "slug": "down-quark",
+   "term": "down quark",
+   "definedBy": "def:down-quark"
+  },
+  {
+   "slug": "strange-quark",
+   "term": "strange quark",
+   "definedBy": "def:strange-quark"
+  },
+  {
+   "slug": "gluon",
+   "term": "gluon",
+   "definedBy": "def:gluon"
+  },
+  {
+   "slug": "pion",
+   "term": "pion",
+   "definedBy": "def:pion"
+  },
+  {
+   "slug": "kaon",
+   "term": "kaon",
+   "definedBy": "def:kaon"
+  },
+  {
+   "slug": "meson",
+   "term": "meson",
+   "definedBy": "def:categorical-meson"
+  },
+  {
+   "slug": "baryon",
+   "term": "baryon",
+   "definedBy": "def:borromean-baryon"
+  },
+  {
+   "slug": "hadron",
+   "term": "hadron",
+   "definedBy": "def:hadron"
+  },
+  {
+   "slug": "w-boson",
+   "term": "W boson",
+   "definedBy": "def:w-boson"
+  },
+  {
+   "slug": "z-boson",
+   "term": "Z boson",
+   "definedBy": "def:z-boson"
+  },
+  {
+   "slug": "higgs-boson",
+   "term": "Higgs boson",
+   "definedBy": "def:higgs-boson"
+  },
+  {
+   "slug": "fermion",
+   "term": "fermion",
+   "definedBy": "def:fermion-boson-decomposition"
+  },
+  {
+   "slug": "boson",
+   "term": "boson",
+   "definedBy": "def:fermion-boson-decomposition"
+  },
+  {
+   "slug": "antiparticle",
+   "term": "antiparticle",
+   "definedBy": "def:antiparticle"
+  },
+  {
+   "slug": "nucleus",
+   "term": "nucleus",
+   "aliases": [
+    "nuclei"
+   ],
+   "definedBy": "def:stable-nucleus"
+  },
+  {
+   "slug": "deuteron",
+   "term": "deuteron",
+   "definedBy": "def:deuteron"
+  },
+  {
+   "slug": "triton",
+   "term": "triton",
+   "definedBy": "def:triton"
+  },
+  {
+   "slug": "helion",
+   "term": "helion",
+   "definedBy": "def:helion"
+  },
+  {
+   "slug": "alpha-particle",
+   "term": "alpha particle",
+   "definedBy": "def:alpha-particle"
+  },
+  {
+   "slug": "atom",
+   "term": "atom",
+   "definedBy": "def:atom-knot"
+  },
+  {
+   "slug": "isotope",
+   "term": "isotope",
+   "definedBy": "def:isotope-knot"
+  },
+  {
+   "slug": "graviton",
+   "term": "graviton",
+   "definedBy": "def:graviton"
+  }
+ ],
  "links": {
   "abelian-category": {
    "source": "mathlib",

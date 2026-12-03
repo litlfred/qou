@@ -249,6 +249,10 @@ import QOU.Core.IntentHolonomy
 import QOU.Core.SelfDualityDegree
 import QOU.StandardModel.ColourStabilizerAction
 import QOU.StandardModel.ColourBridge
+import QOU.StandardModel.Particles.Words
+import QOU.StandardModel.Particles.Composites
+import QOU.StandardModel.Particles.Gluon
+import QOU.StandardModel.Particles.Graviton
 import QOU.StandardModel.ThetaQcdFramingCp
 import QOU.StandardModel.SecondCrossingInvariant
 -- Information content of the eightfold-way hypercharge battery: the RH half
