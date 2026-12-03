@@ -57,3 +57,25 @@ selection against the target.
 * **Derived (Lean):** O2 fails on the weak vertex; O3 is negative in C-lep; the n ↔ p round trips.
 * **Conditional:** y₃ = cJ/2 under `LabelBDecayChannel` (identification not derived).
 * **Not derived:** y₃. `qou-99qc` stays open. Nothing wired.
+
+## 6. Follow-up: the 9-strand blind expectation (owner choice, same day)
+
+Bean `qou-8t9i` asked for `φ_eff(x) = tr₉(x·C)/tr₉(C)` but had no coupler `C`. The corpus now has
+one, the β-decay folding word `betaFinalFold` read out as `V₀³V₃²V₄` (PR #11081). It is fixed by
+the corpus, not chosen. The literature step is the Ocneanu trace's multiplicativity on a split
+pair of subalgebras (Jones 1987, from the Markov property; cited, not re-proved). The lepton part
+`V₃²V₄` uses only `σ₃, σ₄, σ₅`, so it cancels and `φ(x) = τ(x·V³)/τ(V³)` on `H₃`.
+
+Lean `QOU/Confinement/QBetaNineStrandBlindExpectation.lean` (sorry-free, lean-direct exit 0,
+axioms propext / Classical.choice / Quot.sound):
+
+* `V_eq`: the chiral vertex is `1` on the trivial and sign blocks.
+* `tau_deltaS_mul_V3`: for every block-weighted trace, `τ(Δ_S·V³) = τ(Δ_S)`.
+* `tau_V3`, `c21_eq`: `τ(V³) = y₃ + y₁₁₁ + y₂₁·c₂₁`, `c₂₁ = −(q⁴−q²+1)(q⁸−2q⁶−2q²+1)/q⁶`.
+* `blind_y3`: the induced `y₃` satisfies `y_eff·τ(V³) = y₃ − y₁₁₁`.
+
+Probe `computations/qbeta/qbeta_y3_nine_strand_blind_expectation_probe.py` (4/4): at the ruled
+weights `τ_D(V³) = 0.998562`, so `y_eff = 0.506132` and `Q_β` is −43.08 % (order zero) / −42.51 %
+(tower). The coupler moves `y₃` by +0.14 %. With the augmentation weights `y_eff = 1`
+(+12.47 %). **Scope (a): the corpus β word, used as a coupler, does not supply the ×1.76.** To
+reach 0.889 from `y_D` it would need `τ(V³) ≈ 0.568`; it is 0.9986.
