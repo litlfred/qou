@@ -148,7 +148,7 @@ Convert raw format to `extracted-text.md`:
 > (`gen-skill-docs.ts --check`) covers the published docs site only — nothing
 > checks this file against its source, so assume it can go stale again and
 > diff it against
-> [`skills/folio-paper-adapter/document-intake.md`](https://github.com/litlfred/folio-assistant/blob/main/skills/folio-paper-adapter/document-intake.md)
+> [`skills/folio-paper-adapter/document-intake.md`](https://github.com/litlfred/folio-assistant-core/blob/main/skills/library/ingestion/document-intake.md)
 > before trusting it.
 
 **The scripts live in the `folio-assistant` clone, not in qou.** Invoke them

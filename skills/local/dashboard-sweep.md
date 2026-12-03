@@ -9,6 +9,6 @@ description: >-
 # /dashboard-sweep
 
 This skill is the declaration behind the hand-written command
-[`.claude/commands/dashboard-sweep.md`](../../commands/dashboard-sweep.md). The procedure lives in that
+[`.claude/commands/dashboard-sweep.md`](../../.claude/commands/dashboard-sweep.md). The procedure lives in that
 command and nowhere else. Run `/dashboard-sweep` and follow the command file; this file does
 not restate it.

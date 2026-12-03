@@ -1,0 +1,19 @@
+PASS Z(Z-1) convention reproduced for 3He
+PASS nucleon pair sums: p 0, n -2/3 (ordered)  S_np = -2/3
+PASS criterion N: sector-normalised q=1 limit = -1/3
+PASS criterion N: [2]^3 normalisation q=1 limit -1/8 != -1/3  the E07 Δt_raw row fails the correspondence check
+PASS P1 ratio = -3^{1/3}/3  -0.480749856769136
+PASS P1 holds numerically on arm A_c=1
+  arm A_c=1: EM(n-p) = -0.4558312608 MeV, ΔE_C(3He-3H) = 0.9481672317 MeV
+PASS P1 holds numerically on arm B_c^3=3/2
+  arm B_c^3=3/2: EM(n-p) = -0.3982052847 MeV, ΔE_C(3He-3H) = 0.8283003709 MeV
+
+Comparison (literature QED part of m_n − m_p; not an input):
+  arm A_c=1: needed/model = GLR 1.272, BMW2015 2.194, WCM 2.852
+  arm B_c^3=3/2: needed/model = GLR 1.457, BMW2015 2.511, WCM 3.265
+  P4: -3^(1/3)/3 × measured 3H/3He split = -0.36719674 MeV
+PASS P3: both arms short of the whole band
+PASS P4: c-free value short of the band
+PASS sign: neutron lighter from EM
+
+10/10 checks pass

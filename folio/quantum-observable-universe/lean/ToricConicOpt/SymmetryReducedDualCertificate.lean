@@ -632,18 +632,16 @@ lemma ipObj_sub (c : m → R) (u v : m → ℤ) :
 omit [Fintype m] in
 private lemma sum_zsmul_left {α : Type*} (s : Finset α) (f : α → ℤ) (x : R) :
     (∑ a ∈ s, f a) • x = ∑ a ∈ s, f a • x := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, add_zsmul, ih]
+  | cons a s ha ih => rw [Finset.sum_cons ha, Finset.sum_cons ha, add_zsmul, ih]
 
 omit [Fintype m] in
 private lemma nsmul_sum_right {α : Type*} (s : Finset α) (n : ℕ) (f : α → R) :
     n • ∑ a ∈ s, f a = ∑ a ∈ s, n • f a := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, nsmul_add, ih]
+  | cons a s ha ih => rw [Finset.sum_cons ha, Finset.sum_cons ha, nsmul_add, ih]
 
 lemma ipObj_diff_eq_sum_nsmul {k : ℕ} (c : m → R) (uStar u : m → ℤ)
     (g : Fin k → m → ℤ) (n : Fin k → ℕ)
