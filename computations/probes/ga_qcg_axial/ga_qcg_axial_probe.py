@@ -1,0 +1,65 @@
+"""q-Clebsch-Gordan proton state for g_A (pre-registered in PREREGISTRATION.md, bean qou-jbnv).
+
+Exact arithmetic in sympy over Q(s), s = q^{1/2}; evaluated at the proton q0 with mpmath.
+"""
+import sympy as sp
+from mpmath import mp, mpf
+from functools import reduce
+
+s = sp.symbols('s', positive=True)  # s = q^(1/2)
+E = sp.Matrix([[0, 1], [0, 0]]); F = E.T
+Kh = sp.diag(s**sp.Rational(1, 2), s**sp.Rational(-1, 2))  # K^{1/2} = q^{H/4}... see note
+# Spin-1/2 rep: K = diag(q, 1/q)^{1/2}? Use K = diag(s, 1/s) i.e. K = q^{H/2}, H=diag(1,-1).
+# Normalisation fixed by the corpus: quantum dimension of spin-1/2 is [2]_q = q + 1/q,
+# so K = diag(q, 1/q) and K^{1/2} = diag(s, 1/s) with s = q^{1/2}.
+K = sp.diag(s**2, s**-2); Kh = sp.diag(s, 1/s)
+assert sp.simplify(K.trace() - (s**2 + s**-2)) == 0
+I2 = sp.eye(2)
+kp = lambda *m: reduce(lambda a, b: sp.kronecker_product(a, b), m)
+
+def dE(n):  # symmetric coproduct iterated: sum_i Kh^{-1}..Kh^{-1} E Kh..Kh
+    return sum((kp(*([Kh**-1]*i + [E] + [Kh]*(n-i-1))) for i in range(n)), sp.zeros(2**n))
+
+up = sp.Matrix([1, 0]); dn = sp.Matrix([0, 1])
+# two-quark q-singlet (kernel of Delta(E) in weight 0) and q-triplet m=0 state
+E2 = dE(2)
+w0 = [kp(up, dn), kp(dn, up)]
+a, b = sp.symbols('a b')
+v = a*w0[0] + b*w0[1]
+sol = sp.solve(list(E2*v), [a, b], dict=True)[0]
+sing = sp.simplify((v.subs(sol)).subs({a: 1, b: 1}))
+sing = sing / sp.sqrt(sp.simplify((sing.T*sing)[0]))
+trip0 = sp.simplify(dE(2).T * kp(up, up))  # F-like lowering via E^T (symmetric coproduct is self-adjoint pair)
+trip0 = trip0 / sp.sqrt(sp.simplify((trip0.T*trip0)[0]))
+trip1 = kp(up, up)
+
+def couple_half(spin1_states, n=3):
+    """Spin-1/2, m=+1/2 highest-weight vector in (pair) (x) quark3."""
+    if spin1_states == 'S':  # pair spin 1: combination of |1,1>|dn> and |1,0>|up> killed by Delta(E)
+        basis = [kp(trip1, dn), kp(trip0, up)]
+    else:
+        basis = [kp(sing, up)]
+        return basis[0]
+    c1, c2 = sp.symbols('c1 c2')
+    vv = c1*basis[0] + c2*basis[1]
+    so = sp.solve(list(dE(3)*vv), [c1, c2], dict=True)[0]
+    r = sp.simplify(vv.subs(so).subs({c1: 1, c2: 1}))
+    return r / sp.sqrt(sp.simplify((r.T*r)[0]))
+
+chiS, chiA = couple_half('S'), couple_half('A')
+p = (kp(chiS, chiS) + kp(chiA, chiA)) / sp.sqrt(2)
+# operator sum_i sigma_z^(i) tau_3^(i) on (spin^3) (x) (isospin^3); quark i spin at slot i, isospin at slot 3+i
+sz = sp.diag(1, -1)
+def at(op, k, n=6):
+    return kp(*[op if j == k else I2 for j in range(n)])
+O = sum((at(sz, i)*at(sz, 3+i) for i in range(3)), sp.zeros(64))
+G = sp.simplify((p.T*O*p)[0] / (p.T*p)[0])
+print('G(q) =', G)
+print('G(1) =', sp.simplify(G.subs(s, 1)))
+mp.dps = 40
+q0 = mpf('1.1099785827513808')
+Gq0 = sp.N(G.subs(s, sp.sqrt(sp.Float(str(q0), 40))), 30)
+q2 = q0 + 1/q0
+gA = mpf(str(Gq0)) * (1 - 1/q2**2)
+print('G(q0) =', Gq0)
+print('g_A candidate =', mp.nstr(gA, 12), ' vs PDG 1.2754(13): rel', mp.nstr((gA-mpf('1.2754'))/mpf('1.2754')*100, 6), '%')

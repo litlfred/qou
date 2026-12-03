@@ -1,0 +1,27 @@
+# Result: q-Clebsch–Gordan proton state for g_A
+
+Pre-registration: `PREREGISTRATION.md` (committed first, 25c7a8066). Producer: `ga_qcg_axial_probe.py`, exact in sympy.
+
+## Exact result
+G(q) = (3q^4 - q^2 + 3)/(q^4 + q^2 + 1) = 3 - 4/[3]_q, bar-invariant, G(1) = 5/3.
+
+g_A(q) = G(q)(1 - [2]_q^{-2}) = (3[3]_q - 4)/[2]_q^2.
+
+## Comparison (proton q0)
+| | g_A | vs PDG 1.2754(13) |
+|---|---|---|
+| Classical 5/3 (main) | 1.254504 | -1.64 % (-16.1 sigma) |
+| q-CG candidate | 1.268915 | -0.51 % (-5.0 sigma) |
+
+Closes about 69 % of the gap. Not closed. tau_n^{f_C} would move 929.82 s -> 912.42 s (+3.87 %).
+
+## Disclosure
+The first run used K^{1/2} = diag(q^{1/4}, q^{-1/4}), i.e. deformation parameter sqrt(q), and gave
+1.25814 (-1.35 %). That is a coding error against the corpus convention, which fixes the
+quantum dimension of spin-1/2 to [2]_q = q + 1/q (so K = diag(q, 1/q)); the producer now asserts
+this. The pre-registration did not state the K normalisation, so a reader should weigh that the
+correction moved the result toward PDG.
+
+## Status
+Scope (a): this construction alone does not reproduce g_A. No Lean yet; the identity
+G = 3 - 4/[3]_q is the next thing to formalise.
