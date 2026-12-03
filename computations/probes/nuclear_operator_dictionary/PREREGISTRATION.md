@@ -46,3 +46,19 @@ All arithmetic exact in `ℚ(q)` (sympy). No measured value enters. No number is
 * **E6.** C7 preserves `tr_M` exactly (Markov property `tr₃(x) = tr₂(E(x))`).
 
 A failure of any expectation is reported as such; no expectation is adjusted after the run.
+
+## Addendum 2026-12-03 14:00Z: both flavour models (owner chose "keep both, compute both")
+
+Models on V = span(p, n) (same algebra at quark level with u, d):
+- (a) Jimbo R-check A = [[q,0,0,0],[0,0,1,0],[0,1,h,0],[0,0,0,q]].
+- (b) Label-dependent alphabet: A + D, D = diag(d_pp, d_pn, d_np, d_nn) = diag(0, -h/2, -h/2, -h),
+  i.e. T(c,d) = c T_pp + d I with d chosen by the pair labels of the crossing.
+
+Expectations, written before computing:
+- E7. (b) satisfies the Hecke relation on pp (eigenvalue q) but not on nn (eigenvalue 1/q,
+  so sigma acts as T_pp^{-1}) and not on the mixed sector (eigenvalues +-[2]/2).
+- E8. (b) fails the braid relation on V^(x)3, so it does not define a representation of B_3
+  and has no Schur-Weyl block decomposition.
+- E9. (b) does not commute with the isospin raising operator; (a) does.
+- E10. Charge-symmetry breaking (p <-> n mirror of a fixed word, per T_z sector) is zero
+  under (a) up to the K-weighting of the quantum trace and of order h under (b).
