@@ -421,6 +421,7 @@ The **Folio Assistant** (`folio-assistant/`) is the platform layer providing:
 | Knot Atom Diagrams | [`simulators/knot_atom_diagrams.html`](simulators/knot_atom_diagrams.html) |
 | Knot Periodic Table | [`simulators/knot_periodic_table.html`](simulators/knot_periodic_table.html) |
 | Q Double Slit | [`simulators/q_double_slit.html`](simulators/q_double_slit.html) |
+| Q Tetrahedra | [`simulators/q_tetrahedra.html`](simulators/q_tetrahedra.html) |
 | Quantum Brings Surface | [`simulators/quantum_brings_surface.html`](simulators/quantum_brings_surface.html) |
 | Valley Stability | [`simulators/valley_stability.html`](simulators/valley_stability.html) |
 
