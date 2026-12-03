@@ -153,8 +153,8 @@ def main() -> int:
             "tau_bare_if_q_deformed_s": mp.nstr(tau_bare * gt_classical / gt_q, 15),
         },
     }
-    WITNESS.write_text(json.dumps(out, indent=2) + "\n")
-    print(json.dumps(out, indent=1)[:4000])
+    WITNESS.write_text(json.dumps(out, indent=2, default=str) + "\n")
+    print(json.dumps(out, indent=1, default=str)[:4000])
     return 0
 
 
