@@ -139,4 +139,53 @@ theorem pairCumulant_local_above (m : ℕ) {Y0 Ya Yb Yab : HeckeTower R h}
     towerTr_disjoint z h m hab]
   ring
 
+
+/-! ### A transported bond commutes with an untouched nucleon it crosses
+
+A bond `(i, j)` with `j > i + 1` is written `c · V↑ · c⁻¹`, where `c = σ_a ⋯ σ_b` carries the
+bond across the nucleons in between. Shifted down so that `c = Q_{n+1} = σ_0 ⋯ σ_n`, an untouched
+block between the two ends is `M↑¹` with `M ∈ H_n`. The two lemmas below show that the
+transported bond commutes with that block. This is the algebraic half of locality with an
+intermediate nucleon. It does not by itself factor the trace: that step still needs a Markov
+move that slides the block out, and it is not proved here. -/
+
+/-- `Q_{n+1}` shifts every element of `H_n` up by one: `Q_{n+1} M = M↑¹ Q_{n+1}`. -/
+theorem rangeWord_mul_twH (n : ℕ) {M : HeckeTower R h} (hM : M ∈ twH h n) :
+    rangeWord h (n + 1) * M = shift h 1 M * rangeWord h (n + 1) := by
+  have hW := twH_le_wordSpan h n hM
+  clear hM
+  induction hW using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨l, hl, rfl⟩ := hx
+    rw [shift_twWord, rangeWord_mul_twWord h (n + 1) l (fun b hb => by
+      have := hl b hb; omega)]
+  | zero => simp
+  | add x y _ _ hx hy => rw [mul_add, hx, hy, map_add, add_mul]
+  | smul r x _ hx => rw [mul_smul_comm, hx, map_smul, smul_mul_assoc]
+
+/-- **The transported bond commutes with an untouched block it crosses.** With `Q = Q_{n+1}`,
+    `Qi` its inverse, `M ∈ H_n` and any `V`, the bond `Q · V↑ⁿ⁺¹ · Qi` commutes with `M↑¹`. -/
+theorem transportedBond_comm (n : ℕ) {M : HeckeTower R h} (hM : M ∈ twH h n)
+    (V Qi : HeckeTower R h) (h1 : rangeWord h (n + 1) * Qi = 1)
+    (h2 : Qi * rangeWord h (n + 1) = 1) :
+    shift h 1 M * (rangeWord h (n + 1) * shift h (n + 1) V * Qi)
+      = (rangeWord h (n + 1) * shift h (n + 1) V * Qi) * shift h 1 M := by
+  set Q := rangeWord (R := R) h (n + 1)
+  have hQM : Q * M = shift h 1 M * Q := rangeWord_mul_twH h n hM
+  -- `M↑¹ Q = Q M` and `M Qi = Qi M↑¹`.
+  have hA : shift h 1 M * Q = Q * M := hQM.symm
+  have hB : M * Qi = Qi * shift h 1 M := by
+    calc M * Qi = Qi * Q * M * Qi := by rw [h2, one_mul]
+      _ = Qi * (Q * M) * Qi := by simp only [mul_assoc]
+      _ = Qi * (shift h 1 M * Q) * Qi := by rw [hQM]
+      _ = Qi * shift h 1 M * (Q * Qi) := by simp only [mul_assoc]
+      _ = Qi * shift h 1 M := by rw [h1, mul_one]
+  -- `M ∈ H_n` commutes with `V↑ⁿ⁺¹` (far-apart clusters).
+  have hC : M * shift h (n + 1) V = shift h (n + 1) V * M := twH_comm_shift h n hM V
+  calc shift h 1 M * (Q * shift h (n + 1) V * Qi)
+      = (shift h 1 M * Q) * shift h (n + 1) V * Qi := by simp only [mul_assoc]
+    _ = Q * (M * shift h (n + 1) V) * Qi := by rw [hA]; simp only [mul_assoc]
+    _ = Q * shift h (n + 1) V * (M * Qi) := by rw [hC]; simp only [mul_assoc]
+    _ = (Q * shift h (n + 1) V * Qi) * shift h 1 M := by rw [hB]; simp only [mul_assoc]
+
 end QOU.SequentialCapture
