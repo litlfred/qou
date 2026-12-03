@@ -35,7 +35,7 @@ export default chapter({
 
     // ── q-Local systems and q-connections ────────────────────────────
     section({
-      title: "$\\mathbb{G}_m$-torsors and $q$-local systems",
+      title: "$q$-Local systems as $q$-difference equations",
       label: "sec:q-local-systems",
       blocks: [
         "q-local-systems-intro",

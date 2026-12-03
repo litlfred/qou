@@ -14,19 +14,22 @@
   "kind": "definition",
   "title": "$q$-Local system",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared",
-    "papers/quantum-observable-universe/blocks/rem-kummer-filtration-obstruction",
-    "papers/quantum-observable-universe/blocks/def-categorical-q-connection"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "cites": [
+    "references/aganagic2018",
+    "references/birkhoff1913",
+    "references/vanderput-reversat2007"
   ],
   "tags": [
     "geometric-langlands",
     "local-system",
-    "q-deformation"
+    "q-difference"
   ],
   "defines": [
     "q-local-system"
   ],
-  "leanRef": "qou:QOU.QLocalSystem",
+  "leanRef": "qou:QOU.QLanglands.gaugeAction",
   "text": "q-local-system.md",
   "leanSource": "q-local-system.lean",
   "provenance": "authored"
