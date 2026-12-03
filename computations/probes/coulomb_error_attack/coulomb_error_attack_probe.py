@@ -11,6 +11,7 @@ Sections (match the preregistered expectations):
   E5  c-free ratio rho = Delta E_C(14C->14N) / Delta E_C(3H->3He) under each shape.
   E6  candidate values of the cell radius coefficient c.
   E7  c-free ratio on every mirror pair.
+  E10 pressure radius with #11007 shape and c = q0^2 (anchors N3, N1, NL).
   E9  spacing d candidates; isospin-uniform placement vs Thomson.
   E8  pressure-defined radius 1/sqrt(lambda_0) of the Dirichlet cluster; grounded circuit L_D^{-1}.
 
@@ -532,6 +533,54 @@ print("E9  d needed", {k: s(v, 6) for k, v in d_needed.items()})
 print("E9  d cands / needed", {k: s(v / d_needed["thomson_watson"], 5) for k, v in d_cands.items()})
 for r in e9rows:
     print("   ", r)
+
+# ── E10 pressure radius with #11007's shape and c = q0^2 (addendum, preregistered) ──
+mp.mp.dps = 30
+RQ[1] = 1 / mp.sqrt(mpf(12))
+c_q0 = Q0 ** 2
+
+
+def f_derived(A, Z):
+    """#11007's shape_factor(A, 'derived', Z): q-Hankel A <= 4; p-shell 5 <= A <= 16, 3 <= Z <= 8."""
+    if A <= 4:
+        return f_s
+    if A <= 16 and Z <= 8:
+        return f_s if Z <= 2 else fp[Z]
+    return f_ball
+
+
+def radius(A, law):
+    if law == "A13":
+        return c_q0 * lam_pi * mpf(A) ** (mpf(1) / 3)
+    if law == "N3":
+        return c_q0 * lam_pi * mpf(3) ** (mpf(1) / 3) * RQ[A] / RQ[3]
+    if law == "N1":
+        return c_q0 * lam_pi * RQ[A] / RQ[1]
+    if law == "NL":
+        return c_q0 * lam_pi * RQ[A]
+    raise ValueError(law)
+
+
+e10 = []
+laws = ("A13", "N3", "N1", "NL")
+for lbl, zlo, zhi, A in [("3H/3He", 1, 2, 3), ("14C/14N(T=1)", 6, 7, 14)] + list(wf.MIRROR_PAIRS[1:]):
+    cmp_ = CDE_14 if A == 14 else bsplit(zlo, zhi, A)
+    num = alpha_hc * (zhi * (zhi - 1) * f_derived(A, zhi) - zlo * (zlo - 1) * f_derived(A, zlo))
+    row = {"pair": lbl, "cmp_MeV": s(cmp_)}
+    for law in laws:
+        v = num / (mp.sqrt(mpf(3) / 5) * radius(A, law))
+        row[law + "_MeV"] = s(v)
+        row[law + "_err_pct"] = s(100 * (v / cmp_ - 1), 6)
+    e10.append(row)
+mir = [r for r in e10 if r["pair"] not in ("14C/14N(T=1)",)]
+r1 = all(abs(mpf(r["N3_err_pct"])) <= 12 for r in mir[1:])
+r2 = all(mpf(r["N1_err_pct"]) > 0 for r in e10) and mpf(e10[0]["N1_err_pct"]) > 25
+out["E10"] = {"rows": e10, "c": "q0^2 (Conditional row of #11007; post hoc per #10932)",
+              "R1_N3_within_12pct_held": r1, "R2_N1_overshoots_held": r2,
+              "R3": "no anchor derived; c stays a selection"}
+print("E10  R1", r1, " R2", r2)
+for r in e10:
+    print("    ", r["pair"], {k: r[k + "_err_pct"] for k in laws})
 
 npass = sum(ok for _, ok in CHECKS)
 for name, ok in CHECKS:

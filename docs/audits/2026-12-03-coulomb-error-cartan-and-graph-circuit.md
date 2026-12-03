@@ -197,6 +197,36 @@ radius R_Q(A) = 1/√λ₀(A) in bond units and use it in place of A^{1/3}.
   `WatsonFccThomsonBlobCoulombClass` carries the energy scale as a field. None is forced.
 * T3: E8 supplies the radius in bond units, so it cannot supply d.
 
+## E10. Pressure radius with the p-shell shape and c = q₀² (addendum, preregistered; R1 failed, R2 held, R4 held)
+
+The shape is PR #11007's derived one: q-Hankel for A ≤ 4, p-shell f(Z) for 5 ≤ A ≤ 16 and Z ≤ 8,
+and the ball otherwise. c = q₀² is #11007's Conditional row, post hoc per #10932. The numbers are
+absolute errors against AME mirror splits (¹⁴C: the T = 1 Coulomb displacement), comparison only.
+
+| pair | A^{1/3} (#11007) | N3: R_Q anchored at A = 3 | N1: R_Q anchored at one site | NL: ℓ·R_Q, ℓ = q₀²λ̄_π |
+|---|---:|---:|---:|---:|
+| ³H/³He | +0.8 % | +0.8 % | +32.7 % | +360 % |
+| ¹⁴C/¹⁴N | −8.2 % | +18.6 % | +56.2 % | +441 % |
+| ⁷Li/⁷Be | +3.7 % | +21.5 % | +59.9 % | +454 % |
+| ¹¹B/¹¹C | −11.8 % | +10.4 % | +45.4 % | +404 % |
+| ¹³C/¹³N | −7.9 % | +17.4 % | +54.6 % | +435 % |
+| ¹⁵N/¹⁵O | −13.0 % | +13.2 % | +49.0 % | +416 % |
+| ²³Na/²³Mg | −20.7 % | +7.6 % | +41.7 % | +391 % |
+| ²⁷Al/²⁷Si | −23.2 % | +6.2 % | +39.8 % | +384 % |
+| ³⁹K/³⁹Ca | −23.9 % | +8.9 % | +43.3 % | +397 % |
+| median \|err\|, 7 mirror pairs | 13.0 % | 10.4 % | 45.4 % | 404 % |
+
+* R1 failed. Under N3 the heavy pairs (ball shape, A ≥ 23) sit at +6 to +9 %, but the p-shell
+  pairs sit at +10 to +22 %. With main's ball shape at A ≥ 5 (E8) the same radius was flat. So
+  the derived p-shell shape, which is about 9.5 % above the ball, is what now sticks out. The A drift
+  of #11007 (+0.8 % to −24 %) is replaced by a smaller one in the other direction.
+* R2 held: anchored at one site, every pair overshoots, ³H by +33 %. c = q₀² does not survive that
+  anchor.
+* R4 held: the light-nuclei thread's absolute law ℓ·R_Q overshoots by a factor of about 4.6. Its
+  "³H within 15 %" expectation failed. The lowest-mode radius in bond units is about 0.32 at A = 3,
+  so a factor of order 1 is not enough; the missing constant is about 4.6.
+* R3: no anchor is derived, and c stays a selection.
+
 ## What would move this
 
 1. Derive the bond length ℓ (E8) or lattice spacing d (E9): it is now the only absolute length,
