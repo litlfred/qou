@@ -47,3 +47,19 @@ so it cannot have a pole at a triple collision.
 Both ingredients are standard (residue transport; Schur–Weyl). Their combination as a replacement
 for the compactification input is new to the corpus; no prior statement of it was found by grep of
 `folio/`, `docs/`, `computations/` (the beans mount was not available in this session).
+
+## Item 2: the polynomial part, without Reeb invariance
+
+With constant residues, partial fractions leave `Σ M_ij dlog(z_i − z_j) + θ` with `θ` a polynomial
+1-form. P2 removed `θ` with Reeb invariance (b), whose justification ran through a twist logarithm
+`B` with uncontrolled pole order. [`LogPoleAtInfinityPolynomialForm.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/LogPoleAtInfinityPolynomialForm.lean)
+removes `θ` instead with a log pole at infinity (part of "regular singular", already in the
+modelling input of `BridgeAP2Regular` §2):
+
+| Statement | Lean |
+|---|---|
+| `p(1/w) = w·r(w)` for `w ≠ 0` (log pole of `p(s) ds` at `s = ∞`) forces `p = 0` | `eq_zero_of_logPole_at_infinity` |
+| A polynomial 1-form with that log pole along every line is zero | `form_eq_zero_of_logPole_on_lines` |
+
+Sorry-free; axioms `propext, Classical.choice, Quot.sound`. Regularity at infinity is assumed, not
+proved. B and its pole order are no longer needed for P2.
