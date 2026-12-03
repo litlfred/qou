@@ -102,6 +102,8 @@
   },
   "delta_trM": "(2*q**8 - q**6 + q**4 - q**2 + 2)/(q**6 + 2*q**4 + q**2)"
  },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact symbolic computation in sympy over Q(q); reads no numerical q0",
  "rep_21_sigma1": "Matrix([[-1/(q**3 + q), (q**4 + q**2 + 1)/(q**4 + 2*q**2 + 1)], [1, q**3/(q**2 + 1)]])",
  "schur_weyl_R_check": "A",
  "signatures": {

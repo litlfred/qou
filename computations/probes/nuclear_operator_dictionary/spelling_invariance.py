@@ -133,4 +133,6 @@ for nm in ("i_exchange", "ii_quadratic"):
 
 n_pass = sum(cc["pass"] for cc in out["checks"].values())
 print(f"\n{n_pass}/{len(out['checks'])} checks pass")
+out["q0Anchor"] = "independent"
+out["q0AnchorReason"] = "exact symbolic computation in sympy over Q(q); reads no numerical q0"
 Path(__file__).with_name("spelling-invariance.witness.json").write_text(json.dumps(out, indent=1))

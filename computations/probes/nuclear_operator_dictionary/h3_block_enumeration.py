@@ -290,4 +290,6 @@ for k in out["no_entry"]:
 
 n_pass = sum(c["pass"] for c in out["checks"].values())
 print(f"\n{n_pass}/{len(out['checks'])} checks pass")
+out["q0Anchor"] = "independent"
+out["q0AnchorReason"] = "exact symbolic computation in sympy over Q(q); reads no numerical q0"
 Path(__file__).with_name("h3-block-enumeration.witness.json").write_text(json.dumps(out, indent=1))

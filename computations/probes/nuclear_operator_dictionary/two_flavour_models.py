@@ -110,4 +110,6 @@ for kk, v in b.items():
 
 n_pass = sum(c["pass"] for c in out["checks"].values())
 print(f"\n{n_pass}/{len(out['checks'])} checks pass")
+out["q0Anchor"] = "independent"
+out["q0AnchorReason"] = "exact symbolic computation in sympy over Q(q); reads no numerical q0"
 Path(__file__).with_name("two-flavour-models.witness.json").write_text(json.dumps(out, indent=1))

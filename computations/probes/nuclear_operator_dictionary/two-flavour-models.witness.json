@@ -143,5 +143,7 @@
    }
   }
  },
- "b_braid_defect_nonzero_entries": 14
+ "b_braid_defect_nonzero_entries": 14,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact symbolic computation in sympy over Q(q); reads no numerical q0"
 }

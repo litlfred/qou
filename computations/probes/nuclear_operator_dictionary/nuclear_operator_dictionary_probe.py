@@ -247,6 +247,8 @@ if chosen:
 out = Path(__file__).with_name("nuclear-operator-dictionary.witness.json")
 results["description"] = ("Exact Q(q) signatures of edge changes on H_3 Tower observables and "
                           "2x2 transfer matrices; preregistered in PREREGISTRATION.md")
+results["q0Anchor"] = "independent"
+results["q0AnchorReason"] = "exact symbolic computation in sympy over Q(q); reads no numerical q0"
 out.write_text(json.dumps(results, indent=1, sort_keys=True) + "\n")
 nfail = sum(not v["pass"] for v in results["checks"].values())
 print(f"{len(results['checks']) - nfail}/{len(results['checks'])} checks pass")

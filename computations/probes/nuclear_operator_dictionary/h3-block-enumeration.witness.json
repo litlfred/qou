@@ -371,5 +371,7 @@
   "w0 = sigma0 sigma1 sigma0": "(lam - 1)*(lam + 1)",
   "photon vertex sigma0 sigma1^-1": "(lam**2*q**2 + lam*q**4 - lam*q**2 + lam + q**2)/q**2",
   "proton core V^3 = (sigma0 sigma1^-1)^3": "(lam**2*q**6 + lam*q**12 - 3*lam*q**10 + 3*lam*q**8 - 4*lam*q**6 + 3*lam*q**4 - 3*lam*q**2 + lam + q**6)/q**6"
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact symbolic computation in sympy over Q(q); reads no numerical q0"
 }

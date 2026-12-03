@@ -66,16 +66,16 @@
   }
  },
  "ybe_equations": [
-  "-e*f*(e - f)",
   "-f*(b*c - d**2 + d*f)",
-  "e*(a**2 - a*e - b*c)",
-  "-b*e*f",
-  "-f*(a**2 - a*f - b*c)",
   "b*e*f",
+  "-b*e*f",
   "c*e*f",
   "e*(b*c - d**2 + d*e)",
   "-c*e*f",
-  "e*f*(e - f)"
+  "-f*(a**2 - a*f - b*c)",
+  "e*f*(e - f)",
+  "-e*f*(e - f)",
+  "e*(a**2 - a*e - b*c)"
  ],
  "ybe_solutions": [
   "{e: 0, f: 0}",
@@ -246,5 +246,7 @@
   "b_label": false,
   "i_exchange": false,
   "ii_quadratic": false
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact symbolic computation in sympy over Q(q); reads no numerical q0"
 }
