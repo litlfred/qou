@@ -133,7 +133,7 @@
         kind: "simulator", ref: meta && meta.ref, title: (meta && meta.title) || document.title,
         path, commit: null, sha256: pageSha, engine: (meta && meta.engine) || null,
       },
-      view: params.view || null,
+      view: null, // a named sim: view is a KG fact; the generator fills it from the record
       params: p,
       seed,
       select: select || (meta && meta.figure) || null,
