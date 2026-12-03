@@ -25,7 +25,6 @@ from __future__ import annotations
 
 import datetime
 import hashlib
-import json
 import os
 import subprocess
 import sys
@@ -43,6 +42,7 @@ import mpmath as mp  # noqa: E402
 
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 DPS_REPORT = 85
 DPS_WORK = 115
@@ -477,7 +477,7 @@ def main() -> int:
         _WB.stamp_staleness_metadata(
             witness, script_path=__file__, engine="mpmath", q0_anchor="proton"
         )
-        out_path.write_text(json.dumps(witness, indent=2) + "\n", encoding="utf-8")
+        atomic_write_json(out_path, witness, indent=2, ensure_ascii=True)
         print(f"  witness -> {out_path.relative_to(ROOT)}  ({duration_ms} ms)")
         return 0 if all_passed else 1
 

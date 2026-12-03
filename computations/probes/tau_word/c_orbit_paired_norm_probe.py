@@ -6,6 +6,11 @@ Result: for every x0, m(Cx) <= q^4 m(x), so the orbit cannot carry the lepton hi
 The measured ratios are printed only as a comparison boundary; nothing is fitted.
 """
 import sympy as sp, mpmath as mp
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
+import _path_bridge  # noqa: E402, F401
+from q_parameter import Q_MP  # noqa: E402
 q = sp.symbols('q', positive=True); h = q - 1/q
 # [2,1] orthogonal (symmetric) form: s0 = diag(q, -1/q); s1 symmetric, eigenvalues q, -1/q, braid relation.
 S0 = sp.diag(q, -1/q)
@@ -36,7 +41,7 @@ CtC = sp.simplify(C.T*C)
 ev = [sp.simplify(e) for e in CtC.eigenvals()]
 print('eig(C^T C) on [2,1]:', ev, ' product:', sp.simplify(ev[0]*ev[1]))
 mp.mp.dps = 50
-q0 = mp.mpf('1.1099785827513808')   # proton pin (qou_substrate.constants.Q), display only
+q0 = +Q_MP   # proton pin (package constant, rounded to mp.dps), display only
 num = lambda e: mp.mpf(str(sp.N(e.subs(q, sp.Float(str(q0), 50)), 50)))
 smax = max(num(e) for e in ev); smin = min(num(e) for e in ev)
 print('q0^4 (C on [3], ratio)      =', mp.nstr(q0**4, 12))

@@ -6,9 +6,14 @@ B2 = g(2c), B3 = 2g(3c) + g(3c rho), B4 = 3g(4c) + 3g(4c rho). Candidates Q1-Q3 
 mpmath 50 digits, no float64. AME is comparison only.
 """
 import mpmath as mp
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3]))  # computations/
+import _path_bridge  # noqa: E402, F401
+from q_parameter import Q_MP  # noqa: E402
 
 mp.mp.dps = 50
-q = mp.mpf("1.109978582751380807591669")
+q = +Q_MP  # proton pin, rounded to mp.dps
 h = q - 1 / q
 m2 = q + 1 / q - 2
 qn = lambda n: (q ** n - q ** (-n)) / (q - 1 / q)

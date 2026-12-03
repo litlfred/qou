@@ -203,8 +203,13 @@ def main() -> int:
     # corpus cross-check (bond_word_options): L2(V^3), r(e) = 1/[2]
     trF = ktrace(Fw, n, q)
     L2V3 = -mp.log(ktrace(Fw * bonds["V(2)^3 [ruled B]"], n, q) / trF)
-    checks.append(("L2(V^3) = 0.0015039697629465839038 (corpus)",
-                   abs(L2V3 - mp.mpf("0.0015039697629465839038")) < mp.mpf(10) ** -18))
+    # The corpus value is READ from its producer's witness, not typed
+    # (witness-value copy ratchet): binding_single_pipeline_comparison records
+    # the bare V(2)^3 deuteron bond as ell_bond_deuteron_bare_V3.
+    _pc = json.loads((HERE.parents[1] / "binding-single-pipeline-comparison.witness.json").read_text())
+    L2V3_corpus = mp.mpf(_pc["data"]["headline"]["gg_t3_pipeline_summary"]["ell_bond_deuteron_bare_V3"])
+    checks.append(("L2(V^3) = ell_bond_deuteron_bare_V3 (corpus, binding-single-pipeline-comparison)",
+                   abs(L2V3 - L2V3_corpus) < mp.mpf(10) ** -18))
     re = ktrace(Fw * bonds["e = q - s2"], n, q) / trF
     checks.append(("r(e) = 1/[2] (corpus)", abs(re - 1 / br) < mp.mpf(10) ** -50))
 

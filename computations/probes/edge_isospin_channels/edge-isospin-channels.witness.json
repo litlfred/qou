@@ -5,7 +5,7 @@
  "checks": {
   "markov z = z_D": true,
   "Ř commutes with Δ(E), Δ(F)": true,
-  "L2(V^3) = 0.0015039697629465839038 (corpus)": true,
+  "L2(V^3) = ell_bond_deuteron_bare_V3 (corpus, binding-single-pipeline-comparison)": true,
   "r(e) = 1/[2] (corpus)": true,
   "F commutes with total Casimir": true,
   "F commutes with block projectors": true,
