@@ -7,7 +7,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T08:40:00Z
-updated_at: 2026-11-29T10:23:50Z
+updated_at: 2026-12-03T14:30:00Z
 parent: qou-5vkl
 ---
 
@@ -361,3 +361,14 @@ In-progress in Round 101 PR litlfred/qou#8450.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Read queue worked again on beans at e19a785 (main shallow since 2026-11-15).
+
+- `bean-completion-candidates.py --all --since 2026-11-15`: 5 candidates (qou-frso, qou-f64g, qou-lz8f, qou-p6tm, qou-7g4i). **0 closed.** qou-p6tm says Markov II is still open; qou-frso says the scale is not derived; qou-7g4i's Lean landed sorry-free in #10864 but was not compiled in this check; qou-f64g and qou-lz8f look done by #10867 (both gates blocking on main) but are owned by the thread fixing the red precision gates.
+- Second pass, by close condition: 119 open beans whose tail says "close when / awaiting merge / pending PR". Of the PRs they name, 11 merged; most were the 81xx-83xx batch PRs closed unmerged (#8531). **4 closed**, each on its own stated condition: qou-kb8t (#10909), qou-zspc (#10925), qou-syit (#9469), qou-lww5 (#10915).
+- Read and left open: qou-5lib, qou-y7o7, qou-iiz4 (derivation still open), qou-wg3c, qou-2k68, qou-lpio (needs a check whether #8058 drained all 9), vvcw (Lean sorry-free on main but conditional on a sign-structure class), qou-pn77 (Lean on main, one owner card on choice routing pending).
+
+Precision of the close-condition pass: 4 of 11 merged-PR hits. Still a read queue, not a close list.

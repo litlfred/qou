@@ -1,11 +1,11 @@
 ---
 # qcz14
 title: 'TIER B: achievable q-Collatz-on-QOU Lean formalization gaps'
-status: in-progress
+status: todo
 type: epic
 priority: medium
 created_at: 2026-07-25T03:10:00Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2026-12-03T14:30:00Z
 parent: b9cj
 ---
 
@@ -52,3 +52,8 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 ## 2026-11-22T21:58:00Z: applicability review — APPLIES
 
 Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Tier-B parent. B1/B2 are subsumed by #8846 (see qcz19). "Census" here is the Collatz cycle census, used as negative evidence only, not the retired knot-census selection. #8466 open, unmerged.
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25, and after this drain it has no in-progress child (qou-n4r9's only one, qou-kb8t, was closed in the same drain). Its open children are unchanged and still open. Set back to in-progress when someone picks the epic up.

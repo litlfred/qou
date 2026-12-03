@@ -1,13 +1,13 @@
 ---
 # qou-g2ph
 title: 'Two-photon model: chiral and anti-chiral q-tetrahedra glued on a shared face'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - graph-theory
 created_at: 2026-11-29T19:45:00Z
-updated_at: 2026-11-29T20:18:00Z
+updated_at: 2026-12-03T14:30:00Z
 parent: qou-tpzf
 ---
 
@@ -290,3 +290,8 @@ Lean: QOU/BringsSurface/HermitianSquarePositivity.lean.
 - **Central converse.** Already `central_iff` (#10461). The general converse (block PSD ⇒ sum of squares over ℚ(q)) needs Wedderburn surjectivity and is not attempted.
 - **Still open here.** The geometric half of the no-go in general (connectivity of new vertices through the shared face).
 - **Next.** d (local Hamiltonian vs per-generator volumes) is bean qou-n93b.
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Status in-progress -> todo. No update since 2026-11-30 or earlier and no live owner in the 2026-12-03 swarm status (/mnt/project-files/swarm-status/status.md, section 4). Not closed: the bean's own open items still stand. Nothing in the body was changed. Re-claim with `beans update <id> --status in-progress` when working it.

@@ -1,11 +1,11 @@
 ---
 # qou-ezhl
 title: Rydberg claim in shell-structure-eigenvalues-proof does not hold at q0
-status: in-progress
+status: todo
 type: bug
 priority: normal
 created_at: 2026-11-28T22:04:32Z
-updated_at: 2026-11-29T16:45:00Z
+updated_at: 2026-12-03T14:30:00Z
 parent: qou-qdpz
 ---
 
@@ -30,3 +30,8 @@ RydbergScaleDegrees.lean (sorry-free, lean-direct exit 0): the degree inputs −
 
 ## 2026-11-29 round 2 (merged in #10351, d76147237bb)
 halfTwist_eigen_of_fullTwist, doubled_degree_of_square, affine_casimir_eq_sq_iff, affine_casimir_vanishes_iff (RydbergScaleDegrees.lean). Ratio 2 is forced iff Coulomb term = square root of the kinetic full twist and s-degree = q-exponent (still a choice). The +1 in K = τ(4C+1) is the normalisation vanishing at the dot-action fixed point m = −1. Next: (i) is the half twist the unique non-central square root of the full twist per block (start V_(2,1))? (ii) a q-grading giving the kinetic element degree 2; (iii) does K ≥ 0 with equality off the dominant chamber force vanishing at m = −1. Report: /mnt/project-files/gap-drain-2026-11-29/qou-ezhl/report-round2.md.
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Status in-progress -> todo. No update since 2026-11-30 or earlier and no live owner in the 2026-12-03 swarm status (/mnt/project-files/swarm-status/status.md, section 4). Not closed: the bean's own open items still stand. Nothing in the body was changed. Re-claim with `beans update <id> --status in-progress` when working it.

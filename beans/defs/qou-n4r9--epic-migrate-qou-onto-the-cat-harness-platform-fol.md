@@ -1,14 +1,14 @@
 ---
 # qou-n4r9
 title: 'EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)'
-status: in-progress
+status: todo
 type: epic
 priority: high
 tags:
     - platform
     - migration
 created_at: 2026-09-26T11:18:14Z
-updated_at: 2026-10-04T15:10:14Z
+updated_at: 2026-12-03T14:30:00Z
 parent: qou-5vkl
 ---
 
@@ -74,3 +74,8 @@ replaces it deliberately rather than as a side effect.
 ## Reorganisation 2026-10-04
 
 Now the epic for MIG under Platform, tooling and hygiene.
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25, and after this drain it has no in-progress child (qou-n4r9's only one, qou-kb8t, was closed in the same drain). Its open children are unchanged and still open. Set back to in-progress when someone picks the epic up.

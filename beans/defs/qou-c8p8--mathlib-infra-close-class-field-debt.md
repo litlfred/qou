@@ -1,11 +1,11 @@
 ---
 # qou-c8p8
 title: 'Mathlib infra: close class field debt'
-status: in-progress
+status: todo
 type: epic
 priority: normal
 created_at: 2026-08-24T06:35:32Z
-updated_at: 2026-11-23T20:54:33Z
+updated_at: 2026-12-03T14:30:00Z
 parent: qou-rtxm
 ---
 
@@ -241,3 +241,8 @@ Uninhabited Prop class fields in Mathlib-shaped dirs: 14 / 21 -> 13 / 20 (HasArg
 ## 2026-11-23 Merge Update (Rule 13a Guard)
 
 PR #9189 (`bdb0f07969a`) and PR #9191 (`b52f24ae74`) merged onto `origin/main`; kept open per Rule 13a (`SchurElementCriterion` / `MarkovStabilization` class items & queued `#9200`).
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25, and after this drain it has no in-progress child (qou-n4r9's only one, qou-kb8t, was closed in the same drain). Its open children are unchanged and still open. Set back to in-progress when someone picks the epic up.

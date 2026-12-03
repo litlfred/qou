@@ -1,14 +1,14 @@
 ---
 # qou-syit
 title: 'unified_low_isotope_predictor: committed witness is 24.8x stale AND its refresh is blocked by the raw-float64 ratchet'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - compute-accuracy
     - reorg-2026-10-04
 created_at: 2026-08-26T16:32:15Z
-updated_at: 2026-11-27T15:16:56Z
+updated_at: 2026-12-03T14:30:00Z
 parent: qou-v2om
 ---
 
@@ -226,3 +226,8 @@ Premise check against `docs/coordination/owner-rulings.md` on main `2ae54ab40` (
 
 ## 2026-11-27 — compute-accuracy B2 (PR #9469, thread 'Fix producer provenance and precision PRs')
 The self-staleness is gone on main: 235ed5b1a7 (2026-11-24) refreshed the witness and its scriptHash 4dc8e765eb22 matches the producer. The remaining defect was 10 non-integral raw float64 fields, all B_AME_MeV (five float() casts of registry mpfs, five bare literals). PR #9469 carries them as mpf; re-run gives 0 non-integral raw floats and moves one field, 6Li err_pct, by rel 2.7e-13. Not a scorecard input. Close when #9469 merges.
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Closed as completed. The bean's own close condition ("Close when #9469 merges") is met: https://github.com/litlfred/qou/pull/9469 merged 2026-11-27T17:24:29Z. The witness self-staleness was already gone (235ed5b1a7); #9469 removed the 10 non-integral raw float64 fields.

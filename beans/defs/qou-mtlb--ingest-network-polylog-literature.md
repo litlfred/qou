@@ -1,12 +1,12 @@
 ---
 # qou-mtlb
 title: 'Ingest network/polylog literature cited in the 2026-11-30 SU(2)/A3 paste (triage row S11)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 parent: qou-mfx2
 created_at: 2026-11-30T17:20:00Z
-updated_at: 2026-11-30T19:30:00Z
+updated_at: 2026-12-03T14:30:00Z
 ---
 
 Per the 2026-11-28 cited-result ruling, ingest before use: Goncharov–Kenyon arXiv:1107.5588; Fock–Goncharov math/0311245; Keller 1102.4148; Kashaev–Korepanov–Sergeev solv-int/9801015; Bazhanov–Mangazeev–Sergeev 0801.0149; Lam–Pylyavskyy 1103.3475; Kenyon–Pemantle 1404.1354; Guttmann 1004.1435; Bloch–Kerr–Vanhove 1406.2664; Woronowicz 1987 (SU_q(2) Haar state); Koelink–Swarttouw 1994 (q-Bessel). Source: docs/external/2026-11-30-su2-lattice-network-paste-triage.md.
@@ -22,3 +22,8 @@ Per the 2026-11-28 cited-result ruling, ingest before use: Goncharov–Kenyon ar
 
 - Merged: #10514 (22-paper ingest plus Lean citations, cub_bonds, tet_bonds), #10542 (the six publisher-copyright books as `referenced` entries with no text, owner-rulings row 384), #10539 (F12c: colour measure not forced; MeV multiplier is a separate choice), #10554 (F12e: Stokes, S2, non-abelian Stokes, tower sign), #10579 (F12f: the mirror does not fix the sign), #10582 (F12g) and #10587 (F12h): slot premise C = the canonical trace tau_0 (z = 0).
 - The sections/ question for the six books is settled by row 384's default: withheld.
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Status in-progress -> todo. No update since 2026-11-30 or earlier and no live owner in the 2026-12-03 swarm status (/mnt/project-files/swarm-status/status.md, section 4). Not closed: the bean's own open items still stand. Nothing in the body was changed. Re-claim with `beans update <id> --status in-progress` when working it.

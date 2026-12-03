@@ -1,11 +1,11 @@
 ---
 # qou-1o8n
 title: 'T3: UGB Gröbner-Shirshov formalization (20 axioms + 7 sorries)'
-status: in-progress
+status: todo
 type: epic
 priority: normal
 created_at: 2026-08-03T15:06:36Z
-updated_at: 2026-11-23T17:24:44Z
+updated_at: 2026-12-03T14:30:00Z
 parent: qou-rtxm
 ---
 
@@ -34,3 +34,8 @@ General-n completeness is already on main: UGB/GrobnerShirshov/HeckeCompletion.l
 - 2026-11-22 (thread "Review Gröbner–Shirshov and braid-presentation citations"): `UGB/GrobnerShirshov/HeckeGSThree.lean` on branch `claude/hecke-gs-three-2026-11-22` (commit 9ca060901, not yet merged). Sorry-free, axioms `[propext, Classical.choice, Quot.sound]`. It proves: `IsGrobnerShirshovBasis.of_proxy` (dropping a rule that is a scalar multiple of a kept rule on the same lm preserves GS); `heckeRewritingSystem_isGrobnerShirshovBasis_iff` (the UNCOMPLETED defining relations are GS iff n ≤ 2; the refutation now covers every n ≥ 3, on σ₂σ₁σ₂σ₀); `heckeTwo_irreducible_iff` (the irreducible words of H₃ are exactly 1, σ₀, σ₁, σ₀σ₁, σ₁σ₀, σ₀σ₁σ₀); and unique normal forms for H₃. Primary source for the q-deformed type-A GS basis: Kang–Lee 2000 (J. Algebra 232) Example 1.11 and Kang–Lee–Lee–Oh 2002. Neither is held yet; see qou-qspu.
 
 2026-11-23 (WS2 consolidation): READY PR https://github.com/litlfred/qou/pull/9199 (a6ba03c5a7b) adds Kang-Lee-Lee-Oh 2002 Prop. 4.3 citation to UGB/GrobnerShirshov/HeckeCompletion.lean (verified clean with lean -DautoImplicit=false -s 65536 against rebuilt UGB cone).
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25, and after this drain it has no in-progress child (qou-n4r9's only one, qou-kb8t, was closed in the same drain). Its open children are unchanged and still open. Set back to in-progress when someone picks the epic up.
