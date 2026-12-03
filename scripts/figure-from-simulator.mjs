@@ -123,6 +123,11 @@ try {
       else console.log(`${p}: reproduced (${outSha.slice(0, 12)})`);
       continue;
     }
+    const sameFiles = JSON.stringify(rec.generator.files || {}) === JSON.stringify(files);
+    if (rec.output?.sha256 === outSha && sameFiles && rec.generatedWith) {
+      console.log(`${p}: unchanged (${outSha.slice(0, 12)}); record kept`);
+      continue;
+    }
     await writeFile(join(ROOT, rec.output.path), r.bytes);
     if (r.pdf) {
       rec.output.pdf = rec.output.path.replace(/\.svg$/, ".pdf");
