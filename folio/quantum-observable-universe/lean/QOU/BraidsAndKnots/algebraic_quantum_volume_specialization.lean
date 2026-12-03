@@ -47,7 +47,7 @@ convention-D parameter `QOU.MathlibExt.MarkovBondRule.markovZ`. -/
 theorem markovZ_mul_qtwo {R : Type*} [Field R] {q : R} (hq : q ≠ 0)
     (hq2 : q ^ 2 + 1 ≠ 0) :
     QOU.MathlibExt.MarkovBondRule.markovZ q * (q + q⁻¹) = q ^ 2 := by
-  unfold QOU.MathlibExt.MarkovBondRule.markovZ
+  rw [QOU.MathlibExt.MarkovBondRule.markovZ_eq_div]
   field_simp
 
 /-- **Conjecture (Jones route).** The substrate evaluation `Vol β` of the
