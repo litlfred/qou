@@ -1,0 +1,74 @@
+{
+  "probe": "em_energy_unit_scale_class",
+  "preregistration": "PREREGISTRATION.md (commit 65dd33654)",
+  "P2": {
+    "tr_delta": "q**3*(q**4 + 1)/(q**2 + 1)**2",
+    "tr_s0sq_s1": "q**3*(q**4 + 1)/(q**2 + 1)**2",
+    "z_tr_s0sq": "q**3*(q**4 + 1)/(q**2 + 1)**2",
+    "z_tr_s0msq": "q*(q**4 + 1)/(q**2 + 1)**2"
+  },
+  "P4_comparison_only": [
+    {
+      "unit": "m_e (CAL-1)",
+      "c": "1",
+      "dEC_MeV": "0.00347145594769",
+      "ratio_to_AME": "0.0045449803"
+    },
+    {
+      "unit": "m_e (CAL-1)",
+      "c": "q0^2",
+      "dEC_MeV": "0.00281762025306",
+      "ratio_to_AME": "0.0036889503"
+    },
+    {
+      "unit": "m_pi (CAL-3)",
+      "c": "1",
+      "dEC_MeV": "0.948167231719",
+      "ratio_to_AME": "1.2413816"
+    },
+    {
+      "unit": "m_pi (CAL-3)",
+      "c": "q0^2",
+      "dEC_MeV": "0.769583493392",
+      "ratio_to_AME": "1.007572"
+    },
+    {
+      "unit": "m_N (model)",
+      "c": "1",
+      "dEC_MeV": "6.37412311904",
+      "ratio_to_AME": "8.3452777"
+    },
+    {
+      "unit": "m_N (model)",
+      "c": "q0^2",
+      "dEC_MeV": "5.17358096036",
+      "ratio_to_AME": "6.773476"
+    }
+  ],
+  "checks": [
+    {
+      "name": "tr(\u0394) == tr(\u03c30\u00b2\u03c31)",
+      "pass": true
+    },
+    {
+      "name": "tr(\u0394) == z\u00b7tr(\u03c30\u00b2)  (\u03c0\u207a stabilised)",
+      "pass": true
+    },
+    {
+      "name": "tr(\u0394) != z\u00b7tr(\u03c30\u207b\u00b2) (\u03c0\u207b is the mirror, separated)",
+      "pass": true
+    },
+    {
+      "name": "writhe(\u0394) == writhe(\u03c30\u00b2) + 1",
+      "pass": true
+    },
+    {
+      "name": "m_e arm misses by > 100\u00d7",
+      "pass": true
+    },
+    {
+      "name": "m_pi, c = q0\u00b2: within 1 %",
+      "pass": true
+    }
+  ]
+}

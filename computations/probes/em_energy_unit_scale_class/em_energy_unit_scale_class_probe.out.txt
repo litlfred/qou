@@ -1,0 +1,21 @@
+P2  exact convention-D Markov traces
+  tr(Δ)            = q**3*(q**4 + 1)/(q**2 + 1)**2
+  tr(σ0²σ1)        = q**3*(q**4 + 1)/(q**2 + 1)**2
+  z·tr_H2(σ0²)     = q**3*(q**4 + 1)/(q**2 + 1)**2
+  z·tr_H2(σ0⁻²)    = q*(q**4 + 1)/(q**2 + 1)**2
+  [PASS] tr(Δ) == tr(σ0²σ1)
+  [PASS] tr(Δ) == z·tr(σ0²)  (π⁺ stabilised)
+  [PASS] tr(Δ) != z·tr(σ0⁻²) (π⁻ is the mirror, separated)
+  [PASS] writhe(Δ) == writhe(σ0²) + 1
+
+P4  ΔE_C(3He−3H) by unit (comparison only)
+  m_e (CAL-1)    c=1      ΔE_C =   0.0034714559 MeV   /AME = 0.00454498
+  m_e (CAL-1)    c=q0^2   ΔE_C =   0.0028176203 MeV   /AME = 0.00368895
+  m_pi (CAL-3)   c=1      ΔE_C =     0.94816723 MeV   /AME = 1.24138
+  m_pi (CAL-3)   c=q0^2   ΔE_C =     0.76958349 MeV   /AME = 1.00757
+  m_N (model)    c=1      ΔE_C =      6.3741231 MeV   /AME = 8.34528
+  m_N (model)    c=q0^2   ΔE_C =       5.173581 MeV   /AME = 6.77348
+  [PASS] m_e arm misses by > 100×
+  [PASS] m_pi, c = q0²: within 1 %
+
+6/6 checks
