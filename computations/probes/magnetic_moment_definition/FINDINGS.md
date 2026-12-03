@@ -388,3 +388,32 @@ crossing" was not the preregistered rule (the BCH second order was), and premise
 physics premise with no QOU proof. The `g_A` row is untouched (−0.51 %). Nothing is wired.
 What would make it a derivation: a QOU statement that the conserved (vector) current must be
 conjugated by exactly one crossing per strand pair while the axial current is not.
+
+## 17. Crossing-rule attempt J (`PREREGISTRATION_J_crossing_rule.md`)
+
+Producer `crossing_rule_probe.py`, output `result_J.txt`, witness `crossing-rule.witness.json`
+(exact surd at the proton pin, 60 digits; and q = 1). 5/6: prediction 2 failed, recorded.
+Premise (labelled): each channel's operator is dressed by the vertex of its own gauge boson.
+
+**Axial half: holds, from existing results.** With the weak vertex taken as the chirality
+grading `J = (s + s⁻¹)/[2]_q` (one-sided weak vertex audit, sorry-free Lean), dressing by
+`J ⊗ J` on each crossing moves `⟨M_V⟩` by exactly 0 at q = 1 and at q₀. So **if** the weak
+vertex is `J`, the axial current gets no crossing dressing. The "if" is not proved: the audit
+shows `J` is the only non-letter one-sided flip, not that it is the W vertex.
+
+**Vector half: fails.** With the photon's magnetic vertex `σ₀σ₁⁻¹ = Ř₁Ř₂⁻¹`:
+
+| placement | shift at q = 1 | shift at q₀ | `μ_p/μ_n` |
+|---|---|---|---|
+| isospin only | −2 | −2 | breaks the classical limit (prediction 2 failed) |
+| spin only | −2 | −2 | same |
+| spin and isospin (chiral) | 0 | 0.224807 | −1.42267, **2.55 %** small in magnitude |
+
+The one-factor placements move the q = 1 nucleon off −3/2, so they are excluded. The chiral
+placement keeps the classical limit but overshoots: its shift is 2.55× the needed 0.08805
+and 1.92× the one-full-crossing reading of §16 (which gave −0.43 %).
+
+Status: the crossing rule is **not proved**. One half (axial untouched) follows from the weak
+vertex being `J`, which is itself an open identification. The other half (vector dressed by
+exactly one crossing) has no derivation; the photon's own vertex gives a different, worse
+number. Nothing is wired.
