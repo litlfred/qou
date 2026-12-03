@@ -77,3 +77,6 @@ Lean gaps: conditional expectation on TLFin for (A); partition/Möbius formula f
 ## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Parent `qou-e1uf` -> `qou-dk7p`. The old parent `qou-e1uf` is a task; its parent `qou-dk7p` is the nearest epic. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.
+
+## 2026-12-03 — triage (dk7p dispatch)
+Last touched 2026-11-29, and no open PR cites it. Child qou-4r7y is advanced in PR #10949: the cumulant series sums to log τ_n(e^{tS_n}) for |t| < 1/(24eA), uniformly in n, and (1/n)·log → the slope series Σ c_r t^r/r!. Still open: (D) N_k = k·T_{2k−1}/2^{k−1} (discrete bijection / Entringer recursion), C2 (odd windows), and FMN Cor 30 as stated (cited). (D) was not attempted this session. Keep in-progress. Do not close: C1/C2 are open conjectures.

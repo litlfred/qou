@@ -20,3 +20,6 @@ Doc item 6. 26 files (QClt, Stieltjes, FrechetShohat, Plancherel asymptotics). O
 2026-11-27: PR #9817 (Hecke thread) adds a general-n Markov trace = U_q(sl2) spin-chain quantum trace over any field; use it as the state for the tr_M ClassicalClt instance.
 
 2026-11-27: step 1 landed (bcdc06363, QCltMarkovSecondMoment.lean): tau(S_n^2)=n(δε−ε²) for every MarkovTower; secondMoment_converges. Next: step 2 cluster factorisation (needs a shift map TL_k→TL_{k+m} or the concrete spin chain of PR #9817), step 3 pair count, step 4 remainder bound with [Archimedean K], step 5 instance.
+
+## 2026-12-03 — triage (dk7p dispatch)
+Class: formalize-first work, now unblocked; not done this session. The qc3e chain on main gives every ingredient for the ClassicalClt (QCltCut K A 1) instance for tr_M: kap_affine (κ_r(S_n) = n c_r + d_r), mom_two / the variance n(δε − ε²), and the moment–cumulant recursion kap. Remaining step (algebraic, over an ordered field): m_{2k}(S_n)/n^k → (2k−1)!!·v^k as a ConvergesTo cut. This holds because m_{2k} is eventually a polynomial in n of degree ≤ k whose leading coefficient comes only from pair partitions. Estimate: one Lean file of ~300–500 lines. Do not close until the instance exists. PR #10949 (qou-4r7y) gives the analytic counterpart: the log-mgf density.
