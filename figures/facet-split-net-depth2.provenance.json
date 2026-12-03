@@ -27,12 +27,8 @@
     "ref": "sim:facet-split-net",
     "title": "Facet split net",
     "path": "simulators/facet_split_net.html",
-    "commit": "7c16dd980c4f7e473e09b33ba737c40a694f1a13",
-    "uncommittedChanges": [
-      "imulators/facet_split_net.html",
-      "simulators/lib/figure-provenance.js",
-      "simulators/lib/qou-sim.js"
-    ],
+    "commit": "c4b7cd951e3becc97b8252c114a34040ce1c3f17",
+    "uncommittedChanges": [],
     "files": {
       "simulators/facet_split_net.html": "c4481bf7e8ce673880efa5d340a3186836b0bb30ab7f515accf1622f051e4cb3",
       "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
@@ -67,7 +63,7 @@
     "sha256": "dd3b3195c07e9a2f06db25080303cf01f1252a3662f1047377e0be1e62d9eef6"
   },
   "sceneUrl": "simulators/facet_split_net.html?centre=qbary&depth=2&q=1.1&view=net",
-  "generatedAt": "2026-12-03T22:24:36Z",
+  "generatedAt": "2026-12-03T22:27:20Z",
   "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 158.0.8127.36)",
-  "generatedWith": "Generated with: Facet split net (sim:facet-split-net), view net-depth-2, centre = qbary, depth = 2, q = 1.1, view = net; simulators/facet_split_net.html at 7c16dd9; no random seed; output sha256 dd3b3195c07e; 2026-12-03."
+  "generatedWith": "Generated with: Facet split net (sim:facet-split-net), view net-depth-2, centre = qbary, depth = 2, q = 1.1, view = net; simulators/facet_split_net.html at c4b7cd9; no random seed; output sha256 dd3b3195c07e; 2026-12-03."
 }
