@@ -35,4 +35,31 @@ Reaching it would need κ = 2.229 per bond, i.e. m² = 13.0 = 297.6 h².
   letter relates to the cell as a length factor (one letter = one cell), not as a decay range. No Lean class yet.
 - Probe 2 (a discrete Dirac operator whose square is L + h²) is not run: with this negative it has no target.
 
+
+
+## Conjecture class (owner chose "conjecture class", 2026-12-03)
+
+`QOU/Nuclear/CoulombCellPionEigenvalue.lean`, class `CellPionEigenvalue`, **no instance**. It carries the Hecke
+relation σ² = hσ + 1, a nonzero vector of the symmetric channel (σv = qv), and the identification σ²v = c·v. From
+these it derives c = q² (`c_eq_sq`) and the agreement with the two-step holonomy of `CellFibreSteps`
+(`agrees_with_fibre_steps`). Conditional only; no scorecard row is wired.
+
+## Labelled reading: hyperbolic q-tetrahedra (not a derivation)
+
+**Literature (context only).** Taylor–Woodward, *6j symbols for U_q(sl₂) and non-Euclidean tetrahedra*
+(arXiv:math/0305113; §9 read in the Rutgers copy, sites.math.rutgers.edu/~ctw/asym.pdf). For real
+q = exp(π/r(k)) the asymptotics of the 6j symbol with labels kj_ab are governed by the **hyperbolic** tetrahedron
+with edge lengths l_ab(k) = 2π(kj_ab + ½)/r(k) = (2kj_ab + 1)·ln q. §9 states this without proof ("identical to the
+spherical case" with sin → sinh, cos → −cosh, Vol → −Vol). Their regime is large labels with q → 1, not a fixed q
+with spin ½.
+
+**Reading.** Taking their edge formula at a single spin-½ label gives ℓ = 2 ln q and the length factor e^ℓ = q²,
+which is the same q² as the cell factor above. This uses the formula outside the regime in which it is stated, so it
+is a reading only.
+
+**Exact algebra (proved, `tetra_dihedral_qform`, generic field).** A regular tetrahedron with Gram off-diagonal
+c = cosh ℓ = (q² + q⁻²)/2 has dihedral cosine c/(2c + 1) = (q² + q⁻²)/(2(q² + 1 + q⁻²)) = [2]_{q²}/(2[3]_q), equal to
+1/3 at q = 1. At q₀ this is θ = 70.3833°, against the flat 70.5288°. The q-dependent FCC edge deficit and the
+curvature radius in edge units are a proposed probe, not run. The unit λ̄_π is not supplied by this route.
+
 No measured value is in any proof. Nothing is wired.
