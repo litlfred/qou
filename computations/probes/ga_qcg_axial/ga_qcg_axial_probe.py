@@ -87,5 +87,5 @@ out = {
 }
 p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ga-qcg-axial.witness.json")
 with open(p, "w") as fh:
-    json.dump(out, fh, indent=2); fh.write("\n")
+    json.dump(out, fh, indent=2, default=str); fh.write("\n")
 print("wrote", p)
