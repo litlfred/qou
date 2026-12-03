@@ -1771,6 +1771,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     nuc_b_1s = sum(1 for x in nuclide_records if x["b_pull"] <= mpf(1))
     nuc_b_3s = sum(1 for x in nuclide_records if x["b_pull"] <= mpf(3))
     nuc_b_w10 = sum(1 for x in nuclide_records if x["b_rel"] <= mpf("0.10"))
+    _bsigned_examples = ", ".join(
+        f"`{tag} {_fmt_fixed((x['b_pred'] - x['b_exp']) / x['b_exp'] * HUNDRED, 2, signed=True)}%`"
+        for tag, (zz, aa) in (("2H", (1, 2)), ("208Pb", (82, 208)), ("238U", (92, 238)))
+        for x in nuclide_records if x["Z"] == zz and x["A"] == aa
+    )
 
     exec_rows = [
         (
@@ -1793,7 +1798,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**`{_fmt_fixed(_mean(all_b_rels) * HUNDRED, 2)}%`** (Casimir; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['mean_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` $\\beta$-gap) | "
             f"**`{_fmt_fixed(_median(all_b_rels) * HUNDRED, 2)}%`** (Casimir; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['median_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` $\\beta$-gap) | `{_fmt_ppq(_median(all_b_rels))}` | "
             f"`{nuc_b_1s} / {len(nuclide_records)}` | `{nuc_b_3s} / {len(nuclide_records)}` | "
-            f"**`{nuc_b_w10}/{len(nuclide_records)}` (`90.9%`) $\\le 10\\%$** (`2H +2.4%`, `4He -4.0%`, `208Pb -0.6%`, `238U +3.3%`); $A \\le 4$ variants in Table 3.2a | "
+            f"**`{nuc_b_w10}/{len(nuclide_records)}` (`{_fmt_fixed(mpf(nuc_b_w10) / len(nuclide_records) * HUNDRED, 1)}%`) $\\le 10\\%$** ({_bsigned_examples}); $A \\le 4$ variants in Table 3.2a | "
             f"**Not at `1 ppQ`** | {_status('tetrahedral_3d_simplicial')} (no fitted parameter, conditional on 3-strand port cap & linear spectral measure); shell closures open |"
         ),
         (
