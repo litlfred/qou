@@ -9,17 +9,17 @@
 /* Layout: one 3D stage with a timeline under it; a side rail with the phase card, the energy curve and the word ticker. */
 :root{
   --bg:#eef1f7; --panel:#ffffff; --ink:#17213a; --dim:#5a6684; --line:#d3d9e6; --accent:#2a55c9;
-  --left:#2f6fd6; --right:#c23d8a; --s0p:#0f8f7e; --s1m:#c77a0a; --hot:#e0471f;
+  --left:#7b8499; --right:#9aa2b4; --s0p:#257de0; --s1m:#f47230; --hot:#00b894;
   --tag-proved:#0b7a4b; --tag-chosen:#a05a00; --tag-reading:#7a4fd0; --tag-mockup:#b3261e; --tag-conj:#1d6fa5;
   --display:"Space Grotesk",system-ui,sans-serif; --body:Inter,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0b1120; --panel:#131b2f; --ink:#e3e9f7; --dim:#8b97b6; --line:#27324e; --accent:#7ea2ff;
-  --left:#6fa2ff; --right:#ef6fb6; --s0p:#2fd1b8; --s1m:#f2a63a; --hot:#ff7a4a;
+  --left:#8b95ad; --right:#6c7690; --s0p:#338ced; --s1m:#e76624; --hot:#00a888;
   --tag-proved:#43c98a; --tag-chosen:#f0a83c; --tag-reading:#b39bff; --tag-mockup:#ff7a70; --tag-conj:#5fb6f0; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0b1120; --panel:#131b2f; --ink:#e3e9f7; --dim:#8b97b6; --line:#27324e; --accent:#7ea2ff;
-  --left:#6fa2ff; --right:#ef6fb6; --s0p:#2fd1b8; --s1m:#f2a63a; --hot:#ff7a4a;
+  --left:#8b95ad; --right:#6c7690; --s0p:#338ced; --s1m:#e76624; --hot:#00a888;
   --tag-proved:#43c98a; --tag-chosen:#f0a83c; --tag-reading:#b39bff; --tag-mockup:#ff7a70; --tag-conj:#5fb6f0; color-scheme:dark}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 36px}
@@ -52,6 +52,11 @@ td{padding:3px 2px;border-bottom:1px solid var(--line)}
 td:last-child{font-family:var(--mono);text-align:right}
 svg{width:100%;display:block}
 select{max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--ink);margin:8px 0 4px}
+.legend .sw{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.legend .sw.dash{border:1.5px dashed var(--dim);box-sizing:border-box}
+.chart{position:relative}.chart h3{font-size:.8rem;margin:6px 0 0;color:var(--ink);font-weight:600}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 7px;font:12px var(--mono);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12);display:none;white-space:nowrap}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.82rem;color:var(--dim)}
 </style>
 </head>
@@ -65,6 +70,13 @@ select{max-width:100%}
   <div class="main">
     <section class="panel">
       <div style="position:relative"><canvas id="stage" aria-label="3D collision storyboard"></canvas><div id="cap" style="position:absolute;left:12px;top:10px;right:12px;font-family:var(--display);font-size:1.05rem;pointer-events:none"></div><div id="cap2" style="position:absolute;left:12px;bottom:10px;right:12px;font-size:.8rem;color:var(--dim);pointer-events:none"></div></div>
+      <div class="legend" aria-label="Colour key">
+        <span><i class="sw" style="background:var(--s0p)"></i>positive fold letter σᵢ</span>
+        <span><i class="sw" style="background:var(--s1m)"></i>negative fold letter σᵢ⁻¹</span>
+        <span><i class="sw" style="background:var(--hot)"></i>current hinge</span>
+        <span><i class="sw dash"></i>dashed: conditional on C-FW1</span>
+        <span><i class="sw" style="background:var(--left)"></i>network spheres (neutral)</span>
+      </div>
       <div class="timeline">
         <button id="play">▶ Play</button>
         <input id="time" type="range" min="0" max="1000" value="0" aria-label="Storyboard time">
@@ -90,7 +102,8 @@ select{max-width:100%}
       </div>
       <div>
         <h2>Contact energy and force</h2>
-        <svg id="plot" viewBox="0 0 320 170" aria-label="U_eff and F_rebound against contact strength y"></svg>
+        <div class="chart"><h3>Effective energy U<sub>eff</sub>(y)</h3><svg id="plotU" viewBox="0 0 320 120" aria-label="U_eff against contact strength y"></svg><div class="tip" id="tipU"></div></div>
+        <div class="chart"><h3>Rebound force F(y)</h3><svg id="plotF" viewBox="0 0 320 120" aria-label="F against contact strength y"></svg><div class="tip" id="tipF"></div></div>
         <p class="sub" style="font-size:.76rem">U<sub>eff</sub>(y) = ρy²/2 − κD(y), D(y) = αy/(1+βy), F = ρy − κα/(1+βy)² from <code>electrical-collision-rewrite-bridge</code> <span class="tag t-proved">proved</span>. α, β, κ, ρ, the incoming energy and q are free symbols set to illustrative numbers <span class="tag t-mockup">not calibrated</span>.</p>
       </div>
     </aside>
@@ -231,19 +244,30 @@ function update(t){const K=fwK(),q=+$("qv").value;const ph=phaseAt(t);
   const dE=128*(q-1/q)**2/(q+1/q)**4;
   $("nums").innerHTML=[["tetrahedra open",nF],["letters read out",word.length+T("chosen","chosen")],["|det| of closure network",word.length?(d=>d===0?"0 (split link)":d)(tait(word,fwN())):"—"],["link components",word.length?comps(word,fwN()):"—"],...(isBeta()?[["step status",word.length===0?"—":word.length<=6?"proved (rule Q)":"conditional on C-FW1 · gluing is a mockup"],["decay reading","steps 7–12, only under split-vacuum; n→p is a relabel, no fold"]]:[]),
     ["hinge energy per fold ΔE(q)",dE.toFixed(4)],["contact strength y",y.toFixed(3)],["force F(y)",(F(y)).toFixed(3)+(y>0?(F(y)<0?" pull":" push"):"")]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
-  plot(y,t);$("tl").textContent=Math.round(t*100)+"%";$("ql").textContent=q.toFixed(2)}
+  curY=y;plot(y,t);$("tl").textContent=Math.round(t*100)+"%";$("ql").textContent=q.toFixed(2)}
 
-function plot(y,t){const W=320,H=170,x0=30,x1=310,ym=ymax*1.15;const X=v=>x0+(x1-x0)*v/ym;
-  const Ys=[];for(let i=0;i<=80;i++){const v=ym*i/80;Ys.push([v,U(v),F(v)])}
-  const lo=Math.min(...Ys.map(r=>Math.min(r[1],r[2]))),hi=Math.max(...Ys.map(r=>Math.max(r[1],r[2])));const Y=v=>H-18-(H-30)*(v-lo)/(hi-lo);
-  const path=k=>"M"+Ys.map(r=>X(r[0]).toFixed(1)+","+Y(r[k]).toFixed(1)).join("L");
-  $("plot").innerHTML=`<line x1="${x0}" x2="${x1}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>
-   <line x1="${X(yStar)}" x2="${X(yStar)}" y1="10" y2="${H-18}" stroke="var(--dim)" stroke-dasharray="3 3"/><text x="${X(yStar)+3}" y="20" font-size="9" fill="var(--dim)" font-family="var(--mono)">κα/ρ: F turns positive</text>
-   <path d="${path(1)}" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="${path(2)}" fill="none" stroke="var(--hot)" stroke-width="2"/>
-   <text x="${x1-4}" y="${Y(U(ym))-4}" font-size="10" text-anchor="end" fill="var(--accent)">U_eff</text><text x="${x1-4}" y="${Y(F(ym))+12}" font-size="10" text-anchor="end" fill="var(--hot)">F</text>
-   <circle cx="${X(y)}" cy="${Y(U(y))}" r="5" fill="var(--accent)"/><circle cx="${X(y)}" cy="${Y(F(y))}" r="5" fill="var(--hot)"/>
-   <text x="${x0}" y="${H-4}" font-size="9" fill="var(--dim)" font-family="var(--mono)">y = 0</text><text x="${x1}" y="${H-4}" font-size="9" text-anchor="end" fill="var(--dim)" font-family="var(--mono)">y (contact strength)</text>`}
-
+function plot(y,t){[["U",U,"U_eff"],["F",F,"F"]].forEach(([k,fn,nm])=>drawChart(k,fn,nm,y))}
+let hoverY={U:null,F:null};
+function drawChart(k,fn,nm,y){const W=320,H=120,x0=34,x1=312,top=8,bot=H-22,ym=ymax*1.15;const X=v=>x0+(x1-x0)*v/ym;
+  const Ys=[];for(let i=0;i<=120;i++){const v=ym*i/120;Ys.push([v,fn(v)])}
+  let lo=Math.min(0,...Ys.map(r=>r[1])),hi=Math.max(0,...Ys.map(r=>r[1]));const pad=(hi-lo)*.06;lo-=pad;hi+=pad;const Y=v=>bot-(bot-top)*(v-lo)/(hi-lo);
+  const d="M"+Ys.map(r=>X(r[0]).toFixed(1)+","+Y(r[1]).toFixed(1)).join("L");
+  const hy=hoverY[k];const hv=hy==null?"":`<line x1="${X(hy)}" x2="${X(hy)}" y1="${top}" y2="${bot}" stroke="var(--dim)" stroke-width="1"/><circle cx="${X(hy)}" cy="${Y(fn(hy))}" r="4" fill="var(--ink)" stroke="var(--panel)" stroke-width="2"/>`;
+  $("plot"+k).innerHTML=`<line x1="${x0}" x2="${x1}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>
+   <line x1="${x0}" x2="${x0}" y1="${top}" y2="${bot}" stroke="var(--line)"/>
+   <line x1="${X(yStar)}" x2="${X(yStar)}" y1="${top}" y2="${bot}" stroke="var(--dim)" stroke-dasharray="3 3"/>
+   ${k==="F"?`<text x="${X(yStar)+4}" y="${top+9}" font-size="9" fill="var(--dim)" font-family="var(--mono)">y* = κα/ρ: pull → push</text>`:""}
+   <text x="${x0-4}" y="${Y(0)+3}" font-size="9" text-anchor="end" fill="var(--dim)" font-family="var(--mono)">0</text>
+   <path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+   <circle cx="${X(y)}" cy="${Y(fn(y))}" r="5" fill="var(--hot)" stroke="var(--panel)" stroke-width="2"/>
+   ${hv}
+   <text x="${x0}" y="${H-6}" font-size="9" fill="var(--dim)" font-family="var(--mono)">y = 0</text><text x="${x1}" y="${H-6}" font-size="9" text-anchor="end" fill="var(--dim)" font-family="var(--mono)">contact strength y →</text>
+   <rect x="${x0}" y="${top}" width="${x1-x0}" height="${bot-top}" fill="transparent" data-k="${k}"/>`;
+  const svg=$("plot"+k),tip=$("tip"+k);svg.onpointermove=e=>{const r=svg.getBoundingClientRect();const sx=(e.clientX-r.left)*W/r.width;if(sx<x0||sx>x1){svg.onpointerleave();return}
+    hoverY[k]=Math.max(0,Math.min(ym,(sx-x0)/(x1-x0)*ym));drawChart(k,fn,nm,curY);tip.style.display="block";tip.textContent=`y ${hoverY[k].toFixed(2)} · ${nm} ${fn(hoverY[k]).toFixed(3)}`;
+    const px=e.clientX-r.left;tip.style.left=Math.min(px+10,r.width-tip.offsetWidth)+"px";tip.style.top="24px"};
+  svg.onpointerleave=()=>{hoverY[k]=null;tip.style.display="none";drawChart(k,fn,nm,curY)}}
+let curY=0;
 function resize(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(2,devicePixelRatio));cam.aspect=w/h;cam.updateProjectionMatrix()}
 function frame(){pivot.rotation.set(rotX,rotY,0);cam.position.set(0,0,9.2);cam.lookAt(0,0,0);renderer.render(scene,cam)}
 
