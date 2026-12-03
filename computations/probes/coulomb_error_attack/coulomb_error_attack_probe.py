@@ -10,6 +10,9 @@ Sections (match the preregistered expectations):
   E4  infinite FCC lattice circuit (#10871's Green's function): nearest-neighbour ratio to 1/r.
   E5  c-free ratio rho = Delta E_C(14C->14N) / Delta E_C(3H->3He) under each shape.
   E6  candidate values of the cell radius coefficient c.
+  E7  c-free ratio on every mirror pair.
+  E9  spacing d candidates; isospin-uniform placement vs Thomson.
+  E8  pressure-defined radius 1/sqrt(lambda_0) of the Dirichlet cluster; grounded circuit L_D^{-1}.
 
 AME2020 / ENSDF numbers are COMPARISONS ONLY and enter no formula. mpmath throughout.
 """
@@ -354,6 +357,108 @@ print("E7  median |rho/rho_cmp-1|", {k: s(v, 4) for k, v in med.items()}, " P1",
 for r in e7:
     print("   ", r)
 
+# ── E8 pressure-defined radius and pressure-grounded circuit (addendum, preregistered) ──
+# Graph only: A-site FCC cluster (#10871 shell ordering), unit conductance on nearest-neighbour
+# bonds, the 12 - deg missing neighbours of each site grounded. L_D = 12 I - Adj. Its ground
+# amplitude has constant quantum pressure Q = lambda_0 (Bohm balance, #10906 qp_eq_of_stationary).
+mp.mp.dps = 30
+NN = set(wf.FCC_NN_12)
+
+
+def dirichlet_L(A):
+    st = sites[:A]
+    L = mp.matrix(A, A)
+    for i in range(A):
+        L[i, i] = 12
+        for j in range(A):
+            if i != j and tuple(st[i][k] - st[j][k] for k in range(3)) in NN:
+                L[i, j] = -1
+    return L
+
+
+def lam0(A):
+    E, _ = mp.eigsy(dirichlet_L(A))
+    return min(E[i] for i in range(A))
+
+
+def thomson_idx(st, K, z):
+    """Same algorithm as #10871's thomson_ground_state, on an index kernel K."""
+    n = len(st)
+    nrm = [p[0] ** 2 + p[1] ** 2 + p[2] ** 2 for p in st]
+    if z <= 1:
+        return mpf(0)
+    if n <= 16:
+        return min(mp.fsum(K[c[a], c[b]] for a in range(z) for b in range(a + 1, z))
+                   for c in combinations(range(n), z))
+    i0, j0 = min(((i, j) for i in range(n) for j in range(i + 1, n)), key=lambda t: (K[t[0], t[1]], -nrm[t[0]]))
+    ch = {i0, j0}
+    pot = [K[i, i0] + K[i, j0] for i in range(n)]
+    while len(ch) < z:
+        nx = min((i for i in range(n) if i not in ch), key=lambda i: (pot[i], -nrm[i], i))
+        ch.add(nx)
+        for i in range(n):
+            pot[i] += K[i, nx]
+    eps = mpf(10) ** -20
+    while True:
+        best, sw = mpf(0), None
+        for u in sorted(ch):
+            for v in range(n):
+                if v in ch:
+                    continue
+                g = pot[u] - (pot[v] - K[v, u])
+                if g > best + eps:
+                    best, sw = g, (u, v)
+        if sw is None:
+            break
+        ch.remove(sw[0]); ch.add(sw[1])
+        for i in range(n):
+            pot[i] += K[i, sw[1]] - K[i, sw[0]]
+    c = sorted(ch)
+    return mp.fsum(K[c[a], c[b]] for a in range(z) for b in range(a + 1, z))
+
+
+def v2_split(A, zlo, zhi):
+    K = mp.inverse(dirichlet_L(A))
+    for i in range(A):
+        K[i, i] = 0          # pair energy only, the same convention as #10871 Thomson (self terms dropped)
+    st = sites[:A]
+    return thomson_idx(st, K, zhi) - thomson_idx(st, K, zlo)
+
+
+RQ = {}
+e8rows = []
+pairs8 = [("14C/14N", 6, 7, 14)] + [(l, a, b, A) for l, a, b, A in wf.MIRROR_PAIRS[1:]]
+for A in sorted({3} | {p[3] for p in pairs8}):
+    RQ[A] = 1 / mp.sqrt(lam0(A))
+v2_3 = v2_split(3, 1, 2)
+dev8 = {"V1_main_f": [], "V1_ball": [], "V2_grounded": []}
+for lbl, zlo, zhi, A in pairs8:
+    rc = RHO_CMP if A == 14 else bsplit(zlo, zhi, A) / base_cmp
+    pc = zhi * (zhi - 1) - zlo * (zlo - 1)
+    v1m = (pc * f_ball) / (2 * f_s) * RQ[3] / RQ[A]
+    v1b = mpf(pc) / 2 * RQ[3] / RQ[A]
+    v2 = v2_split(A, zlo, zhi) / v2_3
+    r = {"pair": lbl, "rho_cmp": s(rc), "RQ_A_over_RQ_3": s(RQ[A] / RQ[3]),
+         "A13_over_313": s((mpf(A) / 3) ** (mpf(1) / 3)),
+         "V1_main_f": s(v1m / rc), "V1_ball": s(v1b / rc), "V2_grounded": s(v2 / rc)}
+    e8rows.append(r)
+    if A != 14:
+        dev8["V1_main_f"].append(abs(v1m / rc - 1)); dev8["V1_ball"].append(abs(v1b / rc - 1))
+        dev8["V2_grounded"].append(abs(v2 / rc - 1))
+med8 = {k: median(v) for k, v in dev8.items()}
+q2 = all(mpf(r["V1_ball"]) > 1 for r in e8rows)
+q3 = all(mpf(r["V2_grounded"]) < 1 for r in e8rows)
+out["E8"] = {"lambda0_bond_units": {A: s(1 / RQ[A] ** 2) for A in RQ},
+             "R_Q_bond_units": {A: s(RQ[A]) for A in RQ},
+             "rows_rho_over_cmp": e8rows, "median_abs_dev_mirror7": {k: s(v) for k, v in med8.items()},
+             "Q1_no_c_only_ratios": True,
+             "Q1_reason": "lambda0 has units 1/(bond length)^2; MeV needs alpha hbar c / bond length, a length the graph does not fix",
+             "Q2_V1_overshoots_held": q2, "Q3_V2_undershoots_held": q3}
+print("E8  R_Q", {A: s(v, 5) for A, v in RQ.items()})
+print("E8  median", {k: s(v, 4) for k, v in med8.items()}, " Q2", q2, " Q3", q3)
+for r in e8rows:
+    print("   ", r)
+
 # ── E6 cell radius candidates ────────────────────────────────────────────────
 mp.mp.dps = DPS
 wit = json.loads((COMP / "probes" / "watson-cserti-fcc-greens-coulomb-probe.witness.json").read_text())
@@ -381,6 +486,52 @@ out["E6"] = {"c_needed_cmp": s(ratio), "candidates_c": {k: s(v) for k, v in c_ca
              "candidates_c_over_needed": {k: s(v / ratio) for k, v in c_cands.items()},
              "d_Bor_fm": s(d_bor), "forced": "none"}
 print("E6  c candidates", {k: s(v, 6) for k, v in c_cands.items()}, " needed", s(ratio, 6))
+
+# ── E9 spacing d and placement (addendum, preregistered) ─────────────────────
+mp.mp.dps = 40
+
+
+def unif_split(A, zlo, zhi, fn):
+    """Isospin-symmetric reading: every site pair carries <Q_i Q_j> = Z(Z-1)/(A(A-1))."""
+    st = sites[:A]
+    S = mp.fsum(fn(st[i][0] - st[j][0], st[i][1] - st[j][1], st[i][2] - st[j][2])
+                for i in range(A) for j in range(i + 1, A))
+    return mpf(zhi * (zhi - 1) - zlo * (zlo - 1)) / (A * (A - 1)) * S
+
+
+u3 = unif_split(3, 1, 2, pair_watson)
+e9rows, dev9 = [], []
+for lbl, zlo, zhi, A in [("14C/14N", 6, 7, 14)] + list(wf.MIRROR_PAIRS[1:]):
+    rc = RHO_CMP if A == 14 else bsplit(zlo, zhi, A) / base_cmp
+    r = unif_split(A, zlo, zhi, pair_watson) / u3 / rc
+    e9rows.append({"pair": lbl, "uniform_watson_rho_over_cmp": s(r)})
+    if A != 14:
+        dev9.append(abs(r - 1))
+med_unif = median(dev9)
+t1b = abs(med_unif - med["ball"]) < abs(med_unif - med["lattice_watson"])
+# physical energy of a D_3 displacement v: alpha hbar c * sqrt(2)/d * K(v) (r_phys = d |v| / sqrt(2))
+d_needed = {
+    "thomson_1_over_r": alpha_hc * mp.sqrt(2) * fcc_split(3, 1, 2, pair_cont) / CDE_3,
+    "thomson_watson": alpha_hc * mp.sqrt(2) * fcc_split(3, 1, 2, pair_watson) / CDE_3,
+    "uniform_watson": alpha_hc * mp.sqrt(2) * u3 / CDE_3,
+}
+d_cands = {"lambda_bar_pi": lam_pi, "d_Bor = 8 G_q hbar c/m_p": d_bor,
+           "sqrt2 d_Bor": mp.sqrt(2) * d_bor, "d_Bor q0^2 (post hoc)": d_bor * Q0 ** 2}
+d_vol_main = (mp.sqrt(2) * 4 * mp.pi / 3) ** (mpf(1) / 3) * lam_pi   # FCC cell volume = main's c=1 cell volume
+out["E9"] = {"rows": e9rows, "median_abs_dev_uniform_watson": s(med_unif),
+             "T1b_uniform_closer_to_ball_held": t1b,
+             "T1a": "Thomson forced only for a classical (definite) placement; an isospin eigenstate gives the uniform average",
+             "d_needed_fm_cmp_only": {k: s(v) for k, v in d_needed.items()},
+             "d_candidates_fm": {k: s(v) for k, v in d_cands.items()},
+             "d_candidates_over_needed_thomson_watson": {k: s(v / d_needed["thomson_watson"]) for k, v in d_cands.items()},
+             "d_volume_matched_to_main_c1_fm": s(d_vol_main),
+             "d_Bor_provenance": "8 G_q and m_p are chosen in #10871; WatsonFccThomsonBlobCoulombClass carries scale_mev as a field",
+             "T2_forced": "none"}
+print("E9  uniform median", s(med_unif, 4), " T1b", t1b)
+print("E9  d needed", {k: s(v, 6) for k, v in d_needed.items()})
+print("E9  d cands / needed", {k: s(v / d_needed["thomson_watson"], 5) for k, v in d_cands.items()})
+for r in e9rows:
+    print("   ", r)
 
 npass = sum(ok for _, ok in CHECKS)
 for name, ok in CHECKS:
