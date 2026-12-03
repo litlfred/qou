@@ -521,6 +521,26 @@
    "seconds_512": 0.0,
    "peak_rss_gb": 0.05,
    "AME_keV_comparison_only": "105284.4772"
+  },
+  {
+   "nucleus": "14C",
+   "Z": 6,
+   "N": 8,
+   "order": "ppppppnnnnnnnn",
+   "route": "sequential capture",
+   "variant": "over",
+   "sweep": "lazy_c",
+   "ratio_atom_over_free": "1.07924982075572835393677329387022654429796433689545612065383",
+   "digits_256_vs_512": "70.96",
+   "B_log_keV": "-322.414046163927630459330256438",
+   "B_diff_over_trfree_keV": "-335.027298181425695527878436432",
+   "peak_width": 16,
+   "peak_dim": 35357670,
+   "letters": 1750,
+   "seconds_256": 417.0,
+   "seconds_512": 650.7,
+   "peak_rss_gb": 11.34,
+   "AME_keV_comparison_only": "105284.4772"
   }
  ],
  "note": "PROBE, adopts nothing. AME values are comparison fields only. Values are MPFR, not certified balls; accuracy is the 256-vs-512-bit agreement plus the R1/R2 gates."
