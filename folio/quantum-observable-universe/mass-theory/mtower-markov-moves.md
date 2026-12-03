@@ -1,4 +1,4 @@
-*At convention D, $z = q^3/(q^2+1)$, $\bar z = 1/(q(q^2+1))$, $h = q - q^{-1}$:*
+*At the canonical Markov parameter $z = q^3/(q^2+1)$, $\bar z = 1/(q(q^2+1))$, $h = q - q^{-1}$:*
 
 1. *(Markov moves.) Let the star fix the generators. The move $x \mapsto x\sigma_n^{\pm 1}$, $x \in H_n$, leaves the slot ratios of $x$ unchanged and appends the ratio*
 $$

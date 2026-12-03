@@ -58,7 +58,7 @@ construction in this chapter differs from both: instead of indexing
 single-particle states by $D^j_{mm'}$ matrix entries or reading electric
 charge from external ribbon twists, it works in the finite-dimensional
 quotient $H_3(q)$ generated from the $\mathcal{O}_q(\mathrm{SU}(2))$
-braiding on $B_3$ and evaluates observables through the convention-D
+braiding on $B_3$ and evaluates observables through the canonical
 Markov trace.
 
 The braid lineage continued through division algebras. Gresnigt used

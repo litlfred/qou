@@ -5,7 +5,7 @@ $$
 t_3(z, h) = 1 + h^4 (z^2 - h z - 1), \qquad t_4(z, h) = 1 + h^4 (2 + h^2)(z^2 - h z - 1),
 $$
 with difference $t_3(z, h) - t_4(z, h) = -h^4(1 + h^2)(z^2 - h z - 1)$. In particular, both traces equal $1$ identically on the one-row Hecke quadratic locus $z^2 - h z - 1 = 0$.
-2. *Convention-D rational closed form and $h^4, h^6$ expansion.* Whenever $q, q^{-1}, z, h \in R$ satisfy $q \cdot q^{-1} = 1$, $z(q^2 + 1) = q^3$, and $h = q - q^{-1}$, the $[2]_q^2 = h^2 + 4$-cleared Hecke quadratic defect equals $(h^2 + 4)(z^2 - h z - 1) = -(3 + h^2)$, whence
+2. *Rational closed form at the canonical Markov parameter and $h^4, h^6$ expansion.* Whenever $q, q^{-1}, z, h \in R$ satisfy $q \cdot q^{-1} = 1$, $z(q^2 + 1) = q^3$, and $h = q - q^{-1}$, the $[2]_q^2 = h^2 + 4$-cleared Hecke quadratic defect equals $(h^2 + 4)(z^2 - h z - 1) = -(3 + h^2)$, whence
 $$
 (h^2 + 4)\,t_3(z, h) = 4 + h^2 - 3h^4 - h^6, \qquad (h^2 + 4)\,t_4(z, h) = 4 + h^2 - 6h^4 - 5h^6 - h^8,
 $$

@@ -5,7 +5,7 @@ $$
   \frac{1}{n\,[n]_q} = \frac{h}{n}\sum_{m \ge 0} q^{-(2m+1)n}.
 $$
 2. *The radial weights $q^{-(2m+1)}$, $m \ge 0$, sum to $1/h$.*
-3. *The convention-D Markov parameter satisfies $z = q - 1/[2]_q = q^3/(q^2+1)$.*
+3. *The canonical Markov parameter satisfies $z = q - 1/[2]_q = q^3/(q^2+1)$.*
 
 Summing (1) over $n$ first gives the product form
 

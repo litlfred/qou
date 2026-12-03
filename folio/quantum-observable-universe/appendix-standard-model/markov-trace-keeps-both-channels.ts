@@ -7,7 +7,7 @@ import { proposition } from "../../schema/builders";
  */
 export default proposition({
   label: "prop:markov-trace-keeps-both-channels",
-  title: "Convention D keeps both two-strand channels",
+  title: "The canonical Markov trace keeps both two-strand channels",
   uses: ["prop:hecke-sign-channel-is-fermi"],
   lean: {
     ref: "qou:QOU.EightfoldWay.MarkovTraceKeepsBothChannels.zD_keeps_both",
