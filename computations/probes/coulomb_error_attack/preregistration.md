@@ -187,3 +187,21 @@ isospin eigenstate in the site-symmetric orbital (E9, #10965), the expected pair
 Self-site terms are dropped (one nucleon per site), and exchange is not included.
 Predictions: (H2a) c-free ratios ρ(A)/ρ_cmp have no monotone A trend and a median within 12 % over
 the 7 mirror pairs; (H2b) the ³H absolute at d = q₀²λ̄_π is within 20 %; (H2c) d is not derived.
+
+## Addendum E12 (2026-12-03, written before E12 was computed): Pauli filling of the graph modes
+
+E11's H2 put all Z protons in the ground mode a₀ and failed (c-free ratios 1.57 → 1.95). The
+cause is that this ignores Pauli. E12 instead fills the modes a_k of the same L_D (same cluster,
+same grounding) from the bottom, two spins per mode. A degenerate level that is only partly
+filled is filled evenly across the level, the graph analogue of a closed-shell average. Mode
+amplitudes are real.
+
+Charge: per-site occupation n(i) = Σ_k n_k a_k(i)². The pair density of the Slater determinant,
+with exchange, is P(i,j) = n(i)n(j) − Σ_σ (Σ_{k∈σ} a_k(i)a_k(j))², taken for i ≠ j. With fractional
+filling the exchange term uses n_k^σ weights. E_C = αħc·(√2/d)·½·Σ_{i≠j} P(i,j)·K_ij, K the Watson
+lattice kernel. A direct-only variant (no exchange) is also reported.
+
+Not blind: ³He has Z = 2 in the ground mode with opposite spins, the same as H2, so the ³H rows
+equal E11 H2 (−26 % at d = q₀²λ̄_π, −9 % at d = λ̄_π). Predictions: (P12a) c-free ratios over the
+7 mirror pairs have a smaller median deviation than H2's 72 %, and the rise with A is weaker;
+(P12b) the median is still above 10 %, because ³H is low against the others; (P12c) d not derived.
