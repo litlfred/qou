@@ -164,6 +164,7 @@ export default chapter({
         "tannaka-krein-reconstruction",
         "substrate-parameter",
         "substrate-parameter-limits-and-lusztig",
+        "aether-parameter-formal-group",
         "q-generic-ground-ring",
         "ontological-transcription-counting-ring",
         "ontological-transcription-counting-ring-proof",
