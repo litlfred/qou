@@ -53,6 +53,7 @@
             "site:beans",
             "site:qa",
             "site:lean",
+            "site:rust-api",
             "site:realisations",
             "site:papers",
             "site:repo-files",
