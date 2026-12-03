@@ -19,9 +19,11 @@ electron. etc to be defined in lean and index."* Each names, in `definedBy`,
 the definition block that constructs it. A model term is
 
   linked        its definition block links a Lean declaration, is listed in
-                the paper's index of definitions, and `defines` the term;
-  unregistered  the block is Lean-linked and indexed but does not `defines`
-                the term, so the glossary has no entry for the word itself;
+                the paper's index of definitions, and defines the word (the
+                slug in `defines`, or the word in a `:defterm[...]`, whatever
+                its slug);
+  unregistered  the block is Lean-linked and indexed but does not define the
+                word itself;
   not-indexed   the block links Lean but is missing from the index;
   no-lean       the block links no Lean declaration, or is not a definition;
   missing       no definition block constructs it.
@@ -112,6 +114,12 @@ class Lexicon:
                     "kind": kind.group(1) if kind else None,
                     "lean": ref.group(1) if ref else None,
                     "defines": re.findall(r'"([^"]+)"', m.group(1)) if m else [],
+                    # The words the block's .md marks with :defterm, whatever slug
+                    # they carry: `:defterm[electron]{#electron-knot}` defines
+                    # the word "electron".
+                    "defterms": {x.lower() for x in re.findall(
+                        r":defterm\[([^\]]*)\]", ts.with_suffix(".md").read_text(encoding="utf-8", errors="replace")
+                        if ts.with_suffix(".md").exists() else "")},
                 }
             if not m:
                 continue
@@ -174,7 +182,11 @@ class Lexicon:
                 return "no-lean"
             if f"[{lab}]" not in self.index_text:
                 return "not-indexed"
-            return "linked" if slug in info.get("defines", []) else "unregistered"
+            t = self.model[slug]
+            words = {w.lower() for w in [t["term"], *t.get("aliases", [])]}
+            words |= {w + "s" for w in words}
+            named = slug in info.get("defines", []) or bool(words & info.get("defterms", set()))
+            return "linked" if named else "unregistered"
         if slug not in self.glossary:
             return "missing"
         return "linked" if self.lean(slug)[0] else "no-lean"
