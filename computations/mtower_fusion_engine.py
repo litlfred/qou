@@ -37,7 +37,7 @@ def set_q(q_decimal: str):
     global _Q
     _Q = arb(q_decimal)
     qint.cache_clear(); qfact.cache_clear(); sixj.cache_clear(); lam.cache_clear()
-    _ops.cache_clear(); _paths.cache_clear(); framing.cache_clear()
+    _ops.cache_clear(); _sparse_pair.cache_clear(); _paths.cache_clear(); framing.cache_clear()
 
 
 def Q():
@@ -138,9 +138,62 @@ def _ops(k: int, n: int, g: int, sign: int):
     return out
 
 
+@lru_cache(maxsize=None)
+def _sparse_pair(k: int, n: int, g: int):
+    """{J: columns [(row, rho(sigma_g)_rj, rho(sigma_g^-1)_rj)]} over the rows where either entry is not an
+    exact zero. sigma_0 is diagonal and sigma_g (g >= 1) only moves the label j_(g+1), so a column has at most
+    k + 1 entries, against d = dim M_J (d ~ 300 at k = 20, n = 4)."""
+    out = {}
+    plus, minus = _ops(k, n, g, 1), _ops(k, n, g, -1)
+    for J, Mp in plus.items():
+        Mm = minus[J]
+        d = Mp.nrows()
+        cols = []
+        for j in range(d):
+            col = []
+            for r in range(d):
+                a, b = Mp[r, j], Mm[r, j]
+                if not (a.is_exact() and a == 0 and b.is_exact() and b == 0):
+                    col.append((r, a, b))
+            cols.append(col)
+        out[J] = cols
+    return out
+
+
 def qtrace(k: int, n: int, letters):
     """Sum_J [J+1] tr_{M_J}(Prod_i L_i), letters = [(g, coeff_plus, coeff_minus)] meaning
-    coeff_plus rho(sigma_g) + coeff_minus rho(sigma_g^-1); product taken left to right."""
+    coeff_plus rho(sigma_g) + coeff_minus rho(sigma_g^-1); product taken left to right.
+
+    The running product P is kept as a list of column vectors and multiplied by each sparse letter,
+    column (P L)_j = Sum_r P_r L_rj over the <= k + 1 nonzero L_rj: cost d^2 (k + 1) per letter instead of
+    the dense d^3. Same entries L_rj = cp Op_rj + cm Om_rj as qtrace_dense; only the order of the arb
+    roundings inside each product differs (agreement is far inside the ball radii)."""
+    tot = arb(0)
+    for J, plist in _paths(k, n).items():
+        d = len(plist)
+        cols = None
+        for g, cp, cm in letters:
+            Lsp = _sparse_pair(k, n, g)[J]
+            new = []
+            for j in range(d):
+                if cols is None:
+                    v = arb_mat(d, 1)
+                    for r, a, b in Lsp[j]:
+                        v[r, 0] = a * cp + b * cm
+                else:
+                    v = None
+                    for r, a, b in Lsp[j]:
+                        t = cols[r] * (a * cp + b * cm)
+                        v = t if v is None else v + t
+                new.append(v)
+            cols = new
+        tr = arb(d) if cols is None else sum((cols[i][i, 0] for i in range(d)), arb(0))
+        tot += qint(J + 1) * tr
+    return tot
+
+
+def qtrace_dense(k: int, n: int, letters):
+    """Reference: the same trace with dense arb_mat products (the engine's original form)."""
     tot = arb(0)
     for J, plist in _paths(k, n).items():
         d = len(plist)
