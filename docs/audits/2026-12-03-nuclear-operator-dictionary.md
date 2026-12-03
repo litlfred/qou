@@ -250,3 +250,51 @@ Reading:
 
 Both models stay in the dictionary. The CSB entry of §3/§7.4 is now: **(a) zero, exact;
 (b) $h$ per crossing, spelling-dependent.** Exact values are in the witness.
+
+## 9. Spelling invariance (owner request 2026-12-03 14:02Z)
+
+Request: "Try for invariance of the spelling." Preregistration addendum E11–E14 (commit
+aef233e13). Disclosed in it: one exploratory solve of the braid relation was run before the
+addendum. Probe: [`spelling_invariance.py`](../../computations/probes/nuclear_operator_dictionary/spelling_invariance.py),
+15/16 exact, witness `spelling-invariance.witness.json`.
+
+**Ansatz.** A crossing keeps label sectors. pp and nn are scalars $a, d$. The pn/np block is
+$\begin{pmatrix}e&b\\c&f\end{pmatrix}$, and $bc\neq0$ means the crossing exchanges p and n.
+
+**One preregistered expectation failed.** E11 said the braid relation forces $ef=0$. The
+solve also has solutions with $e=f\neq0$, but in all of them $b=c=0$: the crossing then
+does not exchange p and n. The corrected statement, which passes, is: *if the crossing
+exchanges p and n ($bc\neq0$), the braid relation forces $ef=0$.* Model (b) has
+$e=-h/2$, $f=h/2$, $bc=1$. No diagonal change of basis $g\otimes g$ repairs it, so model
+(b) as written can never be independent of spelling.
+
+**Two spelling-invariant label-dependent crossings** keep pp $\mapsto q$ and nn $\mapsto 1/q$,
+which are the $T_{pp}$, $T_{nn}=T_{pp}^{-1}$ values:
+
+| | pn/np block | relation | mixed spectrum |
+|---|---|---|---|
+| (i) exchange | $\begin{pmatrix}0&[2]/2\\ [2]/2&0\end{pmatrix}$ | cubic | $\pm[2]/2$, **the same spectrum as model (b)** |
+| (ii) quadratic | $\begin{pmatrix}0&1\\-1&[2]\end{pmatrix}$ | $(\sigma-q)(\sigma-q^{-1})=0$ | $q, q^{-1}$ |
+
+So (i) has the same eigenvalues as model (b) in every sector. It rotates only the pn/np
+eigenvectors onto $pn\pm np$, and that rotation alone makes it a braid representation.
+
+**Results (E12–E14 held):**
+- (i) and (ii) satisfy the braid relation. $\sigma_0\sigma_1\sigma_0$ and $\sigma_1\sigma_0\sigma_1$
+  give equal sector traces. In model (b) they differ, by $-h^2(3q^2+1)/(4q)$ at $T_z=+1/2$.
+- One crossing gives $\chi_{pp}-\chi_{nn}=h$ in both, as in (b), but now with no
+  dependence on spelling.
+- **Mirror = bar involution.** For every tested word, the pnn sector trace equals the ppn
+  sector trace at $q\to1/q$. So charge-symmetry breaking in these models is exactly the
+  bar-odd part of a word's sector trace.
+- Not preregistered: the photon vertex and the proton core $(\sigma_0\sigma_1^{-1})^3$ have
+  **zero** mirror difference in both (i) and (ii). The electron and trefoil do not. I
+  observed this on these words only; I have not proved it.
+- Neither (i) nor (ii) commutes with isospin $\Delta(E)$. Jimbo is the only one of the four
+  that does, as it must be, since any label-dependent crossing breaks isospin.
+
+**Open.**
+- Which of (i), (ii) or another member of the $ef=0$ family is canonical. That needs a
+  derivation, not a choice made against the binding data.
+- Whether either admits a Markov trace, which would make closures invariant too.
+- A Lean statement of the braid relation for (i) and (ii).
