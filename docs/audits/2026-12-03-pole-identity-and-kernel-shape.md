@@ -101,6 +101,62 @@ candidates and these checks, not a claim that no criterion could select K1.
 charge-line monodromy t^{2Q_AQ_B} (`PairMonodromySymmetry.lean`, `HadronChargeLineCoulomb`). K6 is
 the strand-level analogue inside one nucleon. A grep for its closed form finds no earlier occurrence.
 
+## D. Does the electron couple only through EM (the Cartan part)?
+
+Owner question, 2026-12-03 13:32Z. Pre-registration `np_electron_cartan_only_preregistration.md`
+(`a9d95e97c`, before the probe). Probe and output: `np_electron_cartan_only_probe.py`, `.out.txt`.
+Exact rationals at q = 111/100 and q = 3/2. The kernel is K1, halved so that the static value is
+−1/3.
+
+**1. In the ruled hydrogen element the electron does more than EM.** The electron–quark crossing
+uses the same Jimbo Ř as quark–quark crossings, and its monodromy has an off-diagonal part:
+
+    Ř² (ud, du block) = [[1, h], [h, (q⁴ − q² + 1)/q²]],  h = q − q⁻¹.
+
+The entry h swaps the electron strand's u/d label with the quark's. That is a flavour exchange
+between a lepton and a quark, not a Coulomb coupling. It exists only because the electron strand
+carries the quark's two-state label. So the corpus does not show that nothing but EM touches the
+electron; as modelled now, it is false.
+
+**2. Making the coupling Cartan-only breaks the boundary.** Two diagonal versions were tested:
+
+- W: the Cartan factor of the R-matrix monodromy, diag(q², 1, 1, q²), with the electron traced;
+- E: the EM line, with the electron a spectator of charge −1, giving diag(t^{−4/3}, t^{2/3}) on the
+  adjacent quark (the §31 hadron charge line, t free).
+
+Both commute with K_q and the sectors, as expected. Neither satisfies the type-B relation
+T₀σT₀σ = σT₀σT₀ (at either q; for E at generic t). That matches §1 of the type-B audit: diagonal,
+non-scalar boundaries are not type-B representations of the Jimbo Ř. A Cartan-only electron is
+therefore not a pole in the type-B sense.
+
+**3. The side still matters, and not because of the electron.** V³ n − p, halved, at q = 111/100:
+
+| coupling | left | right |
+|---|---|---|
+| W (weight Cartan) | −0.344435 | −0.347761 |
+| E at t = 1 (electron fully decoupled) | −0.346478 | −0.349400 |
+| ruled pole, summed (§A, halved) | −0.347242 | −0.357155 |
+
+At t = 1 the electron does nothing at all, yet left and right still differ. The reason is the
+Jucys–Murphy chain itself: starting it at the left end (J₁ = 1, J₂ = σ₀², …) or at the right end
+(J₃ = 1, J₂ = σ₁², …) gives different elements, and the kernel K1 depends on which. So restricting the
+electron to EM cannot make the side irrelevant. The side lives in the kernel's anchoring. Only K6,
+the pair-monodromy kernel of §C, does not depend on an end; it gives the same −(q⁴+1)/(3q²) for
+every word and placement.
+
+E adds the free coupling t on top: n − p depends on t on both sides, with no corpus value for t
+(§31; §37 shows a unitary t gives no real energy).
+
+**Predictions.** 1 held. 2 held. 3 held. 4 held. 5 half held: E depends on t, but at t = 1 it equals
+the type-A value only on the left. The right-anchored chain gives a different type-A value, which is
+the finding of point 3.
+
+**Reading.** "Only EM touches the electron" is a modelling choice the corpus has not made. Making it
+would mean giving the electron strand no quark label, as in E. That removes the lepton–quark flavour
+swap and keeps the electron charge, but it is no longer a type-B boundary, and it leaves t free. It
+does not settle the side, because the side dependence sits in the JM kernel's anchoring. The one
+kernel without it is K6, which also has no word dependence. Scope (a).
+
 ## What would change these
 
 - A: a ruling or derivation of which side the electron sits on in the hydrogen element. That would
