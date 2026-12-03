@@ -21,3 +21,6 @@ Before computing, I looked for the 'coupler' the external doc named. The 9-stran
 - With C a projector onto an isospin/charge block, the answers are already on record (PR #8618: τ(J) = z_D, 1/3, 0, 1).
 - Any other C is a choice; choosing it to hit ~0.88 would be selection against the target.
 Status set to draft: blocked until the 9-strand model itself specifies a coupler element. Not closed (touches qou-99qc, open conjecture).
+
+## 2026-12-03 — Markov family classified; the needed y₃ is excluded by positivity (PR #11134)
+Lean `QBetaChiralityMarkovGap.lean` (sorry-free): for a Markov trace on H₃, (q²+1)τ(J) = 2qz+1−q²; a positive one gives τ(J) = 1 or τ(J) ≤ y_D. The needed 0.889/0.880 is in (y_D, 1), so a conditional expectation with C = 1 (Markov) can't reach it, and any blind coupler that does must give a non-Markov functional. Form A (z = 1) has y₁₁₁ < 0. Bean stays draft; qou-99qc stays open.
