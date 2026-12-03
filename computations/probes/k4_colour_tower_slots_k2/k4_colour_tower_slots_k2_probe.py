@@ -29,6 +29,10 @@ f6b_colour_tower_probe.J on k = 1, 2, 3.
 from __future__ import annotations
 
 import argparse
+import multiprocessing as mpr
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures.process import BrokenProcessPool
+import os
 import sys
 import time
 from functools import lru_cache
@@ -316,12 +320,17 @@ def make_slot_k_engine(q: mp.mpf):
         return out
 
     def step_core_blocks(k: int, n: int, init_mats, core_letters):
+        return dict(iter_core_blocks(k, n, init_mats, core_letters))
+
+    def iter_core_blocks(k: int, n: int, init_mats, core_letters):
+        """Yield (block key, P) one block at a time, in the order step_core_blocks
+        stores them. Only one block's matrix is alive at a time, which keeps the
+        peak memory of a large sector near its largest block."""
         blocks, _idx, _mg, _jv = core_blocks_meta(k, n)
         op_seq = [
             core_op_letter_fixed(k, n, g, mp.nstr(cp, WORK_DPS), mp.nstr(cm, WORK_DPS))
             for g, cp, cm in core_letters
         ]
-        mats = {}
         for key, plist in blocks.items():
             d_dim = len(plist)
             if init_mats is None:
@@ -355,8 +364,8 @@ def make_slot_k_engine(q: mp.mpf):
                             for row in range(d_dim)
                         ])
                 P = newP
-            mats[key] = P
-        return mats
+            yield key, P
+            del P
 
     def build_left_boundary(k: int, blk0_word):
         """U^(0)_{p2}[p1_row, p1_col] and Q^(0)_{p2} = (U^(0))^T U^(0) on generators {0, 1}."""
@@ -450,6 +459,11 @@ def make_slot_k_engine(q: mp.mpf):
         return UR, QR
 
     core_prefix_cache: dict = {}
+    # The prefix cache keeps every block of a shared core prefix alive (about
+    # 3.5 GB at k = 2, n = 12). Worker processes turn it off and apply the whole
+    # core word block by block instead: the same integer steps in the same order,
+    # so the same values, with only one block (at most 2751 x 2751) in memory.
+    factored_opts = {"prefix_cache": True}
     factored_cache: dict = {}
 
     def sector_data_factored(k: int, n: int, blk0_word, blk_last_word, core_word, prefix_len: int = 0):
@@ -470,13 +484,13 @@ def make_slot_k_engine(q: mp.mpf):
         blocks, _idx, m_groups, j_vals = core_blocks_meta(k, n)
         c_letters = hecke_coeffs(k, core_word)
 
-        if 0 < prefix_len < len(c_letters):
+        if 0 < prefix_len < len(c_letters) and factored_opts["prefix_cache"]:
             psig = (k, n, tuple((mp.nstr(d, WORK_DPS - 5), int(g)) for _c, d, g in core_word[:prefix_len]))
             if psig not in core_prefix_cache:
                 core_prefix_cache[psig] = step_core_blocks(k, n, None, c_letters[:prefix_len])
-            core_mats = step_core_blocks(k, n, core_prefix_cache[psig], c_letters[prefix_len:])
+            core_mats = iter_core_blocks(k, n, core_prefix_cache[psig], c_letters[prefix_len:])
         else:
-            core_mats = step_core_blocks(k, n, None, c_letters)
+            core_mats = iter_core_blocks(k, n, None, c_letters)
 
         U0, Q0_diag = build_left_boundary(k, blk0_word)
         UR, QR = build_right_boundary(k, n, blk_last_word, j_vals)
@@ -485,7 +499,7 @@ def make_slot_k_engine(q: mp.mpf):
         tr_w = {J: mp.mpf(0) for J in j_vals}
         tr_dw = {J: mp.mpf(0) for J in j_vals}
 
-        for (p1, pn2), P in core_mats.items():
+        for (p1, pn2), P in core_mats:
             plist = blocks[(p1, pn2)]
             d_blk = len(plist)
             j_adm = [J for J in j_vals if _tri(pn2, k, J)]
@@ -524,6 +538,8 @@ def make_slot_k_engine(q: mp.mpf):
                         g_sub[(e1, e2)] = g_sub.get((e1, e2), 0) + s12
                         g_sub[(e2, e1)] = g_sub.get((e2, e1), 0) + s12
 
+            del P  # drop this block before the generator builds the next one
+
             # 2. Contract tiny (m0, m_last) accumulators with U0/UR and Q0/QR for each admissible J
             for (m0, m_last), t_sub in trace_acc.items():
                 u0_val = U0[m0][p1]
@@ -547,6 +563,22 @@ def make_slot_k_engine(q: mp.mpf):
         factored_cache[sig] = val
         return val
 
+    # Exposed so main() can fill the cache from worker processes. A cached entry
+    # holds exactly what the serial call would compute: same arithmetic, same order.
+    sector_data_factored.cache = factored_cache
+    sector_data_factored.opts = factored_opts
+
+    def factored_sig(k: int, n: int, blk0_word, blk_last_word, core_word):
+        return (
+            k,
+            n,
+            tuple((mp.nstr(d, WORK_DPS - 5), int(g)) for _c, d, g in blk0_word),
+            tuple((mp.nstr(d, WORK_DPS - 5), int(g)) for _c, d, g in blk_last_word),
+            tuple((mp.nstr(d, WORK_DPS - 5), int(g)) for _c, d, g in core_word),
+        )
+
+    sector_data_factored.sig = factored_sig
+
     return qint, qfact, ops_full_sparse, sector_data_unfactored, sector_data_factored
 
 
@@ -556,6 +588,24 @@ def transported_G3(i: int, j: int, variant: str, h: mp.mpf) -> list:
     up, down = ((one, zero), (one, -h)) if variant == "over" else ((one, -h), (one, zero))
     g3 = [(one, zero, 3 * j - 1), (one, -h, 3 * j)] * 3
     return [(up[0], up[1], g) for g in gens] + g3 + [(down[0], down[1], g) for g in reversed(gens)]
+
+
+# Filled by main() before the worker pool forks; each worker reads its task
+# from here by index, so only an int crosses the process boundary going out.
+_FACTORED_TASKS: list = []
+_FACTORED_FN = None
+
+
+def _factored_task(i: int):
+    # One task is one sector. Workers skip the prefix cache (see factored_opts).
+    _FACTORED_FN.opts["prefix_cache"] = False
+    out = []
+    for j, (k, n, b0, bl, cw, pl) in _FACTORED_TASKS[i]:
+        t0 = time.time()
+        log(f"  [pid {os.getpid()}] start sector k={k} n={n} letters={len(cw)}")
+        val = _FACTORED_FN(k, n, b0, bl, cw, prefix_len=pl)
+        out.append((j, val, time.time() - t0))
+    return out
 
 
 def build_factored_word(order: list[str], bonds: list[tuple[int, int]], variant: str, cell: str, wp, wn, wg, h: mp.mpf, shared_bond_prefix: int = 0):
@@ -713,6 +763,56 @@ def main() -> int:
             ("4He", ["p", "p", "n", "n"], "K_4", 6, 3, "D+D pairing a", ROUTES_HE4["D+D pairing a"], "under", 2, "G", (1, 2)),
             ("4He", ["p", "p", "n", "n"], "K_4", 6, 3, "3H+p", ROUTES_HE4["3H+p"], "over", 1, "G", (1, 2)),
         ]
+
+    # --- Parallel prefill of the boundary-factored sectors ---
+    # Every (config, k) sector is independent. Compute them in forked workers,
+    # largest first, and seed the cache; the serial loops below then read the
+    # cache. Each worker runs the same code at the same precision, so the values
+    # are bit-identical to a serial run. QOU_K4_PROCS=1 keeps it serial.
+    global _FACTORED_FN
+    tasks = []
+    for _nuc, order, _g, _e, _b1, _r, bonds, variant, sh_pref, cell, k_list in configs:
+        v_arg = "over" if variant == "-" else variant
+        _fw, b0_w, bl_w, cw, pl = build_factored_word(order, bonds, v_arg, cell, wp_90, wn_90, wg_90, h, shared_bond_prefix=sh_pref)
+        for k in k_list:
+            tasks.append((k, 3 * len(order), b0_w, bl_w, cw, pl))
+    if args.max_a >= 4:
+        for bonds_x in (
+            [(0, 1), (1, 2), (0, 2), (0, 1), (1, 3), (0, 3), (0, 2), (2, 3), (0, 3), (1, 2), (2, 3), (1, 3)],
+            [(1, 2), (0, 1), (0, 1), (1, 3), (1, 3), (0, 2), (0, 2), (2, 3), (2, 3)],
+        ):
+            _fw, b0_w, bl_w, cw, pl = build_factored_word(["p", "p", "n", "n"], bonds_x, "over", "G", wp_90, wn_90, wg_90, h, shared_bond_prefix=0)
+            tasks.append((1, 12, b0_w, bl_w, cw, pl))
+    fcache, fsig = sector_data_factored.cache, sector_data_factored.sig
+    seen, todo = set(), []
+    for t in tasks:
+        sg = fsig(t[0], t[1], t[2], t[3], t[4])
+        if sg not in fcache and sg not in seen:
+            seen.add(sg)
+            todo.append(t)
+    groups: dict = {}
+    for j, t in enumerate(todo):
+        k, n, _b0, _bl, cw, pl = t
+        groups.setdefault(j, []).append((j, t))
+    glist = sorted(groups.values(), key=lambda g: sum(t[1] ** 2 * t[0] ** 3 for _j, t in g), reverse=True)
+    # Default 3 processes. A worker killed for memory would hang
+    # multiprocessing.Pool, so use an executor, which raises instead; any sector
+    # it did not finish is then computed by the serial loop below.
+    nproc = int(os.environ.get("QOU_K4_PROCS", "3"))
+    if nproc > 1 and len(glist) > 1:
+        _FACTORED_TASKS[:] = glist
+        _FACTORED_FN = sector_data_factored
+        try:
+            with ProcessPoolExecutor(min(nproc, len(glist)), mp_context=mpr.get_context("fork")) as ex:
+                for fut in as_completed([ex.submit(_factored_task, i) for i in range(len(glist))]):
+                    for j, val, dt in fut.result():
+                        t = todo[j]
+                        fcache[fsig(t[0], t[1], t[2], t[3], t[4])] = val
+                        log(f"  sector k={t[0]} n={t[1]} letters={len(t[4])} done in {dt:.1f}s")
+        except BrokenProcessPool:
+            log("  a worker died (probably out of memory); the rest run serially")
+        _FACTORED_TASKS.clear()
+    log(f"Prefilled {len(todo)} factored sectors on {min(nproc, max(len(glist), 1))} processes (QOU_K4_PROCS)")
 
     slot_results = []
     deuteron_slot: dict[tuple[str, int, str], mp.mpf] = {}
