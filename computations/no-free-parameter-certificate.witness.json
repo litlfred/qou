@@ -64,30 +64,12 @@
           {
             "adjudicated_free": "A_omega = 3 is the GGM literature value of a Stokes datum, imported rather than derived. QOU/QBeta/AfreeThetaConstraint.lean proves (sorry-free) that the T4/T5 channel has two anchor equations in three unknowns, so A_omega is a genuine free parameter pinned only by a one-sided A >= 2.05; ratio_attained constructs an admissible A for every target ratio. It is NOT a rep dimension, group order, exponent or index, so the small-int whitelist must not wave it through.",
             "module": "qbeta_t4_stokes3_crux_probe",
-            "line": 61,
+            "line": 60,
             "value": 3,
             "assigned_to": "A_omega",
             "class": "UNTRACEABLE",
             "verdict": null,
             "source": "A_omega = 3"
-          },
-          {
-            "module": "qbeta_t4_stokes3_crux_probe",
-            "line": 88,
-            "value": 180,
-            "assigned_to": "results",
-            "class": "UNTRACEABLE",
-            "verdict": null,
-            "source": "\"theta_deg\": mp.nstr(theta_muon * 180 / mp.pi, 12),"
-          },
-          {
-            "module": "qbeta_t4_stokes3_crux_probe",
-            "line": 98,
-            "value": 180,
-            "assigned_to": "results",
-            "class": "UNTRACEABLE",
-            "verdict": null,
-            "source": "\"theta_deg\": mp.nstr(theta_proton * 180 / mp.pi, 12),"
           }
         ]
       }
@@ -97,46 +79,28 @@
       "unresolved_imports": 0,
       "unit_or_structural_floats": 28,
       "adjudicated_legit": 0,
-      "untraceable": 3
+      "untraceable": 1
     },
     "untraceable": [
       {
         "adjudicated_free": "A_omega = 3 is the GGM literature value of a Stokes datum, imported rather than derived. QOU/QBeta/AfreeThetaConstraint.lean proves (sorry-free) that the T4/T5 channel has two anchor equations in three unknowns, so A_omega is a genuine free parameter pinned only by a one-sided A >= 2.05; ratio_attained constructs an admissible A for every target ratio. It is NOT a rep dimension, group order, exponent or index, so the small-int whitelist must not wave it through.",
         "module": "qbeta_t4_stokes3_crux_probe",
-        "line": 61,
+        "line": 60,
         "value": 3,
         "assigned_to": "A_omega",
         "class": "UNTRACEABLE",
         "verdict": null,
         "source": "A_omega = 3"
-      },
-      {
-        "module": "qbeta_t4_stokes3_crux_probe",
-        "line": 88,
-        "value": 180,
-        "assigned_to": "results",
-        "class": "UNTRACEABLE",
-        "verdict": null,
-        "source": "\"theta_deg\": mp.nstr(theta_muon * 180 / mp.pi, 12),"
-      },
-      {
-        "module": "qbeta_t4_stokes3_crux_probe",
-        "line": 98,
-        "value": 180,
-        "assigned_to": "results",
-        "class": "UNTRACEABLE",
-        "verdict": null,
-        "source": "\"theta_deg\": mp.nstr(theta_proton * 180 / mp.pi, 12),"
       }
     ],
     "adjudicated": []
   },
   "scriptFile": "no_free_parameter_certificate.py",
   "scriptHash": "3c6b46da0fb6",
-  "scriptCommitSha": "907be05c023b7eb04ea84f8646997977f020bc7d",
-  "commitSha": "eac347feb075d6298a697ad0cb450143c2f72a29",
+  "scriptCommitSha": "4368f190768ffff142d30a9a01fc47befb68ba1c",
+  "commitSha": "e78fcf72cf2a10d34f0c07635a9affb64e504bc8",
   "engine": "python",
-  "computedAt": "2026-12-03T13:35:17.778928+00:00",
+  "computedAt": "2026-11-21T04:45:02.176769+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
