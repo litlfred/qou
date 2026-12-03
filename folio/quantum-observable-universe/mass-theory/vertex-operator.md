@@ -6,7 +6,7 @@ $$
   V = \bigoplus_{n \geq 0} V_n, \qquad V_n = A_n = J^n(A_0),
 $$
 
-where $A_0 = \mathcal{O}(\mathrm{SU}_q(2))$ and $J^n$ is the $n$-th jet prolongation. The grading $n$ is the conformal weight, defined as the eigenvalue of the zero-mode Reeb charge operator $L_0 = \xi_q^{(0)}$.
+where $A_0 = \mathcal{O}(\mathrm{SU}_q(2))$ and $J^n$ is the $n$-th jet prolongation. The grading $n$ is the conformal weight, defined as the eigenvalue of the zero-mode Reeb charge operator $L_0 = \xi_q^{(0)}$, the weight derivation of the grading; its eigenvalue is the charge in the reading of the [charge circle](#def:reeb-charge-circle).
 
 The map $Y \colon V \longrightarrow (\mathrm{End}V)[\![z, z^{-1}]\!]$ assigns to each state $a \in V_n$ the **vertex operator**:
 
