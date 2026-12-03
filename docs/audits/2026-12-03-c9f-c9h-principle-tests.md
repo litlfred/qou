@@ -69,4 +69,4 @@ C9-F: open. C9-H: open. Their conjunction is refuted under H1. No row is rewired
 
 ## Lean verification
 
-See the PR body for the exact command and exit status.
+`lean -DautoImplicit=false -s 65536` on `NineStrandC9Principles.lean`, exit 0, against the restored cache (import cone of 25 modules rebuilt by `scripts/lean-direct-cone.sh`, 0 errors). `#print axioms` on the four main theorems shows `propext`, `Quot.sound` and, for two of them, `Classical.choice`; no `sorryAx`. The file contains no `sorry`. Probe: `python3 computations/probes/nine_strand_c9fh_principles/c9fh_principles_probe.py` (sympy and mpmath, about 2 s). `precision-gates.sh` was not run (the probe uses no float arithmetic).
