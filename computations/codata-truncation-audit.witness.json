@@ -1,31 +1,31 @@
 {
   "engine": "python-stdlib",
-  "computedAt": "2026-11-28T21:45:24.392825+00:00",
+  "computedAt": "2026-12-03T19:24:11.203399+00:00",
   "computation": "codata-truncation-audit",
   "scriptFile": "codata_truncation_audit.py",
   "description": "Hand-typed CODATA/substrate constants that are a short prefix of the canonical value, and so compute a different number. Separates that class from exact duplication, which is qou-46ke's original and much larger scope. Canonical values are read from codata_constants / q_parameter at run time, never typed here.",
   "min_shared_digits": 6,
-  "truncated_total": 97,
-  "truncated_files": 86,
-  "divergent_total": 77,
-  "divergent_files": 64,
+  "truncated_total": 95,
+  "truncated_files": 85,
+  "divergent_total": 75,
+  "divergent_files": 62,
   "rounded_total": 11,
   "rounded_files": 10,
-  "blocking_total": 185,
+  "blocking_total": 181,
   "by_constant": {
     "m_e": 12,
-    "q0": 64,
-    "q0_muon": 49,
+    "q0": 63,
+    "q0_muon": 48,
     "q0_muon_live": 10,
-    "B_2H": 18,
+    "B_2H": 17,
     "B_3H": 4,
-    "B_4He": 12,
+    "B_4He": 11,
     "B_3He": 4,
     "m_p": 10,
     "m_mu": 1,
     "m_n": 1
   },
-  "exact_duplicates": 334,
+  "exact_duplicates": 352,
   "declared_intentional": 1,
   "findings": [
     {
@@ -200,24 +200,6 @@
       "use_instead": "codata_constants.AME_B_DEUTERON_MEV_VALIDATION"
     },
     {
-      "file": "computations/binding_n3_forcing_probe.py",
-      "line": 56,
-      "constant": "B_2H",
-      "literal": "2.224566",
-      "canonical": "2.2245662",
-      "verdict": "TRUNCATED",
-      "use_instead": "codata_constants.AME_B_DEUTERON_MEV_VALIDATION"
-    },
-    {
-      "file": "computations/binding_n3_forcing_probe.py",
-      "line": 57,
-      "constant": "B_4He",
-      "literal": "28.295661",
-      "canonical": "28.2956624",
-      "verdict": "DIVERGENT",
-      "use_instead": "codata_constants.AME_B_HE4_MEV_VALIDATION"
-    },
-    {
       "file": "computations/binding_row_length_stratification.py",
       "line": 51,
       "constant": "B_2H",
@@ -246,16 +228,7 @@
     },
     {
       "file": "computations/brng_hbarq2_saturation_genericity_probe.py",
-      "line": 30,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/brng_hbarq2_saturation_genericity_probe.py",
-      "line": 40,
+      "line": 44,
       "constant": "B_2H",
       "literal": "2.224566",
       "canonical": "2.2245662",
@@ -264,7 +237,7 @@
     },
     {
       "file": "computations/brng_hbarq2_saturation_genericity_probe.py",
-      "line": 41,
+      "line": 45,
       "constant": "B_4He",
       "literal": "28.295674",
       "canonical": "28.2956624",
@@ -760,15 +733,6 @@
     {
       "file": "computations/probes/keystone_framing_is_phase.py",
       "line": 54,
-      "constant": "q0_muon",
-      "literal": "1.1099785955541805",
-      "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
-      "verdict": "DIVERGENT",
-      "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
-    },
-    {
-      "file": "computations/probes/metallic_silver_coincidence_weighting_probe.py",
-      "line": 181,
       "constant": "q0_muon",
       "literal": "1.1099785955541805",
       "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
@@ -1281,7 +1245,7 @@
     },
     {
       "file": "computations/qbeta/qbeta_hoefsmit_chi_cross_anchor_stage_b_unblocked_probe.py",
-      "line": 106,
+      "line": 111,
       "constant": "q0",
       "literal": "1.10997858",
       "canonical": "1.1099785827513808075916690956107688798744991218736",
@@ -1695,8 +1659,8 @@
     }
   ],
   "scriptHash": "a68397977099",
-  "scriptCommitSha": "ca4360044b50340702c59c2bf527fe754599c076",
-  "commitSha": "622d65b23de5cf9dd5d1beea3a079de0d144ee77",
+  "scriptCommitSha": "24a2a1b2c9e0791f60dd36575164330b9c0a626e",
+  "commitSha": "d9f40a348befd690a160d6c4d1808023f4a0e521",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

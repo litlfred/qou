@@ -3014,6 +3014,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gresnigt2018" },
   { id: "chester-arsiwalla-kauffman-2025" },
   { id: "letzter2001" },
+  { id: "heckman-opdam1987" },
+  { id: "koornwinder1984jacobi" },
+  { id: "cherednik1995" },
+  { id: "kolb2014" },
   { id: "balagovic-kolb-2015" },
   // 2026-11-22: knotted-particles-history bibliographic review (ported from PR #9095).
   { id: "kauffman-lomonaco-2016" },

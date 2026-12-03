@@ -237,6 +237,7 @@ export default chapter({
         "bring-spectral-sunset-selection-proof",
         "bring-discrete-sunset",
         "bring-discrete-sunset-proof",
+        "bring-heat-trace-remark",
         "bring-orbifold-signatures",
         "bring-orbifold-signatures-proof",
         "photon-filtration-depth-bounds",

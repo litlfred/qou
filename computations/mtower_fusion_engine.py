@@ -37,7 +37,7 @@ def set_q(q_decimal: str):
     global _Q
     _Q = arb(q_decimal)
     qint.cache_clear(); qfact.cache_clear(); sixj.cache_clear(); lam.cache_clear()
-    _ops.cache_clear(); _sparse_pair.cache_clear(); _paths.cache_clear(); framing.cache_clear()
+    _ops.cache_clear(); _local.cache_clear(); _sparse_pair.cache_clear(); _paths.cache_clear(); framing.cache_clear()
 
 
 def Q():
@@ -105,6 +105,32 @@ def _paths(k: int, n: int):
 
 
 @lru_cache(maxsize=None)
+def _local(k: int, a: int, Jr: int, sign: int):
+    """The recoupled braiding on one label, U diag(lambda) U^T, as {e: [(e2, value)]}.
+
+    It depends only on (k, a = j_g, Jr = j_(g+2), sign), not on the rest of the path, so it is built once per
+    block instead of once per path. Same arithmetic, in the same order, as the per-path loop it replaces
+    (verified bit-identical; /mnt/project-files/dispersion-audit, round 4)."""
+    es = [e for e in range(abs(a - k), a + k + 1, 2) if _tri(e, k, Jr)]
+    ph = -1 if ((a + 2 * k + Jr) // 2) % 2 else 1
+    cs = [c for c in range(0, 2 * k + 1, 2) if _tri(a, c, Jr)]
+    U = {e: [ph * (qint(e + 1) * qint(c + 1)).sqrt() * sixj(a, k, e, k, Jr, c) for c in cs] for e in es}
+    lv = [lam(k, c, sign) for c in cs]
+    out = {}
+    for e in es:
+        u0 = U[e]
+        row = []
+        for e2 in es:
+            u1 = U[e2]
+            val = arb(0)
+            for i in range(len(cs)):
+                val += u1[i] * lv[i] * u0[i]
+            row.append((e2, val))
+        out[e] = row
+    return out
+
+
+@lru_cache(maxsize=None)
 def _ops(k: int, n: int, g: int, sign: int):
     """{J: dense arb_mat of rho(sigma_g^sign) on M_J}."""
     out = {}
@@ -119,20 +145,10 @@ def _ops(k: int, n: int, g: int, sign: int):
             for i, p in enumerate(plist):
                 a, e, Jr = p[g - 1], p[g], p[g + 1]
                 # every e' with (a, e', Jr) admissible: same path except label g
-                for e2 in range(abs(a - k), a + k + 1, 2):
-                    if not _tri(e2, k, Jr):
-                        continue
+                for e2, val in _local(k, a, Jr, sign)[e]:
                     p2 = p[:g] + (e2,) + p[g + 1:]
                     if p2 not in idx:
                         continue
-                    val = arb(0)
-                    for c in range(0, 2 * k + 1, 2):
-                        if not _tri(a, c, Jr):
-                            continue
-                        ph = -1 if ((a + 2 * k + Jr) // 2) % 2 else 1
-                        u1 = ph * (qint(e2 + 1) * qint(c + 1)).sqrt() * sixj(a, k, e2, k, Jr, c)
-                        u0 = ph * (qint(e + 1) * qint(c + 1)).sqrt() * sixj(a, k, e, k, Jr, c)
-                        val += u1 * lam(k, c, sign) * u0
                     Mx[idx[p2], i] = val
         out[J] = Mx
     return out
