@@ -111,4 +111,18 @@ theorem productDefect_eq_zero_of_variance_zero (hz : z ^ 2 = h * z + 1)
     rw [pow_succ, ← e]
     ring
 
+/-- **The pair cumulant does not see an untouched block below the bonds.** If the free word is
+    `X · Y₀↑ᵐ` with `X ∈ H_m`, and each bond insertion changes only the shifted block
+    (`X · Y_U↑ᵐ`), then the multiplicative pair cumulant
+    `tr(X Y_ab↑) tr(X Y₀↑) / (tr(X Y_a↑) tr(X Y_b↑))` equals the same cumulant computed on the
+    block alone, `tr(Y_ab) tr(Y₀) / (tr(Y_a) tr(Y_b))`. Stated division-free. -/
+theorem pairCumulant_local (m : ℕ) {X : HeckeTower R h} (hX : X ∈ twH h m)
+    (Y0 Ya Yb Yab : HeckeTower R h) :
+    towerTr z h (X * shift h m Yab) * towerTr z h (X * shift h m Y0)
+        * (towerTr z h Ya * towerTr z h Yb)
+      = towerTr z h (X * shift h m Ya) * towerTr z h (X * shift h m Yb)
+        * (towerTr z h Yab * towerTr z h Y0) := by
+  simp only [towerTr_disjoint z h m hX]
+  ring
+
 end QOU.SequentialCapture

@@ -12,7 +12,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-03",
-      body: "Proved in Lean, over any commutative ring: `towerTr_sq_sub_sq` (tr(σ²) − tr(σ)² = 1 + hz − z² on the tower; the H₂ case is `ocneanuTrace_mul_defect`), `towerTr_mul_of_variance_zero` (the trace is multiplicative when z² = hz + 1) and `productDefect_eq_zero_of_variance_zero`. Not in Lean: the polynomial divisibility of the defect by 1 + hz − z², and the leading coefficient m·h⁶ of the quotient; both are exact checks in `sequential_capture_variance_probe.py`. No bound on the quotient at all orders is claimed. Issue #11084.",
+      body: "Proved in Lean, over any commutative ring: `towerTr_sq_sub_sq` (tr(σ²) − tr(σ)² = 1 + hz − z² on the tower; the H₂ case is `ocneanuTrace_mul_defect`), `towerTr_mul_of_variance_zero` (the trace is multiplicative when z² = hz + 1) and `productDefect_eq_zero_of_variance_zero`; `pairCumulant_local` proves the pair cumulant is unchanged by an untouched block of strands below the bonds (locality for an appended nucleon; locality across an untouched intermediate nucleon is measured exactly at A ≤ 4 in `sequential_capture_locality_probe.py`, not proved). Not in Lean: the polynomial divisibility of the defect by 1 + hz − z², and the leading coefficient m·h⁶ of the quotient; both are exact checks in `sequential_capture_variance_probe.py`. No bound on the quotient at all orders is claimed. Issue #11084.",
     },
   ],
   uses: ["prop:markov-trace-hecke-functional", "prop:light-nuclei-a2-bond-tail"],
