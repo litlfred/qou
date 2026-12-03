@@ -212,7 +212,7 @@ def main() -> int:
             "B_split_over_bonded_weight": mp.nstr(bs_w / mp.mpf(bonded[A][1]), 10),
         }
         out["T1"][f"A={A}"] = row
-        print(A, json.dumps(row), f"{time.monotonic()-t0:.1f}s", flush=True)
+        print(A, json.dumps(row, default=str), f"{time.monotonic()-t0:.1f}s", flush=True)
 
     # T2: arithmetic on witness values
     t3d = json.loads((REPO / "computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json").read_text())
@@ -233,7 +233,7 @@ def main() -> int:
             r[f"fullword_{arm}_rel_err_vs_AME"] = mp.nstr(b / ame[nuc] - 1, 6)
         r["table_rel_err_vs_AME"] = mp.nstr(mp.mpf(z["B_pred_MeV"]) / ame[nuc] - 1, 6)
         out["T2"][nuc] = r
-        print(nuc, json.dumps(r))
+        print(nuc, json.dumps(r, default=str))
     # T3 (POST-REGISTRATION follow-up, not preregistered): the table's isospin ratio
     # w_like/w_pn = B(chain, J>=2 even)/B(chain, J even) with and without the zero point.
     w2 = lambda j: one if (j >= 2 and j % 2 == 0) else mp.mpf(0)
@@ -250,9 +250,11 @@ def main() -> int:
     out["T3_post_registration"]["w_like_over_pn_table"] = mp.nstr(t3["like_w2"][0] / t3["pn_w0"][0], 15)
     out["T3_post_registration"]["w_like_over_pn_zero_point_removed"] = mp.nstr(
         (t3["like_w2"][0] - t3["like_w2"][1]) / (t3["pn_w0"][0] - t3["pn_w0"][1]), 15)
-    print("T3", json.dumps(out["T3_post_registration"]))
+    print("T3", json.dumps(out["T3_post_registration"], default=str))
     out["elapsed_s"] = round(time.monotonic() - t0, 1)
-    (HERE / "result.json").write_text(json.dumps(out, indent=1) + "\n")
+    from qou_substrate.witness import atomic_write_json
+
+    atomic_write_json(HERE / "result.json", out)
     return 0
 
 
