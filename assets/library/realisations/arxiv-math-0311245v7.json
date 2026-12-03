@@ -12,30 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.MTowerF10.towerSum_symm_qdiff",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MTower/SuqHaarReal.lean",
-      "line": 58
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.MassTheory.MTower.SuqHaarReal",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.MTower.SuqHaarReal/QOU.MTowerF10.towerSum_symm_qdiff",
-     "usedBy": [
-      {
-       "label": "prop:mtower-radial-trace-log",
-       "title": "The tower term as a symmetric Jackson integral and a Verma-module trace-log",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-theory/mtower-radial-trace-log.ts",
-       "how": "formalises",
-       "href": "en/quantum-observable-universe/#prop:mtower-radial-trace-log"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.CitedClusterDilog.psiTrunc_shift",
      "keyword": "theorem",
      "status": "proved",
@@ -57,6 +33,30 @@
        "document": "quantum-observable-universe",
        "path": "folio/quantum-observable-universe/mass-theory/mtower-radial-trace-log.ts",
        "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:mtower-radial-trace-log"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.MTowerF10.towerSum_symm_qdiff",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MTower/SuqHaarReal.lean",
+      "line": 58
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MassTheory.MTower.SuqHaarReal",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.MTower.SuqHaarReal/QOU.MTowerF10.towerSum_symm_qdiff",
+     "usedBy": [
+      {
+       "label": "prop:mtower-radial-trace-log",
+       "title": "The tower term as a symmetric Jackson integral and a Verma-module trace-log",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-theory/mtower-radial-trace-log.ts",
+       "how": "formalises",
        "href": "en/quantum-observable-universe/#prop:mtower-radial-trace-log"
       }
      ]

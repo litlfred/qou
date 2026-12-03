@@ -37,19 +37,6 @@
     "text": "Let M0 > 0 be given. Then there exists a constant C = C(M0) such that if we write x = 2√α + ξα1/6, then (3.41) |Jx(2√α)| ≤Cα−1/6 exp \u0014 −1 4 min \u00121 4α1/6, |ξ|1/2 \u0013 |ξ| \u0015 for ξ ∈[−M0, ∞). Furthermore (3.42) lim α→∞α1/6Jx(2√α) = Ai (ξ), uniformly for ξ ∈[−M0, M0]. This can be deduced from classical asymptotic results, [Wa] and it is also rather straightforward to proceed as in Section 5 of [Jo3] usin",
     "truncated": true,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-math-9906120v3/lemma-3-9.png",
-    "page": 25,
-    "width": 830,
-    "height": 361,
-    "truncated": false,
-    "context": [
-     1,
-     5
-    ],
-    "marked": true
    }
   }
  ]

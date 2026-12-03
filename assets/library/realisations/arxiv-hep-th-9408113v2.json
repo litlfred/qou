@@ -47,19 +47,6 @@
     "text": "The ﬁve term or ”pentagon” relation (ab = qba) eq(a)eq(b) = eq(b)eq(−ba)eq(a) (2.60) is a quantum analog of the Rogers ﬁve-term relation (1.4) or (2.56), i.e. an appropriate limit q →1 in (2.60) reduces the last to the relation (2.56). Let us rewrite the relations (2.57), (2.59) and (2.60) using the quantum dilogarithm. For this purpose we need the Baker-Campbell-Hausdorﬀseries. Namely, for any Li",
     "truncated": true,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-hep-th-9408113v2/theorem-I.png",
-    "page": 82,
-    "width": 1033,
-    "height": 487,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   }
  ]
