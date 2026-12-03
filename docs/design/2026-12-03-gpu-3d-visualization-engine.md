@@ -1,0 +1,342 @@
+# Design: a real-time GPU 3D visualization engine, with a WebAssembly pipeline
+
+Issue: [#11098](https://github.com/litlfred/qou/issues/11098). Status: **design
+only**; nothing here is built yet. Date: 2026-12-03.
+
+Owner's ask: *"a really good real time 3-D visualization engine … that could be
+plugged into a GPU. How would we design for that"*, and *"can that include a
+webasm pipeline?"* Yes; the WebAssembly pipeline is the spine of the
+recommended design (§5).
+
+## 1. Summary
+
+- **One Rust core, two front ends.** The mathematics (exact values, fold steps,
+  subdivisions, mesh dynamics) lives in one Rust library. It runs in the browser
+  as WebAssembly inside a background worker, and natively as a normal Rust
+  program. Both draw through the same GPU shader programs, written once in WGSL
+  (the WebGPU shading language, which native `wgpu` also reads).
+- **The GPU only draws, or does approximate physics.** Anything the paper proves
+  stays exact on the CPU side (rational numbers, or polynomials in q with
+  integer coefficients). The GPU receives 32-bit floats and is never the source
+  of a number quoted as proved. Every drawn object carries a status label:
+  **Proved**, **Conditional** (with the conjecture it depends on), or **Drawn
+  only** (a drawing choice the corpus does not fix).
+- **The scene is described by corpus objects, not by triangles.** A scene file
+  says "this folding word, these steps, this q-tetrahedron, subdivided to depth
+  3". The core turns that into geometry. So the same scene can be checked
+  against Lean, re-rendered at any detail, and exported.
+- **Accessible by design.** Everything is reachable by keyboard or by tapping
+  large buttons: step forward/back, turn the view by fixed angles, move focus
+  object by object. No dragging or precise pointing is ever required. A text
+  table mirrors what is on screen.
+- **Recommendation:** option B in §4 (Rust core in WebAssembly + a thin
+  browser WebGPU renderer, native `wgpu` viewer later sharing the shaders).
+
+## 2. What exists today
+
+| Asset | What it is | Bearing on the engine |
+|---|---|---|
+| [`simulators/hadron_fold_stepper.html`](../../simulators/hadron_fold_stepper.html) | β-decay folding word stepper, three.js r128 (WebGL) from a CDN, data pasted inline | First "fold steps" scene; already marks steps 7–12 dashed as Conditional on C-FW1 |
+| [`simulators/q_tetrahedra.html`](../../simulators/q_tetrahedra.html) | q-tetrahedra, fold ribbon, q-barycentric subdivision panel, SVG only | First q-tetrahedron and subdivision scenes; its palette is dataviz-validated |
+| [`simulators/qou_particle_network_visualizer.html`](../../simulators/qou_particle_network_visualizer.html), [`qou_double_slit_visualizer.html`](../../simulators/qou_double_slit_visualizer.html) | Mesh / network and double slit, 2D canvas | They `import('./pkg/qou_visualizer_wasm.js')`, but **no `pkg/` is committed and no workflow builds it**, so both silently fall back to a JavaScript port. The WebAssembly path exists but has never shipped. |
+| [`crates/qou-visualizer-core`](../../crates/qou-visualizer-core) | Pure Rust, no unsafe, no mandatory dependencies; network, double slit, integrators | The natural seed of the engine core |
+| [`crates/qou-visualizer-wasm`](../../crates/qou-visualizer-wasm) | `wasm-bindgen` wrapper of the above, JSON strings and `Vec<f64>` across the boundary | Seed of the browser binding; needs typed buffers instead of JSON for 60 fps |
+| [`crates/hecke-engine-wasm`](../../crates/hecke-engine-wasm) | Exact-rational Hecke functions in WebAssembly (`[n]_q`, partitions, LR coefficients) | Proof that the exact arithmetic already compiles to WebAssembly without GMP/MPFR |
+| [`computations/knots/beta-final-fold.json`](../../computations/knots/beta-final-fold.json) | The β-decay folding word | First real input in the scene format |
+| Thread *Tie API schemas to Lean definitions* (issue #11069, PR #11070) | Checker tying API/schema names to Lean declarations | The scene schema's `lean` field must pass that checker |
+| Thread *Update mesh dynamics simulator* | Making simulators downstream users of one library API | The engine is one more downstream user of that API, not a second API |
+
+Two consequences. First, most of the parts exist; what is missing is a
+**scene format**, a **typed-buffer boundary**, a **GPU renderer**, and a
+**build that actually ships the WebAssembly**. Second, the current WebGL
+(three.js r128) path cannot run compute shaders, so mesh dynamics and deep
+subdivision on the GPU need WebGPU.
+
+## 3. Layers
+
+```
+ corpus + Lean           harness API (JSON schemas, Lean-tied names)
+       │                          │
+       ▼                          ▼
+ ┌──────────────────────────────────────────────┐
+ │ 1. Scene description  (qou-scene/v1, JSON)   │  what to show, with status labels
+ └──────────────────────────────────────────────┘
+       │
+       ▼
+ ┌──────────────────────────────────────────────┐
+ │ 2. Math core (Rust)                          │  exact: Q(q) values, fold steps,
+ │    exact layer  →  realisation layer         │  subdivision weights, word algebra
+ │                    (evaluate at q₀, to f32)  │  approx: positions, mesh dynamics
+ └──────────────────────────────────────────────┘
+       │ typed buffers (positions, indices, per-element attributes, status)
+       ▼
+ ┌──────────────────────────────────────────────┐
+ │ 3. GPU layer (WGSL shaders, shared)          │  compute: relax mesh, subdivide to
+ │    compute passes  →  render passes          │  depth k; render: lines, tubes,
+ └──────────────────────────────────────────────┘  faces, dashes, hatching, labels
+       │
+       ▼
+ ┌──────────────────────────────────────────────┐
+ │ 4. Shell (HTML/DOM in browser; egui native)  │  buttons, keyboard, text mirror,
+ └──────────────────────────────────────────────┘  status legend, export
+```
+
+### 3.1 Scene description (`qou-scene/v1`)
+
+A small JSON schema, versioned, validated like the other harness schemas. The
+scene names **objects from the corpus**, never raw geometry:
+
+```json
+{
+  "$schema": "qou-scene/v1",
+  "q": { "exact": "q0-proton", "display": 1.1099785827513808 },
+  "objects": [
+    { "id": "beta", "kind": "foldingWord", "source": "computations/knots/beta-final-fold.json",
+      "steps": [1, 12], "status": "byStep" },
+    { "id": "t0", "kind": "qTetrahedron", "chirality": "+",
+      "subdivision": { "rule": "q-barycentric", "depth": 3 },
+      "lean": "qou:MathlibExt.Electrical.FacetStellarCotan.qBarycentre",
+      "status": "Proved" },
+    { "id": "spiral", "kind": "path", "status": "DrawnOnly",
+      "note": "approach path is a mockup; the corpus geodesic is a cycloid" }
+  ],
+  "encoding": { "palette": "dataviz-default", "statusStyle": "dash+hatch" }
+}
+```
+
+The example is illustrative: which Lean declaration backs a given drawn
+subdivision is fixed when that scene is written, and checked by the Lean-name
+checker.
+
+Object kinds for the first versions: `qTetrahedron`, `foldingWord`
+(fold ribbon and fold steps), `towerGraph` (Tait-graph / Hecke tower),
+`knotOperator` (braid word and its closure), `mesh` (particle network /
+slit lattice), `subdivision`. Each kind maps to one function family in the
+library API, so the scene format adds no second API.
+
+**Status is per element, not per scene.** `Proved` must carry a `lean`
+reference that passes the Lean-name checker (PR #11070); `Conditional`
+must carry `conditionalOn` (conjecture labels); `DrawnOnly` must carry a
+`note` saying what was chosen. A scene that fails these rules does not load.
+This is the machine form of the standing rule that drawn-only elements are
+labelled.
+
+### 3.2 Math core
+
+Split into two layers inside one crate family:
+
+- **Exact layer.** Values in ℚ, or in ℤ[q, q⁻¹] / ℚ(q) as polynomials with
+  integer coefficients (arbitrary size integers, as `hecke-engine-wasm`
+  already does). Fold steps, braid words, closure components, subdivision
+  weights (for example the q-barycentric shares q^n/(1+q+q²)^k), Wenzl
+  weights. This layer is deterministic, has no floating point, and gives
+  bit-identical answers in WebAssembly and native. Its outputs are what tests
+  compare to Lean.
+- **Realisation layer.** Evaluates exact values at q₀ and chooses positions in
+  space. Where a quantity is shown as a number on screen, it is evaluated with
+  interval arithmetic (a lower and an upper bound in f64, rounded outward), so
+  the label can say "1.10997858 ± 1e-15" honestly. Positions and layout are
+  drawing choices and are tagged `DrawnOnly` unless a block fixes them.
+- **No empirical inputs** anywhere in either layer, except the calibration
+  pin q₀ (proton) already used by the paper, passed in by name.
+
+### 3.3 GPU layer: compute versus render
+
+| Job | Where | Why |
+|---|---|---|
+| Fold-step algebra, word reduction, closure components | CPU, exact | Small, must be exact |
+| Subdivision weights to depth k | CPU, exact, cached per depth | Small table (one weight per sub-cell pattern), exact |
+| Subdivision geometry to depth k (vertex positions) | GPU compute | Grows like 3^k or 6^k per face; embarrassingly parallel |
+| Mesh dynamics (relaxation, Verlet steps, Yukawa bonds) | GPU compute for large meshes, CPU below a threshold | Approximate physics, drawn only; matches `qou-visualizer-core` integrators |
+| Tubes for strands, ribbons, dashes, hatching | GPU render (instanced) | Pure drawing |
+| Labels, legends, the text mirror | DOM (browser) / egui (native) | Accessibility and crisp text |
+
+Compute shaders are written in WGSL once and used by both the browser
+(WebGPU) and native (`wgpu`, which accepts WGSL directly). A CPU reference
+implementation of each kernel lives in the Rust core and is the test oracle
+for the shader.
+
+### 3.4 Level of detail for q^k subdivision
+
+- Depth k is chosen per object from a **budget** (triangles per frame) and the
+  object's size on screen, never by a slider that needs fine pointing. The
+  user steps depth with +/− buttons; the engine clamps to the budget and says
+  so ("depth 6 requested, showing 5: budget").
+- Exact weights for depths 0..k are computed once on the CPU and uploaded as a
+  small table; the GPU expands geometry from the table. Changing depth costs
+  one compute dispatch, no re-upload of weights.
+- Cells too small to see are merged visually (drawn as their parent with an
+  "aggregated" mark); the text mirror still lists the exact share of each
+  cell, so nothing proved is hidden by level of detail.
+
+### 3.5 Precision rules
+
+1. WebGPU has **no 64-bit floats** in shaders. Everything on the GPU is f32.
+   This is acceptable only because nothing on the GPU is a quoted value.
+2. A number shown as a reading comes from the exact or interval layer on the
+   CPU, never read back from the GPU.
+3. Positions are kept near the origin (camera-relative) to avoid f32 jitter.
+4. A GPU result that is compared against the core (for tests) uses a stated
+   f32 tolerance and is labelled as a drawing check, not a proof.
+
+### 3.6 Encodings as shader inputs
+
+The dataviz palette (orange for +, blue for −, aqua neutral; − hatched, as in
+`q_tetrahedra.html`) becomes a small uniform buffer of colour tokens with
+light and dark variants. Per element the core emits: a category index (sign,
+species, strand), a status code (Proved / Conditional / DrawnOnly), a
+thickness (from a corpus weight, or a fixed drawing width marked DrawnOnly),
+and a dash phase. The fragment shader draws:
+
+- **status by pattern, not colour alone:** solid = Proved, dashed =
+  Conditional, dotted outline + faint fill = Drawn only; so a colour-blind
+  viewer, and a grey-scale print, still reads status;
+- **sign by colour and hatching:** − always hatched, matching the 2D
+  simulators;
+- **thickness** from the attribute, clamped to a minimum on-screen width.
+
+Palette changes are a token edit, not a shader edit, and the validator in the
+dataviz skill runs on the token file in CI.
+
+### 3.7 Accessibility (keyboard and tap only)
+
+- Every action is a discrete step: Next/Previous fold step, depth +/−, rotate
+  15° left/right/up/down, zoom in/out, reset view, play/pause. No drag,
+  pinch, or hover is ever required; hover tips also open on focus or tap.
+- Tab (or a "next object" button) moves focus object by object; the focused
+  object is outlined and its row in the text mirror is highlighted.
+- Buttons at least 44 px, in a fixed bar that does not move with the view.
+- A **text mirror** (an HTML table) lists every object with kind, status,
+  exact value, and Lean link; screen readers read it, and it is the export.
+- Respects reduced-motion: animations become instant steps.
+- Works on a Chromebook (Chrome has WebGPU on ChromeOS); falls back to the
+  current SVG/WebGL views when WebGPU is absent.
+
+## 4. Architecture options
+
+| | **A. All-Rust renderer** | **B. Rust core in WebAssembly + thin WebGPU renderer (recommended)** | **C. Extend the three.js pages** |
+|---|---|---|---|
+| What it means | Core and renderer in Rust with `wgpu`; compiled to WebAssembly for the browser and to native unchanged | Core in Rust (WebAssembly in a worker in the browser, native lib on desktop); browser renderer is a small TypeScript WebGPU layer; native viewer is `wgpu` + egui later; both use the same WGSL shaders | Keep three.js (WebGL) pages; move only data computation into the existing WebAssembly crate |
+| Browser and native agree | Yes, one code path | Yes for all maths and shaders; two small render shells | Browser only |
+| GPU compute (mesh dynamics, deep subdivision) | Yes | Yes | No (WebGL2 has no compute shaders) |
+| Accessibility | Harder: canvas UI, needs a DOM overlay anyway | Easy: DOM buttons, focus and text mirror | Easy |
+| Download size | Large (renderer + wgpu in WebAssembly, several MB) | Core only (estimate 0.5–1.5 MB compressed); renderer a few hundred KB of JS | Small |
+| Cost to first useful scene | High | Medium | Low |
+| Risk | wgpu web backend and Rust UI churn; slow iteration on visuals | Two shells to keep in step (mitigated: shared shaders and shared scene tests) | Dead end for real-time 3D at scale; three.js r128 is old |
+| Commits to | Rust for all UI work | A typed-buffer boundary and WGSL as the shader language | Re-doing the engine later |
+
+**Recommendation (my judgement):** B. It gives GPU compute and identical
+maths in browser and native, keeps the accessible DOM controls the owner needs,
+and reuses the two existing WebAssembly crates. A remains reachable later: the
+core and shaders are already Rust/WGSL, so only the shell would move.
+
+**If nothing is decided:** nothing is built; the existing simulators stay as
+they are. Stage 0 below (shipping the WebAssembly that the simulators already
+try to load) is useful under every option.
+
+## 5. The WebAssembly pipeline
+
+```
+ Rust core crates ──cargo build --target wasm32-unknown-unknown──▶ .wasm
+       │                         wasm-bindgen ──▶ JS glue + .d.ts types
+       │                         wasm-opt (size) ──▶ simulators/engine/pkg/
+       │
+ browser main thread                     Web Worker
+ ┌────────────────────┐   messages     ┌───────────────────────────┐
+ │ DOM shell, WebGPU  │◀──────────────▶│ core.wasm: exact layer,   │
+ │ device, render loop│  SharedArray-  │ realisation, CPU kernels  │
+ │                    │  Buffer ring   │ writes f32 frame buffers  │
+ └────────────────────┘                └───────────────────────────┘
+        │ queue.writeBuffer(view of the shared memory)  ▶ GPU buffers
+```
+
+- **Build.** `wasm-bindgen` (already used by both existing crates), with the
+  release profile already in `hecke-engine-wasm` (size-optimised, LTO,
+  `panic = abort`). Typed exports via `wasm-bindgen` + TypeScript `.d.ts`; no
+  JSON strings in the per-frame path (JSON stays for the scene file and
+  one-off queries).
+- **Worker.** The core runs in a Web Worker so stepping and exact algebra
+  never freeze the page. Frame data is written into a ring of buffers.
+- **Shared memory.** With `SharedArrayBuffer` the worker and main thread read
+  the same memory. Browsers allow this only on *cross-origin isolated* pages
+  (two HTTP headers). GitHub Pages cannot set headers; the known workaround is
+  a small service worker that adds them (`coi-serviceworker`). Fallback when
+  isolation is unavailable: transfer ownership of an `ArrayBuffer` each frame
+  (`postMessage` with a transfer list), which moves rather than copies.
+- **To the GPU.** WebGPU does not let a page point the GPU at WebAssembly
+  memory directly; the honest minimum is one upload per changed buffer
+  (`queue.writeBuffer` from a view on the shared memory, no extra JavaScript
+  copy). Static geometry is uploaded once; per-frame traffic is only what
+  changed (a fold step, a relaxation step). Deep subdivision is generated on
+  the GPU, so it never crosses this boundary at all.
+- **Exact arithmetic in WebAssembly.** Use pure-Rust big integers and
+  rationals (`num-bigint`, `num-rational`, as `hecke-engine-wasm` does) and an
+  own small interval type for displayed readings. No GMP/MPFR in the browser
+  build. Integers and rationals give the same bits in WebAssembly and native;
+  this is tested (§6).
+- **Native.** The same core crate builds natively; the native viewer uses
+  `wgpu`, which reads the same WGSL shaders. The browser and native renderers
+  are checked against each other on a fixed scene set by image diff with a
+  tolerance (drawing check only).
+- **CI.** One dispatchable workflow (Actions here are dispatch-only by owner
+  directive) plus the same steps as a local script: `cargo test` on the core;
+  build the `.wasm`; run the core tests again under a WebAssembly runtime
+  (`wasm-bindgen-test` in headless Chromium, which is preinstalled); size
+  check against a budget; headless WebGPU smoke render of the scene set;
+  publish `pkg/` next to the simulators. This also fixes today's silent
+  fallback in the two network/double-slit pages.
+- **Size and load time.** Budget the core at 1.5 MB compressed, warn at 1 MB.
+  Load the core lazily after the page shell is visible; show the static SVG
+  view first. Split rarely used kernels into a second module if the budget is
+  hit. Cache with the service worker.
+
+## 6. Testing against Lean-derived values
+
+- **Golden files from the corpus.** For each object kind, a JSON file of exact
+  values whose correctness is a Lean theorem or a sorry-free identity:
+  q-integers, subdivision shares and their sum to 1 at every depth,
+  closure component counts of a folding word, Wenzl weights. Each entry
+  carries its Lean declaration name, checked by the Lean-name checker.
+- **Exact layer tests:** equality, not tolerance, natively and in WebAssembly.
+- **Realisation tests:** interval contains the exact value evaluated at
+  high precision (the native `qou-values` crate, 80 digits, is the oracle).
+- **GPU tests:** shader output against the CPU reference kernel within a
+  stated f32 tolerance; labelled as drawing checks.
+- **Status tests:** loading a scene with a `Proved` element whose Lean name
+  does not resolve, or a `Conditional` element with no `conditionalOn`, fails.
+- **Accessibility tests:** every control reachable by Tab, every action has a
+  button, the text mirror row count equals the object count (Playwright,
+  headless Chromium).
+
+## 7. Staged roadmap
+
+| Stage | Deliverable | Done when | Main risk |
+|---|---|---|---|
+| 0 | Ship the existing WebAssembly: build `qou-visualizer-wasm` in a dispatchable workflow and publish `pkg/` | The network and double-slit pages show "WASM" instead of the fallback badge | Build tooling drift (wasm-opt issue noted in `hecke-engine-wasm`) |
+| 1 | `qou-scene/v1` schema + validator, status rules, Lean-name check; β-decay word and one q-tetrahedron as example scenes | Validator passes on the examples and rejects the failure cases | Schema overlaps the API thread; coordinate with issue #11069 |
+| 2 | Engine core crate: exact layer for folding words and q-barycentric subdivision, realisation layer, golden-file tests native + WebAssembly | Bit-identical exact outputs in both targets | Big-integer speed in WebAssembly at deep k |
+| 3 | Browser renderer (WebGPU) with accessible shell and text mirror; ports the fold stepper and q-tetrahedra scenes | Both pages run on WebGPU with SVG fallback; accessibility tests pass | WebGPU availability on the owner's devices |
+| 4 | GPU compute: subdivision to depth k, mesh dynamics; port the network simulator | 60 fps at the budget on a Chromebook-class GPU; CPU and GPU kernels agree | Performance on integrated GPUs |
+| 5 | Native `wgpu` viewer sharing core and shaders; image-diff browser vs native | Scene set renders the same within tolerance | Keeping two shells in step |
+| 6 | Tower graphs, knot operators, collision storyboards (fold, squash, unfold) | Each new kind lands as a scene kind with golden tests | Needs ruled words and statements the corpus does not yet have (e.g. the unfolding step); those stay Drawn only or Conditional |
+
+## 8. Risks and open points
+
+- **Content risk, not engine risk.** Many attractive scenes (hadron collision,
+  unfolding, spiral approach) have no corpus statement yet. The engine must
+  make that visible (Drawn only / Conditional), never hide it.
+- **Two APIs.** The scene format must be a thin layer over the library API
+  the mesh-dynamics thread is designing, or it becomes a second API.
+- **Hosting headers.** Shared memory needs cross-origin isolation; the
+  service-worker workaround on GitHub Pages works but adds a reload on first
+  visit.
+- **WebGPU coverage.** Good in Chrome/Edge including ChromeOS; Safari and
+  Firefox have shipped it more recently and may lag; the SVG/WebGL views stay
+  as fallbacks.
+- **Precision temptation.** A future contributor may read a number back from
+  the GPU for a label; §3.5 rule 2 and the status tests exist to stop that.
+
+## 9. Decision needed
+
+Which architecture to adopt (§4). Recommended: B. Stage 0 is useful under
+every option and does not wait on the decision.
