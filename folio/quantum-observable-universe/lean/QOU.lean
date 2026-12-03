@@ -2669,3 +2669,7 @@ import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.Core.ConcaveHermiteHadamardStagedCut
 import QOU.Transcendental.BraidKnotOctonion.SchwarzChristoffelVolumeSqueeze
 import QOU.Nuclear.NineStrandConditionalDischarge
+import QOU.DiscussionReview.FormalGroupTraceAdditive
+import QOU.DiscussionReview.H3SchurElementsBalanced
+import QOU.DiscussionReview.EnergyChartRatio
+import QOU.Transcendental.FluidDynamics.LogMeanChainRule
