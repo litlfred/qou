@@ -46,7 +46,7 @@ Each active named choice below, numbered within N1 to N29 (with N14 retired as d
 
 **Reeb structure.**
 
-29. **N29**: the unit $\zeta$ of the ground ring with $\zeta^{\Omega} = 1$, together with the orientation of the maximal torus, that fixes the Reeb step $\varphi = \zeta^{n}$ on weight $n$. The weight grading and the Reeb derivation are not choices; which root $\zeta$, and so which step, is ([Reeb derivation](#def:categorical-reeb-derivation)). It requires the ground ring to contain an element of order $\Omega$.
+29. **N29**: the unit $\zeta$ of the ground ring with $\zeta^{\Omega} = 1$ that fixes the Reeb step $\varphi = \zeta^{n}$ on weight $n$. The weight grading and the Reeb derivation are not choices, and neither is the sign of the weights: it is fixed by the braiding, since the positive crossing $c$ singles out the raising part of the $R$-matrix, and $c$ is the forward direction of time ([braiding orientation](#rem:i-as-braiding-orientation)). Which root $\zeta$ is a choice ([Reeb derivation](#def:categorical-reeb-derivation)). It requires the ground ring to contain an element of order $\Omega$.
 
 **Cited premises.** These are published results used as inputs, not choices.
 
