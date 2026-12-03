@@ -1,7 +1,7 @@
 ---
 # qou-tocm
 title: 'Site contents card: disclosure triangle drawn over the theme''s list counter (platform CSS, folio-assistant-core)'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
@@ -9,8 +9,8 @@ tags:
     - site
     - needs-platform-pr
 created_at: 2026-11-30T23:55:00Z
-updated_at: 2026-12-03T14:00:00Z
-parent: qou-5vkl
+updated_at: 2026-12-03T15:30:00Z
+parent: qou-ufju
 ---
 
 Owner, 2026-11-30 (verbatim): "on the card table of contents it shows both the
@@ -44,3 +44,15 @@ Reported by the front-matter sibling of the M_tower lead
 ## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Parent `(none)` -> `qou-5vkl`. It was an orphan; it is a platform CSS bug, under the platform tooling milestone `qou-5vkl`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.
+
+
+## 2026-12-03 — moved to the UI milestone; platform PR open (session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+Parent `qou-5vkl` -> `qou-ufju` ("UI and site presentation"), the milestone the
+owner asked for to collect UI items. Fix opened as
+litlfred/folio-assistant-core#929 (issue #923): in `CONTENTS_CARD_STYLE`,
+`.fa-contents ol > li::before { content: none; display: none; }` plus
+`counter-increment: none`, scoped under `.fa-doc` so it outranks the
+just-the-docs `step-counter` rule. Before/after screenshots in
+`/mnt/project-files/ui-milestone/` (before/after-contents-card.png). After
+merge qou needs a re-pin of folio-assistant-core; not done here.

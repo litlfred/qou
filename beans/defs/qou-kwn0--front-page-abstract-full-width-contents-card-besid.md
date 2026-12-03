@@ -1,0 +1,21 @@
+---
+# qou-kwn0
+title: 'Front page: abstract full width; Contents card beside author, languages and PDF (owner choice of layout)'
+status: todo
+type: task
+priority: normal
+tags:
+    - platform
+    - site
+    - needs-owner
+created_at: 2026-12-03T13:45:00Z
+updated_at: 2026-12-03T13:45:00Z
+parent: qou-ufju
+---
+
+Owner, 2026-12-01, verbatim: "put abstract as full width.. put TOC cards with paper author, language PDF intro jun". Source: docs/coordination/owner-rulings.md, row 2026-12-01 "Site and paper presentation feedback (screenshots)".
+
+Still so on the published page (before-paper-top.png): the abstract runs in a column to the left of the Contents card (.fa-front-grid in folio-assistant-core scripts/build-document-site.ts).
+
+Recommended layout (judgement): a header grid with title block on the left (author, date/commit, language badges, PDF/Word links) and the Contents card on the right; the abstract below, full width. Cost: a layout change in build-document-site.ts (front-matter HTML + CSS), one core PR, a re-pin. Risk: the card grows long when opened and pushes the abstract down; keep it closed by default? That is the owner's call.
+"intro jun" is unclear (perhaps "intro" too); ask.
