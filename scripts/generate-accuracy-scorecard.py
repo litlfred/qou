@@ -87,7 +87,6 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json", "§3.5b, §4"),
     ("computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json", "§3.5a, §4"),
     ("computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json", "§2, §3.4a"),
-    ("computations/probes/ga_qcg_axial/ga-qcg-axial.witness.json", "§3.4a"),
     ("computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json", "§2, §3.3a, §3.7a, §4"),
 ]
 
@@ -1158,10 +1157,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ga_unc = _m(wk_c["g_A_pdg2024_unc"])
     ga_rel = _m(wk_c["g_A_rel_err"])
     ga_pull = _m(wk_c["g_A_z_pull"])
-    gq = loaded["computations/probes/ga_qcg_axial/ga-qcg-axial.witness.json"]["data"]
-    gq_pred = _m(gq["g_A_qcg_pred"])
-    gq_rel = _m(gq["g_A_rel_err"])
-    gq_pull = _m(gq["g_A_z_pull"])
     vud_pred = _m(wk_c["V_ud_pred"])
     vud_exp = _m(wk_c["V_ud_pdg2024"])
     vud_unc = _m(wk_c["V_ud_pdg2024_unc"])
@@ -1183,14 +1178,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(ga_pred, 5)}` | `{_fmt_fixed(ga_exp, 4)} ± {_fmt_fixed(ga_unc, 4)}` | "
             f"`{_fmt_rel_human(ga_rel)}` | `{_fmt_ppq(ga_rel)}` | `{_fmt_fixed(ga_pull, 1, signed=True)}σ` | "
             f"{_st('g_a_zero')}: `(2,1)` reflection-depleted axial charge (`WeakAxialAndCabibboCayleyClass`; zero fit) |"
-        ),
-        (
-            f"| Nucleon axial coupling $g_A(q_0)$, $q$-Clebsch–Gordan proton state | "
-            f"$(3[3]_{{q_0}} - 4)/[2]_{{q_0}}^2$ ($\\tfrac{{5}}{{3}} \\to 3 - 4/[3]_{{q_0}}$) | "
-            f"`{_fmt_fixed(gq_pred, 5)}` | `{_fmt_fixed(ga_exp, 4)} ± {_fmt_fixed(ga_unc, 4)}` | "
-            f"`{_fmt_rel_human(gq_rel)}` | `{_fmt_ppq(gq_rel)}` | `{_fmt_fixed(gq_pull, 1, signed=True)}σ` | "
-            f"{_st('g_a_qcg')}: conditional on [`ProtonQCGSpinFlavourState`](folio/quantum-observable-universe/lean/QOU/StandardModel/ProtonQCGSpinFlavourState.lean) ([pre-registered](computations/probes/ga_qcg_axial/PREREGISTRATION.md), PR #10904); "
-            f"$K$ normalisation corrected after a first $\\sqrt{{q}}$ run (`-1.35%`), which moved the result toward PDG; not used in $\\tau_n$ rows |"
         ),
         (
             f"| Cabibbo matrix element $\\|V_{{ud}}(q_0)\\|$ | "

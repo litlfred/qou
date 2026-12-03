@@ -15,6 +15,11 @@ expectation `G` satisfies `G · [3]_q = 3[3]_q − 4`, i.e. `G = 3 − 4/[3]_q`
 The class carries that hypothesis on `G` only. The theorem below derives the axial coupling
 from it together with the `(2,1)` depletion `1 − [2]_q⁻²`; it does not assume its conclusion.
 No instance is given: the conjecture is open.
+
+**Caveat (2026-12-03, PR #10937).** The value `G` above is the spin-up member of the proton
+doublet only. `Σᵢ σ_z⁽ⁱ⁾ τ₃⁽ⁱ⁾` is not a `q`-tensor operator, and on the spin-down member the same
+construction gives `g_A = 1.21858` (−4.46 %); the doublet average is `1.24375` (−2.48 %). The
+operator half of this conjecture therefore fails as stated, and it is not wired into the scorecard.
 -/
 
 namespace QOU.StandardModel.ProtonQCG

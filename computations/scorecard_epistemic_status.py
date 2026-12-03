@@ -208,10 +208,6 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "g_a_zero": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
                  "reflection-depleted axial coupling g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2); no fitted parameter, "
                  "conditional on WeakAxialAndCabibboCayleyClass ((2,1) reflection-block Markov weight depletion)"),
-    "g_a_qcg": ("Conditional", "folio/quantum-observable-universe/lean/QOU/StandardModel/ProtonQCGSpinFlavourState.lean", "class ProtonQCGSpinFlavourState",
-                "q-Clebsch-Gordan proton state g_A = (3[3]_q - 4)/[2]_q^2; conditional on ProtonQCGSpinFlavourState "
-                "and WeakAxialAndCabibboCayleyClass; pre-registered; K normalisation corrected after a first sqrt(q) run "
-                "(-1.35%), which moved the result toward PDG"),
     "v_ud_cayley": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
                     "unitary Cayley Cabibbo weight |V_ud(q_0)| = (1 + 4 P_q^coll)^{-1/2} with exact |V_ud|^2 + |V_us|^2 = 1; "
                     "no fitted parameter, conditional on WeakAxialAndCabibboCayleyClass"),
