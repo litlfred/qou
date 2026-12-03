@@ -143,8 +143,12 @@ deriving DecidableEq
     partner** `T(2,n)` — a generation label (`u,d = 3`, `s,c = 5`, `b,t = 7`,
     matching `lepton-meson-torus-knot-dictionary`); the quark itself is an
     unknot strand of `B₃` (owner rulings 2026-11-20 / 2026-11-21).  The sign
-    is the quark strand's crossing orientation, `⋈_K`-inherited,
-    **up-type positive, down-type negative**.  Everything
+    is the strand weight `2·T₃`, **up-type positive, down-type negative**
+    (two-marker ruling 2026-12-03, issue #11023: every matter quark has
+    positive crossings, and crossing orientation marks antiparticles).
+    The partner counts `3, 5, 7` are the two-strand torus-knot partners;
+    under the linking-number grading of the leptons the partners are the
+    links `T(2,2), T(2,4), T(2,6)`.  Everything
     below is read off this single map — `genWinding`, `weakType`, and `T₃`
     are all functions of it, so the grading is not a second postulate but
     the sign-half of the object whose magnitude is already the generation. -/
@@ -163,7 +167,8 @@ def weakType (q : Quark) : WeakType :=
   if 0 < signedWrithe q then WeakType.upType else WeakType.downType
 
 /-- **Weak isospin `T₃ = sign(κ)/2 ∈ {+½,−½}`** — the fundamental
-    SU(2)_weak weight read off the quark strand's crossing orientation. -/
+    SU(2)_weak weight, read off the strand weight (two-marker ruling
+    2026-12-03), not off the strand's crossing orientation. -/
 def T3 (q : Quark) : ℚ := ((signedWrithe q).sign : ℚ) / 2
 
 /-! ### ℤ-level sign/type values (kernel-decidable helpers)
@@ -417,6 +422,13 @@ theorem genWinding_eq_partnerCrossings (q : Quark) :
     * `gmn_with_derived_hypercharge` — GMN closes with a *framework-derived*
       hypercharge `Y` (the #4561 twist invariant), not the SM input used in
       `gellMannNishijima`.
+
+    **Conflict with the two-marker ruling (2026-12-03, issue #11023).** Under
+    that ruling every matter quark strand has positive crossings, so `ε q = 1`
+    for all `q`, and then `kappa_is_orientation_times_partner` with
+    `sign_forced_by_bowtie` would make every quark up-type. The class records
+    the superseded one-marker reading and is not a live conjecture until it
+    is restated with the strand weight in place of `ε`.
 
     Content-bearing (each field is a `∀`-quantified constraint in the shape of
     the claim), and **no instance is provided**: constructing the canonical

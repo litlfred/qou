@@ -1,4 +1,4 @@
-**1349** indexed entries across 7 categories.
+**1366** indexed entries across 7 categories.
 
 ## Definitions
 
@@ -262,6 +262,23 @@
 | [def:qns-unit-layers](#def:qns-unit-layers) | Unit layers of the $q$-NS classical limit: aether (vanishing $\nu_q$) and physical ($c_q$-rescaled, $\nu_{\mathrm{phys}} = 1/(2q)$) | Ch 19 | [`QOU.FluidDynamics.qns_unit_layers`](https://litlfred.github.io/qou/en/lean/qou/#/m/FluidDynamics.QnsUnitLayers/QOU.FluidDynamics.qns_unit_layers) |
 | [def:unstable-atom](#def:unstable-atom) | Unstable atom (failure of normal-form positivity) | Ch 8 | [`QOU.BraidKnot.UnstableAtom`](https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.UnstableAtom/QOU.BraidKnot.UnstableAtom) |
 | [def:up-quark](#def:up-quark) | Up quark | Ch 8 | [`QOU.Archimedean.UpQuark`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.ParticleKnots/QOU.Archimedean.UpQuark) |
+| [def:alpha-particle](#def:alpha-particle) | Alpha particle | Ch 8 | `QOU.StandardModel.Particles.alphaParticle` |
+| [def:antiparticle](#def:antiparticle) | Antiparticle | Ch 8 | `QOU.StandardModel.Particles.antiparticle` |
+| [def:deuteron](#def:deuteron) | Deuteron | Ch 8 | `QOU.StandardModel.Particles.deuteron` |
+| [def:gluon](#def:gluon) | Gluon | Ch 8 | `QOU.StandardModel.Particles.IsGluon` |
+| [def:graviton](#def:graviton) | Graviton (conjectural) | Ch 8 | `QOU.StandardModel.Particles.IsGraviton` |
+| [def:helion](#def:helion) | Helion | Ch 8 | `QOU.StandardModel.Particles.helion` |
+| [def:higgs-boson](#def:higgs-boson) | Higgs boson | Ch 8 | `QOU.StandardModel.Particles.higgsBosonWord` |
+| [def:kaon](#def:kaon) | Kaon | Ch 8 | `QOU.StandardModel.Particles.kaonPlus` |
+| [def:lepton](#def:lepton) | Lepton | Ch 8 | `QOU.StandardModel.Particles.Lepton` |
+| [def:muon](#def:muon) | Muon | Ch 8 | `QOU.StandardModel.Particles.muonWord` |
+| [def:pion](#def:pion) | Pion | Ch 8 | `QOU.StandardModel.Particles.pionPlus` |
+| [def:quark](#def:quark) | Quark | Ch 8 | `QOU.StandardModel.Particles.Quark` |
+| [def:strange-quark](#def:strange-quark) | Strange quark | Ch 8 | `QOU.StandardModel.Particles.strangeQuark` |
+| [def:tau-lepton](#def:tau-lepton) | Tau lepton | Ch 8 | `QOU.StandardModel.Particles.tauWord` |
+| [def:triton](#def:triton) | Triton | Ch 8 | `QOU.StandardModel.Particles.triton` |
+| [def:w-boson](#def:w-boson) | W boson | Ch 8 | `QOU.StandardModel.Particles.wBosonWord` |
+| [def:z-boson](#def:z-boson) | Z boson | Ch 8 | `QOU.StandardModel.Particles.zBosonWord` |
 | [def:atomic-valence-open-sites](#def:atomic-valence-open-sites) | Valence and lone pairs as open bonding sites | Ch 17 | [`QOU.Molecular.atomicValence`](https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.AtomicValenceOpenSites/QOU.Molecular.atomicValence) |
 | [def:vertex-operator](#def:vertex-operator) | Vertex operator on the exceptional divisor | Ch 12 | [`QOU.VertexOperator`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.VertexOperator/QOU.VertexOperator) |
 | [def:virtual-subword](#def:virtual-subword) | Virtual subword, entanglement across a cut, and connected parts | Ch 16 | [`QOU.VirtualSubword.IsVirtual`](https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.VirtualSubword/QOU.VirtualSubword.IsVirtual) |
