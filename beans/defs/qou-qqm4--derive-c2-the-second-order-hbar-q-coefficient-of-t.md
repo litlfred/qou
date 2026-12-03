@@ -2025,3 +2025,16 @@ The owner ruled that the γγ selection rule also covers the nuclear bond letter
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-03 — c2 on the ruled γγ bond V(2)³: it vanishes on every nucleon-split word tested
+
+Issue #10972, PR #10976, `computations/probes/qqm4_gg_c2/` (pre-registered, 3 runs, results.md).
+Exact in q, H₆, convention D. Δ(Y) = tr(Y) − tr(Y·V(2)³), q = 1 + ε.
+- c₀ = c₁ = 0 for all 14 words (V³ − 1 = O(ε²)).
+- c₂ = 0 on all 9 split words (H₃ ⊗ H₃), incl. γγ nucleons (Δ starts (3/4)h⁴) and production
+  p ⊔ n (Δ ∝ (q²−1)⁵). Pre-registered P4 (c₂ ≠ 0 on production) and A3 (commutator reading) FAILED.
+- c₂ ≠ 0 only with the cross letter σ₂: σ₂σ₃ +3, σ₃σ₂ −3.
+- Δ(1) = h⁴(h²+3)/(h²+4) = (3h⁴+h⁶)/[2]².
+- Lean `QOU/MassTheory/GammaGammaBondTraceOrder.lean`: tr(V³) = 2 − 3h⁴ − h⁶ on the 2-dim H₃
+  block, relations proved, lean-direct exit 0, no sorryAx.
+OPEN: why c₂ = 0 on split words (no Lean model of the H₆ Markov trace); A > 2. Bean stays open.
