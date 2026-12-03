@@ -67,8 +67,9 @@ pub enum Op {
 struct Width {
     n: usize,
     dim: usize,
+    /// Dyck masks in `gen_masks` order, which is decreasing in `reverse_bits`
+    /// (depth-first, opener first), so `find` is a binary search: no hash map.
     masks: Vec<u64>,
-    index: FxHashMap<u64, u32>,
     /// tables[i] = right multiplication by e_i (0-indexed), built on first use.
     tables: Vec<Option<Map>>,
     /// map to width n+1 under x ↦ x ⊗ 1 (injective), built on first use.
@@ -79,19 +80,29 @@ struct Width {
     close_l: Option<Map>,
 }
 
-/// A basis map k ↦ fwd\[k\] (target index, LP_BIT for a loop), with its
-/// sources listed by target so a scatter can give each thread only the
-/// sources that land in its own target range.
+/// A basis map k ↦ fwd\[k\] (target index, LP_BIT for a loop), and for
+/// widths small enough the sources sorted by (target, source), so a scatter
+/// can hand each thread only the sources landing in its own target range.
+/// Above `sorted_max_dim()` the sorted list is skipped (it costs 4 bytes per
+/// entry per map) and each thread scans the whole map instead.
 struct Map {
     fwd: Vec<u32>,
-    /// source indices sorted by (target, source)
-    by_tgt: Vec<u32>,
+    by_tgt: Option<Vec<u32>>,
+}
+
+/// Largest dimension for which a map keeps its sorted source list. Default
+/// 20M (width ≤ 15); override with TL_SWEEP_SORTED_MAX_DIM.
+fn sorted_max_dim() -> usize {
+    std::env::var("TL_SWEEP_SORTED_MAX_DIM").ok().and_then(|v| v.parse().ok()).unwrap_or(20_000_000)
 }
 
 impl Map {
     fn new(fwd: Vec<u32>) -> Self {
-        let mut by_tgt: Vec<u32> = (0..fwd.len() as u32).collect();
-        by_tgt.par_sort_unstable_by_key(|&k| ((fwd[k as usize] & !LP_BIT), k));
+        let by_tgt = (fwd.len() <= sorted_max_dim()).then(|| {
+            let mut v: Vec<u32> = (0..fwd.len() as u32).collect();
+            v.par_sort_unstable_by_key(|&k| ((fwd[k as usize] & !LP_BIT), k));
+            v
+        });
         Map { fwd, by_tgt }
     }
 }
@@ -102,15 +113,11 @@ impl Width {
         let masks = gen_masks(n);
         let dim = masks.len();
         assert_eq!(dim as u64, catalan(n));
-        let mut index = FxHashMap::with_capacity_and_hasher(dim, Default::default());
-        for (i, &m) in masks.iter().enumerate() {
-            index.insert(m, i as u32);
-        }
+        debug_assert!(masks.windows(2).all(|w| w[0].reverse_bits() > w[1].reverse_bits()));
         Width {
             n,
             dim,
             masks,
-            index,
             tables: (0..n.saturating_sub(1)).map(|_| None).collect(),
             open: None,
             close_r: None,
@@ -125,7 +132,16 @@ impl Width {
             p[j] = (n + j) as u8;
             p[n + j] = j as u8;
         }
-        self.index[&encode(&p, n)]
+        self.find(encode(&p, n))
+    }
+
+    /// Index of a mask (binary search on the `gen_masks` order).
+    fn find(&self, m: u64) -> u32 {
+        let key = m.reverse_bits();
+        match self.masks.binary_search_by(|x| key.cmp(&x.reverse_bits())) {
+            Ok(i) => i as u32,
+            Err(_) => panic!("mask {m:#x} is not a width-{} Dyck mask", self.n),
+        }
     }
 }
 
@@ -251,32 +267,45 @@ fn nonzero(v: &[Float]) -> usize {
 
 /// out[j] += Σ_{k: map[k] → j} coef(k) · vin[k], parallel over target ranges.
 /// `coef(lp)` gives the multiplier for an entry with / without the loop bit;
-/// `None` means multiply by 1. Within each target the sources are added in
-/// increasing k, so the rounding is the same as a plain loop over k.
+/// `None` means multiply by 1. Either way each target sums its sources in
+/// increasing k, so both paths round identically.
 fn scatter(vin: &[Float], map: &Map, out: &mut [Float], c_plain: Option<&Float>, c_loop: Option<&Float>, prec: u32) {
-    let nchunks = rayon::current_num_threads().max(1) * 8;
+    let nchunks = rayon::current_num_threads().max(1) * if map.by_tgt.is_some() { 8 } else { 1 };
     let chunk = out.len().div_ceil(nchunks).max(1);
-    let tgt = |k: u32| (map.fwd[k as usize] & !LP_BIT) as usize;
+    let add = |o: &mut [Float], lo: usize, k: usize, tmp: &mut Float| {
+        if vin[k].is_zero() {
+            return;
+        }
+        let e = map.fwd[k];
+        let j = (e & !LP_BIT) as usize;
+        match if e & LP_BIT != 0 { c_loop } else { c_plain } {
+            Some(c) => {
+                tmp.assign(&vin[k] * c);
+                o[j - lo] += &*tmp;
+            }
+            None => o[j - lo] += &vin[k],
+        }
+    };
     out.par_chunks_mut(chunk).enumerate().for_each(|(ci, o)| {
         let lo = ci * chunk;
         let hi = lo + o.len();
-        let s = map.by_tgt.partition_point(|&k| tgt(k) < lo);
-        let e = map.by_tgt.partition_point(|&k| tgt(k) < hi);
         let mut tmp = Float::new(prec);
-        for &k in &map.by_tgt[s..e] {
-            let k = k as usize;
-            if vin[k].is_zero() {
-                continue;
-            }
-            let e = map.fwd[k];
-            let j = (e & !LP_BIT) as usize;
-            let c = if e & LP_BIT != 0 { c_loop } else { c_plain };
-            match c {
-                Some(c) => {
-                    tmp.assign(&vin[k] * c);
-                    o[j - lo] += &tmp;
+        match &map.by_tgt {
+            Some(by) => {
+                let tgt = |k: u32| (map.fwd[k as usize] & !LP_BIT) as usize;
+                let s = by.partition_point(|&k| tgt(k) < lo);
+                let e = by.partition_point(|&k| tgt(k) < hi);
+                for &k in &by[s..e] {
+                    add(o, lo, k as usize, &mut tmp);
                 }
-                None => o[j - lo] += &vin[k],
+            }
+            None => {
+                for (k, &e) in map.fwd.iter().enumerate() {
+                    let j = (e & !LP_BIT) as usize;
+                    if j >= lo && j < hi {
+                        add(o, lo, k, &mut tmp);
+                    }
+                }
             }
         }
     });
@@ -285,6 +314,14 @@ fn scatter(vin: &[Float], map: &Map, out: &mut [Float], c_plain: Option<&Float>,
 impl Engine {
     pub fn new() -> Self {
         Engine::default()
+    }
+
+    /// Drop the cached basis and maps of LARGE widths (dimension ≥ 3M, i.e.
+    /// width ≥ 15) outside m − 1 ..= m + 1. A dropped width is rebuilt if the
+    /// sweep comes back to it. Small widths stay cached: they are cheap to keep
+    /// and the sweep revisits them often.
+    fn evict_far(&mut self, m: usize) {
+        self.widths.retain(|&w, wd| (w + 1 >= m && w <= m + 1) || wd.dim < 3_000_000);
     }
 
     fn width(&mut self, n: usize) -> &mut Width {
@@ -301,7 +338,7 @@ impl Engine {
                 .map(|&m| {
                     let mut p = decode(m, n);
                     let lp = mul_u(&mut p, g, n);
-                    let j = w.index[&encode(&p, n)];
+                    let j = w.find(encode(&p, n));
                     if lp == 1 { j | LP_BIT } else { j }
                 })
                 .collect();
@@ -317,7 +354,7 @@ impl Engine {
             let t: Vec<u32> = w
                 .masks
                 .par_iter()
-                .map(|&m| up.index[&encode(&open_partner(&decode(m, n), n), n + 1)])
+                .map(|&m| up.find(encode(&open_partner(&decode(m, n), n), n + 1)))
                 .collect();
             self.widths.get_mut(&n).unwrap().open = Some(Map::new(t));
         }
@@ -335,7 +372,7 @@ impl Engine {
                 .par_iter()
                 .map(|&m| {
                     let (p, lp) = close_partner(&decode(m, n), n, k);
-                    let j = dn.index[&encode(&p, n - 1)];
+                    let j = dn.find(encode(&p, n - 1));
                     if lp { j | LP_BIT } else { j }
                 })
                 .collect();
@@ -369,6 +406,8 @@ impl Engine {
                     scatter(&x, self.widths[&m].open.as_ref().unwrap(), &mut y, None, None, prec);
                     x = y;
                     m += 1;
+                    spare = Vec::new();
+                    self.evict_far(m);
                 }
                 Op::Close | Op::LClose => {
                     let left = *op == Op::LClose;
@@ -381,6 +420,8 @@ impl Engine {
                     scatter(&x, map, &mut y, Some(&r.di), None, prec);
                     x = y;
                     m -= 1;
+                    spare = Vec::new();
+                    self.evict_far(m);
                 }
                 Op::Letter(kind, i) => {
                     assert!(i + 1 < m, "letter e_{i} out of range at width {m}");
