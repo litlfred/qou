@@ -11,13 +11,11 @@ Co-located sibling for content block `def:q-langlands-dual`.
 Full formalization: `QOU/QGeometricLanglands.lean`
 -/
 
--- Re-export: QOU.QGeometricLanglands.QLanglandsDual
-
 namespace QOU
 
-/-- $q$-Langlands dual group -/
-def QLanglandsDual   :=
-  -- Ref: [leitner2026] def:q-langlands-dual
-  trivial
+/-- Re-export of `QOU.QGeometricLanglands.QLanglandsDual`, the library structure for
+    content block `def:q-langlands-dual`. (This sibling was `def QLanglandsDual := trivial` until
+    issue #11011, which shadowed the real structure.) -/
+abbrev QLanglandsDual := @QOU.QGeometricLanglands.QLanglandsDual
 
 end QOU

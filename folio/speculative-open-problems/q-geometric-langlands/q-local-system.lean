@@ -11,13 +11,11 @@ Co-located sibling for content block `def:q-local-system`.
 Full formalization: `QOU/QGeometricLanglands.lean`
 -/
 
--- Re-export: QOU.QGeometricLanglands.QLocalSystem
-
 namespace QOU
 
-/-- $q$-Local system -/
-def QLocalSystem   :=
-  -- Ref: [leitner2026] def:q-local-system
-  trivial
+/-- Re-export of `QOU.QGeometricLanglands.QLocalSystem`, the library structure for
+    content block `def:q-local-system`. (This sibling was `def QLocalSystem := trivial` until
+    issue #11011, which shadowed the real structure.) -/
+abbrev QLocalSystem := @QOU.QGeometricLanglands.QLocalSystem
 
 end QOU

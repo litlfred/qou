@@ -10,13 +10,11 @@ Co-located sibling for content block `def:q-flat-connection`.
 Full formalization: `QOU/QGeometricLanglands.lean`
 -/
 
--- Re-export: QOU.QGeometricLanglands.QFlatConnection
-
 namespace QOU
 
-/-- $q$-Flat connection -/
-def QFlatConnection   :=
-  -- Ref: [leitner2026] def:q-flat-connection
-  trivial
+/-- Re-export of `QOU.QGeometricLanglands.QFlatConnection`, the library structure for
+    content block `def:q-flat-connection`. (This sibling was `def QFlatConnection := trivial` until
+    issue #11011, which shadowed the real structure.) -/
+abbrev QFlatConnection := @QOU.QGeometricLanglands.QFlatConnection
 
 end QOU
