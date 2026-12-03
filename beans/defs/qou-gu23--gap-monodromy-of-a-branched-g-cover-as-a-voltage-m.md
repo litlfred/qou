@@ -23,3 +23,6 @@ Split out of qou-yslf on 2026-11-27 (branch claude/equivariant-triangulation-202
 
 ## 2026-12-03 — Bring gaps thread (session_0151ZZJwWJeKmxFdwiSoh9Gz, PR #11138)
 S5EuclideanSignatures.lean (sorry-free): S5 has no generating vector of signature (2,2,2,2), (3,3,3), (2,4,4), (2,3,6). So s5_least_genus_four holds with hEuc replaced by hMono (monodromy half of Riemann existence, qou-gu23). Audit docs/audits/2026-12-03-bring-gaps-status.md. Owner decision cards posted in the thread (G2, G3, existence step). Open; do not close.
+
+## 2026-12-03 owner ruling (card 22:33Z): prove for map surfaces
+Regular-map case done: S5RegularMapTorus.no_S5_regular_map_on_torus (sorry-free, PR #11138). Open: S5-maps with several dart orbits (product-one relation needs planarity of the quotient map). Do not close.
