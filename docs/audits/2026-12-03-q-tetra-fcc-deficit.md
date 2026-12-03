@@ -33,3 +33,10 @@ take the deficit around one edge of the tetrahedral–octahedral (FCC) honeycomb
   else.
 
 No measured value enters. Nothing is wired.
+
+## Update (same day): the coefficient is now proved
+
+`QOU/Nuclear/QTetFccDeficitClosedForm.lean` (block `prop:q-cell-fcc-deficit-closed-form`) gives the closed forms
+`cos θ_T = [2]_{q²}/(2[3]_q)`, `cos θ_O = −1/[3]_q`, and the exact identity `1 − cos(δ/2) = h⁴/(2D([3]_q))` with
+`h = q − q⁻¹`, `D(x) = 2x² − x + 1 + (x+1)√((x−1)(3x−1))` and `D(3) = 32`. So `δ ≈ h²/(2√2)`, which is the observed
+`1/(2√2)`. At q₀ the identity matches the probe's δ to 40 digits. The reading `ℓ = 2 ln q` is unchanged.

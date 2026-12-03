@@ -1,6 +1,7 @@
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 
 /-!
@@ -78,7 +79,26 @@ theorem linear_precision (g : R × R) (k : R) (p a b c : R × R) :
         area2 p a b * (aff g k c - aff g k p) = 0 := by
   simp only [dot, sub, aff, area2]; ring
 
+/-- The cleared cotangent energy of **arbitrary** vertex values `fa, fb, fc` on a triangle is a sum
+of two squares (the cleared gradient of the interpolating affine field). -/
+theorem cotEnergyVals_sq (a b c : R × R) (fa fb fc : R) :
+    dot (sub a c) (sub b c) * (fa - fb) ^ 2 + dot (sub b a) (sub c a) * (fb - fc) ^ 2 +
+      dot (sub c b) (sub a b) * (fc - fa) ^ 2 =
+    ((fb - fa) * (c.2 - a.2) - (fc - fa) * (b.2 - a.2)) ^ 2 +
+      ((fc - fa) * (b.1 - a.1) - (fb - fa) * (c.1 - a.1)) ^ 2 := by
+  simp only [dot, sub]; ring
+
 end Ring
+
+/-- **Negative edges, nonnegative energy.** Over an ordered field, each triangle's cleared cotangent
+energy is `≥ 0` for every choice of vertex values, whatever the signs of its three cotangent
+weights. So a stellar refinement with negative old-side conductances is still a positive
+semidefinite network (sum over triangles of positive area). -/
+theorem cotEnergyVals_nonneg {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (a b c : K × K) (fa fb fc : K) :
+    0 ≤ dot (sub a c) (sub b c) * (fa - fb) ^ 2 + dot (sub b a) (sub c a) * (fb - fc) ^ 2 +
+      dot (sub c b) (sub a b) * (fc - fa) ^ 2 := by
+  rw [cotEnergyVals_sq]; positivity
 
 section Field
 
@@ -372,7 +392,19 @@ theorem star_share_const (h2 : (2 : K) ≠ 0) (u v w : K × K)
   · have := (mul_eq_zero.mp hβ0).resolve_right hLv; linear_combination this
   · have := (mul_eq_zero.mp hγ0).resolve_right hLw; linear_combination this
 
+
+/-- **The Kennelly q-barycentre is the orthocentre.** The segment from each corner to `kenPt` is
+perpendicular to the opposite side (shown for `a`; the others follow by `kenPt_rotate`). Hence
+the angle at the centre opposite the old side `a b` is `π - C`, whose cotangent is `-cot C`:
+the reversed old sides of `kenPt_oldSide_ab`. -/
+theorem kenPt_orthocentre (a b c : K × K) (hA : area2 a b c ≠ 0) :
+    dot (sub (kenPt a b c) a) (sub b c) = 0 := by
+  simp only [kenPt, dot, sub]
+  field_simp
+  simp only [area2]; ring
+
 end Field
+
 
 
 

@@ -7,44 +7,34 @@ import Mathlib.Data.Multiset.Basic
 /-!
 # QOU.ParticleInteractions.MesonOperatorSelectionT3
 
-## Wiring the derived weak-isospin `T₃` into the meson operator-selection
+## Wiring the weak-isospin `T₃` into the meson operator-selection
 
-**Reading of the quark data (owner rulings 2026-11-20 and 2026-11-21).** A
-quark is an **unknot strand** of `B₃` carrying one crossing letter; it is not a
-torus knot. The integers `2, 4, 6` attached to quarks below are the **crossing
-counts of their lepton partners** `T(2,2), T(2,4), T(2,6)` — generation labels
-(owner card 2026-12-03: switch from the superseded `3, 5, 7` ladder; where
-older prose below says `3`, `5`, `T(2,5)` or `n = 5`, read `2`, `4`, `T(2,4)`
-and `n = 4`).
-The sign of `κ` is the quark strand's own crossing orientation (`σ` vs `σ⁻¹`).
-So "winding" below means *generation label*, "signed writhe" means
-*orientation × generation label*, and a meson's "content" is a multiset of
-labels, not of crossings on the quark strands. Every definition and theorem is
-unchanged; only this reading is. The identifiers `genWinding` and
-`signedWrithe` are kept as names.
+**The quark data.** A quark is an unknot strand of `B₃` (owner rulings
+2026-11-20 and 2026-11-21). Each quark carries a signed integer `κ`: the
+magnitude `|κ| ∈ {2, 4, 6}` is the generation label, the crossing count of the
+quark's lepton partner `T(2,2), T(2,4), T(2,6)`; the sign is the strand weight
+`2·T₃` (two-marker ruling 2026-12-03), an imported datum. A meson's "content"
+is a multiset of these labels, not of crossings on the quark strands. The
+identifiers `genWinding` and `signedWrithe` are kept as names.
 
 Serves bean `qou-2udt` (child of the convergence epic `qou-20sx`).  Resolves
 the *selection* half of the honest negative in
 `docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md` (bean
-`qou-qpj9`, PR #4614): the meson operator-selection was **degenerate** because
-its input — the generation winding `n ∈ {2,4,6}` — is a *symmetric* function
-of the quark content (`MesonFluxTubeReduction.lean`,
+`qou-qpj9`, PR #4614): with the generation label `n ∈ {2,4,6}` alone the
+meson operator-selection is **degenerate**, because `n` is a *symmetric*
+function of the quark content (`MesonFluxTubeReduction.lean`,
 `winding_content_not_injective`): the D̄⁰ meson `c̄u = {4,2}` and the kaon
-`K⁻ = ūs = {2,4}` map to the **same** unsigned winding multiset, so the
+`K⁻ = ūs = {2,4}` have the **same** unsigned label multiset, so the
 `gg → c̄c` operator-selection cannot pick a charm-specific channel.
 
-The missing datum that audit named — a weak-isospin `T₃` grading orthogonal
-to `n` — was **derived** in `WeakIsospinT3Grading.lean` (PR #4618, bean
-`qou-tdrd`) as the *sign of the signed writhe*:
-`κ = sign(κ)·|κ| = T₃ · genWinding`, with charm (partner `T(2,4)`,
-`T₃ = +½`) and strange (partner `T(2,4)`, `T₃ = −½`) — same generation
-`n = 4`, opposite `T₃`. The sign is the strand weight `2·T₃` (two-marker
-ruling 2026-12-03), and `T₃` is imported, not derived.
+The missing datum is a grading orthogonal to `n`, and the strand weight `T₃`
+is that grading (`WeakIsospinT3Grading.lean`): `κ = sign(κ)·|κ|`, with charm
+(`T₃ = +½`) and strange (`T₃ = −½`) at the same generation `n = 4`.
 
 This file **refines the meson operator-selection input** from the unsigned
-label multiset to the **signed** multiset (an antiquark reverses the strand
-orientation, so it contributes `−κ` — a topological fact about the sign, not a
-fitted choice; the magnitude it carries is still the partner's label), and checks what the refinement fixes.
+label multiset to the **signed** multiset (an antiquark carries the opposite
+weight, so it contributes `−κ`; the magnitude is still the partner's label),
+and checks what the refinement fixes.
 
 ### What is proved (sorry-free, `lean`-direct)
 
@@ -87,9 +77,8 @@ fitted choice; the magnitude it carries is still the partner's label), and check
    *geometry* (anti-fit discipline — no braid was hand-picked to hit
    1864.84 MeV).
 
-This file re-states the minimal `signedWrithe` / `T₃` scaffold of PR #4618
-locally so it verifies standalone off `main` (neither #4618 nor #4614 is on
-`main` yet); at merge time the two consolidate into one import.
+This file re-states the minimal `signedWrithe` / `T₃` scaffold of
+`WeakIsospinT3Grading.lean` locally.
 
 Refs:
   - docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md (the gate, #4614)
@@ -112,11 +101,9 @@ inductive Quark
 deriving DecidableEq, Fintype
 
 /-- The signed integer `κ = ±n` attached to a quark.  Magnitude `|κ| = n` is
-    the crossing count of the quark's lepton partner `T(2,n)` — a generation
-    label (`u,d = 2`, `s,c = 4`, `b,t = 6`, owner card 2026-12-03); the quark itself is an unknot
-    strand.  The sign is the quark strand's crossing orientation,
-    `⋈_K`-inherited (up-type positive, down-type negative).  Mirrors
-    PR #4618. -/
+    the crossing count of the quark's lepton partner `T(2,n)`, a generation
+    label (`u,d = 2`, `s,c = 4`, `b,t = 6`).  The sign is the strand weight
+    `2·T₃` (up-type positive, down-type negative). -/
 def signedWrithe : Quark → ℤ
   | .up      => 2   | .charm   => 4   | .top     => 6
   | .down    => -2  | .strange => -4  | .bottom  => -6
@@ -200,8 +187,8 @@ def unsignedContent (m : Meson) : Multiset ℕ :=
   {genWinding (constituents m).1, genWinding (constituents m).2}
 
 /-- **Signed content** `{−κ(antiquark), +κ(quark)}` — the *refined*
-    input.  The antiquark reverses the strand orientation, hence contributes
-    `−κ` (topological, not fitted). -/
+    input.  The antiquark carries the opposite weight, hence contributes
+    `−κ`. -/
 def gradedContent (m : Meson) : Multiset ℤ :=
   {- signedWrithe (constituents m).1, signedWrithe (constituents m).2}
 
