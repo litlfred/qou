@@ -51,6 +51,41 @@ actual deletion *"only on explicit confirmation from the owner"*) and
 `conduct-core/deletion-requires-confirmation`. Flushing the bin is the
 *"only truly irreversible delete"* (cat-harness `kg-core/flushable-containers`).
 
+## Auditable events: the reusable process (owner, 2026-12-03)
+
+Owner, relayed with the owner's words: *"deletion is an auditable event. need
+that as a formal reusable process in the KG for lots of things."* The process
+is [`processes/content/auditable-event.bpmn`](../../processes/content/auditable-event.bpmn).
+It covers every change that removes, replaces or re-grades KG content, and
+the kind decides which steps apply:
+
+| kind | Recycle Bin copy | owner's dated words |
+|---|---|---|
+| `delete` | yes (the owner may waive it: "delete outright") | yes |
+| `retire` | yes | no (the bin is the default) |
+| `supersede` | yes | yes |
+| `rename` | no | yes |
+| `merge-ruling` | no | yes |
+| `promote` (Conditional to Derived) | no | yes |
+
+Each run is one line in `docs/coordination/audit-events.jsonl`, written by
+[`scripts/audit-event.py`](../../scripts/audit-event.py):
+
+```bash
+scripts/audit-event.py new --kind delete --subject PATH --reason "why" --ref "PR / thread"
+scripts/audit-event.py preserve --id ID --commit <bin commit> --dest <dest>   # after retire-to-fsh-guts.sh
+scripts/audit-event.py confirm --id ID --owner-words "verbatim" --ref "card"  # or decline; --no-bin-copy for delete outright
+scripts/audit-event.py execute --id ID --commit <sha>    # refuses if a required step is missing
+scripts/audit-event.py check [--verify-bin]              # runs in scripts/check-sidecars.sh (warn)
+scripts/audit-event.py prov                              # the ledger as PROV-O JSON-LD
+```
+
+Worked first event: `ae-2026-12-03-001`, the third-party Neumann survey PDF,
+deleted outright on the owner's tap "Delete outright, PDFs only" (consent entry
+in `deletion-consent.json` for tracked third-party PDFs, the owner's Leitner
+papers excluded). The file stays in git history; removing it there is a
+history rewrite and needs its own ask.
+
 ## How to retire content
 
 ```bash

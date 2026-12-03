@@ -474,6 +474,17 @@ if command -v python3 >/dev/null 2>&1; then
       echo "  ⚠ Recycle Bin gate could not run (deletions UNCHECKED): $fg_out"
     fi
   fi
+  # Auditable events (owner, 2026-12-03): every executed delete, supersession,
+  # rename, merge ruling or promotion in docs/coordination/audit-events.jsonl
+  # carries the steps its kind needs. Warn only, like the deletion guard.
+  ae="$(dirname "$0")/audit-event.py"
+  if [ -f "$ae" ]; then
+    ae_out=$(python3 "$ae" check 2>&1); ae_rc=$?
+    if [ "$ae_rc" -ne 0 ]; then
+      echo "  ⚠ Auditable events (scripts/audit-event.py check):"
+      printf '%s\n' "$ae_out" | sed 's/^/    /'
+    fi
+  fi
   # Literature first (owner, 2026-12-03): a new audit doc names what
   # literature it checked before deriving. Advisory here (new docs only).
   lf="$(dirname "$0")/literature-first-check.py"
