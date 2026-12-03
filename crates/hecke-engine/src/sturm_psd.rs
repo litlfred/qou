@@ -8,7 +8,7 @@
 //! roots ⇒ PSD; one or more negative roots ⇒ definitely-not-PSD.
 //!
 //! This is the missing piece of §S9 — the post-IPM rationalisation
-//! pipeline produces a rational dual via [`crate::sdp_dual_certificate`],
+//! pipeline produces a rational dual via `crate::sdp_dual_certificate`,
 //! and this module verifies that dual is exactly PSD with no
 //! floating-point uncertainty.  Together they implement the full
 //! Peyrl-Parrilo dual-certificate recipe.

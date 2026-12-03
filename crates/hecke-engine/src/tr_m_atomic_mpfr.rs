@@ -170,7 +170,7 @@ pub fn tr_m_atomic_mpfr_cached(
 /// in the same order through [`reduce_laurent::incremental_reduce_from_state`],
 /// with exact `LaurentRationalQ` coefficients. `LaurentHeckeElement` is a
 /// `BTreeMap`, so its iteration order, and hence the MPFR summation order in
-/// [`eval_reduced_to_mpfr`], does not depend on how the state was reached.
+/// `eval_reduced_to_mpfr`, does not depend on how the state was reached.
 /// The output string is byte-identical to the per-word call; the tests below
 /// assert that.
 ///

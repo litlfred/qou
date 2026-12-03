@@ -25,8 +25,8 @@
 //!    - Full dim_V_λ × dim_V_λ matrices are built ONCE then dropped.
 //!
 //! 2. **At call time**: per μ_p, build
-//!      B_p = ∏ block_σ_left[g]^{sign}   (signs encode inverse via h)
-//!      B_n = ∏ block_σ_right[g]^{sign}
+//!      B_p = ∏ block_σ_left\[g\]^{sign}   (signs encode inverse via h)
+//!      B_n = ∏ block_σ_right\[g\]^{sign}
 //!      M = block_σ_{k_split}^{bridge_sign}
 //!    Sum Tr[B_p · M · B_n] over μ_p — that's χ^λ(T_β)(q_0).
 //!

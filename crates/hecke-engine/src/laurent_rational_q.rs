@@ -4,7 +4,7 @@
 //! (`computations/laurent_q.py`) — the inner
 //! arithmetic kernel of the Markov-peel reduce loop on atomic
 //! braids in `H_{3A}(q)`.  Tier 1.A from
-//! [`docs/audits/2026-05-20-compute-optimization-roadmap.md`].
+//! `docs/audits/2026-05-20-compute-optimization-roadmap.md`.
 //!
 //! Why a new type instead of extending [`crate::laurent_poly_q::LaurentPolyQ`]?
 //!

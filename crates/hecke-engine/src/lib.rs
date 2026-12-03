@@ -1,3 +1,30 @@
+//! `hecke-engine`: the Layer-1 compute core of the Quantum Observable Universe
+//! paper, for the Iwahori–Hecke algebras H_n(q) and their Temperley–Lieb
+//! quotients.
+//!
+//! The crate holds the exact and high-precision arithmetic that the Python
+//! producers in `computations/` call, through the `pyhecke-native` bindings or
+//! through small command-line programs. Nothing here uses binary64 for a
+//! reported value: scalars are exact rationals or MPFR floats, with the
+//! precision passed in by the caller.
+//!
+//! Where to start:
+//!
+//! * [`tl_sweep_mpfr`]: convention-D Markov trace of a braid program through
+//!   the Temperley–Lieb quotient, as a width-changing sweep (nuclear binding,
+//!   bean `qou-sv7h`). CLI: `tl-sweep-mpfr`.
+//! * [`tl_cable_mpfr`]: the dense Dyck-mask basis and Kauffman-convention
+//!   Temperley–Lieb engine that the sweep reuses.
+//! * [`gb_nf_reducer`] and [`reduce_laurent`]: Gröbner–Shirshov normal forms
+//!   in H_n(q).
+//! * [`seminormal`] and [`tr_m_atomic_mpfr`]: Hoefsmit seminormal
+//!   representations and the Markov trace via Wedderburn blocks.
+//! * `sdp_solver_clarabel` (behind a `clarabel-*` feature): SDP backend for the
+//!   confinement and operator-selection programs.
+//!
+//! Features: `mpfr` (default) enables every rug/MPFR module; the
+//! `clarabel-*` features select one Clarabel scalar backend.
+
 // Compile-time guards on incompatible Clarabel-feature combinations.
 //
 // As of the litlfred Clarabel.rs fork rev 37f06c3 (PR #7), `MpfrFloat`

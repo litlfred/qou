@@ -19,7 +19,7 @@
 //! Implementation: bisection on α with eigenvalue check at each step.
 //! Equivalent to the SDP value function (Clarabel would yield the
 //! same α*) without needing system BLAS/LAPACK.  Each eigenvalue
-//! evaluation reuses [`wedderburn_psd::evaluate_all_blocks`] machinery.
+//! evaluation reuses `wedderburn_psd::evaluate_all_blocks` machinery.
 //!
 //! When system BLAS becomes available, this can be swapped for a
 //! native Clarabel.rs SDP call (the design spec is unchanged).

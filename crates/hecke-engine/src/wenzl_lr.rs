@@ -191,7 +191,7 @@ pub fn chi_factor(lambda: &[usize], factor: &WenzlFactor) -> LaurentPolyQ {
 /// χ^λ for a *tensor-product* braid via LR decomposition — this
 /// function computes χ^λ(β) directly for an arbitrary single
 /// braid β ∈ H_n via the Hoefsmit seminormal evaluation
-/// ([`seminormal::chi_lambda_braid`]), at numerical q.  The
+/// (`seminormal::chi_lambda_braid`), at numerical q.  The
 /// `seminormal::chi_lambda_braid` path has no negative-generator
 /// bailout (it works in f64 throughout), so it scales to atomic
 /// braids at H_12 (⁴He) and beyond where the symbolic-q path

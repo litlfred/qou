@@ -59,7 +59,7 @@ fn main() {
         s
     };
     let batch: Batch = serde_json::from_str(&text).expect("bad job JSON");
-    let ring = Ring::new(&batch.q, batch.prec);
+    let ring = Ring::new(&batch.q, batch.prec).unwrap_or_else(|e| fail(&e));
     let mut eng = Engine::new();
     let mut results = Vec::new();
     for job in &batch.jobs {
@@ -69,7 +69,7 @@ fn main() {
             .map(|it| {
                 let tag = it[0].as_str().expect("op tag must be a string");
                 let i = it.get(1).map(|v| v.as_u64().expect("index must be an integer") as usize);
-                parse_op(tag, i)
+                parse_op(tag, i).unwrap_or_else(|e| fail(&e))
             })
             .collect();
         let t = Instant::now();
@@ -89,4 +89,10 @@ fn main() {
         });
     }
     println!("{}", serde_json::json!({"results": results}));
+}
+
+/// Print an error and exit with status 2.
+fn fail(msg: &str) -> ! {
+    eprintln!("tl-sweep-mpfr: {msg}");
+    std::process::exit(2)
 }

@@ -28,8 +28,8 @@
 //! * c-cable of a braid word: σ_i ↦ the c² block of adjacent
 //!   transpositions (inverses reversed and negated);
 //! * Jones–Wenzl e_m by the Wenzl recursion
-//!   e_k = e_{k−1} − ([k−1]/[k])·e_{k−1}U_{k−1}e_{k−1}, with the
-//!   δ-Chebyshev brackets [1]=1, [2]=δ, [k+1]=δ[k]−[k−1].
+//!   e_k = e_{k−1} − ([k−1]/\[k\])·e_{k−1}U_{k−1}e_{k−1}, with the
+//!   δ-Chebyshev brackets \[1\]=1, \[2\]=δ, [k+1]=δ\[k\]−[k−1].
 //!
 //! The one algorithmic upgrade over the Python reference: e_m is
 //! normalized into the **TL_m diagram basis** (Catalan(m) terms with
@@ -67,7 +67,7 @@ fn label_at(c: usize, n: usize) -> usize {
 }
 
 /// Decode a Dyck mask (bit c set ⇔ circular position c is an opener)
-/// into the partner array over labels (partner[a] = b ⇔ {a,b} paired).
+/// into the partner array over labels (partner\[a\] = b ⇔ {a,b} paired).
 pub fn decode(mask: u64, n: usize) -> Vec<u8> {
     let two_n = 2 * n;
     let mut partner = vec![0u8; two_n];
@@ -245,7 +245,7 @@ pub struct TlEngine {
     pub dim: usize,
     pub masks: Vec<u64>,
     pub index: FxHashMap<u64, u32>,
-    /// tables[g−1][i] = (lp << 31) | j  for basis[i]·U_g = δ^lp basis[j]
+    /// tables[g−1]\[i\] = (lp << 31) | j  for basis\[i\]·U_g = δ^lp basis\[j\]
     pub tables: Vec<Vec<u32>>,
     pub closure: Vec<u8>,
     pub ident: u32,
@@ -417,7 +417,7 @@ impl<'e> Transfer<'e> {
         });
     }
 
-    /// Markov-closure value Σ_i v[i]·δ^{closure[i]−1}.
+    /// Markov-closure value Σ_i v\[i\]·δ^{closure\[i\]−1}.
     pub fn closure_sum(&self, v: &[Float]) -> Float {
         let prec = self.ctx.prec;
         v.par_iter()

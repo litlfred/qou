@@ -9,7 +9,7 @@
 //!   2m boundary points (top 0..m−1, bottom m..2m−1, bottom j = m+j), the
 //!   same labelling as `tl_cable_mpfr` and as the Python engine;
 //! * letters act by right multiplication, σ_i ↦ q − e_i (`S`),
-//!   σ_i⁻¹ ↦ q⁻¹ − e_i (`I`), σ_i − h/2 ↦ [2]/2 − e_i (`A`), with
+//!   σ_i⁻¹ ↦ q⁻¹ − e_i (`I`), σ_i − h/2 ↦ \[2\]/2 − e_i (`A`), with
 //!   e_i² = δ e_i, δ = q + q⁻¹ (note: NOT the Kauffman δ of `tl_cable_mpfr`);
 //! * `open` is x ↦ x ⊗ 1 (a through strand appended on the right);
 //! * `close` / `lclose` are the trace-preserving conditional expectations
@@ -39,14 +39,28 @@ use crate::tl_cable_mpfr::{catalan, closure_loops, decode, encode, gen_masks, mu
 
 const LP_BIT: u32 = 1 << 31;
 
+/// A crossing letter, written in the Temperley–Lieb quotient as `a − e_i`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Letter {
+    /// σ_i ↦ q − e_i.
+    S,
+    /// σ_i⁻¹ ↦ q⁻¹ − e_i.
+    I,
+    /// σ_i − h/2 ↦ \[2\]/2 − e_i, the bar-antisymmetric average.
+    A,
+}
+
 /// One item of a sweep program.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Op {
+    /// Append a through strand on the right: x ↦ x ⊗ 1.
     Open,
+    /// Conditional expectation on the rightmost strand.
     Close,
+    /// Conditional expectation on the leftmost strand.
     LClose,
-    /// (kind, i): kind 0 = S, 1 = I, 2 = A; i is the 0-indexed left strand.
-    Letter(u8, usize),
+    /// Right-multiply by a letter on strands `i`, `i + 1` (0-indexed).
+    Letter(Letter, usize),
 }
 
 /// Basis and index maps for one width m.
@@ -141,26 +155,60 @@ fn close_partner(t: &[u8], m: usize, k: usize) -> (Vec<u8>, bool) {
     (out, lp)
 }
 
-/// Scalars at a fixed q.
+/// Scalars at a fixed q and MPFR precision. The derived constants are
+/// private so they always agree with `q`.
 pub struct Ring {
-    pub prec: u32,
-    pub q: Float,
-    pub qi: Float,
-    pub d: Float,
-    pub di: Float,
-    pub half_d: Float,
+    prec: u32,
+    q: Float,
+    qi: Float,
+    d: Float,
+    di: Float,
+    half_d: Float,
 }
 
 impl Ring {
-    pub fn new(q_dec: &str, prec: u32) -> Self {
-        let q = Float::with_val(prec, Float::parse(q_dec).expect("bad q decimal"));
+    /// Build the ring from a decimal string for q (parsed at `prec` bits, so
+    /// no binary64 value is ever involved).
+    ///
+    /// # Errors
+    /// Returns an error if `q_dec` is not a decimal number or is zero.
+    pub fn new(q_dec: &str, prec: u32) -> Result<Self, String> {
+        let parsed = Float::parse(q_dec).map_err(|e| format!("bad q decimal {q_dec:?}: {e}"))?;
+        let q = Float::with_val(prec, parsed);
+        if q.is_zero() {
+            return Err("q must be nonzero".into());
+        }
         let one = Float::with_val(prec, 1);
         let qi = (&one / &q).complete(prec);
         let d = (&q + &qi).complete(prec);
         let di = (&one / &d).complete(prec);
         let half = (&one / 2u32).complete(prec);
         let half_d = (&d * &half).complete(prec);
-        Ring { prec, q, qi, d, di, half_d }
+        Ok(Ring { prec, q, qi, d, di, half_d })
+    }
+
+    /// MPFR precision in bits.
+    pub fn prec(&self) -> u32 {
+        self.prec
+    }
+
+    /// The deformation parameter q.
+    pub fn q(&self) -> &Float {
+        &self.q
+    }
+
+    /// δ = \[2\] = q + q⁻¹, the loop value.
+    pub fn delta(&self) -> &Float {
+        &self.d
+    }
+
+    /// The scalar `a` in `letter ↦ a − e_i`.
+    pub fn letter_scalar(&self, l: Letter) -> &Float {
+        match l {
+            Letter::S => &self.q,
+            Letter::I => &self.qi,
+            Letter::A => &self.half_d,
+        }
     }
 }
 
@@ -276,7 +324,7 @@ impl Engine {
     /// Normalised convention-D trace of `program` (starting from width 0).
     /// `log` is called every `every` steps with a progress line.
     pub fn sweep_trace(&mut self, program: &[Op], r: &Ring, mut log: impl FnMut(&str), every: usize) -> (Float, Stats) {
-        let prec = r.prec;
+        let prec = r.prec();
         let zero_vec = |dim: usize| -> Vec<Float> { (0..dim).map(|_| Float::with_val(prec, 0)).collect() };
         let mut m = 0usize;
         self.width(0);
@@ -311,12 +359,7 @@ impl Engine {
                 Op::Letter(kind, i) => {
                     assert!(i + 1 < m, "letter e_{i} out of range at width {m}");
                     self.ensure_table(m, i);
-                    let a = match kind {
-                        0 => &r.q,
-                        1 => &r.qi,
-                        2 => &r.half_d,
-                        _ => panic!("bad letter kind {kind}"),
-                    };
+                    let a = r.letter_scalar(kind);
                     let mut y: Vec<Float> = x.par_iter().map(|c| (c * a).complete(prec)).collect();
                     // y[t·e] += −c (open) or −δ·c (loop)
                     scatter(&x, self.widths[&m].tables[i].as_ref().unwrap(), &mut y, Some(&neg_one), Some(&neg_d), prec);
@@ -370,17 +413,21 @@ impl Engine {
     }
 }
 
-/// Parse the Python program encoding: ("open",) → ["o"], ("close",) → ["c"],
-/// ("lclose",) → ["l"], (kind, i) → [kind, i].
-pub fn parse_op(tag: &str, i: Option<usize>) -> Op {
+/// Parse the Python program encoding: ("open",) → `["o"]`, ("close",) → `["c"]`,
+/// ("lclose",) → `["l"]`, (kind, i) → `[kind, i]` with kind one of S, I, A.
+///
+/// # Errors
+/// Returns an error for an unknown tag or a letter without an index.
+pub fn parse_op(tag: &str, i: Option<usize>) -> Result<Op, String> {
+    let letter = |l| i.map(|i| Op::Letter(l, i)).ok_or_else(|| format!("letter {tag} needs an index"));
     match tag {
-        "o" | "open" => Op::Open,
-        "c" | "close" => Op::Close,
-        "l" | "lclose" => Op::LClose,
-        "S" => Op::Letter(0, i.expect("letter needs index")),
-        "I" => Op::Letter(1, i.expect("letter needs index")),
-        "A" => Op::Letter(2, i.expect("letter needs index")),
-        _ => panic!("unknown op {tag}"),
+        "o" | "open" => Ok(Op::Open),
+        "c" | "close" => Ok(Op::Close),
+        "l" | "lclose" => Ok(Op::LClose),
+        "S" => letter(Letter::S),
+        "I" => letter(Letter::I),
+        "A" => letter(Letter::A),
+        _ => Err(format!("unknown op {tag:?}")),
     }
 }
 
@@ -391,16 +438,16 @@ mod tests {
     /// tr(1) on n strands is 1; tr(σ_0) on 2 strands is z_D = q²/[2].
     #[test]
     fn small_traces() {
-        let r = Ring::new("1.5", 128);
+        let r = Ring::new("1.5", 128).unwrap();
         let mut e = Engine::new();
         let (v, _) = e.sweep_trace(&[Op::Open, Op::Open, Op::Open], &r, |_| {}, 0);
         assert!((v - 1u32).abs() < 1e-30);
-        let (v, _) = e.sweep_trace(&[Op::Open, Op::Open, Op::Letter(0, 0)], &r, |_| {}, 0);
-        let zd = (&r.q * &r.q).complete(128) / &r.d;
+        let (v, _) = e.sweep_trace(&[Op::Open, Op::Open, Op::Letter(Letter::S, 0)], &r, |_| {}, 0);
+        let zd = (r.q() * r.q()).complete(128) / r.delta();
         assert!((v - zd).abs() < 1e-30);
         // closing both strands of σ_0 gives the same trace
-        let (v2, _) = e.sweep_trace(&[Op::Open, Op::Open, Op::Letter(0, 0), Op::Close, Op::LClose], &r, |_| {}, 0);
-        let (v1, _) = e.sweep_trace(&[Op::Open, Op::Open, Op::Letter(0, 0)], &r, |_| {}, 0);
+        let (v2, _) = e.sweep_trace(&[Op::Open, Op::Open, Op::Letter(Letter::S, 0), Op::Close, Op::LClose], &r, |_| {}, 0);
+        let (v1, _) = e.sweep_trace(&[Op::Open, Op::Open, Op::Letter(Letter::S, 0)], &r, |_| {}, 0);
         assert!((v1 - v2).abs() < 1e-30);
     }
 }

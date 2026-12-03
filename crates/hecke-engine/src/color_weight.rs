@@ -1,5 +1,5 @@
 //! `bring_color_weighted` — the colour-tube-weighted p-n interface convention,
-//! ported from [`computations/closed_form_tau_M.py`].
+//! ported from `computations/closed_form_tau_M.py`.
 //!
 //! # What this computes
 //!
@@ -79,8 +79,8 @@
 //!
 //! A second numeric implementation of a convention is a drift surface — the
 //! exact one that bean `qou-m7py` closed for `trace_weights`. So this module
-//! carries the [`CANONICAL`] table of Python-produced 50-dps values and a
-//! runtime [`verify_python_convergence`] that recomputes and **refuses
+//! carries the `CANONICAL` table of Python-produced 50-dps values and a
+//! runtime `verify_python_convergence` that recomputes and **refuses
 //! loudly** on divergence, mirroring `pyhecke.gram::_native_ok`.
 //! See [`self::convergence`].
 
@@ -422,9 +422,9 @@ pub mod mpfr {
 /// # The pattern (mirrored from `pyhecke.gram::_native_ok`)
 ///
 /// 1. Pin the *other* implementation's output as an in-tree reference
-///    ([`CANONICAL`]), the way `gram.py` pins `TR_M` / `G`.
+///    (`CANONICAL`), the way `gram.py` pins `TR_M` / `G`.
 /// 2. Recompute here and compare at a stated tolerance.
-/// 3. On mismatch **refuse loudly** ([`DIVERGENCE_MSG`]) — never silently
+/// 3. On mismatch **refuse loudly** (`DIVERGENCE_MSG`) — never silently
 ///    return the divergent number.
 pub mod convergence {
     use super::PnConvention;
