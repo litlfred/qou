@@ -8,7 +8,7 @@ export default simulator({
   label: "sim:viz-double-slit",
   title: "Double slit on a finite-ring mesh (Rust/WASM)",
   html: "simulators/qou_ring_mesh.html",
-  uses: ["def:viz-double-slit"],
+  uses: ["quantum-observable-universe:prop:discrete-quantum-pressure"],
   tags: ["visualizer", "double-slit", "finite-ring", "quantum-pressure", "simulation"],
   defaultView: {
     name: "slit-mod-101",

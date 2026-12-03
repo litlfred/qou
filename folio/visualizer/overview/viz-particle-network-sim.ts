@@ -8,7 +8,7 @@ export default simulator({
   label: "sim:viz-particle-network",
   title: "Networks and braid-word reconnection on a finite ring (Rust/WASM)",
   html: "simulators/qou_ring_mesh.html",
-  uses: ["def:viz-particle-network"],
+  uses: ["quantum-observable-universe:def:electrical-network", "quantum-observable-universe:prop:discrete-quantum-pressure"],
   tags: ["visualizer", "particle-network", "vortex-reconnection", "braid", "simulation"],
   defaultView: {
     name: "borromean-flip",
