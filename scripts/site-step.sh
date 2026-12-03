@@ -66,7 +66,8 @@
 #   simulations (site) the double-slit simulation, /en/simulations/double-slit/:
 #              a page plus facts.json, the values it needs read from the
 #              library entry's tables (scripts/build-double-slit-sim.py); and
-#              the photon double-slit simulator, /en/simulations/photon-double-slit/.
+#              the photon double-slit simulator, /en/simulations/photon-double-slit/;
+#              and every simulator page at /simulators/, listed on /simulators/.
 #   rust-api   (site) the Rust API, /en/rust-api/: rustdoc's pages for every
 #              library crate among the workspace's default members (cargo doc
 #              --no-deps --lib), and a hub listing every crate the tools graph
@@ -341,6 +342,10 @@ simulations)
   # slit quantum photon simulator"), sim:double-slit-analytical, copied as is.
   mkdir -p "$DIR/en/simulations/photon-double-slit"
   cp simulators/double_slit_simulator.html "$DIR/en/simulations/photon-double-slit/index.html"
+  # Every simulator page, with the files beside it (the ./pkg/ WebAssembly the
+  # visualizers load), at /simulators/, and a page listing them that the
+  # landing links (issue #11098 Stage 0 follow-up).
+  python3 -I scripts/site-extras.py --simulators "$DIR"
   ;;
 *) echo "site-step: unknown step $STEP" >&2; exit 2 ;;
 esac
