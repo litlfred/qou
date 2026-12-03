@@ -105,15 +105,19 @@ trees is enough only for alternating diagrams.
   polynomial of the Tait graph. Cited: Kauffman 1989, *A Tutte polynomial for signed graphs*;
   Thistlethwaite 1987. It is not derived in the corpus.
 
-**Only a reading.**
+**Stated as networks, not as physics** (owner ruling 2026-12-03). The gluing is a statement about
+electrical networks only, in corpus terms: two q-sphere networks share a patch; Kron reduction onto
+the terminals gives the terminal response; hinge-folding energy, the folding threshold and the
+rebound force are the quantities of `prop:high-energy-impact-folding-rebound` and
+`prop:electrical-collision-rewrite-bridge`. No claim is made about a physical collision.
 
-- That a physical interaction *is* the gluing of two q-spheres along a patch. The Lean files keep
-  physical readings out on purpose.
+**Still only a reading.**
+
 - That the "graph k-tower" of a particle is the tower of Tait graphs of its braid word under
   stabilisation.
 - That the knot "unfolds on a torus" for anything other than torus knots and links.
 
-**Would need a new conjecture class.** A sketch, not added to Lean here:
+**Would need a new conjecture class.** Compiled as `TaitGraphTower.PatchNetworkReadout` (no instance); the conditional theorem `refine_adds_one_edge` is proved from it. Sketch:
 
 ```lean
 class PatchBraidReadout (Patch : Type*) (R : Type*) [CommRing R] where
@@ -142,6 +146,45 @@ because unfolding only adds removable edges to the Tait graph.** It does not exp
 and nothing here relates the Tait graph to that degree. Chirality is visible only in the edge
 signs (mirror image flips every sign); whether that connects to the chiral-holonomy result
 (#10967) is not examined here.
+
+## 6. Lean (sorry-free, standard axioms only)
+
+`QOU/BraidsAndKnots/TaitGraphTower.lean`:
+- `taitEdges_stabilise`, `stabilise_edge`, `stabilise_pendant_fresh`: the tower lemma for every word.
+- `lapEntry_loop`, `pendant_det` (via `det_wedge`): a loop does not change the Laplacian; a pendant
+  edge multiplies the grounded determinant by its sign.
+- `trefoil_det`, `trefoil_unfold2_det`, `hopf_det`, `electron_det`, `t25_det`, `t34_det`, `fig8_det`.
+- `PatchNetworkReadout` (conjecture class) and `refine_adds_one_edge` (conditional on it).
+
+## 7. The ribbon traced by the q-tetrahedron fold chain
+
+Owner, 2026-12-03: two q-tetrahedra meet as a mirror pair, one fold starts the ribbon, follow it
+up and down the tower with deterministic hinge choices. Preregistration:
+`docs/audits/2026-12-03-qtet-fold-ribbon-preregistration.md`. Lean:
+`QOU/BraidsAndKnots/QTetFoldRibbon.lean`. Probe: `computations/knots/qtet_fold_ribbon_probe.py`.
+
+**Rule Q.** Fold `t` glues the next q-tetrahedron on the face opposite the oldest vertex, by a
+rotation.
+
+| Statement | Status |
+|---|---|
+| orientations alternate, `ε_t = (−1)^t` (`fold_orientation`, from `rotation_glue_mirror`) | proved |
+| shared faces form a triangle strip; consecutive faces meet in hinge `h_t`, faces two apart in one vertex, hinges distinct, side alternates | proved |
+| readout hinge `t` ↦ `σ_{t mod 2}^{ε_t}`, so `k` folds give `σ₀σ₁⁻¹σ₀σ₁⁻¹⋯` | a chosen dictionary (`ruleQ`, `ruleQ_letter`) |
+| first two folds = one Markov stabilisation (one pendant edge) | proved |
+| `k = 4` figure-eight, det 5; `k = 6` Borromean rings, det 16, 3 components | proved |
+| every even `k`: mirror = conjugate (amphichiral), `ruleQ_amphichiral` | proved |
+| closure permutation of `ruleQ (2m)` is `c^m`, `c` a 3-cycle | proved |
+
+Probe (all five predictions hold), `k = 1..12`: determinants 1, 1, 2, 5, 8, 16, 24, 45, 66, 121,
+176, 320, each equal to `|Δ(−1)|`. Every Goeritz sign is the same, so each diagram is alternating
+and the core of `ruleQ (2m)` is the wheel `W_m`. Even `k = 2m`: det `L_{2m} − 2`, three
+components when `3 | m`, else a knot. Odd `k`: two components.
+
+So the mirror-pair fold chain traces, through the chosen readout, exactly the closures of powers of
+the photon's chiral vertex `σ₀σ₁⁻¹`: the unknot, figure-eight, Borromean rings, `8₁₈`, … , all
+amphichiral. The readout itself is the open part: nothing in the corpus forces "hinge side = slot,
+orientation = sign".
 
 ## Preregistration (written before the probe ran)
 
