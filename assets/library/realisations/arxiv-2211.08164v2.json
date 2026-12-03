@@ -46,6 +46,19 @@
     "text": "There is a transitive action on the Weierstrass points on a compact Riemann surface X of genus g > 2 and the Weierstrass points are simple if and only if one of the following statements holds. (1) g = 4 and X is isomorphic to Bring’s curve. (2) g = 3 and X ∈K3 is isomorphic Ct for some t diﬀerent from 0 and 3. RIEMANN SURFACES WITH TRANSITIVE ACTION ON WEIERSTRASS POINTS The theorem above answers ",
     "truncated": true,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-2211.08164v2/theorem-2.png",
+    "page": 6,
+    "width": 956,
+    "height": 331,
+    "truncated": false,
+    "context": [
+     5,
+     0
+    ],
+    "marked": true
    }
   }
  ]

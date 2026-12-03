@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1769,
+      "count": 1771,
       "unit": "open beans"
     }
   },
@@ -28200,7 +28200,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-26T07:35:22Z",
-      "updatedAt": "2026-11-27T15:10:00Z",
+      "updatedAt": "2026-12-02T22:40:00Z",
       "preview": "## Option (1) NARROWED, 2026-08-26 — the colour-weighted carve-out is closed\n\nqou-avt6 fenced itself: \"colour-weighted crossings fall outside the\nq^m([2]/2)^c normal form, so do NOT quote the exclusion for words that do.\"\nThat carve-out was the last place the prose could still be right. It is gone.\n\n`computations/qbeta/qbeta_epsnpq_colour_weighted_exclusion_probe.py` (15/15).\nThe fourth template `",
       "file": "beans/defs/qou-99qc--owner-call-delta-prose-vs-epsnpq-one-of-the-two-is.md",
       "page": "qou-99qc/"
@@ -36173,6 +36173,21 @@
       "preview": "The block's Phi_q-vs-Li_2^q context sorting is precisely the quantum-VC saddle framing these lectures develop, and it currently carries no citation for it.\n\n**From the source**\n- Sec. 2.2 (Quantum VC) + Sec. 3.2 (Quantization) — The quantum volume conjecture organizes the full 1/N expansion of the colored Jones polynomial, and its structure is governed by the quantization of the A-polynomial (the ",
       "file": "beans/defs/qou-c7lf--cite-10034808v2pdf-at-propphi-q-aj-machinery-ident.md",
       "page": "qou-c7lf/"
+    },
+    {
+      "id": "qou-c8oh",
+      "title": "GAP: Hermitian premise for WeylBalancedFiniteQDilogScale (bar-odd release selects sinh carrier)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-02T22:31:12Z",
+      "updatedAt": "2026-12-02T22:31:12Z",
+      "preview": "From the 2026-12-02 gap-closure map, item 1. The easy half is algebra: among s^k(s - s^-1), s = q^(1/2), only k = 0 is bar-odd, and 1 - q^-1 = q^(-1/2)(q^(1/2) - q^(-1/2)) is not. The real gap is the premise: show the 9-strand release is a bar-odd (q <-> q^-1 antisymmetric) observable. Note the class in NineStrandConditionalDischarge.lean:1448 carries its own conclusion as its only field (scale_eq",
+      "file": "beans/defs/qou-c8oh--gap-hermitian-premise-for-weylbalancedfiniteqdilog.md",
+      "page": "qou-c8oh/"
     },
     {
       "id": "qou-c8p8",
@@ -52765,6 +52780,21 @@
       "page": "qou-jbfx/"
     },
     {
+      "id": "qou-jbnv",
+      "title": "Probe: does one B3(C) radiative factor tighten Ft and tau_n together (no imported Delta_R)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-02T22:31:12Z",
+      "updatedAt": "2026-12-02T22:31:12Z",
+      "preview": "Item 3 of the 2026-12-02 map. Main: g_A -1.64%, |V_ud| +0.55%, tau_n(f_C) +5.85%. Checked: g_A alone gives (1+3*1.2754^2)/(1+3*1.2545^2) = 1.028 (the +2.8% is right), but |V_ud|^2 is +1.10% high, which shortens tau_n, so about 4% stays unexplained; the paste's split ignored that sign. Importing Sirlin's Delta_R ~ 2.4% is an imported empirical term and is fitting. Only a factor derived from the cor",
+      "file": "beans/defs/qou-jbnv--probe-does-one-b3c-radiative-factor-tighten-ft-and.md",
+      "page": "qou-jbnv/"
+    },
+    {
       "id": "qou-jbo8",
       "title": "Optional Mathlib-gap infra: Lean measure-realization of G_k via gaussianReal mgf — NOT cheap (cost estimate corrected 2026-08-01)",
       "status": "completed",
@@ -60643,6 +60673,21 @@
       "page": "qou-mpzw/"
     },
     {
+      "id": "qou-mq05",
+      "title": "Web triality lemma landed on branch; integer B needs a non-colour input (Row 2)",
+      "status": "completed",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-02T22:31:17Z",
+      "updatedAt": "2026-12-03T02:44:46Z",
+      "preview": "Item 5 of the 2026-12-02 map. Branch claude/project-thread-655oj1, commit 1520b38ef, QOU/EightfoldWay/WebTrialityFlux.lean, sorry-free, lean-direct exit 0. Proves bin - bout = 3(#sinks - #sources) for every trivalent sl3 web, so boundary triality is invariant, and that any web-conserved charge is 3-torsion (the sink vertex), so no integer quark charge is conserved. The paste's claim that triality ",
+      "file": "beans/defs/qou-mq05--web-triality-lemma-landed-on-branch-integer-b-need.md",
+      "page": "qou-mq05/"
+    },
+    {
       "id": "qou-mq3p",
       "title": "M2 [Mathlib4 Infra]: Compact Riemann Surfaces, Riemann–Roch, Hodge Decomposition & Complex Contour/Hadamard",
       "status": "todo",
@@ -68448,7 +68493,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-09-14T16:50:05Z",
-      "updatedAt": "2026-11-29T10:24:58Z",
+      "updatedAt": "2026-12-02T22:40:00Z",
       "preview": "## The gap, precisely\n\nOpened 2026-09-14 from the owner's objection on `qou-99qc`: *\"The selection rule\nshouldn't be minimum crossing... It may be higher energy than a non-minimal\ncrossing. A sibling has worked on connecting hecke energy to O'Hara energy via\nbrings embedding... You're minimizing not just the hecke energy but how the knot\nis embedded into brings surface.\"*\n\n**Why it is needed.** Th",
       "file": "beans/defs/qou-pzsi--gap-no-map-from-a-braid-word-to-a-curve-on-the-bri.md",
       "page": "qou-pzsi/"
@@ -99082,8 +99127,8 @@
         "page": "qou-5vkl/"
       }
     ],
-    "orphanOpen": 19,
-    "openTotal": 1769,
+    "orphanOpen": 21,
+    "openTotal": 1771,
     "coveredOpen": 1743,
     "duplicateIds": 0
   }
