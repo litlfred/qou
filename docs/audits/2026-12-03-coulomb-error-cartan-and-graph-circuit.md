@@ -318,6 +318,31 @@ pair count p₁(A,T) (½ at ³H, 0.64 at ⁷Li, 0.73 at ³⁹K). Energy × √w�
 * So the braid step moves the A-law in the right direction for the direct density, by a few
   percent. It does not close the gap, and it rests on the stated reading "stiffness = |eigenvalue|²".
 
+## E15. Working BallMatching (#11013); why the graph radius over-binds the p-shell (prereg `7f63404f2`)
+
+Probe `ball_matching_probe.py`, witness `ball-matching.witness.json`. BallMatching as stated in #11013
+is a definition (an instance exists for every λ₀ > 0); this tests what its content should be.
+R_b = π√2·d·R_Q from the grounded cluster, R_V = volume-equivalent radius of A FCC cells, in units of d.
+
+| A | 2 | 3 | 7 | 11 | 15 | 23 | 39 | 60 | 120 |
+|---|---|---|---|---|---|---|---|---|---|
+| R_b/R_V | 1.92 | 1.76 | 1.50 | 1.41 | 1.35 | 1.30 | 1.23 | 1.20 | 1.15 |
+| R_b − R_V (bonds) | 0.64 | 0.61 | 0.53 | 0.50 | 0.48 | 0.47 | 0.43 | 0.43 | 0.40 |
+
+* BM1 held: R_b/R_V → 1 from above. BM2 partly held: the shift δ = R_b − R_V is of order half a bond
+  but still drifts (0.61 → 0.40 over A = 3..120). BM3 held: at A ≤ 16 the ratio is 1.35 to 1.76.
+* **This accounts for E11's p-shell excess quantitatively.** E11 fixes d at ³H, where the grounding
+  shift is the largest share of the radius (R_b/R_V = 1.76). Larger nuclei then get a radius that is
+  too small by the factor (R_b/R_V)_A / (R_b/R_V)₃. Predicted E11/main energy ratio vs observed:
+  ⁷Li 1.17 vs 1.20, ¹¹B 1.25 vs 1.28, ¹⁵N 1.30 vs 1.34, ³⁹K 1.43 vs 1.47. The constant ~2.6 %
+  residual is the ³H normalisation (E11 ³H +3.4 % vs main +0.8 %). So E11 = main × surface factor.
+* Consequence: the graph radius splits into a bulk part R_V ∝ A^{1/3}, which is main's law, now
+  derived as the continuum limit of the grounded graph mode, plus a surface shift that should not
+  enter a sharp-ball Coulomb radius. Removing it returns main's numbers, including main's heavy-pair
+  drift (−21 to −24 %), which is therefore the real open problem, not the p-shell.
+* A non-vacuous BallMatching: λ₀(S) = 2π²/(R_V(|S|) + δ)² with a fixed δ. The drift of δ means
+  it holds only asymptotically; δ is not yet derived.
+
 ## What would move this
 
 1. Derive the bond length ℓ (E8) or lattice spacing d (E9): it is now the only absolute length,
