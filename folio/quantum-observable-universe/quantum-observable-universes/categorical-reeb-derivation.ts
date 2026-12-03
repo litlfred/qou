@@ -10,4 +10,20 @@ export default definition({
   uses: ["def:frobenius-hopf-aether", "def:categorical-reeb"],
   examples: ["ex:categorical-reeb-derivation-su2"],
   tags: ["reeb", "derivation", "observer-drift", "contact-geometry"],
+  authorNotes: [
+    {
+      kind: "refined-framing",
+      date: "2026-12-03",
+      body:
+        "Redefined (owner ruling 2026-12-03, option B of issue #10991): the old definition asked " +
+        "for an untwisted Leibniz derivation with xi^Omega = id, which forces 1 = 0 " +
+        "(QOU.Core.ReebFlowPeriodicity.periodic_derivation_forces_one_eq_zero). xi is now " +
+        "phi - id for a periodic algebra automorphism phi, with the twisted Leibniz rule. The old " +
+        "normalization xi o Theta = Theta cannot survive: with xi = phi - id it gives Theta o phi = 2 Theta, " +
+        "so (2^Omega - 1) Theta = 0. It is replaced by Theta o phi = Theta (owner to confirm). Downstream " +
+        "blocks that read xi as an untwisted derivation (reeb-epsilon, categorical-reeb-exists, " +
+        "categorical-reeb-unique, the SU(2) example) are not yet restated.",
+      see: "https://github.com/litlfred/qou/issues/10991",
+    },
+  ],
 });
