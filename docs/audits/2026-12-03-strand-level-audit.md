@@ -81,20 +81,23 @@ The MeV scale multiplies slot 1 by the closed form `q·M₁(q⁻¹) = Σ_k k² q
 
 ## 4. What the owner decided (2026-12-03)
 
-The owner chose option B on the decision card: measure the binding against the
-bond-free word on 3A strands, and use the full 9/12-strand word for A = 3, 4.
-A ≥ 5 keeps the graph weights until the engine scales, so there is a seam
-between A = 4 and A = 5. The /3 in the nuclear β⁻ rows is not touched.
+First card: option B (zero point against the bond-free word on 3A strands, and
+the full 9/12-strand word for A = 3, 4). B was pushed and broke Q_α (table
+below). Second card: **zero point only, full word as a note**. The scored table
+now uses the level-consistent zero point with graph weights at every A. The
+full-word ³H, ³He and ⁴He values are recorded under `fullword_a34_diagnostic`
+in the table witness and are not scored (`--fullword-a34` reproduces option B
+as a comparison arm). The /3 in the nuclear β⁻ rows is not touched.
 
-## 5. What option B changes in the binding table
+## 5. What the zero point and option B change in the binding table
 
 Baseline = the unmodified producer re-run on the same tree (merged main), not
 the committed witness, which was older than the current mass-table witness and
-already failed its own "3D beats the 1D column" assertion when re-run. The
-middle column is the zero-point change alone (`--graph-a34 --dry-run`), for
-comparison. AME2020 is the comparison only; nothing was tuned.
+already failed its own "3D beats the 1D column" assertion when re-run. AME2020
+is the comparison only; nothing was tuned. The middle column is what is now
+scored.
 
-| quantity | baseline | zero point only | option B (pushed) |
+| quantity | baseline | zero point only (scored) | option B (diagnostic) |
 |---|---|---|---|
 | b_pair (MeV) | 2.2783 | 2.2838 | 2.2838 |
 | like/pn edge weight | 0.7881 | 1.1523 | 1.1523 |
@@ -117,6 +120,10 @@ heavy nuclei scored with graph weights. That is the one-level/full-word mixing
 this audit is about, now across the A = 4/5 seam, and it removes all 251
 exothermic α signs. The full-word A = 3, 4 values are not the cause of the bulk
 improvement, and they are 15 % and 47 % low on their own.
+
+Full-word diagnostic (zero point applied, table Coulomb): ³H 7.21 MeV
+(−15.0 %), ³He 7.05 MeV (−8.6 %), ⁴He 15.00 MeV (−47.0 %). The scored graph values
+are ³H 9.99 (+17.7 %), ³He 9.83 (+27.4 %), ⁴He 28.79 (+1.8 %).
 
 Full-word spread (bond-only Markov ratio over K₂): K₃ over 3.1570, under 3.1609;
 K₄ D+D over 6.6340, under 6.6356, ³H+p route 6.6278. The routes agree to 0.1 %,
