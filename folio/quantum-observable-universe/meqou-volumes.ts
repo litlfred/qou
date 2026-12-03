@@ -82,8 +82,8 @@ export const meqouVolumes: MeqouVolume[] = [
   },
   {
     number: "III",
-    title: "Bring's Surface and q-Geometric Langlands",
-    chapters: ["brings-surface", "q-geometric-langlands"],
+    title: "Bring's Surface",
+    chapters: ["brings-surface"],
   },
   {
     number: "IV",
