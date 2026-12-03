@@ -79,3 +79,22 @@ weights `τ_D(V³) = 0.998562`, so `y_eff = 0.506132` and `Q_β` is −43.08 % (
 (tower). The coupler moves `y₃` by +0.14 %. With the augmentation weights `y_eff = 1`
 (+12.47 %). **Scope (a): the corpus β word, used as a coupler, does not supply the ×1.76.** To
 reach 0.889 from `y_D` it would need `τ(V³) ≈ 0.568`; it is 0.9986.
+
+## 7. Preregistered corpus couplers K1–K4 (2026-12-03, recommended card option)
+
+List fixed before computing: `/mnt/project-files/y3-routes/coupler-preregistration.md`. Functional
+`φ_C(x) = τ_D(x·C)/τ_D(C)`, `y₃_eff = φ_C(Δ_S)/(−h[2]/2)`. Probe
+`computations/qbeta/qbeta_y3_corpus_coupler_probe.py` (4/4, exact sympy; mpmath comparison).
+
+| coupler | `y₃_eff` | closed form | `Q_β` order-zero / tower |
+|---|---|---|---|
+| K1 photon `1 + φ₀σ₁ + φ₁σ₂ + φ₀₁·σ₁σ₂⁻¹` | depends on `φ₀+φ₁`, `φ₀₁` | `y_D` at `φ = 0` | free: not a prediction |
+| K2 electron `σ₁σ₂σ₁` | 0.644141 | `(q⁶+q⁴+q²−1)/((q²+1)(q⁴+1))` | −27.55 % / −26.84 % |
+| K3 nuc11_interleaved, p | 1.330911 | degree-20 rational | +49.69 % / +51.17 % |
+| K3 nuc11_interleaved, n | 1.493172 | degree-16 rational | +67.94 % / +69.60 % |
+| K4 `V = σ₁σ₂⁻¹` | 2.043706 | `(q⁴+1)/q²` | +129.86 % / +132.14 % |
+
+Every fixed coupler misses by more than 25 %. K3 and K4 give `y₃_eff > 1`, which no positive
+normalised trace allows (`QBetaChiralityMarkovGap`), so those functionals are not positive. K1 has
+free photon amplitudes; a choice of `φ` that reaches 0.889 would be selection against the target and
+is not made. Scope (a) negative for the fixed list. y₃ stays open (`qou-8t9i`, `qou-99qc`).
