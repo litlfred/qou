@@ -73,8 +73,8 @@ inside the repository is a rename and passes.
 | where | how it runs | on a finding |
 |---|---|---|
 | every `git commit` by an agent | PreToolUse dispatcher, `--hook` | warns (hooks stay warn-only) |
-| `scripts/check-sidecars.sh` preflight | `--staged` | 🛑 action line |
-| before merging a PR | `--base origin/main` on the PR head | stop and fix, or ask the owner |
+| `scripts/check-sidecars.sh` preflight | `--staged` | ⚠ warning line |
+| before merging a PR | `--base origin/main` on the PR head | warn in the merge report; never a merge block (owner card 2026-12-03) |
 | by hand | `--base <ref>` / `--staged`; `--selftest` | exit 1; exit 2 = could not run, never "clean" |
 
 Calibrated 2026-12-03 on PR #11106 (the old-language sweep): its 30 deletions

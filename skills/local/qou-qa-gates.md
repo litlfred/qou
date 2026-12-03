@@ -37,7 +37,7 @@ lemma in a library file (no sidecar ⇒ unswept); the owner caught it by eye.
 **Recycle Bin, literature-first and intro-highlight checks (owner, 2026-12-03).**
 `scripts/check-sidecars.sh` also runs
 [`fsh-guts-deletion-guard.py`](../../scripts/fsh-guts-deletion-guard.py)
-(🛑 on a deletion with no fsh-guts copy and no recorded owner consent;
+(⚠ warn only, on a deletion with no fsh-guts copy and no recorded owner consent;
 [`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md)),
 [`chapter-intro-highlight-check.py`](../../scripts/chapter-intro-highlight-check.py)
 (🛑 on a `key-result` / `classical-recovery` block its chapter intro does not
