@@ -194,6 +194,40 @@ try {
 
 const result = await validateObjects(dir, { strict });
 
+/**
+ * `defterm-forward-ref` does not apply to the standard-term glossary (issue #11033).
+ *
+ * The platform rule exempts definitions in a chapter directory named
+ * `glossary`, because a glossary is back matter. qou's glossary is in the
+ * notation annex (`notation/`), so the rule does not see that exemption. The
+ * 84 entries for standard terms (ring, group, matrix, knot, ...) would then
+ * flag every use of those words before the annex: about 4,900 warnings that
+ * say nothing about the exposition. Owner, 2026-12-03, via the merge thread:
+ * fix the warnings first, in qou config where possible.
+ *
+ * Exempt: the standard terms listed under `terms` in glossary-lean-links.json,
+ * and every entry that links an external knowledge graph under `links`. Terms
+ * the paper introduces (aether, brane, ...) still warn, as before.
+ */
+{
+  const links = await Bun.file(resolve(import.meta.dir, "../folio/quantum-observable-universe/glossary-lean-links.json")).json();
+  // Owner, 2026-12-03: "If a term is referenced in an external gloss frame,
+  // then it shouldn't trigger a warning." So also exempt every glossary entry
+  // linked to an external knowledge graph (Mathlib or the fork) under `links`.
+  const exempt = new Set<string>((links.terms ?? []).map((t: { slug: string }) => `glossary-${t.slug}`));
+  for (const [slug, l] of Object.entries(links.links ?? {}) as [string, { source?: string; decl?: string | null }][]) {
+    if (l.decl && (l.source === "mathlib" || l.source === "fork")) exempt.add(`glossary-${slug}`);
+  }
+  const rx = /^defterm-forward-ref: (?:"[^"]*" is used before (\S+) defines it|:refterm\[[^\]]*\] points forward to (\S+), which)/;
+  const before = result.issues.length;
+  result.issues = result.issues.filter((i) => {
+    const m = i.level === "warning" ? rx.exec(i.message) : null;
+    return !(m && exempt.has((m[1] ?? m[2]).replace(/,$/, "")));
+  });
+  const dropped = before - result.issues.length;
+  if (dropped) console.log(`  defterm-forward-ref: ${dropped} warning(s) on standard or externally linked glossary terms not shown (issue #11033)\n`);
+}
+
 // Run subject-matter audience + negative-voice + audit-update warning pass on `dir` (Bean qou-nvqa).
 const narrativeFiles: string[] = [];
 walkNarrativeMarkdowns(dir, narrativeFiles);
