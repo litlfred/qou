@@ -608,6 +608,7 @@ export default chapter({
         "quantum-dilog-convergence-proof",
         "motivic-mass-rationale",
         "kashaev-volume-conjecture",
+        "volume-conjecture-figure-eight-borromean",
         "kashaev-volume-density",
         "two-tier-scaling-pq",
         "vol-through-tau",

@@ -142,9 +142,20 @@ export default chapter({
         // unitary-stability as an intra-section H1 forward ref;
         // swap makes it a backward ref, no new cascade.
         "unitary-stability",
+        "geometric-rh-exposition",
+      ],
+    }),
+
+    // ── Arithmetic of the braid towers ───────────────────────────────
+    // Finite, kernel-checked arithmetic (owner, 2026-12-03, issue #11010).
+    section({
+      title: "Arithmetic of the braid towers",
+      label: "sec:q-gl-arithmetic-braid-towers",
+      blocks: [
+        "arithmetic-braid-towers-intro",
         "bring-frobenius-traces",
         "bring-frobenius-traces-proof",
-        "geometric-rh-exposition",
+        "braid-prime-tests-are-frobenius-tests",
       ],
     }),
     section({
