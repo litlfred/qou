@@ -58,13 +58,15 @@ def apply_gen(vec, i, sign, q):
     return out
 
 
-def word_matrix_traces(q):
-    """Weight-resolved traces of the word on (C^2)^(x N): {ups: trace}."""
-    tr = {u: mp.mpf(0) for u in range(N + 1)}
-    for idx in range(2 ** N):
-        b = tuple((idx >> k) & 1 for k in range(N))
+def word_matrix_traces(q, word=None, n=None):
+    """Weight-resolved traces of a word on (C^2)^(x n): {ups: trace}."""
+    word = WORD if word is None else word
+    n = N if n is None else n
+    tr = {u: mp.mpf(0) for u in range(n + 1)}
+    for idx in range(2 ** n):
+        b = tuple((idx >> k) & 1 for k in range(n))
         v = {b: mp.mpf(1)}
-        for i, s in WORD:
+        for i, s in word:
             v = apply_gen(v, i, s, q)
         tr[sum(b)] += v.get(b, 0)
     return tr
@@ -160,6 +162,74 @@ def main():
                  "rules a single functional forces; alpha is reported post hoc and not proposed. "
                  "Scope (a)."),
     }
+    # ---- round 7: scales x rules grid (preregistration round7-core-and-scale) ----
+    e0_order0 = me / (q * (q - 1))
+    vol_b3 = 8 * mp.catalan
+    scales = {
+        "m_e_CAL1_unit": me,
+        "ruled_unit_me_over_-ln_tau_e": lam,
+        "8G_me": me * vol_b3,
+        "E0_order0_me_over_q(q-1)": e0_order0,
+    }
+    grid = {}
+    all_cells = []
+    for sk, sv in scales.items():
+        row = {}
+        for rk, shift in rules.items():
+            qb = sv * (2 * lnq + shift)
+            err = 100 * (qb / qb_exp - 1)
+            all_cells.append((sk, rk, err))
+            if rk.startswith(("R1_", "R2_")):
+                row[rk] = {"Q_beta_MeV": fmt(qb, 20), "rel_err_pct": fmt(err, 8)}
+        grid[sk] = row
+    within3 = [f"{a} | {b} | {mp.nstr(e, 6)}" for a, b, e in all_cells if abs(e) < 3]
+    within10 = [f"{a} | {b} | {mp.nstr(e, 6)}" for a, b, e in all_cells if abs(e) < 10]
+    res["round7"] = {
+        "preregistration": "docs/audits/2026-12-03-c9-lambda-round7-core-and-scale-preregistration.md",
+        "R2_release_over_Lambda": fmt(2 * lnq + r2),
+        "R2_needed_Lambda_over_me": fmt(qb_exp / (me * (2 * lnq + r2))),
+        "grid_forced_rules": grid,
+        "selection_check": {
+            "cells_total": len(all_cells),
+            "cells_within_3pct": within3,
+            "cells_within_10pct": within10,
+        },
+        "note": ("R2 x m_e was seen while drafting the preregistration (post hoc). Lambda = m_e has "
+                 "no anchor-state derivation (needs L(Z_X) = -1). Reading only."),
+    }
+    # ---- round 8: anchor for Lambda read by the R2 functional ----
+    e_word = [(0, 1), (1, 1), (0, 1)]  # sigma1 sigma2 sigma1 on strands 0..2
+    te = word_matrix_traces(q, e_word, 3)
+    dims = {0: 1, 1: 3, 2: 3, 3: 1}
+    a1 = te[1] / dims[1]
+    a1b = te[2] / dims[2]
+    a2 = mp.fsum(q ** (2 * u - 3) * te[u] for u in range(4)) / mp.fsum(q ** (2 * u - 3) * dims[u] for u in range(4))
+    a2m = mp.fsum(q ** (3 - 2 * u) * te[u] for u in range(4)) / mp.fsum(q ** (3 - 2 * u) * dims[u] for u in range(4))
+    release_R2 = 2 * lnq + r2
+    anchors = {
+        "A1_sector_u1_normalised": a1,
+        "A1_check_u2": a1b,
+        "A2_normalised_quantum_trace_K": a2,
+        "A2_check_K_inverse": a2m,
+        "tau_e_convention_D_for_reference": tau_e,
+        "POSTHOC_t_Omega_neutral_lepton_sector": tO,
+    }
+    r8 = {}
+    for k, z in anchors.items():
+        if z <= 0 or z >= 1:
+            r8[k] = {"Z": fmt(z), "note": "not in (0,1): no positive temperature"}
+            continue
+        lam_x = me / (-mp.log(z))
+        qb = lam_x * release_R2
+        r8[k] = {"Z": fmt(z), "Lambda_over_me": fmt(lam_x / me), "Q_beta_MeV": fmt(qb, 20),
+                 "rel_err_pct": fmt(100 * (qb / qb_exp - 1), 8)}
+    res["round8"] = {
+        "preregistration": "docs/audits/2026-12-03-c9-lambda-round8-r2-anchor-preregistration.md",
+        "electron_weight_traces": {str(u): fmt(te[u]) for u in range(4)},
+        "needed_Z_X": fmt(mp.e ** (-me * release_R2 / qb_exp)),
+        "anchors": r8,
+        "note": "Principled: A1 and A2. t_Omega anchor was seen while drafting (post hoc). Reading only.",
+    }
     out = _HERE.with_name("qbeta-c9-lambda-release-rule.witness.json")
     atomic_write_json(out, res, indent=1)
     print(out)
@@ -167,6 +237,11 @@ def main():
     for k, v in scored.items():
         print(f"{k:48s} {v['release_over_Lambda'][:10]} {v['rel_err_pct']}")
     print("need", fmt(need, 12), "alpha", fmt(alpha, 12))
+    print("round7", res["round7"]["grid_forced_rules"])
+    print("R2 needs Lambda/me", res["round7"]["R2_needed_Lambda_over_me"])
+    print("within3", res["round7"]["selection_check"]["cells_within_3pct"])
+    print("round8", res["round8"])
+    print("within10", res["round7"]["selection_check"]["cells_within_10pct"])
 
 
 if __name__ == "__main__":

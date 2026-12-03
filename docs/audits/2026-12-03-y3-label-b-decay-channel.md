@@ -98,3 +98,22 @@ Every fixed coupler misses by more than 25 %. K3 and K4 give `y₃_eff > 1`, whi
 normalised trace allows (`QBetaChiralityMarkovGap`), so those functionals are not positive. K1 has
 free photon amplitudes; a choice of `φ` that reaches 0.889 would be selection against the target and
 is not made. Scope (a) negative for the fixed list. y₃ stays open (`qou-8t9i`, `qou-99qc`).
+
+## 8. Functionals built from the ruled weak vertex W1–W5 (2026-12-03, reading)
+
+Preregistered: `/mnt/project-files/y3-routes/weak-vertex-preregistration.md`. Weak vertex
+`W_L = q⁻¹J`, `W_R = qJ`, `J = (σ + σ⁻¹)/[2]` (owner ruling 2026-11-15; `OneSidedWeakVertex.lean`).
+Literature: Jones 1987 (Ocneanu trace); Webster–Williamson, *The geometry of Markov traces*
+(arXiv:0911.4494, held). A density functional `x ↦ τ(x·C)/τ(C)` is not a Markov trace, and no
+held source fixes a weak-vertex density. Probe `computations/qbeta/qbeta_y3_weak_vertex_functional_probe.py` (5/5).
+
+| id | functional | `y₃_eff` | closed form | `Q_β` order-zero / tower |
+|---|---|---|---|---|
+| W1 / W2 | density `J(σ₁)` or `J(σ₂)` | 1.242009 | `(q⁸+2q⁶+4q⁴+2q²+1)/((q²+1)²(q⁴+1))` | +39.69 % / +41.07 % |
+| W3 | density `J(σ₁)J(σ₂)` | 1.978614 | `1/y_D` exactly | +122.5 % |
+| W4 | substitute `σᵢ → W_L(σᵢ)` | 0.348897 | `−(q⁶−q⁴−q²−3)/(q²+1)³` | −60.76 % / −60.37 % |
+| W5 | substitute `σᵢ → W_R(σᵢ)` | 0.453984 | `(q⁶−q⁴+3q²+1)/(q²+1)³` | −48.94 % / −48.43 % |
+
+Densities are scalar-invariant, so the L/R choice of the weak vertex does not matter for W1–W3;
+it does for the substitutions W4/W5, which bracket the ruled `y_D` from below. No candidate is
+within 25 %. Scope (a) negative for the fixed list; y₃ stays open (`qou-8t9i`, `qou-99qc`).
