@@ -65,53 +65,49 @@ structure ReebAlgebraData (C : Type u) [Category.{v} C]
   /-- Unit `η : 𝟙 → A`. -/
   unit : (𝟙_ C) ⟶ obj
 
-/-- **CategoricalReebDerivation**: a Reeb step `φ_q : A → A` on the
-    algebra data, with a contact form `θ` and a positive period `Ω_q`.
+/-- **CategoricalReebDerivation**: a Reeb step `φ_u : A → A` on the
+    algebra data, an algebra automorphism that preserves a contact form `θ`.
 
     Owner ruling 2026-12-03 (issue #10991, option B). The earlier form
     asked for an untwisted Leibniz derivation `ξ_q` with `ξ_q^Ω_q = id`,
     which forces `1 = 0`
     (`QOU.Core.ReebFlowPeriodicity.periodic_derivation_forces_one_eq_zero`).
-    The derivation is now the difference `φ_q - 𝟙`
+    The derivation is now the difference `φ_u - 𝟙`
     (`CategoricalReebDerivation.xi`, preadditive case), which satisfies
     the twisted Leibniz rule (`xi_twisted_leibniz`).
 
+    Owner ruling 2026-12-03 (later the same day, card "General step, no
+    periodicity"): the step is general. Periodicity is no longer a field;
+    it belongs to the charge circle (`def:reeb-charge-circle`,
+    `QOU.Core.ReebStepReadings.chargeStep`), where the unit has finite
+    order. The thermal step (`def:reeb-thermal-circle`) is an instance with
+    a unit of infinite order, which `thermalStep_not_periodic` shows cannot
+    be periodic on a charged sector.
+
     Fields, matching `def:categorical-reeb-derivation`:
-    * `step_mul`, `step_unit`: `φ_q` is a monoid endomorphism of `A`;
-    * `period_pos`, `step_periodic`: `φ_q^{Ω_q} = id_A` with `Ω_q > 0`;
-    * `step_contact`: `θ ∘ φ_q = θ`.
+    * `step_mul`, `step_unit`, `isUnit_step`: `φ_u` is a monoid automorphism of `A`;
+    * `step_contact`: `θ ∘ φ_u = θ`.
 
     LaTeX: `\label{def:categorical-reeb-derivation}` -/
 structure CategoricalReebDerivation (C : Type u) [Category.{v} C]
     [MonoidalCategory C] extends ReebAlgebraData C where
-  /-- The Reeb step `φ_q : A → A`, an element of the endomorphism monoid
-      `End obj` so that the periodicity field can use its power. -/
+  /-- The Reeb step `φ_u : A → A`, an element of the endomorphism monoid
+      `End obj`, so that its iterates are powers. -/
   step : End obj
   /-- The contact form `θ : A → 𝟙`. -/
   contact : obj ⟶ (𝟙_ C)
-  /-- The period `Ω_q`. -/
-  period : ℕ
-  /-- Multiplicativity: `φ_q ∘ μ = μ ∘ (φ_q ⊗ φ_q)`. -/
+  /-- Multiplicativity: `φ_u ∘ μ = μ ∘ (φ_u ⊗ φ_u)`. -/
   step_mul : ((step : obj ⟶ obj) ⊗ₘ (step : obj ⟶ obj)) ≫ mul = mul ≫ step
-  /-- Unitality: `φ_q ∘ η = η`. -/
+  /-- Unitality: `φ_u ∘ η = η`. -/
   step_unit : unit ≫ step = unit
-  /-- The period is positive, so periodicity is not the empty condition. -/
-  period_pos : 0 < period
-  /-- Periodicity: `φ_q^{Ω_q} = id_A` in the endomorphism monoid. -/
-  step_periodic : (step : End obj) ^ period = 1
-  /-- Normalization: the step preserves the contact form, `θ ∘ φ_q = θ`. -/
+  /-- Invertibility: `φ_u` is a unit of `End obj`, so it is an automorphism. -/
+  isUnit_step : IsUnit (step : End obj)
+  /-- Normalization: the step preserves the contact form, `θ ∘ φ_u = θ`. -/
   step_contact : step ≫ contact = contact
 
 namespace CategoricalReebDerivation
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
-
-/-- The step is an isomorphism: `φ_q^{Ω_q - 1}` is a two-sided inverse. -/
-theorem step_isUnit (R : CategoricalReebDerivation C) : IsUnit (R.step : End R.obj) := by
-  obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.pos_iff_ne_zero.mp R.period_pos)
-  refine isUnit_iff_exists.mpr ⟨R.step ^ m, ?_, ?_⟩
-  · rw [← pow_succ', ← Nat.succ_eq_add_one, ← hm, R.step_periodic]
-  · rw [← pow_succ, ← Nat.succ_eq_add_one, ← hm, R.step_periodic]
 
 section Preadditive
 
@@ -125,24 +121,24 @@ private theorem tensorHom_sub [MonoidalPreadditive C] {W X Y Z : C} (f : W ⟶ X
     f ⊗ₘ (g - h) = f ⊗ₘ g - f ⊗ₘ h := by
   rw [eq_sub_iff_add_eq, ← MonoidalPreadditive.tensor_add, sub_add_cancel]
 
-/-- The Reeb step as a morphism `φ_q : A ⟶ A`. -/
+/-- The Reeb step as a morphism `φ_u : A ⟶ A`. -/
 def phi (R : CategoricalReebDerivation C) : R.obj ⟶ R.obj := R.step
 
-/-- The categorical Reeb derivation `ξ_q = φ_q - id_A`. -/
+/-- The categorical Reeb derivation `ξ_u = φ_u - id_A`. -/
 def xi (R : CategoricalReebDerivation C) : R.obj ⟶ R.obj := R.phi - 𝟙 R.obj
 
-/-- `ξ_q` kills the unit: `ξ_q ∘ η = 0`. -/
+/-- `ξ_u` kills the unit: `ξ_u ∘ η = 0`. -/
 theorem unit_xi (R : CategoricalReebDerivation C) : R.unit ≫ R.xi = 0 := by
   have h : R.unit ≫ R.phi = R.unit := R.step_unit
   rw [xi, Preadditive.comp_sub, h, Category.comp_id, sub_self]
 
-/-- `ξ_q` annihilates the contact form: `θ ∘ ξ_q = 0`. -/
+/-- `ξ_u` annihilates the contact form: `θ ∘ ξ_u = 0`. -/
 theorem xi_contact (R : CategoricalReebDerivation C) : R.xi ≫ R.contact = 0 := by
   have h : R.phi ≫ R.contact = R.contact := R.step_contact
   rw [xi, Preadditive.sub_comp, h, Category.id_comp, sub_self]
 
 /-- **Twisted Leibniz rule**:
-    `ξ_q ∘ μ = μ ∘ (ξ_q ⊗ φ_q) + μ ∘ (id ⊗ ξ_q)`. -/
+    `ξ_u ∘ μ = μ ∘ (ξ_u ⊗ φ_u) + μ ∘ (id ⊗ ξ_u)`. -/
 theorem xi_twisted_leibniz [MonoidalPreadditive C] (R : CategoricalReebDerivation C) :
     R.mul ≫ R.xi =
       (R.xi ⊗ₘ R.phi) ≫ R.mul + (𝟙 R.obj ⊗ₘ R.xi) ≫ R.mul := by

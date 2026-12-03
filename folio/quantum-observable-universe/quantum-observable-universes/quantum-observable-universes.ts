@@ -261,10 +261,10 @@ export default chapter({
         "substrate-parameter-planck",
         "substrate-parameter-planck-remark",
         "categorical-reeb-derivation",
-        "categorical-reeb-derivation-remark",
         "categorical-reeb-derivation-su2",
         "reeb-thermal-circle",
         "reeb-charge-circle",
+        "categorical-reeb-derivation-remark",
         "reeb-flow-bridge",
         "reeb-contact-universal-computer",
         // conj:magic-numbers-bring relocated to observations/
