@@ -301,6 +301,59 @@ out["E5"] = {"rho": {k: s(v) for k, v in rho.items()}, "rho_cmp": s(RHO_CMP),
              "placement_note": "FCC rows use #10871 shell ordering and Thomson (energy-minimising) proton placement"}
 print("E5  rho", {k: s(v, 6) for k, v in rho.items()}, " cmp", s(RHO_CMP, 6))
 
+# ── E7 c-free ratio on every mirror pair (addendum, preregistered) ─────────
+mp.mp.dps = 40
+fp = ps_ns["results"]["primary n_p = 0"]
+
+
+def bsplit(zlo, zhi, A):
+    return (mpf(AME[(zlo, A)]["binding_energy_total_keV"]) - mpf(AME[(zhi, A)]["binding_energy_total_keV"])) / 1000
+
+
+base_cmp = bsplit(1, 2, 3)
+base = {"main": dEC_main, "ball": 2 * alpha_mpi * f_ball / geo3, "pshell": dEC_main,
+        "lattice_cont": fcc_split(3, 1, 2, pair_cont), "lattice_watson": fcc_split(3, 1, 2, pair_watson)}
+e7 = []
+dev = {k: [] for k in base}
+for lbl, zlo, zhi, A in wf.MIRROR_PAIRS[1:]:
+    gA = mp.sqrt(mpf(3) / 5) * mpf(A) ** (mpf(1) / 3)
+    pair_ct = zhi * (zhi - 1) - zlo * (zlo - 1)
+    vals = {
+        "main": mpf(str(ce.mirror_displacement_mev(zhi, zlo, A))),
+        "ball": alpha_mpi * pair_ct * f_ball / gA,
+        "pshell": (alpha_mpi * (zhi * (zhi - 1) * fp[zhi] - zlo * (zlo - 1) * fp[zlo]) / gA
+                   if zhi <= 8 and zlo >= 3 else None),
+        "lattice_cont": fcc_split(A, zlo, zhi, pair_cont),
+        "lattice_watson": fcc_split(A, zlo, zhi, pair_watson),
+    }
+    rc = bsplit(zlo, zhi, A) / base_cmp
+    row = {"pair": lbl, "rho_cmp": s(rc)}
+    for k, v in vals.items():
+        if v is None:
+            row[k] = None
+            continue
+        r = v / base[k] / rc
+        row[k] = s(r)
+        dev[k].append(abs(r - 1))
+    e7.append(row)
+
+
+def median(xs):
+    xs = sorted(xs)
+    m = len(xs)
+    return (xs[m // 2] if m % 2 else (xs[m // 2 - 1] + xs[m // 2]) / 2) if m else None
+
+
+med = {k: median(v) for k, v in dev.items()}
+p1 = med["lattice_watson"] < med["main"] and med["lattice_cont"] < med["main"]
+p2 = all(mpf(r["main"]) < 1 for r in e7)
+p3 = all(mpf(r["main"]) < mpf(r["pshell"]) < mpf(r["lattice_watson"]) for r in e7 if r["pshell"] is not None)
+out["E7"] = {"rows_rho_over_cmp": e7, "median_abs_dev": {k: s(v) for k, v in med.items()},
+             "P1_lattice_beats_main": p1, "P2_main_all_below": p2, "P3_pshell_between": p3}
+print("E7  median |rho/rho_cmp-1|", {k: s(v, 4) for k, v in med.items()}, " P1", p1, " P2", p2)
+for r in e7:
+    print("   ", r)
+
 # ── E6 cell radius candidates ────────────────────────────────────────────────
 mp.mp.dps = DPS
 wit = json.loads((COMP / "probes" / "watson-cserti-fcc-greens-coulomb-probe.witness.json").read_text())
