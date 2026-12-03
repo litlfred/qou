@@ -47,3 +47,7 @@ A lift of the A₅ action from the fibre P(V) ≅ ℂP¹ to a base curve is the 
 
 ## Progress Update (2026-11-28)
 - Landed `QOU/BringsSurface/IcosahedralBranchedCoversG2.lean` (901 lines, `0 sorry`, `0 Real.*`) via PR #10203; GAP G2 remains open per AGENTS.md §13a (`2e59200c899f5b5af67f046f4d763dbe6c45cd63`).
+
+
+## 2026-12-03 — Bring gaps thread (session_0151ZZJwWJeKmxFdwiSoh9Gz, PR #11138)
+S5EuclideanSignatures.lean (sorry-free): S5 has no generating vector of signature (2,2,2,2), (3,3,3), (2,4,4), (2,3,6). So s5_least_genus_four holds with hEuc replaced by hMono (monodromy half of Riemann existence, qou-gu23). Audit docs/audits/2026-12-03-bring-gaps-status.md. Owner decision cards posted in the thread (G2, G3, existence step). Open; do not close.
