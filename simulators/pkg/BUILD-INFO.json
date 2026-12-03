@@ -1,0 +1,9 @@
+{
+  "crate": "qou-visualizer-wasm",
+  "sourceHash": "355b738ed1eeb7c4",
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "wasmBindgen": "0.2.130",
+  "wasmBytes": 263742,
+  "wasmGzipBytes": 96163,
+  "builtFrom": "scripts/build-visualizer-wasm.sh"
+}
