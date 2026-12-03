@@ -1,0 +1,443 @@
+{
+ "q0Anchor": "proton",
+ "q0AnchorReason": "MPFR at 256 and 512 bits around the 50-digit proton pin; the two must agree to 60 digits (R3)",
+ "bean": "qou-sv7h",
+ "issue": 10968,
+ "engine": "hecke_engine::tl_sweep_mpfr (CLI tl-sweep-mpfr), programs from hecke_tl.atom_program",
+ "rulings": [
+  "γγ bond: photon vertex σ_iσ_{i+1}⁻¹, right-hand closure (owner-rulings 2026-11-22)",
+  "convention D: z = q³/(q²+1)",
+  "log law B = E₀·ln(tr_free/tr_atom) (owner-rulings 2026-11-25)"
+ ],
+ "notChosen": [
+  "nucleon order Z p then N n is the production order, not derived (owner-rulings 2026-11-21)",
+  "routes and variants are all reported; none is selected"
+ ],
+ "E0_MeV": "4.227483355629030550268056026587211153615",
+ "checks": {
+  "R1_exact_q3/2_1024bits": {
+   "cells": 50,
+   "min_agreeing_digits": "299.713",
+   "pass": true
+  },
+  "R2_witness_rows_1e-39": {
+   "rows": 36,
+   "min_digits": "39.32",
+   "pass": true
+  },
+  "R3_256_vs_512_60digits": {
+   "min_digits": "70.91",
+   "pass": true
+  }
+ },
+ "witness_reproduction": [
+  {
+   "nucleus": "2H",
+   "route": "gg chain",
+   "variant": "-",
+   "witness_seconds": "0.00",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.0,
+   "rust_seconds_512": 0.0,
+   "abs_diff_vs_witness": "1.01e-40",
+   "digits_256_vs_512": "72.16"
+  },
+  {
+   "nucleus": "2H",
+   "route": "sequential capture",
+   "variant": "over",
+   "witness_seconds": "0.00",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.0,
+   "rust_seconds_512": 0.0,
+   "abs_diff_vs_witness": "1.01e-40",
+   "digits_256_vs_512": "72.16"
+  },
+  {
+   "nucleus": "2H",
+   "route": "sequential capture",
+   "variant": "under",
+   "witness_seconds": "0.00",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.0,
+   "rust_seconds_512": 0.0,
+   "abs_diff_vs_witness": "1.01e-40",
+   "digits_256_vs_512": "72.16"
+  },
+  {
+   "nucleus": "3H",
+   "route": "gg chain",
+   "variant": "-",
+   "witness_seconds": "0.00",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.0,
+   "rust_seconds_512": 0.0,
+   "abs_diff_vs_witness": "2.23e-40",
+   "digits_256_vs_512": "71.51"
+  },
+  {
+   "nucleus": "3H",
+   "route": "sequential capture",
+   "variant": "over",
+   "witness_seconds": "0.01",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.01,
+   "rust_seconds_512": 0.01,
+   "abs_diff_vs_witness": "1.07e-40",
+   "digits_256_vs_512": "72.47"
+  },
+  {
+   "nucleus": "3H",
+   "route": "sequential capture",
+   "variant": "under",
+   "witness_seconds": "0.00",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.01,
+   "rust_seconds_512": 0.01,
+   "abs_diff_vs_witness": "1.22e-41",
+   "digits_256_vs_512": "71.32"
+  },
+  {
+   "nucleus": "3He",
+   "route": "gg chain",
+   "variant": "-",
+   "witness_seconds": "0.00",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.01,
+   "rust_seconds_512": 0.01,
+   "abs_diff_vs_witness": "4.35e-40",
+   "digits_256_vs_512": "72.95"
+  },
+  {
+   "nucleus": "3He",
+   "route": "sequential capture",
+   "variant": "over",
+   "witness_seconds": "0.00",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.01,
+   "rust_seconds_512": 0.0,
+   "abs_diff_vs_witness": "4.23e-40",
+   "digits_256_vs_512": "71.74"
+  },
+  {
+   "nucleus": "3He",
+   "route": "sequential capture",
+   "variant": "under",
+   "witness_seconds": "0.01",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.0,
+   "rust_seconds_512": 0.0,
+   "abs_diff_vs_witness": "2.8e-40",
+   "digits_256_vs_512": "71.87"
+  },
+  {
+   "nucleus": "4He",
+   "route": "gg chain",
+   "variant": "-",
+   "witness_seconds": "0.02",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.01,
+   "rust_seconds_512": 0.01,
+   "abs_diff_vs_witness": "2.71e-40",
+   "digits_256_vs_512": "71.51"
+  },
+  {
+   "nucleus": "4He",
+   "route": "sequential capture",
+   "variant": "over",
+   "witness_seconds": "0.02",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.02,
+   "rust_seconds_512": 0.02,
+   "abs_diff_vs_witness": "3.54e-40",
+   "digits_256_vs_512": "71.5"
+  },
+  {
+   "nucleus": "4He",
+   "route": "sequential capture",
+   "variant": "under",
+   "witness_seconds": "0.03",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.02,
+   "rust_seconds_512": 0.02,
+   "abs_diff_vs_witness": "3.43e-40",
+   "digits_256_vs_512": "71.42"
+  },
+  {
+   "nucleus": "5He",
+   "route": "gg chain",
+   "variant": "-",
+   "witness_seconds": "0.03",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.01,
+   "rust_seconds_512": 0.01,
+   "abs_diff_vs_witness": "1.36e-40",
+   "digits_256_vs_512": "71.33"
+  },
+  {
+   "nucleus": "5He",
+   "route": "sequential capture",
+   "variant": "over",
+   "witness_seconds": "0.10",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.02,
+   "rust_seconds_512": 0.03,
+   "abs_diff_vs_witness": "3.56e-40",
+   "digits_256_vs_512": "71.31"
+  },
+  {
+   "nucleus": "5He",
+   "route": "sequential capture",
+   "variant": "under",
+   "witness_seconds": "0.10",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.02,
+   "rust_seconds_512": 0.03,
+   "abs_diff_vs_witness": "2.98e-40",
+   "digits_256_vs_512": "71.29"
+  },
+  {
+   "nucleus": "6Li",
+   "route": "gg chain",
+   "variant": "-",
+   "witness_seconds": "0.08",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.02,
+   "rust_seconds_512": 0.03,
+   "abs_diff_vs_witness": "4.38e-40",
+   "digits_256_vs_512": "71.38"
+  },
+  {
+   "nucleus": "6Li",
+   "route": "sequential capture",
+   "variant": "over",
+   "witness_seconds": "0.47",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.08,
+   "rust_seconds_512": 0.09,
+   "abs_diff_vs_witness": "2.89e-41",
+   "digits_256_vs_512": "71.41"
+  },
+  {
+   "nucleus": "6Li",
+   "route": "sequential capture",
+   "variant": "under",
+   "witness_seconds": "0.47",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.07,
+   "rust_seconds_512": 0.1,
+   "abs_diff_vs_witness": "1.02e-40",
+   "digits_256_vs_512": "71.21"
+  },
+  {
+   "nucleus": "7Li",
+   "route": "gg chain",
+   "variant": "-",
+   "witness_seconds": "0.29",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.06,
+   "rust_seconds_512": 0.07,
+   "abs_diff_vs_witness": "3.59e-40",
+   "digits_256_vs_512": "71.65"
+  },
+  {
+   "nucleus": "7Li",
+   "route": "sequential capture",
+   "variant": "over",
+   "witness_seconds": "2.67",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.28,
+   "rust_seconds_512": 0.37,
+   "abs_diff_vs_witness": "1.92e-40",
+   "digits_256_vs_512": "71.05"
+  },
+  {
+   "nucleus": "7Li",
+   "route": "sequential capture",
+   "variant": "under",
+   "witness_seconds": "2.82",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.28,
+   "rust_seconds_512": 0.34,
+   "abs_diff_vs_witness": "7.97e-41",
+   "digits_256_vs_512": "71.12"
+  },
+  {
+   "nucleus": "8Be",
+   "route": "gg chain",
+   "variant": "-",
+   "witness_seconds": "1.54",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.13,
+   "rust_seconds_512": 0.2,
+   "abs_diff_vs_witness": "2.71e-40",
+   "digits_256_vs_512": "71.16"
+  },
+  {
+   "witness_limited": true,
+   "witness_radius": "3.73e-13",
+   "tolerance": "8.73e-13",
+   "abs_diff_vs_python_mpfr256": "6.4e-72",
+   "pass": true,
+   "nucleus": "8Be",
+   "route": "sequential capture",
+   "variant": "over",
+   "witness_seconds": "15.34",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 1.14,
+   "rust_seconds_512": 1.39,
+   "abs_diff_vs_witness": "1.93e-13",
+   "digits_256_vs_512": "71.2"
+  },
+  {
+   "witness_limited": true,
+   "witness_radius": "2.86e-13",
+   "tolerance": "7.86e-13",
+   "abs_diff_vs_python_mpfr256": "6.5e-72",
+   "pass": true,
+   "nucleus": "8Be",
+   "route": "sequential capture",
+   "variant": "under",
+   "witness_seconds": "13.92",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 1.07,
+   "rust_seconds_512": 1.38,
+   "abs_diff_vs_witness": "3.94e-13",
+   "digits_256_vs_512": "71.2"
+  },
+  {
+   "nucleus": "9Be",
+   "route": "gg chain",
+   "variant": "-",
+   "witness_seconds": "4.18",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 0.4,
+   "rust_seconds_512": 0.48,
+   "abs_diff_vs_witness": "6.9e-41",
+   "digits_256_vs_512": "71.13"
+  },
+  {
+   "nucleus": "9Be",
+   "route": "sequential capture",
+   "variant": "over",
+   "witness_seconds": "104.24",
+   "witness_prec_bits": 2048,
+   "rust_seconds_256": 3.79,
+   "rust_seconds_512": 5.43,
+   "abs_diff_vs_witness": "2.92e-41",
+   "digits_256_vs_512": "71.06"
+  },
+  {
+   "nucleus": "9Be",
+   "route": "sequential capture",
+   "variant": "under",
+   "witness_seconds": "105.36",
+   "witness_prec_bits": 2048,
+   "rust_seconds_256": 3.84,
+   "rust_seconds_512": 5.73,
+   "abs_diff_vs_witness": "2.62e-40",
+   "digits_256_vs_512": "71.1"
+  },
+  {
+   "nucleus": "10B",
+   "route": "gg chain",
+   "variant": "-",
+   "witness_seconds": "16.08",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 1.36,
+   "rust_seconds_512": 1.89,
+   "abs_diff_vs_witness": "4.27e-40",
+   "digits_256_vs_512": "71.16"
+  },
+  {
+   "nucleus": "10B",
+   "route": "sequential capture",
+   "variant": "over",
+   "witness_seconds": "520.08",
+   "witness_prec_bits": 2048,
+   "rust_seconds_256": 18.34,
+   "rust_seconds_512": 28.52,
+   "abs_diff_vs_witness": "1.86e-40",
+   "digits_256_vs_512": "71.05"
+  },
+  {
+   "nucleus": "10B",
+   "route": "sequential capture",
+   "variant": "under",
+   "witness_seconds": "515.69",
+   "witness_prec_bits": 2048,
+   "rust_seconds_256": 18.91,
+   "rust_seconds_512": 27.14,
+   "abs_diff_vs_witness": "4.09e-40",
+   "digits_256_vs_512": "71.07"
+  },
+  {
+   "nucleus": "11B",
+   "route": "gg chain",
+   "variant": "-",
+   "witness_seconds": "62.43",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 5.02,
+   "rust_seconds_512": 6.99,
+   "abs_diff_vs_witness": "2.95e-40",
+   "digits_256_vs_512": "70.91"
+  },
+  {
+   "nucleus": "11B",
+   "route": "sequential capture",
+   "variant": "over",
+   "witness_seconds": "3364.06",
+   "witness_prec_bits": 3072,
+   "rust_seconds_256": 86.73,
+   "rust_seconds_512": 123.54,
+   "abs_diff_vs_witness": "1.58e-40",
+   "digits_256_vs_512": "71.08"
+  },
+  {
+   "nucleus": "11B",
+   "route": "sequential capture",
+   "variant": "under",
+   "witness_seconds": "3368.61",
+   "witness_prec_bits": 3072,
+   "rust_seconds_256": 87.54,
+   "rust_seconds_512": 128.11,
+   "abs_diff_vs_witness": "8.08e-41",
+   "digits_256_vs_512": "71.19"
+  },
+  {
+   "nucleus": "12C",
+   "route": "gg chain",
+   "variant": "-",
+   "witness_seconds": "240.77",
+   "witness_prec_bits": 768,
+   "rust_seconds_256": 21.35,
+   "rust_seconds_512": 27.37,
+   "abs_diff_vs_witness": "1.46e-40",
+   "digits_256_vs_512": "70.97"
+  },
+  {
+   "nucleus": "12C",
+   "route": "sequential capture",
+   "variant": "over",
+   "witness_seconds": "15575.45",
+   "witness_prec_bits": 3072,
+   "rust_seconds_256": 400.24,
+   "rust_seconds_512": 533.77,
+   "abs_diff_vs_witness": "4.79e-40",
+   "digits_256_vs_512": "71.0"
+  },
+  {
+   "nucleus": "12C",
+   "route": "sequential capture",
+   "variant": "under",
+   "witness_seconds": "15482.39",
+   "witness_prec_bits": 3072,
+   "rust_seconds_256": 374.69,
+   "rust_seconds_512": 542.75,
+   "abs_diff_vs_witness": "4.78e-40",
+   "digits_256_vs_512": "70.97"
+  }
+ ],
+ "rows": [],
+ "note": "PROBE, adopts nothing. AME values are comparison fields only. Values are MPFR, not certified balls; accuracy is the 256-vs-512-bit agreement plus the R1/R2 gates."
+}
