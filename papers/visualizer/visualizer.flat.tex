@@ -295,7 +295,7 @@
 
 \title{QOU Visualizer}
 \author{litlfred}
-\date{2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/c4ba4761cccc96ca7de230915097931b26709074}{\texttt{c4ba4761c}})}
+\date{2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/5198e7475783db153e03d09fc22d28ad62a95852}{\texttt{5198e7475}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -314,7 +314,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries QOU Visualizer}\\[0.8em]
 {\large litlfred}\\[0.4em]
-{\large 2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/c4ba4761cccc96ca7de230915097931b26709074}{\texttt{c4ba4761c}})}
+{\large 2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/5198e7475783db153e03d09fc22d28ad62a95852}{\texttt{5198e7475}})}
 \end{center}
 \vfill
 \noindent\begin{minipage}{\textwidth}
@@ -420,58 +420,21 @@ the particle's mass scale.
 \section{Double-Slit Interferometry}
 \label{sec:viz-double-slit}
 \sectionannot{sec:viz-double-slit}
-\begin{definition}[{Double-slit interferometry viewport (Rust/WASM)}]
-  \label{def:viz-double-slit}
-  \blockannot[compiled]{def:viz-double-slit}{QOU.Observations.DoubleSlitVisualizerState}{visualizer/overview/viz-double-slit.md}
-The \textbf{Double-Slit Interferometry Visualizer} renders controlled single-particle buildup, aperture boundary-layer profiles, and two-mode scattering envelopes using a compiled WebAssembly physics kernel. All geometric lengths $(a, d, \lambda_{\mathrm{dB}}, L)$ are converted strictly into SI meters prior to wave-number evaluation, eliminating unit-scale ambiguity between nanometer apertures and picometer relativistic de Broglie wavelengths.
-
-\textbf{Core capabilities and regimes:}
-
-\begin{itemize}
-  \item \textbf{Controlled single-slit and double-slit piezoelectric mask ($P_1 \to P_{12} \to P_2$)} — reproduces both the focused-ion-beam nominal ($a = 50\,\mathrm{nm}$, $d = 280\,\mathrm{nm}$) and scanning-electron-microscope measured ($a = 62\,\mathrm{nm}$, $d = 272\,\mathrm{nm}$) $600\,\mathrm{eV}$ single-electron geometries of Bach, Pope, Liou, and Batelaan \cite{bach2013} alongside Feynman's probability-addition test $P_{12}(\theta) \neq\allowbreak{} P_1(\theta) +\allowbreak{} P_2(\theta)$ \cite{feynman1965} on the calibrated physical angle axis $\theta_{\mathrm{phys}} =\allowbreak{} \theta_{\mathrm{sim}} / 5$ ($\Delta\theta_1 =\allowbreak{} \lambda_{\mathrm{dB}}^{\mathrm{rel}} / d =\allowbreak{} 0.178764\,\mathrm{mrad}$).
-  \item \textbf{Parameter-free evanescent wall-grazing profile $q_{\mathrm{local}}(y)$} — evaluates the exact aperture average across slit width $a$ at the proton-pinned aether modulus $q_0^{(p)} = 1.1099785827513808$:
-\[
-\langle q_{\mathrm{local}} - 1 \rangle_a
-= \Delta q_{\mathrm{wall}} \, \frac{2\ell}{a}\bigl(1 - e^{-a/\ell}\bigr),
-\]
-contrasting hadronic pion-Yukawa ($\ell = r_\pi = 1.4138\,\mathrm{fm}$) and electron reduced-Compton ($\ell =\allowbreak{} \bar\lambda_{C,e} =\allowbreak{} 386.16\,\mathrm{fm}$) boundary layers against an exploratory uniform-$q$ slider.
-  \item \textbf{Massive Hodge $q_{\mathrm{eff}}^2$ and Jackson $q$-Bessel versus photonic Golden–Julia modes} — contrasts massive Hodge envelope broadening $\beta_q(\theta) =\allowbreak{} \pi a \sin\theta / \bigl(q_{\mathrm{eff}}^2 \lambda_{\mathrm{dB}} [1 +\allowbreak{} (1 -\allowbreak{} q_{\mathrm{eff}}^{-1})^2 r_\xi]\bigr)$ and cylindrical Jackson $q$-Bessel diffraction $2 J_1^{(1)}(\beta; q)/\beta$ against photonic Mandelbrot main-cardioid dynamics $c(q) =\allowbreak{} \tfrac{1}{2}e^{2\pi i q} -\allowbreak{} \tfrac{1}{4}e^{4\pi i q}$ with rational Hausdorff dimension $d_H(q) = (2q - 1)^2 / q^3$, polarization visibility $V_{\mathrm{color}} =\allowbreak{} 1 -\allowbreak{} \vert \varphi_0\psi_1 -\allowbreak{} \varphi_1\psi_0\vert ^2$, inverse-iteration balanced Julia measure $\mu_J$, and optional secondary Huygens wavelet crests $r_m =\allowbreak{} (m +\allowbreak{} \phi_0 / 2\pi) q_{\mathrm{eff}}\lambda_{\mathrm{dB}}$.
-\end{itemize}
-\end{definition}
-
-\begin{remark}[{QOU Double-Slit Interferometry Visualizer (Rust/WASM)}]
+\begin{remark}[{Double slit on a finite-ring mesh (Rust/WASM)}]
   \label{sim:viz-double-slit}
   \blockannot{sim:viz-double-slit}{}{visualizer/overview/viz-double-slit-sim.md}
-  \uses{def:viz-double-slit}
-Interactive WebAssembly view of controlled double-slit interferometry, comparing the focused-ion-beam nominal ($50/280\,\mathrm{nm}$) and scanning-electron-microscope measured ($62/272\,\mathrm{nm}$) single-electron profiles of Bach et al. \cite{bach2013}, continuous piezoelectric masking ($P_1 \to P_{12} \to P_2$) \cite{feynman1965}, evanescent wall-grazing $q_{\mathrm{local}}(y)$ boundary layers, cylindrical Jackson $q$-Bessel diffraction, photonic Golden–Julia cardioid envelopes, and secondary Huygens wavelet rings.
+  \uses{quantum-observable-universe:prop:discrete-quantum-pressure}
+Interactive view of a double slit on a finite mesh. The screen is a grid with a wall row and two openings; amplitudes are residues in the integers mod $N$, and each step applies the discrete quantum pressure exactly in that ring. The screen strip counts how many steps each screen site has carried a non-zero amplitude. The same mesh can be read as an electrical network, with currents and effective resistances computed over the same ring.
 \end{remark}
 
-\section{Evolving Particle and Vortex Networks}
+\section{Networks and Braid Reconnection}
 \label{sec:viz-particle-network}
 \sectionannot{sec:viz-particle-network}
-\begin{definition}[{Evolving particle \& vortex network viewport (Rust/WASM)}]
-  \label{def:viz-particle-network}
-  \blockannot[compiled]{def:viz-particle-network}{QOU.Observations.ParticleNetworkVisualizerState}{visualizer/overview/viz-particle-network.md}
-The \textbf{Evolving Particle and Vortex Network Visualizer} simulates non-rigid atomic membranes, multi-generation lepton link clusters, quantized vortex-filament reconnections, and Huygens cycloid tautochrone dynamics using a symplectic Velocity–Verlet WebAssembly engine. Every node carries its own certified particle species, rest mass, and knot or link carrier distinct from any barrier nuclide $(Z, A)$, while the local aether section relaxes smoothly inside the bounded interval $q_i(\mathbf{x}) \in [1, q_0^{(p)}]$.
-
-\textbf{Dynamical regimes and topological invariants:}
-
-\begin{itemize}
-  \item \textbf{Deformable slit-lattice transit and multi-cluster dynamics} — couples a transiting projectile ($e^-\allowbreak{}, \mu^-\allowbreak{}, p, {}^4\mathrm{He}, \mathrm{C}_{60}$) to a harmonically tethered ${}^{12}\mathrm{C}$ or ${}^{197}\mathrm{Au}$ double-slit crystal membrane, tracking relative Hamiltonian conservation $\Delta H / H_0$, non-abelian $\mathrm{SU}(2)$ Stokes triangle holonomies $\|\Omega_2(\triangle_{ijk})\|_F^2$, and Convention-D Wenzl at-most-two-row channel energies $E_\lambda = -E_0 \ln y_\lambda$.
-  \item \textbf{Quantized vortex-filament surgery and helicity conservation} — evolves closed polygonal vortex loops $\gamma_a$ \cite{enciso2017} under crossing encounters $(T_i - q)(T_i + q^{-1}) = 0$ with universal reconnection-to-pass branching ratio $P_{\mathrm{reconn}} / P_{\mathrm{pass}} =\allowbreak{} q^{-2}$, evaluating the exact Banchoff discrete Gauss linking integral $\mathrm{lk}(\gamma_a, \gamma_b) \in \mathbb{Z}$, discrete writhe $\mathrm{Wr}(\gamma_a)$, and framing twist $\mathrm{Tw}(\gamma_a)$ so that total categorical helicity
-\[
-\mathcal{H} = \Gamma^2 \Bigl(\sum_a \bigl(\mathrm{Wr}(\gamma_a) + \mathrm{Tw}(\gamma_a)\bigr) + 2\sum_{a < b} \mathrm{lk}(\gamma_a, \gamma_b)\Bigr)
-\]
-remains invariant as linking converts into coiling and Kelvin twist \cite{scheeler2014}.
-  \item \textbf{Huygens cycloid tautochrone and evolute cheek constraint (1673)} — integrates simultaneous beads along the inverted cycloid $(X(\phi), Y(\phi)) =\allowbreak{} \bigl(R(\phi +\allowbreak{} \sin\phi), R(1 -\allowbreak{} \cos\phi)\bigr)$ suspended from cycloidal evolute cheeks of string length $4R$, verifying exact amplitude-independent arrival $T_0 / 4 = \pi\sqrt{R/g}$ in intrinsic arc-length $s = 4R\sin(\phi/2)$ at $q = 1$ against nonlinear aether torsion splitting at $q = q_0^{(p)}$.
-\end{itemize}
-\end{definition}
-
-\begin{remark}[{QOU Evolving Particle \& Vortex Network Visualizer (Rust/WASM)}]
+\begin{remark}[{Networks and braid-word reconnection on a finite ring (Rust/WASM)}]
   \label{sim:viz-particle-network}
   \blockannot{sim:viz-particle-network}{}{visualizer/overview/viz-particle-network-sim.md}
-  \uses{def:viz-particle-network}
-Interactive WebAssembly view of evolving non-rigid particle networks, quantized vortex-filament reconnections \cite{enciso2017,scheeler2014}, and Huygens's 1673 cycloid tautochrone with evolute cheek constraints, tracking symplectic Hamiltonian conservation $\Delta H / H_0$, bounded Yukawa local aether relaxation $q_i(\mathbf{x}) \in [1, q_0^{(p)}]$, discrete Gauss linking $\mathrm{lk} \in \mathbb{Z}$, categorical helicity $\mathcal{H} =\allowbreak{} \mathrm{Wr} +\allowbreak{} \mathrm{Tw} +\allowbreak{} 2\,\mathrm{lk}$, non-abelian $\mathrm{SU}(2)$ Stokes triangle holonomies, and Convention-D Wenzl at-most-two-row channel energies $E_\lambda = -E_0 \ln y_\lambda$.
+  \uses{quantum-observable-universe:def:electrical-network, quantum-observable-universe:prop:discrete-quantum-pressure}
+Interactive view of networks and vortex reconnection over a finite ring. Graphs (a grid, the complete graph on four vertices, Bring's graph) are Kirchhoff networks over the integers mod $N$: a unit current enters at one site and leaves at another, and the page shows potentials, edge currents, effective resistance (exact as a fraction when the graph is small) and Foster's sum. A braid word is run strand by strand to give the signed crossing count of each pair of strands; flipping one letter is the reconnection move, which changes one pair's linking number by one. The two Hecke crossing projectors are shown as residues.
 \end{remark}
 
 \section{Ring Mesh}
@@ -497,31 +460,7 @@ The page exports the canvas together with its provenance record. \hyperref[fig:r
 \chapter*{References}
 \addcontentsline{toc}{chapter}{References}
 \bibliographystyle{plain}
-\begin{thebibliography}{1}
-
-\bibitem{bach2013}
-Roger Bach, Damian Pope, Sy-Hwang Liou, and Herman Batelaan.
-\newblock {Controlled double-slit electron diffraction}.
-\newblock {\em New Journal of Physics}, 15(3):033018, 2013.
-
-\bibitem{enciso2017}
-Alberto Enciso, Renato Luc{\`{a}}, and Daniel Peralta-Salas.
-\newblock {Vortex reconnection in the three dimensional Navier–Stokes
-  equations}.
-\newblock {\em Advances in Mathematics}, 309:452--486, 2017.
-
-\bibitem{feynman1965}
-Richard~P. Feynman, Robert~B. Leighton, and Matthew Sands.
-\newblock {\em {The Feynman Lectures on Physics, Vol. III: Quantum Mechanics}}.
-\newblock Addison-Wesley, 1965.
-
-\bibitem{scheeler2014}
-Martin~W. Scheeler, Wim~M. van Rees, Hridesh Kedia, Dustin Kleckner, and
-  William T.~M. Irvine.
-\newblock {Helicity conservation by flow across scales in reconnecting vortex
-  links and knots}.
-\newblock {\em Proceedings of the National Academy of Sciences},
-  111(43):15350--15355, 2014.
+\begin{thebibliography}{}
 
 \end{thebibliography}
  
@@ -530,14 +469,10 @@ Martin~W. Scheeler, Wim~M. van Rees, Hridesh Kedia, Dustin Kleckner, and
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (4 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (2 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries B}\par\nopagebreak
 \hangindent=1em\hyperref[def:viz-brings-surface]{Bring's surface viewport}\dotfill\ref{def:viz-brings-surface}, p.\,\pageref{def:viz-brings-surface}\,\folioleanhref{QOU.BringsSurface.ViewportState}{$\forall$}\par
-\par\medskip{\bfseries D}\par\nopagebreak
-\hangindent=1em\hyperref[def:viz-double-slit]{Double-slit interferometry viewport (Rust/WASM)}\dotfill\ref{def:viz-double-slit}, p.\,\pageref{def:viz-double-slit}\,\folioleanhref{QOU.Observations.DoubleSlitVisualizerState}{$\forall$}\par
-\par\medskip{\bfseries E}\par\nopagebreak
-\hangindent=1em\hyperref[def:viz-particle-network]{Evolving particle \& vortex network viewport (Rust/WASM)}\dotfill\ref{def:viz-particle-network}, p.\,\pageref{def:viz-particle-network}\,\folioleanhref{QOU.Observations.ParticleNetworkVisualizerState}{$\forall$}\par
 \par\medskip{\bfseries K}\par\nopagebreak
 \hangindent=1em\hyperref[def:viz-knot-complement]{Knot complement (SnapPea)}\dotfill\ref{def:viz-knot-complement}, p.\,\pageref{def:viz-knot-complement}\,\folioleanhref{QOU.KnotComplement}{$\forall$}\par
 \end{multicols}
