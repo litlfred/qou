@@ -150,9 +150,59 @@ blind for the lattice rows (#10871's chain is on main); blind for the shape-fact
 So the main lever on the Coulomb term is how size grows with A. A^{1/3} with a fixed c cannot
 match ³H and the heavier mirrors at once; a lattice circuit nearly can, with one spacing.
 
+## E8. A radius from the quantum pressure (addendum, preregistered; Q1 held, Q2 held, Q3 failed)
+
+Owner: a radius not tied to a metric or a volume, stated through the quantum pressure of #10906,
+Q_A = −(Δa)_A/a_A. Graph: the A-site FCC cluster of #10871 (shell ordering), unit bonds, each
+missing lattice neighbour grounded, so L_D = 12·I − Adj. Only adjacency is used. The ground amplitude
+a₀ of L_D has constant pressure Q = λ₀(A) (Bohm balance, `qp_eq_of_stationary`). Define the pressure
+radius R_Q(A) = 1/√λ₀(A) in bond units and use it in place of A^{1/3}.
+
+| pair | ρ_cmp | R_Q(A)/R_Q(3) | (A/3)^{1/3} | V1, main f | V1, ball f | V2, L_D⁻¹ kernel |
+|---|---:|---:|---:|---:|---:|---:|
+| ¹⁴C/¹⁴N | 3.848 | 1.294 | 1.671 | 1.077 | 1.205 | 0.822 |
+| ⁷Li/⁷Be | 2.153 | 1.132 | 1.326 | 1.100 | 1.231 | 1.131 |
+| ¹¹B/¹¹C | 3.619 | 1.232 | 1.542 | 1.002 | 1.121 | 0.888 |
+| ¹³C/¹³N | 3.932 | 1.279 | 1.630 | 1.066 | 1.193 | 1.056 |
+| ¹⁵N/¹⁵O | 4.630 | 1.314 | 1.710 | 1.028 | 1.150 | 0.764 |
+| ²³Na/²³Mg | 6.335 | 1.453 | 1.972 | 1.068 | 1.195 | 0.783 |
+| ²⁷Al/²⁷Si | 7.325 | 1.505 | 2.080 | 1.054 | 1.179 | 0.732 |
+| ³⁹K/³⁹Ca | 9.567 | 1.643 | 2.351 | 1.080 | 1.209 | 0.753 |
+| median \|ρ/ρ_cmp − 1\| (7 mirror pairs) | | | | **6.6 %** | 19.3 % | 21.8 % |
+
+* Q1 held: λ₀ is in 1/(bond length)². To get MeV one still needs α·ħc/ℓ with ℓ the bond length.
+  So the pressure gives c-free ratios only; c becomes the bond length, one number for all A.
+* Q2 held: with the ball, V1 overshoots at every pair.
+* Q3 failed: the grounded kernel L_D⁻¹ is mixed (above 1 at ⁷Li and ¹³C, below elsewhere).
+* What is new: with main's shape factors, V1 removes the drift with A. Main's ratios fall from 0.94
+  to 0.75; V1's sit between 1.00 and 1.10 with no trend, including ¹⁴C (1.077). The pressure radius
+  grows much more slowly than A^{1/3} on these clusters (×1.64 from A = 3 to 39, against ×2.35),
+  and that slower growth is what the comparison asks for. The constant +6 % that remains is at the
+  A = 3 end (³H's q-Hankel shape against the heavier shapes), not an A trend.
+* Choices, all inherited from #10871: FCC lattice, shell ordering of sites, nearest-neighbour bonds
+  with unit conductance, missing neighbours grounded. No fitted number. One datum per pair.
+
+## E9. The lattice spacing d and the placement (addendum, preregistered; T1a, T1b, T2 held)
+
+* T1, placement. The strong sector is isospin-blind (#10965), so an isospin eigenstate with a
+  site-symmetric spatial part has ⟨Q_iQ_j⟩ = Z(Z−1)/(A(A−1)) on every pair: a uniform average, not
+  the Thomson minimum. Thomson is forced only for a definite classical placement, and nothing on
+  record forces that. Uniform average with the Watson kernel: ρ/ρ_cmp = 1.09 to 1.21, median
+  13.1 %, closer to the ball (11.6 %) than to Thomson (4.4 %). So the lattice's good E7 result
+  depends on the Thomson choice.
+* T2, spacing. The d each lattice row needs to land ³H (comparison only, not adopted):
+  1.885 fm (Thomson, 1/r), 1.925 fm (Thomson, Watson). Candidates over the Watson value:
+  λ̄_π 0.735, d_Bor = 8 G_q ħc/m_p 0.801, √2·d_Bor 1.133, d_Bor·q₀² 0.987 (the post-hoc factor of
+  #10932). In #10871 the factor 8 G_q and the choice of m_p are not derived, and
+  `WatsonFccThomsonBlobCoulombClass` carries the energy scale as a field. None is forced.
+* T3: E8 supplies the radius in bond units, so it cannot supply d.
+
 ## What would move this
 
-1. Derive the lattice spacing d (or show the Thomson placement is forced rather than chosen).
+1. Derive the bond length ℓ (E8) or lattice spacing d (E9): it is now the only absolute length,
+   one number for all A. E8 suggests the A-dependence can come from the pressure radius.
+2. A reason for a definite (Thomson) placement over the isospin average, or the average with a
+   different kernel.
 3. Owner call on #10871's q₀⁻² factor.
 
 Nothing here is wired. No content block changed.

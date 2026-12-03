@@ -206,6 +206,113 @@
    "P2_main_all_below": true,
    "P3_pshell_between": true
   },
+  "E8": {
+   "lambda0_bond_units": {
+    "3": "10.0",
+    "7": "7.79852766178",
+    "11": "6.58693163477",
+    "13": "6.11038249074",
+    "14": "5.9740179328",
+    "15": "5.78926371669",
+    "23": "4.73860380605",
+    "27": "4.4143824503",
+    "39": "3.70496517628"
+   },
+   "R_Q_bond_units": {
+    "3": "0.316227766017",
+    "7": "0.3580912355",
+    "11": "0.389635413061",
+    "13": "0.404544034844",
+    "14": "0.409135099523",
+    "15": "0.415612243894",
+    "23": "0.459382874076",
+    "27": "0.475954044558",
+    "39": "0.519526775017"
+   },
+   "rows_rho_over_cmp": [
+    {
+     "pair": "14C/14N",
+     "rho_cmp": "3.84765878894",
+     "RQ_A_over_RQ_3": "1.29379878521",
+     "A13_over_313": "1.67109931165",
+     "V1_main_f": "1.07721568795",
+     "V1_ball": "1.20528002637",
+     "V2_grounded": "0.821630678918"
+    },
+    {
+     "pair": "7Li/7Be",
+     "rho_cmp": "2.15283704636",
+     "RQ_A_over_RQ_3": "1.13238391432",
+     "A13_over_313": "1.32635240263",
+     "V1_main_f": "1.09984406342",
+     "V1_ball": "1.23059856684",
+     "V2_grounded": "1.13072736203"
+    },
+    {
+     "pair": "11B/11C",
+     "rho_cmp": "3.61900928214",
+     "RQ_A_over_RQ_3": "1.23213536233",
+     "A13_over_313": "1.54202166973",
+     "V1_main_f": "1.00215891755",
+     "V1_ball": "1.12130016308",
+     "V2_grounded": "0.887634364411"
+    },
+    {
+     "pair": "13C/13N",
+     "rho_cmp": "3.93165317647",
+     "RQ_A_over_RQ_3": "1.27928056394",
+     "A13_over_313": "1.6303244155",
+     "V1_main_f": "1.06616631801",
+     "V1_ball": "1.19291705669",
+     "V2_grounded": "1.05623856914"
+    },
+    {
+     "pair": "15N/15O",
+     "rho_cmp": "4.63045421065",
+     "RQ_A_over_RQ_3": "1.31428131416",
+     "A13_over_313": "1.70997594668",
+     "V1_main_f": "1.02801824565",
+     "V1_ball": "1.15023376663",
+     "V2_grounded": "0.763507986376"
+    },
+    {
+     "pair": "23Na/23Mg",
+     "rho_cmp": "6.33518191072",
+     "RQ_A_over_RQ_3": "1.45269620015",
+     "A13_over_313": "1.97182723323",
+     "V1_main_f": "1.06825148384",
+     "V1_ball": "1.19525011659",
+     "V2_grounded": "0.782514376792"
+    },
+    {
+     "pair": "27Al/27Si",
+     "rho_cmp": "7.32526265495",
+     "RQ_A_over_RQ_3": "1.50509884237",
+     "A13_over_313": "2.08008382305",
+     "V1_main_f": "1.0538282565",
+     "V1_ball": "1.17911218987",
+     "V2_grounded": "0.732236933856"
+    },
+    {
+     "pair": "39K/39Ca",
+     "rho_cmp": "9.56698738213",
+     "RQ_A_over_RQ_3": "1.6428879145",
+     "A13_over_313": "2.35133468772",
+     "V1_main_f": "1.08040149121",
+     "V1_ball": "1.20884457253",
+     "V2_grounded": "0.752608601796"
+    }
+   ],
+   "median_abs_dev_mirror7": {
+    "V1_main_f": "0.0661663180101",
+    "V1_ball": "0.192917056687",
+    "V2_grounded": "0.217485623208"
+   },
+   "Q1_no_c_only_ratios": true,
+   "Q1_reason": "lambda0 has units 1/(bond length)^2; MeV needs alpha hbar c / bond length, a length the graph does not fix",
+   "Q2_V1_overshoots_held": true,
+   "Q3_V2_undershoots_held": false
+  },
   "E6": {
    "c_needed_cmp": "1.2414547355",
    "candidates_c": {
@@ -222,6 +329,65 @@
    },
    "d_Bor_fm": "1.54235248029",
    "forced": "none"
+  },
+  "E9": {
+   "rows": [
+    {
+     "pair": "14C/14N",
+     "uniform_watson_rho_over_cmp": "1.16281602636"
+    },
+    {
+     "pair": "7Li/7Be",
+     "uniform_watson_rho_over_cmp": "1.21234827894"
+    },
+    {
+     "pair": "11B/11C",
+     "uniform_watson_rho_over_cmp": "1.09020387725"
+    },
+    {
+     "pair": "13C/13N",
+     "uniform_watson_rho_over_cmp": "1.16401421707"
+    },
+    {
+     "pair": "15N/15O",
+     "uniform_watson_rho_over_cmp": "1.1117764576"
+    },
+    {
+     "pair": "23Na/23Mg",
+     "uniform_watson_rho_over_cmp": "1.15028188905"
+    },
+    {
+     "pair": "27Al/27Si",
+     "uniform_watson_rho_over_cmp": "1.12451354858"
+    },
+    {
+     "pair": "39K/39Ca",
+     "uniform_watson_rho_over_cmp": "1.13096348621"
+    }
+   ],
+   "median_abs_dev_uniform_watson": "0.130963486212",
+   "T1b_uniform_closer_to_ball_held": true,
+   "T1a": "Thomson forced only for a classical (definite) placement; an isospin eigenstate gives the uniform average",
+   "d_needed_fm_cmp_only": {
+    "thomson_1_over_r": "1.88537589302",
+    "thomson_watson": "1.9247039419",
+    "uniform_watson": "1.9247039419"
+   },
+   "d_candidates_fm": {
+    "lambda_bar_pi": "1.41381693076",
+    "d_Bor = 8 G_q hbar c/m_p": "1.54235248029",
+    "sqrt2 d_Bor": "2.18121579558",
+    "d_Bor q0^2 (post hoc)": "1.90025915853"
+   },
+   "d_candidates_over_needed_thomson_watson": {
+    "lambda_bar_pi": "0.734563326849",
+    "d_Bor = 8 G_q hbar c/m_p": "0.801345311718",
+    "sqrt2 d_Bor": "1.13327340798",
+    "d_Bor q0^2 (post hoc)": "0.987299457937"
+   },
+   "d_volume_matched_to_main_c1_fm": "2.55816005842",
+   "d_Bor_provenance": "8 G_q and m_p are chosen in #10871; WatsonFccThomsonBlobCoulombClass carries scale_mev as a field",
+   "T2_forced": "none"
   },
   "checks": [
    {
