@@ -3093,6 +3093,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "flapan2000" },
   { id: "witherspoon2019" },
   { id: "madelung1927" },
+  { id: "bohm1952" },
   { id: "takabayasi1952" },
   { id: "takabayasi1983" },
   { id: "finkelstein2007" },

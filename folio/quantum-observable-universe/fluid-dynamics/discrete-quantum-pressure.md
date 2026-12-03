@@ -1,0 +1,25 @@
+Let $V$ be a finite set, $K$ a field, $\kappa : V \times V \to K$ a family of edge weights, and $a : V \to K$ an amplitude with $a_A \neq 0$. Write $(\Delta a)_A = \sum_{B} \kappa_{AB}\,(a_B - a_A)$ for the graph Laplacian. The **discrete quantum pressure** is
+
+$$
+  Q_A(a) := -\frac{(\Delta a)_A}{a_A} = -\sum_{B} \kappa_{AB}\left(\frac{a_B}{a_A} - 1\right),
+$$
+
+and its gradient is the edge cochain $Q_B - Q_A$. No volume, density per unit volume or metric enters: $Q$ depends only on the weights $\kappa_{AB}$ and the ratios $a_B/a_A$. On a lattice of spacing $h$ with $\kappa = h^{-2}$ it is the discretisation of $-\Delta\sqrt{\rho}/\sqrt{\rho}$, the shape of the [quantum pressure](#rem:madelung-fluid) of Madelung \cite{madelung1927} and the quantum potential of Bohm \cite{bohm1952}.
+
+**Proposition.**
+
+*(a)* $Q(c\,a) = Q(a)$ for every $c \neq 0$.
+
+*(b)* On the Cartesian product graph $G \,\square\, H$, with weight $\kappa_{AB}$ on $(A,A') \to (B,A')$ and $\mu_{A'B'}$ on $(A,A') \to (A,B')$, the product amplitude $a \otimes b$ has $Q_{(A,A')}(a \otimes b) = Q_A(a) + Q_{A'}(b)$.
+
+*(c)* If $\kappa$ is symmetric, then $2\sum_A a_A^2\, Q_A(a) = \sum_{A,B} \kappa_{AB}\,(a_A - a_B)^2$.
+
+*(d)* If $-(\Delta a)_A + U_A\, a_A = E\, a_A$, then $Q_A(a) = E - U_A$.
+
+*(e)* Let $\kappa_{AB} = N_{AB}$ be the multiplicities of $- \otimes X$ on the simple objects of a tensor category, and let $a_A = d_A$ be quantum dimensions, so that $\sum_B N_{AB}\, d_B = d_X\, d_A$. Then $Q_A(d) = \deg(A) - d_X$ with $\deg(A) = \sum_B N_{AB}$.
+
+*(f)* For the simple objects $V_0, V_1, \dots$ of $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ and $X = V_1$, every $V_n$ with $n \geq 1$ has $Q_n = 2 - [2]_q = -(q^{1/2} - q^{-1/2})^2$, and $Q_0 = 1 - [2]_q$. The gradient vanishes between bulk vertices and is nonzero only at $V_0$.
+
+**Proof.** Part (a): $\Delta$ is linear, so $(\Delta(ca))_A/(ca_A) = (\Delta a)_A/a_A$. Part (b): the neighbours of $(A,A')$ are the $(B,A')$ and the $(A,B')$, and $a_B b_{A'}/(a_A b_{A'}) = a_B/a_A$, $a_A b_{B'}/(a_A b_{A'}) = b_{B'}/b_{A'}$, so the sum splits. Part (c): $a_A^2 Q_A = -a_A(\Delta a)_A$, and summing $\kappa_{AB}\,a_A(a_B - a_A)$ once as written and once with $A, B$ exchanged gives $-\sum \kappa_{AB}(a_A - a_B)^2$. Part (d) is the hypothesis divided by $a_A$. Part (e): $-(\Delta d)_A = \deg(A)\,d_A - \sum_B N_{AB} d_B = (\deg(A) - d_X)\,d_A$. Part (f): the fusion graph of $V_1$ is the half-line $V_0 - V_1 - V_2 - \cdots$, so $\deg(V_n) = 2$ for $n \geq 1$ and $\deg(V_0) = 1$; with $d_X = [2]_q = q + q^{-1}$, apply (e), and $2 - q - q^{-1} = -(q^{1/2} - q^{-1/2})^2$. $\square$
+
+In (c) the right side is a Dirichlet energy, so over an ordered field with $\kappa \geq 0$ the weighted pressure $\sum_A a_A^2 Q_A$ is non-negative and vanishes exactly when $a$ is constant on each connected component. The identity needs a finite graph: for $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ at real $q$ the graph is infinite and $\sum_A d_A^2$ diverges. Part (d) is Bohm's balance: the quantum force $-(Q_B - Q_A)$ cancels the force $-(U_B - U_A)$ of the potential. In (e) the balance holds with $E = d_X$ and $U = \deg$, so the vector of quantum dimensions is the stationary amplitude of the fusion graph.
