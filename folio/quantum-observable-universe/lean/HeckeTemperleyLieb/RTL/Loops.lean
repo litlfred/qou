@@ -355,7 +355,240 @@ theorem cyc_mem (x : ℕ) :
 
 end Cycle
 
+/-! ### Paths -/
+
+section Path
+
+variable (H : WalkHyp f1 f2 m D) {b0 : Bool} {x0 : Pt} (hx0 : D b0 x0)
+  {T : ℕ} (hT : IsEnd (f1 := f1) (f2 := f2) (m := m) b0 x0 T)
+include H hx0 hT
+
+/-- The component of an outer point is the set of points of its path. -/
+theorem path_class (hfix : F f1 f2 (!b0) x0 = x0) (v : Pt) :
+    Conn f1 f2 D x0 v ↔ ∃ s ≤ T, alt f1 f2 b0 x0 s = v := by
+  constructor
+  · intro h
+    refine (conn_closed H (S := fun v => ∃ s ≤ T, alt f1 f2 b0 x0 s = v) ?_ h).mp
+      ⟨0, Nat.zero_le _, rfl⟩
+    rintro u ⟨s, hs, rfl⟩ b hbD
+    rcases Nat.lt_or_ge s T with hsT | hsT
+    · by_cases hb : b = bAt b0 s
+      · subst hb; rw [← alt_succ]; exact ⟨s + 1, by omega, rfl⟩
+      · have hb' : b = !bAt b0 s := by cases b <;> cases h : bAt b0 s <;> simp_all
+        rcases s with _ | s
+        · refine ⟨0, Nat.zero_le _, ?_⟩
+          rw [hb', show bAt b0 0 = b0 by simp [bAt]]; exact hfix.symm
+        · refine ⟨s, by omega, ?_⟩
+          rw [hb', bAt_succ, Bool.not_not, alt_succ]
+          exact ((H.inv _ _ (dom_le H hx0 hT s (by omega))).2.1).symm
+    · have hsT' : s = T := by omega
+      subst hsT'
+      have hd := end_dom H hx0 hT
+      obtain ⟨U, hU⟩ : ∃ U, s = U + 1 := ⟨s - 1, by have := hT.1; omega⟩
+      by_cases hb : b = bAt b0 (s - 1)
+      · refine ⟨U, by omega, ?_⟩
+        rw [hb, hU, alt_succ, show U + 1 - 1 = U by omega]
+        exact ((H.inv _ _ (dom_le H hx0 hT U (by omega))).2.1).symm
+      · have hb' : b = !bAt b0 (s - 1) := by
+          cases b <;> cases h : bAt b0 (s - 1) <;> simp_all
+        refine ⟨s, le_rfl, ?_⟩
+        rw [hb']
+        exact (H.fix _ _ hd (end_not_mid H hx0 hT)).symm
+  · rintro ⟨s, hs, rfl⟩
+    exact conn_alt H hx0 s fun s' h1 h2 => hT.2.2 s' h1 (by omega)
+
+/-- The list built by `walk` holds the middle points of the rest of the path. -/
+theorem walk_mem : ∀ fuel t i seen, 1 ≤ t → t < T → T ≤ t + fuel →
+    alt f1 f2 b0 x0 t = .mid i → ∀ x,
+    x ∈ (walk f1 f2 fuel (bAt b0 t) i seen).2 ↔
+      x ∈ seen ∨ ∃ s, t < s ∧ s < T ∧ alt f1 f2 b0 x0 s = .mid x
+  | 0, t, _, _, _, h2, h3, _, _ => by omega
+  | fuel + 1, t, i, seen, h1, h2, h3, hi, x => by
+    have hnext : F f1 f2 (bAt b0 t) (.mid i) = alt f1 f2 b0 x0 (t + 1) := by rw [alt_succ, hi]
+    have hrec : ∀ i', alt f1 f2 b0 x0 (t + 1) = .mid i' →
+        (x ∈ (walk f1 f2 fuel (!bAt b0 t) i' (i' :: seen)).2 ↔
+          x ∈ seen ∨ ∃ s, t < s ∧ s < T ∧ alt f1 f2 b0 x0 s = .mid x) := by
+      intro i' hi'
+      have ht : t + 1 < T := by
+        by_contra hc
+        exact end_not_mid H hx0 hT i' (show t + 1 = T by omega ▸ hi')
+      rw [← bAt_succ, walk_mem fuel (t + 1) i' (i' :: seen) (by omega) ht (by omega) hi' x,
+        List.mem_cons]
+      constructor
+      · rintro ((rfl | h) | ⟨s, h1, h2, h3⟩)
+        · exact Or.inr ⟨t + 1, by omega, ht, hi'⟩
+        · exact Or.inl h
+        · exact Or.inr ⟨s, by omega, h2, h3⟩
+      · rintro (h | ⟨s, h1, h2, h3⟩)
+        · exact Or.inl (Or.inr h)
+        · rcases Nat.lt_or_ge (t + 1) s with hs | hs
+          · exact Or.inr ⟨s, hs, h2, h3⟩
+          · have : s = t + 1 := by omega
+            subst this
+            rw [hi'] at h3
+            exact Or.inl (Or.inl (Pt.mid.inj h3).symm)
+    have hlast : (∀ i', alt f1 f2 b0 x0 (t + 1) ≠ .mid i') →
+        (x ∈ seen ↔ x ∈ seen ∨ ∃ s, t < s ∧ s < T ∧ alt f1 f2 b0 x0 s = .mid x) := by
+      intro hn
+      have : t + 1 = T := by
+        by_contra hc
+        obtain ⟨i', hi', _⟩ := (hT.2.2 (t + 1) (by omega) (by omega)).eq
+        exact hn i' hi'
+      constructor
+      · exact Or.inl
+      · rintro (h | ⟨s, h1, h2, _⟩)
+        · exact h
+        · omega
+    cases hb : bAt b0 t
+    · simp only [F, hb, Bool.false_eq_true, if_false] at hnext
+      rw [hb] at hrec
+      simp only [walk]
+      rcases hy : alt f1 f2 b0 x0 (t + 1) with i' | j' | l
+      · rw [hnext, hy]; exact hlast (by simp [hy])
+      · rw [hnext, hy]; exact hrec j' hy
+      · rw [hnext, hy]; exact hlast (by simp [hy])
+    · simp only [F, hb, if_true] at hnext
+      rw [hb] at hrec
+      simp only [walk]
+      rcases hy : alt f1 f2 b0 x0 (t + 1) with i' | j' | l
+      · rw [hnext, hy]; exact hlast (by simp [hy])
+      · rw [hnext, hy]; exact hrec j' hy
+      · rw [hnext, hy]; exact hlast (by simp [hy])
+
+end Path
+
+/-- The middle points listed by `endOf` are the middle points of the path. -/
+theorem endOf_mem (H : WalkHyp f1 f2 m D) {x0 : Pt} (hx0 : D (bOf x0) x0)
+    (hout : ∀ j, x0 ≠ .mid j) {T : ℕ}
+    (hT : IsEnd (f1 := f1) (f2 := f2) (m := m) (bOf x0) x0 T) (hTm : T ≤ m + 1) (x : ℕ) :
+    x ∈ (endOf m f1 f2 x0).2 ↔ ∃ s, 1 ≤ s ∧ s < T ∧ alt f1 f2 (bOf x0) x0 s = .mid x := by
+  have hmid : ∀ j, alt f1 f2 (bOf x0) x0 1 = .mid j →
+      (x ∈ (walk f1 f2 (2 * m + 2) (bAt (bOf x0) 1) j [j]).2 ↔
+        ∃ s, 1 ≤ s ∧ s < T ∧ alt f1 f2 (bOf x0) x0 s = .mid x) := by
+    intro j hj
+    have h1T : 1 < T := by
+      by_contra hc
+      exact end_not_mid H hx0 hT j (show 1 = T by have := hT.1; omega ▸ hj)
+    rw [walk_mem H hx0 hT (2 * m + 2) 1 j [j] le_rfl h1T (by omega) hj x, List.mem_singleton]
+    constructor
+    · rintro (rfl | ⟨s, h1, h2, h3⟩)
+      · exact ⟨1, le_rfl, h1T, hj⟩
+      · exact ⟨s, by omega, h2, h3⟩
+    · rintro ⟨s, h1, h2, h3⟩
+      rcases Nat.lt_or_ge 1 s with hs | hs
+      · exact Or.inr ⟨s, hs, h2, h3⟩
+      · have : s = 1 := by omega
+        subst this; rw [hj] at h3; exact Or.inl (Pt.mid.inj h3).symm
+  have hout1 : (∀ j, alt f1 f2 (bOf x0) x0 1 ≠ .mid j) →
+      ¬ ∃ s, 1 ≤ s ∧ s < T ∧ alt f1 f2 (bOf x0) x0 s = .mid x := by
+    rintro hn ⟨s, h1, h2, _⟩
+    have : T = 1 := by
+      by_contra hc
+      obtain ⟨j, hj, _⟩ := (hT.2.2 1 le_rfl (by have := hT.1; omega)).eq
+      exact hn j hj
+    omega
+  cases x0 with
+  | mid j => exact absurd rfl (hout j)
+  | bot i =>
+    have hstep : f1 (.bot i) = alt f1 f2 (bOf (.bot i)) (.bot i) 1 := rfl
+    simp only [endOf]
+    rcases hy : alt f1 f2 (bOf (.bot i)) (.bot i) 1 with i' | j | l
+    · rw [hstep, hy]; simpa using hout1 (by simp [hy])
+    · rw [hstep, hy]
+      have := hmid j hy
+      simpa [bAt, bOf] using this
+    · rw [hstep, hy]; simpa using hout1 (by simp [hy])
+  | top l =>
+    have hstep : f2 (.top l) = alt f1 f2 (bOf (.top l)) (.top l) 1 := rfl
+    simp only [endOf]
+    rcases hy : alt f1 f2 (bOf (.top l)) (.top l) 1 with i' | j | l'
+    · rw [hstep, hy]; simpa using hout1 (by simp [hy])
+    · rw [hstep, hy]
+      have := hmid j hy
+      simpa [bAt, bOf] using this
+    · rw [hstep, hy]; simpa using hout1 (by simp [hy])
+
 end Conn
+
+/-! ### The loop count of a composite -/
+
+section GlueLoops
+
+variable {n m k : ℕ} (d1 : TLDiagram n m) (d2 : TLDiagram m k)
+
+/-- The middle points on paths of the glued picture, as `compRaw` lists them. -/
+def pathMids : List ℕ :=
+  (List.range (n + k)).flatMap fun p => (endOf m (P1 n m d1.w) (P2 m k d2.w) (ptOf n k p)).2
+
+/-- Two middle points lie on one component of the glued picture. -/
+def MidConn (x y : ℕ) : Prop :=
+  Conn (P1 n m d1.w) (P2 m k d2.w) (DG n m k) (.mid x) (.mid y)
+
+theorem compRaw_snd :
+    (compRaw n m k d1.w d2.w).2 =
+      countLoops m (P1 n m d1.w) (P2 m k d2.w) (List.range m) (pathMids d1 d2) := rfl
+
+/-- A middle point is listed by `compRaw` as a path point iff it is not on a closed loop. -/
+theorem mem_pathMids {x : ℕ} (hx : x < m) :
+    x ∈ pathMids d1 d2 ↔ ¬ Closed (P1 n m d1.w) (P2 m k d2.w) m (DG n m k) (.mid x) := by
+  have H := walkHyp d1 d2
+  constructor
+  · intro hP hc
+    obtain ⟨p, hp, hxp⟩ := List.mem_flatMap.mp hP
+    have hp' : p < n + k := List.mem_range.mp hp
+    obtain ⟨hD, hout⟩ := outer_ptOf n m k hp'
+    have hnm : ¬ IsMid m (ptOf n k p) := fun h => by
+      obtain ⟨j, hj, _⟩ := h.eq; exact hout j hj
+    obtain ⟨T, hT, hTm⟩ := exists_end H hD hnm (H.fix _ _ hD hout)
+    obtain ⟨s, _, hs2, hs3⟩ := (endOf_mem H hD hout hT hTm x).mp hxp
+    have hconn := (path_class H hD hT (H.fix _ _ hD hout) _).mpr ⟨s, by omega, hs3⟩
+    exact hnm (hc _ (Relation.EqvGen.symm _ _ hconn))
+  · intro hnc
+    simp only [Closed, not_forall] at hnc
+    obtain ⟨v, hconn, hnv⟩ := hnc
+    obtain ⟨b, hbv⟩ := conn_valid H hconn (b := true) (H.mid true (.mid x) hx)
+    have hout : ∀ j, v ≠ .mid j := by
+      rintro j rfl; exact hnv (H.midValid _ _ hbv)
+    have hb : bOf v = b := by
+      have := H.side b v hbv hout
+      cases v <;> simpa [bOf] using this
+    have hv : DG n m k (bOf v) v := hb ▸ hbv
+    obtain ⟨hpv, hplt⟩ := ptOf_posOf n m k v hv hout
+    obtain ⟨T, hT, hTm⟩ := exists_end H hv hnv (H.fix _ _ hv hout)
+    obtain ⟨s, hs, hs2⟩ :=
+      (path_class H hv hT (H.fix _ _ hv hout) _).mp (Relation.EqvGen.symm _ _ hconn)
+    have hs0 : s ≠ 0 := by rintro rfl; exact hout x hs2
+    have hsT : s ≠ T := by rintro rfl; exact end_not_mid H hv hT x hs2
+    refine List.mem_flatMap.mpr ⟨posOf n k v, List.mem_range.mpr hplt, ?_⟩
+    rw [hpv]
+    exact (endOf_mem H hv hout hT hTm x).mpr ⟨s, by omega, by omega, hs2⟩
+
+/-- The hypotheses of `countLoops_eq` hold for a composite. -/
+theorem countHyp_glue :
+    CountHyp m (P1 n m d1.w) (P2 m k d2.w) (pathMids d1 d2) (MidConn d1 d2) where
+  symm _ _ _ _ _ _ h := Relation.EqvGen.symm _ _ h
+  trans _ _ _ _ _ _ _ _ _ h1 h2 := Relation.EqvGen.trans _ _ _ h1 h2
+  cyc j hj hjP x := by
+    have H := walkHyp d1 d2
+    have hc : Closed (P1 n m d1.w) (P2 m k d2.w) m (DG n m k) (.mid j) := by
+      by_contra h; exact hjP ((mem_pathMids d1 d2 hj).mpr h)
+    obtain ⟨T, hT⟩ := cyc_T H hj hc (b0 := true)
+    rw [cyc_mem H hj hc hT x, ← cyc_class H hj hc hT]
+    constructor
+    · intro h
+      have hxm : x < m := hc _ h
+      exact ⟨hxm, fun hP => (mem_pathMids d1 d2 hxm).mp hP (closed_conn hc h),
+        Relation.EqvGen.symm _ _ h⟩
+    · rintro ⟨-, -, h⟩; exact Relation.EqvGen.symm _ _ h
+
+/-- Step 2: the loop count of a composite is the number of closed components, each counted by
+its least middle point. -/
+theorem compRaw_loops :
+    (compRaw n m k d1.w d2.w).2 =
+      ((Finset.range m).filter (IsRep m (pathMids d1 d2) (MidConn d1 d2))).card :=
+  countLoops_eq (countHyp_glue d1 d2)
+
+end GlueLoops
 
 end Assoc
 end RTL
