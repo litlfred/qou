@@ -49,6 +49,7 @@ When a user request arrives, route to the right skill(s):
 | "add / edit content block" | `local/content-validation` + relevant skill | collaborator |
 | "review / audit blocks" | `local/content-block-review` | collaborator |
 | "glossary / terminology / naming" | `local/ontologist` + `local/content-validation` | collaborator |
+| "decision card / ask the author / ask the editor / request_decision / present options / blast radius / default if unanswered / recommend an option" | `local/author-decision-card` (schema `schemas/decision-card/`, checker `scripts/check-decision-card.py`) | reader |
 | "glossary coverage / is this term in the glossary / Lean link for a term / Mathlib link / commutative ring, category, ... undefined" | `local/glossary-coverage` + `local/glossary-build` | reader |
 | "witnessed value / drift / numerical literal / :val / hardcoded number / pin to witness" | `local/witnessed-values` + `local/content-validation` | collaborator |
 | "audit compute / compute audit / what can be sped up / find slow scripts / where is sympy.simplify / LaurentQ wiring / BlockCache wiring" | `local/compute-audit` | collaborator |
