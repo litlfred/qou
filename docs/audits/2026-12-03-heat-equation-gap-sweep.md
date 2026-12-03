@@ -10,7 +10,7 @@ Exact probe: `computations/probes/heat_gap_sweep/probe.py`.
 ## Probe results (proton pin q₀ = 1.10997858275…, ħ_q² = 0.0098171865)
 - H1 (E₀ tower, bean qou-y3bm). Ruled all-plus factor 1/(1−x): +0.99145 %. Dissipative readings:
   A = (1+2x)/(1+x): +0.97217 % (0.0193 points from the ruled factor); B = 1/(1+x): −0.97217 %.
-  Held. The ruled all-plus series has the sign #11039 rules out; which reading replaces it is a named choice. Owner ruling 2026-12-03: keep the ruled 1/(1−x); neither reading is adopted.
+  Held. The ruled all-plus series has the sign #11039 rules out; which reading replaces it is a named choice. Owner ruling 2026-12-03: keep the ruled 1/(1−x); neither reading is adopted; both are kept as labelled backup alternatives (owner: "Keep the other Tower as back up").
 - H2 (spectral-determinant assembly). B_N = log det(L_{K_N} + g) − N log g, r = w/g:
   b2 = ln(1+2r), b3 = ln((1+3r)²/(1+2r)³), b4 = ln((1+2r)⁶(1+4r)³/(1+3r)⁸).
   (1+3r)² − (1+2r)³ = −3r² − 8r³ < 0, so b3 has the opposite sign to b2 for every r > 0, under either overall

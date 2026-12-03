@@ -15,6 +15,9 @@ one (bean `qou-y3bm`, issue #11048):
 
 This file proves the facts that separate them. Nothing here selects a reading.
 
+**Status (owner ruling 2026-12-03).** The ruled factor `1/(1 − x)` stays canonical. Readings A
+and B are kept as labelled backup alternatives ("Keep the other Tower as back up").
+
 * `readingA_eq`: `A = (1+2x)/(1+x)`.
 * `ruled_sub_readingA`: `1/(1−x) − A = 2x²/(1−x²)`, so A agrees with the ruled factor to
   second order in `x`.
