@@ -21,6 +21,7 @@ members = [
   "crates/qou-gg-cli",
   "crates/qou-gg-core",
   "crates/qou-gg-eval",
+  "crates/qou-mesh",
   "crates/qou-values",
   "crates/qou-visualizer-core",
 ]
