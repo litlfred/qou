@@ -26,22 +26,16 @@ for Chapter 10 (*The Eightfold Way and Flavor Structure*) and the Standard Model
      rank-3 Ocneanu weights `w_{(3)}(q, z₃) + 2 w_{(2,1)}(q, z₃) + w_{(1³)}(q, z₃) = 1`.
 
 2. **Ordered Content-to-Braid Map and 3-Strand Hyperbolic Gluon-Clasp (`qou-3ttt`, `qou-qpj9`):**
-   - **Generation ladder `2, 4, 6` (owner card 2026-12-03).** The quark map
-     `signedWrithe` now carries the lepton-link crossing counts `2, 4, 6`
-     (`T(2,2), T(2,4), T(2,6)`), so `D̄⁰ ↦ (4, 2)` and `K⁰ ↦ (2, 4)`; the
-     separation is `claspMarkovTrace_separates_Dbar0_K0_ladder246`. The
-     `(5, 3)` / `(3, 5)` statements and the `{3, 5, 7}²` trace table below are
-     kept as true statements about the clasp braid on the superseded `3, 5, 7`
-     ladder; they no longer describe `D̄⁰` and `K⁰`.
-   - Maps ordered meson constituent pairs `(n₁, n₂) ∈ {3, 5, 7}²` to the parameter-free 3-strand
+   - Maps ordered meson constituent pairs `(n₁, n₂) ∈ {2, 4, 6}²` (the crossing counts of the
+     lepton links `T(2,2), T(2,4), T(2,6)`) to the parameter-free 3-strand
      gluon-clasp braid `β_clasp(n₁, n₂) = σ₁^{n₁} σ₂^{-n₂} σ₁ σ₂⁻¹ ∈ B₃`.
    - Proves over any `[CommRing R]` that the `SL₂` monodromy image `claspSL2 n₁ n₂` satisfies
-     `det = 1` and `trace = 2 n₁ n₂ + n₁ + n₂ + 3` (`≥ 27 > 2` on `{3, 5, 7}²`, pseudo-Anosov /
+     `det = 1` and `trace = 2 n₁ n₂ + n₁ + n₂ + 3` (`≥ 15 > 2` on `{2, 4, 6}²`, pseudo-Anosov /
      hyperbolic by Thurston's `B₃ / Z(B₃) ≅ PSL₂(ℤ)` classification, bypassing `Vol = 0` 2-strand
      torus closures).
    - Proves that while the `2 × 2` `SL₂` Hecke block trace `tr ρ_{(2,1)}(β_clasp(n₁, n₂))` is
-     symmetric on `(5, 3)` vs `(3, 5)`, BOTH the rank-2 (`z₂`) and rank-3 (`z₃`) full `H₃(q)`
-     Markov traces strictly separate `D̄⁰ = (-5, +3) ↦ (5, 3)` from `K⁰ = (+3, -5) ↦ (3, 5)` via
+     symmetric on `(4, 2)` vs `(2, 4)`, BOTH the rank-2 (`z₂`) and rank-3 (`z₃`) full `H₃(q)`
+     Markov traces strictly separate `D̄⁰ = (-4, +2) ↦ (4, 2)` from `K⁰ = (+2, -4) ↦ (2, 4)` via
      exact closed-form multiples of `q² - q⁻²`, and that the `(V₂, W₃*)`-framed clasp datum is
      injective across all five dictionary mesons (`pion`, `kaon`, `etaPhi`, `Dmeson`, `K0`).
 
@@ -372,8 +366,7 @@ end SplitBundleAndFraming
 
 section HyperbolicMesonClasp
 
-/-- Ordered generation pair `(n₁, n₂) = (|-κ(antiquark)|, |+κ(quark)|) ∈ {2, 4, 6}²` of a `Meson`
-(ladder `2, 4, 6`, owner card 2026-12-03). -/
+/-- Ordered generation pair `(n₁, n₂) = (|-κ(antiquark)|, |+κ(quark)|) ∈ {2, 4, 6}²` of a `Meson`. -/
 def mesonGenerationPair (m : Meson) : ℕ × ℕ :=
   ((orderedContent m).1.natAbs, (orderedContent m).2.natAbs)
 
@@ -437,21 +430,21 @@ theorem claspSL2_det_and_trace {R : Type*} [CommRing R] (n1 n2 : ℕ) :
   · simp [sl2Gen1, sl2Gen2Inv, Matrix.trace_fin_two]
     ring
 
-/-- **Strict Hyperbolicity (`tr ≥ 7 > 2`, `≥ 27` on `{3, 5, 7}²`) Bypassing `Vol = 0` Torus Braids:**
+/-- **Strict Hyperbolicity (`tr ≥ 7 > 2`, `≥ 15` on `{2, 4, 6}²`) Bypassing `Vol = 0` Torus Braids:**
 For all positive windings `1 ≤ n₁, 1 ≤ n₂`, `(claspSL2 (R := ℤ) n₁ n₂).trace ≥ 7 > 2` (so the
 3-braid is strictly pseudo-Anosov / hyperbolic in `PSL₂(ℤ)`, never periodic or reducible), and
-across the nine generation pairs `(n₁, n₂) ∈ {3, 5, 7}²` its traces equal `{27, 41, 55, 63, 85, 115}`. -/
+across the nine generation pairs `(n₁, n₂) ∈ {2, 4, 6}²` its traces equal `{15, 25, 35, 43, 61, 87}`. -/
 theorem claspSL2_hyperbolic_all_generations :
     (∀ n1 n2 : ℕ, 1 ≤ n1 → 1 ≤ n2 → 7 ≤ (claspSL2 (R := ℤ) n1 n2).trace) ∧
-      (claspSL2 (R := ℤ) 3 3).trace = 27 ∧
-      (claspSL2 (R := ℤ) 3 5).trace = 41 ∧
-      (claspSL2 (R := ℤ) 5 3).trace = 41 ∧
-      (claspSL2 (R := ℤ) 3 7).trace = 55 ∧
-      (claspSL2 (R := ℤ) 7 3).trace = 55 ∧
-      (claspSL2 (R := ℤ) 5 5).trace = 63 ∧
-      (claspSL2 (R := ℤ) 5 7).trace = 85 ∧
-      (claspSL2 (R := ℤ) 7 5).trace = 85 ∧
-      (claspSL2 (R := ℤ) 7 7).trace = 115 := by
+      (claspSL2 (R := ℤ) 2 2).trace = 15 ∧
+      (claspSL2 (R := ℤ) 2 4).trace = 25 ∧
+      (claspSL2 (R := ℤ) 4 2).trace = 25 ∧
+      (claspSL2 (R := ℤ) 2 6).trace = 35 ∧
+      (claspSL2 (R := ℤ) 6 2).trace = 35 ∧
+      (claspSL2 (R := ℤ) 4 4).trace = 43 ∧
+      (claspSL2 (R := ℤ) 4 6).trace = 61 ∧
+      (claspSL2 (R := ℤ) 6 4).trace = 61 ∧
+      (claspSL2 (R := ℤ) 6 6).trace = 87 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro n1 n2 h1 h2
     rw [(claspSL2_det_and_trace (R := ℤ) n1 n2).2, mul_assoc]
@@ -522,52 +515,6 @@ theorem rho21_sigma1_inv_pow5 {K : Type*} [Field K] {q : K} (hq : q ≠ 0) :
   ext i j; fin_cases i <;> fin_cases j <;>
     (simp [Matrix.mul_apply, Fin.sum_univ_two]; try field_simp; try ring)
 
-/-- **`S^{(2,1)}` Symmetry vs Full `H₃(q)` Markov-Trace Separation at `(5, 3)` and `(3, 5)`**
-(superseded `3, 5, 7` ladder, where these were `D̄⁰` and `K⁰`; for the ruled ladder see
-`claspMarkovTrace_separates_Dbar0_K0_ladder246`):
-1. Both `claspHecke21 q 5 3` and `claspHecke21 q 3 5` lie in `SL₂(K)` (`det = 1`) and have
-   **identical** `2 × 2` `S^{(2,1)}` trace (`tr_{(2,1)}(5, 3) = tr_{(2,1)}(3, 5)`).
-2. Consequently, in BOTH the rank-2 (`z₂`) and rank-3 (`z₃`) full `H₃(q)` Markov traces, the
-   `S^{(2,1)}` term cancels identically and `D̄⁰ = (5, 3)` separates from `K⁰ = (3, 5)` by exact
-   closed-form multiples of `q² - q⁻²`. -/
-theorem claspMarkovTrace_separates_Dbar0_K0 {K : Type*} [Field K] {q : K} (hq : q ≠ 0) :
-    (claspHecke21 q 5 3).det = 1 ∧
-      (claspHecke21 q 3 5).det = 1 ∧
-      (claspHecke21 q 5 3).trace = (claspHecke21 q 3 5).trace ∧
-      claspMarkovTrace2 q 5 3 - claspMarkovTrace2 q 3 5 =
-        ocneanuW2_sym q * (q ^ 2 - q⁻¹ ^ 2) ∧
-      claspMarkovTrace3 q 5 3 - claspMarkovTrace3 q 3 5 =
-        (ocneanuW3_sym q - ocneanuW3_alt q) * (q ^ 2 - q⁻¹ ^ 2) := by
-  have hV_det : (rho21_V q).det = 1 := det_V_21 hq
-  have hc53 : claspHecke21 q 5 3 = (rho21_sigma0 q ^ 5) * (rho21_sigma1_inv q ^ 3) * rho21_V q := by
-    unfold claspHecke21 rho21_V; simp [Matrix.mul_assoc]
-  have hc35 : claspHecke21 q 3 5 = (rho21_sigma0 q ^ 3) * (rho21_sigma1_inv q ^ 5) * rho21_V q := by
-    unfold claspHecke21 rho21_V; simp [Matrix.mul_assoc]
-  have hdet53 : (claspHecke21 q 5 3).det = 1 := by
-    rw [hc53, Matrix.det_mul, Matrix.det_mul, hV_det, rho21_sigma0_pow5 hq, rho21_sigma1_inv_pow3 hq]
-    simp [Matrix.det_fin_two]
-    field_simp
-  have hdet35 : (claspHecke21 q 3 5).det = 1 := by
-    rw [hc35, Matrix.det_mul, Matrix.det_mul, hV_det, rho21_sigma0_pow3 hq, rho21_sigma1_inv_pow5 hq]
-    simp [Matrix.det_fin_two]
-    field_simp
-  have htr : (claspHecke21 q 5 3).trace = (claspHecke21 q 3 5).trace := by
-    rw [hc53, hc35, rho21_sigma0_pow5 hq, rho21_sigma1_inv_pow3 hq,
-        rho21_sigma0_pow3 hq, rho21_sigma1_inv_pow5 hq, rho21_V_eq hq]
-    simp [Matrix.trace_fin_two]
-    field_simp; ring
-  have hpow53 : q ^ 5 * q⁻¹ ^ 3 - q ^ 3 * q⁻¹ ^ 5 = q ^ 2 - q⁻¹ ^ 2 := by
-    field_simp
-  have hpow53_alt : (-q⁻¹) ^ 5 * (-q) ^ 3 - (-q⁻¹) ^ 3 * (-q) ^ 5 = -(q ^ 2 - q⁻¹ ^ 2) := by
-    field_simp; ring
-  refine ⟨hdet53, hdet35, htr, ?_, ?_⟩
-  · unfold claspMarkovTrace2
-    rw [htr]
-    linear_combination ocneanuW2_sym q * hpow53
-  · unfold claspMarkovTrace3
-    rw [htr]
-    linear_combination ocneanuW3_sym q * hpow53 + ocneanuW3_alt q * hpow53_alt
-
 theorem rho21_sigma0_pow2 {K : Type*} [Field K] {q : K} (hq : q ≠ 0) :
     rho21_sigma0 q ^ 2 = !![q⁻¹ ^ 2, -(q - q⁻¹); 0, q ^ 2] := by
   rw [pow_two, rho21_sigma0_eq]
@@ -598,11 +545,13 @@ theorem rho21_sigma1_inv_pow4 {K : Type*} [Field K] {q : K} (hq : q ≠ 0) :
   ext i j; fin_cases i <;> fin_cases j <;>
     (simp [Matrix.mul_apply, Fin.sum_univ_two]; try field_simp; try ring)
 
-/-- **Markov-trace separation of `D̄⁰ = (4, 2)` and `K⁰ = (2, 4)` (ladder `2, 4, 6`,
-owner card 2026-12-03).** Same shape as the `(5, 3)` / `(3, 5)` theorem above: both clasp
-images lie in `SL₂(K)`, their `S^{(2,1)}` traces agree, and the rank-2 and rank-3 Markov
-traces differ by the same exact multiples of `q² - q⁻²`. -/
-theorem claspMarkovTrace_separates_Dbar0_K0_ladder246 {K : Type*} [Field K] {q : K}
+/-- **`S^{(2,1)}` Symmetry vs Full `H₃(q)` Markov-Trace Separation of `D̄⁰ = (4, 2)` and `K⁰ = (2, 4)`:**
+1. Both `claspHecke21 q 4 2` and `claspHecke21 q 2 4` lie in `SL₂(K)` (`det = 1`) and have
+   **identical** `2 × 2` `S^{(2,1)}` trace (`tr_{(2,1)}(4, 2) = tr_{(2,1)}(2, 4)`).
+2. Consequently, in BOTH the rank-2 (`z₂`) and rank-3 (`z₃`) full `H₃(q)` Markov traces, the
+   `S^{(2,1)}` term cancels identically and `D̄⁰ = (4, 2)` separates from `K⁰ = (2, 4)` by exact
+   closed-form multiples of `q² - q⁻²`. -/
+theorem claspMarkovTrace_separates_Dbar0_K0 {K : Type*} [Field K] {q : K}
     (hq : q ≠ 0) :
     (claspHecke21 q 4 2).det = 1 ∧
       (claspHecke21 q 2 4).det = 1 ∧

@@ -74,3 +74,37 @@ mod tests {
         assert_eq!(m.degree(2 * 9 + 2), F::new(2));
     }
 }
+
+/// The complete graph `K_n` with every edge weight `w` (`K_4` is the tetrahedron).
+pub fn complete<R: RingScalar>(n: usize, w: &R) -> Mesh<R> {
+    let mut m = Mesh::empty(n);
+    for a in 0..n {
+        for b in a + 1..n {
+            m.set_edge(a, b, w.clone());
+        }
+    }
+    m
+}
+
+/// The four neighbours of each vertex of the Bring map `{5,4}` graph (30 vertices).
+///
+/// lean-ref: qou:QOU.Brings.DiscreteSunset.nbrT defines
+pub const BRING_NBR: [[usize; 4]; 30] = [
+    [6, 15, 22, 24], [7, 17, 28, 18], [8, 21, 16, 25], [9, 23, 26, 12], [10, 27, 14, 19],
+    [11, 29, 20, 13], [0, 12, 20, 27], [1, 13, 26, 21], [2, 18, 14, 29], [3, 19, 28, 15],
+    [4, 24, 16, 23], [5, 25, 22, 17], [3, 6, 18, 25], [5, 7, 24, 19], [4, 20, 8, 28],
+    [0, 21, 29, 9], [2, 26, 10, 22], [1, 27, 23, 11], [1, 8, 12, 24], [4, 9, 25, 13],
+    [5, 14, 6, 26], [2, 15, 27, 7], [0, 28, 11, 16], [3, 29, 17, 10], [0, 10, 13, 18],
+    [2, 11, 19, 12], [3, 16, 7, 20], [4, 17, 21, 6], [1, 22, 9, 14], [5, 23, 15, 8],
+];
+
+/// The Bring map graph with every edge weight `w`.
+pub fn bring_graph<R: RingScalar>(w: &R) -> Mesh<R> {
+    let mut m = Mesh::empty(30);
+    for (a, row) in BRING_NBR.iter().enumerate() {
+        for &b in row {
+            m.set_edge(a, b, w.clone());
+        }
+    }
+    m
+}

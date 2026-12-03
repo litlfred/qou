@@ -1,0 +1,28 @@
+{
+  "$schema": "qou-scene/v1",
+  "q": { "exact": "q0-proton", "display": 1.1099785827513808 },
+  "objects": [
+    {
+      "id": "beta",
+      "kind": "foldingWord",
+      "source": "computations/knots/beta-final-fold.json",
+      "steps": [1, 12],
+      "status": "byStep"
+    },
+    {
+      "id": "t0",
+      "kind": "qTetrahedron",
+      "chirality": "+",
+      "subdivision": { "rule": "q-barycentric", "depth": 3 },
+      "lean": "qou:MathlibExt.Electrical.FacetStellarCotan.qBarycentre",
+      "status": "Proved"
+    },
+    {
+      "id": "spiral",
+      "kind": "path",
+      "status": "DrawnOnly",
+      "note": "approach path is a mockup; the corpus geodesic is a cycloid"
+    }
+  ],
+  "encoding": { "palette": "dataviz-default", "statusStyle": "dash+hatch" }
+}
