@@ -67,6 +67,7 @@ import QOU.Core.KashaevHabiroBridge
 import QCalculus.HabiroDoubleTwist
 import QCalculus.HabiroColoredJones
 import QCalculus.HabiroTrefoil
+import QCalculus.HabiroTrefoilUniversal
 import QOU.Core.TarskiSignUnbounded
 import QOU.Core.TarskiSignBernstein
 import QOU.Core.TarskiSignKashaevGen2
