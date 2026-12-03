@@ -205,3 +205,22 @@ Not blind: ³He has Z = 2 in the ground mode with opposite spins, the same as H2
 equal E11 H2 (−26 % at d = q₀²λ̄_π, −9 % at d = λ̄_π). Predictions: (P12a) c-free ratios over the
 7 mirror pairs have a smaller median deviation than H2's 72 %, and the rise with A is weaker;
 (P12b) the median is still above 10 %, because ³H is low against the others; (P12c) d not derived.
+
+## Addendum E13 (2026-12-03, before computing): capacitance kernel on the cluster
+
+Owner prompt: the radius is not A^(1/3) because not every bond is at full stiffness; maybe the
+cluster's resistance / capacitance sets it. Parameter-free version tested here:
+
+* Density: E12's Pauli-filled modes of the grounded cluster Laplacian L_D (HF and direct), unchanged.
+* Kernel: replace the infinite-lattice Watson kernel by the cluster's own grounded Green function,
+  K_C(i,j) = 8π·(L_D⁻¹)_ij. The 8π is fixed by the infinite-lattice limit, kern = 2π·I_FCC = 8π·G∞
+  with G∞ = (12 − Adj)⁻¹ (checked numerically at v = 0 below). This is the capacitance matrix of the
+  cluster against a grounded surround: every missing neighbour is a bond to ground, so surface bonds
+  are "slack" (they leak charge to ground) and interior bonds carry the full field. No new number.
+* The "added energy changes the radius" reading is E12 itself (higher modes filled spread the charge).
+
+Predictions (c-free ratios against ³H, same 7 pairs as E12):
+* P13a: grounding screens ³H (all surface) most, so every c-free ratio is higher than in E12.
+* P13b: direct-variant median below E12's 17 %.
+* P13c: HF median above E12's 55 %.
+* P13d: absolute ³H error at d = q₀²λ̄_π more negative than E12's −26 %.
