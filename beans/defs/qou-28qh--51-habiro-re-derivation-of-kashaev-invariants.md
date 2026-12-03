@@ -7,7 +7,7 @@ priority: normal
 tags:
     - constructive
 created_at: 2026-11-27T19:01:13Z
-updated_at: 2026-11-29T10:23:20Z
+updated_at: 2026-12-03T14:30:00Z
 parent: qou-dk7p
 ---
 
@@ -37,3 +37,10 @@ A then C: cyclotomic-series constructor + 3_1, 4_1, then twist knots via Masbaum
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-03 — root-of-unity hypothesis dropped for the trefoil (PR #10938, issue #10924)
+Branch `claude/dk7p-habiro-stokes-2026-12-03` @ 9d553a9b8. New `QCalculus/HabiroTrefoilUniversal.lean`, sorry-free (propext, Classical.choice, Quot.sound):
+- `cleared`: the Rosso–Jones tower with `[N]_{w²}` cleared equals `(v^N − v^{-N})` × Habiro's cyclotomic polynomial, for every unit of every CommRing (no root-of-unity hypothesis). Route: field case → naturality under ring maps → universal unit `T ∈ ℤ[T;T⁻¹]` (injective into its fraction field, `T` no root of unity) → `LaurentPolynomial.eval₂`.
+- `coloredJonesTrefoil_eq_coloredJonesAt'`: field form needing only `w⁴ ≠ 1`, `w^{4N} ≠ 1`.
+- Scope: at `q = ζ_N` the cleared identity is `0 = 0`; its content is that the identity is one of Laurent polynomials, so "coloured Jones polynomial at ζ_N" = Habiro polynomial at ζ_N = Kashaev element (`evalRoot_trefoil_coloredJones`).
+Still open: twist knots at every colour from the state sum (Masbaum route, P6.2b); Habiro's general theorem (P6.2c). The same Laurent-transfer pattern applies to any future generic-point tower identity.

@@ -7,7 +7,7 @@ priority: normal
 tags:
     - constructive
 created_at: 2026-11-28T19:58:00Z
-updated_at: 2026-11-28T21:55:00Z
+updated_at: 2026-12-03T14:30:00Z
 parent: qou-dk7p
 ---
 
@@ -41,3 +41,6 @@ Moves content to the algebraic side. Derives no physical number and closes no de
 
 ## Literature Handoff (2026-11-28)
 - **OA Literature Handoff (`qou-oatr`, 2026-11-28, PR #10174 `f98cd3e35806`):** Ingested 10 OA transseries/resurgence works + linked `dimofte-gaiotto-gukov2014` on `origin/main`.
+
+## 2026-12-03 — triage (dk7p dispatch)
+State on main 7d3442341: stage 1 merged (#10142, `FigureEightStokesQSeries`); #10256 merged (`FigureEightRotated3DIndexConvention`: NZ weight cancellation, meridian degree bounds, CommRing sign derivation of S⁺). Not done: (1) the DGG tetrahedral index itself as a Laurent series in q^{1/2} in Lean (only degree bounds exist); (2) integrality of S⁺ beyond q⁰; (3) plan step 3 — `StokesDTBPSBridge` and `StokesConstantQDimCategoricity` still consume literal integers, neither imports the q-series file. Class: formalize-first work, not started this session (time-boxed on qou-28qh / qou-tr5s). Status left in-progress (claimed 2026-11-28, no live PR).
