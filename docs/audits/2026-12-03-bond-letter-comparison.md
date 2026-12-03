@@ -1,0 +1,93 @@
+# Bond-letter comparison: what each corpus principle forces (owner card "Reopen, compare letters")
+
+Date: 2026-12-03. Issue #11077, PR #11078. Preregistration:
+`computations/probes/bond_letter_comparison/preregistration.md` (committed before the runs).
+**No letter is adopted and no row is wired.** Measured binding numbers appear only as labelled
+comparisons; none enters an argument.
+
+Probes (all in `computations/probes/bond_letter_comparison/`):
+
+- `bond_letter_comparison_probe.py`: reading 3 (exact over ℚ(q), `bond_word_options/hecke_exact.py`)
+  at q₀ and q = 1; the V(2)ᵏ family; the q = 1 isospin channel ratios r_T over the
+  `gg_enum` alphabet (exact, `Fraction`). 7/8 checks; the one FAIL is the strict P3 (below).
+- `t3_graph_isospin_probe.py`: ¹⁴C on the T3 graph (Möbius ladder C₁₄(1,7), 21 = 3⌊A/2⌋ bonds)
+  against the 13-bond chain of #11063. 5/5.
+- `phaseA-passers-q1-sign.json`: q = 1 sign of all 408 Phase-A reading-3 passers.
+
+## 1. The table
+
+r_T is the pair-channel ratio on the interface; "physical sign" means r₀ < r₁ (T = 0 binds more).
+
+| letter | γγ word? | reading 3 at q₀ | reading 3 at q = 1 | q = 1 image | h⁰ exchange | sign | what forces it | what it still needs |
+|---|---|---|---|---|---|---|---|---|
+| V(2)³ (ruled 2026-11-25) | yes | pass, min 0.9915 | pass | identity | none | wrong, at order h³ (#11078, C3b) | γγ unit + reading 3 + fewest vertices: in V(2)ᵏ, k = 1..6, only k = 3, 6 pass (the #7876 method) | nothing; it is what the method gives, and it binds T = 1 more |
+| B10 = V(1)V(2)²V(1)V(2)² | yes | pass, min 0.0332 (level 6) | **fail**, −1 | 3-cycle | yes | physical (r₀ = −1/6, r₁ = 1/18) | the physical sign, **only if** bond words are restricted to the junction alphabet {V(1), V(2)} | (i) a ruling that bond words use only the junction vertices; (ii) a reason to accept a letter that passes reading 3 only in a q-window near the pin (≈ q > 1.1071); (iii) a tie-break against B10 reverse and the other A₄ words; option A of 2026-11-29 is a choice (Lean `optionA_excludes_V3`), not a derivation |
+| B10 reverse | yes | pass, min 0.0685 (level 5) | **fail**, −1 | 3-cycle | yes | physical | same as B10 | same as B10 |
+| σ₂ (plain swap) | **no** | pass, min 0.1798 (level 4) | pass, min 0 | transposition | yes, r₀ = 1/3, r₁ = 5/9 | physical | locality: the only letter acting on the interface alone | reversing the 2026-11-21 ruling that bond letters are γγ words (single-crossing letters superseded) |
+
+## 2. Is the sign forced by γγ?
+
+- **On the junction alphabet, yes.** {V(1), V(2)} generates A₄ on strands 1–4 at q = 1 (12 elements).
+  Every element has r₀ ≤ r₁: the 8 three-cycles give (−1/6, 1/18), two double transpositions give
+  (1/6, 7/18), one double transposition ('12') gives (0, 0), and the identity gives (1, 1).
+  No element has the wrong sign. (Exact, `Fraction`.)
+- **Strict P3 failed as preregistered:** 11 non-trivial words of the 126 map to '12' and have a
+  zero split, not the physical sign. None has the wrong sign.
+- **On the full γγ alphabet V(0)..V(3), no.** Of the 408 Phase-A reading-3 passers (V³ nucleons):
+  198 wrong sign, 91 zero split, 73 physical, 46 identity at q = 1. The cheapest non-trivial passer,
+  V2V3 (length 2), has the **wrong** sign (r₀ = 1/3, r₁ = −1/9). In all of S₆, 354 of 720
+  permutations have r₀ > r₁.
+- **So** the physical sign is forced by γγ + reading 3 only together with a restriction of bond
+  words to the junction vertices. That restriction is not on record; it is a choice the owner would
+  have to make. Scope (a).
+
+## 3. Is the h⁰ exchange weight forced?
+
+No principle tested forces it. γγ + reading 3 + fewest vertices gives V(2)³, which is the identity
+at q = 1 (P2 held). Asking for a non-trivial q = 1 image is an extra condition; neither γγ, reading 3
+nor #7876's count rule supplies it. Scope (a): these four principles, as stated, do not force it;
+a principle not on record could.
+
+## 4. ¹⁴C: 13-bond chain vs the T3 graph
+
+The T3 ruling (2026-11-27) gives 3⌊A/2⌋ = 21 bonds; the constructed graph at A = 14 is the Möbius
+ladder C₁₄(1,7). PR #11063 used the 13-bond chain.
+
+- The ladder is bipartite; the lowest state of every T_z sector has T = |T_z| (Lieb–Mattis), as on
+  the chain (P4 held).
+- Gap λ_min(T=1) − λ_min(T=0) of Σ t_a·t_b: **0.58379** on the ladder vs **0.24623** on the chain,
+  ratio 2.371 (P5 held, 0.4 < gap < 0.7).
+- So the #11063 ¹⁴C numbers understate the T = 1/T = 0 split by a factor 2.37 for any letter with
+  an exchange part. For V(2)³ nothing changes: it has no h⁰ exchange, and the isobar sits at T = A/2
+  on both graphs.
+
+Comparison only (κ_eff = E₀(w₀ − w₁)·gap/2, E₀ = 4.22748 MeV tower, κ* = 1.2084 MeV):
+
+| letter | κ_eff/κ*, chain | κ_eff/κ*, T3 ladder |
+|---|---|---|
+| V(2)³ | 0 (T = A/2) | 0 (T = A/2) |
+| σ₂ | 0.178 | 0.422 |
+| T = (σ₂ + σ₂⁻¹)/2 | 0.221 | 0.524 |
+| B10 | 0.550 | 1.303 |
+| B10 reverse | 0.398 | 0.943 |
+
+These are not evidence for any letter: choosing a letter by them is selection against the target.
+
+## 5. What is Conditional, what is a ruling
+
+- Ruling on record: γγ for bond letters (2026-11-21); V(2)³ as cheapest-passing (2026-11-25);
+  explore options A–D (2026-11-29); T3 valence 3⌊A/2⌋ (2026-11-27).
+- Proved here (exact arithmetic, finite checks): the reading-3 table; the A₄ sign table; the S₆ and
+  Phase-A counts; the ladder spectrum (mpmath, residuals < 1e-30).
+- Not proved, and not claimed: that a junction-only restriction is natural; that any principle forces
+  an h⁰ exchange. Any row built on B10 or σ₂ would be **Conditional** on the matching extra ruling and
+  needs a compiled Lean conjecture class first. None is written.
+
+## 6. Decisions this hands back (for the owner, not taken here)
+
+1. Keep V(2)³ (default; nothing changes, the isospin sign stays wrong at h³).
+2. Rule that bond words use only the junction vertices {V(1), V(2)}: the sign is then forced, but
+   reading 3 alone leaves 11 classes; B10 is not singled out and fails reading 3 at q = 1.
+3. Reverse the γγ-for-bonds ruling and use σ₂: local and passes reading 3 at both q₀ and q = 1.
+4. Separately, whichever letter: move ¹⁴C from the chain to the T3 ladder (gap × 2.37), since that
+   is what the 2026-11-27 ruling says.
