@@ -405,13 +405,8 @@
       "role": "simulator"
     },
     {
-      "id": "sim-qou-double-slit-visualizer",
-      "src": "simulators/qou_double_slit_visualizer.html",
-      "role": "simulator"
-    },
-    {
-      "id": "sim-qou-particle-network-visualizer",
-      "src": "simulators/qou_particle_network_visualizer.html",
+      "id": "sim-qou-ring-mesh",
+      "src": "simulators/qou_ring_mesh.html",
       "role": "simulator"
     },
     {

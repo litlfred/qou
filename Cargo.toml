@@ -23,7 +23,6 @@ members = [
   "crates/qou-gg-eval",
   "crates/qou-mesh",
   "crates/qou-values",
-  "crates/qou-visualizer-core",
 ]
 default-members = [
   "crates/borromean-recurrence-crt",
@@ -33,7 +32,6 @@ default-members = [
   "crates/qou-gg-cli",
   "crates/qou-gg-core",
   "crates/qou-gg-eval",
-  "crates/qou-visualizer-core",
 ]
 # Target-specific FFI bindings (wasm-pack --no-default-features / panic=abort,
 # napi-rs Node addon, UniFFI Kotlin/Swift bindgen, R extendr subcrate) are built
@@ -43,7 +41,6 @@ exclude = [
   "crates/hecke-engine-jvm",
   "crates/hecke-engine-node",
   "crates/hecke-engine-wasm",
-  "crates/qou-visualizer-wasm",
   "crates/qou-mesh-wasm",
   "tools/hecke-engine-r/src/rust",
 ]

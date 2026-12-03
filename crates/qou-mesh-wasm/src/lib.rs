@@ -304,3 +304,68 @@ impl MeshEngine {
         })
     }
 }
+
+fn parse_word(word: &str, strands: usize) -> Result<Vec<qou_mesh::braid::Letter>, String> {
+    let mut w = vec![];
+    for t in word.split(|c: char| c.is_whitespace() || c == ',').filter(|t| !t.is_empty()) {
+        let k: i64 = t.parse().map_err(|_| format!("bad letter {t}"))?;
+        let i = k.unsigned_abs() as usize;
+        if k == 0 || i >= strands {
+            return Err(format!("letter {k} needs 1 <= |k| < {strands}"));
+        }
+        w.push((i - 1, k > 0));
+    }
+    Ok(w)
+}
+
+fn braid_ring<const N: u64>(
+    st: &qou_mesh::braid::BraidState,
+    fl: &Option<qou_mesh::braid::BraidState>,
+    gamma: &[i64],
+    q: i64,
+) -> serde_json::Value {
+    use qou_mesh::braid::hecke_projectors;
+    let g: Vec<ZMod<N>> = (0..st.c.len()).map(|k| ZMod::new(*gamma.get(k).unwrap_or(&1))).collect();
+    let h = |s: &qou_mesh::braid::BraidState| s.twice_mutual_helicity(&g).residue();
+    let proj = hecke_projectors(&ZMod::<N>::new(q))
+        .map(|(p, m)| serde_json::json!({"plus": [p[0].residue(), p[1].residue()], "minus": [m[0].residue(), m[1].residue()]}));
+    serde_json::json!({
+        "helicity2": h(st),
+        "helicity2_flipped": fl.as_ref().map(h),
+        "projectors": proj,
+    })
+}
+
+/// Run a braid word and report the crossing matrix, before and after flipping letter `flip`
+/// (`-1` for none), as JSON. `word` is space-separated signed generator indices, 1-based
+/// (`1 -2` is sigma_1 sigma_2^{-1}). `gamma` are circulations (residues mod `modulus`) used for
+/// twice the mutual helicity; `q` feeds the Hecke crossing projectors.
+#[wasm_bindgen]
+pub fn braid_json(strands: usize, word: &str, flip: i32, modulus: u32, gamma: Vec<i64>, q: i64) -> String {
+    use qou_mesh::braid::{crossing_change, BraidState};
+    let w = match parse_word(word, strands) {
+        Ok(w) => w,
+        Err(e) => return serde_json::json!({"error": e}).to_string(),
+    };
+    let st = BraidState::run(strands, &w);
+    let fl = (flip >= 0 && (flip as usize) < w.len())
+        .then(|| BraidState::run(strands, &crossing_change(&w, flip as usize)));
+    let ring = match modulus {
+        7 => braid_ring::<7>(&st, &fl, &gamma, q),
+        12 => braid_ring::<12>(&st, &fl, &gamma, q),
+        101 => braid_ring::<101>(&st, &fl, &gamma, q),
+        257 => braid_ring::<257>(&st, &fl, &gamma, q),
+        65537 => braid_ring::<65537>(&st, &fl, &gamma, q),
+        m => return serde_json::json!({"error": format!("modulus {m} not offered")}).to_string(),
+    };
+    serde_json::json!({
+        "letters": w.len(),
+        "pure": st.is_pure(),
+        "perm": st.pos,
+        "c": st.c,
+        "c_flipped": fl.as_ref().map(|s| s.c.clone()),
+        "pure_flipped": fl.as_ref().map(|s| s.is_pure()),
+        "ring": ring,
+    })
+    .to_string()
+}
