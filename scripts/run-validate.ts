@@ -211,12 +211,23 @@ const result = await validateObjects(dir, { strict });
  */
 {
   const links = await Bun.file(resolve(import.meta.dir, "../folio/quantum-observable-universe/glossary-lean-links.json")).json();
-  // Owner, 2026-12-03: "If a term is referenced in an external gloss frame,
-  // then it shouldn't trigger a warning." So also exempt every glossary entry
-  // linked to an external knowledge graph (Mathlib or the fork) under `links`.
   const exempt = new Set<string>((links.terms ?? []).map((t: { slug: string }) => `glossary-${t.slug}`));
-  for (const [slug, l] of Object.entries(links.links ?? {}) as [string, { source?: string; decl?: string | null }][]) {
-    if (l.decl && (l.source === "mathlib" || l.source === "fork")) exempt.add(`glossary-${slug}`);
+  // Owner, 2026-12-03: "the qou knowledge graph depends on the little Fred
+  // fork mathlib4 knowledge graph. Then that general rule applies for
+  // anytime." The dependency is declared in qou.json `externalGraphs`; every
+  // term a declared termLinks file links into that graph is exempt. The same
+  // rule is in the platform (litlfred/cat-harness-tools#2605); this copy
+  // stays until qou's platform pin includes it.
+  const decl = await Bun.file(resolve(import.meta.dir, "../qou.json")).json();
+  for (const g of (decl.externalGraphs ?? []) as { termLinks?: { path: string; sources: string[] }[] }[]) {
+    for (const tl of g.termLinks ?? []) {
+      const f = Bun.file(resolve(import.meta.dir, "..", tl.path));
+      if (!(await f.exists())) continue;
+      const tlinks = (await f.json()).links ?? {};
+      for (const [slug, l] of Object.entries(tlinks) as [string, { source?: string; decl?: string | null }][]) {
+        if (l.decl && l.source && tl.sources.includes(l.source)) exempt.add(`glossary-${slug}`);
+      }
+    }
   }
   const rx = /^defterm-forward-ref: (?:"[^"]*" is used before (\S+) defines it|:refterm\[[^\]]*\] points forward to (\S+), which)/;
   const before = result.issues.length;
