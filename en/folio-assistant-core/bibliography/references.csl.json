@@ -2944,6 +2944,32 @@
     "URL": "https://doi.org/10.2969/jmsj/04840789"
   },
   {
+    "id": "arinkin-gaitsgory2015",
+    "type": "article-journal",
+    "title": "Singular support of coherent sheaves and the geometric Langlands conjecture",
+    "author": [
+      {
+        "family": "Arinkin",
+        "given": "Dima"
+      },
+      {
+        "family": "Gaitsgory",
+        "given": "Dennis"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "container-title": "Selecta Mathematica (N.S.)",
+    "volume": "21",
+    "page": "1-199",
+    "URL": "https://arxiv.org/abs/1201.6343"
+  },
+  {
     "id": "arxiv-2601.22554v1.r1",
     "type": "document",
     "title": "Aristotle: IMO-Level Automated Theorem Proving",
@@ -9439,6 +9465,30 @@
     "DOI": "10.1007/s10107-011-0487-6",
     "URL": "https://doi.org/10.1007/s10107-011-0487-6",
     "note": "arXiv:1012.4941 [math.OC]. Crossref-verified DOI 10.1007/s10107-011-0487-6. Held at library/arxiv-1012.4941v2/. Rated supporting in the bean qou-jl8h library relevance triage (symmetry reduction for LP/ILP; relevant to the operator-selection LP)."
+  },
+  {
+    "id": "bohm1952",
+    "type": "article-journal",
+    "title": "A Suggested Interpretation of the Quantum Theory in Terms of \"Hidden\" Variables. I",
+    "author": [
+      {
+        "family": "Bohm",
+        "given": "David"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1952
+        ]
+      ]
+    },
+    "container-title": "Physical Review",
+    "volume": "85",
+    "issue": "2",
+    "page": "166-179",
+    "DOI": "10.1103/PhysRev.85.166",
+    "URL": "https://doi.org/10.1103/PhysRev.85.166"
   },
   {
     "id": "bohm-nill-szlachanyi1999-weak-hopf",
@@ -24618,6 +24668,31 @@
     "DOI": "10.1016/j.aim.2012.09.027",
     "URL": "https://arxiv.org/abs/0907.3987",
     "note": "Adv. Math. 234 (2013), 239-403; arXiv:0907.3987v2. Verified via Crossref REST API (DOI 10.1016/j.aim.2012.09.027) and arXiv e-print source (2026-11-28). Constructs WKB ideal triangulations of punctured Riemann surfaces from quadratic differentials, identifies Fock-Goncharov cluster coordinates with WKB periods, and proves flips/jugglings across BPS walls induce Kontsevich-Soibelman / dilogarithm Stokes symplectomorphisms (Sections 5-7, 11)."
+  },
+  {
+    "id": "gaitsgory-raskin2024-glc1",
+    "type": "article",
+    "title": "Proof of the geometric Langlands conjecture I: construction of the functor",
+    "author": [
+      {
+        "family": "Gaitsgory",
+        "given": "Dennis"
+      },
+      {
+        "family": "Raskin",
+        "given": "Sam"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2405.03599",
+    "number": "arXiv:2405.03599",
+    "note": "First paper of the five-paper series proving the geometric Langlands conjecture"
   },
   {
     "id": "galindo-gallego-morales2026",
@@ -42032,6 +42107,26 @@
       "suspected": 0,
       "settled": 16
     }
+  },
+  {
+    "id": "litlfred-mathlib4",
+    "type": "webpage",
+    "title": "litlfred/mathlib4: a fork of Mathlib for the QOU Mathlib contributions and their narrative",
+    "author": [
+      {
+        "family": "Leitner",
+        "given": "Frederick Carl"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/litlfred/mathlib4",
+    "note": "Knowledge-graph source for the glossary, alongside mathlib2020. The fork is where qou's Mathlib contributions are prepared and where their narrative (glossary entries, explanatory blocks) is to be written; its knowledge-graph site is staged at https://litlfred.github.io/mathlib4/. A glossary link with source `fork` in glossary-lean-links.json resolves here."
   },
   {
     "id": "lenstra1983",
@@ -61098,6 +61193,29 @@
     "note": "The mathlib Community. The Lean Mathematical Library. In Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs, CPP ’20, pages 367–381. ACM, 2020. doi: 10.1145/3372885.3373824. URL https://doi.org/10.1145/3372885.3373824."
   },
   {
+    "id": "mathlib2020",
+    "type": "paper-conference",
+    "title": "The Lean mathematical library",
+    "author": [
+      {
+        "literal": "The mathlib Community"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)",
+    "publisher": "Association for Computing Machinery",
+    "page": "367-381",
+    "DOI": "10.1145/3372885.3373824",
+    "URL": "https://github.com/leanprover-community/mathlib4",
+    "note": "Knowledge-graph source for the glossary: a glossary term whose formal definition is a Mathlib declaration links it through folio/<paper>/glossary-lean-links.json, and the link resolves at https://leanprover-community.github.io/mathlib4_docs/. Checked by scripts/glossary-coverage-qa.py."
+  },
+  {
     "id": "tlcat",
     "type": "document",
     "title": "The Temperley-Lieb Category"
@@ -61457,6 +61575,43 @@
     "URL": "https://arxiv.org/abs/2604.05244",
     "abstract": "We show that, for non-interacting fermions under a monochromatic phase drive (Tien– Gordon regime), the outgoing sideband occupations at a sharp Fermi edge are governed by the discrete Bessel kernel—an exact result at any drive amplitude A. In the large-amplitude regime the edge of this kernel converges, on the A1/3 scale, to the Airy kernel of random matrix theory. This universality has a direct transport consequence: the deficit of the photo-assisted shot-noise slope from its high-bias plateau collapses onto the Airy-kernel diagonal. The deriva- tion rests on a bridge between the linear detection chain and the Floquet scattering matrix: commensurate gating isolates a single coherence-order block of the one-body correlator. We identify the crossover temperature below which the Airy scaling is sharp, extend the analysis to biased two-terminal occupations, and argue that multi-tone drives make Pearcey-kernel cusps accessible in Floquet–Sambe space.",
     "note": "arXiv:2604.05244"
+  },
+  {
+    "id": "codata2018",
+    "type": "article-journal",
+    "title": "CODATA recommended values of the fundamental physical constants: 2018",
+    "author": [
+      {
+        "family": "Tiesinga",
+        "given": "Eite"
+      },
+      {
+        "family": "Mohr",
+        "given": "Peter J."
+      },
+      {
+        "family": "Newell",
+        "given": "David B."
+      },
+      {
+        "family": "Taylor",
+        "given": "Barry N."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "Reviews of Modern Physics",
+    "volume": "93",
+    "issue": "2",
+    "page": "025010",
+    "DOI": "10.1103/RevModPhys.93.025010",
+    "URL": "https://doi.org/10.1103/RevModPhys.93.025010",
+    "note": "Superseded by codata2022. Cited only where the text names the CODATA 2018 vintage as a comparison or a historical pin (issue #11025). DOI confirmed 2026-12-03 against the APS landing page link.aps.org/doi/10.1103/RevModPhys.93.025010 and NIST's PDF physics.nist.gov/cuu/pdf/RevModPhys.93.025010.pdf; doi.org itself is not reachable from the agent container."
   },
   {
     "id": "tits1969",

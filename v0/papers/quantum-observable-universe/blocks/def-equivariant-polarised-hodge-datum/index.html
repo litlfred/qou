@@ -39,11 +39,51 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/def-equivariant-polarised-hodge-datum/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>def:equivariant-polarised-hodge-datum</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-equivariant-polarised-hodge-datum</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:equivariant-polarised-hodge-datum">en/quantum-observable-universe/#def:equivariant-polarised-hodge-datum</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition</span> <strong>Equivariant polarised weight-one Hodge datum on two copies of the standard representation.</strong> Let <code class="language-math math-inline">W</code> be the <strong><dfn class="defterm" id="term-standard-representation-of-s5">standard representation of <code class="language-math math-inline">S_5</code></dfn></strong>: the real <code class="language-math math-inline">4</code>-dimensional quotient of the permutation representation <code class="language-math math-inline">\mathbb{R}^5</code> by the line of constant vectors. It is absolutely irreducible, so every <code class="language-math math-inline">S_5</code>-equivariant endomorphism of <code class="language-math math-inline">W</code> is a real scalar, and every <code class="language-math math-inline">S_5</code>-invariant bilinear form on <code class="language-math math-inline">W</code> is a real multiple of one fixed positive-definite form <code class="language-math math-inline">g</code>.</p>
+<p>Write <code class="language-math math-inline">V = \mathbb{R}^2 \otimes W</code>, with <code class="language-math math-inline">S_5</code> acting on the second factor. The same construction with <code class="language-math math-inline">W \otimes \mathrm{sgn}</code> in place of <code class="language-math math-inline">W</code> gives the real <code class="language-math math-inline">S_5</code>-module that carries the first cohomology of Bring's curve.</p>
+<p>An <strong><dfn class="defterm" id="term-equivariant-polarised-hodge-datum">equivariant polarised Hodge datum</dfn></strong> on <code class="language-math math-inline">V</code> is a pair <code class="language-math math-inline">(J, Q)</code> where</p>
+<ol>
+<li><code class="language-math math-inline">J \colon V \to V</code> is a complex structure, <code class="language-math math-inline">J^2 = -1</code>, that commutes with every <code class="language-math math-inline">\sigma \in S_5</code>;</li>
+<li><code class="language-math math-inline">Q</code> is an <code class="language-math math-inline">S_5</code>-invariant alternating bilinear form on <code class="language-math math-inline">V</code> with <code class="language-math math-inline">Q(Jv, Jw) = Q(v, w)</code>;</li>
+<li><code class="language-math math-inline">Q(v, Jv) > 0</code> for every <code class="language-math math-inline">v \neq 0</code>.</li>
+</ol>
+<p>This is the data of a polarised weight-one Hodge structure on <code class="language-math math-inline">V</code> whose Hodge decomposition is respected by <code class="language-math math-inline">S_5</code>. No rational lattice is fixed, so the definition records the real period data only.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/equivariant-polarised-hodge-datum.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/equivariant-polarised-hodge-datum.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>def:equivariant-polarised-hodge-datum</dd>

@@ -40,11 +40,55 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-q-ns-nonlinear-uniqueness/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>prop:q-ns-nonlinear-uniqueness</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-q-ns-nonlinear-uniqueness</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:q-ns-nonlinear-uniqueness">en/quantum-observable-universe/#prop:q-ns-nonlinear-uniqueness</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition IV.1.38</span> <strong>Nonlinear estimates and uniqueness for the <code class="language-math math-inline">q</code>-Navier--Stokes system.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> define a <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">QOU</a> anchored at <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q > 1</code>. Let <code class="language-math math-inline">v</code> represent a divergence-free solution to the <a href="../../../../../en/quantum-observable-universe/#def:q-navier-stokes">q-NS system</a> spanning initial energy <code class="language-math math-inline">E_0 = \lVert v_0 \rVert_A^2</code>, and let <code class="language-math math-inline">C_q = (1 + 2\sum_{k \geq 1}(1+[k]_q^2)^{-1})^{1/2}</code> be the categorical <a href="../../../../../en/quantum-observable-universe/#prop:q-spectral-sobolev">Sobolev constant</a>.</p>
+<p><em>(a) <code class="language-math math-inline">q</code>-Ladyzhenskaya inequality.</em> The advection operator <code class="language-math math-inline">B(v) = \mu \circ (v \otimes \nabla_q v)</code> obeys</p>
+<pre><code class="language-math math-display">  \lVert B(v) \rVert_A
+   \leq 
+  C_q\lVert v \rVert_A\lVert d_q v \rVert_A.</code></pre>
+<p><em>(b) Enstrophy bound.</em> The enstrophy <code class="language-math math-inline">\Omega(t) = \lVert d_q v(t) \rVert_A^2</code> satisfies</p>
+<pre><code class="language-math math-display">  \frac{d\Omega}{dt}
+   \leq 
+  \Lambda_q\Omega,
+  \qquad
+  \Lambda_q = \frac{C_q^2E_0}{\nu_q} - \nu_q  &#x3C;  \infty.</code></pre>
+<p>In particular, <code class="language-math math-inline">\Omega(t) \leq \Omega(0)e^{\Lambda_q t}</code> unconditionally for all <code class="language-math math-inline">t \geq 0</code>, so the enstrophy remains finite at every finite time.</p>
+<p><em>(c) Uniqueness.</em> If <code class="language-math math-inline">v_1, v_2</code> represent two exact solutions with <code class="language-math math-inline">v_1(0) = v_2(0)</code>, then <code class="language-math math-inline">v_1(t) = v_2(t)</code> uniformly for all <code class="language-math math-inline">t \geq 0</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prop:q-ns-nonlinear-uniqueness</dd>

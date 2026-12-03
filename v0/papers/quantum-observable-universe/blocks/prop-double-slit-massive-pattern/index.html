@@ -43,11 +43,69 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-double-slit-massive-pattern/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>prop:double-slit-massive-pattern</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-double-slit-massive-pattern</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:double-slit-massive-pattern">en/quantum-observable-universe/#prop:double-slit-massive-pattern</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Massive-particle interference pattern.</strong> Let <code class="language-math math-inline">\alpha</code> be a massive <code class="language-math math-inline">q</code>-harmonic form (<a href="../../../../../en/quantum-observable-universe/#def:q-harmonic-form">particle</a>) incident on a double slit. The <code class="language-math math-inline">q</code>-deformed intensity at scattering angle <code class="language-math math-inline">\theta</code> is</p>
+<pre><code class="language-math math-display">  I_q(\theta)
+  =  4I_0\cos^2\!\!\left(\frac{\Delta\Phi_q(\theta)}{2}\right)
+        \cdot
+        \left(\frac{\sin\beta_q(\theta)}{\beta_q(\theta)}\right)^{\!2}.</code></pre>
+<p>The interference phase is</p>
+<pre><code class="language-math math-display">  \Delta\Phi_q(\theta)
+  =  q^{-1}\frac{2\pi d\sin\theta}{\lambda}
+        +  (1 - q^{-1})\Delta\phi_\xi(\theta).</code></pre>
+<p>The envelope parameter is</p>
+<pre><code class="language-math math-display">  \beta_q(\theta)
+  =  q^{-1}\frac{\pi a\sin\theta}{\lambda}
+        +  (1 - q^{-1})^2\beta_\xi(\theta).</code></pre>
+<p>The term <code class="language-math math-inline">\beta_\xi(\theta)</code> is the spin-core contribution of the <a href="../../../../../en/quantum-observable-universe/#rem:q-laplacian-expansion"><code class="language-math math-inline">q</code>-Laplacian expansion</a>.</p>
+<p>The <code class="language-math math-inline">q</code>-Laplacian separates into three scales:</p>
+<ul>
+<li><strong>Classical core</strong> (<code class="language-math math-inline">\propto q^{-2}</code>): Standard Hodge diffusion <code class="language-math math-inline">\Delta</code>.</li>
+<li><strong>Spin core</strong> (<code class="language-math math-inline">\propto (1 - q^{-1})^2</code>): Pure Reeb dynamics <code class="language-math math-inline">\Delta_\xi</code>.</li>
+<li><strong>Cross-coupling</strong> (<code class="language-math math-inline">\propto q^{-1}(1 - q^{-1})</code>): Mixes spatial and Reeb modes.</li>
+</ul>
+<p>The fringe spacing is</p>
+<pre><code class="language-math math-display">  \Delta y_q =  \frac{q\lambda L}{d}.</code></pre>
+<p>The envelope half-width broadens:</p>
+<pre><code class="language-math math-display">  w_q =  \frac{q^2\lambda L}{a}
+        \left(1 +  (1 - q^{-1})^2
+        \frac{\langle\Delta_\xi\rangle}{\langle\Delta\rangle}\right).</code></pre>
+<p>At <code class="language-math math-inline">q = 1</code>, this recovers the classical Fraunhofer pattern. In the <code class="language-math math-inline">600\;\mathrm{eV}</code> single-electron double-slit buildup experiment of Roger Bach, Damian Pope, Sy-Hwang Liou, and Herman Batelaan <span class="cite" data-keys="bach2013">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bach2013/">Bach et al. 2013</a>]</span> (<code class="language-math math-inline">a = 50\;\mathrm{nm}</code>, <code class="language-math math-inline">d = 280\;\mathrm{nm}</code>, relativistic <code class="language-math math-inline">\lambda_{\mathrm{dB}} \approx 50.05\;\mathrm{pm}</code>, <code class="language-math math-inline">6{,}235</code> electrons across the central five interference orders), an electrostatic quadrupole lens magnifies the pattern without an independent angular scale bar, making the dimensionless envelope-to-fringe ratio <code class="language-math math-inline">w_q / \Delta y_q \ge q(d/a)</code> and the order-<code class="language-math math-inline">m</code> peak modulation <code class="language-math math-inline">I_q(\theta_m)/I_q(0) = \mathrm{sinc}^2(m\pi a / (q d))</code> the magnification-invariant observables. Under the local vacuum profile <code class="language-math math-inline">q_{\mathrm{local}}(y) \to 1</code>, the aperture-averaged departure <code class="language-math math-inline">\langle q_{\mathrm{local}} - 1 \rangle_a \le 1.70 \times 10^{-6}</code> across <code class="language-math math-inline">a = 50\;\mathrm{nm}</code> agrees with <code class="language-math math-inline">q = 1</code> Fraunhofer to better than <code class="language-math math-inline">8.1 \times 10^{-6}</code> pointwise and predicts <code class="language-math math-inline">I(\theta_{\pm 2})/I(0) = \mathrm{sinc}^2(5\pi/14) \approx 0.6448</code> against the digitized Figure 3e mean <code class="language-math math-inline">m = \pm 2</code> peak height <code class="language-math math-inline">0.6552</code> (<code class="language-math math-inline">1.58\%</code> difference), whereas a uniform exterior <code class="language-math math-inline">q = q_0 \approx 1.1100</code> would lift <code class="language-math math-inline">I_{q_0}(\theta_{\pm 2})/I_{q_0}(0)</code> to <code class="language-math math-inline">0.7026</code> and stretch the physical fringe spacing <code class="language-math math-inline">\Delta\theta_{q_0} = q_0\lambda_{\mathrm{dB}}/d</code> by <code class="language-math math-inline">+11.00\%</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/double-slit-massive-pattern.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/double-slit-massive-pattern.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prop:double-slit-massive-pattern</dd>

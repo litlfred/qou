@@ -33,11 +33,44 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-localized-knot-remark/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:localized-knot-remark</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-localized-knot-remark</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:localized-knot-remark">en/quantum-observable-universe/#rem:localized-knot-remark</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The knot sheaf and the archimedean reading of a localized knot.</strong> A <a href="../../../../../en/quantum-observable-universe/#def:localized-knot">localized knot</a> <code class="language-math math-inline">(p, K)</code> formally designates "the knot <code class="language-math math-inline">K</code> localized at the point <code class="language-math math-inline">p</code> on the base manifold <code class="language-math math-inline">\mathbb{P}(V)</code>."</p>
+<p>Categorically, <code class="language-math math-inline">(p, K)</code> acts as a section of the <em>knot sheaf</em> <code class="language-math math-inline">\mathcal{K} \to \mathbb{P}(V)</code>. This functor assigns to each open <code class="language-math math-inline">U \subseteq \mathbb{P}(V)</code> the set of knot types embeddable in the fibre <code class="language-math math-inline">\mathcal{S}_p \cong \mathbb{CP}^1</code> over any <code class="language-math math-inline">p \in U</code>. The fibre <code class="language-math math-inline">\mathcal{S}_p = \pi^{-1}(p)</code> strictly carries the knot as a vortex line within the chiral sector decomposition <code class="language-math math-inline">(\mathfrak{r}, \mathfrak{g}, \mathfrak{b})</code>.</p>
+<p>In the archimedean realisation with <code class="language-math math-inline">G = \mathrm{SU}(2)</code> and <code class="language-math math-inline">T \cong \mathrm{U}(1)</code>, the projective line is <code class="language-math math-inline">\mathbb{P}(V) \cong \mathbb{CP}^1 \cong S^2</code>, making <code class="language-math math-inline">p</code> a literal point on the Riemann sphere. The knot <code class="language-math math-inline">K</code> natively inhabits the fibre <code class="language-math math-inline">\mathcal{S}_p \cong \mathbb{CP}^1</code>—a topological <code class="language-math math-inline">S^3</code> neighborhood rigorously resolved by the blowup.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/localized-knot-remark.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/localized-knot-remark.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:localized-knot-remark</dd>

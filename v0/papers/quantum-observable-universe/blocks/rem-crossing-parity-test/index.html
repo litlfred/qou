@@ -39,11 +39,55 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-crossing-parity-test/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:crossing-parity-test</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-crossing-parity-test</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:crossing-parity-test">en/quantum-observable-universe/#rem:crossing-parity-test</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Observational test of the <code class="language-math math-inline">Z</code>-parity sublimation rule.</strong> The full sublimation criterion structurally relies on the Hecke representation structure, avoiding mere crossing parity. The determining variable strictly equals the <strong>valence <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> count</strong> <code class="language-math math-inline">\ell_v</code> relative to the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-shell-braid-capacity">shell capacity</a> <code class="language-math math-inline">\ell_{\max}</code>.</p>
+<p><strong>Test against observed sublimation at 1 atm.</strong>
+See <a href="../../../../../en/quantum-observable-universe/#tbl:crossing-parity-test-table-data">Table</a>.</p>
+<p><strong>Score: 11/12 (92%).</strong>
+The representation-theoretic criterion cleanly resolves all three counterexamples where the crude parity rule fails:</p>
+<ul>
+<li><strong>H</strong> (<code class="language-math math-inline">\ell_v = 1</code> of <code class="language-math math-inline">\ell_{\max} = 2</code>): The shell rests near-closed. The extension splits via the trivializing section. Liquid H exists at 20 K. <code class="language-math math-inline">\checkmark</code></li>
+<li><strong>Na</strong> (<code class="language-math math-inline">\ell_v = 1</code> of <code class="language-math math-inline">\ell_{\max} = 2</code>): The shell rests near-closed and explicitly exhibits metallic band delocalization. It melts normally. <code class="language-math math-inline">\checkmark</code></li>
+<li><strong>Cu</strong> (<code class="language-math math-inline">3d^{10}4s^1</code>): The <code class="language-math math-inline">3d</code> subshell closes perfectly. The single <code class="language-math math-inline">4s</code> valence electron rests near-closed and acts metallic. It melts normally. <code class="language-math math-inline">\checkmark</code></li>
+</ul>
+<p><strong>The molecular exception: iodine.</strong>
+Iodine (<code class="language-math math-inline">\ell_v = 5</code> of <code class="language-math math-inline">\ell_{\max} = 6</code>) holds a near-closed shell. The atomic criterion structurally predicts a stable liquid, yet iodine sublimes at 1 atm. This exception manifests strictly because iodine forms a molecular <code class="language-math math-inline">I_2</code> van der Waals solid. The weak intermolecular binding artificially renders sublimation favorable. The single-atom Hecke module represents the wrong fundamental unit. The <code class="language-math math-inline">I_2</code> dimer holds crossing number <code class="language-math math-inline">n_K(I_2) \equiv 0 \pmod{2}</code>, but the inter-dimer linking remains too weak to stabilize a liquid phase. The sublimation behaves molecularly, not atomically.</p>
+<p><strong>Connection to magic numbers.</strong>
+The decomposition <code class="language-math math-inline">V^{\otimes n} \cong \bigoplus_\lambda V_\lambda \otimes S_\lambda</code> generates the nuclear magic numbers (2, 8, 20, 28, 50, 82, 126) exactly via palindromic Poincaré polynomials in the Bruhat lattice. The identical decomposition identically derives the sublimation criterion via Ext groups between the irreducible summands <code class="language-math math-inline">S_\lambda</code>. Magic shell closures smoothly trivialize the extension; half-filled shells ruthlessly maximize it.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/crossing-parity-test.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/crossing-parity-test.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:crossing-parity-test</dd>

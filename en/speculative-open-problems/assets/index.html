@@ -86,9 +86,9 @@
   "reviewSrc":"../../../assets/translation-status/review.json"
 }</script><script type="application/json" id="fa-navbar-row" data-fa-row-src="harness-data"></script><script type="application/json" id="fa-site-links">{"kg":"https://litlfred.github.io/folio-assistant/qou/","jsonld":"https://litlfred.github.io/folio-assistant/qou/qou.jsonld","source":"https://github.com/litlfred/qou"}</script><meta name="fa-site-index-src" content="../../../assets/harness/site.json">
 <meta name="fa-todo-src" content="../../../assets/todos/index.json"><meta name="fa-todo-graph" content="../../../todos.jsonld"><meta name="fa-zoom-src" content="../../../assets/semantic-zoom.json"><meta name="fa-tiles" content="" data-fa-src="harness-data">
-<meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;]"><meta name="fa-baseurl" content="../../.."><meta name="fa-staging" content=""><meta name="fa-search-index" content=""><meta name="fa-search-exclude" content="true">
+<meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;,&quot;library&quot;,&quot;processes&quot;,&quot;tools&quot;]"><meta name="fa-baseurl" content="../../.."><meta name="fa-staging" content=""><meta name="fa-search-index" content=""><meta name="fa-search-exclude" content="true">
 
-<meta name="fa-beans-src" content="../../../assets/beans/index.json"><meta name="fa-processes-src" content="../../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../../build.json"><link rel="stylesheet" href="../../../assets/css/navbar-row.css?v=29025cce0d2a">
+<meta name="fa-beans-src" content="../../../assets/beans/index.json"><meta name="fa-processes-src" content="../../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../../build.json"><link rel="stylesheet" href="../../../assets/css/navbar-row.css?v=1421cf748b7b">
 <link rel="stylesheet" href="../../../assets/css/docs-ui.css?v=277f34f85c34"><link rel="stylesheet" href="../../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../../assets/css/themes.css?v=5c199f8420d3"><link rel="stylesheet" href="../../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../../assets/css/avatars.css?v=a73d3b87343e"><script type="application/json" id="fa-declared-kinds">["attestations","beans","code","computation-witness","folio","fsh-guts","glossary","lake-cache","lean","library","mn-chi-cache","processes","qa","references","tools","trace-cache","translation-sources","typologies","wheel-cache","xbot-relaxation-ckpt"]</script><script src="../../../assets/js/harness-data.js" defer></script><script src="../../../assets/js/kg-render.js" defer></script><script src="../../../assets/js/navbar-row.js?v=b33363d36e84" defer></script>
 <script src="../../../assets/js/docs-ui.js?v=4d2945856c11" defer></script><script src="../../../assets/js/edit-links.js?v=826136ed0e45" defer></script><script src="../../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
   .folio-landing { position: relative; margin: 0 0 2rem; }
@@ -124,7 +124,7 @@
 
 <link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../../.."></head>
 
-<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/speculative-open-problems/assets/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#conjecture","label":"Conjectures 12"},{"href":"#definition","label":"Definitions 1"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav>
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/speculative-open-problems/assets/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#conjecture","label":"Conjectures 22"},{"href":"#definition","label":"Definitions 10"},{"href":"#proposition","label":"Propositions 3"},{"href":"#theorem","label":"Theorems 1"},{"href":"#corollary","label":"Corollaries 1"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav>
   <a class="skip-to-main" href="#main-content">Skip to main content</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
   <symbol id="svg-link" viewBox="0 0 24 24">
@@ -230,11 +230,15 @@
 .fa-doc .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
 .fa-doc .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
 .fa-doc .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; opacity: .6; font-size: .9rem; }
+.fa-doc .fa-blk-lost { padding: .75rem 0; opacity: .75; font-size: .9rem; }
 .fa-doc .fa-one-page { font-size: .85rem; opacity: .72; }
 .fa-doc .fa-downloads { font-size: .9rem; }
 .fa-doc .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
 .fa-doc .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
 .fa-doc .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+.fa-doc .fa-contents ol > li::before { content: none; display: none; }
+.fa-doc .fa-contents ol > li { counter-increment: none; }
+.fa-doc .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
 .fa-doc .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
 .fa-doc .fa-contents li { margin: .05rem 0; }
 .fa-doc .fa-contents summary { cursor: pointer; }
@@ -273,14 +277,14 @@
     
 <p class="fa-downloads">Download the current version: <a href="../export/speculative-open-problems-public-comment-latest.pdf" download type="application/pdf">PDF</a> · <a href="../export/speculative-open-problems-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="../export/">all formats</a></p>
 
-<nav class="fa-assets-tiles" aria-label="Kinds"><a class="fa-assets-tile" href="#conjecture"><span class="fa-assets-n">12</span><span class="fa-block-kind">Conjectures</span></a><a class="fa-assets-tile" href="#definition"><span class="fa-assets-n">1</span><span class="fa-block-kind">Definitions</span></a></nav>
+<nav class="fa-assets-tiles" aria-label="Kinds"><a class="fa-assets-tile" href="#conjecture"><span class="fa-assets-n">22</span><span class="fa-block-kind">Conjectures</span></a><a class="fa-assets-tile" href="#definition"><span class="fa-assets-n">10</span><span class="fa-block-kind">Definitions</span></a><a class="fa-assets-tile" href="#proposition"><span class="fa-assets-n">3</span><span class="fa-block-kind">Propositions</span></a><a class="fa-assets-tile" href="#theorem"><span class="fa-assets-n">1</span><span class="fa-block-kind">Theorems</span></a><a class="fa-assets-tile" href="#corollary"><span class="fa-assets-n">1</span><span class="fa-block-kind">Corollaries</span></a></nav>
 <p class="fa-assets-filter"><label>Filter <input type="search" placeholder="id, title, persona, section…" aria-controls="fa-assets-tables"></label></p>
 <div id="fa-assets-tables">
 <section class="fa-assets-kind" aria-labelledby="conjecture">
 <h2 id="conjecture">
   
   
-    <a href="#conjecture" class="anchor-heading" aria-labelledby="conjecture"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Conjectures <span class="fa-assets-count">12</span>
+    <a href="#conjecture" class="anchor-heading" aria-labelledby="conjecture"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Conjectures <span class="fa-assets-count">22</span>
   
   
 </h2>
@@ -297,6 +301,16 @@
 <tr><td><a href="../#conj%3Ap-vs-np-qou">Speculative Reeb--surreal non-compressibility formulation of $\mathbf{P} \neq \mathbf{NP}$</a></td><td><span class="fa-assets-section">Skein resolution horizons, counting hardness, and observation cost models</span></td></tr>
 <tr><td><a href="../#conj%3Aq-collatz">The $q$-Collatz conjecture on domain-stable Laurent polynomials</a></td><td><span class="fa-assets-section">Domain-stable Laurent lifts, withdrawn contact thresholds, and open problems</span></td></tr>
 <tr><td><a href="../#conj%3Acollatz-contact-boundary">Withdrawn contact-threshold reformulation of $q$-Collatz</a></td><td><span class="fa-assets-section">Domain-stable Laurent lifts, withdrawn contact thresholds, and open problems</span></td></tr>
+<tr><td><a href="../#conj%3Aq-geometric-langlands">$q$-Geometric Langlands correspondence</a></td><td><span class="fa-assets-section">The $q$-Geometric Langlands conjecture</span></td></tr>
+<tr><td><a href="../#conj%3Aq-gl-kummer-filtration">Kummer filtration on $q$-local systems</a></td><td><span class="fa-assets-section">The $q$-Geometric Langlands conjecture</span></td></tr>
+<tr><td><a href="../#conj%3Aq-gl-fiber-functor">Fibre-functor mediation of the $q$-Langlands correspondence</a></td><td><span class="fa-assets-section">The $q$-Geometric Langlands conjecture</span></td></tr>
+<tr><td><a href="../#conj%3Aq-oper-hecke">$q$-Opers are $q$-Hecke eigensheaves</a></td><td><span class="fa-assets-section">$q$-Opers and the spectral side</span></td></tr>
+<tr><td><a href="../#conj%3Aq-gl-classical-limit">Classical limit of the $q$-Geometric Langlands correspondence</a></td><td><span class="fa-assets-section">Classical limit and physical interpretation</span></td></tr>
+<tr><td><a href="../#conj%3Atannaka-krein-isomorphism">Tannaka--Krein duality for the aether</a></td><td><span class="fa-assets-section">Spectral trace and Tannaka--Krein duality</span></td></tr>
+<tr><td><a href="../#conj%3Aexplicit-formula">Explicit formula as a spectral--geometric trace identity</a></td><td><span class="fa-assets-section">Spectral trace and Tannaka--Krein duality</span></td></tr>
+<tr><td><a href="../#conj%3Amirror-3d-3d-correspondence">3d–3d correspondence — Hecke partition functions on hyperbolic 3-manifolds ↔ 3d $\mathcal{N}{=}2$ gauge theories</a></td><td><span class="fa-assets-section">$L$-values, mirror symmetry, and the quantum Langlands dual</span></td></tr>
+<tr><td><a href="../#conj%3Amodular-s-transform-q-q-tilde">Modular $S$-transform $q \leftrightarrow \tilde q = \exp(-2\pi i / \tau)$ for Hecke parameter analytic continuation</a></td><td><span class="fa-assets-section">$L$-values, mirror symmetry, and the quantum Langlands dual</span></td></tr>
+<tr><td><a href="../#conj%3Aquantum-langlands-dual">Quantum Langlands duality — $H_n(q)$ ↔ $H_n(q^{-1})$ via Cartan folding (Type $A_{n-1}$ ↔ ${}^L\!A_{n-1}$)</a></td><td><span class="fa-assets-section">$L$-values, mirror symmetry, and the quantum Langlands dual</span></td></tr>
 <tr><td><a href="../#conj%3Aq-redei-triple-symbol">Speculative $q$-deformed Rédei triple symbol from continued-fraction links</a></td><td><span class="fa-assets-section">Primes, continued fractions, and triple symbols</span></td></tr>
 <tr><td><a href="../#conj%3Atwo-bridge-shell-volume">Shell-averaged volume of two-bridge links with fixed numerator</a></td><td><span class="fa-assets-section">Primes, continued fractions, and triple symbols</span></td></tr>
 </tbody></table></div>
@@ -305,7 +319,7 @@
 <h2 id="definition">
   
   
-    <a href="#definition" class="anchor-heading" aria-labelledby="definition"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Definitions <span class="fa-assets-count">1</span>
+    <a href="#definition" class="anchor-heading" aria-labelledby="definition"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Definitions <span class="fa-assets-count">10</span>
   
   
 </h2>
@@ -313,6 +327,59 @@
 <div class="table-wrapper"><table class="fa-assets"><thead><tr><th scope="col" aria-sort="none"><button type="button">Title</button></th><th scope="col" aria-sort="none"><button type="button">Section</button></th></tr></thead>
 <tbody>
 <tr><td><a href="../#def%3Acollatz-contact-boundary">Orbit $[2]_q$-contact average and heuristic contact locus</a></td><td><span class="fa-assets-section">Domain-stable Laurent lifts, withdrawn contact thresholds, and open problems</span></td></tr>
+<tr><td><a href="../#def%3Aq-local-system">$q$-Local system</a></td><td><span class="fa-assets-section">$q$-Local systems as $q$-difference equations</span></td></tr>
+<tr><td><a href="../#def%3Aq-flat-connection">$q$-Flat connection</a></td><td><span class="fa-assets-section">$q$-Local systems as $q$-difference equations</span></td></tr>
+<tr><td><a href="../#def%3Aq-hecke-operator">$q$-Hecke operator</a></td><td><span class="fa-assets-section">$q$-Hecke correspondences</span></td></tr>
+<tr><td><a href="../#def%3Aq-hecke-eigensheaf">$q$-Hecke eigensheaf</a></td><td><span class="fa-assets-section">$q$-Hecke correspondences</span></td></tr>
+<tr><td><a href="../#def%3Aq-langlands-dual">$q$-Langlands dual group</a></td><td><span class="fa-assets-section">The $q$-Geometric Langlands conjecture</span></td></tr>
+<tr><td><a href="../#def%3Aq-oper">$q$-Oper</a></td><td><span class="fa-assets-section">The $q$-Geometric Langlands conjecture</span></td></tr>
+<tr><td><a href="../#def%3Aq-von-mangoldt-function">The $q$-von Mangoldt function</a></td><td><span class="fa-assets-section">Spectral trace and Tannaka--Krein duality</span></td></tr>
+<tr><td><a href="../#def%3Aq-chebyshev-function">The $q$-Chebyshev function</a></td><td><span class="fa-assets-section">Spectral trace and Tannaka--Krein duality</span></td></tr>
+<tr><td><a href="../#def%3Alocal-q-zeta-function">Local $q$-zeta function of Bring's curve</a></td><td><span class="fa-assets-section">Geometric stability via the Weil bound</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="fa-assets-kind" aria-labelledby="proposition">
+<h2 id="proposition">
+  
+  
+    <a href="#proposition" class="anchor-heading" aria-labelledby="proposition"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Propositions <span class="fa-assets-count">3</span>
+  
+  
+</h2>
+    
+<div class="table-wrapper"><table class="fa-assets"><thead><tr><th scope="col" aria-sort="none"><button type="button">Title</button></th><th scope="col" aria-sort="none"><button type="button">Section</button></th></tr></thead>
+<tbody>
+<tr><td><a href="../#prop%3Aq-hecke-eigenvalue">$q$-Hecke eigenvalues from the fibre functor</a></td><td><span class="fa-assets-section">$q$-Hecke correspondences</span></td></tr>
+<tr><td><a href="../#prop%3Aq-gl-obstruction-calc">Obstruction to $q$-flatness</a></td><td><span class="fa-assets-section">The $q$-Geometric Langlands conjecture</span></td></tr>
+<tr><td><a href="../#prop%3Acyclotomic-l-value-decomposition">Cyclotomic depth-$n$ generators decompose into Dirichlet $L$-values: $\beta(3) = \pi^3/32$ as a corollary</a></td><td><span class="fa-assets-section">$L$-values, mirror symmetry, and the quantum Langlands dual</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="fa-assets-kind" aria-labelledby="theorem">
+<h2 id="theorem">
+  
+  
+    <a href="#theorem" class="anchor-heading" aria-labelledby="theorem"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Theorems <span class="fa-assets-count">1</span>
+  
+  
+</h2>
+    
+<div class="table-wrapper"><table class="fa-assets"><thead><tr><th scope="col" aria-sort="none"><button type="button">Title</button></th><th scope="col" aria-sort="none"><button type="button">Section</button></th></tr></thead>
+<tbody>
+<tr><td><a href="../#thm%3Ahasse-weil-bound">Hasse--Weil bound for the fundamental eigenvalues</a></td><td><span class="fa-assets-section">Geometric stability via the Weil bound</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="fa-assets-kind" aria-labelledby="corollary">
+<h2 id="corollary">
+  
+  
+    <a href="#corollary" class="anchor-heading" aria-labelledby="corollary"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Corollaries <span class="fa-assets-count">1</span>
+  
+  
+</h2>
+    
+<div class="table-wrapper"><table class="fa-assets"><thead><tr><th scope="col" aria-sort="none"><button type="button">Title</button></th><th scope="col" aria-sort="none"><button type="button">Section</button></th></tr></thead>
+<tbody>
+<tr><td><a href="../#cor%3Aspectral-half-line">All fundamental Reeb modes lie on the critical line</a></td><td><span class="fa-assets-section">Geometric stability via the Weil bound</span></td></tr>
 </tbody></table></div>
 </section>
 </div>

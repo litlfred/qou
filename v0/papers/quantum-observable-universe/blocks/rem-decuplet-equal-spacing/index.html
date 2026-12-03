@@ -36,11 +36,157 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-decuplet-equal-spacing/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:decuplet-equal-spacing</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-decuplet-equal-spacing</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:decuplet-equal-spacing">en/quantum-observable-universe/#rem:decuplet-equal-spacing</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The decuplet equal-spacing rule has no discriminating power.</strong> The eightfold way's signature triumph was Gell-Mann's 1962 prediction of the
+<code class="language-math math-inline">\Omega^-</code>.  Within the baryon decuplet the consecutive mass differences</p>
+<pre><code class="language-math math-display">  \mathfrak{m}(\Sigma^*) - \mathfrak{m}(\Delta), \qquad
+  \mathfrak{m}(\Xi^*) - \mathfrak{m}(\Sigma^*), \qquad
+  \mathfrak{m}(\Omega) - \mathfrak{m}(\Xi^*)</code></pre>
+<p>are observed to be nearly equal, so the mass of the then-undiscovered
+<code class="language-math math-inline">\Omega^-</code> could be read off from the three lighter states.  The particle was
+found in 1964 within <code class="language-math math-inline">0.6\%</code> of the extrapolated value.</p>
+<p><strong>The rule carries no information about the breaking mechanism.</strong>  This is a
+theorem: the three spacings are all equal for
+<em>every</em> choice of the first-order octet-breaking parameters <code class="language-math math-inline">a, b, c</code>, over any
+commutative ring.  Their common value is <code class="language-math math-inline">-4b - 6c</code>, and the second difference
+vanishes identically.  Two arbitrarily different
+breaking patterns therefore give the same answer
+.</p>
+<h2>Why the rule collapses</h2>
+<p>The Gell-Mann--Okubo mass operator is <em>quadratic</em> in the hypercharge,</p>
+<pre><code class="language-math math-display">  \mathfrak{m}(I, Y) = a + bY + c\left(I(I+1) - \tfrac{Y^2}{4}\right).</code></pre>
+<p>On the decuplet, and only because of the decuplet's own weight structure, the
+isospin is an affine function of the hypercharge:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th><code class="language-math math-inline">Y</code></th>
+<th><code class="language-math math-inline">I</code></th>
+<th><code class="language-math math-inline">2I</code></th>
+<th><code class="language-math math-inline">Y + 2</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">\Delta</code></td>
+<td><code class="language-math math-inline">+1</code></td>
+<td><code class="language-math math-inline">3/2</code></td>
+<td><code class="language-math math-inline">3</code></td>
+<td><code class="language-math math-inline">3</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\Sigma^*</code></td>
+<td><code class="language-math math-inline">0</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">2</code></td>
+<td><code class="language-math math-inline">2</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\Xi^*</code></td>
+<td><code class="language-math math-inline">-1</code></td>
+<td><code class="language-math math-inline">1/2</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">1</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\Omega</code></td>
+<td><code class="language-math math-inline">-2</code></td>
+<td><code class="language-math math-inline">0</code></td>
+<td><code class="language-math math-inline">0</code></td>
+<td><code class="language-math math-inline">0</code></td>
+</tr>
+</tbody>
+</table>
+<p>Substituting <code class="language-math math-inline">2I = Y + 2</code> collapses the quadratic term to a linear one,</p>
+<pre><code class="language-math math-display">  I(I+1) - \tfrac{Y^2}{4} = \tfrac{3Y + 4}{2},</code></pre>
+<p>so <code class="language-math math-inline">\mathfrak{m}</code> is affine in <code class="language-math math-inline">Y</code>.
+Consecutive decuplet states step by <code class="language-math math-inline">\Delta Y = -1</code>, hence the mass steps are
+equal.  The <code class="language-math math-inline">\Omega</code> is not an independent output at all: identically in
+<code class="language-math math-inline">a, b, c</code>,</p>
+<pre><code class="language-math math-display">  \mathfrak{m}(\Omega) = 2\,\mathfrak{m}(\Xi^*) - \mathfrak{m}(\Sigma^*),</code></pre>
+<p>which means the extrapolation reads off a value the ansatz has already fixed
+.</p>
+<p><strong>The collapse is special to the decuplet, not generic.</strong>  On the baryon octet
+the isospin is not even a <em>function</em> of the hypercharge --- <code class="language-math math-inline">\Sigma</code> and
+<code class="language-math math-inline">\Lambda</code> share <code class="language-math math-inline">Y = 0</code> with <code class="language-math math-inline">I = 1</code> and <code class="language-math math-inline">I = 0</code> --- so no such substitution
+exists and the argument has nothing to act on
+(this is derived from the octet weight
+data rather than asserted).  Without that contrast the result above could be
+misread as a fact about every <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code> multiplet.</p>
+<h2>What this means for the framework</h2>
+<p>The same conclusion as <a href="../../../../../en/quantum-observable-universe/#rem:meson-mass-splitting">the meson mass-splitting
+remark</a> reaches for Gell-Mann--Okubo, and for the
+same structural reason.  Equal spacing is a consequence of the <em>form</em> of the
+breaking --- octet, first order --- and not of any dynamics realising that
+form.  <strong>Reproducing it would therefore be no evidence for this framework, or
+for any other.</strong>  It is recorded here so that it is not later counted as one.</p>
+<p>The testable content is the <strong>deviation</strong>.  Measured spacings, as comparators
+only:</p>
+<table>
+<thead>
+<tr>
+<th>Spacing</th>
+<th>Value (MeV)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">\Sigma^* - \Delta</code></td>
+<td><code class="language-math math-inline">152.6</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\Xi^* - \Sigma^*</code></td>
+<td><code class="language-math math-inline">148.8</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\Omega - \Xi^*</code></td>
+<td><code class="language-math math-inline">139.1</code></td>
+</tr>
+</tbody>
+</table>
+<p>The spread is <code class="language-math math-inline">13.6</code> MeV, about <code class="language-math math-inline">9.2\%</code> of the mean --- comparable to the
+<code class="language-math math-inline">\approx 6\%</code> Gell-Mann--Okubo deviation on the pseudoscalar octet, and
+measuring the same thing: the failure of first-order breaking.  The framework
+has derived no second-order term and so predicts a spread of <code class="language-math math-inline">0</code>.  A derivation
+that produced <code class="language-math math-inline">\approx 9\%</code> would be a genuine prediction; one that produced a
+materially different value would falsify the mechanism.</p>
+<p>Nothing here is fitted, and nothing is wired to any computation.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/decuplet-equal-spacing.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/decuplet-equal-spacing.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:decuplet-equal-spacing</dd>

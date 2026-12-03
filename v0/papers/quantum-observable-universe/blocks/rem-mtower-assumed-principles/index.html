@@ -38,11 +38,57 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-mtower-assumed-principles/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:mtower-assumed-principles</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-mtower-assumed-principles</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">en/quantum-observable-universe/#rem:mtower-assumed-principles</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Assumed principles of the mass tower (relaxable).</strong> Every definition in this chapter is provisional. The mass tower in the <a href="../../../../../en/quantum-observable-universe/#def:mass-tower-colour-fidelity">colour–fidelity chart</a> rests on the principles below. Items 1 to 10 are not derived from the definitions: each is adopted as an assumption and can be relaxed. Item 11 is derived given item 5. For each, the statement is followed by what relaxing it would change.</p>
+<ol>
+<li><strong>Per-level additivity and the one-row colour tower.</strong> The slot cost is additive over the levels of the colour tower, and level <code class="language-math math-inline">k</code> is weighted by its one-row sector, <code class="language-math math-inline">w_k = \tau(P_k)</code>. <em>Relaxing it:</em> the levels could be combined with other weights, or a single level could be used, and the weights <code class="language-math math-inline">w_k</code> would no longer be fixed.</li>
+<li><strong>Extensivity.</strong> The mass is additive over the prime pieces of a connected sum, with the unknot as unit. This is the source of the logarithm in the slot functional <code class="language-math math-inline">f</code>. <em>Relaxing it:</em> nothing would force the slot cost to be a sum of logarithms, and <code class="language-math math-inline">f</code> would no longer be singled out.</li>
+<li><strong>Piece-locality.</strong> The slot functional is applied separately to each prime piece. <em>Relaxing it:</em> <code class="language-math math-inline">f</code> could act on the whole word, and the vacuum mass would no longer be forced to be <code class="language-math math-inline">0</code>.</li>
+<li><strong>Cluster decomposition.</strong> Unlinked pieces have additive mass, <code class="language-math math-inline">\mathcal M(A \sqcup B) = \mathcal M(A) + \mathcal M(B)</code>, so binding is measured against the unlinked baseline. <em>Relaxing it:</em> the whole-word mass would again give unlinked nucleons a spurious binding, because <code class="language-math math-inline">f</code> is not a logarithm.</li>
+<li><strong>Positivity of the slot product.</strong> The slot product is positive for every positive fugacity, and this selects the exclusion statistic. <em>Relaxing it:</em> the bosonic slot statistic would be admissible again.</li>
+<li><strong>The binding unit.</strong> Binding energies are expressed in units of the calibration <code class="language-math math-inline">Q_\beta(n)</code>. <em>Relaxing it:</em> another unit changes every binding in MeV by a common factor; ratios of bindings are unaffected.</li>
+<li><strong>The stretch principle.</strong> Binding grows with the excess resistance of the bound word over its pieces, <code class="language-math math-inline">\hat R_k(\text{bound}) > \prod \hat R_k(\text{pieces})</code>. This fixes the sign of binding. <em>Relaxing it:</em> the opposite reading would flip the sign of every binding.</li>
+<li><strong>Fixed presentations of the nuclear words.</strong> The fidelity ratios are evaluated on fixed words, and they are not invariants of the braid class. <em>Relaxing it:</em> the numbers would change under conjugation of the words, and an invariant chart or an average over presentations would be needed.</li>
+<li><strong>The vacuum form.</strong> The scored mass is <code class="language-math math-inline">\sum_k w_k\,(f(x_k) - f(1)) \le 0</code>. <em>Relaxing it:</em> the opposite subtracted form flips every binding, and the unsubtracted form gives the unknot a nonzero mass, against piece-locality.</li>
+<li><strong>The orientation.</strong> The slot functional is evaluated at <code class="language-math math-inline">x_k = 1/\hat R_k</code>, inside the disc of convergence of <code class="language-math math-inline">f</code>, rather than at <code class="language-math math-inline">\hat R_k</code>. <em>Relaxing it:</em> with <code class="language-math math-inline">f(\hat R_k)</code> the mass is no longer bounded by <code class="language-math math-inline">f(1)\,[2]_q^2</code> and grows faster than linearly in <code class="language-math math-inline">\ln \hat R_k</code>.</li>
+<li><strong>The Molien colour measure on the slot (derived given item 5).</strong> The slot weighs the <code class="language-math math-inline">j</code>-strand symmetric cable by its one-row Molien mass <code class="language-math math-inline">1/P_{S_j}(q^2)</code>, the Plancherel measure of the Frobenius trace of the Hecke algebra. With it, premise <code class="language-math math-inline">P_f</code> follows. The braid relation forces these cable weights, and the choice between the <code class="language-math math-inline">R</code>-matrix and its reverse inverse reduces to item 5. <em>Relaxing item 5:</em> the identification of the slot with the framed one-strand tower, and with it <code class="language-math math-inline">P_f</code>, would again be a separate assumption.</li>
+</ol>
+<p>In the tests so far, relaxing any one of these principles does not by itself produce the measured ratios of nuclear bindings. The remaining obstruction is the absence of a derived many-body coupler.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/mtower-assumed-principles.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/mtower-assumed-principles.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:mtower-assumed-principles</dd>

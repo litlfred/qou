@@ -39,11 +39,49 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-rho-s3-holonomy-exposition/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:rho-s3-holonomy-exposition</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-rho-s3-holonomy-exposition</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:rho-s3-holonomy-exposition">en/quantum-observable-universe/#rem:rho-s3-holonomy-exposition</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The <code class="language-math math-inline">\rho</code> representation as <code class="language-math math-inline">S_3</code> holonomy.</strong> The representation <code class="language-math math-inline">\rho \colon B_3 \to \mathrm{SU}(2)</code> specifies the exact holonomy of the symmetric group <code class="language-math math-inline">S_3\cong D_3</code> acting on the branched cover <code class="language-math math-inline">\mathcal{S} \to \mathbb{P}^1(\mathbb{C})</code>. As the Galois group of the cubic constraint it permutes the cubic's three branches, and it determines how the spectral Lagrange resolvents <code class="language-math math-inline">w_k</code> are physically transported around the branch points.</p>
+<p>The chiral sheets of the geometry are defined by these spectral coordinates. The conjugate pairs <code class="language-math math-inline">(w_1, w_4)</code> and <code class="language-math math-inline">(w_2, w_3)</code> tile the four non-trivial modes into a time-like pair <code class="language-math math-inline">(w_2,w_3)</code> and a space-like axis <code class="language-math math-inline">w_1</code>, and the projective ratios <code class="language-math math-inline">\eta_1=w_1/w_2</code>, <code class="language-math math-inline">\eta_2=w_3/w_4</code> coordinatize the three branches on which <code class="language-math math-inline">S_3</code> acts. The holonomy is built from two elementary operations:</p>
+<ol>
+<li><strong>The rotation <code class="language-math math-inline">\alpha</code> (order <code class="language-math math-inline">3</code>).</strong> The <code class="language-math math-inline">3</code>-cycle <code class="language-math math-inline">\alpha=\sigma_1\sigma_2</code> cyclically permutes the three branches. In the <code class="language-math math-inline">\mathrm{SU}(2)</code> embedding it is the generator <code class="language-math math-inline">\alpha=\exp(\tfrac{2\pi}{3}e_3)</code>; physically it rotates the time-like resolvent pair <code class="language-math math-inline">(w_2,w_3)</code>, carrying the dynamical phase of the Reeb flow and leaving the overall chirality unchanged.</li>
+<li><strong>The reflection <code class="language-math math-inline">\beta</code> (order <code class="language-math math-inline">2</code>).</strong> A reflection swaps the conjugate pairs <code class="language-math math-inline">(w_1,w_4)\leftrightarrow(w_2,w_3)</code>. In <code class="language-math math-inline">\mathrm{SU}(2)</code> it is the generator <code class="language-math math-inline">\beta=\exp(\pi e_1)</code>, reflecting the space-like axis <code class="language-math math-inline">w_1</code> and implementing the geometric equivalent of parity inversion. The two braid generators <code class="language-math math-inline">\sigma_1,\sigma_2</code> (<a href="../../../../../en/quantum-observable-universe/#def:braid-twist-flip">braid twist–flip</a>) are reflections of this kind.</li>
+</ol>
+<p>Together, the rotation and reflection generate <code class="language-math math-inline">S_3\cong D_3</code> with the dihedral relation <code class="language-math math-inline">\beta\alpha\beta^{-1}=\alpha^{-1}</code>; the two braid reflections <code class="language-math math-inline">\sigma_1,\sigma_2</code> have product <code class="language-math math-inline">\sigma_1\sigma_2=\alpha</code>, and <code class="language-math math-inline">\alpha^3=\mathrm{id}</code> on <code class="language-math math-inline">\mathrm{SO}(3)</code>. The full <code class="language-math math-inline">S_3</code> holonomy is generated by these rotations and reflections of the chiral sheets.</p>
+<p>Whenever <code class="language-math math-inline">\rho</code> appears in braid-group representations or knot invariants, it acts physically by rotating the time-like modes and reflecting the space-like axis of the chiral sheets.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/rho-s3-holonomy-exposition.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/rho-s3-holonomy-exposition.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:rho-s3-holonomy-exposition</dd>

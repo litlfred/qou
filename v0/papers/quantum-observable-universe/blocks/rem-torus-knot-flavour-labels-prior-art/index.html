@@ -41,11 +41,45 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-torus-knot-flavour-labels-prior-art/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:torus-knot-flavour-labels-prior-art</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-torus-knot-flavour-labels-prior-art</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:torus-knot-flavour-labels-prior-art">en/quantum-observable-universe/#rem:torus-knot-flavour-labels-prior-art</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Prior art: <code class="language-math math-inline">q</code>-integer differences are Alexander polynomials of <code class="language-math math-inline">(2n-1,2)</code> torus knots.</strong> With symmetric <code class="language-math math-inline">q</code>-integers <code class="language-math math-inline">[n]_q = (q^n - q^{-n})/(q - q^{-1})</code>, Gavrilik observes that the differences <code class="language-math math-inline">[n]_q - [n-1]_q</code> are the Alexander polynomials of the <code class="language-math math-inline">(2n-1,2)</code> torus knots <span class="cite" data-keys="gavrilik2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gavrilik2001/">Gavrilik</a>, \S 2, p. 2]</span>:</p>
+<pre><code class="language-math math-display">[2]_q - 1 = \Delta_q\{3_1\},\qquad [3]_q - [2]_q = \Delta_q\{5_1\},\qquad [4]_q - [3]_q = \Delta_q\{7_1\}.</code></pre>
+<p>In the same section the torus knots <code class="language-math math-inline">5_1, 7_1, 9_1, 11_1</code> are put in correspondence with the vector quarkonia <code class="language-math math-inline">s\bar s</code>, <code class="language-math math-inline">c\bar c</code>, <code class="language-math math-inline">b\bar b</code>, <code class="language-math math-inline">t\bar t</code>, as part of <code class="language-math math-inline">U_q(\mathfrak{su}_n)</code> mass sum rules.</p>
+<p>The identity is parameter-free and uses the same <code class="language-math math-inline">q</code>-integers as the corpus. The assignment of the <code class="language-math math-inline">T(2,2k+1)</code> family is a different matter: the <a href="../../../../../en/quantum-observable-universe/#rem:dictionary-flavor-layer">flavour layer of the dictionary</a> assigns it to leptons, and the <a href="../../../../../en/quantum-observable-universe/#prop:bring-trefoil-cinquefoil-channel">trefoil–cinquefoil channel</a> uses <code class="language-math math-inline">T(2,3)</code> and <code class="language-math math-inline">T(2,5)</code> for the colour tube, while Gavrilik assigns it to quarkonia. These are three different readings of one knot family. The paper takes <code class="language-math math-inline">q</code> at a root of <code class="language-math math-inline">[n]_q - [n-1]_q</code>, a root of unity such as <code class="language-math math-inline">e^{i\pi/5}</code>, and compares the resulting mass relations with data at the per-cent level. It works on the unit circle, not at the real <code class="language-math math-inline">q_0</code>, so it supplies the identity but no support for any one assignment.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/torus-knot-flavour-labels-prior-art.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/torus-knot-flavour-labels-prior-art.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:torus-knot-flavour-labels-prior-art</dd>

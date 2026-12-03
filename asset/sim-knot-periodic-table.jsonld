@@ -1,0 +1,14 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-knot-periodic-table.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-knot-periodic-table",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-knot-periodic-table",
+      "path": "simulators/knot_periodic_table.html",
+      "assetRole": "simulator"
+    }
+  ]
+}

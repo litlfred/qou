@@ -44,11 +44,63 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/def-tau-decay-q-value/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>def:tau-decay-q-value</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-tau-decay-q-value</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:tau-decay-q-value">en/quantum-observable-universe/#def:tau-decay-q-value</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition</span> <strong><code class="language-math math-inline">\mathcal{Q}_q</code>-value of <code class="language-math math-inline">\tau</code> decay, with <code class="language-math math-inline">W^{*}</code> as a virtual subword.</strong> Let <code class="language-math math-inline">\tau</code>, <code class="language-math math-inline">\ell</code>, <code class="language-math math-inline">\nu_\tau</code> and <code class="language-math math-inline">\bar\nu_\ell</code> be the words of the leptonic decay
+<code class="language-math math-inline">\tau^- \to \nu_\tau + \ell^- + \bar\nu_\ell</code>, and let <code class="language-math math-inline">\mathfrak{S}_q</code> be the categorical
+action (<a href="../../../../../en/quantum-observable-universe/#def:categorical-action">categorical action</a>), taken as an observable: a class
+function, <code class="language-math math-inline">\mathfrak{S}_q(xy) = \mathfrak{S}_q(yx)</code>. The <dfn class="defterm" id="term-tau-decay-q-value"><code class="language-math math-inline">\tau</code>-decay <code class="language-math math-inline">\mathcal{Q}_q</code>-value</dfn> is</p>
+<pre><code class="language-math math-display">  \mathcal{Q}_q(\tau)
+  =
+  \mathfrak{S}_q(\tau) - \mathfrak{S}_q(\ell) - \mathfrak{S}_q(\nu_\tau) - \mathfrak{S}_q(\bar\nu_\ell),</code></pre>
+<p>by the same rule as the <code class="language-math math-inline">\beta</code>-decay value (<a href="../../../../../en/quantum-observable-universe/#def:Q-value-transition"><code class="language-math math-inline">\mathcal{Q}_q</code>-value</a>).
+Classical energy conservation is not assumed; it is the <code class="language-math math-inline">q = 1</code> limit.</p>
+<p><strong>The intermediate <code class="language-math math-inline">W^{-*}</code>.</strong> No word is assigned to <code class="language-math math-inline">W^{-*}</code>. It enters only as a
+<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-virtual-subword">virtual subword</a>: a loop <code class="language-math math-inline">y\,\tau\,y^{-1}</code> around the parent. Since
+<code class="language-math math-inline">\mathfrak{S}_q</code> is a class function, <code class="language-math math-inline">\mathfrak{S}_q(y\,\tau\,y^{-1}) = \mathfrak{S}_q(\tau)</code>, so
+the loop does not change <code class="language-math math-inline">\mathcal{Q}_q(\tau)</code>. It carries no propagator and no energy of its own.</p>
+<p><strong>Neutrinos.</strong> The neutrinos are unknots with <code class="language-math math-inline">\mathfrak{S}_q = 0</code>, so
+<code class="language-math math-inline">\mathcal{Q}_q(\tau) = \mathfrak{S}_q(\tau) - \mathfrak{S}_q(\ell)</code>.</p>
+<p><strong>Gröbner–Shirshov reading.</strong> A virtual pair is zero added in a particular way. In <code class="language-math math-inline">H_n(q)</code>
+the rewriting rules are <code class="language-math math-inline">\sigma^{-1} \to \sigma - h</code> and <code class="language-math math-inline">\sigma\sigma \to 1 + h\sigma</code>, with
+<code class="language-math math-inline">h = q - q^{-1}</code>. Insert <code class="language-math math-inline">\sigma\sigma^{-1}</code> between <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code>. The first rule gives
+<code class="language-math math-inline">u\sigma\sigma v - h\,u\sigma v</code>, and the second gives <code class="language-math math-inline">uv + h\,u\sigma v</code>. The pieces
+<code class="language-math math-inline">+h\,u\sigma v</code> and <code class="language-math math-inline">-h\,u\sigma v</code> sit in two different terms of the reduction and cancel,
+leaving the normal form <code class="language-math math-inline">uv</code>.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/tau-decay-q-value.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/tau-decay-q-value.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>def:tau-decay-q-value</dd>

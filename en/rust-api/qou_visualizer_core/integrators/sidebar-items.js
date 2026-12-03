@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["HuygensTautochrone","HuygensTautochroneRace","SymplecticStepper","TautochroneBead"],"trait":["ConservativeSystem"]};

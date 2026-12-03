@@ -37,11 +37,55 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/ex-braid-group-su2/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>ex:braid-group-su2</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/ex-braid-group-su2</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#ex:braid-group-su2">en/quantum-observable-universe/#ex:braid-group-su2</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Example</span> <strong>Braid group action on <code class="language-math math-inline">\mathbb{C}^2 \otimes \mathbb{C}^2</code>.</strong> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braid-group">braid group</a> <code class="language-math math-inline">B_3</code> acts on tensor products of the spin-<code class="language-math math-inline">\tfrac{1}{2}</code> representation <code class="language-math math-inline">V = \mathbb{C}^2</code> of <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{su}(2))</code>. The action on <code class="language-math math-inline">V \otimes V</code> is computed explicitly.</p>
+<p>Choose the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-su2-basis">standard basis</a> <code class="language-math math-inline">\{e_1, e_2\}</code> for <code class="language-math math-inline">V</code>. The ordered basis for <code class="language-math math-inline">V \otimes V</code> is <code class="language-math math-inline">\{e_1 \otimes e_1, e_1 \otimes e_2, e_2 \otimes e_1, e_2 \otimes e_2\}</code>. The braiding <code class="language-math math-inline">\sigma \colon V \otimes V \to V \otimes V</code> is the <code class="language-math math-inline">R</code>-matrix of <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{su}(2))</code>. It acts on basis vectors by:</p>
+<pre><code class="language-math math-display">  \sigma(e_i \otimes e_j)
+  = q^{\delta_{ij}} e_j \otimes e_i + (q - q^{-1})\delta_{i &#x3C; j} e_i \otimes e_j.</code></pre>
+<p>In the ordered basis, the <code class="language-math math-inline">4 \times 4</code> matrix is:</p>
+<pre><code class="language-math math-display">  R = \begin{pmatrix}
+    q &#x26; 0 &#x26; 0 &#x26; 0 \\
+    0 &#x26; q - q^{-1} &#x26; 1 &#x26; 0 \\
+    0 &#x26; 1 &#x26; 0 &#x26; 0 \\
+    0 &#x26; 0 &#x26; 0 &#x26; q
+  \end{pmatrix}.</code></pre>
+<p>The tensor product decomposes into irreducible modules <code class="language-math math-inline">V \otimes V =  \mathrm{Sym}^2_q(V) \oplus \Lambda^2_q(V)</code>. The symmetric (spin-1) part has dimension 3, spanned by <code class="language-math math-inline">e_1 \otimes e_1</code>, <code class="language-math math-inline">q^{-1/2} e_1 \otimes e_2 + q^{1/2} e_2 \otimes e_1</code>, and <code class="language-math math-inline">e_2 \otimes e_2</code>. The antisymmetric (spin-0) part has dimension 1, spanned by <code class="language-math math-inline">q^{1/2} e_1 \otimes e_2 - q^{-1/2} e_2 \otimes e_1</code>.</p>
+<p>On each summand, the braiding <code class="language-math math-inline">\sigma</code> acts as a scalar. It acts as <code class="language-math math-inline">q</code> on the symmetric part (attractive/binding) and as <code class="language-math math-inline">-q^{-1}</code> on the antisymmetric part (repulsive). These are exactly the eigenvalues of the Iwahori--Hecke algebra generator <code class="language-math math-inline">\sigma</code>, satisfying the Hecke relation <code class="language-math math-inline">(\sigma - q)(\sigma + q^{-1}) = 0</code>.</p>
+<p>The braid group <code class="language-math math-inline">B_3</code> acts on <code class="language-math math-inline">V^{\otimes 3}</code> by letting <code class="language-math math-inline">\sigma_i</code> braid the <code class="language-math math-inline">i</code>-th and <code class="language-math math-inline">(i+1)</code>-th factors using <code class="language-math math-inline">R</code>. On <code class="language-math math-inline">V \otimes V</code>, this representation factors through the Hecke algebra <code class="language-math math-inline">H_2(R, q)</code>, meaning every braid word in <code class="language-math math-inline">B_2</code> reduces to a polynomial in <code class="language-math math-inline">\sigma</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/braid-group-su2.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/braid-group-su2.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Example</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>ex:braid-group-su2</dd>

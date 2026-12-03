@@ -290,6 +290,49 @@
    }
   },
   {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_pred",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_pred | precision: 12",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "formatted": "137.035999127",
+   "value": "137.03599912695091242",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.alpha_inv_form_b_pred"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_pull",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_pull | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "formatted": "-2.38",
+   "value": "-2.3832898847536809287",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.alpha_inv_form_b_pull"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_rel_ppb",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_rel_ppb | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md",
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "formatted": "-0.365",
+   "value": "-0.36522583759310081907",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.alpha_inv_form_b_rel_ppb"
+   }
+  },
+  {
    "key": "qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_sigma",
    "reference": "qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_sigma | precision: 2",
    "state": "resolved",
@@ -332,6 +375,35 @@
    }
   },
   {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pull",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pull | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "formatted": "-0.16",
+   "value": "-0.15734472929186529135",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.alpha_inv_form_c_pull"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_rel_ppb",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_rel_ppb | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md",
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "formatted": "-0.024",
+   "value": "-0.024112199239422568467",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.alpha_inv_form_c_rel_ppb"
+   }
+  },
+  {
    "key": "qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_sigma",
    "reference": "qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_sigma | precision: 2",
    "state": "resolved",
@@ -353,7 +425,7 @@
     "folio/quantum-observable-universe/introduction/intro-key-results.md"
    ],
    "formatted": "60",
-   "value": "59.928422822919989748",
+   "value": "60.487901511721369019",
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.beta_composite_median_err_pct"
@@ -380,8 +452,8 @@
    "usedIn": [
     "folio/quantum-observable-universe/introduction/intro-key-results.md"
    ],
-   "formatted": "5.5",
-   "value": "5.5104274082032825261",
+   "formatted": "7.6",
+   "value": "7.5973132698638597408",
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.binding_3d_mean_err_pct"
@@ -394,8 +466,8 @@
    "usedIn": [
     "folio/quantum-observable-universe/introduction/intro-key-results.md"
    ],
-   "formatted": "4.8",
-   "value": "4.7875789653640825107",
+   "formatted": "5.7",
+   "value": "5.7411918153080647536",
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.binding_3d_median_err_pct"
@@ -427,6 +499,35 @@
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.delta_m_np_err_pct"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.delta_m_np_rel_pct",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.delta_m_np_rel_pct | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "formatted": "-35.3",
+   "value": "-35.327313513158985906",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.delta_m_np_rel_pct"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.delta_m_np_rel_pct",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.delta_m_np_rel_pct | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md",
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "formatted": "-35.33",
+   "value": "-35.327313513158985906",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.delta_m_np_rel_pct"
    }
   },
   {
@@ -500,6 +601,35 @@
    }
   },
   {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.m_mu_pull",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.m_mu_pull | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "formatted": "9.70",
+   "value": "9.7024645799405089908",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.m_mu_pull"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.m_mu_rel_ppb",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.m_mu_rel_ppb | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md",
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "formatted": "211.2",
+   "value": "211.20586445867700572",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.m_mu_rel_ppb"
+   }
+  },
+  {
    "key": "qou.computations.accuracy.accuracy-headlines.data.m_n_err_ppm",
    "reference": "qou.computations.accuracy.accuracy-headlines.data.m_n_err_ppm | precision: 3",
    "state": "resolved",
@@ -511,6 +641,20 @@
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.m_n_err_ppm"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.m_n_rel_ppm",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.m_n_rel_ppm | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "formatted": "-486",
+   "value": "-486.28825899921019476",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.m_n_rel_ppm"
    }
   },
   {
@@ -546,13 +690,58 @@
    "reference": "qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pred | precision: 6",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+    "folio/quantum-observable-universe/introduction/intro-key-results.md",
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
    ],
    "formatted": "3477.44",
    "value": "3477.4423064158730225",
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.m_tau_over_m_e_pred"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pull",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pull | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md",
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "formatted": "0.92",
+   "value": "0.92307137336100000000",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.m_tau_over_m_e_pull"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pull_pdg2024",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pull_pdg2024 | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "formatted": "0.44",
+   "value": "0.43744070582000000000",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.m_tau_over_m_e_pull_pdg2024"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_rel_ppm",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_rel_ppm | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md",
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "formatted": "61.1",
+   "value": "61.056190091832449936",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.m_tau_over_m_e_rel_ppm"
    }
   },
   {
@@ -584,14 +773,44 @@
    }
   },
   {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_pred",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_pred | precision: 8",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md"
+   ],
+   "formatted": "3.5371186",
+   "value": "3.5371186208534976428",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.mk_over_mpi_pred"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_rel_ppb",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_rel_ppb | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md",
+    "folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md",
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "formatted": "51.4",
+   "value": "51.427927164660907907",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.mk_over_mpi_rel_ppb"
+   }
+  },
+  {
    "key": "qou.computations.accuracy.accuracy-headlines.data.po212_qalpha_err_pct",
    "reference": "qou.computations.accuracy.accuracy-headlines.data.po212_qalpha_err_pct | precision: 2",
    "state": "resolved",
    "usedIn": [
     "folio/quantum-observable-universe/introduction/intro-key-results.md"
    ],
-   "formatted": "7.0",
-   "value": "6.9520729459453621615",
+   "formatted": "9.3",
+   "value": "9.2940094950775646990",
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.po212_qalpha_err_pct"
@@ -640,6 +859,48 @@
    }
   },
   {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.q_beta_t3_rel_pct",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.q_beta_t3_rel_pct | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "formatted": "-58.4",
+   "value": "-58.402151504057059509",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.q_beta_t3_rel_pct"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.ruled_trace_2h_binding_keV",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.ruled_trace_2h_binding_keV | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md"
+   ],
+   "formatted": "6.36",
+   "value": "6.3580071402260221351",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.ruled_trace_2h_binding_keV"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.ruled_trace_2h_rel_pct",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.ruled_trace_2h_rel_pct | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md"
+   ],
+   "formatted": "-99.7",
+   "value": "-99.714191147009874458",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.ruled_trace_2h_rel_pct"
+   }
+  },
+  {
    "key": "qou.computations.accuracy.accuracy-headlines.data.v_weak_err_ppb",
    "reference": "qou.computations.accuracy.accuracy-headlines.data.v_weak_err_ppb | precision: 2",
    "state": "resolved",
@@ -651,6 +912,48 @@
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.v_weak_err_ppb"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.v_weak_pred_GeV",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.v_weak_pred_GeV | precision: 8",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "formatted": "246.21964",
+   "value": "246.21964356171226358",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.v_weak_pred_GeV"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.v_weak_pull",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.v_weak_pull | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "formatted": "-0.11",
+   "value": "-0.11420353839410179044",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.v_weak_pull"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.v_weak_rel_ppb",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.v_weak_rel_ppb | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "formatted": "-29.4",
+   "value": "-29.373874469956058981",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.v_weak_rel_ppb"
    }
   },
   {

@@ -367,14 +367,14 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/64848dbbbbfe9d739fee356be0b76ace03a2dac5",
-  "sourceCommitSha": "64848dbbbbfe9d739fee356be0b76ace03a2dac5",
-  "sourceTree": "bb0f653cc1784ea46b510e29d67692990f3ef2d7",
-  "sourceCommitAt": "2026-12-03T08:15:27-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/bdd78eb983c131058b562750810725de29820bac",
+  "sourceCommitSha": "bdd78eb983c131058b562750810725de29820bac",
+  "sourceTree": "4b7956d1b7802c7af6d40a79e1cd985b4de2b137",
+  "sourceCommitAt": "2026-12-03T12:38:44-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
-    "Skill": 120,
+    "Skill": 121,
     "Process": 5,
     "SequenceFlow": 48,
     "Lane": 9,
@@ -383,7 +383,8 @@
     "GraphTypology": 20,
     "QaAttestation": 1090,
     "Subgraph": 22,
-    "Tool": 281
+    "Asset": 13,
+    "Tool": 282
   },
   "@graph": [
     {
@@ -452,7 +453,7 @@
       "name": "glossary-build",
       "title": "Glossary Build Skill",
       "instructionsPath": "skills/local/glossary-build.md",
-      "instructionLines": 116,
+      "instructionLines": 120,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
@@ -1021,7 +1022,7 @@
       "title": "QOU QA gates",
       "description": "\"QA in qou is agent-owned and CI is a backup: the preflight scripts (check-sidecars, precision-gates, lint ratchet), the no-float64 rules for probes, the render-QA gate, recognising CI billing failures, and the LP/SDP dual witness fields.\"",
       "instructionsPath": "skills/local/qou-qa-gates.md",
-      "instructionLines": 314,
+      "instructionLines": 342,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
@@ -1242,6 +1243,18 @@
       "ambiguous": true
     },
     {
+      "@id": "https://litlfred.github.io/qou/skill/glossary-coverage",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "glossary-coverage",
+      "title": "Glossary coverage: every term in the glossary, every entry linked to Lean",
+      "description": "\"Every mathematical term a paper uses (commutative ring, category, Hopf algebra, braid group, and the paper's own terms) has a glossary entry, and every glossary entry links a Lean declaration: a qou `lean.ref`, or a Mathlib or litlfred/mathlib4 declaration. Use when authoring or editing a block that introduces or uses a mathematical term, when adding a glossary entry, before publishing, and to read the glossary-coverage QA report.\"",
+      "instructionsPath": "skills/local/glossary-coverage.md",
+      "instructionLines": 118,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    },
+    {
       "@id": "https://litlfred.github.io/qou/skill/lean-build-fix",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
       "name": "lean-build-fix",
@@ -1451,7 +1464,7 @@
       "title": "post-merge-rebuild",
       "description": "Rebuild and publish qou's site after a merge to main, from an agent's checkout, because GitHub Actions is not enabled on push. Run after every merge to main.",
       "instructionsPath": "skills/local/post-merge-rebuild.md",
-      "instructionLines": 92,
+      "instructionLines": 93,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
@@ -1487,7 +1500,7 @@
       "title": "QOU skill routing",
       "description": "\"Which qou skill handles which request, the three skill tiers, role assignments, and coding conventions.\"",
       "instructionsPath": "skills/local/qou-skill-routing.md",
-      "instructionLines": 169,
+      "instructionLines": 170,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
@@ -1571,7 +1584,7 @@
       "title": "`/swarm-sibling-launch` — Mandatory Sibling & Merge-Steward Launch Briefing",
       "description": "Mandatory pre-launch checklist and copy-paste prompt templates for any Swarm Manager / Coordinator spawning a Merge Steward or Coding / Proof / Prose / Compute Sibling on litlfred/qou. Ensures every launched sibling receives explicit pointers to .claude/skills/local/*.md, platform SDLC merge-queue / merge-train / merge-to-main processes, CPU throttling, one-voice external reader hygiene, two-step witness SHA stamping, qou-v0t8 contended-witness reversion, and branch / public-release safety fences from turn 0.",
       "instructionsPath": "skills/local/swarm-sibling-launch.md",
-      "instructionLines": 129,
+      "instructionLines": 135,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
@@ -1642,7 +1655,7 @@
       "title": "Lean 4 Formalizer (Narrative to Proof)",
       "description": "Lean 4 Formalizer — translates narrative mathematical statements and proofs into zero-sorry, Mathlib4/Reservoir-compliant Lean 4 modules and content-block siblings. Enforces §7c base-ring generality, Two-Tier Reservoir vs QOU subgraph placement, single-threaded `lean-overlay-env.sh` verification, and `scripts/lean-best-practices-lint.py --diff` pre-commit hygiene.",
       "instructionsPath": "skills/local/formalizer.md",
-      "instructionLines": 892,
+      "instructionLines": 901,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
@@ -15010,7 +15023,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 24960,
+      "fileCount": 25350,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -15042,7 +15055,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 1567,
+      "fileCount": 1573,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -15076,7 +15089,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 12083,
+      "fileCount": 12238,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -15314,7 +15327,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 5160,
+      "fileCount": 5213,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -15364,6 +15377,97 @@
       "description": "The site's gettext catalogues: translations/<locale>/navbar.po for the navbar's labels in the six UN languages (ar, en source, es, fr, ru, zh), turned into assets/navbar/strings-<locale>.js at build (cat-harness-tools navbar-strings.ts). Owner, 2026-11-28: \"turn on qou chrome translation too\". Agent-translated and not yet reviewed by a person; each .po says so in its header.",
       "fileCount": 213,
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-beta-decay-braid",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-beta-decay-braid",
+      "path": "simulators/beta_decay_braid.html",
+      "assetRole": "simulator"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-beta-decay-halflife",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-beta-decay-halflife",
+      "path": "simulators/beta_decay_halflife.html",
+      "assetRole": "simulator"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-braid-closure",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-braid-closure",
+      "path": "simulators/braid_closure.html",
+      "assetRole": "simulator"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-brings-surface",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-brings-surface",
+      "path": "simulators/brings_surface.html",
+      "assetRole": "simulator"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-double-slit-simulator",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-double-slit-simulator",
+      "path": "simulators/double_slit_simulator.html",
+      "assetRole": "simulator"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-knot-atom-diagrams",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-knot-atom-diagrams",
+      "path": "simulators/knot_atom_diagrams.html",
+      "assetRole": "simulator"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-knot-periodic-table",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-knot-periodic-table",
+      "path": "simulators/knot_periodic_table.html",
+      "assetRole": "simulator"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-q-double-slit",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-q-double-slit",
+      "path": "simulators/q_double_slit.html",
+      "assetRole": "simulator"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-qou-double-slit-visualizer",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-qou-double-slit-visualizer",
+      "path": "simulators/qou_double_slit_visualizer.html",
+      "assetRole": "simulator"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-qou-particle-network-visualizer",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-qou-particle-network-visualizer",
+      "path": "simulators/qou_particle_network_visualizer.html",
+      "assetRole": "simulator"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-quantum-brings-surface",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-quantum-brings-surface",
+      "path": "simulators/quantum_brings_surface.html",
+      "assetRole": "simulator"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-valley-stability",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-valley-stability",
+      "path": "simulators/valley_stability.html",
+      "assetRole": "simulator"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-bach2013-double-slit-sim",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-bach2013-double-slit-sim",
+      "path": "simulators/bach2013-double-slit-sim/index.html",
+      "assetRole": "simulator"
     },
     {
       "@id": "https://litlfred.github.io/qou/tools/witness-refresh-plan.jsonld",
@@ -15844,6 +15948,32 @@
       },
       "invoke": {
         "shell": "python3 scripts/compute-qa.py --gate accuracy-scorecard"
+      },
+      "io": {
+        "inputs": [],
+        "outputs": []
+      },
+      "requirements": {
+        "runtime": [
+          "python3"
+        ],
+        "network": false
+      },
+      "satisfies": [
+        "https://litlfred.github.io/qou/skill/compute-audit"
+      ]
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/tools/compute-qa-liquid-placeholders.jsonld",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
+      "name": "compute-qa-liquid-placeholders",
+      "title": "compute-QA: Computed-value placeholders are well formed and resolve",
+      "description": "Run the compute-QA gate `liquid-placeholders` (strict), activity `Task_Staleness` of processes/tools/compute-qa.bpmn: `python3 scripts/liquid-placeholder-check.py`. Writes its verdict to test/results/compute-qa/ (gitignored; published with qa:publish). Needs no setup.",
+      "install": {
+        "none": true
+      },
+      "invoke": {
+        "shell": "python3 scripts/compute-qa.py --gate liquid-placeholders"
       },
       "io": {
         "inputs": [],

@@ -45,11 +45,49 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/fig-bring-fibre-qhalf/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>fig:bring-fibre-qhalf</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/fig-bring-fibre-qhalf</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#fig:bring-fibre-qhalf">en/quantum-observable-universe/#fig:bring-fibre-qhalf</a>.</p>
+<section class="fa-node-text">
+<div class="fa-numbered fa-numbered-diagram" markdown="1">
+<p><strong>Figure (Bring chiral fibre along a real segment, intermediate regime).</strong></p>
+<p><em>Companion to <a href="../../../../../en/quantum-observable-universe/#fig:bring-fibre-q0">fig:bring-fibre-q0</a>. Two-panel illustration of the chiral fibre structure away from any branch point in the intermediate <code class="language-math math-inline">q = \tfrac{1}{2}</code> regime, where all three sheets remain well-separated.</em></p>
+<p>The cubic and base match <a href="../../../../../en/quantum-observable-universe/#fig:bring-fibre-q0">fig:bring-fibre-q0</a>. The evaluation is along the real segment <code class="language-math math-inline">z \in [-0.5, 1.5]</code>. This segment lies outside any neighbourhood of the six branch points <code class="language-math math-inline">z \approx (0.119, \pm 1.054)</code>, <code class="language-math math-inline">(0.106, \pm 0.937)</code>, <code class="language-math math-inline">(-0.975, \pm 0.223)</code>. The cubic has one real root <code class="language-math math-inline">X_{\text{real}}</code> and a complex-conjugate pair <code class="language-math math-inline">X_{\text{conj},1}</code>, <code class="language-math math-inline">X_{\text{conj},2} = \overline{X_{\text{conj},1}}</code>.</p>
+<p>The right-hand stacked sub-plots show Re<code class="language-math math-inline">(X)</code> (top) and Im<code class="language-math math-inline">(X)</code> (bottom) versus <code class="language-math math-inline">z</code> along the segment. The real sheet (solid) appears in Re-only with Im <code class="language-math math-inline">\equiv 0</code>. The conjugate pair (dashed and dotted) have opposite imaginary parts and matching real parts.</p>
+<p><em>Two panels. Left: the <code class="language-math math-inline">\mathbb{CP}^1</code> base (one-point compactification rendered as a unit circle, with each <code class="language-math math-inline">z</code> mapped to <code class="language-math math-inline">z/(1+|z|)</code> for display) with the real segment <code class="language-math math-inline">z \in [-0.5, 1.5]</code> highlighted as a thick black line, well away from the six complex branch points of the chiral cubic <code class="language-math math-inline">X^3 + (z+1)X^2 + (z^2+z+1)X + (z^3+z^2+z+1) = 0</code>. Right (stacked): Re<code class="language-math math-inline">(X)</code> and Im<code class="language-math math-inline">(X)</code> sub-plots showing the three sheets along the highlighted real segment. One sheet is real (Im <code class="language-math math-inline">X = 0</code>, solid line); the other two form a complex-conjugate pair (dashed + dotted) with imaginary parts equal in magnitude and opposite in sign.</em></p>
+<p><strong>Figure 2.</strong> <em>Bring chiral fibre at <code class="language-math math-inline">q = \tfrac{1}{2}</code>: real segment with well-separated sheets</em> <a href="../../../../../en/quantum-observable-universe/#fig:bring-fibre-qhalf" class="block-anchor" aria-label="Link to Figure 2" title="Link to Figure 2"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-fibre-qhalf-figure.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-fibre-qhalf-figure.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Diagram</code> <code>doco:Figure</code></p>
 <dl>
 <dt>label</dt><dd>fig:bring-fibre-qhalf</dd>

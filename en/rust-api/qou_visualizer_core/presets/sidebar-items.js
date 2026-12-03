@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["arndt_1999_c60","bach_2013_fib_600ev","bach_2013_sem_600ev","huygens_tautochrone_race","lepton_link_cluster","photonic_golden_julia","slit_lattice_transit","tetrahedral_alpha_k4","vortex_filament_reconnection"]};

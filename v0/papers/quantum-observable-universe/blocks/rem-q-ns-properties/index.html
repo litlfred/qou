@@ -32,11 +32,91 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-q-ns-properties/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:q-ns-properties</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-q-ns-properties</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:q-ns-properties">en/quantum-observable-universe/#rem:q-ns-properties</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark IV.1.10</span> <strong>Properties of the <code class="language-math math-inline">q</code>-Navier--Stokes system.</strong> <strong>Properties.</strong></p>
+<ol>
+<li><strong>Algebraic dissipation spectrum.</strong> The term <code class="language-math math-inline">\nu_q\Delta_q v</code> damps mode <code class="language-math math-inline">k</code> at the rate <code class="language-math math-inline">\nu_q[k]_q^2 / L_q^2</code>. The <code class="language-math math-inline">q</code>-integers increase as <code class="language-math math-inline">[k]_q \sim q^k / (q - q^{-1})</code>, causing high-wavenumber modes to undergo <strong>exponential</strong> rather than polynomial damping. This serves as a structural UV regularisation.</li>
+<li><strong>Gauge-covariant diffusion.</strong> The connection <code class="language-math math-inline">A</code> governs every derivative. Viscous diffusion thus transports colour charge alongside momentum: as a vortex filament decays, it radiates its <code class="language-math math-inline">\mathrm{SU}_q(2)</code> quantum numbers into nearby filaments via the connection.</li>
+<li><strong><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-pressure">Quantum pressure</a> as negative viscosity.</strong> At short wavelengths, <code class="language-math math-inline">Q_q</code> acts as negative viscosity, <strong>opposing</strong> fluid compression below the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> grain scale <code class="language-math math-inline">\hbar_q = 1 - q^{-1} = (q-1)/q</code>. The equilibrium between dissipation (<code class="language-math math-inline">\nu_q\Delta_q v</code>) and quantum repulsion (<code class="language-math math-inline">\nabla_A Q_q</code>) sets the minimum vortex core radius.</li>
+</ol>
+<p><strong>Energy dissipation rate.</strong>
+The global energy dissipation rate for the <code class="language-math math-inline">q</code>-Navier--Stokes equation is</p>
+<pre><code class="language-math math-display">  \varepsilon_q
+  = 
+  \nu_q \int_{\mathcal{S}}
+  \rho\lVert\nabla_A v\rVert^2d\mu
+  = 
+  \nu_q \sum_{k=1}^{\infty}
+  [k]_q^2|v_k|^2,</code></pre>
+<p>where <code class="language-math math-inline">v_k</code> denotes the Fourier coefficients in the <code class="language-math math-inline">q</code>-integer eigenbasis. For <code class="language-math math-inline">q > 1</code>, the exponential growth <code class="language-math math-inline">[k]_q^2 \sim q^{2k}/(q-q^{-1})^2</code> makes this series converge rapidly whenever the high-mode amplitudes remain bounded.</p>
+<p><strong>Classical and quantum limits.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th><code class="language-math math-inline">\nu_q</code></th>
+<th><code class="language-math math-inline">Q_q</code></th>
+<th>Equation reduces to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">q \to 1</code></td>
+<td><code class="language-math math-inline">0</code></td>
+<td><code class="language-math math-inline">0</code></td>
+<td>Euler equation (inviscid, zero quantum pressure)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">q \to 1^+</code> (fixed <code class="language-math math-inline">\hbar_q</code>)</td>
+<td><code class="language-math math-inline">\hbar_q/2</code></td>
+<td><code class="language-math math-inline">-\hbar^2\Delta\sqrt{\rho}/(2\sqrt{\rho})</code></td>
+<td>Navier--Stokes + Bohm potential</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">q \gg 1</code></td>
+<td><code class="language-math math-inline">(1 - 1/q)/2</code></td>
+<td>Dominant</td>
+<td>Flow freezes to ground state due to extreme pressure</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Energy decay and the <code class="language-math math-inline">q \to 1^+</code> degeneration.</strong>
+Along any smooth divergence-free solution satisfying the modal energy balance for <code class="language-math math-inline">q > 1</code>, the estimate <code class="language-math math-inline">\frac{d}{dt}\lVert v\rVert^2 \leq -2\nu_q[1]_q^2\lVert v\rVert^2</code> gives exponential decay of total kinetic energy while <code class="language-math math-inline">[k]_q^2</code> damps high wavenumbers exponentially. As <code class="language-math math-inline">q \to 1^+</code> at unrescaled <code class="language-math math-inline">\nu_q = (q-1)/(2q)</code>, both the exponential spectral growth and the viscosity vanish, so the formal limit of the unrescaled <code class="language-math math-inline">q</code>-NS family is the inviscid Euler equation unless rescaled to a fixed-viscosity unit layer.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/q-ns-properties.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/q-ns-properties.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:q-ns-properties</dd>

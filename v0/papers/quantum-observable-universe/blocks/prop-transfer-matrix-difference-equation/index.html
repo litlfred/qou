@@ -40,11 +40,49 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-transfer-matrix-difference-equation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>prop:transfer-matrix-difference-equation</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-transfer-matrix-difference-equation</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:transfer-matrix-difference-equation">en/quantum-observable-universe/#prop:transfer-matrix-difference-equation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>A transfer matrix solves a second-order linear difference equation.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">h \in R</code>, and let <code class="language-math math-inline">\sigma</code> in an <code class="language-math math-inline">R</code>-algebra satisfy <code class="language-math math-inline">\sigma^2 = h\sigma + 1</code>. For <code class="language-math math-inline">c, d \in R</code> the <a href="../../../../../en/quantum-observable-universe/#def:transfer-matrix-operator">transfer matrix</a> <code class="language-math math-inline">T = c\sigma + d</code> satisfies</em></p>
+<pre><code class="language-math math-display">  T^2 = (ch + 2d)\,T - (d^2 + cdh - c^2),</code></pre>
+<p><em>so its powers obey the second-order linear difference equation</em></p>
+<pre><code class="language-math math-display">  T^{n+2} = (ch + 2d)\,T^{n+1} - (d^2 + cdh - c^2)\,T^{n} \qquad (n \ge 0).</code></pre>
+<p><em>When <code class="language-math math-inline">h = q - q^{-1}</code> for a unit <code class="language-math math-inline">q</code>, the characteristic roots are <code class="language-math math-inline">cq + d</code> and <code class="language-math math-inline">d - cq^{-1}</code>, the values of <code class="language-math math-inline">T</code> under the two characters <code class="language-math math-inline">\sigma \mapsto q</code> and <code class="language-math math-inline">\sigma \mapsto -q^{-1}</code>.</em></p>
+<p><strong>Proof.</strong> Expand <code class="language-math math-inline">T^2 = c^2\sigma^2 + 2cd\,\sigma + d^2</code> and substitute <code class="language-math math-inline">\sigma^2 = h\sigma + 1</code>. This gives <code class="language-math math-inline">(c^2h + 2cd)\sigma + c^2 + d^2</code>, which is the right-hand side. Multiplying by <code class="language-math math-inline">T^n</code> gives the recurrence. The product of the two roots is <code class="language-math math-inline">(cq + d)(d - cq^{-1}) = d^2 + cdh - c^2</code> and their sum is <code class="language-math math-inline">ch + 2d</code>. <code class="language-math math-inline">\square</code></p>
+<p>For <code class="language-math math-inline">T = \sigma</code> the solution is <code class="language-math math-inline">\sigma^n = a_n\sigma + a_{n-1}</code> with <code class="language-math math-inline">a_n = \bigl(q^n - (-q^{-1})^n\bigr)/(q + q^{-1})</code>. A transfer matrix is therefore a finite-step operator in the sense of difference equations: its powers are fixed by two initial values and the two Hecke eigenvalues.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/transfer-matrix-difference-equation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/transfer-matrix-difference-equation.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prop:transfer-matrix-difference-equation</dd>

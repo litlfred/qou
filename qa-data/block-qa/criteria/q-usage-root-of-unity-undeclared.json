@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "q-usage-root-of-unity-undeclared",
+ "family": "q-usage",
+ "commit": "bdd78eb983c131058b562750810725de29820bac",
+ "counts": {
+  "pass": 3334,
+  "warn": 16
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3334,
+  "script:warn": 16,
+  "script:n/a": 62
+ }
+}

@@ -48,11 +48,74 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-homological-shell-condensation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>conj:homological-shell-condensation</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-homological-shell-condensation</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:homological-shell-condensation">en/quantum-observable-universe/#conj:homological-shell-condensation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Homological shell condensation: BB-stratified <code class="language-math math-inline">E_\infty^{p,>0}(n) = 0</code> at magic <code class="language-math math-inline">n</code>.</strong></p>
+<h2>Setup</h2>
+<p>Fix a level <code class="language-math math-inline">n \in \mathbb{N}</code> in the brane tower, with associated
+<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a>-graded jet algebra <code class="language-math math-inline">A_n = A_{n-1} \otimes \Omega^1(A_{n-1})</code>
+(<a href="../../../../../en/quantum-observable-universe/#def:direct-limit-algebra">direct-limit algebra construction</a>). The
+Białynicki-Birula stratification of <code class="language-math math-inline">\mathrm{Spec}(A_n)</code> under the
+<code class="language-math math-inline">\mathbb{C}^\times</code>-action induced by the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> involution
+<code class="language-math math-inline">\hat\tau</code> <span class="cite" data-keys="bialynicki1973">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bialynicki1973/">Białynicki-Birula 1973</a>]</span> produces a filtration</p>
+<pre><code class="language-math math-display">  F^0 A_n \supset F^1 A_n \supset \cdots \supset F^p A_n \supset \cdots</code></pre>
+<p>with associated graded <code class="language-math math-inline">\mathrm{gr}_F A_n</code>. The Gröbner–Shirshov
+spectral sequence
+(<a href="../../../../../en/quantum-observable-universe/#prop:gb-spectral-sequence">the Hochschild length-filtration spectral sequence</a>) on this
+filtration converges to the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a>-graded algebra:</p>
+<pre><code class="language-math math-display">  E_1^{p,q} \;=\; H^q\bigl(\mathrm{gr}_F^p A_n\bigr)
+  \;\Longrightarrow\;
+  H^{p+q}\bigl(A_n\bigr).</code></pre>
+<p>The strict-positive part <code class="language-math math-inline">E_\infty^{p, >0}(n)</code> measures the
+non-trivial cohomology supported above the <code class="language-math math-inline">E_2</code>-collapse line.
+Operationally, it measures the obstruction to reading the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a>-graded trace
+purely from the diagonal.</p>
+<h2>Statement</h2>
+<p><strong>Conjecture (homological shell condensation).</strong>
+<em>For every <code class="language-math math-inline">n \in \mathfrak{M} = \{2, 8, 20, 28, 50, 82, 126\}</code>, the
+Białynicki-Birula spectral sequence on <code class="language-math math-inline">A_n</code> collapses entirely above
+the <code class="language-math math-inline">E_2</code> line:</em></p>
+<pre><code class="language-math math-display">  E_\infty^{p, q}(n) \;=\; 0
+  \qquad\text{for all } p \in \mathbb{N}, \; q > 0,
+  \quad n \in \mathfrak{M}.</code></pre>
+<p><em>Equivalently, the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a>-graded trace
+<code class="language-math math-inline">\mathrm{tr}_{M, \ell}</code> on <code class="language-math math-inline">J^\ell / J^{\ell+1}</code>
+is supported entirely on the diagonal at saturated <code class="language-math math-inline">n</code>, and the
+brane-tower <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> residues vanish for <code class="language-math math-inline">\ell \geq 2</code>.</em></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>conj:homological-shell-condensation</dd>

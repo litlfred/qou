@@ -49,11 +49,95 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-atom-mass-full-hecke/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:atom-mass-full-hecke</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-atom-mass-full-hecke</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:atom-mass-full-hecke">en/quantum-observable-universe/#rem:atom-mass-full-hecke</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Atomic mass of <code class="language-math math-inline">Z = 1</code>--<code class="language-math math-inline">10</code> via full three-channel Hecke algebra.</strong> The semi-empirical mass formula <code class="language-math math-inline">M_q</code> uses the 2<code class="language-math math-inline">\times</code>2 <strong>standard</strong> irrep of <code class="language-math math-inline">H_3(q)</code>. This discards the symmetric and alternating channels, missing the dominant contribution for multi-nucleon systems.</p>
+<p>Compute the atomic mass for <code class="language-math math-inline">Z = 1</code>--<code class="language-math math-inline">10</code> using the full regular representation of <code class="language-math math-inline">H_3(q)</code>.</p>
+<h2>Three-channel decomposition</h2>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:atom-mass-full-hecke-table-data">Table: Three-channel <code class="language-math math-inline">H_3(q)</code> decomposition</a>.</p>
+<p>The full Markov trace decomposes as:</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M^{\mathrm{full}} =
+  \hat y_{\mathrm{sym}}\,\mathrm{tr}_{\mathrm{sym}} +
+  \hat y_{\mathrm{std}}\,\mathrm{tr}_{\mathrm{std}} +
+  \hat y_{\mathrm{alt}}\,\mathrm{tr}_{\mathrm{alt}},</code></pre>
+<p>where <code class="language-math math-inline">\hat y_\lambda</code> are the <code class="language-math math-inline">q</code>-deformed Jones--Markov weights. The classical Wedderburn--Artin values are heavily deformed.</p>
+<p>These weights depend on the loop parameter <code class="language-math math-inline">z</code>:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Parameter evaluation</th>
+<th align="right"><code class="language-math math-inline">\hat y_{\mathrm{sym}}</code></th>
+<th align="right"><code class="language-math math-inline">\hat y_{\mathrm{std}}</code></th>
+<th align="right"><code class="language-math math-inline">\hat y_{\mathrm{alt}}</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Markov parameter <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code></td>
+<td align="right"><code class="language-math math-inline">0.5054</code></td>
+<td align="right"><code class="language-math math-inline">0.4946</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+</tr>
+<tr>
+<td align="left">Auxiliary parameter <code class="language-math math-inline">z_{\mathrm{aux}} = \sqrt{q}/(q+1)</code></td>
+<td align="right"><code class="language-math math-inline">0.42</code></td>
+<td align="right"><code class="language-math math-inline">0.56</code></td>
+<td align="right"><code class="language-math math-inline">0.02</code></td>
+</tr>
+</tbody>
+</table>
+<p>At <code class="language-math math-inline">z = q^3/(q^2+1)</code> the alternating weight <code class="language-math math-inline">\hat y_{\mathrm{alt}}</code> is <strong>identically zero</strong> rather than merely small. The <code class="language-math math-inline">Z = 1\text{--}10</code> numerical table below was evaluated at <code class="language-math math-inline">z_{\mathrm{aux}} = \sqrt{q}/(q+1)</code> (<code class="language-math math-inline">q = 111/100</code>) and has not yet been regenerated at <code class="language-math math-inline">z = q^3/(q^2+1)</code>; both rows above are shown so the tabulated channel weights are explicit.</p>
+<h2>Mass decomposition</h2>
+<p>The mass integrand splits into:</p>
+<ol>
+<li><strong>Horizontal</strong>: <code class="language-math math-inline">\mathfrak{E}_{\mathrm{cross}} = n_+ q - n_- q^{-1}</code>.</li>
+<li><strong>Vertical</strong>: <code class="language-math math-inline">\mathfrak{m}_{\mathrm{vert}} = \mathrm{tr}_M^{\mathrm{full}}(\Phi_{\mathrm{mass}})</code>.</li>
+<li><strong>Mixed</strong>: <code class="language-math math-inline">\mathfrak{m}_{\mathrm{mix}} = \mathfrak{E}_{\mathrm{cross}} \cdot (q - 1)^2</code>.</li>
+</ol>
+<h2>Results for <code class="language-math math-inline">Z = 1</code>--<code class="language-math math-inline">10</code></h2>
+<p>Evaluate the traces at <code class="language-math math-inline">q = 111/100</code>.</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:atom-mass-full-hecke-table-data">Table</a>.</p>
+<h2>Key observations</h2>
+<ol>
+<li><strong>Standard channel suppression.</strong> The standard trace shrinks rapidly with <code class="language-math math-inline">A</code>. The symmetric and alternating channels remain <code class="language-math math-inline">O(1)</code>.</li>
+<li><strong>Alternating channel sign flips.</strong> The alternating <em>trace</em> alternates in sign with <code class="language-math math-inline">A</code>, as the table shows. Its <em>contribution</em> does not: under the canonical convention the alternating block is <strong>absent</strong>, because its Ocneanu weight is identically zero for any partition with three or more rows (for every <code class="language-math math-inline">n</code>). So the sign variation is carried by a channel that is multiplied by <code class="language-math math-inline">\hat y_{\mathrm{alt}} = 0</code> and cannot reach <code class="language-math math-inline">\mathrm{tr}_{\mathrm{full}}</code> at all. The apparent sign variation in the <em>total</em> was a classical-weighting artifact.</li>
+<li><strong><code class="language-math math-inline">{}^{14}\mathrm{N}</code> cancellation.</strong> The near-cancellation between symmetric and alternating traces depends entirely on classical weighting. It vanishes under canonical <code class="language-math math-inline">q</code>-deformed weights.</li>
+<li><strong>Binding energy deviations.</strong> The semi-empirical formula undercounts the doubly-magic shell closure at <code class="language-math math-inline">{}^4\mathrm{He}</code>.</li>
+</ol>
+<p>No independent check of the high-<code class="language-math math-inline">A</code> traces is available.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/atom-mass-full-hecke.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/atom-mass-full-hecke.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:atom-mass-full-hecke</dd>

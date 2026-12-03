@@ -39,11 +39,158 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>prop:three-parameters-wedderburn</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:three-parameters-wedderburn">en/quantum-observable-universe/#prop:three-parameters-wedderburn</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Three calibration parameters from Wedderburn-Artin decomposition of <code class="language-math math-inline">H_3(q)</code>.</strong> The number of calibration inputs
+(<a href="../../../../../en/quantum-observable-universe/#rem:calibration-inputs">calibration inputs</a>)
+equals the number of <strong>irreducible representations</strong> of
+<code class="language-math math-inline">H_3(R, q)</code>, which is the number of partitions of <code class="language-math math-inline">3</code>.</p>
+<h2>Wedderburn-Artin decomposition</h2>
+<p>The Iwahori--Hecke algebra <code class="language-math math-inline">H_3(R, q)</code> is semisimple for generic
+<code class="language-math math-inline">q</code> and decomposes via the Wedderburn theorem as:</p>
+<pre><code class="language-math math-display">  H_3(R, q)
+  \;\cong\;
+  \underbrace{M_1(k)}_{\lambda = (3)}
+  \;\oplus\;
+  \underbrace{M_2(k)}_{\lambda = (2,1)}
+  \;\oplus\;
+  \underbrace{M_1(k)}_{\lambda = (1{,}1{,}1)}</code></pre>
+<p>with dimensions <code class="language-math math-inline">1^2 + 2^2 + 1^2 = 1 + 4 + 1 = 6 = \dim H_3(R, q)</code>.</p>
+<p>Each simple component corresponds to an irreducible
+representation labelled by a partition <code class="language-math math-inline">\lambda \vdash 3</code>:</p>
+<table>
+<thead>
+<tr>
+<th align="center">Partition</th>
+<th align="center">Irrep</th>
+<th align="center"><code class="language-math math-inline">\dim V_\lambda</code></th>
+<th align="center">Eigenvalue of <code class="language-math math-inline">\sigma_i</code></th>
+<th align="left">Physical sector</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><code class="language-math math-inline">(3)</code></td>
+<td align="center">Symmetric</td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">+q</code></td>
+<td align="left">Shape (deformation)</td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">(2,1)</code></td>
+<td align="center">Standard</td>
+<td align="center"><code class="language-math math-inline">2</code></td>
+<td align="center"><code class="language-math math-inline">+q</code> and <code class="language-math math-inline">-q^{-1}</code> mixed</td>
+<td align="left">Scale (mass ruler)</td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">(1{,}1{,}1)</code></td>
+<td align="center">Alternating</td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">-q^{-1}</code></td>
+<td align="left">Interaction (hadronic)</td>
+</tr>
+</tbody>
+</table>
+<h2>On-shell projection</h2>
+<p>The Lagrangian endomorphism <code class="language-math math-inline">\Phi \in \mathrm{End}_{\mathbf{C}}(A)</code>
+(<a href="../../../../../en/quantum-observable-universe/#def:categorical-action">categorical action</a>) decomposes
+over the three irreps via the central idempotents <code class="language-math math-inline">e_\lambda</code>:</p>
+<pre><code class="language-math math-display">  \Phi
+  =
+  \alpha_1 \cdot e_{(3)}
+  +
+  \alpha_2 \cdot e_{(2,1)}
+  +
+  \alpha_3 \cdot e_{(1{,}1{,}1)}</code></pre>
+<p>The on-shell condition <code class="language-math math-inline">\star_q F = F</code>, observability
+<code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0</code>, and gauge
+invariance reduce each component to one real scalar:</p>
+<table>
+<thead>
+<tr>
+<th align="center">Component</th>
+<th align="center">Raw dim</th>
+<th align="center"><code class="language-math math-inline">-</code> Ad</th>
+<th align="center"><code class="language-math math-inline">-</code> <code class="language-math math-inline">\star</code></th>
+<th align="center"><code class="language-math math-inline">-</code> gauge</th>
+<th align="center">Surviving</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><code class="language-math math-inline">M_1</code> (symmetric)</td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">0</code></td>
+<td align="center"><code class="language-math math-inline">0</code></td>
+<td align="center"><code class="language-math math-inline">0</code></td>
+<td align="center"><strong><code class="language-math math-inline">1</code></strong></td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">M_2</code> (standard)</td>
+<td align="center"><code class="language-math math-inline">4</code></td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><strong><code class="language-math math-inline">1</code></strong></td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">M_1</code> (alternating)</td>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="center"><code class="language-math math-inline">0</code></td>
+<td align="center"><code class="language-math math-inline">0</code></td>
+<td align="center"><code class="language-math math-inline">0</code></td>
+<td align="center"><strong><code class="language-math math-inline">1</code></strong></td>
+</tr>
+<tr>
+<td align="center"><strong>Total</strong></td>
+<td align="center"><code class="language-math math-inline">6</code></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"><strong><code class="language-math math-inline">3</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p>Three irreps, three surviving parameters, three calibration
+inputs.</p>
+<p>The physical identification of the three parameters, the sufficiency
+argument for all <code class="language-math math-inline">A</code>, and the leptonic-sector cross-check are collected in
+<a href="../../../../../en/quantum-observable-universe/#rem:three-parameters-wedderburn-context">the three-parameter context</a>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/three-parameters-wedderburn.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/three-parameters-wedderburn.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prop:three-parameters-wedderburn</dd>

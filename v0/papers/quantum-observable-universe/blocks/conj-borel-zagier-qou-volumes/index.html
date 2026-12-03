@@ -44,11 +44,59 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-borel-zagier-qou-volumes/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>conj:borel-zagier-qou-volumes</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-borel-zagier-qou-volumes</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:borel-zagier-qou-volumes">en/quantum-observable-universe/#conj:borel-zagier-qou-volumes</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Rational linear independence of QOU hyperbolic volumes (Borel--Zagier).</strong> The three QOU hyperbolic volumes are <code class="language-math math-inline">\mathbb{Q}</code>-linearly independent:</p>
+<pre><code class="language-math math-display">  a_1 \,\mathrm{Vol}(4_1) + a_2 \,\mathrm{Vol}(5_2)
+  + a_3 \,\mathrm{Vol}(\mathcal{B}_3) = 0,
+  \quad a_i \in \mathbb{Q}
+  \;\;\Longrightarrow\;\;
+  a_1 = a_2 = a_3 = 0.</code></pre>
+<p>This represents a special case of the Borel--Zagier conjecture. The Borel--Zagier conjecture asserts the <code class="language-math math-inline">\mathbb{Q}</code>-linear independence of volumes of pairwise non-commensurable hyperbolic 3-manifolds.</p>
+<h4>Non-commensurability</h4>
+<p>Two manifolds are commensurable if they share a finite-sheeted cover. The three QOU complements occupy distinct commensurability classes:</p>
+<ul>
+<li><code class="language-math math-inline">S^3 \setminus 4_1</code>: The unique arithmetic hyperbolic knot complement. It is commensurable with <code class="language-math math-inline">\mathrm{PSL}_2(\mathcal{O}_3)</code>.</li>
+<li><code class="language-math math-inline">S^3 \setminus 5_2</code>: A non-arithmetic complement with a cubic trace field. This field breaks commensurability with <code class="language-math math-inline">4_1</code>.</li>
+<li><code class="language-math math-inline">S^3 \setminus \mathcal{B}_3</code>: A 3-component link complement. Its cusp geometry is incompatible with the knot complements. The ratios <code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3)/\mathrm{Vol}(4_1) \approx 3.610</code> and <code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3)/\mathrm{Vol}(5_2) \approx 2.592</code> confirm the link volume is not a simple rational multiple of either knot volume.</li>
+</ul>
+<h4><code class="language-math math-inline">K</code>-theoretic formulation</h4>
+<p>The Borel regulator maps <code class="language-math math-inline">K_3(\overline{\mathbb{Q}}) \to \mathbb{R}</code>. Volumes of hyperbolic 3-manifolds lie in its image. The conjecture equates to the statement that the Borel regulator acts injectively (modulo torsion) on the <code class="language-math math-inline">K_3</code>-elements corresponding to these three complements.</p>
+<p>Linear independence is strictly weaker than <a href="../../../../../en/quantum-observable-universe/#conj:hyperbolic-volume-transcendence">algebraic independence</a> but strictly stronger than <a href="../../../../../en/quantum-observable-universe/#conj:single-volume-irrationality">irrationality</a>.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/borel-zagier-qou-volumes.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/borel-zagier-qou-volumes.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>conj:borel-zagier-qou-volumes</dd>

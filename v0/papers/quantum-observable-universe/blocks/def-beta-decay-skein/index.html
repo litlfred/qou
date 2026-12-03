@@ -45,11 +45,61 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/def-beta-decay-skein/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>def:beta-decay-skein</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-beta-decay-skein</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:beta-decay-skein">en/quantum-observable-universe/#def:beta-decay-skein</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition</span> <strong>Beta decay as a Skein crossing change on the Gröbner normal form.</strong> <dfn class="defterm" id="term-beta-decay-skein">Beta decay</dfn> inserts the weak-force torus knot <code class="language-math math-inline">T_{3,5}</code> at the converting quark of a nuclear Gröbner–Shirshov normal form <code class="language-math math-inline">\mathcal{N}(Z, N)</code>. The braid word is <code class="language-math math-inline">\beta_{T_{3,5}} = (\sigma_1\sigma_2)^5</code>. It has <code class="language-math math-inline">10</code> crossings. The operation concludes with re-reduction. The emitted electron is the word <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code> (<a href="../../../../../en/quantum-observable-universe/#def:electron-knot">electron</a>), whose closure is the Hopf link; the positron is <code class="language-math math-inline">e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}</code> (<a href="../../../../../en/quantum-observable-universe/#def:positron-knot">positron</a>). Written in the generators <code class="language-math math-inline">\sigma_0, \sigma_1</code> of the electron word, the vertex is <code class="language-math math-inline">(\sigma_0\sigma_1)^5</code>, and it carries the electron word as a braid factor:</p>
+<pre><code class="language-math math-display">  (\sigma_0\sigma_1)^5 = e^- \cdot \bigl(e^- \cdot (\sigma_0\sigma_1)^2\bigr) \quad\text{in } B_3 ,</code></pre>
+<p>so the <code class="language-math math-inline">10</code> letters split into the <code class="language-math math-inline">3</code> of <code class="language-math math-inline">e^-</code> and a positive residue of <code class="language-math math-inline">7</code>.</p>
+<p>A <code class="language-math math-inline">\beta^-</code> transition inserts the <code class="language-math math-inline">T_{3,5}</code> braid at the converting <code class="language-math math-inline">\mathfrak{d}</code>-quark crossing of <code class="language-math math-inline">\mathcal{N}(Z, N)</code>, followed by re-reduction:</p>
+<pre><code class="language-math math-display">  \mathcal{N}(Z, N) \cdot \beta_{T_{3,5}}
+  \xrightarrow{ \text{reduce}}
+  \mathcal{N}(Z + 1,  N - 1)
+  \sqcup
+  e^-
+  \sqcup
+  K_{0_1}^{\sigma}.</code></pre>
+<p>A <code class="language-math math-inline">\beta^+</code> transition is the mirror operation. It inserts the conjugate <code class="language-math math-inline">T_{3,5}^{\sigma}</code> braid with <code class="language-math math-inline">q \leftrightarrow q^{-1}</code>:</p>
+<pre><code class="language-math math-display">  \mathcal{N}(Z, N) \cdot \beta_{T_{3,5}}^{\sigma}
+  \xrightarrow{ \text{reduce}}
+  \mathcal{N}(Z - 1,  N + 1)
+  \sqcup
+  e^+
+  \sqcup
+  K_{0_1}.</code></pre>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>def:beta-decay-skein</dd>

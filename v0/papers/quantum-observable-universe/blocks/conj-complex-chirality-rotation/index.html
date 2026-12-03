@@ -41,11 +41,72 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-complex-chirality-rotation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>conj:complex-chirality-rotation</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-complex-chirality-rotation</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:complex-chirality-rotation">en/quantum-observable-universe/#conj:complex-chirality-rotation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Chirality as continuous phase rotation in the pre-observable sector.</strong> Let <code class="language-math math-inline">q = |q|e^{i\theta}</code> be a complex <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> with <code class="language-math math-inline">|q| > 1</code> and <code class="language-math math-inline">\theta \in (-\pi, \pi]</code> (<a href="../../../../../en/quantum-observable-universe/#rem:complex-aether-interpretation">complex aether interpretation</a>).</p>
+<p>In the pre-observable sector (before the dagger positive-definiteness axiom), the phase <code class="language-math math-inline">\theta</code> controls the particle-antiparticle distinction:</p>
+<ol>
+<li>
+<p><strong>Crossing energy phase.</strong> For a torus knot <code class="language-math math-inline">T_{p,k}</code> with <a href="../../../../../en/quantum-observable-universe/#def:crossing-energy">crossing energy</a> <code class="language-math math-inline">\mathcal{S}_c(T_{p,k}; q)</code>, the complex extension is:</p>
+<pre><code class="language-math math-display">  \mathcal{S}_c(T_{p,k}; |q|e^{i\theta})
+  = 
+  \mathcal{S}_c(T_{p,k}; |q|)e^{in_c\theta},</code></pre>
+<p>where <code class="language-math math-inline">n_c</code> is the crossing number. The mirror <code class="language-math math-inline">T_{p,k}^{\sigma}</code> carries crossing number <code class="language-math math-inline">-n_c</code>, so <code class="language-math math-inline">\mathcal{S}_c(T_{p,k}^{\sigma}) = \mathcal{S}_c(T_{p,k}; |q|)e^{-in_c\theta}</code>.</p>
+</li>
+<li>
+<p><strong>Chirality interpolation.</strong> The chirality operator <code class="language-math math-inline">\mathcal{X}_\varphi \colon \theta \mapsto \theta + \varphi</code> acts on the phase of <code class="language-math math-inline">q</code>:</p>
+<ul>
+<li><code class="language-math math-inline">\varphi = 0</code>: Identity action.</li>
+<li><code class="language-math math-inline">\varphi = \pi / n_c</code>: Particle and antiparticle crossing energies equalize in magnitude and oppose in phase.</li>
+<li><code class="language-math math-inline">\varphi = \pi</code>: Full chirality reversal (<code class="language-math math-inline">q \mapsto |q|e^{i(\theta + \pi)}</code>).</li>
+</ul>
+<p>The discrete <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a>/<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-positron-knot">positron</a> flip (<a href="../../../../../en/quantum-observable-universe/#rem:chirality-trefoil-electron-positron">chirality remark</a>) is the endpoint <code class="language-math math-inline">\varphi = \pi</code> of this rotation.</p>
+</li>
+<li>
+<p><strong>CPT as <code class="language-math math-inline">\mathbb{Z}_2</code> quotient.</strong> The observable sector (<code class="language-math math-inline">\theta = 0</code>) detects only the <code class="language-math math-inline">\mathbb{Z}_2</code> quotient of this <code class="language-math math-inline">\mathrm{U}(1)</code> action. Charge conjugation C is the residue of continuous chirality rotation. Parity P and time reversal T descend from pre-observable continuous operations. The CPT theorem means the total rotation <code class="language-math math-inline">\mathcal{X}_\pi \circ P \circ T</code> is a symmetry of the categorical action (<a href="../../../../../en/quantum-observable-universe/#def:categorical-action">categorical action</a>).</p>
+</li>
+</ol>
+<p><strong>Experimental discriminant.</strong> Any pre-observable phase <code class="language-math math-inline">\theta</code> surviving in the observable sector appears as a CP-violating phase in crossing-energy ratios. For the electron-positron system:</p>
+<pre><code class="language-math math-display">  \delta_{\mathrm{CP}}
+  = 
+  \frac{|\mathcal{S}_c(T_{2,3})| - |\mathcal{S}_c(T_{2,3}^{\sigma})|}{|\mathcal{S}_c(T_{2,3})| + |\mathcal{S}_c(T_{2,3}^{\sigma})|}
+   \sim 
+  \mathcal{O}(\theta^2).</code></pre>
+<p>This vanishes to first order, matching electron-positron mass equality. It contributes at second order to hadronic CP violation, where multiple crossing numbers interact.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/complex-chirality-rotation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/complex-chirality-rotation.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>conj:complex-chirality-rotation</dd>

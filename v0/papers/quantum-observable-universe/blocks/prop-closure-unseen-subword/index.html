@@ -45,11 +45,72 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-closure-unseen-subword/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>prop:closure-unseen-subword</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-closure-unseen-subword</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:closure-unseen-subword">en/quantum-observable-universe/#prop:closure-unseen-subword</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>No closure distinguishes two elements exactly when they differ by a commutator; closure is a Bell pairing.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra. Call an <code class="language-math math-inline">R</code>-linear map
+<code class="language-math math-inline">t : A \to M</code> a trace if <code class="language-math math-inline">t(xy) = t(yx)</code> for all <code class="language-math math-inline">x, y \in A</code>, and let <code class="language-math math-inline">[A, A]</code> be the
+<code class="language-math math-inline">R</code>-span of all <code class="language-math math-inline">xy - yx</code>.</em></p>
+<ol>
+<li>
+<p><em>For <code class="language-math math-inline">a, b \in A</code>, every trace satisfies <code class="language-math math-inline">t(a) = t(b)</code> if and only if
+<code class="language-math math-inline">a - b \in [A, A]</code>. The quotient map <code class="language-math math-inline">A \to A/[A, A] = \mathrm{HH}_0(A)</code> is the universal trace.</em></p>
+</li>
+<li>
+<p><em>For a unit <code class="language-math math-inline">u \in A</code> and any <code class="language-math math-inline">w \in A</code>, every trace satisfies <code class="language-math math-inline">t(u w u^{-1}) = t(w)</code>.</em></p>
+</li>
+<li>
+<p><em>Let <code class="language-math math-inline">\Omega = \sum_i e_i \otimes e_i \in R^n \otimes R^n</code>. For every
+<code class="language-math math-inline">X \in M_n(R)</code>,</em></p>
+<pre><code class="language-math math-display">  (X \otimes 1)\,\Omega = (1 \otimes X^{\mathsf T})\,\Omega,
+  \qquad
+  \langle \Omega, (X \otimes 1)\,\Omega \rangle = \mathrm{tr}\,X .</code></pre>
+</li>
+</ol>
+<p><strong>Proof.</strong> (1) A trace vanishes on each generator <code class="language-math math-inline">xy - yx</code> of <code class="language-math math-inline">[A, A]</code>, so by linearity it
+vanishes on <code class="language-math math-inline">[A, A]</code>; this gives the reverse direction. The quotient map
+<code class="language-math math-inline">A \to A/[A, A]</code> is itself a trace, because <code class="language-math math-inline">xy - yx \in [A, A]</code>. Applying the hypothesis to it
+gives <code class="language-math math-inline">a - b \in [A, A]</code>. (2) <code class="language-math math-inline">u w u^{-1} - w = (uw)u^{-1} - u^{-1}(uw)</code> is a commutator, so (1)
+applies. (3) Both sides of the first identity have <code class="language-math math-inline">(i, j)</code> entry <code class="language-math math-inline">X_{ij}</code>, and
+<code class="language-math math-inline">\langle \Omega, (X \otimes 1)\Omega \rangle = \sum_i X_{ii}</code>. <code class="language-math math-inline">\square</code></p>
+<p>In the braid setting, <code class="language-math math-inline">A = H_n(q)</code> and the closure of a braid word is a trace on <code class="language-math math-inline">A</code>
+(<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Markov trace</a>). Item (1) says what a closure cannot see. The
+relation <code class="language-math math-inline">a \sim b \iff a - b \in [A, A]</code> is exactly the fibre of the map to
+<a href="../../../../../en/quantum-observable-universe/#def:hochschild-homology">Hochschild homology</a> <code class="language-math math-inline">\mathrm{HH}_0</code>. Item (3) is the form closure
+takes on a matrix algebra: the coevaluation prepares <code class="language-math math-inline">\Omega</code>, the evaluation projects onto it.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/closure-unseen-subword.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/closure-unseen-subword.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prop:closure-unseen-subword</dd>

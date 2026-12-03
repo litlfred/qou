@@ -36,11 +36,50 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-color-elliptic/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>prop:color-elliptic</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-color-elliptic</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:color-elliptic">en/quantum-observable-universe/#prop:color-elliptic</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.3.32</span> <strong>Color cubic and its elliptic curves.</strong> Let <code class="language-math math-inline">z=x_0/x_1\in\mathbb{P}^1(\mathbb{C})</code> be the projective spacetime ratio (<a href="../../../../../en/quantum-observable-universe/#rem:braid-group-action">braid group action</a>(i)). Let <code class="language-math math-inline">h_3</code> be the complete homogeneous symmetric cubic in three variables. On <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a> each color coordinate <code class="language-math math-inline">x_i</code>, <code class="language-math math-inline">i\in\{2,3,4\}</code>, satisfies <code class="language-math math-inline">h_3(x_i,x_0,x_1)=0</code>. In the chart <code class="language-math math-inline">x_1\neq0</code>, with color variable <code class="language-math math-inline">X=x_i/x_1</code>, this is the cubic</p>
+<p><a id="eq:color-elliptic"></a></p>
+<pre><code class="language-math math-display">X^3+(z+1)X^2+(z^2+z+1)X+(z^3+z^2+z+1)=0.</code></pre>
+<p>The variable <code class="language-math math-inline">X</code> is so named because the geometry of the fibre is a weave of colorful twisted tubes with fractal boundary structure, capturing color, chirality, and rigidity. For fixed <code class="language-math math-inline">z</code> the cubic has three roots, <code class="language-math math-inline">x_2/x_1</code>, <code class="language-math math-inline">x_3/x_1</code> and <code class="language-math math-inline">x_4/x_1</code>, so the color fibre over <code class="language-math math-inline">z</code> consists of three points. Two elliptic curves arise from the cubic.</p>
+<ol>
+<li><strong>The color curve.</strong> As <code class="language-math math-inline">z</code> varies, the cubic cuts out a single curve. Its projective closure <code class="language-math math-inline">\mathcal{E}_{\mathrm{col}}=\{h_3(X,z,w)=0\}\subset\mathbb{P}^2(\mathbb{C})</code> is a smooth plane cubic, hence of genus <code class="language-math math-inline">1</code>, with a single <code class="language-math math-inline">j</code>-invariant. It is birational to the Weierstrass curve <code class="language-math math-inline">y^2+xy+y=x^3-x-2</code>, whose Cremona label is 50a1; the birational map and its inverse are given by explicit rational formulas. The projection <code class="language-math math-inline">[X:z:w]\mapsto[z:w]</code> exhibits it as a threefold cover of <code class="language-math math-inline">\mathbb{P}^1(\mathbb{C})</code>, branched over the six zeros of the binary sextic <code class="language-math math-inline">D(z,w)=16z^6+24z^5w+35z^4w^2+50z^3w^3+35z^2w^4+24zw^5+16w^6</code>. The discriminant of the cubic in <code class="language-math math-inline">X</code> is <code class="language-math math-inline">-D(z,1)</code>. The point <code class="language-math math-inline">z=\infty</code> is not a branch point, since <code class="language-math math-inline">D(1,0)=16</code>.</li>
+<li><strong>The fibrewise curves.</strong> For each <code class="language-math math-inline">z</code> with <code class="language-math math-inline">D(z,1)\neq0</code>, the double cover <code class="language-math math-inline">\mathcal{E}_z\colon y^2=F(X,z)</code> of the <code class="language-math math-inline">X</code>-line, branched over the three roots and <code class="language-math math-inline">\infty</code>, is an elliptic curve. Here <code class="language-math math-inline">F(X,z)</code> is the left side of the cubic. Its <code class="language-math math-inline">j</code>-invariant varies as a rational function of <code class="language-math math-inline">z</code>, and <code class="language-math math-inline">\mathcal{E}_z</code> degenerates at the six zeros of <code class="language-math math-inline">D</code>. The monodromy of <code class="language-math math-inline">\mathcal{E}_z</code> around these singular fibres recovers the holonomy generators <code class="language-math math-inline">H_1,H_2</code> of <a href="../../../../../en/quantum-observable-universe/#rem:holonomy-trefoil">holonomy of trefoil</a>.</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/color-elliptic.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/color-elliptic.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prop:color-elliptic</dd>

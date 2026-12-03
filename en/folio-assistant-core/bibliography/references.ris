@@ -1425,6 +1425,20 @@ DO  - 10.2969/jmsj/04840789
 UR  - https://doi.org/10.2969/jmsj/04840789
 ER  - 
 
+TY  - JOUR
+ID  - arinkin-gaitsgory2015
+AU  - Arinkin, Dima
+AU  - Gaitsgory, Dennis
+TI  - Singular support of coherent sheaves and the geometric Langlands conjecture
+T2  - Selecta Mathematica (N.S.)
+PY  - 2015
+DA  - 2015
+VL  - 21
+SP  - 1
+EP  - 199
+UR  - https://arxiv.org/abs/1201.6343
+ER  - 
+
 TY  - GEN
 ID  - arxiv-2601.22554v1.r1
 TI  - Aristotle: IMO-Level Automated Theorem Proving
@@ -4533,6 +4547,21 @@ SP  - 65
 EP  - 90
 DO  - 10.1007/s10107-011-0487-6
 UR  - https://doi.org/10.1007/s10107-011-0487-6
+ER  - 
+
+TY  - JOUR
+ID  - bohm1952
+AU  - Bohm, David
+TI  - A Suggested Interpretation of the Quantum Theory in Terms of "Hidden" Variables. I
+T2  - Physical Review
+PY  - 1952
+DA  - 1952
+VL  - 85
+IS  - 2
+SP  - 166
+EP  - 179
+DO  - 10.1103/PhysRev.85.166
+UR  - https://doi.org/10.1103/PhysRev.85.166
 ER  - 
 
 TY  - JOUR
@@ -11730,6 +11759,16 @@ SP  - 239
 EP  - 403
 DO  - 10.1016/j.aim.2012.09.027
 UR  - https://arxiv.org/abs/0907.3987
+ER  - 
+
+TY  - JOUR
+ID  - gaitsgory-raskin2024-glc1
+AU  - Gaitsgory, Dennis
+AU  - Raskin, Sam
+TI  - Proof of the geometric Langlands conjecture I: construction of the functor
+PY  - 2024
+DA  - 2024
+UR  - https://arxiv.org/abs/2405.03599
 ER  - 
 
 TY  - JOUR
@@ -19270,6 +19309,15 @@ PY  - 2005
 DA  - 2005
 PB  - University of Arizona
 UR  - http://hdl.handle.net/10150/193802
+ER  - 
+
+TY  - ELEC
+ID  - litlfred-mathlib4
+AU  - Leitner, Frederick Carl
+TI  - litlfred/mathlib4: a fork of Mathlib for the QOU Mathlib contributions and their narrative
+PY  - 2026
+DA  - 2026
+UR  - https://github.com/litlfred/mathlib4
 ER  - 
 
 TY  - JOUR
@@ -28475,6 +28523,20 @@ DO  - 10.1145/3372885.3373824
 UR  - https://doi.org/10.1145/3372885.3373824
 ER  - 
 
+TY  - CPAPER
+ID  - mathlib2020
+AU  - The mathlib Community
+TI  - The Lean mathematical library
+T2  - Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)
+PY  - 2020
+DA  - 2020
+PB  - Association for Computing Machinery
+SP  - 367
+EP  - 381
+DO  - 10.1145/3372885.3373824
+UR  - https://github.com/leanprover-community/mathlib4
+ER  - 
+
 TY  - GEN
 ID  - tlcat
 TI  - The Temperley-Lieb Category
@@ -28666,6 +28728,23 @@ AU  - Tierz, Miguel
 TI  - Edge universality in Floquet sideband spectra
 UR  - https://arxiv.org/abs/2604.05244
 AB  - We show that, for non-interacting fermions under a monochromatic phase drive (Tien– Gordon regime), the outgoing sideband occupations at a sharp Fermi edge are governed by the discrete Bessel kernel—an exact result at any drive amplitude A. In the large-amplitude regime the edge of this kernel converges, on the A1/3 scale, to the Airy kernel of random matrix theory. This universality has a direct transport consequence: the deficit of the photo-assisted shot-noise slope from its high-bias plateau collapses onto the Airy-kernel diagonal. The deriva- tion rests on a bridge between the linear detection chain and the Floquet scattering matrix: commensurate gating isolates a single coherence-order block of the one-body correlator. We identify the crossover temperature below which the Airy scaling is sharp, extend the analysis to biased two-terminal occupations, and argue that multi-tone drives make Pearcey-kernel cusps accessible in Floquet–Sambe space.
+ER  - 
+
+TY  - JOUR
+ID  - codata2018
+AU  - Tiesinga, Eite
+AU  - Mohr, Peter J.
+AU  - Newell, David B.
+AU  - Taylor, Barry N.
+TI  - CODATA recommended values of the fundamental physical constants: 2018
+T2  - Reviews of Modern Physics
+PY  - 2021
+DA  - 2021
+VL  - 93
+IS  - 2
+SP  - 025010
+DO  - 10.1103/RevModPhys.93.025010
+UR  - https://doi.org/10.1103/RevModPhys.93.025010
 ER  - 
 
 TY  - CPAPER

@@ -49,11 +49,53 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-reeb-turing-completeness/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:reeb-turing-completeness</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-reeb-turing-completeness</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:reeb-turing-completeness">en/quantum-observable-universe/#rem:reeb-turing-completeness</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Universal computation in 3D contact geometry: Cardona–Miranda–Peralta-Salas–Presas.</strong> The QOU asserts that universal computation is native to the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a>. Cardona, Miranda, Peralta-Salas, and Presas prove a corresponding classical result for steady Euler flows on closed Riemannian 3-manifolds.</p>
+<p><strong>The classical result.</strong>
+A conformal change of metric maps any non-vanishing steady Euler field to the Reeb vector field <code class="language-math math-inline">R_\alpha</code> of a contact form. Cardona et al. construct a Reeb field whose first-return map simulates an arbitrary Turing machine, rendering its long-term trajectory problem strictly undecidable.</p>
+<p><strong>Translation to the QOU.</strong>
+The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-reeb-derivation">categorical Reeb derivation</a> <code class="language-math math-inline">\xi_q</code> generates a flow whose horizontal projection yields exactly this contact Reeb vector field. This flow guarantees universal computation via three structural identifications.</p>
+<p>First, Reeb flow acts as the internal clock. The clock driving the universe is simultaneously a universal computer.
+Second, the first-return map functions as a Toffoli action. The horizontal distribution carries the computational tape, and one Reeb period implements exactly one Toffoli gate.
+Third, undecidability establishes an observational horizon. No finite QOU observer can predict arbitrary orbits or resolve every section of <code class="language-math math-inline">\mathcal{S}</code>.</p>
+<p><strong>Consequences for the QOU.</strong>
+The Reeb derivation is a rigorous geometric flow. Universal computation is native to every contact 3-manifold possessing sufficient periodic-orbit structure. The QOU inherits this. Tao's hydrodynamic universality program mirrors this conclusion.</p>
+<p><strong>Location of the conjectural part.</strong>
+The Cardona et al. result establishes universality at a fixed classical metric. The QOU extends this geometrically: universality survives the <code class="language-math math-inline">q</code>-deformation of the ambient space. It is conjectured that the continuous parameter family <code class="language-math math-inline">q \in (1, \infty)</code> supports a continuous family of universal Reeb flows, with discrete roots-of-unity specializations recovering the universal quantum computer. Thus, while the <code class="language-math math-inline">q=1</code> limit stands as a classical theorem, its <code class="language-math math-inline">q</code>-deformed lift to arbitrary aether parameters remains conjectural.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/reeb-turing-completeness.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/reeb-turing-completeness.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:reeb-turing-completeness</dd>

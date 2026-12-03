@@ -39,11 +39,73 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/ex-single-magic-O18-diagram/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>ex:single-magic-O18-diagram</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/ex-single-magic-O18-diagram</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#ex:single-magic-O18-diagram">en/quantum-observable-universe/#ex:single-magic-O18-diagram</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Example</span> <strong>Single-magic illustration: <code class="language-math math-inline">^{18}\mathrm{O}</code> at <code class="language-math math-inline">Z = 8</code>, <code class="language-math math-inline">N = 10</code>.</strong> The isotope <code class="language-math math-inline">^{18}\mathrm{O}</code> (<code class="language-math math-inline">Z = 8</code>, <code class="language-math math-inline">N = 10</code>, <code class="language-math math-inline">A = 18</code>) is the canonical single-magic test case. The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> count <code class="language-math math-inline">Z = 8 \in \mathfrak{M}</code> is saturated, but the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> count <code class="language-math math-inline">N = 10 \notin \mathfrak{M}</code> is not. This example illustrates the partition-level diagrammatic content of the double-magic LR-fusion conjecture (<a href="../../../../../en/quantum-observable-universe/#conj:diagrammatic-double-magic-lr-fusion">Conjecture (diagrammatic double-magic): LR-fusion rigidity at <code class="language-math math-inline">Z, N \in \mathfrak{M}</code></a>) in the regime where exactly one block is saturated. The <code class="language-math math-inline">\kappa</code>-leakage through the non-saturated <code class="language-math math-inline">N</code>-block accounts for the binding-energy tail beyond the saturated <code class="language-math math-inline">Z = 8</code> contribution.</p>
+<h2><code class="language-math math-inline">Z</code>-block (saturated)</h2>
+<p>The proton count <code class="language-math math-inline">Z = 8</code> is magic. By <a href="../../../../../en/mass-endomorphism/categorical-neutrality-saturated-shells.md">Categorical neutrality of saturated shells: full-twist identity action on <code class="language-math math-inline">\Phi_n</code> at magic <code class="language-math math-inline">n</code></a>, the categorical mass at level <code class="language-math math-inline">8</code> is supported on a single self-conjugate partition. The relevant partition is</p>
+<pre><code class="language-math math-display">  \lambda_{Z=8} \;=\; (3, 2, 2, 1) \;=\; \lambda_{Z=8}'.</code></pre>
+<p>The content sum is <code class="language-math math-inline">c(\lambda_{Z=8}) = 0</code>. The Young diagram is symmetric under transposition:</p>
+<pre><code class="language-math math-display">■ ■ ■
+  ■ ■
+  ■ ■
+  ■</code></pre>
+<p>The full-twist <code class="language-math math-inline">\Delta_8^2</code> acts on <code class="language-math math-inline">V_{\lambda_{Z=8}}</code> by <code class="language-math math-inline">q^{c(\lambda_{Z=8})} = q^0 = 1</code>. The action is trivial, as the saturated-shell conjecture demands.</p>
+<h2><code class="language-math math-inline">N</code>-block (frayed)</h2>
+<p>The neutron count <code class="language-math math-inline">N = 10</code> is not magic. The categorical mass at level <code class="language-math math-inline">10</code> is not concentrated on a single self-conjugate partition. Instead, the Wedderburn support spreads over multiple non-self-conjugate <code class="language-math math-inline">\mu \vdash 10</code>. Each contributes a non-trivial full-twist eigenvalue <code class="language-math math-inline">q^{c(\mu)} \neq 1</code>. The neutron block is frayed. Its support on Young's lattice forms a thicket of competing partitions rather than a single self-conjugate diagram.</p>
+<p>A representative non-self-conjugate partition is</p>
+<pre><code class="language-math math-display">  \mu = (5, 3, 2) \quad\text{vs.}\quad \mu' = (3, 3, 2, 1, 1).</code></pre>
+<p>These two partitions of <code class="language-math math-inline">10</code> differ in shape and contribute independently to <code class="language-math math-inline">\Phi_{10}</code>.</p>
+<h2>LR fusion at <code class="language-math math-inline">A = 18</code></h2>
+<p>The LR fusion <code class="language-math math-inline">V_{\lambda_{Z=8}} \otimes V_\mu(N=10)</code> does not collapse to a single <code class="language-math math-inline">\nu</code>. The non-self-conjugacy of <code class="language-math math-inline">\mu</code> on the <code class="language-math math-inline">N</code> side propagates through the LR rule (<a href="../../../../../en/quantum-observable-universe/#conj:diagrammatic-double-magic-lr-fusion">Conjecture (diagrammatic double-magic): LR-fusion rigidity at <code class="language-math math-inline">Z, N \in \mathfrak{M}</code></a>) to produce a sum</p>
+<pre><code class="language-math math-display">  V_{\lambda_{Z=8}} \otimes V_{\mu(N=10)}
+  \;\cong\;
+  \bigoplus_{\nu \vdash 18}
+    c^\nu_{\lambda_{Z=8}, \mu} \, V_\nu.</code></pre>
+<p>The sum contains multiple non-zero <code class="language-math math-inline">c^\nu</code>. The spread over <code class="language-math math-inline">\nu</code>—the non-zero off-diagonal LR coefficients—constitutes the <code class="language-math math-inline">\kappa</code>-leakage. This is binding-energy capacity that the saturated <code class="language-math math-inline">Z = 8</code> side cannot absorb, and that the frayed <code class="language-math math-inline">N = 10</code> side carries.</p>
+<h2>Diagram content</h2>
+<p>The diagrammatic illustration in this example block is schematically:</p>
+<ul>
+<li><strong>Left half.</strong> The symmetric <code class="language-math math-inline">\lambda_{Z=8} = (3,2,2,1)</code> Young diagram, marked as "self-conjugate, full-twist trivial, saturated".</li>
+<li><strong>Right half.</strong> A fragment of Young's lattice between <code class="language-math math-inline">\mu = (5,3,2)</code> and <code class="language-math math-inline">\mu' = (3,3,2,1,1)</code>, with edges marking the Pieri / branching arrows, marked as "frayed, full-twist non-trivial, non-saturated".</li>
+<li><strong>Centre.</strong> The LR-fusion arrow producing a spread over <code class="language-math math-inline">\nu</code> rather than a single <code class="language-math math-inline">\nu_{ZN}</code>. The width of the spread gives the algebraic content of <code class="language-math math-inline">\kappa</code>-leakage.</li>
+</ul>
+<h2>Empirical match</h2>
+<p>The empirical <code class="language-math math-inline">^{18}\mathrm{O}</code> binding curve sits between <code class="language-math math-inline">^{16}\mathrm{O}</code> (double-magic, exceptionally bound) and <code class="language-math math-inline">^{20}\mathrm{O}</code> (binding falls off as <code class="language-math math-inline">N</code> moves further from <code class="language-math math-inline">8</code>). The single-magic spread predicted here (a saturated <code class="language-math math-inline">Z</code> contribution plus a frayed <code class="language-math math-inline">N</code> contribution with <code class="language-math math-inline">\kappa</code>-leakage) matches the observed binding energy within the multi-term BW residual.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/single-magic-O18-diagram.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/single-magic-O18-diagram.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Example</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>ex:single-magic-O18-diagram</dd>

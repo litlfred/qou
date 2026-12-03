@@ -42,11 +42,52 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-poisson-hkr-connection/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:poisson-hkr-connection</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-poisson-hkr-connection</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:poisson-hkr-connection">en/quantum-observable-universe/#rem:poisson-hkr-connection</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark I.1.52</span> <strong>HKR and skew-Poisson integration.</strong> The <a href="../../../../../en/quantum-observable-universe/#def:poisson-object">internal Poisson object</a> makes explicit a structure implicit in the deformation theory. Over <code class="language-math math-inline">\mathbf{C} = \mathrm{Mod}(\mathbb{F}_p)</code> with <code class="language-math math-inline">A = \mathcal{O}(H)</code>, the analogous structure is the Poisson structure of the skew-Poisson integration theorem, stated in the chapter on models of quantum observable universes.</p>
+<p><strong>From Hochschild to bivectors.</strong> The first-order deformation <code class="language-math math-inline">\phi_1 \in HH^2(A, A)</code> of the Frobenius--Hopf algebra <code class="language-math math-inline">A</code> maps under the Hochschild--Kostant--Rosenberg isomorphism to a bivector field:</p>
+<pre><code class="language-math math-display">\mathrm{HKR} \colon HH^2(A, A)
+\xrightarrow{ \sim }
+\Gamma\!\bigl(\Lambda^2 T_A\bigr)
+= 
+\mathrm{Hom}_{\mathbf{C}}\!\bigl(\mathbf{1},
+  \Lambda^2(\Omega^1(A)^{\vee})\bigr).</code></pre>
+<p>The image <code class="language-math math-inline">\pi := \mathrm{HKR}(\phi_1)</code> is a global section of the bivector object <code class="language-math math-inline">\Pi</code>. The Jacobi identity on <code class="language-math math-inline">\pi</code> corresponds to the Maurer--Cartan equation <code class="language-math math-inline">[\phi_1, \phi_1] = 0</code>.</p>
+<p><strong>Internal vs. external.</strong> The classical approach defines the Poisson bracket by passing through <code class="language-math math-inline">\tau</code> to the vector-space level and invoking HKR. The internal definition avoids this detour. The bivector <code class="language-math math-inline">\pi \colon \mathbf{1} \to \Pi</code> and the contraction live entirely inside <code class="language-math math-inline">\mathbf{C}</code>.</p>
+<p><strong>Model: skew-Poisson integration.</strong> When <code class="language-math math-inline">\mathbf{C} = \mathrm{Mod}(\mathbb{F}_p)</code> and <code class="language-math math-inline">A = \mathcal{O}(H)</code>, the comparison is with the Poisson structure of the skew-Poisson integration theorem: a bracket on a splay of one-dimensional distribution algebras that vanishes on each factor and is strongly filtered. Whether it is a specialisation of the internal Poisson object is not shown here. The integration theorem builds a non-commutative formal group over the field <code class="language-math math-inline">\mathbb{F}_p</code> itself; it does not lift to <code class="language-math math-inline">\mathbb{Z}_p</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/poisson-hkr-connection.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/poisson-hkr-connection.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:poisson-hkr-connection</dd>

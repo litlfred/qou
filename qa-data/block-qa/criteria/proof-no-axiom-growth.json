@@ -1,0 +1,11 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-no-axiom-growth",
+ "family": "proof-integrity",
+ "commit": "bdd78eb983c131058b562750810725de29820bac",
+ "counts": {},
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 742
+ }
+}

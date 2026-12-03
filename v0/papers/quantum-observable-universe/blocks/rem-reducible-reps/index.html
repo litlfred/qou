@@ -37,11 +37,44 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-reducible-reps/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>rem:reducible-reps</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-reducible-reps</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:reducible-reps">en/quantum-observable-universe/#rem:reducible-reps</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Reducible representations and fixed points.</strong> When a representation <code class="language-math math-inline">\rho\colon\pi_1(\mathbb{P}^1(\mathbb{C})\setminus K)\to\mathrm{PSL}(2,\mathbb{C})</code> is reducible, all generators fix the same point on <code class="language-math math-inline">\mathbb{P}^1(\mathbb{C})</code>. They are simultaneously conjugate to upper-triangular matrices, acting as rotations around a common axis. Categorically, this corresponds to the abelianisation of the knot group.</p>
+<p>The PBW filtration on <code class="language-math math-inline">\mathcal{U}_q(\mathfrak{su}(2))</code> equips the associated graded algebra <code class="language-math math-inline">\mathrm{gr}\mathcal{U}_q</code> with a commutative product. Over a field with <code class="language-math math-inline">q \neq 0</code> and <code class="language-math math-inline">q^2 \neq 1</code>, the overlaps of the <code class="language-math math-inline">q</code>-Serre rewriting rules all resolve, so the normal forms <code class="language-math math-inline">F^{c}E^{a}K^{n}</code> (<code class="language-math math-inline">c, a \in \mathbb{N}</code>, <code class="language-math math-inline">n \in \mathbb{Z}</code>) are a basis of <code class="language-math math-inline">\mathcal{U}_q</code>, with the same index set for every such <code class="language-math math-inline">q</code>. When <code class="language-math math-inline">q</code> is not a root of unity they agree with the Lusztig divided-power monomials <code class="language-math math-inline">F^{(c)}E^{(a)}K^{n}</code> up to the nonzero scalars <code class="language-math math-inline">[a]_q!\,[c]_q!</code>; at a root of unity they do not. That <code class="language-math math-inline">\mathcal{U}_q</code> is a flat deformation of <code class="language-math math-inline">\mathrm{gr}\,\mathcal{U}_q</code> over the ring of the parameter does not follow from this, since the basis theorem holds for each value of <code class="language-math math-inline">q</code> separately. A positive-characteristic analogue is the integration theorem: over a field of characteristic <code class="language-math math-inline">p</code>, the quotient of a free product of one-dimensional distribution algebras by the relations <code class="language-math math-inline">fg - gf - \pi(f,g)</code> has a PBW basis by a Gröbner basis argument, and strong multiplicativity of <code class="language-math math-inline">\pi</code> is the condition for the comultiplication to descend to that quotient. That theorem concerns formal groups over the field itself, not lifts.</p>
+<p>When the representation <code class="language-math math-inline">\rho</code> is reducible, all monomials in the Groebner--Shirshov basis reduce to the abelian Cartan subalgebra. Passing to irreducible <code class="language-math math-inline">\rho</code> activates the off-diagonal generators <code class="language-math math-inline">E_\pm</code>, whose normal-form monomials generate the full non-commutative algebra.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/reducible-reps.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/reducible-reps.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>rem:reducible-reps</dd>

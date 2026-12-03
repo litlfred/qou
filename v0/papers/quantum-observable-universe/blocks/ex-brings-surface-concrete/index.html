@@ -37,11 +37,50 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/ex-brings-surface-concrete/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>ex:brings-surface-concrete</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/ex-brings-surface-concrete</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#ex:brings-surface-concrete">en/quantum-observable-universe/#ex:brings-surface-concrete</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Example II.3.11</span> <strong>Bring's surface as a concrete genus-4 curve.</strong> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a> <code class="language-math math-inline">\Sigma_4</code> is the projective curve in <code class="language-math math-inline">\mathbb{CP}^4</code> defined by three equations:</p>
+<pre><code class="language-math math-display">  x_1 + x_2 + x_3 + x_4 + x_5 = 0</code></pre>
+<pre><code class="language-math math-display">  x_1^2 + x_2^2 + x_3^2 + x_4^2 + x_5^2 = 0</code></pre>
+<pre><code class="language-math math-display">  x_1^3 + x_2^3 + x_3^3 + x_4^3 + x_5^3 = 0</code></pre>
+<p>This is a smooth curve of genus 4, yielding <code class="language-math math-inline">\chi = 2 - 2g = 2 - 8 = -6</code>. Its automorphism group is <code class="language-math math-inline">S_5</code>, acting by permutations of the five coordinates.</p>
+<p><strong>Genus 4.</strong> The lifting obstructions require only <code class="language-math math-inline">g \geq 1</code>; the value <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0) = -6</code> comes from the six-branch-point count of the geometric descent. Riemann–Roch for the rank-2 bundle <code class="language-math math-inline">V</code> over the base curve converts it: <code class="language-math math-inline">\chi(V) = \deg(V) + \mathrm{rank}(V)(1-g) = 0 + 2(1-g)</code>, so <code class="language-math math-inline">\chi(V) = -6</code> yields <code class="language-math math-inline">g = 4</code>.</p>
+<p><strong>Minimality of Bring's surface.</strong> Among all genus-4 curves, Bring's surface is the <strong>terminal object</strong>. It has the largest automorphism group (<code class="language-math math-inline">S_5</code> has order 120), and any other genus-4 QOU maps to it. This establishes the Descartes theorem.</p>
+<p><strong>Concrete coordinates.</strong> Pick the affine patch <code class="language-math math-inline">x_5 = 1</code>. Then <code class="language-math math-inline">x_4 = -(x_1+x_2+x_3+1)</code> and the remaining two equations define a curve in <code class="language-math math-inline">\mathbb{C}^3</code>. At <code class="language-math math-inline">(x_1,x_2,x_3,x_4,x_5) = (1, \zeta, \zeta^2, \zeta^3, \zeta^4)</code> where <code class="language-math math-inline">\zeta = e^{2\pi i/5}</code>, all three power sums vanish.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/brings-surface-example.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/brings-surface-example.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Example</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>ex:brings-surface-concrete</dd>

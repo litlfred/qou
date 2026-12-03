@@ -2101,6 +2101,23 @@
       "dcterms:identifier": "https://doi.org/10.2969/jmsj/04840789"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arinkin-gaitsgory2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Singular support of coherent sheaves and the geometric Langlands conjecture",
+      "dcterms:creator": [
+        "Arinkin, Dima",
+        "Gaitsgory, Dennis"
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Selecta Mathematica (N.S.)",
+      "bibo:volume": "21",
+      "bibo:pages": "1-199",
+      "dcterms:identifier": "https://arxiv.org/abs/1201.6343"
+    },
+    {
       "@id": "https://litlfred.github.io/folio-assistant-sci/v0/references/arxiv-2601.22554v1.r1",
       "@type": [
         "fabio:Work",
@@ -6428,6 +6445,24 @@
       "bibo:pages": "65-90",
       "bibo:doi": "10.1007/s10107-011-0487-6",
       "dcterms:identifier": "https://doi.org/10.1007/s10107-011-0487-6"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bohm1952",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A Suggested Interpretation of the Quantum Theory in Terms of \"Hidden\" Variables. I",
+      "dcterms:creator": [
+        "Bohm, David"
+      ],
+      "dcterms:issued": "1952",
+      "dcterms:isPartOf": "Physical Review",
+      "bibo:volume": "85",
+      "bibo:issue": "2",
+      "bibo:pages": "166-179",
+      "bibo:doi": "10.1103/PhysRev.85.166",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRev.85.166"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bohm-nill-szlachanyi1999-weak-hopf",
@@ -16455,6 +16490,20 @@
       "bibo:pages": "239-403",
       "bibo:doi": "10.1016/j.aim.2012.09.027",
       "dcterms:identifier": "https://arxiv.org/abs/0907.3987"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/gaitsgory-raskin2024-glc1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Proof of the geometric Langlands conjecture I: construction of the functor",
+      "dcterms:creator": [
+        "Gaitsgory, Dennis",
+        "Raskin, Sam"
+      ],
+      "dcterms:issued": "2024",
+      "dcterms:identifier": "https://arxiv.org/abs/2405.03599"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/galindo-gallego-morales2026",
@@ -26985,6 +27034,19 @@
       "dcterms:issued": "2005",
       "dcterms:publisher": "University of Arizona",
       "dcterms:identifier": "http://hdl.handle.net/10150/193802"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/litlfred-mathlib4",
+      "@type": [
+        "fabio:Work",
+        "bibo:Webpage"
+      ],
+      "dcterms:title": "litlfred/mathlib4: a fork of Mathlib for the QOU Mathlib contributions and their narrative",
+      "dcterms:creator": [
+        "Leitner, Frederick Carl"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:identifier": "https://github.com/litlfred/mathlib4"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/lenstra1983",
@@ -40249,6 +40311,23 @@
       "dcterms:source": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/arxiv-2601.22554v1/sections/sec-012-limitations.md"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/mathlib2020",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The Lean mathematical library",
+      "dcterms:creator": [
+        "The mathlib Community"
+      ],
+      "dcterms:issued": "2020",
+      "dcterms:publisher": "Association for Computing Machinery",
+      "dcterms:isPartOf": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)",
+      "bibo:pages": "367-381",
+      "bibo:doi": "10.1145/3372885.3373824",
+      "dcterms:identifier": "https://github.com/leanprover-community/mathlib4"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/tlcat",
       "@type": [
         "fabio:Work",
@@ -40574,6 +40653,27 @@
       "dcterms:abstract": "We show that, for non-interacting fermions under a monochromatic phase drive (Tien– Gordon regime), the outgoing sideband occupations at a sharp Fermi edge are governed by the discrete Bessel kernel—an exact result at any drive amplitude A. In the large-amplitude regime the edge of this kernel converges, on the A1/3 scale, to the Airy kernel of random matrix theory. This universality has a direct transport consequence: the deficit of the photo-assisted shot-noise slope from its high-bias plateau collapses onto the Airy-kernel diagonal. The deriva- tion rests on a bridge between the linear detection chain and the Floquet scattering matrix: commensurate gating isolates a single coherence-order block of the one-body correlator. We identify the crossover temperature below which the Airy scaling is sharp, extend the analysis to biased two-terminal occupations, and argue that multi-tone drives make Pearcey-kernel cusps accessible in Floquet–Sambe space.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2604.05244v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2604.05244v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/codata2018",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "CODATA recommended values of the fundamental physical constants: 2018",
+      "dcterms:creator": [
+        "Tiesinga, Eite",
+        "Mohr, Peter J.",
+        "Newell, David B.",
+        "Taylor, Barry N."
+      ],
+      "dcterms:issued": "2021",
+      "dcterms:isPartOf": "Reviews of Modern Physics",
+      "bibo:volume": "93",
+      "bibo:issue": "2",
+      "bibo:pages": "025010",
+      "bibo:doi": "10.1103/RevModPhys.93.025010",
+      "dcterms:identifier": "https://doi.org/10.1103/RevModPhys.93.025010"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/tits1969",

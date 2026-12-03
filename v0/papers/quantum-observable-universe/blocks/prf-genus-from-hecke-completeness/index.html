@@ -30,11 +30,82 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-genus-from-hecke-completeness/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>prf:genus-from-hecke-completeness</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-genus-from-hecke-completeness</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:genus-from-hecke-completeness">en/quantum-observable-universe/#prf:genus-from-hecke-completeness</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of genus from Hecke completeness.</strong> The braiding on <code class="language-math math-inline">V_1^{\otimes n}</code> in <code class="language-math math-inline">\mathrm{Rep}(\mathrm{SU}_q(2))</code> gives <code class="language-math math-inline">H_n(q)</code>. For <code class="language-math math-inline">n = 2</code>: <code class="language-math math-inline">2</code> irreps. For <code class="language-math math-inline">n = 3</code>: <code class="language-math math-inline">3</code> irreps. For <code class="language-math math-inline">n \geq 4</code>: the embeddability constraint <code class="language-math math-inline">(m-1)(s-1) \leq 2g</code> with <code class="language-math math-inline">m \geq 4</code>, <code class="language-math math-inline">m &#x3C; s</code>, <code class="language-math math-inline">\gcd(m,s) = 1</code> contributes no new torus knots at genus <code class="language-math math-inline">g \leq 5</code> beyond <code class="language-math math-inline">T_{3,4}</code> (which equals <code class="language-math math-inline">T_{4,3}</code>). So the relevant Iwahori--Hecke algebra is <code class="language-math math-inline">H_2(q) \oplus H_3(q)</code>, with <code class="language-math math-inline">5</code> irreps total.</p>
+<p>A torus knot <code class="language-math math-inline">T_{r,s}</code> with <code class="language-math math-inline">\gcd(r,s) = 1</code> has Seifert genus <code class="language-math math-inline">(r-1)(s-1)/2</code>, so <code class="language-math math-inline">T_{2,s}</code> has genus <code class="language-math math-inline">(s-1)/2</code> for odd <code class="language-math math-inline">s</code> and <code class="language-math math-inline">T_{3,s}</code> has genus <code class="language-math math-inline">s-1</code> for <code class="language-math math-inline">s</code> prime to <code class="language-math math-inline">3</code>. Counting those of genus at most <code class="language-math math-inline">g</code>:</p>
+<table>
+<thead>
+<tr>
+<th align="center"><code class="language-math math-inline">g</code></th>
+<th align="left">from <code class="language-math math-inline">r = 2</code></th>
+<th align="left">from <code class="language-math math-inline">r = 3</code></th>
+<th align="center"><code class="language-math math-inline">N(g)</code></th>
+<th align="center"><code class="language-math math-inline">\geq 5</code>?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><code class="language-math math-inline">2</code></td>
+<td align="left"><code class="language-math math-inline">T_{2,3}, T_{2,5}</code></td>
+<td align="left">---</td>
+<td align="center"><code class="language-math math-inline">2</code></td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">3</code></td>
+<td align="left"><code class="language-math math-inline">+\,T_{2,7}</code></td>
+<td align="left"><code class="language-math math-inline">T_{3,4}</code></td>
+<td align="center"><code class="language-math math-inline">4</code></td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">4</code></td>
+<td align="left"><code class="language-math math-inline">+\,T_{2,9}</code></td>
+<td align="left"><code class="language-math math-inline">+\,T_{3,5}</code></td>
+<td align="center"><code class="language-math math-inline">6</code></td>
+<td align="center"><strong>Yes</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Since <code class="language-math math-inline">N(3) = 4 &#x3C; 5 \leq 6 = N(4)</code> and <code class="language-math math-inline">N</code> is non-decreasing, <code class="language-math math-inline">g = 4</code> is the least genus at which <code class="language-math math-inline">N(g) \geq 5</code>.</p>
+<p><strong>What this proof does not establish.</strong> It does not show that at <code class="language-math math-inline">g = 4</code> the six torus-knot evaluations span the five irreducibles, and no value of <code class="language-math math-inline">q</code> can make that true. A torus knot <code class="language-math math-inline">T_{r,s}</code> is the closure of a braid word on <code class="language-math math-inline">r</code> strands, so a row with <code class="language-math math-inline">r_i = 2</code> is supported in the two <code class="language-math math-inline">H_2(q)</code> columns and a row with <code class="language-math math-inline">r_i = 3</code> in the three <code class="language-math math-inline">H_3(q)</code> columns. The character matrix is therefore block-diagonal, and rank is additive over the blocks. At <code class="language-math math-inline">g = 4</code> the four <code class="language-math math-inline">r = 2</code> rows contribute at most <code class="language-math math-inline">2</code> (there are only two such columns) and the two <code class="language-math math-inline">r = 3</code> rows contribute at most <code class="language-math math-inline">2</code> (there are only two such rows), so</p>
+<pre><code class="language-math math-display">\mathrm{rank}(M) \leq 2 + 2 = 4 &#x3C; 5</code></pre>
+<p>independently of <code class="language-math math-inline">q</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/genus-from-hecke-completeness-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/genus-from-hecke-completeness-proof.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prf:genus-from-hecke-completeness</dd>

@@ -1455,6 +1455,32 @@
     "URL": "https://doi.org/10.2969/jmsj/04840789"
   },
   {
+    "id": "arinkin-gaitsgory2015",
+    "type": "article-journal",
+    "title": "Singular support of coherent sheaves and the geometric Langlands conjecture",
+    "author": [
+      {
+        "family": "Arinkin",
+        "given": "Dima"
+      },
+      {
+        "family": "Gaitsgory",
+        "given": "Dennis"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "container-title": "Selecta Mathematica (N.S.)",
+    "volume": "21",
+    "page": "1-199",
+    "URL": "https://arxiv.org/abs/1201.6343"
+  },
+  {
     "id": "arkani-hamed2007",
     "type": "article-journal",
     "title": "The String Landscape, Black Holes and Gravity as the Weakest Force",
@@ -5607,6 +5633,30 @@
     "DOI": "10.1007/s10107-011-0487-6",
     "URL": "https://doi.org/10.1007/s10107-011-0487-6",
     "note": "arXiv:1012.4941 [math.OC]. Crossref-verified DOI 10.1007/s10107-011-0487-6. Held at library/arxiv-1012.4941v2/. Rated supporting in the bean qou-jl8h library relevance triage (symmetry reduction for LP/ILP; relevant to the operator-selection LP)."
+  },
+  {
+    "id": "bohm1952",
+    "type": "article-journal",
+    "title": "A Suggested Interpretation of the Quantum Theory in Terms of \"Hidden\" Variables. I",
+    "author": [
+      {
+        "family": "Bohm",
+        "given": "David"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1952
+        ]
+      ]
+    },
+    "container-title": "Physical Review",
+    "volume": "85",
+    "issue": "2",
+    "page": "166-179",
+    "DOI": "10.1103/PhysRev.85.166",
+    "URL": "https://doi.org/10.1103/PhysRev.85.166"
   },
   {
     "id": "bohm-nill-szlachanyi1999-weak-hopf",
@@ -15581,6 +15631,31 @@
     "DOI": "10.1016/j.aim.2012.09.027",
     "URL": "https://arxiv.org/abs/0907.3987",
     "note": "Adv. Math. 234 (2013), 239-403; arXiv:0907.3987v2. Verified via Crossref REST API (DOI 10.1016/j.aim.2012.09.027) and arXiv e-print source (2026-11-28). Constructs WKB ideal triangulations of punctured Riemann surfaces from quadratic differentials, identifies Fock-Goncharov cluster coordinates with WKB periods, and proves flips/jugglings across BPS walls induce Kontsevich-Soibelman / dilogarithm Stokes symplectomorphisms (Sections 5-7, 11)."
+  },
+  {
+    "id": "gaitsgory-raskin2024-glc1",
+    "type": "article",
+    "title": "Proof of the geometric Langlands conjecture I: construction of the functor",
+    "author": [
+      {
+        "family": "Gaitsgory",
+        "given": "Dennis"
+      },
+      {
+        "family": "Raskin",
+        "given": "Sam"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2405.03599",
+    "number": "arXiv:2405.03599",
+    "note": "First paper of the five-paper series proving the geometric Langlands conjecture"
   },
   {
     "id": "galindo-gallego-morales2026",
@@ -27902,6 +27977,26 @@
     }
   },
   {
+    "id": "litlfred-mathlib4",
+    "type": "webpage",
+    "title": "litlfred/mathlib4: a fork of Mathlib for the QOU Mathlib contributions and their narrative",
+    "author": [
+      {
+        "family": "Leitner",
+        "given": "Frederick Carl"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/litlfred/mathlib4",
+    "note": "Knowledge-graph source for the glossary, alongside mathlib2020. The fork is where qou's Mathlib contributions are prepared and where their narrative (glossary entries, explanatory blocks) is to be written; its knowledge-graph site is staged at https://litlfred.github.io/mathlib4/. A glossary link with source `fork` in glossary-lean-links.json resolves here."
+  },
+  {
     "id": "lenstra1983",
     "type": "article-journal",
     "title": "Integer programming with a fixed number of variables",
@@ -38408,6 +38503,29 @@
     "note": "arXiv:hep-th/9712256 (held version v2, 27 Jun 1998, 25 pp). Closed formula for the H3+ (SL(2,C)/SU(2)) WZNW structure constants by the Liouville-theory method; fusion rules from canonical quantization. Journal publication (Nucl. Phys. B) not checked against the publisher record here. PDF library/arxiv-hep-th-9712256v2/."
   },
   {
+    "id": "mathlib2020",
+    "type": "paper-conference",
+    "title": "The Lean mathematical library",
+    "author": [
+      {
+        "literal": "The mathlib Community"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)",
+    "publisher": "Association for Computing Machinery",
+    "page": "367-381",
+    "DOI": "10.1145/3372885.3373824",
+    "URL": "https://github.com/leanprover-community/mathlib4",
+    "note": "Knowledge-graph source for the glossary: a glossary term whose formal definition is a Mathlib declaration links it through folio/<paper>/glossary-lean-links.json, and the link resolves at https://leanprover-community.github.io/mathlib4_docs/. Checked by scripts/glossary-coverage-qa.py."
+  },
+  {
     "id": "thiemann2007",
     "type": "book",
     "title": "Modern Canonical Quantum General Relativity",
@@ -38509,6 +38627,43 @@
     "publisher": "Princeton University lecture notes",
     "URL": "https://library.slmath.org/books/gt3m/",
     "note": "Electronic edition v1.1 (MSRI/SLMath, March 2002) of the 1978-1980 Princeton University lecture notes (Chapters 1-9, 11, 13, and index; Chapter 7 by J. W. Milnor), ingested in full at library/thurston/ (379 pp., 128 sections, 294 candidates). Establishes hyperbolic Dehn surgery, ideal-tetrahedron gluing consistency conditions (Ch. 4, §§4.1-4.5), the two-tetrahedra hyperbolic structure on the figure-eight knot complement (§3.1, §4.3), and the Lobachevsky/Bloch-Wigner ideal-simplex volume formula (Ch. 7)."
+  },
+  {
+    "id": "codata2018",
+    "type": "article-journal",
+    "title": "CODATA recommended values of the fundamental physical constants: 2018",
+    "author": [
+      {
+        "family": "Tiesinga",
+        "given": "Eite"
+      },
+      {
+        "family": "Mohr",
+        "given": "Peter J."
+      },
+      {
+        "family": "Newell",
+        "given": "David B."
+      },
+      {
+        "family": "Taylor",
+        "given": "Barry N."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "Reviews of Modern Physics",
+    "volume": "93",
+    "issue": "2",
+    "page": "025010",
+    "DOI": "10.1103/RevModPhys.93.025010",
+    "URL": "https://doi.org/10.1103/RevModPhys.93.025010",
+    "note": "Superseded by codata2022. Cited only where the text names the CODATA 2018 vintage as a comparison or a historical pin (issue #11025). DOI confirmed 2026-12-03 against the APS landing page link.aps.org/doi/10.1103/RevModPhys.93.025010 and NIST's PDF physics.nist.gov/cuu/pdf/RevModPhys.93.025010.pdf; doi.org itself is not reachable from the agent container."
   },
   {
     "id": "tits1969",

@@ -49,11 +49,77 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-magic-A-binding-formula/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>conj:magic-A-binding-formula</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-magic-A-binding-formula</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:magic-A-binding-formula">en/quantum-observable-universe/#conj:magic-A-binding-formula</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Doubly-magic light-nucleus binding formula: <code class="language-math math-inline">\mathfrak{B}(^A_Z\mathfrak{X}) = \rho_F \cdot \mathfrak{m}_e \cdot A \cdot 8G</code>.</strong> <strong>Conjecture (conditional on <a href="../../../../../en/observations/magic-numbers-bring.md">magic numbers as Bring period sub-lattice ranks</a>,
+<a href="../../../../../en/observations/gravity-spectral-prefactor.md">Catalan's <code class="language-math math-inline">G</code> as the universal-residue prefactor of the unified mass formula</a>,
+and <a href="../../../../../en/observations/diagrammatic-double-magic-lr-fusion.md">Conjecture (diagrammatic double-magic): LR-fusion rigidity at <code class="language-math math-inline">Z, N \in \mathfrak{M}</code></a>).</strong>
+<em>For a light <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-stable-nucleus">nucleus</a> <code class="language-math math-inline">^A_Z\mathfrak{X}</code> that is doubly magic
+(both <code class="language-math math-inline">Z \in \mathfrak{M}</code> and <code class="language-math math-inline">N \in \mathfrak{M}</code>, with
+<code class="language-math math-inline">\mathfrak{M} = \{2, 8, 20, 28, 50, 82, 126\}</code>), the binding energy
+admits the closed form</em></p>
+<pre><code class="language-math math-display">  \mathfrak{B}(^A_Z\mathfrak{X}) \;=\; \rho_F \cdot \mathfrak{m}_e \cdot A \cdot 8G</code></pre>
+<p><em>where <code class="language-math math-inline">G</code> is Catalan's constant, <code class="language-math math-inline">8G = \mathrm{Vol}(L6a4) =
+\mathrm{Vol}(\mathrm{Borromean})</code> is the universal residue prefactor
+(<a href="../../../../../en/observations/gravity-spectral-prefactor.md">Catalan's <code class="language-math math-inline">G</code> as the universal-residue prefactor of the unified mass formula</a>),
+and <code class="language-math math-inline">\rho_F \in \mathbb{R}</code> is the aether-determined structural
+prefactor for the doubly-magic regime.</em></p>
+<p><em>Specialised to</em> <code class="language-math math-inline">^4_2\mathrm{He}</code> <em>with</em> <code class="language-math math-inline">\rho_F = 2</code>:</p>
+<pre><code class="language-math math-display">  \mathfrak{B}(^4_2\mathrm{He})
+    \;=\; 2 \cdot \mathfrak{m}_e \cdot 4 \cdot 8G
+    \;\approx\; 29.956\;\mathrm{MeV}</code></pre>
+<p><em>compared to the experimental value <code class="language-math math-inline">28.296\,\mathrm{MeV}</code> — a relative
+miss of <code class="language-math math-inline">+5.9\%</code>. This is dramatically tighter than the alpha-shift
+formula (<a href="../../../../../en/quantum-observable-universe/binding-alpha-shift-extension.md">Binding A≥3 via per-rep Reeb phase at a force-carrier torus knot</a>)
+which misses <code class="language-math math-inline">^4_2\mathrm{He}</code> by <code class="language-math math-inline">-79\%</code> (<code class="language-math math-inline">5\times</code> too small) because that
+formula assumes a single hyperbolic force-carrier knot per nucleus —
+an assumption that breaks for doubly-magic nuclei.</em></p>
+<p>The regime necessity, the derivation of the <code class="language-math math-inline">\rho_F</code> prefactor, and
+the comparison witness are collected in
+<a href="../../../../../en/quantum-observable-universe/#rem:magic-A-binding-formula-context">the doubly-magic binding context</a>.</p>
+<blockquote>
+<p><strong>Status: retired as a knot-selection route.</strong>
+Its atom-to-knot assignments are chosen from a census so the knot's volume
+reproduces <code>B_AME/m_e</code> — the <code>A ∈ {5,6,7}</code> gap exists precisely because no
+census knot has the right volume — and the <code class="language-math math-inline">^4</code>He "magic" rule is <code class="language-math math-inline">4\times</code>
+the <code class="language-math math-inline">^3</code>He prediction using the same <code class="language-math math-inline">\mathrm{Vol}(L6a4) = 8G</code>, so it is not
+an independent confirmation. Kept for the record, not as a live binding
+route.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/magic-A-binding-formula.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/magic-A-binding-formula.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>conj:magic-A-binding-formula</dd>

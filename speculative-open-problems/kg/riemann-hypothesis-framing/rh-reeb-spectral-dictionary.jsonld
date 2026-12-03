@@ -17,9 +17,9 @@
     "papers/speculative-open-problems/blocks/conj-classical-riemann-hypothesis",
     "papers/speculative-open-problems/blocks/conj-adelic-critical-line-persistence",
     "papers/speculative-open-problems/blocks/conj-macroscopic-stability-equivalence",
-    "papers/quantum-observable-universe/blocks/conj-explicit-formula",
-    "papers/quantum-observable-universe/blocks/thm-hasse-weil-bound",
-    "papers/quantum-observable-universe/blocks/rem-unitary-stability"
+    "papers/speculative-open-problems/blocks/conj-explicit-formula",
+    "papers/speculative-open-problems/blocks/thm-hasse-weil-bound",
+    "papers/speculative-open-problems/blocks/rem-unitary-stability"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-macroscopic-stability-equivalence",
   "cites": [

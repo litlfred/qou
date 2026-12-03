@@ -42,11 +42,59 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/def-confinement-level/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>def:confinement-level</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-confinement-level</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:confinement-level">en/quantum-observable-universe/#def:confinement-level</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition</span> <strong>Confinement level via shadow-price filtration.</strong> <em>Fix the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code>. Sort the Wedderburn-block knot operators by energy:</em></p>
+<pre><code class="language-math math-display">  0 \;&#x3C;\; E_1(q) \;\leq\; E_2(q) \;\leq\; \cdots \;\leq\; E_m(q),</code></pre>
+<p><em>where <code class="language-math math-inline">E_\ell(q)</code> is the <code class="language-math math-inline">\ell</code>-th distinct nonzero value of <code class="language-math math-inline">\{E(\lambda, q) : \lambda \vdash k,\; k \leq k_{\max}\}</code>. One defines the <strong><dfn class="defterm" id="term-confinement-level">confinement filtration</dfn></strong> <code class="language-math math-inline">J^\bullet(q)</code> of <code class="language-math math-inline">H_n(R, q)</code> by:</em></p>
+<pre><code class="language-math math-display">  J^\ell(q)
+  \;:=\;
+  \text{subalgebra generated by}
+  \;\{\lambda : E(\lambda, q) \leq E_\ell(q)\}.</code></pre>
+<p><em>Tied operators enter the filtration together at the level of their common energy. The filtration is well-defined under degeneracy.</em></p>
+<p><em>A closed braid <code class="language-math math-inline">K</code> with <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hecke-normal-form">Hecke normal form</a> <code class="language-math math-inline">T_w \in H_n(R, q)</code> is <strong>confined at level <code class="language-math math-inline">\ell</code> at <code class="language-math math-inline">q</code></strong> if and only if <code class="language-math math-inline">\ell</code> is the smallest integer with <code class="language-math math-inline">T_w \in J^\ell(q)</code>. One writes <code class="language-math math-inline">\ell(K, q) := \min\{\ell : T_w \in J^\ell(q)\}</code>.</em></p>
+<p><strong>Per-atom truncation <code class="language-math math-inline">k_{\max}(K, q)</code>.</strong>
+<em>The truncation <code class="language-math math-inline">k_{\max}</code> is not a global parameter. The interaction-strand requirement determines it per atom-knot <code class="language-math math-inline">K</code> at <code class="language-math math-inline">q</code>. It is the smallest <code class="language-math math-inline">k</code> such that the NF <code class="language-math math-inline">T_w</code> of <code class="language-math math-inline">K</code> requires no partition of size <code class="language-math math-inline">> k</code> to express its operator content. Concretely:</em></p>
+<ol>
+<li><em>Compute the NF <code class="language-math math-inline">T_w \in H_{n(K)}(q)</code>.</em></li>
+<li><em>Determine the maximal <code class="language-math math-inline">k \leq n(K)</code> such that the operator <code class="language-math math-inline">T_w</code> has a nonzero projection on some Wedderburn block <code class="language-math math-inline">\lambda \vdash k</code> with <code class="language-math math-inline">d_\lambda \geq 2</code>.</em></li>
+<li><em>Set <code class="language-math math-inline">k_{\max}(K, q)</code> to this value.</em></li>
+</ol>
+<p><em>Non-magic atoms typically have small <code class="language-math math-inline">k_{\max}</code>. Magic configurations have larger <code class="language-math math-inline">k_{\max}</code> because shell closure forces additional operator content. One computes this once per atom-knot and witnesses it as part of <code class="language-math math-inline">K</code>'s NF data.</em></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/confinement-level.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/confinement-level.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>def:confinement-level</dd>

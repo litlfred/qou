@@ -30,11 +30,88 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-topological-mass-transient-localisation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>prf:topological-mass-transient-localisation</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-topological-mass-transient-localisation</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:topological-mass-transient-localisation">en/quantum-observable-universe/#prf:topological-mass-transient-localisation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that transient terms localise to exceptional divisors.</strong> The transient component <code class="language-math math-inline">\alpha - \hat{\tau}_n(\alpha)</code> is annihilated by
+<code class="language-math math-inline">\hat{\tau}_n</code>: it lies in
+<code class="language-math math-inline">\mathcal{A}_{n+1}^{\mathrm{trans}} = \ker\hat{\tau}_n</code>
+(<a href="../../../../../en/quantum-observable-universe/#prop:descent-eigenspaces"><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> eigenspaces</a>).  By the structure of the
+defining boundary (<a href="../../../../../en/quantum-observable-universe/#def:brane-boundary">brane boundary</a>), the support of
+a transient section is contained in a neighbourhood of the boundary
+<code class="language-math math-inline">\partial \mathcal{S}_n</code>, which has codimension <code class="language-math math-inline">\geq 2</code> in <code class="language-math math-inline">\mathcal{S}_n</code> (item (1)) and
+whose fibre at each blow-up centre <code class="language-math math-inline">p_i</code> is the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exceptional-divisor">exceptional divisor</a>
+<code class="language-math math-inline">E_i \cong \mathbb{P}^1(\mathbb{C})</code> (item (2)).</p>
+<p>On the surface <code class="language-math math-inline">\Sigma</code>, the transient integrand is therefore supported
+on the discs <code class="language-math math-inline">D_i</code> centred at the blow-up points.  Since the <code class="language-math math-inline">D_i</code> are
+disjoint (each blow-up introduces a new connected component of
+<code class="language-math math-inline">\partial \mathcal{S}_n</code>), the multiplicative integral splits as an
+ordered product:</p>
+<pre><code class="language-math math-display">  \mathrm{MI}\!\!\int_\Sigma
+  \bigl(\alpha - \hat{\tau}_n(\alpha)\bigr)
+  = 
+  \prod_{i=1}^{N}
+  \mathrm{MI}\!\!\int_{D_i}
+  \bigl(\nabla_A q, L \wedge F^+\bigr).</code></pre>
+<p>Since the integrand is supported on the exceptional fibre
+<code class="language-math math-inline">E_i \subset D_i</code>, each disc integral equals the corresponding
+exceptional-divisor integral.  The norm on the structure group is a group
+seminorm, so it satisfies the triangle inequality
+<code class="language-math math-inline">\lVert gh \rVert \le \lVert g \rVert + \lVert h \rVert</code>, and induction
+on <code class="language-math math-inline">N</code> gives</p>
+<pre><code class="language-math math-display">  \bigl\lVert
+  \prod_{i=1}^{N}
+  \mathrm{MI}\!\!\int_{D_i}
+  \bigl(\nabla_A q, L \wedge F^+\bigr)
+  \bigr\rVert
+  \le
+  \sum_{i=1}^{N}
+  \bigl\lVert
+  \mathrm{MI}\!\!\int_{E_i}
+  \bigl(\nabla_A q, L \wedge F^+\bigr)
+  \bigr\rVert.</code></pre>
+<p>The splitting and support hypotheses do not yield equality.  Commutation
+of the disc integrals modulo the central band <code class="language-math math-inline">\mathcal{O}_M^{\times}</code> of
+the gerbe does not make the norm additive: the group
+<code class="language-math math-inline">(\mathbb{R}, +)</code> with norm <code class="language-math math-inline">\lvert x \rvert</code> is commutative, and its elements
+<code class="language-math math-inline">1</code> and <code class="language-math math-inline">-1</code> have norms summing to <code class="language-math math-inline">2</code>
+while their sum <code class="language-math math-inline">0</code> has norm <code class="language-math math-inline">0</code>.  Equality would
+require a further structural input, for instance that the disc integrals
+lie on a common ray on which the norm is additive.  No such input is
+established, and the equality remains open. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/topological-mass-transient-localisation-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/topological-mass-transient-localisation-proof.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prf:topological-mass-transient-localisation</dd>

@@ -30,11 +30,277 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/sec-introduction-named-choices/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>sec:introduction-named-choices</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/sec-introduction-named-choices</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">en/quantum-observable-universe/#sec:introduction-named-choices</a>.</p>
+<section class="fa-node-text">
+<p><strong>Named choices.</strong></p>
+<p>Each active named choice below, numbered within N1 to N29 (with N14 and N22 retired as derived), is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are <strong>27</strong> active named choices. The three calibrations, which fix the scale and the parameter <code class="language-math math-inline">q_0</code> from measurement, are a separate class and are not counted here. The last column lists the earlier choices that each one is stated in terms of. The mass-tower choices are adopted assumptions, and each can be relaxed (<a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Area</th>
+<th>Choice</th>
+<th>Rests on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1</td>
+<td>Particle words</td>
+<td>The four-term <a href="../../../../../en/quantum-observable-universe/#def:photon">photon</a>.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N2</td>
+<td>Particle words</td>
+<td>Term-by-term neutrality, from which the photon weights <code class="language-math math-inline">\pm q^{\pm 1}h</code> are derived (<a href="../../../../../en/quantum-observable-universe/#def:photon">photon</a>).</td>
+<td>N1</td>
+</tr>
+<tr>
+<td>N3</td>
+<td>Particle words</td>
+<td>The selection rule under which the Borromean word is <a href="../../../../../en/quantum-observable-universe/#thm:borromean-word-minimal">minimal</a>.</td>
+<td>N1, N2</td>
+</tr>
+<tr>
+<td>N4</td>
+<td>Particle words</td>
+<td>The quark typing of the <a href="../../../../../en/quantum-observable-universe/#def:categorical-proton">proton</a> and <a href="../../../../../en/quantum-observable-universe/#def:categorical-neutron">neutron</a>.</td>
+<td>N3, N9, N10</td>
+</tr>
+<tr>
+<td>N5</td>
+<td>Particle words</td>
+<td>The <a href="../../../../../en/quantum-observable-universe/#def:electron-knot">electron</a> <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code>, whose closure is the positive Hopf link. The trefoil <code class="language-math math-inline">\sigma_0^3</code> is recorded as a fallback, not as a second choice.</td>
+<td>N29</td>
+</tr>
+<tr>
+<td>N6</td>
+<td>Particle words</td>
+<td>The muon word of the <a href="../../../../../en/quantum-observable-universe/#rem:lepton-word-gauge-ledger">lepton word ledger</a>.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N7</td>
+<td>Particle words</td>
+<td>The tau as the <code class="language-math math-inline">T(2,6)</code> link class (<a href="../../../../../en/quantum-observable-universe/#rem:lepton-word-gauge-ledger">lepton word ledger</a>).</td>
+<td>N5, N6</td>
+</tr>
+<tr>
+<td>N8</td>
+<td>Particle words</td>
+<td>The <a href="../../../../../en/quantum-observable-universe/#def:neutrino-knot">neutrino</a> as the unknot.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N9</td>
+<td>Particle words</td>
+<td>The <a href="../../../../../en/quantum-observable-universe/#def:up-quark">up quark</a> as an unknot strand of weight <code class="language-math math-inline">T_3 = +\tfrac12</code>. Its crossings are positive because it is matter (N29); the flavour is the strand weight, not the crossing sign.</td>
+<td>N3, N29</td>
+</tr>
+<tr>
+<td>N10</td>
+<td>Particle words</td>
+<td>The <a href="../../../../../en/quantum-observable-universe/#def:down-quark">down quark</a> as an unknot strand of weight <code class="language-math math-inline">T_3 = -\tfrac12</code>, with positive crossings as for the up quark. Reversing every crossing gives the antiquark (<a href="../../../../../en/quantum-observable-universe/#def:positron-knot">positron</a>).</td>
+<td>N3, N29</td>
+</tr>
+<tr>
+<td>N11</td>
+<td>Particle words</td>
+<td>The two-nucleon bond of <a href="../../../../../en/quantum-observable-universe/#tbl:intro-gg-hadron-highlights">the two-photon hadron table</a>.</td>
+<td>N1, N4</td>
+</tr>
+<tr>
+<td>N12</td>
+<td>Particle words</td>
+<td>The torus links of the <code class="language-math math-inline">W</code>, <code class="language-math math-inline">Z</code> and Higgs bosons (<a href="../../../../../en/quantum-observable-universe/#conj:electroweak-higgs-torus-link-triplet">electroweak triplet</a>).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N13</td>
+<td>States</td>
+<td>The mass channel is read on the closed-diagram layer of the <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">canonical two-layer readout</a>, so its trace is the categorical trace of the fibre action on <code class="language-math math-inline">V^{\otimes n}</code>. The rest is derived: that trace weights channel <code class="language-math math-inline">\lambda</code> by <code class="language-math math-inline">[\dim V_\lambda]_q/[2]_q^{\,n}</code>, where the fibre has rank two (<a href="../../../../../en/quantum-observable-universe/#prop:transcription-fibre-rank-two">rank two from unitarity</a>, derived), so the weight is zero on every channel with three or more rows and nonzero on the rest, and the <a href="../../../../../en/quantum-observable-universe/#prop:markov-trace-frobenius-selection">Markov trace selection</a> theorem then forces <code class="language-math math-inline">z = q^3/(q^2+1)</code>. The choice is the layer, not the trace.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N14</td>
+<td>States</td>
+<td><em>Retired, derived.</em> The lepton generation weight is the canonical post-<code class="language-math math-inline">\tau</code> module trace <code class="language-math math-inline">\operatorname{tr}_R</code> on <code class="language-math math-inline">\operatorname{End}_R(\tau(V)^{\otimes 3})</code>, the unique cyclic trace on post-<code class="language-math math-inline">\tau</code> generation endomorphisms, fixing <code class="language-math math-inline">Q = n^2/(3(n^2-2)) = 2/3</code> from the proved classical exterior-rank identity <code class="language-math math-inline">\dim\tau(V) = 2</code> (<a href="../../../../../en/quantum-observable-universe/#prop:koide-fibre-generation-weight">post-transcription Koide trace</a>). Kept in place so subsequent choice numbers remain stable, and as the reference point for a reader who treats the post-<code class="language-math math-inline">\tau</code> generation-layer assignment as an explicit structural premise.</td>
+<td>post-τ layer</td>
+</tr>
+<tr>
+<td>N15</td>
+<td>States</td>
+<td>The scale <code class="language-math math-inline">1/\dim V_1</code> of the trace that the electroweak tree evaluates. The factor <code class="language-math math-inline">[2]_q/2</code> beside it is forced, and traciality fixes the trace only up to this scale (<a href="../../../../../en/quantum-observable-universe/#conj:electroweak-higgs-torus-link-triplet">electroweak triplet</a>, scope note).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N16</td>
+<td>Mass tower</td>
+<td>One-row colour tower (<a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>, item 1).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N17</td>
+<td>Mass tower</td>
+<td>Extensivity (<a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>, item 2).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N18</td>
+<td>Mass tower</td>
+<td>Piece-locality (<a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>, item 3).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N19</td>
+<td>Mass tower</td>
+<td>Cluster decomposition (<a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>, item 4).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N20</td>
+<td>Mass tower</td>
+<td>Positivity of the slot product (<a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>, item 5).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N21</td>
+<td>Mass tower</td>
+<td>Binding unit (<a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>, item 6).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N22</td>
+<td>Mass tower</td>
+<td><em>Retired, derived.</em> Stretch principle (<a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>, item 7). With the vacuum form (N24), the orientation (N25) and cluster decomposition (N19), a composite binds exactly when <code class="language-math math-inline">\hat R_k(\text{bound}) > \prod \hat R_k(\text{pieces})</code> (<a href="../../../../../en/quantum-observable-universe/#def:mass-tower-colour-fidelity">colour–fidelity chart</a>); the stretch reading is that criterion, not an extra input. The sign of binding is the product of the two signs fixed by N24 and N25.</td>
+<td>N19, N24, N25</td>
+</tr>
+<tr>
+<td>N23</td>
+<td>Mass tower</td>
+<td>Fixed presentations (<a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>, item 8).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N24</td>
+<td>Mass tower</td>
+<td>Vacuum form (<a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>, item 9).</td>
+<td>N18</td>
+</tr>
+<tr>
+<td>N25</td>
+<td>Mass tower</td>
+<td>Orientation (<a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>, item 10).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N26</td>
+<td>Hadron words</td>
+<td>The number of closure components equals the number of constituents, with the fewest crossings. Applied to the <a href="../../../../../en/quantum-observable-universe/#def:categorical-meson">meson</a> (a quark and an antiquark), it selects the Hopf class <code class="language-math math-inline">\sigma_0^{\pm 2}</code>.</td>
+<td>N9, N10</td>
+</tr>
+<tr>
+<td>N27</td>
+<td>Gravity</td>
+<td>The gravity term is taken to be the Palatini four-form <code class="language-math math-inline">\tfrac14\,\varepsilon_{abcd}\, e^a \wedge e^b \wedge R^{cd}</code>, with a central frame; this is a choice, not derived from the categorical action (<a href="../../../../../en/quantum-observable-universe/#prop:palatini-trace-reversal">trace-reversal contraction</a>).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>N28</td>
+<td>Gravity</td>
+<td>The categorical gravity term <code class="language-math math-inline">\mathrm{tr}(q \cdot R_{\int})</code> is the Palatini four-form of N27; this reads in a rank-four frame with its volume form, reads <code class="language-math math-inline">\mathrm{tr}_A R_{\int}</code> as the scalar curvature, and takes <code class="language-math math-inline">q</code> as the normalisation. It is a choice: the axioms supply no such frame (<a href="../../../../../en/quantum-observable-universe/#prop:variational-equations">variational equations</a>).</td>
+<td>N27</td>
+</tr>
+<tr>
+<td>N29</td>
+<td>Reeb structure</td>
+<td>The unit <code class="language-math math-inline">\zeta</code> of the ground ring with <code class="language-math math-inline">\zeta^{\Omega} = 1</code> that fixes the Reeb step <code class="language-math math-inline">\varphi = \zeta^{n}</code> on weight <code class="language-math math-inline">n</code>. The weight grading and the Reeb derivation are not choices, and neither is the sign of the weights: it is fixed by the braiding, since the positive crossing <code class="language-math math-inline">c</code> singles out the raising part of the <code class="language-math math-inline">R</code>-matrix, and <code class="language-math math-inline">c</code> is the forward direction of time (<a href="../../../../../en/quantum-observable-universe/#rem:i-as-braiding-orientation">braiding orientation</a>). Which root <code class="language-math math-inline">\zeta</code> is a choice (<a href="../../../../../en/quantum-observable-universe/#def:categorical-reeb-derivation">Reeb derivation</a>). It requires the ground ring to contain an element of order <code class="language-math math-inline">\Omega</code>.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Derived given named choices.</strong> Each result below is proved once the listed choices are granted. None of them is a further choice.</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Derived from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Photon weights <code class="language-math math-inline">\pm q^{\pm 1}h</code> (<a href="../../../../../en/quantum-observable-universe/#def:photon">photon</a>)</td>
+<td>N1, N2</td>
+</tr>
+<tr>
+<td>The Borromean core is the minimal neutral word (<a href="../../../../../en/quantum-observable-universe/#thm:borromean-word-minimal">minimality</a>)</td>
+<td>N1, N2, N3</td>
+</tr>
+<tr>
+<td>The Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code> (<a href="../../../../../en/quantum-observable-universe/#prop:markov-trace-frobenius-selection">Markov trace selection</a>)</td>
+<td>N13, with rank two derived</td>
+</tr>
+<tr>
+<td>The stretch criterion for binding (former N22)</td>
+<td>N19, N24, N25</td>
+</tr>
+<tr>
+<td>The Molien colour measure on the slot (<a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>, item 11)</td>
+<td>N20</td>
+</tr>
+<tr>
+<td>The Koide quotient <code class="language-math math-inline">2/3</code> (<a href="../../../../../en/quantum-observable-universe/#prop:koide-fibre-generation-weight">post-transcription Koide trace</a>)</td>
+<td>the generation weight read after transcription (former N14)</td>
+</tr>
+<tr>
+<td>The meson word is the Hopf class <code class="language-math math-inline">\sigma_0^{\pm 2}</code> (<a href="../../../../../en/quantum-observable-universe/#def:categorical-meson">meson</a>)</td>
+<td>N26</td>
+</tr>
+<tr>
+<td>The Einstein trace-reversal coefficient <code class="language-math math-inline">-\tfrac12</code> (<a href="../../../../../en/quantum-observable-universe/#prop:palatini-trace-reversal">trace reversal</a>)</td>
+<td>N27</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cited premises.</strong> These are published results used as inputs, not choices.</p>
+<ul>
+<li><strong>Fibre functors.</strong> For <code class="language-math math-inline">q</code> not a root of unity, the fibre functors on <code class="language-math math-inline">\mathrm{Rep}\,U_q(\mathfrak{sl}_2)</code> are classified by non-degenerate bilinear forms <span class="cite" data-keys="etingof-ostrik2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/etingof-ostrik2004/">Etingof and Ostrik 2004</a>]</span> <span class="cite" data-keys="bichon2003">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bichon2003/">Bichon 2003</a>]</span>.</li>
+<li><strong>Temperley–Lieb.</strong> <code class="language-math math-inline">\mathrm{Rep}\,U_q(\mathfrak{sl}_2)</code> is the idempotent completion of the Temperley–Lieb category.</li>
+<li><strong>Unitary duality.</strong> The unitary fibre functors are those of <span class="cite" data-keys="bichon-derijdt-vaes2006">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bichon-derijdt-vaes2006/">Bichon et al. 2006</a>]</span>, used in <a href="../../../../../en/quantum-observable-universe/#prop:transcription-fibre-rank-two">rank two from unitarity</a>.</li>
+</ul>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/intro-named-choices.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/intro-named-choices.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>sec:introduction-named-choices</dd>

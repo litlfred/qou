@@ -41,11 +41,62 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-sorting-color-energy/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>prop:sorting-color-energy</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-sorting-color-energy</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:sorting-color-energy">en/quantum-observable-universe/#prop:sorting-color-energy</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition IV.4.7</span> <strong>Sorting deposits energy <code class="language-math math-inline">q + q^{-1}</code> per crossing in the colour fibre.</strong> Observation sorts colour. Swapping two adjacent items into their correct order is a transition between the two eigenspaces of the R-matrix. Each swap deposits a fixed quantum of energy in the colour fibre.</p>
+<p><em>Let <code class="language-math math-inline">\sigma_i</code> be the Hecke generator acting on <code class="language-math math-inline">V \otimes V</code>, where <code class="language-math math-inline">V</code> is the fundamental representation. Then:</em></p>
+<ol>
+<li>
+<p><strong>(Eigenspace decomposition.)</strong> <em>The R-matrix decomposes <code class="language-math math-inline">V \otimes V</code> into two eigenspaces:</em></p>
+<pre><code class="language-math math-display">  V \otimes V = \mathrm{Sym}^2(V) \oplus \textstyle\bigwedge^2(V)</code></pre>
+<p><em>with eigenvalues <code class="language-math math-inline">q</code> (symmetric, ordered) and <code class="language-math math-inline">-q^{-1}</code> (antisymmetric, disordered) respectively.</em></p>
+</li>
+<li>
+<p><strong>(Sorting is a channel transition.)</strong> <em>A sorting operation at <code class="language-math math-inline">\sigma_i</code> is a transition of the pair from the antisymmetric (disordered) channel <code class="language-math math-inline">\bigwedge^2(V)</code> to the symmetric (ordered) channel <code class="language-math math-inline">\mathrm{Sym}^2(V)</code>. No element of the algebra generated by <code class="language-math math-inline">\sigma_i</code> effects it: <code class="language-math math-inline">\sigma_i</code> preserves each eigenspace, and the idempotent <code class="language-math math-inline">e_+</code> onto <code class="language-math math-inline">\mathrm{Sym}^2(V)</code> annihilates <code class="language-math math-inline">\bigwedge^2(V)</code>.</em></p>
+</li>
+<li>
+<p><strong>(Energy per crossing.)</strong> <em>The energy of one sorting operation is defined as the eigenvalue gap between the two channels:</em></p>
+<pre><code class="language-math math-display">  \Delta E_{\mathrm{colour}} = q - (-q^{-1}) = q + q^{-1}</code></pre>
+<p><em>At <code class="language-math math-inline">q = q_0</code>, <code class="language-math math-inline">\Delta E = 2.011</code> action units per crossing.</em></p>
+</li>
+<li>
+<p><strong>(Total sorting energy.)</strong> <em>Let <code class="language-math math-inline">\pi \in S_n</code> be a permutation representing the disordered state of <code class="language-math math-inline">n</code> items. The minimum number of adjacent transpositions needed to sort <code class="language-math math-inline">\pi</code> is the inversion count <code class="language-math math-inline">\mathrm{inv}(\pi)</code>. The total energy deposited is:</em></p>
+<pre><code class="language-math math-display">  E_{\mathrm{colour}}(\pi) = \mathrm{inv}(\pi) \cdot (q + q^{-1})</code></pre>
+</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/measurement-observation/sorting-color-energy.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/measurement-observation/sorting-color-energy.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prop:sorting-color-energy</dd>

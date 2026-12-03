@@ -168,6 +168,41 @@
         ]
       }
     },
+    "/tools/compute-qa-liquid-placeholders": {
+      "post": {
+        "operationId": "compute-qa-liquid-placeholders",
+        "summary": "compute-QA: Computed-value placeholders are well formed and resolve",
+        "description": "Run the compute-QA gate `liquid-placeholders` (strict), activity `Task_Staleness` of processes/tools/compute-qa.bpmn: `python3 scripts/liquid-placeholder-check.py`. Writes its verdict to test/results/compute-qa/ (gitignored; published with qa:publish). Needs no setup.",
+        "tags": [
+          "compute-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "compute-qa-liquid-placeholders/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/compute-qa-liquid-placeholders.jsonld",
+        "x-invoke": {
+          "shell": "python3 scripts/compute-qa.py --gate liquid-placeholders"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-audit"
+        ]
+      }
+    },
     "/tools/compute-qa-lp-dual-backend": {
       "post": {
         "operationId": "compute-qa-lp-dual-backend",

@@ -1,0 +1,13 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "voice-probe-narrative",
+ "family": "one-voice",
+ "commit": "bdd78eb983c131058b562750810725de29820bac",
+ "counts": {
+  "pass": 3481
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3481
+ }
+}

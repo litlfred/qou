@@ -46,11 +46,62 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/def-bring-cone-tetraplectic-structure/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>def:bring-cone-tetraplectic-structure</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-bring-cone-tetraplectic-structure</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:bring-cone-tetraplectic-structure">en/quantum-observable-universe/#def:bring-cone-tetraplectic-structure</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition</span> <strong>Tetraplectic structure on the affine cone <code class="language-math math-inline">C(\mathcal{B})</code> over Bring's curve.</strong> Let <code class="language-math math-inline">\mathcal{B} \subset \mathbb{P}^4</code> be
+<a href="../../../../../en/quantum-observable-universe/#def:brings-surface">Bring's surface</a>. Its <strong><dfn class="defterm" id="term-bring-cone-tetraplectic-structure">affine cone</dfn></strong> is the affine variety</p>
+<pre><code class="language-math math-display">  C(\mathcal{B})
+  \;=\;
+  \Bigl\{\, x \in \mathbb{C}^5 \;:\;
+    \textstyle\sum_j x_j = \sum_j x_j^2 = \sum_j x_j^3 = 0 \,\Bigr\}
+  \;\subset\; \mathbb{C}^5,</code></pre>
+<p>a complex surface, hence a real <code class="language-math math-inline">4</code>-manifold. Write <code class="language-math math-inline">M = C(\mathcal{B})</code>.</p>
+<p>On a <code class="language-math math-inline">4m</code>-dimensional manifold, a <strong>tetraplectic structure</strong> <span class="cite" data-keys="foth2002">[<a href="../../../../../en/folio-assistant-core/bibliography/references/foth2002/">Foth 2002</a>]</span>
+is a closed <code class="language-math math-inline">4</code>-form <code class="language-math math-inline">\Omega \in \Omega^4(M)</code> whose <code class="language-math math-inline">m</code>-th power <code class="language-math math-inline">\Omega^m</code> is
+a non-degenerate volume form.</p>
+<p>Let <code class="language-math math-inline">S_5 \times \mathbb{Z}_2</code> act on <code class="language-math math-inline">M</code> by the discrete symmetries of
+<code class="language-math math-inline">\mathcal{B}</code>, with <code class="language-math math-inline">\mathbb{Z}_2</code> generated by an involution <code class="language-math math-inline">\tau</code>, and let
+<code class="language-math math-inline">\omega_0</code> be a volume form on <code class="language-math math-inline">M</code>. The <strong>tetraplectic structure on
+<code class="language-math math-inline">C(\mathcal{B})</code></strong> is the averaged form</p>
+<pre><code class="language-math math-display">  \Omega
+  \;=\;
+  \frac{1}{|S_5|} \sum_{g \in S_5}
+    \bigl( \omega_0 \pm \tau^{*}(g^{*}\omega_0) \bigr),</code></pre>
+<p>and the associated <strong>state space</strong> is <code class="language-math math-inline">\mathcal{H} = L^2(M, \Omega)</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-cone-tetraplectic-structure.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-cone-tetraplectic-structure.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>def:bring-cone-tetraplectic-structure</dd>

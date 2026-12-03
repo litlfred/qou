@@ -34,11 +34,124 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>thm:wedderburn-mass-formula</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:wedderburn-mass-formula">en/quantum-observable-universe/#thm:wedderburn-mass-formula</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Three-invariant atomic mass formula.</strong> <em>Let <code class="language-math math-inline">(Z, N)</code> be a neutral atom with atomic braid
+<code class="language-math math-inline">\mathcal{A} \in H_{A+Z}(q)</code>
+(<a href="../../../../../en/quantum-observable-universe/#def:atomic-braid">atomic braid</a>).
+For each generator <code class="language-math math-inline">i</code> of the braid, let <code class="language-math math-inline">M_i</code> denote the
+<code class="language-math math-inline">2 \times 2</code> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a> obtained by chaining the crossing
+matrices of all strands <code class="language-math math-inline">j > i</code>.  Then the atomic mass is</em></p>
+<pre><code class="language-math math-display">  \mathfrak{m}(Z, N)
+  =
+  Z \cdot m_{\mathfrak{p}}
+  + N \cdot m_{\mathfrak{n}}
+  + Z \cdot m_e
+  + \alpha\bigl(
+      \Phi_1
+      - 2[3]_q \cdot \Phi_2
+      + h_{\mathrm{A}}^2 \cdot \Phi_3
+    \bigr)</code></pre>
+<p><em>where:</em></p>
+<pre><code class="language-math math-display">  \Phi_1 = \sum_i \ln\bigl\lvert
+    z \cdot (M_i)_{12} + (M_i)_{22}
+  \bigr\rvert,
+  \qquad
+  \Phi_2 = \sum_i \ln\bigl\lvert
+    \det M_i
+  \bigr\rvert,
+  \qquad
+  \Phi_3 = \sum_i \ln\left\lvert
+    \frac{\lambda_i^{\mathrm{sym}}}
+         {\lambda_i^{\mathrm{alt}}}
+  \right\rvert.</code></pre>
+<p><em>The three invariants correspond to the three Wedderburn blocks of
+<code class="language-math math-inline">H_n(R, q)</code>:</em></p>
+<table>
+<thead>
+<tr>
+<th align="left">Invariant</th>
+<th align="left">Wedderburn block</th>
+<th align="left">Matrix quantity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code class="language-math math-inline">\Phi_1</code></td>
+<td align="left">standard (dim <code class="language-math math-inline">n{-}1</code>)</td>
+<td align="left">trace of Markov-weighted product</td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">\Phi_2</code></td>
+<td align="left">sym <code class="language-math math-inline">\times</code> alt</td>
+<td align="left">determinant (product of eigenvalues)</td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">\Phi_3</code></td>
+<td align="left">sym <code class="language-math math-inline">/</code> alt</td>
+<td align="left">ratio of eigenvalues (chirality)</td>
+</tr>
+</tbody>
+</table>
+<p><em>The three invariants correspond to the three <strong>extremal</strong> Wedderburn
+blocks of <code class="language-math math-inline">H_n(R, q)</code> (those associated with the symmetric <code class="language-math math-inline">[n]</code>, standard
+<code class="language-math math-inline">[n{-}1,1]</code>, and alternating <code class="language-math math-inline">[1^n]</code> representations).  These three
+extremal blocks exhaust the partition lattice if and only if <code class="language-math math-inline">n \le 3</code>
+(<code class="language-math math-inline">p(1)=1</code>, <code class="language-math math-inline">p(2)=2</code>, <code class="language-math math-inline">p(3)=3</code>); already at <code class="language-math math-inline">n = 4</code> (<code class="language-math math-inline">p(4)=5</code>), two
+non-extremal blocks <code class="language-math math-inline">[2,2]</code> and <code class="language-math math-inline">[2,1,1]</code> enter, and for <code class="language-math math-inline">A \ge 3</code> nucleons the
+adjacent-chain bridge count <code class="language-math math-inline">A - 1</code> grows strictly slower than the
+all-pairs count <code class="language-math math-inline">A(A-1)/2</code>.
+The partition-by-partition computation (the formal derivation) computes
+all partitions exactly via Young's seminormal form in polynomial time.
+The mass functional uses the three extremal invariants as the
+leading-order formula; the full partition sum gives the exact Markov
+trace.</em></p>
+<p><em>The coefficients are:</em></p>
+<ul>
+<li><em><code class="language-math math-inline">\alpha = m_e \times 8G</code>
+(<a href="../../../../../en/quantum-observable-universe/#conj:binding-scale-catalan">binding scale</a>),</em></li>
+<li><em><code class="language-math math-inline">[3]_q = (q^3 - q^{-3})/(q - q^{-1})</code>, the quantum 3-integer,</em></li>
+<li><em><code class="language-math math-inline">h_{\mathrm{A}} = q - q^{-1}</code>, the Hecke parameter, satisfying the exact
+algebraic dependency <code class="language-math math-inline">h_{\mathrm{A}}^2 = [3]_q - 3</code>, i.e.
+<code class="language-math math-inline">2\beta_3 + \beta_2 + 6 = 0</code> where <code class="language-math math-inline">\beta_2 = -2[3]_q</code> and
+<code class="language-math math-inline">\beta_3 = h_{\mathrm{A}}^2</code>.</em></li>
+</ul>
+<p><em>All quantities are derived from <code class="language-math math-inline">q_0</code> and <code class="language-math math-inline">m_e</code>.  The formula has
+zero fitted parameters.</em></p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/wedderburn-mass-formula.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/wedderburn-mass-formula.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>thm:wedderburn-mass-formula</dd>

@@ -46,11 +46,76 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-three-strand-color-winding-rigidity/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <h1>prop:three-strand-color-winding-rigidity</h1>
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-three-strand-color-winding-rigidity</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:three-strand-color-winding-rigidity">en/quantum-observable-universe/#prop:three-strand-color-winding-rigidity</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Rigidity of the three-strand color winding: <code class="language-math math-inline">(\sigma_1\sigma_2)^3 = \mathrm{Id}</code> on the <code class="language-math math-inline">(2,1)</code> block, <code class="language-math math-inline">q</code>-independently.</strong> <em>On the <code class="language-math math-inline">2</code>-dimensional <code class="language-math math-inline">(2,1)</code> Hoefsmit block of <code class="language-math math-inline">H_3(q)</code>, the uniform
+three-strand rotation <code class="language-math math-inline">M = \rho_{(2,1)}(\sigma_1\sigma_2)</code> has</em></p>
+<pre><code class="language-math math-display">\mathrm{tr}\,M = -1, \qquad \det M = 1, \qquad M^3 = \mathrm{Id},</code></pre>
+<p><em>for every <code class="language-math math-inline">q</code> with <code class="language-math math-inline">1 - q^4</code> invertible. The eigenvalues of <code class="language-math math-inline">M</code> are the
+primitive cube roots of unity, independently of <code class="language-math math-inline">q</code>.</em></p>
+<p>The proof is Cayley–Hamilton: trace <code class="language-math math-inline">-1</code> and determinant <code class="language-math math-inline">1</code> give the
+<code class="language-math math-inline">\zeta_3</code> quadratic <code class="language-math math-inline">M^2 = -M - 1</code>, hence <code class="language-math math-inline">M^3 = \mathrm{Id}</code>. The trace
+identity is a Laurent identity in <code class="language-math math-inline">q</code> alone; the determinant
+identity is exactly the Hoefsmit constraint
+<code class="language-math math-inline">\beta^2 = a_2 a_{-2} + 1</code> on the binding amplitude
+(<a href="../../../../../en/quantum-observable-universe/hoefsmit-binding-amplitude.md">Hoefsmit binding amplitude <code class="language-math math-inline">b^2 = [3]_q / [2]_q^2</code></a>). Both
+hold over a generic commutative ring with <code class="language-math math-inline">q</code> a unit
+and with both <code class="language-math math-inline">\beta</code> and the axial entry <code class="language-math math-inline">a_{-2}</code> carried as constrained
+variables — <code class="language-math math-inline">\beta^2 = a_{-2} a_2 + 1</code> and <code class="language-math math-inline">a_{-2} (1 - q^4) = q - q^{-1}</code> — so
+neither the square root nor the axial-distance quotient appears (no
+division, no <code class="language-math math-inline">\mathbb{R}</code>), and the cube identity follows from the two
+scalar facts. The hypothesis <code class="language-math math-inline">1 - q^4</code> invertible is what makes the
+axial entry <code class="language-math math-inline">a_{-2} = (q - q^{-1})/(1 - q^4)</code> of the Hoefsmit block defined.
+With <code class="language-math math-inline">a_{-2}</code> carried as a constrained variable, the argument needs
+only <code class="language-math math-inline">1 - q^2</code> invertible and only for the trace; the statement's
+hypothesis implies it. At <code class="language-math math-inline">q^2 = 1</code> the defining relation for <code class="language-math math-inline">a_{-2}</code>
+degenerates and constrains nothing. The determinant identity needs no
+hypothesis at all.</p>
+<p>Since the closures of <code class="language-math math-inline">(\sigma_1\sigma_2)^k</code> are the <code class="language-math math-inline">(3,k)</code> torus links,
+the proposition says the compact winding of the three-strand torus-link
+tower is <strong>topological</strong>: a <code class="language-math math-inline">\zeta_3</code> (color/triality) rotation that does
+not flow with the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> modulus, in contrast to the modulus-carrying
+hyperbolic winding pair <code class="language-math math-inline">q^{\pm 2k}</code> of the <code class="language-math math-inline">1</code>-dimensional channels. The
+level-lattice and vortex readings — winding pair <code class="language-math math-inline">(k,\ k \bmod 3)</code> for the
+three-strand (Borromean/nucleon) carrier, and the alternating-word
+deformation of the same rotation — are developed in the channel-
+interpolation cross-check and its witnesses
+(<code>toroidal-level-selection-three-strand-probe</code>,
+<code>alternating-tower-borromean-winding-probe</code>).</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/three-strand-color-winding-rigidity.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/three-strand-color-winding-rigidity.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prop:three-strand-color-winding-rigidity</dd>

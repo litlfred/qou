@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-4ljd",
   "dcterms:title": "Remove local classical use (722 declarations whose own term is classical)",
   "schema:additionalType": "epic",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:medium",
   "dcterms:created": "2026-11-29T17:05:00Z",
-  "dcterms:modified": "2026-11-29T17:05:00Z",
+  "dcterms:modified": "2026-12-03T13:56:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-ifwe/",
     "dcterms:identifier": "qou-ifwe",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4ljd--remove-local-classical-use.md"
   },
-  "dcterms:description": "722 declarations name a classical constant in their own term: Classical.choose, Exists.choose, Classical.em, Classical.propDecidable (which the classical tactic and open Classical insert), Classical.byContradiction and byCases. Static counts on the same tree: 43 files with open Classical, 537 using the classical tactic, 17 using Classical.choose, Exists.choose or Classical.epsilon. Fix: supply Decidable instances, or give explicit witnesses in definitions. This overlaps qou-dk7p item 9 (Classical.choose in model definitions); keep that item there and do the rest here. Moving a declaration down a stratum this way only works if everything it uses is also below; decls.csv.gz has the flags. Cheap and mechanical. Each edit to an existing file waits on the owner's go."
+  "dcterms:description": "722 declarations name a classical constant in their own term: Classical.choose, Exists.choose, Classical.em, Classical.propDecidable (which the classical tactic and open Classical insert), Classical.byContradiction and byCases. Static counts on the same tree: 43 files with open Classical, 537 using the classical tactic, 17 using Classical.choose, Exists.choose or Classical.epsilon. Fix: supply Decidable instances, or give explicit witnesses in definitions. This overlaps qou-dk7p item 9 (Classical.choose in model definitions); keep that item there and do the rest here. Moving a declaration down a stratum this way only works if everything it uses is also below; decls.csv.gz has the flags. Cheap and mechanical. Each edit to an existing file waits on the owner's go.\n\n\n## 2026-12-03T13:56Z (session_0151ZZJy1AVkFZ7kVUxgipSw)\n\nCensus (extended scanner, restored cache, 3,466 modules): 571 local-classical declarations; only 35 change stratum if their own classical use goes (restbits column); list in docs/audits/2026-12-03-constructive-strata-axioms-classical-noncomputable.md section 3. Slice in PR #10961: 9 proofs, classical + Finset.induction_on -> Finset.cons_induction, statements unchanged; bondSum_tower and additive_map_prod drop S2 -> S1, lean-direct exit 0. Remaining: 32 real droppable candidates (3 are opaque carriers that must stay), 39 more classical+induction sites on source (MathlibExt ones wait for qou-lwoj). Needs a reseeded cache first: the list is from the 2026-11-21 build."
 }
 </script>
 <style>
@@ -1184,14 +1184,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-4ljd</span>
     <span class="bb-pill is-type is-epic">epic</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-in-progress">in progress</span>
     <span class="bb-pill is-priority is-prio-medium">priority: medium</span>
   </div>
   <h1>Remove local classical use (722 declarations whose own term is classical)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-11-29T17:05:00Z">2026-11-29 17:05 UTC</time></span>
-      <span>Updated <time datetime="2026-11-29T17:05:00Z">2026-11-29 17:05 UTC</time></span>
+      <span>Updated <time datetime="2026-12-03T13:56:00Z">2026-12-03 13:56 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4ljd--remove-local-classical-use.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-4ljd--remove-local-classical-use.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1201,12 +1201,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-4ljd</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>epic</td></tr>
       <tr><th scope="row">Priority</th><td>medium</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-ifwe/">Constructive, analytic &amp; divided-power stratification — isolate choice, Zorn, EM &amp; noncomputable/analytic defs and move R/Q statements to CommRing R</a> <code>qou-ifwe</code></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-29T17:05:00Z">2026-11-29 17:05 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T17:05:00Z">2026-11-29 17:05 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:56:00Z">2026-12-03 13:56 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1221,6 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>722 declarations name a classical constant in their own term: Classical.choose, Exists.choose, Classical.em, Classical.propDecidable (which the classical tactic and open Classical insert), Classical.byContradiction and byCases. Static counts on the same tree: 43 files with open Classical, 537 using the classical tactic, 17 using Classical.choose, Exists.choose or Classical.epsilon. Fix: supply Decidable instances, or give explicit witnesses in definitions. This overlaps qou-dk7p item 9 (Classical.choose in model definitions); keep that item there and do the rest here. Moving a declaration down a stratum this way only works if everything it uses is also below; decls.csv.gz has the flags. Cheap and mechanical. Each edit to an existing file waits on the owner's go.</p>
+<h2>2026-12-03T13:56Z (session_0151ZZJy1AVkFZ7kVUxgipSw)</h2>
+<p>Census (extended scanner, restored cache, 3,466 modules): 571 local-classical declarations; only 35 change stratum if their own classical use goes (restbits column); list in docs/audits/2026-12-03-constructive-strata-axioms-classical-noncomputable.md section 3. Slice in PR #10961: 9 proofs, classical + Finset.induction_on -> Finset.cons_induction, statements unchanged; bondSum_tower and additive_map_prod drop S2 -> S1, lean-direct exit 0. Remaining: 32 real droppable candidates (3 are opaque carriers that must stay), 39 more classical+induction sites on source (MathlibExt ones wait for qou-lwoj). Needs a reseeded cache first: the list is from the 2026-11-21 build.</p>
 
 
 </section>

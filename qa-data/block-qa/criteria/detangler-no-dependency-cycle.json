@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "detangler-no-dependency-cycle",
+ "family": "other",
+ "commit": "bdd78eb983c131058b562750810725de29820bac",
+ "counts": {
+  "pass": 3446,
+  "fail": 31
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3446,
+  "script:fail": 31,
+  "script:n/a": 25
+ }
+}

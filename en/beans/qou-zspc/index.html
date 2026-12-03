@@ -18,9 +18,9 @@
   "dcterms:identifier": "qou-zspc",
   "dcterms:title": "Base-ring ratchet: restate HeckeDiracCovarianceObstructions over a ring where division is not needed",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-11-30T18:27:34Z",
-  "dcterms:modified": "2026-12-03T13:40:00Z",
+  "dcterms:modified": "2026-12-03T14:30:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-s028/",
     "dcterms:identifier": "qou-s028",
@@ -29,7 +29,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zspc--base-ring-ratchet-restate-heckediraccovarianceobst.md"
   },
-  "dcterms:description": "Post-merge QA after #10496 (merge 42452b18f2b): base-ring-audit --check flags QOU/Core/HeckeDiracCovarianceObstructions.lean NEW field-class 0->6, field-tactic 0->7. Division is needed by the c_q and photon-vertex lemmas; the F2/F5/F6 lemmas could go over CommRing. Follow-up PR; not a pre-merge gate. Related: qou-2k68.\n\n\n## 2026-12-03 — done on branch claude/stability-hygiene-2026-12-03 (commit 10e40a78a), awaiting merge (session https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw, issue #10921)\n\nMoved `IsCovariant`, F2 (`reeb_eq_zero_of_horizontal_eq_zero`, `not_covariant_of_nabla_eq_zero`), F5 (`leibniz_map_one`, `reeb_eval_eq_zero_of_leibniz`, `stokes_eval_trace_eq_zero_of_covariant`, `covariant_eval_leibniz_degenerate`) and F6 (`adLin`, `adLin_eq_zero_of_central`, `reeb_trace_eq_zero_of_central_ad`) into a `CommRing` section. Statements unchanged except the base-ring binder. `tracedSq`, `covariant_iff`, `covariant_iff'` in `BoostCovarianceRigidity` moved to `CommRing` too (division-free); `covariant_at_two_speeds_trivial` stays over `Field`.\n\n`scripts/base-ring-audit.py --check`, this file: field-class 6 -> 2, field-tactic 7 -> 7. The remaining 2 + 7 are F1, F3, F4, M1, M2 and the c_q lemma, which divide or cancel. The file is still reported `NEW` because it has no baseline row; admitting it at 2/7 is a baseline decision, not made here.\n\nVerified with lean-direct (`lean -DautoImplicit=false -s 65536`, Mathlib oleans from the restored cache, QOU.Core cone built into a shadow dir): exit 0 on ReebWorldlineSignature, BoostCovarianceRigidity, HeckeDiracCovarianceObstructions, PhotonConeSpeed. `#print axioms` on the moved lemmas: `[propext, Quot.sound]`. Completes on merge."
+  "dcterms:description": "Post-merge QA after #10496 (merge 42452b18f2b): base-ring-audit --check flags QOU/Core/HeckeDiracCovarianceObstructions.lean NEW field-class 0->6, field-tactic 0->7. Division is needed by the c_q and photon-vertex lemmas; the F2/F5/F6 lemmas could go over CommRing. Follow-up PR; not a pre-merge gate. Related: qou-2k68.\n\n\n## 2026-12-03 — done on branch claude/stability-hygiene-2026-12-03 (commit 10e40a78a), awaiting merge (session https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw, issue #10921)\n\nMoved `IsCovariant`, F2 (`reeb_eq_zero_of_horizontal_eq_zero`, `not_covariant_of_nabla_eq_zero`), F5 (`leibniz_map_one`, `reeb_eval_eq_zero_of_leibniz`, `stokes_eval_trace_eq_zero_of_covariant`, `covariant_eval_leibniz_degenerate`) and F6 (`adLin`, `adLin_eq_zero_of_central`, `reeb_trace_eq_zero_of_central_ad`) into a `CommRing` section. Statements unchanged except the base-ring binder. `tracedSq`, `covariant_iff`, `covariant_iff'` in `BoostCovarianceRigidity` moved to `CommRing` too (division-free); `covariant_at_two_speeds_trivial` stays over `Field`.\n\n`scripts/base-ring-audit.py --check`, this file: field-class 6 -> 2, field-tactic 7 -> 7. The remaining 2 + 7 are F1, F3, F4, M1, M2 and the c_q lemma, which divide or cancel. The file is still reported `NEW` because it has no baseline row; admitting it at 2/7 is a baseline decision, not made here.\n\nVerified with lean-direct (`lean -DautoImplicit=false -s 65536`, Mathlib oleans from the restored cache, QOU.Core cone built into a shadow dir): exit 0 on ReebWorldlineSignature, BoostCovarianceRigidity, HeckeDiracCovarianceObstructions, PhotonConeSpeed. `#print axioms` on the moved lemmas: `[propext, Quot.sound]`. Completes on merge.\n\n\n## 2026-12-03 — tracker drain (thread \"Drain the bean tracker\", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)\n\nClosed as completed. The bean says \"Completes on merge\"; the work merged in https://github.com/litlfred/qou/pull/10925 on 2026-12-03T13:42:16Z (merge commit 0e1cd2ee2ba). The base-ring baseline row for HeckeDiracCovarianceObstructions (admit at 2/7) was recorded in the bean as a separate baseline decision, not part of this task."
 }
 </script>
 <style>
@@ -1183,14 +1183,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-zspc</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-in-progress">in progress</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     
   </div>
   <h1>Base-ring ratchet: restate HeckeDiracCovarianceObstructions over a ring where division is not needed</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-11-30T18:27:34Z">2026-11-30 18:27 UTC</time></span>
-      <span>Updated <time datetime="2026-12-03T13:40:00Z">2026-12-03 13:40 UTC</time></span>
+      <span>Updated <time datetime="2026-12-03T14:30:00Z">2026-12-03 14:30 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zspc--base-ring-ratchet-restate-heckediraccovarianceobst.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zspc--base-ring-ratchet-restate-heckediraccovarianceobst.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1200,12 +1200,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-zspc</code></td></tr>
-      <tr><th scope="row">Status</th><td>in progress</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>—</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-30T18:27:34Z">2026-11-30 18:27 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:40:00Z">2026-12-03 13:40 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T14:30:00Z">2026-12-03 14:30 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1224,6 +1224,8 @@ details.bb-more > .bb-log-list {
 <p>Moved <code>IsCovariant</code>, F2 (<code>reeb_eq_zero_of_horizontal_eq_zero</code>, <code>not_covariant_of_nabla_eq_zero</code>), F5 (<code>leibniz_map_one</code>, <code>reeb_eval_eq_zero_of_leibniz</code>, <code>stokes_eval_trace_eq_zero_of_covariant</code>, <code>covariant_eval_leibniz_degenerate</code>) and F6 (<code>adLin</code>, <code>adLin_eq_zero_of_central</code>, <code>reeb_trace_eq_zero_of_central_ad</code>) into a <code>CommRing</code> section. Statements unchanged except the base-ring binder. <code>tracedSq</code>, <code>covariant_iff</code>, <code>covariant_iff'</code> in <code>BoostCovarianceRigidity</code> moved to <code>CommRing</code> too (division-free); <code>covariant_at_two_speeds_trivial</code> stays over <code>Field</code>.</p>
 <p><code>scripts/base-ring-audit.py --check</code>, this file: field-class 6 -> 2, field-tactic 7 -> 7. The remaining 2 + 7 are F1, F3, F4, M1, M2 and the c_q lemma, which divide or cancel. The file is still reported <code>NEW</code> because it has no baseline row; admitting it at 2/7 is a baseline decision, not made here.</p>
 <p>Verified with lean-direct (<code>lean -DautoImplicit=false -s 65536</code>, Mathlib oleans from the restored cache, QOU.Core cone built into a shadow dir): exit 0 on ReebWorldlineSignature, BoostCovarianceRigidity, HeckeDiracCovarianceObstructions, PhotonConeSpeed. <code>#print axioms</code> on the moved lemmas: <code>[propext, Quot.sound]</code>. Completes on merge.</p>
+<h2>2026-12-03 — tracker drain (thread "Drain the bean tracker", session <a href="https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx">https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx</a>)</h2>
+<p>Closed as completed. The bean says "Completes on merge"; the work merged in <a href="https://github.com/litlfred/qou/pull/10925">https://github.com/litlfred/qou/pull/10925</a> on 2026-12-03T13:42:16Z (merge commit 0e1cd2ee2ba). The base-ring baseline row for HeckeDiracCovarianceObstructions (admit at 2/7) was recorded in the bean as a separate baseline decision, not part of this task.</p>
 
 
 </section>
