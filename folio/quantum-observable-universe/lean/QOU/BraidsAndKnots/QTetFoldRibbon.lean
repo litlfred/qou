@@ -217,4 +217,43 @@ theorem unitPerm_fixedFree : ∀ i : Fin 3, unitPerm i ≠ i ∧ (unitPerm ^ 2) 
 theorem ruleQ_six_perm : perm3 (ruleQ 6) = 1 := by
   rw [show 6 = 2 * 3 from rfl, ruleQ_even_perm, unitPerm_cube]
 
+/-! ## 6. The folding word -/
+
+/-- One fold: the strip side its hinge leans to, and the orientation (`±1`) of the q-tetrahedron
+it adds. -/
+structure FoldStep where
+  side : ℕ
+  orient : ℤ
+  deriving DecidableEq, Repr
+
+/-- **A folding word**: the sequence of folds, the recipe that the readout turns into a braid
+word and hence a closed link. -/
+abbrev FoldingWord := List FoldStep
+
+/-- The readout of a folding word (the chosen dictionary of §3). -/
+def FoldingWord.readout (fw : FoldingWord) : Word := fw.map fun s => (s.side, s.orient)
+
+/-- The folding word of rule Q with `k` folds. -/
+def ruleQFold (k : ℕ) : FoldingWord := (List.range k).map fun t => ⟨t % 2, (-1 : ℤ) ^ t⟩
+
+theorem ruleQFold_readout (k : ℕ) : (ruleQFold k).readout = ruleQ k := by
+  simp [FoldingWord.readout, ruleQFold, ruleQ]
+
+/-- The folding word of the figure-eight knot. -/
+def figureEightFold : FoldingWord := ruleQFold 4
+
+/-- The folding word of the Borromean rings. -/
+def borromeanFold : FoldingWord := ruleQFold 6
+
+theorem figureEightFold_det :
+    (redMat (taitEdges figureEightFold.readout) ![(3, 0), (1, 0), (1, 1)]).det = 5 := by
+  rw [figureEightFold, ruleQFold_readout]; exact ruleQ_four_det
+
+theorem borromeanFold_det :
+    (redMat (taitEdges borromeanFold.readout) ![(3, 0), (1, 0), (1, 1), (1, 2)]).det = 16 := by
+  rw [borromeanFold, ruleQFold_readout]; exact ruleQ_six_det
+
+theorem borromeanFold_perm : perm3 borromeanFold.readout = 1 := by
+  rw [borromeanFold, ruleQFold_readout]; exact ruleQ_six_perm
+
 end QOU.BraidsAndKnots.QTetFoldRibbon
