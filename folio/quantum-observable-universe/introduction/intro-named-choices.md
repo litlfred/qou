@@ -1,4 +1,4 @@
-Each active named choice below, numbered within N1 to N29 (with N14 retired as derived), is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **28** active named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
+Each active named choice below, numbered within N1 to N29 (with N14 and N22 retired as derived), is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **27** active named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
 
 | ID | Area | Choice |
 |---|---|---|
@@ -6,7 +6,7 @@ Each active named choice below, numbered within N1 to N29 (with N14 retired as d
 | N2 | Particle words | Term-by-term neutrality, from which the photon weights $\pm q^{\pm 1}h$ are derived ([photon](#def:photon)). |
 | N3 | Particle words | The selection rule under which the Borromean word is [minimal](#thm:borromean-word-minimal). |
 | N4 | Particle words | The quark typing of the [proton](#def:categorical-proton) and [neutron](#def:categorical-neutron). |
-| N5 | Particle words | The [electron](#def:electron-knot) $\sigma_0\sigma_1\sigma_0$, with the trefoil kept as a backup. |
+| N5 | Particle words | The [electron](#def:electron-knot) $\sigma_0\sigma_1\sigma_0$, whose closure is the positive Hopf link. The trefoil $\sigma_0^3$ is recorded as a fallback, not as a second choice. |
 | N6 | Particle words | The muon word of the [lepton word ledger](#rem:lepton-word-gauge-ledger). |
 | N7 | Particle words | The tau as the $T(2,6)$ link class ([lepton word ledger](#rem:lepton-word-gauge-ledger)). |
 | N8 | Particle words | The [neutrino](#def:neutrino-knot) as the unknot. |
@@ -14,7 +14,7 @@ Each active named choice below, numbered within N1 to N29 (with N14 retired as d
 | N10 | Particle words | The [down quark](#def:down-quark). |
 | N11 | Particle words | The two-nucleon bond of [the two-photon hadron table](#tbl:intro-gg-hadron-highlights). |
 | N12 | Particle words | The torus links of the $W$, $Z$ and Higgs bosons ([electroweak triplet](#conj:electroweak-higgs-torus-link-triplet)). |
-| N13 | States | Mass and binding use the Markov trace at $z = q^3/(q^2+1)$ ([Markov trace selection](#prop:markov-trace-frobenius-selection)). |
+| N13 | States | The mass-channel trace is the categorical trace of the fibre action on $V^{\otimes n}$. Since the fibre has rank two, this puts zero weight on every channel with three or more rows and nonzero weight on the rest, and the [Markov trace selection](#prop:markov-trace-frobenius-selection) theorem then forces $z = q^3/(q^2+1)$: the parameter is derived, the identification of the trace is the choice. |
 | N14 | States | *Retired, derived.* The lepton generation weight is the canonical post-$\tau$ module trace $\operatorname{tr}_R$ on $\operatorname{End}_R(\tau(V)^{\otimes 3})$, the unique cyclic trace on post-$\tau$ generation endomorphisms, fixing $Q = n^2/(3(n^2-2)) = 2/3$ from the proved classical exterior-rank identity $\dim\tau(V) = 2$ ([post-transcription Koide trace](#prop:koide-fibre-generation-weight)). Kept in place so subsequent choice numbers remain stable, and as the reference point for a reader who treats the post-$\tau$ generation-layer assignment as an explicit structural premise. |
 | N15 | States | The scale of the trace in the electroweak tree ([accuracy dashboard](#prose:accuracy-dashboard)). |
 | N16 | Mass tower | One-row colour tower ([assumed principles](#rem:mtower-assumed-principles), item 1). |
@@ -23,7 +23,7 @@ Each active named choice below, numbered within N1 to N29 (with N14 retired as d
 | N19 | Mass tower | Cluster decomposition ([assumed principles](#rem:mtower-assumed-principles), item 4). |
 | N20 | Mass tower | Positivity of the slot product ([assumed principles](#rem:mtower-assumed-principles), item 5). |
 | N21 | Mass tower | Binding unit ([assumed principles](#rem:mtower-assumed-principles), item 6). |
-| N22 | Mass tower | Stretch principle ([assumed principles](#rem:mtower-assumed-principles), item 7). |
+| N22 | Mass tower | *Retired, derived.* Stretch principle ([assumed principles](#rem:mtower-assumed-principles), item 7). With the vacuum form (N24), the orientation (N25) and cluster decomposition (N19), a composite binds exactly when $\hat R_k(\text{bound}) > \prod \hat R_k(\text{pieces})$ ([colour–fidelity chart](#def:mass-tower-colour-fidelity)); the stretch reading is that criterion, not an extra input. The sign of binding is the product of the two signs fixed by N24 and N25. |
 | N23 | Mass tower | Fixed presentations ([assumed principles](#rem:mtower-assumed-principles), item 8). |
 | N24 | Mass tower | Vacuum form ([assumed principles](#rem:mtower-assumed-principles), item 9). |
 | N25 | Mass tower | Orientation ([assumed principles](#rem:mtower-assumed-principles), item 10). |
