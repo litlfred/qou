@@ -425,9 +425,7 @@ On the published site, the pages under `simulators/` run at [litlfred.github.io/
 | Knot Periodic Table | [`simulators/knot_periodic_table.html`](simulators/knot_periodic_table.html) |
 | Q Double Slit | [`simulators/q_double_slit.html`](simulators/q_double_slit.html) |
 | Q Tetrahedra | [`simulators/q_tetrahedra.html`](simulators/q_tetrahedra.html) |
-| QOU Double-Slit Visualizer (Rust/WASM) | [`simulators/qou_double_slit_visualizer.html`](simulators/qou_double_slit_visualizer.html) |
-| QOU Particle Network Visualizer (Rust/WASM) | [`simulators/qou_particle_network_visualizer.html`](simulators/qou_particle_network_visualizer.html) |
-| QOU Ring Mesh | [`simulators/qou_ring_mesh.html`](simulators/qou_ring_mesh.html) |
+| Ring Mesh Stepper (networks, double slit, braid reconnection) | [`simulators/qou_ring_mesh.html`](simulators/qou_ring_mesh.html) |
 | Quantum Brings Surface | [`simulators/quantum_brings_surface.html`](simulators/quantum_brings_surface.html) |
 | Valley Stability | [`simulators/valley_stability.html`](simulators/valley_stability.html) |
 
