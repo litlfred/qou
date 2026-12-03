@@ -3,6 +3,9 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license.
 -/
 import MathlibExt.DividedPowerHurwitzRing
+import Mathlib.RingTheory.DividedPowers.Basic
+import Mathlib.Combinatorics.Enumerative.Bell
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Exponential and logarithm of a series in the Hurwitz ring, over a commutative ring
@@ -22,17 +25,22 @@ series, with no factorial inverted anywhere:
   integer recursion `Kₙ₊₁ = Fₙ₊₁ − Σ_{i<n} C(n,i) Kᵢ₊₁ Fₙ₋ᵢ`.
 * `expH_logH`: `exp (log F) = F`; `logH_expH`: `log (exp K) = K − K₀`.
 * `dpow n K`: the divided powers `γₙ (K − K₀)` of the augmentation ideal, given by the
-  partial Bell polynomials (integer recursion), with `dpow_zero`, `dpow_one` and
-  `sum_dpow_eq_expH`: `Σₙ γₙ(K) = exp K`, the sum being finite in each degree.
+  partial Bell polynomials (integer recursion), with `sum_dpow_eq_expH`: `Σₙ γₙ(K) = exp K`,
+  the sum being finite in each degree.
+* The divided-power axioms, each proved from `∂ γₙ₊₁(K) = ∂K · γₙ(K)` and uniqueness:
+  `mul_dpow` (`γₘ γₙ = C(m+n,m) γₘ₊ₙ`), `dpow_add`, `dpow_mul` (`γₙ(aK) = aⁿ γₙ(K)` for any
+  series `a`), `dpow_comp` (`γₘ(γₙ K) = uniformBell m n · γₘₙ(K)`).
+* `dividedPowers`: Mathlib's `DividedPowers` structure on `augIdeal`, the kernel of the
+  constant coefficient. `[DecidableEq R]` is used only to put `γₙ = 0` off the ideal, which
+  the Mathlib structure demands.
 
 Over `ℚ` the map `toHurwitz : fₙ ↦ n! fₙ` identifies Hurwitz series with power series, and
-these become the usual `exp` and `log` of a power series; the point of the file is that the
-recursions themselves need no `ℚ`.
+`expH`, `logH` become the usual `exp` and `log` of a power series; the point of the file is
+that the recursions and every identity here need no `ℚ`.
 
 This is the Hurwitz-ring form of the divided-power exponential (owner ruling 2026-11-30:
 "categorical R" is the commutative ground ring, with divided powers in the Hurwitz ring).
-The full Mathlib `DividedPowers` structure on the augmentation ideal (the axioms `dpow_add`,
-`mul_dpow` and `dpow_comp` for the `dpow` below) is NOT proved here; see bean `qou-w8fg`.
+Bean `qou-w8fg`.
 
 -- Ref: [keigher1997] Keigher, On the ring of Hurwitz series, Comm. Algebra 25 (1997) 1845-1859
 -- Ref: [berthelot1974] Berthelot, Cohomologie cristalline des schémas de caractéristique p > 0, LNM 407, Springer (1974)
@@ -292,5 +300,193 @@ theorem sum_dpow_eq_expH (K : HurwitzSeries R) (m : ℕ) :
         simp only [Finset.mem_Ico] at hn
         exact bell_eq_zero_of_lt K (by omega), add_zero]
       rfl
+
+/-! ## The divided-power axioms for `dpow`
+
+Each identity below is proved by the same move: both sides have constant term `0` (or `1`)
+and satisfy the same first-order equation under `∂`, so they agree
+(`eq_of_dpDeriv_eq`). The equation for `γ` is `∂ γₙ₊₁(K) = ∂K · γₙ(K)`. -/
+
+theorem natCast_eq_C (k : ℕ) : ((k : ℕ) : HurwitzSeries R) = C (k : R) := rfl
+
+@[simp] theorem dpDeriv_natCast (k : ℕ) : dpDeriv ((k : ℕ) : HurwitzSeries R) = 0 := by
+  rw [natCast_eq_C, dpDeriv_C]
+
+@[simp] theorem dpDeriv_zero : dpDeriv (0 : HurwitzSeries R) = 0 := by ext n; rfl
+
+theorem dpDeriv_natCast_mul (k : ℕ) (f : HurwitzSeries R) :
+    dpDeriv ((k : HurwitzSeries R) * f) = (k : HurwitzSeries R) * dpDeriv f := by
+  rw [dpDeriv_mul, dpDeriv_natCast, zero_mul, zero_add]
+
+theorem dpDeriv_pow (a : HurwitzSeries R) (n : ℕ) :
+    dpDeriv (a ^ (n + 1)) = ((n + 1 : ℕ) : HurwitzSeries R) * a ^ n * dpDeriv a := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ, dpDeriv_mul, ih]
+    push_cast; ring
+
+theorem coeff_sum {ι : Type*} (s : Finset ι) (f : ι → HurwitzSeries R) (m : ℕ) :
+    (∑ i ∈ s, f i).coeff m = ∑ i ∈ s, (f i).coeff m := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, coeff_add, ih]
+
+theorem coeff_natCast_mul_zero (k : ℕ) (f : HurwitzSeries R) :
+    ((k : HurwitzSeries R) * f).coeff 0 = (k : R) * f.coeff 0 := by
+  rw [coeff_mul_zero, natCast_eq_C, coeff_C, if_pos rfl]
+
+/-- **The equation of `γ`:** `∂ γₙ₊₁(K) = ∂K · γₙ(K)`. -/
+theorem dpDeriv_dpow_succ (n : ℕ) (K : HurwitzSeries R) :
+    dpDeriv (dpow (n + 1) K) = dpDeriv K * dpow n K := by
+  ext m
+  simp only [coeff_dpDeriv, coeff_mul, dpow, bell]
+
+@[simp] theorem dpDeriv_dpow_zero (K : HurwitzSeries R) : dpDeriv (dpow 0 K) = 0 := by
+  rw [dpow_zero, dpDeriv_one]
+
+@[simp] theorem coeff_dpow_succ_zero (n : ℕ) (K : HurwitzSeries R) : (dpow (n + 1) K).coeff 0 = 0 :=
+  coeff_dpow_zero (Nat.succ_ne_zero n) K
+
+/-- **`γₘ γₙ = C(m+n, m) γₘ₊ₙ`.** -/
+theorem mul_dpow (m n : ℕ) (K : HurwitzSeries R) :
+    dpow m K * dpow n K = ((m + n).choose m : HurwitzSeries R) * dpow (m + n) K := by
+  induction h : m + n using Nat.strong_induction_on generalizing m n with
+  | _ N ih =>
+    subst h
+    rcases m with _ | a
+    · simp [dpow_zero]
+    rcases n with _ | b
+    · simp [dpow_zero]
+    refine eq_of_dpDeriv_eq ?_ ?_
+    · have h1 := ih (a + (b + 1)) (by omega) a (b + 1) rfl
+      have h2 := ih (a + 1 + b) (by omega) (a + 1) b rfl
+      have e1 : a + (b + 1) = a + b + 1 := by omega
+      have e2 : a + 1 + b = a + b + 1 := by omega
+      have e3 : a + 1 + (b + 1) = a + b + 1 + 1 := by omega
+      rw [e1] at h1
+      rw [e2] at h2
+      rw [dpDeriv_mul, dpDeriv_dpow_succ, dpDeriv_dpow_succ, dpDeriv_natCast_mul, e3,
+        dpDeriv_dpow_succ, Nat.choose_succ_succ]
+      calc dpDeriv K * dpow a K * dpow (b + 1) K + dpow (a + 1) K * (dpDeriv K * dpow b K)
+          = dpDeriv K * (dpow a K * dpow (b + 1) K) + dpDeriv K * (dpow (a + 1) K * dpow b K) := by
+            ring
+        _ = _ := by rw [h1, h2]; push_cast; ring
+    · rw [coeff_mul_zero, coeff_dpow_succ_zero, coeff_natCast_mul_zero, zero_mul,
+        show a + 1 + (b + 1) = (a + b + 1) + 1 by omega, coeff_dpow_succ_zero, mul_zero]
+
+/-- `K · γₙ(K) = (n+1) γₙ₊₁(K)` when `K₀ = 0`. -/
+theorem mul_dpow_eq_succ {K : HurwitzSeries R} (hK : K.coeff 0 = 0) (n : ℕ) :
+    K * dpow n K = ((n + 1 : ℕ) : HurwitzSeries R) * dpow (n + 1) K := by
+  have h := mul_dpow 1 n K
+  rw [dpow_one, hK, C_zero, sub_zero, Nat.choose_one_right, add_comm 1 n] at h
+  exact h
+
+/-- **`γₙ(K + L) = Σ_{i+j=n} γᵢ(K) γⱼ(L)`.** -/
+theorem dpow_add (n : ℕ) (K L : HurwitzSeries R) :
+    dpow n (K + L) = ∑ p ∈ Finset.antidiagonal n, dpow p.1 K * dpow p.2 L := by
+  induction n with
+  | zero => simp [dpow_zero]
+  | succ n ih =>
+    refine eq_of_dpDeriv_eq ?_ ?_
+    · have hd : dpDeriv (∑ p ∈ Finset.antidiagonal (n + 1), dpow p.1 K * dpow p.2 L) =
+          ∑ p ∈ Finset.antidiagonal (n + 1), dpDeriv (dpow p.1 K * dpow p.2 L) := by
+        ext m; simp only [coeff_dpDeriv, coeff_sum]
+      rw [hd, dpDeriv_dpow_succ, ih, dpDeriv_add, add_mul, Finset.mul_sum, Finset.mul_sum]
+      simp only [dpDeriv_mul, Finset.sum_add_distrib]
+      congr 1
+      · rw [Finset.Nat.sum_antidiagonal_succ]
+        simp only [dpDeriv_dpow_zero, zero_mul, zero_add, dpDeriv_dpow_succ]
+        refine Finset.sum_congr rfl fun p _ => by ring
+      · rw [Finset.Nat.sum_antidiagonal_succ']
+        simp only [dpDeriv_dpow_zero, mul_zero, zero_add, dpDeriv_dpow_succ]
+        refine Finset.sum_congr rfl fun p _ => by ring
+    · rw [coeff_dpow_succ_zero, coeff_sum]
+      symm
+      refine Finset.sum_eq_zero fun p hp => ?_
+      rw [Finset.mem_antidiagonal] at hp
+      rw [coeff_mul_zero]
+      rcases p with ⟨_ | i, j⟩
+      · obtain ⟨j', rfl⟩ : ∃ j', j = j' + 1 := ⟨n, by simp at hp; omega⟩
+        rw [coeff_dpow_succ_zero, mul_zero]
+      · rw [coeff_dpow_succ_zero, zero_mul]
+
+/-- **`γₙ(a K) = aⁿ γₙ(K)`** for `K₀ = 0` and any series `a`. -/
+theorem dpow_mul (n : ℕ) (a : HurwitzSeries R) {K : HurwitzSeries R} (hK : K.coeff 0 = 0) :
+    dpow n (a * K) = a ^ n * dpow n K := by
+  induction n with
+  | zero => simp [dpow_zero]
+  | succ n ih =>
+    refine eq_of_dpDeriv_eq ?_ ?_
+    · rw [dpDeriv_dpow_succ, ih, dpDeriv_mul, dpDeriv_mul, dpDeriv_pow, dpDeriv_dpow_succ]
+      have h := mul_dpow_eq_succ hK n
+      linear_combination (a ^ n * dpDeriv a) * h
+    · rw [coeff_dpow_succ_zero, coeff_mul_zero, coeff_dpow_succ_zero, mul_zero]
+
+/-- **`γₘ(γₙ K) = uniformBell m n · γₘₙ(K)`** for `n ≠ 0`, with `uniformBell m n =
+(mn)! / (m! (n!)^m)` the integer count of Mathlib's `Nat.uniformBell`. -/
+theorem dpow_comp (m : ℕ) {n : ℕ} (hn : n ≠ 0) (K : HurwitzSeries R) :
+    dpow m (dpow n K) = (m.uniformBell n : HurwitzSeries R) * dpow (m * n) K := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
+  induction m with
+  | zero => simp [dpow_zero, Nat.uniformBell_zero_left]
+  | succ m ih =>
+    have e : (m + 1) * (k + 1) = (k + m * (k + 1)) + 1 := by ring
+    refine eq_of_dpDeriv_eq ?_ ?_
+    · rw [dpDeriv_dpow_succ, ih, dpDeriv_natCast_mul, e, dpDeriv_dpow_succ, dpDeriv_dpow_succ,
+        Nat.uniformBell_succ_left]
+      have h := mul_dpow k (m * (k + 1)) K
+      have e2 : m * (k + 1) + (k + 1) - 1 = k + m * (k + 1) := by omega
+      rw [e2, Nat.succ_sub_one]
+      calc dpDeriv K * dpow k K * ((m.uniformBell (k + 1) : HurwitzSeries R) * dpow (m * (k + 1)) K)
+          = (m.uniformBell (k + 1) : HurwitzSeries R) * dpDeriv K *
+              (dpow k K * dpow (m * (k + 1)) K) := by ring
+        _ = _ := by rw [h]; push_cast; ring
+    · rw [coeff_dpow_succ_zero, coeff_natCast_mul_zero, e, coeff_dpow_succ_zero, mul_zero]
+
+/-! ## The divided-power structure on the augmentation ideal -/
+
+/-- The constant-coefficient ring homomorphism `f ↦ f₀`. -/
+def constantCoeff : HurwitzSeries R →+* R where
+  toFun f := f.coeff 0
+  map_one' := by simp
+  map_mul' f g := coeff_mul_zero f g
+  map_zero' := rfl
+  map_add' _ _ := rfl
+
+/-- The augmentation ideal: series with zero constant term. -/
+def augIdeal : Ideal (HurwitzSeries R) := RingHom.ker constantCoeff
+
+theorem mem_augIdeal {f : HurwitzSeries R} : f ∈ augIdeal ↔ f.coeff 0 = 0 := RingHom.mem_ker
+
+/-- **The divided-power structure on the augmentation ideal of the Hurwitz ring**, over any
+commutative ring with decidable equality (used only to set `γₙ = 0` off the ideal, as
+Mathlib's `DividedPowers` requires). `γₙ(K)` is given by the partial Bell polynomials. -/
+def dividedPowers [DecidableEq R] : DividedPowers (augIdeal : Ideal (HurwitzSeries R)) where
+  dpow n f := if f.coeff 0 = 0 then dpow n f else 0
+  dpow_null hf := by rw [mem_augIdeal] at hf; simp [hf]
+  dpow_zero hf := by rw [mem_augIdeal] at hf; simp [hf, dpow_zero]
+  dpow_one hf := by rw [mem_augIdeal] at hf; simp [hf, dpow_one]
+  dpow_mem hn hf := by
+    rw [mem_augIdeal] at hf ⊢; simp [hf, coeff_dpow_zero hn]
+  dpow_add {n x y} hx hy := by
+    rw [mem_augIdeal] at hx hy
+    have hxy : (x + y).coeff 0 = 0 := by simp [hx, hy]
+    simp only [hx, hy, hxy, if_true]
+    exact dpow_add n x y
+  dpow_mul {n a x} hx := by
+    rw [mem_augIdeal] at hx
+    have hax : (a * x).coeff 0 = 0 := by rw [coeff_mul_zero, hx, mul_zero]
+    simp only [hx, hax, if_true]
+    exact dpow_mul n a hx
+  mul_dpow {m n x} hx := by
+    rw [mem_augIdeal] at hx
+    simp only [hx, if_true]
+    exact mul_dpow m n x
+  dpow_comp {m n x} hn hx := by
+    rw [mem_augIdeal] at hx
+    simp only [hx, if_true, coeff_dpow_zero hn]
+    exact dpow_comp m hn x
 
 end MathlibExt.DividedPowerHurwitzRing.HurwitzSeries
