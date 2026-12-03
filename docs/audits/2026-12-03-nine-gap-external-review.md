@@ -69,3 +69,22 @@ such a match is not evidence for it under the no-fitting rule. The 2026-12-02 re
 
 `qou-35z9` (50a1 map), `qou-jtei` (Bring Jacobian), `qou-8t9i` (blind y₃ conditional expectation),
 note appended to `qou-jbnv` (g_A Gram-inverse pairing; τ_n/Ft ratio on the dashboard).
+
+## Follow-up, same day: the three beans
+
+- **`qou-35z9` — done in Lean.** The isomorphism is projective linear. With
+  `M = [[−1,−1,−3],[−3,2,1],[2,2,1]]` (det 25) and `M' = 5M⁻¹ = [[0,−1,1],[1,1,2],[−2,0,−1]]`,
+  `50a1 ∘ M = 25·h₃`, `h₃ ∘ M' = 5·50a1` and `M M' = M' M = 5·I`, all over a generic commutative ring
+  (`QOU/BringsSurface/ColourCubicIso50a1.lean`, `ring` proofs, sorry-free). So the curves are isomorphic
+  over `ℤ[1/5]`, which fits conductor 50 = 2·5². The flex `[−1:1:0]` goes to the point at infinity.
+- **`qou-jtei` — done in Lean.** `QOU/BringsSurface/BringJacobianSmooth.lean`, over a field with
+  `2, 3, 5 ≠ 0`: the minors are `6·Vandermonde`, and a vector with `p₁ = p₂ = 0` and all minors zero is
+  `0`. `p₃` is not needed. In characteristic 5 the all-ones vector is a counterexample (also proved).
+  Lean-direct exit 0, `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`.
+- **`qou-8t9i` — no object to compute.** The 9-strand model of PR #10848 is a KMS release
+  `2Λ ln q₀` and defines no coupler element of `H₉(q)`. With coupler 1 the restriction to `H₃` is the
+  Markov trace itself (0.5054). The isospin-block restrictions were already done in PR #8618
+  (`z_D`, 1/3, 0, 1). Any other coupler is a choice. Bean set to draft until the model defines one.
+
+`brings-surface/color-elliptic-proof.md` still says the 50a1 equivalence is not established. Changing
+that sentence is a content edit and waits for the owner.

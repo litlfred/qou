@@ -192,7 +192,17 @@ Lean (`0 sorry`, `[CommRing R]`, `[IsStrictOrderedRing S]`, `outside boundary: 0
 `computations/qbeta/qbeta_nine_strand_stinespring_volume_probe.py`,
 `computations/qbeta/qbeta-nine-strand-stinespring-volume.witness.json`.
 
-### 1. Discharging `C9-F` and `C9-H` (`PartialTauBoundaryWeightDrop` + BFLP torus cut) without dropping closure-invariant rest energy
+> **Correction (2026-12-03, owner-approved).** Round 3 reduces `C9-F` and `C9-H`; it does not
+> discharge them, and the 9-strand `Q_β` stays conditional on `C9-F`, `C9-H` and `C9-Λ`.
+> `bflp_torus_cut_partial_trace_commRing` and `nine_strand_conditional_discharge_package` assume
+> `NineStrandEnergyBalance mn mp me 0 ΔF`, which is `C9-H` itself.
+> `stinespring_resolves_r1_vs_hopf` gets `E_Ω = 0` by identifying the pre-split sector with `1₆`,
+> a modelling postulate, and still assumes the balance class. `C9-F` rests on grading leptons by
+> lepton number and quarks by up-strand count (one grading for all gives `+654 %`). §3 below
+> proves `W_L` is not an isometry for `q > 1`, so `Z_L = 1` is a normalisation. `C9-Λ` has no
+> instance. Details: issue #10846.
+
+### 1. Reducing `C9-F` and `C9-H` (`PartialTauBoundaryWeightDrop` + BFLP torus cut) without dropping closure-invariant rest energy
 
 Static `R1` forced `E_Ω = E_L = m_e` only because it assigned the *same* six-strand braid closure
 `V₀²V₁` to both the pre-decay neutral sector and the post-decay lepton pair. Discharging `C9-F` and
