@@ -10,6 +10,26 @@ roles: [collaborator]
 
 > Moved verbatim from qou `AGENTS.md` (issue #10342, 2026-11-29). Relative links are rebased to this file location.
 
+## Literature first (owner, 2026-12-03) — STRICT
+
+Look at the literature first, always, before deriving anything or exploring a
+gap. Before the first Lean scaffold, probe or derivation:
+
+1. Search what the corpus already holds: `library/INDEX.md`, then
+   `library/*/sections/` **and** `library/*/ocr/` (path 5 below), and
+   `corpus_search` (path 0) with `--provenance ingested`.
+2. Search outside it when the held library is silent: the databases in
+   [`evidence-gathering-and-provenance`](evidence-gathering-and-provenance.md)
+   (arXiv, zbMATH, MathSciNet, OEIS, KnotInfo, LMFDB), and ingest what is on
+   point.
+3. Record what you searched and what you found, including "nothing on point",
+   in a `## Literature checked` section of the audit doc (or a `Literature:`
+   line in the bean or PR body). A held result is cited, not re-derived.
+
+Checked: [`scripts/literature-first-check.py`](../../scripts/literature-first-check.py)
+flags a new `docs/audits/*.md` without a literature section (advisory in
+`scripts/check-sidecars.sh`; exit 1 when run directly).
+
 ## Before declaring "open" math / questions / gaps (STRICT)
 
 Before any agent declares an item "open", "Open Math X", "TODO",

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ring Mesh Stepper</title>
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
 <style>
 :root {
   --surface-0: #f6f6f4; --surface-1: #ffffff; --ink: #1d1d1b; --ink-2: #5c5c58; --rule: #d9d9d4;
@@ -58,10 +60,10 @@ details { margin-top: 12px; }
 </head>
 <body>
 <main>
-  <h1>Ring Mesh Stepper</h1>
-  <p class="sub">A mesh with one amplitude per site, stepped by ring operations in a finite ring. No clock, no decimals, no measured constants. Same library for the mesh, the fold ribbon, the double slit and the graph networks (tetrahedron, Bring's graph) with their electrical model.</p>
+  <h1 data-qou-chrome>Ring Mesh Stepper</h1>
+  <p class="sub" data-qou-chrome>A mesh with one amplitude per site, stepped by ring operations in a finite ring. No clock, no decimals, no measured constants. Same library for the mesh, the fold ribbon, the double slit and the graph networks (tetrahedron, Bring's graph) with their electrical model.</p>
 
-  <div class="controls">
+  <div class="controls" data-qou-chrome>
     <label>Scene
       <select id="scene">
         <option value="grid">Mesh (square grid)</option>
@@ -100,7 +102,7 @@ details { margin-top: 12px; }
         <canvas id="screen" width="680" height="90" aria-label="Screen counts"></canvas>
       </div>
     </div>
-    <div class="panel">
+    <div class="panel" data-qou-chrome>
       <dl>
         <dt>Engine</dt><dd id="engine">loading</dd>
         <dt>Ring</dt><dd id="ringInfo"></dd>
@@ -315,6 +317,7 @@ async function init() {
   if (qs.get("mod")) $("mod").value = qs.get("mod");
   if (qs.get("q")) $("q").value = qs.get("q");
   if (qs.get("model")) $("model").value = qs.get("model");
+  if (qs.get("rule")) $("rule").value = qs.get("rule");
   if (qs.get("theme")) document.documentElement.dataset.theme = qs.get("theme");
   paintRamp();
   for (const id of ["scene", "mod"]) $(id).onchange = build;
@@ -349,8 +352,29 @@ async function init() {
   $("cycle").style.cursor = "pointer"; $("cycle").title = "click to compute";
   $("cycle").textContent = "click to compute";
   build();
+  if (qs.get("src") || qs.get("snk")) {
+    const n = eng.len(), sv = +qs.get("src"), kv = +qs.get("snk");
+    if (qs.get("src") && Number.isInteger(sv) && sv >= 0 && sv < n) src = sv;
+    if (qs.get("snk") && Number.isInteger(kv) && kv >= 0 && kv < n && kv !== src) snk = kv;
+    elecCache = null; draw();
+  }
   if (qs.get("steps")) { eng.step(+qs.get("steps")); draw(); }
   if (qs.get("kron")) { for (let k = 0; k < +qs.get("kron"); k++) eng.kron_step(); nbrs = JSON.parse(eng.neighbours_json()); elecCache = null; draw(); }
+  let kronDone = +(qs.get("kron") || 0);
+  const kronBtnClick = $("kronBtn").onclick;
+  $("kronBtn").onclick = () => { const n = eng.len(); kronBtnClick(); if (eng.len() < n) kronDone++; };
+  $("resetBtn").onclick = () => { kronDone = 0; build(); };
+  for (const id of ["scene", "mod"]) $(id).onchange = () => { kronDone = 0; build(); };
+  if (window.QouSim) {
+    QouSim.register({
+      ref: "sim:ring-mesh-stepper", title: "Ring Mesh Stepper", figure: "#cv",
+      engine: `qou-mesh ${mod.qou_mesh_version()}`, empiricalInputs: false,
+      getParams: () => ({ scene: $("scene").value, model: $("model").value, mod: +$("mod").value,
+        q: +$("q").value, rule: $("rule").value, steps: Number(eng.steps()), kron: kronDone,
+        ...($("model").value === "kirchhoff" ? { src, snk } : {}) }),
+    });
+    QouSim.ready();
+  }
 }
 window.addEventListener("message", (e) => {
   if (e.data && e.data.type === "folio-theme") { document.documentElement.dataset.theme = e.data.theme; paintRamp(); if (eng) draw(); }

@@ -34,6 +34,8 @@ export default chapter({
         "facet-stellar-area-split",
         "facet-stellar-area-split-proof",
         "facet-stellar-area-split-reading",
+        "facet-split-net-depth2-figure",
+        "facet-split-net-sim",
         "kron-tower-resistance",
         "kron-tower-resistance-proof",
         "electrical-network-bridge",
