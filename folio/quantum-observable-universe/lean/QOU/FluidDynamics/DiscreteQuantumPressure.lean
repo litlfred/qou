@@ -39,6 +39,11 @@ What is proved (sorry-free):
   step leaves the pressure at every other vertex unchanged.
 * `qp_chain_bulk`, `two_sub_qtwo` — for `U_q(sl₂)` with `X` the fundamental object, the
   bulk pressure is `2 − [2]_q = −(s − s⁻¹)²` where `s² = q`.
+* Tower (`qp_levelGauge`, `qp_force_eq_deg_sub`, `qp_up_sub_down`,
+  `plancherel_mass_conserved`) — on the induction / restriction graph of a tower of
+  algebras the level offset of the pressure is a normalisation, the intra-level force is a
+  degree difference, induction and restriction pressures differ by a degree difference, and
+  the Plancherel mass `∑ f ω` is the same on adjacent levels.
 
 What is NOT claimed: no physical identification, no scale, no numerical value of any
 observable. The amplitude used by a given application (for example quantum dimensions, or
@@ -239,5 +244,76 @@ theorem qp_starMesh (κ : V → V → K) (a : V → K) (v A : V) (hvv : κ v v =
   rfl
 
 end StarMesh
+
+section Tower
+
+/-! ### The tower: induction, restriction, and level normalisation
+
+A level-graded graph whose edges go from level `n` to level `n+1` (the induction
+graph of a tower of algebras, e.g. the Bratteli diagram of `H_0 ⊂ H_1 ⊂ ⋯`),
+and its reverse (restriction). Nothing here uses Young diagrams: the Pieri and
+branching rules enter only as eigen-relations in the hypotheses. -/
+
+variable {V : Type*} [Fintype V]
+
+/-- **Level gauge.** If the up-edges at `A` only reach the next level and `a` is an
+up-eigenvector at `A` with eigenvalue `c`, rescaling level `n` by `g n` changes the
+pressure at `A` only through the level ratio `g (n+1) / g n`. So the level offset of
+the pressure is a normalisation choice, not an invariant of the tower. -/
+theorem qp_levelGauge (κ : V → V → K) (a : V → K) (lvl : V → ℕ) (g : ℕ → K) (c : K)
+    (A : V) (hgr : ∀ B, κ A B ≠ 0 → lvl B = lvl A + 1) (hA : a A ≠ 0)
+    (hg : g (lvl A) ≠ 0) (heig : ∑ B, κ A B * a B = c * a A) :
+    qp κ (fun B => g (lvl B) * a B) A = (∑ B, κ A B) - g (lvl A + 1) / g (lvl A) * c := by
+  refine qp_fusion κ _ _ A (mul_ne_zero hg hA) ?_
+  have hB : ∀ B, κ A B * (g (lvl B) * a B) = g (lvl A + 1) * (κ A B * a B) := by
+    intro B
+    by_cases h : κ A B = 0
+    · simp [h]
+    · rw [hgr B h]; ring
+  simp_rw [hB]
+  rw [← Finset.mul_sum, heig]
+  field_simp
+
+/-- **Intra-level force.** For two vertices sharing an up-eigenvalue `c` (two diagrams
+of one level), the quantum force `Q B - Q A` is the difference of their up-degrees:
+it depends on neither the eigenvalue nor the amplitude. -/
+theorem qp_force_eq_deg_sub (κ : V → V → K) (a : V → K) (c : K) (A B : V)
+    (hA : a A ≠ 0) (hB : a B ≠ 0)
+    (heA : ∑ C, κ A C * a C = c * a A) (heB : ∑ C, κ B C * a C = c * a B) :
+    qp κ a B - qp κ a A = (∑ C, κ B C) - (∑ C, κ A C) := by
+  rw [qp_fusion κ a c B hB heB, qp_fusion κ a c A hA heA]; ring
+
+/-- **Induction versus restriction.** With `ω` an eigenvector of the up operator
+(eigenvalue `c`) and `f` an eigenvector of the down operator (eigenvalue `c'`),
+the induction pressure of `ω` and the restriction pressure of `f` differ by the
+degree difference minus `c - c'`. For Markov weights (`c = 1`) and standard
+dimensions (`c' = 1`) on the Young lattice the degree difference is
+`#addable - #removable = 1`, so the two pressures carry the same force. -/
+theorem qp_up_sub_down (κ : V → V → K) (ω f : V → K) (c c' : K) (A : V)
+    (hω : ω A ≠ 0) (hf : f A ≠ 0)
+    (hup : ∑ B, κ A B * ω B = c * ω A) (hdn : ∑ B, κ B A * f B = c' * f A) :
+    qp κ ω A - qp (fun X Y => κ Y X) f A
+      = ((∑ B, κ A B) - (∑ B, κ B A)) - (c - c') := by
+  rw [qp_fusion κ ω c A hω hup, qp_fusion (fun X Y => κ Y X) f c' A hf hdn]; ring
+
+omit [Fintype V] in
+/-- **Plancherel mass is conserved between levels.** If `ω` is Markov-consistent
+from level `s` to level `t` (`∑_{B ∈ t} κ A B ω B = ω A`) and `f` obeys the
+branching rule (`∑_{A ∈ s} κ A B f A = f B`), then `∑ f ω` is the same on both
+levels (double counting of the edges between them). -/
+theorem plancherel_mass_conserved (κ : V → V → K) (ω f : V → K) (s t : Finset V)
+    (hup : ∀ A ∈ s, ∑ B ∈ t, κ A B * ω B = ω A)
+    (hdn : ∀ B ∈ t, ∑ A ∈ s, κ A B * f A = f B) :
+    ∑ A ∈ s, f A * ω A = ∑ B ∈ t, f B * ω B := by
+  have h1 : ∑ A ∈ s, f A * ω A = ∑ A ∈ s, ∑ B ∈ t, f A * (κ A B * ω B) := by
+    refine Finset.sum_congr rfl fun A hA => ?_
+    rw [← Finset.mul_sum, hup A hA]
+  have h2 : ∑ B ∈ t, f B * ω B = ∑ B ∈ t, ∑ A ∈ s, κ A B * f A * ω B := by
+    refine Finset.sum_congr rfl fun B hB => ?_
+    rw [← Finset.sum_mul, hdn B hB]
+  rw [h1, h2, Finset.sum_comm]
+  exact Finset.sum_congr rfl fun B _ => Finset.sum_congr rfl fun A _ => by ring
+
+end Tower
 
 end QOU.FluidDynamics.DiscreteQuantumPressure
