@@ -16,6 +16,11 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-stern-brocot-lawvere-cuts"
   ],
+  "cites": [
+    "references/kim2020-arith-cs1",
+    "references/chung-kim-kim-park-yoo2024",
+    "references/balasubramanian-fliss-leigh-parrikar2017"
+  ],
   "tags": [
     "tier:speculative",
     "arithmetic-topology",

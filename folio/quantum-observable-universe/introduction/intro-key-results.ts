@@ -16,7 +16,11 @@ export default introduction({
   // Accuracy figures in the .md are Liquid references into this file, which the
   // scorecard generator writes from the same witnesses as ACCURACY.md (issue #10853).
   computation: {
+    engine: "python+mpmath",
+    status: "verified",
     script: "scripts/generate-accuracy-scorecard.py",
     witness: "computations/accuracy/accuracy-headlines.witness.json",
+    engine: "python+mpmath",
+    status: "verified",
   },
 });
