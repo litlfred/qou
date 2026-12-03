@@ -78,6 +78,11 @@ SITE_DIR="$SITE" bash scripts/build-site.sh
 if [ -d test/results/block-qa ]; then
   mkdir -p "$SITE/qa-data" && rm -rf "$SITE/qa-data/block-qa" && cp -r test/results/block-qa "$SITE/qa-data/block-qa"
 fi
+# Glossary coverage (skills/local/glossary-coverage.md): per-paper term counts,
+# per-block gaps and the Mathlib / litlfred/mathlib4 link of each term.
+if [ -d test/results/glossary-coverage ]; then
+  mkdir -p "$SITE/qa-data" && rm -rf "$SITE/qa-data/glossary-coverage" && cp -r test/results/glossary-coverage "$SITE/qa-data/glossary-coverage"
+fi
 
 git worktree remove --force "$PAGES" 2>/dev/null || true
 git fetch -q --depth 1 origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages

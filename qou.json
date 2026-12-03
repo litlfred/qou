@@ -521,6 +521,16 @@
           "block-qa/**"
         ],
         "title": "Per-block QA (agent reviews and scripted checks)"
+      },
+      {
+        "id": "glossary-coverage",
+        "axis": "kg",
+        "run": "bash \"${INSTANCE:-.}/scripts/qa-writer.sh\" glossary",
+        "writes": [
+          "glossary-coverage/**"
+        ],
+        "title": "Glossary coverage and Lean links",
+        "because": "A reader can check what a mathematical term means only if the paper's glossary defines it and links a Lean declaration (qou, Mathlib or the litlfred/mathlib4 fork). Advisory: a gap is a warning. Drawn on the kg axis: the platform axis set (cat-harness-tools schemas/sdlc/qa-axis.ts) has no glossary axis, and glossary coverage is graph coverage."
       }
     ],
     "axes": [

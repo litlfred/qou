@@ -1,0 +1,1 @@
+**:defterm[Laurent polynomial]{#laurent-polynomial}.** A Laurent polynomial over $R$ is a finite formal sum $\sum_{n \in \mathbb{Z}} a_n T^n$ in which negative powers are allowed; the Laurent polynomials form $R[T, T^{-1}]$, the monoid algebra of $\mathbb{Z}$ over $R$.

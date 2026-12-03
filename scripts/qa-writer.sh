@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # qa-writer — one of qou's QA writers, as qou.json `qa.writers` declares them.
 #
-#   bash "${INSTANCE:-.}/scripts/qa-writer.sh" <rendering|lean|lean-audits|lean-build|compute|block-qa|accuracy>
+#   bash "${INSTANCE:-.}/scripts/qa-writer.sh" <rendering|lean|lean-audits|lean-build|compute|block-qa|glossary|accuracy>
 #
 # The integrated QA page (cat-harness-tools scripts/qa-page.ts) draws one
 # section per QA axis from the records a layer publishes to its qa-reports
@@ -22,7 +22,7 @@
 # (layer-qa-publish.yml fails the job on a failing writer, so a partial record
 # is never published).
 set -euo pipefail
-WHO=${1:?usage: qa-writer.sh <rendering|lean|lean-audits|lean-build|compute|block-qa|accuracy>}
+WHO=${1:?usage: qa-writer.sh <rendering|lean|lean-audits|lean-build|compute|block-qa|glossary|accuracy>}
 CALLER=$(pwd)
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 QA_HOME=${QA_HOME:-test/results}
@@ -137,10 +137,24 @@ PY2
     # The per-block sidecars (<block>.qa.json): agent reviews (narrative proof
     # <-> Lean, statement integrity, one voice, exposition, devil's advocate)
     # and scripted checks. Format: docs/qa/block-qa-format.md.
+    # Glossary coverage first, so each block carries its glossary-term-coverage row.
     rm -rf test/results/block-qa
+    python3 scripts/glossary-coverage-qa.py >/dev/null
     python3 scripts/block-qa-export.py
     if [ "$HOME_ABS" != "$HERE/test/results" ]; then
       rm -rf "$HOME_ABS/block-qa"; cp -r test/results/block-qa "$HOME_ABS/block-qa"
+    fi
+    ;;
+  glossary)
+    # Every mathematical term a paper uses has a glossary entry, and every
+    # entry links a Lean declaration (qou, or Mathlib / litlfred/mathlib4 via
+    # folio/<paper>/glossary-lean-links.json). Advisory: gaps are warn, never
+    # fail (owner ruling 2026-11-27: only the KG JSON-LD check blocks publish).
+    # Skill: skills/local/glossary-coverage.md.
+    rm -rf test/results/glossary-coverage
+    python3 scripts/glossary-coverage-qa.py --report test/results/glossary-coverage/report.md
+    if [ "$HOME_ABS" != "$HERE/test/results" ]; then
+      rm -rf "$HOME_ABS/glossary-coverage"; cp -r test/results/glossary-coverage "$HOME_ABS/glossary-coverage"
     fi
     ;;
   *) echo "qa-writer: unknown writer '$WHO'" >&2; exit 2 ;;

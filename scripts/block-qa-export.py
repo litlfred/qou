@@ -54,6 +54,7 @@ FAMILIES = [
     ("one-voice", "One voice", r"^(voice-|trap-)"),
     ("exposition", "Exposition (Milnor)", r"^(expo-|milnor-)"),
     ("q-usage", "q usage", r"^q-usage-"),
+    ("glossary", "Glossary and Lean links", r"^glossary-"),
     ("other", "Other", r"."),
 ]
 
@@ -117,6 +118,25 @@ def main() -> int:
         blocks[s] = {"$schema": "qou-block-qa/v1", "label": label, "kind": d.get("kind"),
                      "paths": paths, "status": status, "verdicts": dict(bc),
                      "criteria": dict(sorted(rows.items(), key=lambda kv: (kv[1]["family"], kv[0])))}
+    # Glossary coverage (scripts/glossary-coverage-qa.py) is computed from the
+    # source, not kept in a sidecar, so it is always fresh. Advisory.
+    gpath = ROOT / "test" / "results" / "glossary-coverage" / "blocks.json"
+    if gpath.exists():
+        gc = "glossary-term-coverage"
+        for label, g in json.load(open(gpath, encoding="utf-8")).get("blocks", {}).items():
+            b = blocks.get(slug(label))
+            if b is None:
+                continue
+            res = g["result"]
+            row = {"family": "glossary", "result": res, "fresh": True, "reviewer": "script"}
+            if res not in ("pass", "n/a"):
+                row["notes"] = ("no glossary entry or no Lean link: " + ", ".join(g["gaps"]))[:400]
+            b["criteria"][gc] = row
+            if res != "n/a":
+                crit[gc][res] += 1
+                crit[gc][f"script:{res}"] += 1
+                b["verdicts"][res] = b["verdicts"].get(res, 0) + 1
+                index[label]["verdicts"] = b["verdicts"]
     if a.summary:
         print(f"{'criterion':<44} {'fam':<16} pass  warn  fail  unkn(stale)  agent")
         for c, n in sorted(crit.items(), key=lambda kv: family(kv[0])):

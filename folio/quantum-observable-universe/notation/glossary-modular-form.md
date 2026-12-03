@@ -1,0 +1,1 @@
+**:defterm[Modular form]{#modular-form}.** A modular form of weight $k$ for a subgroup $\Gamma$ of $\mathrm{SL}_2(\mathbb{Z})$ is a holomorphic function $f$ on the upper half-plane with $f\big(\tfrac{az+b}{cz+d}\big) = (cz+d)^k f(z)$ for every $\begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma$ and that is bounded at every cusp.
