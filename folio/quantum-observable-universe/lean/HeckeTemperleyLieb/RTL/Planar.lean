@@ -288,5 +288,179 @@ theorem line_main (m : ℕ) : ∀ (N c : ℕ) (M : ℕ → ℕ), m ≤ c → c +
       exact hX' _ at' _ bt aB bB k4 k5 ⟨k1, k2, k3⟩
 
 end Line
+
+/-! ### From the glued picture to the line -/
+
+section Connect
+
+theorem arc_of (w : List Bool) (hb : balanced w = true) {p : ℕ} (hp : p < w.length)
+    (h : p < partner w p) : (p, partner w p) ∈ pairs w := by
+  obtain ⟨e, he, h'⟩ := covered w hb hp
+  have s := wsound w e he
+  rcases h' with rfl | rfl
+  · rw [partner_fst w he]; exact he
+  · rw [partner_snd w he] at h; omega
+
+/-- L1b in the `NonCross` form. -/
+theorem partner_nonCross (w : List Bool) (hb : balanced w = true) :
+    NonCross w.length (partner w) := by
+  intro a ha b hb' hab hbb hc
+  exact noncross w (arc_of w hb ha hab) (arc_of w hb hb' hbb) hc
+
+variable {n m k : ℕ} (d1 : TLDiagram n m) (d2 : TLDiagram m k)
+
+/-- The matching of the concatenated word `d₁.w ++ d₂.w`. -/
+def Mcat (p : ℕ) : ℕ := if p < n + m then partner d1.w p else n + m + partner d2.w (p - (n + m))
+
+theorem Mcat_invol : IsInvol (n + m + (m + k)) (Mcat d1 d2) := by
+  intro p hp
+  unfold Mcat
+  by_cases h : p < n + m
+  · obtain ⟨i1, i2, i3⟩ := partner_invol d1.w d1.bal (p := p) (by rw [d1.len]; exact h)
+    rw [d1.len] at i3
+    rw [if_pos h, if_pos i3, i1]
+    exact ⟨by omega, i2, rfl⟩
+  · obtain ⟨i1, i2, i3⟩ := partner_invol d2.w d2.bal (p := p - (n + m)) (by rw [d2.len]; omega)
+    rw [d2.len] at i3
+    rw [if_neg h, if_neg (by omega), Nat.add_sub_cancel_left, i1]
+    exact ⟨by omega, by omega, by omega⟩
+
+theorem Mcat_nonCross : NonCross (n + m + (m + k)) (Mcat d1 d2) := by
+  intro a ha b hb hab hbb ⟨h1, h2, h3⟩
+  unfold Mcat at hab hbb h2 h3
+  have X1 := partner_nonCross d1.w d1.bal
+  have X2 := partner_nonCross d2.w d2.bal
+  rw [d1.len] at X1; rw [d2.len] at X2
+  by_cases ga : a < n + m
+  · have hpa := (partner_invol d1.w d1.bal (p := a) (by rw [d1.len]; exact ga)).2.2
+    rw [d1.len] at hpa
+    rw [if_pos ga] at hab h2 h3
+    rw [if_pos (by omega : b < n + m)] at hbb h3
+    exact X1 a ga b (by omega) hab hbb ⟨h1, h2, h3⟩
+  · rw [if_neg ga] at hab h2 h3
+    rw [if_neg (by omega : ¬b < n + m)] at hbb h3
+    exact X2 (a - (n + m)) (by omega) (b - (n + m)) (by omega) (by omega) (by omega)
+      ⟨by omega, by omega, by omega⟩
+
+variable (n m k) in
+/-- Line position of a point, read in `d₁` (`b = true`) or in `d₂` (`b = false`). -/
+def lpos (b : Bool) (x : Pt) : ℕ := if b then pos1 n m x else n + m + pos2 m k x
+
+variable (n m) in
+/-- Line position of a boundary position of the composite. -/
+def lin (p : ℕ) : ℕ := if p < n then p else p + 2 * m
+
+theorem Mcat_lpos {b : Bool} {x : Pt} (hx : DG n m k b x) :
+    Mcat d1 d2 (lpos n m k b x) = lpos n m k b (F (P1 n m d1.w) (P2 m k d2.w) b x) := by
+  cases b
+  · have hx' : V2 m k x := hx
+    have hp := pos2_lt m k x hx'
+    have i3 := (partner_invol d2.w d2.bal (p := pos2 m k x) (by rw [d2.len]; exact hp)).2.2
+    rw [d2.len] at i3
+    simp only [lpos, Mcat, F, Bool.false_eq_true, if_false]
+    rw [if_neg (by omega), Nat.add_sub_cancel_left, P2_eq m k d2.w x hx', pos2_pt2 m k i3]
+  · have hx' : V1 n m x := hx
+    have hp := pos1_lt n m x hx'
+    have i3 := (partner_invol d1.w d1.bal (p := pos1 n m x) (by rw [d1.len]; exact hp)).2.2
+    rw [d1.len] at i3
+    simp only [lpos, Mcat, F, if_true]
+    rw [if_pos hp, P1_eq n m d1.w x hx', pos1_pt1 n m i3]
+
+omit d1 d2 in
+theorem R_lpos {b : Bool} {j : ℕ} (hj : j < m) :
+    Line.R (n + m) (lpos n m k b (.mid j)) = lpos n m k (!b) (.mid j) := by
+  cases b <;> simp [lpos, pos1, pos2, Line.R] <;> omega
+
+omit d1 d2 in
+theorem inB_lpos {b : Bool} {x : Pt} (hx : DG n m k b x) :
+    Line.InB (n + m) m (lpos n m k b x) ↔ IsMid m x := by
+  cases b <;> cases x <;> simp_all [DG, V1, V2, lpos, pos1, pos2, Line.InB, IsMid] <;> omega
+
+omit d1 d2 in
+theorem lpos_ptOf {p : ℕ} (hp : p < n + k) :
+    lpos n m k (bOf (ptOf n k p)) (ptOf n k p) = lin n m p := by
+  unfold ptOf lin; split_ifs with h
+  · simp [bOf, lpos, pos1]
+  · simp only [bOf, lpos, pos2, Bool.false_eq_true, if_false]; omega
+
+omit d1 d2 in
+theorem lpos_outer {b : Bool} {y : Pt} (hy : DG n m k b y) (hout : ∀ j, y ≠ .mid j) :
+    lpos n m k b y = lin n m (posOf n k y) := by
+  cases b <;> cases y <;> simp_all [DG, V1, V2, lpos, pos1, pos2, lin, posOf] <;>
+    (try split_ifs) <;> omega
+
+omit d1 d2 in
+theorem lin_lt {a b : ℕ} (h : a < b) : lin n m a < lin n m b := by
+  unfold lin; split_ifs <;> omega
+
+omit d1 d2 in
+theorem lin_outer {p : ℕ} (hp : p < n + k) :
+    lin n m p < n + m + (m + k) ∧ ¬Line.InB (n + m) m (lin n m p) := by
+  unfold lin Line.InB; split_ifs <;> omega
+
+/-- The strand of the line model from the boundary position `p` ends at `compPartner p`. -/
+theorem ends_compPartner {p : ℕ} (hp : p < n + k) :
+    Line.Ends (Mcat d1 d2) (n + m) m (Mcat d1 d2 (lin n m p)) (lin n m (compPartner d1 d2 p)) := by
+  have H := walkHyp d1 d2
+  obtain ⟨hD, hout⟩ := outer_ptOf n m k hp
+  have hnm : ¬IsMid m (ptOf n k p) := fun h => by
+    obtain ⟨j, hj, -⟩ := h.eq; exact hout j hj
+  obtain ⟨T, hT, hTm⟩ := exists_end H hD hnm (H.fix _ _ hD hout)
+  have hE := endOf_eq H hD hout hT hTm
+  set x0 := ptOf n k p with hx0
+  set b0 := bOf x0
+  set Z := lpos n m k (bAt b0 (T - 1)) (alt (P1 n m d1.w) (P2 m k d2.w) b0 x0 T)
+  have hZ : Z = lin n m (compPartner d1 d2 p) := by
+    simp only [Z, compPartner, ← hx0, hE]
+    exact lpos_outer (end_dom H hD hT) (end_not_mid H hD hT)
+  have claim : ∀ d t, t + 1 + d = T →
+      Line.Ends (Mcat d1 d2) (n + m) m
+        (lpos n m k (bAt b0 t) (alt (P1 n m d1.w) (P2 m k d2.w) b0 x0 (t + 1))) Z := by
+    intro d
+    induction d with
+    | zero =>
+      intro t ht
+      have ht' : T = t + 1 := by omega
+      have hdom := end_dom H hD hT
+      have hnot := hT.2.1
+      rw [ht'] at hdom hnot
+      simp only [Nat.add_sub_cancel] at hdom
+      have e : Z = lpos n m k (bAt b0 t) (alt (P1 n m d1.w) (P2 m k d2.w) b0 x0 (t + 1)) := by
+        simp only [Z, ht', Nat.add_sub_cancel]
+      rw [e]
+      exact Line.Ends.out fun h => hnot ((inB_lpos hdom).mp h)
+    | succ d ih =>
+      intro t ht
+      have hmid := hT.2.2 (t + 1) (by omega) (by omega)
+      obtain ⟨j, hj, hjm⟩ := hmid.eq
+      refine Line.Ends.step ((inB_lpos (H.mid _ _ hmid)).mpr hmid) ?_
+      rw [hj, R_lpos hjm, ← bAt_succ, ← hj, Mcat_lpos d1 d2 (H.mid _ _ hmid), ← alt_succ]
+      exact ih (t + 1) (by omega)
+  have h0 := claim (T - 1) 0 (by have := hT.1; omega)
+  rw [← lpos_ptOf (m := m) hp, ← hx0, Mcat_lpos d1 d2 hD, ← hZ]
+  simpa [bAt, alt] using h0
+
+/-- L3: the composite boundary map is non-crossing. -/
+theorem compPartner_nonCross : NonCross (n + k) (compPartner d1 d2) := by
+  obtain ⟨E, hE1, hE2⟩ := Line.line_main m (n + m + (m + k)) (n + m) (Mcat d1 d2) (by omega)
+    (by omega) (Mcat_invol d1 d2) (Mcat_nonCross d1 d2)
+  have hEq : ∀ p < n + k, E (lin n m p) = lin n m (compPartner d1 d2 p) := fun p hp => by
+    obtain ⟨hl, hB⟩ := lin_outer (k := k) (m := m) hp
+    exact (hE1 _ hl hB).1.det (ends_compPartner d1 d2 hp)
+  intro a ha b hb hab hbb ⟨h1, h2, h3⟩
+  obtain ⟨al, aB⟩ := lin_outer (k := k) (m := m) ha
+  obtain ⟨bl, bB⟩ := lin_outer (k := k) (m := m) hb
+  have := hE2 _ al _ bl aB bB
+  rw [hEq a ha, hEq b hb] at this
+  exact this (lin_lt hab) (lin_lt hbb) ⟨lin_lt h1, lin_lt h2, lin_lt h3⟩
+
+/-- **L3 (G-planar).** Stacking two diagrams gives a diagram, whose matching is the composite
+boundary map. -/
+theorem comp_planar : ∃ e L, d1.comp d2 = some (e, L) ∧
+    ∀ p < n + k, partner e.w p = compPartner d1 d2 p :=
+  comp_isSome_of_nonCross d1 d2 (compPartner_nonCross d1 d2)
+
+end Connect
+
 end Assoc
 end RTL
