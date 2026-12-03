@@ -20,12 +20,12 @@ workflow WAY TOO SLOW"*). Recorded in
   merging agent, `bun run cat merge:guard <pr>` (never `--full-tier`; CI is
   advisory on a non-release merge), and the JSON-LD KG publication check
   (`gen-block-jsonld --check` on the PR head). Nothing else is a red gate.
-- **The Recycle Bin deletion guard also runs before a merge** (owner,
-  2026-12-03: *"do not delte"* … *"agent should not delte anything from a KG
-  w/o epxliect conseng of user"*). `python3 scripts/fsh-guts-deletion-guard.py
-  --base origin/main` on the PR head takes seconds; a finding means the PR
-  deletes content with no fsh-guts copy and no recorded owner consent, which
-  cannot be put right after the merge. See
+- **The merging agent also runs the Recycle Bin deletion guard, as a WARNING,
+  not a merge block** (owner card 2026-12-03, "Warn only").
+  `python3 scripts/fsh-guts-deletion-guard.py --base origin/main` on the PR
+  head takes seconds. A finding means the PR deletes content with no fsh-guts
+  copy and no recorded owner consent: name it in the merge report so the owner
+  sees it, and retire the files to the bin in a follow-up. See
   [`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md).
 - **Everything else runs after the merge, on `main`:** the Lean sweep,
   `scripts/precision-gates.sh`, `scripts/check-sidecars.sh`,

@@ -467,8 +467,8 @@ if command -v python3 >/dev/null 2>&1; then
   if [ -f "$fg" ]; then
     fg_out=$(python3 "$fg" --staged 2>&1); fg_rc=$?
     if [ "$fg_rc" -eq 1 ]; then
-      action=1
-      echo "🛑 Recycle Bin gate (scripts/fsh-guts-deletion-guard.py):"
+      # Warn only (owner card 2026-12-03): report, do not set action.
+      echo "  ⚠ Recycle Bin (scripts/fsh-guts-deletion-guard.py):"
       printf '%s\n' "$fg_out" | sed 's/^/    /'
     elif [ "$fg_rc" -eq 2 ]; then
       echo "  ⚠ Recycle Bin gate could not run (deletions UNCHECKED): $fg_out"

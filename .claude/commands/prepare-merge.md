@@ -649,7 +649,7 @@ is resolved.
   draining ratchet rather than a hard gate, so that a PR touching a leaky
   block is not made to fix that block's older leaks.
 
-## 4d. Recycle Bin deletion guard (BLOCKING)
+## 4d. Recycle Bin deletion guard (WARN — not a merge block, owner card 2026-12-03)
 
 Owner, 2026-12-03: fsh-guts is the Recycle Bin; never delete; no agent deletes
 anything from a KG without the owner's explicit consent
@@ -661,8 +661,8 @@ python3 scripts/fsh-guts-deletion-guard.py --base origin/main
 
 Exit 1 lists every path the PR deletes that has no byte-identical copy on the
 fsh-guts branch and no entry in `docs/coordination/deletion-consent.json`.
-Fix by restoring the files and retiring them with
-`scripts/retire-to-fsh-guts.sh`, or ask the owner (decision card,
+It does not block the merge; report each finding in the merge report and fix
+by retiring the files with `scripts/retire-to-fsh-guts.sh`, or ask the owner (decision card,
 "Move to the Recycle Bin" recommended). Never add a consent entry without the
 owner's own words. Exit 2 means the bin branch could not be read: the PR is
 unchecked, not clean.
