@@ -5,7 +5,9 @@
 //! exact in JavaScript for every modulus offered. A pressure that is undefined (amplitude not
 //! a unit) is returned as `-1`.
 
-use qou_mesh::builders::{grid, SlitLayout};
+use num_rational::BigRational;
+use qou_mesh::builders::{bring_graph, complete, grid, SlitLayout};
+use qou_mesh::network;
 use qou_mesh::ribbon::ribbon_mesh;
 use qou_mesh::spiral;
 use qou_mesh::step::{self, StepRule};
@@ -31,12 +33,15 @@ struct Inner<const N: u64> {
     q: ZMod<N>,
     rule: StepRule,
     steps: u64,
+    /// The same network over the rationals, kept for small graphs so resistances can be shown
+    /// exactly (for example 29/60 on Bring's graph) next to their residues.
+    exact: Option<Mesh<BigRational>>,
 }
 
 impl<const N: u64> Inner<N> {
-    fn new(mesh: Mesh<ZMod<N>>) -> Self {
+    fn new(mesh: Mesh<ZMod<N>>, exact: Option<Mesh<BigRational>>) -> Self {
         let n = mesh.len();
-        Self { mesh, a: vec![ZMod::zero(); n], q: ZMod::new(2), rule: StepRule::Pressure, steps: 0 }
+        Self { mesh, a: vec![ZMod::zero(); n], q: ZMod::new(2), rule: StepRule::Pressure, steps: 0, exact }
     }
     fn step(&mut self) -> bool {
         match step::step(&self.mesh, self.rule, &self.q, &self.a) {
@@ -80,10 +85,12 @@ macro_rules! each {
     };
 }
 
-fn build<const N: u64>(kind: &str, p: &serde_json::Value) -> Result<Mesh<ZMod<N>>, String> {
+fn build<R: RingScalar>(kind: &str, p: &serde_json::Value) -> Result<Mesh<R>, String> {
     let u = |k: &str, d: u64| p.get(k).and_then(|v| v.as_u64()).unwrap_or(d) as usize;
-    let w = ZMod::<N>::new(p.get("weight").and_then(|v| v.as_i64()).unwrap_or(1));
+    let w = R::from_i64(p.get("weight").and_then(|v| v.as_i64()).unwrap_or(1));
     match kind {
+        "complete" => Ok(complete(u("n", 4), &w)),
+        "bring" => Ok(bring_graph(&w)),
         "grid" => Ok(grid(u("cols", 16), u("rows", 16), &w)),
         "ribbon" => Ok(ribbon_mesh(u("tetrahedra", 8), &w)),
         "slit" => {
@@ -102,19 +109,21 @@ pub struct MeshEngine {
 
 #[wasm_bindgen]
 impl MeshEngine {
-    /// `kind` is `"grid"` (`cols`, `rows`), `"ribbon"` (`tetrahedra`) or `"slit"`
+    /// `kind` is `"grid"` (`cols`, `rows`), `"ribbon"` (`tetrahedra`), `"complete"` (`n`),
+    /// `"bring"` (Bring's map graph, 30 vertices) or `"slit"`
     /// (`cols`, `rows`, `wall_row`, `openings`); `params` is JSON and may set `weight`.
     #[wasm_bindgen(constructor)]
     pub fn new(modulus: u32, kind: &str, params: &str) -> Result<MeshEngine, JsValue> {
         let p: serde_json::Value =
             serde_json::from_str(params).map_err(|e| JsValue::from_str(&e.to_string()))?;
         let e = |s: String| JsValue::from_str(&s);
+        let exact: Option<Mesh<BigRational>> = build(kind, &p).ok().filter(|m: &Mesh<BigRational>| m.len() <= 64);
         let inner = match modulus {
-            7 => Any::M7(Inner::new(build(kind, &p).map_err(e)?)),
-            12 => Any::M12(Inner::new(build(kind, &p).map_err(e)?)),
-            101 => Any::M101(Inner::new(build(kind, &p).map_err(e)?)),
-            257 => Any::M257(Inner::new(build(kind, &p).map_err(e)?)),
-            65537 => Any::M65537(Inner::new(build(kind, &p).map_err(e)?)),
+            7 => Any::M7(Inner::new(build(kind, &p).map_err(e)?, exact)),
+            12 => Any::M12(Inner::new(build(kind, &p).map_err(e)?, exact)),
+            101 => Any::M101(Inner::new(build(kind, &p).map_err(e)?, exact)),
+            257 => Any::M257(Inner::new(build(kind, &p).map_err(e)?, exact)),
+            65537 => Any::M65537(Inner::new(build(kind, &p).map_err(e)?, exact)),
             m => return Err(JsValue::from_str(&format!("modulus {m} not offered"))),
         };
         Ok(MeshEngine { inner })
@@ -217,6 +226,81 @@ impl MeshEngine {
         each!(&self.inner, s => {
             let v: Vec<Vec<usize>> = (0..s.mesh.len()).map(|i| s.mesh.neighbours(i).collect()).collect();
             serde_json::to_string(&v).unwrap()
+        })
+    }
+
+    /// Potential residues when a unit current enters at `source` and leaves at `sink`
+    /// (grounded). Empty when the reduced Laplacian has no unit pivot in this ring.
+    pub fn potential(&self, source: usize, sink: usize) -> Vec<u32> {
+        each!(&self.inner, s => network::unit_current_potential(&s.mesh, source, sink)
+            .map_or(vec![], |v| v.iter().map(|x| x.residue() as u32).collect()))
+    }
+
+    /// Current residues along each edge `x -> y` for that potential, as JSON
+    /// `[[x, y, residue], ...]` with `x < y`.
+    pub fn currents_json(&self, source: usize, sink: usize) -> String {
+        each!(&self.inner, s => {
+            let mut out: Vec<(usize, usize, u64)> = vec![];
+            if let Some(phi) = network::unit_current_potential(&s.mesh, source, sink) {
+                for x in 0..s.mesh.len() {
+                    for y in s.mesh.neighbours(x) {
+                        if x < y {
+                            out.push((x, y, network::current(&s.mesh, &phi, x, y).residue()));
+                        }
+                    }
+                }
+            }
+            serde_json::to_string(&out).unwrap()
+        })
+    }
+
+    /// Effective resistance between `x` and `y`, as JSON
+    /// `{"residue": n | null, "exact": "p/q" | null}`.
+    pub fn resistance_json(&self, x: usize, y: usize) -> String {
+        each!(&self.inner, s => {
+            let r = network::green_ground(&s.mesh, 0).map(|g| network::resistance(&g, x, y).residue());
+            let ex = s.exact.as_ref().and_then(|m| network::green_ground(m, 0))
+                .map(|g| network::resistance(&g, x, y).to_string());
+            serde_json::json!({"residue": r, "exact": ex}).to_string()
+        })
+    }
+
+    /// Foster's sum and `2 (|V| - 1)` as residues; empty when the Green function is not found.
+    pub fn foster(&self) -> Vec<u32> {
+        each!(&self.inner, s => network::green_ground(&s.mesh, 0).map_or(vec![], |g| {
+            let (a, b) = network::foster_check(&s.mesh, &g);
+            vec![a.residue() as u32, b.residue() as u32]
+        }))
+    }
+
+    /// Kron-eliminate the last vertex (star-mesh). Returns `false` if its degree is not a unit.
+    /// The amplitude loses that vertex.
+    pub fn kron_step(&mut self) -> bool {
+        each!(&mut self.inner, s => {
+            let v = s.mesh.len().saturating_sub(1);
+            if s.mesh.len() < 3 { return false; }
+            match s.mesh.star_mesh(v) {
+                Some(m) => {
+                    s.mesh = m;
+                    s.a.truncate(v);
+                    s.exact = s.exact.as_ref().and_then(|e| e.star_mesh(v));
+                    true
+                }
+                None => false,
+            }
+        })
+    }
+
+    /// Edge weights as JSON `[[x, y, residue], ...]` with `x < y`.
+    pub fn edges_json(&self) -> String {
+        each!(&self.inner, s => {
+            let mut out: Vec<(usize, usize, u64)> = vec![];
+            for x in 0..s.mesh.len() {
+                for y in s.mesh.neighbours(x) {
+                    if x < y { out.push((x, y, s.mesh.weight(x, y).residue())); }
+                }
+            }
+            serde_json::to_string(&out).unwrap()
         })
     }
 }

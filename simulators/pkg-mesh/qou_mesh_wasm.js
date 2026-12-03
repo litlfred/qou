@@ -25,6 +25,25 @@ export class MeshEngine {
         return v1;
     }
     /**
+     * Current residues along each edge `x -> y` for that potential, as JSON
+     * `[[x, y, residue], ...]` with `x < y`.
+     * @param {number} source
+     * @param {number} sink
+     * @returns {string}
+     */
+    currents_json(source, sink) {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.meshengine_currents_json(this.__wbg_ptr, source, sink);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
      * `[pre-period, period]` of the orbit from the current state, or empty if not found
      * within `limit` steps.
      * @param {number} limit
@@ -37,6 +56,22 @@ export class MeshEngine {
         return v1;
     }
     /**
+     * Edge weights as JSON `[[x, y, residue], ...]` with `x < y`.
+     * @returns {string}
+     */
+    edges_json() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.meshengine_edges_json(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
      * `[dirichlet, 2 sum a^2 Q]` as residues; they are equal on a symmetric mesh.
      * @returns {Uint32Array}
      */
@@ -47,10 +82,29 @@ export class MeshEngine {
         return v1;
     }
     /**
+     * Foster's sum and `2 (|V| - 1)` as residues; empty when the Green function is not found.
+     * @returns {Uint32Array}
+     */
+    foster() {
+        const ret = wasm.meshengine_foster(this.__wbg_ptr);
+        var v1 = getArrayU32FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
      * @returns {boolean}
      */
     is_empty() {
         const ret = wasm.meshengine_is_empty(this.__wbg_ptr);
+        return ret !== 0;
+    }
+    /**
+     * Kron-eliminate the last vertex (star-mesh). Returns `false` if its degree is not a unit.
+     * The amplitude loses that vertex.
+     * @returns {boolean}
+     */
+    kron_step() {
+        const ret = wasm.meshengine_kron_step(this.__wbg_ptr);
         return ret !== 0;
     }
     /**
@@ -84,7 +138,8 @@ export class MeshEngine {
         }
     }
     /**
-     * `kind` is `"grid"` (`cols`, `rows`), `"ribbon"` (`tetrahedra`) or `"slit"`
+     * `kind` is `"grid"` (`cols`, `rows`), `"ribbon"` (`tetrahedra`), `"complete"` (`n`),
+     * `"bring"` (Bring's map graph, 30 vertices) or `"slit"`
      * (`cols`, `rows`, `wall_row`, `openings`); `params` is JSON and may set `weight`.
      * @param {number} modulus
      * @param {string} kind
@@ -104,6 +159,19 @@ export class MeshEngine {
         return this;
     }
     /**
+     * Potential residues when a unit current enters at `source` and leaves at `sink`
+     * (grounded). Empty when the reduced Laplacian has no unit pivot in this ring.
+     * @param {number} source
+     * @param {number} sink
+     * @returns {Uint32Array}
+     */
+    potential(source, sink) {
+        const ret = wasm.meshengine_potential(this.__wbg_ptr, source, sink);
+        var v1 = getArrayU32FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
      * Residues of the discrete quantum pressure, `-1` where undefined.
      * @returns {BigInt64Array}
      */
@@ -120,6 +188,25 @@ export class MeshEngine {
     q_order() {
         const ret = wasm.meshengine_q_order(this.__wbg_ptr);
         return ret >>> 0;
+    }
+    /**
+     * Effective resistance between `x` and `y`, as JSON
+     * `{"residue": n | null, "exact": "p/q" | null}`.
+     * @param {number} x
+     * @param {number} y
+     * @returns {string}
+     */
+    resistance_json(x, y) {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.meshengine_resistance_json(this.__wbg_ptr, x, y);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
     }
     /**
      * Set every amplitude (values reduced mod N). Resets the step counter.
