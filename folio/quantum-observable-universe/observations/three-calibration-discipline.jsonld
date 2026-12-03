@@ -23,7 +23,9 @@
   "cites": [
     "references/jones1985",
     "references/kock2004",
-    "references/wenzl1988"
+    "references/wenzl1988",
+    "references/pdg2024",
+    "references/codata2022"
   ],
   "tags": [
     "calibration",

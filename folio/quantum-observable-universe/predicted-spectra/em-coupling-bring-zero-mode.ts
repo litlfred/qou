@@ -8,7 +8,7 @@ export default proposition({
     "prop:exterior-square-borromean",
     "prop:em-coupling-projection",
   ],
-  cites: ["jones1987", "kassel1995", "suslin1991", "bloch2000", "riera-rodriguez-1992", "beardon1983", "ratcliffe"],
+  cites: ["jones1987", "kassel1995", "suslin1991", "bloch2000", "riera-rodriguez-1992", "beardon1983", "ratcliffe", "codata2022"],
   computation: {
     engine: "mpmath",
     script: "computations/probes/retired_q0_refresh_to_live_muon_pin_probe.py",

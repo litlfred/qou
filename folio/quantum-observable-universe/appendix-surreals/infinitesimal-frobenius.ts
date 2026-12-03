@@ -15,7 +15,7 @@ export default conjecture({
     "open-problem",
   ],
   uses: ["conj:archimedean-stpart", "def:standard-part-functor"],
-  cites: ["robinson1966"],
+  cites: ["robinson1966", "codata2022"],
   authorNotes: [
     {
       kind: "status",

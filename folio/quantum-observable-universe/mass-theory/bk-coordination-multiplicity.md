@@ -12,7 +12,7 @@ $\mathcal{B}_K$ supplies a topological reading of $M_n(A)$.
 Write the **per-nucleon coordination number** $z(A) = A-1$ (the number of nucleon–nucleon
 bonds incident to one nucleon in the fully coordinated cluster) and the **total bond
 count** $C(A,2) = \tfrac{1}{2}A(A-1)$. Reading the required multiplicity straight off the
-AME2020 binding energies, $M_{\mathrm{need}}(A) = B_{\mathrm{AME}} / (m_e\,\mathrm{Vol}_A)$:
+AME2020 \cite{ame2020} binding energies, $M_{\mathrm{need}}(A) = B_{\mathrm{AME}} / (m_e\,\mathrm{Vol}_A)$:
 
 | isotope | $\mathcal{B}_K$ | $M_{\mathrm{need}}$ | $z = A-1$ |
 | --- | --- | ---: | ---: |

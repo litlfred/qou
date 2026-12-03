@@ -45,7 +45,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
-| Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference | [rem:recursive-atom-knot-atlas-registry](#rem:recursive-atom-knot-atlas-registry) | [Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas](#app:knot-periodic-table) |
+| Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 \cite{ame2020} cross-reference | [rem:recursive-atom-knot-atlas-registry](#rem:recursive-atom-knot-atlas-registry) | [Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas](#app:knot-periodic-table) |
 | Notation and conventions | [tm-notation](#tm-notation) | [Computational, Dual-Certificate, and Transfer-Matrix Algorithms](#app:mass-binding-algorithms) |
 
 ### Volume VI: Dynamics, Information and Emergence

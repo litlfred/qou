@@ -12,7 +12,7 @@ $$
 *where $\alpha = m_e \times 8G$ is the binding scale and $\Phi$
 is the quantum dilogarithm volume.*
 
-**Comparison with measurement.** The CODATA splitting is
+**Comparison with measurement.** The CODATA \cite{codata2022} splitting is
 $m_{\mathfrak{n}} - m_{\mathfrak{p}} \approx 1.29333$ MeV, so the model value
 $\Delta m \approx 1.0541$ MeV (evaluated at $q_0$ with $\alpha = 3.7445$) is about $18.5\%$ below it. This comparison is the empirical claim of the block.
 

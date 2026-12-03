@@ -113,7 +113,7 @@ place (step 1 of the algorithm). Within the present implementation:
  the ${}^{4}$He magic-A formula and inherits its methodology.
 - A volume-match search that runs *backwards* from step 6 to a
  candidate knot, bypassing step 1 entirely, is excluded: it
- reverse-engineers the knot from the AME target rather than deriving
+ reverse-engineers the knot from the AME \cite{ame2020} target rather than deriving
  it from the categorical pipeline.
 
 The collapsing-spectral-sequence framing

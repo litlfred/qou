@@ -14,7 +14,7 @@ export default conjecture({
     "prop:q-beta-c-2-eq-neg-one-structural",
     "conj:qbeta-c-k-closed-forms",
   ],
-  cites: ["jones1987", "wenzl1988", "habiro2004"],
+  cites: ["jones1987", "wenzl1988", "habiro2004", "codata2022"],
   computation: {
     engine: "python+mpmath",
     script:

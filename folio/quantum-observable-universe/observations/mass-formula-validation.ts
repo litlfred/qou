@@ -46,5 +46,7 @@ export default remark({
   ],
   cites: [
     "kerov1996",
+    "ame2020",
+    "codata2022",
   ],
 });

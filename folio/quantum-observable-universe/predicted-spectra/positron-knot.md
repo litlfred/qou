@@ -6,6 +6,6 @@ $$
 
 Its closure is the negative Hopf link. It serves as the antiparticle of the electron.
 
-Like the electron, environment distinguishes the positron from its quark counterpart (the :refterm[down quark]{#down-quark}). Reversing every crossing shifts the :refterm[Coulomb charge]{#coulomb-charge} from $Q = -1$ to $Q = +1$.
+Reversing every crossing is the antiparticle map, and only that: it does not exchange quark flavours, which are carried by the strand weight ([up quark](#def:up-quark)). It shifts the :refterm[Coulomb charge]{#coulomb-charge} from $Q = -1$ to $Q = +1$.
 
 In the Reeb flow, crossing reversal corresponds to reversing time. The positron thus represents an electron traveling backward in time, recovering the Feynman–Stueckelberg interpretation.

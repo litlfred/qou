@@ -143,10 +143,11 @@ theorem CoulombCharge.antisymCoefficient_eq_zero_iff (C : CoulombCharge) :
 
 /-! ## The mirror, and why the asserted quark charges are not derivable from it
 
-`def:down-quark` states that the down quark "differs from the up quark only
-by crossing orientation", and `down-quark.lean` proves exactly that
-(`QOU.Archimedean.quark_crossing_asymmetry`). The declarations below record
-what that mechanism forces, and what it therefore cannot deliver.
+Until 2026-12-03 `def:down-quark` said that the down quark "differs from the
+up quark only by crossing orientation". The declarations below record what
+that one-marker mechanism forces, and why it was replaced: since the owner
+ruling of 2026-12-03 (issue #11023) up and down share a positive crossing and
+differ in the strand weight (`QOU.Archimedean.quark_isospin_asymmetry`).
 
 The obstruction is *mechanism-independent*: only oddness of the charge under
 orientation reversal is used, never the particular form `(n₊ − n₋)/2`. The

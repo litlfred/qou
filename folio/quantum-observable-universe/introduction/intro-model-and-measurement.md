@@ -3,8 +3,8 @@ Everything described so far is mathematics. The words *:refterm[electron]{#elect
 model, and a statement about them is a statement about those
 constructions. The physical content of the paper is located in one
 place: where a quantity computed in the model is set beside a measured
-one — the CODATA fundamental constants, the Particle Data Group
-tables, the AME2020 atomic-mass evaluation. Those comparisons are the
+one — the CODATA \cite{codata2022} fundamental constants, the Particle Data Group
+tables, the AME2020 \cite{ame2020} atomic-mass evaluation. Those comparisons are the
 empirical claims, and the [Physical Observations](#chap:observations)
 chapter collects them.
 

@@ -406,6 +406,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── CODATA 2022 ───────────────────────────────────────────────
   { id: "codata2022" },
 
+  // ── CODATA 2018 (superseded; comparison vintage) ──────────────
+  { id: "codata2018" },
+
   // ── Kronheimer and Mrowka 2004 ────────────────────────────────
   { id: "kronheimer2004" },
 

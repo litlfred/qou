@@ -15,6 +15,7 @@ export default proposition({
     "foster1924",
     "weyl1923",
     "cautis-kamnitzer-morrison2014",
+    "ame2020",
   ],
   computation: {
     engine: "python",

@@ -41,6 +41,7 @@ export default conjecture({
     "ohtsuki2002",
     "khovanovlauda2009",
     "kashiwara1991",
+    "ame2020",
   ],
   tags: [
     "tier:keystone",

@@ -1,8 +1,8 @@
 | Determination | Observable | $q$ value | Source |
 |--------------|-----------|-----------|--------|
-| Lepton mass ratio | $m_\mu / m_e \approx 206.7682830$ | $1.10997 \pm 0.001$ | CODATA **2018** |
+| Lepton mass ratio | $m_\mu / m_e \approx 206.7682830$ | $1.10997 \pm 0.001$ | CODATA \cite{codata2022} **2018** |
 | Electromagnetic coupling | $\alpha_{\mathrm{EM}}^{-1} \approx 137.036$ | $1.11023 \pm 0.00002$ | CODATA 2022 |
-| Tritium half-life | $t_{1/2}({}^3\mathrm{H})$ | $\sim 1.109$--$1.112$ | PDG |
+| Tritium half-life | $t_{1/2}({}^3\mathrm{H})$ | $\sim 1.109$--$1.112$ | PDG \cite{pdg2024} |
 
 *The $q$ value is unchanged by the CODATA vintage.* Inverting the bare form $\alpha^{-1}_{\mathrm{bare}} = q\,[9]_q\,[10]_q$ for the $2018$ and $2022$ central values ($137.035999084$, $137.035999177$) gives $1.11023043771$ and $1.11023043782$ — a shift of $1.1 \times 10^{-10}$, **five** orders of magnitude below the $\pm 0.00002$ quoted. Only the source label moved.
 

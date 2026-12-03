@@ -1,4 +1,4 @@
-With the CODATA 2022 muon--electron mass ratio, the defining equation of [the local aether parameter](#prop:local-aether-q) evaluates to
+With the CODATA 2022 \cite{codata2022} muon--electron mass ratio, the defining equation of [the local aether parameter](#prop:local-aether-q) evaluates to
 
 $$
   (1 - q^{-1})^{2}
