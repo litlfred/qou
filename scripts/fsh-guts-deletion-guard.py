@@ -17,8 +17,9 @@ rename, not a deletion, and passes) must satisfy one of:
      fsh-guts branch store `cat/cat-harness/fsh-guts`, or in a local mount of
      it at `fsh-guts/`. scripts/retire-to-fsh-guts.sh produces exactly this.
   2. CONSENTED: the path matches an entry in
-     docs/coordination/deletion-consent.json that records the date and the
-     owner's own words. Agents add an entry only after the owner said yes to
+     docs/coordination/deletion-consent.json (its `paths`, and none of its
+     optional `exclude` globs) that records the date and the owner's own
+     words. Agents add an entry only after the owner said yes to
      deleting THAT content; an agent's own judgement is not consent.
   3. EXEMPT: the path matches an `exempt` glob in the same file (machine
      output with no content of its own, e.g. bytecode). Keep that list short.
@@ -134,7 +135,7 @@ def check(root: str, base: str | None, staged: bool) -> tuple[list[str], int]:
     for p, sha in dels:
         if sha and sha in bin_blobs:
             continue
-        if any(match(p, e["paths"]) for e in entries):
+        if any(match(p, e["paths"]) and not match(p, e.get("exclude", [])) for e in entries):
             continue
         if match(p, [x["glob"] for x in exempt if x.get("glob")]):
             continue
