@@ -297,7 +297,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Carl Leitner}
-\date{2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/a974fd5d3b457c58d8433c6de56b329420540f98}{\texttt{a974fd5d3}})}
+\date{2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/0165552c7c0883bf5e2b77fef6b8bec859ca8765}{\texttt{0165552c7}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -316,7 +316,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/a974fd5d3b457c58d8433c6de56b329420540f98}{\texttt{a974fd5d3}})}
+{\large 2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/0165552c7c0883bf5e2b77fef6b8bec859ca8765}{\texttt{0165552c7}})}
 \end{center}
 
 \vspace{0.8em}
@@ -802,58 +802,46 @@ These structures assemble into a $q$-deformed Geometric Langlands correspondence
 
 \textbf{Relation to the established correspondence.} Nothing in this chapter is a proved Langlands result, and its main statement differs from the established theory in three places. First, the quasi-coherent form of the spectral side is false already at $q = 1$: the correct target is ind-coherent sheaves with nilpotent singular support \cite{arinkin-gaitsgory2015}, and in that form the geometric Langlands conjecture has been proved \cite{gaitsgory-raskin2024-glc1}. Second, $q \mapsto q^{-1}$ is not the duality of quantum geometric Langlands, since $U_q(\mathfrak{g}) \cong\allowbreak{} U_{q^{-1}}(\mathfrak{g})$; there the level $\kappa$ is exchanged with a shifted inverse level \cite{frenkel2007}, and in the formulation of \cite{aganagic2018} two parameters are exchanged. Third, there is no moduli stack of bundles for a quantum group; in every established quantum version the group stays classical and the $\mathcal{D}$-modules are twisted. The constructions below should be read as a dictionary proposal, not as definitions of the objects they name.
 
-\section{$\mathbb{G}_m$-torsors and $q$-local systems}
+\section{$q$-Local systems as $q$-difference equations}
 \label{sec:q-local-systems}
 \sectionannot{sec:q-local-systems}
 \phantomsection\label{sec:q-local-systems-intro}
-This section establishes the automorphic-side geometry upon which the $q$-Hecke correspondences act. It defines $q$-local systems on a \href{quantum-observable-universe:rem:glossary-brane}{brane} curve $X$ and the $q$-flat connections that supply their $q$-holonomy residues.
+This section fixes the objects on which the rest of the chapter is stated. The aether parameter $q$ acts on the base by dilation, $z \mapsto qz$: it is a multiplicative difference parameter, in the sense of Aganagic, Frenkel and Okounkov \cite{aganagic2018}. A $q$-local system is a $q$-difference equation on the punctured line $\mathbb{C}^\times$, considered up to gauge. When $\vert q\vert  \neq 1$ such equations are the same thing as vector bundles on the elliptic curve $E_q =\allowbreak{} \mathbb{C}^\times / q^{\mathbb{Z}}$. A $q$-flat connection is the same object written as a difference operator, and as $q \to 1$ it tends to an ordinary connection.
 
 \begin{definition}[{$q$-Local system}]
   \label{def:q-local-system}
-  \blockannot[compiled]{def:q-local-system}{QOU.QLocalSystem}{speculative-open-problems/q-geometric-langlands/q-local-system.md}
-  \uses{quantum-observable-universe:prop:categorical-dq-squared, quantum-observable-universe:rem:kummer-filtration-obstruction, quantum-observable-universe:def:categorical-q-connection}
-Let $(\mathbf{C}, A, \tau)$ be a \href{quantum-observable-universe:def:quantum-observable-universe}{quantum observable universe} with aether parameter $q \in \mathbb{G}_m^{\mathrm{nt}}(k)$ (\href{quantum-observable-universe:def:aether-parameter}{aether parameter}), and let $X$ be a \href{quantum-observable-universe:rem:glossary-brane}{brane} curve. A \textbf{\defterm{q-local-system}{$q$-local system}} on $X$ with structure group $G_q$ is a functor
+  \blockannot[compiled]{def:q-local-system}{QOU.QLanglands.gaugeAction}{speculative-open-problems/q-geometric-langlands/q-local-system.md}
+  \uses{quantum-observable-universe:def:aether-parameter}
+Let $q \in \mathbb{C}^\times$ with $\vert q\vert  \neq 1$ (\href{quantum-observable-universe:def:aether-parameter}{aether parameter}). Let $\mathcal{O}$ be the ring of holomorphic functions on $\mathbb{C}^\times$, and let $\sigma_q$ be the ring automorphism $(\sigma_q f)(z) = f(qz)$, applied entrywise to vectors and matrices.
+
+A \textbf{\defterm{q-local-system}{$q$-local system}} of rank $n$ on $\mathbb{C}^\times$ is a matrix $A \in \mathrm{GL}_n(\mathcal{O})$. It is read as the $q$-difference equation
 
 \[
-  \mathcal{L}_q \colon \Pi_1(X) \longrightarrow \mathbf{Rep}(G_q)
+  s(qz) = A(z)\, s(z), \qquad s \colon \mathbb{C}^\times \to \mathbb{C}^n .
 \]
-from the fundamental groupoid $\Pi_1(X)$ to the category of finite-dimensional representations of $G_q$. This functor must satisfy the \textbf{$q$-monodromy condition}: for every contractible loop $\varrho \colon \mathbf{1} \to\allowbreak{} \mathbf{1}$ in $\Pi_1(X)$, the monodromy obeys
+
+A \textbf{gauge transformation} is a matrix $g \in \mathrm{GL}_n(\mathcal{O})$. It acts on $q$-local systems by
 
 \[
-  \mathcal{L}_q(\varrho) = \mathrm{id} + (q - 1)\Omega_q(\varrho),
+  g \cdot A = \sigma_q(g)\, A\, g^{-1}.
 \]
-where $\Omega_q(\varrho) \in \mathrm{End}(\tau(\mathcal{L}_q))$ is the \textbf{$q$-holonomy residue} determined by the underlying $q$-connection.
 
-The $q$-monodromy condition reflects the local geometry of the $\mathbb{G}_m$-family. At $q = 1$, the residue vanishes and $\mathcal{L}_1$ reduces to a classical flat bundle. For $q \neq 1$, the non-vanishing curvature $d_q^2 \neq 0$ (\href{quantum-observable-universe:prop:categorical-dq-squared}{non-vanishing of $d_q^2$}) obstructs trivial monodromy. The Kummer reduction of the obstruction class $\kappa_0$ at level $n$ (\href{quantum-observable-universe:rem:kummer-filtration-obstruction}{Kummer filtration}) controls lifting through the brane tower. A $q$-local system $\mathcal{L}_q$ lifts from level $n$ to $n+1$ if and only if $\kappa_0 \equiv 0 \pmod n$, which occurs precisely when $n \mid \chi(A)$. The moduli stack of $q$-local systems on $X$ is denoted $\mathrm{LocSys}_{G_q}(X)$.
+This is an action of the group $\mathrm{GL}_n(\mathcal{O})$: $1 \cdot A = A$ and $(gh) \cdot A = g \cdot (h \cdot A)$. If $s$ solves the equation for $A$, then $gs$ solves the equation for $g \cdot A$. Two $q$-local systems are \textbf{equivalent} if they lie in the same orbit.
+
+For a connected complex reductive group $G$, a $G$-valued $q$-local system is defined in the same way, with $G(\mathcal{O})$ in place of $\mathrm{GL}_n(\mathcal{O})$. The aether parameter enters the chapter only as this difference parameter. The level $\kappa$ of the quantum-group form of geometric Langlands is a separate parameter and is not identified with $q$.
 \end{definition}
 
 \phantomsection\label{rem:q-local-system}\begin{definition}[{$q$-Flat connection}]
   \label{def:q-flat-connection}
-  \blockannot[compiled]{def:q-flat-connection}{QOU.QFlatConnection}{speculative-open-problems/q-geometric-langlands/q-flat-connection.md}
-  \uses{quantum-observable-universe:def:categorical-q-connection, def:q-local-system}
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable
-universe and let
-$\mathcal{V}$ be a $G_q$-equivariant object in $\mathbf{C}$ over the
-\href{quantum-observable-universe:rem:glossary-brane}{brane} curve $X$.  A \textbf{\defterm{q-flat-connection}{$q$-flat connection}} on $\mathcal{V}$ is a
-$q$-connection
-$\nabla_q \colon \mathcal{V} \to\allowbreak{} \Omega^1_q \otimes \mathcal{V}$
-(\href{quantum-observable-universe:def:categorical-q-connection}{categorical $q$-connection})
-whose total curvature $\nabla_q^2$ equals the intrinsic
-$q$-curvature determined by $d_q^2$:
+  \blockannot[compiled]{def:q-flat-connection}{QOU.QLanglands.flat_gauge}{speculative-open-problems/q-geometric-langlands/q-flat-connection.md}
+  \uses{def:q-local-system}
+Let $A$ be a $q$-local system of rank $n$ (\hyperref[def:q-local-system]{$q$-local system}). The \textbf{\defterm{q-flat-connection}{$q$-flat connection}} of $A$ is the $q$-difference operator
 
 \[
-  \nabla_q^2 = (q - 1)\mathcal{F}_q^{\mathrm{intr}}.
+  \nabla_A = \sigma_q - A \colon \mathcal{O}^n \longrightarrow \mathcal{O}^n, \qquad (\nabla_A s)(z) = s(qz) - A(z)\,s(z).
 \]
 
-Here, $\mathcal{F}_q^{\mathrm{intr}} \in \mathrm{End}(\mathcal{V}) \otimes \Omega^2_q$ is the \textbf{intrinsic $q$-curvature}, defined as the image of the obstruction class $\kappa_0$ under the Hochschild--Kostant--Rosenberg map (\href{quantum-observable-universe:rem:kummer-filtration-obstruction}{Kummer filtration}):
-
-\[
-  \mathcal{F}_q^{\mathrm{intr}}
-  = 
-  \mathrm{HKR}^{-1}(\kappa_0)
-   \in 
-  HH^2(\mathcal{U}_q, \mathrm{Ad}).
-\]
+Its kernel is the space of solutions of the equation $s(qz) = A(z)s(z)$, its flat sections. A gauge transformation $g$ intertwines the operators: $\nabla_{g \cdot A} \circ g =\allowbreak{} \sigma_q(g) \circ \nabla_A$, where $g$ and $\sigma_q(g)$ act by multiplication. In particular $g$ carries flat sections of $A$ to flat sections of $g \cdot A$.
 \end{definition}
 
 \phantomsection\label{rem:q-flat-connection}\section{$q$-Hecke correspondences}
@@ -2207,11 +2195,11 @@ Every definition in the text, alphabetically (10 entries). Each term links to it
 \par\medskip{\bfseries O}\par\nopagebreak
 \hangindent=1em\hyperref[def:collatz-contact-boundary]{Orbit $[2]_q$-contact average and heuristic contact locus}\dotfill\ref{def:collatz-contact-boundary}, p.\,\pageref{def:collatz-contact-boundary}\,\folioleanhref{QOU.BringsSurface.collatz_contact_boundary}{$\forall$}\par
 \par\medskip{\bfseries Q}\par\nopagebreak
-\hangindent=1em\hyperref[def:q-flat-connection]{$q$-Flat connection}\dotfill\ref{def:q-flat-connection}, p.\,\pageref{def:q-flat-connection}\,\folioleanhref{QOU.QFlatConnection}{$\forall$}\par
+\hangindent=1em\hyperref[def:q-flat-connection]{$q$-Flat connection}\dotfill\ref{def:q-flat-connection}, p.\,\pageref{def:q-flat-connection}\,\folioleanhref{QOU.QLanglands.flat_gauge}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-hecke-eigensheaf]{$q$-Hecke eigensheaf}\dotfill\ref{def:q-hecke-eigensheaf}, p.\,\pageref{def:q-hecke-eigensheaf}\,\folioleanhref{QOU.QHeckeEigensheaf}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-hecke-operator]{$q$-Hecke operator}\dotfill\ref{def:q-hecke-operator}, p.\,\pageref{def:q-hecke-operator}\,\folioleanhref{QOU.QHeckeOperator}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-langlands-dual]{$q$-Langlands dual group}\dotfill\ref{def:q-langlands-dual}, p.\,\pageref{def:q-langlands-dual}\,\folioleanhref{QOU.QLanglandsDual}{$\forall$}\par
-\hangindent=1em\hyperref[def:q-local-system]{$q$-Local system}\dotfill\ref{def:q-local-system}, p.\,\pageref{def:q-local-system}\,\folioleanhref{QOU.QLocalSystem}{$\forall$}\par
+\hangindent=1em\hyperref[def:q-local-system]{$q$-Local system}\dotfill\ref{def:q-local-system}, p.\,\pageref{def:q-local-system}\,\folioleanhref{QOU.QLanglands.gaugeAction}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-oper]{$q$-Oper}\dotfill\ref{def:q-oper}, p.\,\pageref{def:q-oper}\,\folioleanhref{QOU.QOper}{$\forall$}\par
 \par\medskip{\bfseries T}\par\nopagebreak
 \hangindent=1em\hyperref[def:q-chebyshev-function]{The $q$-Chebyshev function}\dotfill\ref{def:q-chebyshev-function}, p.\,\pageref{def:q-chebyshev-function}\,\folioleanhref{QOU.BringsSurface.QChebyshevFunction}{$\forall$}\par
