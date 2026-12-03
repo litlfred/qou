@@ -1,0 +1,48 @@
+# Preregistration: nuclear operator dictionary and transfer-matrix signatures
+
+Date: 2026-12-03. Written and committed before the probe
+`nuclear_operator_dictionary_probe.py` is written or run.
+
+## Question
+
+The owner asked for a dictionary from every standard nuclear operator to its QOU
+counterpart, expected to be a folding or an edge change on the electrical graph, and
+asked whether the effect of a folding and of its cousins (the other edge changes) on a
+set of Tower observables can be read off the transfer matrices.
+
+Reading used here (the wording was loose; stated so it can be overruled):
+
+* **Edge changes** on one crossing of a word `w = a σ_i b` (the crossing is one edge of
+  the checkerboard network): C1 relabel `σ → σ⁻¹` (pp edge to nn edge); C2 half relabel
+  `σ → (σ + σ⁻¹)/2` (one β step, mix edge); C3 delete `σ → 1` (smoothing); C4 parallel
+  edge `σ → σ²`; C5 cup–cap `σ → e = q − σ` (candidate counterpart of a fold; an
+  identification to be tested, not assumed); C6 star–triangle `σ₀σ₁σ₀ → σ₁σ₀σ₁`;
+  C7 Kron reduction (eliminate the last strand) = conditional expectation `E : H₃ → H₂`.
+* **Tower observables** at level `n = 3`: the three Wedderburn block characters
+  `χ_[3], χ_[2,1], χ_[1³]` of the word, and the convention-D Markov trace
+  `tr_M = Σ_λ y_λ χ_λ` (`z = q³/(q²+1)`).
+* **Transfer matrices**: (i) the 2×2 per-generator matrices `T(c,d)` of the appendix
+  (`T_pp, T_mix, T_nn`); (ii) the block matrices of left multiplication on `H₃(q)`.
+
+All arithmetic exact in `ℚ(q)` (sympy). No measured value enters. No number is fitted.
+
+## Expectations (written before computing)
+
+* **E1.** `T_pp, T_mix, T_nn` all equal `T_pp + d·I` (`d = 0, −h/2, −h`, `h = q − q⁻¹`).
+  So they commute, share the eigenvectors `(q,1)` and `(1,−q)`, and have eigenvalues
+  `(q + d, −q⁻¹ + d)`: pp `(q, −q⁻¹)`, mix `(±[2]_q/2)`, nn `(q⁻¹, −q)`. `T_nn = T_pp⁻¹`.
+* **E2.** Hence every change of nuclear crossing type has a purely spectral 2×2
+  signature: both eigenvalues move by the same `δd`, no eigenvector moves. The two
+  eigenvalues are the local `H₂` characters `χ_[2], χ_[1,1]` of the crossing element.
+* **E3.** The 2×2 matrices cannot represent changes that involve two adjacent
+  generators: the photon vertex `σ₀σ₁⁻¹`, the three-strand coproduct flip `Δ²(E)` of
+  PR #10944, and C6. Their signatures need the `H₃` blocks.
+* **E4.** `H₃` block signatures: C1 gives `Δχ_λ(w) = −h·χ_λ(ab)` on every block (skein);
+  C6 gives `0` on every block; the full twist `Δ² = (σ₀σ₁)³` acts by `q⁶, 1, q⁻⁶` on
+  `[3], [2,1], [1³]`.
+* **E5.** C5 (`e = q − σ`) is `0` on `[3]` and `[2]_q` on `[1³]` in a one-crossing word,
+  and `tr_M(e) = 1/[2]_q` under convention D. Under D, `y_[1³] = 0`, so a signature that
+  lives only in `[1³]` is invisible to `tr_M`.
+* **E6.** C7 preserves `tr_M` exactly (Markov property `tr₃(x) = tr₂(E(x))`).
+
+A failure of any expectation is reported as such; no expectation is adjusted after the run.
