@@ -576,15 +576,6 @@
         "rem:crystal-basis-resolves-mass-tower-open-problems-context"
       ]
     },
-    "prop:cyclotomic-l-value-decomposition": {
-      "derived": [
-        "rem:cyclotomic-l-value-decomposition-details"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:cyclotomic-l-value-decomposition-details"
-      ]
-    },
     "prop:cyclotomic-strand-doubling": {
       "derived": [
         "rem:cyclotomic-strand-doubling-habiro-observation"

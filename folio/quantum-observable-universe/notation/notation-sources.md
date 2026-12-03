@@ -27,7 +27,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Knot and link notation | [sec:knot-notation-convention](#sec:knot-notation-convention) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Saturation, and notation for the full-twist and mass endomorphism | [rem:categorical-neutrality-saturated-shells-notation](#rem:categorical-neutrality-saturated-shells-notation) | [The Mass Endomorphism](#chap:mass-endomorphism) |
 
-### Volume III: Bring's Surface and q-Geometric Langlands
+### Volume III: Bring's Surface
 
 | Notation | Where | Chapter |
 |----------|-------|---------|

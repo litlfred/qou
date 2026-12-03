@@ -7,7 +7,7 @@ export default conjecture({
   uses: [
     "prop:germ-commutator-q-curvature",
     "prop:q-gaussian-solves-q-heat",
-    "def:q-flat-connection",
+    "speculative-open-problems:def:q-flat-connection",
   ],
   lean: {
     ref: "qou:QOU.LocalQ.QHarmonicFlow",

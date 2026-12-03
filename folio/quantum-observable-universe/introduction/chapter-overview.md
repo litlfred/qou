@@ -78,9 +78,7 @@ The :refterm[aether]{#aether} parameter $q_0 \approx 1.10998$ is fixed by the pr
 
 [*Measurement and Observation*](#chap:measurement-observation) internalizes the observer. Observation acts as an open braid map, depositing energy equivalents into the colour fibre upon measurement.
 
-[*$q$-Geometric Langlands*](#chap:q-geometric-langlands) connects the framework to the geometric Langlands programme. Taking Weil's functional-equation pairing and Castelnuovo–Severi inequality as hypotheses yields the modulus bound $|\alpha_i| = q^{1/2}$ for the local zeta function of Bring's curve over $\mathbb{F}_q$, verified directly via Hasse's inequality on Cremona $50\mathrm{a}1$ for small primes.
-
-The [Master Reference Atlas](#app:knot-periodic-table) and the [Notation, Glossary, and Index of Definitions](#chap:notation) supply the formal reference data. Speculative dictionary formulations of classical open problems (Yang–Mills, the Riemann hypothesis, Birch and Swinnerton-Dyer, $\mathrm{P}$ versus $\mathrm{NP}$, and Collatz) are separated into a companion paper so that proved algebra in this monograph is kept distinct from unproved analogies.
+The [Master Reference Atlas](#app:knot-periodic-table) and the [Notation, Glossary, and Index of Definitions](#chap:notation) supply the formal reference data. Speculative dictionary formulations of classical open problems (Yang–Mills, the Riemann hypothesis, Birch and Swinnerton-Dyer, $\mathrm{P}$ versus $\mathrm{NP}$, and Collatz) are separated into a companion paper, together with a speculative $q$-deformed geometric Langlands chapter, so that proved algebra in this monograph is kept distinct from unproved analogies.
 
 **Reading routes.**
 Readers mainly interested in particle and nuclear computations and their comparison with experiment can read [Braids and Knots](#chap:path-integrals-braiding), the [mass chapters](#chap:mass-theory) and [Physical Observations](#chap:observations) first, taking the axioms of Part I through the concrete dictionary $\mathcal{C} = \mathrm{Rep}(U_q(\mathfrak{sl}_2))$, $A = \mathcal{O}_q(\mathrm{SU}(2))$. Readers interested in the axiomatics read Part I in order.
