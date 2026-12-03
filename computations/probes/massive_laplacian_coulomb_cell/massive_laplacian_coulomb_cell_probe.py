@@ -17,6 +17,11 @@ for p in (COMP / "substrate", COMP):
     sys.path.insert(0, str(p))
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
+def _refuse_raw(o):
+    """Every value is serialised as a string first; a raw number reaching json is a bug."""
+    raise TypeError(f"unserialised value of type {type(o).__name__}")
+
+
 mp.mp.dps = 50
 q0 = mp.mpf(Q_50_DIGIT_STR)
 h = q0 - 1 / q0
@@ -88,4 +93,4 @@ out = {"description": "Massive graph Laplacian L+m^2 on the FCC nucleus lattice 
                 "rows": rows, "kappa_needed_for_ruled_c": mp.nstr(k_need, 20),
                 "m2_needed_over_h2": mp.nstr(m2_need / h ** 2, 20)},
        "checks": [{"name": n, "pass": bool(v)} for n, v in checks]}
-(HERE / "massive-laplacian-coulomb-cell.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+(HERE / "massive-laplacian-coulomb-cell.witness.json").write_text(json.dumps(out, indent=2, default=_refuse_raw) + "\n")
