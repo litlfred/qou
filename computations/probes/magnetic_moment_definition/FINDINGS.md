@@ -187,3 +187,20 @@ nucleon's strands. The level-dependence found in PR #10977 belongs to the Hecke 
 the `U_q(sl₂)` rank projection. A tower effect on the moments needs an operator that acts on
 more than the nucleon's own three strands one at a time, i.e. a two-body (exchange) term or a
 nucleon state spread over more strands; neither is defined in the corpus.
+
+## 11. Follow-up D: a two-body term from braid covariance (pre-registered, commit `841146ffb`)
+
+Producer `two_body_moment_probe.py`, output `result_D.txt`, witness `two-body-moment.witness.json`;
+21/21 exact checks at `q^{1/2} = 21/20`. The mirror action `T_i = Ř_i ⊗ Ř_i⁻¹` is symmetric and
+fixes the proton. For every word of length ≤ 2 in `T₁^{±1}, T₂^{±1}`, conjugating the isoscalar and
+isovector magnetic operators leaves their proton expectations exactly unchanged (`ΔS = ΔG = 0`),
+although the pair-of-strands pieces `T M T⁻¹ − M` are nonzero operators.
+
+Prediction held: since `p` sits in the trivial (one-dimensional) isotypic part of a
+transpose-closed algebra, the covariant projection `E(M)` has `<p|E(M)|p> = <p|M|p>` for every `M`.
+
+**Negative (scope a).** Braid covariance does not supply an exchange current: the only two-body
+term the corpus fixes without a new constant has zero effect on the proton (and, by the same
+argument, the neutron). μ_p/μ_n, g_A and the 5.2 % gap do not move. A two-body magnetic term that
+does move them must be a new operator with its own strength, which would need a derivation; none
+is attempted here.
