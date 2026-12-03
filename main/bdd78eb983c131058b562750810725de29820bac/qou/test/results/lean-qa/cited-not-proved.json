@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "cited-not-proved",
+  "title": "Cited results stated as hypotheses, not proved",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-cited-not-proved-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 58.1,
+  "output_sha256": "66fac420373f96d850a11b201496cc9eb4027a1a9c7bbee2105fef9c6b0450a9",
+  "output_head": "scanned 6215 .lean files at <working tree>\nREAL `sorry` TERMS: 2   (2 cited, 0 uncited)\n  (a raw grep also matches 4037 occurrences in comments/strings)\n  cited   folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/Pending.lean:33  theorem prop_2_2_5\n          Ref: [leitner2005] F. C. Leitner, PhD thesis, U. Arizona 2005, Prop. 2.2.5 (no proof printed; erratum E2.\n  cited   QOU/Transcendental/BraidKnotOctonion/JonquiereCyclotomicTateRationalityReal.lean:34  theorem jonquiere_tate_rationality_complex\n          Ref: [lewin1981] Lewin, Polylogarithms and Associated Functions, §7.2 (Jonquière inversion)\nREAL `axiom` DECLARATIONS: 37   (37 cited)\n  folio/quantum-observable-universe/braids-and-knots/q-casimir.lean:547  QCasimir_comm_E_axiom\n  folio/quantum-observable-universe/braids-and-knots/q-casimir.lean:565  QCasimir_comm_F_axiom\n  folio/quantum-observable-universe/climax-volume-mass/vertex-algebra-relations.lean:108  MarkovTrace\n  folio/quantum-observable-universe/climax-volume-mass/vertex-algebra-relations.lean:117  AlgElement.embed_succ\n  folio/quantum-observable-universe/climax-volume-mass/vertex-algebra-relations.lean:125  AlgElement.mul\n  folio/quantum-observable-universe/climax-volume-mass/vertex-algebra-relations.lean:161  markov_conjugation",
+  "counts": {
+    "warn": 1
+  }
+}

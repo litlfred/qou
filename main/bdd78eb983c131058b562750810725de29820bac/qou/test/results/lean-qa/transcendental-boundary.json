@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "transcendental-boundary",
+  "title": "Transcendental boundary (analysis only inside QOU/Transcendental/)",
+  "mode": "strict",
+  "because": "owner ruling 2026-11-27, epic qou-dk7p",
+  "command": "python3 scripts/transcendental-boundary-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 19.8,
+  "output_sha256": "04c257180b29488a48a04270ef0bc2d3bace17fc131fd28eaf4473ea5bd59369",
+  "output_head": "NEW  QOU/MassTheory/LogEnergyUniqueness.lean  ['analysis']\nNEW  QOU/MassTheory/ReviewSalvage/EnergyBridgeLogUniqueness.lean  ['analysis']\nNEW  QOU/Nuclear/FccContinuumPressureRadius.lean  ['analysis', 'real-completion', 'transcendental-function']\nNEW  QOU/Nuclear/PressureRadiusGrowth.lean  ['real-completion']\nNEW  QOU/Observations/BraneTowerResolvent.lean  ['analysis']\nNEW  QOU/StandardModel/PhotonDiscussionChecks.lean  ['transcendental-function']\noutside boundary: 6 (baseline 0), new 6, gone 0",
+  "counts": {
+    "fail": 1
+  }
+}

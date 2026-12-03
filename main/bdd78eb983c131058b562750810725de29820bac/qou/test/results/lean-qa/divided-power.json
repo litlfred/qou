@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "divided-power",
+  "title": "Divided powers until the archimedean layer (no factorial inverted)",
+  "mode": "strict",
+  "because": "owner rulings 2026-11-29, 2026-12-03; milestone qou-ifwe",
+  "command": "python3 scripts/divided-power-survey.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 11.5,
+  "output_sha256": "a42ed9f2b4393121f0fd25db68b83764b71139dd5f7e1e4d4b9381c82bf71506",
+  "output_head": "divided-power gate green: 21 files in baseline scope, 0 new, 0 grown",
+  "counts": {
+    "pass": 1
+  }
+}

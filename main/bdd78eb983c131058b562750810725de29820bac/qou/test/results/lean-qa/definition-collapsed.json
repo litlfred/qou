@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "definition-collapsed",
+  "title": "Theorems made true by a local definition",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-definition-collapsed-audit.py --strict",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 11.2,
+  "output_sha256": "2cb8b922722e3d7beb471429f07404732f07eb4daea9f6ac8261eed234357368",
+  "output_head": "  folio/quantum-observable-universe/lean/QOU/BringsSurface/PolyhedralDomination.lean:110  toDomination_val  (proof is `simp`/`unfold` over local def(s): toDomination)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/PolyhedralDomination.lean:153  trivialFace_separates_nothing  (proof is `simp`/`unfold` over local def(s): Separates, trivialFace)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/GluedSphereKnotsTransfer.lean:155  chain_trace  (proof is `simp`/`unfold` over local def(s): s1, s2, s3)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/ChainTraceProduct.lean:66  star_chain  (proof is `simp`/`unfold` over local def(s): chain)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/QuaternionConjugationOrientation.lean:47  star_qI  (proof is `simp`/`unfold` over local def(s): qI)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/QuaternionConjugationOrientation.lean:59  coord_star  (proof is `simp`/`unfold` over local def(s): coord)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/QuaternionConjugationOrientation.lean:75  coord_leftMul  (proof is `simp`/`unfold` over local def(s): coord, leftMulMat)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringTetraplecticMotivicBridge.lean:182  eval_zero  (proof is `simp`/`unfold` over local def(s): eval, zero)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringTetraplecticMotivicBridge.lean:183  eval_one  (proof is `simp`/`unfold` over local def(s): eval, one)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringTetraplecticMotivicBridge.lean:184  eval_neg  (proof is `simp`/`unfold` over local def(s): eval, neg)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringTetraplecticMotivicBridge.lean:186  eval_add  (proof is `simp`/`unfold` over local def(s): add, eval)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringTetraplecticMotivicBridge.lean:188  eval_sub  (proof is `simp`/`unfold` over local def(s): eval, sub)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringTetraplecticMotivicBridge.lean:190  eval_twoSmul  (proof is `simp`/`unfold` over local def(s): eval, twoSmul)\n  ... and 4951 more",
+  "counts": {
+    "warn": 1
+  }
+}
