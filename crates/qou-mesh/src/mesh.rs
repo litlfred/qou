@@ -123,7 +123,7 @@ impl<R: RingScalar> Mesh<R> {
     }
 
     /// Star-mesh elimination of vertex `v`: the mesh on the other vertices with weights
-    /// `kappa_AB + kappa_Av kappa_vB / D_v`, `D_v = sum_C kappa_vC`.
+    /// `kappa_AB + kappa_Av kappa_vB / D_v`, `D_v = sum_{C != v} kappa_vC`.
     ///
     /// Returns `None` when `D_v` is not a unit. Vertices after `v` are renumbered down by one.
     /// When `(Delta a)_v = 0`, the Laplacian and the pressure at every other vertex are unchanged
@@ -131,7 +131,8 @@ impl<R: RingScalar> Mesh<R> {
     ///
     /// lean-ref: qou:MathlibExt.Electrical.starMesh computes
     pub fn star_mesh(&self, v: usize) -> Option<Mesh<R>> {
-        let dinv = self.degree(v).try_inv()?;
+        // `D_v` excludes the self weight, as `MathlibExt.Electrical.degree` does.
+        let dinv = self.degree(v).sub_val(self.weight(v, v)).try_inv()?;
         let keep: Vec<usize> = (0..self.n).filter(|&i| i != v).collect();
         let m = keep.len();
         let mut out = Mesh::empty(m);

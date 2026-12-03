@@ -50,5 +50,13 @@ export default chapter({
         "viz-particle-network-sim",
       ],
     }),
+    section({
+      title: "Ring Mesh",
+      label: "sec:viz-ring-mesh",
+      blocks: [
+        "ring-mesh-stepper-sim",
+        "ring-mesh-slit-steps-figure",
+      ],
+    }),
   ],
 });

@@ -1,0 +1,14 @@
+[package]
+name = "qou-modular"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/litlfred/qou"
+description = "Skeleton: residues modulo 31-bit primes, Chinese remaindering, rational reconstruction and the multi-modular driver (GPU proposes, exact CPU path checks), plus an f64 interval for CPU-side readings. Pure Rust, builds to wasm32."
+
+[dependencies]
+gs-basis = { path = "../gs-basis" }
+num-bigint = "0.4"
+num-integer = "0.1"
+num-rational = "0.4"
+num-traits = "0.2"
