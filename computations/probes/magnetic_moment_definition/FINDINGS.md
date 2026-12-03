@@ -165,3 +165,25 @@ a normalising charge channel (`tr(eσ₀)`, `tr(eσ₁)` or `tr e`), and the cho
 lands near 2 would be selection against the target, so no channel is chosen and no
 number is computed. No conjecture class is added: a class whose only content is the
 choice of normaliser would assert nothing.
+
+## 10. Follow-up C: the whole tower (pre-registered, `PREREGISTRATION_C_whole_tower.md`, commit `a19a9bcbe`)
+
+Producer `tower_moment_probe.py`, output `result_C.txt`, witness `tower-moment.witness.json`.
+Exact over ℚ (`q^{1/2} = 21/20`). For every elementary `Y ∈ End(V^{⊗3})` and `x ∈ {E, F, K}`:
+`ad^{(n)}_x(Y ⊗ 1) = ad^{(3)}_x(Y) ⊗ 1`, 192/192 at n = 4 and 192/192 at n = 5.
+
+All three predictions held:
+
+1. The identity holds exactly. So `span{Y ⊗ 1}` is a submodule isomorphic to `End(V^{⊗3})`,
+   the adjoint Casimir restricts to the three-strand one, and the rank-one part of `Y ⊗ 1` is
+   `P1(Y) ⊗ 1`.
+2. Hence `S'`, `G'`, μ_p/μ_n and g_A are the probe-A values at n = 4 and 5, for any normalised
+   spectator state. The misses do not move.
+3. The 5.2 % shared-G gap is unchanged; by `both_close_iff` no operator with a shared `G` and
+   `d = [3]_q/[2]_q²` (independent of n) can resolve it.
+
+**Negative (scope a).** Adding spectator strands changes nothing for one-body operators on the
+nucleon's strands. The level-dependence found in PR #10977 belongs to the Hecke centre, not to
+the `U_q(sl₂)` rank projection. A tower effect on the moments needs an operator that acts on
+more than the nucleon's own three strands one at a time, i.e. a two-body (exchange) term or a
+nucleon state spread over more strands; neither is defined in the corpus.
