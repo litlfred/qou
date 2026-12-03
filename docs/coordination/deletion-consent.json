@@ -1,7 +1,25 @@
 {
   "$schema": "deletion-consent/v1",
   "_comment": "Owner consent for deleting content OUTRIGHT, instead of moving it to the Recycle Bin (fsh-guts, branch cat/cat-harness/fsh-guts). Read by scripts/fsh-guts-deletion-guard.py. Owner ruling 2026-12-03: fsh-guts is the Recycle Bin and the default for getting rid of old content; do not delete; an agent never deletes anything from a KG without the user's explicit consent. An entry is valid only with the date and the owner's OWN words (verbatim) saying to delete THIS content; an agent's judgement, a sibling's request or a general clean-up instruction is not consent. `exempt` is for machine output with no content of its own; keep it short and give a reason for each glob. Skill: skills/local/fsh-guts-recycle-bin.md.",
-  "entries": [],
+  "entries": [
+    {
+      "paths": [
+        "library/*.pdf",
+        "library/*.PDF",
+        "uploads/*.pdf",
+        "uploads/*.PDF"
+      ],
+      "exclude": [
+        "library/arxiv-math-0104104v3/*",
+        "library/arxiv-math-0409565v2/*",
+        "library/arxiv-math-0602138v1/*"
+      ],
+      "date": "2026-12-03",
+      "owner_words": "Delete outright, PDFs only (owner's tap on the decision card \"May agents delete the one tracked third-party PDF outright?\", whose option read: record consent for third-party PDFs only, Leitner papers excluded, then remove this one)",
+      "ref": "project thread cmsg_011bkBLBMGfXd4kzKFRJBWKu3jfKQHi22kGhnWnyw8zDYP, card cmsg_011bkBLBMGfXd4kzKFRJBWKuLNQcjhwD7mvd78wfw7Gb9B, 2026-12-03T22:27:22Z",
+      "scope": "Tracked third-party PDFs only. The owner's own papers (Leitner) are excluded. The ingested text (sections/, structure.json) is not covered and stays."
+    }
+  ],
   "exempt": [
     {
       "glob": "*__pycache__/*",
