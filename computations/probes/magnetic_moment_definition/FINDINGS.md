@@ -106,3 +106,31 @@ The classical `m_q = m_p/3` gives `mu_p = 3 mu_N` (+7.4 %).
 `alpha H (1 - h^2 alpha)`, `H = [2]_q/(8 pi)`, is a vacuum-polarisation-type term, not a
 vertex correction. A lepton g needs the response of the lepton trace to the magnetic
 component of the photon, which is new mathematics. Not attempted without the author's go.
+
+## 7. Follow-up A: rank-projected operators (pre-registered, `PREREGISTRATION_A_rank_projection.md`)
+
+Producer `rank_projected_moment_probe.py`, output `result_A.txt` (mpmath 50 dps, proton
+pin). Both the isoscalar spin sum and the isovector operator are replaced by their
+rank-one components under the q-adjoint action (Casimir Lagrange projector; idempotence
+error 3.4e-49; `q = 1` sanity gives `S' = 1`, `G' = 5/3` as predicted).
+
+| arm | `S'` | `G'` | `mu_p/mu_n` | vs CODATA | `g_A = G' d` | vs PDG |
+|---|---|---|---|---|---|---|
+| primary (isospin at `q`) | 0.896036 | 1.326661 | -1.581097 | magnitude +8.30 % | 0.998581 | -21.7 % |
+| secondary (isospin at `1/q`, reported only) | 0.896036 | 1.606659 | -1.456702 | magnitude -0.22 % | 1.209335 | -5.18 % |
+| needed for joint closure | 0.95040 | 1.69443 | -1.459898 | 0 | 1.2754 | 0 |
+
+Outcome against the predictions:
+
+1. `q = 1` identity: held.
+2. `S' != 1`: held, but the size was wrong. I predicted about 1 %; it is 10.4 % below 1,
+   and overshoots the needed 0.95040.
+3. No closure in either arm: held. Neither arm meets both rows.
+4. m_s dependence: the projected spin sum is **not odd** under spin flip (`S'` = 0.896 up,
+   -1.104 down; the sum is -0.208, not 0). So the rank-one projection of `Delta(H)` is not
+   the spin-odd magnetic operator one wants; the projection mixes in an m_s-even piece.
+
+**The secondary-arm ratio (-0.22 %) is a post-hoc near-match and is not selected.** The
+pre-registration fixed the primary arm; the secondary was reported only. Its `g_A` misses
+by 5.2 %, so even that arm does not close both rows. Scope (a): this projection, alone,
+does not supply the channel factor `d_M/d_A = 1.05223`.
