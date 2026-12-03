@@ -262,6 +262,36 @@ export class MeshEngine {
 if (Symbol.dispose) MeshEngine.prototype[Symbol.dispose] = MeshEngine.prototype.free;
 
 /**
+ * Run a braid word and report the crossing matrix, before and after flipping letter `flip`
+ * (`-1` for none), as JSON. `word` is space-separated signed generator indices, 1-based
+ * (`1 -2` is sigma_1 sigma_2^{-1}). `gamma` are circulations (residues mod `modulus`) used for
+ * twice the mutual helicity; `q` feeds the Hecke crossing projectors.
+ * @param {number} strands
+ * @param {string} word
+ * @param {number} flip
+ * @param {number} modulus
+ * @param {BigInt64Array} gamma
+ * @param {bigint} q
+ * @returns {string}
+ */
+export function braid_json(strands, word, flip, modulus, gamma, q) {
+    let deferred3_0;
+    let deferred3_1;
+    try {
+        const ptr0 = passStringToWasm0(word, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ptr1 = passArray64ToWasm0(gamma, wasm.__wbindgen_malloc);
+        const len1 = WASM_VECTOR_LEN;
+        const ret = wasm.braid_json(strands, ptr0, len0, flip, modulus, ptr1, len1, q);
+        deferred3_0 = ret[0];
+        deferred3_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
+    }
+}
+
+/**
  * @returns {Uint32Array}
  */
 export function qou_mesh_moduli() {

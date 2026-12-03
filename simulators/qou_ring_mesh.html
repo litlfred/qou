@@ -129,7 +129,42 @@ details { margin-top: 12px; }
       <details><summary>Table view</summary><div id="table"></div></details>
     </div>
   </div>
-  <p class="note">Older continuous-float pages: <a href="qou_particle_network_visualizer.html">particle network</a>, <a href="qou_double_slit_visualizer.html">double slit</a> (legacy).</p>
+  <h2 style="font-size:18px;margin:22px 0 8px">Braid word and reconnection</h2>
+  <div class="controls">
+    <label>Preset
+      <select id="bPreset">
+        <option value="2|1 1">Hopf link (sigma1 squared)</option>
+        <option value="3|1 -2 1 -2 1 -2" selected>Borromean rings (sigma1 sigma2 inverse, cubed)</option>
+        <option value="3|1 1 2 2">Chain of three</option>
+        <option value="2|1 1 1">Trefoil (one strand closed)</option>
+        <option value="">Custom</option>
+      </select></label>
+    <label>Strands <input id="bStrands" type="number" min="2" max="8" value="3" style="width:64px"></label>
+    <label style="flex:1;min-width:200px">Word (signed generator numbers) <input id="bWord" value="1 -2 1 -2 1 -2"></label>
+    <label>Circulations <input id="bGamma" value="1 1 1" style="width:110px"></label>
+  </div>
+  <div class="layout" style="align-items:start">
+    <div class="panel">
+      <canvas id="bcv" width="680" height="260" aria-label="Braid diagram"></canvas>
+      <div class="legend"><span>Click a crossing to flip it (sigma to sigma inverse). Strands are coloured by the strand that starts there.</span></div>
+    </div>
+    <div class="panel">
+      <dl>
+        <dt>Letters</dt><dd id="bLetters"></dd>
+        <dt>Closure</dt><dd id="bPure"></dd>
+        <dt>Flipped letter</dt><dd id="bFlip">none</dd>
+        <dt>2 × mutual helicity</dt><dd id="bHel"></dd>
+        <dt>Crossing projectors</dt><dd id="bProj"></dd>
+      </dl>
+      <p id="bWarn" class="warn"></p>
+      <div id="bTables"></div>
+      <div class="note">
+        <p><b>Defined in the paper</b>: running a braid word strand by strand, each letter adds its sign (+1 for sigma, −1 for its inverse) to the crossing count of the two strands it crosses. For a pure braid, half that count is the linking number of the two closed strands. Flipping one letter changes that pair's count by ±2 and nothing else, so their linking number moves by ±1 (the reconnection move). Mutual helicity is the sum over strand pairs of half the crossing count times the two circulations; it is shown doubled so it is exact in every ring.</p>
+        <p><b>Defined</b>: the Hecke crossing has eigenvalues q and −1/q. The two projectors are (σ + 1/q)/[2] and (q − σ)/[2] with [2] = q + 1/q, written as (coefficient of 1, coefficient of σ). They exist when [2] is a unit in the ring.</p>
+        <p><span class="tag">reading</span> Calling the two projectors the "symmetric" and "antisymmetric" branch of a reconnection is a reading; the paper defines the projectors, not the physical branch.</p>
+      </div>
+    </div>
+  </div>
 </main>
 <div id="tip"></div>
 <script type="module">
@@ -359,6 +394,7 @@ async function init() {
     elecCache = null; draw();
   }
   if (qs.get("steps")) { eng.step(+qs.get("steps")); draw(); }
+  bInit();
   if (qs.get("kron")) { for (let k = 0; k < +qs.get("kron"); k++) eng.kron_step(); nbrs = JSON.parse(eng.neighbours_json()); elecCache = null; draw(); }
   let kronDone = +(qs.get("kron") || 0);
   const kronBtnClick = $("kronBtn").onclick;
@@ -376,8 +412,68 @@ async function init() {
     QouSim.ready();
   }
 }
+// ---- braid panel ----
+let bFlip = -1, bHit = [];
+function bParse() { return $("bWord").value.trim().split(/[\s,]+/).filter(Boolean).map(Number); }
+function strandColor(k, n) { const s = cssVar("--seq").split(",").map((x) => x.trim()); return s[Math.round(1 + k * (s.length - 2) / Math.max(1, n - 1))]; }
+function bDraw() {
+  if (!mod) return;
+  const n = +$("bStrands").value, word = bParse();
+  const gamma = $("bGamma").value.trim().split(/[\s,]+/).filter(Boolean).map(Number);
+  const r = JSON.parse(mod.braid_json(n, $("bWord").value, bFlip, +$("mod").value, BigInt64Array.from(gamma.map((x) => BigInt(Math.trunc(x) || 0))), BigInt(Math.trunc(+$("q").value) || 0)));
+  const cv = $("bcv"), g = cv.getContext("2d");
+  g.clearRect(0, 0, cv.width, cv.height);
+  $("bWarn").textContent = r.error || "";
+  if (r.error) return;
+  const L = word.length, x0 = 40, dx = (cv.width - 80) / Math.max(1, L), y0 = 30, dy = (cv.height - 60) / Math.max(1, n - 1);
+  let pos = [...Array(n).keys()]; bHit = [];
+  g.lineWidth = 3; g.lineCap = "round";
+  for (let k = 0; k <= L; k++) {
+    const xa = x0 + k * dx;
+    if (k === L) break;
+    const sgnv = Math.sign(word[k]) * (k === bFlip ? -1 : 1), i = Math.abs(word[k]) - 1, xb = xa + dx;
+    for (let p = 0; p < n; p++) if (p !== i && p !== i + 1) { g.strokeStyle = strandColor(pos[p], n); g.beginPath(); g.moveTo(xa, y0 + p * dy); g.lineTo(xb, y0 + p * dy); g.stroke(); }
+    const seg = (from, to) => { g.strokeStyle = strandColor(pos[from], n); g.beginPath(); g.moveTo(xa, y0 + from * dy); g.bezierCurveTo(xa + dx / 2, y0 + from * dy, xa + dx / 2, y0 + to * dy, xb, y0 + to * dy); g.stroke(); };
+    // positive crossing: strand going down (i -> i+1) passes over
+    const under = sgnv > 0 ? [i + 1, i] : [i, i + 1], over = sgnv > 0 ? [i, i + 1] : [i + 1, i];
+    seg(...under);
+    g.strokeStyle = cssVar("--surface-1"); g.lineWidth = 13; g.beginPath(); g.moveTo(xa + dx * 0.36, y0 + (over[0] + (over[1] - over[0]) * 0.36) * dy); g.lineTo(xa + dx * 0.64, y0 + (over[0] + (over[1] - over[0]) * 0.64) * dy); g.stroke(); g.lineWidth = 3;
+    seg(...over);
+    if (k === bFlip) { g.strokeStyle = cssVar("--ring"); g.lineWidth = 2; g.strokeRect(xa + 2, y0 + i * dy - 10, dx - 4, dy + 20); g.lineWidth = 3; }
+    bHit.push([xa, xb, y0 + i * dy, y0 + (i + 1) * dy, k]);
+    [pos[i], pos[i + 1]] = [pos[i + 1], pos[i]];
+  }
+  g.fillStyle = cssVar("--ink-2"); g.font = "12px system-ui";
+  for (let p = 0; p < n; p++) { g.fillText(`${p + 1}`, 18, y0 + p * dy + 4); }
+  $("bLetters").textContent = `${r.letters}`;
+  $("bPure").textContent = r.pure ? "pure braid: each strand closes on itself" : `not pure: strands end permuted as ${r.perm.map((x) => x + 1).join(" ")}`;
+  $("bFlip").textContent = bFlip < 0 ? "none (click a crossing)" : `letter ${bFlip + 1}`;
+  const R = r.ring, N = $("mod").value;
+  $("bHel").textContent = `${R.helicity2} mod ${N}` + (R.helicity2_flipped != null ? ` → ${R.helicity2_flipped} after the flip` : "");
+  $("bProj").textContent = R.projectors ? `P+ = (${R.projectors.plus.join(", ")}), P− = (${R.projectors.minus.join(", ")}) mod ${N}` : "[2] is not a unit here";
+  const tbl = (c, title) => `<table><caption style="text-align:left;font-size:12px;color:var(--ink-2)">${title}</caption><tr><th></th>${c.map((_, j) => `<th>${j + 1}</th>`).join("")}</tr>` + c.map((row, a) => `<tr><th>${a + 1}</th>${row.map((v, b) => `<td>${a === b ? "·" : v}</td>`).join("")}</tr>`).join("") + "</table>";
+  const half = (c, pure) => pure ? ". Linking numbers are half of these." : ". (Not pure, so these are crossing counts, not linking numbers.)";
+  $("bTables").innerHTML = `<div style="display:flex;gap:16px;flex-wrap:wrap">${tbl(r.c, "Crossing counts" + half(r.c, r.pure))}${r.c_flipped ? tbl(r.c_flipped, "After the flip" + half(r.c_flipped, r.pure_flipped)) : ""}</div>`;
+}
+function bInit() {
+  $("bPreset").onchange = () => { if (!$("bPreset").value) return; const [n, w] = $("bPreset").value.split("|"); $("bStrands").value = n; $("bWord").value = w; $("bGamma").value = Array(+n).fill(1).join(" "); bFlip = -1; bDraw(); };
+  for (const id of ["bStrands", "bWord"]) $(id).oninput = () => { $("bPreset").value = ""; bFlip = -1; bDraw(); };
+  $("bGamma").oninput = bDraw;
+  for (const id of ["mod", "q"]) $(id).addEventListener("change", bDraw);
+  $("bcv").addEventListener("click", (ev) => {
+    const cv = $("bcv"), b = cv.getBoundingClientRect();
+    const x = (ev.clientX - b.left) * cv.width / b.width, y = (ev.clientY - b.top) * cv.height / b.height;
+    const h = bHit.find(([xa, xb, ya, yb]) => x >= xa && x <= xb && y >= ya - 12 && y <= yb + 12);
+    if (!h) return;
+    bFlip = bFlip === h[4] ? -1 : h[4]; bDraw();
+  });
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("word")) { $("bWord").value = qs.get("word"); $("bStrands").value = qs.get("strands") || 3; $("bGamma").value = Array(+$("bStrands").value).fill(1).join(" "); $("bPreset").value = ""; }
+  if (qs.get("flip")) bFlip = +qs.get("flip");
+  bDraw();
+}
 window.addEventListener("message", (e) => {
-  if (e.data && e.data.type === "folio-theme") { document.documentElement.dataset.theme = e.data.theme; paintRamp(); if (eng) draw(); }
+  if (e.data && e.data.type === "folio-theme") { document.documentElement.dataset.theme = e.data.theme; paintRamp(); if (eng) { draw(); bDraw(); } }
 });
 init();
 </script>

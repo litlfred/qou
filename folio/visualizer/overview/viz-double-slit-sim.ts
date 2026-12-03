@@ -1,51 +1,30 @@
 import { simulator } from "../../schema/builders";
 
 /**
- * Interactive Rust/WASM QOU Double-Slit Interferometry & Buildup Visualizer.
+ * Double slit on the ring-mesh stepper: a grid with a wall row and two openings, stepped by
+ * exact ring operations in Z/N (qou-mesh, compiled to WebAssembly).
  */
 export default simulator({
   label: "sim:viz-double-slit",
-  title: "QOU Double-Slit Interferometry Visualizer (Rust/WASM)",
-  html: "simulators/qou_double_slit_visualizer.html",
-  uses: ["def:viz-double-slit"],
-  cites: ["bach2013", "feynman1965"],
-  tags: ["visualizer", "double-slit", "q-deformation", "huygens", "simulation"],
+  title: "Double slit on a finite-ring mesh (Rust/WASM)",
+  html: "simulators/qou_ring_mesh.html",
+  uses: ["quantum-observable-universe:prop:discrete-quantum-pressure"],
+  tags: ["visualizer", "double-slit", "finite-ring", "quantum-pressure", "simulation"],
   defaultView: {
-    name: "bach-fib",
-    title: "Bach 2013 600 eV electrons (50/280 nm FIB, local vacuum)",
-    params: {
-      preset: "bach_fib",
-      maskU: 0.0,
-      showHuygens: false,
-    },
+    name: "slit-mod-101",
+    title: "Two openings, integers mod 101, pressure step",
+    params: { scene: "slit", mod: 101, q: 3 },
   },
   views: [
     {
-      name: "bach-sem",
-      title: "Bach 2013 SEM geometry (62/272 nm)",
-      params: {
-        preset: "bach_sem",
-        maskU: 0.0,
-        showHuygens: true,
-      },
+      name: "slit-mod-12",
+      title: "Two openings, integers mod 12 (zero divisors)",
+      params: { scene: "slit", mod: 12, q: 5 },
     },
     {
-      name: "single-slit-p1",
-      title: "Piezoelectric mask: single-slit $P_1$ ($u_m = -1$)",
-      params: {
-        preset: "bach_fib",
-        maskU: -1.0,
-        showHuygens: true,
-      },
-    },
-    {
-      name: "photonic-julia",
-      title: "Mode 2: Photonic Golden–Julia ($q_0^{(p)}$)",
-      params: {
-        preset: "photonic_julia",
-        maskU: 0.0,
-        showHuygens: false,
-      },
+      name: "slit-kirchhoff",
+      title: "Two openings as an electrical network",
+      params: { scene: "slit", mod: 101, model: "kirchhoff" },
     },
   ],
 });
