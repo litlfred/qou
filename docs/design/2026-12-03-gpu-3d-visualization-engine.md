@@ -3,6 +3,10 @@
 Issue: [#11098](https://github.com/litlfred/qou/issues/11098). Status: **design
 only**; nothing here is built yet. Date: 2026-12-03.
 
+**Decision (owner, 2026-12-03 ~21:45Z): option B**, Rust core plus thin
+WebGPU layer (§4). Recorded in
+[`docs/coordination/owner-rulings.md`](../coordination/owner-rulings.md).
+
 Owner's ask: *"a really good real time 3-D visualization engine … that could be
 plugged into a GPU. How would we design for that"*, and *"can that include a
 webasm pipeline?"* Yes; the WebAssembly pipeline is the spine of the
@@ -336,7 +340,7 @@ try to load) is useful under every option.
 - **Precision temptation.** A future contributor may read a number back from
   the GPU for a label; §3.5 rule 2 and the status tests exist to stop that.
 
-## 9. Decision needed
+## 9. Decision
 
-Which architecture to adopt (§4). Recommended: B. Stage 0 is useful under
-every option and does not wait on the decision.
+The owner chose **B** on 2026-12-03 (card relayed by the coordinator,
+~21:45Z). Stage 0 starts now.
