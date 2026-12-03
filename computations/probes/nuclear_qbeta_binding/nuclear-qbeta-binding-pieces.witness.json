@@ -1,0 +1,114 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-03T13:22:57.749890+00:00",
+  "commitSha": "2d44ba9f894b662f8a9381583614762ebf4718fc",
+  "assertions": [
+    {
+      "name": "kappa_equals_9strand_release",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": 0,
+      "source": "probe self-check"
+    },
+    {
+      "name": "3H_twist_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": 0,
+      "source": "probe self-check"
+    },
+    {
+      "name": "14C_twist_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": 0,
+      "source": "probe self-check"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 2,
+  "computation": "nuclear-qbeta-binding-pieces",
+  "scriptFile": "nuclear_qbeta_binding_pieces_probe.py",
+  "scriptHash": "15dfd34252b1",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/nuclear_qbeta_binding/nuclear_qbeta_binding_pieces_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/nuclear_qbeta_binding/nuclear_qbeta_binding_pieces_probe.py"
+  },
+  "description": "Nuclear Q_beta = Q_n - dB for 3H and 14C from pieces on main: derived-shape Coulomb (cell radius c = 1 selected), isospin twist kappa*T(T+1) (proxy scale 8G m_e, G5 open), charge symmetry assumed. Comparison values never enter a model number. Scope (a).",
+  "data": {
+    "rows": {
+      "3H": {
+        "Qn_9strand_conditional": {
+          "dE_C": "0.948167231719482305888236380197756488517204368310247167269790",
+          "d_twist": "0.0",
+          "dB_model": "0.948167231719482305888236380197756488517204368310247167269790",
+          "Q_model": "-0.166767995468100898535833268582039086534216682175905693990886",
+          "Q_rel_err": "-9.97036175935134734741720556086488551095781196148166822607099",
+          "weak_part_MeV": "-0.000947763748618592647596888384282598017012313865658526721095523",
+          "binding_part_MeV": "-0.184411231719482305888236380197756488517204368310247167269790",
+          "binding_share": "0.994886874811631697978317780203515918470626331059590066998603"
+        },
+        "Qn_measured_cmp": {
+          "dE_C": "0.948167231719482305888236380197756488517204368310247167269790",
+          "d_twist": "0.0",
+          "dB_model": "0.948167231719482305888236380197756488517204368310247167269790",
+          "Q_model": "-0.165820231719482305888236380197756488517204368310247167269790",
+          "Q_rel_err": "-9.91938205150246387436051746531958950660020269540353758645528",
+          "weak_part_MeV": "0.0",
+          "binding_part_MeV": "-0.184411231719482305888236380197756488517204368310247167269790",
+          "binding_share": "1.00000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "14C": {
+        "Qn_9strand_conditional": {
+          "dE_C": "3.04262649160934269776583210832719548706187440125107536587810",
+          "d_twist": "1.56279847250276281470480622323143480396597537226868294655781",
+          "dB_model": "1.47982801910657988306102588509576068309589902898239241932029",
+          "Q_model": "-0.698428782855198475708622773480043281112911342848050946041388",
+          "Q_rel_err": "-5.46345969602688238979928534851795012118657274134889438090830",
+          "weak_part_MeV": "-0.000947763748618592647596888384282598017012313865658526721095523",
+          "binding_part_MeV": "-0.853958019106579883061025885095760683095899028982392419320293",
+          "binding_share": "0.998891382222900319073432398976384812512135295498650001734207"
+        },
+        "Qn_measured_cmp": {
+          "dE_C": "3.04262649160934269776583210832719548706187440125107536587810",
+          "d_twist": "1.56279847250276281470480622323143480396597537226868294655781",
+          "dB_model": "1.47982801910657988306102588509576068309589902898239241932029",
+          "Q_model": "-0.697481019106579883061025885095760683095899028982392419320293",
+          "Q_rel_err": "-5.45740280748339936898730091384523401583554790149601806859981",
+          "weak_part_MeV": "0.0",
+          "binding_part_MeV": "-0.853958019106579883061025885095760683095899028982392419320293",
+          "binding_share": "1.00000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    "kappa_MeV": "0.781399236251381407352403111615717401982987686134341473278904",
+    "diagnostics_not_adopted": {
+      "kappa_needed_14C": "1.20837824580467134888291605416359774353093720062553768293905",
+      "two_kappa_over_analog": "0.675717084271343313172261424780108441700957874554082906674943",
+      "c_needed_3H": "1.24145307103247935975394809362906018220112754375775400424977"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
