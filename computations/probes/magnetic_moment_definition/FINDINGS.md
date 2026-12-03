@@ -83,3 +83,26 @@ Do not wire anything into ACCURACY.md yet. The useful object is the joint-closur
 criterion: any future axial operator (the rank-(1,1) projection proposed in #10937)
 should be scored against `g_A` **and** `mu_p/mu_n` together, because a fix that closes
 only one of them is a selection between channels.
+
+## 6. What could be resolved (follow-up, 2026-12-03)
+
+**Shared G: settled, negatively, for any operator.** `both_close_iff` is a statement
+about the targets, not about the operator. With the axial depletion `d = [3]_q/[2]_q^2`
+fixed, one shared `G` closes both rows only if `g_A = d (r - 1)/(3(r + 1))`, which is
+1.342 at the measured ratio against 1.2754 measured. So no choice of operator (including
+the rank-(1,1) projection proposed in #10937) can close both while the two channels read
+the same `G` with this `d`. Consequence for the Conditional ratio row: its conjecture,
+taken together with the `g_A` row, already disagrees with data at 5.2 %. A closure needs
+a channel-specific factor: the magnetic isovector part would have to carry
+`d_M / d_A = 1.05223` relative to the axial one. That number is recorded, not searched
+for: matching it to a q-expression after the fact would be selection.
+
+**Magneton scale: open.** Reading the absolute moments through the spin-up q-CG `G`
+requires `m_p/m_q = 2.76636` from `mu_p` and `2.82894` from `mu_n`. These differ (that is
+the ratio miss again), and neither is derived: the corpus has no constituent strand mass.
+The classical `m_q = m_p/3` gives `mu_p = 3 mu_N` (+7.4 %).
+
+**Lepton g: no definition from existing structure.** The alpha sector's one-loop term
+`alpha H (1 - h^2 alpha)`, `H = [2]_q/(8 pi)`, is a vacuum-polarisation-type term, not a
+vertex correction. A lepton g needs the response of the lepton trace to the magnetic
+component of the photon, which is new mathematics. Not attempted without the author's go.
