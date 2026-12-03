@@ -3,11 +3,14 @@
 title: 'qou-tower: sparse normal-form vectors, generator actions, word sweep, mod-p sweep'
 status: in-progress
 type: feature
+priority: normal
 tags:
     - compute
 created_at: 2026-12-03T21:56:05Z
-updated_at: 2026-12-03T21:56:05Z
+updated_at: 2026-12-03T22:01:39Z
 parent: qou-2swo
 ---
 
 Issue #11112. Skeleton landing with SparseVec, GeneratorAction trait, sweep, and a toy action test. Remaining: adapter from gs_basis::TemperleyLiebBasis (diagram indexing, Catalan ranking), the Bratteli path basis for the coloured mtower with the Kauffman-Lins rational gauge in s = q^(1/4) (entries in Z[s,s^-1]), mod-p sweep checked against the exact fmpq gate at q = 3/2 on PR #10969 witness rows (design note 10.5 first experiment, pre-register before running). F4 / Macaulay only later, for quotients with unknown basis.
+
+2026-12-03: skeleton in PR #11114 (branch claude/project-thread-nw8u73). Stays open for the remaining items listed above.
