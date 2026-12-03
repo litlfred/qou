@@ -14,7 +14,6 @@ Exact arithmetic (fractions.Fraction) where the claim is exact; mpmath 50 dps ot
 from __future__ import annotations
 
 import itertools
-import json
 import os
 import sys
 from fractions import Fraction as F
@@ -137,7 +136,7 @@ for em in ("-0.36998", "-0.61", "-0.72"):
                       "two_body_vs_CODATA_comparison": mp.nstr(100 * (tot2 / np_cmp - 1), 4) + " %"}
     lands_all &= abs(tot2 / np_cmp - 1) < mp.mpf("0.01")
 check("C5b x2 does not land within 1 % for every EM candidate", not lands_all,
-      json.dumps({k: v["two_body_vs_CODATA_comparison"] for k, v in r3["arms"].items()}))
+      repr({k: v["two_body_vs_CODATA_comparison"] for k, v in r3["arms"].items()}))
 out["R3"] = r3
 
 # ---------------------------------------------------------------- R4
@@ -262,7 +261,7 @@ def predicted(S, T):
 sf = r4["spin_flavour_swap"]
 okf = all(sf[f"S={S},T={T}"] == str(predicted(S, T)) for S in (0, 1) for T in (0, 1))
 check("C7b spin-flavour swap = 1/4 + SS/9 + TT/9 + (100/81) SS TT, and (1,0) = (0,1) = -1/27",
-      okf and sf["S=1,T=0"] == "-1/27" and sf["S=0,T=1"] == "-1/27", json.dumps(sf))
+      okf and sf["S=1,T=0"] == "-1/27" and sf["S=0,T=1"] == "-1/27", repr(sf))
 fl, spn = r4["flavour_swap"], r4["spin_swap"]
 # Pauli-allowed s-wave channels: deuteron (S=1,T=0), singlet (S=0,T=1)
 ok6 = (fl["S=1,T=0"] == "1/3" and fl["S=0,T=1"] == "5/9"
