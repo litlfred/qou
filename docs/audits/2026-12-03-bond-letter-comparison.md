@@ -21,7 +21,7 @@ r_T is the pair-channel ratio on the interface; "physical sign" means r₀ < r�
 | letter | γγ word? | reading 3 at q₀ | reading 3 at q = 1 | q = 1 image | h⁰ exchange | sign | what forces it | what it still needs |
 |---|---|---|---|---|---|---|---|---|
 | V(2)³ (ruled 2026-11-25) | yes | pass, min 0.9915 | pass | identity | none | wrong, at order h³ (#11078, C3b) | γγ unit + reading 3 + fewest vertices: in V(2)ᵏ, k = 1..6, only k = 3, 6 pass (the #7876 method) | nothing; it is what the method gives, and it binds T = 1 more |
-| B10 = V(1)V(2)²V(1)V(2)² | yes | pass, min 0.0332 (level 6) | **fail**, −1 | 3-cycle | yes | physical (r₀ = −1/6, r₁ = 1/18) | the physical sign, **only if** bond words are restricted to the junction alphabet {V(1), V(2)} | (i) a ruling that bond words use only the junction vertices; (ii) a reason to accept a letter that passes reading 3 only in a q-window near the pin (≈ q > 1.1071); (iii) a tie-break against B10 reverse and the other A₄ words; option A of 2026-11-29 is a choice (Lean `optionA_excludes_V3`), not a derivation |
+| B10 = V(1)V(2)²V(1)V(2)² | yes | pass, min 0.0332 (level 6) | **fail**, −1 | 3-cycle | yes | physical (r₀ = −1/6, r₁ = 1/18) | the physical sign, **only if** bond words are restricted to the junction alphabet {V(1), V(2)} | (i) a ruling that bond words use only the junction vertices; (ii) a reason to accept a letter that passes reading 3 only in a q-window near the pin (≈ q > 1.1071); (iii) a tie-break against B10 reverse (see §7: the other A₄ classes have no reading-3 passer up to 6 vertices); option A of 2026-11-29 is a choice (Lean `optionA_excludes_V3`), not a derivation |
 | B10 reverse | yes | pass, min 0.0685 (level 5) | **fail**, −1 | 3-cycle | yes | physical | same as B10 | same as B10 |
 | σ₂ (plain swap) | **no** | pass, min 0.1798 (level 4) | pass, min 0 | transposition | yes, r₀ = 1/3, r₁ = 5/9 | physical | locality: the only letter acting on the interface alone | reversing the 2026-11-21 ruling that bond letters are γγ words (single-crossing letters superseded) |
 
@@ -86,8 +86,50 @@ These are not evidence for any letter: choosing a letter by them is selection ag
 ## 6. Decisions this hands back (for the owner, not taken here)
 
 1. Keep V(2)³ (default; nothing changes, the isospin sign stays wrong at h³).
-2. Rule that bond words use only the junction vertices {V(1), V(2)}: the sign is then forced, but
-   reading 3 alone leaves 11 classes; B10 is not singled out and fails reading 3 at q = 1.
+2. Rule that bond words use only the junction vertices {V(1), V(2)}: the sign is then forced for
+   every word non-trivial at q = 1; see §7 for what reading 3 then selects. (An earlier version of
+   this line and the thread reply said "11 classes"; that counted the A₄ group, not the passers. Corrected in §7.)
 3. Reverse the γγ-for-bonds ruling and use σ₂: local and passes reading 3 at both q₀ and q = 1.
 4. Separately, whichever letter: move ¹⁴C from the chain to the T3 ladder (gap × 2.37), since that
    is what the 2026-11-27 ruling says.
+
+## 7. After the owner's card: option 2 (junction-only) and option 4 (¹⁴C on T3)
+
+Ruling recorded in `docs/coordination/owner-rulings.md` (2026-12-03, relayed card answer).
+Data: `computations/probes/bond_word_options/gg_enum.json` (all 126 junction words of 1–6 vertices,
+reading 3 exact over ℚ(q), evaluated at q₀), grouped by q = 1 image.
+
+| q = 1 class | words | reading-3 passers at q₀ | shortest passer |
+|---|---|---|---|
+| identity | 12 | 12 | V(1)³ and V(2)³ (3 vertices) |
+| 3-cycle containing B10 | 10 | 1 | B10 = V(1)V(2)²V(1)V(2)² (6) |
+| 3-cycle containing B10 reverse | 10 | 1 | B10 reverse (6) |
+| the other 9 classes | 104 | 0 | none |
+
+**Consequences (exact, scope (a), up to 6 vertices):**
+
+1. **The restriction alone does not change the letter.** Reading 3 + fewest vertices (the #7876
+   rule) still returns V(1)³ / V(2)³. Both are the identity at q = 1; the isospin sign stays wrong at
+   order h³. V(1)³ vs V(2)³ is a further tie of the same kind.
+2. **To get the physical sign one more condition is needed:** the bond word must be non-trivial at
+   q = 1 (carry an h⁰ exchange). No principle on record supplies it (§3). With it, the candidates are
+   exactly **B10 and B10 reverse**. The "11 classes" in §6 was wrong; it is a two-way tie.
+3. **The tie is not broken by any trace symmetry** (2026-11-29 audit §4: the reverse is a cyclic
+   rotation, `tr(F·B·A) = tr(A·F·B)`; Lean `b10_tie`). Candidates for a tie-break, none ruled: the
+   splice position of the cut word relative to the nucleon blocks; the mirror partner. Not picked
+   here; picking by the binding number would be selection against the target.
+4. **Labelled consequence, reading-3 failure at q = 1.** B10's level-6 (3,3) character is −1 at
+   q = 1 (B10 reverse: level-5 (3,2), −1). Both pass reading 3 only for q above ≈ 1.1071 (2026-11-29
+   audit, `window.py`; Lean `b10Block33_window` gives the sign at 1, 11/10, 111/100). So under
+   junction-only + non-trivial, the bond letter is admissible at the proton pin q₀ = 1.10998 only,
+   by a margin of 0.0029 in q, and not on the classical limit. Any row built on it is Conditional on
+   (i) the junction-only ruling, (ii) a non-triviality condition not on record, (iii) a splice
+   tie-break, and (iv) accepting a letter that fails reading 3 at q = 1.
+5. **Open:** whether some junction word of 7 or more vertices passes reading 3 on the whole interval
+   (1, q₀] and is non-trivial at q = 1 (2026-11-29 audit, open item 4). If one exists, the fewest-vertex
+   rule with non-triviality would not pick B10.
+
+**¹⁴C on the T3 graph (option 4).** Gap 0.58379 (ladder, 21 bonds) vs 0.24623 (chain, 13 bonds).
+For V(2)³ nothing moves. For B10 / reverse, κ_eff/κ* goes 0.550 → 1.303 and 0.398 → 0.943
+(comparison only, §4). No row is wired; a Conditional row would first need a compiled Lean
+conjecture class for (i)–(iv), which is not written here.
