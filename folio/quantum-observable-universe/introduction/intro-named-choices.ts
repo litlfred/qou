@@ -7,6 +7,11 @@ export default introduction({
   label: "sec:introduction-named-choices",
   title: "Named choices",
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-03",
+      body: "The open antecedent `MassTraceIsFibreCategorical` now has an instance: `QOU.BraidsAndKnots.FibreQuantumDimension.fibreQuantumDimensionTrace` (lean/BraidKnotOctonion/FibreQuantumDimensionTrace.lean, sorry-free, axioms propext/Classical.choice/Quot.sound) builds it from the quantum dimensions [dim V_λ]_q/[2]_q^3, checks the three Markov equations at z = q^3/(q^2+1), and composes with the forcing theorem. What remains assumed: the mass channel is read on the closed-diagram layer (named choice N13), and closure = quantum trace is cited (Turaev), not formalised.",
+    },
     { kind: "status", date: "2026-12-01", body: "Register built by F12 (epic qou-mfx2, owner #10666 Phase 1). Sources: rem:mtower-assumed-principles items 1–10 (item 11, the Molien measure on the slot, is derived given positivity of the slot product: owner-rulings 2026-12-01, F18d #10673); particle-word statuses from owner-rulings rows OR:55, 69, 81, 91, 96, 97, 253, 312, 366–367, 512 (line numbers in docs/coordination/owner-rulings.md at 2026-12-01); state choices from rem:mass-roles-as-states, F19 #10650/#10677, F3c #10682. Cited premises from F20 (#10667, #10681; computations/probes/mtower/f12n_bdv_preregistration.md). Total named choices: 25. Not counted: the calibrations CAL-1/2/3 (a separate class, three-calibration discipline) and the meson word, whose two statements disagree (reported as open)." },
     { kind: "status", date: "2026-12-01", body: "N26 added (component principle; the meson is the Hopf class σ₀^{±2}). Owner ruling 2026-12-01, verbatim \"Meson = Hopf (Rec.),Seek swap-breaker\" (#10757). Total named choices: 26. The gluon's colour block ((3,1) vs (2,1,1) in H₄, exchanged by ψ) stays open and is not counted." },
     { kind: "status", date: "2026-12-01", body: "N27 added: Choice.PalatiniAction4D, the gravity term taken to be the Palatini four-form with a central frame (owner, relayed by the M_tower lead ~18:40Z: \"are we using it impleict? if so register and put in paper\"; used implicitly by prop:variational-equations). Renumbered from N26 after #10764 took N26. Total named choices: 27. Lean QOU/Gravity/PalatiniTraceReversal.lean (#10767)." },
