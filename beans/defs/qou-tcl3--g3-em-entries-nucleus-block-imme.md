@@ -35,3 +35,6 @@ Unit CAL-3 λ̄_π, A^(1/3) derived (#9859); only c selected. Arms c=1 and c³=3
 2026-11-28: owner ruling. c stays open with two labelled arms (c = 1, c³ = 3/2); neither is adopted. Recorded in owner-rulings.md (PR #9905).
 
 2026-11-28 (merge-steward): Division-free Arm A / Arm B cubic isobaric Coulomb step + composite beta^- benchmark probe landed on `origin/main` in PR #10000; cell radius `c` remains open per 2026-11-28 ruling.
+
+## 2026-12-03 — shared cell length (PR #10962, issue #10960)
+Criterion N: sector normalisation (q=1 limit −1/3); [2]^3 row (E07 −0.757) fails. H-cell (Lean SharedCellCoulomb, no instance): EM(n−p)/ΔE_C(3He−3H) = −3^(1/3)/3, c-free. Arms −0.456 / −0.398 MeV; c-free × measured split −0.367 MeV, short of −0.58..−1.30. Scope (a). Open: strand self-energy, magnetic term. Audit docs/audits/2026-12-03-np-em-shared-cell-length.md.
