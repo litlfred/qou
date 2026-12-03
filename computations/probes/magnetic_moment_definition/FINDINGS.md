@@ -235,3 +235,80 @@ the preregistered assignment it overshoots (ratio 2.13 against 1.052) and takes 
 both-chiral breaks μ_p/μ_n. No coefficient was introduced and no second construction tried.
 A chiral two-body term with a classical limit would need an interpolation between the mirror
 and chiral actions, and its weight would be a new parameter.
+
+## 13. Follow-up F: mixing forced by the braid relations (pre-registered, commit `c1404ebdb`, issue #10993)
+
+Probe `braid_mixing_probe.py`, `result_F.txt`, `braid-mixing.witness.json`; exact at q = 1 and
+q^{1/2} = 21/20; 34/34 checks; every preregistered prediction held.
+
+### 13.1 What the braid algebra does and does not mix
+
+| | spin-only `Ř⊗1` | iso-only `1⊗Ř` | mirror `Ř⊗Ř⁻¹` | chiral `Ř⊗Ř` |
+|---|---|---|---|---|
+| commutes with isoscalar `M_S` | yes | yes | yes | yes |
+| commutes with isovector `M_V` (q = 1) | no | no | yes | yes |
+| commutes with isovector `M_V` (q ≠ 1) | no | no | no | no |
+| moves p to Δ or to mixed (3/2,1/2) states | no | no | no | no |
+| `<p\|[X, M_V]\|p>` | 0 | 0 | 0 | 0 |
+| p an eigenvector in the multiplicity space | no | no | **yes** | no |
+| `<p\|[X,[X,M_V]]\|p>` at q^{1/2}=21/20, X = generator 1, 2 | 2.16628, 3.20059 | 2.16628, 3.20059 | 0, 0 | 0.08277, 0.12229 |
+
+1. **Magnetic vs axial.** On three strands the axial operator `Σσ_zτ_3` and the isovector
+   magnetic operator are the *same matrix*. The braid relations cannot mix two operators that
+   are already equal. They cannot separate them either, because every braid action acts on
+   both in the same way. This is why one G is shared, and why the 5.2 % gap (`both_close_iff`)
+   cannot be closed by any braid-covariant dressing.
+2. **Isoscalar vs isovector.** `M_S` commutes with every braid action (Ř commutes with Δ(K)), so
+   the isoscalar moment is untouched. Only the isovector part `M_V` is ever moved.
+3. **No N–Δ mixing.** Every braid operator keeps the quantum Schur–Weyl labels (j_spin, j_iso),
+   so no braid word gives the proton a Δ (3/2, 3/2) or mixed (3/2, 1/2) component. `M_V` itself
+   does connect p to Δ: the N→Δ transition element is `4√2/3` at q = 1 and 1.86190 at
+   q^{1/2} = 21/20.
+4. **No first-order exchange term.** Ř and `M_V` are real symmetric matrices, so `[X, M_V]` is
+   antisymmetric and has zero expectation on p, for every X.
+5. **The only mixing** the braid algebra does produce is inside the four-dimensional nucleon
+   multiplicity space spanned by `χ_S⊗χ_S, χ_S⊗χ_A, χ_A⊗χ_S, χ_A⊗χ_A`. The mirror action
+   leaves p as an eigenvector (test D). The other three actions rotate p towards
+   `χ_S⊗χ_S − χ_A⊗χ_A` and the off-diagonal states. Second-order terms are nonzero, but each
+   needs a coefficient (an energy or time scale) that QOU does not define.
+
+(The second chiral second-order entry prints in an odd closed form because `nsimplify` found a
+spurious radical. The decimal is 0.122290330904751; the exact rational is in the witness
+computation.)
+
+### 13.2 What standard physics says (stated qualitatively; no measured value used)
+
+- **Non-relativistic constituent model.** `μ_p/μ_n = −3/2` and `g_A = 5/3` from the same
+  one-body spin–flavour operator. This is the classical limit of the QOU construction.
+- **Relativistic (lower-component) corrections.** The magnetic moment comes from the vector
+  current `γ^μ`, g_A from the axial current `γ^μγ_5`. They agree only in the non-relativistic
+  limit. Quark motion reduces g_A by a factor `1 − (4/3)·w` (w = lower-component weight, bag
+  and relativistic quark models). The magnetic moments get a different, radius-dependent
+  factor. This is the textbook reason one shared G fails, and it is the same structure as
+  `both_close_iff`.
+- **Pion cloud / meson-exchange currents.** Pion loops around the nucleon and two-body
+  currents between quarks shift the isovector moment and g_A by different amounts. The
+  isoscalar moment is much less affected.
+- **Δ(1232) admixture.** A free nucleon cannot mix with Δ: different total spin. The Δ enters
+  as intermediate states (N→Δ transition currents) and, in nuclei, as Δ–hole excitations.
+- **Quenching of g_A in nuclei.** Gamow–Teller strengths in nuclei come out lower than the
+  free-nucleon value. The causes are two-body axial currents, Δ–hole polarization and
+  many-body correlations. This is a many-nucleon effect, not a free-nucleon one.
+
+### 13.3 Dictionary connection (PR #10957)
+
+| physical interaction | QOU counterpart | status |
+|---|---|---|
+| one-body constituent moment / axial charge | `M_V = Σσ_zτ_3`, rows of #10951 | defined (shared G) |
+| pn exchange operator `P_τ` | the crossing Ř itself | derived (dictionary) |
+| two-body exchange currents | `[H, M_V]`, with H a nucleon Hamiltonian built from crossings | **not defined**: first order vanishes on p (13.1.4); second order needs H and its coefficient |
+| pion-cloud / meson-exchange current | none distinct from the above | not defined |
+| N→Δ transition current | `<Δ\|M_V\|p>` ≠ 0, computed here | defined as a matrix element; no Δ in the proton state (13.1.3) |
+| relativistic vector vs axial split | would need an operator that distinguishes `γ^μ` from `γ^μγ_5`, i.e. separates the magnetic and axial channels. The chiral/mirror split (test E) was the only braid candidate and it fails (no classical limit) | **not defined** |
+| g_A quenching in nuclei | A-nucleon tower with two-body axial currents | not defined |
+
+**Where the author's consent is needed.** Either of these would be a new definition:
+(a) a nucleon Hamiltonian made of crossings, with its coefficient, which would give the
+exchange-current terms of 13.1.5; (b) a vector/axial distinction on strands, which is the
+QOU counterpart of the relativistic lower components. Of all the interactions above, only
+(b) can separate the magnetic row from the axial row, so only (b) can address the 5.2 % gap.
