@@ -233,7 +233,9 @@ Probe `coulomb_graph_hartree_probe.py`, witness `coulomb-graph-hartree.witness.j
 
 * **H1, the anchor.** The continuum limit of the FCC Laplacian L = 12I − Adj is −2d²∇². A Dirichlet ball
   then has λ₀ = 2π²d²/R², so R(A) = π√2·d·R_Q(A). That supplies the order-one constant E10 lacked;
-  it is derived from the operator, not fitted. With #11007's shapes the errors against AME are:
+  it is derived from the operator, not fitted. Lean: PR #11013, `QOU/Nuclear/FccContinuumPressureRadius.lean`
+  (moment and Laplacian-on-quadratics steps proved; the ball matching itself is the conjecture class
+  `BallMatching`, from which R = π√2·d·R_Q follows). With #11007's shapes the errors against AME are:
   - at d = q₀²λ̄_π: ³H +3.4 %, ²³Na to ³⁹K +9 to +12 %, p-shell pairs +13 to +25 %;
   - at d = λ̄_π: +27 to +54 %.
   The c-free median over the 7 mirror pairs is 9.6 %.
