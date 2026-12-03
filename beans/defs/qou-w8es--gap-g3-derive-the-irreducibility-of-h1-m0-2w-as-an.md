@@ -45,3 +45,6 @@ S5EuclideanSignatures.lean (sorry-free): S5 has no generating vector of signatur
 
 ## 2026-12-03 owner ruling (card, 22:33Z): "Do A and B together"
 G3 is dropped from the genus-4 chain (S5 bound, PR #11138, does not use it). This bean stays OPEN as the research front: derive irreducibility of H1 from the period equations (no proper invariant subsystem of periods) without reading rank 8 off Bring. Do not close.
+
+## 2026-12-03 literature pass (PR #11143)
+Irreducibility follows from the signature via Chevalley-Weil; on the S5 route G3 is Conditional on the S5 choice + existence step, not circular. Period route: A5 leaves a 1-parameter family of invariant Jacobians (arXiv:2208.13692 fn 8), so it does not rigidify. Next: formalise Chevalley-Weil for (0;2,4,5). Open; do not close.
