@@ -228,6 +228,12 @@ theorem logH_mul {F G : HurwitzSeries R} (hF : F.coeff 0 = 1) (hG : G.coeff 0 = 
   rw [h]
   simp
 
+/-- The scalar case of `log ∘ exp`: `log (Σ aⁿ u^[n]) = a · u`. -/
+theorem logH_expDPScaled (a : R) : logH (expDPScaled a) = C a * dpGamma 1 := by
+  rw [← expH_C_mul_dpGamma_one, logH_expH]
+  have : (C a * dpGamma 1 : HurwitzSeries R).coeff 0 = 0 := by simp
+  rw [this, C_zero, sub_zero]
+
 /-! ## Divided powers of the augmentation ideal: partial Bell polynomials -/
 
 /-- `bell K m n` is the coefficient of `u^[m]` in `γₙ(K − K₀)`, the partial Bell polynomial
