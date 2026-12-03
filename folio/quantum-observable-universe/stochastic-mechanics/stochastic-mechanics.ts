@@ -27,6 +27,11 @@ export default chapter({
       blocks: ["stochastic-mechanics-intro"],
     }),
     section({
+      title: "QOU and pilot-wave theories",
+      label: "sec:pilot-wave-scope",
+      blocks: ["pilot-wave-scope", "log-mean-chain-rule"],
+    }),
+    section({
       title: "Markov axioms and braid-link enumeration",
       label: "sec:markov-axioms-braid-link",
       blocks: [

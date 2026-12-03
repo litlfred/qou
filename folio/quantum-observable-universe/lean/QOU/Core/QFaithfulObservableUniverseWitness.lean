@@ -127,10 +127,9 @@ instance : MonoidalLinear R (FreeFinModuleCat R) where
 lemma ff_hom_sum {ι : Type*} (s : Finset ι) {X Y : FreeFinModuleCat R} (f : ι → (X ⟶ Y)) :
     ((∑ i ∈ s, f i : X ⟶ Y).hom : X.obj →ₗ[R] Y.obj) =
       ∑ i ∈ s, ((f i).hom : X.obj →ₗ[R] Y.obj) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => rfl
-  | insert a s ha ih => rw [Finset.sum_insert ha, ff_hom_add, ih, Finset.sum_insert ha]
+  | cons a s ha ih => rw [Finset.sum_cons ha, ff_hom_add, ih, Finset.sum_cons ha]
 
 lemma fh_zero {X Y : FreeFinModuleCat R} : (0 : X ⟶ Y) = fh 0 := rfl
 lemma fh_add {X Y : FreeFinModuleCat R} (f g : X.obj →ₗ[R] Y.obj) : fh f + fh g = fh (f + g) := rfl
@@ -166,18 +165,16 @@ lemma tensorHom_smul_right {X₁ Y₁ X₂ Y₂ : FreeFinModuleCat R} (r : R) (f
 lemma tensorHom_sum_left {ι : Type*} (s : Finset ι) {X₁ Y₁ X₂ Y₂ : FreeFinModuleCat R}
     (f : ι → (X₁ ⟶ Y₁)) (g : X₂ ⟶ Y₂) :
     ((∑ i ∈ s, f i) ⊗ₘ g) = ∑ i ∈ s, (f i ⊗ₘ g) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => rw [Finset.sum_empty, Finset.sum_empty, tensorHom_zero_left]
-  | insert a s ha ih => rw [Finset.sum_insert ha, tensorHom_add_left, ih, Finset.sum_insert ha]
+  | cons a s ha ih => rw [Finset.sum_cons ha, tensorHom_add_left, ih, Finset.sum_cons ha]
 
 lemma tensorHom_sum_right {ι : Type*} (s : Finset ι) {X₁ Y₁ X₂ Y₂ : FreeFinModuleCat R}
     (f : X₁ ⟶ Y₁) (g : ι → (X₂ ⟶ Y₂)) :
     (f ⊗ₘ (∑ i ∈ s, g i)) = ∑ i ∈ s, (f ⊗ₘ g i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => rw [Finset.sum_empty, Finset.sum_empty, tensorHom_zero_right]
-  | insert a s ha ih => rw [Finset.sum_insert ha, tensorHom_add_right, ih, Finset.sum_insert ha]
+  | cons a s ha ih => rw [Finset.sum_cons ha, tensorHom_add_right, ih, Finset.sum_cons ha]
 
 lemma whiskerRight_eq_tensorHom_id {W₁ W₂ Z : FreeFinModuleCat R} (g : W₁ ⟶ W₂) :
     (g ▷ Z) = (g ⊗ₘ 𝟙 Z) := by
@@ -201,10 +198,9 @@ lemma rightAdjointMate_add_ff {X Y : FreeFinModuleCat R} (f g : X ⟶ Y) :
 lemma rightAdjointMate_sum_ff {ι : Type*} (s : Finset ι) {X Y : FreeFinModuleCat R}
     (f : ι → (X ⟶ Y)) :
     ((∑ i ∈ s, f i)ᘁ) = ∑ i ∈ s, ((f i)ᘁ) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => rw [Finset.sum_empty, Finset.sum_empty, rightAdjointMate_zero_ff]
-  | insert a s ha ih => rw [Finset.sum_insert ha, rightAdjointMate_add_ff, ih, Finset.sum_insert ha]
+  | cons a s ha ih => rw [Finset.sum_cons ha, rightAdjointMate_add_ff, ih, Finset.sum_cons ha]
 
 end FreeFinHelpers
 

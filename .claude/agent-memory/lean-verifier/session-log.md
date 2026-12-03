@@ -599,3 +599,7 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 - TRAP (authoring, v4.24.0 field_simp): goal `G = (6G/(1-3G)) / (3*(2/(1-3G)))` — `field_simp; ring`
   leaves `G*6 = G*(1-G*3)⁻¹*6 - …` (field_simp did not clear the nested inverse). Fix:
   `rw [eq_div_iff (mul_ne_zero three_ne_zero (div_ne_zero two_ne_zero h))]` first, then `field_simp; ring`.
+## 2026-12-03 — NucleonEMSharedCell.lean (new, untracked; branch claude/project-thread-fmqxiv), Mathlib.Tactic only
+- STABLE fresh container had NO elan and NO `.lake`. Toolchain: `mkdir -p .lake/packages/mathlib/.lake/build/lib` FIRST (suppresses setup-lean-toolchain.sh step 6 auto-restore into the real .git), then `scripts/setup-lean-toolchain.sh` 1m12s.
+- BASELINE (2026-12-03): throwaway-repo fetch of `cat/folio-assistant-sci/lake-cache/qou-v4-24-0` head 7c61a1ba876 (24 parts): 2m18s, 2.1G; streamed extract with `--exclude='folio/*' --exclude='content/*'` 1m07s -> 3697 mathlib oleans; disk 33% -> 35% after `rm -rf`.
+- Error seen again: `field_simp` closes the goal; trailing `ring` -> `No goals to be solved` (line 68). Dropped `ring`.
