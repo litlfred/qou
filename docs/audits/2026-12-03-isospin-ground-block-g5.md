@@ -96,4 +96,4 @@ does not settle G5. b* is reported, not used.
 
 - Probe: 7/7 preregistered checks PASS; exact integers for f^λ and c, mpmath (60 dps) for q powers
   at the proton-pinned q₀.
-- Lean: see the PR body for the lean-direct result.
+- Lean: lean-direct `-DautoImplicit=false -s 65536` exit 0 after a cone rebuild, no `sorry`; `#print axioms` on all 8 headline declarations shows propext, Classical.choice, Quot.sound only.
