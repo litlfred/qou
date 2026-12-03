@@ -254,6 +254,7 @@ export default chapter({
         "divided-power-and-q-exponential-tangent-dictionary",
         "colour-tower-ladder",
         "braid-operation-dispersion-table-data",
+        "pair-determines-dispersion-lit",
         "colour-ladder-massive-kenyon-chain",
         "colour-ladder-massive-kenyon-chain-proof",
         "pontryagin-dual-coxeter-character",
