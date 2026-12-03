@@ -429,3 +429,82 @@ pre-registered benchmark before anyone relies on it.
 5. **SDP warm start on CUDA** only if large SDPs become the bottleneck.
 6. **Not recommended:** Gröbner basis computation and `qou-values` on the
    GPU.
+
+### 10.5 "Linearising" Gröbner bases into matrix work
+
+Owner, 2026-12-03: *"can we 'linearize' GB into matrix calculation that are
+better fit? like the s-polys on a monomial basis?"*
+
+**Yes, and this is the standard modern method.** The F4 algorithm (and F5)
+collects all S-polynomials of one degree, writes them and their reducers as
+rows of one large sparse matrix over a monomial basis (the Macaulay matrix),
+and replaces many pairwise reductions with one row reduction. Done modulo a
+31-bit prime, every entry is a fixed-width integer: exactly the shape a GPU
+wants. Over ℚ, it is run modulo many primes and the answer is rebuilt with
+Chinese remaindering plus rational reconstruction, then verified exactly.
+
+**What exists (checked 2026-12-03):**
+
+- Faugère–Lachartre style sparse elimination (the GBLA library) and msolve
+  do F4 mod p with multi-modular lifting on CPUs with vector instructions.
+  This is the mature, fast route.
+- [f4ncgb](https://arxiv.org/abs/2505.19304) (Heisinger, Hofstadler, 2025)
+  does F4 for **noncommutative** algebras (free algebras), with sparse
+  elimination mod p below 2³¹ and multi-modular lifting over ℚ, parallel on
+  CPU threads. This is the closest match to our setting, since Hecke and
+  Temperley–Lieb relations are noncommutative (Gröbner–Shirshov bases). It
+  is open source (MIT).
+- On GPUs, the only work found is
+  [a 2026 design paper](https://arxiv.org/abs/2601.06765) (Gokavarapu) that
+  proposes a GPU layout for building the Macaulay matrix and doing the mod-p
+  modular reduction, and states **no measured results**. So GPU F4 is
+  research, not an off-the-shelf tool.
+
+**What it buys here, honestly.** For the algebras the paper uses, the
+Gröbner–Shirshov basis is **already known and finite**: the Hecke quadratic
+and braid relations, and the Temperley–Lieb relations. We do not need to
+*compute* a basis; we need *normal forms* of very long words. For a known
+basis, the normal-form map is linear: multiplying a normal form by one
+generator g_i is a fixed sparse matrix M_i acting on the vector of
+coefficients in the basis (each column has at most two nonzeros). So the
+"linearised" computation of a word's normal form is a product of sparse
+matrix-vector steps, M_{i_k} ⋯ M_{i_1} v. **That is exactly what the
+Temperley–Lieb sweep (PR #10969) already does on the CPU.** The GPU version
+is that sweep run modulo primes (§10.2, first exact GPU kernel). F4 proper is
+only needed when a new quotient's basis is unknown (for example adding extra
+nuclear relations), and then f4ncgb on the CPU is the first thing to try,
+before any GPU work.
+
+**Memory.** The full Temperley–Lieb algebra TL₁₆ has dimension
+C₁₆ = 35,357,670 (Catalan number). One coefficient vector of 32-bit residues
+is about 141 MB per prime, which fits on any recent GPU; several primes can be
+run at once or in turn. The matrices M_i need not be stored: each thread works
+out where its diagram goes. The Hecke algebra H₁₆ has dimension
+16! ≈ 2.1 × 10¹³, so no full-basis method, CPU or GPU, works there; that is why
+the corpus works in Temperley–Lieb and seminormal (per-block) bases.
+
+**Exactness.** Mod-p arithmetic has no rounding. The CPU rebuilds the
+rational coefficients (or, with several sample values of q, the Laurent
+polynomials) and checks them: the answer must not change when one more prime
+is added, and must match the exact `fmpq` engine at q = 3/2. Only then is it
+used.
+
+**Speedup.** Unmeasured. Sparse matrix-vector work is memory-bound, so a GPU
+gains through memory bandwidth (often 5–20× a CPU's) rather than arithmetic;
+a plausible range for the large cells is 5–50× over a multi-threaded mod-p CPU
+sweep, and more over the current MPFR sweep, which is a different and costlier
+computation. To be measured before any claim.
+
+**First experiment (pre-register before running).**
+
+1. Pick small cells from PR #10969's witness rows (A = 2..4).
+2. Run (a) the existing exact `fmpq` sweep at q = 3/2; (b) a new Rust CPU
+   sweep mod p for 4–8 primes, then Chinese remaindering and rational
+   reconstruction. Pass: the two rationals are **identical**, byte for byte.
+3. Port step (b)'s kernel to WGSL and run it with `wgpu` on a software GPU
+   (no hardware needed). Pass: residues identical to (b) for every prime.
+4. Only then time (b) and (c) on real hardware at ¹²C size, and report time
+   and memory against the MPFR sweep.
+
+A failure at step 2 or 3 is a bug in the new code, never a change to a
+recorded value; the exact CPU path stays the default and the checker.
