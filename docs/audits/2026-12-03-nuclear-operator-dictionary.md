@@ -218,3 +218,35 @@ Bartlett exchange: all need a spin or space factor, and $V^{\otimes 3}$ here is 
 only. Pairing needs more strands or an orbital label. Charge-symmetry breaking is absent
 in the Jimbo model and present at order $h$ per crossing in the transfer-matrix alphabet;
 which model governs is the open owner choice in §2.
+
+## 8. Both flavour models, computed side by side (owner choice 2026-12-03 14:00Z)
+
+The owner chose "keep both, compute both". Preregistered as E7–E10 (addendum in
+`PREREGISTRATION.md`, committed before the probe). Probe:
+[`two_flavour_models.py`](../../computations/probes/nuclear_operator_dictionary/two_flavour_models.py),
+13/13 exact, witness `two-flavour-models.witness.json`. All four expectations held. One
+check first failed because of a bug in the checker: it compared an unsimplified string
+to $h$. The value, $(q^2-1)/q = h$, was what E10 predicted. The fix is in the same commit.
+
+| | (a) Jimbo | (b) label-dependent alphabet $\sigma + d(\text{labels})$ |
+|---|---|---|
+| Hecke relation | holds | pp only: the nn crossing acts as $T_{pp}^{-1}$ (eigenvalue $1/q$); pn/np eigenvalues are $\pm[2]/2$ |
+| braid relation on $V^{\otimes 3}$ | holds | **fails**: not a representation of $B_3$, so word values depend on the spelling |
+| Schur–Weyl blocks (§7) | apply | do not apply |
+| commutes with isospin $\Delta(E)$ | yes | no |
+| one crossing, $\chi_{pp}-\chi_{nn}$ (the hcs hypothesis) | $0$ exactly | $h = q - q^{-1}$ |
+| 3 strands, ppn − pnn sector trace | $0$ for every word tested | nonzero for the photon vertex, proton core, electron and trefoil; zero for $\sigma_0\sigma_1$ |
+
+Reading:
+- Under (a), charge symmetry is exact. The $K^{-1}$-weighted quantum trace still shows a
+  mirror difference. That difference is exactly the plain sector trace times
+  $(q^{-1}-q)$ (weight $q^{-2T_z}$), so it comes from the trace normalisation, not from the
+  dynamics.
+- Under (b), charge-symmetry breaking is order $h$ per crossing. It is a genuine source of
+  ΔB for mirror nuclei. But (b) is not a braid representation, so a number it gives
+  depends on which word spells the braid. Before it can enter a binding row, a canonical
+  spelling rule is needed, or a proof that the chosen observable does not depend on the
+  spelling.
+
+Both models stay in the dictionary. The CSB entry of §3/§7.4 is now: **(a) zero, exact;
+(b) $h$ per crossing, spelling-dependent.** Exact values are in the witness.
