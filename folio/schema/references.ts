@@ -1020,6 +1020,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Ratcliffe (Foundations of Hyperbolic Manifolds) ───────────
   { id: "ratcliffe" },
+  { id: "taylor-woodward2005" },
 
   // ── Benedetti–Petronio (Lectures on Hyperbolic Geometry) ──────
   { id: "benedetti-petronio" },

@@ -456,6 +456,57 @@ if command -v python3 >/dev/null 2>&1; then
 fi
 
 echo
+# Recycle Bin rule (owner, 2026-12-03: "Fsh-guts =Recycle Bin, default for
+# getting rid of old content.  do not delte." and "agent should not delte
+# anything from a KG w/o epxliect conseng of user"). Every staged
+# deletion vs HEAD must have a byte-identical copy on the fsh-guts branch or a
+# consent entry in docs/coordination/deletion-consent.json.
+# Move content with scripts/retire-to-fsh-guts.sh.
+if command -v python3 >/dev/null 2>&1; then
+  fg="$(dirname "$0")/fsh-guts-deletion-guard.py"
+  if [ -f "$fg" ]; then
+    fg_out=$(python3 "$fg" --staged 2>&1); fg_rc=$?
+    if [ "$fg_rc" -eq 1 ]; then
+      # Warn only (owner card 2026-12-03): report, do not set action.
+      echo "  ⚠ Recycle Bin (scripts/fsh-guts-deletion-guard.py):"
+      printf '%s\n' "$fg_out" | sed 's/^/    /'
+    elif [ "$fg_rc" -eq 2 ]; then
+      echo "  ⚠ Recycle Bin gate could not run (deletions UNCHECKED): $fg_out"
+    fi
+  fi
+  # Auditable events (owner, 2026-12-03): every executed delete, supersession,
+  # rename, merge ruling or promotion in docs/coordination/audit-events.jsonl
+  # carries the steps its kind needs. Warn only, like the deletion guard.
+  ae="$(dirname "$0")/audit-event.py"
+  if [ -f "$ae" ]; then
+    ae_out=$(python3 "$ae" check 2>&1); ae_rc=$?
+    if [ "$ae_rc" -ne 0 ]; then
+      echo "  ⚠ Auditable events (scripts/audit-event.py check):"
+      printf '%s\n' "$ae_out" | sed 's/^/    /'
+    fi
+  fi
+  # Literature first (owner, 2026-12-03): a new audit doc names what
+  # literature it checked before deriving. Advisory here (new docs only).
+  lf="$(dirname "$0")/literature-first-check.py"
+  if [ -f "$lf" ]; then
+    lf_out=$(python3 "$lf" --staged 2>&1); lf_rc=$?
+    if [ "$lf_rc" -eq 1 ]; then
+      echo "  ⚠ Literature-first (scripts/literature-first-check.py):"
+      printf '%s\n' "$lf_out" | sed 's/^/    /'
+    fi
+  fi
+  ch="$(dirname "$0")/chapter-intro-highlight-check.py"
+  if [ -f "$ch" ]; then
+    ch_out=$(python3 "$ch" 2>&1); ch_rc=$?
+    if [ "$ch_rc" -eq 1 ]; then
+      action=1
+      echo "🛑 Chapter-intro highlight check (scripts/chapter-intro-highlight-check.py):"
+      printf '%s\n' "$ch_out" | sed 's/^/    /'
+    fi
+  fi
+fi
+
+echo
 # Soundness / vacuity of quantified statements (bean qou-7t1n).
 #
 # `#print axioms` reports which axioms a proof DEPENDS ON, not whether they

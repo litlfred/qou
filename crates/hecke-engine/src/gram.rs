@@ -121,6 +121,8 @@ pub const Q_0: f64 = 1.1099785827513808;
 /// longer calls `sqrt` at all — two correctly-rounded transcendental ops
 /// leave the path. The engine as a whole remains f64 (`Poly`, `[[f64; 6]; 6]`,
 /// `Q_0`); that is unchanged here and is tracked separately.
+///
+/// lean-ref: qou:QOU.MathlibExt.MarkovBondRule.markovZ computes
 #[inline]
 pub fn markov_z(q: f64) -> f64 {
     q * q * q / (q * q + 1.0)

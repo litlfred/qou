@@ -1,0 +1,3 @@
+**Simulator (facet split net).** Each facet of the chiral $q$-tetrahedron of [the facet split](#prop:facet-stellar-area-split) is split $1 \to 3$ at a chosen centre, and the split can be repeated up to depth 4. The same mesh is drawn folded, as the unfolded net (the four congruent facets open into one triangle), and as a single facet. Every edge is drawn with its cotangent conductance; a negative conductance is dashed. The parameters are the view, the depth, the centre (Kennelly $q$-barycentre, centroid or circumcentre), the $\sqrt{3}$ hinge flip at depth 1, and $q$, which is a free symbol: no measured value enters the page.
+
+The page exports the figure on screen together with its provenance record. [Figure](#fig:facet-split-net-depth2) was made this way.
