@@ -67,6 +67,13 @@
 #              a page plus facts.json, the values it needs read from the
 #              library entry's tables (scripts/build-double-slit-sim.py); and
 #              the photon double-slit simulator, /en/simulations/photon-double-slit/.
+#   rust-api   (site) the Rust API, /en/rust-api/: rustdoc's pages for every
+#              library crate among the workspace's default members (cargo doc
+#              --no-deps --lib), and a hub listing every crate the tools graph
+#              registers (tool-defs/crates.json), each linked to its pages or
+#              with the reason it has none (scripts/build-rust-api-site.py).
+#              The landing links it because qou.json declares it as the crates
+#              directory's visualiser. Skipped, and said, without cargo.
 #   repo-files (site) CONTRIBUTING (/contributing/) and LICENSE (/LICENSE.txt).
 #   qa-fetch   (pre) the derived QA corpus from the cat/cat-harness/qa-reports
 #              branch into test/results/ (qa-store fetch --ref main), so the
@@ -296,6 +303,24 @@ papers)
   ;;
 relink)
   python3 -I scripts/site-extras.py --relink "$DIR"
+  ;;
+rust-api)
+  # Owner, 2026-12-03: the Rust library's API rendered and linked from the
+  # landing as a generated page, found from what the KG declares (qou.json
+  # `crates` -> coverage.visualiser), not a hand-kept link.
+  if ! command -v cargo >/dev/null 2>&1; then
+    echo "== site-step rust-api SKIPPED: no cargo on PATH, so the site has no en/rust-api/ pages (the landing link will not resolve)."
+    exit 0
+  fi
+  TGT=${CARGO_TARGET_DIR:-/tmp/qou-shared-cargo-target}
+  rm -rf "$TGT/doc"
+  set +e
+  CARGO_TARGET_DIR="$TGT" CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-2} nice -n 15 cargo doc --no-deps --lib 2>&1 \
+    | grep -E '^(warning: `[^`]+` \(lib doc\) generated|error|\s*Finished|\s*Generated)'
+  rc=${PIPESTATUS[0]}
+  set -e
+  [ "$rc" = 0 ] || echo "::warning::site-step rust-api: cargo doc exited $rc; the hub lists every crate and links only the pages that were written"
+  python3 -I scripts/build-rust-api-site.py --out "$DIR/en/rust-api" --doc "$TGT/doc"
   ;;
 repo-files)
   mkdir -p "$DIR/contributing"

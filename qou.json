@@ -73,7 +73,19 @@
       "graphTypologies": [
         "code"
       ],
-      "description": "Rust crates workspace: standalone scientific algebra (gs-basis) and QOU gamma-gamma / Hecke / Clarabel / witnessed-value libraries."
+      "description": "Rust crates workspace: standalone scientific algebra (gs-basis) and QOU gamma-gamma / Hecke / Clarabel / witnessed-value libraries.",
+      "coverage": {
+        "visualiser": [
+          {
+            "ref": "en/rust-api/index.html",
+            "title": "Rust API",
+            "writer": [
+              "scripts/site-step.sh"
+            ]
+          }
+        ],
+        "_visualiser_comment": "Built at publish by `scripts/site-step.sh rust-api` (never committed): rustdoc's pages for each library crate among the workspace's default members (cargo doc --no-deps --lib), and a hub (scripts/build-rust-api-site.py) listing every crate the `tools` graph registers in tool-defs/crates.json, linked to its pages or with the reason it has none. Declaring it here is what puts it on the landing: the platform lists every declared visualiser whose writer exists under 'Also on this site'. Owner, 2026-12-03: the rendered API linked from the landing as a generated thing, found from what the KG declares. A shared cat-harness Rust API visualiser, so that any layer declaring crates gets this page, is proposed upstream; this step is its first instance."
+      }
     },
     {
       "id": "tools",
