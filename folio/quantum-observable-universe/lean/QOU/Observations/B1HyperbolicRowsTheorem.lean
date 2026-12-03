@@ -78,9 +78,17 @@ opaque B1HoldsAt : HyperbolicRow → Prop
 
     This is where the conjectural content lives. It is falsifiable: it says
     something about the named `B1HoldsAt` at each named row, rather than
-    about an arbitrary numeral. -/
+    about an arbitrary numeral.
+
+    Carried as a conjecture class with no instance (AGENTS.md §3b), not as an
+    `axiom`: until 2026-12-03 this was `axiom b1_holds_at_row` with the same
+    type, which put `b1_hyperbolic_rows` outside every constructive stratum
+    (bean `qou-zfhp`). The content is unchanged; only its status moved from a
+    global assumption to an explicit hypothesis of the theorems that use it. -/
 -- Ref: [leitner2026] quantum-observable-universe/appendix-surreals/b1-hyperbolic-rows-theorem.md
-axiom b1_holds_at_row :
+class B1PerRowConjecture : Prop where
+  /-- B1 holds at every hyperbolic row, given the two external inputs. -/
+  b1_holds_at_row :
     BlochSuslinRegulator → VanDerVeenVolumeConjecture →
       ∀ r : HyperbolicRow, B1HoldsAt r
 
@@ -91,10 +99,10 @@ open scoped Classical in
 /-- **B1 holds at at least 3 hyperbolic rows** — *derived* from the per-row
     conjecture, not assumed. Conditional on the two external inputs, the set
     of rows carrying B1 is all of them, hence has cardinality `3`. -/
-theorem b1_hyperbolic_rows
+theorem b1_hyperbolic_rows [B1PerRowConjecture]
     (hbs : BlochSuslinRegulator) (hvdv : VanDerVeenVolumeConjecture) :
     3 ≤ (Finset.univ.filter fun r : HyperbolicRow => B1HoldsAt r).card := by
-  have hall : ∀ r : HyperbolicRow, B1HoldsAt r := b1_holds_at_row hbs hvdv
+  have hall : ∀ r : HyperbolicRow, B1HoldsAt r := B1PerRowConjecture.b1_holds_at_row hbs hvdv
   have hfilter :
       (Finset.univ.filter fun r : HyperbolicRow => B1HoldsAt r) = Finset.univ :=
     Finset.filter_true_of_mem fun r _ => hall r

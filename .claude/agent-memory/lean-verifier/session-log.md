@@ -586,3 +586,8 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
   (`x / 2 = 0` there). Machine-checked counterexample at ZMod 2 (needs `import Mathlib.Algebra.Field.ZMod`; `decide` gets stuck
   on field division, so use `norm_num [h2, h4]` + `rw [h4, div_zero]`). Fixing it needs `[CharZero K]`, which is a statement change.
 - STABLE: `#print axioms` on a scratch copy works with `ELAN_TOOLCHAIN=leanprover/lean4:v4.24.0` from a scratchpad cwd.
+
+## 2026-12-03 — NucleonEMSharedCell.lean (new, untracked; branch claude/project-thread-fmqxiv), Mathlib.Tactic only
+- STABLE fresh container had NO elan and NO `.lake`. Toolchain: `mkdir -p .lake/packages/mathlib/.lake/build/lib` FIRST (suppresses setup-lean-toolchain.sh step 6 auto-restore into the real .git), then `scripts/setup-lean-toolchain.sh` 1m12s.
+- BASELINE (2026-12-03): throwaway-repo fetch of `cat/folio-assistant-sci/lake-cache/qou-v4-24-0` head 7c61a1ba876 (24 parts): 2m18s, 2.1G; streamed extract with `--exclude='folio/*' --exclude='content/*'` 1m07s -> 3697 mathlib oleans; disk 33% -> 35% after `rm -rf`.
+- Error seen again: `field_simp` closes the goal; trailing `ring` -> `No goals to be solved` (line 68). Dropped `ring`.

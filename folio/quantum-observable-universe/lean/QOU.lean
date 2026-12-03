@@ -67,6 +67,8 @@ import QOU.Core.KashaevHabiroBridge
 import QCalculus.HabiroDoubleTwist
 import QCalculus.HabiroColoredJones
 import QCalculus.HabiroTrefoil
+import QCalculus.HabiroTrefoilUniversal
+import QOU.Observations.FigureEightKashaevOscillation
 import QOU.Core.TarskiSignUnbounded
 import QOU.Core.TarskiSignBernstein
 import QOU.Core.TarskiSignKashaevGen2
@@ -2582,6 +2584,7 @@ import QCalculus.GGMFigureEightWronskian
 import QCalculus.GaroufalidisWheelerSlash
 import QCalculus.GaroufalidisWheelerPochhammerModule
 import QOU.BringsSurface.BringH1Standard
+import QOU.BringsSurface.BringM1bM3ProposalVet
 import QOU.FluidDynamics.KhesinHelicityAlgebraic
 import QOU.MassTheory.MTower.MassStatesDownstream
 import QOU.StandardModel.KoideQVersion
@@ -2670,3 +2673,7 @@ import QOU.Core.ConcaveHermiteHadamardStagedCut
 import QOU.Transcendental.BraidKnotOctonion.SchwarzChristoffelVolumeSqueeze
 import QOU.Nuclear.NineStrandConditionalDischarge
 import QOU.MassTheory.TriangulationBlochClass
+import QOU.DiscussionReview.FormalGroupTraceAdditive
+import QOU.DiscussionReview.H3SchurElementsBalanced
+import QOU.DiscussionReview.EnergyChartRatio
+import QOU.Transcendental.FluidDynamics.LogMeanChainRule
