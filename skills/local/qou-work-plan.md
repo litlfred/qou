@@ -10,6 +10,12 @@ roles: [collaborator]
 
 ## Agent work-plan policy (STRICT)
 
+> **🟥 NEVER DELETE A BEAN (owner ruling 2026-12-03).** The beans branch is a KG store:
+> no agent deletes anything from it without the owner's explicit consent. Do not run
+> `beans delete`; set the bean to `scrapped` with a body note naming what superseded it.
+> Retired files go to fsh-guts, the Recycle Bin. Skill:
+> [`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md).
+
 > **🟥 BEANS ARE THE TRACKER; GITHUB ISSUES ARE INTAKE ONLY (owner ruling 2026-11-27).**
 > Every work item an agent plans, claims, works or closes is a **bean** on the beans
 > branch, managed with the `beans` CLI and pushed with `branch-store.ts push --id beans`.

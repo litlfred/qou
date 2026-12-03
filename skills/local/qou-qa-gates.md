@@ -34,6 +34,17 @@ GATE](formalizer.md). History: added 2026-06-25 after
 a gratuitous `(q : ℝ)` / `SL₂(ℝ)` landed on a purely-algebraic τ-kernel
 lemma in a library file (no sidecar ⇒ unswept); the owner caught it by eye.
 
+**Recycle Bin, literature-first and intro-highlight checks (owner, 2026-12-03).**
+`scripts/check-sidecars.sh` also runs
+[`fsh-guts-deletion-guard.py`](../../scripts/fsh-guts-deletion-guard.py)
+(🛑 on a deletion with no fsh-guts copy and no recorded owner consent;
+[`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md)),
+[`chapter-intro-highlight-check.py`](../../scripts/chapter-intro-highlight-check.py)
+(🛑 on a `key-result` / `classical-recovery` block its chapter intro does not
+link) and
+[`literature-first-check.py`](../../scripts/literature-first-check.py)
+(⚠ on a new audit doc with no literature section). Each has `--selftest`.
+
 **Lean audits — the fast ratchets before every commit, the full table on publish
 (owner, 2026-12-03).** Verbatim: *"three should be LOTS of lean audits...
 vacuity, axioms, etc."* and *"add QA checks these to skills/process tools for

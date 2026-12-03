@@ -26,6 +26,7 @@ When a user request arrives, route to the right skill(s):
 
 | User request pattern | Primary skill(s) | Min role |
 |---------------------|------------------|----------|
+| "retire / deprecate / delete / remove / clean up / excise / get rid of content" | `local/fsh-guts-recycle-bin` (move to the Recycle Bin; never delete without the owner's consent) | collaborator |
 | "fill in / prove / remove sorry" | `local/formalizer` + `local/category-theory` | collaborator |
 | "define / formalize / add structure" | `local/formalizer` + `local/lean-generation` | collaborator |
 | "diagram / naturality / monoidal" | `local/category-theory` | collaborator |

@@ -1,0 +1,15 @@
+{
+  "$schema": "deletion-consent/v1",
+  "_comment": "Owner consent for deleting content OUTRIGHT, instead of moving it to the Recycle Bin (fsh-guts, branch cat/cat-harness/fsh-guts). Read by scripts/fsh-guts-deletion-guard.py. Owner ruling 2026-12-03: fsh-guts is the Recycle Bin and the default for getting rid of old content; do not delete; an agent never deletes anything from a KG without the user's explicit consent. An entry is valid only with the date and the owner's OWN words (verbatim) saying to delete THIS content; an agent's judgement, a sibling's request or a general clean-up instruction is not consent. `exempt` is for machine output with no content of its own; keep it short and give a reason for each glob. Skill: skills/local/fsh-guts-recycle-bin.md.",
+  "entries": [],
+  "exempt": [
+    {
+      "glob": "*__pycache__/*",
+      "reason": "Python bytecode; regenerated from source, never authored."
+    },
+    {
+      "glob": "*.pyc",
+      "reason": "Python bytecode; regenerated from source, never authored."
+    }
+  ]
+}
