@@ -87,6 +87,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json", "§3.5b, §4"),
     ("computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json", "§3.5a, §4"),
     ("computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json", "§2, §3.4a"),
+    ("computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json", "§3.4a (mu_p/mu_n row, conditional)"),
     ("computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json", "§2, §3.3a, §3.7a, §4"),
 ]
 
@@ -1170,6 +1171,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     taun_bb_pull = _m(wk_n["tau_n_behrens_buhring_z_pull"])
     taun_exp_s = _m(wk_n["tau_n_pdg2024_s"])
     taun_unc_s = _m(wk_n["tau_n_pdg2024_unc_s"])
+    mmw = loaded["computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json"]["data"]["mu_ratio"]
+    mu_pred = _m(mmw["mu_ratio_pred"])
+    mu_exp = _m(mmw["mu_ratio_codata2022"])
+    mu_unc = _m(mmw["mu_ratio_codata2022_unc"])
+    mu_rel = _m(mmw["mu_ratio_rel_err"])
+    mu_pull = _m(mmw["mu_ratio_z_pull"])
+    mu_cl_rel = _m(mmw["mu_ratio_classical_rel_err"])
+    mu_G_mu = _m(mmw["G_required_mu"])
+    mu_G_A = _m(mmw["G_required_gA"])
     beta_bench_rows.extend([
         (
             f"| Nucleon axial coupling $g_A^{{(0)}}(q_0)$ | "
@@ -1177,6 +1187,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(ga_pred, 5)}` | `{_fmt_fixed(ga_exp, 4)} ± {_fmt_fixed(ga_unc, 4)}` | "
             f"`{_fmt_rel_human(ga_rel)}` | `{_fmt_ppq(ga_rel)}` | `{_fmt_fixed(ga_pull, 1, signed=True)}σ` | "
             f"{_st('g_a_zero')}: `(2,1)` reflection-depleted axial charge (`WeakAxialAndCabibboCayleyClass`; zero fit) |"
+        ),
+        (
+            f"| Nucleon magnetic-moment ratio $\\mu_p/\\mu_n$ | "
+            f"Constituent moment $\\sum_i e_i\\sigma_z^{{(i)}}$ on the spin-up $q$-CG proton: $(1+3G)/(1-3G)$, $G = 3 - 4/[3]_{{q_0}}$ | "
+            f"`{_fmt_fixed(mu_pred, 5)}` | `{_fmt_fixed(mu_exp, 7)} ± {_fmt_sci(mu_unc, 1)}` | "
+            f"`{_fmt_rel_human(mu_rel)}` | `{_fmt_ppq(mu_rel)}` | `{_fmt_fixed(mu_pull, 0, signed=True)}σ` | "
+            f"{_st('mu_p_mu_n')}: on `SharedSpinIsospinElement` (`QOU.StandardModel.NucleonMagneticMoment`, no instance) "
+            f"and on the spin-up member of the $q$-CG doublet; shares $G$ with $g_A$, and the two rows need "
+            f"$G = {_fmt_fixed(mu_G_mu, 5)}$ vs ${_fmt_fixed(mu_G_A, 5)}$ (`both_close_iff`), so they cannot both close on one $G$; "
+            f"classical $-3/2$ gives `{_fmt_rel_human(mu_cl_rel)}` (`computations/probes/magnetic_moment_definition/`) |"
         ),
         (
             f"| Cabibbo matrix element $\\|V_{{ud}}(q_0)\\|$ | "
