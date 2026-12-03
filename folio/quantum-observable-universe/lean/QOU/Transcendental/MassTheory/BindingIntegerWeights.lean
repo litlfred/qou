@@ -79,7 +79,7 @@ has sign `-1`. -/
 theorem no_square_root_of_swap {a b : α} (hab : a ≠ b) (σ : Perm α) : σ * σ ≠ swap a b := by
   intro h
   have hs := congrArg sign h
-  rw [sign_mul, sign_swap hab, Int.units_mul_self] at hs
+  rw [Perm.sign_mul, sign_swap hab, Int.units_mul_self] at hs
   exact (by decide : (1 : ℤˣ) ≠ -1) hs
 
 /-- The number of square roots of `π`. At `q = 1` this is the Gelfand character
@@ -124,7 +124,6 @@ theorem mergeFactor_one (h2 : (2 : R) ≠ 0) (a b : ℕ) : mergeFactor (1 : R) a
   simp only [one_pow]
   rw [show (1 : R) + 1 = 2 by norm_num]
   field_simp
-  ring
 
 /-- **Away from `x = 1` the merge factor depends on the orbit sizes.**
 `r(1,1) = r(1,2)` exactly when `x (x − 1)² = 0`. -/
