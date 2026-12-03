@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+# polynomial_q_not_applicable: archimedean Coulomb decomposition and graph-circuit probe at proton-pinned q_0.
+"""Attack the 3H Coulomb error (issue #10973). Preregistration: ./preregistration.md.
+
+Sections (match the preregistered expectations):
+  E1  decomposition of main's Delta E_C(3He-3H) into Cartan coefficient, EM unit, shape, radius.
+  E2  exact identity E(s1+mu) - E(s1-mu) = 4 s 1^T W mu, checked numerically; quantum charge
+      candidates C1-C4 at A = 3.
+  E3  finite graph circuit: 1/2 q^T L^+ q, pair-only, and grounded (L + eps I)^{-1}.
+  E4  infinite FCC lattice circuit (#10871's Green's function): nearest-neighbour ratio to 1/r.
+  E5  c-free ratio rho = Delta E_C(14C->14N) / Delta E_C(3H->3He) under each shape.
+  E6  candidate values of the cell radius coefficient c.
+
+AME2020 / ENSDF numbers are COMPARISONS ONLY and enter no formula. mpmath throughout.
+"""
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import sys
+from itertools import combinations
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PROBES = HERE.parent
+COMP = PROBES.parent
+REPO = COMP.parent
+for _rel in ("tools/qou-substrate/python", "schemas/witness-schema/python",
+             "computations/substrate", "computations", "computations/probes",
+             "computations/probes/coulomb_pshell_shape"):
+    _p = str(REPO / _rel)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import mpmath as mp  # noqa: E402
+from mpmath import mpf  # noqa: E402
+
+DPS = 50
+mp.mp.dps = DPS
+
+import coulomb_energy as ce  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+
+mp.mp.dps = DPS
+Q0 = mpf(Q_50_DIGIT_STR)
+CHECKS: list[tuple[str, bool]] = []
+
+
+def check(name: str, ok: bool) -> None:
+    CHECKS.append((name, bool(ok)))
+
+
+def s(x, n=12) -> str:
+    return mp.nstr(mpf(x), n)
+
+
+def qn(n, q=Q0):
+    """Symmetric q-number [n]_q = (q^n - q^-n)/(q - q^-1)."""
+    return (q ** n - q ** (-n)) / (q - 1 / q)
+
+
+# ── comparison data (AME2020 file in repo; ENSDF E_x) ─────────────────────────
+AME = {}
+for e in json.loads((COMP / "data" / "ame2020.json").read_text(), parse_float=str)["entries"]:
+    if not e.get("estimated", False):
+        AME[(int(e["Z"]), int(e["A"]))] = e
+
+
+def mex(z, a):
+    return mpf(AME[(z, a)]["mass_excess_keV"]) / 1000
+
+
+DELTA_NH = mex(0, 1) - mex(1, 1)                    # m_n - m_H, comparison
+CDE_3 = mex(2, 3) - mex(1, 3) + DELTA_NH            # Coulomb displacement 3H/3He, comparison
+EX_14N_T1 = mpf("2.312798")                          # ENSDF 14N 0+ T=1 analog, comparison
+CDE_14 = (mex(7, 14) + EX_14N_T1) - mex(6, 14) + DELTA_NH
+RHO_CMP = CDE_14 / CDE_3
+
+out: dict = {"comparison_only": {"CDE_3H_3He_MeV": s(CDE_3), "CDE_14C_14N_T1_MeV": s(CDE_14),
+                                 "rho_cmp": s(RHO_CMP), "Ex_14N_T1_MeV_ENSDF": s(EX_14N_T1)}}
+
+# ── E1 decomposition ─────────────────────────────────────────────────────────
+alpha_hc = ce.alpha_em_hbar_c_mev_fm()
+lam_pi = ce.LAMBDA_BAR_PI_FM
+alpha_mpi = alpha_hc / lam_pi
+f_s = ce.qhankel_shape_factor()
+f_ball = ce.uniform_ball_shape_factor()
+geo3 = mp.sqrt(mpf(3) / 5) * mpf(3) ** (mpf(1) / 3)
+dEC_main = mpf(str(ce.mirror_displacement_mev(2, 1, 3)))
+dEC_rebuilt = 2 * alpha_mpi * f_s / geo3
+check("E1 rebuilt C_Q*alpha*m_pi*f/(sqrt(3/5)*3^(1/3)) equals main", abs(dEC_rebuilt - dEC_main) < mpf(10) ** -30)
+dEC_ball = 2 * alpha_mpi * f_ball / geo3
+r_eff = alpha_hc / dEC_main                              # 1/<1/r_pp> at c = 1, fm
+ratio = dEC_main / CDE_3
+out["E1"] = {
+    "dEC_main_MeV": s(dEC_main), "C_Q": 2, "alpha_m_pi_MeV": s(alpha_mpi),
+    "f_qhankel": s(f_s), "f_ball": s(f_ball), "geometry_sqrt35_3cuberoot": s(geo3),
+    "dEC_ball_MeV": s(dEC_ball), "model_over_cmp": s(ratio),
+    "pp_effective_distance_fm_c1": s(r_eff),
+    "pp_effective_distance_needed_fm_cmp": s(alpha_hc / CDE_3),
+    "single_factor_needed": {
+        "c": s(ratio), "f_at_c1": s(f_s / ratio), "f_needed_over_ball": s(f_s / ratio / f_ball),
+        "unit_alpha_m_pi_scale": s(1 / ratio)},
+    "exchange_A_le_4_MeV": "0 (two 0s protons, opposite spins: no Fock term)",
+    "status": {"C_Q": "exact", "alpha": "derived, conditional (Witten-kappa Gram sorry)",
+               "m_pi": "CAL-3", "f": "derived for A<=4 (q-Hankel); ball imported A>=5",
+               "A^(1/3)": "conditional (volume extensivity)", "c": "selected (=1)",
+               "correlation_and_cm": "not in model"},
+}
+print(f"E1  dEC main {s(dEC_main,8)}  cmp {s(CDE_3,8)}  ratio {s(ratio,6)}  "
+      f"alpha*m_pi {s(alpha_mpi,8)}  r_eff(c=1) {s(r_eff,6)} fm  needed {s(alpha_hc/CDE_3,6)} fm")
+
+# ── E2 Cartan identity and quantum charge candidates ─────────────────────────
+mp.mp.dps = DPS
+W = mp.matrix([[mpf("0.3"), mpf("1.7"), mpf("-0.4")], [mpf("1.7"), mpf("2.1"), mpf("0.9")],
+               [mpf("-0.4"), mpf("0.9"), mpf("0.5")]])
+mu = mp.matrix([mpf(1) / 2, mpf(-1) / 2, mpf(1) / 2])
+one = mp.matrix([1, 1, 1])
+sh = mpf(1) / 2
+
+
+def quad(v, M):
+    return (v.T * M * v)[0]
+
+
+lhs = quad(sh * one + mu, W) - quad(sh * one - mu, W)
+rhs = 4 * sh * (one.T * W * mu)[0]
+check("E2 identity E(s1+mu)-E(s1-mu) = 4 s 1^T W mu (random symmetric W)", abs(lhs - rhs) < mpf(10) ** -40)
+# with W 1 = 0 the split vanishes
+Wn = W - mp.matrix([[sum(W[i, k] for k in range(3)) / 3 for _ in range(3)] for i in range(3)])
+Wn = (Wn + Wn.T) / 2
+Wn = Wn - mp.matrix([[sum(Wn[i, k] for k in range(3)) / 3 for _ in range(3)] for i in range(3)])
+Lk3 = mp.matrix([[2, -1, -1], [-1, 2, -1], [-1, -1, 2]])
+check("E2 kernel with W1=0 (graph Laplacian K3) gives zero mirror split",
+      abs(quad(sh * one + mu, Lk3) - quad(sh * one - mu, Lk3)) < mpf(10) ** -40)
+# quantum charge candidates, factor relative to classical at A = 3 (one pp pair)
+cands = {
+    "C1_classical": mpf(1),
+    "C2_qnumber_pair_count_[Z][Z-1]/(Z(Z-1))": qn(2) * qn(1) / 2,
+    "C3a_linear_weight_[2mu]_q_at_mu_half": qn(1),
+    "C3b_linear_weight_[2mu]_{q^2}_from_q^{4mu}": (Q0 ** 2 - Q0 ** -2) / (Q0 ** 2 - Q0 ** -2),
+}
+# C4: R-matrix Cartan phase q^{2 mu_i mu_j}; energy coefficient = log of phase / log q = 2 mu_i mu_j
+pp = 2 * (mpf(1) / 2) * (mpf(1) / 2)
+nn = 2 * (mpf(-1) / 2) * (mpf(-1) / 2)
+cands["C4_R_matrix_phase_q^{2mu mu}_mirror_split_pp_minus_nn"] = pp - nn
+check("E2q C4 quadratic Cartan phase is mirror-even (pp = nn)", pp == nn)
+needed = 1 / ratio
+check("E2q no candidate C1-C3 within 5% of the needed factor",
+      all(abs(v / needed - 1) > mpf("0.05") for k, v in cands.items() if not k.startswith("C4")))
+out["E2"] = {"identity_check_abs": s(abs(lhs - rhs), 3),
+             "candidates_factor": {k: s(v) for k, v in cands.items()},
+             "needed_factor": s(needed), "q0_inv_sq_known_in_advance_post_hoc": s(Q0 ** -2)}
+print("E2  candidates", {k: s(v, 6) for k, v in cands.items()}, " needed", s(needed, 6))
+
+# ── E3 finite graph circuit ──────────────────────────────────────────────────
+
+
+def laplacian(n, edges):
+    L = mp.zeros(n, n)
+    for i, j in edges:
+        L[i, j] -= 1
+        L[j, i] -= 1
+        L[i, i] += 1
+        L[j, j] += 1
+    return L
+
+
+def pinv_connected(L):
+    n = L.rows
+    J = mp.matrix([[mpf(1) / n] * n for _ in range(n)])
+    return mp.inverse(L + J) - J
+
+
+def total_E(qv, G):
+    return quad(qv, G) / 2
+
+
+def pair_E(qv, G):
+    n = G.rows
+    return mp.fsum(qv[i] * qv[j] * G[i, j] for i in range(n) for j in range(i + 1, n))
+
+
+def vec(bits):
+    return mp.matrix([mpf(b) for b in bits])
+
+
+K3 = [(0, 1), (0, 2), (1, 2)]
+P3 = [(0, 1), (1, 2)]
+graphs3 = {"K3": K3, "P3": P3}
+e3 = {}
+for gname, edges in graphs3.items():
+    L = laplacian(3, edges)
+    Gp = pinv_connected(L)
+    rows = {}
+    for he3 in ([1, 1, 0], [1, 0, 1]):
+        h3 = [1 - b for b in he3]                    # mirror: 3H = complement
+        rows[f"3He{he3}"] = {
+            "total_Lplus_split": s(total_E(vec(he3), Gp) - total_E(vec(h3), Gp)),
+            "pair_Lplus_split": s(pair_E(vec(he3), Gp) - pair_E(vec(h3), Gp)),
+            "grounded_pair_split": {
+                str(eps): s(pair_E(vec(he3), mp.inverse(L + eps * mp.eye(3)))
+                            - pair_E(vec(h3), mp.inverse(L + eps * mp.eye(3))))
+                for eps in (mpf("0.1"), mpf(1), mpf(10))},
+        }
+        check(f"E3 {gname} 3He{he3}: total L+ energy mirror split is 0",
+              abs(total_E(vec(he3), Gp) - total_E(vec(h3), Gp)) < mpf(10) ** -40)
+    e3[gname] = rows
+# K3 pair-only sign
+Gk3 = pinv_connected(laplacian(3, K3))
+check("E3 K3 pair-only L+ split negative (wrong sign)", pair_E(vec([1, 1, 0]), Gk3) < 0)
+# K14: 14C (Z=6), 14N (Z=7), 14O (Z=8 = complement of 14C)
+L14 = laplacian(14, [(i, j) for i in range(14) for j in range(i + 1, 14)])
+G14 = pinv_connected(L14)
+z = lambda k: vec([1] * k + [0] * (14 - k))  # noqa: E731
+E14 = {k: total_E(z(k), G14) for k in (6, 7, 8)}
+check("E3 K14 total L+ energy: 14C equals 14O (mirror pair, charge complement)",
+      abs(E14[6] - E14[8]) < mpf(10) ** -40)
+e3["K14_total_Lplus"] = {"14C": s(E14[6]), "14N": s(E14[7]), "14O": s(E14[8]),
+                         "14N_minus_14C": s(E14[7] - E14[6])}
+eps_list = (mpf("0.1"), mpf(1), mpf(10))
+e3["K_n_grounded_pair_offdiag_formula"] = "1/(eps (n+eps)) : depends on eps (capacitance to ground)"
+for eps in eps_list:
+    Gg = mp.inverse(laplacian(3, K3) + eps * mp.eye(3))
+    check(f"E3 K3 grounded pair split = 1/(eps(3+eps)) at eps={s(eps,2)}",
+          abs((pair_E(vec([1, 1, 0]), Gg) - pair_E(vec([1, 0, 0]), Gg)) - 1 / (eps * (3 + eps)))
+          < mpf(10) ** -40)
+out["E3"] = e3
+print("E3  K3 3He[1,1,0]", e3["K3"]["3He[1, 1, 0]"])
+print("    P3", e3["P3"])
+print("    K14", e3["K14_total_Lplus"])
+
+# ── E4 / E5 FCC lattice circuit (#10871 Green's function) ────────────────────
+with contextlib.redirect_stdout(io.StringIO()):
+    import watson_cserti_fcc_greens_coulomb_probe as wf  # noqa: E402
+    from tetrahedral_3d_simplicial_binding import build_fcc_shell_ordering  # noqa: E402
+mp.mp.dps = 40
+wf.WORK_DPS = 40
+ev = wf.WatsonFccGreensEvaluator(n_theta=60, n_rho=120, max_coord=16)
+I000, I110 = ev.I_fcc(0, 0, 0), ev.I_fcc(1, 1, 0)
+# continuum-matched: G~ = (2 sqrt2 pi / d) I ; nn distance = d (for (1,1,0): (d/sqrt2)*sqrt2)
+nn_lattice_over_cont = 2 * mp.sqrt(2) * mp.pi * I110
+check("E4 Watson I_FCC(0)-I_FCC(1,1,0) = 1/3", abs(I000 - I110 - mpf(1) / 3) < mpf(10) ** -20)
+out["E4"] = {"I000": s(I000), "I110": s(I110), "nn_lattice_over_1_over_r": s(nn_lattice_over_cont),
+             "needs": "lattice spacing d (selected: d_Bor = 8 G_q hbar c / m_p in #10871) + q0^-2 factor (postulated)"}
+print(f"E4  lattice/continuum at nearest neighbour {s(nn_lattice_over_cont, 6)}")
+
+sites = build_fcc_shell_ordering(250)
+
+
+def pair_cont(dx, dy, dz):
+    return 1 / mp.sqrt(mpf(dx * dx + dy * dy + dz * dz))
+
+
+_cache: dict = {}
+
+
+def pair_watson(dx, dy, dz):
+    k = tuple(sorted((abs(dx), abs(dy), abs(dz))))
+    if k not in _cache:
+        _cache[k] = 2 * mp.pi * ev.I_fcc(*k)   # same units as pair_cont (1/|v|, v in D_3 coords)
+    return _cache[k]
+
+
+def fcc_split(A, zlo, zhi, fn):
+    st = sites[:A]
+    elo, _ = wf.thomson_ground_state(st, zlo, fn)
+    ehi, _ = wf.thomson_ground_state(st, zhi, fn)
+    return ehi - elo
+
+
+rho = {}
+for tag, fn in (("fcc_thomson_continuum_1_over_r", pair_cont), ("fcc_thomson_watson_lattice", pair_watson)):
+    d3 = fcc_split(3, 1, 2, fn)
+    d14 = fcc_split(14, 6, 7, fn)
+    rho[tag] = d14 / d3
+# shape-factor models (c cancels)
+g14 = mp.sqrt(mpf(3) / 5) * mpf(14) ** (mpf(1) / 3)
+dEC14_main = mpf(str(ce.mirror_displacement_mev(7, 6, 14)))
+rho["main_qhankel3_ball14"] = dEC14_main / dEC_main
+rho["all_ball"] = (12 * f_ball / g14) / (2 * f_ball / geo3)
+_ps_path = COMP / "probes" / "coulomb_pshell_shape" / "coulomb_pshell_shape_probe.py"
+_ps_src = _ps_path.read_text().replace("sys.exit(0 if ok else 1)", "pass")  # run the existing probe, keep its globals
+ps_ns: dict = {"__file__": str(_ps_path), "__name__": "coulomb_pshell_shape_probe"}
+with contextlib.redirect_stdout(io.StringIO()):
+    exec(compile(_ps_src, str(_ps_path), "exec"), ps_ns)
+mp.mp.dps = DPS
+f6 = ps_ns["results"]["primary n_p = 0"][6]
+f7 = ps_ns["results"]["primary n_p = 0"][7]
+rho["pshell_wired_test_only"] = ((42 * f7 - 30 * f6) / g14) / (2 * f_s / geo3)
+dEC14_pshell = alpha_mpi * (42 * f7 - 30 * f6) / g14
+check("E5 main rho reproduces 3.209", abs(rho["main_qhankel3_ball14"] - mpf("3.2090")) < mpf("0.001"))
+# preregistered prediction "no model within 5 %" is RECORDED, not gated: it failed for the FCC lattice.
+pred_e5_held = all(abs(v / RHO_CMP - 1) > mpf("0.05") for v in rho.values())
+out["E5"] = {"rho": {k: s(v) for k, v in rho.items()}, "rho_cmp": s(RHO_CMP),
+             "rho_over_cmp": {k: s(v / RHO_CMP) for k, v in rho.items()},
+             "dEC_14C_14N_main_c1_MeV": s(dEC14_main), "dEC_14C_14N_pshell_c1_MeV": s(dEC14_pshell),
+             "f6_pshell": s(f6), "f7_pshell": s(f7),
+             "prereg_none_within_5pct_held": pred_e5_held,
+             "placement_note": "FCC rows use #10871 shell ordering and Thomson (energy-minimising) proton placement"}
+print("E5  rho", {k: s(v, 6) for k, v in rho.items()}, " cmp", s(RHO_CMP, 6))
+
+# ── E6 cell radius candidates ────────────────────────────────────────────────
+mp.mp.dps = DPS
+wit = json.loads((COMP / "probes" / "watson-cserti-fcc-greens-coulomb-probe.witness.json").read_text())
+
+
+def find_key(d, key):
+    if isinstance(d, dict):
+        for k, v in d.items():
+            if k == key:
+                return v
+            r = find_key(v, key)
+            if r is not None:
+                return r
+    return None
+
+
+d_bor = mpf(find_key(wit, "d_Bor_fm"))
+c_cands = {
+    "c=1 (main)": mpf(1),
+    "c^3=3/2 (#10962 arm)": (mpf(3) / 2) ** (mpf(1) / 3),
+    "d_Bor as pp distance (#10871, no blob)": d_bor / r_eff,
+    "d_Bor * q0^2 (#10871 with postulated blob)": d_bor * Q0 ** 2 / r_eff,
+}
+out["E6"] = {"c_needed_cmp": s(ratio), "candidates_c": {k: s(v) for k, v in c_cands.items()},
+             "candidates_c_over_needed": {k: s(v / ratio) for k, v in c_cands.items()},
+             "d_Bor_fm": s(d_bor), "forced": "none"}
+print("E6  c candidates", {k: s(v, 6) for k, v in c_cands.items()}, " needed", s(ratio, 6))
+
+npass = sum(ok for _, ok in CHECKS)
+for name, ok in CHECKS:
+    print(("PASS " if ok else "FAIL ") + name)
+print(f"{npass}/{len(CHECKS)} checks")
+out["checks"] = [{"name": n, "pass": ok} for n, ok in CHECKS]
+(HERE / "coulomb-error-attack.witness.json").write_text(json.dumps(
+    {"schema": "qou-probe-witness", "producer": "coulomb_error_attack_probe.py", "issue": 10973,
+     "q0": Q_50_DIGIT_STR, "dps": DPS, "data": out}, indent=1, ensure_ascii=False) + "\n")
+sys.exit(0 if npass == len(CHECKS) else 1)

@@ -1,0 +1,134 @@
+# The ³H Coulomb error: Cartan sector, graph circuit, and the cell radius c
+
+Date: 2026-12-03. Issue #10973, PR #10975. Preregistration (committed first, `4858a0dc2`):
+`computations/probes/coulomb_error_attack/preregistration.md`. Probe:
+`computations/probes/coulomb_error_attack/coulomb_error_attack_probe.py` → witness
+`coulomb-error-attack.witness.json` (mpmath, 16/16 checks). Lean:
+`QOU/Nuclear/CoulombMirrorCartanLinear.lean`. Scope (a) except where a Lean statement is cited.
+AME2020/ENSDF values are comparisons only.
+
+## Answer in one paragraph
+
+The ³H error is electromagnetic, but it is not in the Cartan sector and not in the braid
+sector. The Cartan part (which pairs carry charge) is exact: one pp pair in ³He, none in ³H. Its
+quantum versions change it by at most 0.55 %, and the error needs −19.4 %. The braid/Hecke
+sector contributes exactly zero to a mirror pair (#10965). What is wrong is the size of the
+pair kernel, α·ħc·⟨1/r_pp⟩: a length and a shape. A circuit on the nuclear graph alone cannot
+supply that size: its usual energy ½qᵀL⁺q is identical for every mirror pair on every graph
+(proved). A circuit grounded at infinity, the FCC lattice of #10871, does carry the size, and on
+a c-free test it gets the A-dependence (³H against ¹⁴C) to about 4 %, where the continuum shape
+factor misses by 9–17 %. It still needs one length, the lattice spacing, which is not derived.
+
+## E1. Decomposition (held)
+
+ΔE_C(³He−³H) on main = C_Q · α·m_π · f / (√(3/5)·3^{1/3}·c) = 0.948167 MeV, against 0.763755
+(comparison), ratio 1.2415.
+
+| piece | value | status |
+|---|---|---|
+| C_Q = Δ[Z(Z−1)] | 2 (one pp pair) | exact |
+| α | derived, 1/α = 137.035935 | conditional on the Witten-κ Gram `sorry` |
+| EM unit α·m_π | 1.01849 MeV | CAL-3. Not the α·m_N = 6.85 MeV of #10923, which is the n−p self-energy unit |
+| shape f | 0.520011 (q-Hankel 0s) | derived for A ≤ 4; it is 11.9 % above the uniform ball |
+| A^{1/3} | | conditional (volume extensivity) |
+| c | 1 | selected |
+| exchange | 0 | exact at A ≤ 4: the two 0s protons have opposite spins |
+| correlation, centre of mass | — | not in the model |
+
+Equivalent pp distance 1/⟨1/r_pp⟩: 1.519 fm at c = 1; the comparison needs 1.885 fm. Any one of
+these would close it alone: c = 1.2415, or f = 0.4189 (0.90 of the uniform ball, i.e. a charge
+more spread out than a ball, which the derived 0s density is not). No derived piece is that size.
+
+## E2. Cartan versus Hecke (held)
+
+Lean, sorry-free over any commutative ring (`mirror_split_eq`): for a symmetric pair kernel W
+and charges Q = s·𝟙 + μ,
+
+  E(s·𝟙 + μ) − E(s·𝟙 − μ) = 4 s · (𝟙 ⬝ W μ).
+
+Mirror nuclei are μ ↦ −μ. So the mirror split is linear in the U(1) shift s = B/2 and linear in
+the Cartan weight μ; W (spatial or Hecke/braid) enters only through 𝟙 ⬝ Wμ. With no shift the
+split is zero (`mirror_split_zero_shift`): a pure sl₂ Cartan weight cannot make a Coulomb mirror
+split; the electric charge Q = T_z + B/2 needs the baryon shift. This matches #10967's finding
+that the only mirror-odd quantity is the Cartan factor q^{4μ}: it is the linear term.
+
+Quantum charge candidates, factor relative to the classical coefficient at A = 3 (list fixed in
+the preregistration):
+
+| candidate | factor |
+|---|---:|
+| C1 classical Q = ½ + μ | 1 |
+| C2 q-number pair count [Z]_q[Z−1]_q / Z(Z−1) | 1.00545 |
+| C3a q-number linear weight [2μ]_q | 1 |
+| C3b q-number from q^{4μ}, [2μ]_{q²} | 1 |
+| C4 R-matrix Cartan phase q^{2μ_iμ_j} | mirror split 0 (even in μ) |
+| needed | 0.8055 |
+
+q₀⁻² = 0.8116 was known before the preregistration (#10932, #10871) and is not counted.
+
+## E3. Finite graph circuit (held)
+
+Nodes carry the charges, edges unit conductance, energy ½qᵀL⁺q.
+
+* Total energy: exactly the same for q and 𝟙 − q on every graph, because L⁺𝟙 = 0
+  (`pairEnergy_one_sub_of_mulVec_one`). Mirror split 0 on K₃ and on the path P₃ (both
+  placements); on K₁₄ it gives ¹⁴C = ¹⁴O. The null vector 𝟙 of the Laplacian is exactly the
+  B/2 shift, so this is E2 again.
+* Pair energy only (self terms removed): −1/9 on K₃, −1/9 or −4/9 on P₃. Wrong sign.
+* Grounded, (L + εI)⁻¹: positive, = 1/(ε(n+ε)) on K_n. It is set by ε, a capacitance to ground,
+  which is a length. So the finite circuit renames c, it does not remove it.
+
+## E4. Infinite lattice circuit, already on main (held)
+
+#10871 (merged, Conditional) is the classical circuit grounded at infinity: the FCC lattice
+Green's function. At the nearest neighbour it is 1.0209 × 1/r. It needs the spacing d. #10871
+uses d_Bor = 8 G_q ħc/m_p = 1.542 fm (selected) and multiplies by q₀⁻² (a field of the
+hypothesis class `WatsonFccThomsonBlobCoulombClass`, not derived). Without q₀⁻² the ³H row is the
+same miss as main (equivalent c = 1.016). Its −0.78 % ³H row rests on q₀⁻², the factor flagged
+post hoc in #10932. Not edited here; owner call.
+
+## E5. c-free shape test (prediction "none within 5 %" FAILED for the lattice)
+
+ρ = ΔE_C(¹⁴C→¹⁴N) / ΔE_C(³H→³He) does not depend on c (one c for all A). Comparison:
+Coulomb displacement of ¹⁴C / ¹⁴N(2.3128 MeV, T = 1) = 2.93867 MeV, ρ_cmp = 3.8477.
+
+| model | ρ | ρ / ρ_cmp |
+|---|---:|---:|
+| main (q-Hankel at 3, ball at 14) | 3.2090 | 0.834 |
+| uniform ball at both | 3.5905 | 0.933 |
+| p-shell shape at 14 (test only, not wired) | 3.5068 | 0.911 |
+| FCC lattice, point charges, 1/r | 4.0246 | 1.046 |
+| FCC lattice circuit (Watson Green's function) | 3.9931 | 1.038 |
+
+The preregistration predicted no model within 5 %. That failed: the lattice circuit is at
++3.8 %. Lattice rows use #10871's shell ordering of sites and Thomson (energy-minimising) proton
+placement, both choices; the comparison value also contains any non-Coulomb isospin breaking.
+One ratio is one datum. Read narrowly: on main the larger defect is the A-dependence (shape and
+A^{1/3}, including the jump at the A = 4 cut), not c, and the lattice circuit handles the
+A-dependence much better. Wiring the p-shell shape alone (¹⁴C ΔE_C 3.043 → 3.325 MeV at c = 1)
+helps the ratio but leaves −8.9 %.
+
+## E6. Can c be derived? (held: no)
+
+A circuit Green's function is a pure number. To get MeV it needs α·ħc/ℓ, so c = ℓ/λ̄_π must be a
+pure number fixed by the framework. Candidates (list fixed in the preregistration):
+
+| candidate | c | c / needed |
+|---|---:|---:|
+| c = 1 (main) | 1 | 0.806 |
+| c³ = 3/2 (#10962 arm) | 1.1447 | 0.922 |
+| d_Bor as the pp distance (#10871) | 1.0156 | 0.818 |
+| d_Bor·q₀² (#10871 with its postulated factor) | 1.2513 | 1.008, post hoc |
+
+None is forced. A resistance distance on the nuclear graph is a pure number until an edge length
+is ruled, and no nuclear graph or edge length is ruled (G5). So c stays a selection; with the
+lattice circuit it becomes the lattice spacing d, one number for all A.
+
+## What would move this
+
+1. Run the c-free test on every mirror pair (ratios to ³H), lattice circuit against shape
+   factor, so ρ is not one datum. Cheap; #10871 already has the sites and placement.
+2. Derive the lattice spacing d (or show the Thomson placement is forced rather than chosen).
+3. Owner call on #10871's q₀⁻² factor.
+
+Nothing here is wired. No content block changed.
