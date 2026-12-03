@@ -1,0 +1,13 @@
+---
+# qou-6olr
+title: 'qou-modular: residues mod 31-bit primes, CRT, rational reconstruction, multi-modular driver, f64 interval'
+status: in-progress
+type: feature
+tags:
+    - compute
+created_at: 2026-12-03T21:56:05Z
+updated_at: 2026-12-03T21:56:05Z
+parent: qou-2swo
+---
+
+Issue #11112. Skeleton landing with CRT + rational reconstruction + tests. Remaining: prime table generation, batched residue buffers in the GPU layout (u32), the stability-under-one-more-prime driver over Laurent polynomials in q (sample several q, interpolate), the interval made rigorous (outward rounding via next_up/next_down), a wasm test run.

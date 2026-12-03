@@ -1,6 +1,6 @@
 ---
 # qou-lcr2
-title: 'lean-cache-restore.sh reports 'not found on origin' for any fetch failure'
+title: "lean-cache-restore.sh reports 'not found on origin' for any fetch failure"
 status: in-progress
 type: task
 priority: normal

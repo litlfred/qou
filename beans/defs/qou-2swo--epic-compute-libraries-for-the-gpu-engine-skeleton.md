@@ -1,0 +1,13 @@
+---
+# qou-2swo
+title: 'EPIC: compute libraries for the GPU engine (skeletons, issue #11112)'
+status: in-progress
+type: epic
+tags:
+    - compute
+created_at: 2026-12-03T21:55:52Z
+updated_at: 2026-12-03T21:55:52Z
+parent: qou-10v9
+---
+
+Owner 2026-12-03: sketch the compute libraries the GPU design (#11098, PR #11101, option B) implies. Issue #11112. Crates: qou-modular, qou-tower, qou-scene, qou-shaders (this thread). Owned elsewhere: qou-mesh (PR #11108: q-barycentric subdivision, star-triangle, dual graph, conductances), qou-visualizer-wasm Stage 0 (design thread), mtower MPFR kernel in hecke-engine (PR #10969). Later: a wasm binding crate for the new core (excluded from the workspace like the other wasm crates), a native wgpu runner crate. Rule: the exact CPU path is the default and checker; mod-p and float results are candidates until CRT is stable under one extra prime and matches the exact gate at q = 3/2.
