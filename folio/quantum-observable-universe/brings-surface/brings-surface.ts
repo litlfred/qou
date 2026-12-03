@@ -224,6 +224,7 @@ export default chapter({
         "photon-cartan-split-proof",
         "photon-cartan-split-interpretation",
         "photon-augmentation-jet",
+        "photon-lie-closure",
         "photon-response-determines-q",
         "bring-isospectrality-question",
         "bring-harmonic-types",
