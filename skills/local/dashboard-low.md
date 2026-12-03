@@ -9,6 +9,6 @@ description: >-
 # /dashboard-low
 
 This skill is the declaration behind the hand-written command
-[`.claude/commands/dashboard-low.md`](../../commands/dashboard-low.md). The procedure lives in that
+[`.claude/commands/dashboard-low.md`](../../.claude/commands/dashboard-low.md). The procedure lives in that
 command and nowhere else. Run `/dashboard-low` and follow the command file; this file does
 not restate it.

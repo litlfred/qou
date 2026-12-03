@@ -41,7 +41,7 @@ enabled"*. Actions is dispatch-only here, so a merge does not rebuild the
 site. The agent that merges runs `bash scripts/publish-main-local.sh --deploy`
 on the merged `main` and reports in the merge report whether it pushed and
 whether the Lean render (`lean/`) was rebuilt or skipped. Skill:
-[`post-merge-rebuild`](../../.claude/skills/local/post-merge-rebuild.md). The
+[`post-merge-rebuild`](post-merge-rebuild.md). The
 dispatchable route is `build.yml`, which calls the platform's
 `folio-staging.yml` with `build_command: bash scripts/build-site.sh`.
 
