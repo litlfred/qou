@@ -69,7 +69,7 @@ def main():
             ta = 0.0
             for key, lets in jobs.items():
                 t = time.time()
-                a = E.qtrace(k, n, lets)
+                a = E.qtrace_arb(k, n, lets)
                 ta += time.time() - t
                 with mp.workdps(240):
                     mid = mp.mpf(a.mid().str(130, radius=False))
@@ -88,7 +88,7 @@ def main():
     out = {"bean": "qou-sv7h", "K": K, "q0Anchor": "proton", "arb_prec_bits": 360, "rust_prec_bits": 448,
            "traces": len(rows), "all_inside_arb_ball": ok, "max_dev_over_radius": mp.nstr(worst, 4),
            "seconds_arb_qtrace": round(t_arb, 1), "seconds_rust_incl_serialisation": round(t_rust, 1),
-           "note": "Gate only; the producer is not switched. Python time includes nothing but qtrace itself; "
+           "note": "Acceptance gate for the Rust default (owner, 2026-12-03); compares against qtrace_arb. Python time includes nothing but qtrace itself; "
                    "Rust time includes building and serialising the blocks.",
            "rows": rows}
     OUT.write_text(json.dumps(out, indent=1, default=_refuse))
