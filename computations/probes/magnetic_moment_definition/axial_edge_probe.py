@@ -91,8 +91,8 @@ for label, s in (("q=1", sp.Integer(1)), ("q^(1/2)=21/20", sp.Rational(21, 20)))
                 dress = lambda O: X*O*X; mode = "X O X"
             dA = sp.simplify(ex(dress(A)) - base_A); dV = sp.simplify(ex(dress(MV)) - base_V)
             res[f"{act} {ename}"] = {"mode": mode, "dA": str(sp.nsimplify(dA)), "dV": str(sp.nsimplify(dV)),
-                                     "dA_float": float(dA)}
-            check(f"{label} {act} {ename}: dA == dV", sp.simplify(dA - dV) == 0, f"dA={float(dA):.6g} ({mode})")
+                                     "dA_numeric": str(sp.N(dA, 30))}
+            check(f"{label} {act} {ename}: dA == dV", sp.simplify(dA - dV) == 0, f"dA={sp.N(dA, 6)} ({mode})")
     # odd parts
     odd1 = sp.simplify((Rc - Ri)/2)
     check(f"{label}: single-factor odd part = (h/2) I", Z(odd1 - h/2*I4))
@@ -102,8 +102,8 @@ for label, s in (("q=1", sp.Integer(1)), ("q^(1/2)=21/20", sp.Rational(21, 20)))
     check(f"{label}: joint odd part = (h/2)(1⊗R + R^-1⊗1)", Z(oddJ - pred))
     oddfull = sp.simplify(kp(kp(Rc, I2), kp(Rc, I2)) - kp(kp(Ri, I2), kp(Ri, I2)))/2
     v = sp.simplify(ex(oddfull))
-    res["p_joint_odd_part"] = str(sp.nsimplify(v)); res["p_joint_odd_part_float"] = float(v)
-    print(f"{label}: <p|joint odd|p> = {float(v):.8g}, G_A base = {float(base_A):.8g}")
+    res["p_joint_odd_part"] = str(sp.nsimplify(v)); res["p_joint_odd_part_numeric"] = str(sp.N(v, 30))
+    print(f"{label}: <p|joint odd|p> = {sp.N(v, 8)}, G_A base = {sp.N(base_A, 8)}")
     out[label] = res
 k = "q=1"
 check("q=1: joint odd part vanishes on p (prediction: mirror-odd is O(h))", out[k]["p_joint_odd_part"] == "0")

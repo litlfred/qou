@@ -10,64 +10,64 @@
     "mode": "X O X^-1",
     "dA": "0",
     "dV": "0",
-    "dA_float": 0.0
+    "dA_numeric": "0"
    },
    "chiral C2 s->(s+s^-1)/2": {
     "mode": "X O X^-1",
     "dA": "0",
     "dV": "0",
-    "dA_float": 0.0
+    "dA_numeric": "0"
    },
    "chiral C3 s->1": {
     "mode": "X O X^-1",
     "dA": "0",
     "dV": "0",
-    "dA_float": 0.0
+    "dA_numeric": "0"
    },
    "chiral C4 s->s^2": {
     "mode": "X O X^-1",
     "dA": "0",
     "dV": "0",
-    "dA_float": 0.0
+    "dA_numeric": "0"
    },
    "chiral C5 s->q-s": {
     "mode": "X O X",
     "dA": "19/3",
     "dV": "19/3",
-    "dA_float": 6.333333333333333
+    "dA_numeric": "6.33333333333333333333333333333"
    },
    "mirror C1 s->s^-1": {
     "mode": "X O X^-1",
     "dA": "0",
     "dV": "0",
-    "dA_float": 0.0
+    "dA_numeric": "0"
    },
    "mirror C2 s->(s+s^-1)/2": {
     "mode": "X O X^-1",
     "dA": "0",
     "dV": "0",
-    "dA_float": 0.0
+    "dA_numeric": "0"
    },
    "mirror C3 s->1": {
     "mode": "X O X^-1",
     "dA": "0",
     "dV": "0",
-    "dA_float": 0.0
+    "dA_numeric": "0"
    },
    "mirror C4 s->s^2": {
     "mode": "X O X^-1",
     "dA": "0",
     "dV": "0",
-    "dA_float": 0.0
+    "dA_numeric": "0"
    },
    "mirror C5 s->q-s": {
     "mode": "X O X",
     "dA": "19/3",
     "dV": "19/3",
-    "dA_float": 6.333333333333333
+    "dA_numeric": "6.33333333333333333333333333333"
    },
    "p_joint_odd_part": "0",
-   "p_joint_odd_part_float": 0.0
+   "p_joint_odd_part_numeric": "0"
   },
   "q^(1/2)=21/20": {
    "G_A_base": "159151618083/94539819361",
@@ -76,64 +76,64 @@
     "mode": "X O X^-1",
     "dA": "760921191040000/18386198609146641",
     "dV": "760921191040000/18386198609146641",
-    "dA_float": 0.04138545477592427
+    "dA_numeric": "0.0413854547759242686817755395713"
    },
    "chiral C2 s->(s+s^-1)/2": {
     "mode": "X O X^-1",
     "dA": "0",
     "dV": "0",
-    "dA_float": 0.0
+    "dA_numeric": "0"
    },
    "chiral C3 s->1": {
     "mode": "X O X^-1",
     "dA": "0",
     "dV": "0",
-    "dA_float": 0.0
+    "dA_numeric": "0"
    },
    "chiral C4 s->s^2": {
     "mode": "X O X^-1",
     "dA": "4782459939548715637660544942881/27816744167086688430742256040000",
     "dV": "4782459939548715637660544942881/27816744167086688430742256040000",
-    "dA_float": 0.17192737981202758
+    "dA_numeric": "0.171927379812027572108885493545"
    },
    "chiral C5 s->q-s": {
     "mode": "X O X",
     "dA": "404264879011446339504081516302881/61026411378439643960678400000000",
     "dV": "404264879011446339504081516302881/61026411378439643960678400000000",
-    "dA_float": 6.624424898663979
+    "dA_numeric": "6.62442489866397909930230333281"
    },
    "mirror C1 s->s^-1": {
     "mode": "X O X^-1",
     "dA": "0",
     "dV": "0",
-    "dA_float": 0.0
+    "dA_numeric": "0"
    },
    "mirror C2 s->(s+s^-1)/2": {
     "mode": "X O X^-1",
     "dA": "0",
     "dV": "0",
-    "dA_float": 0.0
+    "dA_numeric": "0"
    },
    "mirror C3 s->1": {
     "mode": "X O X^-1",
     "dA": "0",
     "dV": "0",
-    "dA_float": 0.0
+    "dA_numeric": "0"
    },
    "mirror C4 s->s^2": {
     "mode": "X O X^-1",
     "dA": "0",
     "dV": "0",
-    "dA_float": 0.0
+    "dA_numeric": "0"
    },
    "mirror C5 s->q-s": {
     "mode": "X O X",
     "dA": "10067232735651818544963/1210109687820800000000",
     "dV": "10067232735651818544963/1210109687820800000000",
-    "dA_float": 8.319272903087965
+    "dA_numeric": "8.31927290308796556729687419018"
    },
    "p_joint_odd_part": "0",
-   "p_joint_odd_part_float": 0.0
+   "p_joint_odd_part_numeric": "0"
   }
  },
  "checks": [
