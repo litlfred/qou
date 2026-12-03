@@ -224,3 +224,23 @@ Predictions (c-free ratios against ³H, same 7 pairs as E12):
 * P13b: direct-variant median below E12's 17 %.
 * P13c: HF median above E12's 55 %.
 * P13d: absolute ³H error at d = q₀²λ̄_π more negative than E12's −26 %.
+
+## Addendum E14 (2026-12-03, before computing): braid-eigenvalue bond stiffness (discrete step)
+
+Owner prompt: "see what braid operators on graph do ... should be able to see discrete step".
+Each bond carries the braid generator σ, with eigenvalues q (symmetric channel) and −q⁻¹
+(antisymmetric channel). Reading tested (an assumption, stated up front): the bond's stiffness is
+|eigenvalue|², so q₀² in the isospin-symmetric (T = 1) pair channel and q₀⁻² in T = 0. That is a
+discrete two-level step, with no continuous parameter.
+
+* Channel weights come from isospin counting only: for A nucleons in total isospin T, the mean
+  T = 1 projector over pairs is p₁ = [3·C(A,2) + 2T(T+1) − 3A/2] / (4·C(A,2)), with T = |N − Z|/2
+  (ground-state isospin). Mirror partners share A and T, so p₁ is the same for both.
+* Mean stiffness w̄(A) = q₀²·p₁ + q₀⁻²·(1 − p₁). A uniform bond stiffness w scales L_D by w,
+  so λ₀ ∝ w and, through the H1 anchor, R ∝ 1/√w. The Coulomb energy is then multiplied by √w̄(A)
+  on top of E12 (HF and direct).
+* Predictions:
+  - P14a: p₁ rises from 1/2 at A = 2 toward 3/4 at large A, so √w̄ rises with A. That makes the
+    E12 HF ratios (already > 1) worse, and moves the direct ratios (0.80–0.90) up toward 1.
+  - P14b: the direct median falls below E12's 17 %.
+  - P14c: no absolute length follows; d is still not derived.
