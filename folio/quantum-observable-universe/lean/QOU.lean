@@ -67,6 +67,8 @@ import QOU.Core.KashaevHabiroBridge
 import QCalculus.HabiroDoubleTwist
 import QCalculus.HabiroColoredJones
 import QCalculus.HabiroTrefoil
+import QCalculus.HabiroTrefoilUniversal
+import QOU.Observations.FigureEightKashaevOscillation
 import QOU.Core.TarskiSignUnbounded
 import QOU.Core.TarskiSignBernstein
 import QOU.Core.TarskiSignKashaevGen2
@@ -1035,7 +1037,10 @@ import QOU.FluidDynamics.IntegerSpin
 -- explicitly on the lake command line, so a plain `lake build` never checked
 -- them and no CI run would have caught a regression in any of them.
 import QOU.Nuclear.InterfaceScalar
+import QOU.Nuclear.EdgeIsospinChannelSymmetry
 import QOU.Nuclear.IsospinCasimirTwist
+import QOU.Nuclear.ChiralHolonomyChargeSymmetry
+import QOU.Nuclear.TetrahedronMirrorInvariance
 import QOU.Nuclear.GramSignature
 import QOU.Nuclear.PairingSeesCommutator
 import QOU.Nuclear.GluonVertexPsdParity
@@ -2582,6 +2587,7 @@ import QCalculus.GGMFigureEightWronskian
 import QCalculus.GaroufalidisWheelerSlash
 import QCalculus.GaroufalidisWheelerPochhammerModule
 import QOU.BringsSurface.BringH1Standard
+import QOU.BringsSurface.BringM1bM3ProposalVet
 import QOU.FluidDynamics.KhesinHelicityAlgebraic
 import QOU.MassTheory.MTower.MassStatesDownstream
 import QOU.StandardModel.KoideQVersion
@@ -2658,6 +2664,7 @@ import QOU.Nuclear.QBetaConventionDBarParity
 import QOU.Core.KinematicInertiaDispersion
 import QOU.Nuclear.LightNucleiV3BondDeficitClosedForm
 import QOU.Nuclear.FramingSpinOrbitBeltScaleBridge
+import QOU.StandardModel.ProtonQCGSpinFlavourState
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.MassTheory.DiagonalInsertionExpansionCommRing
 import QOU.Nuclear.NeutronProtonIsospinTwoRowBridge
@@ -2669,6 +2676,7 @@ import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.Core.ConcaveHermiteHadamardStagedCut
 import QOU.Transcendental.BraidKnotOctonion.SchwarzChristoffelVolumeSqueeze
 import QOU.Nuclear.NineStrandConditionalDischarge
+import QOU.MassTheory.TriangulationBlochClass
 import QOU.DiscussionReview.FormalGroupTraceAdditive
 import QOU.DiscussionReview.H3SchurElementsBalanced
 import QOU.DiscussionReview.EnergyChartRatio

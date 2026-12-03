@@ -1,0 +1,18 @@
+q0 = 1.1099785827513808,  [3]/[2]^2 = 0.752702113252
+measured mu_p/mu_n = -1.45989802373,  g_A = 1.2754
+
+G required by each row (prediction 1, 2):
+  G_mu (from mu_p/mu_n) = 1.7829300532
+  G_A  (from g_A)       = 1.69442861598
+  relative gap          = 5.22308 %   (prediction 3: about 5 %)
+
+Ratio and g_A for each G on record (prediction 3):
+  classical 5/3        G= 1.666666667  mu_p/mu_n=        -1.5 ( -2.747 %)  g_A= 1.2545035 ( -1.638 %)
+  q-CG spin-up         G= 1.685812715  mu_p/mu_n=-1.492921871 ( -2.262 %)  g_A= 1.2689148 (-0.5085 %)
+  G_A (closes g_A)     G= 1.694428616  mu_p/mu_n=-1.489801614 ( -2.048 %)  g_A=    1.2754 (    0.0 %)
+  G_mu (closes ratio)  G= 1.782930053  mu_p/mu_n=-1.459898024 (    0.0 %)  g_A= 1.3420152 (  5.223 %)
+
+absolute mu_p, m_q = m_p/3, G = 5/3: 3.0 mu_N (7.417 %)  [scale m_p/m_q open in QOU]
+
+a_e leading-order shift from Form B alpha: 0.365 ppb (a_e exp sigma 0.11 ppb; dependent on alpha, not an independent test)
+a_e leading-order shift from Form C alpha: 0.024 ppb (a_e exp sigma 0.11 ppb; dependent on alpha, not an independent test)

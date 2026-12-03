@@ -30,7 +30,7 @@ you changed → the QA sidecar criteria that apply, and runs the §7c
 base-ring check on un-sidecar'd library Lean. Act on its ⚠ lines (refresh
 stale sidecars via `qa-sweep`; resolve gratuitous `ℝ` per §7c). The Lean
 authoring gate is [`local/formalizer.md` §Pre-commit base-ring
-GATE](../../.claude/skills/local/formalizer.md). History: added 2026-06-25 after
+GATE](formalizer.md). History: added 2026-06-25 after
 a gratuitous `(q : ℝ)` / `SL₂(ℝ)` landed on a purely-algebraic τ-kernel
 lemma in a library file (no sidecar ⇒ unswept); the owner caught it by eye.
 
@@ -149,7 +149,7 @@ that creates or edits a `.md` content block containing math (`$…$`,
 `$$…$$`, or fenced ` ```tex ` blocks) **must** be render-QA'd before commit
 — do **not** rely on CI or the author's eyes to catch a broken equation.
 Run the full markdown render check
-([`local/markdown-render-check`](../../.claude/skills/local/markdown-render-check.md)):
+([`local/markdown-render-check`](markdown-render-check.md)):
 the pipeline render where available
 (`bun run folio-assistant/content/pipeline/render-latex.ts …` after
 [`scripts/setup-folio-assistant.sh`](../../scripts/setup-folio-assistant.sh)),
