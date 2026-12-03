@@ -160,6 +160,41 @@ def main():
                  "rules a single functional forces; alpha is reported post hoc and not proposed. "
                  "Scope (a)."),
     }
+    # ---- round 7: scales x rules grid (preregistration round7-core-and-scale) ----
+    e0_order0 = me / (q * (q - 1))
+    vol_b3 = 8 * mp.catalan
+    scales = {
+        "m_e_CAL1_unit": me,
+        "ruled_unit_me_over_-ln_tau_e": lam,
+        "8G_me": me * vol_b3,
+        "E0_order0_me_over_q(q-1)": e0_order0,
+    }
+    grid = {}
+    all_cells = []
+    for sk, sv in scales.items():
+        row = {}
+        for rk, shift in rules.items():
+            qb = sv * (2 * lnq + shift)
+            err = 100 * (qb / qb_exp - 1)
+            all_cells.append((sk, rk, err))
+            if rk.startswith(("R1_", "R2_")):
+                row[rk] = {"Q_beta_MeV": fmt(qb, 20), "rel_err_pct": fmt(err, 8)}
+        grid[sk] = row
+    within3 = [f"{a} | {b} | {mp.nstr(e, 6)}" for a, b, e in all_cells if abs(e) < 3]
+    within10 = [f"{a} | {b} | {mp.nstr(e, 6)}" for a, b, e in all_cells if abs(e) < 10]
+    res["round7"] = {
+        "preregistration": "docs/audits/2026-12-03-c9-lambda-round7-core-and-scale-preregistration.md",
+        "R2_release_over_Lambda": fmt(2 * lnq + r2),
+        "R2_needed_Lambda_over_me": fmt(qb_exp / (me * (2 * lnq + r2))),
+        "grid_forced_rules": grid,
+        "selection_check": {
+            "cells_total": len(all_cells),
+            "cells_within_3pct": within3,
+            "cells_within_10pct": within10,
+        },
+        "note": ("R2 x m_e was seen while drafting the preregistration (post hoc). Lambda = m_e has "
+                 "no anchor-state derivation (needs L(Z_X) = -1). Reading only."),
+    }
     out = _HERE.with_name("qbeta-c9-lambda-release-rule.witness.json")
     atomic_write_json(out, res, indent=1)
     print(out)
@@ -167,6 +202,10 @@ def main():
     for k, v in scored.items():
         print(f"{k:48s} {v['release_over_Lambda'][:10]} {v['rel_err_pct']}")
     print("need", fmt(need, 12), "alpha", fmt(alpha, 12))
+    print("round7", res["round7"]["grid_forced_rules"])
+    print("R2 needs Lambda/me", res["round7"]["R2_needed_Lambda_over_me"])
+    print("within3", res["round7"]["selection_check"]["cells_within_3pct"])
+    print("within10", res["round7"]["selection_check"]["cells_within_10pct"])
 
 
 if __name__ == "__main__":

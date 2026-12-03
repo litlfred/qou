@@ -85,5 +85,65 @@
   }
  },
  "alpha_needed_shift_over_R2_shift": "0.261139637577293485491275102783",
- "note": "Comparison only: Q_beta(exp) = m_n - m_p - m_e (CODATA). R1 and R2 are the only rules a single functional forces; alpha is reported post hoc and not proposed. Scope (a)."
+ "note": "Comparison only: Q_beta(exp) = m_n - m_p - m_e (CODATA). R1 and R2 are the only rules a single functional forces; alpha is reported post hoc and not proposed. Scope (a).",
+ "round7": {
+  "preregistration": "docs/audits/2026-12-03-c9-lambda-round7-core-and-scale-preregistration.md",
+  "R2_release_over_Lambda": "1.57510285956881222951399386031",
+  "R2_needed_Lambda_over_me": "0.97199276444815564773295121228",
+  "grid_forced_rules": {
+   "m_e_CAL1_unit": {
+    "R1_split_Markov_trace (forced by Wenzl 3.1)": {
+     "Q_beta_MeV": "0.10663599719502646464",
+     "rel_err_pct": "-86.369497"
+    },
+    "R2_one_charge_resolved_functional (forced)": {
+     "Q_beta_MeV": "0.80487590846848147513",
+     "rel_err_pct": "2.8814243"
+    }
+   },
+   "ruled_unit_me_over_-ln_tau_e": {
+    "R1_split_Markov_trace (forced by Wenzl 3.1)": {
+     "Q_beta_MeV": "0.28869339858058499158",
+     "rel_err_pct": "-63.098426"
+    },
+    "R2_one_charge_resolved_functional (forced)": {
+     "Q_beta_MeV": "2.1790236652116122074",
+     "rel_err_pct": "178.52872"
+    }
+   },
+   "8G_me": {
+    "R1_split_Markov_trace (forced by Wenzl 3.1)": {
+     "Q_beta_MeV": "0.78139923625138140735",
+     "rel_err_pct": "-0.11942771"
+    },
+    "R2_one_charge_resolved_functional (forced)": {
+     "Q_beta_MeV": "5.8979091179140926431",
+     "rel_err_pct": "653.88676"
+    }
+   },
+   "E0_order0_me_over_q(q-1)": {
+    "R1_split_Markov_trace (forced by Wenzl 3.1)": {
+     "Q_beta_MeV": "0.87353662138045982175",
+     "rel_err_pct": "11.657823"
+    },
+    "R2_one_charge_resolved_functional (forced)": {
+     "Q_beta_MeV": "6.5933512154268840361",
+     "rel_err_pct": "742.78006"
+    }
+   }
+  },
+  "selection_check": {
+   "cells_total": 36,
+   "cells_within_3pct": [
+    "m_e_CAL1_unit | R2_one_charge_resolved_functional (forced) | 2.88142",
+    "8G_me | R1_split_Markov_trace (forced by Wenzl 3.1) | -0.119428"
+   ],
+   "cells_within_10pct": [
+    "m_e_CAL1_unit | R2_one_charge_resolved_functional (forced) | 2.88142",
+    "m_e_CAL1_unit | R5_K_rho_half_weight | 9.69668",
+    "8G_me | R1_split_Markov_trace (forced by Wenzl 3.1) | -0.119428"
+   ]
+  },
+  "note": "R2 x m_e was seen while drafting the preregistration (post hoc). Lambda = m_e has no anchor-state derivation (needs L(Z_X) = -1). Reading only."
+ }
 }

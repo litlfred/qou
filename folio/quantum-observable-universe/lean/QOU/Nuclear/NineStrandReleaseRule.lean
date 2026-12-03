@@ -61,4 +61,38 @@ theorem release_eq_iff_shift (L : UnitLog R K) (Λ : K) (hΛ : IsUnit Λ) (q κ 
   · intro h
     linear_combination Λ * h
 
+/-! ## Round 7: the K-weight is fixed by one up and one down strand
+
+Preregistration: `docs/audits/2026-12-03-c9-lambda-round7-core-and-scale-preregistration.md`.
+The pivot of `U_q(sl₂)` is `K^{±1}` (Kassel XIV.4.1, XIV.6.4), acting as `q` on an up strand and
+`q⁻¹` on a down strand. A weight that is multiplicative over sectors and takes those two values is
+`kWeight`; so the core's `q²` (`kWeight_p_eq_sq_mul_n`) is forced, up to the global sign `q ↔ q⁻¹`. -/
+
+theorem weight_eq_pow_of_mul (w : ℕ → ℕ → Rˣ) (q : Rˣ) (h0 : w 0 0 = 1)
+    (hmul : ∀ a b c d : ℕ, w (a + c) (b + d) = w a b * w c d)
+    (hup : w 1 1 = q) (hdn : w 0 1 = q⁻¹) (u d : ℕ) :
+    w u (u + d) = q ^ u * q⁻¹ ^ d := by
+  induction u with
+  | zero =>
+    induction d with
+    | zero => simpa using h0
+    | succ d ih =>
+      have h := hmul 0 d 0 1
+      simp only [Nat.add_zero, Nat.zero_add] at h ih ⊢
+      rw [h, ih, hdn, pow_succ, mul_assoc]
+  | succ u ih =>
+    have h := hmul u (u + d) 1 1
+    rw [show u + 1 + d = u + d + 1 by omega, h, ih, hup, pow_succ]
+    rw [mul_right_comm]
+
+/-- **The K-weight is unique.** -/
+theorem kWeight_unique (w : ℕ → ℕ → Rˣ) (q : Rˣ) (h0 : w 0 0 = 1)
+    (hmul : ∀ a b c d : ℕ, w (a + c) (b + d) = w a b * w c d)
+    (hup : w 1 1 = q) (hdn : w 0 1 = q⁻¹) (u d : ℕ) :
+    w u (u + d) = kWeight q u (u + d) := by
+  rw [weight_eq_pow_of_mul w q h0 hmul hup hdn u d]
+  unfold kWeight
+  rw [two_mul, pow_add, pow_add]
+  group
+
 end QOU.Nuclear.NineStrandReleaseRule
