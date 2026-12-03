@@ -85,3 +85,44 @@ Their fibre product is the Galois closure, an `S₃`-cover branched in transposi
   three rather than more. This motivates G3; it does not prove it.
 - Heat trace sweep (`/mnt/project-files/heat-gap-sweep/findings.md`): the Bring graph heat trace
   `1 + 11e^{-2t} + …` is read off Bring, so it cannot select the genus. No gap here closes from it.
+
+## G3 research front: literature first (2026-12-03, after PR #11138 merged)
+
+Owner ruling (card, 22:33Z): drop G3 from the chain and work it as a research question on the
+period equations. Literature read first.
+
+1. **Irreducibility is a consequence of the branch data, not an independent input.** The
+   Chevalley–Weil formula (cited in `BringSymmetryQuotientGenus.lean`, not formalised) computes
+   the character of `H¹` of a curve with a group action from the signature of the quotient. So
+   once the signature is fixed, `H¹ = 2W` is forced. On the S5 route the chain now runs: S5 on
+   the base (owner, G2 option A) and the S5 genus bound give genus 4, hence Bring; on Bring,
+   `H¹ = 2(W ⊗ sgn)` is proved cellularly from its regular map (`BringH1Standard.lean`). So G3
+   is **Conditional** on the same two items as the genus (the S5 choice and the existence step),
+   and **no longer circular**: genus 4 no longer comes from reading Bring off.
+2. **The period route does not single out Bring by symmetry alone (Negative, from the
+   literature).** Braden and Disney-Hogg, *Bring's curve: Old and New*
+   ([arXiv:2208.13692](https://arxiv.org/abs/2208.13692)), footnote 8: there is a one-parameter
+   family of 4-dimensional A5-invariant principally polarised abelian varieties deforming the
+   Jacobian of Bring's curve (their refs [Zi21], [LZ21]; see also
+   [arXiv:2109.01810](https://arxiv.org/abs/2109.01810)). So "no proper invariant subsystem of
+   periods" under A5 cannot fix the period lattice. Riera and Rodríguez (Pacific J. Math. 154
+   (1992)) fix it from the j-invariants of quotient elliptic curves, modulo Γ₀(5).
+3. **No Picard–Fuchs / Gauss–Manin treatment of a family containing Bring was found** in that
+   survey. Not evidence of absence elsewhere.
+
+Verdict: the period-equation route is unnecessary for irreducibility (Chevalley–Weil from the
+signature suffices) and insufficient for rigidity (A5 leaves one modulus). Recommended next step
+for the research front: formalise the Chevalley–Weil character count for the signature
+`(0;2,4,5)` in Lean, which turns G3 into a theorem Conditional only on the S5 choice and the
+existence step. Bean `qou-w8es` stays open.
+
+## Several dart orbits (bean `qou-gu23`): plan
+
+The regular case is proved. For several dart orbits the classical route is Gross–Tucker: every
+free action on a map is a derived map of the quotient map under a voltage assignment
+(Gross–Tucker, *Topological Graph Theory*, §4; see also
+[arXiv:1411.4358](https://arxiv.org/abs/1411.4358)). The lifting half is in `VoltageLift.lean`.
+Missing: (i) the converse (a section of the free action gives the voltages), (ii) a combinatorial
+Riemann–Hurwitz (orbit counting of vertices, edges, faces with stabiliser orders), (iii) on a planar
+quotient, gauge the voltages trivial on a spanning tree and read off local voltages whose product
+in the planar order is 1. Step (iii) carries the planarity and is the large one.
