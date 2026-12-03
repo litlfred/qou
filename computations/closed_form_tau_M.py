@@ -145,6 +145,8 @@ PnConvention = Literal["chi_lambda_braid", "strict_averaged", "bring_color_weigh
 def markov_z(q: mp.mpf) -> mp.mpf:
     """Markov parameter z(q) = q^3 / (q^2 + 1) — registry convention **D**.
 
+    lean-ref: qou:QOU.MathlibExt.MarkovBondRule.markovZ computes
+
     OWNER RULING 2026-08-09: convention C excised. This returned C's
     `1/(q^{1/2} + q^{-1/2}) = 0.4993203` until then; it now returns D's
     `q^3/(q^2+1) = 0.6126880`.
