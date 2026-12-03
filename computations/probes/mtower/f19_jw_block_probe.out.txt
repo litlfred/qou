@@ -1,0 +1,10 @@
+ln[2] = 0.698580824894174  cal1 unit = 1.38341674131 MeV/nat
+n=2 norm-check=0 | j=0:d=1,cups=1,Delta=0.0(0.0MeV) ; j=2:d=1,cups=0,Delta=0.284086(0.393MeV)
+n=3 norm-check=0 | j=1:d=2,cups=1,Delta=-0.693147(-0.9589MeV) ; j=3:d=1,cups=0,Delta=0.682397(0.944MeV)
+n=4 norm-check=0 | j=0:d=2,cups=2,Delta=-0.693147(-0.9589MeV) ; j=2:d=3,cups=1,Delta=-0.814527(-1.127MeV) ; j=4:d=1,cups=0,Delta=1.14174(1.58MeV)
+n=5 norm-check=0 | j=1:d=5,cups=2,Delta=-1.60944(-2.227MeV) ; j=3:d=4,cups=1,Delta=-0.703898(-0.9738MeV) ; j=5:d=1,cups=0,Delta=1.63847(2.267MeV)
+n=6 norm-check=0 | j=0:d=5,cups=3,Delta=-1.60944(-2.227MeV) ; j=2:d=9,cups=2,Delta=-1.91314(-2.647MeV) ; j=4:d=5,cups=1,Delta=-0.467697(-0.647MeV) ; j=6:d=1,cups=0,Delta=2.16001(2.988MeV)
+n=7 norm-check=0 | j=1:d=14,cups=3,Delta=-2.63906(-3.651MeV) ; j=3:d=14,cups=2,Delta=-1.95666(-2.707MeV) ; j=5:d=6,cups=1,Delta=-0.15329(-0.2121MeV) ; j=7:d=1,cups=0,Delta=2.69889(3.734MeV)
+n=8 norm-check=0 | j=0:d=14,cups=4,Delta=-2.63906(-3.651MeV) ; j=2:d=28,cups=3,Delta=-3.04812(-4.217MeV) ; j=4:d=20,cups=2,Delta=-1.85399(-2.565MeV) ; j=6:d=7,cups=1,Delta=0.214098(0.2962MeV) ; j=8:d=1,cups=0,Delta=3.25035(4.497MeV)
+n=9 norm-check=0 | j=1:d=42,cups=4,Delta=-3.73767(-5.171MeV) ; j=3:d=48,cups=3,Delta=-3.1888(-4.411MeV) ; j=5:d=27,cups=2,Delta=-1.65737(-2.293MeV) ; j=7:d=8,cups=1,Delta=0.619452(0.857MeV) ; j=9:d=1,cups=0,Delta=3.81117(5.272MeV)
+n=10 norm-check=0 | j=0:d=42,cups=5,Delta=-3.73767(-5.171MeV) ; j=2:d=90,cups=4,Delta=-4.21572(-5.832MeV) ; j=4:d=75,cups=3,Delta=-3.17575(-4.393MeV) ; j=6:d=35,cups=2,Delta=-1.39534(-1.93MeV) ; j=8:d=9,cups=1,Delta=1.05313(1.457MeV) ; j=10:d=1,cups=0,Delta=4.37908(6.058MeV)

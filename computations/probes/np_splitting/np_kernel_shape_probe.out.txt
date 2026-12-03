@@ -1,0 +1,33 @@
+== case A: nucleon strands (0, 1, 2), pole None ==
+  K1: [K_q]=True [sectors]=True [nucleon s0,s1]=False q->1 static=True distinct n-p/7=6  V3 n-p @111/100 = -0.692955732200
+  K2: [K_q]=True [sectors]=True [nucleon s0,s1]=False q->1 static=True distinct n-p/7=6  V3 n-p @111/100 = -0.705699231899
+  K3: [K_q]=True [sectors]=True [nucleon s0,s1]=False q->1 static=True distinct n-p/7=6  V3 n-p @111/100 = -0.699327482050
+  K4: [K_q]=True [sectors]=True [nucleon s0,s1]=False q->1 static=False (fails on s0s1,s1s0: Tr(K_q Pi_s X) -> 0 at q=1) distinct n-p/7=7  V3 n-p @111/100 = -0.776196772478
+  K5: [K_q]=True [sectors]=True [nucleon s0,s1]=False q->1 static=False (fails on s0s1,s1s0: Tr(K_q Pi_s X) -> 0 at q=1) distinct n-p/7=7  V3 n-p @111/100 = -0.589514571291
+  K6: [K_q]=True [sectors]=True [nucleon s0,s1]=True q->1 static=True distinct n-p/7=1  V3 n-p @111/100 = -0.681240811081
+  K6 V3 n-p exact: -(q**4 + 1)/(3*q**2)
+  spread all six: [-0.776197, -0.589515] width 0.186682
+  spread bar-symmetric K1,K2,K3,K6: [-0.705699, -0.681241] width 0.024458
+
+== case L: nucleon strands (1, 2, 3), pole 0 ==
+  K1: [K_q]=True [sectors]=False [nucleon s0,s1]=False q->1 static=True distinct n-p/7=7  V3 n-p @111/100 = -0.694484252119
+  K2: [K_q]=True [sectors]=False [nucleon s0,s1]=False q->1 static=True distinct n-p/7=7  V3 n-p @111/100 = -0.808111799501
+  K3: [K_q]=True [sectors]=False [nucleon s0,s1]=False q->1 static=True distinct n-p/7=7  V3 n-p @111/100 = -0.751298025810
+  K4: [K_q]=True [sectors]=False [nucleon s0,s1]=False q->1 static=False (fails on s0s1,s1s0: Tr(K_q Pi_s X) -> 0 at q=1) distinct n-p/7=7  V3 n-p @111/100 = -0.898027374542
+  K5: [K_q]=True [sectors]=False [nucleon s0,s1]=False q->1 static=False (fails on s0s1,s1s0: Tr(K_q Pi_s X) -> 0 at q=1) distinct n-p/7=7  V3 n-p @111/100 = -0.517583954045
+  K6: [K_q]=True [sectors]=True [nucleon s0,s1]=True q->1 static=True distinct n-p/7=1  V3 n-p @111/100 = -0.681240811081
+  K6 V3 n-p exact: -(q**4 + 1)/(3*q**2)
+  spread all six: [-0.898027, -0.517584] width 0.380443
+  spread bar-symmetric K1,K2,K3,K6: [-0.808112, -0.681241] width 0.126871
+
+== case R: nucleon strands (0, 1, 2), pole 3 ==
+  K1: [K_q]=True [sectors]=False [nucleon s0,s1]=False q->1 static=True distinct n-p/7=7  V3 n-p @111/100 = -0.714309413197
+  K2: [K_q]=True [sectors]=False [nucleon s0,s1]=False q->1 static=True distinct n-p/7=7  V3 n-p @111/100 = -0.753479440587
+  K3: [K_q]=True [sectors]=False [nucleon s0,s1]=False q->1 static=True distinct n-p/7=7  V3 n-p @111/100 = -0.733894426892
+  K4: [K_q]=True [sectors]=False [nucleon s0,s1]=False q->1 static=False (fails on s0s1,s1s0: Tr(K_q Pi_s X) -> 0 at q=1) distinct n-p/7=7  V3 n-p @111/100 = -0.820057751609
+  K5: [K_q]=True [sectors]=False [nucleon s0,s1]=False q->1 static=False (fails on s0s1,s1s0: Tr(K_q Pi_s X) -> 0 at q=1) distinct n-p/7=7  V3 n-p @111/100 = -0.579164258224
+  K6: [K_q]=True [sectors]=True [nucleon s0,s1]=True q->1 static=True distinct n-p/7=1  V3 n-p @111/100 = -0.681240811081
+  K6 V3 n-p exact: -(q**4 + 1)/(3*q**2)
+  spread all six: [-0.820058, -0.579164] width 0.240893
+  spread bar-symmetric K1,K2,K3,K6: [-0.753479, -0.681241] width 0.072239
+

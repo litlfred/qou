@@ -331,6 +331,74 @@
       ]
     }
   ],
+  "_assets_comment": "Simulator pages the paper's simulator() blocks link to, declared so check:declared-assets verifies they exist (story S4, bean qou-kb8t). Declared, not invented: sim:descent-rate-probe and sim:multi-level-jet-sum carry todo-html and their pages were never authored, so they are not listed. double_slit.html and empty.html stay parked on the fsh-guts branch store.",
+  "assets": [
+    {
+      "id": "sim-beta-decay-braid",
+      "src": "simulators/beta_decay_braid.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-beta-decay-halflife",
+      "src": "simulators/beta_decay_halflife.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-braid-closure",
+      "src": "simulators/braid_closure.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-brings-surface",
+      "src": "simulators/brings_surface.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-double-slit-simulator",
+      "src": "simulators/double_slit_simulator.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-knot-atom-diagrams",
+      "src": "simulators/knot_atom_diagrams.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-knot-periodic-table",
+      "src": "simulators/knot_periodic_table.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-q-double-slit",
+      "src": "simulators/q_double_slit.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-qou-double-slit-visualizer",
+      "src": "simulators/qou_double_slit_visualizer.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-qou-particle-network-visualizer",
+      "src": "simulators/qou_particle_network_visualizer.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-quantum-brings-surface",
+      "src": "simulators/quantum_brings_surface.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-valley-stability",
+      "src": "simulators/valley_stability.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-bach2013-double-slit-sim",
+      "src": "simulators/bach2013-double-slit-sim/index.html",
+      "role": "simulator"
+    }
+  ],
   "moves": [
     {
       "from": "tools/hecke-engine",

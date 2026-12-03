@@ -73,7 +73,7 @@ def main (args : List String) : IO Unit := do
   let mut otherAx : Std.HashMap Name (Array Name) := {}
   let mut zf : Std.HashMap Name Nat := {}
   let mut cf : Std.HashMap Name Nat := {}
-  let mut out : Array String := #["module,name,kind,bits,noncomputable"]
+  let mut out : Array String := #["module,name,kind,bits,noncomputable,restbits,ncinherited,typenc"]
   let modNames := env.header.moduleNames
   -- iterative post-order DFS
   for (n, ci) in env.constants.map₁.toList do
@@ -128,7 +128,12 @@ def main (args : List String) : IO Unit := do
       | .opaqueInfo _ => "opaque" | .quotInfo _ => "quot"
     let nc := if isNoncomputable env n then "1" else "0"
     if kind == "ctor" || kind == "rec" then continue
-    out := out.push s!"{modName},{n},{kind},{b},{nc}"
+    let rest : UInt32 := ch0.foldl (fun acc c => if classicalLocal c then acc else acc ||| memo.getD c 0) 0
+    let valc : Array Name := match ci with
+      | .defnInfo v => v.value.getUsedConstants | .opaqueInfo v => v.value.getUsedConstants | _ => #[]
+    let inh := if valc.any (fun c => c != n && isNoncomputable env c) then "1" else "0"
+    let tnc := if ci.type.getUsedConstants.any (fun c => isNoncomputable env c || classicalLocal c) then "1" else "0"
+    out := out.push s!"{modName},{n},{kind},{b},{nc},{rest},{inh},{tnc}"
     if kind == "axiom" then otherAx := otherAx.insert n #[]
   IO.FS.writeFile outFile (String.intercalate "\n" out.toList ++ "\n")
   let zl := zf.toList.map fun (k, v) => s!"Z,{k},{v}"
