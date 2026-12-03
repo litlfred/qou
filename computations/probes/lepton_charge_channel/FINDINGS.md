@@ -45,3 +45,33 @@ makes the vertex the natural lepton **charge** channel (Dirac-like, with no Paul
 `q`), and leaves the single-letter non-central piece `−y_[2,1]` unassigned. It does not
 vanish at `q = 1`, so it is not an anomaly-like quantity; what it is (a spin coupling, or
 something outside the lepton) is open. One word at `n = 3` only; scope (a).
+
+## Follow-up B: muon, tau and n = 4 (pre-registered, `PREREGISTRATION_B_more_words.md`, commit `7478d1914`)
+
+Producer `lepton_charge_channel_words_probe.py`, output `result_B.txt`, witness
+`lepton-charge-channel-words.witness.json`; 17/17 checks (Hecke and braid relations of every
+seminormal block at n = 3, 4; trace normalised; Markov property `tr₄ = tr₃` on the words).
+Words from the knot–particle dictionary: muon `σ₀⁴σ₁⁻¹`, tau `σ₀⁶σ₁⁻¹`.
+
+Vertex channel, `F2_V` and `a_V(q = 1)`:
+
+| word | n = 3, photon on (σ₀,σ₁) | n = 4, photon on (σ₀,σ₁) | n = 4, photon on (σ₁,σ₂) |
+|---|---|---|---|
+| electron | **0** (all q) | ≠ 0, `a(1) = 3/5` | ≠ 0, `a(1) = −3/5` |
+| muon | ∝ `(q⁶ − 1)`, `a(1) = 0` | ≠ 0, `a(1) = 3/5` | ≠ 0, `a(1) = 3/5` |
+| tau | ∝ `(q⁶ − 1)`, `a(1) = 0` | ≠ 0, `a(1) = 3/5` | ≠ 0, `a(1) = 3/5` |
+
+All three predictions held: the electron result is special to the electron word (P1), the
+n = 4 centre makes the electron's vertex F2 nonzero (P2), and the single letters are
+non-central in every case (P3).
+
+Not predicted (labelled post-hoc): at n = 3 the vertex F2 of the muon and the tau carries the
+factor `q⁶ − 1 = (q² − 1)(q⁴ + q² + 1)`, so `a_V` vanishes at `q = 1` for all three leptons,
+the shape of an anomaly (zero classically, nonzero at `q ≠ 1`). This does not survive n = 4,
+where `a_V(1) = ±3/5`.
+
+**Conclusion (scope a).** "Central in `H_n(q)`" does not give a tower-stable charge channel:
+the centre of `H₄` is not the centre of `H₃`, and the split moves with n even though the
+traces themselves do not (Markov). So this criterion does not decide which channel is the
+charge, and no assignment is made. A criterion that could decide it must be defined on the
+whole tower (owner ruling 2026-09-03, full tower), not at one level.
