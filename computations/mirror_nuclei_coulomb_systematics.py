@@ -9,7 +9,8 @@ extends it to the mirror-nuclei chain ³H/³He … ³⁹K/³⁹Ca using the repo
 Coulomb displacement (`computations/coulomb_energy.mirror_displacement_mev`, discrete-
 proton self-energy Z(Z−1), R = λ̄_π·A^{1/3} with λ̄_π = ℏc/m_π, the CAL-3 length, and
 canonical `coulomb_energy.shape_factor(A, "derived")` — derived 0s q-Hankel f = 0.520011
-at A = 3 and classical uniform ball f = (3/5)^{3/2} for A ≥ 5, bean qou-mm2j):
+at A = 3, derived p-shell f(Z) for 5 ≤ A ≤ 16, classical uniform ball f = (3/5)^{3/2}
+above, bean qou-mm2j):
 
     ΔE_C = (f(A)/√(3/5))·(α ħc)·[Z_hi(Z_hi−1) − Z_lo(Z_lo−1)] / (λ̄_π·A^{1/3}).
 
@@ -166,7 +167,7 @@ def main() -> int:
             "The mirror binding split is Coulomb across the isobaric chain ³H/³He…³⁹K/³⁹Ca: "
             "using the repo's canonical Coulomb displacement (Z(Z−1) self-energy, "
             "coulomb_energy.shape_factor(A, 'derived') — derived 0s q-Hankel f = 0.520011 at "
-            "A <= 4 and classical uniform ball (3/5)^{3/2} for A >= 5, bean qou-mm2j — with "
+            "A <= 4, derived p-shell f(Z) for 5 <= A <= 16, classical uniform ball (3/5)^{3/2} above, bean qou-mm2j — with "
             "R = λ̄_π·A^{1/3}, λ̄_π = ℏc/m_π; coefficient 1 on λ̄_π is a SELECTION and A^{1/3} "
             "an ASSUMPTION), the ratio split_AME/ΔE_C has mean "
             f"{mp.nstr(mean_r, 3)} ± {mp.nstr(rms_dev, 2)} across A=3–39. "

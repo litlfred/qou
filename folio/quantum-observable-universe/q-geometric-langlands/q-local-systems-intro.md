@@ -1,1 +1,0 @@
-This section establishes the automorphic-side geometry upon which the $q$-Hecke correspondences act. It defines $q$-local systems on a :refterm[brane]{#brane} curve $X$ and the $q$-flat connections that supply their $q$-holonomy residues.

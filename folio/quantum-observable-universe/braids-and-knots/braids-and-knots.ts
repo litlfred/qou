@@ -368,5 +368,20 @@ export default chapter({
     //   crystal & isospin & chirality (~9) / beta-stability closure
     //   (~12). All within the 3-18 band.
 
+
+    // ── Arithmetic of the braid towers ───────────────────────────────
+    // Finite, kernel-checked arithmetic (owner, 2026-12-03, issue #11010).
+    // Moved here from the q-Langlands chapter, which moves to the
+    // speculative paper (owner decision 2026-12-03).
+    section({
+      title: "Arithmetic of the braid towers",
+      label: "sec:arithmetic-braid-towers",
+      blocks: [
+        "arithmetic-braid-towers-intro",
+        "bring-frobenius-traces",
+        "bring-frobenius-traces-proof",
+        "braid-prime-tests-are-frobenius-tests",
+      ],
+    }),
   ],
 });

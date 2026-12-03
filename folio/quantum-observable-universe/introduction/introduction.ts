@@ -13,16 +13,18 @@ import { chapter, section } from "../../schema/builders";
  *                                empirical results with derivation status.
  *   0.2  Philosophical Ramblings — observations and motivation (Einstein,
  *                                Heisenberg, Wigner, Leibniz, Noether).
- *   0.3  Physics               — the aether parameter, state space and knots,
+ *   0.3  Chapter overview      — chapter-by-chapter walkthrough.
+ *   0.4  For physicists        — the accuracy dashboard (moved from the
+ *                                authors' note, owner 2026-12-03), the aether parameter, state space and knots,
  *                                from structure to numbers, mathematics and
- *                                measurement, and the 26-parameter SM table.
- *   0.4  For physicists        — two-photon hadron and Eightfold tables,
- *                                followed by Classification once the physics
- *                                vocabulary is in place.
- *   0.5  Mathematics           — why commutative rings replace the reals, then
- *                                the Named choices table (N1–N29) at the end
- *                                (owner, 2026-12-03).
- *   0.6  Chapter overview      — chapter-by-chapter walkthrough.
+ *                                measurement, the 26-parameter SM table, the
+ *                                two-photon hadron and Eightfold tables, then
+ *                                Classification (the former
+ *                                Physics and For physicists sections, merged
+ *                                on owner card 2026-12-03).
+ *   0.5  Mathematics           — why commutative rings replace the reals,
+ *                                highlights, then the Named choices table
+ *                                (N1–N29) at the end (owner, 2026-12-03).
  * (The authors' note is its own chapter, `authors-note/`, after this one.)
  */
 export default chapter({
@@ -53,9 +55,17 @@ export default chapter({
       ],
     }),
     section({
-      title: "Physics",
-      label: "sec:introduction-physics",
+      title: "Chapter overview",
+      label: "sec:chapter-overview",
+      blocks: [
+        "chapter-overview",
+      ],
+    }),
+    section({
+      title: "For physicists",
+      label: "sec:introduction-for-physicists",
       renamedFrom: [
+        "sec:introduction-physics",
         "sec:introduction-aether-parameter",
         "sec:introduction-substrate-parameter",
         "sec:introduction-state-space-knots",
@@ -63,17 +73,13 @@ export default chapter({
         "sec:introduction-mathematics-measurement",
       ],
       blocks: [
+        "accuracy-dashboard",
         "intro-substrate-parameter",
         "intro-particles-as-knots",
         "intro-structure-to-numbers",
         "intro-model-and-measurement",
+        "intro-observation-as-cut",
         "intro-sm-26-parameters",
-      ],
-    }),
-    section({
-      title: "For physicists",
-      label: "sec:introduction-for-physicists",
-      blocks: [
         "intro-gg-hadron-highlights",
         "intro-eightfold-status",
         "intro-classification",
@@ -85,14 +91,8 @@ export default chapter({
       renamedFrom: ["sec:introduction-why-not-the-reals"],
       blocks: [
         "intro-why-not-the-reals",
+        "intro-math-highlights",
         "intro-named-choices",
-      ],
-    }),
-    section({
-      title: "Chapter overview",
-      label: "sec:chapter-overview",
-      blocks: [
-        "chapter-overview",
       ],
     }),
   ],

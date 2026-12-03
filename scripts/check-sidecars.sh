@@ -429,6 +429,33 @@ else
 fi
 
 echo
+# The strict Lean ratchets (owner, 2026-12-03: "three should be LOTS of lean
+# audits"; scripts/lean-qa.py --fast). Each is a drain-only baseline, so a red
+# gate means this tree added something across a line that only drains:
+#   transcendental-boundary  analysis only inside QOU/Transcendental/
+#   divided-power            no factorial inverted before the archimedean layer;
+#                            restate over a CommRing with `DividedPowers I`
+#   base-ring                generic R, not ℝ, on the algebraic side (§7c)
+#   mathlibext-namespace     MathlibExt files carry no QOU namespace
+# Fix at the source; never widen a baseline. The full table (vacuity, axioms,
+# conventions, ...) is `python3 scripts/lean-qa.py --all`, run on publish.
+if command -v python3 >/dev/null 2>&1; then
+  lq="$(dirname "$0")/lean-qa.py"
+  if [ -f "$lq" ]; then
+    lq_out=$(python3 "$lq" --fast 2>&1); lq_rc=$?
+    if [ "$lq_rc" -ne 0 ]; then
+      action=1
+      echo "🛑 Lean ratchet gate (scripts/lean-qa.py --fast):"
+      printf '%s\n' "$lq_out" | grep "^✗" | sed 's/^/    /'
+      for g in $(printf '%s\n' "$lq_out" | awk '/^✗/{print $2}'); do
+        python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['output_head'])" \
+          "$(dirname "$0")/../test/results/lean-qa/$g.json" 2>/dev/null | tail -6 | sed "s/^/      $g: /"
+      done
+    fi
+  fi
+fi
+
+echo
 # Soundness / vacuity of quantified statements (bean qou-7t1n).
 #
 # `#print axioms` reports which axioms a proof DEPENDS ON, not whether they

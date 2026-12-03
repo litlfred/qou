@@ -18,8 +18,8 @@ What each factor is, and its status:
 * a, b, c — DERIVED, exact rationals (Lean, generic field). No measured input.
 * f       — delegated to the single canonical `coulomb_energy.shape_factor(A, shape="derived")`
             (bean qou-mm2j): the derived 0s q-Hankel (Hahn–Exton) shape factor 0.520011 for
-            A ≤ 4 (PR #9665, bean qou-usft) and the classical uniform ball (3/5)^{3/2} for
-            A ≥ 5 where p-shell and higher orbitals occupy. Pass `shape="qhankel"` or
+            A ≤ 4 (PR #9665, bean qou-usft), the derived p-shell f(Z) for 5 ≤ A ≤ 16 and
+            Z ≤ 8 (2026-12-03), and the classical uniform ball (3/5)^{3/2} above. Pass `shape="qhankel"` or
             `f=F_QHANKEL` only in diagnostic probes testing the A ≥ 5 0s extrapolation.
 * αħc     — α DERIVED from q₀ (conditional on the unproved CS Gram-ratio identification, bean qou-wkgp; the old Witten-κ Gram `sorry` was refuted and removed 2026-11-20); ħc is a unit.
 * r_rms   — OPEN. The corpus has no derived energy-to-length map (beans qou-mbfv, qou-usft).
@@ -63,7 +63,8 @@ set_compute_dps()
 # ── canonical shape factor source of truth (`coulomb_energy.shape_factor`) ─────
 # `coulomb_energy` owns the single canonical shape-factor table (bean qou-mm2j):
 #   - A <= 4 (0s shell): derived q-Hankel f = 0.520011... (PR #9665 witness)
-#   - A >= 5 (p-shell+): classical uniform ball f = (3/5)^{3/2} = 0.464758...
+#   - 5 <= A <= 16 with Z given: derived p-shell f(Z) (coulomb_energy P-SHELL block)
+#   - otherwise A >= 5: classical uniform ball f = (3/5)^{3/2} = 0.464758...
 F_QHANKEL = qhankel_shape_factor()
 F_QHANKEL_PROVENANCE = (
     "q-Hankel J_{1/2}(p^k; p^2), p = 1/q0, full Jackson lattice; "
@@ -117,17 +118,19 @@ def pair_weight_mev(
     *,
     A: int | None = None,
     shape: str = "derived",
+    Z: int | None = None,
 ) -> "mp.mpf":
     """ε = 2 f αħc / r_rms (MeV): the proton-pair weight. r_rms is the OPEN length.
 
     When `f` is omitted, delegates to `coulomb_energy.shape_factor(A, shape)` when `A`
-    is provided (`q-Hankel` for A ≤ 4, `uniform_ball` for A ≥ 5 under `shape="derived"`).
+    is provided (`q-Hankel` for A ≤ 4; under `shape="derived"` the p-shell f(Z) for
+    5 ≤ A ≤ 16 when `Z` is given, else the uniform ball).
     If neither `f` nor `A` is supplied, `shape="uniform_ball"` / `"qhankel"` is honoured
     directly and `shape="derived"` raises `ValueError` unless `A` is given.
     """
     if f is None:
         if A is not None:
-            f = shape_factor(A, shape)
+            f = shape_factor(A, shape, Z)
         elif shape in ("uniform_ball", "qhankel"):
             f = shape_factor(S_SHELL_MAX_A + 1, shape)
         else:
@@ -165,7 +168,7 @@ def em_energy_mev(
     if Z < 2 or A < 1:
         return mp.mpf(0)
     cp = charge_pairs(Z)
-    return pair_weight_mev(r_rms_fm, f, A=A, shape=shape) * mp.mpf(cp.numerator) / cp.denominator
+    return pair_weight_mev(r_rms_fm, f, A=A, shape=shape, Z=Z) * mp.mpf(cp.numerator) / cp.denominator
 
 
 def em_energy_times_length(
@@ -178,7 +181,7 @@ def em_energy_times_length(
     """E_EM · r_rms (MeV·fm): the length-free content of the EM entry."""
     if f is None:
         if A is not None:
-            f = shape_factor(A, shape)
+            f = shape_factor(A, shape, Z)
         elif shape in ("uniform_ball", "qhankel"):
             f = shape_factor(S_SHELL_MAX_A + 1, shape)
         else:

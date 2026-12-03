@@ -66,7 +66,7 @@ def build(s):
 # target fixed in FINDINGS §6 from both_close_iff (not re-derived here)
 TARGET = sp.Rational(1782930, 1000000) / sp.Rational(1694429, 1000000)  # 1.05223, G_M/G_A
 out = {}
-for label, s in (("q=1", sp.Integer(1)), ("q0 proton", sp.Float(mp.sqrt(mp.mpf(Q_50_DIGIT_STR)), 55))):
+for label, s in (("q=1", sp.Integer(1)), ("q0 proton", sp.sqrt(sp.Rational(Q_50_DIGIT_STR)))):
     b = build(s); q = b["q"]; Rc = b["Rc"]; I2 = sp.eye(2)
     p = b["p"]; MV, MS, W = b["MV"], b["MS"], b["W"]
     ev = lambda O: sp.N(sp.simplify((p.T*O*p)[0] / (p.T*p)[0]), 50)
