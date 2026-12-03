@@ -20,3 +20,7 @@ Criterion N: sector normalisation (q=1 limit −1/3); [2]^3 row (E07 −0.757) f
 
 ## 2026-12-03 — EM energy unit length class (PR #11060, issue #11059)
 The pion length class λ̄_π in α·ħc/(c·λ̄) is not forced by the word. GAP 1(a) of the 2026-07-13 audit predates the Hopf electron: Δ = σ₀σ₁σ₀ is a cyclic rotation of σ₀²σ₁ (Markov stabilisation of π⁺ = σ₀²); exact D traces equal q³(q⁴+1)/(q²+1)². Fork {m_e, m_π} closed only by data (m_e arm ×270 off). Surviving route: module (colour) data, a reading. Lean trace_aba_eq_aab / aba_isConj_aab. Scope (a). Audit docs/audits/2026-12-03-em-energy-unit-scale-class.md.
+
+
+## 2026-12-03 — EM energy unit and magnetic sign (PR #11056, issue #11053)
+The EM unit is not open: α·m_π (nucleus) and α·m_N (#10923) are one unit, since only α·ħc⟨1/r⟩ is physical; the open number is the cell c (ruled q₀², Conditional). H-cell at c=q₀²: Coulomb EM(n−p) = −0.3700 MeV. Magnetic term EXCLUDED as a source of missing EM (scope b, sign): same −1/3 charge-spin factor but the opposite operator sign, so it raises m_n−m_p (Lean NucleonEMMagneticSign.magnetic_opposes_coulomb, sorry-free). Arm (Gaussian, m_N/3): +0.0101 MeV, total −0.3599. Left: self-energy r ≥ 0.58, or H-cell wrong. Audit docs/audits/2026-12-03-np-em-unit-and-magnetic-sign.md.
