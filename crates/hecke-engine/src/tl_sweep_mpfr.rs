@@ -70,13 +70,30 @@ struct Width {
     masks: Vec<u64>,
     index: FxHashMap<u64, u32>,
     /// tables[i] = right multiplication by e_i (0-indexed), built on first use.
-    tables: Vec<Option<Vec<u32>>>,
+    tables: Vec<Option<Map>>,
     /// map to width n+1 under x ↦ x ⊗ 1 (injective), built on first use.
-    open: Option<Vec<u32>>,
+    open: Option<Map>,
     /// map to width n−1 under the right / left conditional expectation,
     /// LP_BIT set when the closure made a loop. Built on first use.
-    close_r: Option<Vec<u32>>,
-    close_l: Option<Vec<u32>>,
+    close_r: Option<Map>,
+    close_l: Option<Map>,
+}
+
+/// A basis map k ↦ fwd\[k\] (target index, LP_BIT for a loop), with its
+/// sources listed by target so a scatter can give each thread only the
+/// sources that land in its own target range.
+struct Map {
+    fwd: Vec<u32>,
+    /// source indices sorted by (target, source)
+    by_tgt: Vec<u32>,
+}
+
+impl Map {
+    fn new(fwd: Vec<u32>) -> Self {
+        let mut by_tgt: Vec<u32> = (0..fwd.len() as u32).collect();
+        by_tgt.par_sort_unstable_by_key(|&k| ((fwd[k as usize] & !LP_BIT), k));
+        Map { fwd, by_tgt }
+    }
 }
 
 impl Width {
@@ -234,23 +251,29 @@ fn nonzero(v: &[Float]) -> usize {
 
 /// out[j] += Σ_{k: map[k] → j} coef(k) · vin[k], parallel over target ranges.
 /// `coef(lp)` gives the multiplier for an entry with / without the loop bit;
-/// `None` means multiply by 1.
-fn scatter(vin: &[Float], map: &[u32], out: &mut [Float], c_plain: Option<&Float>, c_loop: Option<&Float>, prec: u32) {
-    let nchunks = rayon::current_num_threads().max(1);
+/// `None` means multiply by 1. Within each target the sources are added in
+/// increasing k, so the rounding is the same as a plain loop over k.
+fn scatter(vin: &[Float], map: &Map, out: &mut [Float], c_plain: Option<&Float>, c_loop: Option<&Float>, prec: u32) {
+    let nchunks = rayon::current_num_threads().max(1) * 8;
     let chunk = out.len().div_ceil(nchunks).max(1);
+    let tgt = |k: u32| (map.fwd[k as usize] & !LP_BIT) as usize;
     out.par_chunks_mut(chunk).enumerate().for_each(|(ci, o)| {
         let lo = ci * chunk;
         let hi = lo + o.len();
+        let s = map.by_tgt.partition_point(|&k| tgt(k) < lo);
+        let e = map.by_tgt.partition_point(|&k| tgt(k) < hi);
         let mut tmp = Float::new(prec);
-        for (k, &e) in map.iter().enumerate() {
-            let j = (e & !LP_BIT) as usize;
-            if j < lo || j >= hi || vin[k].is_zero() {
+        for &k in &map.by_tgt[s..e] {
+            let k = k as usize;
+            if vin[k].is_zero() {
                 continue;
             }
+            let e = map.fwd[k];
+            let j = (e & !LP_BIT) as usize;
             let c = if e & LP_BIT != 0 { c_loop } else { c_plain };
             match c {
                 Some(c) => {
-                    tmp.assign((&vin[k] * c).complete(prec));
+                    tmp.assign(&vin[k] * c);
                     o[j - lo] += &tmp;
                 }
                 None => o[j - lo] += &vin[k],
@@ -282,7 +305,7 @@ impl Engine {
                     if lp == 1 { j | LP_BIT } else { j }
                 })
                 .collect();
-            w.tables[i] = Some(t);
+            w.tables[i] = Some(Map::new(t));
         }
     }
 
@@ -296,7 +319,7 @@ impl Engine {
                 .par_iter()
                 .map(|&m| up.index[&encode(&open_partner(&decode(m, n), n), n + 1)])
                 .collect();
-            self.widths.get_mut(&n).unwrap().open = Some(t);
+            self.widths.get_mut(&n).unwrap().open = Some(Map::new(t));
         }
     }
 
@@ -317,6 +340,7 @@ impl Engine {
                 })
                 .collect();
             let wm = self.widths.get_mut(&n).unwrap();
+            let t = Map::new(t);
             if left { wm.close_l = Some(t) } else { wm.close_r = Some(t) }
         }
     }
@@ -334,6 +358,8 @@ impl Engine {
         let neg_one = Float::with_val(prec, -1);
         let neg_d = (-&r.d).complete(prec);
         let t0 = std::time::Instant::now();
+        // reused output buffer for letters (same width in, same width out)
+        let mut spare: Vec<Float> = Vec::new();
         for (s, op) in program.iter().enumerate() {
             match *op {
                 Op::Open => {
@@ -360,10 +386,15 @@ impl Engine {
                     assert!(i + 1 < m, "letter e_{i} out of range at width {m}");
                     self.ensure_table(m, i);
                     let a = r.letter_scalar(kind);
-                    let mut y: Vec<Float> = x.par_iter().map(|c| (c * a).complete(prec)).collect();
+                    let mut y = std::mem::take(&mut spare);
+                    if y.len() == x.len() {
+                        y.par_iter_mut().zip(x.par_iter()).for_each(|(o, c)| o.assign(c * a));
+                    } else {
+                        y = x.par_iter().map(|c| (c * a).complete(prec)).collect();
+                    }
                     // y[t·e] += −c (open) or −δ·c (loop)
                     scatter(&x, self.widths[&m].tables[i].as_ref().unwrap(), &mut y, Some(&neg_one), Some(&neg_d), prec);
-                    x = y;
+                    spare = std::mem::replace(&mut x, y);
                 }
             }
             let dim = self.widths[&m].dim;

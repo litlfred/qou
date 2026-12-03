@@ -20,7 +20,7 @@ Arithmetic: MPFR in Rust; mpmath at 100 dps for ratios and logs here. No float a
 Build: CARGO_TARGET_DIR=/tmp/qou-shared-cargo-target cargo build --release -p hecke-engine
 --bin tl-sweep-mpfr (or set TL_SWEEP_BIN). Long-compute discipline: run with
 `python3 -u binding_scale_tl_rust_probe.py 2>&1 | tee /tmp/binding_scale_tl_rust.log`.
-Usage: binding_scale_tl_rust_probe.py [--gates-only] [--new A1,A2,...] [--with-14n]
+Usage: binding_scale_tl_rust_probe.py [--gates-only] [--rows-only] [--new A1,A2,...] [--with-14n] [--lazy-c]
 """
 from __future__ import annotations
 
@@ -45,6 +45,9 @@ import hecke_tl as T  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
 
 mp.mp.dps = 100
+# --lazy-c: open each c strand at its block (hecke_tl.atom_program lazy_c; same word, exact
+# equality checked in light_nuclei_a2_a3/test_lazy_c.py). Recorded per row as "sweep".
+LAZY_C = "--lazy-c" in sys.argv
 T0 = time.time()
 BIN = os.environ.get("TL_SWEEP_BIN", "/tmp/qou-shared-cargo-target/release/tl-sweep-mpfr")
 E0_STR = "4.227483355629030550268056026587211153615"  # binding-scale-tl.witness.json (scale only)
@@ -110,7 +113,7 @@ def cell_program(name, route, variant):
     A = Z + N
     order = "p" * Z + "n" * N
     bonds = chain(A) if route == "gg chain" else sequential(A)
-    return order, T.atom_program(order, bonds, "over" if variant == "-" else variant)
+    return order, T.atom_program(order, bonds, "over" if variant == "-" else variant, lazy_c=LAZY_C)
 
 
 def rel_digits(a, b):
@@ -274,7 +277,8 @@ def new_rows(checks, r2_rows, rows):
             per = rows_for([name], cells=[(route, v)])[(name, route, v)]
             ratio = per[512][0]
             rows.append({"nucleus": name, "Z": Z, "N": N, "order": "p" * Z + "n" * N, "route": route,
-                         "variant": v, "ratio_atom_over_free": mp.nstr(ratio, 60),
+                         "variant": v, "sweep": "lazy_c" if LAZY_C else "all c open at start",
+                         "ratio_atom_over_free": mp.nstr(ratio, 60),
                          "digits_256_vs_512": mp.nstr(rel_digits(per[256][0], ratio), 4),
                          "B_log_keV": mp.nstr(E0 * 1000 * (-mp.log(ratio)), 30),
                          "B_diff_over_trfree_keV": mp.nstr(E0 * 1000 * (1 - ratio), 30),
