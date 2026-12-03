@@ -126,3 +126,20 @@ Missing: (i) the converse (a section of the free action gives the voltages), (ii
 Riemann–Hurwitz (orbit counting of vertices, edges, faces with stabiliser orders), (iii) on a planar
 quotient, gauge the voltages trivial on a spanning tree and read off local voltages whose product
 in the planar order is 1. Step (iii) carries the planarity and is the large one.
+
+## Several dart orbits, step (ii) done: combinatorial Riemann–Hurwitz
+
+`QOU/BringsSurface/CombinatorialRiemannHurwitz.lean`, sorry-free, axioms
+`[propext, Classical.choice, Quot.sound]`. For a finite group acting on the vertices, edges and faces
+of a finite map, `euler_eq` gives `V − E + F = |G|·(V/G − E/G + F/G) − (defect V − defect E + defect F)`,
+with `defect X = Σ_orbits (|G| − |G|/|Stab|)` (`defect_eq_zero_of_free` for free actions). Pure orbit
+counting from Mathlib's class formula. Still open: step (i), the voltage converse, and step (iii),
+which identifies the alternating orbit count with the Euler characteristic of a planar quotient and
+gives the product-one relation. Bean `qou-gu23` stays open.
+
+## Reading logged: S3 monodromy and W(G2) (bean `qou-mdod`)
+
+The Galois group of the degree-3 Bring cover is `S3 = W(SU(3))`, and `W(G2) ≅ S3 × Z2` with
+`SU(3) ⊂ G2` the stabiliser of an imaginary octonion unit (the corpus's G2 colour stabiliser,
+`eightfold-way/dictionary-flavor-layer.md`). Reading only: it is not shown that the deck group
+`S3` and the `S5` parity combine into `W(G2)`.
