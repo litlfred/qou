@@ -62,3 +62,22 @@ Expectations, written before computing:
 - E9. (b) does not commute with the isospin raising operator; (a) does.
 - E10. Charge-symmetry breaking (p <-> n mirror of a fixed word, per T_z sector) is zero
   under (a) up to the K-weighting of the quantum trace and of order h under (b).
+
+## Addendum 2026-12-03 14:10Z: spelling invariance (owner: "Try for invariance of the spelling")
+
+Disclosure: one exploratory sympy solve of the braid relation was run before this addendum
+was written. It used the ansatz R = [[a,0,0,0],[0,e,b,0],[0,c,f,0],[0,0,0,d]] (basis pp, pn, np, nn).
+It showed that the braid relation forces e*f = 0, and that with e = 0 it forces
+either f = 0 (a, b, c, d free), or a = d, or a = f - d, with bc = d(d - f) in the last two.
+
+Expectations for the probe, written before it runs:
+- E11. Model (b) has e = -h/2 and f = h/2, both nonzero, so no gauge g(x)g of the label
+  basis repairs it within this ansatz.
+- E12. There are braid-compatible, label-dependent crossings that keep pp -> q and nn -> 1/q:
+  (i) f = 0, mixed block [[0, b], [c, 0]]: with bc = [2]^2/4 it has exactly model (b)'s
+      mixed spectrum +-[2]/2;
+  (ii) f = [2], bc = -1, which satisfies (sigma - q)(sigma - 1/q) = 0.
+- E13. In (i) and (ii), p <-> n acts as q <-> 1/q on pp/nn, so a mirror difference is a
+  bar-odd quantity; one crossing gives chi_pp - chi_nn = h, as in (b), but now
+  independent of spelling.
+- E14. Sector traces of R1 R2 R1 and R2 R1 R2 agree in (i) and (ii) and disagree in (b).
