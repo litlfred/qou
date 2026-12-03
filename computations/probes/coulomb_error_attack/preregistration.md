@@ -164,3 +164,26 @@ own expectations, recorded as sent: ³H within 15 %; flat A-trend; possibly an o
 order 1 (lowest-mode radius against rms radius). Mine, from the E8 numbers (R_Q(3) = 0.316 bond):
 (R4) NL overshoots ³H by a factor of about 4.6, since ℓ·R_Q(3) ≈ 0.55 fm against λ̄_π·q₀²·3^{1/3}
 ≈ 2.51 fm; the trend is the same as N3 because N3 and NL differ by one constant.
+
+## Addendum E11 (2026-12-03, written before E11 was computed): electric graph + representation block
+
+Owner: "how derive? go back to electric graph + braid algebra operator / repn blocks viewpoint".
+Aim: remove the three non-graph inputs of E10 (the anchor, the shape f, the A^{1/3}/R_Q radius law),
+leaving only the bond length d.
+
+**H1, the anchor from the graph Laplacian.** The FCC graph Laplacian is −2d²∇² in the continuum
+(Σ over the 12 neighbours of (e·∇)², e = nearest-neighbour vector of length d). A Dirichlet ball
+of radius R has λ₀ = 2d²π²/R², so R(A) = π√2·d·R_Q(A). This fixes the order-one constant that E10
+left open (NL missed by ≈ 4.6), and it is not a fit: it is the Weyl/continuum limit of the same
+operator. **Not blind**: E10's NL column already gives ³H/(π√2) ≈ +3.4 % at d = q₀²λ̄_π. Score
+H1 with #11007's shapes at d = λ̄_π and d = q₀²λ̄_π.
+
+**H2, Hartree on the graph (no ball, no f, no A^{1/3}).** The charge sits on the cluster with
+density ρ_i = a₀(i)²/Σa₀², the ground mode of the grounded Laplacian L_D (the constant-pressure
+mode). The pair kernel is the lattice circuit grounded at infinity, K = 2π·I_FCC (Watson, #10871),
+in physical units αħc·√2/d·K. The representation block fixes the charge correlator: for an
+isospin eigenstate in the site-symmetric orbital (E9, #10965), the expected pair charge on sites
+(i, j), i ≠ j, is Z(Z−1)·ρ_iρ_j. So E_C(Z, A) = αħc·(√2/d)·(Z(Z−1)/2)·Σ_{i≠j} ρ_iρ_j K_ij.
+Self-site terms are dropped (one nucleon per site), and exchange is not included.
+Predictions: (H2a) c-free ratios ρ(A)/ρ_cmp have no monotone A trend and a median within 12 % over
+the 7 mirror pairs; (H2b) the ³H absolute at d = q₀²λ̄_π is within 20 %; (H2c) d is not derived.
