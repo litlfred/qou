@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-germ-commutator-q-curvature",
     "papers/quantum-observable-universe/blocks/prop-q-gaussian-solves-q-heat",
-    "papers/quantum-observable-universe/blocks/def-q-flat-connection"
+    "papers/speculative-open-problems/blocks/def-q-flat-connection"
   ],
   "tags": [
     "substrate-parameter",

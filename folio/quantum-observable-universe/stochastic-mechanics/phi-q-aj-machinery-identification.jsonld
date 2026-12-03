@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "$\\Phi_q$ / $\\mathrm{Li}_2^q$ machinery is the AJ-conjecture machinery",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-quantum-langlands-dual",
+    "papers/speculative-open-problems/blocks/conj-quantum-langlands-dual",
     "papers/quantum-observable-universe/blocks/conj-dim-master-pentagon",
     "papers/quantum-observable-universe/blocks/rem-dilog-saddle-regime"
   ],

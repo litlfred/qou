@@ -1,0 +1,47 @@
+PASS q=1: Hecke quadratic 
+PASS q=1: braid relation 
+PASS q=1: multiplicity basis orthonormal 
+PASS q=1 spin-only: [M_S, X] = 0 
+PASS q=1 spin-only: no N-Delta mixing 
+PASS q=1 spin-only: first-order <p|[X,M_V]|p> = 0 
+   spin-only: [M_V,X]=0? False  p eigvec [False, False]  2nd order ['8/3', '8/3']
+PASS q=1 iso-only: [M_S, X] = 0 
+PASS q=1 iso-only: no N-Delta mixing 
+PASS q=1 iso-only: first-order <p|[X,M_V]|p> = 0 
+   iso-only: [M_V,X]=0? False  p eigvec [False, False]  2nd order ['8/3', '8/3']
+PASS q=1 mirror: [M_S, X] = 0 
+PASS q=1 mirror: no N-Delta mixing 
+PASS q=1 mirror: first-order <p|[X,M_V]|p> = 0 
+   mirror: [M_V,X]=0? True  p eigvec [True, True]  2nd order ['0', '0']
+PASS q=1 chiral: [M_S, X] = 0 
+PASS q=1 chiral: no N-Delta mixing 
+PASS q=1 chiral: first-order <p|[X,M_V]|p> = 0 
+   chiral: [M_V,X]=0? True  p eigvec [True, True]  2nd order ['0', '0']
+q=1 G_p 5/3 S_p 1 W_p -2/3 <Delta|M_V|p> 4*sqrt(2)/3
+   M_V on multiplicity space: [['1', '0', '0', '2/3'], ['0', '-1/3', '2/3', '0'], ['0', '2/3', '-1/3', '0'], ['2/3', '0', '0', '1']]
+PASS q^(1/2)=21/20: Hecke quadratic 
+PASS q^(1/2)=21/20: braid relation 
+PASS q^(1/2)=21/20: multiplicity basis orthonormal 
+PASS q^(1/2)=21/20 spin-only: [M_S, X] = 0 
+PASS q^(1/2)=21/20 spin-only: no N-Delta mixing 
+PASS q^(1/2)=21/20 spin-only: first-order <p|[X,M_V]|p> = 0 
+   spin-only: [M_V,X]=0? False  p eigvec [False, False]  2nd order ['204800000000/94539819361', '302582874888/94539819361']
+PASS q^(1/2)=21/20 iso-only: [M_S, X] = 0 
+PASS q^(1/2)=21/20 iso-only: no N-Delta mixing 
+PASS q^(1/2)=21/20 iso-only: first-order <p|[X,M_V]|p> = 0 
+   iso-only: [M_V,X]=0? False  p eigvec [False, False]  2nd order ['204800000000/94539819361', '302582874888/94539819361']
+PASS q^(1/2)=21/20 mirror: [M_S, X] = 0 
+PASS q^(1/2)=21/20 mirror: no N-Delta mixing 
+PASS q^(1/2)=21/20 mirror: first-order <p|[X,M_V]|p> = 0 
+   mirror: [M_V,X]=0? False  p eigvec [True, True]  2nd order ['0', '0']
+PASS q^(1/2)=21/20 chiral: [M_S, X] = 0 
+PASS q^(1/2)=21/20 chiral: no N-Delta mixing 
+PASS q^(1/2)=21/20 chiral: first-order <p|[X,M_V]|p> = 0 
+   chiral: [M_V,X]=0? False  p eigvec [False, False]  2nd order ['1521842382080000/18386198609146641', '3*2**(271/365)*3**(183/365)*5**(262/365)*7**(317/365)/1225']
+q^(1/2)=21/20 G_p 159151618083/94539819361 S_p 1 W_p -64611798722/94539819361 <Delta|M_V|p> 124467840000*sqrt(2)/94539819361
+   M_V on multiplicity space: [['15147079253689119024963/11879569222273973008321', '-99654834585600000000000000*sqrt(94539819361)/1123092328360276665858457089902881', '-99654834585600000000000000*sqrt(94539819361)/1123092328360276665858457089902881', '6372753408000000000000/11879569222273973008321'], ['-99654834585600000000000000*sqrt(94539819361)/1123092328360276665858457089902881', '-5506815814273973008321/11879569222273973008321', '6372753408000000000000/11879569222273973008321', '3892766976000000*sqrt(94539819361)/11879569222273973008321'], ['-99654834585600000000000000*sqrt(94539819361)/1123092328360276665858457089902881', '6372753408000000000000/11879569222273973008321', '-5506815814273973008321/11879569222273973008321', '3892766976000000*sqrt(94539819361)/11879569222273973008321'], ['6372753408000000000000/11879569222273973008321', '3892766976000000*sqrt(94539819361)/11879569222273973008321', '3892766976000000*sqrt(94539819361)/11879569222273973008321', '128034658083/125656779361']]
+PASS q=1: mirror/chiral commute with M_V 
+PASS q=1: spin-only/iso-only do not 
+PASS q!=1: all four fail to commute with M_V 
+PASS M_V connects p to Delta 
+34/34

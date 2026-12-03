@@ -1,0 +1,79 @@
+{
+ "q0Anchor": "proton",
+ "q0AnchorReason": "evaluates the vertex dressings at the proton pin Q_50_DIGIT_STR",
+ "preregistration": "PREREGISTRATION_J_crossing_rule.md",
+ "needed_shift": "0.08805096645975907507489002",
+ "full_crossing_shift": "0.1173866905799661571740429",
+ "results": {
+  "q=1": {
+   "G": "1.66666666666666666666666666667",
+   "photon iso only 1 x R1R2^-1": {
+    "shift": "-2.0",
+    "rel_to_needed": "n/a",
+    "rel_to_full_crossing": "n/a"
+   },
+   "photon chiral R1R2^-1 x R1R2^-1": {
+    "shift": "0.0",
+    "rel_to_needed": "n/a",
+    "rel_to_full_crossing": "n/a"
+   },
+   "photon spin only R1R2^-1 x 1": {
+    "shift": "-2.0",
+    "rel_to_needed": "n/a",
+    "rel_to_full_crossing": "n/a"
+   },
+   "axial J x J per crossing": "0.0"
+  },
+  "q0 proton": {
+   "G": "1.68581271451670726681134481295",
+   "photon iso only 1 x R1R2^-1": {
+    "shift": "-2.0",
+    "rel_to_needed": "-23.7141175209",
+    "rel_to_full_crossing": "-18.0377066609"
+   },
+   "photon chiral R1R2^-1 x R1R2^-1": {
+    "shift": "0.224807393307535954277732847415",
+    "rel_to_needed": "1.55315077558",
+    "rel_to_full_crossing": "0.915101211192"
+   },
+   "photon spin only R1R2^-1 x 1": {
+    "shift": "-2.0",
+    "rel_to_needed": "-23.7141175209",
+    "rel_to_full_crossing": "-18.0377066609"
+   },
+   "axial J x J per crossing": "0.0"
+  }
+ },
+ "checks": [
+  {
+   "name": "q=1: J^2 = 1",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "q0 proton: J^2 = 1",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "prediction 1: axial J x J shift is 0 at q0",
+   "pass": true,
+   "detail": "0.0"
+  },
+  {
+   "name": "prediction 2: photon placements 0 at q = 1",
+   "pass": false,
+   "detail": ""
+  },
+  {
+   "name": "prediction 3: no placement within 1 % of 0.08805",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "prediction 4: photon shift != full-crossing shift",
+   "pass": true,
+   "detail": "[]"
+  }
+ ]
+}

@@ -429,6 +429,25 @@ else
 fi
 
 echo
+# Divided powers until the archimedean layer (owner, 2026-12-03; milestone qou-ifwe).
+# Ratchet: exit 1 on a NEW .lean file that divides by a factorial over a field, or a
+# baseline file whose hit count grew. Fix by restating over a CommRing with
+# `DividedPowers I` (hI.dpow); never add the file to the baseline.
+if command -v python3 >/dev/null 2>&1; then
+  dp="$(dirname "$0")/divided-power-survey.py"
+  if [ -f "$dp" ]; then
+    dp_out=$(python3 "$dp" --check 2>&1); dp_rc=$?
+    if [ "$dp_rc" -ne 0 ]; then
+      action=1
+      echo "🛑 divided-power gate: factorial division before the archimedean layer."
+      printf '%s\n' "$dp_out" | sed 's/^/    /'
+    elif printf '%s\n' "$dp_out" | grep -q "^drained"; then
+      printf '%s\n' "$dp_out" | grep "^drained" | sed 's/^/  ▸ /'
+    fi
+  fi
+fi
+
+echo
 # Soundness / vacuity of quantified statements (bean qou-7t1n).
 #
 # `#print axioms` reports which axioms a proof DEPENDS ON, not whether they

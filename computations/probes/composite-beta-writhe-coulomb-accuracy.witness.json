@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-02T10:48:17.532039+00:00",
-  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-03T15:15:14.753256+00:00",
+  "commitSha": "6f117407c8acafc52773c77e16d55ef2fac3c6ec",
   "assertions": [
     {
       "name": "composite_transition_count_is_1009",
@@ -26,7 +26,7 @@
       "expected": "PASS",
       "passed": true,
       "tolerance": "0",
-      "source": "Canonical derived Coulomb step -Z*eps_armA(A) (q-Hankel for A<=4, uniform ball for A>=5, bean qou-mm2j) matches mass-table-comprehensive m_ruled_em_MeV across all 1,009 rows to 9.592e-7 MeV."
+      "source": "Canonical derived Coulomb step E_C(Z+1)-E_C(Z) (q-Hankel for A<=4, p-shell f(Z) for 5<=A<=16 and Z<=8, uniform ball otherwise) matches mass-table-comprehensive m_ruled_em_MeV across all 1,009 rows to 9.431e-7 MeV."
     },
     {
       "name": "lean_casimir4_step_and_wigner_cusp_verified",
@@ -57,8 +57,8 @@
   "durationMs": 3,
   "computation": "composite-beta-writhe-coulomb-accuracy",
   "scriptFile": "composite_beta_writhe_coulomb_accuracy_probe.py",
-  "scriptHash": "a9554c827396",
-  "scriptCommitSha": "c9774bf3e5e27f5be79cb5bbea35a5b6359bac56",
+  "scriptHash": "f3468500f5ed",
+  "scriptCommitSha": "c5ab0394036153d088a1645b837552574a6f8d81",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -66,15 +66,11 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -103,7 +99,7 @@
     "max_coulomb_step_vs_pair_formula_MeV": "5.78240084802116861656745618909594660534802679691059903900831e-71",
     "max_armA_armB_cubic_residual_MeV3": "8.63616855509444462538635186280039957111600036443628138502370e-77",
     "max_witness_m_ruled_diff_MeV": "0.000000879424691707291000000000000000000000000000000000000000000000",
-    "max_witness_m_ruled_em_diff_MeV": "0.000000959228006043386559871966080255357735608558988505124921190615",
+    "max_witness_m_ruled_em_diff_MeV": "0.000000943116320269856176106527289312987163902727704472803711604429",
     "matrix": {
       "G2_none_or_gg_e0__G3_none": {
         "g2_arm": "G2_none_or_gg_e0",
