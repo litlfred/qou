@@ -40,19 +40,19 @@
   "q0 proton": {
    "chiral": {
     "commutant_dim": 7,
-    "G": "0.79054180967780484289",
+    "G": "0.79054180967780484454",
     "S": "1.0",
-    "idempotence_err": "5.7652370035660563898e-50"
+    "idempotence_err": "4.067613793171560249e-50"
    },
    "mirror": {
     "commutant_dim": 7,
-    "G": "1.6858127145167072643",
+    "G": "1.6858127145167072668",
     "S": "1.0",
-    "idempotence_err": "4.8861479856372951656e-50"
+    "idempotence_err": "2.1930243256049441229e-50"
    },
-   "G_bare": "1.6858127145167072643",
+   "G_bare": "1.6858127145167072668",
    "S_bare": "1.0",
-   "T_sym_err": "0.0",
+   "T_sym_err": "3.3409558876152445577e-51",
    "p_weight_leak": "0.0"
   },
   "primary_axial_chiral_magnetic_mirror": {
@@ -133,7 +133,7 @@
   {
    "name": "q0 proton: T' symmetric",
    "pass": true,
-   "detail": "0.0"
+   "detail": "3.34e-51"
   },
   {
    "name": "q0 proton: p in weight (+1,+1)",
@@ -155,5 +155,7 @@
    "pass": true,
    "detail": ""
   }
- ]
+ ],
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
