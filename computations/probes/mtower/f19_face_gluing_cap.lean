@@ -58,29 +58,30 @@ include hq hq2
 
 private lemma two_ne : two q ≠ 0 := by
   unfold two; intro h; apply hq2
-  have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp; ring
+  have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
   rw [← this, h, mul_zero]
 
+omit hq2 in
 theorem braid : s0 q * s1 q * s0 q = s1 q * s0 q * s1 q := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [s0, s1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [s0, s1, Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> (try ring_nf) <;> (try simp)
 
 theorem P0_idem : P q (s0 q) * P q (s0 q) = P q (s0 q) := by
   have h2 := two_ne q hq hq2
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [P, s0, two, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [P, s0, two, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
 
 theorem P1_idem : P q (s1 q) * P q (s1 q) = P q (s1 q) := by
   have h2 := two_ne q hq hq2
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [P, s1, two, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [P, s1, two, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
 
 /-- Temperley–Lieb relation for the face projectors. -/
 theorem TL_relation :
     P q (s0 q) * P q (s1 q) * P q (s0 q) = ((two q) ^ 2)⁻¹ • P q (s0 q) := by
   have h2 := two_ne q hq hq2
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [P, s0, s1, two, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [P, s0, s1, two, Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> (try ring_nf) <;> (try simp)
 
 theorem tau_P0 : tauD q (P q (s0 q)) = ((two q) ^ 2)⁻¹ := by
   have h2 := two_ne q hq hq2
