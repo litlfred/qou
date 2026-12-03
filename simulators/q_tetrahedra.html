@@ -38,6 +38,7 @@ button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .t.c{color:var(--ok);border-color:var(--ok)}.t.k{color:var(--cond);border-color:var(--cond)}.t.i{color:var(--ill);border-color:var(--ill)}
 .fig{position:relative;height:300px;border-radius:10px;background:var(--fig);border:1px solid var(--line)}
 .fig.tall{height:380px}
+@media (max-width:760px){#f7{height:640px}}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{font:14px "Hanken Grotesk",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--fig);stroke-width:4px}
 .ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px}
@@ -101,6 +102,15 @@ details summary{cursor:pointer;font-size:14px;color:var(--mute)}
 <div class="legend"><span><i class="sw ln" style="background:var(--neu)"></i>edge 1</span><span><i class="sw ln" style="background:var(--plus)"></i>edge q</span><span><i class="sw ln" style="background:var(--minus)"></i>edge q⁻¹</span><span><i class="sw" style="background:linear-gradient(90deg,color-mix(in srgb,var(--neu) 12%,var(--fig)),var(--neu))"></i>share of its facet's area, small → large</span></div>
 <div class="ro"><div>sub-triangles<b id="r6a"></b></div><div>largest word<b id="r6d"></b></div><div>largest share of a facet<b id="r6b"></b></div><div>smallest share of a facet<b id="r6c"></b></div></div>
 <p class="note">The chiral q-tetrahedron of panel 1. On each facet the centre is the Kennelly q-barycentre: each corner weighted by 1/(conductance of the opposite side), so a facet with sides 1, q, q⁻¹ gets weights q⁻¹ : q : 1 over [3]<sub>q</sub>, i.e. 1 : q² : q over 1+q+q². Depth k repeats the split on every child with the parent's weights carried to the matching corners; that recursion, and the straight Euclidean faces, are drawing choices. At q = 1 every centre is the centroid. <b>Folding word in q-powers:</b> each sub-triangle is named by its path, one letter per level from {1, q, q²} (the corner weight it replaces), and its share of the facet is exactly the product, q<sup>n</sup>/(1+q+q²)<sup>k</sup> with n the sum of exponents. Hover a sub-triangle to read its word.</p>
+</section>
+
+<section class="p wide">
+<h2>The same subdivision, laid flat: side by side and unfolded net</h2>
+<div class="tags"><span class="t c">corpus: edge conductances; Kennelly weights 1 : q² : q</span><span class="t i">flat layouts; colour and width encoding</span></div>
+<div class="row" id="v7"></div>
+<div class="fig tall" id="f7"></div>
+<div class="legend"><span><i class="sw ln" style="background:var(--neu)"></i>cut to a corner with letter 1</span><span><i class="sw ln" style="background:var(--minus)"></i>letter q</span><span><i class="sw ln" style="background:var(--plus)"></i>letter q²</span><span>width = generation (thick = first cut)</span></div>
+<p class="note">The four facets of the q-tetrahedron above at the same depth k, drawn flat so nothing overlaps: apart, or as an unfolded net (base v0v1v2 in the middle, the three facets through v3 folded out), or both at once. Every view uses the same data. By default there is no face fill (turn on "Shade by share" to add it): each cut runs from a q-centre to a corner, coloured by that corner's letter in the folding word, and drawn thinner at each later generation. Facet borders are drawn in grey. Hover a region to read its word q<sup>n</sup>/(1+q+q²)<sup>k</sup>.</p>
 </section>
 
 <section class="p">
@@ -272,11 +282,42 @@ function d6(){const[e,Wd,H]=box('f6');const s=Math.min(Wd,H)*0.42,cx=Wd/2,cy=H/2
  P.forEach((p,i)=>o+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${C.ink}"/>`+lab([p[0]+12,p[1]-8],'v'+i,'start'));
  e.innerHTML=`<svg>${o}</svg>`;$('r6a').textContent=4*3**kdep;$('r6d').textContent=kdep?qword(Array(kdep).fill(2)):'—';$('r6b').textContent=f(mx,5);$('r6c').textContent=f(mn,5);
  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===kdep))}
+// ---------- facets laid flat (side by side / unfolded net), edge coded ----------
+let v7='both',shade7=false;
+$('v7').innerHTML=[['side','Side by side'],['net','Unfolded net'],['both','Both']].map(([k,t])=>`<button data-v7="${k}">${t}</button>`).join('')+`<button data-s7="1">Shade by share</button>`;
+function d7(){const[e,Wd,H]=box('f7');const r3=Math.sqrt(3);
+ const cond={'12':1,'03':1,'13':q,'02':q,'01':1/q,'23':1/q};const cc=(i,j)=>cond[[i,j].sort().join('')];
+ const LC=x=>x===0?C.neu:x===1?C.minus:C.plus,gw=g=>Math.max(0.7,3.6*Math.pow(0.55,g)),ar=(A,B,Cc)=>Math.abs((B[0]-A[0])*(Cc[1]-A[1])-(Cc[0]-A[0])*(B[1]-A[1]))/2;
+ const facet=(F,pos)=>{const[a,b,c]=F;let o='',u='';let wa=1/cc(b,c),wb=1/cc(c,a),wc=1/cc(a,b);const S=wa+wb+wc;wa/=S;wb/=S;wc/=S;
+  const ex=w=>q>1.0001?Math.round(Math.log(w*q*S)/Math.log(q)):0;const ea=ex(wa),eb=ex(wb),ec=ex(wc);const A0=ar(pos[a],pos[b],pos[c]);
+  const cuts=[],leaves=[];const rec=(A,B,Cc,d,wd,g)=>{if(d===0){leaves.push([A,B,Cc,wd]);return}const P=[0,1].map(i=>wa*A[i]+wb*B[i]+wc*Cc[i]);
+   cuts.push([P,A,ea,g],[P,B,eb,g],[P,Cc,ec,g]);rec(A,B,P,d-1,wd.concat(ec),g+1);rec(B,Cc,P,d-1,wd.concat(ea),g+1);rec(Cc,A,P,d-1,wd.concat(eb),g+1)};
+  rec(pos[a],pos[b],pos[c],kdep,[],0);const mx=Math.max(...leaves.map(l=>ar(l[0],l[1],l[2])));
+  leaves.forEach(l=>{const fr=ar(l[0],l[1],l[2])/A0;o+=poly(l.slice(0,3),C.neu,shade7?0.08+0.6*ar(l[0],l[1],l[2])/mx:0,'none',0,kdep?`share ${f(fr,5)}: word ${qword(l[3])}`:'whole facet')});
+  cuts.sort((x,y)=>y[3]-x[3]).forEach(([P,Q,x,g])=>u+=line(P,Q,LC(x),gw(g),0.95));
+  [[a,b],[b,c],[c,a]].forEach(([i,j])=>u+=line(pos[i],pos[j],C.mute,1.4,0.8)+hit(pos[i],pos[j],`edge v${i}v${j}: ${cc(i,j)===1?'1':cc(i,j)>1?'q':'q⁻¹'}`));
+  return[o,u]};
+ const views=v7==='both'?['side','net']:[v7];const two=views.length>1,horiz=Wd>=700;const vw=two&&horiz?Wd/2:Wd,vh=two&&!horiz?H/2:H;let o='',u='',l='';
+ views.forEach((v,vi)=>{const x0=two&&horiz?vi*vw:0,y0=two&&!horiz?vi*vh:0,T0=two?22:0;
+  if(v==='side'){const FACES=[[0,1,2],[0,1,3],[1,2,3],[0,2,3]];const cols=(vw>(vh-T0)*1.6)?4:2,rows=4/cols,cw=vw/cols,ch=(vh-T0)/rows,sz=Math.min(cw*0.7/2,ch*0.7/r3);
+   FACES.forEach((F,fi)=>{const[a,b,c]=F;const cx=x0+cw*(fi%cols+0.5),cy=y0+T0+ch*(Math.floor(fi/cols)+0.5)+sz*0.1;const pos={};
+    pos[a]=[cx-sz,cy+sz*r3*0.42];pos[b]=[cx+sz,cy+sz*r3*0.42];pos[c]=[cx,cy-sz*r3*0.58];const[p1,p2]=facet(F,pos);o+=p1;u+=p2;
+    l+=lab([pos[a][0]-5,pos[a][1]+17],'v'+a,'end')+lab([pos[b][0]+5,pos[b][1]+17],'v'+b,'start')+lab([pos[c][0],pos[c][1]-7],'v'+c)})}
+  else{const sz=Math.min(vw*0.84/4,(vh-T0-44)/(2*r3));const cx=x0+vw/2,cy=y0+T0+(vh-T0)/2;const B={0:[cx-sz,cy],1:[cx+sz,cy],2:[cx,cy-sz*r3]};
+   const rf=(a,b,c)=>[a[0]+b[0]-c[0],a[1]+b[1]-c[1]];
+   const nets=[[[0,1,2],B],[[0,1,3],{...B,3:rf(B[0],B[1],B[2])}],[[1,2,3],{...B,3:rf(B[1],B[2],B[0])}],[[0,2,3],{...B,3:rf(B[0],B[2],B[1])}]];
+   nets.forEach(([F,pos])=>{const[p1,p2]=facet(F,pos);o+=p1;u+=p2});
+   [0,1,2].forEach(i=>l+=lab([B[i][0]+(i===0?-8:i===1?8:0),B[i][1]+(i===2?-8:4)],'v'+i,i===0?'end':i===1?'start':'middle'));
+   nets.slice(1).forEach(([F,pos])=>l+=lab([pos[3][0],pos[3][1]+(pos[3][1]>cy?17:-7)],'v3'))}
+  if(two)l+=`<text x="${x0+10}" y="${y0+18}" text-anchor="start" fill-opacity=".7">${v==='side'?'side by side':'unfolded net'}</text>`});
+ if(two)u+=horiz?line([vw,12],[vw,H-12],C.line,1,1):line([12,vh],[Wd-12,vh],C.line,1,1);
+ e.innerHTML=`<svg>${o}${u}${l}</svg>`;
+ document.querySelectorAll('[data-v7]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v7===v7));document.querySelector('[data-s7]').setAttribute('aria-pressed',shade7)}
 // ---------- wiring ----------
-const all=()=>{readC();$('qv').textContent=q.toFixed(3);d3();d6();d1();d2();d4();d5()};
+const all=()=>{readC();$('qv').textContent=q.toFixed(3);d3();d6();d1();d2();d4();d5();d7()};
 $('q').addEventListener('input',e=>{q=+e.target.value;all()});
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{q=+b.dataset.q;$('q').value=q;all()});
-document.addEventListener('click',e=>{const w=e.target.closest('[data-w]'),d=e.target.closest('[data-d]');if(w){wk=w.dataset.w;step=W[wk].steps.length;d3()}if(d){depth=+d.dataset.d;d5()}const kk=e.target.closest('[data-k]');if(kk){kdep=+kk.dataset.k;d6()}});
+document.addEventListener('click',e=>{const w=e.target.closest('[data-w]'),d=e.target.closest('[data-d]');if(w){wk=w.dataset.w;step=W[wk].steps.length;d3()}if(d){depth=+d.dataset.d;d5()}const kk=e.target.closest('[data-k]');if(kk){kdep=+kk.dataset.k;d6();d7()}const v=e.target.closest('[data-v7]');if(v){v7=v.dataset.v7;d7()}if(e.target.closest('[data-s7]')){shade7=!shade7;d7()}});
 $('prev').onclick=()=>{step=Math.max(0,step-1);d3()};$('next').onclick=()=>{step=Math.min(W[wk].steps.length,step+1);d3()};$('allb').onclick=()=>{step=W[wk].steps.length;d3()};
 document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
 $('spin').onclick=()=>{spin=!spin;$('spin').setAttribute('aria-pressed',spin)};
@@ -287,7 +328,7 @@ document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');
 document.addEventListener('focusout',()=>tip.hidden=true);
 new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);
-const ro=new ResizeObserver(all);['f1','f2','f3','f4','f5','f6'].forEach(i=>ro.observe($(i)));
+const ro=new ResizeObserver(all);['f1','f2','f3','f4','f5','f6','f7'].forEach(i=>ro.observe($(i)));
 let last=0,hovering=false;$('f3').addEventListener('pointerenter',()=>hovering=true);$('f3').addEventListener('pointerleave',()=>hovering=false);
 const loop=ts=>{if(spin&&ts-last>50){t+=0.03;approach=Math.min(1,approach+0.01);if(!hovering)d3();d6();d1();d2();d4();last=ts}else if(!spin&&approach<1){approach=1;d4()}requestAnimationFrame(loop)};
 requestAnimationFrame(loop);all();
