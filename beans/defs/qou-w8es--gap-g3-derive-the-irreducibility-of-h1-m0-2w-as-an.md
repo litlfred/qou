@@ -42,3 +42,6 @@ The q-Bessel thread (branch claude/bring-harmonics-exhaustive-2026-11-27, file `
 
 ## 2026-12-03 — Bring gaps thread (session_0151ZZJwWJeKmxFdwiSoh9Gz, PR #11138)
 S5EuclideanSignatures.lean (sorry-free): S5 has no generating vector of signature (2,2,2,2), (3,3,3), (2,4,4), (2,3,6). So s5_least_genus_four holds with hEuc replaced by hMono (monodromy half of Riemann existence, qou-gu23). Audit docs/audits/2026-12-03-bring-gaps-status.md. Owner decision cards posted in the thread (G2, G3, existence step). Open; do not close.
+
+## 2026-12-03 owner ruling (card, 22:33Z): "Do A and B together"
+G3 is dropped from the genus-4 chain (S5 bound, PR #11138, does not use it). This bean stays OPEN as the research front: derive irreducibility of H1 from the period equations (no proper invariant subsystem of periods) without reading rank 8 off Bring. Do not close.
