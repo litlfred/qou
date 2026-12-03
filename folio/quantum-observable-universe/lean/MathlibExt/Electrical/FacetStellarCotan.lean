@@ -310,7 +310,70 @@ theorem qBarycentre_refinement_doubledKennelly (a b c : K × K) (hA : area2 a b 
   rw [hp]
   exact ⟨kenPt_oldSide_ab a b c hA ha hb, kenPt_leg_a a b c hA ha hb hc⟩
 
+
+/-- Planar cross product `u × v`. -/
+def cross (u v : K × K) : K := u.1 * v.2 - u.2 * v.1
+
+/-- **No local area split on a star.** On a star with legs along `u, v, w` (pairwise non-parallel)
+and conductances `Lu, Lv, Lw`, the energy of the leg along `u` under the affine field with gradient
+`g` is `Lu (g·u)²`. If a weighted sum of the three leg energies is a fixed multiple `κ` of the total
+for every gradient `g`, all three weights equal `κ`. So a child's share that uses only the legs
+adjacent to it (one weight `0`) is proportional to the total energy for every field only if it is
+`0`: on a star, an area split is a choice of constants, not a local energy. -/
+theorem star_share_const (h2 : (2 : K) ≠ 0) (u v w : K × K)
+    (huv : cross u v ≠ 0) (huw : cross u w ≠ 0) (hvw : cross v w ≠ 0)
+    (Lu Lv Lw cu cv cw κ : K) (hLu : Lu ≠ 0) (hLv : Lv ≠ 0) (hLw : Lw ≠ 0)
+    (h : ∀ g : K × K, cu * Lu * dot g u ^ 2 + cv * Lv * dot g v ^ 2 + cw * Lw * dot g w ^ 2 =
+      κ * (Lu * dot g u ^ 2 + Lv * dot g v ^ 2 + Lw * dot g w ^ 2)) :
+    cu = κ ∧ cv = κ ∧ cw = κ := by
+  set α := (cu - κ) * Lu
+  set β := (cv - κ) * Lv
+  set γ := (cw - κ) * Lw
+  have e : ∀ g : K × K, α * dot g u ^ 2 + β * dot g v ^ 2 + γ * dot g w ^ 2 = 0 := by
+    intro g; have := h g; simp only [α, β, γ]; linear_combination this
+  have eu := e (-u.2, u.1)
+  have ev := e (-v.2, v.1)
+  have ew := e (-w.2, w.1)
+  have du : dot ((-u.2, u.1) : K × K) u = 0 := by simp only [dot]; ring
+  have dv : dot ((-v.2, v.1) : K × K) v = 0 := by simp only [dot]; ring
+  have dw : dot ((-w.2, w.1) : K × K) w = 0 := by simp only [dot]; ring
+  have c1 : dot ((-u.2, u.1) : K × K) v = cross u v := by simp only [dot, cross]; ring
+  have c2 : dot ((-u.2, u.1) : K × K) w = cross u w := by simp only [dot, cross]; ring
+  have c3 : dot ((-v.2, v.1) : K × K) u = - cross u v := by simp only [dot, cross]; ring
+  have c4 : dot ((-v.2, v.1) : K × K) w = cross v w := by simp only [dot, cross]; ring
+  have c5 : dot ((-w.2, w.1) : K × K) u = - cross u w := by simp only [dot, cross]; ring
+  have c6 : dot ((-w.2, w.1) : K × K) v = - cross v w := by simp only [dot, cross]; ring
+  rw [du, c1, c2] at eu
+  rw [dv, c3, c4] at ev
+  rw [dw, c5, c6] at ew
+  set P := cross u v ^ 2
+  set Q := cross u w ^ 2
+  set R := cross v w ^ 2
+  have hP : P ≠ 0 := pow_ne_zero 2 huv
+  have hQ : Q ≠ 0 := pow_ne_zero 2 huw
+  have hR : R ≠ 0 := pow_ne_zero 2 hvw
+  have eu' : β * P + γ * Q = 0 := by linear_combination eu
+  have ev' : α * P + γ * R = 0 := by linear_combination ev
+  have ew' : α * Q + β * R = 0 := by linear_combination ew
+  have hγ : γ * (2 * P * Q * R) = 0 := by
+    linear_combination (P * R) * eu' + (P * Q) * ev' - (P * P) * ew'
+  have hγ0 : γ = 0 := by
+    rcases mul_eq_zero.mp hγ with h | h
+    · exact h
+    · exact absurd h (mul_ne_zero (mul_ne_zero (mul_ne_zero h2 hP) hQ) hR)
+  have hβ0 : β = 0 := by
+    have : β * P = 0 := by linear_combination eu' - Q * hγ0
+    exact (mul_eq_zero.mp this).resolve_right hP
+  have hα0 : α = 0 := by
+    have : α * P = 0 := by linear_combination ev' - R * hγ0
+    exact (mul_eq_zero.mp this).resolve_right hP
+  refine ⟨?_, ?_, ?_⟩
+  · have := (mul_eq_zero.mp hα0).resolve_right hLu; linear_combination this
+  · have := (mul_eq_zero.mp hβ0).resolve_right hLv; linear_combination this
+  · have := (mul_eq_zero.mp hγ0).resolve_right hLw; linear_combination this
+
 end Field
+
 
 
 
