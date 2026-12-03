@@ -55,3 +55,24 @@ Exact rational arithmetic only (sympy rational functions, then Taylor
 coefficients as Rationals). No q₀, no AME, no fitted constant. Nothing is wired to
 a dashboard, a content block or a witness consumed elsewhere. The result is reported
 whether positive or negative.
+
+## Addendum A (2026-12-03, written after the first run, before the test below)
+
+First run (`gg_bond_c2_probe.py`, output `run1.out.txt`): P1, P2, P3 pass. **P4 fails**:
+on the production nucleons c₂ = 0 too, and Δ starts at ε⁵. So something stronger than
+the H₃ block argument kills c₂.
+
+Proposed mechanism (Drinfeld–Kohno reading, not yet checked): V³ is a pure braid with
+all pairwise linking numbers 0, so its O(h) term vanishes and its O(h²) term is, at
+q = 1, a commutator of transpositions on strands {s, s+1, s+2}, i.e. a multiple of
+c − c⁻¹ for the 3-cycle c on those strands. The q = 1 Markov trace is a class function
+with tr(x) = tr(x⁻¹). Then c₂(Y) = κ·[tr(Y₀c) − tr(Y₀c⁻¹)], which flips sign under
+Y₀ ↦ Y₀⁻¹ and vanishes whenever Y₀ is conjugate to Y₀⁻¹ by something commuting with c
+(for example Y₀ an involution).
+
+**Test, pre-registered:** Y = σ₀σ₁ ⊔ 1 (a 3-cycle at q = 1 on nucleon a, not an
+involution) and its reverse σ₁σ₀ ⊔ 1. Predictions:
+- A1: c₀ = c₁ = 0 for both (unchanged argument);
+- A2: c₂(σ₀σ₁) = −c₂(σ₁σ₀);
+- A3: at least one of them is nonzero (if both are 0 the commutator reading is wrong
+  or c ± c⁻¹ pairs trivially here, and that is reported).
