@@ -2,6 +2,8 @@
  "probe": "qbeta-bound-neutron-error-budget",
  "adopts": "nothing",
  "frame": "Q(A,Z) = Q_n - [B(A,Z) - B(A,Z+1)], exact; weak vertex enters only via Q_n",
+ "q0Anchor": "proton",
+ "q0AnchorReason": "reads no q0 itself; the q0-derived Coulomb arms are copied from witnesses computed at the proton pin",
  "3H": {
   "Q_exp_keV": "185911/10000",
   "DeltaB_exp_keV": "7637559/10000",

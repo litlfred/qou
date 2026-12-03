@@ -87,7 +87,9 @@ def budget(Qn_exp, DB_exp, qn_arms, db_arms):
 
 def main():
     out = {"probe": "qbeta-bound-neutron-error-budget", "adopts": "nothing",
-           "frame": "Q(A,Z) = Q_n - [B(A,Z) - B(A,Z+1)], exact; weak vertex enters only via Q_n"}
+           "frame": "Q(A,Z) = Q_n - [B(A,Z) - B(A,Z+1)], exact; weak vertex enters only via Q_n",
+           "q0Anchor": "proton",
+           "q0AnchorReason": "reads no q0 itself; the q0-derived Coulomb arms are copied from witnesses computed at the proton pin"}
     checks = []
 
     # 3H
@@ -159,8 +161,8 @@ def main():
     out["allPassed"] = all(p for _, p in checks)
     path = os.path.join(HERE, "qbeta-bound-neutron-error-budget.witness.json")
     with open(path, "w") as fh:
-        json.dump(out, fh, indent=1, ensure_ascii=False)
-    print(json.dumps(out, indent=1, ensure_ascii=False))
+        json.dump(out, fh, indent=1, ensure_ascii=False, default=str)
+    print(json.dumps(out, indent=1, ensure_ascii=False, default=str))
     for n, p in checks:
         print(("PASS " if p else "FAIL ") + n)
     return 0 if out["allPassed"] else 1
