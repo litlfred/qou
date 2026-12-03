@@ -14,6 +14,7 @@ export default proposition({
   cites: [
     "habiro2002",
     "jones1985",
+    "codata2022",
   ],
   tags: [
     "habiro-ring",

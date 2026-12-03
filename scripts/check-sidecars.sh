@@ -608,6 +608,18 @@ if printf '%s\n' "${files[@]}" | grep -qE '\.(ts|lean)$'; then
   fi
 fi
 
+# ── Data-source citations (issue #11025) ──
+# A block naming CODATA, AME, PDG, NUBASE or ENSDF in prose must \cite the
+# evaluation it means. Advisory: --fix inserts the citation.
+mapfile -t dsblocks < <(printf '%s\n' "${files[@]}" | grep -E '^folio/.*\.(md|ts)$' || true)
+if [ "${#dsblocks[@]}" -gt 0 ]; then
+  echo
+  if ! python3 "$ROOT/scripts/data-source-cite-audit.py" --check "${dsblocks[@]}"; then
+    echo "⚠ uncited data-source mentions — run: python3 scripts/data-source-cite-audit.py --fix <files>"
+    action=1
+  fi
+fi
+
 # ── Knowledge-graph nodes (<block>.jsonld) for the papers this change touches ──
 # BLOCKING (owner, 2026-11-25). The site build refuses a missing or stale
 # block node, and nothing before merge checked them: the 2026-11-25 photon PRs

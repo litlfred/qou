@@ -21,7 +21,9 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-recursive-atom-knot-atlas",
   "cites": [
-    "references/wenzl1988"
+    "references/wenzl1988",
+    "references/codata2022",
+    "references/ame2020"
   ],
   "tags": [
     "atlas",

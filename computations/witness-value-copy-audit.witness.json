@@ -4,12 +4,12 @@
   "scriptFile": "witness_value_copy_audit.py",
   "description": "Source literals of >= 11 significant digits that also appear in a *.witness.json the script does not itself produce \u2014 a value copied instead of loaded. Such a copy goes stale silently when the producer is re-run.",
   "min_sig_digits": 11,
-  "indexed_literals": 374983,
-  "total": 374,
-  "narrow_total": 165,
-  "narrow_files": 107,
-  "shared_total": 209,
-  "files": 255,
+  "indexed_literals": 313091,
+  "total": 363,
+  "narrow_total": 162,
+  "narrow_files": 104,
+  "shared_total": 201,
+  "files": 244,
   "from_deprecated_witness": 0,
   "findings": [
     {
@@ -361,7 +361,7 @@
         "computations/eightfold/level3-su3-channel.witness.json",
         "computations/hyperbolic-volumes.witness.json"
       ],
-      "witness_count": 19,
+      "witness_count": 18,
       "deprecated_source": false
     },
     {
@@ -403,7 +403,7 @@
         "computations/eightfold/level3-su3-channel.witness.json",
         "computations/hyperbolic-volumes.witness.json"
       ],
-      "witness_count": 19,
+      "witness_count": 18,
       "deprecated_source": false
     },
     {
@@ -1056,7 +1056,7 @@
         "computations/eightfold/level3-su3-channel.witness.json",
         "computations/hyperbolic-volumes.witness.json"
       ],
-      "witness_count": 19,
+      "witness_count": 18,
       "deprecated_source": false
     },
     {
@@ -1071,7 +1071,7 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 11,
+      "witness_count": 10,
       "deprecated_source": false
     },
     {
@@ -1582,9 +1582,9 @@
         "computations/binding-canonical.witness.json",
         "computations/fitted-ideal-low-isotope-calibration.witness.json",
         "computations/lambda-scale-proof-step5-skein-anchor.witness.json",
-        "computations/mtower-colour-fidelity.witness.json"
+        "computations/nf-qvalues.witness.json"
       ],
-      "witness_count": 17,
+      "witness_count": 16,
       "deprecated_source": false
     },
     {
@@ -1654,21 +1654,6 @@
         "computations/crystal-transport-h3-verification.witness.json"
       ],
       "witness_count": 9,
-      "deprecated_source": false
-    },
-    {
-      "file": "computations/probes/collision_open_issues_canonical_rho_gamow_probe.py",
-      "line": 426,
-      "literal": "1836.152673426",
-      "sig_digits": 13,
-      "spread": "SHARED",
-      "witnesses": [
-        "computations/codata-corpus-vintage-scan.witness.json",
-        "computations/eightfold/level3-su3-channel.witness.json",
-        "computations/meson-per-knot-density.witness.json",
-        "computations/meson-vol-density.witness.json"
-      ],
-      "witness_count": 11,
       "deprecated_source": false
     },
     {
@@ -1782,7 +1767,7 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 11,
+      "witness_count": 10,
       "deprecated_source": false
     },
     {
@@ -1812,7 +1797,7 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 11,
+      "witness_count": 10,
       "deprecated_source": false
     },
     {
@@ -1827,7 +1812,7 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 11,
+      "witness_count": 10,
       "deprecated_source": false
     },
     {
@@ -2211,33 +2196,6 @@
       "deprecated_source": false
     },
     {
-      "file": "computations/probes/koide_topological_protection_whitehead_probe.py",
-      "line": 574,
-      "literal": "211.205864458677",
-      "sig_digits": 15,
-      "spread": "NARROW",
-      "witnesses": [
-        "computations/probes/proton-muon-stokes-carrier-and-counterterm-probe.witness.json"
-      ],
-      "witness_count": 1,
-      "deprecated_source": false
-    },
-    {
-      "file": "computations/probes/light_hadron_error_budget/light_hadron_error_budget_probe.py",
-      "line": 56,
-      "literal": "2.0298832128193072500424051085490405718833786150605995840349782135531949525164880",
-      "sig_digits": 80,
-      "spread": "SHARED",
-      "witnesses": [
-        "computations/gg-hadron-datum-table.witness.json",
-        "computations/master-atlas-80dps.witness.json",
-        "computations/probes/accuracy-conditional-discharge-probe.witness.json",
-        "computations/probes/all-orders-kashaev-saddle-and-knot-cuts-probe.witness.json"
-      ],
-      "witness_count": 8,
-      "deprecated_source": false
-    },
-    {
       "file": "computations/probes/light_nuclei_a2_a3/he4_all_pairs_exact_probe.py",
       "line": 32,
       "literal": "4.227483355629030550268056026587211153615",
@@ -2295,121 +2253,6 @@
       "deprecated_source": false
     },
     {
-      "file": "computations/probes/mtower/f10j_fusion_probe.py",
-      "line": 29,
-      "literal": "0.78233340931",
-      "sig_digits": 11,
-      "spread": "SHARED",
-      "witnesses": [
-        "computations/binding-canonical.witness.json",
-        "computations/fitted-ideal-low-isotope-calibration.witness.json",
-        "computations/lambda-scale-proof-step5-skein-anchor.witness.json",
-        "computations/mtower-colour-fidelity.witness.json"
-      ],
-      "witness_count": 18,
-      "deprecated_source": false
-    },
-    {
-      "file": "computations/probes/mtower/f11_consistency_audit_probe.py",
-      "line": 32,
-      "literal": "0.78233340931",
-      "sig_digits": 11,
-      "spread": "SHARED",
-      "witnesses": [
-        "computations/binding-canonical.witness.json",
-        "computations/fitted-ideal-low-isotope-calibration.witness.json",
-        "computations/lambda-scale-proof-step5-skein-anchor.witness.json",
-        "computations/mtower-colour-fidelity.witness.json"
-      ],
-      "witness_count": 18,
-      "deprecated_source": false
-    },
-    {
-      "file": "computations/probes/mtower/f11b_derived_form_probe.py",
-      "line": 32,
-      "literal": "0.78233340931",
-      "sig_digits": 11,
-      "spread": "SHARED",
-      "witnesses": [
-        "computations/binding-canonical.witness.json",
-        "computations/fitted-ideal-low-isotope-calibration.witness.json",
-        "computations/lambda-scale-proof-step5-skein-anchor.witness.json",
-        "computations/mtower-colour-fidelity.witness.json"
-      ],
-      "witness_count": 18,
-      "deprecated_source": false
-    },
-    {
-      "file": "computations/probes/mtower/f3c_complex_fugacity_probe.py",
-      "line": 50,
-      "literal": "1.7320508075688772935",
-      "sig_digits": 20,
-      "spread": "SHARED",
-      "witnesses": [
-        "computations/one-loop-triangulation-invariance.witness.json",
-        "computations/probes/borromean-nz-adjoint-torsion.witness.json",
-        "computations/probes/gg_ntower/gg-closures.witness.json",
-        "computations/probes/gg_ntower/gg-ntower.witness.json"
-      ],
-      "witness_count": 6,
-      "deprecated_source": false
-    },
-    {
-      "file": "computations/probes/mtower/f3d_cluster_upper_probe.py",
-      "line": 26,
-      "literal": "0.78233340931",
-      "sig_digits": 11,
-      "spread": "SHARED",
-      "witnesses": [
-        "computations/binding-canonical.witness.json",
-        "computations/fitted-ideal-low-isotope-calibration.witness.json",
-        "computations/lambda-scale-proof-step5-skein-anchor.witness.json",
-        "computations/mtower-colour-fidelity.witness.json"
-      ],
-      "witness_count": 18,
-      "deprecated_source": false
-    },
-    {
-      "file": "computations/probes/mtower/f4_closures_volume_probe.py",
-      "line": 249,
-      "literal": "2.029883212819307",
-      "sig_digits": 16,
-      "spread": "SHARED",
-      "witnesses": [
-        "computations/audits/drifted-witness-copy-audit.witness.json",
-        "computations/deltalambda/pion-radius-and-cusp-volume-gaps.witness.json",
-        "computations/m-tau-complex-volume-search.witness.json",
-        "computations/neutrino-mass-volume-exclusion.witness.json"
-      ],
-      "witness_count": 12,
-      "deprecated_source": false
-    },
-    {
-      "file": "computations/probes/muon_pin_lepton_ladder_rederivation_probe.py",
-      "line": 447,
-      "literal": "211.205864458677",
-      "sig_digits": 15,
-      "spread": "NARROW",
-      "witnesses": [
-        "computations/probes/proton-muon-stokes-carrier-and-counterterm-probe.witness.json"
-      ],
-      "witness_count": 1,
-      "deprecated_source": false
-    },
-    {
-      "file": "computations/probes/nine_gap_review/nine_gap_review_checks.py",
-      "line": 95,
-      "literal": "1836.15267343",
-      "sig_digits": 12,
-      "spread": "NARROW",
-      "witnesses": [
-        "computations/codata-corpus-vintage-scan.witness.json",
-        "computations/phase5/phase2-m-e-hecke-diagnostic.witness.json"
-      ],
-      "witness_count": 2,
-      "deprecated_source": false
-    },
-    {
       "file": "computations/probes/np_two_term_qed_mup_tension_probe.py",
       "line": 599,
       "literal": "1836.152673426",
@@ -2421,7 +2264,7 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 11,
+      "witness_count": 10,
       "deprecated_source": false
     },
     {
@@ -2462,7 +2305,7 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 11,
+      "witness_count": 10,
       "deprecated_source": false
     },
     {
@@ -2477,7 +2320,7 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 11,
+      "witness_count": 10,
       "deprecated_source": false
     },
     {
@@ -2686,7 +2529,7 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 11,
+      "witness_count": 10,
       "deprecated_source": false
     },
     {
@@ -3615,7 +3458,7 @@
         "computations/eightfold/level3-su3-channel.witness.json",
         "computations/hyperbolic-volumes.witness.json"
       ],
-      "witness_count": 19,
+      "witness_count": 18,
       "deprecated_source": false
     },
     {
@@ -3962,9 +3805,9 @@
         "computations/binding-canonical.witness.json",
         "computations/fitted-ideal-low-isotope-calibration.witness.json",
         "computations/lambda-scale-proof-step5-skein-anchor.witness.json",
-        "computations/mtower-colour-fidelity.witness.json"
+        "computations/nf-qvalues.witness.json"
       ],
-      "witness_count": 18,
+      "witness_count": 17,
       "deprecated_source": false
     },
     {
@@ -4074,7 +3917,7 @@
         "computations/extensive-carrier-scale-inversion-probe.witness.json",
         "computations/m-p-substrate-identity-50dps.witness.json"
       ],
-      "witness_count": 16,
+      "witness_count": 17,
       "deprecated_source": false
     },
     {
@@ -4308,9 +4151,9 @@
         "computations/binding-canonical.witness.json",
         "computations/fitted-ideal-low-isotope-calibration.witness.json",
         "computations/lambda-scale-proof-step5-skein-anchor.witness.json",
-        "computations/mtower-colour-fidelity.witness.json"
+        "computations/nf-qvalues.witness.json"
       ],
-      "witness_count": 17,
+      "witness_count": 16,
       "deprecated_source": false
     },
     {
@@ -4392,9 +4235,9 @@
         "computations/binding-canonical.witness.json",
         "computations/fitted-ideal-low-isotope-calibration.witness.json",
         "computations/lambda-scale-proof-step5-skein-anchor.witness.json",
-        "computations/mtower-colour-fidelity.witness.json"
+        "computations/nf-qvalues.witness.json"
       ],
-      "witness_count": 17,
+      "witness_count": 16,
       "deprecated_source": false
     },
     {

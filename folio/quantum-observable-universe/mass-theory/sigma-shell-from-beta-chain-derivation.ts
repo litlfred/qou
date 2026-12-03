@@ -12,7 +12,7 @@ export default conjecture({
     "prop:compound-beta-shell-calibration",
     "prop:rho-k-h3a-refinement",
   ],
-  cites: ["wenzl1988", "kassel1995"],
+  cites: ["wenzl1988", "kassel1995", "ame2020"],
   tags: [
     "sigma-shell",
     "beta-decay",

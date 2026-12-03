@@ -107,8 +107,8 @@ algebraic identities that require no analytic completion.
 
 ## Comparison with experiment
 
-Physics enters when $(r_p, r_\mu)$ are set to CODATA 2022 mass ratios and
-nuclear bond counts are compared with AME2020 binding energies, with zero
+Physics enters when $(r_p, r_\mu)$ are set to CODATA 2022 \cite{codata2022} mass ratios and
+nuclear bond counts are compared with AME2020 \cite{ame2020} binding energies, with zero
 fitted parameters beyond CAL-1/2/3 ([calibration inputs](#rem:calibration-inputs)).
 Solving $2\bigl(\mathrm{Vol}(4_1)/\hbar_q^{2}\bigr)F_{\mathrm{Bor}}(q) - 12 = m_p/m_e$
 with $\mathrm{Vol}(4_1) \approx 2.0298832128$ ([connector monodromy](#rem:vol41-from-connector))

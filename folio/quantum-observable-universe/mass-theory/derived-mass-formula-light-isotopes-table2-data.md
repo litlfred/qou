@@ -1,4 +1,4 @@
-| Isotope | $B_{\text{pred}}$ (MeV) | AME (MeV) | Binding error |
+| Isotope | $B_{\text{pred}}$ (MeV) | AME \cite{ame2020} (MeV) | Binding error |
 |---|---|---|---|
 | D | +3.14 | +2.22 | +41% |
 | T | +5.29 | +8.48 | $-$38% |

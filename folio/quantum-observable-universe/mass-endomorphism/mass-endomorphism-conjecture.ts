@@ -33,6 +33,7 @@ export default conjecture({
   cites: [
     "kashaev1997",
     "murakami-murakami2001",
+    "codata2022",
   ],
   authorNotes: [
     { kind: "note", date: "2026-11-24", body: "Relocated from the block prose by the reading-order drain (qou-d4kh): This follows from [Unified mass formula: tower + Frobenius co-Casimir correction](#conj:knot-mass-formula-unified) and [Proton--electron mass endomorphism tower (convention D, $\\mathrm{Li}_2^q$)](#conj:mass-endomorphism-tower)." },

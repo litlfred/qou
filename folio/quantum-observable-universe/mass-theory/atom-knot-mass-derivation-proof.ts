@@ -15,6 +15,7 @@ export default remark({
     "mostow1968",
     "murakami-murakami2001",
     "thurston1978",
+    "ame2020",
   ],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): The principled atlas\n ([prop:recursive-atom-knot-atlas](#prop:recursive-atom-knot-atlas))\n admits no such entry." },

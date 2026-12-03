@@ -11,13 +11,11 @@ Co-located sibling for content block `def:q-oper`.
 Full formalization: `QOU/QGeometricLanglands.lean`
 -/
 
--- Re-export: QOU.QGeometricLanglands.QOper
-
 namespace QOU
 
-/-- $q$-Oper -/
-def QOper   :=
-  -- Ref: [leitner2026] def:q-oper
-  trivial
+/-- Re-export of `QOU.QGeometricLanglands.QOper`, the library structure for
+    content block `def:q-oper`. (This sibling was `def QOper := trivial` until
+    issue #11011, which shadowed the real structure.) -/
+abbrev QOper := @QOU.QGeometricLanglands.QOper
 
 end QOU

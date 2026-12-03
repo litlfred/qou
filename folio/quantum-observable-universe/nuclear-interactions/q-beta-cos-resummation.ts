@@ -22,6 +22,7 @@ export default proposition({
   cites: [
     "jones1985",
     "wenzl1988",
+    "codata2022",
   ],
   tags: [
     "q-beta",

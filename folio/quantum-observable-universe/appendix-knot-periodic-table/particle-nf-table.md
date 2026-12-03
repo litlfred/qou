@@ -66,4 +66,4 @@ own knot type.
    $\sigma_0\sigma_1\sigma_0$: that assignment triples
    $|\Delta \times E_0|$ to $-2.51$ MeV, whereas the
    single-crossing assignment gives $\Delta \times E_0 = -0.782$ MeV,
-   in agreement with CODATA.
+   in agreement with CODATA \cite{codata2022}.

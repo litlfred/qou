@@ -25,6 +25,8 @@ export default conjecture({
     "iwahori1964",
     "wenzl1988",
     "garoufalidis-loebl2005",
+    "codata2022",
+    "ame2020",
   ],
   tags: [
     "tier:E",
