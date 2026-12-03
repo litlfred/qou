@@ -1,6 +1,7 @@
 {
  "probe": "edge_isospin_channel_probe",
  "q0": "1.109978582751380807591669095610768879874",
+ "q0Anchor": "proton",
  "checks": {
   "markov z = z_D": true,
   "Ř commutes with Δ(E), Δ(F)": true,

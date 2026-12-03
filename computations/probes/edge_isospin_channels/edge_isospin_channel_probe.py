@@ -364,6 +364,7 @@ def main() -> int:
     wit = {
         "probe": "edge_isospin_channel_probe",
         "q0": mp.nstr(q, 40),
+        "q0Anchor": "proton",
         "checks": {k: bool(v) for k, v in checks},
         "edge": {k: {kk: s(vv, 30) for kk, vv in row.items()} for k, row in edge.items()},
         "nine_strand_mirror": {k: {kk: s(vv, 30) for kk, vv in v.items()} for k, v in nine.items()},
@@ -373,7 +374,7 @@ def main() -> int:
         "comparison_only": {"kappa_star_MeV": "1.2084", "source": "PR #10932 diagnostic"},
         "fitted_parameters": 0,
     }
-    (HERE / "edge-isospin-channels.witness.json").write_text(json.dumps(wit, indent=1, ensure_ascii=False) + "\n")
+    (HERE / "edge-isospin-channels.witness.json").write_text(json.dumps(wit, indent=1, ensure_ascii=False, default=str) + "\n")
     return 0 if all(ok for _, ok in checks) else 1
 
 
