@@ -118,4 +118,4 @@ parameter manifold:
 - Volume Conjecture: [Kashaev–Murakami–Murakami volume conjecture](quantum-observable-universe:conj:kashaev-volume-conjecture)
 - The Bloch-group route: [Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](../mass-theory/borromean-bloch-group-element.md)
 
-**Archimedean specialisation.** Modular convergence is an archimedean statement: the estimates use $\mathrm{Im}\,\tau$ and $\exp$ over $\mathbb{R}$, so it sits on the archimedean side of the algebraic→archimedean wall.
+**Archimedean specialisation.** Modular convergence is an archimedean statement: the estimates use $\mathrm{Im}\,\tau$ and $\exp$ over $\mathbb{R}$, so it sits on the archimedean side of the wall between algebraic and archimedean statements.

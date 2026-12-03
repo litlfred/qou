@@ -5,8 +5,7 @@ its associated $L$-functions. The picture is not established. Its
 central statement is a conjecture; it is formulated with the
 quasi-coherent spectral side and with $q \mapsto q^{-1}$ as the duality,
 neither of which matches the geometric Langlands correspondence as
-proved; and its Lean carrier class has a trivial instance, so it does
-not yet encode the conjecture.
+proved; and no Lean statement encodes it.
 
 The established content of the chapter is classical: Weil's bound for
 the local zeta function of Bring's curve, the Frobenius traces of
