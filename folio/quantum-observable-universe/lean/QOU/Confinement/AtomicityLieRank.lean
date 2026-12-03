@@ -64,11 +64,11 @@ open Matrix LieAlgebra.SpecialLinear
 variable (R : Type*) [CommRing R]
 
 /-- `e = E₀₁ ∈ 𝔰𝔩₂`. -/
-noncomputable def sl2E : sl (Fin 2) R := single 0 1 (by decide) 1
+def sl2E : sl (Fin 2) R := single 0 1 (by decide) 1
 /-- `f = E₁₀ ∈ 𝔰𝔩₂`. -/
-noncomputable def sl2F : sl (Fin 2) R := single 1 0 (by decide) 1
+def sl2F : sl (Fin 2) R := single 1 0 (by decide) 1
 /-- `h = diag(1,−1) ∈ 𝔰𝔩₂`. -/
-noncomputable def sl2H : sl (Fin 2) R := singleSubSingle 0 1 1
+def sl2H : sl (Fin 2) R := singleSubSingle 0 1 1
 
 /-- **`[h,e] = 2e`** — the raising eigenvalue. -/
 theorem sl2_bracket_h_e : ⁅sl2H R, sl2E R⁆ = (2 : R) • sl2E R := by
