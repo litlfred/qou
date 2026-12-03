@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+python-flint-arb",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T03:13:51.574749+00:00",
-  "commitSha": "a7b1683c8670e25339b7cad7e3c8a53a2aafd287",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-02T22:19:29.232280+00:00",
+  "commitSha": "59448ef2bb19d33a52d058320164330e9dc15085",
   "assertions": [
     {
       "name": "fusion_engine_matches_f6b_k_le_3",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 53,
+  "durationMs": 6,
   "computation": "mtower-colour-fidelity",
   "scriptFile": "mtower_colour_fidelity.py",
-  "scriptHash": "fd5a02a649d6",
-  "scriptCommitSha": "300d51626e8b428fffdacebbe21a01bc4f354351",
+  "scriptHash": "402399eac161",
+  "scriptCommitSha": "59448ef2bb19d33a52d058320164330e9dc15085",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,15 +50,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
+    "python": "3.13.18",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
