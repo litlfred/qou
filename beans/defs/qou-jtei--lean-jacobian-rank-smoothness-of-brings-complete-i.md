@@ -1,11 +1,11 @@
 ---
 # qou-jtei
 title: 'Lean: Jacobian-rank smoothness of Bring''s complete intersection p1=p2=p3=0 in P^4 (2,3,5 invertible)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-03T13:02:43Z
-updated_at: 2026-12-03T13:17:36Z
+updated_at: 2026-12-03T13:29:05Z
 ---
 
 From the 2026-12-03 review (thread 'Vet nine-gap closure proposals'). NOT the corpus gap G2 (degree selection, qou-khmu); the external doc mislabelled it.
@@ -17,3 +17,5 @@ Scope note: this gives the polynomial Jacobian criterion only. The arithmetic ge
 Recorded in PR #10893 (audit + exact checks, 2026-12-03).
 
 2026-12-03: proved in Lean, PR #10912 (lean-direct exit 0, no sorry). Complete on merge.
+
+Merged in PR #10912 (2026-12-03).
