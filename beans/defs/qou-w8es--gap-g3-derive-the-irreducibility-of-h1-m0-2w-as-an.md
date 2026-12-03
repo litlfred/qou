@@ -9,9 +9,10 @@ tags:
     - research
     - open-derivation
 created_at: 2026-11-21T07:30:00Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-12-03T23:05:26Z
 parent: qou-6qbv
 ---
+
 Created 2026-11-21 by W9 (session_01VQDpPcjxVSqN8ELUBjiBHk). The gap was named in `docs/audits/2026-11-17-bring-foundations-trace-sites-and-genus-attack.md` §3 and had no bean.
 
 **Statement.** H¹(M0) ⊗ ℂ = 2W with W an irreducible A5-representation is an input of the genus-4 chain (`hdim` / `hχ` in the Lean). Derive it from the QOU axioms.
@@ -48,3 +49,5 @@ G3 is dropped from the genus-4 chain (S5 bound, PR #11138, does not use it). Thi
 
 ## 2026-12-03 literature pass (PR #11143)
 Irreducibility follows from the signature via Chevalley-Weil; on the S5 route G3 is Conditional on the S5 choice + existence step, not circular. Period route: A5 leaves a 1-parameter family of invariant Jacobians (arXiv:2208.13692 fn 8), so it does not rigidify. Next: formalise Chevalley-Weil for (0;2,4,5). Open; do not close.
+
+2026-12-03: Chevalley-Weil character count for (0;2,4,5) proved in Lean (ChevalleyWeilS5.lean, PR #11153, issue #11152): cwTrace = 2*chi(W x sgn) on all of S5, norm 1. Conditional on Lefschetz/Chevalley-Weil formula + Riemann existence + S5 choice. Bean stays open.
