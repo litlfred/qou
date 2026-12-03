@@ -3,7 +3,7 @@
 **Date:** 2026-12-03 · **Beans:** `qou-tcl1`, `qou-tcl3`, `qou-mbfv` · **Issue:** #11053
 **Pre-registration:** [`PREREGISTRATION.md`](../../computations/probes/np_em_unit_magnetic/PREREGISTRATION.md), commit `f0dcb9859`, before the probe.
 **Probe:** [`np_em_unit_magnetic_probe.py`](../../computations/probes/np_em_unit_magnetic/np_em_unit_magnetic_probe.py) → `.out.txt`, `.result.json`. Exact Fractions on an explicit 64-dim spin ⊗ flavour space; energies mpmath 50 dps. **12/12 preregistered checks held on the first run.**
-**Lean:** [`QOU/Nuclear/NucleonEMMagneticSign.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/NucleonEMMagneticSign.lean): `coulomb_change`, `magnetic_change`, `sm_factors`, `magnetic_opposes_coulomb`. No conjecture class: the operator forms are explicit hypotheses.
+**Lean:** [`QOU/Nuclear/NucleonEMMagneticSign.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/NucleonEMMagneticSign.lean): `coulomb_change`, `magnetic_change`, `sm_factors`, `magnetic_opposes_coulomb`. No conjecture class: the operator forms are explicit hypotheses. lean-direct exit 0, standard axioms only.
 **Builds on:** #10923 §7 (unit α·m_N), #10962 (shared cell, c-free −0.367 MeV), #11007 (c = q₀² Conditional), #10974 (self-energy, r = 1/2 → −0.5505), audit 2026-11-27-nucleon-split-scale-ratio (charge-spin factors).
 
 ## 1. The unit (U): one unit, not two
