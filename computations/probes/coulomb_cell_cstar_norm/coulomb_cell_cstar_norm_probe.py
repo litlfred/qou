@@ -46,6 +46,7 @@ checks["q4_plus_qm4_minus_trVtV"] = str(gap)
 
 mp.mp.dps = 60
 from qou_substrate.constants import q_at  # proton pin (default)
+from qou_substrate.witness import atomic_write_json
 q0 = mp.mpf(q_at(60))
 hv = q0 - 1/q0
 Gv = mp.mpf(str(sp.N(G.subs(q, sp.Float(str(q0), 60)), 60)))
@@ -64,7 +65,7 @@ for k, v in checks.items():
     print(f"{k}: {v}")
 ok = checks["P1_letter_norm_eq_q_all_signs"] and checks["P2_elliptic_at_q0"] and checks["P3_strictly_between"]
 out = pathlib.Path(__file__).with_name("coulomb-cell-cstar-norm.witness.json")
-out.write_text(json.dumps({"description": "C*-norm of one gamma-gamma vertex in H_3(q)",
+atomic_write_json(out, {"description": "C*-norm of one gamma-gamma vertex in H_3(q)",
     "q0Anchor": "proton", "dps": 60, "seminormal_sigma2": str(s2), "checks": checks,
-    "all_preregistered_pass": bool(ok)}, indent=2, ensure_ascii=False) + "\n")
+    "all_preregistered_pass": bool(ok)})
 sys.exit(0 if ok else 1)
