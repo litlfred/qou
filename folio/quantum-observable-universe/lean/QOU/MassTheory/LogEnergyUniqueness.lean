@@ -1,5 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Topology.Algebra.Module.Basic
+import Mathlib.Topology.Instances.RealVectorSpace
 
 /-!
 # The logarithm is the only continuous additive reading of a positive multiplicative trace
@@ -48,7 +48,7 @@ theorem eq_mul_log_of_mul_add {g : ℝ → ℝ}
   have hf : Continuous f :=
     hcont.comp_continuous continuous_exp (fun t => exp_pos t)
   intro x hx
-  have h := f.map_real_smul hf (log x) 1
+  have h := map_real_smul f hf (log x) 1
   simp only [smul_eq_mul, mul_one] at h
   have hx' : g x = f (log x) := by
     show g x = g (exp (log x))
