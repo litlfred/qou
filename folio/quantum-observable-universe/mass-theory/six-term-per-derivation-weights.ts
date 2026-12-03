@@ -12,7 +12,7 @@ export default conjecture({
     "prop:chirality-dual-space-derivation",
     "prop:full-pole-structure-mass-trace",
   ],
-  cites: [],
+  cites: ["ame2020", "codata2022"],
   computation: {
     engine: "python",
     script: "computations/sweeps/paper_six_term_isotope_sweep.py",

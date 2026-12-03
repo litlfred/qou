@@ -14,18 +14,20 @@
   "kind": "definition",
   "title": "$q$-Flat connection",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-q-connection",
     "papers/speculative-open-problems/blocks/def-q-local-system"
+  ],
+  "cites": [
+    "references/vanderput-reversat2007"
   ],
   "tags": [
     "geometric-langlands",
     "connection",
-    "q-deformation"
+    "q-difference"
   ],
   "defines": [
     "q-flat-connection"
   ],
-  "leanRef": "qou:QOU.QFlatConnection",
+  "leanRef": "qou:QOU.QLanglands.flat_gauge",
   "text": "q-flat-connection.md",
   "leanSource": "q-flat-connection.lean",
   "provenance": "authored"

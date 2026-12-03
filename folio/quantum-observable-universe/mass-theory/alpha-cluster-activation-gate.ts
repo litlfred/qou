@@ -28,7 +28,7 @@ export default proposition({
     ref: "qou:QOU.Mass.MilnorIndeterminacyGate.gate_open_iff_brunnian",
     validation: "not_checked",
   },
-  cites: ["milnor1954"],
+  cites: ["milnor1954", "ame2020"],
   uses: [],
   tags: [
     "binding",

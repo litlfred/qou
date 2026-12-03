@@ -14,7 +14,7 @@ Usage:
     python3 scripts/generate-accuracy-scorecard.py --self-test
 
 `--write` also emits the authors'-note content block
-`folio/quantum-observable-universe/authors-note/accuracy-dashboard.{md,ts}` from
+`folio/quantum-observable-universe/introduction/accuracy-dashboard.{md,ts}` from
 `scripts/templates/accuracy-dashboard.md.tmpl`, built from the same computed
 values; `--check` fails when that block drifts.
 """
@@ -43,8 +43,8 @@ ACCURACY_REL = "ACCURACY.md"
 README_REL = "README.md"
 QA_OUT_REL = "test/results/compute-qa/accuracy-scorecard.json"
 DASHBOARD_TEMPLATE_REL = "scripts/templates/accuracy-dashboard.md.tmpl"
-DASHBOARD_MD_REL = "folio/quantum-observable-universe/authors-note/accuracy-dashboard.md"
-DASHBOARD_TS_REL = "folio/quantum-observable-universe/authors-note/accuracy-dashboard.ts"
+DASHBOARD_MD_REL = "folio/quantum-observable-universe/introduction/accuracy-dashboard.md"
+DASHBOARD_TS_REL = "folio/quantum-observable-universe/introduction/accuracy-dashboard.ts"
 # Headline accuracy values for prose (the introduction reads them through the
 # Liquid resolver: {{ qou.computations.accuracy.accuracy-headlines.data.<key> }}).
 HEADLINES_REL = "computations/accuracy/accuracy-headlines.witness.json"
@@ -367,7 +367,7 @@ def _diag_dashboard_line(dg: dict) -> str:
 
 
 def render_all(root: Path) -> tuple[str, str, list[str]]:
-    """Render ACCURACY.md and the authors'-note accuracy-dashboard block.
+    """Render ACCURACY.md and the Introduction's accuracy-dashboard block.
 
     Both come from one pass over the same witnesses, so the dashboard can never
     quote a number the scorecard does not.
@@ -2038,13 +2038,19 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         a = _agreement(rid, pull)
         return _ref(_AGREE_WORD[a], a)
 
-    def _obs_row(label: str, key: str, places: int, rid: str, with_pull: bool = True) -> str:
+    # Each Experiment cell cites the dataset its value comes from (issue #11025):
+    # CODATA 2022 for the codata registry, PDG 2024 for particle data, AME2020 for nuclides.
+    def _src(key: str) -> str:
+        return f" \\cite{{{key}}}"
+
+    def _obs_row(label: str, key: str, places: int, rid: str, with_pull: bool = True,
+                 src: str = "codata2022") -> str:
         o = obs[key]
         frac = _m(o["rel_ppb"]) / TEN_9
         pull_v = _m(o["pull_exp"])
         pull = _sig(pull_v) if with_pull else ""
         return (
-            f"| {label} | ${_fmt_fixed(_m(o['pred']), places)}$ | ${_fmt_fixed(_m(o['exp']), places)}$ | "
+            f"| {label} | ${_fmt_fixed(_m(o['pred']), places)}$ | ${_fmt_fixed(_m(o['exp']), places)}${_src(src)} | "
             f"{_rel(frac)}{pull} | {_made(rid)} | {_agree(rid, pull_v)} |"
         )
 
@@ -2054,7 +2060,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         b_sig = _m(e["binding_energy_per_A_unc_keV"]) * mpf(z + n) / TEN_3
         pull_v = (b_pred - b_ref) / b_sig if b_sig > 0 else None
         return (
-            f"| {label} | ${_fmt_fixed(b_pred, places)}$ | ${_fmt_fixed(b_ref, places)}$ | "
+            f"| {label} | ${_fmt_fixed(b_pred, places)}$ | ${_fmt_fixed(b_ref, places)}${_src('ame2020')} | "
             f"{_pct((b_pred - b_ref) / b_ref)} | {_made(rid)} | {_agree(rid, pull_v)} |"
         )
 
@@ -2081,22 +2087,22 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     dash_rows = [
         _obs_row("Muon mass (MeV)", "m_mu_MeV", 7, "m_mu"),
         (
-            f"| Tau-to-electron mass ratio | ${_fmt_fixed(mtau_pred, 2)}$ | ${_fmt_fixed(mtau_exp_cod, 2)}$ | "
+            f"| Tau-to-electron mass ratio | ${_fmt_fixed(mtau_pred, 2)}$ | ${_fmt_fixed(mtau_exp_cod, 2)}${_src('codata2022')} | "
             f"{_rel(mtau_rel_cod)}{_sig(mtau_pull_cod)} | {_made('m_tau_over_m_e')} | {_agree('m_tau_over_m_e', mtau_pull_cod)} |"
         ),
-        _obs_row("Kaon-to-pion mass ratio", "mk_over_mpi", 7, "mk_over_mpi", with_pull=False),
+        _obs_row("Kaon-to-pion mass ratio", "mk_over_mpi", 7, "mk_over_mpi", with_pull=False, src="pdg2024"),
         _obs_row("Inverse fine-structure constant", "alpha_em_inv_form_b", 9, "alpha_form_b"),
         _obs_row("Electroweak scale (GeV)", "v_ew_GeV", 5, "v_weak"),
         (
-            f"| Nucleon axial coupling $g_A^{{(0)}}$ | ${_fmt_fixed(ga_pred, 5)}$ | ${_fmt_fixed(ga_exp, 4)}$ | "
+            f"| Nucleon axial coupling $g_A^{{(0)}}$ | ${_fmt_fixed(ga_pred, 5)}$ | ${_fmt_fixed(ga_exp, 4)}${_src('pdg2024')} | "
             f"{_rel(ga_rel)}{_sig(ga_pull)} | {_made('g_a_zero')} | {_agree('g_a_zero', ga_pull)} |"
         ),
         (
-            f"| Cabibbo matrix element $\\|V_{{ud}}\\|$ | ${_fmt_fixed(vud_pred, 5)}$ | ${_fmt_fixed(vud_exp, 5)}$ | "
+            f"| Cabibbo matrix element $\\|V_{{ud}}\\|$ | ${_fmt_fixed(vud_pred, 5)}$ | ${_fmt_fixed(vud_exp, 5)}${_src('pdg2024')} | "
             f"{_rel(vud_rel)}{_sig(vud_pull)} | {_made('v_ud_cayley')} | {_agree('v_ud_cayley', vud_pull)} |"
         ),
         (
-            f"| Free-neutron lifetime $\\tau_n^{{f_C}}$ (s) | ${_fmt_fixed(taun_bb_s, 2)}$ | ${_fmt_fixed(taun_exp_s, 1)}$ | "
+            f"| Free-neutron lifetime $\\tau_n^{{f_C}}$ (s) | ${_fmt_fixed(taun_bb_s, 2)}$ | ${_fmt_fixed(taun_exp_s, 1)}${_src('pdg2024')} | "
             f"{_rel(taun_bb_rel)}{_sig(taun_bb_pull)} | {_made('tau_n_coulomb')} | {_agree('tau_n_coulomb', taun_bb_pull)} |"
         ),
         _obs_row("Neutron mass (MeV)", "m_n_MeV", 4, "m_n", with_pull=False),
@@ -2104,17 +2110,17 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _obs_row("Neutron $\\beta$-decay $Q$-value (MeV)", "q_beta_base_MeV", 4, "q_beta_free_neutron", with_pull=False),
         (
             f"| Neutron $\\beta$-decay $Q$-value, 9-strand amplitude (MeV) | ${_fmt_fixed(n9_pred, 4)}$ | "
-            f"${_fmt_fixed(n9_exp, 4)}$ | {_pct(n9_rel, 2)} | {_made('q_beta_nine_strand')} | "
+            f"${_fmt_fixed(n9_exp, 4)}${_src('codata2022')} | {_pct(n9_rel, 2)} | {_made('q_beta_nine_strand')} | "
             f"{_agree('q_beta_nine_strand', n9_pull)} |"
         ),
         (
             f"| $\\beta^-$ decays of nuclei, 1D chain | ${n_beta_comp_exo}$ of ${n_beta_comp}$ | "
-            f"${n_beta_comp}$ of ${n_beta_comp}$ | median ${_fmt_fixed(beta_comp_med * HUNDRED, 0)}\\%$ in $Q$ | "
+            f"${n_beta_comp}$ of ${n_beta_comp}${_src('ame2020')} | median ${_fmt_fixed(beta_comp_med * HUNDRED, 0)}\\%$ in $Q$ | "
             f"{_made('hecke_1d_chain')} | {_agg([x['pull'] for x in beta_records if x['A'] >= 2])} |"
         ),
         (
             f"| $\\beta^-$ decays of nuclei, 3D $q$-tetrahedral | ${int(t3d_qb_b['exothermic'])}$ of ${t3d_qb_n}$ | "
-            f"${t3d_qb_n}$ of ${t3d_qb_n}$ | median ${_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}\\%$ in $Q$ | "
+            f"${t3d_qb_n}$ of ${t3d_qb_n}${_src('ame2020')} | median ${_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}\\%$ in $Q$ | "
             f"{_made('tetrahedral_3d_simplicial')} | {_ref('not compared', 'not-compared')} |"
         ),
         _bind_row("Deuteron binding (MeV)", b2_m3a, b2_ame, 3, "ka_rows", 1, 1),
@@ -2124,18 +2130,18 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _bind_row("Helium-4 binding (MeV)", b4_m3a, b4_ame, 2, "ka_rows", 2, 2),
         (
             f"| Helium-3–tritium Coulomb split, Watson–FCC Thomson–blob (MeV) | ${_fmt_fixed(wf_3he_cont, 4)}$ | "
-            f"${_fmt_fixed(wf_3he_ame, 4)}$ | {_pct(wf_3he_cont_rel)} | {_made('coulomb_3h_3he_watson_fcc')} | "
+            f"${_fmt_fixed(wf_3he_ame, 4)}${_src('ame2020')} | {_pct(wf_3he_cont_rel)} | {_made('coulomb_3h_3he_watson_fcc')} | "
             f"{_agree('coulomb_3h_3he_watson_fcc', wf_3he_cont_pull)} |"
         ),
         _bind_row("Iron-56 binding, 3D $q$-tetrahedral simplicial (MeV)",
                   b56_pred, b56_ame, 1, "tetrahedral_3d_simplicial", 26, 30),
         (
-            f"| Binding, all ${len(nuclide_records)}$ nuclides with $A \\ge 2$ (3D $q$-tetrahedral) | 3D simplicial | AME2020 | "
+            f"| Binding, all ${len(nuclide_records)}$ nuclides with $A \\ge 2$ (3D $q$-tetrahedral) | 3D simplicial | AME2020{_src('ame2020')} | "
             f"median ${_fmt_fixed(_median(all_b_rels) * HUNDRED, 2)}\\%$ (${_fmt_fixed(_mean(all_b_rels) * HUNDRED, 2)}\\%$ mean) | "
             f"{_made('tetrahedral_3d_simplicial')} | {_agg([x['b_pull'] for x in nuclide_records])} |"
         ),
         (
-            f"| Nuclear rest masses, all ${len(nuclide_records)}$ nuclides with $A \\ge 2$ | 3D simplicial | AME2020 | "
+            f"| Nuclear rest masses, all ${len(nuclide_records)}$ nuclides with $A \\ge 2$ | 3D simplicial | AME2020{_src('ame2020')} | "
             f"median ${_fmt_fixed(_median(all_m_rels) * HUNDRED, 3)}\\%$ (${_fmt_fixed(_mean(all_m_rels) * HUNDRED, 3)}\\%$ mean) | "
             f"{_made('nuclear_rest_mass_3d')} | {_agg([x['m_pull'] for x in nuclide_records])} |"
         ),

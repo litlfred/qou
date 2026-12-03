@@ -16,6 +16,8 @@ export default proposition({
     "dimofte-garoufalidis-2013",
     "pandey-wong-2023",
     "arxiv-2208.14188v2",
+    "ame2020",
+    "codata2022",
   ],
   computation: {
     engine: "python",

@@ -14,9 +14,9 @@ constrained by:
    $\mathfrak{E}_0$ is **derived** from $m_e$ and $q_0$; $\mathfrak{Q}_\beta$
    is a calibration cross-check ([calibration inputs](#rem:calibration-inputs)) — neither is an independent input.
 
-2. **Precision.** $m_e$ has CODATA precision $2.9 \times 10^{-10}$;
+2. **Precision.** $m_e$ has CODATA \cite{codata2022} precision $2.9 \times 10^{-10}$;
    $m_\mu/m_e$ has $2.2 \times 10^{-8}$ (limited by $m_\mu$); $m_\pi$
-   has PDG precision $\sim 2 \times 10^{-6}$. Each is among the
+   has PDG \cite{pdg2024} precision $\sim 2 \times 10^{-6}$. Each is among the
    most precisely measured quantities in its sector. In the
    Physical-Observations layer $q_0$ may instead be anchored on the
    proton ratio $m_p/m_e$ ($6 \times 10^{-11}$), the most precise

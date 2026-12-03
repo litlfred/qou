@@ -11,7 +11,7 @@
  The Markov closure of $T_w$ is then taken in $S^3$ and
  $\mathrm{Vol}_{\mathrm{hyp}}$ is computed at $\geq 50$ decimal digits
  via `hp_volume_of_link_closure(braid_word, digits=50)`; comparison to
- the AME binding energy happens *a posteriori*. A per-atom volume-match
+ the AME \cite{ame2020} binding energy happens *a posteriori*. A per-atom volume-match
  search is not an admissible derivation route, since it cannot keep the GB
  filtration and jet ordering consistent across confinement levels. Until
  the joint SDP is run, no principled ${}^{6}$Li / ${}^{7}$Li entry exists.

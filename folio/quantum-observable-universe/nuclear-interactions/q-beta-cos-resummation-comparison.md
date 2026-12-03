@@ -1,4 +1,4 @@
-This remark records the [cos-resummation](#prop:q-beta-cos-resummation) evaluated at the proton-anchored $q_0$ and compared with the CODATA value.
+This remark records the [cos-resummation](#prop:q-beta-cos-resummation) evaluated at the proton-anchored $q_0$ and compared with the CODATA \cite{codata2022} value.
 
 **Comparison with measurement at $q_0 \approx 1.1099785827513808$.** At $q_0$ one has $z = q_0^3/(q_0^2+1) \approx 0.6126880371$, $h \approx 0.2090602988$, $\alpha = (z-1)h/2 \approx -0.0404857773$, and $\cos\alpha \approx 0.9991805629$. Two bases are recorded side by side; neither is selected by its residual.
 

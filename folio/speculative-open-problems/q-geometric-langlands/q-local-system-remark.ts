@@ -3,7 +3,8 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "def:q-local-system",
   label: "rem:q-local-system",
-  title: "From monodromy to $q$-monodromy",
+  title: "$q$-Local systems as bundles on $E_q$",
   uses: ["def:q-local-system"],
-  tags: ["geometric-langlands", "monodromy"],
+  cites: ["forster1981", "vanderput-reversat2007", "sauloy2000", "birkhoff1913"],
+  tags: ["geometric-langlands", "elliptic-curve", "q-difference"],
 });

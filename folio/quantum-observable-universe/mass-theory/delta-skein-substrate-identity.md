@@ -44,7 +44,7 @@ At the aether parameter $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps) and C
 | $\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2$ at $q_0$ | $746.4179\ldots$ | aether compute |
 | $(\mathfrak{Q}_\beta + m_e)/m_e$ at $q_0$ | $2.53388\ldots$ | CAL-2 proxy $\mathfrak{Q}_\beta$ + CAL-1 |
 | $\widetilde{\Delta S}_{\mathrm{derived}}$ | $0.0033943\ldots$ | ratio |
-| $\widetilde{\Delta S}_{\mathrm{empirical}}$ | $0.0033908\ldots$ | per-baryon common-term difference implied by CODATA $m_p$, $m_n$ |
+| $\widetilde{\Delta S}_{\mathrm{empirical}}$ | $0.0033908\ldots$ | per-baryon common-term difference implied by CODATA \cite{codata2022} $m_p$, $m_n$ |
 | relative agreement | $1\,015$ ppm | — |
 
 ## Identity of the residual

@@ -1,6 +1,6 @@
 > **This is a structural/phenomenological model, not a parameter-free
 > derivation.** The cluster bindings $B(\text{cluster})$ enter at their
-> *measured* AME values (an input); the light-spectator coefficient
+> *measured* AME \cite{ame2020} values (an input); the light-spectator coefficient
 > $b = 0.78\ \mathrm{MeV}$ is calibrated empirically on three one-bond
 > composites; the gated pair coefficient $g = 2.4155\ \mathrm{MeV}$ is a guarded
 > near-match ($\approx 3b$, $-2.9\%$); the saturation count $\binom{k}{2}$ is

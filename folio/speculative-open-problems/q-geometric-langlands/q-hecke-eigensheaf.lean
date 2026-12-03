@@ -11,13 +11,11 @@ Co-located sibling for content block `def:q-hecke-eigensheaf`.
 Full formalization: `QOU/QGeometricLanglands.lean`
 -/
 
--- Re-export: QOU.QGeometricLanglands.QHeckeEigensheaf
-
 namespace QOU
 
-/-- $q$-Hecke eigensheaf -/
-def QHeckeEigensheaf   :=
-  -- Ref: [leitner2026] def:q-hecke-eigensheaf
-  trivial
+/-- Re-export of `QOU.QGeometricLanglands.QHeckeEigensheaf`, the library structure for
+    content block `def:q-hecke-eigensheaf`. (This sibling was `def QHeckeEigensheaf := trivial` until
+    issue #11011, which shadowed the real structure.) -/
+abbrev QHeckeEigensheaf := @QOU.QGeometricLanglands.QHeckeEigensheaf
 
 end QOU

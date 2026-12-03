@@ -73,7 +73,19 @@
       "graphTypologies": [
         "code"
       ],
-      "description": "Rust crates workspace: standalone scientific algebra (gs-basis) and QOU gamma-gamma / Hecke / Clarabel / witnessed-value libraries."
+      "description": "Rust crates workspace: standalone scientific algebra (gs-basis) and QOU gamma-gamma / Hecke / Clarabel / witnessed-value libraries.",
+      "coverage": {
+        "visualiser": [
+          {
+            "ref": "en/rust-api/index.html",
+            "title": "Rust API",
+            "writer": [
+              "scripts/site-step.sh"
+            ]
+          }
+        ],
+        "_visualiser_comment": "Built at publish by `scripts/site-step.sh rust-api` (never committed): rustdoc's pages for each library crate among the workspace's default members (cargo doc --no-deps --lib), and a hub (scripts/build-rust-api-site.py) listing every crate the `tools` graph registers in tool-defs/crates.json, linked to its pages or with the reason it has none. Declaring it here is what puts it on the landing: the platform lists every declared visualiser whose writer exists under 'Also on this site'. Owner, 2026-12-03: the rendered API linked from the landing as a generated thing, found from what the KG declares. A shared cat-harness Rust API visualiser, so that any layer declaring crates gets this page, is proposed upstream; this step is its first instance."
+      }
     },
     {
       "id": "tools",
@@ -474,6 +486,15 @@
         "title": "Lean vacuity and axiom audit"
       },
       {
+        "id": "lean-audits",
+        "axis": "lean",
+        "run": "bash \"${INSTANCE:-.}/scripts/qa-writer.sh\" lean-audits",
+        "writes": [
+          "lean-qa/**"
+        ],
+        "title": "Lean audits (ratchets, vacuity, axioms, conventions)"
+      },
+      {
         "id": "lean-build",
         "axis": "lean",
         "run": "bash \"${INSTANCE:-.}/scripts/qa-writer.sh\" lean-build",
@@ -491,6 +512,15 @@
           "rendering/**"
         ],
         "title": "Rendered paper"
+      },
+      {
+        "id": "block-qa",
+        "axis": "block-qa",
+        "run": "bash \"${INSTANCE:-.}/scripts/qa-writer.sh\" block-qa",
+        "writes": [
+          "block-qa/**"
+        ],
+        "title": "Per-block QA (agent reviews and scripted checks)"
       }
     ],
     "axes": [
@@ -498,7 +528,8 @@
       "lean",
       "compute",
       "domain",
-      "kg"
+      "kg",
+      "block-qa"
     ]
   },
   "_qa_comment": "The integrated QA page (cat-harness-tools scripts/qa-page.ts, schemas/sdlc/qa-axis.ts) draws one section per axis from what the writers above publish to the qa-reports branch. Each `run` is executed from the index checkout by layer-qa-publish.yml (INSTANCE=qou, QA_HOME=qou/test/results) and from qou's root by scripts/qa-publish-local.sh; scripts/qa-writer.sh resolves both. Owner decision 2026-11-24 (\"4y\").",

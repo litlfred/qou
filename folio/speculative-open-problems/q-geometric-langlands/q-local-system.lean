@@ -1,23 +1,21 @@
-import QOU.InformationTheory.QGeometricLanglands
-
+import QOU.QLanglands.QDifferenceConnection
 
 /-!
-# QOU.QLocalSystem
+# q-Local system (def:q-local-system)
 
-q-Local system: a functor from the fundamental groupoid Π₁(X) to
-Rep(G_q) with q-monodromy condition.
-
-Co-located sibling for content block `def:q-local-system`.
-Full formalization: `QOU/QGeometricLanglands.lean`
+A rank-n q-local system is a matrix `A ∈ GL_n(𝒪)`; gauge transformations act by
+`g • A = σ_q(g) A g⁻¹`. The library file `QOU/QLanglands/QDifferenceConnection.lean`
+proves this is a group action for any group with an endomorphism σ; this sibling
+restates the two action laws.
 -/
 
--- Re-export: QOU.QGeometricLanglands.QLocalSystem
+namespace QOU.QLanglands.QLocalSystem
 
-namespace QOU
+variable {G : Type*} [Group G] (σ : G →* G)
 
-/-- $q$-Local system -/
-def QLocalSystem   :=
-  -- Ref: [leitner2026] def:q-local-system
-  trivial
+theorem gauge_one_law (A : G) : gauge σ 1 A = A := gauge_one σ A
 
-end QOU
+theorem gauge_mul_law (g h A : G) :
+    gauge σ (g * h) A = gauge σ g (gauge σ h A) := gauge_mul σ g h A
+
+end QOU.QLanglands.QLocalSystem

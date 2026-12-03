@@ -20,7 +20,8 @@
     "papers/quantum-observable-universe/blocks/conj-canonical-knot-id-sdp"
   ],
   "cites": [
-    "references/wenzl1988"
+    "references/wenzl1988",
+    "references/ame2020"
   ],
   "tags": [
     "atlas",

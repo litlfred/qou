@@ -216,6 +216,15 @@ specialisation is cheap (drop the parameter); `ℝ` → generic refactor
 is much harder once downstream code accretes archimedean assumptions
 silently. When in doubt, start generic.
 
+### Pre-commit Lean ratchets (STRICT, owner 2026-12-03)
+
+Before committing any `.lean` change, run `python3 scripts/lean-qa.py --fast`.
+It fails when the tree adds a module outside `QOU/Transcendental/` that uses
+analysis, a factorial division before the archimedean layer (restate with
+Mathlib `DividedPowers I`, `hI.dpow`), gratuitous `ℝ` on the algebraic side, or
+a `QOU` namespace inside `MathlibExt`. Fix the source; never widen a baseline.
+The full table (`--all`) runs on publish; see `qou-qa-gates`.
+
 ### Pre-commit base-ring GATE (STRICT — "it compiles" is NOT the gate)
 
 `lake build` / `lean`-direct passing says **nothing** about §7c — a

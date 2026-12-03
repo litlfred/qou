@@ -15,7 +15,6 @@
   "title": "Germ-commutator of two observations equals the $q$-curvature on the loop",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-observation",
-    "papers/speculative-open-problems/blocks/def-q-flat-connection",
     "papers/quantum-observable-universe/blocks/rem-two-observer-parallelogram"
   ],
   "tags": [

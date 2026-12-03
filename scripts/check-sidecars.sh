@@ -429,20 +429,28 @@ else
 fi
 
 echo
-# Divided powers until the archimedean layer (owner, 2026-12-03; milestone qou-ifwe).
-# Ratchet: exit 1 on a NEW .lean file that divides by a factorial over a field, or a
-# baseline file whose hit count grew. Fix by restating over a CommRing with
-# `DividedPowers I` (hI.dpow); never add the file to the baseline.
+# The strict Lean ratchets (owner, 2026-12-03: "three should be LOTS of lean
+# audits"; scripts/lean-qa.py --fast). Each is a drain-only baseline, so a red
+# gate means this tree added something across a line that only drains:
+#   transcendental-boundary  analysis only inside QOU/Transcendental/
+#   divided-power            no factorial inverted before the archimedean layer;
+#                            restate over a CommRing with `DividedPowers I`
+#   base-ring                generic R, not ℝ, on the algebraic side (§7c)
+#   mathlibext-namespace     MathlibExt files carry no QOU namespace
+# Fix at the source; never widen a baseline. The full table (vacuity, axioms,
+# conventions, ...) is `python3 scripts/lean-qa.py --all`, run on publish.
 if command -v python3 >/dev/null 2>&1; then
-  dp="$(dirname "$0")/divided-power-survey.py"
-  if [ -f "$dp" ]; then
-    dp_out=$(python3 "$dp" --check 2>&1); dp_rc=$?
-    if [ "$dp_rc" -ne 0 ]; then
+  lq="$(dirname "$0")/lean-qa.py"
+  if [ -f "$lq" ]; then
+    lq_out=$(python3 "$lq" --fast 2>&1); lq_rc=$?
+    if [ "$lq_rc" -ne 0 ]; then
       action=1
-      echo "🛑 divided-power gate: factorial division before the archimedean layer."
-      printf '%s\n' "$dp_out" | sed 's/^/    /'
-    elif printf '%s\n' "$dp_out" | grep -q "^drained"; then
-      printf '%s\n' "$dp_out" | grep "^drained" | sed 's/^/  ▸ /'
+      echo "🛑 Lean ratchet gate (scripts/lean-qa.py --fast):"
+      printf '%s\n' "$lq_out" | grep "^✗" | sed 's/^/    /'
+      for g in $(printf '%s\n' "$lq_out" | awk '/^✗/{print $2}'); do
+        python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['output_head'])" \
+          "$(dirname "$0")/../test/results/lean-qa/$g.json" 2>/dev/null | tail -6 | sed "s/^/      $g: /"
+      done
     fi
   fi
 fi
@@ -597,6 +605,18 @@ if printf '%s\n' "${files[@]}" | grep -qE '\.(ts|lean)$'; then
     echo "  bibliography (folio/references/<key>.json + ORDER in folio/schema/references.ts),"
     echo "  or use a documented convention."
     printf '%s\n' "$cite_out" | grep -A1 -E '^\s+[0-9]+\s+(ts-cites|lean-ref|md-cite)' | sed 's/^/    /'
+  fi
+fi
+
+# ── Data-source citations (issue #11025) ──
+# A block naming CODATA, AME, PDG, NUBASE or ENSDF in prose must \cite the
+# evaluation it means. Advisory: --fix inserts the citation.
+mapfile -t dsblocks < <(printf '%s\n' "${files[@]}" | grep -E '^folio/.*\.(md|ts)$' || true)
+if [ "${#dsblocks[@]}" -gt 0 ]; then
+  echo
+  if ! python3 "$ROOT/scripts/data-source-cite-audit.py" --check "${dsblocks[@]}"; then
+    echo "⚠ uncited data-source mentions — run: python3 scripts/data-source-cite-audit.py --fix <files>"
+    action=1
   fi
 fi
 

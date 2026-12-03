@@ -178,7 +178,7 @@ No further parameters exist because:
 - Nuclear shell structure and magic numbers
 - Half-life predictions
 
-**Structurally predicted (verified against CODATA):**
+**Structurally predicted (verified against CODATA \cite{codata2022}):**
 - Neutron-proton splitting: $m_n - m_p$ from crossing pair
   isolation (categorical, no calibration beyond $q_0$)
 - Q-value ratios: dimensionless, from $q_0$ alone
