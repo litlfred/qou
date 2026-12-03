@@ -297,7 +297,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Carl Leitner}
-\date{2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/f4bb5e796e4d912cf713a86df6414ea5679beb93}{\texttt{f4bb5e796}})}
+\date{2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/166afb71f0e48c899127736bf00a406abbf52472}{\texttt{166afb71f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -316,7 +316,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/f4bb5e796e4d912cf713a86df6414ea5679beb93}{\texttt{f4bb5e796}})}
+{\large 2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/166afb71f0e48c899127736bf00a406abbf52472}{\texttt{166afb71f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -798,9 +798,17 @@ The aether parameter $q \in \mathbb{G}_m^{\mathrm{nt}}(k) =\allowbreak{} k^\time
   \item The obstruction classes $\kappa_n \in H^2(\mathcal{S}, \mathbb{G}_m)$ (\href{quantum-observable-universe:def:quantum-characteristic-classes}{quantum characteristic classes}) control the lifting of Frobenius--Hopf objects through the \href{quantum-observable-universe:rem:glossary-brane}{brane} tower. Their Kummer filtration (\href{quantum-observable-universe:rem:kummer-filtration-obstruction}{Kummer filtration}) isolates the arithmetic locus where $q$-flatness holds.
 \end{enumerate}
 
-These structures assemble into a $q$-deformed Geometric Langlands correspondence. This equivalence is constructed as a $\mathbb{G}_m$-family of functors. The automorphic side consists of $q$-$\mathcal{D}$-modules on the moduli of $G_q$-bundles. The spectral side consists of quasi-coherent sheaves on the moduli of $q$-local systems for the Langlands dual $\check{G}_q$. The rigid fibre functor $\tau$ (\href{quantum-observable-universe:rem:fibre-functor-rigidity}{fibre-functor rigidity}) mediates the equivalence via Tannaka--Krein reconstruction. This family is well-defined on the non-torsion locus $\mathbb{G}_m^{\mathrm{nt}}$ but degenerates at roots of unity where $[n]_q = 0$. The perpetual obstruction (\href{quantum-observable-universe:rem:kummer-filtration-obstruction}{Kummer filtration}) ensures the correspondence remains intrinsically non-torsion.
+These structures assemble into a $q$-deformed Geometric Langlands correspondence. The proposed equivalence is a $\mathbb{G}_m$-family of functors. The automorphic side consists of $q$-$\mathcal{D}$-modules on the moduli of $G_q$-bundles. The spectral side consists of quasi-coherent sheaves on the moduli of $q$-local systems for the Langlands dual $\check{G}_q$. The rigid fibre functor $\tau$ (\href{quantum-observable-universe:rem:fibre-functor-rigidity}{fibre-functor rigidity}) mediates the equivalence via Tannaka--Krein reconstruction. This family is well-defined on the non-torsion locus $\mathbb{G}_m^{\mathrm{nt}}$ but degenerates at roots of unity where $[n]_q = 0$. The perpetual obstruction (\href{quantum-observable-universe:rem:kummer-filtration-obstruction}{Kummer filtration}) ensures the correspondence remains intrinsically non-torsion.
 
-\textbf{Relation to the established correspondence.} Nothing in this chapter is a proved Langlands result, and its main statement differs from the established theory in three places. First, the quasi-coherent form of the spectral side is false already at $q = 1$: the correct target is ind-coherent sheaves with nilpotent singular support \cite{arinkin-gaitsgory2015}, and in that form the geometric Langlands conjecture has been proved \cite{gaitsgory-raskin2024-glc1}. Second, $q \mapsto q^{-1}$ is not the duality of quantum geometric Langlands, since $U_q(\mathfrak{g}) \cong\allowbreak{} U_{q^{-1}}(\mathfrak{g})$; there the level $\kappa$ is exchanged with a shifted inverse level \cite{frenkel2007}, and in the formulation of \cite{aganagic2018} two parameters are exchanged. Third, there is no moduli stack of bundles for a quantum group; in every established quantum version the group stays classical and the $\mathcal{D}$-modules are twisted. The constructions below should be read as a dictionary proposal, not as definitions of the objects they name.
+\textbf{Relation to the established correspondence.} Nothing in this chapter is a proved Langlands result, and its main statement differs from the established theory in three places:
+
+\begin{itemize}
+  \item The quasi-coherent form of the spectral side is false already at $q = 1$: the correct target is ind-coherent sheaves with nilpotent singular support \cite{arinkin-gaitsgory2015}, and in that form the geometric Langlands conjecture has been proved \cite{gaitsgory-raskin2024-glc1}.
+  \item $q \mapsto q^{-1}$ is not the duality of quantum geometric Langlands, since $U_q(\mathfrak{g}) \cong\allowbreak{} U_{q^{-1}}(\mathfrak{g})$; there the level $\kappa$ is exchanged with a shifted inverse level \cite{frenkel2007}, and in the formulation of \cite{aganagic2018} two parameters are exchanged.
+  \item There is no moduli stack of bundles for a quantum group; in every established quantum version the group stays classical and the $\mathcal{D}$-modules are twisted.
+\end{itemize}
+
+The constructions below should be read as a dictionary proposal, not as definitions of the objects they name.
 
 \section{$q$-Local systems as $q$-difference equations}
 \label{sec:q-local-systems}
@@ -987,7 +995,7 @@ The moduli stack of $q$-opers is denoted $\mathrm{Op}_{\check{G}_q}(X)$.
 
 \phantomsection\label{rem:q-oper-remark}\begin{conjecture}[{$q$-Geometric Langlands correspondence}]
   \label{conj:q-geometric-langlands}
-  \blockannot[drafted]{conj:q-geometric-langlands}{QOU.QGeometricLanglands.QGeometricLanglandsConjecture}{speculative-open-problems/q-geometric-langlands/q-gl-conjecture.md}
+  \blockannot[drafted]{conj:q-geometric-langlands}{}{speculative-open-problems/q-geometric-langlands/q-gl-conjecture.md}
   \uses{def:q-hecke-eigensheaf, def:q-langlands-dual}
 Let $(\mathbf{C}, A, \tau)$ be a \href{quantum-observable-universe:def:quantum-observable-universe}{quantum observable universe} with
 \href{quantum-observable-universe:rem:glossary-brane}{brane} curve $X$, \href{quantum-observable-universe:def:quantum-gauge-group}{quantum gauge group} $G_q$, and $q$-Langlands dual
@@ -1851,7 +1859,7 @@ volume-conjecture asymptotic on $\tilde q_0$.
   \item The Bloch-group route: \href{../mass-theory/borromean-bloch-group-element.md}{Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$}
 \end{itemize}
 
-\textbf{Archimedean specialisation.} Modular convergence is an archimedean statement: the estimates use $\mathrm{Im}\,\tau$ and $\exp$ over $\mathbb{R}$, so it sits on the archimedean side of the algebraic→archimedean wall.
+\textbf{Archimedean specialisation.} Modular convergence is an archimedean statement: the estimates use $\mathrm{Im}\,\tau$ and $\exp$ over $\mathbb{R}$, so it sits on the archimedean side of the wall between algebraic and archimedean statements.
 \end{conjecture}
 
 \phantomsection\label{sec:mutant-jones-bloch-group-preamble}
@@ -1890,8 +1898,7 @@ its associated $L$-functions. The picture is not established. Its
 central statement is a conjecture; it is formulated with the
 quasi-coherent spectral side and with $q \mapsto q^{-1}$ as the duality,
 neither of which matches the geometric Langlands correspondence as
-proved; and its Lean carrier class has a trivial instance, so it does
-not yet encode the conjecture.
+proved; and no Lean statement encodes it.
 
 The established content of the chapter is classical: Weil's bound for
 the local zeta function of Bring's curve, the Frobenius traces of
