@@ -1,13 +1,13 @@
 ---
 # qou-eggf
 title: 17 witnesses put free text in q0Anchor instead of the token; the vocabulary cannot parse it
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T04:57:50Z
-updated_at: 2026-11-29T10:24:34Z
+updated_at: 2026-12-03T13:40:00Z
 parent: qou-5vkl
 ---
 
@@ -341,3 +341,17 @@ string makes them look otherwise.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-03 — re-measured on origin/main 6e85159db: defect gone; completed (session https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw, issue #10919)
+
+Command: `python3 computations/audits/q0_anchor_consistency_audit.py` (clean origin/main `6e85159db`; the witness it rewrites was restored afterwards, nothing committed):
+
+    Q0_OK 1959 | Q0_AMBIGUOUS 24 | Q0_AMBIGUOUS_NO_REASON 11 | Q0_INDEPENDENT 345
+    Q0_INDEPENDENT_NO_REASON 6 | Q0_COMPARISON 59 | Q0_COMPARISON_NO_VALUES 7
+    Q0_ANCHOR_MISSING 1400 | Q0_VALUE_MISSING 118 | Q0_AUDIT_EXEMPT 100
+    Q0_ANCHOR_UNRECOGNISED 0 | Q0_FLIP 0
+
+Was 6 unrecognised / 1 flip on 2026-09-27. Producers: `grep -rnE "q0_anchor\s*=\s*['\"](proton \(|physical_proton|muon \(|both)"` over `computations/` and `tools/` finds only the two regression tests in `tools/qou-substrate/tests/test_q0_anchor.py` (:666, :713), which assert the warning fires. No committed witness carries `physical_proton`, `proton (`, `muon (` or `both` in `q0Anchor`. The `deltalambda/rev_*` producers that wrote the manifest key now also write `"q0Anchor": "proton"` (e.g. `rev_sqrt_n_upper_bound_probe.py:614`); those writing `"anchor": "physical_proton"` put it in a payload field, not the token. No fix needed, so no change made.
+
+Left for the owner, not changed: `qbeta-c3-muon-anchor-codata-edition-attribution.witness.json` carries `q0Anchor: ambiguous`, a bare `q0Value`, and `q0AnchorReason: "reads BOTH pins on purpose ..."`. This bean recommended `comparison` + `q0Values`. Which one is right depends on whether that probe is a deliberate proton-vs-muon comparison (exception E1 of the 2026-08-30 ruling), so it is a judgement, not a token fix.

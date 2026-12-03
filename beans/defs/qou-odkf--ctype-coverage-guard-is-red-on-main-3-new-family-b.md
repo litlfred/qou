@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T21:03:40Z
-updated_at: 2026-11-28T18:50:14Z
+updated_at: 2026-12-03T13:40:00Z
 parent: qou-5vkl
 ---
 
@@ -311,3 +311,14 @@ Claimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while
 ## 2026-11-28 — re-measured at main 8841f8959 (session_01Qmmkt91SEt3Ws59KCeuxmR); claim released
 Part E GREEN: 2 baselined (closed_form_tau_M.py::interface_factor, ::interface_census), no stale entries; InterfaceKind now includes averaged_weighted (closed_form_tau_M.py:141) and _habiro_coefficient_extract handles it (:206). Both baselines re-verified: interface_factor raises on an unknown kind; interface_census uses default weighted_labels=False.
 Guard still exits 1 with 25 failures, all outside Part E: 17 Part B (new private vocabularies), 6 Part C (probe importers whose else-branch catches both averaged kinds), 2 Part F (strict_averaged in meson/delta_freedom_buys_no_magnitude_probe::main and probes/frobenius_admissibility_diagnostic::main). New sites, not moved lines; baseline-vs-repoint per site is the owner's call. No change made.
+
+
+## 2026-12-03 — re-measured on origin/main 6e85159db; no change (session https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw, issue #10920)
+
+`python3 computations/test_ctype_consumer_coverage.py` exits 1 with **26** failures. Part E is green (`ok no family-blind equality tests (2 baselined)`), and no baseline entry is stale. The 26 are not moved line numbers, so there is no baseline to refresh:
+
+* 17 Part B: new private ctype vocabularies (e.g. `audits/braid_vs_hecke_word_audit.py`, `build_markov_trace_assembly_proton_chain.py`, `deltalambda/magnus_true_hecke_element_probe.py`, `derived_chi_catalogue_matrix_m.py`, `meson/atom_letter_colour_spectrum_probe.py`, 12 `probes/*`).
+* 6 Part C: probe importers that call `canonical_braid_crossings` and still keep a private ctype table (`probes/atom_closure_geometry_probe.py`, `atom_closure_milnor_indeterminacy_probe.py`, `milnor_mubar_vanishes_on_every_triple_probe.py`, `per_atom_braid_closure_probe.py`, `protium_fkp_hyperbolicity_probe.py`, `the_canonical_closure_is_a_chain_of_torus_links_probe.py`).
+* 3 Part F: `pn_convention='strict_averaged'` in `meson/delta_freedom_buys_no_magnitude_probe.py::main`, `probes/frobenius_admissibility_diagnostic.py::main`, `probes/hecke_dense_and_seminormal_mpfr_speedup_probe.py::main` (was 2 on 2026-11-28; the third is new).
+
+Each needs a per-site choice: repoint to the canonical vocabulary / `bring_color_weighted`, or baseline with a reason as a deliberate comparison. Owner's call (ask-owner-before-changing); left `todo`.
