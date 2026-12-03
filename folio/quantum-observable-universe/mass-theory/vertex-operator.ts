@@ -11,6 +11,7 @@ export default definition({
   ],
   uses: [
     "def:reeb-bundle",
+    "def:reeb-charge-circle",
     "def:contact-affine-chart",
     "ex:projective-line-su2",
     "rem:r-matrix-braiding",
