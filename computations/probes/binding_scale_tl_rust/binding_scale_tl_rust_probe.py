@@ -193,6 +193,12 @@ def python_mpfr_ratio(name, route, v, prec=256):
 def main():
     if not os.path.exists(BIN):
         sys.exit(f"build the engine first: {BIN} not found")
+    if "--rows-only" in sys.argv:
+        # Gates already passed and are recorded in OUT; reuse them, add new rows only.
+        with open(OUT) as fh:
+            prior = json.load(fh)
+        assert all(c.get("pass") for c in prior["checks"].values()), prior["checks"]
+        return new_rows(prior["checks"], prior["witness_reproduction"], prior.get("rows", []))
     checks = {}
     r1 = gate_r1()
     checks["R1_exact_q3/2_1024bits"] = r1
@@ -245,13 +251,16 @@ def main():
     assert checks["R2_witness_rows_1e-39"]["pass"] and checks["R3_256_vs_512_60digits"]["pass"], checks
     if "--gates-only" in sys.argv or "--quick" in sys.argv:
         return
+    new_rows(checks, r2_rows, [])
 
+
+def new_rows(checks, r2_rows, rows):
     new = sys.argv[sys.argv.index("--new") + 1].split(",") if "--new" in sys.argv else ["13C", "14C"]
     if "--with-14n" in sys.argv and "14N" not in new:
         new.append("14N")
     from codata_constants import _ame_binding_mev  # comparison only
     E0 = mp.mpf(E0_STR)
-    rows = []
+    rows = [r for r in rows if r["nucleus"] not in new]
     for name in new:
         got = rows_for([name])
         Z, N = NUCLEI[name]

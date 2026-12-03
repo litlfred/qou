@@ -28,6 +28,12 @@
   "R3_256_vs_512_60digits": {
    "min_digits": "70.91",
    "pass": true
+  },
+  "R4_12C_sequential_10x": {
+   "witness_seconds": "15575.45",
+   "rust_seconds_256": 400.24,
+   "speedup": "38.9",
+   "pass": true
   }
  },
  "witness_reproduction": [
