@@ -16,6 +16,8 @@ use rug::Float;
 
 /// Markov parameter z = q^3 / (q^2 + 1) — trace convention D
 /// (SU(2)/Temperley-Lieb). Convention C excised 2026-08-09.
+///
+/// lean-ref: qou:QOU.MathlibExt.MarkovBondRule.markovZ computes
 #[pyfunction]
 fn markov_z(q: f64) -> f64 {
     gram::markov_z(q)

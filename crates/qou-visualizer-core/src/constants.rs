@@ -159,6 +159,8 @@ pub fn hecke_h(q: f64) -> f64 {
 }
 
 /// Convention-D Markov trace weight `z_D = q^3 / (q^2 + 1)`.
+///
+/// lean-ref: qou:QOU.MathlibExt.MarkovBondRule.markovZ computes
 #[inline]
 pub fn markov_z_d(q: f64) -> f64 {
     let q2 = q * q;
