@@ -25,7 +25,7 @@ $$
 
 At low strata ($k \leq 3$), the restricted Frobenius integral routes through distinct hyperbolic-knot ideals. At deep strata ($k \geq 4$), specific knot identities evaporate. The surviving residue isolates the universal Frobenius co-Casimir tail, dependent solely on the block weight topology.
 
-**On the choice of weight family.** The functional was formerly defined against $\dim_q^2 V_\lambda/[n]_q!$. The replacement is not a change of normalisation: the two weights differ by up to a factor $1831$ per partition at $n = 9$, which is $A = 3$. Three properties distinguish the Molien weight.
+**On the choice of weight family.** The Molien weight is not a renormalisation of $\dim_q^2 V_\lambda/[n]_q!$: the two weights differ by up to a factor $1831$ per partition at $n = 9$, which is $A = 3$. Three properties distinguish the Molien weight.
 
 **Three distinct objects carry the name "Molien", and only the first two enter here.** (i) The *fake-degree identity* $\sum_\lambda f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda) = [n]_q!$. (ii) The *Molien weight* $f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda)/[n]_q!$, the measure that identity normalises. (iii) The two-variable *Molien series* $M_\nu(u,t)$ attached to the Jones–Markov traces at $n = 3$ and $n = 4$, a generating function and not a weight on partitions.
 
