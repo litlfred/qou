@@ -40,12 +40,12 @@
   {
    "slug": "muon",
    "term": "muon",
-   "definedBy": null
+   "definedBy": "def:muon"
   },
   {
    "slug": "tau-lepton",
    "term": "tau lepton",
-   "definedBy": null
+   "definedBy": "def:tau-lepton"
   },
   {
    "slug": "neutrino",
@@ -55,7 +55,7 @@
   {
    "slug": "lepton",
    "term": "lepton",
-   "definedBy": null
+   "definedBy": "def:lepton"
   },
   {
    "slug": "proton",
@@ -78,7 +78,7 @@
    "aliases": [
     "antiquark"
    ],
-   "definedBy": null
+   "definedBy": "def:quark"
   },
   {
    "slug": "up-quark",
@@ -93,22 +93,22 @@
   {
    "slug": "strange-quark",
    "term": "strange quark",
-   "definedBy": null
+   "definedBy": "def:strange-quark"
   },
   {
    "slug": "gluon",
    "term": "gluon",
-   "definedBy": null
+   "definedBy": "def:gluon"
   },
   {
    "slug": "pion",
    "term": "pion",
-   "definedBy": null
+   "definedBy": "def:pion"
   },
   {
    "slug": "kaon",
    "term": "kaon",
-   "definedBy": null
+   "definedBy": "def:kaon"
   },
   {
    "slug": "meson",
@@ -128,17 +128,17 @@
   {
    "slug": "w-boson",
    "term": "W boson",
-   "definedBy": null
+   "definedBy": "def:w-boson"
   },
   {
    "slug": "z-boson",
    "term": "Z boson",
-   "definedBy": null
+   "definedBy": "def:z-boson"
   },
   {
    "slug": "higgs-boson",
    "term": "Higgs boson",
-   "definedBy": null
+   "definedBy": "def:higgs-boson"
   },
   {
    "slug": "fermion",
@@ -153,7 +153,7 @@
   {
    "slug": "antiparticle",
    "term": "antiparticle",
-   "definedBy": null
+   "definedBy": "def:antiparticle"
   },
   {
    "slug": "nucleus",
@@ -166,22 +166,22 @@
   {
    "slug": "deuteron",
    "term": "deuteron",
-   "definedBy": null
+   "definedBy": "def:deuteron"
   },
   {
    "slug": "triton",
    "term": "triton",
-   "definedBy": null
+   "definedBy": "def:triton"
   },
   {
    "slug": "helion",
    "term": "helion",
-   "definedBy": null
+   "definedBy": "def:helion"
   },
   {
    "slug": "alpha-particle",
    "term": "alpha particle",
-   "definedBy": null
+   "definedBy": "def:alpha-particle"
   },
   {
    "slug": "atom",
@@ -196,7 +196,7 @@
   {
    "slug": "graviton",
    "term": "graviton",
-   "definedBy": null
+   "definedBy": "def:graviton"
   }
  ],
  "links": {
