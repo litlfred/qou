@@ -1,4 +1,6 @@
 {
+ "q0Anchor": "proton",
+ "q0AnchorReason": "evaluates <p|E|p> at the proton pin Q_50_DIGIT_STR",
  "preregistration": "PREREGISTRATION_H_provisional_channel_split.md",
  "target_GM_over_GA": "1.0522305744294980787",
  "results": {

@@ -107,6 +107,6 @@ for label, s in (("q=1", sp.Integer(1)), ("q^(1/2)=21/20", sp.Rational(21, 20)))
     out[label] = res
 k = "q=1"
 check("q=1: joint odd part vanishes on p (prediction: mirror-odd is O(h))", out[k]["p_joint_odd_part"] == "0")
-json.dump({"preregistration": "PREREGISTRATION_G_axial_edge.md", "results": out, "checks": checks},
-          open("axial-edge.witness.json", "w"), indent=1)
+json.dump({"q0Anchor": "independent", "q0AnchorReason": "exact sympy at q = 1 and q^(1/2) = 21/20 only; reads no numeric q0", "preregistration": "PREREGISTRATION_G_axial_edge.md", "results": out, "checks": checks},
+          open("axial-edge.witness.json", "w"), indent=1, default=str)
 print(f"{sum(c['pass'] for c in checks)}/{len(checks)}")
