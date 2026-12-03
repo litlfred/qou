@@ -1,4 +1,4 @@
-**1365** indexed entries across 7 categories.
+**1366** indexed entries across 7 categories.
 
 ## Definitions
 
@@ -266,6 +266,7 @@
 | [def:antiparticle](#def:antiparticle) | Antiparticle | Ch 8 | `QOU.StandardModel.Particles.antiparticle` |
 | [def:deuteron](#def:deuteron) | Deuteron | Ch 8 | `QOU.StandardModel.Particles.deuteron` |
 | [def:gluon](#def:gluon) | Gluon | Ch 8 | `QOU.StandardModel.Particles.IsGluon` |
+| [def:graviton](#def:graviton) | Graviton (conjectural) | Ch 8 | `QOU.StandardModel.Particles.IsGraviton` |
 | [def:helion](#def:helion) | Helion | Ch 8 | `QOU.StandardModel.Particles.helion` |
 | [def:higgs-boson](#def:higgs-boson) | Higgs boson | Ch 8 | `QOU.StandardModel.Particles.higgsBosonWord` |
 | [def:kaon](#def:kaon) | Kaon | Ch 8 | `QOU.StandardModel.Particles.kaonPlus` |
