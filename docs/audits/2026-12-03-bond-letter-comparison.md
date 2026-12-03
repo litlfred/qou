@@ -147,7 +147,7 @@ and on a 40-point grid of (1, q₀] (grid is numeric evidence, not a proof).
 
 - P1 and P2 held. Every non-trivial passer at q₀ is window type: either it fails at q = 1
   (minimum −1), or it passes at q = 1 with minimum 0 and dips negative just above 1 (grid minimum
-  −0.0013 to −0.0044). This is the same pattern as ≤ 6 vertices (2026-11-29 audit, open item 4).
+  −0.0013 to −0.0054). This is the same pattern as ≤ 6 vertices (2026-11-29 audit, open item 4).
 - So under "junction-only + non-trivial + passes reading 3 at q₀ + fewest vertices", B10 and its
   reverse (6 vertices) are still selected; nothing shorter or cleaner exists up to 8.
 - Under "passes reading 3 on the whole interval (1, q₀]" the selection is **empty** up to 8 vertices.
