@@ -211,8 +211,8 @@ def main() -> int:
         "G2_classical_SU6": {"fermi": str(fermi), "g_A_SU6": str(gt)},
         "G3_braid_eigenvalues_on_spin_flavour_pairs": {k: {"expr": v, "at_q0": ev(v)} for k, v in eig.items()},
     }
-    WITNESS.write_text(json.dumps(out, indent=2) + "\n")
-    print(json.dumps(out, indent=1))
+    WITNESS.write_text(json.dumps(out, indent=2, default=str) + "\n")
+    print(json.dumps(out, indent=1, default=str))
     return 0
 
 
