@@ -79,10 +79,53 @@ The MeV scale multiplies slot 1 by the closed form `q·M₁(q⁻¹) = Σ_k k² q
 - One-body nucleon operators (μ ratio, g_A operator form): proved level independent (#10977). Mirror conjugation terms vanish on T-fixed states (#10977).
 - Markov traces of a single nucleon word (free-neutron T³ split): level independent by the Markov property.
 
-## 4. What is not decided here
+## 4. What the owner decided (2026-12-03)
 
-- Which zero point is right (the n = 3 nucleon or the split union at n = 3A). The level-consistent one is the split union; adopting it changes the table and needs the owner.
-- Whether the face and tetrahedron weights should be replaced by the full word. They cannot be for A ≥ 5 until the engine scales.
-- The /3 in the nuclear β⁻ rows. A 3-strand version needs quark-level letters, which is a modelling choice.
+The owner chose option B on the decision card: measure the binding against the
+bond-free word on 3A strands, and use the full 9/12-strand word for A = 3, 4.
+A ≥ 5 keeps the graph weights until the engine scales, so there is a seam
+between A = 4 and A = 5. The /3 in the nuclear β⁻ rows is not touched.
 
-Nothing in ACCURACY.md, any content block or any Lean file is changed by this audit.
+## 5. What option B changes in the binding table
+
+Baseline = the unmodified producer re-run on the same tree (merged main), not
+the committed witness, which was older than the current mass-table witness and
+already failed its own "3D beats the 1D column" assertion when re-run. The
+middle column is the zero-point change alone (`--graph-a34 --dry-run`), for
+comparison. AME2020 is the comparison only; nothing was tuned.
+
+| quantity | baseline | zero point only | option B (pushed) |
+|---|---|---|---|
+| b_pair (MeV) | 2.2783 | 2.2838 | 2.2838 |
+| like/pn edge weight | 0.7881 | 1.1523 | 1.1523 |
+| ²H | +2.41 % | +2.66 % | +2.66 % |
+| ³H | +7.67 % | +17.7 % | −15.0 % |
+| ⁴He | −4.35 % | +1.76 % | −47.0 % |
+| ¹²C | −10.6 % | −5.45 % | −5.45 % |
+| ²⁰⁸Pb | −3.73 % | +3.05 % | +3.05 % |
+| 2542 rows, β-gap mean / median | 6.12 % / 5.88 % | 4.48 % / 3.61 % | 4.48 % / 3.61 % |
+| 2542 rows, Casimir mean / median | 5.51 % / 4.79 % | 7.60 % / 5.74 % | 7.60 % / 5.74 % |
+| Q_β⁻ 1009, exothermic / median error | 1002 / 59.9 % | 1002 / 60.5 % | 1002 / 60.5 % |
+| Q_α 1051, exothermic (smooth) | 251 | 233 | **0** |
+| Q_α median predicted Q | −4.56 MeV | −4.25 MeV | −18.05 MeV |
+| fusion, exothermic of 12 | 11 | 11 | 8 |
+
+The bulk changes come from the zero point (the like/pn weight moves from 0.79 to
+1.15). Option B's extra step only changes A = 3, 4, but ⁴He enters every Q_α and
+most fusion Q-values. Every Q_α then subtracts a full-word ⁴He (15.0 MeV) from
+heavy nuclei scored with graph weights. That is the one-level/full-word mixing
+this audit is about, now across the A = 4/5 seam, and it removes all 251
+exothermic α signs. The full-word A = 3, 4 values are not the cause of the bulk
+improvement, and they are 15 % and 47 % low on their own.
+
+Full-word spread (bond-only Markov ratio over K₂): K₃ over 3.1570, under 3.1609;
+K₄ D+D over 6.6340, under 6.6356, ³H+p route 6.6278. The routes agree to 0.1 %,
+so the low values are not a route artefact.
+
+Nothing in any content block or Lean file is changed. ACCURACY.md is regenerated
+from the witness.
+
+`strand_level_audit_probe.py`'s T2 reads b_pair from the live table witness. The
+committed `result.json` is the preregistered run on the old witness. A rerun
+after this change gives ³H 7.21 MeV and ⁴He 15.00 MeV (b_pair 2.2838 instead
+of 2.2783). Only the output encoding of that script changed here.
