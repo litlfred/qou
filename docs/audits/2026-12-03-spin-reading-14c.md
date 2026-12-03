@@ -67,3 +67,10 @@ sector then reaches a residual of at most 8.0e-32, and P3 passes. All four predi
   isospin sign; spin alone has the wrong spin sign beyond the s-shell. In this site model **no
   assignment of the V(2)³ letter to a label gives both signs right**. A letter with an order-h⁰
   exchange, or a spatial shell structure, is still needed.
+
+## 4. Ruling
+
+Owner card answer (2026-12-03 ~22:41Z): *"Record the negative (default)"*. The spin reading is recorded
+here as a negative reading. The letter stays V(2)³ read on flavour, and gap A stays open: it needs a bond
+letter with an exchange at order h⁰. The spatial p-shell test (option B) was not run and is kept as an
+alternative in a bean.

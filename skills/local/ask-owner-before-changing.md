@@ -61,6 +61,16 @@ convention) — so it proceeded without asking. Rewriting the *other* 29
 classical-convention files found by the same audit does **not** qualify: it needs
 a per-file basis determination, and it waits.
 
+### Getting rid of content: the Recycle Bin (owner, 2026-12-03)
+
+Removing content is never an exemption. The default for anything old,
+superseded or probably unusable is to **move it to fsh-guts, the Recycle Bin**
+(`scripts/retire-to-fsh-guts.sh`), never to delete it, and no agent deletes
+anything from a KG without the owner's explicit consent in their own words.
+Every older "excise", "drain", "remove" or "purge" instruction in this
+repository now means "move to the bin". Skill:
+[`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md).
+
 ### Interaction with the rest of this document
 
 - The **ALWAYS-PR** authorisation (branch, commit, push, open the PR) is

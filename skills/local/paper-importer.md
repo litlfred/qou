@@ -32,9 +32,13 @@ allowed-tools: Read Write Edit Bash Grep Glob Agent WebFetch
 > copyrighted `.pdf` binaries are **not** committed to `library/` in the public
 > repository. After local extraction (`structure.json`, `manifest.jsonld` with its summary `narrative`,
 > `sections/*.md`, `ocr/`, `candidates.json`, `blocks/*.jsonld`), remove the
-> third-party `.pdf` binary (`git rm` if tracked) before opening a PR while
+> third-party `.pdf` binary (`git rm` if tracked) before opening a PR, while
 > keeping 100% of the derived `library/<paper-id>/` metadata, summaries, and
-> sections intact. **Exception:** works authored or co-authored by Frederick
+> sections intact. The Recycle Bin is in the same repository, so such a PDF
+> does not go there; a tracked one is deleted only under an owner consent
+> entry in `docs/coordination/deletion-consent.json` (owner, 2026-12-03,
+> [`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md)). A PDF that was never
+> committed is not a KG deletion. **Exception:** works authored or co-authored by Frederick
 > Leitner (**Leitner**, **Leitner–Pawloski**, **Foth–Leitner** — e.g.
 > `library/arxiv-math-0104104v3/0104104v3.pdf`,
 > `library/arxiv-math-0409565v2/0409565v2.pdf`, and

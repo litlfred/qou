@@ -306,6 +306,27 @@ author approval per the skill's §3 "Apply mechanical fixes").
 Prior to that, banners lived in prose; the migration is gradual —
 new authoring should use `authorNotes` from the start.
 
+## Highlighting key results (owner, 2026-12-03) — STRICT
+
+- **Key results are named in the chapter introduction.** Tag a chapter's key
+  results `key-result` in their `.ts` manifest and link each from the
+  chapter's introduction block (the first block of the chapter manifest's
+  first section) with `[text](#<label>)`.
+- **A classical recovery gets a remark.** Where a result derives or recovers a
+  classical formula (for example q₀² acting as a spring constant in all but
+  name), write a `remark` tagged `classical-recovery` whose `interprets` names
+  the result, saying which classical formula is recovered and in what sense.
+  Classical recoveries count as key results: the chapter intro links the remark
+  or the result it interprets.
+- **Checked** by
+  [`scripts/chapter-intro-highlight-check.py`](../../scripts/chapter-intro-highlight-check.py)
+  (in `scripts/check-sidecars.sh`): a tagged block not linked from its chapter
+  intro, a `classical-recovery` tag on a non-remark, or a recovery remark with
+  no `interprets` is a finding.
+- Tagging existing results and rewriting intros is a content change; put the
+  proposed list to the owner first
+  ([`ask-owner-before-changing`](ask-owner-before-changing.md)).
+
 ## Content-object architecture
 
 Content is organized as **atomic knowledge units** — each definition,
