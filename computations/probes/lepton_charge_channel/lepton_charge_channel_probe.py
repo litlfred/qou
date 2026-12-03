@@ -112,8 +112,13 @@ out["post_registration_commutes_with_e"] = post
 print("commutes with e (post-registration):", post)
 
 # orientation only (not a conclusion): value at proton pin
-q0 = sp.Rational("1.1099785827513808")
+import os as _os
+sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../../../tools/qou-substrate/python"))
+from qou_substrate.constants import Q_50_DIGIT_STR
+q0 = sp.Rational(Q_50_DIGIT_STR)  # proton pin, 50 digits
 out["orientation_at_proton_q0_not_compared"] = {n: str(sp.N(sp.sympify(r["a"]).subs(q, q0), 15)) for n, r in res.items() if r["a"] != "None"}
 out["checks"] = [{"name": n, "pass": ok, "detail": d} for n, ok, d in checks]
-json.dump(out, open("lepton-charge-channel.witness.json", "w"), indent=1)
+out["q0Anchor"] = "proton"
+out["q0AnchorReason"] = "orientation values evaluated at the proton pin Q_50_DIGIT_STR (reported, not compared)"
+json.dump(out, open("lepton-charge-channel.witness.json", "w"), indent=1, default=str)
 print(f"{sum(ok for _, ok, _ in checks)}/{len(checks)} checks pass (FAIL on a prediction is a recorded outcome)")

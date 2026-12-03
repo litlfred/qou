@@ -1,4 +1,6 @@
 {
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy at q^(1/2) = 21/20 only; reads no numeric q0",
  "preregistration": "PREREGISTRATION_C_whole_tower.md",
  "q_half": "21/20",
  "results": {

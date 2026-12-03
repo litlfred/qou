@@ -1,4 +1,6 @@
 {
+ "q0Anchor": "independent",
+ "q0AnchorReason": "symbolic q only; reads no numeric q0",
  "preregistration": "PREREGISTRATION_B_more_words.md",
  "results": {
   "n3_electron_photon01": {

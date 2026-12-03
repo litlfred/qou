@@ -1,4 +1,6 @@
 {
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy at q = 1 and q^(1/2) = 21/20 only; reads no numeric q0",
  "preregistration": "PREREGISTRATION_F_braid_mixing.md",
  "results": {
   "q=1": {

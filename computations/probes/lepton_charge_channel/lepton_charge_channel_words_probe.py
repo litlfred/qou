@@ -124,6 +124,6 @@ check("P2_electron_n4_V01_F2_nonzero", not isz(res["n4_electron_photon01"]["V"][
 p3 = all(not isz(v["F2"]) for key, r in res.items() for cn, v in r.items() if cn != "V")
 check("P3_single_letters_always_noncentral", p3)
 
-json.dump({"preregistration": "PREREGISTRATION_B_more_words.md", "results": res, "checks": checks},
-          open("lepton-charge-channel-words.witness.json", "w"), indent=1)
+json.dump({"q0Anchor": "independent", "q0AnchorReason": "symbolic q only; reads no numeric q0", "preregistration": "PREREGISTRATION_B_more_words.md", "results": res, "checks": checks},
+          open("lepton-charge-channel-words.witness.json", "w"), indent=1, default=str)
 print(f"{sum(c['pass'] for c in checks)}/{len(checks)} (a FAIL on a P-check is a recorded outcome)")

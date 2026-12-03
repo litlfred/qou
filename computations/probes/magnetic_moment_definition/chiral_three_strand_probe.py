@@ -6,7 +6,7 @@ qcg_state_derivation_probe.py (#10937). mpmath 50 dps throughout; p is built in 
 s = q^(1/2) and evaluated. The projection is computed on the weight (+1,+1) subspace (9-dim),
 which every T_i preserves and which contains p.
 """
-import json
+import json, sys
 import sympy as sp
 from functools import reduce
 from mpmath import mp, mpf, matrix, sqrt as msqrt
@@ -125,7 +125,10 @@ def run(sval):
     return out
 
 
-q0 = mpf("1.1099785827513808")
+import os as _os
+sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../../../tools/qou-substrate/python"))
+from qou_substrate.constants import Q_50_DIGIT_STR
+q0 = mpf(Q_50_DIGIT_STR)  # proton pin, 50 digits
 d = ((q0**3 - q0**-3)/(q0 - 1/q0)) / (q0 + 1/q0)**2
 MU_R = mpf("2.79284734463") / mpf("-1.91304276")
 GA = mpf("1.2754")
@@ -138,7 +141,7 @@ def check(name, ok, detail=""):
     print(("PASS " if ok else "FAIL ") + name, detail)
 
 for label, sval in (("q=1", sp.Integer(1)), ("q^(1/2)=21/20", sp.Rational(21, 20)),
-                    ("q0 proton", sp.sqrt(sp.Float("1.1099785827513808", 70)))):
+                    ("q0 proton", sp.sqrt(sp.Float(Q_50_DIGIT_STR, 70)))):
     r = run(sval)
     res[label] = {k: (mp.nstr(v, 20) if not isinstance(v, dict) else
                       {kk: mp.nstr(vv, 20) if not isinstance(vv, int) else vv for kk, vv in v.items()})
@@ -166,6 +169,6 @@ for label, sval in (("q=1", sp.Integer(1)), ("q^(1/2)=21/20", sp.Rational(21, 20
         print("primary:", res["primary_axial_chiral_magnetic_mirror"])
         print("secondary:", res["secondary_both_chiral"])
 
-json.dump({"preregistration": "PREREGISTRATION_E_chiral_three_strand.md", "results": res,
-           "checks": checks}, open("chiral-three-strand.witness.json", "w"), indent=1)
+json.dump({"q0Anchor": "proton", "q0AnchorReason": "evaluates the chiral projection at the proton pin (Q_50_DIGIT_STR); q = 1 and 21/20 rows are exact", "preregistration": "PREREGISTRATION_E_chiral_three_strand.md", "results": res,
+           "checks": checks}, open("chiral-three-strand.witness.json", "w"), indent=1, default=str)
 print(f"{sum(c['pass'] for c in checks)}/{len(checks)}")

@@ -141,5 +141,7 @@
    "pass": true,
    "detail": ""
   }
- ]
+ ],
+ "q0Anchor": "proton",
+ "q0AnchorReason": "orientation values evaluated at the proton pin Q_50_DIGIT_STR (reported, not compared)"
 }

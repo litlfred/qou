@@ -32,7 +32,7 @@ def ads(n):
     }
 
 a3 = ads(3)
-out = {"preregistration": "PREREGISTRATION_C_whole_tower.md", "q_half": "21/20", "results": {}}
+out = {"q0Anchor": "independent", "q0AnchorReason": "exact sympy at q^(1/2) = 21/20 only; reads no numeric q0", "preregistration": "PREREGISTRATION_C_whole_tower.md", "q_half": "21/20", "results": {}}
 allok = True
 for n in (4, 5):
     an = ads(n); I = sp.eye(2**(n-3)); bad = 0; tested = 0
@@ -49,5 +49,5 @@ for n in (4, 5):
 
 out["conclusion"] = ("rank-one parts of the nucleon operators are level-independent; S', G', "
                      "mu_p/mu_n and g_A equal probe A at n = 4, 5" if allok else "identity fails; see mismatches")
-json.dump(out, open("tower-moment.witness.json", "w"), indent=1)
+json.dump(out, open("tower-moment.witness.json", "w"), indent=1, default=str)
 sys.exit(0 if allok else 1)

@@ -63,7 +63,7 @@ for w in words:
 # the two-body pieces themselves are nonzero operators (so the vanishing is on p, not trivial)
 M2 = T['T1']*Gop*Ti['T1'] - Gop
 check("two_body_piece_nonzero_operator", M2 != sp.zeros(64))
-json.dump({"preregistration": "PREREGISTRATION_D_two_body.md", "q_half": "21/20",
+json.dump({"q0Anchor": "independent", "q0AnchorReason": "exact sympy at q^(1/2) = 21/20 only; reads no numeric q0", "preregistration": "PREREGISTRATION_D_two_body.md", "q_half": "21/20",
            "S_one_body": str(S0), "G_one_body": str(G0), "conjugations": res, "checks": checks},
-          open("two-body-moment.witness.json", "w"), indent=1)
+          open("two-body-moment.witness.json", "w"), indent=1, default=str)
 print(f"{sum(c['pass'] for c in checks)}/{len(checks)}")
