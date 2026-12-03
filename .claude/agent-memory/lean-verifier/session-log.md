@@ -586,3 +586,16 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
   (`x / 2 = 0` there). Machine-checked counterexample at ZMod 2 (needs `import Mathlib.Algebra.Field.ZMod`; `decide` gets stuck
   on field division, so use `norm_num [h2, h4]` + `rw [h4, div_zero]`). Fixing it needs `[CharZero K]`, which is a statement change.
 - STABLE: `#print axioms` on a scratch copy works with `ELAN_TOOLCHAIN=leanprover/lean4:v4.24.0` from a scratchpad cwd.
+
+## 2026-12-03 — fresh container, NucleonMagneticMoment.lean (branch claude/project-thread-e35kzd)
+
+- STABLE: no elan, no `zstd`, no apt. Toolchain = GitHub release `lean-4.24.0-linux.tar.zst`
+  (460 MB) decompressed with `pip install zstandard` + `ZstdDecompressor().copy_stream` piped
+  into `tar -x -C ~/.elan/toolchains/leanprover--lean4---v4.24.0 --strip-components=1`.
+  `scripts/lean-direct-env.sh` needs only that dir (no elan binary).
+- Restore: branch `cat/folio-assistant-sci/lake-cache/qou-v4-24-0` head `7c61a1ba876`, 24 parts,
+  throwaway-repo fetch 2m18s, streamed into tar (PIPESTATUS 0 0). Disk 16G -> 26G used.
+- autoImplicit control re-run: bare exit 0 / flagged exit 1 (still live).
+- TRAP (authoring, v4.24.0 field_simp): goal `G = (6G/(1-3G)) / (3*(2/(1-3G)))` — `field_simp; ring`
+  leaves `G*6 = G*(1-G*3)⁻¹*6 - …` (field_simp did not clear the nested inverse). Fix:
+  `rw [eq_div_iff (mul_ne_zero three_ne_zero (div_ne_zero two_ne_zero h))]` first, then `field_simp; ring`.
