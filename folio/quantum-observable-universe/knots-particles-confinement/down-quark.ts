@@ -11,6 +11,7 @@ export default definition({
   uses: ["def:up-quark", "def:coulomb-charge"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The reversal is an exact mirror, and `QOU.Archimedean.quark_crossing_asymmetry` formalizes it: the two orientations differ by a sign." },
+    { kind: "refined-framing", date: "2026-12-03", body: "Owner ruling (issue #11023, option A, two markers): up and down share a positive crossing and differ in the strand weight T3. Crossing reversal is the antiparticle map. The Lean theorem `quark_crossing_asymmetry` is replaced by `quark_same_orientation` and `quark_isospin_asymmetry`." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): See `QOU.Braiding.mirror_odd_neutral_neutron_forces_zero`." },
   ],
 });
