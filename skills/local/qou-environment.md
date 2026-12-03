@@ -105,7 +105,7 @@ orphan branch — ≈2 min vs a 30–60 min from-source build.** A full build is
 preserved on `lake-cache/qou-v4-24-0` (slug matches `cat lean-toolchain`).
 Only if the restore misses do Steps 1–3 (source clone + from-source build) —
 and **SEED the cache branch afterwards**. Full slug/seed rules:
-[`lean-environment-setup.md` §"PRESERVE THE BUILD"](../../.claude/skills/local/lean-environment-setup.md).
+[`lean-environment-setup.md` §"PRESERVE THE BUILD"](lean-environment-setup.md).
 
 ```bash
 # Step 0 (FASTEST — try before Steps 1–3): restore prebuilt oleans from the
@@ -246,7 +246,7 @@ git config --global url."file:///home/user/mathlib4".insteadOf \
 ```
 
 This is also documented in
-[`.claude/skills/local/lean-environment-setup.md` §"Mathlib cache 403 fallback"](../../.claude/skills/local/lean-environment-setup.md#mathlib-cache-403-fallback-proven-workaround-2026-06-03).
+[`.claude/skills/local/lean-environment-setup.md` §"Mathlib cache 403 fallback"](lean-environment-setup.md#mathlib-cache-403-fallback-proven-workaround-2026-06-03).
 Don't iterate Lean proofs blind when the LSP is cold — establish
 LSP feedback first, then iterate against real diagnostics.
 
@@ -261,7 +261,7 @@ checks, sorry-free). The Mathlib oleans **are reachable** — they ship on
 is ~2 min vs a 40-min `lake build` storm. If a stray `lake build` already
 dropped the olean count (`find .lake/packages/mathlib -name '*.olean' | wc -l` ≪ 2919),
 re-restore the cache branch before `lean`-direct. Full recipe + recovery:
-[`lean-environment-setup.md` §"VERIFY a single file with lean-direct"](../../.claude/skills/local/lean-environment-setup.md#verify-a-single-file-with-lean-direct).
+[`lean-environment-setup.md` §"VERIFY a single file with lean-direct"](lean-environment-setup.md#verify-a-single-file-with-lean-direct).
 
 > **🛑 A BARE `lean` IS A WEAKER CHECK THAN `lake build` — pass
 > `-DautoImplicit=false` (measured 2026-09-05, bean `qou-56qy`).** `lean`
@@ -448,7 +448,7 @@ re-restore the cache branch before `lean`-direct. Full recipe + recovery:
 > AGENTS.md docs/` (a generalisation of the corpus-grep / formalize-first
 > disciplines: check what's known before declaring a capability unavailable),
 > then **delegate the long install to a background sub-agent** per
-> [`lean-environment-setup.md` §"Delegate the install to a sub-agent"](../../.claude/skills/local/lean-environment-setup.md)
+> [`lean-environment-setup.md` §"Delegate the install to a sub-agent"](lean-environment-setup.md)
 > so the main task isn't blocked. Only after the documented workarounds hit a
 > *hard* network block may you fall back to a rigorous hand-audit — and then
 > say so explicitly.

@@ -7,9 +7,20 @@ comparison only.
 """
 import itertools
 import mpmath as mp
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3]))  # computations/
+import _path_bridge  # noqa: E402, F401
+from q_parameter import Q_MP  # noqa: E402
+from codata_constants import (  # noqa: E402
+    AME_B_DEUTERON_MEV_VALIDATION,
+    AME_B_TRITIUM_MEV_VALIDATION,
+    AME_B_HE3_MEV_VALIDATION,
+    AME_B_HE4_MEV_VALIDATION,
+)
 
 mp.mp.dps = 50
-q = mp.mpf("1.109978582751380807591669")
+q = +Q_MP  # proton pin, rounded to mp.dps
 h = q - 1 / q
 m2 = q + 1 / q - 2
 
@@ -40,7 +51,7 @@ def B(A, s, c, faces=True):
     lam = [ev[i] for i in range(ev.rows)]
     return mp.fsum(f(s + c * l) - f(s) for l in lam), [mp.nstr(l, 8) for l in lam]
 
-AME = {"2H": mp.mpf("2.224566"), "3H": mp.mpf("8.481798"), "4He": mp.mpf("28.295673")}
+AME = {"2H": AME_B_DEUTERON_MEV_VALIDATION, "3H": AME_B_TRITIUM_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION}
 print(f"q0 = {mp.nstr(q, 25)}  m^2 = {mp.nstr(m2, 20)}")
 print(f"AME (comparison only): 3H/2H = {mp.nstr(AME['3H']/AME['2H'], 8)}  4He/2H = {mp.nstr(AME['4He']/AME['2H'], 8)}")
 for A in (2, 3, 4):

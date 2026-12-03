@@ -87,6 +87,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json", "§3.5b, §4"),
     ("computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json", "§3.5a, §4"),
     ("computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json", "§2, §3.4a"),
+    ("computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json", "§3.4a (mu_p/mu_n row, conditional)"),
     ("computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json", "§2, §3.3a, §3.7a, §4"),
 ]
 
@@ -1095,11 +1096,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"$\\Lambda = m_e \\operatorname{{Vol}}(B_3) = 8G\\,m_e$ | "
         f"`{_fmt_fixed(n9_pred, 5)} MeV` | `{_fmt_fixed(n9_exp, 5)} MeV` | "
         f"`{_fmt_rel_human(n9_rel)}` | `{_fmt_ppq(n9_rel)}` | `{_fmt_fixed(n9_pull, 1, signed=True)}σ` | "
-        f"{_st('q_beta_nine_strand')}: `C9-F` and `C9-H` discharged (`QOU.Nuclear.NineStrandConditionalDischarge`: `PartialTauBoundaryWeightDrop` "
-        f"$\\chi_{{(2,1)}}(\\Delta_3) = 0 \\Rightarrow K_{{\\mathrm{{lep}}}} = I$, neutral pair $\\chi_q(1 + (-1)) = 1$, and torus-cut partial trace "
-        f"$\\operatorname{{tr}}_B(K_A \\otimes U_B \\rho_0 U_B^\\top) = K_A$; uniform $K$-weighting would give "
-        f"`{_fmt_rel_human(_m(n9w['C9F_uniform_K_weight_check']['arms']['alpha_bind_8G_me']['rel_err_pct']) / HUNDRED)}`); "
-        f"conditional on `C9-Λ` ($8G\\,m_e$ over $\\mathbb{{Q}}(i)$; the ruled tower $E_0$ gives `+12.8%`); "
+        f"{_st('q_beta_nine_strand')}: conditional on `C9-F`, `C9-H` and `C9-Λ`; `QOU.Nuclear.NineStrandConditionalDischarge` reduces them and does not discharge them "
+        f"(`C9-H` follows only from the balance postulate with $\\Omega = \\mathbf{{1}}_6$, `C9-F` only from grading leptons by lepton number and quarks by up-strand count); uniform $K$-weighting would give "
+        f"`{_fmt_rel_human(_m(n9w['C9F_uniform_K_weight_check']['arms']['alpha_bind_8G_me']['rel_err_pct']) / HUNDRED)}`; "
+        f"`C9-Λ` ($8G\\,m_e$) is selected among corpus scales, and the ruled tower $E_0$ gives `+12.8%`; "
         f"gives $\\Delta m_{{np}} = {_fmt_fixed(n9_dm, 6)}\\;\\mathrm{{MeV}}$ (`{_fmt_rel_human(n9_dm_rel)}`); "
         f"scored beside the $T^3$ split, which stays scored (owner, 2026-12-02); agreement [discrepant]({gl_rel}) |"
     )
@@ -1117,7 +1117,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"$2\\sinh(\\tau/2)$-normalized quantum dilogarithm ($0$ circular $\\mathcal{{I}}_9$) | "
         f"`{_fmt_fixed(n9s_pred, 5)} MeV` | `{_fmt_fixed(n9_exp, 5)} MeV` | "
         f"`{_fmt_rel_human(n9s_rel)}` | `{_fmt_ppq(n9s_rel)}` | `{_fmt_fixed(n9s_pull, 1, signed=True)}σ` | "
-        f"{_st('q_beta_nine_strand_weyl_sinh')}: conditional on `WeylBalancedFiniteQDilogScale` (`τ`-normalized arm gives `0.78121 MeV`, "
+        f"{_st('q_beta_nine_strand_weyl_sinh')}: conditional on `C9-F`, `C9-H` and `WeylBalancedFiniteQDilogScale` (`τ`-normalized arm gives `0.78121 MeV`, "
         f"`-0.14%`; unshifted asymmetric `PExp` refuted at `+4.45%`–`+10.04%`); gives $m_n = {_fmt_fixed(n9s_mn, 6)}\\;\\mathrm{{MeV}}$ "
         f"(`{_fmt_fixed(n9s_mn_ppm, 2, signed=True)} ppm`) and $\\Delta m_{{np}} = {_fmt_fixed(n9s_dm, 6)}\\;\\mathrm{{MeV}}$ "
         f"(`{_fmt_fixed(n9s_dm_ppm, 1, signed=True)} ppm`); agreement [discrepant]({gl_rel}) |"
@@ -1137,7 +1137,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(tri_pred, 5)} MeV` | `{_fmt_fixed(tri_exp, 5)} MeV` | "
         f"`{_fmt_rel_human(tri_rel)}` | `{_fmt_ppq(tri_rel)}` | `{_fmt_fixed(tri_pull, 1, signed=True)}σ` | "
         f"{_st('q_beta_tritium_15_strand')}: strong+Tellegen determinants cancel identically (`fifteen_strand_tritium_qbeta_reduction`); "
-        f"conditional on `WeylBalancedFiniteQDilogScale` and `TritiumMirrorCoulombClosure` (at AME2020 mirror split `0.76375 MeV`; "
+        f"conditional on `C9-F`, `C9-H`, `WeylBalancedFiniteQDilogScale` and `TritiumMirrorCoulombClosure` (at AME2020 mirror split `0.76375 MeV`; "
         f"Watson–FCC Thomson-blob `0.75783 MeV` gives `{_fmt_fixed(tri_wat, 5)} MeV`, `{_fmt_fixed(tri_wat_pct, 2, signed=True)}%`, and `FccDiscretePoissonCoulomb` `0.73521 MeV` gives `{_fmt_fixed(tri_fcc, 5)} MeV`, beside `+97.50%` TM); "
         f"agreement [discrepant]({gl_rel}) |"
     )
@@ -1171,6 +1171,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     taun_bb_pull = _m(wk_n["tau_n_behrens_buhring_z_pull"])
     taun_exp_s = _m(wk_n["tau_n_pdg2024_s"])
     taun_unc_s = _m(wk_n["tau_n_pdg2024_unc_s"])
+    mmw = loaded["computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json"]["data"]["mu_ratio"]
+    mu_pred = _m(mmw["mu_ratio_pred"])
+    mu_exp = _m(mmw["mu_ratio_codata2022"])
+    mu_unc = _m(mmw["mu_ratio_codata2022_unc"])
+    mu_rel = _m(mmw["mu_ratio_rel_err"])
+    mu_pull = _m(mmw["mu_ratio_z_pull"])
+    mu_cl_rel = _m(mmw["mu_ratio_classical_rel_err"])
+    mu_G_mu = _m(mmw["G_required_mu"])
+    mu_G_A = _m(mmw["G_required_gA"])
     beta_bench_rows.extend([
         (
             f"| Nucleon axial coupling $g_A^{{(0)}}(q_0)$ | "
@@ -1178,6 +1187,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(ga_pred, 5)}` | `{_fmt_fixed(ga_exp, 4)} ± {_fmt_fixed(ga_unc, 4)}` | "
             f"`{_fmt_rel_human(ga_rel)}` | `{_fmt_ppq(ga_rel)}` | `{_fmt_fixed(ga_pull, 1, signed=True)}σ` | "
             f"{_st('g_a_zero')}: `(2,1)` reflection-depleted axial charge (`WeakAxialAndCabibboCayleyClass`; zero fit) |"
+        ),
+        (
+            f"| Nucleon magnetic-moment ratio $\\mu_p/\\mu_n$ | "
+            f"Constituent moment $\\sum_i e_i\\sigma_z^{{(i)}}$ on the spin-up $q$-CG proton: $(1+3G)/(1-3G)$, $G = 3 - 4/[3]_{{q_0}}$ | "
+            f"`{_fmt_fixed(mu_pred, 5)}` | `{_fmt_fixed(mu_exp, 7)} ± {_fmt_sci(mu_unc, 1)}` | "
+            f"`{_fmt_rel_human(mu_rel)}` | `{_fmt_ppq(mu_rel)}` | `{_fmt_fixed(mu_pull, 0, signed=True)}σ` | "
+            f"{_st('mu_p_mu_n')}: on `SharedSpinIsospinElement` (`QOU.StandardModel.NucleonMagneticMoment`, no instance) "
+            f"and on the spin-up member of the $q$-CG doublet; shares $G$ with $g_A$, and the two rows need "
+            f"$G = {_fmt_fixed(mu_G_mu, 5)}$ vs ${_fmt_fixed(mu_G_A, 5)}$ (`both_close_iff`), so they cannot both close on one $G$; "
+            f"classical $-3/2$ gives `{_fmt_rel_human(mu_cl_rel)}` (`computations/probes/magnetic_moment_definition/`) |"
         ),
         (
             f"| Cabibbo matrix element $\\|V_{{ud}}(q_0)\\|$ | "
@@ -2222,6 +2241,8 @@ def dashboard_manifest() -> str:
 
 _HEADLINES: dict[str, Any] = {}
 
+from qou_substrate.constants import Q_50_DIGIT_STR as _PROTON_Q0_50  # noqa: E402
+
 
 def headlines_json() -> str:
     """HEADLINES_REL, from the values the last render_all() computed (deterministic)."""
@@ -2235,6 +2256,17 @@ def headlines_json() -> str:
             "the key names; *_sigma keys are |pull| against the experimental sigma."
         ),
         "scriptFile": "scripts/generate-accuracy-scorecard.py",
+        # q0 stamp (q0_anchor_ratchet). This generator never reads q0 itself;
+        # every value is copied or combined from upstream witnesses whose
+        # primary columns are proton-anchored (master-atlas reads its proton
+        # `observables`, not its muon-shift diagnostics). The label records
+        # that anchor; the value is the package proton constant, not a copy.
+        "q0Anchor": "proton",
+        "q0Value": _PROTON_Q0_50,
+        "q0AnchorReason": (
+            "aggregator: reads no q0; values come from the proton-anchored primary "
+            "columns of the upstream witnesses listed in this script"
+        ),
         "allPassed": True,
         "data": dict(sorted(_HEADLINES.items())),
     }

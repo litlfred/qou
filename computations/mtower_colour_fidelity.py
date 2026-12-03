@@ -33,6 +33,7 @@ Run from the repository root:
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from decimal import Decimal
@@ -94,6 +95,17 @@ def rel_rad(a: arb) -> mp.mpf:
     return mp.mpf(a.rad().str(5, radius=False)) / abs(to_mp(a))
 
 
+_WORKER_WORDS: dict = {}     # filled by main() before the worker pool forks
+
+
+def _j_task(task):
+    """Worker: one coloured trace J_k of one word; returns (cache key, mid, relative radius)."""
+    key, k = task
+    cw, n = _WORKER_WORDS[key]
+    a = E.J_hecke(cw, k, n, _WORKER_WORDS["__H__"])
+    return f"{key}|{k}", to_mp(a), rel_rad(a)
+
+
 def main() -> int:
     t0 = time.time()
     K = int(sys.argv[1]) if len(sys.argv) > 1 else K_DEFAULT
@@ -144,25 +156,50 @@ def main() -> int:
     f1 = f(mp.mpf(1))
     # Optional resume cache (QOU_MTOWER_CACHE=<json path>): J_k values per (piece, k), stored as decimal
     # strings at WORK_DPS. It only saves recomputation after an interrupted run; the witness is the same.
-    import os
     cache_path = os.environ.get("QOU_MTOWER_CACHE")
     cache = json.loads(Path(cache_path).read_text()) if cache_path and Path(cache_path).is_file() else {}
 
-    def J_cached(key, cw, k, n):
-        ck = f"{key}|{k}"
-        if ck in cache:
-            v = cache[ck]
-            return mp.mpf(v["mid"]), mp.mpf(v["relrad"])
-        a = E.J_hecke(cw, k, n, H)
-        mid, rr = to_mp(a), rel_rad(a)
+    # All J_k(W), J_k(W^dag W) are independent; compute them in parallel worker processes (fork). Each worker
+    # runs the same single-threaded arb code on the same inputs, so every value is bit-identical to a serial run.
+    words = {}
+    for nm, w in pieces.items():
+        n = X.strands(X.shift(w)[0])
+        words[nm + ":W"] = (conv(w), n)
+        words[nm + ":WdW"] = (conv(X.dag(w) + w), n)
+    todo = [(key, k) for key in words for k in range(1, K + 1) if f"{key}|{k}" not in cache]
+    todo.sort(key=lambda t: (-t[1], -words[t[0]][1], -len(words[t[0]][0])))   # largest first
+    _WORKER_WORDS.clear()
+    _WORKER_WORDS.update(words)
+    _WORKER_WORDS["__H__"] = H
+    nproc = int(os.environ.get("QOU_MTOWER_PROCS", os.cpu_count() or 1))
+    jvals = {}
+
+    def _record(ck, mid, rr):
+        jvals[ck] = (mid, rr)
         if cache_path:
             cache[ck] = {"mid": mp.nstr(mid, WORK_DPS), "relrad": mp.nstr(rr, 5)}
             Path(cache_path).write_text(json.dumps(cache))
-        return mid, rr
+
+    if nproc > 1 and len(todo) > 1:
+        import multiprocessing as mpr
+        with mpr.get_context("fork").Pool(min(nproc, len(todo))) as pool:
+            for ck, mid, rr in pool.imap_unordered(_j_task, todo):
+                _record(ck, mid, rr)
+    else:
+        for t in todo:
+            _record(*_j_task(t))
+    print(f"  computed {len(todo)} coloured traces on {nproc} processes   [{time.time() - t0:.0f}s]", flush=True)
+
+    def J_cached(key, cw, k, n):
+        ck = f"{key}|{k}"
+        if ck in jvals:
+            return jvals[ck]
+        v = cache[ck]
+        return mp.mpf(v["mid"]), mp.mpf(v["relrad"])
     R, M, radmax = {}, {}, mp.mpf(0)
     for nm, w in pieces.items():
         n = X.strands(X.shift(w)[0])
-        cw, cdw = conv(w), conv(X.dag(w) + w)
+        cw, cdw = words[nm + ":W"][0], words[nm + ":WdW"][0]
         rs, mk, tot = [], [], mp.mpf(0)
         for k in range(1, K + 1):
             a, ra = J_cached(nm + ":W", cw, k, n)

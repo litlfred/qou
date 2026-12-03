@@ -9,6 +9,6 @@ description: >-
 # /prepare-merge
 
 This skill is the declaration behind the hand-written command
-[`.claude/commands/prepare-merge.md`](../../commands/prepare-merge.md). The procedure lives in that
+[`.claude/commands/prepare-merge.md`](../../.claude/commands/prepare-merge.md). The procedure lives in that
 command and nowhere else. Run `/prepare-merge` and follow the command file; this file does
 not restate it.

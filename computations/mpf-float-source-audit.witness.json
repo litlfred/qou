@@ -294,10 +294,10 @@
   },
   "scriptFile": "mpf_float_source_audit.py",
   "scriptHash": "b2ced3d887e7",
-  "scriptCommitSha": "ca4360044b50340702c59c2bf527fe754599c076",
-  "commitSha": "622d65b23de5cf9dd5d1beea3a079de0d144ee77",
+  "scriptCommitSha": "907be05c023b7eb04ea84f8646997977f020bc7d",
+  "commitSha": "eac347feb075d6298a697ad0cb450143c2f72a29",
   "engine": "python",
-  "computedAt": "2026-11-28T21:43:30.460040+00:00",
+  "computedAt": "2026-12-03T13:24:58.584489+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

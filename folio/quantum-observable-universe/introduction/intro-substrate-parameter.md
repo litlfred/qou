@@ -28,6 +28,11 @@ one. The same quantity reappears as the size of the commutator of
 position and momentum: the uncertainty relation is the measurement of
 a displacement along the internal time-flow, which vanishes at
 $q = 1$ ([Heisenberg commutator](#prop:heisenberg-commutator)).
+Deviations compose in a fixed way: multiplying two parameters gives
+$\hbar_{qq'} = \hbar_q + \hbar_{q'} - \hbar_q\hbar_{q'}$, the group law of
+the multiplicative formal group $\widehat{\mathbb{G}}_m$, with the classical
+point as its identity
+([formal group of the aether parameter](#prop:aether-parameter-formal-group)).
 
 This changes the shape of the question the paper asks. The constants
 of a physical theory are usually taken as given. Here the categorical

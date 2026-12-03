@@ -191,13 +191,12 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                             "calibration cross-check, fails x2.404 (rem:calibration-inputs); T^3 weight-trace split on V^3; conditional on C1-C3"),
     "q_beta_nine_strand": ("Conditional", "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",
                            "C9-Lambda",
-                           "9-strand KMS release 2 Lambda ln q0; C9-F and C9-H discharged in QOU/Nuclear/NineStrandConditionalDischarge.lean "
-                           "(PartialTauBoundaryWeightDrop + neutral_lepton_pair_kms_weight_eq_one + bflp_torus_cut_partial_trace_commRing); "
-                           "conditional on C9-Lambda (scale 8G m_e); scored beside the T^3 split (owner 2026-12-02)"),
+                           "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); "
+                           "QOU/Nuclear/NineStrandConditionalDischarge.lean reduces C9-F/C9-H to postulates, does not discharge them; scored beside the T^3 split (owner 2026-12-02)"),
     "q_beta_nine_strand_weyl_sinh": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
                                      "class WeylBalancedFiniteQDilogScale",
                                      "9-strand KMS release 2 (8 G_q^sinh m_e) ln q0 with Weyl-balanced 2 sinh(tau/2)-normalized quantum dilogarithm "
-                                     "(bar-even u <-> u^-1, 0 circular I_9); C9-F and C9-H discharged via PartialTauBoundaryWeightDrop; conditional on WeylBalancedFiniteQDilogScale"),
+                                     "(bar-even u <-> u^-1, 0 circular I_9); conditional on C9-F, C9-H and WeylBalancedFiniteQDilogScale"),
     "q_beta_tritium_15_strand": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
                                  "class TritiumMirrorCoulombClosure",
                                  "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) "
@@ -208,6 +207,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "g_a_zero": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
                  "reflection-depleted axial coupling g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2); no fitted parameter, "
                  "conditional on WeakAxialAndCabibboCayleyClass ((2,1) reflection-block Markov weight depletion)"),
+    "mu_p_mu_n": ("Conditional", "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonMagneticMoment.lean",
+                  "class SharedSpinIsospinElement",
+                  "constituent moment ratio (1+3G)/(1-3G) on the spin-up q-CG proton, G = 3 - 4/[3]_{q_0}; no fitted parameter, "
+                  "conditional on SharedSpinIsospinElement (no instance); shares G with g_A, and both_close_iff shows one G cannot close both rows"),
     "v_ud_cayley": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
                     "unitary Cayley Cabibbo weight |V_ud(q_0)| = (1 + 4 P_q^coll)^{-1/2} with exact |V_ud|^2 + |V_us|^2 = 1; "
                     "no fitted parameter, conditional on WeakAxialAndCabibboCayleyClass"),

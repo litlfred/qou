@@ -24,6 +24,8 @@ export default chapter({
         "fluid-dynamics-intro",
         "brane-fluid",
         "madelung-fluid",
+        "discrete-quantum-pressure",
+        "tower-quantum-pressure",
         "madelung-acoustic-metric",
         "madelung-divisor-topology",
         "geodesic-vortices",
