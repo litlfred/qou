@@ -8,7 +8,7 @@ tags:
     - mathlib-gap
     - bring-foundations
 created_at: 2026-11-27T22:05:07Z
-updated_at: 2026-11-27T22:16:41Z
+updated_at: 2026-12-03T22:48:17Z
 parent: qou-6qbv
 blocking:
     - qou-yslf
@@ -26,3 +26,5 @@ S5EuclideanSignatures.lean (sorry-free): S5 has no generating vector of signatur
 
 ## 2026-12-03 owner ruling (card 22:33Z): prove for map surfaces
 Regular-map case done: S5RegularMapTorus.no_S5_regular_map_on_torus (sorry-free, PR #11138). Open: S5-maps with several dart orbits (product-one relation needs planarity of the quotient map). Do not close.
+
+2026-12-03: step (ii) combinatorial Riemann-Hurwitz proved, CombinatorialRiemannHurwitz.lean (PR #11143, 298c77364). Steps (i) voltage converse and (iii) planar product-one remain.
