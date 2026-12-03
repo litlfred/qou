@@ -8944,3 +8944,7 @@ For the 58 six-strand survivors, χ_μ(E_{6→m}(W)) ≥ 0 at every level m=3..6
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-03 — the D ladder cannot correct either live base (PR litlfred/qou#10971, issue #10970)
+
+Preregistered (cf3b238c1), probe `qbeta_cds1_ladder_on_live_bases_probe.py` 5/5, proton pin, 50 dps. Every ladder arm has F ∈ [0.998325, 0.999927]. 9-strand 8G base (conditional C9-F/H/Λ) needs F = 1.0011957 > 1, so the ladder moves −0.119 % to at best −0.127 % (scope b for the form, LadderFactorBound). E₀-tower arm needs 0.8868; ladder gives ≤ 0.17 %. Post-hoc only, not adopted: cosh(|a_odd|) would land B1 at +52 ppm; the continuation is not derived and B1's scale is selected. Bean stays open. (session_0151ZZJwKH7uYrk7JLLvZ5M1)
