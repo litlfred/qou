@@ -190,8 +190,8 @@ def main() -> int:
         ),
     }
     out["weak_link_test"] = weak_link_test(q0, Lam_MeV, hbar_MeV_s, tau_n_s)
-    WITNESS.write_text(json.dumps(out, indent=2) + "\n")
-    print(json.dumps({k: out[k] for k in ("Lambda_MeV", "comparison", "max_mean_first_passage", "verdict")}, indent=2))
+    WITNESS.write_text(json.dumps(out, indent=2, default=str) + "\n")
+    print(json.dumps({k: out[k] for k in ("Lambda_MeV", "comparison", "max_mean_first_passage", "verdict")}, indent=2, default=str))
     return 0
 
 
