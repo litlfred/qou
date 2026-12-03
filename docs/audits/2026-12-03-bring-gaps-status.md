@@ -163,3 +163,15 @@ For a free action of `G` on darts, `toLiftEquiv : D ≃ Lift G (D/G)` is `G`-equ
 `VoltageLift.lean` this gives both directions of Gross–Tucker at the level of permutations. Only
 step (iii) remains for bean `qou-gu23`: on a planar quotient, gauge the voltages and derive the
 product-one relation.
+
+## G3: Chevalley–Weil character count for (0;2,4,5) in Lean
+
+`QOU/BringsSurface/ChevalleyWeilS5.lean`, sorry-free, axioms `[propext, Classical.choice, Quot.sound]`.
+For the generating vector `((0 1), c₂, (0 1 2 3 4))`, `c₂` a 4-cycle, which generates `S₅`
+(`generates`, genus 4 by `genus_four`), the Lefschetz trace `cwTrace g = 2 − #Fix(g)` (with the
+fixed points of `g` over each branch value counted as fixed cosets of `⟨cᵢ⟩`) equals
+`2·sgn(g)·(#Fix_{Fin 5}(g) − 1)` for every `g` (`cwTrace_eq`), and `Σ ψ² = 120` (`psi_norm`). So, given
+the Lefschetz formula and the fixed-point count of a branched cover with this monodromy (neither in
+Mathlib), `H¹ ⊗ ℂ = 2(W ⊗ sgn)` with `W ⊗ sgn` irreducible. G3 is therefore **Conditional** on the S5
+choice (G2), the existence step (`qou-gu23`) and the Lefschetz/Chevalley–Weil formula, and no longer
+reads Bring off. Bean `qou-w8es` stays open.
