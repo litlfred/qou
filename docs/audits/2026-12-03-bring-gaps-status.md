@@ -36,6 +36,12 @@ hypothesis.
 | `hEuc` | genus-1 `S₅`-surfaces excluded | group theory: **this PR** | `hMono` = `qou-gu23` | Riemann existence (monodromy direction) | **Conditional on `qou-gu23`.** |
 | Radó (`qou-0nr6`) | triangulate `X_G` with branch values as vertices | — | — | Mathlib | Backup only (map-first). |
 
+## Owner rulings (2026-12-03)
+
+- G3 card: *"Do A and B together"*. G3 is dropped from the genus-4 chain (the S5 bound does not use it) and kept open as a research front on the period equations, bean `qou-w8es`.
+- Existence-step card: *"Prove it for map surfaces"*. Bean `qou-gu23`.
+- G2 card: not yet answered.
+
 ## What a reader should take away
 
 - The genus-4 statement is now: **if** `S₅` acts on `M₀` (G2, extended) **and** the monodromy
