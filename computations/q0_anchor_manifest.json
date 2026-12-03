@@ -26,6 +26,8 @@
     "adiabatic_boundary_observational_uncertainty_probe",
     "adjacent_vs_full_probe",
     "aggregator_convexity_divided_difference_probe",
+    "divided_power_commring_speedup_probe",
+    "divided_power_todd_exact_recurrence_probe",
     "aggregator_family_exclusion_probe",
     "aj_two_saddle_bar_parity_convd_probe",
     "ales_h9_reading3_tower_probe",
