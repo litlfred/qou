@@ -1189,7 +1189,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$(3[3]_{{q_0}} - 4)/[2]_{{q_0}}^2$ ($\\tfrac{{5}}{{3}} \\to 3 - 4/[3]_{{q_0}}$) | "
             f"`{_fmt_fixed(gq_pred, 5)}` | `{_fmt_fixed(ga_exp, 4)} ± {_fmt_fixed(ga_unc, 4)}` | "
             f"`{_fmt_rel_human(gq_rel)}` | `{_fmt_ppq(gq_rel)}` | `{_fmt_fixed(gq_pull, 1, signed=True)}σ` | "
-            f"{_st('g_a_qcg')}: conditional on `ProtonQCGSpinFlavourState` ([pre-registered](computations/probes/ga_qcg_axial/PREREGISTRATION.md), PR #10904); "
+            f"{_st('g_a_qcg')}: conditional on [`ProtonQCGSpinFlavourState`](folio/quantum-observable-universe/lean/QOU/StandardModel/ProtonQCGSpinFlavourState.lean) ([pre-registered](computations/probes/ga_qcg_axial/PREREGISTRATION.md), PR #10904); "
             f"$K$ normalisation corrected after a first $\\sqrt{{q}}$ run (`-1.35%`), which moved the result toward PDG; not used in $\\tau_n$ rows |"
         ),
         (

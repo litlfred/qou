@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-03T13:16:43.321968+00:00",
-  "commitSha": "53336b849316db4333aa1d6b2ca3d00f9292fd5e",
+  "computedAt": "2026-12-03T13:23:36.518077+00:00",
+  "commitSha": "110875ebe5b16d873566e7f9d52617187c2d6bc2",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 2,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "181931139b0b",
-  "scriptCommitSha": "de088ac584a677532801ec38863521868d7dc6b7",
+  "scriptHash": "0671975c1ed9",
+  "scriptCommitSha": "110875ebe5b16d873566e7f9d52617187c2d6bc2",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -373,8 +373,8 @@
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/probes/ga_qcg_axial/RESULT.md",
-        "basis_excerpt": "ProtonQCGSpinFlavourState",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/ProtonQCGSpinFlavourState.lean",
+        "basis_excerpt": "class ProtonQCGSpinFlavourState",
         "gloss": "q-Clebsch-Gordan proton state g_A = (3[3]_q - 4)/[2]_q^2; conditional on ProtonQCGSpinFlavourState and WeakAxialAndCabibboCayleyClass; pre-registered; K normalisation corrected after a first sqrt(q) run (-1.35%), which moved the result toward PDG"
       },
       "v_ud_cayley": {

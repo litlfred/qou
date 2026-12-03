@@ -30,4 +30,4 @@ G = 3 - 4/[3]_q is the next thing to formalise.
 **ProtonQCGSpinFlavourState.** The proton spin–flavour state is built with U_q(su(2)) x U_q(su(2))
 Clebsch–Gordan coefficients (symmetric coproduct, K = diag(q, q^{-1}) so that [2]_q = q + q^{-1}),
 with the classical MS/MA weights 1/sqrt(2), and the axial operator sum_i sigma_z^(i) tau_3^(i) is undeformed.
-Under it, g_A = (3[3]_q - 4)/[2]_q^2. Not formalised in Lean yet.
+Under it, g_A = (3[3]_q - 4)/[2]_q^2. Lean carrier: `QOU/StandardModel/ProtonQCGSpinFlavourState.lean` (class, no instance; `gA_eq` derives the g_A form from it, lean-direct exit 0, axioms propext/choice/Quot.sound only).
