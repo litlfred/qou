@@ -344,3 +344,88 @@ try to load) is useful under every option.
 
 The owner chose **B** on 2026-12-03 (card relayed by the coordinator,
 ~21:45Z). Stage 0 starts now.
+
+## 10. Putting other compute on the GPU
+
+Owner, 2026-12-03: *"can we put other compute on GPU pipeline for speed (e.g.
+GB or other rust?)"* and *"clarabel? maybe not b/c arbitrary precision, but i
+assume the regular one could…"*.
+
+### 10.1 The rule: the GPU proposes, the exact CPU path certifies
+
+GPUs are fast at fixed-width numbers (32-bit floats everywhere; 64-bit floats
+natively on some cards, slowly on consumer cards, and **not at all in WebGPU**;
+32-bit integers everywhere). They have no arbitrary-precision or big-integer
+arithmetic. So every kernel splits into:
+
+- a **fixed-precision part** that can run on the GPU, which produces a
+  *candidate* (a number, a vector, a warm start, a set of active constraints);
+- an **arbitrary-precision part** that stays on the CPU (MPFR, exact
+  rationals, `arb`-style intervals) and **checks** the candidate. This is the
+  role the exact `fmpq` gate and the 256-vs-512-bit agreement check play today
+  for the Temperley–Lieb sweep (PR #10969), and the role the exact
+  certificate checkers (`sdp_verifier`, `sturm_psd`) play for the SDPs.
+
+No value is quoted, and no proof step is taken, from the GPU part alone. A GPU
+result that the CPU check has not confirmed is labelled as a candidate.
+
+There are two GPU-friendly ways to keep a result exact.
+
+1. **Modular (multi-prime) arithmetic.** Compute the same exact quantity
+   modulo many 31-bit primes, using only 32-bit integer operations. The
+   arithmetic is exact, so there is no rounding error at all. The CPU then
+   combines the residues (Chinese remaindering plus rational reconstruction),
+   which is what `crates/borromean-recurrence-crt` already does on the CPU
+   with one process per prime. For a polynomial in q, also sample several q
+   values and interpolate. Error bound: none to bound. The CPU check is that
+   the reconstructed rational is stable when one more prime is added, and
+   that it passes the exact identity at one rational q (e.g. q = 3/2).
+2. **Float with a posteriori bounds.** Compute in f32/f64 on the GPU, then
+   bound the error on the CPU: either recompute the final residual in exact
+   or interval arithmetic, or polish the candidate with a few
+   arbitrary-precision steps (Newton, iterative refinement). The bound comes
+   from the CPU check, never from trusting the GPU's rounding.
+
+### 10.2 Kernel by kernel
+
+Speedups below are **estimates, not measurements**. Each needs a
+pre-registered benchmark before anyone relies on it.
+
+| Kernel | Exactness needed | GPU-shaped part | Arbitrary-precision part (CPU, checker) | Fit | Estimated gain vs risk |
+|---|---|---|---|---|---|
+| **Temperley–Lieb sweep / mtower trace** (PR #10969, Rust MPFR, the ¹²C–¹⁴C cells) | Values at q₀ to 60 digits; exact identities at rational q | Each generator step maps every TL diagram to at most two diagrams: a sparse gather/scatter over a state vector of up to millions of entries. Run it **mod p** in u32 (route 1) for the exact polynomial, or in f64 (native only) for a quick estimate | MPFR 256/512-bit run at q₀ as now; exact `fmpq` gate at q = 3/2; CRT reconstruction | **Good**, for the largest cells only | Possibly 10–100× on the state-vector steps for ¹³C/¹⁴C-sized vectors, if memory fits on the card. Risk: medium (diagram indexing on the GPU is new code). Worth it only after the Rust CPU engine is measured |
+| **Markov-trace products, seminormal / Wedderburn blocks** (`seminormal_*`, `tr_m_*`) | Exact in ℚ(q) or 60+ digits | Many small dense matrix products, one per partition block and word: batched small matmuls mod p, or f64 | MPFR seminormal path as now; exact gate | **Good** when there are thousands of blocks; poor for a single small n | Moderate (5–20×) for big batches; low risk under route 1 |
+| **Gröbner basis / normal forms** (`gb_nf_reducer`, the TL₁₆ ¹⁴C state) | Exact | (a) Computing a basis (Buchberger) is sequential and branchy: **poor fit**. (b) The F4 variant turns steps into large sparse matrix row-reductions mod p: a known but hard GPU target. (c) Reducing *many* elements against a *fixed* basis is independent per element: fits a GPU mod p | All basis computation stays on the CPU; reconstruction and exact re-check of each normal form | **Poor** for (a), **hard** for (b), **fair** for (c) | Little gain for (a); (b) is a research project with high risk; (c) helps only if a computation needs very many normal forms. Recommend: do not port Gröbner basis computation |
+| **SDP / LP solves** (Clarabel, `qou-clarabel`, MPFR cones) | Certificates must be exact; solutions to 50–80 digits | The standard 64-bit solver's cost is factorising one large sparse system per iteration; GPU versions of this solver family exist for CUDA (for example the Julia CuClarabel work), not for WebGPU. Use a 64-bit GPU solve to find the **warm start and active set** | Arbitrary-precision Clarabel (the litlfred fork) started from that warm start, then the exact dual-certificate and PSD checks (`sdp_verifier`, `sturm_psd`) | **Fair** for the 64-bit stage, native CUDA only | The owner's reading is right: the arbitrary-precision solver cannot go on the GPU, the 64-bit one can. Gain: fewer MPFR iterations, plausibly 2–5× end to end on large SDPs. Risk: CUDA dependency, and none of this is in the browser |
+| **Mesh dynamics, subdivision geometry, particle networks** (`qou-visualizer-core`) | None: drawn only | Everything: per-vertex forces, Verlet steps, subdivision expansion | CPU reference kernel for tests only | **Excellent** | Large (100× for big meshes); low risk; part of the engine plan (§3.3) |
+| **Habiro / colored-Jones towers, recurrence fits** (`borromean-recurrence-crt`) | Exact | Evaluating the tower mod p at many sample points; batched modular row reduction | CRT, rational reconstruction and exact annihilation check, as now | **Good** | Already structured as one process per prime; the GPU could run all primes and samples at once. Moderate gain, low risk |
+| **High-precision values** (`qou-values`, 80 digits) | 80 digits | Nothing useful: the work is few, deep MPFR operations | All of it | **None** | Leave on the CPU |
+
+### 10.3 Where this runs
+
+- The cloud containers used here have **no GPU**, and CI has none. Tests of
+  GPU kernels run on a software GPU (a CPU implementation of the Vulkan
+  interface) for correctness only; speed has to be measured on real hardware
+  (the owner's machine, or a GPU runner if one is ever added).
+- Compute kernels for the paper's numbers should be **native** (`wgpu` with
+  WGSL, or CUDA for the SDP stage), not in the browser. The browser engine
+  only needs the drawn-only kernels.
+- 64-bit floats: not available in WebGPU, so route 1 (modular, 32-bit
+  integers) is the portable exact route.
+
+### 10.4 Staged recommendation
+
+1. **Measure first.** Finish the Rust CPU engine of PR #10969 and record
+   time and memory for the ¹²C–¹⁴C cells (its R4 step). Port to the GPU only
+   a kernel that takes minutes or more and has at least ~10⁵ independent
+   pieces of work.
+2. **First GPU compute: the drawn-only kernels** (mesh dynamics, subdivision)
+   in the engine (Stage 4 of §7). This builds the `wgpu` compute
+   infrastructure at no risk to any proved value.
+3. **First exact GPU kernel: the TL sweep mod p** (route 1), checked against
+   the exact `fmpq` gate and the MPFR run, behind a flag, with the CPU path
+   as the default and the checker.
+4. **Then batched seminormal / Markov-trace blocks mod p**, the same way.
+5. **SDP warm start on CUDA** only if large SDPs become the bottleneck.
+6. **Not recommended:** Gröbner basis computation and `qou-values` on the
+   GPU.
