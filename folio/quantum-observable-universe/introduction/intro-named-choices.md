@@ -1,4 +1,4 @@
-Each active named choice below, numbered within N1 to N28 (with N14 retired as derived), is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **27** active named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
+Each active named choice below, numbered within N1 to N29 (with N14 retired as derived), is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **28** active named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
 
 **Particle words.**
 
@@ -43,6 +43,10 @@ Each active named choice below, numbered within N1 to N28 (with N14 retired as d
 27. **N27**: the gravity term is taken to be the Palatini four-form $\tfrac14\,\varepsilon_{abcd}\, e^a \wedge e^b \wedge R^{cd}$, with a central frame; this is a choice, not derived from the categorical action ([trace-reversal contraction](#prop:palatini-trace-reversal)).
 
 28. **N28**: the categorical gravity term $\mathrm{tr}(q \cdot R_{\int})$ is the Palatini four-form of N27; this reads in a rank-four frame with its volume form, reads $\mathrm{tr}_A R_{\int}$ as the scalar curvature, and takes $q$ as the normalisation. It is a choice: the axioms supply no such frame ([variational equations](#prop:variational-equations)).
+
+**Reeb structure.**
+
+29. **N29**: the unit $\zeta$ of the ground ring with $\zeta^{\Omega} = 1$, together with the orientation of the maximal torus, that fixes the Reeb step $\varphi = \zeta^{n}$ on weight $n$. The weight grading and the Reeb derivation are not choices; which root $\zeta$, and so which step, is ([Reeb derivation](#def:categorical-reeb-derivation)). It requires the ground ring to contain an element of order $\Omega$.
 
 **Cited premises.** These are published results used as inputs, not choices.
 
