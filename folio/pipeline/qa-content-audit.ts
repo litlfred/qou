@@ -16,6 +16,8 @@
  *   Q4 audit prose            process notes in narrative blocks: "owner ruling", bean ids, "PR #nnn",
  *       "sibling session", "swarm", "witness file", "probe script", ISO dates. These belong in authorNotes.
  *   Q5 intro jargon           a specialist term in an introduction that is neither a :refterm nor a link.
+ *       An index block (`meta.indexType`, a reference list such as the definition index) is not an
+ *       introduction for Q5.
  *
  * Fenced chapters (authors-note) and code-by-design chapters are exempt, as in the voice-leak audit. Inline
  * code and fenced code are skipped. A hit is a candidate for review, not a verdict.
@@ -104,6 +106,11 @@ export function scanBlock(md: string, opts: { title?: string; intro?: boolean })
   return hits;
 }
 
+/** A block whose manifest declares `meta.indexType`: a generated reference list, not prose. */
+export function isIndexBlock(tsSrc: string): boolean {
+  return /\bindexType\s*:/.test(tsSrc);
+}
+
 export interface QaReport { file: string; chapter: string; hits: QaHit[] }
 
 export async function audit(paperDir = PAPER, classes = new Set<QaClass>(["Q1", "Q2", "Q3", "Q4", "Q5"])): Promise<QaReport[]> {
@@ -115,7 +122,10 @@ export async function audit(paperDir = PAPER, classes = new Set<QaClass>(["Q1", 
     const ts = b.md.replace(/\.md$/, ".ts");
     const tsSrc = existsSync(ts) ? readFileSync(ts, "utf8") : "";
     const title = tsSrc.match(/\btitle:\s*"((?:[^"\\]|\\.)*)"/)?.[1];
-    const intro = !!b.intro || /-intro$|^intro-|^intro$/.test(b.name);
+    // An index block (`meta.indexType`, e.g. notation/definition-index) opens its section but is a
+    // reference list of every definition, not an introduction a reader reads: its rows name the terms
+    // they index, so Q5 flagged each one (bean qou-wwb2). It is not an introduction for Q5.
+    const intro = (!!b.intro || /-intro$|^intro-|^intro$/.test(b.name)) && !isIndexBlock(tsSrc);
     const hits = scanBlock(readFileSync(b.md, "utf8"), { title, intro }).filter((h) => classes.has(h.cls));
     if (hits.length) out.push({ file: relative(process.cwd(), b.md), chapter: b.chapter, hits });
   }
