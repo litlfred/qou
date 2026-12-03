@@ -748,9 +748,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="skip writing witness JSON")
     ap.add_argument(
-        "--graph-a34",
+        "--fullword-a34",
         action="store_true",
-        help="comparison arm: keep the graph weights at A = 3, 4 (zero-point change only)",
+        help=(
+            "comparison arm: score A = 3, 4 with the full 9/12-strand word instead of the graph "
+            "(owner ruled against scoring this, 2026-12-03: it mixes levels across the A = 4/5 seam)"
+        ),
     )
     args = ap.parse_args()
 
@@ -815,7 +818,11 @@ def main() -> int:
         "A4_K4_DD_under": _k4_bond("4He", "K_4", "D+D pairing a", "under") / k2_bond_k4w,
         "A4_K4_3H_plus_p_over": _k4_bond("4He", "K_4", "3H+p", "over") / k2_bond_k4w,
     }
-    if args.graph_a34:
+    # Owner ruling 2026-12-03 (card on PR #10984): score with the zero point only; the
+    # full-word A = 3, 4 values are a diagnostic, because Q_alpha and fusion would subtract
+    # a full-word 4He from graph-weight nuclei (0 of 1051 alpha decays exothermic).
+    fullword_diag_ratio = dict(fullword_ratio)
+    if not args.fullword_a34:
         fullword_ratio = {}
 
     # Cross-check direct 85-dps quantum-6j invariants against `#10804` witness
@@ -1612,9 +1619,11 @@ def main() -> int:
                 "letters (split union), not against A x (3-strand nucleon)"
             ),
             "A3_A4_strong_source": (
-                "full 9/12-strand word, Markov arm, bond-only slot-1 (Cell G, k=1) from "
-                "k4-colour-tower-slots-k2.witness.json; A >= 5 keeps the graph weights "
-                "(edge + face rho_Q1 + tetrahedron rho_Q1^2 + hinge), so there is a seam between A = 4 and A = 5"
+                "graph weights (edge + face rho_Q1 + tetrahedron rho_Q1^2 + hinge) for every A; the full "
+                "9/12-strand word values are recorded under fullword_a34_diagnostic and are not scored "
+                "(owner ruling 2026-12-03, PR #10984)"
+                if not args.fullword_a34
+                else "COMPARISON ARM: full 9/12-strand word at A = 3, 4, graph weights at A >= 5"
             ),
             "fullword_bond_ratio_over_K2": {k: fmt(v) for k, v in fullword_ratio_spread.items()},
             "rho_Q1_kenyon_qtet": fmt(rho_q1),
@@ -1631,6 +1640,38 @@ def main() -> int:
             "tait_cushion_D_inf": fmt(alpha_sm / beta_sm),
             "legacy_1d_alpha_qclt_MeV": fmt(alpha_qclt),
             "legacy_1d_f_like_ruled": fmt(f_like_ruled),
+        },
+    )
+    fullword_diag = {}
+    for lab, z_i, n_i in (("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)):
+        a_i = z_i + n_i
+        r_fw = eval_nuclide_3d(
+            comp_by_a[a_i], z_i, b_pair_mev, w_like_ratio, rho_q1, eta_tv,
+            e_coul_beta_mev, e_coul_cas_mev, fullword_ratio=fullword_diag_ratio,
+        )
+        r_gr = eval_nuclide_3d(
+            comp_by_a[a_i], z_i, b_pair_mev, w_like_ratio, rho_q1, eta_tv,
+            e_coul_beta_mev, e_coul_cas_mev,
+        )
+        b_exp_i = mp.mpf(str(ame_by_zn[(z_i, n_i)]["binding_energy_total_keV"])) / thousand
+        fullword_diag[lab] = {
+            "fullword_strong_over_b_pair": fmt(fullword_diag_ratio[a_i]),
+            "fullword_B_beta_MeV": fmt(r_fw["b_pred_beta_MeV"]),
+            "fullword_rel_err_vs_AME": fmt(r_fw["b_pred_beta_MeV"] / b_exp_i - one),
+            "graph_B_beta_MeV": fmt(r_gr["b_pred_beta_MeV"]),
+            "graph_rel_err_vs_AME": fmt(r_gr["b_pred_beta_MeV"] / b_exp_i - one),
+            "graph_strong_over_b_pair": fmt(r_gr["b_strong_MeV"] / b_pair_mev),
+        }
+    wb.add_data(
+        "fullword_a34_diagnostic",
+        {
+            "status": "DIAGNOSTIC, NOT SCORED (owner ruling 2026-12-03, PR #10984)",
+            "source": "k4-colour-tower-slots-k2.witness.json, Cell G, k = 1, Markov arm, bond-only (split union)",
+            "why_not_scored": (
+                "Q_alpha and fusion Q-values subtract B(4He) from graph-weight nuclei; scoring the full-word "
+                "4He mixes levels across the A = 4/5 seam (0 of 1051 alpha decays exothermic vs 233)"
+            ),
+            "nuclides": fullword_diag,
         },
     )
     wb.add_data("ame2020_band_comparison_2542", band_summary)
