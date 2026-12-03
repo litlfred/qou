@@ -227,6 +227,26 @@ absolute errors against AME mirror splits (¹⁴C: the T = 1 Coulomb displacemen
   so a factor of order 1 is not enough; the missing constant is about 4.6.
 * R3: no anchor is derived, and c stays a selection.
 
+## E11. Electric graph + representation block (addendum, preregistered; H2a, H2b failed)
+
+Probe `coulomb_graph_hartree_probe.py`, witness `coulomb-graph-hartree.witness.json`.
+
+* **H1, the anchor.** The continuum limit of the FCC Laplacian L = 12I − Adj is −2d²∇². A Dirichlet ball
+  then has λ₀ = 2π²d²/R², so R(A) = π√2·d·R_Q(A). That supplies the order-one constant E10 lacked;
+  it is derived from the operator, not fitted. With #11007's shapes the errors against AME are:
+  - at d = q₀²λ̄_π: ³H +3.4 %, ²³Na to ³⁹K +9 to +12 %, p-shell pairs +13 to +25 %;
+  - at d = λ̄_π: +27 to +54 %.
+  The c-free median over the 7 mirror pairs is 9.6 %.
+* **H2, graph Hartree.** The charge density is a₀², the ground mode of the grounded cluster. The kernel
+  is the lattice circuit. The pair correlator Z(Z−1)ρ_iρ_j comes from the isospin block. The c-free
+  ratios are 1.57 to 1.95 and rise with A (median 72 %). The ³H error is −26 % at d = q₀²λ̄_π and
+  −9 % at d = λ̄_π. **Both predictions failed.** The reason is that one orbital holds every proton,
+  so the charge is far too compact at large A. This puts all Z protons in the lowest mode, which
+  ignores the Pauli principle.
+* The next step this points to is Pauli filling on the graph: protons fill the lowest ⌈Z/2⌉ modes
+  of L_D, two spins each, so ρ = Σ_k a_k². That is the graph version of the s- and p-shell filling
+  #11007 uses, and it needs no new input. Not computed here.
+
 ## What would move this
 
 1. Derive the bond length ℓ (E8) or lattice spacing d (E9): it is now the only absolute length,
