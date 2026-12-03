@@ -17,7 +17,7 @@ $$
 where:
 
 - $\mathfrak{Q}_\beta^A = m_e \cdot |q^2 - 2q - 1| (q+1) / (2 q^3)$
-  is the single-wrap Form A baseline;
+  is the single-wrap baseline of the retired $z = 1$ coordinate sum;
 - $\alpha = (z-1)h/2$ is the single-wrap eigenphase on $V_{(2,1)}$;
 - $b = \sqrt{q^4+q^2+1}/(q^2+1)$ is the Hoefsmit off-diagonal coupling
   on $V_{(2,1)}$ (per [Hoefsmit seminormal matrix for $V_{(2,1)}$ + Markov-symmetrized cos character](#prop:hoefsmit-V21-cos-symmetrization));

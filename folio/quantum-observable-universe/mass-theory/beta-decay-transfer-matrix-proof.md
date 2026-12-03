@@ -62,4 +62,4 @@ parameter, and the factor $1/z$ is the normalisation that maps the
 eigenfunction observable $\ln V_{\mathrm{pp}}/V_{\mathrm{nn}}$
 onto the energy scale $E_0$.
 
-Form B provides an additive log-ratio decomposition across generators for $N \geq 1$ brane-tower truncation analysis; the counit expression at $z = 1$ is not an admissible specialisation at $z = q^3/(q^2 + 1)$. $\square$
+The transfer-matrix log-ratio form provides an additive log-ratio decomposition across generators for $N \geq 1$ brane-tower truncation analysis; the counit expression at $z = 1$ is not an admissible specialisation at $z = q^3/(q^2 + 1)$. $\square$

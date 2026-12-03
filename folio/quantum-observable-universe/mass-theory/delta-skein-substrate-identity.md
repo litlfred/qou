@@ -23,7 +23,7 @@ $$
   \;}
 $$
 
-This is a closed-form prediction in $\{m_e, q_0\}$ via the :refterm[aether]{#aether} $\mathfrak{Q}_\beta$ Form A, recorded in the witness file, with no calibration to the proton or neutron individually.
+This is a closed form in $\{m_e, q_0\}$ via the :refterm[aether]{#aether} $\mathfrak{Q}_\beta$ of the retired $z = 1$ coordinate sum, recorded in the witness file, with no calibration to the proton or neutron individually. It is a comparison, not the prediction: the canonical base is the Markov trace at $z = q^3/(q^2+1)$ ([the symbolic free-neutron $Q$-value](#prop:neutron-qvalue-symbolic)).
 
 ## Normalisation
 

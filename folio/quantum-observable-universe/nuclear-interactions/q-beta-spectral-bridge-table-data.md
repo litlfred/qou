@@ -2,8 +2,8 @@
 |---|---|
 | $h = q - q^{-1}$ | $0.2090602987956393$ |
 | $z = q^3/(q^2+1)$ | $0.6126880371464653$ |
-| Form A: $\lvert\Delta(\mathrm{net})\rvert$ | $0.187207194529378$ |
-| Form B: $\ln(1 + z h)$ | $0.12052482384148404$ |
+| Counit: $\lvert\Delta(\mathrm{net})\rvert$ | $0.187207194529378$ |
+| Log-ratio: $\ln(1 + z h)$ | $0.12052482384148404$ |
 | Predicted bridge $1/z + (z-1)h/(2z)$ | $1.566073049391010$ |
 | Actual bridge $\mathrm{A}/\mathrm{B}$ | $1.553266692806752$ |
 | Residual $\lvert$predicted $-$ actual$\rvert$ | $0.0128064$ |

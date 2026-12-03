@@ -72,7 +72,7 @@ $$
 
 with $P(q) = q^{12} - 3q^{10} + 3q^8 - 5q^6 + 3q^4 - 3q^2 + 1$. The $\Delta$ value $0.4491$ MeV above is kept as an unscored comparison. Read as $\mathfrak{Q}_\beta$, the scored value gives $\mathfrak{m}_n - \mathfrak{m}_p = \mathfrak{Q}_\beta + m_e \approx 0.8364$ MeV ($-35.3\%$).
 
-## Retired Form A (historical cross-check only)
+## Retired $z = 1$ coordinate sum (historical cross-check only)
 
 Weighting every basis element by $1$, the Markov trace at $z = 1$, gives the coordinate sum
 
@@ -89,7 +89,7 @@ The algebraic identity is exact, but $z = 1$ does not satisfy the two-row Markov
 
 ## Relation to the transfer-matrix eigenfunction form
 
-The retired Form A (the normal-form coordinate sum, i.e. the trace at $z = 1$) is related to the transfer-matrix log-ratio form (Form B) by the Markov–Jones normalization $z$:
+The retired normal-form coordinate sum (the trace at $z = 1$, symbol $\mathfrak{Q}_\beta^{\mathrm{A}}$) is related to the transfer-matrix log-ratio form (symbol $\mathfrak{Q}_\beta^{\mathrm{B}}$) by the Markov–Jones normalization $z$:
 
 $$
   \mathfrak{Q}_\beta^{\mathrm{A}}

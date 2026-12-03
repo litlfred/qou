@@ -19,7 +19,7 @@ The QOU framework requires exactly three calibration inputs from experiment: the
 > The same trace on the nucleon difference $\Delta$ gives $0.4491$ MeV
 > ($-42.59\%$; $0.4447$ MeV with the order-zero $\mathfrak{E}_0$), kept as
 > an unscored comparison. The retired
-> Form A gave $0.17\%$ (subject to the net-ansatz caveat below) and is kept
+> $z = 1$ coordinate sum gave $0.17\%$ (subject to the net-ansatz caveat below) and is kept
 > only as a historical cross-check. Either way it is a cross-check, not a
 > fourth calibration.
 

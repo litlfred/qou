@@ -21,4 +21,4 @@ This is exactly $C \, e^{-c N}$ with $c \;=\; -2\ln \hbar_q$ and $C \;=\; \frac{
 
 ## Purpose of the bound
 
-This open conjectural input collapses the formally infinite brane-tower product to a finite-precision real prediction. With the bound in hand, each new rung tightens the prediction by a factor $\hbar_q^{2} \approx 100^{-1}$. This provides the precision-ceiling used by the precision ladder. Form A at $N = 0$ already yields a $+0.168\%$ residual because the $N = 0$ term sits inside the structural ceiling.
+This open conjectural input collapses the formally infinite brane-tower product to a finite-precision real prediction. With the bound in hand, each new rung tightens the prediction by a factor $\hbar_q^{2} \approx 100^{-1}$. This provides the precision-ceiling used by the precision ladder. The retired $z = 1$ coordinate sum at $N = 0$ already yields a $+0.168\%$ residual because the $N = 0$ term sits inside the structural ceiling.

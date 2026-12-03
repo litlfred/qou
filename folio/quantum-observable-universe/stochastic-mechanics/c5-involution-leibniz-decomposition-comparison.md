@@ -45,7 +45,7 @@ specific position where it appears.
 ### Step 3: Leibniz propagation to higher rungs
 
 The categorical Markov-trace expansion of the typed braid in powers
-of $h$ generates the single-wrap baseline (Form A) plus the
+of $h$ generates the single-wrap $z = 1$ coordinate-sum baseline plus the
 precision-ladder corrections. The $h/2$ contributions from averaged
 positions propagate via the **Leibniz product expansion**:
 

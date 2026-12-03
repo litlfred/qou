@@ -38,7 +38,7 @@ with $h = q_0 - q_0^{-1}$, $\hbar_q = 1 - q_0^{-1}$, and $z = q_0^3/(q_0^2+1) \a
 
 The scored evaluation applies the $T^3$ weight split of the $z = q_0^3/(q_0^2+1)$ trace to the $\gamma\gamma$ base $V^3 = (\sigma_0\sigma_1^{-1})^3$, giving $\mathfrak{Q}_\beta^{\mathrm{scored}} = |\varepsilon_{\mathrm{flavour}}(V^3)|\,E_0 \approx {{ qou.computations.master-atlas-80dps.data.observables.q_beta_base_MeV.pred | precision: 4 }}$ MeV (${{ qou.computations.per-observable-100x-status.data.qbeta_ruled_base.err_pct | precision: 4 }}\%$) and $\mathfrak{m}_n - \mathfrak{m}_p \approx {{ qou.computations.master-atlas-80dps.data.observables.delta_m_np_MeV.pred | precision: 4 }}$ MeV ($-35.33\%$). On the $\Delta$ evaluation above (${{ qou.computations.per-observable-100x-status.data.qbeta_ruled_base.Q_beta_MeV_on_superseded_delta_S | precision: 4 }}$ MeV), $\mathfrak{m}_n - \mathfrak{m}_p = \mathfrak{Q}_\beta + m_e \approx 0.9601$ MeV ($-25.77\%$ relative to CODATA ${{ folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev | precision: 5 }}$ MeV).
 
-*Coordinate-sum Form A ($z = 1$ comparison).* Evaluating $\varepsilon$ at $z = 1$ gives $m_e\,|q_0^2 - 2q_0 - 1|\,(q_0 + 1)/(2 q_0^3) \approx 0.7836$ MeV ($+0.168\%$, $m_n - m_p \approx 1.295$ MeV); because $z = 1$ does not satisfy $y_{(1^3)}(z) = 0$, it serves only as an algebraic comparison.
+*Retired $z = 1$ coordinate sum (comparison only).* Evaluating $\varepsilon$ at $z = 1$ gives $m_e\,|q_0^2 - 2q_0 - 1|\,(q_0 + 1)/(2 q_0^3) \approx 0.7836$ MeV ($+0.168\%$, $m_n - m_p \approx 1.295$ MeV); because $z = 1$ does not satisfy $y_{(1^3)}(z) = 0$, it serves only as an algebraic comparison.
 
 *Light nuclei (from multi-body Skein).* 
 
