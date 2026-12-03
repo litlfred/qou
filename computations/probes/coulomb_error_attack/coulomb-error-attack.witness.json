@@ -129,6 +129,83 @@
    "prereg_none_within_5pct_held": false,
    "placement_note": "FCC rows use #10871 shell ordering and Thomson (energy-minimising) proton placement"
   },
+  "E7": {
+   "rows_rho_over_cmp": [
+    {
+     "pair": "7Li/7Be",
+     "rho_cmp": "2.15283704636",
+     "main": "0.939000617947",
+     "ball": "1.05063331533",
+     "pshell": "1.02910861933",
+     "lattice_cont": "1.19718781017",
+     "lattice_watson": "1.19243912845"
+    },
+    {
+     "pair": "11B/11C",
+     "rho_cmp": "3.61900928214",
+     "main": "0.800764000421",
+     "ball": "0.895962495107",
+     "pshell": "0.875547672689",
+     "lattice_cont": "1.06708964208",
+     "lattice_watson": "1.05039541574"
+    },
+    {
+     "pair": "13C/13N",
+     "rho_cmp": "3.93165317647",
+     "main": "0.83659781795",
+     "ball": "0.936056401109",
+     "pshell": "0.914242701894",
+     "lattice_cont": "1.1311306964",
+     "lattice_watson": "1.12571452074"
+    },
+    {
+     "pair": "15N/15O",
+     "rho_cmp": "4.63045421065",
+     "main": "0.790131097161",
+     "ball": "0.884065503571",
+     "pshell": "0.863145464309",
+     "lattice_cont": "0.999141291135",
+     "lattice_watson": "0.986932578386"
+    },
+    {
+     "pair": "23Na/23Mg",
+     "rho_cmp": "6.33518191072",
+     "main": "0.787008539709",
+     "ball": "0.880571722177",
+     "pshell": null,
+     "lattice_cont": "1.06668684454",
+     "lattice_watson": "1.04399056336"
+    },
+    {
+     "pair": "27Al/27Si",
+     "rho_cmp": "7.32526265495",
+     "main": "0.762524890265",
+     "ball": "0.853177344266",
+     "pshell": null,
+     "lattice_cont": "1.06127497212",
+     "lattice_watson": "1.03846242111"
+    },
+    {
+     "pair": "39K/39Ca",
+     "rho_cmp": "9.56698738213",
+     "main": "0.75488128593",
+     "ball": "0.844625033213",
+     "pshell": null,
+     "lattice_cont": "1.07005713799",
+     "lattice_watson": "1.04298848202"
+    }
+   ],
+   "median_abs_dev": {
+    "main": "0.209868902839",
+    "ball": "0.115934496429",
+    "pshell": "0.105104812708",
+    "lattice_cont": "0.0670896420807",
+    "lattice_watson": "0.0439905633574"
+   },
+   "P1_lattice_beats_main": true,
+   "P2_main_all_below": true,
+   "P3_pshell_between": true
+  },
   "E6": {
    "c_needed_cmp": "1.2414547355",
    "candidates_c": {

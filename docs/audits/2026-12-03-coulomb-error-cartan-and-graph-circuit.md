@@ -3,7 +3,7 @@
 Date: 2026-12-03. Issue #10973, PR #10975. Preregistration (committed first, `4858a0dc2`):
 `computations/probes/coulomb_error_attack/preregistration.md`. Probe:
 `computations/probes/coulomb_error_attack/coulomb_error_attack_probe.py` → witness
-`coulomb-error-attack.witness.json` (mpmath, 16/16 checks). Lean:
+`coulomb-error-attack.witness.json` (mpmath, 16/16 checks; E7 predictions recorded in the witness). Lean:
 `QOU/Nuclear/CoulombMirrorCartanLinear.lean`. Scope (a) except where a Lean statement is cited.
 AME2020/ENSDF values are comparisons only.
 
@@ -124,11 +124,35 @@ None is forced. A resistance distance on the nuclear graph is a pure number unti
 is ruled, and no nuclear graph or edge length is ruled (G5). So c stays a selection; with the
 lattice circuit it becomes the lattice spacing d, one number for all A.
 
+## E7. c-free test on every mirror pair (addendum, preregistered; P1, P2, P3 held)
+
+ρ(A) = ΔE_C(A)/ΔE_C(³H→³He) over the comparison ρ_cmp(A) (AME mirror binding splits). Not
+blind for the lattice rows (#10871's chain is on main); blind for the shape-factor rows.
+
+| pair | main | ball | p-shell | lattice 1/r | lattice circuit |
+|---|---:|---:|---:|---:|---:|
+| ⁷Li/⁷Be | 0.939 | 1.051 | 1.029 | 1.197 | 1.192 |
+| ¹¹B/¹¹C | 0.801 | 0.896 | 0.876 | 1.067 | 1.050 |
+| ¹³C/¹³N | 0.837 | 0.936 | 0.914 | 1.131 | 1.126 |
+| ¹⁵N/¹⁵O | 0.790 | 0.884 | 0.863 | 0.999 | 0.987 |
+| ²³Na/²³Mg | 0.787 | 0.881 | — | 1.067 | 1.044 |
+| ²⁷Al/²⁷Si | 0.763 | 0.853 | — | 1.061 | 1.038 |
+| ³⁹K/³⁹Ca | 0.755 | 0.845 | — | 1.070 | 1.043 |
+| median \|ρ/ρ_cmp − 1\| | 21.0 % | 11.6 % | 10.5 % | 6.7 % | **4.4 %** |
+
+* P1 held: the lattice circuit beats main's shape factor.
+* P2 held: every main ratio is below comparison, and they fall with A (0.94 → 0.75). The ball
+  falls the same way (1.05 → 0.84), so the drift is the A^{1/3} law with one c, not only the
+  shape jump at A = 4.
+* P3 held: the p-shell rows sit between main and the lattice.
+* ⁷Li/⁷Be is the lattice's worst row (+19 %).
+
+So the main lever on the Coulomb term is how size grows with A. A^{1/3} with a fixed c cannot
+match ³H and the heavier mirrors at once; a lattice circuit nearly can, with one spacing.
+
 ## What would move this
 
-1. Run the c-free test on every mirror pair (ratios to ³H), lattice circuit against shape
-   factor, so ρ is not one datum. Cheap; #10871 already has the sites and placement.
-2. Derive the lattice spacing d (or show the Thomson placement is forced rather than chosen).
+1. Derive the lattice spacing d (or show the Thomson placement is forced rather than chosen).
 3. Owner call on #10871's q₀⁻² factor.
 
 Nothing here is wired. No content block changed.
