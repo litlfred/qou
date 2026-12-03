@@ -1,0 +1,31 @@
+PASS hecke_3 
+PASS braid_3 
+PASS hecke_21 
+PASS braid_21 
+PASS hecke_111 
+PASS braid_111 
+PASS P1_tr_e_s0_eq_tr_e_s1 q**2*(q**6 + q**2 - 1)/(q**2 + 1)**2
+PASS P1_tr_eV_eq_tr_eVmirror q**3*(q**4 + 1)/(q**2 + 1)**2
+PASS P2_s0_F2_only_in_21 
+PASS P3_s0_F2_nonzero -q**2/(q**2 + 1)**2
+  s0: F1 = q**4*(q**4 + 1)/(q**2 + 1)**2
+      F2 = -q**2/(q**2 + 1)**2
+      a = -1/(q**2*(q**4 + 1))
+      a(q=1) = -1/2
+PASS P2_s1_F2_only_in_21 
+PASS P3_s1_F2_nonzero -q**2/(q**2 + 1)**2
+  s1: F1 = q**4*(q**4 + 1)/(q**2 + 1)**2
+      F2 = -q**2/(q**2 + 1)**2
+      a = -1/(q**2*(q**4 + 1))
+      a(q=1) = -1/2
+PASS P2_V_F2_only_in_21 
+FAIL P3_V_F2_nonzero 0
+  V: F1 = q**3*(q**4 + 1)/(q**2 + 1)**2
+      F2 = 0
+      a = 0
+      a(q=1) = 0
+PASS P4_some_a_nonzero_at_q1 
+Z_Q block values: {'3': (q - 1)*(q + 1)*(3*q**4 + 4*q**2 + 3)/(2*(q**2 + 1)*(q**4 + 1)), '21': (q - 1)*(q + 1)/(2*(q**2 + 1))}
+central values: {'s0': {'3': 'q', '21': '(q - 1)*(q + 1)/(2*q)', '111': '-1/q'}, 'V': {'3': '1', '21': '-(q**4 - q**2 + 1)/(2*q**2)', '111': '1'}}
+commutes with e (post-registration): {'s0': False, 's1': False, 'V': False, 's0_plus_s1': True}
+14/15 checks pass (FAIL on a prediction is a recorded outcome)
