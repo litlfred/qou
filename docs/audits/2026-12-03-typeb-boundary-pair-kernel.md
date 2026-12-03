@@ -120,9 +120,58 @@ What would make it a derivation: a corpus identification of the pole (for exampl
 nucleon actually winds round, such as the electron or a U(1) line) that fixes its state, plus a
 reason for the kernel shape and an energy unit.
 
+## 7. An energy unit for the n–p Coulomb term (follow-up, owner's pick B)
+
+Pre-registration `np_em_unit_preregistration.md` (commit `372925749`, before the probe). Probe and
+output: `np_em_unit_probe.py`, `.out.txt`. mpmath at 60 dps from decimal strings, no float.
+
+**Criterion, fixed before computing.** A Coulomb pair energy is α·ħc/r times a dimensionless charge
+factor. In the model every length is ħ/(mc) for a model mass m, and the only length the nucleon word
+carries is its own reduced Compton length. So the unit is U_C = α_EM · m_N, with
+m_N = m_e · (m_N/m_e)_model.
+
+| | value |
+|---|---|
+| U_C at the muon pin (m_p from the F_Bor route, derived) | 6.8469000 MeV |
+| U_C at the proton pin (m_p equals CODATA there by construction) | 6.8469022 MeV |
+| difference | 323 ppb |
+
+**The unit is not new.** The 2026-11-24 audit (E07, E05) already multiplies by α·m_p. What is new is
+the stated reason for it, and the measurement of what it leaves open.
+
+**What the unit leaves open.** U_C times the corpus's dimensionless n–p factors, at the proton pin:
+
+| factor | value | U_C × factor (MeV) |
+|---|---|---|
+| static Σ Q_aQ_b | −1/3 | −2.2823 |
+| type-A JM kernel on V³, halved | −0.34647 | −2.3723 |
+| pole-strand kernel on V³, halved, pole u / d / summed | −0.31768 / −0.38366 / −0.34724 | −2.1751 / −2.6269 / −2.3775 |
+| Δt_raw all-pairs on V³ (E07) | −0.11058 | −0.7571 |
+
+The values spread by a factor 3.47. That spread is not physics: it is mostly a normalisation choice.
+Δt_raw divides the V³ trace by [2]_q³, the quantum dimension of three strands, and so tends to −1/8 at
+q = 1. The kernel readouts divide by the sector trace and tend to the static −1/3. The ratio is 3/8.
+Nothing in the corpus says which normalisation an EM self-energy should use. The E07 value lands
+near the Cottingham estimate (−0.76 ± 0.30 MeV, an empirical model, shown post hoc), but that is not
+a reason to pick it.
+
+**Reading.** Criterion C removes the unit as a free choice: the "20× unit gap" of §5 came from
+quoting the term in m_e-based units (α·m_e = 0.0037 MeV), which fail C. With U_C the open quantity
+moves to the dimensionless factor, and specifically to two things the trace does not supply: the
+readout normalisation (sector trace or full quantum dimension), and the form factor ⟨λ̄_N/r⟩. The
+trace has no distance decay (`no_distance_decay_in_the_trace_probe.py`), so the second cannot come
+from it as it stands. Scope (a).
+
+Pre-registered predictions: 1 holds, but it partly duplicates E07 (the unit was in use, the
+criterion was not written). 2 holds (spread 3.47, range −0.76 to −2.63 MeV). 3 holds by citation.
+4 holds (323 ppb ≪ the spread). 5 holds: no selection.
+
+What would make it a derivation: a stated reason for the trace normalisation of a self-energy, and
+a distance-carrying readout for ⟨λ̄_N/r⟩.
+
 ## Verification
 
-`python3 -u computations/probes/np_splitting/np_typeb_pair_kernel_probe.py` (sympy, exact),
+`python3 -u computations/probes/np_splitting/np_typeb_pair_kernel_probe.py` (sympy, exact), `np_pole_strand_kernel_probe.py`, `np_em_unit_probe.py` (mpmath 60 dps),
 output committed. Not a Lean result. Corpus search: audit `2026-11-21-neutron-heavier-sign.md`
 §1, §25–§37, `2026-11-22-coulomb-all-q-and-nucleon-writhe.md`, the np-split probe directory, and a
 grep of docs/computations/folio for type-B / coideal / boundary generator. **Correction:** the first
