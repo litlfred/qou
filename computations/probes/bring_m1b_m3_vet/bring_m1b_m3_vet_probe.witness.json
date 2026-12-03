@@ -1,6 +1,8 @@
 {
  "producer": "computations/probes/bring_m1b_m3_vet/bring_m1b_m3_vet_probe.py",
  "arithmetic": "exact (int, Fraction)",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "pure combinatorics over S5 and the Bring cell complex; reads no q0",
  "results": {
   "A_245_generating_vectors": 120,
   "A_245_orbits_under_Aut_S5": 1,
