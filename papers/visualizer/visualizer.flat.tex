@@ -295,7 +295,7 @@
 
 \title{QOU Visualizer}
 \author{litlfred}
-\date{2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/4b933c1736b108c54a91f3a30ee59abb682b19b8}{\texttt{4b933c173}})}
+\date{2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/1a670581b361f9a0d3abb9c92f4287937f0d9314}{\texttt{1a670581b}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -314,7 +314,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries QOU Visualizer}\\[0.8em]
 {\large litlfred}\\[0.4em]
-{\large 2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/4b933c1736b108c54a91f3a30ee59abb682b19b8}{\texttt{4b933c173}})}
+{\large 2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/1a670581b361f9a0d3abb9c92f4287937f0d9314}{\texttt{1a670581b}})}
 \end{center}
 \vfill
 \noindent\begin{minipage}{\textwidth}
@@ -473,6 +473,25 @@ remains invariant as linking converts into coiling and Kelvin twist \cite{scheel
   \uses{def:viz-particle-network}
 Interactive WebAssembly view of evolving non-rigid particle networks, quantized vortex-filament reconnections \cite{enciso2017,scheeler2014}, and Huygens's 1673 cycloid tautochrone with evolute cheek constraints, tracking symplectic Hamiltonian conservation $\Delta H / H_0$, bounded Yukawa local aether relaxation $q_i(\mathbf{x}) \in [1, q_0^{(p)}]$, discrete Gauss linking $\mathrm{lk} \in \mathbb{Z}$, categorical helicity $\mathcal{H} =\allowbreak{} \mathrm{Wr} +\allowbreak{} \mathrm{Tw} +\allowbreak{} 2\,\mathrm{lk}$, non-abelian $\mathrm{SU}(2)$ Stokes triangle holonomies, and Convention-D Wenzl at-most-two-row channel energies $E_\lambda = -E_0 \ln y_\lambda$.
 \end{remark}
+
+\section{Ring Mesh}
+\label{sec:viz-ring-mesh}
+\sectionannot{sec:viz-ring-mesh}
+\begin{remark}[{Ring Mesh Stepper}]
+  \label{sim:ring-mesh-stepper}
+  \blockannot{sim:ring-mesh-stepper}{}{visualizer/overview/ring-mesh-stepper-sim.md}
+  \uses{prop:kron-reduction}
+\textbf{Simulator (Ring Mesh Stepper).} A mesh carries one amplitude per site, a residue in the integers modulo $N$. A step replaces each amplitude by a ring expression in its neighbours and $q$; there is no clock, no decimal arithmetic and no measured constant. The scenes are a square grid, the fold ribbon of tetrahedra, a double slit, the tetrahedron and the Bring map graph. In the electrical model each scene is a Kirchhoff network over the same ring, and a site can be eliminated by the star-mesh (Kron) rule of \hyperref[prop:kron-reduction]{Kron reduction}. The two step rules offered are readings, not theorems.
+
+The page exports the canvas together with its provenance record. \hyperref[fig:ring-mesh-slit-steps]{Figure} was made this way.
+\end{remark}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ring-mesh-slit-steps.png}
+  \label{fig:ring-mesh-slit-steps}
+  \caption{Double-slit scene of the Ring Mesh Stepper in the integers modulo 101 after 60 steps of the pressure rule, $q = 3$. Colour is the distance of each residue from $0$; a ringed site has an amplitude that is not a unit, where the pressure is undefined. The step rule is a reading, not a theorem. Generated with: Ring Mesh Stepper (sim:ring-mesh-stepper), view slit-60-steps, mod = 101, model = step, q = 3, rule = pressure, scene = slit, steps = 60; simulators/qou\_ring\_mesh.html at c4b7cd9 (qou-mesh 0.1.0); no random seed; output sha256 f61e2805e489; 2026-12-03.}
+\end{figure}
  
 \clearpage
 \chapter*{References}

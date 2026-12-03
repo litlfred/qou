@@ -1,13 +1,13 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 7,
+  "total_pages": 8,
   "outputs": [
     {
       "slug": "overview",
       "title": "Overview",
       "pages": [
         3,
-        4
+        5
       ],
       "path": "overview.pdf"
     },
@@ -15,8 +15,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        5,
-        7
+        6,
+        8
       ],
       "path": "glossary.pdf"
     },
