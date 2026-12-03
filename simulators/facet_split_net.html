@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Facet Split Net</title>
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Two linked views of the same mesh: the folded tetrahedron (projected SVG) and its unfolded net.
@@ -65,7 +67,7 @@ a{color:var(--pos)}
     <p class="sub">Each facet of the chiral q-tetrahedron is split 1→3 at its Kennelly q-barycentre, and the split can be repeated. The same mesh is shown folded in 3D, unfolded as a flat net (the four facets open into one big triangle), and as a single facet. Every edge is drawn with its cotangent conductance: blue is positive, orange dashed is negative.</p>
   </header>
 
-  <section class="panel ctl" aria-label="Controls">
+  <section class="panel ctl" aria-label="Controls" data-qou-chrome>
     <div class="grp"><span>View</span><span id="vbtn"></span></div>
     <div class="grp"><span>Depth</span><span id="dbtn"></span></div>
     <div class="grp"><span>Centre</span><span id="cbtn"></span></div>
@@ -85,7 +87,7 @@ a{color:var(--pos)}
     <section class="panel" id="pone"><h2>One facet, v1 v2 v3</h2><svg id="sone" viewBox="0 0 460 420" aria-label="Single facet"></svg><div class="tip" id="tone"></div></section>
   </div>
 
-  <div class="grid2">
+  <div class="grid2" data-qou-chrome>
     <section class="panel">
       <h2>Numbers for the current mesh</h2>
       <table id="nums"></table>
@@ -96,7 +98,7 @@ a{color:var(--pos)}
     </section>
   </div>
 
-  <section class="panel note">
+  <section class="panel note" data-qou-chrome>
     <p><b>What is proved.</b> In <code>MathlibExt/Electrical/FacetStellarCotan.lean</code> <span class="tag t-proved">proved</span>: the Kennelly q-barycentre has weights (1 : q² : q)/(1+q+q²) (<code>qBarycentre_weights</code>) and is the corpus Kennelly star's affine average (<code>aff_qBarycentre_eq_kennelly</code>). With cotangent weights each child's energy share is its area share (<code>child_share</code>, <code>split_sum</code>), and the shares add up at every depth (<code>leafEnergies_sum</code>). At this centre the legs are doubled and the old sides reversed (<code>doubledKennelly_reversed_kronExact</code>). Statement: <code>prop:facet-stellar-area-split</code>.</p>
     <p><b>What is a reading or a drawing.</b> The facet triangle is the cotangent triangle of its conductances (cot of the angle opposite a side = side/√s, s = xy+yz+zx) <span class="tag t-reading">reading</span>; with the edge assignment of <code>prop:high-energy-impact-folding-rebound</code> (v1v2 = v0v3 = 1, v1v3 = v0v2 = q, v0v1 = v2v3 = q⁻¹) all four facets are congruent, so the tetrahedron is a disphenoid and its net is one triangle. Depth ≥ 2 repeats the split with the parent's weights carried to the matching corners, as on the q-tetrahedra page <span class="tag t-draw">drawing choice</span>. The √3 flip result (all weights positive at q = 1 and 1.1, not at q = 2 for the q-barycentre) is an exploratory 60-digit probe, <code>computations/probes/facet-subdivision/sqrt3_tet_probe.py</code>, recomputed here in double precision. Edge weight shown = Σ over triangles containing the edge of (√s/2)·cot(opposite angle), so an unsplit facet side reads 1, q or q⁻¹. q is a free symbol; no measured value is used.</p>
   </section>
@@ -106,6 +108,13 @@ a{color:var(--pos)}
 (()=>{
 const $=id=>document.getElementById(id);
 const st={view:"all",depth:1,centre:"qbary",flip:false,q:1.1,yaw:.7,pitch:.35};
+// URL parameters (the names the sim:facet-split-net views use): view, depth,
+// centre, flip, q, yaw, pitch. Unknown or malformed values keep the default.
+{const P=(window.QouSim&&QouSim.params)||{},num=(k,lo,hi)=>{const v=Number(P[k]);if(P[k]!=null&&Number.isFinite(v)&&v>=lo&&v<=hi)st[k]=v};
+  if(["all","3d","net","one"].includes(P.view))st.view=P.view;
+  if(["qbary","centroid","circum"].includes(P.centre))st.centre=P.centre;
+  num("depth",0,4);st.depth=Math.round(st.depth);num("q",1,3);num("yaw",-10,10);num("pitch",-1.4,1.4);
+  if(P.flip==="1"||P.flip==="true")st.flip=st.depth===1;}
 const VIEWS=[["all","All three"],["3d","Folded"],["net","Net"],["one","One facet"]];
 const CENTRES=[["qbary","q-barycentre"],["centroid","centroid"],["circum","circumcentre"]];
 $("vbtn").innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}">${l}</button>`).join(" ");
@@ -294,7 +303,16 @@ $("qv").addEventListener("input",e=>{st.q=+e.target.value;render()});
 let drag=null;$("s3d").addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];$("s3d").setPointerCapture(e.pointerId)});
 $("s3d").addEventListener("pointermove",e=>{if(!drag)return;st.yaw+=(e.clientX-drag[0])*.01;st.pitch=Math.max(-1.4,Math.min(1.4,st.pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];draw3d(build())});
 $("s3d").addEventListener("pointerup",()=>drag=null);
+$("qv").value=st.q;$("flip").checked=st.flip;
 render();
+if(window.QouSim){
+  QouSim.register({ref:"sim:facet-split-net",title:"Facet split net",
+    figure:st.view==="3d"?"#s3d":st.view==="one"?"#sone":"#snet",
+    lean:["qou:MathlibExt.Electrical.FacetStellarCotan.child_share","qou:MathlibExt.Electrical.FacetStellarCotan.qBarycentre_weights"],
+    uses:["prop:facet-stellar-area-split"],empiricalInputs:false,
+    getParams:()=>({view:st.view,depth:st.depth,centre:st.centre,flip:st.flip,q:+st.q.toFixed(2),yaw:+st.yaw.toFixed(3),pitch:+st.pitch.toFixed(3)})});
+  QouSim.ready();
+}
 })();
 </script>
 </body>
