@@ -1,0 +1,251 @@
+{
+ "probe": "qbeta-bound-neutron-error-budget",
+ "adopts": "nothing",
+ "frame": "Q(A,Z) = Q_n - [B(A,Z) - B(A,Z+1)], exact; weak vertex enters only via Q_n",
+ "q0Anchor": "proton",
+ "q0AnchorReason": "reads no q0 itself; the q0-derived Coulomb arms are copied from witnesses computed at the proton pin",
+ "3H": {
+  "Q_exp_keV": "185911/10000",
+  "DeltaB_exp_keV": "7637559/10000",
+  "amplification_Qn_over_Q": "42.081803",
+  "needed_for_1pct": {
+   "Qn_rel_ppm": "237.632",
+   "DeltaB_abs_eV": "185.911"
+  },
+  "rows": [
+   {
+    "Qn_arm": "T3_weight_trace_split (C1-C3)",
+    "DeltaB_arm": "AME mirror split (measured input, used by the -4.23% row)",
+    "Q_pred_keV": "-438.3219",
+    "total_rel_err_pct": "-2457.7",
+    "weak_vertex_part_pct": "-2457.7",
+    "binding_part_pct": "0.0",
+    "binding_share_of_abs_error": "0.0"
+   },
+   {
+    "Qn_arm": "T3_weight_trace_split (C1-C3)",
+    "DeltaB_arm": "Watson-FCC Thomson blob (conditional class)",
+    "Q_pred_keV": "-432.396",
+    "total_rel_err_pct": "-2425.82",
+    "weak_vertex_part_pct": "-2457.7",
+    "binding_part_pct": "31.8749",
+    "binding_share_of_abs_error": "1.28034"
+   },
+   {
+    "Qn_arm": "T3_weight_trace_split (C1-C3)",
+    "DeltaB_arm": "FccDiscretePoissonCoulomb",
+    "Q_pred_keV": "-409.776",
+    "total_rel_err_pct": "-2304.15",
+    "weak_vertex_part_pct": "-2457.7",
+    "binding_part_pct": "153.546",
+    "binding_share_of_abs_error": "5.88019"
+   },
+   {
+    "Qn_arm": "T3_weight_trace_split (C1-C3)",
+    "DeltaB_arm": "mirror-systematics canonical Coulomb (radius coefficient selected)",
+    "Q_pred_keV": "-622.73323",
+    "total_rel_err_pct": "-3449.63",
+    "weak_vertex_part_pct": "-2457.7",
+    "binding_part_pct": "-991.933",
+    "binding_share_of_abs_error": "28.7548"
+   },
+   {
+    "Qn_arm": "T3_weight_trace_split (C1-C3)",
+    "DeltaB_arm": "derived categorical Coulomb tanh(ln q0)*B_pp (no selection)",
+    "Q_pred_keV": "280.26807",
+    "total_rel_err_pct": "1407.54",
+    "weak_vertex_part_pct": "-2457.7",
+    "binding_part_pct": "3865.24",
+    "binding_share_of_abs_error": "61.1304"
+   },
+   {
+    "Qn_arm": "nine_strand_KMS (C9-F,C9-H,C9-Lambda)",
+    "DeltaB_arm": "AME mirror split (measured input, used by the -4.23% row)",
+    "Q_pred_keV": "17.6431",
+    "total_rel_err_pct": "-5.09921",
+    "weak_vertex_part_pct": "-5.09921",
+    "binding_part_pct": "0.0",
+    "binding_share_of_abs_error": "0.0"
+   },
+   {
+    "Qn_arm": "nine_strand_KMS (C9-F,C9-H,C9-Lambda)",
+    "DeltaB_arm": "Watson-FCC Thomson blob (conditional class)",
+    "Q_pred_keV": "23.569",
+    "total_rel_err_pct": "26.7757",
+    "weak_vertex_part_pct": "-5.09921",
+    "binding_part_pct": "31.8749",
+    "binding_share_of_abs_error": "86.2087"
+   },
+   {
+    "Qn_arm": "nine_strand_KMS (C9-F,C9-H,C9-Lambda)",
+    "DeltaB_arm": "FccDiscretePoissonCoulomb",
+    "Q_pred_keV": "46.189",
+    "total_rel_err_pct": "148.447",
+    "weak_vertex_part_pct": "-5.09921",
+    "binding_part_pct": "153.546",
+    "binding_share_of_abs_error": "96.7858"
+   },
+   {
+    "Qn_arm": "nine_strand_KMS (C9-F,C9-H,C9-Lambda)",
+    "DeltaB_arm": "mirror-systematics canonical Coulomb (radius coefficient selected)",
+    "Q_pred_keV": "-166.76823",
+    "total_rel_err_pct": "-997.033",
+    "weak_vertex_part_pct": "-5.09921",
+    "binding_part_pct": "-991.933",
+    "binding_share_of_abs_error": "99.4886"
+   },
+   {
+    "Qn_arm": "nine_strand_KMS (C9-F,C9-H,C9-Lambda)",
+    "DeltaB_arm": "derived categorical Coulomb tanh(ln q0)*B_pp (no selection)",
+    "Q_pred_keV": "736.23307",
+    "total_rel_err_pct": "3860.14",
+    "weak_vertex_part_pct": "-5.09921",
+    "binding_part_pct": "3865.24",
+    "binding_share_of_abs_error": "99.8682"
+   },
+   {
+    "Qn_arm": "nine_strand_Weyl_sinh (WeylBalancedFiniteQDilogScale)",
+    "DeltaB_arm": "AME mirror split (measured input, used by the -4.23% row)",
+    "Q_pred_keV": "17.8041",
+    "total_rel_err_pct": "-4.23321",
+    "weak_vertex_part_pct": "-4.23321",
+    "binding_part_pct": "0.0",
+    "binding_share_of_abs_error": "0.0"
+   },
+   {
+    "Qn_arm": "nine_strand_Weyl_sinh (WeylBalancedFiniteQDilogScale)",
+    "DeltaB_arm": "Watson-FCC Thomson blob (conditional class)",
+    "Q_pred_keV": "23.73",
+    "total_rel_err_pct": "27.6417",
+    "weak_vertex_part_pct": "-4.23321",
+    "binding_part_pct": "31.8749",
+    "binding_share_of_abs_error": "88.2763"
+   },
+   {
+    "Qn_arm": "nine_strand_Weyl_sinh (WeylBalancedFiniteQDilogScale)",
+    "DeltaB_arm": "FccDiscretePoissonCoulomb",
+    "Q_pred_keV": "46.35",
+    "total_rel_err_pct": "149.313",
+    "weak_vertex_part_pct": "-4.23321",
+    "binding_part_pct": "153.546",
+    "binding_share_of_abs_error": "97.317"
+   },
+   {
+    "Qn_arm": "nine_strand_Weyl_sinh (WeylBalancedFiniteQDilogScale)",
+    "DeltaB_arm": "mirror-systematics canonical Coulomb (radius coefficient selected)",
+    "Q_pred_keV": "-166.60723",
+    "total_rel_err_pct": "-996.167",
+    "weak_vertex_part_pct": "-4.23321",
+    "binding_part_pct": "-991.933",
+    "binding_share_of_abs_error": "99.5751"
+   },
+   {
+    "Qn_arm": "nine_strand_Weyl_sinh (WeylBalancedFiniteQDilogScale)",
+    "DeltaB_arm": "derived categorical Coulomb tanh(ln q0)*B_pp (no selection)",
+    "Q_pred_keV": "736.39407",
+    "total_rel_err_pct": "3861.0",
+    "weak_vertex_part_pct": "-4.23321",
+    "binding_part_pct": "3865.24",
+    "binding_share_of_abs_error": "99.8906"
+   }
+  ]
+ },
+ "14C": {
+  "Q_exp_keV": "156477/1000",
+  "DeltaB_exp_keV": "62587/100",
+  "decomposition_keV": {
+   "Coulomb_displacement_plus_CSB_to_T1_analog": "734667/250",
+   "T1_minus_T0_splitting_in_14N (strong, does not cancel)": "1156399/500",
+   "identity": "DeltaB = (Coulomb+CSB) - (T=1/T=0 splitting)"
+  },
+  "amplification_Qn_over_Q": "4.9997572",
+  "amplification_Coulomb_over_Q": "18.780191",
+  "amplification_Tsplit_over_Q": "14.780434",
+  "weak_part_only_pct_per_Qn_arm": {
+   "T3_weight_trace_split (C1-C3)": "-292.0",
+   "nine_strand_KMS (C9-F,C9-H,C9-Lambda)": "-0.60584",
+   "nine_strand_Weyl_sinh (WeylBalancedFiniteQDilogScale)": "-0.502949"
+  }
+ },
+ "live_chain_charge_symmetry": {
+  "source": "computations/probes/light_nuclei_a2_a3/light-nuclei-a2-a3.witness.json (issue #9039, order not ruled)",
+  "note": "live chain unbinds every A=3 row (keV, wrong sign); only the mirror difference is read here",
+  "mirror_pairs": [
+   {
+    "3H_order": "nnp",
+    "3He_order": "ppn",
+    "entered_3H": "np",
+    "entered_3He": "pn",
+    "B_diff_keV": {
+     "DeltaB_strong_keV": "0.3254279299",
+     "shift_of_Q3H_pct": "-1.75045",
+     "times_1pct_tolerance": "1.75045"
+    },
+    "B_log_keV": {
+     "DeltaB_strong_keV": "0.0",
+     "shift_of_Q3H_pct": "0.0",
+     "times_1pct_tolerance": "0.0"
+    }
+   },
+   {
+    "3H_order": "npn",
+    "3He_order": "pnp",
+    "entered_3H": "pn",
+    "entered_3He": "np",
+    "B_diff_keV": {
+     "DeltaB_strong_keV": "0.3254279299",
+     "shift_of_Q3H_pct": "-1.75045",
+     "times_1pct_tolerance": "1.75045"
+    },
+    "B_log_keV": {
+     "DeltaB_strong_keV": "0.0",
+     "shift_of_Q3H_pct": "0.0",
+     "times_1pct_tolerance": "0.0"
+    }
+   },
+   {
+    "3H_order": "pnn",
+    "3He_order": "npp",
+    "entered_3H": "nn",
+    "entered_3He": "pp",
+    "B_diff_keV": {
+     "DeltaB_strong_keV": "0.9494247278",
+     "shift_of_Q3H_pct": "-5.10688",
+     "times_1pct_tolerance": "5.10688"
+    },
+    "B_log_keV": {
+     "DeltaB_strong_keV": "3.772511566",
+     "shift_of_Q3H_pct": "-20.292",
+     "times_1pct_tolerance": "20.292"
+    }
+   }
+  ]
+ },
+ "checks": [
+  {
+   "name": "AME identity reproduces Q(3H)=18.591 keV",
+   "passed": true
+  },
+  {
+   "name": "E2: AME-input row has zero binding part",
+   "passed": true
+  },
+  {
+   "name": "AME identity reproduces Q(14C)=156.48 keV",
+   "passed": true
+  },
+  {
+   "name": "A1: B_log cancels for nnp/ppn and npn/pnp",
+   "passed": true
+  },
+  {
+   "name": "A1: B_log does not cancel for pnn/npp",
+   "passed": true
+  },
+  {
+   "name": "A2: B_diff cancels for no mirror pair",
+   "passed": true
+  }
+ ],
+ "allPassed": true
+}
