@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "pyhecke-tests",
+  "node": "Task_LpDual",
+  "title": "Unit tests \u2014 provenance, the rescue, and every backend site",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "strict",
+  "exit_codes": [
+    0
+  ],
+  "seconds": 386.2,
+  "output_sha256": "bc34b8ff5f57e9f071edcf686d06473e1c78e7ffb7d54e85a742f44129f100dd",
+  "output_head": "........sssss..................................................sssssssss [ 26%]\n...................ssss..sss..........................ssssssssssssssssss [ 53%]\nssssssssssssss...sssss..ss.............................................. [ 80%]\n.....................................................                    [100%]\n209 passed, 60 skipped in 385.28s (0:06:25)",
+  "counts": {
+    "pass": 1
+  }
+}
