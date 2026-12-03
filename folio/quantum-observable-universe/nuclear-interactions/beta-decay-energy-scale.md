@@ -38,7 +38,7 @@ $$
 $$
 
 **Calibration cross-check, $\mathfrak{E}_0^{(\text{cal})}$.**
-Extract the same scale from CODATA:
+Extract the same scale from CODATA \cite{codata2022}:
 
 $$
   \mathfrak{E}_0^{(\text{cal})}

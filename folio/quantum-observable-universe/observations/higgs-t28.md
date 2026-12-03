@@ -58,7 +58,7 @@ $$
   \qquad
   m_H^{(Z)} \;=\; m_Z\,\frac{P_4(h_0)}{P_3(h_0)}\,\frac{6}{5}\,\frac{2}{[2]_{q_0}}\,C_{\mathrm{loop}},
 $$
-so the $W$-anchor and $Z$-anchor evaluations agree to within $21.9\;\mathrm{MeV}$ ($174.7\;\mathrm{ppm}$) and land inside the PDG $125.20 \pm 0.11\;\mathrm{GeV}$ window under the parameter-free 1-loop / Bring zero-mode factors ($125.230\;\mathrm{GeV}$ from $W$ and $125.208\;\mathrm{GeV}$ from $Z$ with $C_{\mathrm{loop}} = 1 - \tfrac{2}{3\pi}\hbar_q^2$; $125.200\;\mathrm{GeV}$ from $W$ and $125.178\;\mathrm{GeV}$ from $Z$ with $C_{\mathrm{loop}} = 1 - \alpha_{\mathrm{EM}}/\pi$; or $125.052\;\mathrm{GeV}$ / $125.030\;\mathrm{GeV}$ with $C_{\mathrm{loop}} = 1 - 2G h_0^4$). Which 1-loop factor is canonical remains open alongside the C1/C$_{\text{sector}}$ torus-link identification.
+so the $W$-anchor and $Z$-anchor evaluations agree to within $21.9\;\mathrm{MeV}$ ($174.7\;\mathrm{ppm}$) and land inside the PDG \cite{pdg2024} $125.20 \pm 0.11\;\mathrm{GeV}$ window under the parameter-free 1-loop / Bring zero-mode factors ($125.230\;\mathrm{GeV}$ from $W$ and $125.208\;\mathrm{GeV}$ from $Z$ with $C_{\mathrm{loop}} = 1 - \tfrac{2}{3\pi}\hbar_q^2$; $125.200\;\mathrm{GeV}$ from $W$ and $125.178\;\mathrm{GeV}$ from $Z$ with $C_{\mathrm{loop}} = 1 - \alpha_{\mathrm{EM}}/\pi$; or $125.052\;\mathrm{GeV}$ / $125.030\;\mathrm{GeV}$ with $C_{\mathrm{loop}} = 1 - 2G h_0^4$). Which 1-loop factor is canonical remains open alongside the C1/C$_{\text{sector}}$ torus-link identification.
 
 **Uniqueness of the Higgs.**
 

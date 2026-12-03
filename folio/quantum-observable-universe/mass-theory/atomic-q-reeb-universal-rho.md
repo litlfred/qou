@@ -30,7 +30,7 @@ $$
 
 Evaluated on the aether with no free parameters and no fits, this $\rho$-free geometric ratio yields:
 - Predicted: $1.1173$
-- Experimental (AME): $1.0990$
+- Experimental (AME \cite{ame2020}): $1.0990$
 
 This constitutes a **1.67% genuine prediction** of the mirror asymmetry directly from the $q$-Reeb phase shifts, formally establishing that the rotation channels capture the structural origin of the $A=3$ binding split. 
 

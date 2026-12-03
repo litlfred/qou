@@ -11,7 +11,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:n-v-leading-order-derivation",
   title: "Leading-order $N_v = |S_5| \\cdot q_0^{90}$ ($= 120 \\cdot q_0^{90}$)",
-  cites: [],
+  cites: ["codata2022"],
   uses: [
     "conj:n-v-bring-action",
     "conj:n-v-tower-depth-ninety",

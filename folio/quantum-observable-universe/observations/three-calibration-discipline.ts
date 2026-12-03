@@ -30,6 +30,8 @@ export default definition({
     "jones1985",
     "kock2004",
     "wenzl1988",
+    "pdg2024",
+    "codata2022",
   ],
   lean: { ref: "qou:QOU.Observations.CalibrationTriple" },
   // Moved here from conj:three-calibration-inputs 2026-11-20 (bean qou-tm3c):

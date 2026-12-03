@@ -175,7 +175,7 @@ $\sim 0$ ppb in table 2 and $+0.04$ ppb in table 3; the headline residual was
 quoted as $-0.0066$ ppm.
 
 *The sign.* The published headline was negative. It cannot be: $\mathfrak{Q}_\beta^A$
-sits 1677 ppm above CODATA and every live rung factor is below 1, so the ladder
+sits 1677 ppm above CODATA \cite{codata2018} and every live rung factor is below 1, so the ladder
 descends to CODATA from above and a negative residual requires overshooting
 zero. Over both documented pins and all four documented $(c_4, c_5)$
 assignments the most negative fifth-rung residual is $+6.50$ ppb. This is a

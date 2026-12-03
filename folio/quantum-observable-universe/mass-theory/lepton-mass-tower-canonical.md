@@ -17,7 +17,7 @@ The operative period relation evaluates $m_\mu / m_e$ using the Kashaev limit $\
 **Two-constraint obstruction.**
 Any working $\mathcal{F}_\ell(q)$ must satisfy two constraints simultaneously. 
 1. **Nonzero on zero-volume torus closures.** In the primary three-strand ladder, $e^- \to T(2,2)$ and $\mu^- \to T(2,4)$ are zero-volume torus links while $\tau^- \to 5^2_1$ has $\mathrm{Vol}(5^2_1) = 4G \approx 3.6639$ (giving $\mathrm{Vol}(5^2_1)/\hbar_{q_0}^2 \approx 373.2 \neq 3477.23$); in the two-strand backup ladder ($T(2,3), T(2,5), T(2,7)$), all three hyperbolic volumes vanish identically. Bare link/knot volume alone therefore fails to reproduce the lepton hierarchy. 
-2. **$O(10^2\text{--}10^3)$ mass ratios.** If $\xi_\ell(q)$ is a universal scalar, it cancels in inter-lepton ratios. The symmetric $\mathrm{Li}_2^q$ tower yields $O(1)$ ratios, missing CODATA values by factors of $30$ to $130$. 
+2. **$O(10^2\text{--}10^3)$ mass ratios.** If $\xi_\ell(q)$ is a universal scalar, it cancels in inter-lepton ratios. The symmetric $\mathrm{Li}_2^q$ tower yields $O(1)$ ratios, missing CODATA \cite{codata2022} values by factors of $30$ to $130$. 
 
 The symmetric $\mathrm{Li}_2^q$ tower lacks the $1/\hbar$ Kashaev blow-up required to supply the $O(10^2)$ magnitude.
 

@@ -9,7 +9,7 @@ export default remark({
     "conj:binding-manybody-eq-jet-filtration",
     "conj:magic-A-binding-formula",
   ],
-  cites: ["bezdek-reid2013", "hales-etal2010"],
+  cites: ["bezdek-reid2013", "hales-etal2010", "ame2020"],
   tags: [
     "binding",
     "many-body",

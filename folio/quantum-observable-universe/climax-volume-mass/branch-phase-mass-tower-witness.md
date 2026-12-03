@@ -8,7 +8,7 @@ $$
 
 The golden-ratio identity $\sin(2\pi/5)/\sin(4\pi/5) = \varphi$ relates them, where $\varphi = (1+\sqrt{5})/2$.
 
-**Falsifiability witness.** The computation `isospin-mass-tower-collapse` evaluates the multi-brane mass $\mathfrak{m}_{\mathrm{cat}} = \lvert\mathrm{tr}_M(\beta)\rvert + \sum_n \hbar_q^{2n} \mathrm{tower}^{(n)}$ against AME binding for the three lightest non-trivial nuclei. The derived/observed ratio overshoots by a factor of $3$ to $4$, indicating a missing scalar prefactor. After isospin (Coulomb) correction, the two distinct strong-force ratios match the two branch-phase magnitudes:
+**Falsifiability witness.** The computation `isospin-mass-tower-collapse` evaluates the multi-brane mass $\mathfrak{m}_{\mathrm{cat}} = \lvert\mathrm{tr}_M(\beta)\rvert + \sum_n \hbar_q^{2n} \mathrm{tower}^{(n)}$ against AME \cite{ame2020} binding for the three lightest non-trivial nuclei. The derived/observed ratio overshoots by a factor of $3$ to $4$, indicating a missing scalar prefactor. After isospin (Coulomb) correction, the two distinct strong-force ratios match the two branch-phase magnitudes:
 
 See [Table 2](#tbl:commutative-crossing-energy-table2-data).
 

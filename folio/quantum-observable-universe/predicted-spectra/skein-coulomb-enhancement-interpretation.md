@@ -10,7 +10,7 @@ See [Table: Skein-Coulomb enhancement factors](#tbl:skein-coulomb-enhancement-ta
 These enhancements change decay rates by factors of 1.4 to 5. Shell closures, pairing, and deformation modify the Gamow--Teller strength $\sigma_{\mathrm{GT}}$ at the individual-nucleus level.
 
 **Transition classes.**
-The nuclear matrix element $|\mathcal{M}_q|^2$ varies by six orders of magnitude across the verification set. Measured $\log ft$ values (NNDC/ENSDF) classify the transitions.
+The nuclear matrix element $|\mathcal{M}_q|^2$ varies by six orders of magnitude across the verification set. Measured $\log ft$ values (NNDC \cite{nndc2024}/ENSDF) classify the transitions.
 
 See [Table: Beta-decay classification](#tbl:skein-coulomb-enhancement-table2-data).
 
