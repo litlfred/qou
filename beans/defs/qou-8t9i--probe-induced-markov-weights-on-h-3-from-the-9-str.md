@@ -39,3 +39,8 @@ Coupler V0^3 V3^2 V4 (corpus beta word). Induced functional phi(x)=tau(x V^3)/ta
 ## 2026-12-03T23:35Z preregistered couplers K1-K4 (PR #11150, audit section 7)
 
 Electron s1s2s1: y3_eff=0.644141 (-27.55%). nuc11 p/n: 1.3309/1.4932 (+49.7/+67.9%, not positive). V: (q^4+1)/q^2 (+130%). Photon: free phi, not tuned. Scope (a) negative. Bean stays open.
+
+
+## 2026-12-03 weak-vertex functionals W1-W5 (PR #11154, audit section 8)
+
+Density J(s1): 1.2420 (+39.7%); density J(s1)J(s2) = 1/y_D (+122.5%); substitution W_L 0.3489 (-60.8%), W_R 0.4540 (-48.9%). Scope (a). Bean stays open.
