@@ -1090,7 +1090,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         )
     # 9-strand n -> p e nubar KMS amplitude (issue #10846): scored beside the
     # T^3-split free-neutron cell, which stays scored (owner, 2026-12-02). Conditional on conjectures C9-F, C9-H,
-    # C9-Lambda; the scale Lambda = m_e Vol(B3) is one of several corpus scales,
+    # C9-Lambda-e; scored on the ruled electron unit (owner card 2026-12-03, option B), with
+    # Lambda = 8 G m_e kept as a labelled backup reading,
     # and the (1 + alpha/2pi) arm is an unscored comparison and is not read here.
     n9w = loaded["computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json"]
     n9 = n9w["scored"]
@@ -1102,13 +1103,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     n9_dm_rel = _m(n9["Delta_m_np_rel_err_pct"]) / HUNDRED
     beta_bench_rows.insert(1,
         f"| Free neutron, 9-strand amplitude | Release $2\\Lambda \\ln q_0$ on the connected 9-strand saddle, "
-        f"$\\Lambda = m_e \\operatorname{{Vol}}(B_3) = 8G\\,m_e$ | "
+        f"$\\Lambda = m_e/(-\\ln \\tau_e)$, the ruled electron unit, $\\tau_e = \\mathrm{{tr}}_D(\\sigma_1\\sigma_2\\sigma_1)$ | "
         f"`{_fmt_fixed(n9_pred, 5)} MeV` | `{_fmt_fixed(n9_exp, 5)} MeV` | "
         f"`{_fmt_rel_human(n9_rel)}` | `{_fmt_ppq(n9_rel)}` | `{_fmt_fixed(n9_pull, 1, signed=True)}σ` | "
-        f"{_st('q_beta_nine_strand')}: conditional on `C9-F`, `C9-H` and `C9-Λ`; `QOU.Nuclear.NineStrandConditionalDischarge` reduces them and does not discharge them "
+        f"{_st('q_beta_nine_strand')}: conditional on `C9-F`, `C9-H` and `C9-Λe` (`NineStrandElectronAnchor`, the ruled unit of `cal1_unique`; owner card 2026-12-03, option B); `QOU.Nuclear.NineStrandConditionalDischarge` reduces them and does not discharge them "
         f"(`C9-H` follows only from the balance postulate with $\\Omega = \\mathbf{{1}}_6$, `C9-F` only from grading leptons by lepton number and quarks by up-strand count); uniform $K$-weighting would give "
         f"`{_fmt_rel_human(_m(n9w['C9F_uniform_K_weight_check']['arms']['alpha_bind_8G_me']['rel_err_pct']) / HUNDRED)}`; "
-        f"`C9-Λ` ($8G\\,m_e$) is selected among corpus scales, and the ruled tower $E_0$ gives `+12.8%`; "
+        f"labelled backup reading `C9-Λ` ($\\Lambda = 8G\\,m_e$, selected among corpus scales, not scored) gives `{_fmt_fixed(_m(n9w['backup_8G']['Q_beta_MeV']), 5)} MeV` (`{_fmt_rel_human(_m(n9w['backup_8G']['Q_beta_rel_err_pct']) / HUNDRED)}`), and the ruled tower $E_0$ gives `+12.8%`; "
         f"gives $\\Delta m_{{np}} = {_fmt_fixed(n9_dm, 6)}\\;\\mathrm{{MeV}}$ (`{_fmt_rel_human(n9_dm_rel)}`); "
         f"scored beside the $T^3$ split, which stays scored (owner, 2026-12-02); agreement [discrepant]({gl_rel}) |"
     )
@@ -1795,8 +1796,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         (
             f"| **2. Binding Energy** ($A \\ge 2$, 3D $q$-Tetrahedral) | Production 3D FCC $q$-tetrahedral + TV hinge simplicial network (Table 3.2b–c) | "
             f"`{len(nuclide_records)}` (`{cnt_2548}` w/ ${{}}^3\\mathrm{{He}}, {{}}^4\\mathrm{{He}}$) | "
-            f"**`{_fmt_fixed(_mean(all_b_rels) * HUNDRED, 2)}%`** (Casimir; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['mean_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` $\\beta$-gap) | "
-            f"**`{_fmt_fixed(_median(all_b_rels) * HUNDRED, 2)}%`** (Casimir; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['median_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` $\\beta$-gap) | `{_fmt_ppq(_median(all_b_rels))}` | "
+            f"**`{_fmt_fixed(_mean(all_b_rels) * HUNDRED, 2)}%`** (mass table `B_pred_MeV`; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['mean_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` 3D $\\beta$-gap, Table 3.2c) | "
+            f"**`{_fmt_fixed(_median(all_b_rels) * HUNDRED, 2)}%`** (mass table `B_pred_MeV`; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['median_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` 3D $\\beta$-gap, Table 3.2c) | `{_fmt_ppq(_median(all_b_rels))}` | "
             f"`{nuc_b_1s} / {len(nuclide_records)}` | `{nuc_b_3s} / {len(nuclide_records)}` | "
             f"**`{nuc_b_w10}/{len(nuclide_records)}` (`{_fmt_fixed(mpf(nuc_b_w10) / len(nuclide_records) * HUNDRED, 1)}%`) $\\le 10\\%$** ({_bsigned_examples}); $A \\le 4$ variants in Table 3.2a | "
             f"**Not at `1 ppQ`** | {_status('tetrahedral_3d_simplicial')} (no fitted parameter, conditional on 3-strand port cap & linear spectral measure); shell closures open |"
@@ -1960,6 +1961,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "BETA_BENCHMARK_ROWS": "\n".join(beta_bench_rows),
         "QBETA9_MEV": _fmt_fixed(n9_pred, 6),
         "QBETA9_REL": _fmt_rel_human(n9_rel),
+        "QBETA9_BACKUP_REL": _fmt_rel_human(_m(n9w["backup_8G"]["Q_beta_rel_err_pct"]) / HUNDRED),
         "QBETA9_UNIFORM_REL": _fmt_rel_human(_m(n9w["C9F_uniform_K_weight_check"]["arms"]["alpha_bind_8G_me"]["rel_err_pct"]) / HUNDRED),
         "N_BETA_TOTAL": f"{len(beta_records):,}",
         "N_BETA_COMPOSITE": f"{len(beta_records) - 1:,}",
@@ -2229,7 +2231,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "m_n_rel_ppm": _hv(_m(obs["m_n_MeV"]["rel_ppb"]) / TEN_3),
         "ruled_trace_2h_binding_keV": _hv(b2_gg * TEN_3),
         "ruled_trace_2h_rel_pct": _hv((b2_gg - b2_ame) / b2_ame * HUNDRED),
-        # 9-strand free-neutron row: Conditional on C9-F, C9-H, C9-Lambda, scale selected.
+        # 9-strand free-neutron row: Conditional on C9-F, C9-H, C9-Lambda-e (ruled electron unit; 8G is backup).
         "q_beta_nine_strand_pred_MeV": _hv(n9_pred),
         "q_beta_nine_strand_exp_MeV": _hv(n9_exp),
         "q_beta_nine_strand_err_pct": _hv(abs(n9_rel) * HUNDRED),

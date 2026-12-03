@@ -87,6 +87,14 @@
       }
     },
     {
+      "id": "figures",
+      "path": "figures/",
+      "graphTypologies": [
+        "figure-provenance"
+      ],
+      "description": "Paper figures and their provenance records. A figure made by a simulator or a script has `<slug>.provenance.json` (qou-figure-provenance/v1) beside its image, naming the tool, its commit and file hashes, the parameters and seed, the Lean declarations it depends on and the hash of the output; the figure's caption cites it as a Generated-with line (folio/schema/figure-provenance.ts). Older figures here predate the record and carry their generator in the block's `meta` instead. Written by scripts/figure-from-simulator.mjs, checked by scripts/check-figure-provenance.ts. Issue #11131."
+    },
+    {
       "id": "crates",
       "path": "crates/",
       "graphTypologies": [
@@ -422,6 +430,16 @@
     {
       "id": "sim-bach2013-double-slit-sim",
       "src": "simulators/bach2013-double-slit-sim/index.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-facet-split-net",
+      "src": "simulators/facet_split_net.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-ring-mesh-stepper",
+      "src": "simulators/qou_ring_mesh.html",
       "role": "simulator"
     }
   ],
