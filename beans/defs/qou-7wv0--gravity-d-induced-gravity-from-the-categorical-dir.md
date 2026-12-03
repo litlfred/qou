@@ -15,3 +15,6 @@ Source: /mnt/project-files/gravity-newton-g-2026-11-29/report.md (filed 2026-11-
 
 ## 2026-12-03: PR #11032 (issue #11030)
 prop:dirac-power-expansion (QOU/Core/DiracPowerExpansion.lean, sorry-free): over a generic ring, t(D^4) splits into 6 rotation classes; the first quadratic-curvature term is q^-4 t(X^4). With nabla and xi fixed, tr(D^k) does not depend on int_A, so powers of D give no R_int term: gravity has to be added (N27/N28). Still open: (1) define wedge_q so F wedge *F is typed; (2) compute t(D^4) on an explicit H_3 fibre; (3) whether the categorical trace equals the Frobenius form int_A (N13-type).
+
+## 2026-12-03: candidate wedge_q
+PR #11040 (issue #11038): Woronowicz q-antisymmetriser P = [2]^-1 (q - sigma), sorry-free (P^2 = P, sigma P = -q^-1 P). Still open: whether Omega^1 (x) Omega^1 carries that braiding, and star_q. Note: docs/audits/2026-12-03-woronowicz-wedge-and-d2-split.md.
