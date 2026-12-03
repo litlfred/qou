@@ -1,4 +1,4 @@
-${}^{12}\mathrm{C}$ is the frontier of the exact symbolic witness. It is the largest :refterm[nucleus]{#stable-nucleus} for which the full symbolic normal form has been computed, and the one whose Pauli factor is smallest in the light-nuclei table. This tracks the rapid dilution of the antisymmetric channel as $A$ grows. Its **:defterm[Pauli witness]{#witness-12c}** ($Z=6$, $N=6$, $A=12$) is the exact Gröbner normal form in $H_{12}(q)$ after quotient ideals $I_8 + I_9$:
+${}^{12}\mathrm{C}$ is the frontier of the exact symbolic witness. It is the largest :refterm[nucleus]{#stable-nucleus} for which the full symbolic normal form has been computed, and the one whose Pauli factor is smallest in the light-nuclei table. This tracks the rapid dilution of the antisymmetric channel as $A$ grows. Its :refterm[Pauli witness]{#witness-4he}, the **:defterm[carbon-12 Pauli witness]{#witness-12c}** ($Z=6$, $N=6$, $A=12$), is the exact Gröbner normal form in $H_{12}(q)$ after quotient ideals $I_8 + I_9$:
 
 $$
   F_{\mathrm{Pauli}}^{(12)} \approx 0.129

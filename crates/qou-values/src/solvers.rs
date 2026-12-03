@@ -203,6 +203,8 @@ pub fn solve_q0_muon_gated(
 
 /// Form-B 4-topology Schwinger cubic `1/\alpha = T(q) + \alpha H(q)(1 - h^2 \alpha)`
 /// (`QOU.Archimedean.EmFermionLoopFourTopology`).
+///
+/// lean-ref: qou:QOU.Archimedean.EmFermionLoopFourTopology
 pub fn alpha_em_inv_form_b_at(q: &Float) -> Float {
     let prec = q.prec();
     let one = f_i64(prec, 1);
@@ -235,6 +237,8 @@ pub fn alpha_em_inv_form_b_at(q: &Float) -> Float {
 
 /// Conditional Form-C two-loop Bloch-`B_3(\mathbb{C})` trilogarithm cubic
 /// (`QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger`).
+///
+/// lean-ref: qou:QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger
 pub fn alpha_em_inv_form_c_at(q: &Float) -> Float {
     let prec = q.prec();
     let one = f_i64(prec, 1);
@@ -347,6 +351,8 @@ pub fn alpha_em_inv_cs_at(q: &Float) -> Float {
 
 /// Conditional Bring–Schwinger electroweak crossing fixed point `N_v = v / m_p`
 /// (`QOU.StandardModel.ElectroweakBringSchwingerBridge`).
+///
+/// lean-ref: qou:QOU.StandardModel.ElectroweakBringSchwingerBridge
 pub fn n_v_ew_at(q: &Float) -> Float {
     let prec = q.prec();
     let one = f_i64(prec, 1);
@@ -462,6 +468,8 @@ pub fn q_beta_base_mev_at(m_e: &Float, q: &Float) -> Float {
 /// `gram-matrix-dual`). Under the `N = 2` Temperley–Lieb `TL_3` quotient, the antisymmetric `(1^3)`
 /// sign representation spans a 1D radical, so `\det G_D(q) == 0` identically (`3.998e-17` in
 /// legacy float64 witnesses was IEEE rounding noise).
+///
+/// lean-ref: qou:QOU.Nuclear.GramSignature
 pub fn h3_gram_det_at(q: &Float) -> Float {
     let prec = q.prec();
     let one = f_i64(prec, 1);
@@ -721,6 +729,8 @@ pub fn eval_electroweak_bosons(m_e_mev: &Float, q: &Float, _m_pi_mev: &Float, vo
 
 /// Two-term weak-vertex traces `(t_1(q), t_{2,\mathrm{lep}}(q), 2 t_2 / t_1)` on `T(3,5) = (\sigma_0\sigma_1)^5`
 /// (`QOU.Nuclear.WeakVertexTwoTerm` / `weak_vertex_two_term_probe.py`).
+///
+/// lean-ref: qou:QOU.Nuclear.WeakVertexTwoTerm
 pub fn weak_vertex_two_term_at(q: &Float) -> (Float, Float, Float) {
     let prec = q.prec();
     let one = f_i64(prec, 1);
@@ -1000,6 +1010,8 @@ pub fn vsepr_c2h4_deg_at(q: &Float) -> Float {
 /// Ruled `T_3` colour-valence pair-cap bond count `t3_bond_count(A) = min(A(A-1)/2, 3 * floor(A/2))`
 /// (`QOU.MassTheory.NucleusBondValence`, PR `#9710` / `#9998`).
 /// Equals `0` for `A <= 1`, `1` for `A = 2`, and `3 * (A / 2)` for `A >= 3`.
+///
+/// lean-ref: qou:QOU.MassTheory.NucleusBondValence
 pub const fn t3_bond_count(a: u64) -> u64 {
     if a <= 1 {
         return 0;
