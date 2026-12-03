@@ -137,3 +137,84 @@ Scope (a): signatures computed at `n = 3` only. The Schur–Weyl statement is ch
 and cited for general `n`. The identification of the fold with `e_i` and every nuclear
 reading in the dictionary are interpretations, not derivations, except where the status
 column says derived.
+
+## 7. Full enumeration of the blocks of $H_3(q)$ (added on request)
+
+Sections 1–3 used all three blocks but reported only characters, and only for edge
+changes. This section writes every block and every dictionary operator as an explicit
+matrix or as zero. Probe:
+[`h3_block_enumeration.py`](../../computations/probes/nuclear_operator_dictionary/h3_block_enumeration.py),
+31/31 exact checks, witness `h3-block-enumeration.witness.json`. Lean:
+[`QOU/Nuclear/H3TwoOneBlock.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/H3TwoOneBlock.lean),
+lean-direct exit 0, no `sorry`.
+
+### 7.1 The blocks and the two sides of Schur–Weyl
+
+| block $\lambda$ | $\dim S_\lambda$ | $\sigma_0$ | $\sigma_1$ | $y_\lambda$ (conv. D) | $W_\lambda$ (isospin) |
+|---|---|---|---|---|---|
+| $[3]$ | 1 | $q$ | $q$ | $\frac{q^4+1}{(q^2+1)^2}=\frac{[4]}{[2]^3}$ | spin 3/2, dim 4 |
+| $[2,1]$ | 2 | $\begin{pmatrix}q&0\\0&-q^{-1}\end{pmatrix}$ | $\begin{pmatrix}\frac{-1}{q(q^2+1)}&\frac{q^4+q^2+1}{(q^2+1)^2}\\1&\frac{q^3}{q^2+1}\end{pmatrix}$ | $\frac{q^2}{(q^2+1)^2}=\frac{[2]}{[2]^3}$ | spin 1/2, dim 2 |
+| $[1^3]$ | 1 | $-q^{-1}$ | $-q^{-1}$ | $0$ | none, dim 0 |
+
+Algebra count: $6 = 1 + 4 + 1$. The six words $T_w$ map onto the block algebra with
+determinant $-(q^2+1)(q^4+q^2+1)^3/q^{7} \neq 0$, so
+every operator of $H_3(q)$ is a unique combination of them. Space count on
+$V^{\otimes 3}$: $8 = 1\cdot 4 + 2\cdot 2 + 1\cdot 0$.
+
+New exact fact: $y_\lambda = \dim_q W_\lambda/[2]^3$ for all three blocks, and
+$\mathrm{tr}_D(x) = \mathrm{Tr}(K^{-1}\rho(x))/[2]^3$ on $V^{\otimes 3}$ with the Jimbo
+$R$-matrix. Convention D is the normalised quantum trace, and $y_{[1^3]}=0$ because
+$W_{[1^3]}=0$. Also: $e_0e_1e_0-e_0$ is nonzero only on $[1^3]$, so D is the
+Temperley–Lieb quotient.
+
+**Two kinds of operator.** Hecke operators act on the $S_\lambda$ factor (dims 1, 2, 1).
+Isospin operators act on the $W_\lambda$ factor (dims 4, 2, 0). They commute
+(checked: $\Delta^3(E),\Delta^3(F),K^{\otimes 3}$ commute with $R_1, R_2$, coproduct
+$E\otimes K + 1\otimes E$). The Tower observable $\mathrm{tr}_D$ is a trace over both
+factors, so on an isospin operator it sees only the block label.
+
+### 7.2 Hecke-side operators, block by block
+
+| operator | $[3]$ | $[2,1]$ | $[1^3]$ | $\mathrm{tr}_D$ |
+|---|---|---|---|---|
+| $1$ | 1 | $I_2$ | 1 | 1 |
+| $\sigma_0$ (q-exchange $P_{12}$) | $q$ | $\mathrm{diag}(q,-q^{-1})$ | $-q^{-1}$ | $z=\frac{q^3}{q^2+1}$ |
+| $\sigma_1$ ($P_{23}$) | $q$ | table 7.1 | $-q^{-1}$ | $z$ |
+| $\sigma_i^{-1}$ | $q^{-1}$ | $\sigma_i - h$ | $-q$ | $\frac{1}{q(q^2+1)}$ |
+| $\sigma_0\sigma_1$, $\sigma_1\sigma_0$ | $q^2$ | order 3, eigenvalues $e^{\pm 2\pi i/3}$ | $q^{-2}$ | $z^2$ |
+| $w_0=\sigma_0\sigma_1\sigma_0$ | $q^3$ | order 2, eigenvalues $\pm1$ | $-q^{-3}$ | $\frac{q^3(q^4+1)}{(q^2+1)^2}$ |
+| $e_i=q-\sigma_i$ (cup–cap, fold) | 0 | rank 1 | $[2]$ | $1/[2]$ |
+| JM $L_2=\sigma_0^2$ | $q^2$ | $\mathrm{diag}(q^2,q^{-2})$ | $q^{-2}$ | $\frac{q^4+1}{q^2+1}$ |
+| JM $L_3=\sigma_1\sigma_0^2\sigma_1$ | $q^4$ | $\mathrm{diag}(q^{-2},q^{2})$ | $q^{-4}$ | $\frac{(q^4+1)^2}{(q^2+1)^2}$ |
+| full twist $w_0^2$ | $q^6$ | $I_2$ | $q^{-6}$ | central |
+| photon vertex $\sigma_0\sigma_1^{-1}$ | 1 | not scalar | 1 | $\frac{q^2}{(q^2+1)^2}$ |
+| photon $1+\varphi_0\sigma_0+\varphi_1\sigma_1+\varphi_{01}\sigma_0\sigma_1^{-1}$ | $1+q(\varphi_0+\varphi_1)+\varphi_{01}$ | in witness | $1-(\varphi_0+\varphi_1)/q+\varphi_{01}$ | in witness |
+| proton core $V^3$ | 1 | not scalar (in witness) | 1 | in witness |
+| central idempotents $P_\lambda$ | explicit in $T_w$ (witness) | | | $y_\lambda\dim S_\lambda$ |
+| isospin Casimir $T^2$ | $15/4$ | $3/4\,I_2$ | 0 (no $W$) | central: $\tfrac{15}{4}P_{[3]}+\tfrac34 P_{[2,1]}$ |
+
+Lean (exact, any field with $q\neq0$, $q^2+1\neq0$): Hecke relations, braid relation,
+$(\sigma_0\sigma_1)^3=1$ and $w_0^2=1$ on $[2,1]$, and $y_{[2,1]}=[2]/[2]^3$,
+$y_{[3]}=[4]/[2]^3$.
+
+### 7.3 Isospin-side operators, block by block
+
+| operator | $[3]$, on $W_{3/2}$ (4×4) | $[2,1]$, on $W_{1/2}$ (2×2) | $[1^3]$ |
+|---|---|---|---|
+| $T_z$ | $\mathrm{diag}(\tfrac32,\tfrac12,-\tfrac12,-\tfrac32)$ | $\mathrm{diag}(\tfrac12,-\tfrac12)$ | 0 |
+| $T_+$ (Fermi $+$) | $q$-raising, entries $[k][4-k]$ | $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ | 0 |
+| $T_-$ (Fermi $-$) | lowering | $\begin{pmatrix}0&0\\1&0\end{pmatrix}$ | 0 |
+| charge $Q=\tfrac12+T_z$ | $\mathrm{diag}(2,1,0,-1)$ | $\mathrm{diag}(1,0)$: p, n | 0 |
+| Coulomb pair sum $C=(Q^2-\sum e_i^2)/2$ | diagonal in $T_z$ | $\mathrm{diag}(0,-\tfrac13)$ | 0 |
+
+Each acts as $1\otimes X$ on $S_\lambda\otimes W_\lambda$ and commutes with every Hecke
+operator. Checked: $[E,F]=(K-K^{-1})/(q-q^{-1})$ on both $W$'s, and the nucleon values
+$Q=1, C=0$ (p), $Q=0, C=-1/3$ (n), independent of the braid word.
+
+### 7.4 No entry in this model
+
+Gamow–Teller, magnetic moment, spin and $S^2$, tensor $S_{12}$, spin–orbit, Majorana and
+Bartlett exchange: all need a spin or space factor, and $V^{\otimes 3}$ here is flavour
+only. Pairing needs more strands or an orbital label. Charge-symmetry breaking is absent
+in the Jimbo model and present at order $h$ per crossing in the transfer-matrix alphabet;
+which model governs is the open owner choice in §2.
