@@ -1,0 +1,15 @@
+PASS  E1_identity_42_components
+PASS  E2_writhe_0
+PASS  E2_all_linking_0
+PASS  E3_word_independent_of_Z
+PASS  length_162
+{
+ "strands": 42,
+ "crossings": 162,
+ "writhe": 0,
+ "permutation_identity": true,
+ "components": 42,
+ "pairs_that_cross": 68,
+ "nonzero_linking_numbers": {},
+ "odd_crossing_sums": 0
+}
