@@ -22,3 +22,6 @@ Done when:
 1. A drain-only QA check (baseline file, like scripts/transcendental-boundary-audit.py) lists every MathlibExt-tree file whose namespace starts with QOU., fails on a NEW one, and asks for a GONE one to be dropped.
 2. Files are renamed in batches into their upstream Mathlib namespace, each declaration keeping a @[deprecated] alias at the old name, and content-block lean.ref values updated (4 refs point into QOU.MathlibExt / QOU.Mathlib at baseline).
 3. Each batch is Lean-checked (lean-direct on the cone, no sorry), one PR per batch.
+
+## 2026-12-03 progress (session_0151ZZJy1AVkFZ7kVUxgipSw)
+Item 1 is done in PR #10945: `scripts/mathlibext-namespace-audit.py` (`--write` / `--check`, drain-only) and the baseline `docs/audits/mathlibext-namespace-baseline.json`. Measured on main 6e85159db: 300 of 397 files declare a QOU namespace; by first namespace, QOU 300, MathlibExt 49, Mathlib-style 45, none 3. The check is listed in post-merge-rebuild.md. Items 2 and 3 (the renames) are not started.

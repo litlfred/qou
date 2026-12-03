@@ -31,3 +31,7 @@ Then record `finrank` as the Zorn boundary in the strata report. The root list i
 
 ## Done when
 The proof-only roots above are S2 in an AxiomStrata scan, all affected cone modules build, and the PR is merged.
+
+## 2026-12-03 progress (session_0151ZZJy1AVkFZ7kVUxgipSw)
+PR #10945, issue #10941, branch claude/project-thread-k2pl0g. Moved from S3 to S2 (AxiomStrata, axioms [propext, Classical.choice, Quot.sound], no sorryAx): `hochschildEulerChar` (Fintype.card of the `curveHochschildBasis` index type, bridge `finrank_curveHochschildSpace_eq_card`), `hochschild_euler_eq_two_sub_two_genus`, and `no_faithful_generator_identification` (`le_of_fin_injective`). The whole import cone of the only importer rebuilds in an overlay (24 modules).
+Left alone because finrank reaches them through the STATEMENT: `snSpectralData` and `SnWedderburnSpectralData.rank` (the structure field `rank` names finrank; it lives in RegularRepBlockTrace.lean, not MajStandardization.lean), `trace_centralC2_regular_rep`, `matrixSplit_centralC2`, `matrixSplit_centralC2_sub_eq_zero`, and `instSnIsotypicSpechtSplit` (whose class field has type `Matrix (Fin (finrank …))`). `imRank` is defined as the finrank of a range, which has no explicit basis. These all need option B. I recorded the Zorn boundary in scripts/lean/axiom-strata/README.md, because the /mnt strata report is not reachable here. Still open: the merge.
