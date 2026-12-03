@@ -28,6 +28,14 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from mpmath import mp  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
+
+
+def _ruled_base_recorded():
+    """Q_base at z_D (the ruled cell) as its producer records it
+    (qbeta_ruled_base_affine_solve_probe), read rather than typed."""
+    w = json.loads((_HERE / "qbeta-ruled-base-affine-solve.witness.json").read_text())
+    cell = next(c for c in w["data"]["cells"] if c["cell"] == "z_D (RULED)")
+    return mp.mpf(cell["Q_MeV"])
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -106,7 +114,7 @@ def main() -> int:
     # (0.78233355931), which moves F_req by 1.9e-7 relative. The BASE is what this probe
     # computes, so the calibration checks the base against the bean's recorded 0.444700408522.
     check("B0_reproduces_bean_base",
-          abs(base_B0 - mp.mpf("0.444700408522")) < mp.mpf("1e-12"),
+          abs(base_B0 - _ruled_base_recorded()) < mp.mpf("1e-12"),
           f"Q_base(B0) = {mp.nstr(base_B0, 15)} MeV; bean qou-cds1 records 0.444700408522. "
           f"F_req(B0) = {mp.nstr(q_cod / base_B0, 14)} against the live CODATA-2022 Q_beta "
           "(the bean's 1.75923699418 used an older Q_beta reference, 1.9e-7 relative).")

@@ -2241,6 +2241,8 @@ def dashboard_manifest() -> str:
 
 _HEADLINES: dict[str, Any] = {}
 
+from qou_substrate.constants import Q_50_DIGIT_STR as _PROTON_Q0_50  # noqa: E402
+
 
 def headlines_json() -> str:
     """HEADLINES_REL, from the values the last render_all() computed (deterministic)."""
@@ -2254,6 +2256,17 @@ def headlines_json() -> str:
             "the key names; *_sigma keys are |pull| against the experimental sigma."
         ),
         "scriptFile": "scripts/generate-accuracy-scorecard.py",
+        # q0 stamp (q0_anchor_ratchet). This generator never reads q0 itself;
+        # every value is copied or combined from upstream witnesses whose
+        # primary columns are proton-anchored (master-atlas reads its proton
+        # `observables`, not its muon-shift diagnostics). The label records
+        # that anchor; the value is the package proton constant, not a copy.
+        "q0Anchor": "proton",
+        "q0Value": _PROTON_Q0_50,
+        "q0AnchorReason": (
+            "aggregator: reads no q0; values come from the proton-anchored primary "
+            "columns of the upstream witnesses listed in this script"
+        ),
         "allPassed": True,
         "data": dict(sorted(_HEADLINES.items())),
     }

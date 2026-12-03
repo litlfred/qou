@@ -11,7 +11,6 @@ Exact arithmetic: charges are Fractions; the energies are mpmath at 50 dps from 
 own mpf values. No float.
 """
 from fractions import Fraction as F
-import json
 import sys
 from pathlib import Path
 
@@ -20,6 +19,8 @@ import mpmath as mp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))          # computations/
 import coulomb_energy as ce                         # noqa: E402
+import _path_bridge  # noqa: E402, F401
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 mp.mp.dps = 50
 QU, QD = F(2, 3), F(-1, 3)
@@ -114,5 +115,5 @@ out = {
     "P4_c_free_times_measured_mirror_MeV": mp.nstr(p4, 12),
     "checks": [{"name": n, "pass": ok, "detail": d} for n, ok, d in checks],
 }
-(HERE / "np_em_shared_cell_probe.result.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+atomic_write_json(HERE / "np_em_shared_cell_probe.result.json", out, indent=2, ensure_ascii=False)
 print(f"\n{sum(ok for _, ok, _ in checks)}/{len(checks)} checks pass")

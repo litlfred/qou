@@ -6,6 +6,11 @@ import json, os
 import sympy as sp
 from functools import reduce
 from mpmath import mp, mpf
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
+import _path_bridge  # noqa: E402, F401
+from q_parameter import Q_MP  # noqa: E402
 
 s = sp.symbols('s', positive=True)          # s = q^(1/2)
 q = s**2
@@ -104,7 +109,7 @@ print("Test 2c:", Gs)
 
 # ---------- Test 3 and 4: comparisons at proton q0 ----------
 mp.dps = 40
-q0 = mpf('1.1099785827513808')
+q0 = +Q_MP  # proton pin (package constant, rounded to mp.dps)
 Gq0 = mpf(str(sp.N(G.subs(s, sp.sqrt(sp.Float(str(q0), 45))), 35)))
 site_q0 = [mpf(str(sp.N(x.subs(s, sp.sqrt(sp.Float(str(q0), 45))), 35))) for x in site]
 ratio = (1 + 3*Gq0) / (1 - 3*Gq0)

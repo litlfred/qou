@@ -1039,6 +1039,8 @@ import QOU.FluidDynamics.IntegerSpin
 import QOU.Nuclear.InterfaceScalar
 import QOU.Nuclear.EdgeIsospinChannelSymmetry
 import QOU.Nuclear.IsospinCasimirTwist
+import QOU.Nuclear.ChiralHolonomyChargeSymmetry
+import QOU.Nuclear.TetrahedronMirrorInvariance
 import QOU.Nuclear.GramSignature
 import QOU.Nuclear.PairingSeesCommutator
 import QOU.Nuclear.GluonVertexPsdParity

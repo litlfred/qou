@@ -313,6 +313,12 @@ export default chapter({
         "skein-binding-lagrangian-derivation",
         "beta-stability",
         "beta-stability-interpretation",
+        "chiral-holonomy-charge-symmetry",
+        "chiral-holonomy-charge-symmetry-proof",
+        "chiral-holonomy-charge-symmetry-remark",
+        "tetrahedron-mirror-invariance",
+        "tetrahedron-mirror-invariance-proof",
+        "tetrahedron-mirror-invariance-remark",
       ],
     }),
 
