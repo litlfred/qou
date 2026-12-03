@@ -10,6 +10,13 @@ import json
 import sympy as sp
 from functools import reduce
 from mpmath import mp, mpf, matrix, sqrt as msqrt
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
+import _path_bridge  # noqa: E402, F401
+from q_parameter import Q_MP  # noqa: E402
+from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 mp.dps = 50
 
@@ -125,11 +132,13 @@ def run(sval):
     return out
 
 
-q0 = mpf("1.1099785827513808")
+q0 = +Q_MP  # proton pin (package constant, rounded to mp.dps)
 d = ((q0**3 - q0**-3)/(q0 - 1/q0)) / (q0 + 1/q0)**2
 MU_R = mpf("2.79284734463") / mpf("-1.91304276")
 GA = mpf("1.2754")
-NEED = mpf("1.78293005319624560304976989839") / mpf("1.69442861597634788876889238491")
+# G needed for mu_p/mu_n and for g_A, read from the sibling witness (magnetic_moment_definition_probe.py)
+_mm = json.loads((_Path(__file__).resolve().parent / "magnetic-moment-definition.witness.json").read_text())["data"]["mu_ratio"]
+NEED = mpf(_mm["G_required_mu"]) / mpf(_mm["G_required_gA"])
 
 res = {}
 checks = []
@@ -138,7 +147,7 @@ def check(name, ok, detail=""):
     print(("PASS " if ok else "FAIL ") + name, detail)
 
 for label, sval in (("q=1", sp.Integer(1)), ("q^(1/2)=21/20", sp.Rational(21, 20)),
-                    ("q0 proton", sp.sqrt(sp.Float("1.1099785827513808", 70)))):
+                    ("q0 proton", sp.sqrt(sp.Float(Q_50_DIGIT_STR, 70)))):
     r = run(sval)
     res[label] = {k: (mp.nstr(v, 20) if not isinstance(v, dict) else
                       {kk: mp.nstr(vv, 20) if not isinstance(vv, int) else vv for kk, vv in v.items()})
@@ -166,6 +175,8 @@ for label, sval in (("q=1", sp.Integer(1)), ("q^(1/2)=21/20", sp.Rational(21, 20
         print("primary:", res["primary_axial_chiral_magnetic_mirror"])
         print("secondary:", res["secondary_both_chiral"])
 
-json.dump({"preregistration": "PREREGISTRATION_E_chiral_three_strand.md", "results": res,
-           "checks": checks}, open("chiral-three-strand.witness.json", "w"), indent=1)
+atomic_write_json("chiral-three-strand.witness.json",
+                  {"preregistration": "PREREGISTRATION_E_chiral_three_strand.md", "results": res,
+                   "checks": checks, "q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR},
+                  indent=1, ensure_ascii=True)
 print(f"{sum(c['pass'] for c in checks)}/{len(checks)}")

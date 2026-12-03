@@ -13,5 +13,7 @@
    "pass": true
   }
  },
- "conclusion": "rank-one parts of the nucleon operators are level-independent; S', G', mu_p/mu_n and g_A equal probe A at n = 4, 5"
+ "conclusion": "rank-one parts of the nucleon operators are level-independent; S', G', mu_p/mu_n and g_A equal probe A at n = 4, 5",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact over Q at the test point q^(1/2) = 21/20; never reads q0"
 }

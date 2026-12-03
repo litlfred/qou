@@ -5,6 +5,11 @@ Exact arithmetic in sympy over Q(s), s = q^{1/2}; evaluated at the proton q0 wit
 import sympy as sp
 from mpmath import mp, mpf
 from functools import reduce
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
+import _path_bridge  # noqa: E402, F401
+from q_parameter import Q_MP  # noqa: E402
 
 s = sp.symbols('s', positive=True)  # s = q^(1/2)
 E = sp.Matrix([[0, 1], [0, 0]]); F = E.T
@@ -57,7 +62,7 @@ G = sp.simplify((p.T*O*p)[0] / (p.T*p)[0])
 print('G(q) =', G)
 print('G(1) =', sp.simplify(G.subs(s, 1)))
 mp.dps = 40
-q0 = mpf('1.1099785827513808')
+q0 = +Q_MP  # proton pin (package constant, rounded to mp.dps)
 Gq0 = sp.N(G.subs(s, sp.sqrt(sp.Float(str(q0), 40))), 30)
 q2 = q0 + 1/q0
 gA = mpf(str(Gq0)) * (1 - 1/q2**2)

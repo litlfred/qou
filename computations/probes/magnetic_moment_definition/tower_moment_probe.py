@@ -10,6 +10,11 @@ part of Y (x) 1 is P1(Y) (x) 1 and S', G', mu_p/mu_n, g_A are those of probe A a
 """
 import json, sys
 import sympy as sp
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
+import _path_bridge  # noqa: E402, F401
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from functools import reduce
 
 s = sp.Rational(21, 20)  # q^{1/2}, exact
@@ -49,5 +54,7 @@ for n in (4, 5):
 
 out["conclusion"] = ("rank-one parts of the nucleon operators are level-independent; S', G', "
                      "mu_p/mu_n and g_A equal probe A at n = 4, 5" if allok else "identity fails; see mismatches")
-json.dump(out, open("tower-moment.witness.json", "w"), indent=1)
+out["q0Anchor"] = "independent"
+out["q0AnchorReason"] = "exact over Q at the test point q^(1/2) = 21/20; never reads q0"
+atomic_write_json("tower-moment.witness.json", out, indent=1, ensure_ascii=True)
 sys.exit(0 if allok else 1)
