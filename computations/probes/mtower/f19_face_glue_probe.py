@@ -12,6 +12,8 @@ P4  per-projector energy in the cal1_unique log chart,
 import sympy as sp, mpmath as mp, sys
 import pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from _li_2_q_util import load_q_50dps
+import _path_bridge  # noqa: E402, F401
+from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION  # noqa: E402
 q = sp.symbols('q', positive=True)
 two = q + 1/q
 t = q**-2
@@ -39,7 +41,7 @@ unit = me/mp.log(tau_e)
 eps = unit*mp.log(f(tp))
 print("P4 tau_e =", mp.nstr(tau_e, 15), " -ln[2]^2 per projector =", mp.nstr(-mp.log(f(tp)), 15))
 print("P4 energy per projector Phi(P-) =", mp.nstr(eps, 12), "MeV")
-AME = {'2H': mp.mpf('2.224566'), '4He': mp.mpf('28.29566')}
+AME = {'2H': AME_B_DEUTERON_MEV_VALIDATION, '4He': AME_B_HE4_MEV_VALIDATION}
 for k in (1, 3):
     for faces4 in (4, 6):
         print(f"   k={k} proj/face: 2H(1 face)={mp.nstr(k*eps,6)}  4He({faces4} faces)={mp.nstr(k*faces4*eps,6)}  ratio={faces4}")
