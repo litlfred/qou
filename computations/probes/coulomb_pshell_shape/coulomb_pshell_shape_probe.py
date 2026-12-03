@@ -127,6 +127,7 @@ if ok:
         },
         "checks": {n: bool(c) for n, c in checks},
     }
-    WITNESS.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    from qou_substrate.witness import atomic_write_json
+    atomic_write_json(WITNESS, payload, default=str)
     print("wrote", WITNESS.relative_to(COMP.parent))
 sys.exit(0 if ok else 1)

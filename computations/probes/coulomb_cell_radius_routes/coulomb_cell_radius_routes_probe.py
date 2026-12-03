@@ -34,6 +34,9 @@ routes = {
     "R3 Casimir gap r_p = 1.345 fm (audit 11-27 s9)": mp.mpf("1.345") / (SQ35 * LPI),
     "R4 one pion volume per strand, c^3 = 3": mp.cbrt(3),
     "arm B c^3 = 3/2 (non-blind, recorded)": mp.cbrt(mp.mpf(3) / 2),
+    # R5: two meridian steps in the exceptional divisor, holonomy q per step (audit s4-s5).
+    # Conjecture class QOU.Nuclear.CoulombCellFibreSteps.CellFibreSteps. Non-blind.
+    "R5 two divisor steps, c = q0^2 (CellFibreSteps)": q0 ** 2,
     "main c = 1 (placeholder)": mp.mpf(1),
 }
 
@@ -72,6 +75,29 @@ c14 = dEC_14C / (KAPPA - AME_Q14C + twist_14C)
 need["14C Q_beta"] = mp.nstr(c14, 12)
 print(f"  14C Q_beta   c_needed = {mp.nstr(c14, 6)}  (with the kappa twist as is)")
 
+# R5 over the full mirror-systematics set (same pairs/splits as
+# mirror-nuclei-coulomb-systematics.witness.json). COMPARISON ONLY.
+mir = json.loads((COMP / "mirror-nuclei-coulomb-systematics.witness.json").read_text())["data"]["mirror_pairs"]
+C5 = q0 ** 2
+r5_rows, r5_ratios = [], []
+for pr in mir:
+    A = int(pr["A"]); zl = {3: 1, 7: 3, 11: 5, 13: 6, 15: 7, 23: 11, 27: 13, 39: 19}[A]
+    model = ce.mirror_displacement_mev(zl + 1, zl, A) / C5
+    ratio = mp.mpf(pr["split_AME"]) / model
+    r5_ratios.append(ratio)
+    r5_rows.append({"pair": pr["pair"], "A": A, "dEC_model_MeV": mp.nstr(model, 20),
+                    "split_AME_MeV": pr["split_AME"], "ratio_split_over_model": mp.nstr(ratio, 20)})
+n5 = mp.mpf(len(r5_ratios))
+r5_mean = mp.fsum(r5_ratios) / n5
+r5_rms = mp.sqrt(mp.fsum((r - r5_mean) ** 2 for r in r5_ratios) / n5)
+r5_mad = mp.fsum(abs(r - 1) for r in r5_ratios) / n5
+print(f"\nR5 c = q0^2 over {len(r5_ratios)} mirror pairs: ratio mean {mp.nstr(r5_mean, 6)}, RMS {mp.nstr(r5_rms, 4)}, mean |ratio-1| {mp.nstr(r5_mad, 4)}")
+for r in r5_rows:
+    print(f"  {r['pair']:10s} A={r['A']:2d} ratio {mp.nstr(mp.mpf(r['ratio_split_over_model']), 6)}")
+mirror_r5 = {"c": mp.nstr(C5, 30), "pairs": r5_rows, "ratio_mean": mp.nstr(r5_mean, 30),
+             "ratio_rms_scatter": mp.nstr(r5_rms, 30), "mean_abs_rel_err": mp.nstr(r5_mad, 30),
+             "status": "Conditional on CellFibreSteps (two meridian steps in the divisor; no instance)"}
+checks.append(("R5 3H ratio equals c=1 ratio times q0^2", abs(mp.mpf(r5_rows[0]["ratio_split_over_model"]) - mp.mpf(mir[0]["ratio"]) * C5) < mp.mpf("1e-12")))
 checks.append(("kappa reproduces the witness value", abs(KAPPA - mp.mpf("0.781399236251")) < mp.mpf("1e-11")))
 checks.append(("R1 c matches pre-registered 1.780 to 3 digits", abs(routes["R1 lattice unit = lambda_bar_pi"] - mp.mpf("1.780")) < mp.mpf("0.002")))
 checks.append(("c = 1 row reproduces 14C Q = -0.981", abs(mp.mpf(rows["main c = 1 (placeholder)"]["Q_14C_MeV"]) + mp.mpf("0.9808")) < mp.mpf("0.001")))
@@ -81,8 +107,13 @@ for n, v in checks:
 
 out = {"description": "Routes to the Coulomb cell radius c, pre-registered; none is forced. AME enters only the comparison and c-needed diagnostic.",
        "producer": "computations/probes/coulomb_cell_radius_routes/coulomb_cell_radius_routes_probe.py",
+       "scriptFile": Path(__file__).name,
+       "scriptHash": __import__("hashlib").sha256(Path(__file__).read_bytes()).hexdigest()[:12],
+       "computedAt": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
        "q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR, "mp_dps": 50,
-       "data": {"rho0_lattice": mp.nstr(RHO0, 30), "routes": rows, "c_needed_comparison_only": need},
+       "data": {"rho0_lattice": mp.nstr(RHO0, 30), "routes": rows, "c_needed_comparison_only": need,
+                "mirror_systematics_at_R5": mirror_r5},
        "checks": {n: bool(v) for n, v in checks}}
-(HERE / "coulomb-cell-radius-routes.witness.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+atomic_write_json(HERE / "coulomb-cell-radius-routes.witness.json", out, default=str)
 sys.exit(0 if ok else 1)

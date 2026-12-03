@@ -52,4 +52,34 @@ Not blind: §2 had already shown ³H wanting `q₀^{2.07}`. Under the stabilizat
 the step count belongs to the canonical word 𝓑, not to the unknot's knot type (closures of 1, σ₁,
 σ₀σ₁ are all the unknot). A Lean conjecture class is required before any Conditional row.
 
-Scope (a). Nothing is wired; c = 1 stays the labelled placeholder. No measured value is in any proof.
+Scope (a). No measured value is in any proof. (Superseded for wiring by §5: c = q₀² is now a Conditional
+scorecard row; c = 1 stays the production default.)
+
+## 5. The two steps sit inside the exceptional divisor; Lean class `CellFibreSteps`
+
+Owner, 2026-12-03: *"Two steps at the subplank level / within the exceptional divisor."* In the
+exceptional-divisor fibre 𝒮_p one meridian turn is one crossing, and its holonomy is
+multiplication by q, a boost of rapidity ln q (`meridian-holonomy-boost`,
+`meridian-exceptional-divisor-note`). Turns compose multiplicatively, so two turns give q². That
+part is a corpus fact. The hypothesis is only the count: the unknot cell is two turns.
+
+Lean: [`QOU/Nuclear/CoulombCellFibreSteps.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombCellFibreSteps.lean).
+
+| statement | status |
+|---|---|
+| `stepHolonomy_eq_pow`: n turns have holonomy qⁿ | proved, generic field |
+| `stepHolonomy_add`: turns compose | proved |
+| `coulomb_step_ratio`: k more turns divide E_C by qᵏ | proved |
+| `lightcone_gt_barEven`: for q > 1, (q²+q⁻²)/2 < q² | proved, ordered field |
+| class `CellFibreSteps` (c = holonomy of the unknot's turns, count = 2) | conjecture, no instance |
+| `c_eq_sq`, `c_add_inv`, `c_sub_inv`, `coulomb_scale` | proved conditional on the class |
+
+**The fork stays open.** A boost of rapidity 2η reads as the light-cone factor e^{2η} = q² or as the
+bar-even factor cosh 2η = (q²+q⁻²)/2 = 1.022. `lightcone_gt_barEven` proves the two differ, so this is
+a real choice. The class takes the light-cone reading, since a length scales by the factor and not
+by its bar-even part; that choice is stated, not derived.
+
+**Scorecard (Conditional, ACCURACY.md §3.3a).** Across the 8 mirror pairs (A = 3–39), split/ΔE_C has
+mean 1.150 and RMS 0.126 (c = 1 gives 0.934). On ΔE_C: ³H +0.76 %, ⁷Li +3.70 %, then the model falls
+short as A grows (³⁹K −23.9 %). Fixing c fixes the light end, and the rise with A remains. That rise
+sits in the A^{1/3} law, which is still a volume law and the open part.

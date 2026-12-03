@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-03T14:19:19.861331+00:00",
-  "commitSha": "af124bc7c6b2369833a4f63cfea1c266b360d331",
+  "computedAt": "2026-12-03T15:27:28.655944+00:00",
+  "commitSha": "656f3e6694836e1d2ef82266c4a4317ee779e5de",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "1cba8494642c",
-  "scriptCommitSha": "5b061dbd4a006423991d67ee3f9a842fa70f8e00",
+  "scriptHash": "a49b9de2424d",
+  "scriptCommitSha": "979e75ae310c97e6345b731942dba5093befbdad",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -289,6 +289,14 @@
         "basis_excerpt": "coefficient 1 on λ̄_π is a SELECTION",
         "gloss": "not yet classified"
       },
+      "mirror_coulomb_cell_q0sq": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombCellFibreSteps.lean",
+        "basis_excerpt": "class CellFibreSteps",
+        "gloss": "conditional on CellFibreSteps (unknot = two meridian steps in the exceptional divisor; no instance); step holonomy q proved, step count two assumed; c = q0^2 not blind"
+      },
       "mirror_coulomb_watson_fcc": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -526,7 +534,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 4,
-      "Conditional": 28,
+      "Conditional": 29,
       "Unclassified": 6
     }
   },

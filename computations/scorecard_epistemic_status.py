@@ -168,6 +168,13 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                   "conditional on WatsonFccThomsonBlobCoulombClass"),
     "mirror_coulomb": ("Unclassified", MIRROR, "coefficient 1 on λ̄_π is a SELECTION",
                        "not yet classified"),
+    # 2026-12-03 owner (thread: "wire up to accuracy.md"): c = q0^2, two meridian steps of the
+    # unknot inside the exceptional divisor (holonomy q per step is the corpus fact; the step
+    # count two is the conjecture). Non-blind: a comparison had pointed at c ~ q0^2.07. Issue #11005.
+    "mirror_coulomb_cell_q0sq": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombCellFibreSteps.lean",
+                                 "class CellFibreSteps",
+                                 "conditional on CellFibreSteps (unknot = two meridian steps in the exceptional divisor; no instance); "
+                                 "step holonomy q proved, step count two assumed; c = q0^2 not blind"),
     "mirror_coulomb_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
                                   "zero-parameter Thomson electrostatic ground-state minimization on Lambda_FCC with Watson Green's function "
                                   "& q_0^{-2} annular blob across A=3..39; conditional on WatsonFccThomsonBlobCoulombClass"),
