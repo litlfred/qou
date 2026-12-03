@@ -3492,6 +3492,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kim2020-arith-cs1" },
   { id: "chung-kim-kim-park-yoo2024" },
   { id: "balasubramanian-fliss-leigh-parrikar2017" },
+  // ── Knowledge graphs the glossary's Lean links resolve against (issue #11033, 2026-12-03) ──
+  { id: "mathlib2020" },
+  { id: "litlfred-mathlib4" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

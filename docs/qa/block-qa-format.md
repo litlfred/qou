@@ -56,6 +56,7 @@ writes the branch copy. `publish-main-local.sh` then copies the same tree into t
 | `one-voice` | `voice-*`, `trap-*` |
 | `exposition` | `expo-*`, `milnor-*` |
 | `q-usage` | `q-usage-*` |
+| `glossary` | `glossary-term-coverage` (computed from the source by `scripts/glossary-coverage-qa.py`, not kept in a sidecar, so always fresh; advisory, it does not change a block's `status`) |
 | `other` | everything else |
 
 The index and block files say `verdicts`, not `counts`, so the QA page counts each verdict

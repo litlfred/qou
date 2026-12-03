@@ -1,0 +1,20 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "litlfred-mathlib4",
+  "type": "webpage",
+  "title": "litlfred/mathlib4: a fork of Mathlib for the QOU Mathlib contributions and their narrative",
+  "author": [
+    {
+      "family": "Leitner", "given": "Frederick Carl"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "URL": "https://github.com/litlfred/mathlib4",
+  "note": "Knowledge-graph source for the glossary, alongside mathlib2020. The fork is where qou's Mathlib contributions are prepared and where their narrative (glossary entries, explanatory blocks) is to be written; its knowledge-graph site is staged at https://litlfred.github.io/mathlib4/. A glossary link with source `fork` in glossary-lean-links.json resolves here."
+}
