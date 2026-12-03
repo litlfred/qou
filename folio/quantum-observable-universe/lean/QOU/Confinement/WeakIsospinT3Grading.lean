@@ -15,6 +15,14 @@ weight `2·T₃`, a module datum, not as the quark strand's crossing orientation
 Every definition and theorem below is unchanged; only the reading of the sign
 moves. The paragraph that follows records the earlier reading.
 
+**Partner counts `2, 4, 6` (owner card 2026-12-03).** The lepton of
+generation `g` is the torus link `T(2,2g)` (linking-number grading:
+electron `T(2,2)`, muon `T(2,4)`, tau `T(2,6)`), so the magnitude `|κ|` is
+the partner's crossing count `2g ∈ {2,4,6}`. The earlier ladder `3, 5, 7`
+(two-strand torus knots `T(2,3), T(2,5), T(2,7)`) is superseded here.
+Where older prose below says `3, 5, 7`, `T(2,3)`, `T(2,5)`, `T(2,7)` or
+`n = 5`, read `2, 4, 6`, `T(2,2)`, `T(2,4)`, `T(2,6)` and `n = 4`.
+
 **Reading of `κ` (owner rulings 2026-11-20 and 2026-11-21).** A quark is an
 **unknot strand** of the pure braid `B₃`, carrying one crossing letter (`σ` or
 `σ⁻¹`); it is **not** a torus knot `T(2,n)`. The torus knot `T(2,n)` is the
@@ -140,24 +148,25 @@ deriving DecidableEq
 
 /-- **The one derived datum.** The signed integer `κ = ±n` attached to a
     quark.  Magnitude `|κ| = n` is the **crossing count of the quark's lepton
-    partner** `T(2,n)` — a generation label (`u,d = 3`, `s,c = 5`, `b,t = 7`,
-    matching `lepton-meson-torus-knot-dictionary`); the quark itself is an
+    partner** `T(2,n)` — a generation label (`u,d = 2`, `s,c = 4`, `b,t = 6`,
+    the linking-number ladder of the leptons, owner card 2026-12-03); the
+    quark itself is an
     unknot strand of `B₃` (owner rulings 2026-11-20 / 2026-11-21).  The sign
     is the strand weight `2·T₃`, **up-type positive, down-type negative**
     (two-marker ruling 2026-12-03, issue #11023: every matter quark has
     positive crossings, and crossing orientation marks antiparticles).
-    The partner counts `3, 5, 7` are the two-strand torus-knot partners;
-    under the linking-number grading of the leptons the partners are the
-    links `T(2,2), T(2,4), T(2,6)`.  Everything
+    The partner counts are `2, 4, 6`, the crossing counts of the lepton
+    links `T(2,2), T(2,4), T(2,6)` (owner card 2026-12-03; the earlier
+    two-strand knot ladder `3, 5, 7` is superseded).  Everything
     below is read off this single map — `genWinding`, `weakType`, and `T₃`
     are all functions of it, so the grading is not a second postulate but
     the sign-half of the object whose magnitude is already the generation. -/
 def signedWrithe : Quark → ℤ
-  | .up      => 3   | .charm   => 5   | .top     => 7
-  | .down    => -3  | .strange => -5  | .bottom  => -7
+  | .up      => 2   | .charm   => 4   | .top     => 6
+  | .down    => -2  | .strange => -4  | .bottom  => -6
 
 /-- **Generation label = magnitude of `κ`.** Derived from `signedWrithe`,
-    not an independent datum. Reproduces the lepton-partner indices `{3,5,7}`
+    not an independent datum. Reproduces the lepton-partner indices `{2,4,6}`
     of the corpus `T(2,n)` dictionary (the partner's crossing count, not the
     quark strand's). -/
 def genWinding (q : Quark) : ℕ := (signedWrithe q).natAbs
@@ -198,11 +207,11 @@ theorem writheType_bottom  : weakType .bottom = WeakType.downType  := by decide
 /-- The generation label reproduces the lepton-partner `T(2,n)` dictionary
     values. -/
 theorem genWinding_values :
-    genWinding .up = 3 ∧ genWinding .charm = 5 ∧ genWinding .top = 7 ∧
-    genWinding .down = 3 ∧ genWinding .strange = 5 ∧ genWinding .bottom = 7 := by
+    genWinding .up = 2 ∧ genWinding .charm = 4 ∧ genWinding .top = 6 ∧
+    genWinding .down = 2 ∧ genWinding .strange = 4 ∧ genWinding .bottom = 6 := by
   refine ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **Charm and strange share the generation winding** (both `n = 5`) — the
+/-- **Charm and strange share the generation winding** (both `n = 4`) — the
     exact collision `winding_content_not_injective` records. -/
 theorem charm_strange_same_generation :
     genWinding .charm = genWinding .strange := rfl
@@ -297,7 +306,7 @@ supply exactly **two** distinct arithmetic rows:
 
 That is one sign correlation plus one normalisation, checked twice — a genuine
 derive-then-check (a wrong sign or a wrong `½` still breaks it), but a
-*two-row* one.  The generation index `n ∈ {3,5,7}` never enters GMN at all;
+*two-row* one.  The generation index `n ∈ {2,4,6}` never enters GMN at all;
 it is exactly the datum the relation is blind to. -/
 
 /-- The left-doublet hypercharge is constant across all six quarks — it carries
@@ -376,18 +385,19 @@ theorem partner_flips_T3_same_generation (q : Quark) :
     simp only [partner, T3, writheSign_up, writheSign_charm, writheSign_top,
       writheSign_down, writheSign_strange, writheSign_bottom] <;> norm_num
 
-/-! ### The lepton partner's crossing count (owner rulings 2026-11-20 / 2026-11-21) -/
+/-! ### The lepton partner's crossing count (owner card 2026-12-03) -/
 
-/-- **Crossing count of the quark's lepton partner** `T(2,n)`: for the first
-    generation the electron, whose word σ₀σ₁σ₀ (closure: the Hopf link, owner
-    ruling 2026-11-21) has 3 crossings, as does the backup trefoil `T(2,3)`; `T(2,5)` for the second,
-    `T(2,7)` for the third.  Stated by generation, not read off
+/-- **Crossing count of the quark's lepton partner** `T(2,2g)`: the link of
+    linking number `g` has `2g` crossings, so `2` for the electron
+    (`T(2,2)`, the Hopf link), `4` for the muon (`T(2,4)`) and `6` for the
+    tau (`T(2,6)`).  Owner card 2026-12-03 (switch to `2, 4, 6`); the earlier
+    ladder `3, 5, 7` of two-strand knots is superseded.  Stated by generation, not read off
     `signedWrithe`, so that `genWinding_eq_partnerCrossings` below is a check
     and not a tautology. -/
 def partnerCrossings : Quark → ℕ
-  | .up => 3 | .down => 3
-  | .charm => 5 | .strange => 5
-  | .top => 7 | .bottom => 7
+  | .up => 2 | .down => 2
+  | .charm => 4 | .strange => 4
+  | .top => 6 | .bottom => 6
 
 /-- The generation label `|κ|` equals the partner's crossing count, flavour by
     flavour. -/
@@ -395,9 +405,16 @@ theorem genWinding_eq_partnerCrossings (q : Quark) :
     genWinding q = partnerCrossings q := by
   cases q <;> rfl
 
-/-! ### The honest open remainder — conjecture class, NO instance (§3b-tax) -/
+/-! ### Retired record — the one-marker conjecture class (§3b-tax)
 
-/-- **Primary conjecture (open — deliberately NO instance).**
+**Retired 2026-12-03 (owner card).** Under the two-marker ruling the sign of
+`κ` is the strand weight `2·T₃`, and `T₃` is imported, not derived. The class
+below asked for `T₃` to be forced from the strand's crossing orientation; that
+target no longer exists, so the class is kept only as a record. It is marked
+`@[deprecated]`, has no instance, and nothing in the library uses it. It is
+not a live conjecture. -/
+
+/-- **Retired record (2026-12-03): formerly the primary conjecture, NO instance.**
 
     The arithmetic above is proved unconditionally.  What is *conjectural* is
     that the sign grading `T₃` is the **canonical** weak isospin — i.e. that
@@ -432,12 +449,14 @@ theorem genWinding_eq_partnerCrossings (q : Quark) :
 
     Content-bearing (each field is a `∀`-quantified constraint in the shape of
     the claim), and **no instance is provided**: constructing the canonical
-    `ε`, the partner pairing and the derived `Y` from the braid category is the
-    open step, which reduces to the SU(3)-flavour / CKM sector.  A trivial
+    `ε`, the partner pairing and the derived `Y` from the braid category was
+    the open step, which reduces to the SU(3)-flavour / CKM sector.  Retired
+    2026-12-03 (owner card): the class is a record, not a live conjecture.  A trivial
     `ε := sign ∘ signedWrithe`, `κ := signedWrithe`, `Y := hyperchargeLeft`
     would *fabricate* closure over this finite toy and is forbidden (§3b-tax:
     do not fabricate an instance to close an open primary; the openness is
     physical, not formal). -/
+@[deprecated "retired record (owner card 2026-12-03): T₃ is imported under the two-marker ruling" (since := "2026-12-03")]
 class CanonicalWeakIsospinFromBowtie
     (ε κ : Quark → ℤ) (Y : Quark → ℚ) : Prop where
   /-- the quark strand's own net signed crossing is a single crossing. -/
@@ -451,8 +470,11 @@ class CanonicalWeakIsospinFromBowtie
   gmn_with_derived_hypercharge :
     ∀ q, emCharge q = ((κ q).sign : ℚ) / 2 + Y q / 2
 
+set_option linter.deprecated false in
 /-- **The former field, now derived.** Under the restated conjecture, `|κ|`
-    is the generation label: `|ε · n| = n` because `ε = ±1`. -/
+    is the generation label: `|ε · n| = n` because `ε = ±1`.  Retired with
+    the class (2026-12-03). -/
+@[deprecated "retired with CanonicalWeakIsospinFromBowtie (owner card 2026-12-03)" (since := "2026-12-03")]
 theorem CanonicalWeakIsospinFromBowtie.natAbs_eq_genWinding
     {ε κ : Quark → ℤ} {Y : Quark → ℚ}
     [h : CanonicalWeakIsospinFromBowtie ε κ Y] (q : Quark) :

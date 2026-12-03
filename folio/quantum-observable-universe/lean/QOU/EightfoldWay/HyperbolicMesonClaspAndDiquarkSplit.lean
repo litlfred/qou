@@ -26,6 +26,13 @@ for Chapter 10 (*The Eightfold Way and Flavor Structure*) and the Standard Model
      rank-3 Ocneanu weights `w_{(3)}(q, z₃) + 2 w_{(2,1)}(q, z₃) + w_{(1³)}(q, z₃) = 1`.
 
 2. **Ordered Content-to-Braid Map and 3-Strand Hyperbolic Gluon-Clasp (`qou-3ttt`, `qou-qpj9`):**
+   - **Generation ladder `2, 4, 6` (owner card 2026-12-03).** The quark map
+     `signedWrithe` now carries the lepton-link crossing counts `2, 4, 6`
+     (`T(2,2), T(2,4), T(2,6)`), so `D̄⁰ ↦ (4, 2)` and `K⁰ ↦ (2, 4)`; the
+     separation is `claspMarkovTrace_separates_Dbar0_K0_ladder246`. The
+     `(5, 3)` / `(3, 5)` statements and the `{3, 5, 7}²` trace table below are
+     kept as true statements about the clasp braid on the superseded `3, 5, 7`
+     ladder; they no longer describe `D̄⁰` and `K⁰`.
    - Maps ordered meson constituent pairs `(n₁, n₂) ∈ {3, 5, 7}²` to the parameter-free 3-strand
      gluon-clasp braid `β_clasp(n₁, n₂) = σ₁^{n₁} σ₂^{-n₂} σ₁ σ₂⁻¹ ∈ B₃`.
    - Proves over any `[CommRing R]` that the `SL₂` monodromy image `claspSL2 n₁ n₂` satisfies
@@ -365,15 +372,16 @@ end SplitBundleAndFraming
 
 section HyperbolicMesonClasp
 
-/-- Ordered generation pair `(n₁, n₂) = (|-κ(antiquark)|, |+κ(quark)|) ∈ {3, 5, 7}²` of a `Meson`. -/
+/-- Ordered generation pair `(n₁, n₂) = (|-κ(antiquark)|, |+κ(quark)|) ∈ {2, 4, 6}²` of a `Meson`
+(ladder `2, 4, 6`, owner card 2026-12-03). -/
 def mesonGenerationPair (m : Meson) : ℕ × ℕ :=
   ((orderedContent m).1.natAbs, (orderedContent m).2.natAbs)
 
-/-- **Ordered Generation Pair Separates `D̄⁰ = (-5, +3)` from `K⁰ = (+3, -5)`:**
-Keeping the antiquark-first / quark-second order maps `D̄⁰` to `(5, 3)` and `K⁰` to `(3, 5)`. -/
+/-- **Ordered Generation Pair Separates `D̄⁰ = (-4, +2)` from `K⁰ = (+2, -4)`:**
+Keeping the antiquark-first / quark-second order maps `D̄⁰` to `(4, 2)` and `K⁰` to `(2, 4)`. -/
 theorem Dmeson_K0_generationPair_swapped :
-    mesonGenerationPair .Dmeson = (5, 3) ∧
-      mesonGenerationPair .K0 = (3, 5) ∧
+    mesonGenerationPair .Dmeson = (4, 2) ∧
+      mesonGenerationPair .K0 = (2, 4) ∧
       mesonGenerationPair .Dmeson ≠ mesonGenerationPair .K0 := by
   refine ⟨by decide, by decide, by decide⟩
 
@@ -514,7 +522,9 @@ theorem rho21_sigma1_inv_pow5 {K : Type*} [Field K] {q : K} (hq : q ≠ 0) :
   ext i j; fin_cases i <;> fin_cases j <;>
     (simp [Matrix.mul_apply, Fin.sum_univ_two]; try field_simp; try ring)
 
-/-- **`S^{(2,1)}` Symmetry vs Full `H₃(q)` Markov-Trace Separation of `D̄⁰ = (5, 3)` and `K⁰ = (3, 5)`:**
+/-- **`S^{(2,1)}` Symmetry vs Full `H₃(q)` Markov-Trace Separation at `(5, 3)` and `(3, 5)`**
+(superseded `3, 5, 7` ladder, where these were `D̄⁰` and `K⁰`; for the ruled ladder see
+`claspMarkovTrace_separates_Dbar0_K0_ladder246`):
 1. Both `claspHecke21 q 5 3` and `claspHecke21 q 3 5` lie in `SL₂(K)` (`det = 1`) and have
    **identical** `2 × 2` `S^{(2,1)}` trace (`tr_{(2,1)}(5, 3) = tr_{(2,1)}(3, 5)`).
 2. Consequently, in BOTH the rank-2 (`z₂`) and rank-3 (`z₃`) full `H₃(q)` Markov traces, the
@@ -558,6 +568,79 @@ theorem claspMarkovTrace_separates_Dbar0_K0 {K : Type*} [Field K] {q : K} (hq : 
     rw [htr]
     linear_combination ocneanuW3_sym q * hpow53 + ocneanuW3_alt q * hpow53_alt
 
+theorem rho21_sigma0_pow2 {K : Type*} [Field K] {q : K} (hq : q ≠ 0) :
+    rho21_sigma0 q ^ 2 = !![q⁻¹ ^ 2, -(q - q⁻¹); 0, q ^ 2] := by
+  rw [pow_two, rho21_sigma0_eq]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    (simp [Matrix.mul_apply, Fin.sum_univ_two]; try field_simp; try ring)
+
+theorem rho21_sigma0_pow4 {K : Type*} [Field K] {q : K} (hq : q ≠ 0) :
+    rho21_sigma0 q ^ 4 =
+      !![q⁻¹ ^ 4, -(q ^ 3 - q + q⁻¹ - q⁻¹ ^ 3); 0, q ^ 4] := by
+  have hp4 : rho21_sigma0 q ^ 4 = rho21_sigma0 q ^ 2 * rho21_sigma0 q ^ 2 := by
+    rw [← pow_add]
+  rw [hp4, rho21_sigma0_pow2 hq]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    (simp [Matrix.mul_apply, Fin.sum_univ_two]; try field_simp; try ring)
+
+theorem rho21_sigma1_inv_pow2 {K : Type*} [Field K] {q : K} (hq : q ≠ 0) :
+    rho21_sigma1_inv q ^ 2 = !![q⁻¹ ^ 2, 0; q - q⁻¹, q ^ 2] := by
+  rw [pow_two, rho21_sigma1_inv_eq]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    (simp [Matrix.mul_apply, Fin.sum_univ_two]; try field_simp; try ring)
+
+theorem rho21_sigma1_inv_pow4 {K : Type*} [Field K] {q : K} (hq : q ≠ 0) :
+    rho21_sigma1_inv q ^ 4 =
+      !![q⁻¹ ^ 4, 0; q ^ 3 - q + q⁻¹ - q⁻¹ ^ 3, q ^ 4] := by
+  have hp4 : rho21_sigma1_inv q ^ 4 = rho21_sigma1_inv q ^ 2 * rho21_sigma1_inv q ^ 2 := by
+    rw [← pow_add]
+  rw [hp4, rho21_sigma1_inv_pow2 hq]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    (simp [Matrix.mul_apply, Fin.sum_univ_two]; try field_simp; try ring)
+
+/-- **Markov-trace separation of `D̄⁰ = (4, 2)` and `K⁰ = (2, 4)` (ladder `2, 4, 6`,
+owner card 2026-12-03).** Same shape as the `(5, 3)` / `(3, 5)` theorem above: both clasp
+images lie in `SL₂(K)`, their `S^{(2,1)}` traces agree, and the rank-2 and rank-3 Markov
+traces differ by the same exact multiples of `q² - q⁻²`. -/
+theorem claspMarkovTrace_separates_Dbar0_K0_ladder246 {K : Type*} [Field K] {q : K}
+    (hq : q ≠ 0) :
+    (claspHecke21 q 4 2).det = 1 ∧
+      (claspHecke21 q 2 4).det = 1 ∧
+      (claspHecke21 q 4 2).trace = (claspHecke21 q 2 4).trace ∧
+      claspMarkovTrace2 q 4 2 - claspMarkovTrace2 q 2 4 =
+        ocneanuW2_sym q * (q ^ 2 - q⁻¹ ^ 2) ∧
+      claspMarkovTrace3 q 4 2 - claspMarkovTrace3 q 2 4 =
+        (ocneanuW3_sym q - ocneanuW3_alt q) * (q ^ 2 - q⁻¹ ^ 2) := by
+  have hV_det : (rho21_V q).det = 1 := det_V_21 hq
+  have hc42 : claspHecke21 q 4 2 = (rho21_sigma0 q ^ 4) * (rho21_sigma1_inv q ^ 2) * rho21_V q := by
+    unfold claspHecke21 rho21_V; simp [Matrix.mul_assoc]
+  have hc24 : claspHecke21 q 2 4 = (rho21_sigma0 q ^ 2) * (rho21_sigma1_inv q ^ 4) * rho21_V q := by
+    unfold claspHecke21 rho21_V; simp [Matrix.mul_assoc]
+  have hdet42 : (claspHecke21 q 4 2).det = 1 := by
+    rw [hc42, Matrix.det_mul, Matrix.det_mul, hV_det, rho21_sigma0_pow4 hq, rho21_sigma1_inv_pow2 hq]
+    simp [Matrix.det_fin_two]
+    field_simp
+  have hdet24 : (claspHecke21 q 2 4).det = 1 := by
+    rw [hc24, Matrix.det_mul, Matrix.det_mul, hV_det, rho21_sigma0_pow2 hq, rho21_sigma1_inv_pow4 hq]
+    simp [Matrix.det_fin_two]
+    field_simp
+  have htr : (claspHecke21 q 4 2).trace = (claspHecke21 q 2 4).trace := by
+    rw [hc42, hc24, rho21_sigma0_pow4 hq, rho21_sigma1_inv_pow2 hq,
+        rho21_sigma0_pow2 hq, rho21_sigma1_inv_pow4 hq, rho21_V_eq hq]
+    simp [Matrix.trace_fin_two]
+    field_simp; ring
+  have hpow42 : q ^ 4 * q⁻¹ ^ 2 - q ^ 2 * q⁻¹ ^ 4 = q ^ 2 - q⁻¹ ^ 2 := by
+    field_simp
+  have hpow42_alt : (-q⁻¹) ^ 4 * (-q) ^ 2 - (-q⁻¹) ^ 2 * (-q) ^ 4 = -(q ^ 2 - q⁻¹ ^ 2) := by
+    field_simp; ring
+  refine ⟨hdet42, hdet24, htr, ?_, ?_⟩
+  · unfold claspMarkovTrace2
+    rw [htr]
+    linear_combination ocneanuW2_sym q * hpow42
+  · unfold claspMarkovTrace3
+    rw [htr]
+    linear_combination ocneanuW3_sym q * hpow42 + ocneanuW3_alt q * hpow42_alt
+
 /-- Integer-scaled `(V₂, W₃*)`-framed meson clasp invariant `(mesonGenerationPair, 6 Q₁, 6 Q₂)`. -/
 def framedMesonSixClaspDatum (m : Meson) : (ℕ × ℕ) × ℤ × ℤ :=
   (mesonGenerationPair m,
@@ -576,8 +659,8 @@ theorem framedMesonSixClaspDatum_injective : Function.Injective framedMesonSixCl
 
 /-- **Global Injectivity on All Five Dictionary Mesons (`pion`, `kaon`, `etaPhi`, `Dmeson`, `K0`):**
 Combining the ordered 3-strand clasp pair `(n₁, n₂)` with the `(V₂, W₃*)`-framed constituent
-charges separates `D̄⁰` (`((5,3), -2/3, +2/3)`) from `K⁰` (`((3,5), +1/3, -1/3)`) AND separates
-`K⁻` (`((3,5), -2/3, -1/3)`) from `K⁰` (`((3,5), +1/3, -1/3)`), making `framedMesonClaspDatum`
+charges separates `D̄⁰` (`((4,2), -2/3, +2/3)`) from `K⁰` (`((2,4), +1/3, -1/3)`) AND separates
+`K⁻` (`((2,4), -2/3, -1/3)`) from `K⁰` (`((2,4), +1/3, -1/3)`), making `framedMesonClaspDatum`
 injective on `Meson`. -/
 theorem framedMesonClaspDatum_injective : Function.Injective framedMesonClaspDatum := by
   have h2 : (2 : ℚ) ≠ 0 := by intro h; exact absurd (Rat.num_eq_zero.mpr h) (by decide)
