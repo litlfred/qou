@@ -12,6 +12,24 @@ block's .md, finds the mathematical terms it uses, and classifies each one:
              declaration;
   missing    the term has no glossary entry.
 
+Model terms are the names of the paper's physical constructions (photon,
+electron, proton, ...), listed under `modelTerms` in glossary-lean-links.json.
+Owner, 2026-12-03: *"note by glossary rules, we need things like photon,
+electron. etc to be defined in lean and index."* Each names, in `definedBy`,
+the definition block that constructs it. A model term is
+
+  linked        its definition block links a Lean declaration, is listed in
+                the paper's index of definitions, and `defines` the term;
+  unregistered  the block is Lean-linked and indexed but does not `defines`
+                the term, so the glossary has no entry for the word itself;
+  not-indexed   the block links Lean but is missing from the index;
+  no-lean       the block links no Lean declaration, or is not a definition;
+  missing       no definition block constructs it.
+
+A model term names a mathematical construction. Its definition states the
+construction only; a physical claim about it is a reading, in a remark, and no
+measured value enters the definition.
+
 The term lexicon has two parts: the paper's own glossary (glossary.json, built
 from every block's `defines`) and the standard terms in
 folio/quantum-observable-universe/glossary-lean-links.json (commutative ring,
@@ -76,6 +94,9 @@ class Lexicon:
     def __init__(self, paper: Path, links_file: Path):
         g = load_json(paper / "glossary.json")
         self.glossary = {e["slug"]: e for e in g.get("entries", [])}
+        self.label_info: dict[str, dict] = {}
+        idx = next(iter(sorted(paper.rglob("definition-index.md"))), None)
+        self.index_text = idx.read_text(encoding="utf-8", errors="replace") if idx else ""
         # glossary.json is a build output and can lag the blocks, so read every
         # block's `defines` too: the source of truth build-glossary.ts reads.
         for ts in paper.rglob("*.ts"):
@@ -83,10 +104,17 @@ class Lexicon:
                 continue
             src = ts.read_text(encoding="utf-8", errors="replace")
             m = re.search(r"\bdefines:\s*\[([^\]]*)\]", src)
-            if not m:
-                continue
             lab = re.search(r'\blabel:\s*"([^"]+)"', src)
             ref = re.search(r'\blean:\s*\{\s*ref:\s*"([^"]+)"', src)
+            kind = re.search(r"^export default (\w+)\(", src, re.M)
+            if lab:
+                self.label_info[lab.group(1)] = {
+                    "kind": kind.group(1) if kind else None,
+                    "lean": ref.group(1) if ref else None,
+                    "defines": re.findall(r'"([^"]+)"', m.group(1)) if m else [],
+                }
+            if not m:
+                continue
             for slug in re.findall(r'"([^"]+)"', m.group(1)):
                 e = self.glossary.setdefault(slug, {"slug": slug})
                 e.setdefault("block", lab.group(1) if lab else str(ts.relative_to(ROOT)))
@@ -97,10 +125,13 @@ class Lexicon:
         self.sources = lk.get("sources", {})
         self.links = lk.get("links", {})
         self.terms = {t["slug"]: t for t in lk.get("terms", [])}
+        # Model terms name this paper's own constructions, so they come only
+        # from the paper's own links file, never the shared default.
+        self.model = {t["slug"]: t for t in lk.get("modelTerms", [])} if own.exists() else {}
         surf: dict[str, str] = {}
         for s in self.glossary:
             surf.setdefault(s.replace("-", " "), s)
-        for t in self.terms.values():
+        for t in [*self.terms.values(), *self.model.values()]:
             for form in [t["term"], *t.get("aliases", [])]:
                 surf[form.lower()] = t["slug"]
         # Longest surface first, so "commutative ring" is matched before "ring".
@@ -109,8 +140,22 @@ class Lexicon:
         alt = "|".join(re.escape(f).replace(r"\ ", r"[\s-]+") for f, _ in self.surfaces)
         self.rx = re.compile(r"(?<![\w-])(" + alt + r")(?:s|es)?(?![\w-])", re.I)
 
+    def model_block(self, slug: str) -> tuple[str | None, dict]:
+        """The definition block a model term names, and what is known of it."""
+        lab = (self.model.get(slug) or {}).get("definedBy")
+        if not lab:
+            e = self.glossary.get(slug) or {}
+            lab = e.get("block") if str(e.get("block", "")).startswith("def:") else None
+        return lab, (self.label_info.get(lab, {}) if lab else {})
+
     def lean(self, slug: str) -> tuple[str | None, str | None]:
         """(source, declaration) of the Lean link for a glossary slug, if any."""
+        if slug in self.model:
+            ref = self.model_block(slug)[1].get("lean")
+            if ref:
+                pkg, _, decl = ref.partition(":")
+                return pkg, decl
+            return None, None
         e = self.glossary.get(slug)
         if e and e.get("lean"):
             pkg, _, decl = e["lean"].partition(":")
@@ -121,6 +166,15 @@ class Lexicon:
         return None, None
 
     def status(self, slug: str) -> str:
+        if slug in self.model:
+            lab, info = self.model_block(slug)
+            if not lab or not info:
+                return "missing"
+            if info.get("kind") != "definition" or not info.get("lean"):
+                return "no-lean"
+            if f"[{lab}]" not in self.index_text:
+                return "not-indexed"
+            return "linked" if slug in info.get("defines", []) else "unregistered"
         if slug not in self.glossary:
             return "missing"
         return "linked" if self.lean(slug)[0] else "no-lean"
@@ -200,6 +254,12 @@ def summarise(paper: Path, lex: Lexicon, blocks: dict) -> dict:
         if s in lex.terms:
             t["term"] = lex.terms[s]["term"]
     st = collections.Counter(t["status"] for t in per_term.values())
+    model = {}
+    for s, t in sorted(lex.model.items()):
+        lab, _ = lex.model_block(s)
+        used = per_term.get(s, {})
+        model[s] = {"term": t["term"], "definedBy": lab, "status": lex.status(s),
+                    "blocks": used.get("blocks", 0), "lean": "%s:%s" % lex.lean(s) if lex.lean(s)[0] else None}
     unlinked_entries = sorted(s for s in lex.glossary if not lex.lean(s)[0])
     res = collections.Counter(b["result"] for b in blocks.values())
     return {
@@ -214,6 +274,7 @@ def summarise(paper: Path, lex: Lexicon, blocks: dict) -> dict:
         "blocks_scanned": len(blocks),
         "counts": {"pass": res["pass"], "warn": res["warn"], "fail": 0, "unknown": 0},
         "n/a": res["n/a"],
+        "model_terms": model,
         "terms": dict(sorted(per_term.items(), key=lambda kv: (-kv[1]["blocks"], kv[0]))),
     }
 
@@ -234,7 +295,14 @@ def report_md(summaries: list[dict], sha: str) -> str:
                      ("Blocks with a gap (warn)", s["counts"]["warn"]),
                      ("Blocks using no listed term (n/a)", s["n/a"])):
             out.append(f"| {k} | {v} |")
-        miss = [(k, t) for k, t in s["terms"].items() if t["status"] == "missing"]
+        mt = s.get("model_terms") or {}
+        if mt:
+            out.append("\n### Model terms (physical names): defined in Lean and indexed\n\n"
+                       "| Term | Blocks using it | Definition | Lean | Status |\n|---|---:|---|---|---|")
+            for k, t in sorted(mt.items(), key=lambda kv: (kv[1]["status"] == "linked", -kv[1]["blocks"])):
+                out.append(f"| {t['term']} | {t['blocks']} | {('`' + t['definedBy'] + '`') if t['definedBy'] else 'none'} | "
+                           f"{('`' + t['lean'] + '`') if t['lean'] else 'none'} | {t['status']} |")
+        miss = [(k, t) for k, t in s["terms"].items() if t["status"] == "missing" and k not in mt]
         if miss:
             out.append("\n### Terms with no glossary entry (most-used first)\n\n| Term | Blocks | Mathlib declaration to link |\n|---|---:|---|")
             for k, t in miss[:60]:
