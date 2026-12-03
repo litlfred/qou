@@ -76,3 +76,42 @@ electron unit (owner card 2026-12-03, option B). No class or row is added here. 
 would need a reason the KMS scale of the core is the undressed volume — for example a statement
 in which the core's free energy per unit `ln q` is its hyperbolic volume. Nothing on record supplies
 one.
+
+## 7. Round 5: one temperature against all three calibration anchors
+
+Preregistered in `2026-12-03-c9-lambda-round5-cal-anchors-preregistration.md` (commit
+`fdcad0633`, pushed before computing). Numbers are from the `round5` block of the witness.
+Words come from the owner rulings: `e = σ₁σ₂σ₁`, `μ = σ₁⁴σ₂⁻¹`, `τ = σ₁²σ₂⁻¹σ₁σ₂⁻¹`, `π = σ₁²`.
+
+| id | test | result | reference |
+|---|---|---:|---:|
+| traces | `tr_D` at `q₀`: e, μ, τ, π | 0.69117, 0.52693, 0.61957, 1.12809 | — |
+| K1 | `m_μ/m_e = ln tr(μ)/ln tr(e)` | 1.7345 | 206.768 |
+| K4 | `m_τ/m_e = ln tr(τ)/ln tr(e)` | 1.2961 | 3477.4 |
+| K2 | Λ anchored on the muon → `Q_β` | 34.414 MeV (+4299 %) | 0.78233 |
+| K3 | Λ anchored on the pion | trace > 1, so the anchor energy is negative | — |
+
+Every prediction held. One KMS temperature with energies linear in the log of a Markov trace cannot
+hold the three calibration anchors together: it gets the muon/electron ratio wrong by a factor
+119, and the pion's trace exceeds 1. This is consistent with the corpus, which gets the lepton
+hierarchy from the volume-to-mass map, not from log-traces. So the ruled unit is a statement about
+log-trace energies only, as its 2026-11-27 wiring says. It does not make the electron mass itself a
+Gibbs energy. Scope (a).
+
+**The release bookkeepings on record, on the ruled unit.** The three C9-F rules R1–R3 (kms witness)
+give release/Λ = 0.20868, 1.57510 and 1.78378. On the ruled unit `Λ = 2.70728 m_e`:
+
+| rule | with C9-H | without C9-H (`Q = release − m_e`) |
+|---|---:|---:|
+| R1 closure full quantum trace (= `2 ln q`) | −63.10 % | −128.4 % (negative) |
+| R2 conserved K-charge | +178.5 % | +113.2 % |
+| R3 sector trace, no K-weight | +215.4 % | +150.1 % |
+
+The needed release on the ruled unit is `0.56551 Λ`. R1 is low by ×2.71 and R2 is high by ×2.79,
+so the target lies between the two bookkeepings the corpus has, close to their geometric mean
+(`√(0.20868·1.57510) = 0.57332`, +1.4 %). That is post-hoc and is not proposed. No rule on record
+supplies a half-weight on the K-charge.
+
+**What the gap now is.** With the ruled unit fixed, closing the nine-strand Q_β needs a release
+of 0.5655 nats per unit. That is about 2.71 × `2 ln q₀`. None of the five release bookkeepings on
+record (R1–R3, with and without C9-H) gives it.

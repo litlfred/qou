@@ -11,7 +11,6 @@ the comparison boundary. Readings (R1-R3) are physics readings, not derivations.
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -179,4 +178,4 @@ def run() -> dict:
 if __name__ == "__main__":
     res = run()
     atomic_write_json(Path(__file__).with_name("qbeta-c9-lambda-anchor.witness.json"), res, indent=1)
-    print(json.dumps(res, indent=1))
+    print(Path(__file__).with_name("qbeta-c9-lambda-anchor.witness.json"))

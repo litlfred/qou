@@ -163,11 +163,40 @@ def run() -> dict:
                  "volume_menu": {"N": len(menu), "log_range": mp.nstr(L2, 6), "p_any_hit": mp.nstr(p_any(len(menu), L2), 4),
                                  "hits": [[k, mp.nstr(d * 100, 5) + " %"] for d, k in vhits]},
                  "note": "log-uniform prior; a probability for the menu, not for the 8G route"}
+    # ---- Round 5 (preregistered in 2026-12-03-c9-lambda-round5-cal-anchors-preregistration.md):
+    # one KMS temperature checked against the calibration anchors (owner-ruled words).
+    mmu = me * mp.mpf(codata("muon-electron mass ratio").value_str)
+    mpi_mev = mp.mpf("139.57039")  # PDG 2024 charged pion mass, MeV (CAL-3 proxy; comparison only)
+    mtau_mev = mp.mpf("1776.93")   # PDG 2024 tau mass, MeV (comparison only)
+    words = {"e": [1, 2, 1], "mu": [1, 1, 1, 1, -2], "tau": [1, 1, -2, 1, -2], "pi": [1, 1]}
+    trs = {k: tr_d(q, w) for k, w in words.items()}
+    lne = mp.log(trs["e"])
+    r5 = {"traces": {k: mp.nstr(v, 15) for k, v in trs.items()}}
+    r5["K1_mmu_over_me_pred"] = mp.nstr(mp.log(trs["mu"]) / lne, 12)
+    r5["K1_mmu_over_me_CODATA"] = mp.nstr(mmu / me, 12)
+    r5["K4_mtau_over_me_pred"] = mp.nstr(mp.log(trs["tau"]) / lne, 12)
+    r5["K4_mtau_over_me_PDG"] = mp.nstr(mtau_mev / me, 12)
+    for key, mass, t in (("K2_muon_anchor", mmu, trs["mu"]), ("K3_pion_anchor", mpi_mev, trs["pi"]),
+                         ("electron_anchor_ruled", me, trs["e"])):
+        if t >= 1:
+            r5[key] = {"note": "trace >= 1: anchor energy not positive", "trace": mp.nstr(t, 15)}
+            continue
+        r5[key] = row(mass / (-mp.log(t)) / me)
+    # Release bookkeepings on record (C9-F rules R1-R3, kms witness), on the ruled unit, with and
+    # without C9-H (Q = release, or release - m_e).
+    kw = __import__("json").loads((_HERE.parent / "qbeta-nine-strand-kms-amplitude.witness.json").read_text())
+    rel = {k: mp.mpf(v) for k, v in kw["C9F_extra_rule_candidates"]["release_over_Lambda"].items()}
+    unit = -1 / lne
+    r5["releases_on_ruled_unit"] = {}
+    for k, r in rel.items():
+        r5["releases_on_ruled_unit"][k] = {"with_C9H": row(unit * r / (2 * lq)),
+                                           "without_C9H_err_pct": mp.nstr(100 * ((unit * r - 1) * me / Qexp - 1), 6)}
+    r5["needed_release_over_Lambda_on_ruled_unit"] = mp.nstr(Qexp / me / unit, 12)
+    out["round5"] = r5
     return out
 
 
 if __name__ == "__main__":
     res = run()
     atomic_write_json(_HERE.with_name("qbeta-c9-lambda-8g-derivation.witness.json"), res, indent=1)
-    import json
-    print(json.dumps(res, indent=1))
+    print(_HERE.with_name("qbeta-c9-lambda-8g-derivation.witness.json"))

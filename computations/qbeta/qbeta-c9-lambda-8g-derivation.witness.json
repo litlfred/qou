@@ -75,5 +75,58 @@
    ]
   },
   "note": "log-uniform prior; a probability for the menu, not for the 8G route"
+ },
+ "round5": {
+  "traces": {
+   "e": "0.691166478358445",
+   "mu": "0.526928735058188",
+   "tau": "0.619565651746157",
+   "pi": "1.12808874411435"
+  },
+  "K1_mmu_over_me_pred": "1.73452651006",
+  "K1_mmu_over_me_CODATA": "206.7682827",
+  "K4_mtau_over_me_pred": "1.29607357804",
+  "K4_mtau_over_me_PDG": "3477.36526191",
+  "K2_muon_anchor": {
+   "Lambda_over_me": "322.727517664",
+   "Qbeta_MeV": "34.41437067",
+   "err_pct": "4298.94"
+  },
+  "K3_pion_anchor": {
+   "note": "trace >= 1: anchor energy not positive",
+   "trace": "1.12808874411435"
+  },
+  "electron_anchor_ruled": {
+   "Lambda_over_me": "2.70727902561",
+   "Qbeta_MeV": "0.2886933986",
+   "err_pct": "-63.0984"
+  },
+  "releases_on_ruled_unit": {
+   "R1_closure_full_quantum_trace": {
+    "with_C9H": {
+     "Lambda_over_me": "2.70727902561",
+     "Qbeta_MeV": "0.2886933986",
+     "err_pct": "-63.0984"
+    },
+    "without_C9H_err_pct": "-128.416"
+   },
+   "R2_conserved_K_charge": {
+    "with_C9H": {
+     "Lambda_over_me": "20.4342222376",
+     "Qbeta_MeV": "2.179023665",
+     "err_pct": "178.529"
+    },
+    "without_C9H_err_pct": "113.211"
+   },
+   "R3_sector_trace_no_K_weight": {
+    "with_C9H": {
+     "Lambda_over_me": "23.1415012632",
+     "Qbeta_MeV": "2.467717064",
+     "err_pct": "215.43"
+    },
+    "without_C9H_err_pct": "150.113"
+   }
+  },
+  "needed_release_over_Lambda_on_ruled_unit": "0.565508234756"
  }
 }
