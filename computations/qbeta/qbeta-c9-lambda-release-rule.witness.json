@@ -1,0 +1,89 @@
+{
+ "description": "C9-Lambda round 6: which release rule is forced (Wenzl 3.1 vs one charge-resolved functional), scored on the ruled unit",
+ "q0Anchor": "proton",
+ "q0Value": "1.109978582751380807591669095610768879874",
+ "preregistration": "docs/audits/2026-12-03-c9-lambda-release-rule-preregistration.md",
+ "jimbo_check": {
+  "weight_traces": {
+   "0": "1.0",
+   "1": "2.61507560844350832860928439886",
+   "2": "1.80152061679800299642583386091",
+   "3": "0.372890016708989335633098924097",
+   "4": "1.80152061679800299642583386091",
+   "5": "2.61507560844350832860928439886",
+   "6": "1.0"
+  },
+  "t_L_closed_form": "1.80152061679800299642583386091",
+  "t_Omega_closed_form": "0.372890016708989335633098924097",
+  "t_L_matches_ups": [
+   2,
+   4
+  ],
+  "t_Omega_matches_ups": [
+   3
+  ],
+  "K2rho_full_trace_rel_err_vs_closed_form": "2.6728e-51",
+  "K2rho_full_trace_rel_err_flipped_grading": "2.6728e-51"
+ },
+ "ruled_unit_Lambda_over_me": "2.70727902560515221168602111787",
+ "needed_release_over_Lambda": "0.565508234756211111430974579228",
+ "needed_shift": "0.356826794117172086799162019282",
+ "rules": {
+  "R1_split_Markov_trace (forced by Wenzl 3.1)": {
+   "shift_lnZL_minus_lnZOmega": "0.0",
+   "release_over_Lambda": "0.208681440639039024631812559946",
+   "Q_beta_MeV": "0.28869339858058499158",
+   "rel_err_pct": "-63.098426"
+  },
+  "R2_one_charge_resolved_functional (forced)": {
+   "shift_lnZL_minus_lnZOmega": "1.36642141892977320488218130037",
+   "release_over_Lambda": "1.57510285956881222951399386031",
+   "Q_beta_MeV": "2.1790236652116122074",
+   "rel_err_pct": "178.52872"
+  },
+  "R3_mixed_sector_trace": {
+   "shift_lnZL_minus_lnZOmega": "1.57510285956881222951399386031",
+   "release_over_Lambda": "1.78378430020785125414580642026",
+   "Q_beta_MeV": "2.4677170637921971989",
+   "rel_err_pct": "215.4303"
+  },
+  "R4a_sqrt_R2": {
+   "shift_lnZL_minus_lnZOmega": "0.683210709464886602441090650184",
+   "release_over_Lambda": "0.89189215010392562707290321013",
+   "Q_beta_MeV": "1.2338585318960985995",
+   "rel_err_pct": "57.715148"
+  },
+  "R4b_sqrt_R3": {
+   "shift_lnZL_minus_lnZOmega": "0.787551429784406114756996930157",
+   "release_over_Lambda": "0.996232870423445139388809490103",
+   "Q_beta_MeV": "1.3782052311863910953",
+   "rel_err_pct": "76.165935"
+  },
+  "R5_K_rho_half_weight": {
+   "shift_lnZL_minus_lnZOmega": "1.47076213924929271719808758034",
+   "release_over_Lambda": "1.67944357988833174182990014029",
+   "Q_beta_MeV": "2.3233703645019047032",
+   "rel_err_pct": "196.97951"
+  },
+  "R6_sector_probability": {
+   "shift_lnZL_minus_lnZOmega": "1.57510285956881222951399386031",
+   "release_over_Lambda": "1.78378430020785125414580642026",
+   "Q_beta_MeV": "2.4677170637921971989",
+   "rel_err_pct": "215.4303"
+  },
+  "R7_per_weight_dim_C(6,u)": {
+   "shift_lnZL_minus_lnZOmega": "1.86278493202059315695321286631",
+   "release_over_Lambda": "2.07146637265963218158502542625",
+   "Q_beta_MeV": "2.8657012589965397068",
+   "rel_err_pct": "266.30172"
+  },
+  "R7q_per_q_binomial": {
+   "shift_lnZL_minus_lnZOmega": "1.87537269247430493551915197005",
+   "release_over_Lambda": "2.08405413311334396015096452999",
+   "Q_beta_MeV": "2.8831153775437954595",
+   "rel_err_pct": "268.52764"
+  }
+ },
+ "alpha_needed_shift_over_R2_shift": "0.261139637577293485491275102783",
+ "note": "Comparison only: Q_beta(exp) = m_n - m_p - m_e (CODATA). R1 and R2 are the only rules a single functional forces; alpha is reported post hoc and not proposed. Scope (a)."
+}

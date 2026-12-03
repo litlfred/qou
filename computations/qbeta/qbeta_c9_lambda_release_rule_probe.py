@@ -1,0 +1,173 @@
+"""C9-Λ round 6: which release rule is forced? (issue #10846, PR #11124)
+
+Preregistration: docs/audits/2026-12-03-c9-lambda-release-rule-preregistration.md.
+Lean: QOU/Nuclear/NineStrandReleaseRule.lean (release_of_split_trace, release_eq_iff_shift).
+
+1. Recomputes the six-strand lepton sector traces t_L (2 ups) and t_Omega (3 ups) of
+   V0^2 V1 = s0 s1^-1 s0 s1^-1 s1 s2^-1 directly from the Jimbo R-matrix on (C^2)^(x6), and
+   checks them against the closed forms used in qbeta_nine_strand_kms_amplitude_probe.py, and the
+   full K_{2rho} quantum trace against (q^2+1)^3 (q^4+1)/q^8.
+2. Scores rules R1..R7q on the ruled unit Lambda = m_e/(-ln tau_e). The measured Q_beta enters
+   only at the comparison.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+_HERE = Path(__file__).resolve()
+for _p in (_HERE.parents[1], _HERE.parents[2] / "tools" / "qou-substrate" / "python"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+from mpmath import mp  # noqa: E402
+from qou_substrate.codata import codata  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+
+DPS = 50
+N = 6
+WORD = [(0, 1), (1, -1), (0, 1), (1, -1), (1, 1), (2, -1)]  # V0^2 V1
+
+
+def fmt(x, d=30):
+    return mp.nstr(x, d)
+
+
+def apply_gen(vec, i, sign, q):
+    """Apply Jimbo R-check (eigenvalues q, -1/q) or its inverse on strands i, i+1.
+    vec: dict basis-tuple -> coeff; 1 = up, 0 = down."""
+    h = q - 1 / q
+    out = {}
+
+    def add(k, c):
+        out[k] = out.get(k, 0) + c
+
+    for b, c in vec.items():
+        a, bb = b[i], b[i + 1]
+        if a == bb:
+            add(b, (q if sign > 0 else 1 / q) * c)
+            continue
+        sw = list(b)
+        sw[i], sw[i + 1] = bb, a
+        sw = tuple(sw)
+        # on (x, y) with x != y: R(x,y) = (y,x) + h*(x,y) if x < y  (one standard choice)
+        add(sw, c)
+        if (a < bb) == (sign > 0):
+            add(b, (h if sign > 0 else -h) * c)
+    return out
+
+
+def word_matrix_traces(q):
+    """Weight-resolved traces of the word on (C^2)^(x N): {ups: trace}."""
+    tr = {u: mp.mpf(0) for u in range(N + 1)}
+    for idx in range(2 ** N):
+        b = tuple((idx >> k) & 1 for k in range(N))
+        v = {b: mp.mpf(1)}
+        for i, s in WORD:
+            v = apply_gen(v, i, s, q)
+        tr[sum(b)] += v.get(b, 0)
+    return tr
+
+
+def qbinom(n, k, q):
+    def qint(m):
+        return (q**m - q**(-m)) / (q - 1 / q)
+
+    def qfact(m):
+        r = mp.mpf(1)
+        for j in range(1, m + 1):
+            r *= qint(j)
+        return r
+
+    return qfact(n) / (qfact(k) * qfact(n - k))
+
+
+def main():
+    mp.dps = DPS
+    q = mp.mpf(q_at(DPS))
+    q2, q4, q6 = q**2, q**4, q**6
+    me = mp.mpf(codata("electron mass energy equivalent in MeV").value_str)
+    mn = mp.mpf(codata("neutron mass energy equivalent in MeV").value_str)
+    mpr = mp.mpf(codata("proton mass energy equivalent in MeV").value_str)
+    qb_exp = mn - mpr - me  # comparison only
+
+    # 1. direct sector traces
+    trw = word_matrix_traces(q)
+    tL_cf = -(4 * q6 - 8 * q4 + 4 * q2 - 3) / q4
+    tO_cf = -2 * (3 * q6 - 5 * q4 + 3 * q2 - 2) / q4
+    full_cf = (q2 + 1) ** 3 * (q4 + 1) / q**8
+    kfull = mp.fsum(q ** (2 * u - N) * trw[u] for u in range(N + 1))
+    # match closed forms to weight spaces, allowing the up/down relabelling
+    cands = {u: trw[u] for u in range(N + 1)}
+    match_L = [u for u in cands if abs(cands[u] - tL_cf) < mp.mpf(10) ** (-40)]
+    match_O = [u for u in cands if abs(cands[u] - tO_cf) < mp.mpf(10) ** (-40)]
+    kfull_rel = abs(kfull / full_cf - 1)
+    kfull_flip = abs(mp.fsum(q ** (N - 2 * u) * trw[u] for u in range(N + 1)) / full_cf - 1)
+
+    tL, tO = tL_cf, tO_cf
+    lnq = mp.log(q)
+    tau_e = q**3 * (q4 + 1) / (q2 + 1) ** 2
+    lam = me / (-mp.log(tau_e))
+    need = qb_exp / lam
+    need_shift = need - 2 * lnq
+    r2 = mp.log(tL / (q2 * tO))
+    r3 = mp.log(tL / tO)
+    full = full_cf
+    rules = {
+        "R1_split_Markov_trace (forced by Wenzl 3.1)": mp.mpf(0),
+        "R2_one_charge_resolved_functional (forced)": r2,
+        "R3_mixed_sector_trace": r3,
+        "R4a_sqrt_R2": r2 / 2,
+        "R4b_sqrt_R3": r3 / 2,
+        "R5_K_rho_half_weight": mp.log(tL / (q * tO)),
+        "R6_sector_probability": mp.log((tL / full) / (tO / full)),
+        "R7_per_weight_dim_C(6,u)": r3 + mp.log(mp.mpf(20) / 15),
+        "R7q_per_q_binomial": r3 + mp.log(qbinom(N, 3, q) / qbinom(N, 2, q)),
+    }
+    scored = {}
+    for k, s in rules.items():
+        rel = 2 * lnq + s
+        qb = lam * rel
+        scored[k] = {
+            "shift_lnZL_minus_lnZOmega": fmt(s),
+            "release_over_Lambda": fmt(rel),
+            "Q_beta_MeV": fmt(qb, 20),
+            "rel_err_pct": fmt(100 * (qb / qb_exp - 1), 8),
+        }
+    alpha = need_shift / r2
+
+    res = {
+        "description": "C9-Lambda round 6: which release rule is forced (Wenzl 3.1 vs one charge-resolved functional), scored on the ruled unit",
+        "q0Anchor": "proton",
+        "q0Value": fmt(q, 40),
+        "preregistration": "docs/audits/2026-12-03-c9-lambda-release-rule-preregistration.md",
+        "jimbo_check": {
+            "weight_traces": {str(u): fmt(trw[u]) for u in range(N + 1)},
+            "t_L_closed_form": fmt(tL_cf),
+            "t_Omega_closed_form": fmt(tO_cf),
+            "t_L_matches_ups": match_L,
+            "t_Omega_matches_ups": match_O,
+            "K2rho_full_trace_rel_err_vs_closed_form": fmt(kfull_rel, 5),
+            "K2rho_full_trace_rel_err_flipped_grading": fmt(kfull_flip, 5),
+        },
+        "ruled_unit_Lambda_over_me": fmt(lam / me),
+        "needed_release_over_Lambda": fmt(need),
+        "needed_shift": fmt(need_shift),
+        "rules": scored,
+        "alpha_needed_shift_over_R2_shift": fmt(alpha),
+        "note": ("Comparison only: Q_beta(exp) = m_n - m_p - m_e (CODATA). R1 and R2 are the only "
+                 "rules a single functional forces; alpha is reported post hoc and not proposed. "
+                 "Scope (a)."),
+    }
+    out = _HERE.with_name("qbeta-c9-lambda-release-rule.witness.json")
+    atomic_write_json(out, res, indent=1)
+    print(out)
+    print("jimbo", res["jimbo_check"])
+    for k, v in scored.items():
+        print(f"{k:48s} {v['release_over_Lambda'][:10]} {v['rel_err_pct']}")
+    print("need", fmt(need, 12), "alpha", fmt(alpha, 12))
+
+
+if __name__ == "__main__":
+    main()
