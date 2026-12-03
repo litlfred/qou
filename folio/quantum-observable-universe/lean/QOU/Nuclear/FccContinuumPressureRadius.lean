@@ -1,6 +1,7 @@
 import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Real.Pi.Bounds
+import QOU.Nuclear.PressureRadiusGrowth
 
 /-!
 # Continuum anchor for the pressure radius on the FCC graph
@@ -21,11 +22,13 @@ a length. This file proves the pieces that convert it into the radius of a ball.
 * `radial_mode_pos`, `radial_mode_node`: with `k = π/R_b` the mode is positive on `(0, R_b)` and
   vanishes at `R_b`. It is the nodeless grounded mode of the ball, with eigenvalue `π²/R_b²`.
 
-**Conjecture `BallMatching` (no instance).** The lowest grounded graph mode equals the continuum
-ball value, `λ₀ = 2 d² (π/R_b)²`. Conditional on it, `ballRadius_eq` gives `R_b = π √2 · d · R_Q`,
-and `pi_sqrt_two_bounds` gives `4.44 < π √2 < 4.45`. This is the analytic H1 anchor of the
-Coulomb thread (E11). It accounts for 4.44 of the ×4.6 gap of PR #10975 §E10. The conjecture is a
-continuum and ball approximation: an `A`-site cluster is neither. No measured value enters.
+`ballRadius_eq` (algebra): `λ = 2 d² (π/R_b)²` gives `R_b = π √2 · d / √λ`, and
+`pi_sqrt_two_bounds` gives `4.44 < π √2 < 4.45`. This is the analytic H1 anchor of the Coulomb
+thread (E11); it accounts for 4.44 of the ×4.6 gap of PR #10975 §E10.
+
+**Conjecture `FccBallBand` (no instance).** On FCC clusters of size `3 ≤ A ≤ 120`, the ball
+radius `π √2 / √λ₀` exceeds the volume-equivalent radius `(3A/(4π√2))^{1/3}` by `0.3` to `0.7`
+bonds. It replaces `BallMatching`, which had a trivial instance. No measured value enters.
 -/
 
 namespace QOU.Nuclear.FccContinuumPressureRadius
@@ -167,30 +170,59 @@ theorem radial_mode_pos {Rb r : ℝ} (hr : 0 < r) (hrR : r < Rb) :
     exact mul_lt_mul_of_pos_left hrR Real.pi_pos
   exact div_pos (Real.sin_pos_of_pos_of_lt_pi h1 h2) hr
 
-/-! ## Conjecture and consequence -/
+/-! ## Ball radius from a lowest mode, and the band conjecture -/
 
-/-- **Conjecture (no instance).** The lowest grounded mode `lam0` of a site set with bond length
-`d` equals the continuum value of a ball of radius `Rb`: `−2 d² ∇²` with eigenvalue `(π/R_b)²`. -/
-class BallMatching where
-  d : ℝ
-  d_pos : 0 < d
-  lam0 : ℝ
-  Rb : ℝ
-  Rb_pos : 0 < Rb
-  lam0_eq : lam0 = 2 * d ^ 2 * (Real.pi / Rb) ^ 2
-
-/-- Conditional on `BallMatching`: `R_b = π √2 · d · R_Q`, with `R_Q = 1/√λ₀`. -/
-theorem ballRadius_eq [h : BallMatching] :
-    h.Rb = Real.pi * Real.sqrt 2 * h.d * (1 / Real.sqrt h.lam0) := by
-  have hd := h.d_pos
-  have hR := h.Rb_pos
-  have hs : Real.sqrt h.lam0 = Real.sqrt 2 * h.d * (Real.pi / h.Rb) := by
-    rw [h.lam0_eq, Real.sqrt_eq_iff_mul_self_eq_of_pos (by positivity)]
+/-- **Algebra.** If `λ = 2 d² (π/R_b)²` then `R_b = π √2 · d / √λ`. A plain lemma: it carries no
+claim about any site set. (This replaces the earlier class `BallMatching`, whose fields were free
+reals tied only by this equation, so it had a trivial instance and asserted nothing.) -/
+theorem ballRadius_eq {d lam Rb : ℝ} (hd : 0 < d) (hR : 0 < Rb)
+    (hlam : lam = 2 * d ^ 2 * (Real.pi / Rb) ^ 2) :
+    Rb = Real.pi * Real.sqrt 2 * d * (1 / Real.sqrt lam) := by
+  have hs : Real.sqrt lam = Real.sqrt 2 * d * (Real.pi / Rb) := by
+    rw [hlam, Real.sqrt_eq_iff_mul_self_eq_of_pos (by positivity)]
     have h2 : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
-    linear_combination (h.d * (Real.pi / h.Rb)) ^ 2 * h2
+    linear_combination (d * (Real.pi / Rb)) ^ 2 * h2
   rw [hs]
   have h2 : 0 < Real.sqrt 2 := by positivity
   field_simp
+
+open QOU.Nuclear.PressureRadiusGrowth in
+/-- FCC bond weights on a site type placed in `ℤ³` by `pos`: weight 1 when the displacement is a
+neighbour vector. -/
+def fccW {V : Type*} (pos : V → ℤ × ℤ × ℤ) : V → V → ℝ :=
+  fun i j => if pos j - pos i ∈ fccNN then 1 else 0
+
+/-- Ball radius, in bond units, read from a lowest grounded mode `λ` of `12 I − Adj`:
+`π √2 / √λ`. -/
+noncomputable def ballRadiusOf (lam : ℝ) : ℝ := Real.pi * Real.sqrt 2 / Real.sqrt lam
+
+/-- Volume-equivalent radius of `A` FCC cells, in bond units: `(3A / (4π√2))^{1/3}` (one cell has
+volume `d³/√2`). -/
+noncomputable def volRadius (A : ℕ) : ℝ := (3 * A / (4 * Real.pi * Real.sqrt 2)) ^ (1 / 3 : ℝ)
+
+open QOU.Nuclear.PressureRadiusGrowth in
+/-- **Conjecture (no instance): the surface band.** There are FCC clusters of every size
+`3 ≤ A ≤ 120`, with all their neighbours present in `V`, whose ball radius exceeds the
+volume radius by between `0.3` and `0.7` bonds.
+
+Convention: `PressureRadiusGrowth.lam0` sums over ordered pairs, so when every neighbour of the
+cluster lies in `V` it is twice the lowest eigenvalue of `12 I − Adj` grounded off the cluster;
+hence the `/ 2`.
+
+Not blind. Coulomb thread E15 (#10975, witness `ball-matching.witness.json`) measured the shift
+`R_b − R_V` on the shell clusters as 0.61, 0.53, 0.48, 0.43, 0.40 at `A` = 3, 7, 15, 39, 120,
+before this band was written. The shift drifts downward and has not settled at `A = 120`, so a
+fixed offset is false and only this band is claimed. The class quantifies over clusters
+existentially; it does not single out the shell clusters. -/
+class FccBallBand (V : Type*) [Fintype V] [DecidableEq V] where
+  pos : V → ℤ × ℤ × ℤ
+  pos_inj : Function.Injective pos
+  cluster : ℕ → Finset V
+  card_cluster : ∀ A, A ≤ 120 → (cluster A).card = A
+  nbrs_present : ∀ A, A ≤ 120 → ∀ i ∈ cluster A, ∀ e ∈ fccNN, ∃ j, pos j = pos i + e
+  band : ∀ A, 3 ≤ A → A ≤ 120 →
+    volRadius A + 3 / 10 ≤ ballRadiusOf (lam0 (fccW pos) (cluster A) / 2) ∧
+      ballRadiusOf (lam0 (fccW pos) (cluster A) / 2) ≤ volRadius A + 7 / 10
 
 /-- `4.44 < π √2 < 4.45`. -/
 theorem pi_sqrt_two_bounds : 4.44 < Real.pi * Real.sqrt 2 ∧ Real.pi * Real.sqrt 2 < 4.45 := by
