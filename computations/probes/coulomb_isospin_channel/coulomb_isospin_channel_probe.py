@@ -116,12 +116,15 @@ def mirror_rows():
         eps_der = em.pair_weight_mev(r, A=A, shape="derived")
         eps_qh = em.pair_weight_mev(r, f=em.F_QHANKEL)
         eps_ball = em.pair_weight_mev(r, f=em.F_UNIFORM_BALL)
-        model_der = eps_der * (A - 1) / 2
         model = eps_qh * (A - 1) / 2
         model_ball = eps_ball * (A - 1) / 2
-        # identity check: E(hi) − E(lo) = ε_derived (A−1)/2
         diff = em.em_energy_mev(zhi, A, r) - em.em_energy_mev(zlo, A, r)
-        assert abs(diff - model_der) < mp.mpf(10) ** (-(mp.mp.dps - 10))
+        # Since 2026-12-03 "derived" carries the p-shell f(Z) for 5 <= A <= 16, so the
+        # derived split is E(hi) - E(lo) itself; it equals ε_derived (A−1)/2 only where f
+        # does not depend on Z (A <= 4, or A > 16 on the ball). Check that identity there.
+        model_der = diff
+        if A <= 4 or A > 16:
+            assert abs(diff - eps_der * (A - 1) / 2) < mp.mpf(10) ** (-(mp.mp.dps - 10))
         t_lo, t_hi = ame.get((zlo, A)), ame.get((zhi, A))
         dB = (t_lo[0] - t_hi[0]) if (t_lo and t_hi) else None
         row = {
@@ -134,8 +137,7 @@ def mirror_rows():
         }
         if dB is not None:
             # comparison only: what length would AME need at canonical derived f(A)
-            f_der = em.shape_factor(A, "derived")
-            r_req = 2 * f_der * ahc * (A - 1) / 2 / dB
+            r_req = model_der * r / dB   # E_C ∝ 1/r at fixed shape
             row.update({
                 "split_AME_MeV": mp.nstr(dB, 15),
                 "rel_err_derived": mp.nstr(model_der / dB - 1, 10),
@@ -182,7 +184,7 @@ def main() -> int:
         "Exact charge structure Z(Z-1)/2 = a + b T_z + c T_z^2 with a = A(A-2)/8, b = (A-1)/2, "
         "c = 1/2 (Lean CoulombIsospinChannel.chargePairs_imme), unified onto the canonical "
         "coulomb_energy.shape_factor(A, 'derived') (derived 0s q-Hankel 0.520011 for A <= 4, "
-        "classical uniform ball (3/5)^{3/2} for A >= 5). r_rms is OPEN; numbers use the CAL-3 "
+        "derived p-shell f(Z) for 5 <= A <= 16, classical uniform ball (3/5)^{3/2} otherwise). r_rms is OPEN; numbers use the CAL-3 "
         "length (coefficient selected, A^{1/3} assumed) and are CONDITIONAL. AME mirror splits "
         "are comparison only. Scope (a)."
     )

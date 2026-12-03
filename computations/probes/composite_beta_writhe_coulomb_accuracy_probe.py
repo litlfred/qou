@@ -29,7 +29,8 @@ mass number A = Z + N_p (Z >= 1, N_p >= 2):
    (#9699 + #9866, owner ruling 2026-11-28), the isobaric Coulomb step is -Z * eps_c(A)
    (coulombBinding_isobaric_step), evaluated on BOTH open labelled cell-radius arms:
    - Arm A (c = 1): R = lambda_bar_pi * A^{1/3}, derived shape f (q-Hankel for A <= 4,
-     uniform ball for A >= 5; coulomb_energy.coulomb_energy_mev),
+     uniform ball for A >= 5; coulomb_energy.coulomb_energy_mev with shape
+     "s_shell_then_ball" since the 2026-12-03 p-shell wiring),
    - Arm B (c^3 = 3/2): strand-volume ratio c = (3/2)^{1/3}, satisfying
      3 * (Delta B_EM,B)^3 = 2 * (Delta B_EM,A)^3 (coulomb_step_armA_armB_cubic),
    plus a cross-check arm reproducing mass_table_comprehensive.py's m_ruled_em_MeV
@@ -283,7 +284,14 @@ def main() -> int:
 
     for t in composite:
         z, n, A = t["Z"], t["N"], t["A"]
-        step_direct = ce.coulomb_energy_mev(z + 1, A, "derived") - ce.coulomb_energy_mev(
+        # Arm A was pre-registered with the uniform ball above A = 4 (a Z-independent f),
+        # which is what the Lean isobaric-step identity assumes; keep that arm on the
+        # constant-f shape. Since 2026-12-03 "derived" carries the p-shell f(Z) for
+        # 5 <= A <= 16, whose step is f(Z+1)(Z+1)Z - f(Z)Z(Z-1), not Z*eps.
+        step_direct = ce.coulomb_energy_mev(z + 1, A, "s_shell_then_ball") - ce.coulomb_energy_mev(
+            z, A, "s_shell_then_ball"
+        )
+        step_derived = ce.coulomb_energy_mev(z + 1, A, "derived") - ce.coulomb_energy_mev(
             z, A, "derived"
         )
         step_pair = mp.mpf(z) * eps_arm_a[A]
@@ -299,7 +307,7 @@ def main() -> int:
             max_witness_ruled_diff, abs(q_free_n - t["q_witness_ruled_MeV"])
         )
         if t["q_witness_ruled_em_MeV"] is not None:
-            q_em_analytic = q_free_n - mp.mpf(z) * eps_arm_a[A]
+            q_em_analytic = q_free_n - step_derived
             max_witness_ruled_em_diff = max(
                 max_witness_ruled_em_diff,
                 abs(q_em_analytic - t["q_witness_ruled_em_MeV"]),
@@ -529,7 +537,7 @@ def main() -> int:
         (
             "derived_c1_reproduces_mass_table_m_ruled_em_to_6dp",
             max_witness_ruled_em_diff < mp.mpf("2e-6"),
-            f"Canonical derived Coulomb step -Z*eps_armA(A) (q-Hankel for A<=4, uniform ball for A>=5, bean qou-mm2j) matches mass-table-comprehensive m_ruled_em_MeV across all 1,009 rows to {mp.nstr(max_witness_ruled_em_diff, 4)} MeV.",
+            f"Canonical derived Coulomb step E_C(Z+1)-E_C(Z) (q-Hankel for A<=4, p-shell f(Z) for 5<=A<=16 and Z<=8, uniform ball otherwise) matches mass-table-comprehensive m_ruled_em_MeV across all 1,009 rows to {mp.nstr(max_witness_ruled_em_diff, 4)} MeV.",
         ),
         (
             "lean_casimir4_step_and_wigner_cusp_verified",
