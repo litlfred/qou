@@ -135,3 +135,25 @@ Also check the provenance of d_Bor: whether the factor 8 G_q and the choice of m
 selected. Prediction: (T2) none is forced; d stays a selection.
 
 **T3, pressure.** E8 gives the radius in bond units, so it cannot supply d (Q1). No new number.
+
+## Addendum E10 (2026-12-03, written before E10 was computed): pressure radius with the p-shell shape and c = q₀²
+
+Coordinator request: re-run E8 with the shape now wired in PR #11007 (q-Hankel for A ≤ 4, p-shell
+f(Z) for 5 ≤ A ≤ 16 and Z ≤ 8, ball otherwise) and with c = q₀², the Conditional row of #11007.
+Already known, so not predictions: with A^{1/3} and c = q₀² the absolute error runs from about
++0.8 % at ³H to about −24 % at ³⁹K (light-nuclei thread).
+
+Absolute ΔE_C needs a length. With R_Q in bond units, the radius in place of λ̄_π·A^{1/3} needs an
+anchor, and the anchor is a choice. Two, fixed now:
+
+* **N3** (anchor at A = 3): r(A) = c·λ̄_π·3^{1/3}·R_Q(A)/R_Q(3). Equal to #11007 at ³H by construction.
+* **N1** (anchor at one site): r(A) = c·λ̄_π·R_Q(A)/R_Q(1), R_Q(1) = 1/√12. Equal to A^{1/3} at A = 1,
+  as the volume law is.
+
+Comparison: AME mirror binding split for the 7 mirror pairs and ³H; ¹⁴C/¹⁴N(T=1) Coulomb
+displacement. Predictions:
+(R1) N3: ³H unchanged; every heavier pair within ±12 % and no monotone trend with A (the drift of
+#11007 is removed).
+(R2) N1: every pair overshoots, ³H by more than +25 %, because R_Q(3)/R_Q(1) = 1.095 is well below
+3^{1/3} = 1.442. So c = q₀² does not survive the one-site anchor.
+(R3) Neither anchor is derived; c stays a selection (q₀² was itself post hoc, #10932).
