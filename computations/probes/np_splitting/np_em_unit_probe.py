@@ -13,6 +13,11 @@ pin q_p. Comparison numbers (Cottingham) are printed as post-hoc only.
 """
 import itertools
 import mpmath as mp
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
+import _path_bridge  # noqa: E402, F401
+from q_parameter import Q_MP  # noqa: E402
 
 mp.mp.dps = 60
 out = []
@@ -28,7 +33,7 @@ M_E = mp.mpf("0.51099895069")             # MeV, CODATA 2022 (CAL-1)
 R_MU_E = mp.mpf("206.7682827")            # CODATA 2022 (CAL-2 proxy)
 VOL41 = 2 * mp.clsin(2, mp.pi / 3)        # Vol(4_1) = 2 Cl2(pi/3)
 Q_MU = 1 / (1 - mp.sqrt(VOL41 / R_MU_E))  # muon pin (derived)
-Q_P = mp.mpf("1.10997858275138080759166909561")  # proton pin (recorded)
+Q_P = +Q_MP  # proton pin (package constant, rounded to mp.dps)
 
 
 def qint(n, q):

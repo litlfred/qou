@@ -9,10 +9,15 @@ The axial row uses the same G: g_A = G * [3]_q / [2]_q^2.
 All arithmetic in mpmath (50 dps). Measured values enter only at the comparison.
 """
 from mpmath import mp, mpf
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
+import _path_bridge  # noqa: E402, F401
+from q_parameter import Q_MP  # noqa: E402
 
 mp.dps = 50
 
-Q0 = mpf("1.1099785827513808")  # proton pin (repo default)
+Q0 = +Q_MP  # proton pin (package constant, rounded to mp.dps)
 
 
 def qint(n, q):
@@ -76,3 +81,35 @@ for name, ppb_inv in [("Form B", mpf("-0.365")), ("Form C", mpf("-0.024"))]:
     d_alpha = -ppb_inv  # alpha error = -(alpha^-1 error), first order
     print(f"a_e leading-order shift from {name} alpha: {mp.nstr(d_alpha, 4)} ppb "
           f"(a_e exp sigma 0.11 ppb; dependent on alpha, not an independent test)")
+
+# --- witness for the ACCURACY.md mu_p/mu_n row (scripts/generate-accuracy-scorecard.py) ---
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent.parent))
+import _path_bridge  # noqa: E402, F401
+from witness_base import WitnessBuilder  # noqa: E402
+
+# CODATA 2022 standard uncertainties (comparison boundary only)
+MU_P_UNC = mpf("0.00000000082")
+MU_N_UNC = mpf("0.00000045")
+R_UNC = abs(R_EXP) * mp.sqrt((MU_P_UNC / MU_P) ** 2 + (MU_N_UNC / MU_N) ** 2)
+r_pred = ratio(G_qcg)
+s = lambda x: mp.nstr(x, 30)
+wb = WitnessBuilder("magnetic-moment-definition", engine="mpmath 50 dps", output_dir=HERE)
+wb.set_description(
+    "Constituent magnetic-moment ratio mu_p/mu_n = (1+3G)/(1-3G) on the spin-up q-CG proton, "
+    "G = 3 - 4/[3]_{q0}; the shared-G closure gap with g_A (both_close_iff). "
+    "Pre-registered in PREREGISTRATION.md. Consumed by scripts/generate-accuracy-scorecard.py.")
+wb.add_data("mu_ratio", {
+    "G_qcg": s(G_qcg), "G_classical": s(G_classical),
+    "mu_ratio_pred": s(r_pred), "mu_ratio_classical": s(ratio(G_classical)),
+    "mu_ratio_codata2022": s(R_EXP), "mu_ratio_codata2022_unc": s(R_UNC),
+    "mu_ratio_rel_err": s((r_pred - R_EXP) / abs(R_EXP)),
+    "mu_ratio_classical_rel_err": s((ratio(G_classical) - R_EXP) / abs(R_EXP)),
+    "mu_ratio_z_pull": s((r_pred - R_EXP) / R_UNC),
+    "G_required_mu": s(G_mu), "G_required_gA": s(G_A),
+    "shared_G_gap_rel": s((G_mu - G_A) / G_A),
+})
+wb.save({"q0Anchor": "proton", "q0AnchorReason": "evaluates [3]_q at the proton pin"})

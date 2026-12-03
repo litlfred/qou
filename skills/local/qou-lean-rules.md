@@ -70,7 +70,7 @@ root-workspace commands are the standardized entry point used by CI
 > skill's §"Rule for agents going forward" for the route table.
 > Full proven recipe + restore/seed commands:
 > [`.claude/skills/local/lean-environment-setup.md` §"PROVEN sandbox build
-> recipe" + §"PRESERVE THE BUILD"](../../.claude/skills/local/lean-environment-setup.md).
+> recipe" + §"PRESERVE THE BUILD"](lean-environment-setup.md).
 > Strategy: [`docs/workplans/2026-05-24-lean-cache-strategy.md`](../../docs/workplans/2026-05-24-lean-cache-strategy.md).
 
 ### 0a. Content-block `lean.ref` is a package-qualified URI
@@ -112,7 +112,7 @@ lean: { ref: "ugb:UGB.GrobnerShirshov.Basis" }
 >   or be a `conjecture`), never `: True := trivial` and never a
 >   `: True ∧ True := ⟨…⟩` self-assuming projection.
 >
-> Audit + drain: [`lean-proof-vacuity-audit`](../../.claude/skills/local/lean-proof-vacuity-audit.md)
+> Audit + drain: [`lean-proof-vacuity-audit`](lean-proof-vacuity-audit.md)
 > + [`docs/audits/2026-06-14-lean-vacuous-proof-audit.md`](../../docs/audits/2026-06-14-lean-vacuous-proof-audit.md).
 
 To register a **new paper** as a Lake package: add a `[[require]]`
@@ -429,7 +429,7 @@ archimedean smallness, …) while encoding only a weak `≠`
 non-triviality under-delivers on its own prose. Class fields must carry
 the conjecture's **content** — a parameter-quantified inequality in the
 *shape* of the claim (the Round-11 pattern in
-[`ConditionalClasses.lean`](../../folio/quantum-observable-universe/lean/QOU/AlgebraicSubstrate/ConditionalClasses.lean)),
+[`ConditionalClasses.lean`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ConditionalClasses.lean)),
 never a bare `True` or an empty body. An unproved primary is honestly
 represented by a **content-bearing class with no instance** (the open
 state); do not fabricate a trivial instance to "close" it.
@@ -464,7 +464,7 @@ candidates as `needs-agent`; `--check-ledger` exits 1 unless every non-exempt
 candidate carries a **fresh** agent verdict (`genuine` / `legit` / `advisory`)
 whose recorded `.lean` sha still matches. A verdict goes stale the moment the
 file changes — the machine can flag, only an agent can clear. Workflow +
-discipline: [`lean-proof-vacuity-audit.md` §Agent-inspection ledger](../../.claude/skills/local/lean-proof-vacuity-audit.md).
+discipline: [`lean-proof-vacuity-audit.md` §Agent-inspection ledger](lean-proof-vacuity-audit.md).
 
 The primary/dependent split itself is **not a criterion** — it is the
 derived `conjecture_graph` in the witness (primary count, dependent
@@ -472,7 +472,7 @@ edges). There is nothing to "drain": classification is recomputed from
 the Lean each run.
 
 Worked exemplar (the bug that motivated these checks):
-[`ReebEpsilon.lean`](../../folio/quantum-observable-universe/lean/QOU/AlgebraicSubstrate/ReebEpsilon.lean)
+[`ReebEpsilon.lean`](../../folio/quantum-observable-universe/lean/QOU/BringsSurface/ReebEpsilon.lean)
 — `ArchimedeanInfinitesimal` was an empty marker `: Prop` that passed
 every existing check; it is now a content-bearing primary-conjecture
 class alongside `ReebPositive`, each classified `@conjecture: primary`.

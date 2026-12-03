@@ -1037,7 +1037,10 @@ import QOU.FluidDynamics.IntegerSpin
 -- explicitly on the lake command line, so a plain `lake build` never checked
 -- them and no CI run would have caught a regression in any of them.
 import QOU.Nuclear.InterfaceScalar
+import QOU.Nuclear.EdgeIsospinChannelSymmetry
 import QOU.Nuclear.IsospinCasimirTwist
+import QOU.Nuclear.ChiralHolonomyChargeSymmetry
+import QOU.Nuclear.TetrahedronMirrorInvariance
 import QOU.Nuclear.GramSignature
 import QOU.Nuclear.PairingSeesCommutator
 import QOU.Nuclear.GluonVertexPsdParity
@@ -2661,6 +2664,7 @@ import QOU.Nuclear.QBetaConventionDBarParity
 import QOU.Core.KinematicInertiaDispersion
 import QOU.Nuclear.LightNucleiV3BondDeficitClosedForm
 import QOU.Nuclear.FramingSpinOrbitBeltScaleBridge
+import QOU.StandardModel.ProtonQCGSpinFlavourState
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.MassTheory.DiagonalInsertionExpansionCommRing
 import QOU.Nuclear.NeutronProtonIsospinTwoRowBridge
