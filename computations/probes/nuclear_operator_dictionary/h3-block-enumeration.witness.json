@@ -1,0 +1,377 @@
+{
+ "checks": {
+  "1.hecke.s0": {
+   "pass": true,
+   "detail": "s^2 = h s + 1"
+  },
+  "1.hecke.s1": {
+   "pass": true,
+   "detail": ""
+  },
+  "1.braid": {
+   "pass": true,
+   "detail": ""
+  },
+  "1.irreducible_21": {
+   "pass": true,
+   "detail": "s0, s1 do not commute on [2,1], so the 2-dim block is irreducible"
+  },
+  "2.rank6": {
+   "pass": true,
+   "detail": "det of the 6 words in block coordinates = -(q**2 + 1)*(q**2 - q + 1)**3*(q**2 + q + 1)**3/q**7"
+  },
+  "2.idempotent.P_[3]": {
+   "pass": true,
+   "detail": ""
+  },
+  "2.idempotent.P_[2,1]": {
+   "pass": true,
+   "detail": ""
+  },
+  "2.idempotent.P_[1,1,1]": {
+   "pass": true,
+   "detail": ""
+  },
+  "2.idempotents_sum_to_1": {
+   "pass": true,
+   "detail": ""
+  },
+  "3.weights": {
+   "pass": true,
+   "detail": "y = ((q**4 + 1)/(q**2 + 1)**2, q**2/(q**2 + 1)**2, 0)"
+  },
+  "3.y_is_qdim_over_2cubed": {
+   "pass": true,
+   "detail": "y_[3] = [4]/[2]^3, y_[2,1] = [2]/[2]^3, y_[1,1,1] = 0 = dim_q 0 / [2]^3"
+  },
+  "3.sum_dimS_y_is_1": {
+   "pass": true,
+   "detail": ""
+  },
+  "3.markov_s0s1s0": {
+   "pass": true,
+   "detail": "tr(x s1) = z tr(x) for x = s0^2 in H_2"
+  },
+  "4.twist_central": {
+   "pass": true,
+   "detail": "[2,1]: 1"
+  },
+  "4.twist_scalars": {
+   "pass": true,
+   "detail": "q^6, 1, q^-6"
+  },
+  "4.JM_sum_central": {
+   "pass": true,
+   "detail": ""
+  },
+  "4.e_rank": {
+   "pass": true,
+   "detail": "e kills [3], is [2] on [1,1,1], rank 1 on [2,1]"
+  },
+  "4.TL_quotient": {
+   "pass": true,
+   "detail": "e0 e1 e0 - e0 lives only on [1,1,1], so convention D (y_[1,1,1]=0) is the TL quotient"
+  },
+  "4.V3_not_central_on_21": {
+   "pass": true,
+   "detail": "the proton core is not a scalar on [2,1]: it carries more than its block label"
+  },
+  "5.jimbo_hecke": {
+   "pass": true,
+   "detail": ""
+  },
+  "5.jimbo_braid": {
+   "pass": true,
+   "detail": ""
+  },
+  "5.tr_D_is_quantum_trace": {
+   "pass": true,
+   "detail": "tr_D(x) = Tr(K^-1 rho(x)) / [2]^3 on V^(x)3, checked on 1, s0, s0 s1"
+  },
+  "5.schur_weyl_character.1": {
+   "pass": true,
+   "detail": ""
+  },
+  "5.schur_weyl_character.s0": {
+   "pass": true,
+   "detail": ""
+  },
+  "5.schur_weyl_character.s0s1": {
+   "pass": true,
+   "detail": ""
+  },
+  "5.schur_weyl_character.w0": {
+   "pass": true,
+   "detail": ""
+  },
+  "5.uq_relation.[3]": {
+   "pass": true,
+   "detail": "[E,F] = (K - K^-1)/(q - q^-1), K = q^{2 T_z}"
+  },
+  "5.uq_relation.[2,1]": {
+   "pass": true,
+   "detail": "[E,F] = (K - K^-1)/(q - q^-1), K = q^{2 T_z}"
+  },
+  "5.nucleon_charges": {
+   "pass": true,
+   "detail": "W_[2,1]: T_z=+1/2 -> Q=1, C=0 (proton); T_z=-1/2 -> Q=0, C=-1/3 (neutron); word-independent"
+  },
+  "5.isospin_commutes_with_hecke": {
+   "pass": true,
+   "detail": "Delta^3(E), Delta^3(F), K^(x)3 commute with R1, R2 (coproduct E(x)K + 1(x)E): isospin acts as 1 (x) X on S_lambda (x) W_lambda, so a Tower observable tr_D(x) sees only the block label (T^2), never T_z, T_+-, Q, C"
+  },
+  "5.dimension_count": {
+   "pass": true,
+   "detail": "8 = 1*4 + 2*2 + 1*0"
+  }
+ },
+ "blocks": {
+  "[3]": {
+   "dim_S": 1,
+   "sigma": "q",
+   "W": "spin 3/2, dim 4"
+  },
+  "[2,1]": {
+   "dim_S": 2,
+   "sigma0": "[[q, 0], [0, -1/q]]",
+   "sigma1": "[[-1/(q*(q**2 + 1)), (q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2], [1, q**3/(q**2 + 1)]]",
+   "W": "spin 1/2, dim 2"
+  },
+  "[1,1,1]": {
+   "dim_S": 1,
+   "sigma": "-1/q",
+   "W": "none (dim 0; sl2 has no third antisymmetric power of C^2)"
+  }
+ },
+ "hecke_side": {
+  "1": {
+   "[3]": "1",
+   "[2,1]": "[[1, 0], [0, 1]]",
+   "[1,1,1]": "1",
+   "tr_D": "1"
+  },
+  "sigma0": {
+   "[3]": "q",
+   "[2,1]": "[[q, 0], [0, -1/q]]",
+   "[1,1,1]": "-1/q",
+   "tr_D": "q**3/(q**2 + 1)"
+  },
+  "sigma1": {
+   "[3]": "q",
+   "[2,1]": "[[-1/(q*(q**2 + 1)), (q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2], [1, q**3/(q**2 + 1)]]",
+   "[1,1,1]": "-1/q",
+   "tr_D": "q**3/(q**2 + 1)"
+  },
+  "sigma0^-1": {
+   "[3]": "1/q",
+   "[2,1]": "[[1/q, 0], [0, -q]]",
+   "[1,1,1]": "-q",
+   "tr_D": "1/(q*(q**2 + 1))"
+  },
+  "sigma1^-1": {
+   "[3]": "1/q",
+   "[2,1]": "[[-q**3/(q**2 + 1), (q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2], [1, 1/(q*(q**2 + 1))]]",
+   "[1,1,1]": "-q",
+   "tr_D": "1/(q*(q**2 + 1))"
+  },
+  "sigma0 sigma1": {
+   "[3]": "q**2",
+   "[2,1]": "[[-1/(q**2 + 1), q*(q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2], [-1/q, -q**2/(q**2 + 1)]]",
+   "[1,1,1]": "q**(-2)",
+   "tr_D": "q**6/(q**2 + 1)**2"
+  },
+  "sigma1 sigma0": {
+   "[3]": "q**2",
+   "[2,1]": "[[-1/(q**2 + 1), -(q**2 - q + 1)*(q**2 + q + 1)/(q*(q**2 + 1)**2)], [q, -q**2/(q**2 + 1)]]",
+   "[1,1,1]": "q**(-2)",
+   "tr_D": "q**6/(q**2 + 1)**2"
+  },
+  "w0 = sigma0 sigma1 sigma0": {
+   "[3]": "q**3",
+   "[2,1]": "[[-q/(q**2 + 1), -(q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2], [-1, q/(q**2 + 1)]]",
+   "[1,1,1]": "-1/q**3",
+   "tr_D": "q**3*(q**4 + 1)/(q**2 + 1)**2"
+  },
+  "e0 = q - sigma0 (cup-cap)": {
+   "[3]": "0",
+   "[2,1]": "[[0, 0], [0, (q**2 + 1)/q]]",
+   "[1,1,1]": "(q**2 + 1)/q",
+   "tr_D": "q/(q**2 + 1)"
+  },
+  "e1 = q - sigma1": {
+   "[3]": "0",
+   "[2,1]": "[[(q**2 - q + 1)*(q**2 + q + 1)/(q*(q**2 + 1)), -(q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2], [-1, q/(q**2 + 1)]]",
+   "[1,1,1]": "(q**2 + 1)/q",
+   "tr_D": "q/(q**2 + 1)"
+  },
+  "JM L2 = sigma0^2": {
+   "[3]": "q**2",
+   "[2,1]": "[[q**2, 0], [0, q**(-2)]]",
+   "[1,1,1]": "q**(-2)",
+   "tr_D": "(q**4 + 1)/(q**2 + 1)"
+  },
+  "JM L3 = sigma1 sigma0^2 sigma1": {
+   "[3]": "q**4",
+   "[2,1]": "[[q**(-2), 0], [0, q**2]]",
+   "[1,1,1]": "q**(-4)",
+   "tr_D": "(q**4 + 1)**2/(q**2 + 1)**2"
+  },
+  "full twist (w0)^2": {
+   "[3]": "q**6",
+   "[2,1]": "[[1, 0], [0, 1]]",
+   "[1,1,1]": "q**(-6)",
+   "tr_D": "q**2*(q**8 + q**4 + 2)/(q**2 + 1)**2"
+  },
+  "photon vertex sigma0 sigma1^-1": {
+   "[3]": "1",
+   "[2,1]": "[[-q**4/(q**2 + 1), q*(q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2], [-1/q, -1/(q**2*(q**2 + 1))]]",
+   "[1,1,1]": "1",
+   "tr_D": "q**2/(q**2 + 1)**2"
+  },
+  "photon 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1": {
+   "[3]": "phi0*q + phi01 + phi1*q + 1",
+   "[2,1]": "[[-(-phi0*q**4 - phi0*q**2 + phi01*q**5 + phi1 - q**3 - q)/(q*(q**2 + 1)), (phi01*q + phi1)*(q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2], [(-phi01 + phi1*q)/q, (-phi0*q**3 - phi0*q - phi01 + phi1*q**5 + q**4 + q**2)/(q**2*(q**2 + 1))]]",
+   "[1,1,1]": "(-phi0 + phi01*q - phi1 + q)/q",
+   "tr_D": "(phi0*q**5 + phi0*q**3 + phi01*q**2 + phi1*q**5 + phi1*q**3 + q**4 + 2*q**2 + 1)/(q**2 + 1)**2"
+  },
+  "proton core V^3 = (sigma0 sigma1^-1)^3": {
+   "[3]": "1",
+   "[2,1]": "[[-(q**10 - 2*q**8 + q**6 - 2*q**4 + q**2 - 1)/(q**2*(q**2 + 1)), (q - 1)**2*(q + 1)**2*(q**4 + 1)*(q**2 - q + 1)*(q**2 + q + 1)/(q**3*(q**2 + 1)**2)], [-(q - 1)**2*(q + 1)**2*(q**4 + 1)/q**5, (q**10 - q**8 + 2*q**6 - q**4 + 2*q**2 - 1)/(q**6*(q**2 + 1))]]",
+   "[1,1,1]": "1",
+   "tr_D": "-(q**12 - 3*q**10 + 2*q**8 - 4*q**6 + 2*q**4 - 3*q**2 + 1)/(q**4*(q**2 + 1)**2)"
+  },
+  "pair exchange P_12 (q-deformed) = sigma0": {
+   "[3]": "q",
+   "[2,1]": "[[q, 0], [0, -1/q]]",
+   "[1,1,1]": "-1/q",
+   "tr_D": "q**3/(q**2 + 1)"
+  },
+  "pair exchange P_23 = sigma1": {
+   "[3]": "q",
+   "[2,1]": "[[-1/(q*(q**2 + 1)), (q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2], [1, q**3/(q**2 + 1)]]",
+   "[1,1,1]": "-1/q",
+   "tr_D": "q**3/(q**2 + 1)"
+  },
+  "isospin Casimir T^2 = 15/4 P_[3] + 3/4 P_[2,1]": {
+   "[3]": "15/4",
+   "[2,1]": "[[3/4, 0], [0, 3/4]]",
+   "[1,1,1]": "0",
+   "tr_D": "3*(5*q**4 + 2*q**2 + 5)/(4*(q**2 + 1)**2)"
+  }
+ },
+ "w_side": {
+  "[3]": {
+   "dim_W": 4,
+   "T_z": "[[3/2, 0, 0, 0], [0, 1/2, 0, 0], [0, 0, -1/2, 0], [0, 0, 0, -3/2]]",
+   "T_+ (q-raising, Fermi +)": "[[0, (q**2 - q + 1)*(q**2 + q + 1)/q**2, 0, 0], [0, 0, (q**2 + 1)**2/q**2, 0], [0, 0, 0, (q**2 - q + 1)*(q**2 + q + 1)/q**2], [0, 0, 0, 0]]",
+   "T_- (Fermi -)": "[[0, 0, 0, 0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]",
+   "charge Q = 1/2 + T_z": "[[2, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, -1]]",
+   "Coulomb pair sum C = (Q^2 - sum e_i^2)/2": "[[4/3, 0, 0, 0], [0, 0, 0, 0], [0, 0, -1/3, 0], [0, 0, 0, 1/3]]",
+   "T^2": "[[15/4, 0, 0, 0], [0, 15/4, 0, 0], [0, 0, 15/4, 0], [0, 0, 0, 15/4]]"
+  },
+  "[2,1]": {
+   "dim_W": 2,
+   "T_z": "[[1/2, 0], [0, -1/2]]",
+   "T_+ (q-raising, Fermi +)": "[[0, 1], [0, 0]]",
+   "T_- (Fermi -)": "[[0, 0], [1, 0]]",
+   "charge Q = 1/2 + T_z": "[[1, 0], [0, 0]]",
+   "Coulomb pair sum C = (Q^2 - sum e_i^2)/2": "[[0, 0], [0, -1/3]]",
+   "T^2": "[[3/4, 0], [0, 3/4]]"
+  },
+  "[1,1,1]": {
+   "dim_W": 0,
+   "all isospin operators": "0 (empty space)"
+  }
+ },
+ "no_entry": {
+  "Gamow-Teller sum_i sigma_i tau_i^+-": "needs a spin factor; V^(x)3 here is flavour only",
+  "magnetic moment sum_i mu_i": "needs spin",
+  "spin S, S^2": "no spin space in this model",
+  "tensor S_12": "needs spin and a direction",
+  "spin-orbit L.S": "needs spin and orbital space",
+  "Majorana (space exchange) / Bartlett (spin exchange)": "no space or spin coordinate to exchange",
+  "charge-symmetry breaking": "absent under Jimbo (charge symmetric); present as order-h per crossing in the transfer-matrix alphabet; owner's choice of model pending",
+  "pairing (seniority)": "needs more than 3 strands / an orbital label"
+ },
+ "completeness": {
+  "det_words": "-(q**2 + 1)*(q**2 - q + 1)**3*(q**2 + q + 1)**3/q**7",
+  "central_idempotents": {
+   "P_[3]": {
+    "1": "1/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+    "s0": "q/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+    "s1": "q/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+    "s0s1": "q**2/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+    "s1s0": "q**2/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+    "s0s1s0": "q**3/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))"
+   },
+   "P_[2,1]": {
+    "1": "2*q**2/((q**2 - q + 1)*(q**2 + q + 1))",
+    "s0": "q*(q - 1)*(q + 1)/((q**2 - q + 1)*(q**2 + q + 1))",
+    "s1": "q*(q - 1)*(q + 1)/((q**2 - q + 1)*(q**2 + q + 1))",
+    "s0s1": "-q**2/((q**2 - q + 1)*(q**2 + q + 1))",
+    "s1s0": "-q**2/((q**2 - q + 1)*(q**2 + q + 1))",
+    "s0s1s0": "0"
+   },
+   "P_[1,1,1]": {
+    "1": "q**6/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+    "s0": "-q**5/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+    "s1": "-q**5/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+    "s0s1": "q**4/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+    "s1s0": "q**4/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+    "s0s1s0": "-q**3/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))"
+   }
+  },
+  "matrix_units_21": {
+   "E11_[2,1]": {
+    "1": "q**2/((q**2 - q + 1)*(q**2 + q + 1))",
+    "s0": "q**3/((q**2 - q + 1)*(q**2 + q + 1))",
+    "s1": "-q/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+    "s0s1": "-q**2/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+    "s1s0": "-q**2/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+    "s0s1s0": "-q**3/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))"
+   },
+   "E12_[2,1]": {
+    "1": "0",
+    "s0": "0",
+    "s1": "q**2/((q**2 - q + 1)*(q**2 + q + 1))",
+    "s0s1": "q**3/((q**2 - q + 1)*(q**2 + q + 1))",
+    "s1s0": "-q/((q**2 - q + 1)*(q**2 + q + 1))",
+    "s0s1s0": "-q**2/((q**2 - q + 1)*(q**2 + q + 1))"
+   },
+   "E21_[2,1]": {
+    "1": "0",
+    "s0": "0",
+    "s1": "q**2/(q**2 + 1)**2",
+    "s0s1": "-q/(q**2 + 1)**2",
+    "s1s0": "q**3/(q**2 + 1)**2",
+    "s0s1s0": "-q**2/(q**2 + 1)**2"
+   },
+   "E22_[2,1]": {
+    "1": "q**2/((q**2 - q + 1)*(q**2 + q + 1))",
+    "s0": "-q/((q**2 - q + 1)*(q**2 + q + 1))",
+    "s1": "q**5/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+    "s0s1": "-q**4/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+    "s1s0": "-q**4/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+    "s0s1s0": "q**3/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))"
+   }
+  },
+  "count": "6 = 1 + 4 + 1"
+ },
+ "trace_D": {
+  "z": "q**3/(q**2 + 1)",
+  "y": {
+   "[3]": "(q**4 + 1)/(q**2 + 1)**2",
+   "[2,1]": "q**2/(q**2 + 1)**2",
+   "[1,1,1]": "0"
+  },
+  "reading": "y_lambda = dim_q W_lambda / [2]^3: tr_D is the normalised quantum trace on V^(x)3"
+ },
+ "hecke_side_charpoly_21": {
+  "sigma0 sigma1": "lam**2 + lam + 1",
+  "w0 = sigma0 sigma1 sigma0": "(lam - 1)*(lam + 1)",
+  "photon vertex sigma0 sigma1^-1": "(lam**2*q**2 + lam*q**4 - lam*q**2 + lam + q**2)/q**2",
+  "proton core V^3 = (sigma0 sigma1^-1)^3": "(lam**2*q**6 + lam*q**12 - 3*lam*q**10 + 3*lam*q**8 - 4*lam*q**6 + 3*lam*q**4 - 3*lam*q**2 + lam + q**6)/q**6"
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact symbolic computation in sympy over Q(q); reads no numerical q0"
+}

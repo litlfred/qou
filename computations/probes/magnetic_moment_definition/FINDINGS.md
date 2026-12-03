@@ -165,3 +165,73 @@ a normalising charge channel (`tr(eσ₀)`, `tr(eσ₁)` or `tr e`), and the cho
 lands near 2 would be selection against the target, so no channel is chosen and no
 number is computed. No conjecture class is added: a class whose only content is the
 choice of normaliser would assert nothing.
+
+## 10. Follow-up C: the whole tower (pre-registered, `PREREGISTRATION_C_whole_tower.md`, commit `a19a9bcbe`)
+
+Producer `tower_moment_probe.py`, output `result_C.txt`, witness `tower-moment.witness.json`.
+Exact over ℚ (`q^{1/2} = 21/20`). For every elementary `Y ∈ End(V^{⊗3})` and `x ∈ {E, F, K}`:
+`ad^{(n)}_x(Y ⊗ 1) = ad^{(3)}_x(Y) ⊗ 1`, 192/192 at n = 4 and 192/192 at n = 5.
+
+All three predictions held:
+
+1. The identity holds exactly. So `span{Y ⊗ 1}` is a submodule isomorphic to `End(V^{⊗3})`,
+   the adjoint Casimir restricts to the three-strand one, and the rank-one part of `Y ⊗ 1` is
+   `P1(Y) ⊗ 1`.
+2. Hence `S'`, `G'`, μ_p/μ_n and g_A are the probe-A values at n = 4 and 5, for any normalised
+   spectator state. The misses do not move.
+3. The 5.2 % shared-G gap is unchanged; by `both_close_iff` no operator with a shared `G` and
+   `d = [3]_q/[2]_q²` (independent of n) can resolve it.
+
+**Negative (scope a).** Adding spectator strands changes nothing for one-body operators on the
+nucleon's strands. The level-dependence found in PR #10977 belongs to the Hecke centre, not to
+the `U_q(sl₂)` rank projection. A tower effect on the moments needs an operator that acts on
+more than the nucleon's own three strands one at a time, i.e. a two-body (exchange) term or a
+nucleon state spread over more strands; neither is defined in the corpus.
+
+## 11. Follow-up D: a two-body term from braid covariance (pre-registered, commit `841146ffb`)
+
+Producer `two_body_moment_probe.py`, output `result_D.txt`, witness `two-body-moment.witness.json`;
+21/21 exact checks at `q^{1/2} = 21/20`. The mirror action `T_i = Ř_i ⊗ Ř_i⁻¹` is symmetric and
+fixes the proton. For every word of length ≤ 2 in `T₁^{±1}, T₂^{±1}`, conjugating the isoscalar and
+isovector magnetic operators leaves their proton expectations exactly unchanged (`ΔS = ΔG = 0`),
+although the pair-of-strands pieces `T M T⁻¹ − M` are nonzero operators.
+
+Prediction held: since `p` sits in the trivial (one-dimensional) isotypic part of a
+transpose-closed algebra, the covariant projection `E(M)` has `<p|E(M)|p> = <p|M|p>` for every `M`.
+
+**Negative (scope a).** Braid covariance does not supply an exchange current: the only two-body
+term the corpus fixes without a new constant has zero effect on the proton (and, by the same
+argument, the neutron). μ_p/μ_n, g_A and the 5.2 % gap do not move. A two-body magnetic term that
+does move them must be a new operator with its own strength, which would need a derivation; none
+is attempted here.
+
+## 12. Follow-up E: chiral three-strand covariance (pre-registered, commit `b61d926fe`)
+
+Question (owner: "If we're expecting chiral then expect three strand"): the mirror action of
+test D fixes p, so it cannot move anything. The same-chirality action
+`T'_i = Ř_i^{spin} ⊗ Ř_i^{iso}` (i = 1, 2, three strands) does not fix p. Assignment fixed
+in advance: the axial row takes the chiral projection `E'(G)` (V − A), the magnetic row keeps
+the mirror one (`E(G) = G`). Probe `chiral_three_strand_probe.py`, `result_E.txt`,
+`chiral-three-strand.witness.json`, 16/16 structure checks.
+
+| | value at q0 |
+|---|---|
+| S' (chiral) | 1 exactly (prediction 1 holds) |
+| G_M (mirror) | 1.6858127 (= G, as in D) |
+| G_A' (chiral) | 0.7905418 |
+| G_M / G_A' | 2.1325 (needed 1.05223) |
+| g_A = G_A'·[3]/[2]² | 0.59504 (−53.3 %) |
+| secondary, both chiral: μ_p/μ_n | −2.4581 (−68.4 %) |
+
+Prediction 2 fails, and in an instructive way. The shift is not an O((q − 1)²) effect: the
+commutant on the weight (+1,+1) space drops from dimension 14 at q = 1 to 7 at every q ≠ 1,
+and the chiral G tends to **7/9**, not 5/3, as q → 1 (0.7777777778 at q^{1/2} = 1 + 10⁻⁶,
+post-hoc diagnostic). At q = 1 exactly the chiral and mirror actions coincide and G = 5/3.
+So the chiral projection has no classical limit: it is a different operator, not a deformation
+of the constituent one, and it removes more than half of G.
+
+Verdict (scope a): the chiral three-strand projection does not close the shared-G gap. With
+the preregistered assignment it overshoots (ratio 2.13 against 1.052) and takes g_A to −53 %;
+both-chiral breaks μ_p/μ_n. No coefficient was introduced and no second construction tried.
+A chiral two-body term with a classical limit would need an interpolation between the mirror
+and chiral actions, and its weight would be a new parameter.

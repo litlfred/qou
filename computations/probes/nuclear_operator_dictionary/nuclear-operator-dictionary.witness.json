@@ -1,0 +1,274 @@
+{
+ "checks": {
+  "B.braid": {
+   "detail": "",
+   "pass": true
+  },
+  "B.hecke": {
+   "detail": "",
+   "pass": true
+  },
+  "B.inverse": {
+   "detail": "",
+   "pass": true
+  },
+  "E.R_check_is_Hecke_rep": {
+   "detail": "",
+   "pass": true
+  },
+  "E.schur_weyl_commutation": {
+   "detail": "R-check A commutes with Delta^2(E), Delta^2(F), K",
+   "pass": true
+  },
+  "E1.Tnn_is_Tpp_inverse": {
+   "detail": "",
+   "pass": true
+  },
+  "E1.commute": {
+   "detail": "",
+   "pass": true
+  },
+  "E1.decomposition": {
+   "detail": "T(c,d) = c*T_pp + d*I",
+   "pass": true
+  },
+  "E1.eigen.mix": {
+   "detail": "(q,1)->(q**2 + 1)/(2*q), (1,-q)->(-q**2 - 1)/(2*q)",
+   "pass": true
+  },
+  "E1.eigen.nn": {
+   "detail": "(q,1)->1/q, (1,-q)->-q",
+   "pass": true
+  },
+  "E1.eigen.pp": {
+   "detail": "(q,1)->q, (1,-q)->-1/q",
+   "pass": true
+  },
+  "E1.mix_eigen_pm_half_q2": {
+   "detail": "",
+   "pass": true
+  },
+  "E2.type_change_is_scalar": {
+   "detail": "",
+   "pass": true
+  },
+  "E3.TM_blind_to_interleaving": {
+   "detail": "(s0 s1^-1)^3 - s0^3 s1^-3 on blocks: {'[3]': 0, '[2,1]': (2*q**8 - q**6 + q**4 - q**2 + 2)/q**4, '[1^3]': 0}",
+   "pass": true
+  },
+  "E3.photon_vertex_not_in_span(1,s0)": {
+   "detail": "",
+   "pass": true
+  },
+  "E3.photon_vertex_not_in_span(1,s1)": {
+   "detail": "",
+   "pass": true
+  },
+  "E4.C1_is_skein_minus_h_times_deleted": {
+   "detail": "",
+   "pass": true
+  },
+  "E4.R3_zero": {
+   "detail": "",
+   "pass": true
+  },
+  "E4.full_twist_block_scalars": {
+   "detail": "{'[3]': q**6, '[2,1]': 2, '[1^3]': q**(-6)}",
+   "pass": true
+  },
+  "E5.e_on_blocks": {
+   "detail": "{'[3]': 0, '[2,1]': q + 1/q, '[1^3]': q + 1/q}",
+   "pass": true
+  },
+  "E5.trM_e": {
+   "detail": "q/(q**2 + 1)",
+   "pass": true
+  },
+  "E5.y111_zero_under_D": {
+   "detail": "{'[3]': (q**4 + 1)/(q**4 + 2*q**2 + 1), '[2,1]': q**2/(q**4 + 2*q**2 + 1), '[1^3]': 0}",
+   "pass": true
+  },
+  "E6.kron_preserves_trM": {
+   "detail": "tr_3(x) = tr_2(E x) on all six basis words; y_lambda were fixed from three of them",
+   "pass": true
+  }
+ },
+ "description": "Exact Q(q) signatures of edge changes on H_3 Tower observables and 2x2 transfer matrices; preregistered in PREREGISTRATION.md",
+ "interleaving_blindness": {
+  "delta_chars": {
+   "[1^3]": "0",
+   "[2,1]": "(2*q**8 - q**6 + q**4 - q**2 + 2)/q**4",
+   "[3]": "0"
+  },
+  "delta_trM": "(2*q**8 - q**6 + q**4 - q**2 + 2)/(q**6 + 2*q**4 + q**2)"
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact symbolic computation in sympy over Q(q); reads no numerical q0",
+ "rep_21_sigma1": "Matrix([[-1/(q**3 + q), (q**4 + q**2 + 1)/(q**4 + 2*q**2 + 1)], [1, q**3/(q**2 + 1)]])",
+ "schur_weyl_R_check": "A",
+ "signatures": {
+  "electron": {
+   "C1_relabel_to_inverse": {
+    "delta_chars": {
+     "[1^3]": "(1 - q**2)/q**3",
+     "[2,1]": "q - 1/q",
+     "[3]": "-q**3 + q"
+    },
+    "delta_trM": "(-q**7 + q**5)/(q**4 + 2*q**2 + 1)"
+   },
+   "C2_half_relabel_beta_step": {
+    "delta_chars": {
+     "[1^3]": "(1 - q**2)/(2*q**3)",
+     "[2,1]": "(q**2 - 1)/(2*q)",
+     "[3]": "q*(1 - q**2)/2"
+    },
+    "delta_trM": "(-q**7 + q**5)/(2*q**4 + 4*q**2 + 2)"
+   },
+   "C3_delete_edge": {
+    "delta_chars": {
+     "[1^3]": "(q + 1)/q**3",
+     "[2,1]": "-1",
+     "[3]": "q**2*(1 - q)"
+    },
+    "delta_trM": "(-q**7 + q**6 - q**3)/(q**4 + 2*q**2 + 1)"
+   },
+   "C4_parallel_edge": {
+    "delta_chars": {
+     "[1^3]": "(q + 1)/q**4",
+     "[2,1]": "-1",
+     "[3]": "q**3*(q - 1)"
+    },
+    "delta_trM": "q**2*(q**6 - q**5 + q**2 - q - 1)/(q**4 + 2*q**2 + 1)"
+   },
+   "C5_cup_cap_e": {
+    "delta_chars": {
+     "[1^3]": "(q**2 + 2)/q**3",
+     "[2,1]": "-q",
+     "[3]": "-q**3"
+    },
+    "delta_trM": "q**3*(-q**4 - 2)/(q**4 + 2*q**2 + 1)"
+   },
+   "base_chars": {
+    "[1^3]": "-1/q**3",
+    "[2,1]": "0",
+    "[3]": "q**3"
+   },
+   "base_trM": "(q**7 + q**3)/(q**4 + 2*q**2 + 1)"
+  },
+  "proton_V3": {
+   "C1_relabel_to_inverse": {
+    "delta_chars": {
+     "[1^3]": "q**2 - 1",
+     "[2,1]": "q**6 - 3*q**4 + 4*q**2 - 4 + 4/q**2 - 3/q**4 + q**(-6)",
+     "[3]": "-1 + q**(-2)"
+    },
+    "delta_trM": "(q**12 - 3*q**10 + 3*q**8 - 3*q**6 + 3*q**4 - 2*q**2 + 1)/(q**8 + 2*q**6 + q**4)"
+   },
+   "C2_half_relabel_beta_step": {
+    "delta_chars": {
+     "[1^3]": "q**2/2 - 1/2",
+     "[2,1]": "(q**12 - 3*q**10 + 4*q**8 - 4*q**6 + 4*q**4 - 3*q**2 + 1)/(2*q**6)",
+     "[3]": "(1 - q**2)/(2*q**2)"
+    },
+    "delta_trM": "(q**12 - 3*q**10 + 3*q**8 - 3*q**6 + 3*q**4 - 2*q**2 + 1)/(2*q**4*(q**4 + 2*q**2 + 1))"
+   },
+   "C3_delete_edge": {
+    "delta_chars": {
+     "[1^3]": "-q - 1",
+     "[2,1]": "q**6 - q**5 - 3*q**4 + 2*q**3 + 3*q**2 - 2*q - 4 + 2/q + 3/q**2 - 2/q**3 - 3/q**4 + q**(-5) + q**(-6)",
+     "[3]": "(1 - q)/q"
+    },
+    "delta_trM": "(q**12 - q**11 - 3*q**10 + 2*q**9 + 2*q**8 - q**7 - 4*q**6 + 2*q**5 + 2*q**4 - q**3 - 3*q**2 + q + 1)/(q**8 + 2*q**6 + q**4)"
+   },
+   "C4_parallel_edge": {
+    "delta_chars": {
+     "[1^3]": "(-q - 1)/q",
+     "[2,1]": "-q**7 + q**6 + 3*q**5 - 3*q**4 - 4*q**3 + 3*q**2 + 5*q - 4 - 5/q + 3/q**2 + 4/q**3 - 3/q**4 - 3/q**5 + q**(-6) + q**(-7)",
+     "[3]": "q - 1"
+    },
+    "delta_trM": "(-q**14 + q**13 + 3*q**12 - 3*q**11 - 3*q**10 + 2*q**9 + 5*q**8 - 4*q**7 - 4*q**6 + 2*q**5 + 4*q**4 - 3*q**3 - 3*q**2 + q + 1)/(q**9 + 2*q**7 + q**5)"
+   },
+   "C5_cup_cap_e": {
+    "delta_chars": {
+     "[1^3]": "-q**2 - 2",
+     "[2,1]": "q**6 - 4*q**4 + 4*q**2 - 6 + 4/q**2 - 5/q**4 + 2/q**6",
+     "[3]": "-1"
+    },
+    "delta_trM": "(q**12 - 4*q**10 + 3*q**8 - 6*q**6 + 3*q**4 - 5*q**2 + 2)/(q**8 + 2*q**6 + q**4)"
+   },
+   "base_chars": {
+    "[1^3]": "1",
+    "[2,1]": "-q**6 + 3*q**4 - 3*q**2 + 4 - 3/q**2 + 3/q**4 - 1/q**6",
+    "[3]": "1"
+   },
+   "base_trM": "(-q**12 + 3*q**10 - 2*q**8 + 4*q**6 - 2*q**4 + 3*q**2 - 1)/(q**8 + 2*q**6 + q**4)"
+  },
+  "trefoil": {
+   "C1_relabel_to_inverse": {
+    "delta_chars": {
+     "[1^3]": "(1 - q**2)/q**3",
+     "[2,1]": "-q**3 + q - 1/q + q**(-3)",
+     "[3]": "-q**3 + q"
+    },
+    "delta_trM": "(-q**6 + q**4 - q**2 + 1)/(q**3 + q)"
+   },
+   "C2_half_relabel_beta_step": {
+    "delta_chars": {
+     "[1^3]": "(1 - q**2)/(2*q**3)",
+     "[2,1]": "(-q**6 + q**4 - q**2 + 1)/(2*q**3)",
+     "[3]": "q*(1 - q**2)/2"
+    },
+    "delta_trM": "(-q**6 + q**4 - q**2 + 1)/(2*q*(q**2 + 1))"
+   },
+   "C3_delete_edge": {
+    "delta_chars": {
+     "[1^3]": "(q + 1)/q**3",
+     "[2,1]": "(-q**6 + q**5 + q + 1)/q**3",
+     "[3]": "q**2*(1 - q)"
+    },
+    "delta_trM": "(-q**6 + q**5 - q**2 + q + 1)/(q**3 + q)"
+   },
+   "C4_parallel_edge": {
+    "delta_chars": {
+     "[1^3]": "(q + 1)/q**4",
+     "[2,1]": "(q**8 - q**7 + q + 1)/q**4",
+     "[3]": "q**3*(q - 1)"
+    },
+    "delta_trM": "(q**8 - q**7 + q**4 - q**3 - q**2 + q + 1)/(q**4 + q**2)"
+   },
+   "C5_cup_cap_e": {
+    "delta_chars": {
+     "[1^3]": "(q**2 + 2)/q**3",
+     "[2,1]": "(-q**6 + q**2 + 2)/q**3",
+     "[3]": "-q**3"
+    },
+    "delta_trM": "(-q**6 - q**2 + 2)/(q**3 + q)"
+   },
+   "base_chars": {
+    "[1^3]": "-1/q**3",
+    "[2,1]": "(q**6 - 1)/q**3",
+    "[3]": "q**3"
+   },
+   "base_trM": "(q**6 + q**2 - 1)/(q**3 + q)"
+  }
+ },
+ "tm_eigenvalues": {
+  "mix": [
+   "(q**2 + 1)/(2*q)",
+   "(-q**2 - 1)/(2*q)"
+  ],
+  "nn": [
+   "1/q",
+   "-q"
+  ],
+  "pp": [
+   "q",
+   "-1/q"
+  ]
+ },
+ "y_lambda_D": {
+  "[1^3]": "0",
+  "[2,1]": "q**2/(q**4 + 2*q**2 + 1)",
+  "[3]": "(q**4 + 1)/(q**4 + 2*q**2 + 1)"
+ }
+}

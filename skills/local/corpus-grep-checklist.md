@@ -324,7 +324,7 @@ witness" cross-leg identification, and a set-level-to-truth-value
 inference written into a content block *while the audit doc three files
 away named that exact fallacy*. Each survived a topic-grep. Recorded as
 the `da-arity-conflation` criterion in
-[`local/devils-advocate-watcher`](../../.claude/skills/local/devils-advocate-watcher.md),
+[`local/devils-advocate-watcher`](devils-advocate-watcher.md),
 which carries the worked examples and the measured reason a machine
 checker cannot do this for you.
 
@@ -571,4 +571,4 @@ possible, [PR #1805](https://github.com/litlfred/qou/pull/1805)).
 is cheap and decisive, just run the probe — this rule targets
 wide/expensive searches, not every one-off check. Full protocol +
 precedent table:
-[`.claude/skills/local/compute-author.md §3.3`](../../.claude/skills/local/compute-author.md#formalize-first).
+[`.claude/skills/local/compute-author.md §3.3`](compute-author.md#formalize-first).
