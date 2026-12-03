@@ -125,4 +125,18 @@ theorem pairCumulant_local (m : ℕ) {X : HeckeTower R h} (hX : X ∈ twH h m)
   simp only [towerTr_disjoint z h m hX]
   ring
 
+/-- The mirror case: the untouched block sits above the bonds. With every `Y_U ∈ H_m` and the
+    untouched block `X↑ᵐ`, the pair cumulant again equals the cumulant of the bond block alone.
+    This is the case of a nucleon appended after the bonded ones. -/
+theorem pairCumulant_local_above (m : ℕ) {Y0 Ya Yb Yab : HeckeTower R h}
+    (h0 : Y0 ∈ twH h m) (ha : Ya ∈ twH h m) (hb : Yb ∈ twH h m) (hab : Yab ∈ twH h m)
+    (X : HeckeTower R h) :
+    towerTr z h (Yab * shift h m X) * towerTr z h (Y0 * shift h m X)
+        * (towerTr z h Ya * towerTr z h Yb)
+      = towerTr z h (Ya * shift h m X) * towerTr z h (Yb * shift h m X)
+        * (towerTr z h Yab * towerTr z h Y0) := by
+  rw [towerTr_disjoint z h m h0, towerTr_disjoint z h m ha, towerTr_disjoint z h m hb,
+    towerTr_disjoint z h m hab]
+  ring
+
 end QOU.SequentialCapture
