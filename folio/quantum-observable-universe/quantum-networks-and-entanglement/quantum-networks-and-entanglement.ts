@@ -63,6 +63,8 @@ export default chapter({
         "high-energy-impact-folding-rebound-proof",
         "tetrahedral-simplicial-network-saturation",
         "tetrahedral-simplicial-network-saturation-proof",
+        "q-cell-fcc-deficit-closed-form",
+        "q-cell-fcc-deficit-closed-form-proof",
         "tetrahedral-electrical-stokes-binding-benchmark",
         "tetrahedron-plaquette-hinge-spectral-bridge",
         "tetrahedron-plaquette-hinge-spectral-bridge-proof",
