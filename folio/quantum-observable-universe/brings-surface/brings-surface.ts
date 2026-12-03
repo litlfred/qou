@@ -177,6 +177,8 @@ export default chapter({
         "descartes-elliptic-invariants",
         "golden-ratio-degeneration-brings",
         "descartes-elliptic-curve-interpretation",
+        "complexified-cartan-modular-double-hitchin",
+        "complexified-cartan-modular-double-hitchin-proof",
       ],
     }),
     section({

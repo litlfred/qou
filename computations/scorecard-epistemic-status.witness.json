@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-02T12:02:27.887879+00:00",
-  "commitSha": "a4645eee7e130bca1ad84a9baf37abbd26ff86ef",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-02T21:51:54.888790+00:00",
+  "commitSha": "67a604b27f0963e4976f1d8fe3bbc6932700f196",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "c28307c54ea5",
-  "scriptCommitSha": "5d6f01384e348e4554db099e0284dc27fe306067",
+  "scriptHash": "8c8590c8bd0a",
+  "scriptCommitSha": "60a0751116e5681f2dbbe210cad348bd4eaf6c64",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,18 +26,22 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
-      "computations/scorecard_epistemic_status.py"
+      "computations/scorecard_epistemic_status.py",
+      "--write"
     ],
-    "reproduce": "python3 -u computations/scorecard_epistemic_status.py"
+    "reproduce": "python3 -u computations/scorecard_epistemic_status.py --write"
   },
   "description": "Per-row derivation status (Calibration / Derived / Selected / Conditional / Unclassified), the first of two axes of the estimate-status SKOS scheme; the second, agreement, is read off each row's pull by the rule in data.vocabulary.agreement_rule. for ACCURACY.md, each with a basis file and a verbatim excerpt that must still occur in it. Owner dispatch 2026-11-27. Consumed by scripts/generate-accuracy-scorecard.py.",
   "data": {
@@ -192,15 +196,23 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
         "basis": "computations/mass-table-comprehensive.witness.json",
         "basis_excerpt": "Comprehensive mass/binding table",
-        "gloss": "no corpus artefact classifies this row yet"
+        "gloss": "diagnostic 1D sorted-chain Q-CLT baseline; no corpus artefact classifies this row"
       },
       "tetrahedral_3d_simplicial": {
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/probes/tetrahedral_3d_electrical_stokes_binding_table_probe.py",
-        "basis_excerpt": "free_parameters = 0",
-        "gloss": "zero-fit 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial network anchored strictly at (m_e, q_0); conditional on the 3-strand vertex port-sharing cap min(1, 3/deg(v)) and the linear spectral measure q_0 * M_1(q_0^{-1})"
+        "basis": "computations/tetrahedral_3d_simplicial_binding.py",
+        "basis_excerpt": "zero fitted parameters",
+        "gloss": "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0)"
+      },
+      "nuclear_rest_mass_3d": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "computations/mass_table_comprehensive.py",
+        "basis_excerpt": "TetrahedralSimplicialEvaluator",
+        "gloss": "composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and linear spectral measure (plus conditional constituent m_n)"
       },
       "charge_Q": {
         "status": "Derived",
@@ -266,13 +278,29 @@
         "basis_excerpt": "nuclear-geometry normalization",
         "gloss": "nuclear-geometry factor open; not yet classified"
       },
+      "coulomb_3h_3he_watson_fcc": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean",
+        "basis_excerpt": "class WatsonFccThomsonBlobCoulombClass",
+        "gloss": "zero-fit Borromean d_Bor = 8 G_q hbar c / m_p + q_0^{-2} annular blob & Watson-FCC Green's function; conditional on WatsonFccThomsonBlobCoulombClass"
+      },
       "mirror_coulomb": {
         "status": "Unclassified",
         "derivation_status": "unclassified",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
         "basis": "computations/mirror-nuclei-coulomb-systematics.witness.json",
-        "basis_excerpt": "the coefficient 1 on λ̄_π is a SELECTION",
+        "basis_excerpt": "coefficient 1 on λ̄_π is a SELECTION",
         "gloss": "not yet classified"
+      },
+      "mirror_coulomb_watson_fcc": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean",
+        "basis_excerpt": "class WatsonFccThomsonBlobCoulombClass",
+        "gloss": "zero-parameter Thomson electrostatic ground-state minimization on Lambda_FCC with Watson Green's function & q_0^{-2} annular blob across A=3..39; conditional on WatsonFccThomsonBlobCoulombClass"
       },
       "vsepr": {
         "status": "Unclassified",
@@ -312,7 +340,23 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",
         "basis_excerpt": "C9-Lambda",
-        "gloss": "9-strand KMS release 2 Lambda ln q0; conditional on conjectures C9-F (narrowed: unweighted lepton trace), C9-H, C9-Lambda; not a prediction (scale 8G m_e selected among corpus scales); scored beside the T^3 split (owner 2026-12-02)"
+        "gloss": "9-strand KMS release 2 Lambda ln q0; C9-F and C9-H discharged in QOU/Nuclear/NineStrandConditionalDischarge.lean (PartialTauBoundaryWeightDrop + neutral_lepton_pair_kms_weight_eq_one + bflp_torus_cut_partial_trace_commRing); conditional on C9-Lambda (scale 8G m_e); scored beside the T^3 split (owner 2026-12-02)"
+      },
+      "q_beta_nine_strand_weyl_sinh": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
+        "basis_excerpt": "class WeylBalancedFiniteQDilogScale",
+        "gloss": "9-strand KMS release 2 (8 G_q^sinh m_e) ln q0 with Weyl-balanced 2 sinh(tau/2)-normalized quantum dilogarithm (bar-even u <-> u^-1, 0 circular I_9); C9-F and C9-H discharged via PartialTauBoundaryWeightDrop; conditional on WeylBalancedFiniteQDilogScale"
+      },
+      "q_beta_tritium_15_strand": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
+        "basis_excerpt": "class TritiumMirrorCoulombClosure",
+        "gloss": "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) (Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on WeylBalancedFiniteQDilogScale and TritiumMirrorCoulombClosure"
       },
       "v_weak": {
         "status": "Conditional",
@@ -321,6 +365,46 @@
         "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean",
         "basis_excerpt": "ElectroweakVevFixedPointClass",
         "gloss": "conditional on ElectroweakVevFixedPointClass"
+      },
+      "g_a_zero": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
+        "basis_excerpt": "WeakAxialAndCabibboCayleyClass",
+        "gloss": "reflection-depleted axial coupling g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2); no fitted parameter, conditional on WeakAxialAndCabibboCayleyClass ((2,1) reflection-block Markov weight depletion)"
+      },
+      "v_ud_cayley": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
+        "basis_excerpt": "WeakAxialAndCabibboCayleyClass",
+        "gloss": "unitary Cayley Cabibbo weight |V_ud(q_0)| = (1 + 4 P_q^coll)^{-1/2} with exact |V_ud|^2 + |V_us|^2 = 1; no fitted parameter, conditional on WeakAxialAndCabibboCayleyClass"
+      },
+      "gamma_p_kms": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
+        "basis_excerpt": "proton_groundState_exact_stability",
+        "gloss": "exact Gamma_p = 0 on superselected B = 1 baryon ground state via Pusz-Woronowicz KMS passivity; conditional on B = 1 baryon-number superselection"
+      },
+      "tau_n_bare": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
+        "basis_excerpt": "NeutronLifetimeWeakBridgeClass",
+        "gloss": "free-neutron lifetime tau_n^bare from Bring-Schwinger G_F, g_A^(0)(q_0), |V_ud(q_0)|, and bare phase space f_0(W_0); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and NeutronLifetimeWeakBridgeClass"
+      },
+      "tau_n_coulomb": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
+        "basis_excerpt": "NeutronLifetimeWeakBridgeClass",
+        "gloss": "free-neutron lifetime tau_n^{f_C} with Behrens-Buhring Dirac Coulomb phase space f_C = 1.6887; conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and NeutronLifetimeWeakBridgeClass"
       },
       "bbn_mass5_gap": {
         "status": "Derived",
@@ -361,6 +445,14 @@
         "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
         "basis_excerpt": "dq_dd_qou_fcc_mev",
         "gloss": "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio with 3He+3He vs t+t derived; MeV magnitude evaluated conditionally on uniform-sphere r_0^{FCC} geometry"
+      },
+      "dd_mirror_split_watson_fcc": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean",
+        "basis_excerpt": "class WatsonFccThomsonBlobCoulombClass",
+        "gloss": "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio derived; MeV magnitude evaluated conditionally on WatsonFccThomsonBlobCoulombClass (d_Bor = 8 G_q hbar c / m_p + q_0^{-2} blob)"
       },
       "nn_scatt_sign_dichotomy": {
         "status": "Derived",
@@ -431,7 +523,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 4,
-      "Conditional": 16,
+      "Conditional": 27,
       "Unclassified": 6
     }
   },

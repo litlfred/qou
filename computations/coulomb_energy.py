@@ -200,23 +200,37 @@ _QHANKEL_WITNESS = (Path(__file__).resolve().parent / "probes"
 
 
 @functools.lru_cache(maxsize=None)
+def _qhankel_shape_factor_str() -> str:
+    """Raw string f = '0.520011…' read once from the pre-registered probe's witness."""
+    d = json.loads(_QHANKEL_WITNESS.read_text(encoding="utf-8"))
+    return str(d["data"]["rows"]["primary_nu_half_p_1_over_q0"]["f"])
+
+
 def qhankel_shape_factor() -> "mp.mpf":
-    """f = 0.520011… read from the pre-registered probe's witness (primary row)."""
-    d = json.loads(_QHANKEL_WITNESS.read_text())
-    return mp.mpf(d["data"]["rows"]["primary_nu_half_p_1_over_q0"]["f"])
+    """f = 0.520011… evaluated at the active mp.mp.dps from the pre-registered witness."""
+    return mp.mpf(_qhankel_shape_factor_str())
+
+
+def uniform_ball_shape_factor() -> "mp.mpf":
+    """Classical uniform-ball shape factor f = (3/5)^{3/2} evaluated at active mp.mp.dps."""
+    three_fifths = mp.mpf(3) / mp.mpf(5)
+    return three_fifths * mp.sqrt(three_fifths)
 
 
 def shape_factor(A: int, shape: str = "derived") -> "mp.mpf":
-    """Shape factor f (E_C = f·Q²/r_rms). shape: "derived" (q-Hankel for A ≤ 4,
-    uniform ball above), "uniform_ball", or "qhankel" (forced, any A — a stated
-    extrapolation outside the s-shell)."""
-    ball = UNIFORM_SPHERE_FACTOR * mp.sqrt(UNIFORM_SPHERE_FACTOR)
+    """Canonical Coulomb shape factor f (E_C = f·Q²/r_rms) across the corpus.
+
+    shape:
+      - "derived": q-Hankel 0s density for A ≤ 4, classical uniform ball (3/5)^{3/2} for A ≥ 5
+      - "uniform_ball": classical uniform ball (3/5)^{3/2} at all A
+      - "qhankel": 0s q-Hankel density forced at any A (stated extrapolation outside A ≤ 4)
+    """
     if shape == "uniform_ball":
-        return ball
+        return uniform_ball_shape_factor()
     if shape == "qhankel":
         return qhankel_shape_factor()
     if shape == "derived":
-        return qhankel_shape_factor() if A <= S_SHELL_MAX_A else ball
+        return qhankel_shape_factor() if A <= S_SHELL_MAX_A else uniform_ball_shape_factor()
     raise ValueError(f"unknown shape {shape!r}")
 
 

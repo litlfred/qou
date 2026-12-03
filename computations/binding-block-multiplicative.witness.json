@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-27T20:52:46.853739+00:00",
-  "commitSha": "4d11a52dcaefb0476f21704336ea872d61cbd294",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-02T20:36:14.463288+00:00",
+  "commitSha": "2716174440e8b4278398ccdd57723492c52e7cdc",
   "assertions": [
     {
       "name": "block_trace_p_equals_lean_trP",
@@ -33,11 +33,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5862,
+  "durationMs": 7738,
   "computation": "binding-block-multiplicative",
   "scriptFile": "binding_block_multiplicative.py",
-  "scriptHash": "944ec14ce4d1",
-  "scriptCommitSha": "b779d27c4d2a64311789a40b3c7ae7609d35679e",
+  "scriptHash": "7e7e8b76ecd3",
+  "scriptCommitSha": "2716174440e8b4278398ccdd57723492c52e7cdc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -45,15 +45,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "a22b08f9db48ed97"
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [

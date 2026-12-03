@@ -235,6 +235,37 @@
     },
     "note": "Only R1 gives 2 Lambda ln q. R1 makes the lepton factor a closed (Markov) trace, the same for the charged and the neutral sector, so the weight does not conserve the K-charge. R2 conserves it and gives the trace ratio. Which bookkeeping is right is not derived. Scope (a)."
   },
+  "R1_vs_C9H": {
+    "closure_V0sqV1": {
+      "components": [
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "twice_linking": {
+        "0-1": 2
+      }
+    },
+    "Q_beta_log_reading_8G_me": {
+      "value_MeV": "0.27040028556138140735240311161571740198298768613434",
+      "rel_err_pct": "-65.4367012199",
+      "rel_err_ppm": "-654367.012199",
+      "pull_sigma": "-1347192.70624"
+    },
+    "Lambda_needed_log_reading_over_me": "12.1284795380552921005943009493",
+    "note": "Closure = one 3-strand component linked once (lk = 1) with an unknot, plus two idle unknots: not a split union of two massless photons. Under R1 with a closure-invariant rest energy, C9-H fails and Q_beta = 2 Lambda ln q - m_e."
+  },
   "unscored_comparison": {
     "schwinger_dressed_release_MeV": "0.78230676092901744384236019992450995981136638411025",
     "schwinger_rel_err_ppm": "-34.2544182895",
@@ -329,11 +360,11 @@
       "decl": "QOU.Nuclear.NineStrandBetaAmplitude.release_eq_two_log_iff"
     }
   ],
-  "scriptHash": "18e5d51ef8e5",
-  "scriptCommitSha": "0db31d918415a3ce04d023f3c5d7f1157f12ca1e",
-  "commitSha": "0db31d918415a3ce04d023f3c5d7f1157f12ca1e",
+  "scriptHash": "b034fb38194c",
+  "scriptCommitSha": "3d507a68c7117ed3b23ff8390d6b4595c7069db6",
+  "commitSha": "0a23766f19a3d7c58478c4e7dd8cb181a79aa2a5",
   "engine": "mpmath",
-  "computedAt": "2026-12-02T11:59:32.640615+00:00",
+  "computedAt": "2026-12-02T12:42:17.326010+00:00",
   "durationMs": 0,
   "engineVersion": "mpmath 1.3.0",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

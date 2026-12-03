@@ -3473,6 +3473,22 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "hartwig-terwilliger2007" },
   { id: "ito-terwilliger2007" },
   { id: "ito-rosengren-terwilliger2014" },
+  // ── KMS passivity, Dirac beta-decay phase space, & Feshbach open-channel projection (2026-12-02) ──
+  { id: "pusz-woronowicz1978" },
+  { id: "behrens-buhring1982" },
+  { id: "feshbach1958" },
+  // ── Deformation quantization Riemann–Roch, CKM sl_n webs, & MPS trivalent categories (2026-12-02) ──
+  { id: "bressler-nest-tsygan2002a" },
+  { id: "cautis-kamnitzer-morrison2014" },
+  { id: "morrison-peters-snyder2017" },
+  // ── FCC nuclear lattice, Watson triple integrals, & resistor-network lattice Green's functions (2026-12-02) ──
+  { id: "cook-dallacasa1987" },
+  { id: "watson1939-triple" },
+  { id: "cserti2000" },
+  // ── Arithmetic Chern–Simons theory & multi-boundary link entanglement (2026-12-02) ──
+  { id: "kim2020-arith-cs1" },
+  { id: "chung-kim-kim-park-yoo2024" },
+  { id: "balasubramanian-fliss-leigh-parrikar2017" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

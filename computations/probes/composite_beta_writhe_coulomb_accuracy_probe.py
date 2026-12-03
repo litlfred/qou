@@ -237,7 +237,9 @@ def main() -> int:
         ea = mp.mpf(2) * f_der * a_hc / r_rms_a
         eps_arm_a[A] = ea
         eps_arm_b[A] = ea / arm_b_c
-        eps_qhankel_c1[A] = cic.pair_weight_mev(cic.r_rms_cal3_conditional(A))
+        eps_qhankel_c1[A] = cic.pair_weight_mev(
+            cic.r_rms_cal3_conditional(A), shape="qhankel"
+        )
 
     # Verify Lean algebraic identities across all 1,009 composite transitions + edge d's
     casimir_identity_ok = all(
@@ -297,7 +299,7 @@ def main() -> int:
             max_witness_ruled_diff, abs(q_free_n - t["q_witness_ruled_MeV"])
         )
         if t["q_witness_ruled_em_MeV"] is not None:
-            q_em_analytic = q_free_n - mp.mpf(z) * eps_qhankel_c1[A]
+            q_em_analytic = q_free_n - mp.mpf(z) * eps_arm_a[A]
             max_witness_ruled_em_diff = max(
                 max_witness_ruled_em_diff,
                 abs(q_em_analytic - t["q_witness_ruled_em_MeV"]),
@@ -525,9 +527,9 @@ def main() -> int:
             f"Reproduces mass-table-comprehensive m_ruled_MeV to {mp.nstr(max_witness_ruled_diff, 4)} MeV (< 2e-6 6-dp rounding) and Table 3.4b 92.7% median.",
         ),
         (
-            "qhankel_c1_reproduces_mass_table_m_ruled_em_to_6dp",
+            "derived_c1_reproduces_mass_table_m_ruled_em_to_6dp",
             max_witness_ruled_em_diff < mp.mpf("2e-6"),
-            f"Analytic Coulomb step -Z*eps_qhankel(A) matches mass-table-comprehensive m_ruled_em_MeV across all 1,009 rows to {mp.nstr(max_witness_ruled_em_diff, 4)} MeV.",
+            f"Canonical derived Coulomb step -Z*eps_armA(A) (q-Hankel for A<=4, uniform ball for A>=5, bean qou-mm2j) matches mass-table-comprehensive m_ruled_em_MeV across all 1,009 rows to {mp.nstr(max_witness_ruled_em_diff, 4)} MeV.",
         ),
         (
             "lean_casimir4_step_and_wigner_cusp_verified",

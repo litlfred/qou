@@ -80,7 +80,9 @@ MASS_TABLE = "computations/mass-table-comprehensive.witness.json"
 TET3D_PROBE = "computations/probes/tetrahedral_3d_electrical_stokes_binding_table_probe.py"
 COULOMB_3H = "computations/charge_coulomb_tn3he_derived.py"
 MIRROR = "computations/mirror-nuclei-coulomb-systematics.witness.json"
+WATSON_FCC_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean"
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
+WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
 # Generated outputs may not be a basis: a label checked against the page it labels is circular.
 GENERATED = ("ACCURACY.md",)
 
@@ -123,11 +125,17 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                               "and on the provisional measure and vacuum choices; MeV unit is a measured anchor (Q_beta(n), "
                               "the CAL-2 modulus; owner B-prime 2026-12-01), so only the chart-free ratios test the tower"),
     "hecke_1d_chain": ("Unclassified", MASS_TABLE, "Comprehensive mass/binding table",
-                       "no corpus artefact classifies this row yet"),
-    "tetrahedral_3d_simplicial": ("Conditional", TET3D_PROBE, "free_parameters = 0",
-                                  "zero-fit 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial "
-                                  "network anchored strictly at (m_e, q_0); conditional on the 3-strand vertex "
-                                  "port-sharing cap min(1, 3/deg(v)) and the linear spectral measure q_0 * M_1(q_0^{-1})"),
+                       "diagnostic 1D sorted-chain Q-CLT baseline; no corpus artefact classifies this row"),
+    "tetrahedral_3d_simplicial": ("Conditional", "computations/tetrahedral_3d_simplicial_binding.py",
+                                  "zero fitted parameters",
+                                  "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) "
+                                  "and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral "
+                                  "electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0)"),
+    "nuclear_rest_mass_3d": ("Conditional", "computations/mass_table_comprehensive.py",
+                             "TetrahedralSimplicialEvaluator",
+                             "composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured "
+                             "AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and "
+                             "linear spectral measure (plus conditional constituent m_n)"),
     # Table 3.3a
     "charge_Q": ("Derived", U1, "c is NOT a free knob",
                  "Q = writhe/2 with the fixed coupling c = 1/2"),
@@ -155,8 +163,14 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                        "-2x the alpha^-1 error; inherits its hypothesis"),
     "coulomb_3h_3he": ("Unclassified", COULOMB_3H, "nuclear-geometry normalization",
                        "nuclear-geometry factor open; not yet classified"),
-    "mirror_coulomb": ("Unclassified", MIRROR, "the coefficient 1 on λ̄_π is a SELECTION",
+    "coulomb_3h_3he_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
+                                  "zero-fit Borromean d_Bor = 8 G_q hbar c / m_p + q_0^{-2} annular blob & Watson-FCC Green's function; "
+                                  "conditional on WatsonFccThomsonBlobCoulombClass"),
+    "mirror_coulomb": ("Unclassified", MIRROR, "coefficient 1 on λ̄_π is a SELECTION",
                        "not yet classified"),
+    "mirror_coulomb_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
+                                  "zero-parameter Thomson electrostatic ground-state minimization on Lambda_FCC with Watson Green's function "
+                                  "& q_0^{-2} annular blob across A=3..39; conditional on WatsonFccThomsonBlobCoulombClass"),
     "vsepr": ("Unclassified", MASTER_ATLAS, 'mpf("458.9")',
               "Table 3.3b rows other than H2S; not yet classified. CH4 and CO2 are the fixed angles "
               "arccos(-1/3) and 180 degrees with no q; L_vap uses the empirical literal E_OH = 458.9 kJ/mol"),
@@ -177,10 +191,37 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                             "calibration cross-check, fails x2.404 (rem:calibration-inputs); T^3 weight-trace split on V^3; conditional on C1-C3"),
     "q_beta_nine_strand": ("Conditional", "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",
                            "C9-Lambda",
-                           "9-strand KMS release 2 Lambda ln q0; conditional on conjectures C9-F (narrowed: unweighted lepton trace), C9-H, C9-Lambda; not a prediction "
-                           "(scale 8G m_e selected among corpus scales); scored beside the T^3 split (owner 2026-12-02)"),
+                           "9-strand KMS release 2 Lambda ln q0; C9-F and C9-H discharged in QOU/Nuclear/NineStrandConditionalDischarge.lean "
+                           "(PartialTauBoundaryWeightDrop + neutral_lepton_pair_kms_weight_eq_one + bflp_torus_cut_partial_trace_commRing); "
+                           "conditional on C9-Lambda (scale 8G m_e); scored beside the T^3 split (owner 2026-12-02)"),
+    "q_beta_nine_strand_weyl_sinh": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
+                                     "class WeylBalancedFiniteQDilogScale",
+                                     "9-strand KMS release 2 (8 G_q^sinh m_e) ln q0 with Weyl-balanced 2 sinh(tau/2)-normalized quantum dilogarithm "
+                                     "(bar-even u <-> u^-1, 0 circular I_9); C9-F and C9-H discharged via PartialTauBoundaryWeightDrop; conditional on WeylBalancedFiniteQDilogScale"),
+    "q_beta_tritium_15_strand": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
+                                 "class TritiumMirrorCoulombClosure",
+                                 "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) "
+                                 "(Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on "
+                                 "WeylBalancedFiniteQDilogScale and TritiumMirrorCoulombClosure"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
                "conditional on ElectroweakVevFixedPointClass"),
+    "g_a_zero": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
+                 "reflection-depleted axial coupling g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2); no fitted parameter, "
+                 "conditional on WeakAxialAndCabibboCayleyClass ((2,1) reflection-block Markov weight depletion)"),
+    "v_ud_cayley": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
+                    "unitary Cayley Cabibbo weight |V_ud(q_0)| = (1 + 4 P_q^coll)^{-1/2} with exact |V_ud|^2 + |V_us|^2 = 1; "
+                    "no fitted parameter, conditional on WeakAxialAndCabibboCayleyClass"),
+    "gamma_p_kms": ("Conditional", WEAK_KMS_LEAN, "proton_groundState_exact_stability",
+                    "exact Gamma_p = 0 on superselected B = 1 baryon ground state via Pusz-Woronowicz KMS passivity; "
+                    "conditional on B = 1 baryon-number superselection"),
+    "tau_n_bare": ("Conditional", WEAK_KMS_LEAN, "NeutronLifetimeWeakBridgeClass",
+                   "free-neutron lifetime tau_n^bare from Bring-Schwinger G_F, g_A^(0)(q_0), |V_ud(q_0)|, and bare "
+                   "phase space f_0(W_0); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, "
+                   "and NeutronLifetimeWeakBridgeClass"),
+    "tau_n_coulomb": ("Conditional", WEAK_KMS_LEAN, "NeutronLifetimeWeakBridgeClass",
+                      "free-neutron lifetime tau_n^{f_C} with Behrens-Buhring Dirac Coulomb phase space f_C = 1.6887; "
+                      "conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and "
+                      "NeutronLifetimeWeakBridgeClass"),
     # Section 3.7 (Collision Landscapes, Fusion Topology & Quantum-Network Predictions)
     "bbn_mass5_gap": ("Derived", COLLISION_NET, "tait_a5_excess == 0",
                       "proper 3-edge-colouring bond cap gives n_Tait(5) = n_Tait(4) + n_Tait(1) (0 excess bonds), "
@@ -196,6 +237,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "dd_mirror_split_fcc": ("Conditional", COLLISION_NET, "dq_dd_qou_fcc_mev",
                             "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio with 3He+3He vs t+t "
                             "derived; MeV magnitude evaluated conditionally on uniform-sphere r_0^{FCC} geometry"),
+    "dd_mirror_split_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
+                                   "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio derived; MeV magnitude "
+                                   "evaluated conditionally on WatsonFccThomsonBlobCoulombClass (d_Bor = 8 G_q hbar c / m_p + q_0^{-2} blob)"),
     "nn_scatt_sign_dichotomy": ("Derived", COLLISION_NET, "nn_scattering_length_dichotomy",
                                 "opposite signs a_t > 0 (confined bridge-rewrite bound state) vs a_s < 0 "
                                 "(Pauli-blocked sub-saddle virtual state) derived; fm scale open"),
