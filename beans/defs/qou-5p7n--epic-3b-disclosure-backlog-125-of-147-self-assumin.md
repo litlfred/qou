@@ -1,7 +1,7 @@
 ---
 # qou-5p7n
 title: 'EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence'
-status: in-progress
+status: todo
 type: epic
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - vacuity
     - issue-2472
 created_at: 2026-08-10T01:47:52Z
-updated_at: 2026-11-16T21:22:30Z
+updated_at: 2026-12-03T14:30:00Z
 parent: b9cj
 ---
 
@@ -48,3 +48,8 @@ Now the epic for P2.HYG under UMBRELLA: open conjectures (formal mathematics onl
 - Formalized in `QOU.Foundations.AxiomDischargedScopeUnencodedCarrierFilterDownstreamInstanceBindingDeLaunderedEnrichmentSiblingPreservationRebuild` (`folio/quantum-observable-universe/lean/QOU/Foundations/AxiomDischargedScopeUnencodedCarrierFilterDownstreamInstanceBindingDeLaunderedEnrichmentSiblingPreservationRebuild.lean`).
 - 80-dps `mpmath` probe & 2-commit witness (`849ef0b15f72606c848eb897a5fda003d289f504` -> `2fff5cb2db76633d952c403baec2a6519c2cf61d`, `scriptHash = scriptSha256 = 2a824ebc8929957fb1b4acfb6fc295d57631c4e806a1217ab45cd79c79b1902b`).
 - PR: https://github.com/litlfred/qou/pull/8474
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25, and after this drain it has no in-progress child (qou-n4r9's only one, qou-kb8t, was closed in the same drain). Its open children are unchanged and still open. Set back to in-progress when someone picks the epic up.

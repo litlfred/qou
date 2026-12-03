@@ -1,12 +1,12 @@
 ---
 # qou-kb8t
 title: S4 Simulator pages as declared assets
-status: in-progress
+status: completed
 type: feature
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:16Z
-updated_at: 2026-12-03T13:30:00Z
+updated_at: 2026-12-03T14:30:00Z
 parent: qou-n4r9
 ---
 
@@ -33,3 +33,8 @@ Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
 - qou.json now declares all 13 simulator pages (12 `simulators/*.html` plus `simulators/bach2013-double-slit-sim/index.html`) as `assets` with role `simulator`. check-declared-assets: 0 declared before, 13 declared with 0 findings after. check-asset-roles is unchanged.
 - Not invented: `sim:descent-rate-probe` and `sim:multi-level-jet-sum` (todo-html, pages never authored). `double_slit.html` and `empty.html` stay parked on fsh-guts.
 - Close when https://github.com/litlfred/qou/pull/10909 merges.
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Closed as completed. The bean's own close condition ("Close when PR #10909 merges") is met: https://github.com/litlfred/qou/pull/10909 merged 2026-12-03T13:42:50Z (merge commit 6a939ee0a09). qou.json on main declares the 13 simulator pages as assets.

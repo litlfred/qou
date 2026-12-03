@@ -1,11 +1,11 @@
 ---
 # qou-mqfl
 title: 'Route 3: Bring [[60,8]] homological code; logical space = H^1 = the 8 harmonic modes (generalise HaPPY)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:28:00Z
-updated_at: 2026-11-30T12:06:59Z
+updated_at: 2026-12-03T14:30:00Z
 parent: qou-qrrb
 ---
 
@@ -15,3 +15,8 @@ Process (owner 2026-11-25): (1) Lean the PAPER's statement faithfully, in its ow
 2026-11-25 handover: created, not started. Stage: conjectured. Literature to ingest first is named in the body (PDFs go to qou-private).
 
 2026-11-30: GF(2) ranks of d0 and d1 are 29 and 23, equal to the Q ranks (exact; probe check C8a, witness 12/12), so k = 8 = b1. PR #10492 (draft). The code's logical space and the harmonic modes are both H^1 of the surface (over Z2 and R; universal coefficients, torsion-free H_1). NEXT: Lean proof of the GF(2) ranks via an explicit row-echelon certificate over ZMod 2. Earlier work is on main via #9513.
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Status in-progress -> todo. No update since 2026-11-30 or earlier and no live owner in the 2026-12-03 swarm status (/mnt/project-files/swarm-status/status.md, section 4). Not closed: the bean's own open items still stand. Nothing in the body was changed. Re-claim with `beans update <id> --status in-progress` when working it.

@@ -1,12 +1,12 @@
 ---
 # qou-o9ge
 title: Braided / ribbon / pivotal categories and the RT functor
-status: in-progress
+status: todo
 type: epic
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:08Z
-updated_at: 2026-11-22T22:05:00Z
+updated_at: 2026-12-03T14:30:00Z
 parent: qou-rtxm
 ---
 
@@ -30,3 +30,8 @@ Sub-epic P3.CAT of Lean / Mathlib foundations (work-plan reorganisation 2026-10-
 **Verdict: APPLIES.** Epic; rtrb completed this pass.
 
 The 'Round N (lane-e667)' notes above cite batch PRs that are not merged (#8283, #8298 closed unmerged; #8300, #8382, #8409, #8433, #8437, #8487 open, part of the W4 batch triage, PR #8531) and whose modules are not on main, so they are not evidence of progress.
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25, and after this drain it has no in-progress child (qou-n4r9's only one, qou-kb8t, was closed in the same drain). Its open children are unchanged and still open. Set back to in-progress when someone picks the epic up.

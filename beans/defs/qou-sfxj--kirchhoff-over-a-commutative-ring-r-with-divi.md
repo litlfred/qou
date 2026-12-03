@@ -1,10 +1,10 @@
 ---
 # qou-sfxj
 title: 'Kirchhoff over a commutative ring R with divided powers (algebraic half)'
-status: in-progress
+status: todo
 type: task
 created_at: 2026-11-29T18:40:00Z
-updated_at: 2026-11-29T18:21:00Z
+updated_at: 2026-12-03T14:30:00Z
 parent: qou-tpzf
 ---
 
@@ -15,3 +15,8 @@ A RingKirchhoff.lean over CommRing R with these statements, and the ordered-fiel
 ## Progress 2026-11-29
 Merged in #10410 (`RingKirchhoff.lean`): RNetwork over CommRing, kcl, sum_lap, green, green_symm (no 1/2), green_self_order, green_self_dpow (gamma_2 via Mathlib DividedPowers), starMesh_lap (unit pivot), ofNetwork. Remaining: Foster given a Green function, solutions affine / Dirichlet with unit reduced Laplacian, matrix-tree link.
 - 2026-11-29: Merged #10414 (RingFoster: solutions_affine, foster_grounded, foster_of_unit with redLap/greenGround). Remaining: matrix-tree identification det(redLap) = spanning-tree polynomial.
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Status in-progress -> todo. No update since 2026-11-30 or earlier and no live owner in the 2026-12-03 swarm status (/mnt/project-files/swarm-status/status.md, section 4). Not closed: the bean's own open items still stand. Nothing in the body was changed. Re-claim with `beans update <id> --status in-progress` when working it.

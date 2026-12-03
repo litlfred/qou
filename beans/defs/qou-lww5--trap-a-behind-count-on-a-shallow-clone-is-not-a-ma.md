@@ -1,13 +1,13 @@
 ---
 # qou-lww5
 title: 'TRAP: a behind-count on a shallow clone is not a main-advance count'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-08T05:16:03Z
-updated_at: 2026-12-03T13:45:00Z
+updated_at: 2026-12-03T14:30:00Z
 parent: qou-nu9d
 ---
 
@@ -53,3 +53,8 @@ Trap recorded in `agent-ops-traps.md` via PR #8812 (merged f9fa0bacd9b). Left op
 ## 2026-12-03 — proposal opened as a PR (session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Re-measured: `scripts/session-start-coord-sweep.sh` on main `7d3442341` still prints `git log HEAD..origin/main | wc -l`. Under the 2026-12-03 standing ruling (a new proposal opens a PR), commit `f851bb078` on `claude/stability-integrity-2026-12-03` makes the headline the first-parent distance and appends a shallow-clone caveat with the all-history count. Ran in a shallow worktree: "2 first-parent commit(s) … (shallow clone: the all-history count, 8, …)". Issue #10902. Close when the PR merges.
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Closed as completed. The bean's own close condition ("Close when the PR merges", branch claude/stability-integrity-2026-12-03) is met: that branch is https://github.com/litlfred/qou/pull/10915, merged 2026-12-03T13:42:43Z. It changes the coord-sweep headline to the first-parent count with a shallow-clone caveat, the script change this bean left open on 2026-11-22.

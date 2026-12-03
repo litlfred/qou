@@ -1,11 +1,11 @@
 ---
 # qou-az9l
 title: 'Working assumption: braid-built n-p vanishes at q=1 (isospin breaking is O(h)); prove and formalise in general'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-22T09:23:07Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-12-03T14:30:00Z
 parent: qou-10v9
 ---
 
@@ -41,3 +41,8 @@ Prior art: QOU/MassTheory/QOneFlipSymmetry.lean (s34) proves the n = 3 weight-sp
 ## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)
 
 Parent set to `qou-10v9`: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Status in-progress -> todo. No update since 2026-11-30 or earlier and no live owner in the 2026-12-03 swarm status (/mnt/project-files/swarm-status/status.md, section 4). Not closed: the bean's own open items still stand. Nothing in the body was changed. Re-claim with `beans update <id> --status in-progress` when working it.

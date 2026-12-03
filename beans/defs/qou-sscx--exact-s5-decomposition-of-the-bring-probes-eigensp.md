@@ -1,11 +1,11 @@
 ---
 # qou-sscx
 title: Exact S5 decomposition of the Bring probe's eigenspaces and harmonic H1
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:11:56Z
-updated_at: 2026-11-30T13:31:20Z
+updated_at: 2026-12-03T14:30:00Z
 parent: qou-qrrb
 ---
 
@@ -21,3 +21,8 @@ Riera-Rodriguez (pjm-v154-n1-p09-s, PDF p.5) gives the S5 action on H1(B,Z) as t
 
 
 2026-11-30 precision-gates.sh --changed: exit 1. Four gates are red: q0-anchor refill ratchet, raw-float64 ratchet, reference-literal ratchet, mixed mpf/f64 serializer. The full log does not name bring54_s5_isotypic or the Lean file anywhere (grep count 0); the probe is integer/rational and its witness is stamped q0Anchor=independent. The reds come from witnesses already in the tree, not from PR #10504. The audit witnesses the gate run rewrote were restored, not committed.
+
+
+## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
+
+Status in-progress -> todo. No update since 2026-11-30 or earlier and no live owner in the 2026-12-03 swarm status (/mnt/project-files/swarm-status/status.md, section 4). Not closed: the bean's own open items still stand. Nothing in the body was changed. Re-claim with `beans update <id> --status in-progress` when working it.
