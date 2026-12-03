@@ -135,10 +135,16 @@ def read_rows(d: str) -> dict[str, dict]:
                 if not line:
                     continue
                 mod, rest = line.split(",", 1)
-                name, kind, bits, nc = rest.rsplit(",", 3)
+                # 4 columns (older scans) or 7 (restbits, ncinherited, typenc).
+                extra = 3 if rest.count(",") >= 6 else 0
+                parts = rest.rsplit(",", 3 + extra)
+                name, kind, bits, nc = parts[:4]
                 if name in rows or name.startswith("_private") or AUTO.search(name):
                     continue
-                rows[name] = {"module": mod, "kind": kind, "b": int(bits), "nc": nc == "1"}
+                r = {"module": mod, "kind": kind, "b": int(bits), "nc": nc == "1"}
+                if extra:
+                    r.update(rb=int(parts[4]), inh=parts[5] == "1", tnc=parts[6] == "1")
+                rows[name] = r
     return rows
 
 
@@ -168,6 +174,38 @@ def summarize(d: str) -> dict:
         "project_axiom_dependents": sum(1 for r in rows.values() if r["b"] & 16),
         "sorry_dependents": sum(1 for r in rows.values() if r["b"] & 8),
         "zorn_entry_points": zf.most_common(15),
+        **extended(rows),
+    }
+
+
+def extended(rows: dict[str, dict]) -> dict:
+    """Counts that need the extra scanner columns (beans qou-4ljd, qou-8h7w, qou-b18u).
+
+    * local_classical_droppable: the declaration names a classical constant itself,
+      and nothing else it uses reaches choice, Zorn, sorry or a project axiom. These
+      are the only ones whose stratum falls when the local classical use goes.
+    * noncomputable_without_real_local: no constant in the value is noncomputable,
+      so the `noncomputable` marker is the only reason (often redundant).
+    * s2_*: S2 declarations that touch neither R nor C, split by whether the choice
+      is confined to proofs. A def counts when it is computable and its type names no
+      noncomputable or classical constant; a theorem when its statement does not.
+      This is a proxy for bean qou-b18u's S2p stratum, certified by the compiler for
+      defs; for theorems it checks the statement's constants one level deep only.
+    """
+    if not rows or "rb" not in next(iter(rows.values())):
+        return {}
+    R = rows.values()
+    s2 = [r for r in R if r["b"] & 2 and not r["b"] & (8 | 16 | 32 | 64)]
+    ncr = [r for r in R if r["nc"] and r["kind"] != "thm" and not r["b"] & 64]
+    return {
+        "local_classical_droppable": sum(1 for r in R if r["b"] & 128 and r["b"] & 2
+                                         and not r["rb"] & (2 | 8 | 16 | 32)),
+        "noncomputable_without_real_inherited": sum(1 for r in ncr if r["inh"]),
+        "noncomputable_without_real_local": sum(1 for r in ncr if not r["inh"]),
+        "s2_without_real": len(s2),
+        "s2_choice_in_proofs_defs": sum(1 for r in s2 if r["kind"] in ("def", "opaque")
+                                        and not r["nc"] and not r["tnc"]),
+        "s2_choice_in_proofs_thms": sum(1 for r in s2 if r["kind"] == "thm" and not r["tnc"]),
     }
 
 
