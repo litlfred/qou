@@ -31,6 +31,11 @@ export default proposition({
   },
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-03",
+      body: "The open antecedent `MassTraceIsFibreCategorical` now has an instance: `QOU.BraidsAndKnots.FibreQuantumDimension.fibreQuantumDimensionTrace` (lean/BraidKnotOctonion/FibreQuantumDimensionTrace.lean, sorry-free, axioms propext/Classical.choice/Quot.sound) builds it from the quantum dimensions [dim V_λ]_q/[2]_q^3, checks the three Markov equations at z = q^3/(q^2+1), and composes with the forcing theorem. What remains assumed: the mass channel is read on the closed-diagram layer (named choice N13), and closure = quantum trace is cited (Turaev), not formalised.",
+    },
+    {
       kind: "caveat",
       date: "2026-11-29",
       body: "The Lean declaration markovWeights_eq_jones_of_fibre_categorical proves, at $n = 3$, that three Markov moment equations with no three-row weight force $[2]_q^2\\,y_{\\mathrm{mixed}} = 1$ and $z[2]_q = q^2$; the uniqueness of the Markov trace at fixed $z$ in part (i) and the general-$n$ selection are not formalised.",

@@ -1,48 +1,36 @@
-Each active named choice below, numbered within N1 to N28 (with N14 retired as derived), is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **27** active named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
+Each active named choice below, numbered within N1 to N29 (with N14 and N22 retired as derived), is adopted rather than derived. Its statement is in the linked block, and every block that uses it links back here. There are **27** active named choices. The three calibrations, which fix the scale and the parameter $q_0$ from measurement, are a separate class and are not counted here.
 
-**Particle words.**
-
-1. **N1**: the four-term [photon](#def:photon).
-2. **N2**: term-by-term neutrality, from which the photon weights $\pm q^{\pm 1}h$ are derived ([photon](#def:photon)).
-3. **N3**: the selection rule under which the Borromean word is [minimal](#thm:borromean-word-minimal).
-4. **N4**: the quark typing of the [proton](#def:categorical-proton) and [neutron](#def:categorical-neutron).
-5. **N5**: the [electron](#def:electron-knot) $\sigma_0\sigma_1\sigma_0$, with the trefoil kept as a backup.
-6. **N6**: the muon word of the [lepton word ledger](#rem:lepton-word-gauge-ledger).
-7. **N7**: the tau as the $T(2,6)$ link class ([lepton word ledger](#rem:lepton-word-gauge-ledger)).
-8. **N8**: the [neutrino](#def:neutrino-knot) as the unknot.
-9. **N9**: the [up quark](#def:up-quark) as an unknot strand.
-10. **N10**: the [down quark](#def:down-quark).
-11. **N11**: the two-nucleon bond of [the two-photon hadron table](#tbl:intro-gg-hadron-highlights).
-12. **N12**: the torus links of the $W$, $Z$ and Higgs bosons ([electroweak triplet](#conj:electroweak-higgs-torus-link-triplet)).
-
-**States.**
-
-13. **N13**: mass and binding use the Markov trace at $z = q^3/(q^2+1)$ ([Markov trace selection](#prop:markov-trace-frobenius-selection)).
-14. **N14** *(retired — derived)*: the lepton generation weight is the canonical post-$\tau$ module trace $\operatorname{tr}_R$ on $\operatorname{End}_R(\tau(V)^{\otimes 3})$, the unique cyclic trace on post-$\tau$ generation endomorphisms, fixing $Q = n^2/(3(n^2-2)) = 2/3$ from the proved classical exterior-rank identity $\dim\tau(V) = 2$ ([post-transcription Koide trace](#prop:koide-fibre-generation-weight)). Kept in place so subsequent choice numbers remain stable, and as the reference point for a reader who treats the post-$\tau$ generation-layer assignment as an explicit structural premise.
-15. **N15**: the scale of the trace in the electroweak tree ([accuracy dashboard](#prose:accuracy-dashboard)).
-
-**The mass tower** ([assumed principles](#rem:mtower-assumed-principles), items 1 to 10).
-
-16. **N16**, one-row colour tower (item 1).
-17. **N17**, extensivity (item 2).
-18. **N18**, piece-locality (item 3).
-19. **N19**, cluster decomposition (item 4).
-20. **N20**, positivity of the slot product (item 5).
-21. **N21**, binding unit (item 6).
-22. **N22**, stretch principle (item 7).
-23. **N23**, fixed presentations (item 8).
-24. **N24**, vacuum form (item 9).
-25. **N25**, orientation (item 10).
-
-**Hadron words.**
-
-26. **N26**: the number of closure components equals the number of constituents, with the fewest crossings. Applied to the [meson](#def:categorical-meson) (a quark and an antiquark), it selects the Hopf class $\sigma_0^{\pm 2}$.
-
-**Gravity.**
-
-27. **N27**: the gravity term is taken to be the Palatini four-form $\tfrac14\,\varepsilon_{abcd}\, e^a \wedge e^b \wedge R^{cd}$, with a central frame; this is a choice, not derived from the categorical action ([trace-reversal contraction](#prop:palatini-trace-reversal)).
-
-28. **N28**: the categorical gravity term $\mathrm{tr}(q \cdot R_{\int})$ is the Palatini four-form of N27; this reads in a rank-four frame with its volume form, reads $\mathrm{tr}_A R_{\int}$ as the scalar curvature, and takes $q$ as the normalisation. It is a choice: the axioms supply no such frame ([variational equations](#prop:variational-equations)).
+| ID | Area | Choice |
+|---|---|---|
+| N1 | Particle words | The four-term [photon](#def:photon). |
+| N2 | Particle words | Term-by-term neutrality, from which the photon weights $\pm q^{\pm 1}h$ are derived ([photon](#def:photon)). |
+| N3 | Particle words | The selection rule under which the Borromean word is [minimal](#thm:borromean-word-minimal). |
+| N4 | Particle words | The quark typing of the [proton](#def:categorical-proton) and [neutron](#def:categorical-neutron). |
+| N5 | Particle words | The [electron](#def:electron-knot) $\sigma_0\sigma_1\sigma_0$, whose closure is the positive Hopf link. The trefoil $\sigma_0^3$ is recorded as a fallback, not as a second choice. |
+| N6 | Particle words | The muon word of the [lepton word ledger](#rem:lepton-word-gauge-ledger). |
+| N7 | Particle words | The tau as the $T(2,6)$ link class ([lepton word ledger](#rem:lepton-word-gauge-ledger)). |
+| N8 | Particle words | The [neutrino](#def:neutrino-knot) as the unknot. |
+| N9 | Particle words | The [up quark](#def:up-quark) as an unknot strand. |
+| N10 | Particle words | The [down quark](#def:down-quark). |
+| N11 | Particle words | The two-nucleon bond of [the two-photon hadron table](#tbl:intro-gg-hadron-highlights). |
+| N12 | Particle words | The torus links of the $W$, $Z$ and Higgs bosons ([electroweak triplet](#conj:electroweak-higgs-torus-link-triplet)). |
+| N13 | States | The mass channel is read on the closed-diagram layer of the [canonical two-layer readout](#def:quantum-observable-universe), so its trace is the categorical trace of the fibre action on $V^{\otimes n}$. The rest is derived: that trace weights channel $\lambda$ by $[\dim V_\lambda]_q/[2]_q^{\,n}$, which is zero on every channel with three or more rows and nonzero on the rest, and the [Markov trace selection](#prop:markov-trace-frobenius-selection) theorem then forces $z = q^3/(q^2+1)$. The choice is the layer, not the trace. |
+| N14 | States | *Retired, derived.* The lepton generation weight is the canonical post-$\tau$ module trace $\operatorname{tr}_R$ on $\operatorname{End}_R(\tau(V)^{\otimes 3})$, the unique cyclic trace on post-$\tau$ generation endomorphisms, fixing $Q = n^2/(3(n^2-2)) = 2/3$ from the proved classical exterior-rank identity $\dim\tau(V) = 2$ ([post-transcription Koide trace](#prop:koide-fibre-generation-weight)). Kept in place so subsequent choice numbers remain stable, and as the reference point for a reader who treats the post-$\tau$ generation-layer assignment as an explicit structural premise. |
+| N15 | States | The scale of the trace in the electroweak tree ([accuracy dashboard](#prose:accuracy-dashboard)). |
+| N16 | Mass tower | One-row colour tower ([assumed principles](#rem:mtower-assumed-principles), item 1). |
+| N17 | Mass tower | Extensivity ([assumed principles](#rem:mtower-assumed-principles), item 2). |
+| N18 | Mass tower | Piece-locality ([assumed principles](#rem:mtower-assumed-principles), item 3). |
+| N19 | Mass tower | Cluster decomposition ([assumed principles](#rem:mtower-assumed-principles), item 4). |
+| N20 | Mass tower | Positivity of the slot product ([assumed principles](#rem:mtower-assumed-principles), item 5). |
+| N21 | Mass tower | Binding unit ([assumed principles](#rem:mtower-assumed-principles), item 6). |
+| N22 | Mass tower | *Retired, derived.* Stretch principle ([assumed principles](#rem:mtower-assumed-principles), item 7). With the vacuum form (N24), the orientation (N25) and cluster decomposition (N19), a composite binds exactly when $\hat R_k(\text{bound}) > \prod \hat R_k(\text{pieces})$ ([colour–fidelity chart](#def:mass-tower-colour-fidelity)); the stretch reading is that criterion, not an extra input. The sign of binding is the product of the two signs fixed by N24 and N25. |
+| N23 | Mass tower | Fixed presentations ([assumed principles](#rem:mtower-assumed-principles), item 8). |
+| N24 | Mass tower | Vacuum form ([assumed principles](#rem:mtower-assumed-principles), item 9). |
+| N25 | Mass tower | Orientation ([assumed principles](#rem:mtower-assumed-principles), item 10). |
+| N26 | Hadron words | The number of closure components equals the number of constituents, with the fewest crossings. Applied to the [meson](#def:categorical-meson) (a quark and an antiquark), it selects the Hopf class $\sigma_0^{\pm 2}$. |
+| N27 | Gravity | The gravity term is taken to be the Palatini four-form $\tfrac14\,\varepsilon_{abcd}\, e^a \wedge e^b \wedge R^{cd}$, with a central frame; this is a choice, not derived from the categorical action ([trace-reversal contraction](#prop:palatini-trace-reversal)). |
+| N28 | Gravity | The categorical gravity term $\mathrm{tr}(q \cdot R_{\int})$ is the Palatini four-form of N27; this reads in a rank-four frame with its volume form, reads $\mathrm{tr}_A R_{\int}$ as the scalar curvature, and takes $q$ as the normalisation. It is a choice: the axioms supply no such frame ([variational equations](#prop:variational-equations)). |
+| N29 | Reeb structure | The unit $\zeta$ of the ground ring with $\zeta^{\Omega} = 1$ that fixes the Reeb step $\varphi = \zeta^{n}$ on weight $n$. The weight grading and the Reeb derivation are not choices, and neither is the sign of the weights: it is fixed by the braiding, since the positive crossing $c$ singles out the raising part of the $R$-matrix, and $c$ is the forward direction of time ([braiding orientation](#rem:i-as-braiding-orientation)). Which root $\zeta$ is a choice ([Reeb derivation](#def:categorical-reeb-derivation)). It requires the ground ring to contain an element of order $\Omega$. |
 
 **Cited premises.** These are published results used as inputs, not choices.
 
