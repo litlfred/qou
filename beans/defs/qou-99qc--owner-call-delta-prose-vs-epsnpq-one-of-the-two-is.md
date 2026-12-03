@@ -9067,3 +9067,16 @@ B (reopening the z_D base) is held.
 ## 2026-12-02 — route 1's "two links, not four" is retracted (sign-erased words)
 
 The 2026-10-10 route-1 entry above said that `gluon_s0_s1` ≅ `nuc11_interleaved`, that only two dressing classes exist, and that A vs B is not separated. All of it concerns **sign-erased** words. It is withdrawn for the corpus element, a signed sum of four braids. See `qou-pzsi` 2026-12-02, #10885 and PR #10886. A per-term signed re-run is next, with no combining, under owner default B4.
+
+
+## 2026-12-03 y3 gap, consolidated (thread y3; PRs #11134, #11145, #11150, #11154)
+
+Needed tau(J)=y3-y111: 0.889126 (order-zero E0) / 0.880397 (tower). Ruled z_D gives y_D=0.505404 (-43.16%). Routes tried, all scope (a) unless noted:
+- Positive Markov traces: tau(J)=1 or <= y_D (Lean QBetaChiralityMarkovGap, scope b for the Markov family).
+- Move 1.76 into E0 or Delta: no corpus scale within 1%.
+- Label C isospin 1/2: tau(Delta_S)=0 (Lean QBetaIsospinHalfBlind).
+- Label B as decay channel: not derived; weak vertex gives -19.45%; C-lep n<->p round trips -19% to -43% (Lean QBetaLabelBDecayChannel).
+- 9-strand blind expectation, corpus beta word: y_eff=0.506132 (-43.08%), Markov value back (Lean QBetaNineStrandBlindExpectation).
+- Corpus couplers: electron -27.6%, nuc11 +50/+68%, V +130%, photon free.
+- Weak-vertex functionals: +39.7%, 1/y_D, -60.8%, -48.9%.
+Conclusion: any density functional can give any y3; no rule on record fixes it. Open: a corpus rule fixing the decay functional. Bean stays open.
