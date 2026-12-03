@@ -14,6 +14,7 @@ import sys
 
 import mpmath as mp
 import sympy as sp
+from qou_substrate.constants import Q_50_DIGIT_STR
 
 mp.mp.dps = 70
 u = sp.symbols("u", positive=True)
@@ -65,7 +66,7 @@ corpus_tOmega = 3 * u ** -4 - 4 * h ** 2
 assert sp.simplify(traces[2] - corpus_tOmega) == 0, "2-up trace disagrees with trWL6MinWord"
 
 # --- proton pin, mpmath only -------------------------------------------------------------
-Q0 = mp.mpf("1.1099785827513808")  # proton pin, q_parameter.Q (prose value, 16 digits)
+Q0 = mp.mpf(Q_50_DIGIT_STR)  # proton pin, qou_substrate.constants (50 digits)
 G = mp.catalan
 LAM_OVER_ME = 8 * G
 
@@ -96,6 +97,7 @@ H3_bulk = 2 - q2
 
 out = {
     "issue": 10927,
+    "q0Anchor": "proton",
     "q0": mp.nstr(Q0, 20),
     "weight_space_traces_symbolic": {str(k): str(traces[k]) for k in traces},
     "weight_space_traces_at_q0": {str(k): mp.nstr(tval[k], 25) for k in tval},
@@ -114,8 +116,8 @@ out = {
 }
 here = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(here, "c9fh-principles.witness.json"), "w") as f:
-    json.dump(out, f, indent=2)
-json.dump(out, sys.stdout, indent=2)
+    json.dump(out, f, indent=2, default=str)
+json.dump(out, sys.stdout, indent=2, default=str)
 
 
 # --- all nine cost-minimal words (three orderings x three embeddings) on the 1-up and 2-up spaces
@@ -129,4 +131,4 @@ all_equal = all(v[1] and v[2] for v in words.values())
 print("\nnine words equal on 1-up and 2-up spaces:", all_equal)
 out["nine_words_equal_on_1up_and_2up"] = all_equal
 with open(os.path.join(here, "c9fh-principles.witness.json"), "w") as f:
-    json.dump(out, f, indent=2)
+    json.dump(out, f, indent=2, default=str)
