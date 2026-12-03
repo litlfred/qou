@@ -1,0 +1,44 @@
+# Routes to the Coulomb cell radius c
+
+**Date:** 2026-12-03 · **Beans:** `qou-mbfv`, `qou-tcl3` · **Issue:** #11005 · **PR:** #11007
+**Pre-registration:** [`preregistration.md`](../../computations/probes/coulomb_cell_radius_routes/preregistration.md), committed before the probe.
+**Probe:** [`coulomb_cell_radius_routes_probe.py`](../../computations/probes/coulomb_cell_radius_routes/coulomb_cell_radius_routes_probe.py) (mpmath 50 dps, proton pin, 3/3 checks).
+**Owned elsewhere:** the graph-Laplacian (quantum-pressure) radius, PR #10975 §E8.
+
+## 1. Setting
+
+`R = c·λ̄_π·A^{1/3}`, `r_rms = √(3/5)·R`, with the derived shape of PR #11007. `E_C ∝ 1/c`.
+On main `c = 1` is a placeholder. Q values use `Q = Q_n − ΔB`, `Q_n = κ = 0.781399` MeV (9-strand,
+conditional), and the ¹⁴C twist 1.5628 MeV, as in `nuclear-qbeta-binding-pieces`.
+
+## 2. Results (all as pre-registered)
+
+| route | hypothesis | c | ³H ΔE_C vs AME | Q(³H) | Q(¹⁴C) |
+|---|---|---|---|---|---|
+| main | placeholder | 1 | +24.1 % | −0.167 | −0.981 |
+| R1 | one Jackson-lattice unit = λ̄_π; nucleon = A = 1 cell (H-cell) | 1.780 | −30.3 % | +0.249 | +0.476 |
+| R2 | lattice unit = ħc/m_N (model) | 0.265 | +369 % | −2.80 | −10.2 |
+| R2′ | c = m_π/m_N, no lattice | 0.149 | +735 % | −5.59 | −20.0 |
+| R3 | Casimir-gap proton radius 1.345 fm (audit 2026-11-27 §9) under H-cell | 1.228 | +1.1 % | +0.009 | −0.363 |
+| R4 | one pion volume per strand, c³ = 3 | 1.442 | −13.9 % | +0.124 | +0.039 |
+| arm B | half a pion volume per strand, c³ = 3/2 (non-blind) | 1.145 | +8.5 % | −0.047 | −0.561 |
+| AME | comparison | | | +0.0186 | +0.1565 |
+
+Diagnostic (comparison only): the c each pair needs is ³H 1.241, ⁷Li 1.278, ¹¹B 1.087, ¹³C 1.135,
+¹⁵N 1.072, and ¹⁴C Q_β 1.520. ³H's value is `q₀^{2.07}`.
+
+## 3. Reading
+
+- **None is forced.** R1 has the fewest hypotheses and is q-native (the 0s density's own rms radius,
+  ρ₀ = 1.37874 lattice units), but its unit, one lattice step = λ̄_π, is a reading. R3 lands closest
+  and rests on an open energy unit (the E₀ multiple) and a gap 23× short of Δ − N, so closeness is
+  not evidence for it. R4 is the only route that makes both ³H and ¹⁴C β-unstable while undershooting
+  both; its "one pion volume per strand" is a reading, and arm B's half volume is the other reading.
+- **Owner direction (2026-12-03):** the length should vary with q and carry no metric input. In
+  that reading c is a power of q₀ (one lattice step per index). ³H points at `q₀²`. Choosing the
+  index from data is selection, so the open problem is a principle for the lattice index k, and
+  for how it grows with A (`R_A = λ̄_π·q₀^{k(A)}` in place of `A^{1/3}`, which is still a volume law).
+- **A single c cannot serve every pair** (1.07 to 1.52). Part of the spread is the A-law (PR #10975
+  §E7/E8), part is ¹⁴C's isospin term.
+
+Scope (a). Nothing is wired; c = 1 stays the labelled placeholder. No measured value is in any proof.
