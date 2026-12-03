@@ -4,7 +4,7 @@ $$
   Q_A(a) := -\frac{(\Delta a)_A}{a_A} = -\sum_{B} \kappa_{AB}\left(\frac{a_B}{a_A} - 1\right),
 $$
 
-and its gradient is the edge cochain $Q_B - Q_A$. No volume, density per unit volume or metric enters: $Q$ depends only on the weights $\kappa_{AB}$ and the ratios $a_B/a_A$. On a lattice of spacing $h$ with $\kappa = h^{-2}$ it is the discretisation of $-\Delta\sqrt{\rho}/\sqrt{\rho}$, the shape of the [quantum pressure](#rem:madelung-fluid) of Madelung \cite{madelung1927} and the quantum potential of Bohm \cite{bohm1952}.
+and its gradient is the edge cochain $Q_B - Q_A$. No volume, density per unit volume or metric enters: $Q$ depends only on the weights $\kappa_{AB}$ and the ratios $a_B/a_A$. On a lattice of spacing $h$ with $\kappa = h^{-2}$ it is the discretisation of $-\Delta\sqrt{\rho}/\sqrt{\rho}$, the shape of the [Madelung pressure term](#rem:madelung-fluid) of Madelung \cite{madelung1927} and the quantum potential of Bohm \cite{bohm1952}. It is a different object from the thermodynamic pressure of the information-theory chapter.
 
 **Proposition.**
 
