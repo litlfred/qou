@@ -1,0 +1,85 @@
+{
+ "producer": "computations/probes/bring_m1b_m3_vet/bring_m1b_m3_vet_probe.py",
+ "arithmetic": "exact (int, Fraction)",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "pure combinatorics over S5 and the Bring cell complex; reads no q0",
+ "results": {
+  "A_245_generating_vectors": 120,
+  "A_245_orbits_under_Aut_S5": 1,
+  "A_orders_S_A_F": [
+   4,
+   2,
+   5
+  ],
+  "A_S_A_generate": true,
+  "B_cells_V_E_F": [
+   30,
+   60,
+   24
+  ],
+  "B_d1_d2_zero": true,
+  "B_betti": [
+   1,
+   8,
+   1
+  ],
+  "B_H1_torsion": [],
+  "B_H1_coinvariants_free_rank": 0,
+  "B_H1_coinvariants_torsion": [],
+  "B_coinvariants_rank_mod_2_3_5": [
+   31,
+   31,
+   31
+  ],
+  "C_uniform_weight_forces_q_eq_1": true,
+  "D_H1_character_by_class": {
+   "(1, 1, 1, 1, 1)": "8",
+   "(2, 1, 1, 1)": "-4",
+   "(2, 2, 1)": "0",
+   "(3, 1, 1)": "2",
+   "(3, 2)": "2",
+   "(4, 1)": "0",
+   "(5,)": "-2"
+  },
+  "D_H1_decomposition": {
+   "(2,1^3)": "2"
+  },
+  "D_H1_restricted_S3_standard": {
+   "(3)": "0",
+   "(2,1)": "2",
+   "(1^3)": "4"
+  },
+  "D_H1_restricted_S3_twisted": {
+   "(3)": "2",
+   "(2,1)": "2",
+   "(1^3)": "2"
+  },
+  "E_dim_(2,1^3)": 4,
+  "E_(2,1^3)_restricted_S3_standard": {
+   "(3)": "0",
+   "(2,1)": "1",
+   "(1^3)": "2"
+  },
+  "E_(2,1^3)_restricted_S3_twisted": {
+   "(3)": "1",
+   "(2,1)": "1",
+   "(1^3)": "1"
+  },
+  "F_euclidean_vectors_by_proper_subgroup": {
+   "(0;2,3,6)": {
+    "intransitive": 20
+   },
+   "(0;2,4,4)": {
+    "intransitive": 30,
+    "F20": 240
+   },
+   "(0;3,3,3)": {
+    "A5": 140
+   },
+   "(0;2,2,2,2)": {
+    "intransitive": 2680,
+    "A5": 1065
+   }
+  }
+ }
+}

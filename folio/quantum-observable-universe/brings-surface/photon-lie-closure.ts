@@ -1,0 +1,17 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:photon-lie-closure",
+  title: "The photon directions are not closed under bracket, and a bracket can return to them",
+  lean: { ref: "qou:QOU.PhotonDiscussionChecks.bracket_lands_in_W" },
+  uses: ["def:photon"],
+  cites: ["iwahori1964", "kassel2008"],
+  tags: ["photon", "hecke-algebra", "lie-bracket", "tangent-space"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-03",
+      body: "Owner card 2026-12-03 (\"All three\", proposal docs/proposals/2026-12-03-exposition-rework-formal-groups-pilot-wave.md, move 2). Lean: `QOU.PhotonDiscussionChecks.bracket_lands_in_W`, `model_s1_sub_s0_ne_zero` (sorry-free, lean-direct exit 0). The dimension statement (closure of dimension 5, not containing 1) is an exact sympy computation over Q(q) (`computations/probes/photon_lie_closure_probe.py`) and is not in Lean.",
+    },
+  ],
+});
