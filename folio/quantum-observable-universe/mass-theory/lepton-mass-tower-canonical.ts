@@ -96,5 +96,6 @@ export default conjecture({
     "kashaev1995",
     "wenzl1988",
     "jones1987",
+    "codata2022",
   ],
 });

@@ -24,7 +24,7 @@ $$
 \sum_{\lambda = \lambda'} w_\lambda \cdot \chi^\lambda(\beta_{\mathrm{atom}}).
 $$
 
-The character sum vanishes identically at certain atomic-braid cycle types. The binding-energy enhancement at magic shells derives from the non-vanishing of $\Phi_n$ on the self-conjugate isotypical operator blocks. Empirically, the GS-filtration Term 6 plus a magic-pair operator correction captures the magic-shell signal, correlating at $+0.74$ to the AME residual.
+The character sum vanishes identically at certain atomic-braid cycle types. The binding-energy enhancement at magic shells derives from the non-vanishing of $\Phi_n$ on the self-conjugate isotypical operator blocks. Empirically, the GS-filtration Term 6 plus a magic-pair operator correction captures the magic-shell signal, correlating at $+0.74$ to the AME \cite{ame2020} residual.
 
 ## Discussion
 

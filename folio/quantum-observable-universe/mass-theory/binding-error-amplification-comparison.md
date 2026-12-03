@@ -1,6 +1,6 @@
 The amplification factor $\mathcal{A}$ of [the binding error amplification](#prop:binding-error-amplification) is large precisely because binding is a small
 defect of two large, nearly equal masses. For the light nuclei
-(CODATA / AME-2020 values):
+(CODATA \cite{codata2022} / AME-2020 \cite{ame2020} values):
 
 | :refterm[Nucleus]{#stable-nucleus} | nuclear mass $M_{\mathrm{bound}}$ (MeV) | $B_{\mathrm{AME}}$ (MeV) | $\mathcal{A} = M_{\mathrm{bound}}/B$ |
 |---|---|---|---|

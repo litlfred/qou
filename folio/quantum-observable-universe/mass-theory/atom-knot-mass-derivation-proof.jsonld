@@ -24,7 +24,8 @@
     "references/kashaev1997",
     "references/mostow1968",
     "references/murakami-murakami2001",
-    "references/thurston1978"
+    "references/thurston1978",
+    "references/ame2020"
   ],
   "text": "atom-knot-mass-derivation-proof.md",
   "leanSource": "atom-knot-mass-derivation-proof.lean",

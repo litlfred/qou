@@ -14,6 +14,7 @@ export default remark({
     "cottingham1963",
     "borsanyi-et-al-2015",
     "geer-patureau-mirand-turaev-2009",
+    "codata2022",
   ],
   computation: {
     engine: "mpmath",

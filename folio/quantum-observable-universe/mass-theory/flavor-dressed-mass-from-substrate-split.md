@@ -24,7 +24,7 @@ $$
   \kappa = \frac{q^4 + 1}{q\,(q^2 + 1)}.
 $$
 
-The CODATA neutron-proton mass difference is no longer an input. The functor extracts the splitting purely from $q_0$ and the scale $M_N$. The individual masses $\mu_{\mathfrak{u}}$ and $\mu_{\mathfrak{d}}$ are then pinned by the baryon-content sum-rule.
+The CODATA \cite{codata2022} neutron-proton mass difference is no longer an input. The functor extracts the splitting purely from $q_0$ and the scale $M_N$. The individual masses $\mu_{\mathfrak{u}}$ and $\mu_{\mathfrak{d}}$ are then pinned by the baryon-content sum-rule.
 
 Here $\kappa = \mathrm{tr}_M(\sigma + \sigma^{-1})$ at the canonical Markov parameter $z = q^3/(q^2+1)$ is the sum of the two crossing weights of the [pair Skein formula](#lem:pair-skein-mass-formula). It satisfies $q\,\kappa = \mathrm{tr}_M(\sigma^2)$, the Hopf-link trace, and $1/\kappa \le 1$ for $q > 0$.
 

@@ -18,7 +18,7 @@ export default remark({
     "rem:phi-n-global-section",
     "conj:atom-knot-mass-derivation",
   ],
-  cites: ["geckpfeiffer2000", "mathas1999"],
+  cites: ["geckpfeiffer2000", "mathas1999", "ame2020"],
   authorNotes: [
     {
       kind: "note",

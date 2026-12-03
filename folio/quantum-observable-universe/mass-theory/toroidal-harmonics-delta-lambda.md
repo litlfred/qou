@@ -1,6 +1,6 @@
 # Toroidal Harmonics and the $\Delta_\lambda$ Mass Gap
 
-Bridging the mass calculation from the canonical base $m_{\text{can}}$ to the AME2020 experimental frontier requires resolving the $\Delta_\lambda$ normalization shift (the shell-filling fraction $c_\lambda$).
+Bridging the mass calculation from the canonical base $m_{\text{can}}$ to the AME2020 \cite{ame2020} experimental frontier requires resolving the $\Delta_\lambda$ normalization shift (the shell-filling fraction $c_\lambda$).
 
 ## The toroidal change of variables
 

@@ -14,6 +14,7 @@ export default proposition({
     "wenzl1988",
     "kashiwara1990",
     "hoefsmit1974",
+    "codata2022",
   ],
   tags: [
     "q-beta",
