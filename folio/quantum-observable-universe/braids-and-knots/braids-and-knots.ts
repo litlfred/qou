@@ -253,6 +253,7 @@ export default chapter({
         "r-matrix-braiding",
         "divided-power-and-q-exponential-tangent-dictionary",
         "colour-tower-ladder",
+        "braid-operation-dispersion-table-data",
         "colour-ladder-massive-kenyon-chain",
         "colour-ladder-massive-kenyon-chain-proof",
         "pontryagin-dual-coxeter-character",
