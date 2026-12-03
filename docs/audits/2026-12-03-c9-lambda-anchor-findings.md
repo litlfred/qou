@@ -7,6 +7,25 @@ q₀ = 1.10997858275138…; CODATA only at the comparison) · **Witness:**
 `computations/qbeta/qbeta-c9-lambda-anchor.witness.json` · **Lean:**
 `QOU/Nuclear/NineStrandC9LambdaAnchor.lean`. Round 1: `2026-12-03-c9-lambda-scale-principles.md`.
 
+## 0. Correction (added after the literature-first pass, owner ruling 2026-12-03)
+
+Round 2 presented A1a, the electron anchor, as a new candidate. **It is not new: the corpus
+already derives it, and the owner has wired it.** `QOU.Transcendental.MassTheory.ElectronCategoricalEnergy.cal1_unique`
+(PR #9718) proves that an energy additive over non-interacting parts and continuous on traces,
+calibrated so the electron's convention-D weight `τ_e = q³(q⁴+1)/(q²+1)² = 0.691166` has energy
+`m_e`, is `Φ(x) = m_e·ln x/ln τ_e`: a per-nat unit of `m_e/(−ln τ_e) = 2.707 m_e`, with no free
+constant. Owner card 2026-11-27, *"Wire it, report the misses"*, made it the unit for log-of-trace
+energies (`qbeta_e0.electron_log_unit`; audit `docs/audits/2026-11-27-electron-categorical-weight.md`
+§6, which already states that 8G·m_e = 7.327 m_e per nat "was flagged as the scale question" and
+that "the derived unit answers it: 2.707 m_e per nat").
+
+The nine-strand KMS energy `F = −Λ·L(Z)` is a log-of-trace energy and is additive over split unions
+(`kmsEnergy_split`), so it satisfies the hypotheses of `cal1_unique`. Read under the ruled unit,
+`Λ = m_e/(−ln τ_e)` and **Q_β = 0.28869 MeV (−63.1 %)**. So C9-Λ = 8G is not only unforced: it
+departs from a derived, wired unit. Keeping 8G needs a reason why the nine-strand release is not
+read in the unit that every other log-of-trace energy uses, which is option D (two temperatures).
+I missed this in round 2 because I did not search the corpus for the existing unit first.
+
 ## 1. What a forcing principle has to be (Lean, division-free)
 
 The KMS state fixes the grading and the inverse temperature in modular units. Λ only turns
