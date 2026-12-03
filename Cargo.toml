@@ -21,6 +21,7 @@ members = [
   "crates/qou-gg-cli",
   "crates/qou-gg-core",
   "crates/qou-gg-eval",
+  "crates/qou-mesh",
   "crates/qou-values",
   "crates/qou-visualizer-core",
   "crates/qou-modular",
@@ -51,6 +52,7 @@ exclude = [
   "crates/hecke-engine-node",
   "crates/hecke-engine-wasm",
   "crates/qou-visualizer-wasm",
+  "crates/qou-mesh-wasm",
   "tools/hecke-engine-r/src/rust",
 ]
 

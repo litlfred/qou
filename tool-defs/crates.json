@@ -470,6 +470,39 @@
       "features": []
     },
     {
+      "id": "crate-qou-mesh",
+      "name": "qou-mesh",
+      "version": "0.1.0",
+      "edition": "2021",
+      "license": "CC-BY-4.0",
+      "path": "crates/qou-mesh",
+      "manifestPath": "crates/qou-mesh/Cargo.toml",
+      "description": "Ring-generic mesh library for QOU simulators: weighted graphs, Laplacian, discrete quantum pressure, star-mesh, facet q-barycentre, fold ribbon and a discrete step, over any commutative ring including finite ones.",
+      "workspaceMember": true,
+      "libCrateTypes": [],
+      "bins": [],
+      "defaultFeatures": [],
+      "features": []
+    },
+    {
+      "id": "crate-qou-mesh-wasm",
+      "name": "qou-mesh-wasm",
+      "version": "0.1.0",
+      "edition": "2021",
+      "license": "CC-BY-4.0",
+      "path": "crates/qou-mesh-wasm",
+      "manifestPath": "crates/qou-mesh-wasm/Cargo.toml",
+      "description": "WebAssembly bindings for qou-mesh, used by the mesh and double-slit simulator pages",
+      "workspaceMember": false,
+      "libCrateTypes": [
+        "cdylib",
+        "rlib"
+      ],
+      "bins": [],
+      "defaultFeatures": [],
+      "features": []
+    },
+    {
       "id": "crate-qou-modular",
       "name": "qou-modular",
       "version": "0.1.0",

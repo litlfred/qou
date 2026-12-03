@@ -866,6 +866,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "qou-mesh"
+version = "0.1.0"
+dependencies = [
+ "gs-basis",
+ "num-rational",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "qou-modular"
 version = "0.1.0"
 dependencies = [
