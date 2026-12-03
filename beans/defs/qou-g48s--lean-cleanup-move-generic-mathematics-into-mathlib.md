@@ -38,3 +38,6 @@ The two-tier layout (owner 2026-11-23, bean qou-lnkg, landed PR #9364 via qou-lr
 
 
 - **2026-12-02T00:43Z (`merge-steward`):** Landed **`PR #10826`** (Owner Ruling Option 1 on `folio/pl-knot-topology/`: exported to standalone branch `origin/claude/mathlib-contrib-pl-knot-topology-export-20261201` @ `c2703127237a`, removed from `folio/folio.ts` & `folio/`, and added `reidemeister1932` + `alexander1923` primary-source citations in `rem:mathlib-upstreaming-laurent-pl-links`, `26c1010e6564` -> **`8b893d6f553705139c2dedadba6e3a508079e2cb`**, `rebase`, `run-validate.ts`, `negative-voice-audience-audit.ts` & `merge:guard 10826` `PASS`).
+
+
+- **2026-12-03T13:23Z (session_0151ZZJy1AVkFZ7kVUxgipSw), triage (excluding qou-lwoj):** no new movable item found beyond what is recorded. A and the module-map pass are done; the 64 pure-math files in lib QOU still need the owner's classification call (card already posted 2026-11-29). New generic work from this session lands directly in MathlibExt with Mathlib-style namespaces (MathlibExt/HurwitzExpLog.lean, extending HurwitzSeries). Waiting on owner.

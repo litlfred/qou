@@ -16,3 +16,6 @@ LiftingDescent/ChenMultiplicativeIntegralBridge (wordProd x w / |w|!; the word-p
 
 
 - **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-parented from retired milestone `qou-b86f` onto unified milestone **`qou-ifwe`**.
+
+
+- **2026-12-03T13:23Z (session_0151ZZJy1AVkFZ7kVUxgipSw), triage, no code:** the commutative Hurwitz construction (MathlibExt/HurwitzExpLog.lean, qou-w8fg) does not cover this: Chen's wordProd x w/|w|! and Exp(y) = Σ L_y^k(1)/k! are noncommutative. The natural home is the shuffle algebra over R, where a letter's divided powers are a^{[n]} = aⁿ (the word) since a^{⧢n} = n!·aⁿ, and the Chen series is group-like for the deconcatenation coproduct with no 1/n!. Plan: shuffle-algebra divided powers + group-likeness over R, coordinated with qou-3fdg. Research-sized; not started.

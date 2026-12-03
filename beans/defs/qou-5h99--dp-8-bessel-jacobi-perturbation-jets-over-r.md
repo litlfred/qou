@@ -16,3 +16,6 @@ Core/QBesselAndQJacobiPerturbationJets (classicalBesselSiegelJet ν = Σ (−1)^
 
 
 - **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-parented from retired milestone `qou-b86f` onto unified milestone **`qou-ifwe`**.
+
+
+- **2026-12-03T13:23Z (session_0151ZZJy1AVkFZ7kVUxgipSw), triage, no code:** `classicalBesselSiegelJet ν = Σ (−1)^k X^k/(k!(ν+k)!)` is integral in the Hurwitz ring after X ↦ y²: y^{ν+2k}/(k!(ν+k)!) = C(ν+2k,k)·y^{[ν+2k]}, so y^ν·J(y²) = Σ (−1)^k C(ν+2k,k) y^{[ν+2k]} ∈ ℤ⟨⟨y⟩⟩ (not yet in Lean). What needs ℚ by nature: the non-Eisenstein / IsTranscendentalFormalJet statements (they are about denominators over ℚ) and the q-jets that invert [k]_{1+ε}! (qFactJetUnit lives in ℚ[[ε]], unit because k! ≠ 0). Next step: define the Hurwitz Bessel series and prove its toHurwitz identity over ℚ plus the Bessel equation over R, in MathlibExt, using MathlibExt/HurwitzExpLog.lean.
