@@ -2038,3 +2038,6 @@ Exact in q, H₆, convention D. Δ(Y) = tr(Y) − tr(Y·V(2)³), q = 1 + ε.
 - Lean `QOU/MassTheory/GammaGammaBondTraceOrder.lean`: tr(V³) = 2 − 3h⁴ − h⁶ on the 2-dim H₃
   block, relations proved, lean-direct exit 0, no sorryAx.
 OPEN: why c₂ = 0 on split words (no Lean model of the H₆ Markov trace); A > 2. Bean stays open.
+
+
+2026-12-03 (later): Lean formalisation is in PR #11006 (after the merged #10976). GammaGammaBondTraceDifference.trace_diff_bond is exact and holds for generic R. GammaGammaSplitWordShadow.shadow_c2_split: the q=1 c2 shadow is 0 on all 36 two-nucleon permutations; cross-letter words give 3, -3, 3/2. Cited, not formalised: the q->1 Markov trace tr1 = z^(n-cyc). The bean stays open.
