@@ -11,8 +11,8 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "def:local-q-zeta-function",
-    "thm:hasse-weil-bound",
+    "speculative-open-problems:def:local-q-zeta-function",
+    "speculative-open-problems:thm:hasse-weil-bound",
   ],
   tags: ["frobenius", "hasse-weil", "elliptic-curve", "brings-surface"],
 });
