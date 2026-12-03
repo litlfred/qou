@@ -1038,6 +1038,8 @@ import QOU.FluidDynamics.IntegerSpin
 -- them and no CI run would have caught a regression in any of them.
 import QOU.Nuclear.InterfaceScalar
 import QOU.Nuclear.IsospinCasimirTwist
+import QOU.Nuclear.ChiralHolonomyChargeSymmetry
+import QOU.Nuclear.TetrahedronMirrorInvariance
 import QOU.Nuclear.GramSignature
 import QOU.Nuclear.PairingSeesCommutator
 import QOU.Nuclear.GluonVertexPsdParity
