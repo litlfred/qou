@@ -21,18 +21,90 @@
   }
  },
  "links": {
+  "abelian-category": {
+   "source": "mathlib",
+   "decl": "CategoryTheory.Abelian"
+  },
+  "abelian-group": {
+   "source": "mathlib",
+   "decl": "AddCommGroup"
+  },
+  "adjunction": {
+   "source": "mathlib",
+   "decl": "CategoryTheory.Adjunction"
+  },
+  "bernoulli-number": {
+   "source": "mathlib",
+   "decl": "bernoulli"
+  },
+  "bialgebra": {
+   "source": "mathlib",
+   "decl": "Bialgebra"
+  },
+  "binomial-coefficient": {
+   "source": "mathlib",
+   "decl": "Nat.choose"
+  },
   "braided-monoidal-category": {
    "source": "mathlib",
    "decl": "CategoryTheory.BraidedCategory"
+  },
+  "category": {
+   "source": "mathlib",
+   "decl": "CategoryTheory.Category"
+  },
+  "chebyshev-polynomial": {
+   "source": "mathlib",
+   "decl": "Polynomial.Chebyshev.T"
+  },
+  "clifford-algebra": {
+   "source": "mathlib",
+   "decl": "CliffordAlgebra"
+  },
+  "coalgebra": {
+   "source": "mathlib",
+   "decl": "Coalgebra"
+  },
+  "cochain-complex": {
+   "source": "mathlib",
+   "decl": "CochainComplex"
+  },
+  "commutative-ring": {
+   "source": "mathlib",
+   "decl": "CommRing"
   },
   "compact-closed-category": {
    "source": "mathlib",
    "decl": null,
    "note": "The block's author note names a Mathlib class of this name; none exists in Mathlib (checked against litlfred/mathlib4 c3e54ab, 2026-12-03). The term needs a qou Lean definition or an upstream contribution."
   },
+  "continued-fraction": {
+   "source": "mathlib",
+   "decl": "GenContFract"
+  },
+  "convex-set": {
+   "source": "mathlib",
+   "decl": "Convex"
+  },
+  "covering-map": {
+   "source": "mathlib",
+   "decl": "IsCoveringMap"
+  },
+  "cyclic-group": {
+   "source": "mathlib",
+   "decl": "IsCyclic"
+  },
+  "cyclotomic-polynomial": {
+   "source": "mathlib",
+   "decl": "Polynomial.cyclotomic"
+  },
   "derived-category": {
    "source": "mathlib",
    "decl": "DerivedCategory"
+  },
+  "determinant": {
+   "source": "mathlib",
+   "decl": "Matrix.det"
   },
   "dg-category": {
    "source": "mathlib",
@@ -42,17 +114,134 @@
    "source": "mathlib",
    "decl": "CategoryTheory.Pretriangulated.Triangle"
   },
+  "eigenvalue": {
+   "source": "mathlib",
+   "decl": "Module.End.HasEigenvalue"
+  },
+  "elliptic-curve": {
+   "source": "mathlib",
+   "decl": "WeierstrassCurve.IsElliptic"
+  },
+  "exact-sequence": {
+   "source": "mathlib",
+   "decl": "CategoryTheory.ShortComplex.Exact"
+  },
+  "exterior-algebra": {
+   "source": "mathlib",
+   "decl": "ExteriorAlgebra"
+  },
+  "fiber-bundle": {
+   "source": "mathlib",
+   "decl": "FiberBundle"
+  },
   "fourier-mukai-transform": {
    "source": "mathlib",
    "decl": "DerivedCategory"
+  },
+  "functor": {
+   "source": "mathlib",
+   "decl": "CategoryTheory.Functor"
+  },
+  "fundamental-group": {
+   "source": "mathlib",
+   "decl": "FundamentalGroup"
+  },
+  "group": {
+   "source": "mathlib",
+   "decl": "Group"
+  },
+  "group-action": {
+   "source": "mathlib",
+   "decl": "MulAction"
+  },
+  "group-homomorphism": {
+   "source": "mathlib",
+   "decl": "MonoidHom"
+  },
+  "groupoid": {
+   "source": "mathlib",
+   "decl": "CategoryTheory.Groupoid"
+  },
+  "hilbert-space": {
+   "source": "mathlib",
+   "decl": "HilbertSpace"
   },
   "hom-set": {
    "source": "mathlib",
    "decl": "Quiver.Hom"
   },
+  "homotopy": {
+   "source": "mathlib",
+   "decl": "ContinuousMap.Homotopy"
+  },
+  "hopf-algebra": {
+   "source": "mathlib",
+   "decl": "HopfAlgebra"
+  },
+  "ideal": {
+   "source": "mathlib",
+   "decl": "Ideal"
+  },
+  "inner-product-space": {
+   "source": "mathlib",
+   "decl": "InnerProductSpace"
+  },
+  "integral-domain": {
+   "source": "mathlib",
+   "decl": "IsDomain"
+  },
+  "knot": {
+   "source": "mathlib",
+   "decl": null,
+   "note": "No Lean declaration of a knot up to ambient isotopy exists in Mathlib or qou. QOU.KnotEmbedding is a parametrised curve, not an isotopy class."
+  },
+  "laurent-polynomial": {
+   "source": "mathlib",
+   "decl": "LaurentPolynomial"
+  },
   "left-dual": {
    "source": "mathlib",
    "decl": "CategoryTheory.HasLeftDual"
+  },
+  "lie-algebra": {
+   "source": "mathlib",
+   "decl": "LieAlgebra"
+  },
+  "lie-group": {
+   "source": "mathlib",
+   "decl": "LieGroup"
+  },
+  "linear-map": {
+   "source": "mathlib",
+   "decl": "LinearMap"
+  },
+  "local-ring": {
+   "source": "mathlib",
+   "decl": "IsLocalRing"
+  },
+  "manifold": {
+   "source": "mathlib",
+   "decl": "IsManifold"
+  },
+  "matrix": {
+   "source": "mathlib",
+   "decl": "Matrix"
+  },
+  "metric-space": {
+   "source": "mathlib",
+   "decl": "MetricSpace"
+  },
+  "modular-form": {
+   "source": "mathlib",
+   "decl": "ModularForm"
+  },
+  "monad": {
+   "source": "mathlib",
+   "decl": "CategoryTheory.Monad"
+  },
+  "monoid": {
+   "source": "mathlib",
+   "decl": "Monoid"
   },
   "monoidal-category": {
    "source": "mathlib",
@@ -62,14 +251,82 @@
    "source": "mathlib",
    "decl": "CategoryTheory.Functor.Monoidal"
   },
+  "natural-isomorphism": {
+   "source": "mathlib",
+   "decl": "CategoryTheory.Iso"
+  },
+  "natural-transformation": {
+   "source": "mathlib",
+   "decl": "CategoryTheory.NatTrans"
+  },
+  "normal-subgroup": {
+   "source": "mathlib",
+   "decl": "Subgroup.Normal"
+  },
+  "orbit": {
+   "source": "mathlib",
+   "decl": "MulAction.orbit"
+  },
+  "ordinal": {
+   "source": "mathlib",
+   "decl": "Ordinal"
+  },
+  "partition": {
+   "source": "mathlib",
+   "decl": "Nat.Partition"
+  },
   "pivotal-category": {
    "source": "mathlib",
    "decl": null,
    "note": "The block's author note names a Mathlib class of this name; none exists in Mathlib (checked against litlfred/mathlib4 c3e54ab, 2026-12-03). The term needs a qou Lean definition or an upstream contribution."
   },
+  "polynomial": {
+   "source": "mathlib",
+   "decl": "Polynomial"
+  },
+  "positive-semidefinite": {
+   "source": "mathlib",
+   "decl": "Matrix.PosSemidef"
+  },
+  "power-series": {
+   "source": "mathlib",
+   "decl": "PowerSeries"
+  },
+  "preadditive-category": {
+   "source": "mathlib",
+   "decl": "CategoryTheory.Preadditive"
+  },
+  "presheaf": {
+   "source": "mathlib",
+   "decl": "TopCat.Presheaf"
+  },
+  "prime-number": {
+   "source": "mathlib",
+   "decl": "Nat.Prime"
+  },
+  "probability-measure": {
+   "source": "mathlib",
+   "decl": "MeasureTheory.ProbabilityMeasure"
+  },
+  "quaternion": {
+   "source": "mathlib",
+   "decl": "Quaternion"
+  },
+  "quiver": {
+   "source": "mathlib",
+   "decl": "Quiver"
+  },
   "r-linear-category": {
    "source": "mathlib",
    "decl": "CategoryTheory.Linear"
+  },
+  "representation": {
+   "source": "mathlib",
+   "decl": "Representation"
+  },
+  "riemann-zeta-function": {
+   "source": "mathlib",
+   "decl": "riemannZeta"
   },
   "right-dual": {
    "source": "mathlib",
@@ -79,9 +336,77 @@
    "source": "mathlib",
    "decl": "CategoryTheory.RigidCategory"
   },
+  "ring": {
+   "source": "mathlib",
+   "decl": "Ring"
+  },
+  "ring-homomorphism": {
+   "source": "mathlib",
+   "decl": "RingHom"
+  },
+  "root-of-unity": {
+   "source": "mathlib",
+   "decl": "IsPrimitiveRoot"
+  },
+  "scheme": {
+   "source": "mathlib",
+   "decl": "AlgebraicGeometry.Scheme"
+  },
+  "semiring": {
+   "source": "mathlib",
+   "decl": "Semiring"
+  },
+  "sheaf": {
+   "source": "mathlib",
+   "decl": "CategoryTheory.Sheaf"
+  },
+  "stabilizer": {
+   "source": "mathlib",
+   "decl": "MulAction.stabilizer"
+  },
+  "subgroup": {
+   "source": "mathlib",
+   "decl": "Subgroup"
+  },
+  "subring": {
+   "source": "mathlib",
+   "decl": "Subring"
+  },
+  "symmetric-group": {
+   "source": "mathlib",
+   "decl": "Equiv.Perm"
+  },
   "symmetric-monoidal-category": {
    "source": "mathlib",
    "decl": "CategoryTheory.SymmetricCategory"
+  },
+  "tensor-product": {
+   "source": "mathlib",
+   "decl": "TensorProduct"
+  },
+  "topological-space": {
+   "source": "mathlib",
+   "decl": "TopologicalSpace"
+  },
+  "valuation": {
+   "source": "mathlib",
+   "decl": "Valuation"
+  },
+  "vector-bundle": {
+   "source": "mathlib",
+   "decl": "VectorBundle"
+  },
+  "vector-space": {
+   "source": "mathlib",
+   "decl": "Module"
+  },
+  "young-diagram": {
+   "source": "mathlib",
+   "decl": "YoungDiagram"
+  },
+  "young-tableau": {
+   "source": "mathlib",
+   "decl": "SemistandardYoungTableau"
   }
  },
  "terms": [

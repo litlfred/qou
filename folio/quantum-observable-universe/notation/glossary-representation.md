@@ -1,0 +1,1 @@
+**:defterm[Representation]{#representation}.** A representation of a group (or monoid) $G$ on a $k$-module $V$ is a homomorphism $\rho \colon G \to \mathrm{End}_k(V)$ into the monoid of linear endomorphisms of $V$.

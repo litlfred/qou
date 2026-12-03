@@ -1,0 +1,1 @@
+**:defterm[Hopf algebra]{#hopf-algebra}.** A hopf algebra over $R$ is a bialgebra with a linear map $S$ (the antipode) satisfying $m \circ (S \otimes \mathrm{id}) \circ \Delta = \eta \circ \varepsilon = m \circ (\mathrm{id} \otimes S) \circ \Delta$, where $m$ is the multiplication and $\eta$ the unit.
