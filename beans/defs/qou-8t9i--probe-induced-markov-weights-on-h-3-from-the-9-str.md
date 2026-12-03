@@ -1,10 +1,11 @@
 ---
 # qou-8t9i
 title: 'Probe: induced Markov weights on H_3 from the 9-strand Q_beta coupler via conditional expectation (pre-registered, no target)'
-status: todo
+status: draft
 type: task
+priority: normal
 created_at: 2026-12-03T13:02:43Z
-updated_at: 2026-12-03T13:02:43Z
+updated_at: 2026-12-03T13:11:46Z
 ---
 
 From the 2026-12-03 review (thread 'Vet nine-gap closure proposals').
@@ -12,3 +13,11 @@ From the 2026-12-03 review (thread 'Vet nine-gap closure proposals').
 The external doc offered y3^fid = y3^2 q^6/(y3^2 q^6 + y21^2) = 0.886510 for the y3 needed by Q_beta eps (~0.88). Rejected as numerology: it was chosen from at least seven candidates (0.7776, 0.8414, 0.8812, 0.8790, 0.8896, 0.8911, 0.8865) after seeing the target, and y_lambda^2 is not a Plancherel/Parseval norm (tau(e_lambda) = y_lambda * d_lambda). The linear version gives 0.656.
 
 The doc's Approach B is a real computation and is worth running: restrict the 9-strand coupler C (as defined in PR #10848's model) to H_3 via the Jones/Ocneanu conditional expectation, phi_eff(x) = tr_M,9(x C)/tr_M,9(C), and read off (y3_eff, y21_eff) with y3_eff + 2 y21_eff = 1. Pre-register: write the coupler definition and the predicted quantity before computing; report whatever it gives. Exact arithmetic over Q(q). Depends on qou-99qc / the C9 conditions; do not close qou-99qc.
+
+## 2026-12-03 pre-registration check — the probe as filed has no object to compute
+
+Before computing, I looked for the 'coupler' the external doc named. The 9-strand model (PR #10848, qbeta_nine_strand_kms_amplitude_probe.py) is a KMS release 2Λ ln q₀; it defines no element C ∈ H_9(q) to restrict. So:
+- With C = 1 the induced functional on H_3 is the Markov trace itself (Markov property of the Ocneanu trace), so y3_eff = z_D-weight 0.5054. Nothing new.
+- With C a projector onto an isospin/charge block, the answers are already on record (PR #8618: τ(J) = z_D, 1/3, 0, 1).
+- Any other C is a choice; choosing it to hit ~0.88 would be selection against the target.
+Status set to draft: blocked until the 9-strand model itself specifies a coupler element. Not closed (touches qou-99qc, open conjecture).
