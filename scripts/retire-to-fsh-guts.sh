@@ -23,7 +23,13 @@
 #   scripts/retire-to-fsh-guts.sh --dest retired-blocks/<chapter> \
 #       --reason "why it is retired" [--owner-words "verbatim"] \
 #       [--strip folio/quantum-observable-universe/<chapter>/] \
-#       [--no-remove] [--dry-run] <path>...
+#       [--pending-delete] [--no-remove] [--dry-run] <path>...
+#
+# --pending-delete marks the rows "pending-delete (awaiting owner
+# confirmation)": the agent thinks the content should be deleted outright, so
+# it waits in the bin until the owner confirms (owner, 2026-12-03). A real
+# delete happens only after that confirmation, recorded in
+# docs/coordination/deletion-consent.json, and never by this script.
 #
 # A directory argument retires every tracked file under it. Paths must be
 # committed (the bin gets the HEAD bytes, so uncommitted edits are refused).
@@ -32,7 +38,7 @@
 set -euo pipefail
 
 BRANCH="${FSH_GUTS_BRANCH:-cat/cat-harness/fsh-guts}"
-DEST="" REASON="" WORDS="" STRIP="" REMOVE=1 DRY=0
+DEST="" REASON="" WORDS="" STRIP="" REMOVE=1 DRY=0 STATUS="kept"
 paths=()
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -41,6 +47,7 @@ while [ $# -gt 0 ]; do
     --owner-words) WORDS="$2"; shift 2 ;;
     --strip) STRIP="$2"; shift 2 ;;
     --no-remove) REMOVE=0; shift ;;
+    --pending-delete) STATUS="pending-delete (awaiting owner confirmation)"; shift ;;
     --dry-run) DRY=1; shift ;;
     -h|--help) sed -n '2,32p' "$0"; exit 0 ;;
     --) shift; paths+=("$@"); break ;;
@@ -81,7 +88,7 @@ while :; do
   if git cat-file -e "$TIP:$ledger" 2>/dev/null; then
     git show "$TIP:$ledger" > "$TMP/ledger"
   else
-    printf '# Retired to the Recycle Bin: %s\n\nRows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.\n\n| Date | Original path | Source commit | Reason | Owner words |\n|---|---|---|---|---|\n' "$DEST" > "$TMP/ledger"
+    printf '# Retired to the Recycle Bin: %s\n\nRows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.\n\n| Date | Original path | Source commit | Reason | Owner words | Status |\n|---|---|---|---|---|---|\n' "$DEST" > "$TMP/ledger"
   fi
   for f in "${files[@]}"; do
     rel="${f#"$STRIP"}"
@@ -92,7 +99,7 @@ while :; do
       exit 1
     fi
     git update-index --add --cacheinfo "$mode,$blob,$target"
-    printf '| %s | `%s` | %s | %s | %s |\n' "$today" "$f" "$short" "$(clean "$REASON")" "$(clean "${WORDS:-none recorded}")" >> "$TMP/ledger"
+    printf '| %s | `%s` | %s | %s | %s | %s |\n' "$today" "$f" "$short" "$(clean "$REASON")" "$(clean "${WORDS:-none recorded}")" "$STATUS" >> "$TMP/ledger"
     echo "  $f -> $target"
   done
   lb=$(git hash-object -w "$TMP/ledger")
@@ -106,6 +113,7 @@ while :; do
 
 Source: $(git remote get-url origin 2>/dev/null | sed 's#.*/##') @ $SRC
 Reason: $REASON
+Status: $STATUS
 Owner words: ${WORDS:-none recorded}
 Via scripts/retire-to-fsh-guts.sh (Recycle Bin rule, owner 2026-12-03)."
   commit=$(git commit-tree "$tree" -p "$TIP" -m "$msg")

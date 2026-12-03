@@ -33,6 +33,24 @@ user"*. Recorded in
 3. **Nothing is ever removed from fsh-guts.** The bin only grows. Do not
    overwrite a file there with different bytes; use another `--dest`.
 
+## Pending delete: the bin is where a delete waits (owner, 2026-12-03)
+
+Anything an agent thinks should be **deleted outright** (stale, superseded,
+junk, duplicate) is first moved to the bin with `--pending-delete`. Its
+`RETIRED.md` row then reads `pending-delete (awaiting owner confirmation)`,
+and the agent brings the owner a short list to confirm, one decision per group.
+A real delete, from the bin or anywhere, happens only after the owner confirms
+in their own words, recorded in
+[`docs/coordination/deletion-consent.json`](../../docs/coordination/deletion-consent.json).
+No agent performs that delete on its own initiative. Until the owner answers,
+the content stays in the bin; silence is not consent.
+
+This is qou's instance of two platform skills, which say the same and win
+where they differ: cat-harness `kg-core/fsh-guts` (*"Delete means relocate"*;
+actual deletion *"only on explicit confirmation from the owner"*) and
+`conduct-core/deletion-requires-confirmation`. Flushing the bin is the
+*"only truly irreversible delete"* (cat-harness `kg-core/flushable-containers`).
+
 ## How to retire content
 
 ```bash
