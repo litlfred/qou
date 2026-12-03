@@ -23,6 +23,10 @@ members = [
   "crates/qou-gg-eval",
   "crates/qou-values",
   "crates/qou-visualizer-core",
+  "crates/qou-modular",
+  "crates/qou-scene",
+  "crates/qou-shaders",
+  "crates/qou-tower",
 ]
 default-members = [
   "crates/borromean-recurrence-crt",
@@ -33,6 +37,10 @@ default-members = [
   "crates/qou-gg-core",
   "crates/qou-gg-eval",
   "crates/qou-visualizer-core",
+  "crates/qou-modular",
+  "crates/qou-scene",
+  "crates/qou-shaders",
+  "crates/qou-tower",
 ]
 # Target-specific FFI bindings (wasm-pack --no-default-features / panic=abort,
 # napi-rs Node addon, UniFFI Kotlin/Swift bindgen, R extendr subcrate) are built
