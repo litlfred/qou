@@ -42,9 +42,11 @@ recommended design (§5).
 |---|---|---|
 | [`simulators/hadron_fold_stepper.html`](../../simulators/hadron_fold_stepper.html) | β-decay folding word stepper, three.js r128 (WebGL) from a CDN, data pasted inline | First "fold steps" scene; already marks steps 7–12 dashed as Conditional on C-FW1 |
 | [`simulators/q_tetrahedra.html`](../../simulators/q_tetrahedra.html) | q-tetrahedra, fold ribbon, q-barycentric subdivision panel, SVG only | First q-tetrahedron and subdivision scenes; its palette is dataviz-validated |
-| [`simulators/qou_particle_network_visualizer.html`](../../simulators/qou_particle_network_visualizer.html), [`qou_double_slit_visualizer.html`](../../simulators/qou_double_slit_visualizer.html) | Mesh / network and double slit, 2D canvas | They `import('./pkg/qou_visualizer_wasm.js')`, but **no `pkg/` is committed and no workflow builds it**, so both silently fall back to a JavaScript port. The WebAssembly path exists but has never shipped. |
-| [`crates/qou-visualizer-core`](../../crates/qou-visualizer-core) | Pure Rust, no unsafe, no mandatory dependencies; network, double slit, integrators | The natural seed of the engine core |
-| [`crates/qou-visualizer-wasm`](../../crates/qou-visualizer-wasm) | `wasm-bindgen` wrapper of the above, JSON strings and `Vec<f64>` across the boundary | Seed of the browser binding; needs typed buffers instead of JSON for 60 fps |
+| [`simulators/qou_ring_mesh.html`](../../simulators/qou_ring_mesh.html) | Ring Mesh Stepper: mesh, network, double slit and braid reconnection, 2D canvas, loads `pkg-mesh/` | First scene to port to the engine; its numbers are ring residues, so it already obeys the exact-layer rule |
+| [`crates/qou-mesh`](../../crates/qou-mesh) | One library for the mesh and double-slit simulators, generic over `RingScalar` (`ZMod`, ℤ, ℚ); no floating point and no measured constant; each function that computes a Lean definition carries a `lean-ref:` tag | **The engine core's exact layer** for meshes, networks, step rules, facet weights and the fold ribbon (braid words with PR #11130) |
+| [`crates/qou-mesh-wasm`](../../crates/qou-mesh-wasm) | `wasm-bindgen` wrapper of `qou-mesh`; residues cross as integers in `0..N` | Seed of the browser binding; the per-frame path still needs typed buffers instead of JSON |
+| [`crates/qou-scene`](../../crates/qou-scene), [`crates/qou-shaders`](../../crates/qou-shaders) | Skeletons for §3.1 (scene types, schema, status validator) and §3.3 (shared WGSL with CPU twins, including a mod-p sweep step) | Stage 1 and the start of Stage 4 |
+| `qou-visualizer-core`, `qou-visualizer-wasm` (retired by PR #11130, in `fsh-guts/deprecated/visualizer/`) | Float network, double slit and Verlet integrators | No longer the seed; restorable if a float reference is ever wanted |
 | [`crates/hecke-engine-wasm`](../../crates/hecke-engine-wasm) | Exact-rational Hecke functions in WebAssembly (`[n]_q`, partitions, LR coefficients) | Proof that the exact arithmetic already compiles to WebAssembly without GMP/MPFR |
 | [`computations/knots/beta-final-fold.json`](../../computations/knots/beta-final-fold.json) | The β-decay folding word | First real input in the scene format |
 | Thread *Tie API schemas to Lean definitions* (issue #11069, PR #11070) | Checker tying API/schema names to Lean declarations | The scene schema's `lean` field must pass that checker |
@@ -151,7 +153,7 @@ Split into two layers inside one crate family:
 | Fold-step algebra, word reduction, closure components | CPU, exact | Small, must be exact |
 | Subdivision weights to depth k | CPU, exact, cached per depth | Small table (one weight per sub-cell pattern), exact |
 | Subdivision geometry to depth k (vertex positions) | GPU compute | Grows like 3^k or 6^k per face; embarrassingly parallel |
-| Mesh dynamics (relaxation, Verlet steps, Yukawa bonds) | GPU compute for large meshes, CPU below a threshold | Approximate physics, drawn only; matches `qou-visualizer-core` integrators |
+| Mesh dynamics (the `qou-mesh` step rules, Laplacian, quantum pressure) | GPU compute mod p in u32 for large meshes, CPU below a threshold | Exact in `Z/NZ`, so GPU and CPU agree bit for bit; the CPU twin is `qou-mesh` itself. The step rules are Readings, drawn only |
 | Tubes for strands, ribbons, dashes, hatching | GPU render (instanced) | Pure drawing |
 | Labels, legends, the text mirror | DOM (browser) / egui (native) | Accessibility and crisp text |
 
@@ -231,7 +233,7 @@ dataviz skill runs on the token file in CI.
 
 **Recommendation (my judgement):** B. It gives GPU compute and identical
 maths in browser and native, keeps the accessible DOM controls the owner needs,
-and reuses the two existing WebAssembly crates. A remains reachable later: the
+and reuses the existing WebAssembly crates (now `qou-mesh-wasm` and `hecke-engine-wasm`). A remains reachable later: the
 core and shaders are already Rust/WGSL, so only the shell would move.
 
 **If nothing is decided:** nothing is built; the existing simulators stay as
@@ -254,7 +256,7 @@ try to load) is useful under every option.
         │ queue.writeBuffer(view of the shared memory)  ▶ GPU buffers
 ```
 
-- **Build.** `wasm-bindgen` (already used by both existing crates), with the
+- **Build.** `wasm-bindgen` (already used by `qou-mesh-wasm` and `hecke-engine-wasm`), with the
   release profile already in `hecke-engine-wasm` (size-optimised, LTO,
   `panic = abort`). Typed exports via `wasm-bindgen` + TypeScript `.d.ts`; no
   JSON strings in the per-frame path (JSON stays for the scene file and
@@ -316,11 +318,11 @@ try to load) is useful under every option.
 
 | Stage | Deliverable | Done when | Main risk |
 |---|---|---|---|
-| 0 | Ship the existing WebAssembly: build `qou-visualizer-wasm` in a dispatchable workflow and publish `pkg/` | The network and double-slit pages show "WASM" instead of the fallback badge | Build tooling drift (wasm-opt issue noted in `hecke-engine-wasm`) |
+| 0 | Ship the existing WebAssembly: build `qou-visualizer-wasm` in a dispatchable workflow and publish `pkg/` | **Done (PR #11110), then superseded:** PR #11130 retires that crate and its pages; `qou-mesh-wasm` already ships as `simulators/pkg-mesh/` | — |
 | 1 | `qou-scene/v1` schema + validator, status rules, Lean-name check; β-decay word and one q-tetrahedron as example scenes | Validator passes on the examples and rejects the failure cases | Schema overlaps the API thread; coordinate with issue #11069 |
-| 2 | Engine core crate: exact layer for folding words and q-barycentric subdivision, realisation layer, golden-file tests native + WebAssembly | Bit-identical exact outputs in both targets | Big-integer speed in WebAssembly at deep k |
+| 2 | Engine core on `qou-mesh`: extend its exact layer with folding words and q-barycentric subdivision (it already has facet weights and the fold ribbon; braid words arrive with PR #11130), realisation layer, golden-file tests native + WebAssembly | Bit-identical exact outputs in both targets | Big-integer speed in WebAssembly at deep k |
 | 3 | Browser renderer (WebGPU) with accessible shell and text mirror; ports the fold stepper and q-tetrahedra scenes | Both pages run on WebGPU with SVG fallback; accessibility tests pass | WebGPU availability on the owner's devices |
-| 4 | GPU compute: subdivision to depth k, mesh dynamics; port the network simulator | 60 fps at the budget on a Chromebook-class GPU; CPU and GPU kernels agree | Performance on integrated GPUs |
+| 4 | GPU compute: subdivision to depth k, `qou-mesh` step rules mod p; port the Ring Mesh Stepper | 60 fps at the budget on a Chromebook-class GPU; CPU and GPU kernels agree | Performance on integrated GPUs |
 | 5 | Native `wgpu` viewer sharing core and shaders; image-diff browser vs native | Scene set renders the same within tolerance | Keeping two shells in step |
 | 6 | Tower graphs, knot operators, collision storyboards (fold, squash, unfold) | Each new kind lands as a scene kind with golden tests | Needs ruled words and statements the corpus does not yet have (e.g. the unfolding step); those stay Drawn only or Conditional |
 
@@ -344,6 +346,17 @@ try to load) is useful under every option.
 
 The owner chose **B** on 2026-12-03 (card relayed by the coordinator,
 ~21:45Z). Stage 0 starts now.
+
+**Update (2026-12-03, ~23:30Z): the engine core is based on `qou-mesh`.**
+PR #11130 retires `qou-visualizer-core`, `qou-visualizer-wasm` and the two
+pages that loaded them to `fsh-guts/deprecated/visualizer/` (owner's choice
+on two decision cards; restorable). The engine's starting point is now
+[`crates/qou-mesh`](../../crates/qou-mesh) with its binding
+[`crates/qou-mesh-wasm`](../../crates/qou-mesh-wasm), plus the skeletons
+[`crates/qou-scene`](../../crates/qou-scene) and
+[`crates/qou-shaders`](../../crates/qou-shaders) (issue #11112). §2, §3.3,
+§4, §5, §7 and §10 are updated to match. Stage 0 (PR #11110) shipped and is
+superseded by that retirement.
 
 ## 10. Putting other compute on the GPU
 
@@ -397,7 +410,7 @@ pre-registered benchmark before anyone relies on it.
 | **Markov-trace products, seminormal / Wedderburn blocks** (`seminormal_*`, `tr_m_*`) | Exact in ℚ(q) or 60+ digits | Many small dense matrix products, one per partition block and word: batched small matmuls mod p, or f64 | MPFR seminormal path as now; exact gate | **Good** when there are thousands of blocks; poor for a single small n | Moderate (5–20×) for big batches; low risk under route 1 |
 | **Gröbner basis / normal forms** (`gb_nf_reducer`, the TL₁₆ ¹⁴C state) | Exact | (a) Computing a basis (Buchberger) is sequential and branchy: **poor fit**. (b) The F4 variant turns steps into large sparse matrix row-reductions mod p: a known but hard GPU target. (c) Reducing *many* elements against a *fixed* basis is independent per element: fits a GPU mod p | All basis computation stays on the CPU; reconstruction and exact re-check of each normal form | **Poor** for (a), **hard** for (b), **fair** for (c) | Little gain for (a); (b) is a research project with high risk; (c) helps only if a computation needs very many normal forms. Recommend: do not port Gröbner basis computation |
 | **SDP / LP solves** (Clarabel, `qou-clarabel`, MPFR cones) | Certificates must be exact; solutions to 50–80 digits | The standard 64-bit solver's cost is factorising one large sparse system per iteration; GPU versions of this solver family exist for CUDA (for example the Julia CuClarabel work), not for WebGPU. Use a 64-bit GPU solve to find the **warm start and active set** | Arbitrary-precision Clarabel (the litlfred fork) started from that warm start, then the exact dual-certificate and PSD checks (`sdp_verifier`, `sturm_psd`) | **Fair** for the 64-bit stage, native CUDA only | The owner's reading is right: the arbitrary-precision solver cannot go on the GPU, the 64-bit one can. Gain: fewer MPFR iterations, plausibly 2–5× end to end on large SDPs. Risk: CUDA dependency, and none of this is in the browser |
-| **Mesh dynamics, subdivision geometry, particle networks** (`qou-visualizer-core`) | None: drawn only | Everything: per-vertex forces, Verlet steps, subdivision expansion | CPU reference kernel for tests only | **Excellent** | Large (100× for big meshes); low risk; part of the engine plan (§3.3) |
+| **Mesh dynamics, subdivision geometry, particle networks** (`qou-mesh`) | Exact in `Z/NZ`; drawn only | Everything: per-vertex step rules mod p, Laplacian sweeps, subdivision expansion | `qou-mesh` on the CPU as the bit-exact oracle | **Excellent** | Large (100× for big meshes); low risk; part of the engine plan (§3.3) |
 | **Habiro / colored-Jones towers, recurrence fits** (`borromean-recurrence-crt`) | Exact | Evaluating the tower mod p at many sample points; batched modular row reduction | CRT, rational reconstruction and exact annihilation check, as now | **Good** | Already structured as one process per prime; the GPU could run all primes and samples at once. Moderate gain, low risk |
 | **High-precision values** (`qou-values`, 80 digits) | 80 digits | Nothing useful: the work is few, deep MPFR operations | All of it | **None** | Leave on the CPU |
 
