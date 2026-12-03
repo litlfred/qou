@@ -112,3 +112,26 @@ length; only c-free ratios come out. (Q2) V1: on these small clusters R_Q grows 
 A^{1/3}, so ρ_V1 overshoots the comparison. (Q3) V2: surface grounding screens the kernel, so ρ_V2
 undershoots the comparison. Both are reported against the same AME comparisons as E5/E7
 (¹⁴C/³H and the 7 mirror pairs). No candidate absolute c is adopted.
+
+## Addendum E9 (2026-12-03, written before E9 was computed): can the lattice spacing d be derived, and is Thomson placement forced?
+
+Owner picked "Try to derive the lattice spacing d" and "both" (the all-pairs test E7 was already done).
+
+**T1, placement.** The strong sector is isospin-blind (#10965). For a nucleus in an isospin
+eigenstate with a site-symmetric spatial part, the pair-charge expectation is the same for every
+site pair, ⟨Q_iQ_j⟩ = Z(Z−1)/(A(A−1)). So the isospin-symmetric reading of the lattice circuit is
+the **uniform average** E_unif = Z(Z−1)/(A(A−1)) · Σ_{i<j} K_ij, not the Thomson minimum. Thomson
+is forced only if the charge configuration is classical (a definite placement). Compute ρ(A) under
+the uniform average with the Watson kernel, against the same comparisons as E7 (7 mirror pairs) and
+¹⁴C/³H. Prediction: (T1a) Thomson is not forced by anything on record; (T1b) the uniform average
+falls with A like the ball (its median |ρ/ρ_cmp − 1| is closer to the ball's 11.6 % than to the
+Thomson 4.4 %).
+
+**T2, spacing.** The c-free ratios need no d; d only sets the absolute MeV. Report the d each
+lattice row needs to land ³H (a comparison-only number, not adopted) and compare it with a fixed
+list of framework lengths: λ̄_π = ħc/m_π; d_Bor = 8 G_q ħc/m_p (#10871); √2·d_Bor (#10871's
+Cook–Dallacasa sublattice); d_Bor·q₀² (#10871 with its postulated factor, already known post hoc).
+Also check the provenance of d_Bor: whether the factor 8 G_q and the choice of m_p are derived or
+selected. Prediction: (T2) none is forced; d stays a selection.
+
+**T3, pressure.** E8 gives the radius in bond units, so it cannot supply d (Q1). No new number.
