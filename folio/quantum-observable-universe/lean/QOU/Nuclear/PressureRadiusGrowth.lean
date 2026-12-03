@@ -30,6 +30,12 @@ small (`R_Q(3) = 1/√10` bond units), so this class is NOT a wiring candidate a
 growth statements (`radius_mono`, `coulomb_anti`) survive. The missing piece is a derived anchor
 between the lowest-mode radius `R_Q` and an rms radius.
 
+**Convention.** `energy` sums over ordered pairs. When every neighbour of `S` lies in `V`, `lam0`
+is therefore twice the lowest eigenvalue of `12 I − Adj` grounded off `S` (the probe's `λ₀`): at
+`A = 3`, `lam0 = 20` while the probe's `λ₀ = 10`. The monotonicity and the surface bound are
+unaffected, because `boundary` also counts ordered pairs. In `PressureCellRadius`, read `lam0` with
+this factor; `FccContinuumPressureRadius.FccBallBand` divides by 2 explicitly.
+
 Real numbers are used because `λ₀` is an infimum (archimedean side). No measured value appears.
 -/
 
