@@ -1,12 +1,12 @@
 ---
 # qou-kb8t
 title: S4 Simulator pages as declared assets
-status: todo
+status: in-progress
 type: feature
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:16Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-03T13:30:00Z
 parent: qou-n4r9
 ---
 
@@ -27,3 +27,9 @@ Owner hard rule: no math or physics content is changed. Every story ends with a 
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8167, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-03 — redone after #8167 was closed unmerged: PR #10909
+Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
+- qou.json now declares all 13 simulator pages (12 `simulators/*.html` plus `simulators/bach2013-double-slit-sim/index.html`) as `assets` with role `simulator`. check-declared-assets: 0 declared before, 13 declared with 0 findings after. check-asset-roles is unchanged.
+- Not invented: `sim:descent-rate-probe` and `sim:multi-level-jet-sum` (todo-html, pages never authored). `double_slit.html` and `empty.html` stay parked on fsh-guts.
+- Close when https://github.com/litlfred/qou/pull/10909 merges.

@@ -5,8 +5,8 @@ status: in-progress
 type: epic
 priority: high
 created_at: 2026-11-23T20:55:45Z
-updated_at: 2026-11-24T00:28:35Z
-parent: qou-hksc
+updated_at: 2026-12-03T14:00:00Z
+parent: qou-5vkl
 blocking:
     - qou-xip2
 ---
@@ -47,3 +47,8 @@ blocking:
   - `qou-z3k1`: `hadron_operations_closure` (`b67ed293ec6`), `cp_violation_spectral_form` (`237c6aab718`), and `cases-decide` rung (`d7bf4e59930`) landed; narrowed to `LevelSufficiency` + `mass_tower_coefficient_stratification` + Rule 13a 0-instance classes (`CPViolationSpectralForm`, `ConfinementLevel`, `LevelSufficient`).
   - `qou-6f4w`, `qou-kyst`, `qou-skgn`, `tmvac`: audited against `#9180..#9219` (`06253f4b4b4`, `e5e181fad21`, `9ce8d04d27a`, `70e23fed87a`, `fe4f1320214`) and narrowed to their exact 0-instance Rule 13a classes.
   - `qou-zqno`, `qou-wnm3`, `qou-da6d`: Pass 1 + Pass 3 (`35a56274abb`) landed; narrowed to `--offset 15..39` and `--offset 60..407` (`348` blocks).
+
+
+## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+Parent `qou-hksc` -> `qou-5vkl`. An epic's parent must be a milestone; the old parent `qou-hksc` is a session epic whose parent is the milestone `qou-5vkl`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.

@@ -5,8 +5,8 @@ status: in-progress
 type: epic
 priority: high
 created_at: 2026-11-23T20:55:49Z
-updated_at: 2026-11-24T03:35:26Z
-parent: qou-hksc
+updated_at: 2026-12-03T14:00:00Z
+parent: qou-5vkl
 blocking:
     - qou-xip2
 ---
@@ -35,3 +35,8 @@ blocking:
 - Enforce single-thread CPU caps (`LEAN_NUM_THREADS=1`, `nice -n 15`), zero float64 (`mpmath` >= 50-80 dps), and zero fitting.
 
 Batch 7 Q-Drain-7 complete on origin/claude/backlog-drain-batch7-20261123 (615959eeda2): Su3Su2U1Z6GroupAndCommutant.lean + HopfFramingAndHirzebruchDefect.lean + 80-dps witness staged.
+
+
+## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+Parent `qou-hksc` -> `qou-5vkl`. An epic's parent must be a milestone; the old parent `qou-hksc` is a session epic whose parent is the milestone `qou-5vkl`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.

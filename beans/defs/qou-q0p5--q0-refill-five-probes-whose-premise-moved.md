@@ -4,9 +4,9 @@ title: 'q0-anchor refill: five probes whose premise has moved — re-run as fail
 status: todo
 type: task
 priority: normal
-parent: qou-c20n
+parent: qou-k3er
 created_at: 2026-11-21T07:30:00Z
-updated_at: 2026-11-21T07:30:00Z
+updated_at: 2026-12-03T13:30:00Z
 ---
 
 Found while draining the q0-anchor refill ratchet (PR #8751, owner request
@@ -37,3 +37,7 @@ therefore NOT committed; the decision is the owner's.
 
 Default if nothing is decided: nothing changes; the ratchet keeps reporting
 these five.
+
+## 2026-12-03 — reparented qou-c20n -> qou-k3er (Stability migration sweep)
+Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
+Session epic `qou-c20n` is being closed. This item is an open owner decision on five probes (options 1/2/3; the default no-op is safe), so it moves to the computations/witnesses migration epic unchanged.

@@ -7,9 +7,16 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-26T10:38:18Z
-updated_at: 2026-10-04T15:46:38Z
+updated_at: 2026-12-03T13:30:00Z
 parent: qou-n4r9
 ---
 
 
 Former title (before 2026-10-04, when this became a story under a programme epic): EPIC: simulator pages — broken references, a duplicated tree, and no live config reader
+
+## 2026-12-03 — status re-measured (Stability migration sweep)
+Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
+- Broken references: all 11 pages referenced from `folio/**/*.ts` exist under `simulators/`. The only exceptions are the 2 todo-html stubs, which are declared absent and not broken.
+- Duplicated tree: gone. `qou-w3ju` was scrapped because the premise disappeared, and the platform checkout has no `simulators/` directory (checked today).
+- No live config reader: fixed. `qou-f50c` was closed on 2026-11-29: `readme-sections.ts:365` reads `simulators.dir`.
+- Declaring the pages as assets is `qou-kb8t` / PR #10909. **Close this story when #10909 merges.**

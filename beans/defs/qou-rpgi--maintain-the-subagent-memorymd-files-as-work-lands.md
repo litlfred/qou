@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T10:24:44Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-12-03T13:40:00Z
 parent: qou-nu9d
 ---
 
@@ -190,3 +190,8 @@ back in full — so the instruction lives there too.
 Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.
 
 - Ongoing by nature. This session added TRAP entries to `merge-coordinator/` and `compute-precision-auditor/MEMORY.md` on branch `claude/agent-ops-traps-2026-11-21` (PR pending owner approval).
+
+
+## 2026-12-03 — caps re-measured (session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+`wc -l .claude/agent-memory/*/MEMORY.md` on main `7d3442341`: compute-precision-auditor **846**, lean-verifier **837**, corpus-grepper **353**, convention-auditor **268**, merge-coordinator **198**. Four of five are over the 200-line convention, two by about 4x (they were 237 and 374 on 2026-09-03). Nothing is injected (AGENTS.md), so nothing is truncated, but an agent told to read MEMORY.md first now reads 800+ lines. Splitting them into sibling files, as `producer-health.md` does, is the next honest step; not done here (it rewrites another arc's records). Stays `todo` (standing obligation).

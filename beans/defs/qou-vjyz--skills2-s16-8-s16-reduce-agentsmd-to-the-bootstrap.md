@@ -8,7 +8,7 @@ tags:
     - migration
     - skills2
 created_at: 2026-10-04T16:35:53Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-12-03T13:30:00Z
 parent: qou-7vh1
 ---
 
@@ -24,3 +24,8 @@ Owner hard rule: no math or physics content is changed. Done-when must include t
 Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.
 
 - Measured: `AGENTS.md` is **6,413** lines today (target ≤150). Depends on S11–S15, none landed. Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.
+
+## 2026-12-03 — re-measured: the size target is met; the done-when is not yet verified
+Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
+- `AGENTS.md` on main is **105 lines** (it was 6,413 on 2026-11-21). The break-up landed in #10342, and §5 of AGENTS.md maps every old section to its new skill.
+- Not verified here: that each of the 101 rows of `SKILLS2_agents_sections.tsv` resolves, and that the STALE removals are owner-confirmed. Recommendation: one agent pass checks the TSV against AGENTS.md §5, then the owner closes this. Until then the default is that it stays todo and nothing breaks.

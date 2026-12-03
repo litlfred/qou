@@ -5,7 +5,7 @@ status: in-progress
 type: epic
 priority: normal
 created_at: 2026-11-23T21:14:50Z
-updated_at: 2026-11-28T17:23:42Z
+updated_at: 2026-12-03T13:30:00Z
 parent: qou-5vkl
 ---
 
@@ -24,3 +24,7 @@ The owner asked directly (2026-11-24, "2y 3y 4y" and follow-ups) for the site la
 
 ## 2026-11-24 — fence crossed again on an owner ruling (litlfred/qou#9396)
 Owner ruling 2026-11-24, "1 qou is platform later" (recorded in docs/coordination/owner-rulings.md). PR #9396 makes qou a platform layer as dth-hrh is: index.config.json (site.landing "qou") + index.lock.json mounting the layers at the root, workspaces package.json, and the site built by cat-harness-tools build-instance-site.ts (Documents landing with the LHS navbar, papers at en/<slug>/, LaTeX PDF and Word as export links). It edits the fenced build-site.sh and publish-main-local.sh (both now run the platform route) and replaces #9383's build-site-landing.py with scripts/site-extras.py; README.md, CONTRIBUTING.md, CONTRIBUTORS.md and the authors' note are NOT touched. The owner ruled this directly, so the fence is crossed knowingly. #9383 is superseded (its commits are rebased into #9396); closing it is the owner's call. No gh-pages deploy was run.
+
+## 2026-12-03 — status check: NOT done; owner-deferred (Stability migration sweep)
+Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
+w478 and zo8u are completed. 1o0d and hdgf are drafts marked '[DEFERRED per owner]', and vluq (split into qou + qou-private) is todo. Stays open until the owner un-defers public release.

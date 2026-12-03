@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T04:05:58Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-03T13:45:00Z
 parent: qou-trd0
 ---
 
@@ -76,3 +76,8 @@ entirely unreported), then qbeta (29), then the rest.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8403, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+## 2026-12-03 — re-measured (session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+`python3 computations/audits/retired_pin_live_code_audit.py --selftest` 8/8; then `... computations tools scripts` on main `7d3442341`: 180 files contain the string, **60 in live code: COMPUTE 29, UNCLEAR 2, REFERENCE 29** (was COMPUTE 83 / UNCLEAR 2 / REFERENCE 12). COMPUTE by directory: computations 10, audits 8, substrate 6, habiro 2, hecke 1, markov 1, qou_substrate 1; **qbeta 0** (was 29). UNCLEAR: `markov/markov_identity_symbolic_probe.py`, `qbeta/qbeta_d_n1_factor_bar_midpoint_probe.py`. Not drained here: each site changes the number a producer computes, so it is per-file and not hygiene. Stays `todo`.

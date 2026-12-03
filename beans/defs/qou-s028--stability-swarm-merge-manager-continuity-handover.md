@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-12-02T06:41:06Z
+updated_at: 2026-12-03T13:30:00Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -362,3 +362,9 @@ Handover update (2026-12-01T19:46:51Z, Merge Steward S05 post-quota-reset): Resu
 - **[56] `PR #10843`** (`653da60476a9`, `merge`): Ito–Terwilliger $\boxtimes_q$, Leonard self-duality & 85-dps $K_4$ probe (`QTetrahedronAlgebraBridge.lean` `0 sorry`, `0` $\mathbb{R}/\mathbb{C}$).
 - **[57] `PR #10844`** (`e60ef7ad144c`, `rebase`): switched `tool-defs/index.ts` to `@litlfred/cat-harness-tools/schemas/tools/*.js` (`281` tools under nested `/fa/qou/` for `Site publish -> publish / qa`) and eliminated `\llbracket/\rrbracket` undefined control sequences for `Paper PDF` (`5/5` Folio papers).
 - **Corpus Gates on `origin/main` (`e60ef7ad144c1cd332073394b4ffcd397b4566f9`):** `transcendental-boundary-audit.py --check` `outside boundary: 0 (baseline 0)`, `generate-accuracy-scorecard.py --check` `PASS` (`26` witnesses, `41` epistemic rows), `gen-block-jsonld.sh --check` `PASS` (`4,387` siblings), `gen-lean-blocks-shadow.py --check` `PASS` (`QOUBlocks: 930`).
+
+## 2026-12-03 — mechanical children swept (Stability migration sweep)
+Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
+- Closed with evidence: `qou-cmii` (#9401, #9404 merged), `qou-ssf9` (trace done; residuals split to `qou-kvs7`).
+- `qou-mba8` is not mechanical and not ready. It is blocked_by `qou-qzvs` (still in-progress), it changes annex prose, and the owner's choice of structure is needed. The options brief exists on branch `claude/annex-mba-consolidation-options-20261123` (196f34d7152) with no PR. Recommendation: put that brief in front of the owner once qzvs lands.
+- Skipped as instructed (math or taken): slfm, pa4q, 2k68, rf43, zspc.

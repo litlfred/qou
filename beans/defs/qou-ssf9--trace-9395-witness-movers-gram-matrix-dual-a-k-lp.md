@@ -1,13 +1,13 @@
 ---
 # qou-ssf9
 title: 'Trace #9395 witness movers: gram-matrix-dual, a-K LP dual, unified-low-isotope, atom-level tower'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-24T21:01:22Z
-updated_at: 2026-11-29T10:24:12Z
+updated_at: 2026-12-03T13:30:00Z
 parent: qou-s028
 ---
 
@@ -39,3 +39,8 @@ Owner ruling card 3 / answer "1 intervals" implemented on branch `claude/ak-lp-d
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-03 — closed: trace complete, all four movers explained (Stability migration sweep)
+Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
+- Evidence: the trace is posted on #9395 (comment 7144386562). Every ruling it raised is applied and merged: #9401 (eigvalsh), #9404 (§1 'non-degenerate' plus the positivity sentence), #9420 (exact dual face) and #9438 (intervals). All four PRs were re-checked as `merged=true` via the GitHub API today.
+- The two residuals (He-4 chi-cache at 50 dps, and the LP re-pose on the two-row quotient) move to `qou-kvs7`, so they stay visible after this trace bean closes.

@@ -7,8 +7,8 @@ priority: normal
 tags:
     - needs-owner
 created_at: 2026-11-27T18:05:00Z
-updated_at: 2026-11-29T10:25:47Z
-parent: qou-innq
+updated_at: 2026-12-03T14:00:00Z
+parent: qou-a3n3
 ---
 
 After the owner weakened property 3 of `thm:q-ns-wellposedness` (2026-11-27, card "Weaken decay clause, keep Part A"), the modal law in `QNsWellposednessContext` reads `d/dt|v̂_k| ≤ −ν_q[k]_q²|v̂_k| + T_k` with `T_k` free data.
@@ -49,3 +49,8 @@ Stays open (rule 13a): its subject is an open conjecture.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+Parent `qou-innq` -> `qou-a3n3`. The old parent `qou-innq` is a task; its parent `qou-a3n3` is the nearest epic. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.

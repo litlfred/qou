@@ -7,8 +7,8 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:30:00Z
-updated_at: 2026-11-27T14:18:26Z
-parent: qou-hksc
+updated_at: 2026-12-03T14:00:00Z
+parent: qou-5vkl
 blocked_by:
     - qou-qzvs
     - qou-udad
@@ -52,3 +52,8 @@ Audit and consolidate QOU's currently fragmented **14 back-matter appendices (`3
      6. **Residual & Pulls** ($\Delta = O_{\mathrm{pred}} - O_{\mathrm{exp}}$, relative ppm/ppb, $\Delta/\sigma_{\mathrm{exp}}$, and combined pull $\Delta/\sqrt{\sigma_{\mathrm{pred}}^2 + \sigma_{\mathrm{exp}}^2}$).
 
 14-appendix inventory (332 blocks) & error-propagation options brief completed on origin/claude/annex-mba-consolidation-options-20261123 (196f34d7152).
+
+
+## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+Parent `qou-hksc` -> `qou-5vkl`. An epic's parent must be a milestone; the old parent `qou-hksc` is a session epic whose parent is the milestone `qou-5vkl`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.

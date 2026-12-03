@@ -5,7 +5,8 @@ status: todo
 type: bug
 priority: normal
 created_at: 2026-12-01T09:55:01Z
-updated_at: 2026-12-01T09:55:01Z
+updated_at: 2026-12-03T14:00:00Z
+parent: qou-trd0
 ---
 
 Found 2026-12-01 by F12 (epic qou-mfx2, PR #10635), reported to the M_tower lead, filed on the lead's ask.
@@ -29,3 +30,8 @@ Set LEAN_PATH by hand from `$LEANDIR/.lake/build/lib/lean` plus
 Also glob `$LEANDIR/.lake/packages/*/.lake/build/lib/lean` (dedup). Check `scripts/lean-direct-env.sh`
 and the sweep scripts for the same assumption. Measure before fixing which tree the session-start
 restore populates (root vs paper), since that decides which glob is primary.
+
+
+## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+Parent `(none)` -> `qou-trd0`. It was an orphan; it is a defect in a Lean verification helper, which is QA-gate integrity (`qou-trd0`). Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.

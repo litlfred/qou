@@ -9,7 +9,7 @@ tags:
     - leannodes
     - needs-owner
 created_at: 2026-10-04T16:35:47Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-12-03T13:30:00Z
 parent: qou-ahxm
 ---
 
@@ -32,3 +32,7 @@ Owner hard rule: no math or physics content is changed. Done-when must include t
 Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.
 
 - Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.
+
+## 2026-12-03 — the tooling gap noted above is closed
+Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
+- `grep -c 'content/'` gives 0 in lean-content-sweep.sh, lean-library-sweep.py and lean-restore-gap-oleans.sh. The single hit in lean-shadow-verify.sh is a comment (line 180). The L3 baseline itself still needs a full build, which is a resource-heavy story.

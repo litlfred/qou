@@ -1,11 +1,11 @@
 ---
 # qou-cmii
 title: 'run_pipeline false staleness: q0 digit-length compare and _path_bridge drift'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-24T21:01:22Z
-updated_at: 2026-11-29T10:23:43Z
+updated_at: 2026-12-03T13:30:00Z
 parent: qou-s028
 ---
 
@@ -20,3 +20,9 @@ A witness-less dependency propagates only if its last commit is newer than the d
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-03 — closed: both halves landed (Stability migration sweep)
+Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
+- (1) q0 width artifact: on origin/main, `computations/substrate/witness_constant_staleness.py:101-136` holds the one-ulp / live-ulp tolerance (PR #9401, merged).
+- (2) Witness-less dependency rule: on origin/main, `computations/run_pipeline.py:289-367` (`_module_last_commit`, the computedAt comparison) implements the owner ruling of 2026-11-25 'Change it' (PR #9404, merged; owner-rulings.md row 221).
+- The leftover choice for the remaining 457 `_path_bridge` flags (A leave / B accepted-change list / C call-graph narrowing) was framed on #9404 with A as the default and the recommendation. Nobody has ruled, so A is in force and needs no work. Reopen only if the owner picks B or C.

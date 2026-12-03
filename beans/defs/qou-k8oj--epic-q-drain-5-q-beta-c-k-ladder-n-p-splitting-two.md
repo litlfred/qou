@@ -7,8 +7,8 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:55:47Z
-updated_at: 2026-11-27T14:18:36Z
-parent: qou-hksc
+updated_at: 2026-12-03T14:00:00Z
+parent: qou-5vkl
 blocking:
     - qou-xip2
 ---
@@ -36,3 +36,8 @@ blocking:
 - Claim individual child beans via `beans update <bean-id> --status in-progress --body-append "Claimed by <branch> (YYYY-MM-DD)"`.
 - Never mark a bean `completed` while an uninstantiated conjecture `class` or explicit `stays open` item remains (AGENTS.md Rule 13a).
 - Enforce single-thread CPU caps (`LEAN_NUM_THREADS=1`, `nice -n 15`), zero float64 (`mpmath` >= 50-80 dps), and zero fitting.
+
+
+## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+Parent `qou-hksc` -> `qou-5vkl`. An epic's parent must be a milestone; the old parent `qou-hksc` is a session epic whose parent is the milestone `qou-5vkl`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.

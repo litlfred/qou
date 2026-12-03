@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-13T09:03:15Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-03T13:45:00Z
 parent: qou-trd0
 ---
 
@@ -66,3 +66,8 @@ sparse advantage), `qou-q2q7` (where the tax was paid), `qou-z3q9` (the stamp).
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8396, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-09-13: "docs(qou-q2q7,qou-za3q,qou-bimg): close the naming half, tick three sibling-done items, open the perf bean"). The work may be partly or fully done. Read the bean before you close it.
+
+
+## 2026-12-03 — checked whether the "closing word" commit finished it (session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+It did not. On main `7d3442341`, `computations/deltalambda/triton_magnus_omega2_sign_probe.py` never calls `pairing_for_word`; it carries a far-commutativity shortcut ported from the sparse probe (line 278) but still aggregates densely. The 2026-09-13 commit closed the naming half only. Not done here: verifying the swap needs one ~40 min dense run plus a field-by-field witness comparison. Stays `todo`.

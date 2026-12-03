@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-26T17:56:12Z
-updated_at: 2026-10-04T15:15:33Z
+updated_at: 2026-12-03T13:40:00Z
 parent: qou-5vkl
 ---
 
@@ -104,3 +104,14 @@ in the prose to say which. Nothing breaks loudly — which is the problem.
 `qou-cite` covers the bibliography half of the owner's message (`manuscript` is not a
 held entry while ~3.8k Lean `-- Ref:` sites cite it). Keep them separate: one is about
 numbers substituting from witnesses, the other about keys resolving to references.
+
+
+## 2026-12-03 — re-measured (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+Measured by importing `folio/values/registry.ts` (`WITNESSED_VALUES`) with bun on main `7d3442341`, not by grep. The file moved from `content/values/` to `folio/values/`.
+
+- **Substitution (option 1): resolved on main.** 103 entries over 18 witness files; every `witnessFile` exists and every dotted `witnessPath` resolves to a value. `inv_alpha` now reads `computations/alpha-em-4pi-fixed-point-solve.witness.json` at `data.CODATA_alpha_inv` (re-pointed 2026-09-26) and keeps `needsReview: true` because the canonical α_em witness is still not identified.
+- **Alignment (option 2): resolved on main.** `c_q`, `eta_q`, `chi_q`, `d_H` and `rho_q` are no longer registry entries, and no `:val[...]` / `:leanval[...]` site in `folio/` names an unregistered value (37 distinct names used; the only non-match is the docstring placeholder `name`). `inv_alpha` is the only `needsReview` entry.
+- **Coexistence (option 3): still open, owner's call.** `q-pinning-50-digit.witness.json` carries 14 of 103 entries (14 %, was 19 of 68 = 28 %); `master-atlas-80dps.witness.json` now carries 40. The registry key is still one `name` -> one `witnessFile`, so a two-pin quantity cannot be expressed. Children `qou-h59j` (deliverable 3) and `qou-t0fc` wait on the owner ask on #8526.
+
+Stays `todo`: option 3 is open.

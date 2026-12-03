@@ -5,8 +5,8 @@ status: todo
 type: task
 priority: high
 created_at: 2026-11-27T22:16:00Z
-updated_at: 2026-11-27T22:16:00Z
-parent: qou-91w7
+updated_at: 2026-12-03T14:00:00Z
+parent: qou-wxhi
 ---
 
 OWNER CARD 2026-11-27 22:15Z (thread "Derive the electron's categorical weight"): "Keep q0, open a tension bean". q0 is unchanged.
@@ -25,3 +25,8 @@ So the current q0 and the derived electron weight cannot both hold without alpha
 
 OPEN: find the derived reason (if any) that the carrier coefficient is Vol and not Vol/w_e(1) = Vol/3, or a second derived factor in the mass chart that cancels w_e. No fitting: do not divide by the writhe or pick a factor to restore alpha_EM or m_mu.
 Related: qou-6gf9, #9718 (log chart, merged), #9725 (wiring, merged), #9692 (Vol/3 finding).
+
+
+## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+Parent `qou-91w7` -> `qou-wxhi`. The old parent `qou-91w7` is a task; its parent `qou-wxhi` is the nearest epic. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.

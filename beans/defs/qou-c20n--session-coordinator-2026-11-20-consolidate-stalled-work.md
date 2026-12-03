@@ -1,11 +1,11 @@
 ---
 # qou-c20n
 title: 'Session: coordinator 2026-11-20 — consolidate stalled work'
-status: in-progress
+status: completed
 type: epic
 priority: high
 created_at: 2026-11-20T07:20:00Z
-updated_at: 2026-11-28T17:23:42Z
+updated_at: 2026-12-03T13:30:00Z
 parent: qou-5vkl
 ---
 
@@ -25,3 +25,7 @@ Rebase-merged with verify-merge-replay clean: #8528 d405d5e3, #8538 031db0c0, #8
 
 ## 2026-11-20 ~15:25 — owner rulings on the W8 / W11 / W14 asks; #8555 merged; W8b / W11b / W14b dispatched
 Rulings (#8526 comment 7041693067): W11: retarget cor:quantum-dilogarithm and demote the two mass propositions; W8: (a) demote terms-2-6, (b) algebraic quantum volume to convention D with a β-independent c carried as a hypothesis; W14: options 2, 1, 5, 3+4 in that order. #8555 (topological-mass split) was cherry-picked onto main and merged as bf22f974; replay clean, content sweep 0 RED. Follow-up sessions start 15:30 with notifications off.
+
+## 2026-12-03 — closed (Stability migration sweep)
+Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
+Every child is completed or scrapped except two. Those two were moved to live epics, not left behind: `qou-ag7m` (base lake-cache reseed) -> `qou-ahxm`, and `qou-q0p5` (owner decision on 5 probes) -> `qou-k3er`. The coordinator session's workstreams W1-W14 have all reported (see the entries above). Reopen if the owner wants the two children kept under this session.

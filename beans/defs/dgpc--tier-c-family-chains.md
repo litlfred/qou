@@ -7,8 +7,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-18T21:00:00Z
-updated_at: 2026-11-29T10:23:45Z
-parent: qou-5vkl
+updated_at: 2026-12-03T13:30:00Z
+parent: dgap
 ---
 
 Parent dgap. 66 witnesses across producers that emit MORE THAN ONE witness. The audit matches
@@ -220,3 +220,8 @@ Was in-progress with no bean update since 2026-09-05 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-03 — re-parented (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+Parent `qou-5vkl` -> `dgap`. This bean's own body says "Parent dgap", and `dgap` (the derivation-chain drain feature) is its tier programme; a task under a feature is a legal parent. No content change.

@@ -7,8 +7,8 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:55:45Z
-updated_at: 2026-11-27T14:18:14Z
-parent: qou-hksc
+updated_at: 2026-12-03T14:00:00Z
+parent: qou-5vkl
 blocking:
     - qou-xip2
 ---
@@ -42,3 +42,8 @@ blocking:
 Audited all 13 child beans against `origin/main` (`e330ab6aa04`) and `docs/coordination/owner-rulings.md` (strictly enforcing Rule 13a):
 - **Completed (1/13):** `qou-j540` (100% landed via PR `#8048` `47627a8a27b` / `3a4601493f4` in `demand-stability.{ts,md}`).
 - **Narrowed & updated with exact `origin/main` provenance & applicability rescopes (12/13):** `qou-y7ek`, `qou-f64g`, `qou-ke35`, `qou-lz8f`, `qou-qrsp`, `qou-w3dm`, `qou-q0rf`, `qou-sogb`, `qou-5c64`, `qou-brkp`, `qou-jdrx` (rescoped against #8554/#8591/`qou-aemx` rulings), `qou-w1u2` (3/7 `scriptHash` in sync, 4/7 drifted + `add_upstream()` measured).
+
+
+## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+Parent `qou-hksc` -> `qou-5vkl`. An epic's parent must be a milestone; the old parent `qou-hksc` is a session epic whose parent is the milestone `qou-5vkl`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.

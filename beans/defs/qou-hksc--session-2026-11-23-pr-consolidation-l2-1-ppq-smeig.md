@@ -7,7 +7,7 @@ priority: critical
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:54:25Z
-updated_at: 2026-11-28T17:23:42Z
+updated_at: 2026-12-03T13:30:00Z
 parent: qou-5vkl
 ---
 
@@ -26,3 +26,7 @@ Top-level coordination milestone for the 2026-11-23 multi-agent campaign across 
 1. Run `beans list` or `beans show <id>` to inspect unclaimed `todo` tasks.
 2. Check `todo-manager.md` stalled-claim rules (>3h inactive backing branch) before taking over any `in-progress` item.
 3. Claim via `beans update <id> --status in-progress --body-append "Claimed by <branch> (YYYY-MM-DD)"` and push to `origin/cat/cat-harness/beans`.
+
+## 2026-12-03 — status check: NOT done (Stability migration sweep)
+Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
+6 children completed; 9 sub-epics in-progress (1scg, 7igi, anx0, i9q6, j79y, mr7s, qzvs, rp3g, xip2); 4 todo (c8sz, j50l, k8oj, qphb). Most are math drains, which are outside this sweep. Stays open.

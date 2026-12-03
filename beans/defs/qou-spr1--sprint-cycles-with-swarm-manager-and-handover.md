@@ -5,7 +5,8 @@ status: todo
 type: feature
 priority: high
 created_at: 2026-11-29T19:40:00Z
-updated_at: 2026-11-29T19:40:00Z
+updated_at: 2026-12-03T14:00:00Z
+parent: qou-nu9d
 related: [qou-s028]
 ---
 
@@ -25,3 +26,8 @@ Make the 2026-11-29 merge-train day a repeatable cycle:
 
 ## Done when
 A sprint-cycle process (BPMN or skill) exists with the four phases above, names the swarm-manager and merge-train roles, and one sprint has been run through it ending in a verified site + PDF build.
+
+
+## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+Parent `(none)` -> `qou-nu9d`. It was an orphan; sprint cycles, merge train and handover are agent operations (`qou-nu9d`). Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.

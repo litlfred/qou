@@ -5,8 +5,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-27T18:40:00Z
-updated_at: 2026-11-29T10:24:22Z
-parent: qou-pa7n
+updated_at: 2026-12-03T14:00:00Z
+parent: qou-a3n3
 ---
 
 Follow-up to qou-pa7n (PR #9537). Two results show Part A of `conj:regularity-breakdown` is false on every finite or two-dimensional model:
@@ -129,3 +129,8 @@ Not established: the link to nabla_q, any nonzero coupling, Part A. The bean sta
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+Parent `qou-pa7n` -> `qou-a3n3`. The old parent `qou-pa7n` is a task; walking up (`qou-innq`, task) reaches the epic `qou-a3n3`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.

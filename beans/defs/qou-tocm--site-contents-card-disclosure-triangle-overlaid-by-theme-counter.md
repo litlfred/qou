@@ -9,7 +9,8 @@ tags:
     - site
     - needs-platform-pr
 created_at: 2026-11-30T23:55:00Z
-updated_at: 2026-11-30T23:55:00Z
+updated_at: 2026-12-03T14:00:00Z
+parent: qou-5vkl
 ---
 
 Owner, 2026-11-30 (verbatim): "on the card table of contents it shows both the
@@ -38,3 +39,8 @@ needed, then a re-pin of core in qou.
 Reported by the front-matter sibling of the M_tower lead
 (session_01EucfRosd83tRSqn9uD9X2X); related qou PRs #10549 (introduction) and
 #10544 (abstract).
+
+
+## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+Parent `(none)` -> `qou-5vkl`. It was an orphan; it is a platform CSS bug, under the platform tooling milestone `qou-5vkl`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.

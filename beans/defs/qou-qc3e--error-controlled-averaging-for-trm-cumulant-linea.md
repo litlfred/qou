@@ -7,8 +7,8 @@ priority: normal
 tags:
     - qclt
 created_at: 2026-11-29T12:00:00Z
-updated_at: 2026-11-29T20:05:54Z
-parent: qou-e1uf
+updated_at: 2026-12-03T14:00:00Z
+parent: qou-dk7p
 ---
 
 Mirror of issue #10323 (owner pick A + B + D, "lean all you can", 2026-11-29). Branch claude/project-thread-z2x41a.
@@ -72,3 +72,8 @@ Lean gaps: conditional expectation on TLFin for (A); partition/Möbius formula f
 ## Update 2026-11-29 (C1 A–C in Lean)
 - Proved: M_pair (A), cum_pair (B), topWindow_eq_crossChain (C): W_{2k}(k) = (−1)^{k−1} β N_k. (QCltMarkovTopWindowMoment/Cumulant.lean)
 - Open: (D) N_k = k T_{2k−1}/2^{k−1} — paper proof is continuous (min-kernel); needs a discrete bijection/Entringer recursion. C2 not attempted.
+
+
+## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
+
+Parent `qou-e1uf` -> `qou-dk7p`. The old parent `qou-e1uf` is a task; its parent `qou-dk7p` is the nearest epic. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.
