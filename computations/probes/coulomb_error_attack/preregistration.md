@@ -74,3 +74,17 @@ Predict: none is forced by a derivation; c stays a selection.
 
 No fitting. AME/ENSDF values are comparisons only and enter no formula. mpmath throughout.
 Negatives are results. Nothing is wired; no content block changes.
+
+## Addendum E7 (2026-12-03, written before E7 was computed)
+
+Extension chosen while the owner's card was open (recommended option): the c-free test on every
+mirror pair of #10871 (A = 7, 11, 13, 15, 23, 27, 39), ρ(A) = ΔE_C(A) / ΔE_C(³H→³He), against
+ρ_cmp(A) = (AME mirror binding split at A) / (split at 3), comparison only.
+
+Not blind: #10871's witness already publishes its lattice mirror chain in absolute MeV at one
+d, so the lattice ratios follow from numbers on main. The shape-factor ratios (main, all-ball,
+p-shell for A ≤ 15) have not been computed for these pairs.
+
+Predictions: (P1) the lattice circuit has a smaller median |ρ/ρ_cmp − 1| than main's shape
+factor; (P2) main's ratios are all below comparison (main is high at A = 3 because of the q-Hankel
+f, which does not apply above A = 4); (P3) the p-shell rows sit between main and the lattice.
