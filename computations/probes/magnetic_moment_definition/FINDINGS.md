@@ -204,3 +204,34 @@ term the corpus fixes without a new constant has zero effect on the proton (and,
 argument, the neutron). μ_p/μ_n, g_A and the 5.2 % gap do not move. A two-body magnetic term that
 does move them must be a new operator with its own strength, which would need a derivation; none
 is attempted here.
+
+## 12. Follow-up E: chiral three-strand covariance (pre-registered, commit `b61d926fe`)
+
+Question (owner: "If we're expecting chiral then expect three strand"): the mirror action of
+test D fixes p, so it cannot move anything. The same-chirality action
+`T'_i = Ř_i^{spin} ⊗ Ř_i^{iso}` (i = 1, 2, three strands) does not fix p. Assignment fixed
+in advance: the axial row takes the chiral projection `E'(G)` (V − A), the magnetic row keeps
+the mirror one (`E(G) = G`). Probe `chiral_three_strand_probe.py`, `result_E.txt`,
+`chiral-three-strand.witness.json`, 16/16 structure checks.
+
+| | value at q0 |
+|---|---|
+| S' (chiral) | 1 exactly (prediction 1 holds) |
+| G_M (mirror) | 1.6858127 (= G, as in D) |
+| G_A' (chiral) | 0.7905418 |
+| G_M / G_A' | 2.1325 (needed 1.05223) |
+| g_A = G_A'·[3]/[2]² | 0.59504 (−53.3 %) |
+| secondary, both chiral: μ_p/μ_n | −2.4581 (−68.4 %) |
+
+Prediction 2 fails, and in an instructive way. The shift is not an O((q − 1)²) effect: the
+commutant on the weight (+1,+1) space drops from dimension 14 at q = 1 to 7 at every q ≠ 1,
+and the chiral G tends to **7/9**, not 5/3, as q → 1 (0.7777777778 at q^{1/2} = 1 + 10⁻⁶,
+post-hoc diagnostic). At q = 1 exactly the chiral and mirror actions coincide and G = 5/3.
+So the chiral projection has no classical limit: it is a different operator, not a deformation
+of the constituent one, and it removes more than half of G.
+
+Verdict (scope a): the chiral three-strand projection does not close the shared-G gap. With
+the preregistered assignment it overshoots (ratio 2.13 against 1.052) and takes g_A to −53 %;
+both-chiral breaks μ_p/μ_n. No coefficient was introduced and no second construction tried.
+A chiral two-body term with a classical limit would need an interpolation between the mirror
+and chiral actions, and its weight would be a new parameter.
