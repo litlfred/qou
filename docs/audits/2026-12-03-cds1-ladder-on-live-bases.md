@@ -39,12 +39,31 @@ For B1 to be reached, the N=1 phase would have to be imaginary:
 `0.05038` (corpus tail). No imaginary eigenphase is derived anywhere in the
 corpus.
 
-**Post-hoc, not evidence:** `β/|a_odd| = 0.980` and `β/|α_C| = 0.962`, where
-`a_odd` is the bar-parity-forced D phase. A 2 % near-coincidence is what a
-small number compared against three nearby phases produces. Choosing
-`α → i·a_odd` because of it would be selection against the target, and it
-still misses (it would leave about 0.02 % of the 0.12 %). Recorded only so
-that nobody rediscovers it and mistakes it for a lead.
+**Post-hoc, not evidence.** `β/|a_odd| = 0.980` and `β/|α_C| = 0.962`, where
+`a_odd = α_D − h²/4` is the bar-parity-forced D phase. Substituting each phase as
+an imaginary phase, `cosh(|α|)·(1 − u²)·tail`, on B1 gives (computed after the
+preregistered checks, by hand at 30 dps):
+
+| phase | B1 after `cosh` |
+|---|---|
+| `a_odd` | +0.0052 % (52 ppm) |
+| `α_C` | +0.0100 % |
+| `α_D` | −0.0449 % |
+
+The `a_odd` row is close, and that is exactly why it must not be read as a lead:
+
+1. **The continuation `α → iα` is not derived.** It is chosen here only because
+   the target needs `F > 1`. That is selection against the target.
+2. **B1 is itself selected.** Its scale `Λ = 8G·m_e` (C9-Λ) has no forcing
+   principle; the one forcing principle found (one-temperature `E₀`, B2) gives
+   +12.76 %, where `cosh` makes it worse.
+3. **Three phases tried, one lands.** With three nearby candidates and a 0.12 %
+   gap, one landing within 0.01 % is not surprising.
+4. **It is not a precision match.** σ(Q_β) is 0.49 ppm; 52 ppm is about 100σ.
+
+Recorded so that nobody rediscovers it and mistakes it for a result. Nothing is
+adopted. If an imaginary eigenphase is ever derived on its own terms, this table
+is the check to run, and it would then have to be pre-registered against B2 as well.
 
 ## What would change this
 
