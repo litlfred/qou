@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T21:51:54.888790+00:00",
-  "commitSha": "67a604b27f0963e4976f1d8fe3bbc6932700f196",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-03T13:16:43.321968+00:00",
+  "commitSha": "53336b849316db4333aa1d6b2ca3d00f9292fd5e",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "8c8590c8bd0a",
-  "scriptCommitSha": "60a0751116e5681f2dbbe210cad348bd4eaf6c64",
+  "scriptHash": "181931139b0b",
+  "scriptCommitSha": "de088ac584a677532801ec38863521868d7dc6b7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,22 +26,17 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
-      "computations/scorecard_epistemic_status.py",
-      "--write"
+      "computations/scorecard_epistemic_status.py"
     ],
-    "reproduce": "python3 -u computations/scorecard_epistemic_status.py --write"
+    "reproduce": "python3 -u computations/scorecard_epistemic_status.py"
   },
   "description": "Per-row derivation status (Calibration / Derived / Selected / Conditional / Unclassified), the first of two axes of the estimate-status SKOS scheme; the second, agreement, is read off each row's pull by the rule in data.vocabulary.agreement_rule. for ACCURACY.md, each with a basis file and a verbatim excerpt that must still occur in it. Owner dispatch 2026-11-27. Consumed by scripts/generate-accuracy-scorecard.py.",
   "data": {
@@ -374,6 +369,14 @@
         "basis_excerpt": "WeakAxialAndCabibboCayleyClass",
         "gloss": "reflection-depleted axial coupling g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2); no fitted parameter, conditional on WeakAxialAndCabibboCayleyClass ((2,1) reflection-block Markov weight depletion)"
       },
+      "g_a_qcg": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "computations/probes/ga_qcg_axial/RESULT.md",
+        "basis_excerpt": "ProtonQCGSpinFlavourState",
+        "gloss": "q-Clebsch-Gordan proton state g_A = (3[3]_q - 4)/[2]_q^2; conditional on ProtonQCGSpinFlavourState and WeakAxialAndCabibboCayleyClass; pre-registered; K normalisation corrected after a first sqrt(q) run (-1.35%), which moved the result toward PDG"
+      },
       "v_ud_cayley": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -523,7 +526,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 4,
-      "Conditional": 27,
+      "Conditional": 28,
       "Unclassified": 6
     }
   },

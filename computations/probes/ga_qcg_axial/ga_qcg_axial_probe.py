@@ -63,3 +63,29 @@ q2 = q0 + 1/q0
 gA = mpf(str(Gq0)) * (1 - 1/q2**2)
 print('G(q0) =', Gq0)
 print('g_A candidate =', mp.nstr(gA, 12), ' vs PDG 1.2754(13): rel', mp.nstr((gA-mpf('1.2754'))/mpf('1.2754')*100, 6), '%')
+
+# ── witness (read by scripts/generate-accuracy-scorecard.py) ──────────────────
+import json, os
+ga_pdg, ga_unc = mpf('1.2754'), mpf('0.0013')
+rel = (gA - ga_pdg) / ga_pdg
+out = {
+    "schema": "qou-probe-witness/v1",
+    "description": "q-Clebsch-Gordan proton spin-flavour state for g_A (bean qou-jbnv); "
+                   "conditional on conjecture ProtonQCGSpinFlavourState (RESULT.md)",
+    "q0Anchor": "proton", "q0Value": str(q0),
+    "data": {
+        "G_closed_form": "3 - 4/[3]_q",
+        "g_A_closed_form": "(3[3]_q - 4)/[2]_q^2",
+        "G_q0": mp.nstr(mpf(str(Gq0)), 25),
+        "g_A_qcg_pred": mp.nstr(gA, 25),
+        "g_A_pdg2024": "1.2754", "g_A_pdg2024_unc": "0.0013",
+        "g_A_rel_err": mp.nstr(rel, 20),
+        "g_A_z_pull": mp.nstr((gA - ga_pdg) / ga_unc, 12),
+        "disclosure": "first run used K^(1/2)=diag(q^(1/4),q^(-1/4)) (sqrt q) and gave 1.25814 (-1.35%); "
+                      "corrected to corpus [2]_q = q + 1/q, which moved the result toward PDG",
+    },
+}
+p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ga-qcg-axial.witness.json")
+with open(p, "w") as fh:
+    json.dump(out, fh, indent=2); fh.write("\n")
+print("wrote", p)

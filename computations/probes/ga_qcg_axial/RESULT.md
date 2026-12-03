@@ -25,3 +25,9 @@ correction moved the result toward PDG.
 ## Status
 Scope (a): this construction alone does not reproduce g_A. No Lean yet; the identity
 G = 3 - 4/[3]_q is the next thing to formalise.
+
+## Named conjecture (for the Conditional scorecard row)
+**ProtonQCGSpinFlavourState.** The proton spin–flavour state is built with U_q(su(2)) x U_q(su(2))
+Clebsch–Gordan coefficients (symmetric coproduct, K = diag(q, q^{-1}) so that [2]_q = q + q^{-1}),
+with the classical MS/MA weights 1/sqrt(2), and the axial operator sum_i sigma_z^(i) tau_3^(i) is undeformed.
+Under it, g_A = (3[3]_q - 4)/[2]_q^2. Not formalised in Lean yet.
