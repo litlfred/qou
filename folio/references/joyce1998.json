@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "joyce1998",
+  "type": "article-journal",
+  "title": "On the cubic modular transformation and the cubic lattice Green functions",
+  "author": [
+    {
+      "family": "Joyce",
+      "given": "G. S."
+    }
+  ],
+  "container-title": "Journal of Physics A: Mathematical and General",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "volume": "31",
+  "issue": "22",
+  "page": "5105-5115",
+  "DOI": "10.1088/0305-4470/31/22/011",
+  "URL": "https://doi.org/10.1088/0305-4470/31/22/011"
+}
