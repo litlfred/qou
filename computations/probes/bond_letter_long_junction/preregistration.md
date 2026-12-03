@@ -13,3 +13,9 @@ grid of q in (1, q₀]? Such a word would beat B10 under "fewest vertices + non-
   words that pass marginally at q = 1 fail just above it).
 - P2. Some non-trivial words pass at q₀ only (window type, like B10).
 Grid check is numeric (mpmath, 50 dps, 40 points); a pass on the grid is evidence, not a proof.
+
+## Addendum (2026-12-03 21:18Z): owner card "Keep V(2)³, search 9-10 first"
+
+Same method on all 512 + 1024 junction words of 9 and 10 vertices (run in 4 shards).
+- P3. No non-trivial 9- or 10-vertex word passes at q₀, at q = 1 and on the grid (same pattern
+  as 6–8 vertices). V(2)³ stays the letter either way; a positive would be reported, not adopted.

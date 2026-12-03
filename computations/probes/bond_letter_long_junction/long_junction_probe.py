@@ -22,10 +22,15 @@ def perm(w):
         r = r * (Pm([[s, s + 1]], size=6) * Pm([[s + 1, s + 2]], size=6))
     return tuple(r.array_form)
 def main():
+    import os
+    shard = os.environ.get("SHARD")  # "i/n": process words with index % n == i
+    si, sn = (int(x) for x in shard.split("/")) if shard else (0, 1)
     lengths = [int(a) for a in sys.argv[1:]] or [7, 8]
     out, t0 = [], time.time()
     for L in lengths:
         for n, w in enumerate(itertools.product([1, 2], repeat=L)):
+            if n % sn != si:
+                continue
             _, chi = R.evaluate(F + sum((V(s) for s in w), []))
             fs = [lambdify(qs, c.as_expr(), "mpmath") for m in chi for c in chi[m]]
             exprs = [c.as_expr() for m in chi for c in chi[m]]
@@ -56,6 +61,6 @@ def main():
     print(("PASS" if any(v["nontrivial_pass_q0"] for v in summary.values()) else "FAIL"),
           "P2 some non-trivial word passes at q0")
     json.dump(dict(summary=summary, full_interval_passers=[r["word"] for r in full], words=out),
-              open(HERE / f"long-junction-{'-'.join(map(str,lengths))}.result.json", "w"), indent=1)
+              open(HERE / (f"long-junction-{'-'.join(map(str,lengths))}" + (f"-shard{si}of{sn}" if shard else "") + ".result.json"), "w"), indent=1)
 if __name__ == "__main__":
     main()
