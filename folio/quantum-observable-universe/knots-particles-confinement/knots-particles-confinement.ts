@@ -152,6 +152,7 @@ export default chapter({
         "triton",
         "helion",
         "alpha-particle",
+        "graviton",
         "muon-braid-closure-figure",
         "figure-eight-braid-closure-figure",
         "tau-candidates-braid-closure-figure",
