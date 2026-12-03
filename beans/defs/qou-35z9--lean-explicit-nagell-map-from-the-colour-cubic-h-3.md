@@ -3,8 +3,9 @@
 title: 'Lean: explicit Nagell map from the colour cubic h_3(X,z,w)=0 to Cremona 50a1'
 status: todo
 type: task
+priority: normal
 created_at: 2026-12-03T13:02:43Z
-updated_at: 2026-12-03T13:02:43Z
+updated_at: 2026-12-03T13:07:25Z
 ---
 
 From the 2026-12-03 review of an external nine-gap discussion (thread 'Vet nine-gap closure proposals').
@@ -18,3 +19,5 @@ Checked 2026-12-03 (exact, Fraction arithmetic, scratch script):
 - #E(F_p) agrees with 50a1 at p=3,7,11,13,17,19,23,29,31, so no quadratic twist separates them: isomorphic over Q.
 
 Task: compose to an explicit rational map E_col -> 50a1 and its inverse, prove both compositions are the identity on an affine patch by field_simp; ring over a generic field with char not 2, 5. Pure algebra, no empirical input. Then update the color-elliptic-proof.md sentence (owner approval needed for the content edit).
+
+Recorded in PR #10893 (audit + exact checks, 2026-12-03).
