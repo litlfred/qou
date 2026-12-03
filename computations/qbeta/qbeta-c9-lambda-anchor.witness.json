@@ -108,5 +108,27 @@
   "Qbeta_MeV": "0.7824785725",
   "err_pct": "0.018536",
   "status": "post-hoc coincidence; 12/5 has no corpus origin"
+ },
+ "round4": {
+  "unit_Lambda_over_me": "2.70727902561",
+  "need_over_unit": "2.70991149488",
+  "T1_n_need": "19.099543",
+  "T1_n_need_over_unit": "9.5544287",
+  "T2_n_need": "9.5497714",
+  "T2_n_need_over_unit": "4.7772144",
+  "T3_pi2_over_2lnq": "47.295075",
+  "T3_ln_need": "1.9928601",
+  "D1_E0_order0": {
+   "Lambda_over_me": "8.19176117219",
+   "Qbeta_MeV": "0.8735366214",
+   "err_pct": "11.6578"
+  },
+  "D1_E0_tower": {
+   "Lambda_over_me": "8.2729785451",
+   "Qbeta_MeV": "0.8821973169",
+   "err_pct": "12.7649"
+  },
+  "posthoc_q^19_err_pct": "-1.03326",
+  "posthoc_q^20_err_pct": "9.85096"
  }
 }

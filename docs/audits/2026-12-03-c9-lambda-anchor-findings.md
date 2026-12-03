@@ -117,3 +117,40 @@ weight-space trace, round 3) the electron anchor misses by −63 % to −85 %, a
 disagree with the E₀ anchor. One temperature extended to CAL-1 is excluded at scope (a) in every
 reading on record. What remains open for C9-Λ is a principle under which the core runs at its own
 temperature (option D of the card) or a new corpus object supplying a scale (option C).
+
+## 7. Round 4: dimensional transmutation and two temperatures (readings only)
+
+Preregistered, with the literature pass first, in
+`2026-12-03-c9-lambda-transmutation-two-temperature-preregistration.md` (pushed before computing).
+Everything here is a reading. No row enters a proof or the ACCURACY table. Numbers come from the
+`round4` block of `qbeta-c9-lambda-anchor.witness.json` (70 dps, proton pin).
+
+The ruled unit is `m_e/(−ln τ_e) = 2.70727902561 m_e` (`cal1_unique`, wired 2026-11-27). The
+needed scale is `Λ/m_e = 7.33648655`, i.e. `2.70991149488` ruled units.
+
+| id | reading | test | value | verdict |
+|---|---|---|---:|---|
+| T1 | Efimov ladder, ratio `q` per rung | rungs to reach `Λ/m_e` | 19.0995 | not an integer |
+| T1′ | same, from the ruled unit | rungs | 9.5544 | not an integer |
+| T2 | Efimov ladder, ratio `q²` | rungs | 9.5498 | not an integer |
+| T2′ | same, from the ruled unit | rungs | 4.7772 | not an integer |
+| T3 | XXZ/TL correlation length `exp(π²/(2 ln q))` | exponent vs needed `ln(Λ/m_e)` | 47.295 vs 1.993 | off by 24× |
+| D1 | core on the `E₀` clock, order 0 | `Q_β` | 0.87354 MeV | +11.66 % |
+| D1′ | core on the `E₀` clock, tower | `Q_β` | 0.88220 MeV | +12.76 % |
+| D2 | core-sector anchor | — | — | circular (only core energies on record are `Q_β` and `m_n − m_p`) |
+
+Post-hoc, not proposed: `q¹⁹` gives −1.03 %, `q²⁰` +9.85 %. The integer 19 has no corpus origin.
+Also post-hoc: the needed scale is 2.7099 ruled units, close to the ruled unit itself
+(2.7073), so `Λ/m_e ≈ (ruled unit)² = 7.3294` (−0.10 %). Squaring a scale has no meaning in this
+model, and the unit is within 0.4 % of `e`, so this is the kind of near-hit the look-elsewhere
+count in §3.4 already warns about. Not a candidate.
+
+**Preregistration check.** Predicted: C reduces to one more datum (the literature's answer for
+every transmuted scale, Efimov's `L₃` and QCD's `Λ`), and D needs a core clock that is either
+`E₀` (round 1) or circular. Both hold. No exponent is an integer, and the one route that gives a
+number (D1) is round 1 again.
+
+**What this means.** Dimensional transmutation does not remove the datum; it renames it. Here the
+datum would be `Q_β` itself, which is the CAL-2 proxy, so fixing `Λ` that way is a fourth
+calibration in disguise. Two temperatures needs a second clock for the core, and the corpus has
+none besides `E₀`. Scope (a) throughout: these are the readings on record, not every reading.

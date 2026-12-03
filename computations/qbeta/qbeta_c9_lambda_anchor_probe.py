@@ -23,6 +23,7 @@ for _p in (_ROOT / "tools" / "qou-substrate" / "python", _ROOT / "computations")
 from mpmath import mp  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 DPS = 60
 
@@ -150,10 +151,32 @@ def run() -> dict:
     out["R1_h_beta0_12_5_posthoc"] = {"Lambda_over_me": mp.nstr(lam125, 12), "Qbeta_MeV": mp.nstr(Qb125, 10),
                                       "err_pct": mp.nstr(100 * (Qb125 / Qexp - 1), 6),
                                       "status": "post-hoc coincidence; 12/5 has no corpus origin"}
+    # Round 4 (preregistered in 2026-12-03-c9-lambda-transmutation-two-temperature-preregistration.md):
+    # readings only. T1/T2: Efimov-type geometric ladder, need = q^(k n) or need/unit = q^(k n);
+    # report the exponent n (an integer would be the signal). T3: XXZ/TL correlation-length
+    # exponent pi^2/(2 ln q) against the needed ln(Lambda/m_e). D1: core on the E0 clock.
+    unit = -1 / mp.log(Ze)
+    hb = 1 - 1 / q
+    E0_0 = 1 / (q * (q - 1))
+    E0_t = E0_0 / (1 - hb ** 2)
+    r4 = {"unit_Lambda_over_me": mp.nstr(unit, 12), "need_over_unit": mp.nstr(need / unit, 12)}
+    for k in (1, 2):
+        r4[f"T{k}_n_need"] = mp.nstr(mp.log(need) / (k * lq), 8)
+        r4[f"T{k}_n_need_over_unit"] = mp.nstr(mp.log(need / unit) / (k * lq), 8)
+    r4["T3_pi2_over_2lnq"] = mp.nstr(mp.pi ** 2 / (2 * lq), 8)
+    r4["T3_ln_need"] = mp.nstr(mp.log(need), 8)
+    for nm, lam in (("D1_E0_order0", E0_0), ("D1_E0_tower", E0_t)):
+        Qb = 2 * lam * me * lq
+        r4[nm] = {"Lambda_over_me": mp.nstr(lam, 12), "Qbeta_MeV": mp.nstr(Qb, 10),
+                  "err_pct": mp.nstr(100 * (Qb / Qexp - 1), 6)}
+    for n in (19, 20):
+        Qb = 2 * q ** n * me * lq
+        r4[f"posthoc_q^{n}_err_pct"] = mp.nstr(100 * (Qb / Qexp - 1), 6)
+    out["round4"] = r4
     return out
 
 
 if __name__ == "__main__":
     res = run()
-    (Path(__file__).with_name("qbeta-c9-lambda-anchor.witness.json")).write_text(json.dumps(res, indent=1) + "\n")
+    atomic_write_json(Path(__file__).with_name("qbeta-c9-lambda-anchor.witness.json"), res, indent=1)
     print(json.dumps(res, indent=1))
