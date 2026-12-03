@@ -16,6 +16,7 @@ from fractions import Fraction as Fr
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.witness import atomic_write_json
 from sympy import lambdify, symbols
 
 HERE = Path(__file__).resolve().parent
@@ -199,8 +200,8 @@ def main() -> int:
     out["S6_wrong_sign_count"] = s6_wrong
     print("S6 permutations with r0 > r1:", s6_wrong, "of 720")
     checks.append(("contrast: some S6 permutations have the wrong sign", s6_wrong > 0))
-    (HERE / "bond-letter-comparison.result.json").write_text(json.dumps(
-        {**out, "enum_rows": enum, "checks": [[n, bool(ok)] for n, ok in checks]}, indent=1) + "\n")
+    atomic_write_json(HERE / "bond-letter-comparison.result.json",
+                      {**out, "enum_rows": enum, "checks": [[n, bool(ok)] for n, ok in checks]}, indent=1)
     for n, ok in checks:
         print(("PASS " if ok else "FAIL ") + n)
     return 0

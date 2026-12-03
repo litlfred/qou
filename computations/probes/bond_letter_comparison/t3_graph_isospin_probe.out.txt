@@ -1,5 +1,5 @@
-T3 Moebius ladder gap 0.58379058703518880624 T of min: {0: '-2.1382118e-50', 1: '1.0', 2: '2.0', 3: '3.0', 4: '4.0', 5: '5.0', 6: '6.0', 7: '7.0'}
-chain gap 0.24623205739975882241 T of min: {0: '-2.1382118e-50', 1: '1.0', 2: '2.0', 3: '3.0', 4: '4.0', 5: '5.0', 6: '6.0', 7: '7.0'}
+T3 Moebius ladder gap 0.58379058703518880624 T of min: {0: '-4.2764235e-50', 1: '1.0', 2: '2.0', 3: '3.0', 4: '4.0', 5: '5.0', 6: '6.0', 7: '7.0'}
+chain gap 0.24623205739975882241 T of min: {0: '-4.2764235e-50', 1: '1.0', 2: '2.0', 3: '3.0', 4: '4.0', 5: '5.0', 6: '6.0', 7: '7.0'}
 comparison V(2)^3 [ruled B] {'T3 Moebius ladder': {'kappa_eff_MeV': '0 (T = A/2)', 'over_kappa_star': '0'}, 'chain': {'kappa_eff_MeV': '0 (T = A/2)', 'over_kappa_star': '0'}}
 comparison e = q - s2 {'T3 Moebius ladder': {'kappa_eff_MeV': '0 (T = A/2)', 'over_kappa_star': '0'}, 'chain': {'kappa_eff_MeV': '0 (T = A/2)', 'over_kappa_star': '0'}}
 comparison T = (s2+s2^-1)/2 {'T3 Moebius ladder': {'kappa_eff_MeV': '0.63330187', 'over_kappa_star': '0.52408'}, 'chain': {'kappa_eff_MeV': '0.267115', 'over_kappa_star': '0.22105'}}

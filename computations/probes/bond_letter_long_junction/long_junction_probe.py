@@ -3,6 +3,7 @@
 import itertools, json, sys, time
 from pathlib import Path
 import mpmath as mp
+from qou_substrate.witness import atomic_write_json
 from sympy import symbols, lambdify
 from sympy.combinatorics import Permutation as Pm
 HERE = Path(__file__).resolve().parent
@@ -60,7 +61,7 @@ def main():
     print(("PASS" if not full else "FAIL"), "P1 no non-trivial word passes at q = 1 and on the grid")
     print(("PASS" if any(v["nontrivial_pass_q0"] for v in summary.values()) else "FAIL"),
           "P2 some non-trivial word passes at q0")
-    json.dump(dict(summary=summary, full_interval_passers=[r["word"] for r in full], words=out),
-              open(HERE / (f"long-junction-{'-'.join(map(str,lengths))}" + (f"-shard{si}of{sn}" if shard else "") + ".result.json"), "w"), indent=1)
+    atomic_write_json(HERE / (f"long-junction-{'-'.join(map(str,lengths))}" + (f"-shard{si}of{sn}" if shard else "") + ".result.json"),
+                      dict(summary=summary, full_interval_passers=[r["word"] for r in full], words=out), indent=1)
 if __name__ == "__main__":
     main()

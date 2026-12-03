@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.witness import atomic_write_json
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location(
@@ -103,9 +104,9 @@ def main() -> int:
     for name, ok in checks:
         print(("PASS " if ok else "FAIL ") + name)
     print("h(q0) =", mp.nstr(h0, 20), " C4 exceptions:", c4)
-    (HERE / "bond-letter-classical-exchange.result.json").write_text(
-        json.dumps({"q0": mp.nstr(Q0, 40), "rows": rows,
-                    "checks": [[n, bool(ok)] for n, ok in checks]}, indent=1) + "\n")
+    atomic_write_json(HERE / "bond-letter-classical-exchange.result.json",
+                      {"q0": mp.nstr(Q0, 40), "rows": rows,
+                       "checks": [[n, bool(ok)] for n, ok in checks]}, indent=1)
     return 0
 
 

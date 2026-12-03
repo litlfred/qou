@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.witness import atomic_write_json
 
 HERE = Path(__file__).resolve().parent
 
@@ -96,7 +97,7 @@ def main() -> int:
            "graphs": {k: {**v, "gap_T1_T0": mp.nstr(v["gap_T1_T0"], 25), "max_res": mp.nstr(v["max_res"], 5)}
                       for k, v in res.items()},
            "comparison_only": comp, "checks": [[n, bool(ok)] for n, ok in checks]}
-    (HERE / "t3-graph-isospin.result.json").write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(HERE / "t3-graph-isospin.result.json", out, indent=1)
     for n, ok in checks:
         print(("PASS " if ok else "FAIL ") + n)
     return 0
