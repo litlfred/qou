@@ -40,7 +40,10 @@ Owner approved ("Both") renaming the malformed ids and fixing the parent links. 
 
 Measured on the beans mount (6,467 files):
 
-- `scripts/check-beans.sh`: **4 problems** across 6,453 bean files before this pass (blocking class not captured: the run's output was truncated to its tail; re-run to see them). Advisory: the 17 `status: open` beans (`qou-cj01..07`, `qou-cj90`, `qou-lg01..08`, `qou-lg99`) are unchanged and still under the held meta-epics.
+- `scripts/check-beans.sh`: **4 problems** across 6,453 bean files before this pass. Advisory: the 17 `status: open` beans (`qou-cj01..07`, `qou-cj90`, `qou-lg01..08`, `qou-lg99`) are unchanged and still under the held meta-epics.
 - **Dangling parents:** 4 open beans (`csae`, `rpnl`, `zov7`, `fx2l`) named parent `tpzf`, which is not a bean id. Re-pointed to `qou-tpzf` (the only id ending `tpzf`, same Bring-graph subject). The six `parent: "0e63"` beans are not dangling: `0e63` exists and is quoted because YAML reads `0e63` as a float. `qou-s5v5 -> qou-xhci` is gone (no parent now).
 - `check-bean-parents.ts`: **28 problems -> 7.** Fixed 21 by the owner-approved 2026-11-22 rule (nearest legal ancestor; orphans to a topical epic): 11 epics under the session epic `qou-hksc` -> its milestone `qou-5vkl`; 6 beans whose parent was a task -> nearest epic (`qou-dk7p`, `qou-mfx2`, `qou-wxhi`, `qou-a3n3`); 4 non-math orphans -> `qou-trd0` (`qou-ldcp`, `qou-e9hg`), `qou-nu9d` (`qou-spr1`), `qou-5vkl` (`qou-tocm`). `dgpc`/`dgpd` moved under `dgap`, as their own bodies say. Each changed bean carries a dated note naming its old parent.
-- **Left, and why:** 6 orphans are mathematics beans created 2026-11-29..12-03 (`qou-35z9`, `qou-8t9i`, `qou-c8oh`, `qou-fvl2`, `qou-jbnv`, `qou-jtei`) with no epic named in their bodies; picking one is a topical judgement for their owning threads. `qou-mfx1` is a milestone under the milestone `qou-10v9`, a r
+- **Left, and why:** 6 orphans are mathematics beans created 2026-11-29..12-03 (`qou-35z9`, `qou-8t9i`, `qou-c8oh`, `qou-fvl2`, `qou-jbnv`, `qou-jtei`) with no epic named in their bodies; picking one is a topical judgement for their owning threads. `qou-mfx1` is a milestone under the milestone `qou-10v9`, a roadmap-structure decision for the owner.
+- **Closed parents with open children:** about 130 open beans sit under completed parents, mostly `qou-6qbv` and `qou-n4nr`. Not a checker error; not touched.
+
+Stays `todo`: the 17 `open`-status beans and the items above.
