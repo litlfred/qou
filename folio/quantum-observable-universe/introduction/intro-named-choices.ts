@@ -1,6 +1,6 @@
 import { introduction } from "../../schema/builders";
 
-// The single register of named choices inside For physicists (owner card
+// The single register of named choices, at the end of Mathematics (moved from For physicists 2026-12-03) (owner card
 // 2026-12-01, A1; originally "Add register (Rec.)"). Each choice has one ID
 // here and its statement in the linked block; cited premises are listed separately.
 export default introduction({
@@ -12,5 +12,6 @@ export default introduction({
     { kind: "status", date: "2026-12-01", body: "N27 added: Choice.PalatiniAction4D, the gravity term taken to be the Palatini four-form with a central frame (owner, relayed by the M_tower lead ~18:40Z: \"are we using it impleict? if so register and put in paper\"; used implicitly by prop:variational-equations). Renumbered from N26 after #10764 took N26. Total named choices: 27. Lean QOU/Gravity/PalatiniTraceReversal.lean (#10767)." },
     { kind: "status", date: "2026-12-01", body: "N28 added: Choice.CategoricalGravityIsPalatini (owner card answer \"Register identification\", relayed by the M_tower lead). The identification is three readings: a rank-4 frame with ε, tr_A R_∫ as Scal, q as the normalisation (result computations/probes/gravity/palatini_vs_categorical_result.md, #10782). Total named choices: 28 (F18 does not register a gluon choice: owner ruled the (3,1) block derived)." },
     { kind: "status", date: "2026-12-01", body: "N14 retired (promoted from Conditional to Derived as `prop:koide-fibre-generation-weight` under Ruling D + owner selection Q1-B + the 2026-12-01 Canonical Mathematical Object ruling: unique cyclic post-τ module trace tr_R on End_R(τ(V)^⊗3) + algebraic q → 1 exterior-rank exclusion `classical_flip_exterior_rank_two` / `koide_classical_match_forces_two` in `QOU/StandardModel/KoideQVersion.lean`, zero BDV citation). Slot N14 retained in-place with fallback remark so N15–N28 IDs stay fixed; total active named choices: 27." },
+    { kind: "status", date: "2026-12-03", body: "N29 added (owner card \"Add N29 to the named-choice list\"): the Reeb root ζ with ζ^Ω = 1; the torus orientation is fixed by the braiding, i.e. the time ordering (owner, 15:11Z). Total active named choices: 28. The register is now a table, moved to the end of the Mathematics section (owner, 15:16Z: \"I want the choices, table and one... And 29 put into the end of 'for mathcians'\")." },
   ],
 });

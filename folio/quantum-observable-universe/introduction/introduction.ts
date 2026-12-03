@@ -17,9 +17,11 @@ import { chapter, section } from "../../schema/builders";
  *                                from structure to numbers, mathematics and
  *                                measurement, and the 26-parameter SM table.
  *   0.4  For physicists        — two-photon hadron and Eightfold tables,
- *                                followed by Classification and Named choices
- *                                once the physics vocabulary is in place.
- *   0.5  Mathematics           — why commutative rings replace the reals.
+ *                                followed by Classification once the physics
+ *                                vocabulary is in place.
+ *   0.5  Mathematics           — why commutative rings replace the reals, then
+ *                                the Named choices table (N1–N29) at the end
+ *                                (owner, 2026-12-03).
  *   0.6  Chapter overview      — chapter-by-chapter walkthrough.
  * (The authors' note is its own chapter, `authors-note/`, after this one.)
  */
@@ -75,7 +77,6 @@ export default chapter({
         "intro-gg-hadron-highlights",
         "intro-eightfold-status",
         "intro-classification",
-        "intro-named-choices",
       ],
     }),
     section({
@@ -84,6 +85,7 @@ export default chapter({
       renamedFrom: ["sec:introduction-why-not-the-reals"],
       blocks: [
         "intro-why-not-the-reals",
+        "intro-named-choices",
       ],
     }),
     section({
