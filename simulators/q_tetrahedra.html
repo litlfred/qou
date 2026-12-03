@@ -39,6 +39,7 @@ button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .fig{position:relative;height:300px;border-radius:10px;background:var(--fig);border:1px solid var(--line)}
 .fig.tall{height:380px}
 @media (max-width:760px){#f7{height:640px}}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}.pair .note{margin:6px 0 0}.pair[data-v=hyp]>div:last-child,.pair[data-v=reeb]>div:first-child{display:none}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{font:14px "Hanken Grotesk",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--fig);stroke-width:4px}
 .ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px}
@@ -111,6 +112,15 @@ details summary{cursor:pointer;font-size:14px;color:var(--mute)}
 <div class="fig tall" id="f7"></div>
 <div class="legend"><span><i class="sw ln" style="background:var(--neu)"></i>cut to a corner with letter 1</span><span><i class="sw ln" style="background:var(--minus)"></i>letter q</span><span><i class="sw ln" style="background:var(--plus)"></i>letter q²</span><span>width = generation (thick = first cut)</span></div>
 <p class="note">The four facets of the q-tetrahedron above at the same depth k, drawn flat so nothing overlaps: apart, or as an unfolded net (base v0v1v2 in the middle, the three facets through v3 folded out), or both at once. Every view uses the same data. By default there is no face fill (turn on "Shade by share" to add it): each cut runs from a q-centre to a corner, coloured by that corner's letter in the folding word, and drawn thinner at each later generation. Facet borders are drawn in grey. Hover a region to read its word q<sup>n</sup>/(1+q+q²)<sup>k</sup>.</p>
+</section>
+
+<section class="p wide">
+<h2>Curved q-tetrahedra: hyperbolic geodesics and q-Reeb bends</h2>
+<div class="tags"><span class="t" style="color:var(--cond)">conditional: hyperbolic edge length 2 ln q</span><span class="t i">reading: q-Reeb step as a bend; hyperbolic q-centre rule; projection</span></div>
+<div class="row" id="v8"></div>
+<div class="pair" id="pair8"><div><p class="note"><b>Hyperbolic</b>, Poincaré ball</p><div class="fig tall" id="f8"></div><p class="note" id="r8"></p></div><div><p class="note"><b>q-Reeb bent</b></p><div class="fig tall" id="f9"></div></div></div>
+<div class="legend"><span><i class="sw ln" style="background:var(--neu)"></i>cut to letter 1 / edge 1</span><span><i class="sw ln" style="background:var(--minus)"></i>letter q / edge q⁻¹</span><span><i class="sw ln" style="background:var(--plus)"></i>letter q² / edge q</span><span>width = generation; faint = back</span></div>
+<p class="note"><b>Hyperbolic.</b> A regular hyperbolic tetrahedron with every edge of length 2 ln q (the Conditional reading of panel 2), drawn in the Poincaré ball where geodesics are circular arcs. Borders and cuts are true geodesics, and each q-centre is the weighted hyperboloid mean of the corners with weights 1 : q² : q, which is a drawing choice. "Zoom to fit" magnifies the ball without changing the shape. At q₀ ≈ 1.11 the edge length is only about 0.21, so the curvature is barely visible, and the pieces' hyperbolic areas move off q<sup>n</sup>/(1+q+q²)<sup>k</sup> (readout above).<br><b>q-Reeb.</b> Each edge leaves its corner along exactly one q-Reeb step ∇<sub>q</sub>(v, v<sub>ξ</sub>) = v + ħ v<sub>ξ</sub> (v = chord, v<sub>ξ</sub> = chord turned 90°), drawn as the quadratic curve with that end tangent, with ħ = 1 − c⁻¹ for an edge of conductance c. So 1-edges stay straight, q-edges bend by 1 − q⁻¹, and q⁻¹-edges bend the other way by 1 − q (the bar-conjugate pair). Cuts bend by the conductance of the side opposite their corner. Every point is a polynomial in q and t, and everything is straight at q = 1. Reading the step as a bend is my choice, not a corpus result.</p>
 </section>
 
 <section class="p">
@@ -313,11 +323,49 @@ function d7(){const[e,Wd,H]=box('f7');const r3=Math.sqrt(3);
  if(two)u+=horiz?line([vw,12],[vw,H-12],C.line,1,1):line([12,vh],[Wd-12,vh],C.line,1,1);
  e.innerHTML=`<svg>${o}${u}${l}</svg>`;
  document.querySelectorAll('[data-v7]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v7===v7));document.querySelector('[data-s7]').setAttribute('aria-pressed',shade7)}
+// ---------- curved q-tetrahedra: hyperbolic (Poincare) and q-Reeb bent ----------
+let v8='both',zoom8=true;
+$('v8').innerHTML=[['both','Both'],['hyp','Hyperbolic'],['reeb','q-Reeb']].map(([k,t])=>`<button data-v8="${k}">${t}</button>`).join('')+'<button data-z8="1">Zoom to fit</button>';
+const cc8=(i,j)=>({'12':1,'03':1,'13':q,'02':q,'01':1/q,'23':1/q})[[i,j].sort().join('')];
+const FACES8=[[0,1,2],[0,1,3],[1,2,3],[0,2,3]],LC8=x=>x===0?C.neu:x===1?C.minus:C.plus,gw8=g=>Math.max(0.7,3.6*Math.pow(0.55,g));
+const yaw8=()=>t*0.5+0.3;
+const facetW=F=>{const[a,b,c]=F;let wa=1/cc8(b,c),wb=1/cc8(c,a),wc=1/cc8(a,b);const S=wa+wb+wc;wa/=S;wb/=S;wc/=S;const ex=w=>q>1.0001?Math.round(Math.log(w*q*S)/Math.log(q)):0;return{wa,wb,wc,ea:ex(wa),eb:ex(wb),ec:ex(wc)}};
+const pl=(pts,col,w,op,tip='')=>`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"${tipA(tip)}/>`;
+const lor=(a,b)=>a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],hn=x=>{const n=Math.sqrt(lor(x,x));return x.map(v=>v/n)};
+const toK=x=>[x[1]/x[0],x[2]/x[0],x[3]/x[0]],fromK=K=>{const d=Math.sqrt(1-K[0]**2-K[1]**2-K[2]**2);return[1/d,K[0]/d,K[1]/d,K[2]/d]};
+const toPo=K=>{const d=1+Math.sqrt(Math.max(0,1-K[0]**2-K[1]**2-K[2]**2));return K.map(v=>v/d)};
+const hang=(A,B,Cc)=>{const tg=(X,Y)=>{const l=lor(X,Y);return Y.map((v,i)=>v-l*X[i])};const u=tg(A,B),v=tg(A,Cc);return Math.acos(Math.max(-1,Math.min(1,-lor(u,v)/Math.sqrt(lor(u,u)*lor(v,v)))))};
+const harea=(A,B,Cc)=>Math.PI-hang(A,B,Cc)-hang(B,Cc,A)-hang(Cc,A,B);
+const backOrder=ya=>FACES8.map(F=>{const n=F.reduce((a,v)=>a.map((x,i)=>x+T[v][i]/3),[0,0,0]);return{F,n,z:rot(n,ya,0.45)[2]}}).sort((a,b)=>a.z-b.z);
+function d8(){const[e,Wd,H]=box('f8');if(!Wd)return;const R=Math.min(Wd,H)*0.46,cx=Wd/2,cy=H/2,ya=yaw8();
+ const c=(q*q+1/(q*q))/2,r=Math.max(1e-6,Math.sqrt((c-1)/(c+1/3)));const V=T.map(v=>fromK(v.map(x=>x*r)));const rp=Math.tanh(Math.atanh(r)/2);const Z=zoom8?Math.min(0.82/rp,40):1;
+ const pr=X=>{const P=rot(toPo(toK(X)),ya,0.45);return[cx+P[0]*R*Z,cy-P[1]*R*Z]};
+ const geo=(X,Y,n=16)=>{const a=toK(X),b=toK(Y);return Array.from({length:n+1},(_,i)=>pr(fromK(a.map((v,j)=>v+(b[j]-v)*i/n))))};
+ let o=`<circle cx="${cx}" cy="${cy}" r="${R*Z}" fill="none" stroke="${C.line}" stroke-width="1"/>`,worst=0;const S3=1+q+q*q;
+ backOrder(ya).forEach(({F,z})=>{const op=z>0?1:0.28;const[a,b,c0]=F;const{wa,wb,wc,ea,eb,ec}=facetW(F);const A0=harea(V[a],V[b],V[c0]);const cuts=[];
+  const rec=(A,B,Cc,d,wd,g)=>{if(d===0){if(A0>1e-12){const n=wd.reduce((x,y)=>x+y,0);worst=Math.max(worst,Math.abs(harea(A,B,Cc)/A0-q**n/S3**wd.length))}return}
+   const P=hn(A.map((v,i)=>wa*v+wb*B[i]+wc*Cc[i]));cuts.push([P,A,ea,g],[P,B,eb,g],[P,Cc,ec,g]);rec(A,B,P,d-1,wd.concat(ec),g+1);rec(B,Cc,P,d-1,wd.concat(ea),g+1);rec(Cc,A,P,d-1,wd.concat(eb),g+1)};
+  rec(V[a],V[b],V[c0],kdep,[],0);cuts.sort((x,y)=>y[3]-x[3]).forEach(([P,Q,x,g])=>o+=pl(geo(P,Q,10),LC8(x),gw8(g),0.95*op));
+  [[a,b],[b,c0],[c0,a]].forEach(([i,j])=>o+=pl(geo(V[i],V[j]),C.ink,1.4,0.7*op,`geodesic edge v${i}v${j}, length 2 ln q = ${f(2*Math.log(q),3)}`))});
+ V.forEach((X,i)=>{const P=pr(X);o+=`<circle cx="${P[0]}" cy="${P[1]}" r="3.5" fill="${C.ink}"/>`+lab([P[0]+10,P[1]-6],'v'+i,'start')});
+ e.innerHTML=`<svg>${o}</svg>`;$('r8').textContent=`edge 2 ln q = ${f(2*Math.log(q),3)}; largest area-share gap from qⁿ/(1+q+q²)ᵏ at k = ${kdep}: ${worst.toExponential(1)}`}
+function d9(){const[e,Wd,H]=box('f9');if(!Wd)return;const s=Math.min(Wd,H)*0.42,cx=Wd/2,cy=H/2,ya=yaw8();const pr=p=>{const v=rot(p,ya,0.45);return[cx+v[0]*s,cy-v[1]*s]};
+ const sub=(a,b)=>a.map((v,i)=>v-b[i]),add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a.reduce((x,v,i)=>x+v*b[i],0),nrm=a=>mul(a,1/Math.hypot(...a)),crs=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+ // control point = midpoint + (hbar/2) * v_xi, with v_xi the chord turned 90 deg (same length): end tangent = v + hbar v_xi
+ const bez=(P,Q,vxi,hb,n=16)=>{const ctl=add(mul(add(P,Q),0.5),mul(vxi,hb/2));return Array.from({length:n+1},(_,i)=>{const u=i/n;return pr(add(add(mul(P,(1-u)**2),mul(ctl,2*u*(1-u))),mul(Q,u*u)))})};
+ const hb=c=>1-1/c;let o='';
+ backOrder(ya).forEach(({F,n,z})=>{const op=z>0?1:0.28;const[a,b,c0]=F;const N=nrm(n);const{wa,wb,wc,ea,eb,ec}=facetW(F);const cuts=[];
+  const rec=(A,B,Cc,d,g)=>{if(d===0)return;const P=[0,1,2].map(i=>wa*A[i]+wb*B[i]+wc*Cc[i]);cuts.push([P,A,ea,g,cc8(b,c0)],[P,B,eb,g,cc8(c0,a)],[P,Cc,ec,g,cc8(a,b)]);rec(A,B,P,d-1,g+1);rec(B,Cc,P,d-1,g+1);rec(Cc,A,P,d-1,g+1)};
+  rec(T[a],T[b],T[c0],kdep,0);cuts.sort((x,y)=>y[3]-x[3]).forEach(([P,Q,x,g,co])=>o+=pl(bez(P,Q,crs(N,sub(Q,P)),hb(co)),LC8(x),gw8(g),0.95*op))});
+ [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]].forEach(([i,j])=>{const P=T[i],Q=T[j],d=sub(Q,P),L=Math.hypot(...d),m=mul(add(P,Q),0.5);const out=mul(nrm(sub(m,mul(d,dot(m,d)/(L*L)))),L);const c=cc8(i,j);
+  const z=rot(m,ya,0.45)[2];o+=pl(bez(P,Q,out,hb(c)),c===1?C.neu:c>1?C.plus:C.minus,Math.min(6,1.5+2*c*c),z>-0.2?0.95:0.4,`edge v${i}v${j}: conductance ${c===1?'1':c>1?'q':'q⁻¹'}, ħ = 1 − c⁻¹ = ${f(hb(c),3)}`)});
+ T.forEach((p,i)=>{const P=pr(p);o+=`<circle cx="${P[0]}" cy="${P[1]}" r="3.5" fill="${C.ink}"/>`+lab([P[0]+10,P[1]-6],'v'+i,'start')});
+ e.innerHTML=`<svg>${o}</svg>`;document.querySelectorAll('[data-v8]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v8===v8));document.querySelector('[data-z8]').setAttribute('aria-pressed',zoom8)}
 // ---------- wiring ----------
-const all=()=>{readC();$('qv').textContent=q.toFixed(3);d3();d6();d1();d2();d4();d5();d7()};
+const all=()=>{readC();$('qv').textContent=q.toFixed(3);d3();d6();d1();d2();d4();d5();d7();d8();d9()};
 $('q').addEventListener('input',e=>{q=+e.target.value;all()});
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{q=+b.dataset.q;$('q').value=q;all()});
-document.addEventListener('click',e=>{const w=e.target.closest('[data-w]'),d=e.target.closest('[data-d]');if(w){wk=w.dataset.w;step=W[wk].steps.length;d3()}if(d){depth=+d.dataset.d;d5()}const kk=e.target.closest('[data-k]');if(kk){kdep=+kk.dataset.k;d6();d7()}const v=e.target.closest('[data-v7]');if(v){v7=v.dataset.v7;d7()}if(e.target.closest('[data-s7]')){shade7=!shade7;d7()}});
+document.addEventListener('click',e=>{const w=e.target.closest('[data-w]'),d=e.target.closest('[data-d]');if(w){wk=w.dataset.w;step=W[wk].steps.length;d3()}if(d){depth=+d.dataset.d;d5()}const kk=e.target.closest('[data-k]');if(kk){kdep=+kk.dataset.k;d6();d7();d8();d9()}const w8=e.target.closest('[data-v8]');if(w8){v8=w8.dataset.v8;$('pair8').dataset.v=v8;d8();d9()}if(e.target.closest('[data-z8]')){zoom8=!zoom8;d8();d9()}const v=e.target.closest('[data-v7]');if(v){v7=v.dataset.v7;d7()}if(e.target.closest('[data-s7]')){shade7=!shade7;d7()}});
 $('prev').onclick=()=>{step=Math.max(0,step-1);d3()};$('next').onclick=()=>{step=Math.min(W[wk].steps.length,step+1);d3()};$('allb').onclick=()=>{step=W[wk].steps.length;d3()};
 document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
 $('spin').onclick=()=>{spin=!spin;$('spin').setAttribute('aria-pressed',spin)};
@@ -328,9 +376,9 @@ document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');
 document.addEventListener('focusout',()=>tip.hidden=true);
 new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);
-const ro=new ResizeObserver(all);['f1','f2','f3','f4','f5','f6','f7'].forEach(i=>ro.observe($(i)));
+const ro=new ResizeObserver(all);['f1','f2','f3','f4','f5','f6','f7','f8','f9'].forEach(i=>ro.observe($(i)));
 let last=0,hovering=false;$('f3').addEventListener('pointerenter',()=>hovering=true);$('f3').addEventListener('pointerleave',()=>hovering=false);
-const loop=ts=>{if(spin&&ts-last>50){t+=0.03;approach=Math.min(1,approach+0.01);if(!hovering)d3();d6();d1();d2();d4();last=ts}else if(!spin&&approach<1){approach=1;d4()}requestAnimationFrame(loop)};
+const loop=ts=>{if(spin&&ts-last>50){t+=0.03;approach=Math.min(1,approach+0.01);if(!hovering)d3();d6();d8();d9();d1();d2();d4();last=ts}else if(!spin&&approach<1){approach=1;d4()}requestAnimationFrame(loop)};
 requestAnimationFrame(loop);all();
 }
 </script>
