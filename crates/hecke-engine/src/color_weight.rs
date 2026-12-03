@@ -335,6 +335,8 @@ pub mod mpfr {
     }
 
     /// `z(q) = q^3/(q^2+1)` at the precision of `q` (convention D).
+    ///
+    /// lean-ref: qou:QOU.MathlibExt.MarkovBondRule.markovZ computes
     pub fn markov_z(q: &Float) -> Float {
         let q2 = Float::with_val(q.prec(), q * q);
         let q3 = Float::with_val(q.prec(), &q2 * q);
