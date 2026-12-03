@@ -102,7 +102,7 @@ checks["P6"] = len(near) == 0
 
 out = {
     "description": "FCC edge deficit of regular hyperbolic tetrahedron and octahedron with edge 2 ln q (reading; Taylor-Woodward sec 9 context). Issue #11074.",
-    "q0": mp.nstr(q0, 50), "q0_pin": "proton",
+    "q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR,
     "ell": mp.nstr(ell, 40), "theta_T_deg": mp.nstr(degrees(tT), 30), "theta_O_deg": mp.nstr(degrees(tO), 30),
     "theta_T_closed_form_deg": mp.nstr(degrees(closed), 30),
     "deficit_rad": mp.nstr(d, 30), "deficit_deg": mp.nstr(degrees(d), 30),
