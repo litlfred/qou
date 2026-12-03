@@ -508,3 +508,108 @@ computation. To be measured before any claim.
 
 A failure at step 2 or 3 is a bug in the new code, never a change to a
 recorded value; the exact CPU path stays the default and the checker.
+
+### 10.6 The Macaulay-matrix idea on the q-tower
+
+Owner, 2026-12-03: *"how [does Faugère's] Macaulay-matrix approach adapt
+[to the] q-tower?"*
+
+**Short answer: on the tower, the Macaulay matrix is already solved, and what
+is left is a sparse, block-structured, per-column sweep that fits a GPU
+well.**
+
+**1. The basis at each level.** In F4 the columns of the Macaulay matrix are
+monomials and the rows are relations; row reduction finds the normal-form
+monomials. On the tower these are known in closed form:
+
+| Tower | Level | Normal-form basis (the "monomials") | Size |
+|---|---|---|---|
+| Temperley–Lieb TLₙ | n strands | non-crossing diagrams (reduced words in the Jones normal form) | Catalan Cₙ (C₈ = 1430, C₁₆ = 35,357,670) |
+| Hecke Hₙ(q) | n strands | reduced words T_w, w in Sₙ | n! |
+| Coloured tower (mtower, `computations/mtower_fusion_engine.py`) | colour k, strands n | fusion paths (k, j₂, …, jₙ = J), each step jᵢ₊₁ ∈ jᵢ ⊗ k | grows with k and n; d ≈ 300 per block at k = 20, n = 4 (engine docstring) |
+
+Because the braid, Hecke and Jones–Wenzl relations give a **known, finite**
+Gröbner–Shirshov basis, running F4 to rediscover it would only re-prove what
+is known. The useful content of the Macaulay matrix is the **action matrix**
+of each generator on the normal-form basis: the matrix that rewrites
+"basis element × σ_g" back into the basis. On the tower that matrix is
+written down directly: diagonal for σ₀ and, for σ_g (g ≥ 1), a small dense
+block (the q-6j recoupling) that changes only the label j_{g+1}, with at most
+k + 1 nonzeros per column.
+
+**2. How level n + 1 is built from level n.** The path basis is a Bratteli
+diagram: a path of length n + 1 is a path of length n plus one admissible
+step. The generators σ₀ … σ_{n-2} act at level n + 1 exactly as at level n,
+on the first n labels, and as the identity on the new label (the inclusion
+map). Only the new generator σ_{n-1} needs a new local block, and that block
+depends only on three labels (j_{n-1}, ·, j_{n+1}) and on k, which is why the
+engine already caches it once per block (`_local`). So each level reuses all
+of the previous level's operators, and the matrices are block-diagonal over
+the final label J with small dense blocks inside. In colour, going from k to
+k + 1 changes the blocks themselves (new q-6j values); the tower in k is a
+family of new matrices, not an extension of the old ones.
+
+**3. Where the GPU fits.** The trace Σ_J [J+1] tr(ρ(word)) on block M_J is
+computed column by column: each basis column is pushed through the letters of
+the word independently (`qtrace` already does this on the CPU). Every column,
+every block J, every colour k and every word is an independent job. That is
+the GPU-shaped part: thousands of independent short sparse sweeps.
+
+**4. Exact arithmetic and multiple primes.** Two obstacles, each with a
+standard answer:
+
+- **Square roots.** The engine uses the orthogonal (unitary) normalisation,
+  with √([e+1][c+1]) and the square roots inside the quantum Racah formula.
+  These square roots come only from a diagonal change of basis on the paths,
+  and the trace does not depend on that change of basis. In the
+  Kauffman–Lins normalisation the recoupling coefficients are rational in q.
+  Step 1 of the experiment below checks this on the engine's own
+  matrices before anything relies on it.
+- **Fractional powers of q.** The eigenvalues are q^{c(c+2)/4}, so work in the
+  variable s = q^{1/4}. Then every matrix entry is a rational function of s
+  with integer coefficients.
+
+Then each trace J_k(W) is a Laurent polynomial (or rational function) in s
+with integer coefficients. Computed **mod p** at many sample values s ∈ F_p,
+over several 31-bit primes, it is rebuilt exactly by interpolation in s,
+Chinese remaindering and rational reconstruction. The primes, sample points,
+colours and levels are all independent, so they run side by side. The exact
+result is then evaluated at q₀ with `arb` on the CPU and compared with the
+current `arb` engine. The two must agree within the engine's ball radius.
+That comparison is the error bound.
+
+The **cost to watch** is the degree in s. It grows with the word length and
+with k² (the eigenvalue exponents), so the number of sample points needed
+grows with it. At large k this may be thousands of sweeps per prime. For a
+number at q₀ only, the simpler GPU route is f64 (native only) with an `arb`
+check, as in §10.1 route 2.
+
+**5. Is it worth it?** The current engine already uses the tower structure
+(block-diagonal, cached local blocks, sparse columns). The mod-p route adds two
+things: an **exact** polynomial in q for each J_k(W), which the `arb` engine
+cannot give, and GPU parallelism over columns, k and words. The speedup is
+unmeasured.
+
+**6. First experiment (pre-register before running).**
+
+1. **Gauge check:** for n = 4 and k ≤ 4, rebuild the σ_g matrices in a
+   rational (Kauffman–Lins) normalisation. Confirm that every entry is in
+   ℚ(s) and that the traces equal the engine's `qtrace` at q₀ within the
+   `arb` radius.
+2. **TL₈ normal forms both ways:** reduce a fixed set of words in TL₈
+   (1430 basis diagrams) with (a) the existing exact reducer and (b) a
+   sparse mod-p sweep plus Chinese remaindering, at q = 3/2. Pass: identical
+   rationals.
+3. **mtower n = 4, k = 1 … 10:** compute J_k(W) for the engine's test words by
+   the mod-p route (CPU Rust first), reconstruct the polynomial in s, evaluate
+   at q₀ with `arb`. Pass: inside the `arb` engine's ball for every k. Record
+   the degree in s and the number of primes needed against k.
+4. **Optional F4 sanity check:** build the Macaulay matrix of the TLₙ
+   relations mod p for n = 4, 5, 6. Confirm that row reduction leaves exactly
+   Cₙ normal-form monomials. This shows that F4 rediscovers the known basis,
+   and measures what rediscovering it costs.
+5. Only after 1–3 pass: port the column sweep of step 3 to WGSL, check
+   identical residues on a software GPU, then time it on real hardware.
+
+A failure is a bug in new code; no recorded value changes. The `arb` engine
+stays the default and the checker.
