@@ -54,19 +54,43 @@ RM = (1 / q) * eye(4) - E2
 K1 = mp.matrix([[1, 0], [0, q ** -2]])
 
 
+_NZ_COLS = {}
+
+
+def _nonzero_cols(Mloc, dd):
+    """For each column ab of Mloc, the (ab2, Mloc[ab2, ab]) with a nonzero entry, in increasing ab2.
+
+    Computed once per local matrix (the same mpf objects, in the same order, that the per-entry
+    `Mloc[ab2, ab] != 0` scan visits), so apply_local performs exactly the same arithmetic."""
+    key = id(Mloc)
+    hit = _NZ_COLS.get(key)
+    if hit is not None and hit[0] is Mloc:
+        return hit[1]
+    cols = []
+    for ab in range(dd):
+        col = []
+        for ab2 in range(dd):
+            m = Mloc[ab2, ab]
+            if m != 0:
+                col.append((ab2, m))
+        cols.append(col)
+    _NZ_COLS[key] = (Mloc, cols)      # keep Mloc alive so its id is not reused
+    return cols
+
+
 def apply_local(Mloc, i, nsites, d, vec):
     """(Mloc on sites i, i+1) applied to a vector (list) of length d^nsites; site 0 most significant."""
     out = [ZERO] * len(vec)
     lo = d ** (nsites - i - 2); blk = d * d * lo
+    cols = _nonzero_cols(Mloc, d * d)
     for idx, v in enumerate(vec):
-        if v == 0:
+        if not v:                     # mpf truthiness == (v != 0), without converting 0 to an mpf
             continue
         hi, rest = divmod(idx, blk)
         ab, l = divmod(rest, lo)
-        for ab2 in range(d * d):
-            m = Mloc[ab2, ab]
-            if m != 0:
-                out[hi * blk + ab2 * lo + l] += m * v
+        base = hi * blk + l
+        for ab2, m in cols[ab]:
+            out[base + ab2 * lo] += m * v
     return out
 
 
