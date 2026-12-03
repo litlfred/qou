@@ -16,15 +16,18 @@
 //! - [`zmod`]: the finite ring `Z/NZ`.
 //! - [`mesh`]: weighted graph, Laplacian, discrete quantum pressure, Dirichlet energy,
 //!   star-mesh elimination.
+//! - [`network`]: Kirchhoff currents, grounded Green function, effective resistance,
+//!   Foster's theorem, Kron reduction.
 //! - [`step`]: the discrete step rules (Readings).
 //! - [`facet`]: the facet q-barycentre weights.
 //! - [`ribbon`]: the tetrahedral fold ribbon as a mesh.
-//! - [`builders`]: mesh generators used by the simulators (grid, two-slit wall).
+//! - [`builders`]: mesh generators used by the simulators (grid, two-slit wall, complete graph, Bring map graph).
 //! - [`spiral`]: the q-orbit of a unit (Reading for the q-spiral Huygens idea).
 
 pub mod builders;
 pub mod facet;
 pub mod mesh;
+pub mod network;
 pub mod ribbon;
 pub mod spiral;
 pub mod step;

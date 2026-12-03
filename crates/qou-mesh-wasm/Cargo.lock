@@ -112,6 +112,7 @@ dependencies = [
 name = "qou-mesh-wasm"
 version = "0.1.0"
 dependencies = [
+ "num-rational",
  "qou-mesh",
  "serde",
  "serde_json",
