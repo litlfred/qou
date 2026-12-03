@@ -1,0 +1,14 @@
+Test 1a/1b fixed-space dimensions: {'q=1': {'mirror': 20, 'same': 20}, 'q=2': {'mirror': 20, 'same': 0}, 'q=3/2': {'mirror': 20, 'same': 0}}
+Test 1c: p invariant under mirror T_1, T_2: [True, True]
+Test 1c: dim of mirror-fixed, weight (1/2,1/2) space at q=2: 2
+Test 1c: of which spin-hw and isospin-hw (nucleon): 1
+Test 1c: nucleon vector parallel to #10904 p: True
+Test 2a: ad(E)^2 O == 0 at q=2: False
+Test 2a: ad(E)^2 O == 0 at q=1: True
+Test 2b: per-site <X_i> = [(s**16 + s**8 + 2*s**4 + 1)/(s**16 + 2*s**12 + 3*s**8 + 2*s**4 + 1), (s**16 + 3*s**8 + 1)/(s**16 + 2*s**12 + 3*s**8 + 2*s**4 + 1), (s**16 + 2*s**12 + s**8 + 1)/(s**16 + 2*s**12 + 3*s**8 + 2*s**4 + 1)]   G = (3*s**8 - s**4 + 3)/((s**2 - s + 1)*(s**2 + s + 1)*(s**4 - s**2 + 1))
+Test 2c: {'++': (3*s**8 - s**4 + 3)/(s**8 + s**4 + 1), '-+': (s**16 - 4*s**12 - 9*s**8 - 4*s**4 + 1)/(s**16 + 2*s**12 + 3*s**8 + 2*s**4 + 1), '+-': (s**16 - 4*s**12 - 9*s**8 - 4*s**4 + 1)/(s**16 + 2*s**12 + 3*s**8 + 2*s**4 + 1), '--': (3*s**8 - s**4 + 3)/(s**8 + s**4 + 1)}
+G(q0) = 1.68581271452  site values: ['0.518131062128', '0.558792384924', '0.608889267464']
+g_A by anchor site (3<X_i> * depletion): ['1.169995036', '1.261812627', '1.374936715']
+mu_p/mu_n pred = -1.492921871  exp = -1.459898021  rel = 2.2621 %  classical rel = 2.7469 %
+G_required = 1.69442861598  fraction of gap supplied = 0.689651
+wrote /home/user/qou/computations/probes/ga_qcg_state_derivation/qcg-state-derivation.witness.json

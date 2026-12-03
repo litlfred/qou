@@ -69,10 +69,9 @@ theorem additive_map_one {f : R → S} (hf : IsAdditiveOnProducts f) : f 1 = 0 :
 theorem additive_map_prod {f : R → S} (hf : IsAdditiveOnProducts f)
     {ι : Type*} (s : Finset ι) (g : ι → R) :
     f (∏ i ∈ s, g i) = ∑ i ∈ s, f (g i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp [additive_map_one hf]
-  | @insert a s ha ih => rw [Finset.prod_insert ha, Finset.sum_insert ha, hf, ih]
+  | cons a s ha ih => rw [Finset.prod_cons ha, Finset.sum_cons ha, hf, ih]
 
 variable {A : Type*} [Ring A] [Algebra R A] (T : MarkovTrace R A)
 
