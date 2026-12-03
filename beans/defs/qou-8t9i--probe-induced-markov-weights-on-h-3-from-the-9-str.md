@@ -24,3 +24,6 @@ Status set to draft: blocked until the 9-strand model itself specifies a coupler
 
 ## 2026-12-03 — Markov family classified; the needed y₃ is excluded by positivity (PR #11134)
 Lean `QBetaChiralityMarkovGap.lean` (sorry-free): for a Markov trace on H₃, (q²+1)τ(J) = 2qz+1−q²; a positive one gives τ(J) = 1 or τ(J) ≤ y_D. The needed 0.889/0.880 is in (y_D, 1), so a conditional expectation with C = 1 (Markov) can't reach it, and any blind coupler that does must give a non-Markov functional. Form A (z = 1) has y₁₁₁ < 0. Bean stays draft; qou-99qc stays open.
+
+## 2026-12-03 — four routes (owner: "try all options"), PR #11145
+Preregistered. Route 1: no corpus scale (8 listed) or admissible γγ element supplies ×1.76. Route 2: Lean QBetaIsospinHalfBlind — a trace on the isospin-½ (2,1) block gives τ(Δ_S) = 0, so label C needs a new Δ. Route 3: cJ/2 +0.33/+1.32 %, non-Markov, not n↔p. Route 4 (reading): Fermi ±3.4 %, worsens best candidate. y₃ not derived; qou-99qc stays open.
