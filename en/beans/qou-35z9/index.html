@@ -18,14 +18,14 @@
   "dcterms:identifier": "qou-35z9",
   "dcterms:title": "Lean: explicit Nagell map from the colour cubic h_3(X,z,w)=0 to Cremona 50a1",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-03T13:02:43Z",
-  "dcterms:modified": "2026-12-03T13:07:25Z",
+  "dcterms:modified": "2026-12-03T13:29:05Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-35z9--lean-explicit-nagell-map-from-the-colour-cubic-h-3.md"
   },
-  "dcterms:description": "From the 2026-12-03 review of an external nine-gap discussion (thread 'Vet nine-gap closure proposals').\n\nGap: brings-surface/color-elliptic-proof.md line 11 says the birational equivalence of E_col with 50a1 is not established.\n\nChecked 2026-12-03 (exact, Fraction arithmetic, scratch script):\n- [X:z:w]=[-1:1:0] lies on E_col and is a smooth flex (Hessian vanishes there; gradient (2,2,1)).\n- Coordinates u=w, v=z, t=2X+2z+w (t=0 is the flex tangent) give 5u^3 + 3u^2 + 4uv - u + 8v^2 - 4v + 1 = 0 at t=1; F(u,v,0)=5u^3.\n- Scaling u=-10x, v=25y gives a Weierstrass model with (a1,a2,a3,a4,a6)=(-1/5,-3/50,-1/50,-1/500,-1/5000), j = -25/2 = j(50a1).\n- #E(F_p) agrees with 50a1 at p=3,7,11,13,17,19,23,29,31, so no quadratic twist separates them: isomorphic over Q.\n\nTask: compose to an explicit rational map E_col -> 50a1 and its inverse, prove both compositions are the identity on an affine patch by field_simp; ring over a generic field with char not 2, 5. Pure algebra, no empirical input. Then update the color-elliptic-proof.md sentence (owner approval needed for the content edit).\n\nRecorded in PR #10893 (audit + exact checks, 2026-12-03)."
+  "dcterms:description": "From the 2026-12-03 review of an external nine-gap discussion (thread 'Vet nine-gap closure proposals').\n\nGap: brings-surface/color-elliptic-proof.md line 11 says the birational equivalence of E_col with 50a1 is not established.\n\nChecked 2026-12-03 (exact, Fraction arithmetic, scratch script):\n- [X:z:w]=[-1:1:0] lies on E_col and is a smooth flex (Hessian vanishes there; gradient (2,2,1)).\n- Coordinates u=w, v=z, t=2X+2z+w (t=0 is the flex tangent) give 5u^3 + 3u^2 + 4uv - u + 8v^2 - 4v + 1 = 0 at t=1; F(u,v,0)=5u^3.\n- Scaling u=-10x, v=25y gives a Weierstrass model with (a1,a2,a3,a4,a6)=(-1/5,-3/50,-1/50,-1/500,-1/5000), j = -25/2 = j(50a1).\n- #E(F_p) agrees with 50a1 at p=3,7,11,13,17,19,23,29,31, so no quadratic twist separates them: isomorphic over Q.\n\nTask: compose to an explicit rational map E_col -> 50a1 and its inverse, prove both compositions are the identity on an affine patch by field_simp; ring over a generic field with char not 2, 5. Pure algebra, no empirical input. Then update the color-elliptic-proof.md sentence (owner approval needed for the content edit).\n\nRecorded in PR #10893 (audit + exact checks, 2026-12-03).\n\n2026-12-03: proved in Lean, PR #10912 (lean-direct exit 0, no sorry). Complete on merge.\n\nMerged in PR #10912 (2026-12-03)."
 }
 </script>
 <style>
@@ -1179,14 +1179,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-35z9</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>Lean: explicit Nagell map from the colour cubic h_3(X,z,w)=0 to Cremona 50a1</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-03T13:02:43Z">2026-12-03 13:02 UTC</time></span>
-      <span>Updated <time datetime="2026-12-03T13:07:25Z">2026-12-03 13:07 UTC</time></span>
+      <span>Updated <time datetime="2026-12-03T13:29:05Z">2026-12-03 13:29 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-35z9--lean-explicit-nagell-map-from-the-colour-cubic-h-3.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-35z9--lean-explicit-nagell-map-from-the-colour-cubic-h-3.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1196,12 +1196,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-35z9</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td>—</td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-03T13:02:43Z">2026-12-03 13:02 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:07:25Z">2026-12-03 13:07 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:29:05Z">2026-12-03 13:29 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1226,6 +1226,8 @@ details.bb-more > .bb-log-list {
 </ul>
 <p>Task: compose to an explicit rational map E_col -> 50a1 and its inverse, prove both compositions are the identity on an affine patch by field_simp; ring over a generic field with char not 2, 5. Pure algebra, no empirical input. Then update the color-elliptic-proof.md sentence (owner approval needed for the content edit).</p>
 <p>Recorded in PR #10893 (audit + exact checks, 2026-12-03).</p>
+<p>2026-12-03: proved in Lean, PR #10912 (lean-direct exit 0, no sorry). Complete on merge.</p>
+<p>Merged in PR #10912 (2026-12-03).</p>
 
 
 </section>

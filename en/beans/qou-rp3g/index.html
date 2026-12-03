@@ -21,11 +21,11 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-11-23T20:55:48Z",
-  "dcterms:modified": "2026-11-24T03:03:20Z",
+  "dcterms:modified": "2026-12-03T14:00:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-hksc/",
-    "dcterms:identifier": "qou-hksc",
-    "dcterms:title": "Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG & Repo Backlog Drain"
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
   },
   "dcterms:isRequiredBy": [
     {
@@ -37,7 +37,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rp3g--epic-q-drain-6-archimedean-c1-stokes-multipliers-t.md"
   },
-  "dcterms:description": "**Theme:** Archimedean / C1 Stokes Multipliers, theta_K Channel & Hyperbolic Volume Bridges\n**Rationale:** Defines theta_K off-lattice, discharges numerical-only C1 Stokes/theta connection results in Lean, and connects 3-manifold triangulation volume.\n**Child Beans (13):** `qou-8vt2`, `qou-offl`, `qou-c1ln`, `qou-odh5`, `qou-wgnx`, `qou-qbe9x`, `qou-vr3q`, `qou-3ent`, `qou-vdvE`, `qou-8mtd`, `qou-eptr`, `qou-slpd`, `qou-slvl`\n\n### Prioritized Beans in This Batch\n- **`qou-8vt2`** (`critical`, `todo`) — DEFINE ϑ_K: the channel has no definition for it, only a docstring phrase *(Rule 13a: 0-instance classes: `SDeformedVolumeChannel`)*\n- **`qou-offl`** (`high`, `in-progress`) — Route 1 (parent: qnnq): off-lattice ϑ_K = cone-manifold / generalized-Dehn-filling deformation. Non-integer (m,ℓ) is standard geometry: Thurston generalized Dehn surgery coefficients ∈ ℝ², Hodgson–Kerckhoff cone-manifold rigidity, Gukov/Murakami generalized volume conjecture (continuous parameter u off the complete structure). Probe: fit probed ϑ values (4₁: proton 0.203, muon 0.059) to real filling coefficients on the NZ volume function; Lean: conditional NZ dVol/du statement. *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-c1ln`** (`high`, `todo`) — LEAN: discharge the C1 connection results that are only numerical\n- **`qou-odh5`** (`high`, `in-progress`) — C1 infinity: extract the TWO Stokes multipliers via q-Borel/theta resummation (leading blocks now known)\n- **`qou-wgnx`** (`high`, `in-progress`) — GAP: theta-normalised canonical solutions for C1 — the genuine untried route to the Stokes multipliers\n- **`qou-qbe9x`** (`high`, `in-progress`) — Geometry gap: C1 has a THIRD singular site at x = q^-2 (orbit [1] on E_q) that no analysis has examined\n- **`qou-vr3q`** (`high`, `todo`) — Deep-dive 1: G3 monodromy/Stokes-constant keystone — derive A_ω (odd-face Q_β/Φ_b) as GGM 3d-index integer count *(Rule 13a: 0-instance classes: `FaddeevPhi, FaddeevPhiPhysical`)*\n- **`qou-3ent`** (`high`, `in-progress`) — CORRECTION: A_omega = 3 is the OFF-DIAGONAL Stokes constant, NOT a 3d-index coefficient — eq (21) is diagonal-only *(Rule 13a: 0-instance classes: `StokesDTBPSBridge`)*\n- **`qou-vdvE`** (`high`, `in-progress`) — Bridge step 2: test van der Veen E against |tau_DG|^{-1/2} — the Gukov-Murakami conjecture, for links *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-8mtd`** (`high`, `in-progress`) — Define the volume of a topological 3-manifold and connect it to the triangulation volume *(Rule 13a: 0-instance classes: `HyperbolicVolumeBridge`; Rule 13a `stays open`/conjecture guard)*\n- **`qou-eptr`** (`high`, `todo`) — EP/canonical decomposition as the non-pair-local extensive carrier for b_3 — aim, and the hard blocker at the light end *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-slpd`** (`high`, `todo`) — ROAST: slope ½ is a definition, not a derivation — and the two ½s are order vs level\n- **`qou-slvl`** (`medium`, `in-progress`) — slope = q-Gevrey level in general; and the two recursions still defined-to-match\n\n### Worker Protocol\n- Claim individual child beans via `beans update <bean-id> --status in-progress --body-append \"Claimed by <branch> (YYYY-MM-DD)\"`.\n- Never mark a bean `completed` while an uninstantiated conjecture `class` or explicit `stays open` item remains (AGENTS.md Rule 13a).\n- Enforce single-thread CPU caps (`LEAN_NUM_THREADS=1`, `nice -n 15`), zero float64 (`mpmath` >= 50-80 dps), and zero fitting.\n\nBatch 6 Q-Drain-6 complete on origin/claude/backlog-drain-batch6-20261123 (5d406fc68a3): C1ConnectionAlgebraicIdentities.lean (42 decls, 0 sorry) + StokesDTBPSBridge fix staged."
+  "dcterms:description": "**Theme:** Archimedean / C1 Stokes Multipliers, theta_K Channel & Hyperbolic Volume Bridges\n**Rationale:** Defines theta_K off-lattice, discharges numerical-only C1 Stokes/theta connection results in Lean, and connects 3-manifold triangulation volume.\n**Child Beans (13):** `qou-8vt2`, `qou-offl`, `qou-c1ln`, `qou-odh5`, `qou-wgnx`, `qou-qbe9x`, `qou-vr3q`, `qou-3ent`, `qou-vdvE`, `qou-8mtd`, `qou-eptr`, `qou-slpd`, `qou-slvl`\n\n### Prioritized Beans in This Batch\n- **`qou-8vt2`** (`critical`, `todo`) — DEFINE ϑ_K: the channel has no definition for it, only a docstring phrase *(Rule 13a: 0-instance classes: `SDeformedVolumeChannel`)*\n- **`qou-offl`** (`high`, `in-progress`) — Route 1 (parent: qnnq): off-lattice ϑ_K = cone-manifold / generalized-Dehn-filling deformation. Non-integer (m,ℓ) is standard geometry: Thurston generalized Dehn surgery coefficients ∈ ℝ², Hodgson–Kerckhoff cone-manifold rigidity, Gukov/Murakami generalized volume conjecture (continuous parameter u off the complete structure). Probe: fit probed ϑ values (4₁: proton 0.203, muon 0.059) to real filling coefficients on the NZ volume function; Lean: conditional NZ dVol/du statement. *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-c1ln`** (`high`, `todo`) — LEAN: discharge the C1 connection results that are only numerical\n- **`qou-odh5`** (`high`, `in-progress`) — C1 infinity: extract the TWO Stokes multipliers via q-Borel/theta resummation (leading blocks now known)\n- **`qou-wgnx`** (`high`, `in-progress`) — GAP: theta-normalised canonical solutions for C1 — the genuine untried route to the Stokes multipliers\n- **`qou-qbe9x`** (`high`, `in-progress`) — Geometry gap: C1 has a THIRD singular site at x = q^-2 (orbit [1] on E_q) that no analysis has examined\n- **`qou-vr3q`** (`high`, `todo`) — Deep-dive 1: G3 monodromy/Stokes-constant keystone — derive A_ω (odd-face Q_β/Φ_b) as GGM 3d-index integer count *(Rule 13a: 0-instance classes: `FaddeevPhi, FaddeevPhiPhysical`)*\n- **`qou-3ent`** (`high`, `in-progress`) — CORRECTION: A_omega = 3 is the OFF-DIAGONAL Stokes constant, NOT a 3d-index coefficient — eq (21) is diagonal-only *(Rule 13a: 0-instance classes: `StokesDTBPSBridge`)*\n- **`qou-vdvE`** (`high`, `in-progress`) — Bridge step 2: test van der Veen E against |tau_DG|^{-1/2} — the Gukov-Murakami conjecture, for links *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-8mtd`** (`high`, `in-progress`) — Define the volume of a topological 3-manifold and connect it to the triangulation volume *(Rule 13a: 0-instance classes: `HyperbolicVolumeBridge`; Rule 13a `stays open`/conjecture guard)*\n- **`qou-eptr`** (`high`, `todo`) — EP/canonical decomposition as the non-pair-local extensive carrier for b_3 — aim, and the hard blocker at the light end *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-slpd`** (`high`, `todo`) — ROAST: slope ½ is a definition, not a derivation — and the two ½s are order vs level\n- **`qou-slvl`** (`medium`, `in-progress`) — slope = q-Gevrey level in general; and the two recursions still defined-to-match\n\n### Worker Protocol\n- Claim individual child beans via `beans update <bean-id> --status in-progress --body-append \"Claimed by <branch> (YYYY-MM-DD)\"`.\n- Never mark a bean `completed` while an uninstantiated conjecture `class` or explicit `stays open` item remains (AGENTS.md Rule 13a).\n- Enforce single-thread CPU caps (`LEAN_NUM_THREADS=1`, `nice -n 15`), zero float64 (`mpmath` >= 50-80 dps), and zero fitting.\n\nBatch 6 Q-Drain-6 complete on origin/claude/backlog-drain-batch6-20261123 (5d406fc68a3): C1ConnectionAlgebraicIdentities.lean (42 decls, 0 sorry) + StokesDTBPSBridge fix staged.\n\n\n## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)\n\nParent `qou-hksc` -> `qou-5vkl`. An epic's parent must be a milestone; the old parent `qou-hksc` is a session epic whose parent is the milestone `qou-5vkl`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change."
 }
 </script>
 <style>
@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-hksc/">Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG &amp; Repo Backlog Drain</a> <code>qou-hksc</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1198,7 +1198,7 @@ details.bb-more > .bb-log-list {
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-11-23T20:55:48Z">2026-11-23 20:55 UTC</time></span>
-      <span>Updated <time datetime="2026-11-24T03:03:20Z">2026-11-24 03:03 UTC</time></span>
+      <span>Updated <time datetime="2026-12-03T14:00:00Z">2026-12-03 14:00 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rp3g--epic-q-drain-6-archimedean-c1-stokes-multipliers-t.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-rp3g--epic-q-drain-6-archimedean-c1-stokes-multipliers-t.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1211,9 +1211,9 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>epic</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-hksc/">Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG &amp; Repo Backlog Drain</a> <code>qou-hksc</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-23T20:55:48Z">2026-11-23 20:55 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T03:03:20Z">2026-11-24 03:03 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T14:00:00Z">2026-12-03 14:00 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1253,6 +1253,8 @@ details.bb-more > .bb-log-list {
 <li>Enforce single-thread CPU caps (<code>LEAN_NUM_THREADS=1</code>, <code>nice -n 15</code>), zero float64 (<code>mpmath</code> >= 50-80 dps), and zero fitting.</li>
 </ul>
 <p>Batch 6 Q-Drain-6 complete on origin/claude/backlog-drain-batch6-20261123 (5d406fc68a3): C1ConnectionAlgebraicIdentities.lean (42 decls, 0 sorry) + StokesDTBPSBridge fix staged.</p>
+<h2>2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)</h2>
+<p>Parent <code>qou-hksc</code> -> <code>qou-5vkl</code>. An epic's parent must be a milestone; the old parent <code>qou-hksc</code> is a session epic whose parent is the milestone <code>qou-5vkl</code>. Same rule as the owner-approved 2026-11-22 cleanup in <code>qou-w3yy</code> (nearest legal ancestor; orphans to a topical epic). No content change.</p>
 
 
 </section>

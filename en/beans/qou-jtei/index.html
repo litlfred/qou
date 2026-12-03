@@ -18,14 +18,14 @@
   "dcterms:identifier": "qou-jtei",
   "dcterms:title": "Lean: Jacobian-rank smoothness of Bring's complete intersection p1=p2=p3=0 in P^4 (2,3,5 invertible)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-03T13:02:43Z",
-  "dcterms:modified": "2026-12-03T13:07:26Z",
+  "dcterms:modified": "2026-12-03T13:29:05Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jtei--lean-jacobian-rank-smoothness-of-brings-complete-i.md"
   },
-  "dcterms:description": "From the 2026-12-03 review (thread 'Vet nine-gap closure proposals'). NOT the corpus gap G2 (degree selection, qou-khmu); the external doc mislabelled it.\n\nStatement: over a commutative ring with 2,3,5 units, a point of V(sum x_i, sum x_i^2, sum x_i^3) at which all 3x3 minors of the Jacobian vanish is 0. The minors are 6*(x_j-x_i)(x_k-x_i)(x_k-x_j), so vanishing forces at most two distinct coordinate values; with k copies of a and 5-k of b, the first two equations give 5k a^2/(5-k)=0, so a=b=0.\nCorrection to the external doc: its case list '(a,a,b,b,c)' and its certificate '30(a-b)^6' are wrong; the right case is 'at most two distinct values'.\nScope note: this gives the polynomial Jacobian criterion only. The arithmetic genus 4 (Hilbert polynomial 6d-3 from the degree 1,2,3 Koszul complex) is a separate, heavier step, and identifying it with the topological genus needs sheaf cohomology that Mathlib does not have.\n\nRecorded in PR #10893 (audit + exact checks, 2026-12-03)."
+  "dcterms:description": "From the 2026-12-03 review (thread 'Vet nine-gap closure proposals'). NOT the corpus gap G2 (degree selection, qou-khmu); the external doc mislabelled it.\n\nStatement: over a commutative ring with 2,3,5 units, a point of V(sum x_i, sum x_i^2, sum x_i^3) at which all 3x3 minors of the Jacobian vanish is 0. The minors are 6*(x_j-x_i)(x_k-x_i)(x_k-x_j), so vanishing forces at most two distinct coordinate values; with k copies of a and 5-k of b, the first two equations give 5k a^2/(5-k)=0, so a=b=0.\nCorrection to the external doc: its case list '(a,a,b,b,c)' and its certificate '30(a-b)^6' are wrong; the right case is 'at most two distinct values'.\nScope note: this gives the polynomial Jacobian criterion only. The arithmetic genus 4 (Hilbert polynomial 6d-3 from the degree 1,2,3 Koszul complex) is a separate, heavier step, and identifying it with the topological genus needs sheaf cohomology that Mathlib does not have.\n\nRecorded in PR #10893 (audit + exact checks, 2026-12-03).\n\n2026-12-03: proved in Lean, PR #10912 (lean-direct exit 0, no sorry). Complete on merge.\n\nMerged in PR #10912 (2026-12-03)."
 }
 </script>
 <style>
@@ -1179,14 +1179,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-jtei</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>Lean: Jacobian-rank smoothness of Bring's complete intersection p1=p2=p3=0 in P^4 (2,3,5 invertible)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-03T13:02:43Z">2026-12-03 13:02 UTC</time></span>
-      <span>Updated <time datetime="2026-12-03T13:07:26Z">2026-12-03 13:07 UTC</time></span>
+      <span>Updated <time datetime="2026-12-03T13:29:05Z">2026-12-03 13:29 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jtei--lean-jacobian-rank-smoothness-of-brings-complete-i.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-jtei--lean-jacobian-rank-smoothness-of-brings-complete-i.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1196,12 +1196,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-jtei</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td>—</td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-03T13:02:43Z">2026-12-03 13:02 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:07:26Z">2026-12-03 13:07 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:29:05Z">2026-12-03 13:29 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1220,6 +1220,8 @@ details.bb-more > .bb-log-list {
 Correction to the external doc: its case list '(a,a,b,b,c)' and its certificate '30(a-b)^6' are wrong; the right case is 'at most two distinct values'.
 Scope note: this gives the polynomial Jacobian criterion only. The arithmetic genus 4 (Hilbert polynomial 6d-3 from the degree 1,2,3 Koszul complex) is a separate, heavier step, and identifying it with the topological genus needs sheaf cohomology that Mathlib does not have.</p>
 <p>Recorded in PR #10893 (audit + exact checks, 2026-12-03).</p>
+<p>2026-12-03: proved in Lean, PR #10912 (lean-direct exit 0, no sorry). Complete on merge.</p>
+<p>Merged in PR #10912 (2026-12-03).</p>
 
 
 </section>

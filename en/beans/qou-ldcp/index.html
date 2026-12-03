@@ -21,11 +21,16 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-01T09:55:01Z",
-  "dcterms:modified": "2026-12-01T09:55:01Z",
+  "dcterms:modified": "2026-12-03T14:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ldcp--lean-direct-cone-misses-paper-lake-packages.md"
   },
-  "dcterms:description": "Found 2026-12-01 by F12 (epic qou-mfx2, PR #10635), reported to the M_tower lead, filed on the lead's ask.\n\n## Symptom\n`scripts/lean-direct-cone.sh QOU.MassTheory.MTower.ColourFidelity` failed with\n`unknown module prefix 'Mathlib'`. Search path printed: only\n`folio/quantum-observable-universe/lean/.lake/build/lib/lean` and the toolchain lib.\n\n## Cause\nLines 42-48 build LEAN_PATH from `$ROOT/.lake/packages/*/.lake/build/lib/lean` and\n`$ROOT/folio/*/lean/.lake/build/lib/lean`. In this container the Mathlib/Batteries/Aesop/Qq\noleans live under `folio/quantum-observable-universe/lean/.lake/packages/*/.lake/build/lib/lean`\n(the paper Lake workspace), and `$ROOT/.lake/packages` does not exist. So no package dir is added.\n\n## Workaround used\nSet LEAN_PATH by hand from `$LEANDIR/.lake/build/lib/lean` plus\n`$LEANDIR/.lake/packages/*/.lake/build/lib/lean`, then `lean -DautoImplicit=false -s 65536 <f> -o <olean>`.\n\n## Proposed fix (not applied)\nAlso glob `$LEANDIR/.lake/packages/*/.lake/build/lib/lean` (dedup). Check `scripts/lean-direct-env.sh`\nand the sweep scripts for the same assumption. Measure before fixing which tree the session-start\nrestore populates (root vs paper), since that decides which glob is primary."
+  "dcterms:description": "Found 2026-12-01 by F12 (epic qou-mfx2, PR #10635), reported to the M_tower lead, filed on the lead's ask.\n\n## Symptom\n`scripts/lean-direct-cone.sh QOU.MassTheory.MTower.ColourFidelity` failed with\n`unknown module prefix 'Mathlib'`. Search path printed: only\n`folio/quantum-observable-universe/lean/.lake/build/lib/lean` and the toolchain lib.\n\n## Cause\nLines 42-48 build LEAN_PATH from `$ROOT/.lake/packages/*/.lake/build/lib/lean` and\n`$ROOT/folio/*/lean/.lake/build/lib/lean`. In this container the Mathlib/Batteries/Aesop/Qq\noleans live under `folio/quantum-observable-universe/lean/.lake/packages/*/.lake/build/lib/lean`\n(the paper Lake workspace), and `$ROOT/.lake/packages` does not exist. So no package dir is added.\n\n## Workaround used\nSet LEAN_PATH by hand from `$LEANDIR/.lake/build/lib/lean` plus\n`$LEANDIR/.lake/packages/*/.lake/build/lib/lean`, then `lean -DautoImplicit=false -s 65536 <f> -o <olean>`.\n\n## Proposed fix (not applied)\nAlso glob `$LEANDIR/.lake/packages/*/.lake/build/lib/lean` (dedup). Check `scripts/lean-direct-env.sh`\nand the sweep scripts for the same assumption. Measure before fixing which tree the session-start\nrestore populates (root vs paper), since that decides which glob is primary.\n\n\n## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)\n\nParent `(none)` -> `qou-trd0`. It was an orphan; it is a defect in a Lean verification helper, which is QA-gate integrity (`qou-trd0`). Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change."
 }
 </script>
 <style>
@@ -1173,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1186,7 +1191,7 @@ details.bb-more > .bb-log-list {
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-01T09:55:01Z">2026-12-01 09:55 UTC</time></span>
-      <span>Updated <time datetime="2026-12-01T09:55:01Z">2026-12-01 09:55 UTC</time></span>
+      <span>Updated <time datetime="2026-12-03T14:00:00Z">2026-12-03 14:00 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ldcp--lean-direct-cone-misses-paper-lake-packages.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ldcp--lean-direct-cone-misses-paper-lake-packages.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1199,9 +1204,9 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-01T09:55:01Z">2026-12-01 09:55 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-01T09:55:01Z">2026-12-01 09:55 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T14:00:00Z">2026-12-03 14:00 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1232,6 +1237,8 @@ oleans live under <code>folio/quantum-observable-universe/lean/.lake/packages/*/
 <p>Also glob <code>$LEANDIR/.lake/packages/*/.lake/build/lib/lean</code> (dedup). Check <code>scripts/lean-direct-env.sh</code>
 and the sweep scripts for the same assumption. Measure before fixing which tree the session-start
 restore populates (root vs paper), since that decides which glob is primary.</p>
+<h2>2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)</h2>
+<p>Parent <code>(none)</code> -> <code>qou-trd0</code>. It was an orphan; it is a defect in a Lean verification helper, which is QA-gate integrity (<code>qou-trd0</code>). Same rule as the owner-approved 2026-11-22 cleanup in <code>qou-w3yy</code> (nearest legal ancestor; orphans to a topical epic). No content change.</p>
 
 
 </section>

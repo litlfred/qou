@@ -13466,8 +13466,8 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/color-elliptic-proof.md",
-          "bytes": 1715,
-          "size": "1.7 KB"
+          "bytes": 2254,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/brings-surface/color-elliptic-proof.qa.json",
@@ -40155,6 +40155,11 @@
           "size": "53.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringJacobianSmooth.lean",
+          "bytes": 6134,
+          "size": "6.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringLatticeSpan.lean",
           "bytes": 16975,
           "size": "16.6 KB"
@@ -40278,6 +40283,11 @@
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/ChainTraceProduct.lean",
           "bytes": 4426,
           "size": "4.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/ColourCubicIso50a1.lean",
+          "bytes": 3815,
+          "size": "3.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/ComplexifiedCartanModularDoubleHitchinBridge.lean",
@@ -45525,6 +45535,11 @@
           "size": "7.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/LogEnergyUniqueness.lean",
+          "bytes": 3356,
+          "size": "3.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/LowerBoundCannotConstrainADifference.lean",
           "bytes": 6536,
           "size": "6.4 KB"
@@ -48456,8 +48471,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
-          "bytes": 96512,
-          "size": "94.3 KB"
+          "bytes": 98586,
+          "size": "96.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/NineStrandConjectureReductions.lean",
@@ -49163,6 +49178,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/WeightedTraceSide.lean",
           "bytes": 5859,
           "size": "5.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/WeylBalancedReleaseParity.lean",
+          "bytes": 10467,
+          "size": "10.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/WeylSymmetricPairNotCoulomb.lean",
@@ -88481,13 +88501,13 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nine-strand-conditional-discharge.md",
-          "bytes": 10378,
-          "size": "10.1 KB"
+          "bytes": 10786,
+          "size": "10.5 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nine-strand-conditional-discharge.ts",
-          "bytes": 4203,
-          "size": "4.1 KB"
+          "bytes": 5121,
+          "size": "5.0 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nn-isospin-interface-intro.jsonld",

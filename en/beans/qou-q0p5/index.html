@@ -21,16 +21,16 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-21T07:30:00Z",
-  "dcterms:modified": "2026-11-21T07:30:00Z",
+  "dcterms:modified": "2026-12-03T13:30:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-c20n/",
-    "dcterms:identifier": "qou-c20n",
-    "dcterms:title": "Session: coordinator 2026-11-20 — consolidate stalled work"
+    "@id": "../qou-k3er/",
+    "dcterms:identifier": "qou-k3er",
+    "dcterms:title": "Migration: computations, witnesses and Tool nodes"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q0p5--q0-refill-five-probes-whose-premise-moved.md"
   },
-  "dcterms:description": "Found while draining the q0-anchor refill ratchet (PR #8751, owner request\n2026-11-21). These five witnesses have no top-level `q0Anchor`, so they stay\non the ratchet. Each producer runs, but its re-run records assertion FAILURES\nbecause what the probe measured has since changed upstream. Re-running was\ntherefore NOT committed; the decision is the owner's.\n\n| witness | what fails on re-run | why |\n|---|---|---|\n| `probes/the_character_closure_block_and_a_lean_file_publish_convention_c_probe` | 2 of 5 checks (was 1 of 5) | the block's table no longer matches the C-frame gap it was written to expose |\n| `probes/the_em_coupling_projection_block_cites_a_producer_that_leaves_no_witness_probe` | check 4 | the producer the table names now emits a witness: the finding was fixed |\n| `qbeta/qbeta-zd-rescore-price` | \"dashboard Q_beta row is the priced z_D figure\" (5.84e8 vs 4.3157e8 ppb) | the dashboard moved to the tower-summed E0 and the nuc11 element after the probe |\n| `probe-k3-selfnormalized-recheck` | crashes: `fr_pullback_k3_test.dim_q` no longer exists | the k3 module was rewritten (`dim_q_mp`, self-normalised denominators); the probe's monkeypatch premise is gone |\n| `qbeta/d1b-published-41-quiver-confirms-node-count` | path fixed by hand -> runs, then C5/C6 fail | library refresh #8515 re-sectioned physrevd108106023; the C61/C81 matrices are now OCR'd as bracket glyphs, so the width scan finds no rows |\n\n## Options (same for each)\n1. **Re-run and commit the failing witness** as the current record, with the\n   producer stamped. Cost: minutes. Risk: five witnesses with `allPassed:\n   false` that record \"this defect has since been fixed\"; the\n   failed-assertion audits will report them.\n2. **Update the probe to the current state** (new assertions, or read the\n   old OCR from git history for d1b-41). Cost: ~30-60 min each. Commits to\n   maintaining probes whose question is answered.\n3. **Retire the probe** (move it under `fsh-guts/deprecated/`, keep the\n   witness as a dated record). Needs an explicit retirement rule for the\n   ratchet, since a baseline must not be widened.\n\nDefault if nothing is decided: nothing changes; the ratchet keeps reporting\nthese five."
+  "dcterms:description": "Found while draining the q0-anchor refill ratchet (PR #8751, owner request\n2026-11-21). These five witnesses have no top-level `q0Anchor`, so they stay\non the ratchet. Each producer runs, but its re-run records assertion FAILURES\nbecause what the probe measured has since changed upstream. Re-running was\ntherefore NOT committed; the decision is the owner's.\n\n| witness | what fails on re-run | why |\n|---|---|---|\n| `probes/the_character_closure_block_and_a_lean_file_publish_convention_c_probe` | 2 of 5 checks (was 1 of 5) | the block's table no longer matches the C-frame gap it was written to expose |\n| `probes/the_em_coupling_projection_block_cites_a_producer_that_leaves_no_witness_probe` | check 4 | the producer the table names now emits a witness: the finding was fixed |\n| `qbeta/qbeta-zd-rescore-price` | \"dashboard Q_beta row is the priced z_D figure\" (5.84e8 vs 4.3157e8 ppb) | the dashboard moved to the tower-summed E0 and the nuc11 element after the probe |\n| `probe-k3-selfnormalized-recheck` | crashes: `fr_pullback_k3_test.dim_q` no longer exists | the k3 module was rewritten (`dim_q_mp`, self-normalised denominators); the probe's monkeypatch premise is gone |\n| `qbeta/d1b-published-41-quiver-confirms-node-count` | path fixed by hand -> runs, then C5/C6 fail | library refresh #8515 re-sectioned physrevd108106023; the C61/C81 matrices are now OCR'd as bracket glyphs, so the width scan finds no rows |\n\n## Options (same for each)\n1. **Re-run and commit the failing witness** as the current record, with the\n   producer stamped. Cost: minutes. Risk: five witnesses with `allPassed:\n   false` that record \"this defect has since been fixed\"; the\n   failed-assertion audits will report them.\n2. **Update the probe to the current state** (new assertions, or read the\n   old OCR from git history for d1b-41). Cost: ~30-60 min each. Commits to\n   maintaining probes whose question is answered.\n3. **Retire the probe** (move it under `fsh-guts/deprecated/`, keep the\n   witness as a dated record). Needs an explicit retirement rule for the\n   ratchet, since a baseline must not be widened.\n\nDefault if nothing is decided: nothing changes; the ratchet keeps reporting\nthese five.\n\n## 2026-12-03 — reparented qou-c20n -> qou-k3er (Stability migration sweep)\nSession: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw\nSession epic `qou-c20n` is being closed. This item is an open owner decision on five probes (options 1/2/3; the default no-op is safe), so it moves to the computations/witnesses migration epic unchanged."
 }
 </script>
 <style>
@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c20n/">Session: coordinator 2026-11-20 — consolidate stalled work</a> <code>qou-c20n</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1191,7 +1191,7 @@ details.bb-more > .bb-log-list {
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-11-21T07:30:00Z">2026-11-21 07:30 UTC</time></span>
-      <span>Updated <time datetime="2026-11-21T07:30:00Z">2026-11-21 07:30 UTC</time></span>
+      <span>Updated <time datetime="2026-12-03T13:30:00Z">2026-12-03 13:30 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q0p5--q0-refill-five-probes-whose-premise-moved.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-q0p5--q0-refill-five-probes-whose-premise-moved.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1204,9 +1204,9 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-c20n/">Session: coordinator 2026-11-20 — consolidate stalled work</a> <code>qou-c20n</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-21T07:30:00Z">2026-11-21 07:30 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T07:30:00Z">2026-11-21 07:30 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:30:00Z">2026-12-03 13:30 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1275,6 +1275,9 @@ ratchet, since a baseline must not be widened.</li>
 </ol>
 <p>Default if nothing is decided: nothing changes; the ratchet keeps reporting
 these five.</p>
+<h2>2026-12-03 — reparented qou-c20n -> qou-k3er (Stability migration sweep)</h2>
+<p>Session: <a href="https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw">https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw</a>
+Session epic <code>qou-c20n</code> is being closed. This item is an open owner decision on five probes (options 1/2/3; the default no-op is safe), so it moves to the computations/witnesses migration epic unchanged.</p>
 
 
 </section>

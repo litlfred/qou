@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-cmii",
   "dcterms:title": "run_pipeline false staleness: q0 digit-length compare and _path_bridge drift",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-24T21:01:22Z",
-  "dcterms:modified": "2026-11-29T10:23:43Z",
+  "dcterms:modified": "2026-12-03T13:30:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-s028/",
     "dcterms:identifier": "qou-s028",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cmii--run-pipeline-false-staleness-q0-digit-length-compa.md"
   },
-  "dcterms:description": "## 2026-11-24 (agent, session 01Eucf)\n(1) The q0 width artifact is fixed in PR https://github.com/litlfred/qou/pull/9401 (02ef1d94019): matches_live_q0 now uses max(ulp_recorded, ulp_live), with a 5-test file. Corpus stale-q0 witnesses 452 -> 275; run_pipeline --content-only stale-q0 reason 35 -> 10 (the remaining 10 carry muon pins or q*).\n(2) MEASURED: the '_path_bridge' cascade (134 of 226 in --content-only --dry-run) is NOT drift. _path_bridge.py has not changed since 2026-10-10 (77b39c7d1f3). run_pipeline treats every imported local module as a script, and a module with no witness returns 'no witness file' -> stale. Every importer then inherits 'dependency _path_bridge.py is stale'. The same applies to lp_dual_solver, knot_braid_database and binding_canonical (1 each). The right rule, which is a POLICY CHANGE and so goes to the owner: a dependency that emits no witness should propagate staleness only through a source-hash change, as the INFRA_SCRIPTS mechanism already does, never through 'no witness file'. Note that .infra-hashes.json is gitignored and absent in fresh containers, so the infra mechanism also flags everything on a first run.\n\n## 2026-11-25 owner ruling 'Change it' implemented (https://github.com/litlfred/qou/pull/9404, 0fc223c65c0)\nA witness-less dependency propagates only if its last commit is newer than the dependent witness's computedAt, or it has uncommitted edits. Dry-run: 1422 -> 1250 stale (172 cleared, 0 new); content-only 225 -> 177. CORRECTION to my 2026-11-24 note: _path_bridge.py DID change after most of the cascaded witnesses (77b39c7d1f3, 2026-10-10, deprecated-witness fallback moved to the fsh-guts mount), so 457 flags (104 content-only) remain under the rule as ruled. Options A/B/C are framed on https://github.com/litlfred/qou/pull/9404. .infra-hashes.json is not tracked: its absence produces 0 flags (measured).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+  "dcterms:description": "## 2026-11-24 (agent, session 01Eucf)\n(1) The q0 width artifact is fixed in PR https://github.com/litlfred/qou/pull/9401 (02ef1d94019): matches_live_q0 now uses max(ulp_recorded, ulp_live), with a 5-test file. Corpus stale-q0 witnesses 452 -> 275; run_pipeline --content-only stale-q0 reason 35 -> 10 (the remaining 10 carry muon pins or q*).\n(2) MEASURED: the '_path_bridge' cascade (134 of 226 in --content-only --dry-run) is NOT drift. _path_bridge.py has not changed since 2026-10-10 (77b39c7d1f3). run_pipeline treats every imported local module as a script, and a module with no witness returns 'no witness file' -> stale. Every importer then inherits 'dependency _path_bridge.py is stale'. The same applies to lp_dual_solver, knot_braid_database and binding_canonical (1 each). The right rule, which is a POLICY CHANGE and so goes to the owner: a dependency that emits no witness should propagate staleness only through a source-hash change, as the INFRA_SCRIPTS mechanism already does, never through 'no witness file'. Note that .infra-hashes.json is gitignored and absent in fresh containers, so the infra mechanism also flags everything on a first run.\n\n## 2026-11-25 owner ruling 'Change it' implemented (https://github.com/litlfred/qou/pull/9404, 0fc223c65c0)\nA witness-less dependency propagates only if its last commit is newer than the dependent witness's computedAt, or it has uncommitted edits. Dry-run: 1422 -> 1250 stale (172 cleared, 0 new); content-only 225 -> 177. CORRECTION to my 2026-11-24 note: _path_bridge.py DID change after most of the cascaded witnesses (77b39c7d1f3, 2026-10-10, deprecated-witness fallback moved to the fsh-guts mount), so 457 flags (104 content-only) remain under the rule as ruled. Options A/B/C are framed on https://github.com/litlfred/qou/pull/9404. .infra-hashes.json is not tracked: its absence produces 0 flags (measured).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## 2026-12-03 — closed: both halves landed (Stability migration sweep)\nSession: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw\n- (1) q0 width artifact: on origin/main, `computations/substrate/witness_constant_staleness.py:101-136` holds the one-ulp / live-ulp tolerance (PR #9401, merged).\n- (2) Witness-less dependency rule: on origin/main, `computations/run_pipeline.py:289-367` (`_module_last_commit`, the computedAt comparison) implements the owner ruling of 2026-11-25 'Change it' (PR #9404, merged; owner-rulings.md row 221).\n- The leftover choice for the remaining 457 `_path_bridge` flags (A leave / B accepted-change list / C call-graph narrowing) was framed on #9404 with A as the default and the recommendation. Nobody has ruled, so A is in force and needs no work. Reopen only if the owner picks B or C."
 }
 </script>
 <style>
@@ -1184,14 +1184,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-cmii</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>run_pipeline false staleness: q0 digit-length compare and _path_bridge drift</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-11-24T21:01:22Z">2026-11-24 21:01 UTC</time></span>
-      <span>Updated <time datetime="2026-11-29T10:23:43Z">2026-11-29 10:23 UTC</time></span>
+      <span>Updated <time datetime="2026-12-03T13:30:00Z">2026-12-03 13:30 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cmii--run-pipeline-false-staleness-q0-digit-length-compa.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cmii--run-pipeline-false-staleness-q0-digit-length-compa.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1201,12 +1201,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-cmii</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-24T21:01:22Z">2026-11-24 21:01 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:43Z">2026-11-29 10:23 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:30:00Z">2026-12-03 13:30 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1227,6 +1227,13 @@ details.bb-more > .bb-log-list {
 <p>A witness-less dependency propagates only if its last commit is newer than the dependent witness's computedAt, or it has uncommitted edits. Dry-run: 1422 -> 1250 stale (172 cleared, 0 new); content-only 225 -> 177. CORRECTION to my 2026-11-24 note: _path_bridge.py DID change after most of the cascaded witnesses (77b39c7d1f3, 2026-10-10, deprecated-witness fallback moved to the fsh-guts mount), so 457 flags (104 content-only) remain under the rule as ruled. Options A/B/C are framed on <a href="https://github.com/litlfred/qou/pull/9404">https://github.com/litlfred/qou/pull/9404</a>. .infra-hashes.json is not tracked: its absence produces 0 flags (measured).</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+<h2>2026-12-03 — closed: both halves landed (Stability migration sweep)</h2>
+<p>Session: <a href="https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw">https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw</a></p>
+<ul>
+<li>(1) q0 width artifact: on origin/main, <code>computations/substrate/witness_constant_staleness.py:101-136</code> holds the one-ulp / live-ulp tolerance (PR #9401, merged).</li>
+<li>(2) Witness-less dependency rule: on origin/main, <code>computations/run_pipeline.py:289-367</code> (<code>_module_last_commit</code>, the computedAt comparison) implements the owner ruling of 2026-11-25 'Change it' (PR #9404, merged; owner-rulings.md row 221).</li>
+<li>The leftover choice for the remaining 457 <code>_path_bridge</code> flags (A leave / B accepted-change list / C call-graph narrowing) was framed on #9404 with A as the default and the recommendation. Nobody has ruled, so A is in force and needs no work. Reopen only if the owner picks B or C.</li>
+</ul>
 
 
 </section>

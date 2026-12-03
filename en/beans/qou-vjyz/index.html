@@ -21,7 +21,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-10-04T16:35:53Z",
-  "dcterms:modified": "2026-11-21T13:00:00Z",
+  "dcterms:modified": "2026-12-03T13:30:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-7vh1/",
     "dcterms:identifier": "qou-7vh1",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vjyz--skills2-s16-8-s16-reduce-agentsmd-to-the-bootstrap.md"
   },
-  "dcterms:description": "From the SKILLS2 migration analysis (2026-10-04), story S16. Full report: docs/audits/2026-10-04-workplan-and-migration/SKILLS2_report.md.\n\n8. S16 Reduce AGENTS.md to the bootstrap pointer (≤150 lines, outline in §1). Done when: every one of the 101 sections in `SKILLS2_agents_sections.tsv` has a resolvable target, the STALE removals are owner-confirmed, and the RULING-MATH text exists byte-identical at its new home. Size L. Depends on S11–S15.\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check.\n\n\n## 2026-11-21 — status check (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.\n\n- Measured: `AGENTS.md` is **6,413** lines today (target ≤150). Depends on S11–S15, none landed. Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain."
+  "dcterms:description": "From the SKILLS2 migration analysis (2026-10-04), story S16. Full report: docs/audits/2026-10-04-workplan-and-migration/SKILLS2_report.md.\n\n8. S16 Reduce AGENTS.md to the bootstrap pointer (≤150 lines, outline in §1). Done when: every one of the 101 sections in `SKILLS2_agents_sections.tsv` has a resolvable target, the STALE removals are owner-confirmed, and the RULING-MATH text exists byte-identical at its new home. Size L. Depends on S11–S15.\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check.\n\n\n## 2026-11-21 — status check (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.\n\n- Measured: `AGENTS.md` is **6,413** lines today (target ≤150). Depends on S11–S15, none landed. Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.\n\n## 2026-12-03 — re-measured: the size target is met; the done-when is not yet verified\nSession: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw\n- `AGENTS.md` on main is **105 lines** (it was 6,413 on 2026-11-21). The break-up landed in #10342, and §5 of AGENTS.md maps every old section to its new skill.\n- Not verified here: that each of the 101 rows of `SKILLS2_agents_sections.tsv` resolves, and that the STALE removals are owner-confirmed. Recommendation: one agent pass checks the TSV against AGENTS.md §5, then the owner closes this. Until then the default is that it stays todo and nothing breaks."
 }
 </script>
 <style>
@@ -1191,7 +1191,7 @@ details.bb-more > .bb-log-list {
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-10-04T16:35:53Z">2026-10-04 16:35 UTC</time></span>
-      <span>Updated <time datetime="2026-11-21T13:00:00Z">2026-11-21 13:00 UTC</time></span>
+      <span>Updated <time datetime="2026-12-03T13:30:00Z">2026-12-03 13:30 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vjyz--skills2-s16-8-s16-reduce-agentsmd-to-the-bootstrap.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-vjyz--skills2-s16-8-s16-reduce-agentsmd-to-the-bootstrap.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1206,7 +1206,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-7vh1/">Migration: skills, processes, rulings and agent guidance</a> <code>qou-7vh1</code></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-04T16:35:53Z">2026-10-04 16:35 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T13:00:00Z">2026-11-21 13:00 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:30:00Z">2026-12-03 13:30 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1229,6 +1229,12 @@ details.bb-more > .bb-log-list {
 <p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <code>2ae54ab4010</code>. Status unchanged.</p>
 <ul>
 <li>Measured: <code>AGENTS.md</code> is <strong>6,413</strong> lines today (target ≤150). Depends on S11–S15, none landed. Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.</li>
+</ul>
+<h2>2026-12-03 — re-measured: the size target is met; the done-when is not yet verified</h2>
+<p>Session: <a href="https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw">https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw</a></p>
+<ul>
+<li><code>AGENTS.md</code> on main is <strong>105 lines</strong> (it was 6,413 on 2026-11-21). The break-up landed in #10342, and §5 of AGENTS.md maps every old section to its new skill.</li>
+<li>Not verified here: that each of the 101 rows of <code>SKILLS2_agents_sections.tsv</code> resolves, and that the STALE removals are owner-confirmed. Recommendation: one agent pass checks the TSV against AGENTS.md §5, then the owner closes this. Until then the default is that it stays todo and nothing breaks.</li>
 </ul>
 
 
