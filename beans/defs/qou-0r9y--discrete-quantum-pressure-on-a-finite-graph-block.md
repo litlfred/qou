@@ -3,10 +3,14 @@
 title: 'Discrete quantum pressure on a finite graph: block + sorry-free Lean'
 status: todo
 type: task
+priority: normal
 created_at: 2026-12-03T13:01:56Z
-updated_at: 2026-12-03T13:01:56Z
+updated_at: 2026-12-03T13:03:30Z
 parent: qou-lcdm
 ---
 
 Q_A(a) = -(Delta a)_A/a_A over a field. Prove: scale invariance; additivity on Cartesian product graphs; Fisher identity sum a^2 Q = Dirichlet energy (>=0, =0 iff constant per component); Bohm balance Q = E - V for stationary a; quantum force (nabla Q). Place next to fluid-dynamics/madelung-fluid and DECNavierStokes.lean. Gist's Phi_B-Phi_A is the osmotic velocity, not the pressure. Awaiting owner PR approval (card 2026-12-03).
 Report: /mnt/project-files/quantum-pressure/2026-12-03-gist-review.md
+
+
+2026-12-03 13:05Z: volume-free categorical form. On the fusion graph of -⊗X with a_A = quantum dim d_A: Q_A = deg(A) - d_X exactly (multiplicativity). U_q(sl2): bulk Q = 2-[2]_q = -(q^{1/2}-q^{-1/2})^2 (= -0.010897 at q0), boundary Q_0 = 1-[2]_q; gradient zero in bulk. Fisher identity needs a finite graph (sum d^2 = global dimension). Owner asked for volume-free statement. Next: Hecke/Young lattice with convention-D Markov weights.
