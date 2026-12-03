@@ -97,6 +97,7 @@ class Lexicon:
         g = load_json(paper / "glossary.json")
         self.glossary = {e["slug"]: e for e in g.get("entries", [])}
         self.label_info: dict[str, dict] = {}
+        self.defined_in: dict[str, list[str]] = {}
         idx = next(iter(sorted(paper.rglob("definition-index.md"))), None)
         self.index_text = idx.read_text(encoding="utf-8", errors="replace") if idx else ""
         # glossary.json is a build output and can lag the blocks, so read every
@@ -124,6 +125,7 @@ class Lexicon:
             if not m:
                 continue
             for slug in re.findall(r'"([^"]+)"', m.group(1)):
+                self.defined_in.setdefault(slug, []).append(lab.group(1) if lab else str(ts.relative_to(ROOT)))
                 e = self.glossary.setdefault(slug, {"slug": slug})
                 e.setdefault("block", lab.group(1) if lab else str(ts.relative_to(ROOT)))
                 if ref and not e.get("lean"):
@@ -247,6 +249,78 @@ def scan(paper: Path, lex: Lexicon) -> dict:
     return blocks
 
 
+LEAN_DECL = re.compile(
+    r"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|partial|unsafe)\s+)*"
+    r"(?:def|theorem|lemma|structure|class|abbrev|inductive|instance|opaque|axiom|alias)\s+([^\s:({\[]+)", re.M)
+_lean_names: set[str] | None = None
+
+
+def lean_names() -> set[str]:
+    """Last component of every declaration in the repository's Lean sources."""
+    global _lean_names
+    if _lean_names is None:
+        _lean_names = set()
+        for f in (ROOT / "folio").rglob("*.lean"):
+            if ".lake" in f.parts:
+                continue
+            # A lean.ref may name a module (QOU.Confinement.TLIsXXZChain): the file counts.
+            _lean_names.add(f.stem)
+            src = f.read_text(encoding="utf-8", errors="replace")
+            for n in LEAN_DECL.findall(src):
+                _lean_names.add(n.rstrip(".").split(".")[-1])  # `foo.{u}` -> foo
+            # Structure and class fields (`  spectral_decomposition :`) are declarations too.
+            _lean_names.update(re.findall(r"^[ \t]+([A-Za-z_][\w']*)\s*:", src, re.M))
+    return _lean_names
+
+
+def _word(label: str) -> str | None:
+    """A :defterm label as a term: lower case, no trailing plural; None for a sentence."""
+    w = re.sub(r"[\s\u2013\u2014-]+", " ", label.lower()).strip(" .,;:*")
+    if not w or len(w.split()) > 5 or "$" in w:
+        return None
+    return w[:-1] if w.endswith("s") and not w.endswith("ss") else w
+
+
+def drift(lex: Lexicon) -> list[dict]:
+    """Definition drift: one term defined in several blocks, or a Lean link that has moved.
+
+    Kinds:
+      slug-defined-twice   one slug in the `defines` of more than one block
+      word-defined-twice   one word marked :defterm in more than one block
+      lean-ref-missing     a block's lean.ref names a declaration no Lean file declares
+      two-lean-links       a slug has both a block lean.ref and a links-file decl, and they differ
+    """
+    out: list[dict] = []
+    for slug, labs in sorted(lex.defined_in.items()):
+        if len(set(labs)) > 1:
+            out.append({"kind": "slug-defined-twice", "term": slug, "blocks": sorted(set(labs))})
+    words: dict[str, set[str]] = {}
+    for lab, info in lex.label_info.items():
+        for d in info.get("defterms", ()):
+            w = _word(d)
+            if w:
+                words.setdefault(w, set()).add(lab)
+    for w, labs in sorted(words.items()):
+        if len(labs) > 1:
+            out.append({"kind": "word-defined-twice", "term": w, "blocks": sorted(labs)})
+    names = lean_names()
+    for lab, info in sorted(lex.label_info.items()):
+        ref = info.get("lean")
+        if ref and ":" in ref and ref.split(":", 1)[1].split(".")[-1] not in names:
+            out.append({"kind": "lean-ref-missing", "term": ", ".join(info["defines"]) or lab,
+                        "blocks": [lab], "decl": ref})
+    for slug, l in sorted(lex.links.items()):
+        decl = l.get("decl") if isinstance(l, dict) else None
+        if not decl:
+            continue
+        e = lex.glossary.get(slug) or {}
+        bref = e.get("lean")
+        if bref and bref.split(":", 1)[-1] != decl:
+            out.append({"kind": "two-lean-links", "term": slug, "blocks": [e.get("block", "?")],
+                        "decl": f"block {bref}; links {l.get('source')}:{decl}"})
+    return out
+
+
 def summarise(paper: Path, lex: Lexicon, blocks: dict) -> dict:
     per_term: dict[str, dict] = {}
     for label, b in blocks.items():
@@ -287,6 +361,7 @@ def summarise(paper: Path, lex: Lexicon, blocks: dict) -> dict:
         "counts": {"pass": res["pass"], "warn": res["warn"], "fail": 0, "unknown": 0},
         "n/a": res["n/a"],
         "model_terms": model,
+        "drift": drift(lex),
         "terms": dict(sorted(per_term.items(), key=lambda kv: (-kv[1]["blocks"], kv[0]))),
     }
 
@@ -319,6 +394,14 @@ def report_md(summaries: list[dict], sha: str) -> str:
             out.append("\n### Terms with no glossary entry (most-used first)\n\n| Term | Blocks | Mathlib declaration to link |\n|---|---:|---|")
             for k, t in miss[:60]:
                 out.append(f"| {t.get('term', k)} | {t['blocks']} | {('`' + t['suggest_mathlib'] + '`') if t.get('suggest_mathlib') else 'none in Mathlib: needs a qou definition'} |")
+        dr = s.get("drift") or []
+        if dr:
+            kc = collections.Counter(d["kind"] for d in dr)
+            out.append("\n### Definition drift\n\n" + ", ".join(f"{k}: {v}" for k, v in sorted(kc.items()))
+                       + "\n\n| Kind | Term | Blocks | Lean |\n|---|---|---|---|")
+            for d in dr:
+                out.append(f"| {d['kind']} | {d['term']} | {', '.join('`' + b + '`' for b in d['blocks'])} | "
+                           f"{('`' + d['decl'] + '`') if d.get('decl') else ''} |")
         nolean = s["glossary_entries_without_lean"]
         if nolean:
             out.append("\n### Glossary entries with no Lean link\n\n" + ", ".join(f"`{x}`" for x in nolean))
@@ -355,7 +438,8 @@ def main() -> int:
         print(f"{s['paper']}: {s['terms_found']} terms found, {s['glossary_hits']} in the glossary, "
               f"{s['lean_linked']} Lean-linked, {s['missing_from_glossary']} missing; glossary "
               f"{s['glossary_entries_lean_linked']}/{s['glossary_entries']} entries Lean-linked; "
-              f"blocks pass {s['counts']['pass']}, warn {s['counts']['warn']}, n/a {s['n/a']}")
+              f"blocks pass {s['counts']['pass']}, warn {s['counts']['warn']}, n/a {s['n/a']}; "
+              f"drift {len(s['drift'])}")
     if a.summary:
         return 0
     OUT.mkdir(parents=True, exist_ok=True)

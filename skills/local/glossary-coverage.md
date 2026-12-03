@@ -115,6 +115,22 @@ in a remark that `interprets` the definition, and no measured value enters a def
 or its Lean declaration. Do not satisfy the rule with a `True`-valued or tautological Lean
 stub: a term with no honest construction stays `missing` and gets a bean.
 
+## Definition drift
+
+Owner, 2026-12-03: *"we also have been having defn drift"*. The QA reports drift per paper
+(`drift` in `index.json`, the "Definition drift" table in `report.md`). Four kinds:
+
+| Kind | Meaning | What to do |
+|---|---|---|
+| `slug-defined-twice` | one slug in the `defines` of more than one block | keep one defining block; the others `:refterm` it |
+| `word-defined-twice` | one word marked `:defterm` in more than one block, under any slugs | one block defines the word; an instance block (benzene's molecular braid) names its own term or `:refterm`s the general one |
+| `lean-ref-missing` | a block's `lean.ref` names a declaration, module, field or `alias` that no `.lean` file in `folio/` declares | the declaration was renamed or deleted: point the ref at its current name |
+| `two-lean-links` | a slug has a block `lean.ref` and a `glossary-lean-links.json` decl, and they differ | keep one link; the skill's table says which |
+
+The Lean check matches the last component of the name, so it can miss a rename that kept
+the short name; it does not compare a definition's wording with its declaration (that is
+`proof-narrative-lean-equivalence`). Fixing drift changes content: ask the owner first.
+
 ## The QA report
 
 | | |
