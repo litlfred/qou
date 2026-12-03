@@ -134,3 +134,34 @@ Outcome against the predictions:
 pre-registration fixed the primary arm; the secondary was reported only. Its `g_A` misses
 by 5.2 %, so even that arm does not close both rows. Scope (a): this projection, alone,
 does not supply the channel factor `d_M/d_A = 1.05223`.
+
+## 8. Follow-up B: constituent strand mass `m_p/m_q`
+
+Searched `folio/`, `docs/audits/`, `computations/`, Lean. **No derived value exists.**
+The only per-quark masses in the corpus are the literals `dressed_mass_up = 311.10` and
+`dressed_mass_down = 312.39` MeV in `HadronicMass.lean`, recorded as hard-coded, not
+derived, in `docs/audits/2026-05-17-mu-u-mu-d-clarification-and-ell-1-investigation.md`.
+They sit at about `m_N/3`, i.e. the classical constituent picture. Absolute mass is
+excised (owner ruling 2026-08-11), so the only admissible object is the dimensionless
+`m_p/m_q`, and nothing derives it. Reading `mu_p` with the up literal would give
+`m_p/m_u = 3.016` and `mu_p ≈ 3.045 mu_N` (+9.0 %); this is **not scored**, because the
+literal is a fit. The magneton scale stays open.
+
+## 9. Follow-up C: lepton response to the photon (definition only)
+
+Lean `QOU/StandardModel/LeptonPhotonResponse.lean` (lean-direct exit 0, axioms
+`propext`, `Quot.sound`). For any `R`-linear trace `tr` on an `R`-algebra and a word `e`
+(intended: the electron `σ₀σ₁σ₀`), with the photon
+`γ(φ) = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹`:
+
+- `response_expand`: `tr(e γ(φ)) = tr e + φ₀ tr(eσ₀) + φ₁ tr(eσ₁) + φ₀₁ tr(e σ₀σ₁⁻¹)`.
+- `response_vertex_only`: the `φ₀₁` coefficient is the vertex amplitude `tr(e σ₀σ₁⁻¹)`.
+- `vertexAmplitude_mul_sigma1`: right-multiplying by `σ₁` turns the vertex amplitude
+  into the `σ₀` amplitude.
+
+**What is not done.** Calling `tr(e σ₀σ₁⁻¹)` "magnetic" and reading a `g` from it needs
+a normalising charge channel (`tr(eσ₀)`, `tr(eσ₁)` or `tr e`), and the choice of trace
+(the convention-D Markov trace is the corpus default). Choosing the channel so that `g`
+lands near 2 would be selection against the target, so no channel is chosen and no
+number is computed. No conjecture class is added: a class whose only content is the
+choice of normaliser would assert nothing.
