@@ -34,7 +34,10 @@ reflection equation on a 2×2 boundary matrix k = [[a, b], [c, d]] has defect en
 - this T₀ sends d to u: it does not commute with the strand charge Q₀, and the kernel does not
   commute with the sector projectors. A charge kernel built on a charge-changing boundary.
 
-Nothing in the reflection equation fixes Q. The coideal origin is not computed here; the coideal
+Nothing in the reflection equation fixes Q. **This part is not new:** H5
+(`computations/probes/bridge_b/h5_result.md`, 2026-11-21) found the same two families, and H6
+(`h6_result.md`) found that no corpus candidate (Stokes boundary term, Geck–Lambropoulou trace,
+folding, orientation rules) fixes the eigenvalues. The computation here reproduces H5 independently. The coideal origin is not computed here; the coideal
 subalgebras of U_q(sl₂) come in continuous families (standard literature, not re-derived), so it
 moves the choice rather than removing it.
 
@@ -80,10 +83,50 @@ as the target of the unit gap, outside any derivation.
 What would change this: a derived reason for the kernel shape plus a derived energy unit for it,
 or a corpus construction that fixes the boundary parameter Q.
 
+## 6. A pole strand as the boundary (follow-up, owner: "keep searching")
+
+Pre-registration `np_pole_strand_kernel_preregistration.md` (commit `98e947a20`, before the probe).
+Probe and output: `np_pole_strand_kernel_probe.py`, `.out.txt`. Exact over Q(q).
+
+The type-B braid group also lives inside the ordinary braid group on n + 1 strands: strand 0 is a
+fixed pole and T₀ = σ₀² (braids in a solid torus; Lambropoulou's mixed braids). Then J_k is the
+winding of nucleon strand k round the pole. Four strands, Jimbo Ř, same readout.
+
+| check | result |
+|---|---|
+| T₀ = σ₀² satisfies (T₀ − q²)(T₀ − q⁻²) = 0 and T₀σ₁T₀σ₁ = σ₁T₀σ₁T₀ | yes, identically. **The boundary parameter is fixed by q** (eigenvalue ratio q⁴), unlike the 2×2 boundary of §1 |
+| kernel commutes with K_q | yes |
+| kernel commutes with the pole-state and nucleon-sector projectors | **no** (pre-registered yes). σ₀² exchanges flavour between pole and strand 1, so the pole state is not conserved; only the total weight is |
+| q → 1 | (E_p, E_n) = (0, −2/3) for every word and every pole state: the static sum, as it should |
+| word dependence | 7 distinct n − p values over the 7 words, for each pole state |
+
+V³ at q = 111/100 (dimensionless; static value −2/3):
+
+| pole state | E_p | E_n | n − p |
+|---|---|---|---|
+| u | −0.06995 | −0.70529 | −0.63535 |
+| d | +0.01751 | −0.74983 | −0.76735 |
+| summed | −0.03076 | −0.72525 | −0.69448 |
+
+**Reading.** The pole removes the free Q of §1 and keeps the correct classical limit, so it is the
+better-founded type-B boundary of the two. It trades Q for a new input: the pole's flavour state
+(u, d or summed), which moves n − p on V³ by about ±10 %. Nothing in the corpus says what object the
+pole is or which state it carries, and since its state is not conserved it is a dynamical strand,
+not a fixed background. The kernel shape is still a choice, and the kernel is still dimensionless,
+so the 20× EM unit gap is unchanged. Scope (a): the pole route gives word dependence with a forced
+boundary parameter, but not a parameter-free n − p.
+
+What would make it a derivation: a corpus identification of the pole (for example a line the
+nucleon actually winds round, such as the electron or a U(1) line) that fixes its state, plus a
+reason for the kernel shape and an energy unit.
+
 ## Verification
 
 `python3 -u computations/probes/np_splitting/np_typeb_pair_kernel_probe.py` (sympy, exact),
 output committed. Not a Lean result. Corpus search: audit `2026-11-21-neutron-heavier-sign.md`
 §1, §25–§37, `2026-11-22-coulomb-all-q-and-nucleon-writhe.md`, the np-split probe directory, and a
-grep of docs/computations/folio for type-B / coideal / boundary generator (hits only in unrelated
-contexts). corpus_search step 0, the library tiers and the beans mount were not run.
+grep of docs/computations/folio for type-B / coideal / boundary generator. **Correction:** the first
+version of this file said those hits were unrelated. They are not: `computations/probes/bridge_b/`
+H5–H20 (PR #8774), `conj:type-b-folding-cpt` and bean `qou-v56q` hold the earlier type-B work, and
+result 1 above duplicates H5. The pole-strand route of §6 has no hit for "mixed braid", "solid
+torus" or "pole strand". corpus_search step 0, the library tiers and the beans mount were not run.
