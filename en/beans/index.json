@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1771,
+      "count": 1782,
       "unit": "open beans"
     }
   },
@@ -9940,6 +9940,21 @@
       "page": "qou-0r4e/"
     },
     {
+      "id": "qou-0r9y",
+      "title": "Discrete quantum pressure on a finite graph: block + sorry-free Lean",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-lcdm",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-03T13:01:56Z",
+      "updatedAt": "2026-12-03T13:03:30Z",
+      "preview": "Q_A(a) = -(Delta a)_A/a_A over a field. Prove: scale invariance; additivity on Cartesian product graphs; Fisher identity sum a^2 Q = Dirichlet energy (>=0, =0 iff constant per component); Bohm balance Q = E - V for stationary a; quantum force (nabla Q). Place next to fluid-dynamics/madelung-fluid and DECNavierStokes.lean. Gist's Phi_B-Phi_A is the osmotic velocity, not the pressure. Awaiting owner",
+      "file": "beans/defs/qou-0r9y--discrete-quantum-pressure-on-a-finite-graph-block.md",
+      "page": "qou-0r9y/"
+    },
+    {
       "id": "qou-0ri8",
       "title": "ROAST: the c1 arithmetic-sequence thread is weak and aimed at the wrong regime",
       "status": "completed",
@@ -14897,6 +14912,21 @@
       "preview": "## Finding\n\nCorpus-grepped two recommendations from the 2026-08-18 5_2 literature survey\nbefore acting on them. Neither buys what it claims.\n\n**R3 (register Bettin–Drappeau) — premise FALSE, twice.**\n1. Nothing is conditional on quantum modularity. The bridge-verdict audit calls\n   it \"named, literature-established\" and \"Lean-scaffolded sorry-free\"; the\n   unification ledger records the row as \"Le",
       "file": "beans/defs/qou-35du--triage-the-5-2-surveys-r2r3-bibliography-recommend.md",
       "page": "qou-35du/"
+    },
+    {
+      "id": "qou-35z9",
+      "title": "Lean: explicit Nagell map from the colour cubic h_3(X,z,w)=0 to Cremona 50a1",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-03T13:02:43Z",
+      "updatedAt": "2026-12-03T13:07:25Z",
+      "preview": "From the 2026-12-03 review of an external nine-gap discussion (thread 'Vet nine-gap closure proposals').\n\nGap: brings-surface/color-elliptic-proof.md line 11 says the birational equivalence of E_col with 50a1 is not established.\n\nChecked 2026-12-03 (exact, Fraction arithmetic, scratch script):\n- [X:z:w]=[-1:1:0] lies on E_col and is a smooth flex (Hessian vanishes there; gradient (2,2,1)).\n- Coord",
+      "file": "beans/defs/qou-35z9--lean-explicit-nagell-map-from-the-colour-cubic-h-3.md",
+      "page": "qou-35z9/"
     },
     {
       "id": "qou-35zi",
@@ -25736,6 +25766,21 @@
       "page": "qou-84js/"
     },
     {
+      "id": "qou-84z7",
+      "title": "GAP: C9-H as zero quantum pressure of the pre-split gamma-gamma sector (preregistered test)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-lcdm",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-03T13:01:57Z",
+      "updatedAt": "2026-12-03T13:01:57Z",
+      "preview": "If rest energy of a split sector is postulated to be its Fisher energy sum a^2 Q, C9-H holds iff the sector amplitude is uniform. Preregistered expectation: on W_L = V0^2 V1 the amplitude is not uniform (W_L proved non-isometric), so this most likely refutes C9-H. The identification is a postulate. Needs a sector graph and positive amplitude fixed in advance. Do not close while C9-H is open.\nRepor",
+      "file": "beans/defs/qou-84z7--gap-c9-h-as-zero-quantum-pressure-of-the-pre-split.md",
+      "page": "qou-84z7/"
+    },
+    {
       "id": "qou-85c2",
       "title": "Add reference for On the Garoufalidis-Kashaev State-Integral Invariant.pdf at rem:q-dilogarithm-p…",
       "status": "completed",
@@ -27349,6 +27394,21 @@
       "page": "qou-8t3k/"
     },
     {
+      "id": "qou-8t9i",
+      "title": "Probe: induced Markov weights on H_3 from the 9-strand Q_beta coupler via conditional expectation (pre-registered, no target)",
+      "status": "draft",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-03T13:02:43Z",
+      "updatedAt": "2026-12-03T13:11:46Z",
+      "preview": "From the 2026-12-03 review (thread 'Vet nine-gap closure proposals').\n\nThe external doc offered y3^fid = y3^2 q^6/(y3^2 q^6 + y21^2) = 0.886510 for the y3 needed by Q_beta eps (~0.88). Rejected as numerology: it was chosen from at least seven candidates (0.7776, 0.8414, 0.8812, 0.8790, 0.8896, 0.8911, 0.8865) after seeing the target, and y_lambda^2 is not a Plancherel/Parseval norm (tau(e_lambda) ",
+      "file": "beans/defs/qou-8t9i--probe-induced-markov-weights-on-h-3-from-the-9-str.md",
+      "page": "qou-8t9i/"
+    },
+    {
       "id": "qou-8tlx",
       "title": "[CONTENT C9] Bibliography and references migration (plan + stories B1-B6)",
       "status": "todo",
@@ -28219,6 +28279,21 @@
       "preview": "## Resolved 2026-09-05 — every AFFINE edge set fails, for two opposite reasons; the enumeration is empirical\n\nLean `QOU/Mass/CoordinationBulkCriterion.lean` (sorry-free, 10 decls axiom-clean) + probe\n`computations/probes/coordination_bulk_criterion_probe.py` (17/17). Audit:\n`docs/audits/2026-09-05-coordination-bulk-criterion.md`.\n\n**Part 1.** An affine bond count M(A) = alpha*A + beta gives eps*al",
       "file": "beans/defs/qou-99rx--which-coordination-edge-set-has-a-bulk-both-derive.md",
       "page": "qou-99rx/"
+    },
+    {
+      "id": "qou-9a1x",
+      "title": "Exposition: braid words on edges as a lattice connection (holonomy = plaquette word product)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-lcdm",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-03T13:01:57Z",
+      "updatedAt": "2026-12-03T13:01:57Z",
+      "preview": "Well-typed replacement for the gist's 'Dirac operator': edge word U_e with Burau/LKB matrix, holonomy around plaquettes, curvature = holonomy - I. Possible place for D^2 = Casimir only via Barbasch-Ciubotaru-Trapa (constant q, graded Hecke). Owner approval needed before content.\nReport: /mnt/project-files/quantum-pressure/2026-12-03-gist-review.md",
+      "file": "beans/defs/qou-9a1x--exposition-braid-words-on-edges-as-a-lattice-conne.md",
+      "page": "qou-9a1x/"
     },
     {
       "id": "qou-9a7h",
@@ -52784,12 +52859,12 @@
       "title": "Probe: does one B3(C) radiative factor tighten Ft and tau_n together (no imported Delta_R)",
       "status": "todo",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-02T22:31:12Z",
-      "updatedAt": "2026-12-02T22:31:12Z",
+      "updatedAt": "2026-12-03T13:02:44Z",
       "preview": "Item 3 of the 2026-12-02 map. Main: g_A -1.64%, |V_ud| +0.55%, tau_n(f_C) +5.85%. Checked: g_A alone gives (1+3*1.2754^2)/(1+3*1.2545^2) = 1.028 (the +2.8% is right), but |V_ud|^2 is +1.10% high, which shortens tau_n, so about 4% stays unexplained; the paste's split ignored that sign. Importing Sirlin's Delta_R ~ 2.4% is an imported empirical term and is fitting. Only a factor derived from the cor",
       "file": "beans/defs/qou-jbnv--probe-does-one-b3c-radiative-factor-tighten-ft-and.md",
       "page": "qou-jbnv/"
@@ -53960,6 +54035,21 @@
       "page": "qou-jtc6/"
     },
     {
+      "id": "qou-jtei",
+      "title": "Lean: Jacobian-rank smoothness of Bring's complete intersection p1=p2=p3=0 in P^4 (2,3,5 invertible)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-03T13:02:43Z",
+      "updatedAt": "2026-12-03T13:07:26Z",
+      "preview": "From the 2026-12-03 review (thread 'Vet nine-gap closure proposals'). NOT the corpus gap G2 (degree selection, qou-khmu); the external doc mislabelled it.\n\nStatement: over a commutative ring with 2,3,5 units, a point of V(sum x_i, sum x_i^2, sum x_i^3) at which all 3x3 minors of the Jacobian vanish is 0. The minors are 6*(x_j-x_i)(x_k-x_i)(x_k-x_j), so vanishing forces at most two distinct coordin",
+      "file": "beans/defs/qou-jtei--lean-jacobian-rank-smoothness-of-brings-complete-i.md",
+      "page": "qou-jtei/"
+    },
+    {
       "id": "qou-jtfo",
       "title": "GAP: cannot reconstruct tr_M from per-block characters — 5 weight/normalisation variants all fail (recon 2.30 vs true 1.63 at pp)",
       "status": "completed",
@@ -55091,6 +55181,21 @@
       "preview": "## Round 64 Progress (`lane-e667`)\n- Formalized `qou-7xt3`, `qou-ck0g`, `qou-em1j`, `qou-kbjc`, `qou-w0zn` in `QOU.Foundations.ThreeCellPosetOrbitSizeBarSymEigenvalueLengthGeneratingQBinomialUpDownWeyl` (`0` warnings, `0` `sorry`, `0 CRITICAL / 0 major / 0 advisory` across all 6 directory-mode static vacuity & borrowed-name audits).\n- Verified with 80-dps `mpmath` probe and 2-commit witness stamp ",
       "file": "beans/defs/qou-kbjc--b5a-q-binomial-gaussian-coefficients-pascalsymmetr.md",
       "page": "qou-kbjc/"
+    },
+    {
+      "id": "qou-kblq",
+      "title": "Negative: T(w)-I = q^-1 Pi_cons + hbar_q Pi_xi is a non-unique tautology",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-lcdm",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-03T13:01:57Z",
+      "updatedAt": "2026-12-03T13:01:57Z",
+      "preview": "Holds for any Laurent-polynomial matrix (f - q^-1 f(1) vanishes at q=1); q^-2 weighting gives a different Pi_xi. So Pi_xi is not a canonical chiral/radiative part, and g_A = tr Pi_xi / tr Pi_cons would be a choice (fitting risk). Also: gist's q is Burau t = Hecke q^2; skein sign error (B - tB^-1 = (1-t)I); V(1) has order 3, Anosov matrix is V(-1) not V^2; 2-dim Burau kills [3],[1^3] blocks of H_3.",
+      "file": "beans/defs/qou-kblq--negative-tw-i-q-1-pi-cons-hbar-q-pi-xi-is-a-non-un.md",
+      "page": "qou-kblq/"
     },
     {
       "id": "qou-kbqy",
@@ -57144,6 +57249,21 @@
       "preview": "W12, owner approval 2026-11-20 (\"3\"). `UGB.GrobnerShirshov.local_confluence` (CompositionLemma.lean:83) is the one axiom left under `normal_form_unique` and every `heckeCompleted_*` uniqueness result (`reduction_well_founded` proved in PR #8582).\n\n## Scoping (2026-11-20)\n\nStatement: GS basis (every overlap/inclusion S-polynomial has SOME reduction to zero) + no quasi-zeros + unit leading coefficie",
       "file": "beans/defs/qou-lc7q--prove-ugb-local-confluence.md",
       "page": "qou-lc7q/"
+    },
+    {
+      "id": "qou-lcdm",
+      "title": "Session: quantum pressure + D_nabla gist review (2026-12-03)",
+      "status": "todo",
+      "type": "epic",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-03T13:01:41Z",
+      "updatedAt": "2026-12-03T13:01:41Z",
+      "preview": "Review of gist 35e9fe5c and gistfile2 (D_nabla / transfer matrix). Report: /mnt/project-files/quantum-pressure/2026-12-03-gist-review.md. Owner asked: formalise quantum pressure gradient if sensical; prioritise beta-decay accuracy; salvage other topics; skip model theory.",
+      "file": "beans/defs/qou-lcdm--session-quantum-pressure-d-nabla-gist-review-2026.md",
+      "page": "qou-lcdm/"
     },
     {
       "id": "qou-lcgj",
@@ -64210,6 +64330,21 @@
       "preview": "Sub-epic P3.CAT of Lean / Mathlib foundations (work-plan reorganisation 2026-10-04).\n\n\n## Round 57 Progress (lane-e667)\n- **PR:** https://github.com/litlfred/qou/pull/8254 (`e9795825b5e02ba1c5315e9cbd5d10db4bc08957`)\n- **Module:** `QOU.Foundations.OcneanuTowerConventionDRibbonClebschGordan` (`folio/quantum-observable-universe/lean/QOU/Foundations/OcneanuTowerConventionDRibbonClebschGordan.lean`), ",
       "file": "beans/defs/qou-o9ge--braided-ribbon-pivotal-categories-and-the-rt-funct.md",
       "page": "qou-o9ge/"
+    },
+    {
+      "id": "qou-o9um",
+      "title": "Negative: D_nabla star-symmetry does not derive the A-hat carrier q^{1/2}-q^{-1/2}",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-lcdm",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-03T13:01:57Z",
+      "updatedAt": "2026-12-03T13:01:57Z",
+      "preview": "Gist claim: q^{1/2} D_nabla is star-self-adjoint under q->1/q, nabla*=-nabla, giving WeylBalancedFiniteQDilogScale (#10880). Fails: nabla coefficient q^{-1/2} maps to q^{1/2}. The rescale produces the coefficient by choice. Record in C9-Lambda notes; C9-Lambda stays open.\nReport: /mnt/project-files/quantum-pressure/2026-12-03-gist-review.md",
+      "file": "beans/defs/qou-o9um--negative-d-nabla-star-symmetry-does-not-derive-the.md",
+      "page": "qou-o9um/"
     },
     {
       "id": "qou-oacl",
@@ -80614,6 +80749,21 @@
       "page": "qou-ughx/"
     },
     {
+      "id": "qou-ugl9",
+      "title": "Citations: prior-art and literature salvage from gist 35e9fe5c",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-lcdm",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-03T13:01:58Z",
+      "updatedAt": "2026-12-03T13:01:58Z",
+      "preview": "Verify then add: Bilson-Thompson 2005, Bilson-Thompson-Markopoulou-Smolin 2007 (braided preons; contrast in fermion chapter; see qou-wkcd); Cook-Dallacasa 1987 (FCC nucleus, prior art only); Martin-Saleur 1994 blob algebra and Barbasch-Ciubotaru-Trapa graded-Hecke Dirac (type-B n-p route); Kuperberg 1996, Cautis-Kamnitzer-Morrison 2014 webs; Gross-Nesme-Vogts-Werner 2012, Jones-Lim 2023 (QCA index",
+      "file": "beans/defs/qou-ugl9--citations-prior-art-and-literature-salvage-from-gi.md",
+      "page": "qou-ugl9/"
+    },
+    {
       "id": "qou-uh5f",
       "title": "RESEARCH: fix the Moebius classical-limit constant to a knot-type invariant",
       "status": "todo",
@@ -80792,6 +80942,21 @@
       "preview": "## Arc state — 2026-08-19 (re-planned after the takeover and a container loss)\n\nWhere the campaign actually stands, measured on current main rather than\ncarried forward from the session that started it:\n\n| | blocks |\n|---|---|\n| content blocks (`.md` with a `.ts` sibling) | 3606 |\n| agent-audited on the trap axis | 1274 |\n| remaining | 2332 |\n\nThe corpus grew by ~540 blocks in the four days the br",
       "file": "beans/defs/qou-ujp8--drain-338-major-trap-candidates-325-negation-contr.md",
       "page": "qou-ujp8/"
+    },
+    {
+      "id": "qou-uk3z",
+      "title": "Preregistered test: lambda-bar_pi = hbar c/m_pi as the EM charge-term length unit",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-lcdm",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-03T13:01:58Z",
+      "updatedAt": "2026-12-03T13:01:58Z",
+      "preview": "CAL-3 length, so no new constant, but choosing it among candidate lengths is selection unless derived. Fix the formula in advance, compute n-p shift, report whatever it gives. Links: EM charge-term unit gap (docs/audits/2026-06-03-em-linking-invariant.md). Cook-Dallacasa sqrt2*lambda_pi = 1.9994 fm vs fitted 2.0 fm is numerology, not a result.\nReport: /mnt/project-files/quantum-pressure/2026-12-03",
+      "file": "beans/defs/qou-uk3z--preregistered-test-lambda-bar-pi-hbar-cm-pi-as-the.md",
+      "page": "qou-uk3z/"
     },
     {
       "id": "qou-uk8o",
@@ -99127,8 +99292,8 @@
         "page": "qou-5vkl/"
       }
     ],
-    "orphanOpen": 21,
-    "openTotal": 1771,
+    "orphanOpen": 32,
+    "openTotal": 1782,
     "coveredOpen": 1743,
     "duplicateIds": 0
   }

@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o9um",
+  "dcterms:title": "Negative: D_nabla star-symmetry does not derive the A-hat carrier q^{1/2}-q^{-1/2}",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-03T13:01:57Z",
+  "dcterms:modified": "2026-12-03T13:01:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lcdm/",
+    "dcterms:identifier": "qou-lcdm",
+    "dcterms:title": "Session: quantum pressure + D_nabla gist review (2026-12-03)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o9um--negative-d-nabla-star-symmetry-does-not-derive-the.md"
+  },
+  "dcterms:description": "Gist claim: q^{1/2} D_nabla is star-self-adjoint under q->1/q, nabla*=-nabla, giving WeylBalancedFiniteQDilogScale (#10880). Fails: nabla coefficient q^{-1/2} maps to q^{1/2}. The rescale produces the coefficient by choice. Record in C9-Lambda notes; C9-Lambda stays open.\nReport: /mnt/project-files/quantum-pressure/2026-12-03-gist-review.md"
+}
