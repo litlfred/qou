@@ -470,5 +470,21 @@
       "T_hbar_over_Lambda": "1.2320524541667639313"
     }
   ],
-  "verdict": "scope-(a) negative: on the nine-strand configuration graph with KMS (q^2u) weights, every mean first-passage time is a rational function of q of bounded degree, at most about 1.6e3 hbar/Lambda at q0 (21.5 orders short). A lifetime needs a suppression of roughly 10^24 that this dispersal model does not contain. A threshold picture needs a separate small factor (a weak coupling, or a barrier grown with strand number) that has to be derived. It cannot be put in by hand."
+  "verdict": "scope-(a) negative: on the nine-strand configuration graph with KMS (q^2u) weights, every mean first-passage time is a rational function of q of bounded degree, at most about 1.6e3 hbar/Lambda at q0 (21.5 orders short). A lifetime needs a suppression of roughly 10^24 that this dispersal model does not contain. A threshold picture needs a separate small factor (a weak coupling, or a barrier grown with strand number) that has to be derived. It cannot be put in by hand.",
+  "weak_link_test": {
+    "Gamma_per_s": "0.00104198002659278",
+    "tau_n_bare_s_corpus": "959.711294342125",
+    "pi_u0_stationary": "0.000727210986749865",
+    "A_leak_everywhere": {
+      "mean_absorption_s": "959.711294342125",
+      "ratio_to_tau_n_bare": "1.0",
+      "rel_err_vs_PDG_pct": "9.2567503"
+    },
+    "B_leak_at_threshold_u0": {
+      "mean_absorption_s": "1319715.06458033",
+      "ratio_to_tau_n_bare": "1375.11673808631",
+      "rel_err_vs_PDG_pct": "150140.79"
+    },
+    "verdict": "The long wait comes from the weak link, not from the network: with the corpus leak rate the shortfall closes. A (leak from every configuration) reproduces tau_n_bare to 1 + O(Gamma*hbar/Lambda). B (leak only at the threshold level) multiplies it by 1/pi(u=0), so a threshold-state reading over-counts unless the coupling state carries stationary weight ~1. Which internal configurations couple to the leptons is the open question: it must reproduce the (1 + 3 g_A^2) structure, not be chosen."
+  }
 }
