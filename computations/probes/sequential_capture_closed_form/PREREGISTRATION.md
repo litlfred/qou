@@ -39,3 +39,33 @@ Pass/fail is exact equality of TL elements (fmpq coefficients). No tolerance.
 ## Not in scope
 
 No physics comparison, no AME, no fitting. The ¹⁴C sequential rows keep running unchanged.
+
+---
+
+## Addendum (2026-12-03 ~20:30Z, written before any run): through-strand truncation ("iterate the confinement layers on strands")
+
+**Question (owner, relayed):** work with maximal strands until a reduction to fewer strands is shown; can the
+Gröbner-basis confinement layers reduce the strand count, at least iteratively?
+
+**What the corpus layers are.** `def:iterated-confinement-layer` (molecular-construction/) and
+`alg` `confinement-tower-chamber-gs` are integer programs on motif *counts* (charge matrix A, cost c,
+binomial Gröbner basis on ker A). They carry no operator on strands, so they cannot by themselves remove a
+strand from a trace. The one strand-level step they name is L0→L1, "project three-strand motifs onto
+TL_3(q0)". In the sweep that step is already done exactly: each nucleon's a, b strands are closed by the
+Markov conditional expectation as soon as its block ends, so 3A = 42 strands become width A + 2 = 16 with
+no change in any number (lazy_c, 124/124 equal). The live strands that remain are the c (bond) strands, and
+in sequential capture every one of them is used until the last block, so no exact closure is left.
+
+**Test (the strand analogue of iterating a layer).** Keep the state only on diagrams of defect
+d = m − (through strands) ≤ 2s, at every step, for s = 0, 1, 2, 3. Multiplying by e_k never lowers
+through strands, so this is a truncation; closing a strand can lower d by 2, so it is not exact. Cost at
+width 16: s = 1 keeps 226 diagrams, s = 2 about 11 thousand, s = 3 about 200 thousand, against 35 million.
+
+Exact fmpq; q = 3/2, and q = 111/100 (a rational near q0, NOT the pin; for error size only). Sequential
+capture A = 3..6, order p^⌈A/2⌉ n^⌊A/2⌋, both variants; gg chain as control. Measure the relative error of
+(ratio − 1), the binding, against the full sweep.
+
+- **T1 (exact reduction):** error 0 at some s with 2s < A − 1. Expected false.
+- **T2 (controlled):** error falls with s, and at s = 2 the relative binding error is < 1e-3 for every
+  A = 3..6 cell at q = 111/100. If true: an approximation with a measured error, Conditional, never Derived.
+  If false: scope (a) negative for this truncation.
