@@ -7,7 +7,7 @@ export default proposition({
     validation: "not_checked",
   },
   title: "Discrete quantum pressure on a weighted graph and on a fusion graph",
-  uses: ["rem:madelung-fluid"],
+  uses: ["rem:madelung-fluid", "prop:kron-reduction"],
   cites: ["madelung1927", "bohm1952"],
   tags: ["madelung", "quantum-pressure", "fluid-dynamics", "fusion-graph", "discrete"],
   authorNotes: [

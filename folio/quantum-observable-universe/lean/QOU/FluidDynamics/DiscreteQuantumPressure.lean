@@ -35,6 +35,8 @@ What is proved (sorry-free):
 * `qp_eq_of_stationary` — Bohm's balance: if `−Δa + V a = E a` at `A`, then `Q_A = E − V_A`.
 * `qp_fusion` — on a fusion graph (`κ = N`, multiplicities of `− ⊗ X`) with the amplitude
   given by quantum dimensions, `Σ_B N_AB d_B = d_X d_A` gives `Q_A = deg(A) − d_X`.
+* `qp_starMesh` — eliminating a vertex with zero Laplacian by the star–mesh (one-vertex Kron)
+  step leaves the pressure at every other vertex unchanged.
 * `qp_chain_bulk`, `two_sub_qtwo` — for `U_q(sl₂)` with `X` the fundamental object, the
   bulk pressure is `2 − [2]_q = −(s − s⁻¹)²` where `s² = q`.
 
@@ -187,5 +189,55 @@ theorem two_sub_qtwo (s : K) (hs : s ≠ 0) :
   ring
 
 end Sl2
+
+section StarMesh
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- Laplacian restricted to the vertices of `s`. -/
+def lapOn (s : Finset V) (κ : V → V → K) (a : V → K) (A : V) : K :=
+  ∑ B ∈ s, κ A B * (a B - a A)
+
+/-- Star–mesh (one-vertex Kron) elimination of `v`: the new weight between `A` and `B` is
+`κ_AB + κ_Av κ_vB / D_v`, with `D_v = Σ_C κ_vC`. -/
+def starMesh (κ : V → V → K) (v : V) : V → V → K :=
+  fun A B => κ A B + κ A v * κ v B / ∑ C, κ v C
+
+/-- If the amplitude has zero Laplacian at `v` (no current injected there), eliminating `v`
+by star–mesh leaves the Laplacian at every other vertex unchanged. -/
+theorem lapOn_starMesh (κ : V → V → K) (a : V → K) (v A : V) (hvv : κ v v = 0)
+    (hD : ∑ C, κ v C ≠ 0) (hharm : lap κ a v = 0) :
+    lapOn (Finset.univ.erase v) (starMesh κ v) a A = lap κ a A := by
+  set D := ∑ C, κ v C with hDdef
+  have hv : ∑ B, κ v B * (a B - a A) = D * (a v - a A) := by
+    have h1 : ∑ B, κ v B * (a B - a A) =
+        ∑ B, κ v B * (a B - a v) + ∑ B, κ v B * (a v - a A) := by
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun B _ => by ring
+    have h2 : ∑ B, κ v B * (a v - a A) = D * (a v - a A) := by
+      rw [hDdef, Finset.sum_mul]
+    have h3 : ∑ B, κ v B * (a B - a v) = 0 := hharm
+    rw [h1, h2, h3, zero_add]
+  have hv' : ∑ B ∈ Finset.univ.erase v, κ v B * (a B - a A) = D * (a v - a A) := by
+    rw [← hv, ← Finset.add_sum_erase _ _ (Finset.mem_univ v), hvv, zero_mul, zero_add]
+  unfold lapOn starMesh lap
+  have hsplit : ∑ B ∈ Finset.univ.erase v, (κ A B + κ A v * κ v B / D) * (a B - a A) =
+      ∑ B ∈ Finset.univ.erase v, κ A B * (a B - a A) +
+        κ A v / D * ∑ B ∈ Finset.univ.erase v, κ v B * (a B - a A) := by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun B _ => by ring
+  rw [hsplit, hv', ← Finset.add_sum_erase _ _ (Finset.mem_univ v)]
+  field_simp
+  ring
+
+/-- Consequently the quantum pressure at every vertex other than `v` is unchanged by
+eliminating a zero-pressure vertex `v`. -/
+theorem qp_starMesh (κ : V → V → K) (a : V → K) (v A : V) (hvv : κ v v = 0)
+    (hD : ∑ C, κ v C ≠ 0) (hharm : lap κ a v = 0) :
+    -(lapOn (Finset.univ.erase v) (starMesh κ v) a A) / a A = qp κ a A := by
+  rw [lapOn_starMesh κ a v A hvv hD hharm]
+  rfl
+
+end StarMesh
 
 end QOU.FluidDynamics.DiscreteQuantumPressure
