@@ -161,3 +161,16 @@ reading-3 predicate `P`, fewest vertices among such words), **no instance**. Pro
 `selected_ne_cubes`, `selected_length_eq_six` (given B10 passes and no shorter non-trivial word does).
 `lean -DautoImplicit=false -s 65536` exit 0, 0 sorry, axioms propext / Classical.choice / Quot.sound.
 Reading 3 itself is a predicate parameter, not formalised. No row is wired.
+
+## 9. Owner card "Keep V(2)³, search 9-10 first"
+
+Same method, 1,536 words (4 shards, `long-junction-9-10-shard*.result.json`).
+
+| vertices | words | pass at q₀ | non-trivial, pass at q₀ | of those: fail at q = 1 | pass at q = 1, dip on grid (min) | pass everywhere |
+|---|---|---|---|---|---|---|
+| 9 | 512 | 64 | 20 | 7 | 13 (−0.0017 to −0.0066) | 0 |
+| 10 | 1024 | 173 | 73 | 37 | 36 (−0.0005 to −0.0066) | 0 |
+
+P3 held. Up to 10 vertices, no non-trivial junction word passes reading 3 on the whole interval
+(1, q₀] (numeric grid; scope (a), longer words not searched). Every pin-only passer is window type.
+V(2)³ stays the bond letter, per the card. The isospin sign stays wrong at order h³.
