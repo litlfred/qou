@@ -10,7 +10,6 @@ q^{2c} and the log. Comparison values are prose only.
 from __future__ import annotations
 
 import sys
-from fractions import Fraction
 from math import comb
 from pathlib import Path
 
