@@ -1,0 +1,10 @@
+s0 s1                                         c0..c4 = [0, 0, 0, 0, 3]
+s1 s0                                         c0..c4 = [0, 0, 0, 0, 3]
+s0 (involution)                               c0..c4 = [0, 0, 0, 0, 6]
+s1 (involution, meets the bond strand 2)      c0..c4 = [0, 0, 0, 0, 6]
+s3 s4                                         c0..c4 = [0, 0, 0, -3, -3/2]
+s4 s3                                         c0..c4 = [0, 0, 0, -3, -3/2]
+s1 s0 s3 s4                                   c0..c4 = [0, 0, 0, -3/4, -27/8]
+
+[PASS] A2 c2(s0 s1) = -c2(s1 s0)
+[FAIL] A3 one of them nonzero

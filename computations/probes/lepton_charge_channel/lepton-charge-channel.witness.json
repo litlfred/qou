@@ -141,5 +141,8 @@
    "pass": true,
    "detail": ""
   }
- ]
+ ],
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "q0AnchorReason": "q0 is read only for the labelled orientation values at the proton pin; the checks are exact in Q(q)"
 }

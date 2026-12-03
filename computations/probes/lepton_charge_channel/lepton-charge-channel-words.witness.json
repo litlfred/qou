@@ -295,5 +295,7 @@
    "pass": true,
    "detail": ""
   }
- ]
+ ],
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact in Q(q) with q symbolic; evaluated only at q = 1; never reads q0"
 }
