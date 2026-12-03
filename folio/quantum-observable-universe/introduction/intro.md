@@ -16,7 +16,12 @@ processes actually meet. That small observation turns out to be the
 seed of the mathematics. A description of nature needs two ways of
 putting processes together, one after the other and side by side, and
 a rule that processes which never meet can slide past each other
-freely.
+freely. Mathematicians already have a name for exactly this
+arrangement: a :refterm[monoidal category]{#monoidal-category}. The
+things are its *objects*, the processes are its *morphisms*, putting
+processes one after the other is *composition*, putting them side by
+side is the *monoidal product*, and the sliding rule comes built in.
+Category theory is, quite literally, the mathematics of processes.
 
 Now picture each thing as a string stretched out along the direction of
 time. A particle is a strand; two particles side by side are two
@@ -28,11 +33,15 @@ that has happened and you get one enormous braid, and the way its
 strands twist and intertwine is a record of every process and every
 interaction so far, before anyone has asked what can be measured.
 Strands that never touch can be pulled apart; only the crossings carry
-information.
+information. Keeping track of which strand passes in front is what
+turns a monoidal category into a
+:refterm[braided monoidal category]{#braided-monoidal-category}, and the
+crossing itself is called the *braiding*.
 
 A braid also has a direction. Strands run forward, crossings pile up,
 and any tangle can be combed out into a standard form in finitely many
-steps. Nothing loops back on itself forever. That one-way character is
+steps. Nothing loops back on itself forever; a mathematician would say the
+order on braids is *well-founded*. That one-way character is
 the closest thing in this picture to the flow of time, and it is there
 before any clock is introduced.
 
@@ -51,8 +60,8 @@ stand. A collision here plays out by the same rules as a collision on
 the far side of the galaxy, and turning our head does not change what
 happens. Each of us sees the world from our own vantage point, and
 yet when we compare notes the stories fit together. That is not
-automatic. It means there is something we all share and all look out
-from: one common medium through which every process can be seen, from
+automatic, and here we take it as a starting point: there is something
+we all share and all look out from: one common medium through which every process can be seen, from
 any vantage point, in a way that stays consistent. Consistent has a
 sharp meaning: it makes no difference whether a process happens first
 and we look at it afterwards, or we look first and then let the
@@ -63,7 +72,12 @@ a part of it that every observer agrees on. The paper calls this shared
 medium the :refterm[aether]{#aether}. It is not the nineteenth-century
 medium that light was supposed to wave in, which experiment ruled out:
 it has no state of rest and does not push anything around. It is what
-lets many observers watch one world and agree about it. The processes
+lets many observers watch one world and agree about it. In the
+mathematics the aether is a single object of a kind called a *Hopf
+algebra*: its *comultiplication* records how two moves combine, its
+*antipode* records stepping back, each vantage point looking through it
+is a *coaction*,
+and the part every observer agrees on is its *Haar integral*. The processes
 together with their aether make up a
 :refterm[quantum universe]{#quantum-universe}.
 
@@ -106,10 +120,10 @@ correspondence with Clarke \cite{leibniz-clarke1717,earman1989}.
 Putting processes one after the other records the order of successions;
 putting them side by side, and crossing them, records the order of
 coexistences. And two processes that no observation could ever tell
-apart are counted as the same process. The natural language for all of
-this is category theory, the mathematics of how processes combine,
-which describes structure and transformation without committing to any
-picture of what things "really are". A first example is familiar from
+apart are counted as the same process. That is why category theory
+is the natural language here: it describes structure and
+transformation without committing to any picture of what things
+"really are". A first example is familiar from
 any course on symmetry: the representations of the rotation group, how
 they combine, and how each can be written down as a list of numbers.
 From that information alone the group itself can be rebuilt
@@ -121,13 +135,19 @@ there is only a description of which processes exist and how they fit
 together. There are no numbers, no sizes, no distances, no
 probabilities. To get numbers we have to write the universe down, the
 way a lab notebook turns an experiment into a table. The paper calls
-that act **transcription**. It is the moment the story turns from
+that act **transcription**, and in the mathematics it is a *functor*,
+written $\tau$: a rule that turns every process into an ordinary
+linear map between lists of numbers, respecting how processes combine. It is the moment the story turns from
 intuition into a mathematical model, and every measurement and every
 quantity lives on the far side of it.
 
 Once the universe is written down, the everyday observations come back
-as precise requirements. That every process has a reverse becomes the
-requirement that every written-down object have a dual. Consistent
+as precise requirements. Strands can be turned back on themselves,
+running backwards in time, and that becomes the requirement that every
+written-down object have a *dual*; a monoidal category in which every
+object has one is called *rigid*, and a
+:refterm[rigid monoidal category]{#rigid-monoidal-category} is the
+setting the rest of the paper works in. Consistent
 measurement is transcription itself. Integration becomes a *trace*, a
 way of closing a process into a loop and reading off a single number;
 for the rotation group it is exactly the familiar average over all
