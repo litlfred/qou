@@ -178,7 +178,8 @@ UNIFORM_SPHERE_FACTOR = mp.mpf(3) / 5
 # SCOPE — where the derivation applies, and nowhere else:
 #   A ≤ 4  every nucleon sits in the l = 0 (0s) shell, 2 spin × 2 isospin, so the
 #          charge density IS an l = 0 density. f = 0.520011 is used.
-#   A ≥ 5  p-shell and higher occupy; no derived shape exists. The uniform ball
+#   A ≥ 5  p-shell and higher occupy. For 5 ≤ A ≤ 16 the derived p-shell f(Z) is now
+#          used (P-SHELL block below); above that no derived shape exists. The uniform ball
 #          3/5 stays, and it is still a classical import.
 # The cut is the derivation's own hypothesis (Pauli filling of 0s), not a choice
 # made against any residual.
