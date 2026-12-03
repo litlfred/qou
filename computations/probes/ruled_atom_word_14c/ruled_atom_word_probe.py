@@ -69,7 +69,9 @@ def main():
         "E3_word_independent_of_Z": same,
         "length_162": r["crossings"] == 162,
     }
-    out = {"A": A, "isobars_Z": [6, 7, 8], "result": r, "checks": checks,
+    out = {"q0Anchor": "independent",
+           "q0AnchorReason": "integer braid combinatorics only; no q, no trace, no q0 read",
+           "A": A, "isobars_Z": [6, 7, 8], "result": r, "checks": checks,
            "word_14C": [[i, e] for i, e in words[6]]}
     for k, v in checks.items():
         print(f"{'PASS' if v else 'FAIL'}  {k}")
