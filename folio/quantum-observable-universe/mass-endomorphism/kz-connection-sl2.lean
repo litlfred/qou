@@ -43,7 +43,8 @@ points the reduction is proved below, in both directions: the relations give
 same argument runs triple by triple plus disjoint pairs; that general-`n` bookkeeping is
 not formalised. `kz_isFlat` proves the predicate for the KZ residues, and
 `not_isFlat_example` exhibits a family of residues for which it is false, so the
-predicate has content (contrast `QOU.QFlatConnection`, which is `trivial`).
+predicate has content (contrast `QOU.QGeometricLanglands.QFlatConnection`, whose
+flatness predicate is not tied to any constructed connection).
 -/
 
 namespace QOU.Mass.KZConnectionSl2
