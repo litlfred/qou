@@ -139,7 +139,7 @@ theorem for $4_1$ and explicitly computable via Neumann–Zagier; the two
 open inputs — the map $u(q_0)$ and the channel identity — are taken as a
 hypothesis, the deformed-volume channel hypothesis.
 Composed with the argument identification of
-([algebraic-geometric dilogarithm equivalence](../mass-theory/algebraic-geometric-dilog-equivalence.md)),
+([algebraic-geometric dilogarithm equivalence](speculative-open-problems:conj:algebraic-geometric-dilog-equivalence)),
 three statements are derived from these two hypotheses: the fibre-branch $\Phi_b$ phase at the
 identified argument **is** the deformed Chern–Simons part; the $\Phi_b$
 readout is the pure phase $e^{i\,\mathrm{CS}(u(q_0))}$; and *if* $S$ flips

@@ -296,7 +296,7 @@ figure-eight discharge.
 
 This paper uses the Kashaev–Murakami–Murakami volume conjecture as a *cross-
 check* on its categorical mass formula
-([Kashaev volume--density](#rem:kashaev-volume-density)). The
+([Kashaev volume--density](speculative-open-problems:rem:kashaev-volume-density)). The
 mass formula computes a particle mass via Hoefsmit/Markov-trace
 data; the cross-check identifies this with a Jones-polynomial
 evaluation, which Kashaev relates to hyperbolic volume.

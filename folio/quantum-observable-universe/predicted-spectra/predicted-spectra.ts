@@ -148,8 +148,6 @@ export default chapter({
         "alpha-em-specht-exclusion-and-two-loop-monotone-proof",
         "alpha-em-form-b-c-pin-sensitivity-comparison",
         "q-chromaticity",
-        "alpha-em-derivation-exploration-options",
-        "alpha-em-derivation-exploration-options-table-data",
       ],
     }),
     section({

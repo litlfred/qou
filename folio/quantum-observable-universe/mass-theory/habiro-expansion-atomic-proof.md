@@ -70,4 +70,4 @@ These finite Habiro expansions realise the atomic-braid Markov
 trace as the **finitely-supported** elements of the Habiro ring
 predicted by ([Habiro ring](#def:habiro-ring), item 1); the
 infinite-support case is reserved for the colored-Jones
-Volume-Conjecture limit ([Kashaev volume density](#rem:kashaev-volume-density)). $\square$
+Volume-Conjecture limit ([Kashaev volume density](speculative-open-problems:rem:kashaev-volume-density)). $\square$

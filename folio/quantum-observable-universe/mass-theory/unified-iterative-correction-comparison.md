@@ -13,7 +13,7 @@ increments. The procedure is the same for every $A \ge 1$, with no special cases
 
 **Comparison with measurement** (binding energy at $k = 5$, MeV):
 
-See [Table](#tbl:unified-iterative-correction-table-data).
+See [Table](https://github.com/litlfred/qou/blob/cat/cat-harness/fsh-guts/fsh-guts/retired-blocks/mass-theory/unified-iterative-correction-table-data.md).
 
 Only the $\mathrm{BW}(k{=}5)$ column of that comparison agrees with
 experiment ($^3\mathrm{H} \to {}^3\mathrm{He}$: $0.018228$ against

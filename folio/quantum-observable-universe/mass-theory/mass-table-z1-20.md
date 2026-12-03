@@ -2,7 +2,7 @@
 
 Each row is produced by purely algebraic steps, under the Kashaev
 volume--density reading
-([Kashaev volume--density](#rem:kashaev-volume-density)):
+([Kashaev volume--density](speculative-open-problems:rem:kashaev-volume-density)):
 
 1. *Extract the braid $\beta_{Z, N}$* from the knot--particle dictionary
    (independent of $q$).

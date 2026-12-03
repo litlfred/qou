@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Shared-denominator cusp holonomy: roots of $(x; q)_n$ enforce Thurston completeness",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-algebraic-geometric-dilog-equivalence"
+    "papers/speculative-open-problems/blocks/conj-algebraic-geometric-dilog-equivalence"
   ],
   "cites": [
     "references/thurston1978",

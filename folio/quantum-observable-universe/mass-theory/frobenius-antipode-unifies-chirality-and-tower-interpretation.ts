@@ -7,6 +7,6 @@ export default remark({
   uses: [
     "conj:frobenius-antipode-unifies-chirality-and-tower",
     "def:algebraic-quantum-volume",
-    "rem:kashaev-volume-density",
+    "speculative-open-problems:rem:kashaev-volume-density",
   ],
 });

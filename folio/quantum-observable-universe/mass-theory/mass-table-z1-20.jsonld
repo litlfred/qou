@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Predicted vs observed masses, $Z = 1$--$20$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-kashaev-volume-density"
+    "papers/speculative-open-problems/blocks/rem-kashaev-volume-density"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula",
   "text": "mass-table-z1-20.md",

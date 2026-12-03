@@ -14,8 +14,7 @@
   "kind": "remark",
   "title": "The light-nucleus binding multiplicity is the coordination number of $\\mathcal{B}_K$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-binding-manybody-eq-jet-filtration",
-    "papers/quantum-observable-universe/blocks/conj-magic-A-binding-formula"
+    "papers/quantum-observable-universe/blocks/conj-binding-manybody-eq-jet-filtration"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-binding-manybody-eq-jet-filtration",
   "cites": [

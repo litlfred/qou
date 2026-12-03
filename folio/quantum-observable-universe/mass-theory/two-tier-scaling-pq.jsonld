@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/conj-three-calibration-inputs",
     "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
     "papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form",
-    "papers/quantum-observable-universe/blocks/rem-kashaev-volume-density"
+    "papers/speculative-open-problems/blocks/rem-kashaev-volume-density"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-calibration-inputs",
   "tags": [

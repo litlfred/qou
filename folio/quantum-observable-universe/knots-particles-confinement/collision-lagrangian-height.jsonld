@@ -12,7 +12,7 @@
   ],
   "label": "rem:collision-lagrangian-height",
   "kind": "remark",
-  "title": "The LP dual of reading 3 as a collision height",
+  "title": "The LP dual of Frobenius positivity as a collision height",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-collision-transition",
     "papers/quantum-observable-universe/blocks/prop-collision-gap-threshold",

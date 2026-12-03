@@ -64,7 +64,7 @@ A handful of common letters carry overloaded meanings in the literature. One enf
       $(\sigma_1\sigma_2^{-1})^2$, lives in $H_3(q)$. Treating triangulation size
       and GB-depth as equal ("GB-PL bijection" in [thurston-relaxation](#sec:thurston-relaxation))
       rests on no dedicated proposition: the link at that passage points to
-      [Algebraic-geometric dilogarithm equivalence](#conj:algebraic-geometric-dilog-equivalence),
+      [Algebraic-geometric dilogarithm equivalence](speculative-open-problems:conj:algebraic-geometric-dilog-equivalence),
       whose clause (1) *depends* on the identification rather than establishing it.
       The identification is therefore an unproved premise, not a theorem.
       Never write a bare $n$ in this arc.

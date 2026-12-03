@@ -8,7 +8,7 @@ export default conjecture({
     ref: "qou:QOU.QPochhammer.shared_denominator_cusp_holonomy",
     validation: "not_checked",
   },
-  uses: ["conj:algebraic-geometric-dilog-equivalence"],
+  uses: ["speculative-open-problems:conj:algebraic-geometric-dilog-equivalence"],
   cites: [
     "thurston1978",
     "neumann-zagier1985",

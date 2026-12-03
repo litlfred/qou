@@ -12,7 +12,7 @@
   ],
   "label": "prop:markov-trace-keeps-both-channels",
   "kind": "proposition",
-  "title": "Convention D keeps both two-strand channels",
+  "title": "The canonical Markov trace keeps both two-strand channels",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-sign-channel-is-fermi"
   ],
