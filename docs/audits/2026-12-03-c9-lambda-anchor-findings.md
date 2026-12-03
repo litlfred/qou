@@ -80,3 +80,21 @@ anticipate.
 C9-Λ stays an open postulate. Nothing here changes the ACCURACY row, which stays Conditional on
 C9-F, C9-H and C9-Λ; C9-Λe is a new compiled class with no instance and no row is wired to it.
 Scope (a) throughout.
+
+## 6. Round 3: the electron weighted by the core's rule
+
+Preregistered in `2026-12-03-c9-lambda-round3-preregistration.md` (pushed before computing). The
+electron word `σ₁σ₂σ₁` gets the matrix trace on the core's 3-dimensional `(2,1)` weight space,
+divided by 3 so that `tr 1 = 1`. The trace is `1.367552` (equal to `q₀³`) on both `W_p` and `W_n`.
+
+| id | weight | Λ/m_e | Q_β (MeV) | error |
+|---|---|---:|---:|---:|
+| B1 | `tr_{W_p}/3 = 0.455851` | 1.272928 | 0.135740 | −82.65 % |
+| B2 | `tr_{W_n}/3` (same) | 1.272928 | 0.135740 | −82.65 % |
+| B3 | B1 · `q⁻¹` (one down strand) | 1.123683 | 0.119825 | −84.68 % |
+
+As predicted, none is within 1 %. With every electron weight on record (Markov state, round 2;
+weight-space trace, round 3) the electron anchor misses by −63 % to −85 %, and all of them
+disagree with the E₀ anchor. One temperature extended to CAL-1 is excluded at scope (a) in every
+reading on record. What remains open for C9-Λ is a principle under which the core runs at its own
+temperature (option D of the card) or a new corpus object supplying a scale (option C).

@@ -118,6 +118,25 @@ def run() -> dict:
     for gname, g in gvals.items():
         out["R1_required_beta0"][gname] = {"g": mp.nstr(g, 12), "beta0_needed": mp.nstr(1 / (lnneed * g), 12)}
     out["lnneed"] = mp.nstr(lnneed, 12)
+    # Round 3 (preregistered in 2026-12-03-c9-lambda-round3-preregistration.md): the electron word
+    # weighted by the core's rule, matrix trace on the 3-dim (2,1) weight spaces W_p, W_n, / 3.
+    qi = 1 / q
+    pA1 = mp.matrix([[q, 0, 0], [0, 0, 1], [0, 1, h]])
+    pA2i = mp.matrix([[-h, 1, 0], [1, 0, 0], [0, 0, qi]])
+    nB1 = mp.matrix([[0, 1, 0], [1, h, 0], [0, 0, q]])
+    nB2i = mp.matrix([[qi, 0, 0], [0, -h, 1], [0, 1, 0]])
+    r3 = {}
+    for nm, (s1, s2i) in (("p", (pA1, pA2i)), ("n", (nB1, nB2i))):
+        s2 = s2i ** -1
+        assert mp.mnorm(s1 * s2 * s1 - s2 * s1 * s2, 1) < mp.mpf(10) ** (-DPS)
+        w = s1 * s2 * s1
+        r3[nm] = (w[0, 0] + w[1, 1] + w[2, 2]) / 3
+    out["round3"] = {}
+    for k, Z in (("B1_Wp", r3["p"]), ("B2_Wn", r3["n"]), ("B3_Wp_Kweight_qinv", r3["p"] / q)):
+        lam = -1 / mp.log(Z)
+        Qb = 2 * lam * me * lq
+        out["round3"][k] = {"Z": mp.nstr(Z, 20), "Lambda_over_me": mp.nstr(lam, 12),
+                            "Qbeta_MeV": mp.nstr(Qb, 10), "err_pct": mp.nstr(100 * (Qb / Qexp - 1), 6)}
     # Look-elsewhere for R1: nearest rational beta0 = a/r, r <= 12, per coupling (relative gap).
     # Found AFTER the run, so it is reported as a coincidence check, not a candidate.
     from fractions import Fraction
