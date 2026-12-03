@@ -444,6 +444,45 @@
    "digits_256_vs_512": "70.97"
   }
  ],
- "rows": [],
+ "rows": [
+  {
+   "nucleus": "13C",
+   "Z": 6,
+   "N": 7,
+   "order": "ppppppnnnnnnn",
+   "route": "gg chain",
+   "variant": "-",
+   "ratio_atom_over_free": "1.00960887213029429490766388951078639064369667629270774844501",
+   "digits_256_vs_512": "70.99",
+   "B_log_keV": "-40.4274255870335404753753126135",
+   "B_diff_over_trfree_keV": "-40.6213469971867970971847629123",
+   "peak_width": 15,
+   "peak_dim": 9694845,
+   "letters": 657,
+   "seconds_256": 89.1,
+   "seconds_512": 108.3,
+   "peak_rss_gb": 4.27,
+   "AME_keV_comparison_only": "97108.0435"
+  },
+  {
+   "nucleus": "13C",
+   "Z": 6,
+   "N": 7,
+   "order": "ppppppnnnnnnn",
+   "route": "sequential capture",
+   "variant": "over",
+   "ratio_atom_over_free": "1.06744890483879735776573652968269171558995856445908580134274",
+   "digits_256_vs_512": "70.99",
+   "B_log_keV": "-275.934605366313801990885199481",
+   "B_diff_over_trfree_keV": "-285.139122561422209898357617272",
+   "peak_width": 15,
+   "peak_dim": 9694845,
+   "letters": 2197,
+   "seconds_256": 1793.2,
+   "seconds_512": 2439.8,
+   "peak_rss_gb": 4.54,
+   "AME_keV_comparison_only": "97108.0435"
+  }
+ ],
  "note": "PROBE, adopts nothing. AME values are comparison fields only. Values are MPFR, not certified balls; accuracy is the 256-vs-512-bit agreement plus the R1/R2 gates."
 }
