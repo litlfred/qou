@@ -11,8 +11,11 @@ import Mathlib.Data.Multiset.Basic
 
 **Reading of the quark data (owner rulings 2026-11-20 and 2026-11-21).** A
 quark is an **unknot strand** of `B₃` carrying one crossing letter; it is not a
-torus knot. The integers `3, 5, 7` attached to quarks below are the **crossing
-counts of their lepton partners** `T(2,3), T(2,5), T(2,7)` — generation labels.
+torus knot. The integers `2, 4, 6` attached to quarks below are the **crossing
+counts of their lepton partners** `T(2,2), T(2,4), T(2,6)` — generation labels
+(owner card 2026-12-03: switch from the superseded `3, 5, 7` ladder; where
+older prose below says `3`, `5`, `T(2,5)` or `n = 5`, read `2`, `4`, `T(2,4)`
+and `n = 4`).
 The sign of `κ` is the quark strand's own crossing orientation (`σ` vs `σ⁻¹`).
 So "winding" below means *generation label*, "signed writhe" means
 *orientation × generation label*, and a meson's "content" is a multiset of
@@ -24,18 +27,19 @@ Serves bean `qou-2udt` (child of the convergence epic `qou-20sx`).  Resolves
 the *selection* half of the honest negative in
 `docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md` (bean
 `qou-qpj9`, PR #4614): the meson operator-selection was **degenerate** because
-its input — the generation winding `n ∈ {3,5,7}` — is a *symmetric* function
+its input — the generation winding `n ∈ {2,4,6}` — is a *symmetric* function
 of the quark content (`MesonFluxTubeReduction.lean`,
-`winding_content_not_injective`): the D̄⁰ meson `c̄u = {5,3}` and the kaon
-`K⁻ = ūs = {3,5}` map to the **same** unsigned winding multiset, so the
+`winding_content_not_injective`): the D̄⁰ meson `c̄u = {4,2}` and the kaon
+`K⁻ = ūs = {2,4}` map to the **same** unsigned winding multiset, so the
 `gg → c̄c` operator-selection cannot pick a charm-specific channel.
 
 The missing datum that audit named — a weak-isospin `T₃` grading orthogonal
 to `n` — was **derived** in `WeakIsospinT3Grading.lean` (PR #4618, bean
 `qou-tdrd`) as the *sign of the signed writhe*:
-`κ = sign(κ)·|κ| = T₃ · genWinding`, with charm (positive strand, partner
-`T(2,5)`, `T₃ = +½`) and strange (negative strand, partner `T(2,5)`,
-`T₃ = −½`) — same generation `n = 5`, opposite `T₃`.
+`κ = sign(κ)·|κ| = T₃ · genWinding`, with charm (partner `T(2,4)`,
+`T₃ = +½`) and strange (partner `T(2,4)`, `T₃ = −½`) — same generation
+`n = 4`, opposite `T₃`. The sign is the strand weight `2·T₃` (two-marker
+ruling 2026-12-03), and `T₃` is imported, not derived.
 
 This file **refines the meson operator-selection input** from the unsigned
 label multiset to the **signed** multiset (an antiquark reverses the strand
@@ -46,8 +50,8 @@ fitted choice; the magnitude it carries is still the partner's label), and check
 
 1. **The selection input is now injective on quarks.**  `signedWrithe`
    (equivalently the pair `(genWinding, sign) = (n, 2T₃)`) separates all six
-   quarks; in particular the charm block `(n=5, T₃=+½)` is *distinctly
-   selectable* from the strange block `(n=5, T₃=−½)`
+   quarks; in particular the charm block `(n=4, T₃=+½)` is *distinctly
+   selectable* from the strange block `(n=4, T₃=−½)`
    (`selectionInput_injective`, `charmBlock_ne_strangeBlock`).
 
 2. **The specific blocker degeneracy is resolved.**  The unsigned content
@@ -62,9 +66,9 @@ fitted choice; the magnitude it carries is still the partner's label), and check
 
 3. **A residual content collision survives** once the neutral kaon
    `K⁰ = d̄s` is admitted: `T₃` grades by *(generation, weak-sign)*, and the
-   charm-antiquark `c̄` (`κ = −5`) shares that grade with the strange quark
-   `s` (`κ = −5`), while `u` (`κ = +3`) shares it with `d̄` (`κ = +3`).  So
-   the **signed multiset** collides D̄⁰ `{−5,+3}` with K⁰ `{+3,−5}`
+   charm-antiquark `c̄` (`κ = −4`) shares that grade with the strange quark
+   `s` (`κ = −4`), while `u` (`κ = +2`) shares it with `d̄` (`κ = +2`).  So
+   the **signed multiset** collides D̄⁰ `{−4,+2}` with K⁰ `{+2,−4}`
    (`graded_D_K0_collide`, `gradedContentExt_not_injective`).  It is broken
    only by keeping the **quark/antiquark orientation** (the "bar") as
    *ordered* data — itself topological (strand orientation), giving
@@ -109,15 +113,15 @@ deriving DecidableEq, Fintype
 
 /-- The signed integer `κ = ±n` attached to a quark.  Magnitude `|κ| = n` is
     the crossing count of the quark's lepton partner `T(2,n)` — a generation
-    label (`u,d = 3`, `s,c = 5`, `b,t = 7`); the quark itself is an unknot
+    label (`u,d = 2`, `s,c = 4`, `b,t = 6`, owner card 2026-12-03); the quark itself is an unknot
     strand.  The sign is the quark strand's crossing orientation,
     `⋈_K`-inherited (up-type positive, down-type negative).  Mirrors
     PR #4618. -/
 def signedWrithe : Quark → ℤ
-  | .up      => 3   | .charm   => 5   | .top     => 7
-  | .down    => -3  | .strange => -5  | .bottom  => -7
+  | .up      => 2   | .charm   => 4   | .top     => 6
+  | .down    => -2  | .strange => -4  | .bottom  => -6
 
-/-- Generation label `n = |κ| ∈ {3,5,7}` (the lepton partner's crossing
+/-- Generation label `n = |κ| ∈ {2,4,6}` (the lepton partner's crossing
     count). -/
 def genWinding (q : Quark) : ℕ := (signedWrithe q).natAbs
 
@@ -142,21 +146,21 @@ theorem signedWrithe_injective : Function.Injective signedWrithe := by
 theorem selectionInput_injective : Function.Injective selectionInput := by
   decide
 
-/-- **Charm and strange share the generation winding** (both `n = 5`) — the
+/-- **Charm and strange share the generation winding** (both `n = 4`) — the
     degeneracy `winding_content_not_injective` records. -/
 theorem charm_strange_same_generation : genWinding .charm = genWinding .strange :=
   rfl
 
 /-- **…but their selection inputs differ** — the sign (`+` vs `−`) breaks the
-    tie: the charm block `(5, +1)` is distinctly selectable from the strange
-    block `(5, −1)`.  This is the datum the unsigned winding lacked. -/
+    tie: the charm block `(4, +1)` is distinctly selectable from the strange
+    block `(4, −1)`.  This is the datum the unsigned winding lacked. -/
 theorem charmBlock_ne_strangeBlock : selectionInput .charm ≠ selectionInput .strange := by
   decide
 
 /-- Charm's `T₃` is `+½`, strange's is `−½` (the `ℚ`-level statement). -/
 theorem T3_charm_ne_strange : T3 .charm ≠ T3 .strange := by
-  simp only [T3, signedWrithe, show (5 : ℤ).sign = 1 from rfl,
-    show (-5 : ℤ).sign = -1 from rfl]
+  simp only [T3, signedWrithe, show (4 : ℤ).sign = 1 from rfl,
+    show (-4 : ℤ).sign = -1 from rfl]
   norm_num
 
 /-! ### Mesons and their content: unsigned (blocker) vs signed (refined) -/
@@ -208,8 +212,8 @@ def orderedContent (m : Meson) : ℤ × ℤ :=
 
 /-! ### The blocker, reproduced; and its resolution -/
 
-/-- **The blocker.** The unsigned content collides D̄⁰ `{5,3}` with the kaon
-    `{3,5}` — exactly `MesonFluxTubeReduction.D_kaon_same_winding`. -/
+/-- **The blocker.** The unsigned content collides D̄⁰ `{4,2}` with the kaon
+    `{2,4}` — exactly `MesonFluxTubeReduction.D_kaon_same_winding`. -/
 theorem unsigned_D_kaon_collide : unsignedContent .Dmeson = unsignedContent .kaon := by
   decide
 
@@ -221,7 +225,7 @@ theorem unsignedContent_not_injective : ¬ Function.Injective unsignedContent :=
   exact absurd this (by decide)
 
 /-- **THE RESULT.** The signed content **separates** D̄⁰ from the kaon: the
-    charm-antiquark `c̄` (`−κ = −5`) vs the up-antiquark `ū` (`−κ = −3`)
+    charm-antiquark `c̄` (`−κ = −4`) vs the up-antiquark `ū` (`−κ = −2`)
     breaks the tie the magnitude hid.  The specific degeneracy the audit
     named is resolved. -/
 theorem graded_D_kaon_distinct : gradedContent .Dmeson ≠ gradedContent .kaon := by
@@ -239,9 +243,9 @@ theorem gradedContent_injective_on_dictionary :
 /-! ### The honest remainder — residual content collision (needs a 3rd grade) -/
 
 /-- **Residual collision.**  With the neutral kaon `K⁰ = d̄s` admitted, the
-    signed *multiset* still collides D̄⁰ `{−5,+3}` with K⁰ `{+3,−5}`: `(n,T₃)`
-    grades by *(generation, weak-sign)*, and `c̄` shares `(5, −)` with `s`,
-    `u` shares `(3, +)` with `d̄`.  So `T₃` does not *globally* separate all
+    signed *multiset* still collides D̄⁰ `{−4,+2}` with K⁰ `{+2,−4}`: `(n,T₃)`
+    grades by *(generation, weak-sign)*, and `c̄` shares `(4, −)` with `s`,
+    `u` shares `(2, +)` with `d̄`.  So `T₃` does not *globally* separate all
     mesons — a further flavour grading (charm number vs strangeness) is the
     remaining missing datum. -/
 theorem graded_D_K0_collide : gradedContent .Dmeson = gradedContent .K0 := by
@@ -255,7 +259,7 @@ theorem gradedContentExt_not_injective : ¬ Function.Injective gradedContent := 
 
 /-- **…but the ordered content IS injective.**  Keeping the quark/antiquark
     orientation (the "bar" — itself topological strand-orientation data, not
-    a fit) separates D̄⁰ `(−5,+3)` from K⁰ `(+3,−5)`.  The residual collision
+    a fit) separates D̄⁰ `(−4,+2)` from K⁰ `(+2,−4)`.  The residual collision
     is an artefact of the *symmetric-multiset* content model of #4614, not of
     the physics; the bar resolves it. -/
 theorem orderedContent_injective : Function.Injective orderedContent := by
