@@ -157,3 +157,10 @@ displacement. Predictions:
 (R2) N1: every pair overshoots, ³H by more than +25 %, because R_Q(3)/R_Q(1) = 1.095 is well below
 3^{1/3} = 1.442. So c = q₀² does not survive the one-site anchor.
 (R3) Neither anchor is derived; c stays a selection (q₀² was itself post hoc, #10932).
+
+**NL** (added before computing, at the light-nuclei thread's request): r(A) = ℓ·R_Q(A) in place of
+c·λ̄_π·A^{1/3}, with ℓ = q₀²·λ̄_π (its CellFibreSteps reading) and R_Q in bond units. That thread's
+own expectations, recorded as sent: ³H within 15 %; flat A-trend; possibly an overall constant of
+order 1 (lowest-mode radius against rms radius). Mine, from the E8 numbers (R_Q(3) = 0.316 bond):
+(R4) NL overshoots ³H by a factor of about 4.6, since ℓ·R_Q(3) ≈ 0.55 fm against λ̄_π·q₀²·3^{1/3}
+≈ 2.51 fm; the trend is the same as N3 because N3 and NL differ by one constant.
