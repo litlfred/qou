@@ -65,6 +65,8 @@ def main() -> int:
     for k, v in checks.items():
         print(f"  {'PASS' if v else 'FAIL'}  {k}")
     w = {"probe": "chain_gap_across_A_probe", "graph": "open chain, A sites",
+         "q0Anchor": "independent",
+         "q0AnchorReason": "spectrum of the integer Heisenberg chain sum t_i.t_{i+1}; no q enters",
          "rows": {str(A): {"g": mp.nstr(r["g"], 35), "A_g": mp.nstr(r["A_g"], 20), "lambda_T0": mp.nstr(r["lambda0"], 35),
                            "lambda_T1": mp.nstr(r["lambda1"], 35), "residual": mp.nstr(r["res"], 3),
                            "pair": PAIRS.get(A)} for A, r in rows.items()},

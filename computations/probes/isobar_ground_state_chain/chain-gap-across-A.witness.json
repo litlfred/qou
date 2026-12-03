@@ -1,6 +1,8 @@
 {
   "probe": "chain_gap_across_A_probe",
   "graph": "open chain, A sites",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "spectrum of the integer Heisenberg chain sum t_i.t_{i+1}; no q enters",
   "rows": {
     "2": {
       "g": "1.0",
