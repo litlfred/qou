@@ -14,7 +14,8 @@ What it computes (no fitted constant; every arm is pre-registered below, before 
   Q_beta  = release - m_e              (without C9-H: the log-law reading, owner 2026-11-28)
 
 for each corpus scale Lambda:
-  alpha_bind = m_e * Vol(B3) = 8 G m_e   (C9-Lambda, the arm this issue promotes)
+  ruled unit = m_e / (-ln tau_e)         (C9-Lambda-e; SCORED since owner card 2026-12-03, option B)
+  alpha_bind = m_e * Vol(B3) = 8 G m_e   (C9-Lambda; labelled backup reading since 2026-12-03)
   E0_tower   = 4.22748... MeV            (ruled binding log-law scale; posited, per-observable witness)
   E0_order0  = m_e / (q0 (q0 - 1))       (C3 scale)
   m_e                                    (CAL-1)
@@ -46,7 +47,7 @@ from mpmath import mp  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
-from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import WitnessBuilder, atomic_write_json  # noqa: E402
 
 WORK_DPS = 85
 OUT_DPS = 50
@@ -121,8 +122,13 @@ def run_probe() -> dict[str, object]:
     alpha = 1 / _entry("inverse fine-structure constant")[0]
 
     vol_b3 = 8 * mp.catalan  # Vol(Borromean rings) = 8 G
+    # Ruled electron unit (cal1_unique, PR #9718; wired 2026-11-27): one KMS temperature anchored
+    # on the electron gives Lambda = m_e / (-ln tau_e), tau_e = tr_D(s1 s2 s1) = q^3 (q^4 + 1) / (q^2 + 1)^2.
+    # Owner card 2026-12-03 ("B. Score on the ruled unit"): this is the scored arm; 8G is the backup.
+    tau_e = q0**3 * (q0**4 + 1) / (q0**2 + 1) ** 2
     scales = {
-        "alpha_bind_8G_me": (me * vol_b3, "C9-Lambda: m_e * Vol(B3) = 8 G m_e (promoted arm)"),
+        "ruled_electron_unit": (me / (-mp.log(tau_e)), "C9-Lambda-e: m_e / (-ln tau_e), ruled electron unit (scored arm)"),
+        "alpha_bind_8G_me": (me * vol_b3, "C9-Lambda: m_e * Vol(B3) = 8 G m_e (labelled backup reading)"),
         "E0_tower": (_e0_tower(), "ruled binding log-law scale (posited; per-observable witness)"),
         "E0_order0": (me / (q0 * (q0 - 1)), "C3 scale m_e / (q0 (q0 - 1))"),
         "m_e": (me, "CAL-1"),
@@ -231,7 +237,8 @@ def run_probe() -> dict[str, object]:
                  "closure-invariant rest energy, C9-H fails and Q_beta = 2 Lambda ln q - m_e."),
     }
 
-    scored = arms["alpha_bind_8G_me"]["with_C9H"]
+    scored = arms["ruled_electron_unit"]["with_C9H"]
+    backup = arms["alpha_bind_8G_me"]["with_C9H"]
     return {
         "q0Anchor": "proton",
         "q0_proton": fmt(q0, OUT_DPS),
@@ -246,7 +253,10 @@ def run_probe() -> dict[str, object]:
         },
         "scored": {
             "status": "Conditional",
-            "conditional_on": ["C9-F", "C9-H", "C9-Lambda"],
+            "conditional_on": ["C9-F", "C9-H", "C9-Lambda-e"],
+            "scale": "ruled electron unit m_e / (-ln tau_e) (owner card 2026-12-03, option B)",
+            "tau_e": fmt(tau_e, OUT_DPS),
+            "Lambda_over_me": fmt(1 / (-mp.log(tau_e)), OUT_DPS),
             "Q_beta_MeV": scored["Q_beta"]["value_MeV"],
             "Q_beta_rel_err_pct": scored["Q_beta"]["rel_err_pct"],
             "Q_beta_pull_sigma": scored["Q_beta"]["pull_sigma"],
@@ -255,6 +265,13 @@ def run_probe() -> dict[str, object]:
             "Q_beta_over_me": scored["Q_beta_over_me"],
             "Q_beta_over_me_exp": fmt(qb_exp / me, 30),
             "agreement": "discrepant (pull >> 3 sigma)",
+        },
+        "backup_8G": {
+            "status": "labelled backup reading (not scored); scale selected among corpus scales",
+            "conditional_on": ["C9-F", "C9-H", "C9-Lambda"],
+            "Q_beta_MeV": backup["Q_beta"]["value_MeV"],
+            "Q_beta_rel_err_pct": backup["Q_beta"]["rel_err_pct"],
+            "Q_beta_pull_sigma": backup["Q_beta"]["pull_sigma"],
         },
         "arms": arms,
         "C9F_uniform_K_weight_check": uniform,
@@ -294,6 +311,9 @@ def run_probe() -> dict[str, object]:
             {"id": "S10", "claim": "KMS scale of the core is Lambda = m_e Vol(B3) = 8 G m_e",
              "status": "conjecture (selected among corpus scales)", "label": "C9-Lambda",
              "class": "NineStrandKMSScale"},
+            {"id": "S10e", "claim": "one KMS temperature anchored on the electron: m_e = -Lambda ln tau_e (scored arm)",
+             "status": "conjecture (ruled unit, cal1_unique)", "label": "C9-Lambda-e",
+             "class": "NineStrandElectronAnchor"},
             {"id": "S11", "claim": "Q_beta / m_e = 2 Vol(B3) ln q under C9-F, C9-H, C9-Lambda",
              "status": "lean-proved (conditional)",
              "decl": "QOU.Transcendental.Nuclear.NineStrandBetaAmplitudeReal.qbeta_over_me"},
@@ -330,7 +350,7 @@ def main() -> int:
             witness, script_path=str(_HERE), engine="mpmath", q0_anchor="proton"
         )
         out_path = _HERE.with_name("qbeta-nine-strand-kms-amplitude.witness.json")
-        out_path.write_text(json.dumps(witness, indent=2) + "\n", encoding="utf-8")
+        atomic_write_json(out_path, witness, indent=2)
 
     print(json.dumps(payload, indent=2))
     return 0

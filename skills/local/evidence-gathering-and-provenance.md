@@ -18,6 +18,25 @@ Governing BPMN process: [`processes/content/evidence-gathering-and-provenance.bp
 Owner directive (`2026-11-28`, verbatim):
 > *"research agents need to also use evidence gathering skills and process (may need to add this / update this in KG) when researching a topic... write up topic areas of research, for each, develop a short list of papers, data etc needed, retrieve and ingest into KG, assess for relevancy. also make use of other databases that agent or user may have access to google scholar, DOI, arxiv, pubmed, etc... this should be a part of document authoring. provenance of paper recorded as part of notes in authoring process and linked in paper as relevant"*
 
+## 0. Literature First, Always (owner ruling 2026-12-03)
+
+Owner, verbatim: *"look lit first (always - update skills)"*.
+
+Before you write a preregistration, fix candidate principles, write a probe, or start a Lean
+scaffold for a new research route, do a literature pass and record it:
+
+1. **Held library first**: `library/INDEX.md`, then `library/*/sections/` and `library/*/ocr/`
+   (corpus-grep path 5), for the route's key terms.
+2. **External next**: arXiv (`export.arxiv.org`), INSPIRE, Semantic Scholar / OpenAlex, web
+   search, for how the literature handles the same structural question.
+3. **Write down what the literature says the answer usually is** (for example "dimensional
+   transmutation always leaves one dimensionful datum to be fixed"), with citations, in the
+   preregistration **before** the candidate list. The candidates must follow from that pass.
+4. Literature readings are readings: they shape which candidates are tested and never enter a
+   formal proof as an input.
+
+A preregistration with no literature section fails this step.
+
 ## 1. Scope Topic Areas & Build an Evidence Shortlist First
 
 Before launching long symbolic derivations, Lean formalizations, or numerical probes on a research question:
