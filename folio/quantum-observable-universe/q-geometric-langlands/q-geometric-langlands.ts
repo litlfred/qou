@@ -145,19 +145,6 @@ export default chapter({
         "geometric-rh-exposition",
       ],
     }),
-
-    // ── Arithmetic of the braid towers ───────────────────────────────
-    // Finite, kernel-checked arithmetic (owner, 2026-12-03, issue #11010).
-    section({
-      title: "Arithmetic of the braid towers",
-      label: "sec:q-gl-arithmetic-braid-towers",
-      blocks: [
-        "arithmetic-braid-towers-intro",
-        "bring-frobenius-traces",
-        "bring-frobenius-traces-proof",
-        "braid-prime-tests-are-frobenius-tests",
-      ],
-    }),
     section({
       title: "$L$-values, mirror symmetry, and the quantum Langlands dual",
       label: "sec:q-geometric-langlands-orphan-reconnect",
