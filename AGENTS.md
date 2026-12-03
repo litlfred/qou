@@ -62,7 +62,8 @@ table is at the bottom.)
 **Talking to the owner** (cards, short-but-complete reports, links to every
 changed file, commands from `~/space_cats`): cat-harness
 `memory/interaction.json` → `users.litlfred`, skills `interaction-modality`,
-`decision-comparison` and `report-substance`. The owner is a mathematician:
+`decision-comparison` and `report-substance`; every decision card follows
+[`author-decision-card`](skills/local/author-decision-card.md) (schema + checker). The owner is a mathematician:
 measured values never enter a formal proof
 (`req:content-lifecycle#no-measured-values-in-proofs`).
 
