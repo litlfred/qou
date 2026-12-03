@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 22,
+  "total_pages": 40,
   "outputs": [
     {
       "slug": "introduction",
@@ -57,11 +57,20 @@
       "path": "collatz-framing.pdf"
     },
     {
+      "slug": "q-geometric-langlands",
+      "title": "q-Geometric Langlands Correspondence",
+      "pages": [
+        17,
+        34
+      ],
+      "path": "q-geometric-langlands.pdf"
+    },
+    {
       "slug": "cross-problem-unification",
       "title": "Cross-Problem Speculative Tables and Analogies",
       "pages": [
-        17,
-        18
+        35,
+        36
       ],
       "path": "cross-problem-unification.pdf"
     },
@@ -69,8 +78,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        19,
-        22
+        37,
+        40
       ],
       "path": "glossary.pdf"
     },

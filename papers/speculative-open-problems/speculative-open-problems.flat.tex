@@ -297,7 +297,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Carl Leitner}
-\date{2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/89dc31220198fbdb6d3c5d196493fade4cf1b186}{\texttt{89dc31220}})}
+\date{2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/7d88cfc5ef3fc845785f89a0539e98527d7983ce}{\texttt{7d88cfc5e}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -316,7 +316,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/89dc31220198fbdb6d3c5d196493fade4cf1b186}{\texttt{89dc31220}})}
+{\large 2026-12-03 (commit \href{https://github.com/litlfred/qou/commit/7d88cfc5ef3fc845785f89a0539e98527d7983ce}{\texttt{7d88cfc5e}})}
 \end{center}
 
 \vspace{0.8em}
@@ -324,7 +324,7 @@
 {\bfseries Abstract}\par\smallskip
 \begin{minipage}{0.90\textwidth}
 \footnotesize\noindent\ignorespaces
-This companion paper collects the speculative formulations of five classical open problems within the Quantum Observable Universe (QOU) framework: the Yang--Mills existence and mass gap problem, the Riemann hypothesis, the Birch and Swinnerton-Dyer conjecture, the P versus NP problem, and the Collatz problem, together with cross-problem surreal-number and Kummer-obstruction comparison tables. None of these formulations proves, settles, or reduces the corresponding classical problem. Proved algebraic identities---crossing-energy positivity, finite-field Hasse--Weil bounds, categorical Hom-group vanishing, matrix-word trace complexity, Laurent polynomial cycle classification, and surreal order inequalities---remain in the main monograph under neutral mathematical names. Each chapter here separates those established algebraic facts from the unproved dictionary identifications, cost-model choices, and standard-part hypotheses that would be needed to connect them to the classical open problems.
+This companion paper collects the speculative formulations of five classical open problems within the Quantum Observable Universe (QOU) framework: the Yang--Mills existence and mass gap problem, the Riemann hypothesis, the Birch and Swinnerton-Dyer conjecture, the P versus NP problem, and the Collatz problem, together with cross-problem surreal-number and Kummer-obstruction comparison tables, and a speculative $q$-deformed geometric Langlands chapter that contains no proved Langlands result. None of these formulations proves, settles, or reduces the corresponding classical problem. Proved algebraic identities---crossing-energy positivity, finite-field Hasse--Weil bounds, categorical Hom-group vanishing, matrix-word trace complexity, Laurent polynomial cycle classification, and surreal order inequalities---remain in the main monograph under neutral mathematical names. Each chapter here separates those established algebraic facts from the unproved dictionary identifications, cost-model choices, and standard-part hypotheses that would be needed to connect them to the classical open problems.
 \end{minipage}
 \end{center}
 \vfill
@@ -477,7 +477,7 @@ The statement is the classical Millennium Problem, which remains open. Neither t
 \begin{conjecture}[{Adelic persistence of critical-line alignment for $L(E, s)$}]
   \label{conj:adelic-critical-line-persistence}
   \blockannot[stubbed]{conj:adelic-critical-line-persistence}{QOU.Transcendental.BringsSurface.AdelicPersistenceL}{speculative-open-problems/riemann-hypothesis-framing/adelic-critical-line-persistence.md}
-  \uses{conj:classical-riemann-hypothesis, quantum-observable-universe:def:classical-riemann-zeta, quantum-observable-universe:thm:hasse-weil-bound, quantum-observable-universe:cor:spectral-half-line}
+  \uses{conj:classical-riemann-hypothesis, quantum-observable-universe:def:classical-riemann-zeta, thm:hasse-weil-bound, cor:spectral-half-line}
 \emph{Let $E$ be the elliptic curve $y^2 + xy + y = x^3 - x - 2$ (Cremona $50\mathrm{a}1$), whose fourth power $E^4$ is isogenous to the Jacobian of Bring's curve. Suppose that at every prime $p \nmid 10$ of good reduction the Frobenius trace $a_p =\allowbreak{} p +\allowbreak{} 1 -\allowbreak{} \vert E(\mathbb{F}_p)\vert$ satisfies $a_p^2 \le 4p$. Then every zero $s$ of the Hasse--Weil $L$-function $L(E, s)$ in the critical strip $\tfrac{1}{2} <\allowbreak{} \mathrm{Re}(s) <\allowbreak{} \tfrac{3}{2}$ satisfies $\mathrm{Re}(s) = 1$.}
 
 \textbf{Why the statement targets $L(E, s)$ rather than $\zeta(s)$.} At each good prime $p$, the local zeta numerator of Bring's curve is $(1 - a_p T + pT^2)^4$, and multiplying the local curve zeta functions over primes gives $\zeta(s)\zeta(s - 1)/L(E, s)^4$ up to bad Euler factors. The Frobenius traces $a_p$ enter only through $L(E, s) = \sum_{n \ge 1} a_n n^{-s}$. Concluding the \hyperref[conj:classical-riemann-hypothesis]{classical Riemann hypothesis} for $\zeta(s)$ from local exponent alignment fails because $\zeta(s)$ is the $H^0$ factor and shares no Frobenius data with the antecedent; on any aligned input such a statement reduces to asserting the classical Riemann hypothesis outright.
@@ -783,6 +783,1138 @@ Status & Proved contraction for $q > 3/4$ & Heuristic only; does not constrain p
 
 \phantomsection\label{rem:collatz-open-problems}%
  \clearpage
+\chapter{$q$-Geometric Langlands Correspondence}
+\label{chap:q-geometric-langlands}
+
+\chapterannot{speculative-open-problems/q-geometric-langlands}{chap:q-geometric-langlands}
+\section{Introduction}
+\label{sec:q-gl-intro}
+\sectionannot{sec:q-gl-intro}
+\phantomsection\label{sec:q-gl-intro-prose}
+The aether parameter $q \in \mathbb{G}_m^{\mathrm{nt}}(k) =\allowbreak{} k^\times \setminus \mu_\infty$ (\href{quantum-observable-universe:def:aether-parameter}{aether parameter}) endows the differential calculus of a \href{quantum-observable-universe:def:quantum-observable-universe}{quantum observable universe} with a one-parameter deformation. Two consequences govern this chapter:
+
+\begin{enumerate}
+  \item The $q$-deformed exterior derivative satisfies $d_q^2 \neq 0$ (\href{quantum-observable-universe:prop:categorical-dq-squared}{non-vanishing of $d_q^2$}). This non-vanishing canonically obstructs the flatness of $q$-connections.
+  \item The obstruction classes $\kappa_n \in H^2(\mathcal{S}, \mathbb{G}_m)$ (\href{quantum-observable-universe:def:quantum-characteristic-classes}{quantum characteristic classes}) control the lifting of Frobenius--Hopf objects through the \href{quantum-observable-universe:rem:glossary-brane}{brane} tower. Their Kummer filtration (\href{quantum-observable-universe:rem:kummer-filtration-obstruction}{Kummer filtration}) isolates the arithmetic locus where $q$-flatness holds.
+\end{enumerate}
+
+These structures assemble into a $q$-deformed Geometric Langlands correspondence. This equivalence is constructed as a $\mathbb{G}_m$-family of functors. The automorphic side consists of $q$-$\mathcal{D}$-modules on the moduli of $G_q$-bundles. The spectral side consists of quasi-coherent sheaves on the moduli of $q$-local systems for the Langlands dual $\check{G}_q$. The rigid fibre functor $\tau$ (\href{quantum-observable-universe:rem:fibre-functor-rigidity}{fibre-functor rigidity}) mediates the equivalence via Tannaka--Krein reconstruction. This family is well-defined on the non-torsion locus $\mathbb{G}_m^{\mathrm{nt}}$ but degenerates at roots of unity where $[n]_q = 0$. The perpetual obstruction (\href{quantum-observable-universe:rem:kummer-filtration-obstruction}{Kummer filtration}) ensures the correspondence remains intrinsically non-torsion.
+
+\textbf{Relation to the established correspondence.} Nothing in this chapter is a proved Langlands result, and its main statement differs from the established theory in three places. First, the quasi-coherent form of the spectral side is false already at $q = 1$: the correct target is ind-coherent sheaves with nilpotent singular support \cite{arinkin-gaitsgory2015}, and in that form the geometric Langlands conjecture has been proved \cite{gaitsgory-raskin2024-glc1}. Second, $q \mapsto q^{-1}$ is not the duality of quantum geometric Langlands, since $U_q(\mathfrak{g}) \cong\allowbreak{} U_{q^{-1}}(\mathfrak{g})$; there the level $\kappa$ is exchanged with a shifted inverse level \cite{frenkel2007}, and in the formulation of \cite{aganagic2018} two parameters are exchanged. Third, there is no moduli stack of bundles for a quantum group; in every established quantum version the group stays classical and the $\mathcal{D}$-modules are twisted. The constructions below should be read as a dictionary proposal, not as definitions of the objects they name.
+
+\section{$\mathbb{G}_m$-torsors and $q$-local systems}
+\label{sec:q-local-systems}
+\sectionannot{sec:q-local-systems}
+\phantomsection\label{sec:q-local-systems-intro}
+This section establishes the automorphic-side geometry upon which the $q$-Hecke correspondences act. It defines $q$-local systems on a \href{quantum-observable-universe:rem:glossary-brane}{brane} curve $X$ and the $q$-flat connections that supply their $q$-holonomy residues.
+
+\begin{definition}[{$q$-Local system}]
+  \label{def:q-local-system}
+  \blockannot[compiled]{def:q-local-system}{QOU.QLocalSystem}{speculative-open-problems/q-geometric-langlands/q-local-system.md}
+  \uses{quantum-observable-universe:prop:categorical-dq-squared, quantum-observable-universe:rem:kummer-filtration-obstruction, quantum-observable-universe:def:categorical-q-connection}
+Let $(\mathbf{C}, A, \tau)$ be a \href{quantum-observable-universe:def:quantum-observable-universe}{quantum observable universe} with aether parameter $q \in \mathbb{G}_m^{\mathrm{nt}}(k)$ (\href{quantum-observable-universe:def:aether-parameter}{aether parameter}), and let $X$ be a \href{quantum-observable-universe:rem:glossary-brane}{brane} curve. A \textbf{\defterm{q-local-system}{$q$-local system}} on $X$ with structure group $G_q$ is a functor
+
+\[
+  \mathcal{L}_q \colon \Pi_1(X) \longrightarrow \mathbf{Rep}(G_q)
+\]
+from the fundamental groupoid $\Pi_1(X)$ to the category of finite-dimensional representations of $G_q$. This functor must satisfy the \textbf{$q$-monodromy condition}: for every contractible loop $\varrho \colon \mathbf{1} \to\allowbreak{} \mathbf{1}$ in $\Pi_1(X)$, the monodromy obeys
+
+\[
+  \mathcal{L}_q(\varrho) = \mathrm{id} + (q - 1)\Omega_q(\varrho),
+\]
+where $\Omega_q(\varrho) \in \mathrm{End}(\tau(\mathcal{L}_q))$ is the \textbf{$q$-holonomy residue} determined by the underlying $q$-connection.
+
+The $q$-monodromy condition reflects the local geometry of the $\mathbb{G}_m$-family. At $q = 1$, the residue vanishes and $\mathcal{L}_1$ reduces to a classical flat bundle. For $q \neq 1$, the non-vanishing curvature $d_q^2 \neq 0$ (\href{quantum-observable-universe:prop:categorical-dq-squared}{non-vanishing of $d_q^2$}) obstructs trivial monodromy. The Kummer reduction of the obstruction class $\kappa_0$ at level $n$ (\href{quantum-observable-universe:rem:kummer-filtration-obstruction}{Kummer filtration}) controls lifting through the brane tower. A $q$-local system $\mathcal{L}_q$ lifts from level $n$ to $n+1$ if and only if $\kappa_0 \equiv 0 \pmod n$, which occurs precisely when $n \mid \chi(A)$. The moduli stack of $q$-local systems on $X$ is denoted $\mathrm{LocSys}_{G_q}(X)$.
+\end{definition}
+
+\phantomsection\label{rem:q-local-system}\begin{definition}[{$q$-Flat connection}]
+  \label{def:q-flat-connection}
+  \blockannot[compiled]{def:q-flat-connection}{QOU.QFlatConnection}{speculative-open-problems/q-geometric-langlands/q-flat-connection.md}
+  \uses{quantum-observable-universe:def:categorical-q-connection, def:q-local-system}
+Let $(\mathbf{C}, A, \tau)$ be a quantum observable
+universe and let
+$\mathcal{V}$ be a $G_q$-equivariant object in $\mathbf{C}$ over the
+\href{quantum-observable-universe:rem:glossary-brane}{brane} curve $X$.  A \textbf{\defterm{q-flat-connection}{$q$-flat connection}} on $\mathcal{V}$ is a
+$q$-connection
+$\nabla_q \colon \mathcal{V} \to\allowbreak{} \Omega^1_q \otimes \mathcal{V}$
+(\href{quantum-observable-universe:def:categorical-q-connection}{categorical $q$-connection})
+whose total curvature $\nabla_q^2$ equals the intrinsic
+$q$-curvature determined by $d_q^2$:
+
+\[
+  \nabla_q^2 = (q - 1)\mathcal{F}_q^{\mathrm{intr}}.
+\]
+
+Here, $\mathcal{F}_q^{\mathrm{intr}} \in \mathrm{End}(\mathcal{V}) \otimes \Omega^2_q$ is the \textbf{intrinsic $q$-curvature}, defined as the image of the obstruction class $\kappa_0$ under the Hochschild--Kostant--Rosenberg map (\href{quantum-observable-universe:rem:kummer-filtration-obstruction}{Kummer filtration}):
+
+\[
+  \mathcal{F}_q^{\mathrm{intr}}
+  = 
+  \mathrm{HKR}^{-1}(\kappa_0)
+   \in 
+  HH^2(\mathcal{U}_q, \mathrm{Ad}).
+\]
+\end{definition}
+
+\phantomsection\label{rem:q-flat-connection}\section{$q$-Hecke correspondences}
+\label{sec:q-hecke-correspondences}
+\sectionannot{sec:q-hecke-correspondences}
+\phantomsection\label{sec:q-hecke-correspondences-intro}
+Building on the moduli of $q$-local systems, the $q$-Hecke operator is constructed: a Hecke modification twisted by the Iwahori–Hecke generators $\sigma_i$. This operator acts on the moduli of $G_q$-bundles. A $q$-Hecke eigensheaf diagonalises this action, with eigenvalues landing in the representation ring of the dual group. The rigid fibre functor $\tau$ extracts these eigenvalues as characters, matching the automorphic side to the spectral side in the $q$-Geometric Langlands correspondence.
+
+\begin{definition}[{$q$-Hecke operator}]
+  \label{def:q-hecke-operator}
+  \blockannot[compiled]{def:q-hecke-operator}{QOU.QHeckeOperator}{speculative-open-problems/q-geometric-langlands/q-hecke-operator.md}
+  \uses{quantum-observable-universe:prop:braid-action-tensor, def:q-local-system}
+Let $(\mathbf{C}, A, \tau)$ be a \href{quantum-observable-universe:def:quantum-observable-universe}{quantum observable universe} with \href{quantum-observable-universe:rem:glossary-brane}{brane} curve $X$ and quantum gauge group $G_q$ (\href{quantum-observable-universe:def:quantum-gauge-group}{quantum gauge group}). Let $x \in X$ be a closed point and $\lambda$ a dominant coweight of $G_q$. The \textbf{\defterm{q-hecke-operator}{$q$-Hecke operator}} $\mathbf{T}_{x,\lambda}^{(q)}$ is the integral transform
+
+\[
+  \mathbf{T}_{x,\lambda}^{(q)} \colon
+  \mathcal{D}_q\text{-}\mathrm{mod}(\mathrm{Bun}_{G_q})
+  \longrightarrow
+  \mathcal{D}_q\text{-}\mathrm{mod}(\mathrm{Bun}_{G_q})
+\]
+defined by the $q$-Hecke correspondence:
+
+\begin{tikzcd}
+  & \mathrm{Hecke}_{x,\lambda}^{(q)} \arrow[dl, "h_\leftarrow"'] \arrow[dr, "h_\rightarrow"] & \\
+  \mathrm{Bun}_{G_q}(X) & & \mathrm{Bun}_{G_q}(X)
+\end{tikzcd}
+
+Here, $\mathrm{Hecke}_{x,\lambda}^{(q)}$ parametrises pairs $(\mathcal{P}, \mathcal{P}')$ of $G_q$-bundles on $X$ equipped with an isomorphism $\mathcal{P}\vert _{X \setminus x} \xrightarrow{\sim} \mathcal{P}'\vert _{X \setminus x}$ of relative position $\lambda$.
+\end{definition}
+
+\phantomsection\label{rem:q-hecke-operator-remark}\begin{definition}[{$q$-Hecke eigensheaf}]
+  \label{def:q-hecke-eigensheaf}
+  \blockannot[compiled]{def:q-hecke-eigensheaf}{QOU.QHeckeEigensheaf}{speculative-open-problems/q-geometric-langlands/q-hecke-eigensheaf.md}
+  \uses{def:q-hecke-operator}
+A $q$-$\mathcal{D}$-module $\mathcal{M}$ on $\mathrm{Bun}_{G_q}(X)$ is a \textbf{\defterm{q-hecke-eigensheaf}{$q$-Hecke eigensheaf}} with eigenvalue $\mathcal{L}_q \in \mathrm{LocSys}_{\check{G}_q}(X)$ if it admits functorial isomorphisms
+
+\[
+  \mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M})
+  \simeq
+  \mathcal{M} \otimes V_\lambda^{(q)}(\mathcal{L}_q)_x
+\]
+for every closed point $x \in X$ and every dominant coweight $\lambda$. Here, $V_\lambda^{(q)}$ is the irreducible representation of $\check{G}_q$ of highest weight $\lambda$, and $V_\lambda^{(q)}(\mathcal{L}_q)_x$ is its fibre at $x$ under the $q$-local system $\mathcal{L}_q$ (\hyperref[def:q-local-system]{q-local system}).
+
+These isomorphisms must be compatible with:
+
+\begin{enumerate}
+  \item \textbf{Tensor products}: The isomorphism for $\lambda + \mu$ is the composition of the isomorphisms for $\lambda$ and $\mu$, twisted by the braiding $\sigma_q \colon V_\lambda^{(q)} \otimes V_\mu^{(q)} \to\allowbreak{} V_\mu^{(q)} \otimes V_\lambda^{(q)}$.
+  \item \textbf{Factorisation}: For distinct points $x \neq y$, the Hecke operators commute up to a $(q-1)$-correction: $[\mathbf{T}_{x,\lambda}^{(q)}, \mathbf{T}_{y,\mu}^{(q)}] =\allowbreak{} O(q-\allowbreak{}1)$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[{$q$-Hecke eigenvalues from the fibre functor}]
+  \label{prop:q-hecke-eigenvalue}
+  \blockannot[drafted]{prop:q-hecke-eigenvalue}{QOU.QGeometricLanglands.q_hecke_eigenvalue}{speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue.md}
+  \uses{def:q-hecke-eigensheaf, quantum-observable-universe:rem:fibre-functor-rigidity}
+Let $(\mathbf{C}, A, \tau)$ be a \href{quantum-observable-universe:def:quantum-observable-universe}{quantum observable universe} with \href{quantum-observable-universe:def:aether-parameter}{aether parameter} $q$. Let $\mathcal{M}$ be a $q$-Hecke eigensheaf on $\mathrm{Bun}_{G_q}(X)$ (\hyperref[def:q-hecke-eigensheaf]{q-Hecke eigensheaf}). Its eigenvalue $\mathcal{L}_q \in \mathrm{LocSys}_{\check{G}_q}(X)$ is uniquely determined by the action of $\tau$ on the Hecke eigenvalue data:
+
+\[
+  \mathcal{L}_q \simeq
+  \mathrm{Aut}^\otimes(\tau)\text{-}\mathrm{equivariantisation of }
+  \big\{ V_\lambda^{(q)}(\mathcal{L}_q)_x \big\}_{\lambda, x}.
+\]
+
+The rigidity of the fibre functor (\href{quantum-observable-universe:rem:fibre-functor-rigidity}{fibre-functor rigidity}) implies that this collection of Hecke eigenvalues determines $\mathcal{L}_q$ up to unique isomorphism.
+\end{proposition}
+
+\begin{proof}[{Proof of $q$-Hecke eigenvalue determination}]
+  \label{prf:q-hecke-eigenvalue}
+  \blockannot[drafted]{prf:q-hecke-eigenvalue}{}{speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue-proof.md}
+  \uses{prop:q-hecke-eigenvalue}
+By Tannaka--Krein reconstruction, the fibre functor $\tau$ on $\mathbf{Rep}(\check{G}_q)$ recovers the \href{quantum-observable-universe:def:quantum-su2}{quantum group} $\check{G}_q$ as $\mathrm{Aut}^\otimes(\tau)$. A $\check{G}_q$-local system $\mathcal{L}_q$ is equivalent to a tensor functor $\mathbf{Rep}(\check{G}_q) \to\allowbreak{} \mathrm{Vect}_X$. This functor is uniquely determined by the fibre data $\{V_\lambda^{(q)}(\mathcal{L}_q)_x\}$ over all coweights $\lambda$ and points $x$.
+
+The Hecke eigensheaf property provides exactly this data. For each $(\lambda, x)$, the eigenvalue isomorphism $\mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \simeq\allowbreak{} \mathcal{M} \otimes V_\lambda^{(q)}(\mathcal{L}_q)_x$ extracts the fibre $V_\lambda^{(q)}(\mathcal{L}_q)_x$ as a multiplicity space.
+
+The tensor compatibility of the Hecke isomorphisms ensures that the assignment $V_\lambda^{(q)} \mapsto\allowbreak{} V_\lambda^{(q)}(\mathcal{L}_q)_x$ is a tensor functor. It thus defines a point of $\mathrm{LocSys}_{\check{G}_q}(X)$. The rigidity of $\tau$ (\href{quantum-observable-universe:rem:fibre-functor-rigidity}{fibre-functor rigidity}) guarantees that any two tensor functors with isomorphic fibre data are uniquely isomorphic. $\square$
+\end{proof}
+
+\section{The $q$-Geometric Langlands conjecture}
+\label{sec:q-gl-conjecture}
+\sectionannot{sec:q-gl-conjecture}
+\phantomsection\label{sec:q-gl-conjecture-intro}
+The failure of the quantum differential to square to zero organises
+this section. The obstruction it measures is
+what confines the $q$-Geometric Langlands correspondence to the
+non-torsion locus: the correspondence is well-defined only where that
+obstruction is controlled, and each result below either quantifies the
+obstruction or works within that locus. The construction is abstract,
+but the next section makes it concrete by instantiating the
+correspondence as $q$-opers.
+
+The section opens with the Definition: $q$-Langlands dual group, the deformation
+of the classical dual that carries the \href{quantum-observable-universe:def:aether-parameter}{aether parameter} on the
+spectral side. The Conjecture: $q$-Geometric Langlands correspondence
+then states the equivalence itself — between $q$-$\mathcal{D}$-modules
+on $\mathrm{Bun}_{G_q}$ and quasi-coherent sheaves on
+$\mathrm{LocSys}_{\check{G}_q}$, well-defined on the non-torsion locus.
+The Proposition: Obstruction to $q$-flatness and its proof calibrate
+the conjecture: they compute the Yekutieli obstruction classes and
+exhibit them as the precise aether-theoretic measure of the failure
+of $d_q^2 = 0$.
+
+The section closes with two structural conjectures organised by this
+obstruction. The Conjecture: Kummer filtration on $q$-local systems
+reads the Kummer reduction as the level-$n$ lifting obstruction of
+$q$-local systems through the \href{quantum-observable-universe:rem:glossary-brane}{brane} tower, pinning the correspondence
+to the arithmetic locus where the quantum integer $[n]_q$ is nonzero.
+The Conjecture: Fibre-functor mediation of the $q$-Langlands
+correspondence asserts that the rigid fibre functor implements the
+equivalence by Tannaka–Krein reconstruction, with the Remark: Proof
+sketch for fibre-functor mediation outlining the argument the next
+section instantiates concretely for $q$-opers.
+
+\begin{definition}[{$q$-Langlands dual group}]
+  \label{def:q-langlands-dual}
+  \blockannot[compiled]{def:q-langlands-dual}{QOU.QLanglandsDual}{speculative-open-problems/q-geometric-langlands/q-langlands-dual.md}
+  \uses{quantum-observable-universe:def:quantum-gauge-group, quantum-observable-universe:def:quantum-su2}
+Let $(\mathbf{C}, A, \tau)$ be a \href{quantum-observable-universe:def:quantum-observable-universe}{quantum observable universe} with \href{quantum-observable-universe:def:quantum-gauge-group}{quantum gauge group} $G_q$. The \textbf{\defterm{q-langlands-dual}{$q$-Langlands dual group}} of $G_q$ is
+
+\[
+  \check{G}_q = G_{q^{-1}}^{\vee},
+\]
+where $(-)^\vee$ denotes the classical Langlands dual.
+\end{definition}
+
+\phantomsection\label{rem:q-langlands-dual-remark}\begin{definition}[{$q$-Oper}]
+  \label{def:q-oper}
+  \blockannot[compiled]{def:q-oper}{QOU.QOper}{speculative-open-problems/q-geometric-langlands/q-oper.md}
+  \uses{def:q-flat-connection, def:q-langlands-dual}
+Let $\check{G}_q$ be the $q$-Langlands dual group (\hyperref[def:q-langlands-dual]{q-Langlands dual}) and let $\check{\mathfrak{b}}_q \subset \check{\mathfrak{g}}_q$ be a Borel subalgebra. A \textbf{\defterm{q-oper}{$q$-oper}} on $X$ is a $q$-flat connection (\hyperref[def:q-flat-connection]{q-flat connection})
+
+\[
+  (\mathcal{P}_{\check{G}_q}, \nabla_q)
+\]
+on a $\check{G}_q$-bundle $\mathcal{P}_{\check{G}_q} \to X$, equipped with a $\check{B}_q$-reduction $\mathcal{P}_{\check{B}_q} \subset \mathcal{P}_{\check{G}_q}$. This data must satisfy the \textbf{$q$-oper condition}: the $q$-connection $\nabla_q$ is strictly transverse to the Borel reduction. Specifically, for each simple root $\alpha_i$ of $\check{G}_q$, the component of $\nabla_q$ along $\check{\mathfrak{g}}_{-\alpha_i}$ must not vanish:
+
+\[
+  \mathrm{pr}_{-\alpha_i}(\nabla_q \bmod \check{\mathfrak{b}}_q)
+  \neq 0.
+\]
+
+The moduli stack of $q$-opers is denoted $\mathrm{Op}_{\check{G}_q}(X)$.
+\end{definition}
+
+\phantomsection\label{rem:q-oper-remark}\begin{conjecture}[{$q$-Geometric Langlands correspondence}]
+  \label{conj:q-geometric-langlands}
+  \blockannot[drafted]{conj:q-geometric-langlands}{QOU.QGeometricLanglands.QGeometricLanglandsConjecture}{speculative-open-problems/q-geometric-langlands/q-gl-conjecture.md}
+  \uses{def:q-hecke-eigensheaf, def:q-langlands-dual}
+Let $(\mathbf{C}, A, \tau)$ be a \href{quantum-observable-universe:def:quantum-observable-universe}{quantum observable universe} with
+\href{quantum-observable-universe:rem:glossary-brane}{brane} curve $X$, \href{quantum-observable-universe:def:quantum-gauge-group}{quantum gauge group} $G_q$, and $q$-Langlands dual
+$\check{G}_q$ (\hyperref[def:q-langlands-dual]{q-Langlands dual}).
+
+The correspondence below is the aether-level analogue of geometric
+Langlands: it relates $\mathcal{D}_q$-modules on the quantum bundle
+stack to quasi-coherent sheaves on the moduli of local systems for the
+$q$-dual, so that spectral data on one side controls automorphic data
+on the other.  At the classical value $q = 1$ it specialises to the
+ordinary geometric Langlands equivalence (property 5 below), which
+fixes the target that the deformed statement must recover; the parameter
+$q$ then deforms that equivalence across the non-torsion locus of the
+\href{quantum-observable-universe:rem:glossary-aether}{aether}.  With this anchor in hand, the
+\textbf{$q$-Geometric Langlands correspondence} asserts the existence of
+an equivalence of $\infty$-categories:
+
+\[
+  \mathbb{L}_q \colon
+  \mathcal{D}_q\text{-}\mathrm{mod}(\mathrm{Bun}_{G_q}(X))
+  \xrightarrow{ \sim }
+  \mathrm{QCoh}(\mathrm{LocSys}_{\check{G}_q}(X)).
+\]
+
+This equivalence is parametrised by the non-torsion locus $q \in \mathbb{G}_m^{\mathrm{nt}}(k)$ and satisfies five properties:
+
+\begin{enumerate}
+  \item \textbf{Hecke compatibility}: For every $q$-Hecke operator $\mathbf{T}_{x,\lambda}^{(q)}$ (\hyperref[def:q-hecke-operator]{q-Hecke operator}), $\mathbb{L}_q$ intertwines the action on the left with the action of $V_\lambda^{(q)}$ on $\mathrm{LocSys}_{\check{G}_q}(X)$:
+\[
+  \mathbb{L}_q \circ \mathbf{T}_{x,\lambda}^{(q)}
+  \simeq
+  V_\lambda^{(q)}(-)_x \otimes \mathbb{L}_q.
+\]
+This is the eigensheaf-matching condition: intertwining the
+$q$-Hecke action with tensoring by $V_\lambda^{(q)}$ is what makes
+$\mathbb{L}_q$ a Langlands correspondence rather than an arbitrary
+equivalence of categories.
+  \item \textbf{Fibre-functor factorisation}: the equivalence factors through
+the fibre functor $\tau$:
+\[
+  \mathbb{L}_q = \tau^* \circ \mathbb{L}_q^{\mathrm{Tannakian}}.
+\]
+where $\mathbb{L}_q^{\mathrm{Tannakian}}$ is determined by
+Tannaka--Krein reconstruction for $\check{G}_q$.  Routing the
+equivalence through $\tau$ keeps it compatible with the observation
+frame, so that the dual group is recovered from its representation
+category rather than posited independently.
+  \item \textbf{$q$-Oper locus}: the equivalence $\mathbb{L}_q$ restricts to
+a bijection between $q$-opers (\hyperref[def:q-oper]{q-oper}) and
+$q$-Hecke eigensheaves
+(\hyperref[def:q-hecke-eigensheaf]{q-Hecke eigensheaf}):
+\[
+  \mathrm{Op}_{\check{G}_q}(X)  \hookrightarrow 
+  \mathrm{LocSys}_{\check{G}_q}(X)
+  \quad\xrightarrow{\mathbb{L}_q^{-1}}\quad
+  \{\text{$q$-Hecke eigensheaves}\}.
+\]
+This pins down which local systems arise as $q$-Hecke
+eigensheaves: the $q$-opers cut out the distinguished spectral
+parameters that the eigensheaves correspond to under $\mathbb{L}_q$.
+  \item \textbf{Kummer constraint}: the equivalence $\mathbb{L}_q$ is
+well-defined as a $\mathbb{G}_m$-family on the non-torsion
+locus $\mathbb{G}_m^{\mathrm{nt}}$.  At roots of unity
+$q \in \mu_n$ the quantum dimension $[n]_q = 0$ vanishes,
+the \href{quantum-observable-universe:def:frobenius-pairing}{Frobenius pairing} degenerates, and $\mathbb{L}_q$
+degenerates.  The obstruction
+(\href{quantum-observable-universe:rem:kummer-filtration-obstruction}{Kummer filtration})
+persists at all Kummer levels $n \nmid \chi(A)$.
+  \item \textbf{\href{quantum-observable-universe:def:classical-limit-functor}{Classical limit}}: as $q \to 1$, $\mathbb{L}_q$ recovers the
+classical Geometric Langlands equivalence \cite{frenkel2007}.
+\end{enumerate}
+
+\textbf{Relation to the quantum $q$-Langlands correspondence of Aganagic, Frenkel, and Okounkov.}
+Mina Aganagic, Edward Frenkel, and Andrei Okounkov \cite{aganagic2018} establish a \emph{quantum $q$-Langlands correspondence} on genus-zero curves ($\mathbb{P}^1$ and $\mathbb{C}^\times$ with tame ramification), relating conformal blocks of the quantum affine algebra $U_\hbar(\widehat{{}^L\mathfrak{g}})$ to deformed $\mathcal{W}_{q,t}(\mathfrak{g})$-algebra blocks across a \textbf{two-parameter} deformation $(q, t)$ whose $q \to 1$ limit (at fixed level parameter $\beta$ with $t = q^\beta$) recovers the quantum geometric Langlands correspondence. The conjecture stated above is a different single-parameter formulation rather than a special case of that theorem: it is posed on a compact higher-genus brane curve $X$ (principally Bring's curve of genus $g = 4$, which admits no global multiplicative shift $z \mapsto qz$), deforms the differential along the contact-Reeb splitting $d_q$ via the single \href{quantum-observable-universe:def:aether-parameter}{aether parameter} $q \in \mathbb{G}_m^{\mathrm{nt}}$, and specializes directly at $q \to 1$ to the classical (non-quantum) geometric Langlands equivalence.
+\end{conjecture}
+
+\begin{proposition}[{Obstruction to $q$-flatness}]
+  \label{prop:q-gl-obstruction-calc}
+  \blockannot[drafted]{prop:q-gl-obstruction-calc}{QOU.InformationTheory.q_gl_obstruction_calc}{speculative-open-problems/q-geometric-langlands/q-gl-obstruction-calc.md}
+  \uses{def:q-flat-connection}
+Let $(\mathbf{C}, A, \tau)$ be a \href{quantum-observable-universe:def:quantum-observable-universe}{quantum observable universe} with $\chi(A) \neq 0$ and obstruction class $\kappa_0 =\allowbreak{} e(\xi) \in H^2(\mathcal{S}, \mathbb{G}_m)$ (\href{quantum-observable-universe:def:quantum-characteristic-classes}{quantum characteristic classes}). Assume:
+
+\begin{itemize}
+  \item \textbf{(H-HKR)} the Hochschild--Kostant--Rosenberg comparison identifies the space of intrinsic $q$-curvatures $HH^2(\mathcal{U}_q, \mathrm{Ad})$ with $H^2(\mathcal{S}, \mathbb{G}_m)$, by an isomorphism $\Theta$ sending the intrinsic curvature to $\kappa_0$;
+  \item \textbf{(H-tr)} the trace $\mathrm{tr} \colon H^2(\mathcal{S}, \mathbb{G}_m) \to\allowbreak{} \mathbb{Z}$ is an isomorphism, with $\mathrm{tr}(\kappa_0) = \chi(A)$.
+\end{itemize}
+
+Hypothesis (H-tr) fails for the objects it names. An Euler class lives in $H^2(-, \mathbb{Z})$, not in $H^2(-, \mathbb{G}_m)$, and for a smooth projective curve $X$ over an algebraically closed field $H^2(X, \mathbb{G}_m) = 0$ (Tsen's theorem in the étale topology). The proposition is therefore conditional on a hypothesis that does not hold for curves, and given (H-tr) its conclusion reduces to the divisibility of the integer $\chi(A)$.
+
+Then:
+
+\begin{enumerate}
+  \item The \textbf{intrinsic $q$-curvature} $\mathcal{F}_q^{\mathrm{intr}} =\allowbreak{} \Theta^{-1}(\kappa_0) \in HH^2(\mathcal{U}_q, \mathrm{Ad})$ is non-zero whenever $\kappa_0 \neq 0$.
+  \item A $q$-connection $\nabla_q$ is $q$-flat (\hyperref[def:q-flat-connection]{q-flat connection}) when its connection-dependent curvature $\mathcal{F}_q^{\mathrm{conn}}$ vanishes. This condition does not involve $\kappa_0$, so $q$-flat connections can exist when $\kappa_0 \neq 0$; they then carry the intrinsic curvature of item 1. Lifting a $q$-flat connection through the \href{quantum-observable-universe:rem:glossary-brane}{brane} tower to level $n$ requires $\kappa_0 \equiv 0 \pmod n$, that is, $\kappa_0 \in n\,H^2(\mathcal{S}, \mathbb{G}_m)$.
+  \item At Kummer level $n$, the class $\kappa_0 \bmod n \in H^2(\mathcal{S}, \mathbb{G}_m)/n$ vanishes if and only if $n \mid \chi(A)$. Thus $q$-flat $G_q$-connections lift to level $n$ only when $n$ divides $\vert \chi(A)\vert $.
+  \item For $\chi(A) \neq 0$, the condition $\kappa_0 \not\equiv 0 \pmod n$ holds at a density-$1$ set of Kummer levels $n \in \mathbb{Z}_{>0}$; this is the perpetual obstruction. The $q$-local systems exist as objects with intrinsic curvature, but their brane tower lifts are obstructed at cofinitely many levels.
+\end{enumerate}
+
+The reduction is taken in $H^2(\mathcal{S}, \mathbb{G}_m)/n$, not in $H^2(\mathcal{S}, \mu_n)$: the Kummer sequence embeds $H^2(\mathcal{S}, \mathbb{G}_m)/n$ in $H^3(\mathcal{S}, \mu_n)$.
+\end{proposition}
+
+\begin{proof}[{Proof of the obstruction to $q$-flatness}]
+  \label{prf:q-gl-obstruction-calc}
+  \blockannot[drafted]{prf:q-gl-obstruction-calc}{}{speculative-open-problems/q-geometric-langlands/q-gl-obstruction-calc-proof.md}
+  \uses{prop:q-gl-obstruction-calc}
+\textbf{Item (1).}
+The $q$-flatness equation is $\nabla_q^2 = (q-1)\mathcal{F}_q$ (\hyperref[def:q-flat-connection]{q-flat connection}). Its intrinsic part $\mathcal{F}_q^{\mathrm{intr}}$ is a class in $HH^2(\mathcal{U}_q, \mathrm{Ad})$. HKR alone relates polyvector fields to Hochschild cohomology; it does not identify $HH^2(\mathcal{U}_q, \mathrm{Ad})$ with $H^2(\mathcal{S}, \mathbb{G}_m)$. That identification is hypothesis (H-HKR), under which $\Theta(\mathcal{F}_q^{\mathrm{intr}}) =\allowbreak{} \kappa_0 =\allowbreak{} e(\xi)$ (\href{quantum-observable-universe:rem:kummer-filtration-obstruction}{Kummer filtration}). Since $\Theta$ is injective, $\mathcal{F}_q^{\mathrm{intr}} \neq\allowbreak{} 0$ whenever $\kappa_0 \neq 0$.
+
+\textbf{Item (2).}
+$q$-flatness is the vanishing of the connection-dependent part $\mathcal{F}_q^{\mathrm{conn}}$, while $\kappa_0$ determines the intrinsic part $\mathcal{F}_q^{\mathrm{intr}}$ (item 1). The two are separate, so $\kappa_0 \neq 0$ does not prevent $q$-flatness; it only makes the intrinsic curvature non-zero. The lifting requirement is the \href{quantum-observable-universe:def:yekutieli-lifting-condition}{quantum lifting condition}: lifting from level $n$ needs $\kappa_n = 0$, and $\kappa_n \equiv \kappa_0 \pmod n$, which gives $\kappa_0 \in n\,H^2(\mathcal{S}, \mathbb{G}_m)$.
+
+\textbf{Item (3).}
+By (H-tr), $\mathrm{tr}$ induces an isomorphism $H^2(\mathcal{S}, \mathbb{G}_m)/n \cong\allowbreak{} \mathbb{Z}/n$ sending $\kappa_0 \bmod n$ to $\chi(A) \bmod n$. So $\kappa_0 \bmod n = 0$ if and only if $n \mid \chi(A)$. Without (H-tr) the trace alone would not determine the class. The complementary subgroup structure $\kappa_n = \kappa_0 + \delta_n$ prevents cancellation.
+
+\textbf{Item (4).}
+The set $\{n : n \mid \chi(A)\}$ has exactly $d(\vert \chi(A)\vert )$ elements, where $d$ is the divisor function. This set is finite. Its complement in $\mathbb{Z}_{>0}$ has density $1$. $\square$
+\end{proof}
+
+\begin{conjecture}[{Kummer filtration on $q$-local systems}]
+  \label{conj:q-gl-kummer-filtration}
+  \blockannot[drafted]{conj:q-gl-kummer-filtration}{BraidKnotOctonion.q_gl_kummer_filtration}{speculative-open-problems/q-geometric-langlands/q-gl-kummer-filtration.md}
+  \uses{prop:q-gl-obstruction-calc, conj:q-geometric-langlands}
+The Kummer tower $\mu_1 \subset \mu_2 \subset \cdots \subset \mu_\infty \subset \mathbb{G}_m$ (\href{quantum-observable-universe:rem:kummer-filtration-obstruction}{Kummer filtration}) induces a descending filtration on the moduli of $q$-local systems. For each $n \geq 1$, define the \textbf{level-$n$ sublocus}:
+
+\[
+  \mathrm{LocSys}_{\check{G}_q}^{(n)}(X)
+  \subset
+  \mathrm{LocSys}_{\check{G}_q}(X).
+\]
+
+This sublocus consists of $q$-local systems $\mathcal{L}_q$ whose $q$-monodromy $\Omega_q(\varrho)$ (\hyperref[def:q-local-system]{q-local system}) is $n$-divisible in $\mathrm{End}(\tau(\mathcal{L}_q))$ for every contractible $\varrho$.
+
+\begin{enumerate}
+  \item $\mathrm{LocSys}_{\check{G}_q}^{(1)}(X) =\allowbreak{} \mathrm{LocSys}_{\check{G}_q}(X)$ (all $q$-local systems).
+  \item The $q$-GL equivalence $\mathbb{L}_q$ (\hyperref[conj:q-geometric-langlands]{$q$-GL conjecture}) restricts to each filtered piece:
+\[
+  \mathbb{L}_q^{(n)} \colon
+  \mathcal{D}_q^{(n)}\text{-}\mathrm{mod}(\mathrm{Bun}_{G_q})
+  \xrightarrow{ \sim }
+  \mathrm{QCoh}(\mathrm{LocSys}_{\check{G}_q}^{(n)}(X)).
+\]
+Here, $\mathcal{D}_q^{(n)}$ consists of $q$-$\mathcal{D}$-modules whose Hecke eigenvalues have $n$-divisible monodromy.
+  \item The sublocus $\mathrm{LocSys}_{\check{G}_q}^{(n)}$ admits lifts through the \href{quantum-observable-universe:rem:glossary-brane}{brane} tower only when $n \mid \chi(A)$ (\hyperref[prop:q-gl-obstruction-calc]{obstruction calculation}). At levels $n \nmid \chi(A)$, the perpetual obstruction prevents full lifting.
+  \item The $q$-GL equivalence $\mathbb{L}_q$ is well-defined as a $\mathbb{G}_m$-family on $\mathbb{G}_m^{\mathrm{nt}} =\allowbreak{} \mathbb{G}_m \setminus \mu_\infty$.
+\end{enumerate}
+
+Unlike an ideal-power jet filtration $I^0 \supseteq I^1 \supseteq I^2 \supseteq \cdots$, which nests along the linear order $(\mathbb{N}, \le)$ with additive graded quotients, the Kummer filtration nests along the multiplicative divisibility poset $(\mathbb{N}_+, \mid)$: for $m \mid n$, every $n$-divisible monodromy operator $B^n = \Omega_q(\varrho)$ is $m$-divisible via $(B^{n/m})^m = \Omega_q(\varrho)$, so $\mathrm{LocSys}_{\check{G}_q}^{(n)}(X) \subseteq \mathrm{LocSys}_{\check{G}_q}^{(m)}(X)$, whereas non-dividing levels $m < n$ need not nest.
+\end{conjecture}
+
+\begin{conjecture}[{Fibre-functor mediation of the $q$-Langlands correspondence}]
+  \label{conj:q-gl-fiber-functor}
+  \blockannot[drafted]{conj:q-gl-fiber-functor}{QOU.InformationTheory.q_gl_fiber_functor}{speculative-open-problems/q-geometric-langlands/q-gl-fiber-functor.md}
+  \uses{conj:q-geometric-langlands, quantum-observable-universe:rem:fibre-functor-rigidity}
+Under the hypotheses of the
+\hyperref[conj:q-geometric-langlands]{$q$-Geometric Langlands conjecture},
+the Tannakian rigidity of the fibre functor $\tau$ pins the
+correspondence: it forces $\tau$ to determine the equivalence
+$\mathbb{L}_q$ uniquely up to natural isomorphism:
+
+\[
+  \mathbb{L}_q(\mathcal{M})(\mathcal{L}_q)
+  \simeq
+  \mathrm{Hom}_{\mathbf{Rep}(\check{G}_q)}
+  \big(\tau(-),
+  \mathrm{Hecke}_q(\mathcal{M}, \mathcal{L}_q)\big).
+\]
+where $\mathrm{Hecke}_q(\mathcal{M}, \mathcal{L}_q)$ is the tensor
+functor $V_\lambda^{(q)} \mapsto\allowbreak{} \mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \otimes \mathcal{L}_q(V_\lambda^{(q)})_x^*$ encoding all Hecke eigenvalue
+data simultaneously. Evaluated at a single dominant weight
+$\lambda$, the right-hand side is the \href{quantum-observable-universe:rem:glossary-hom-set}{Hom-set} into
+$\mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \otimes
+\mathcal{L}_q(V_\lambda^{(q)})_x^*$ — the Hecke eigenvalue datum at
+that one $\lambda$; letting $\lambda$ range over all dominant
+weights assembles these single-weight data into the equivalence
+above.
+
+This uniqueness is the Tannakian rigidity of $\tau$
+(\href{quantum-observable-universe:rem:fibre-functor-rigidity}{fibre-functor rigidity}): any two
+equivalences compatible with the Hecke eigensheaf structure and the
+fibre functor are connected by a unique natural isomorphism.
+\end{conjecture}
+
+\phantomsection\label{rem:q-gl-fiber-functor-sketch}\section{$q$-Opers and the spectral side}
+\label{sec:q-opers}
+\sectionannot{sec:q-opers}
+\phantomsection\label{sec:q-opers-intro}
+This section turns to the spectral side of the conjecture and the canonical objects that realise it. It returns to the $q$-oper: a $\check{G}_q$-bundle on $X$, equipped with a reduction to the Borel subgroup and a $q$-flat connection in oper position. This object provides the rigid spectral data dual to the automorphic $q$-Hecke eigensheaves. The fibre functor maps every $q$-oper to a $q$-Hecke eigensheaf, with the eigenvalue determined by the oper coordinates, realising the abstract Tannakian mediation. Whereas the $(G, q)$-opers of Edward Frenkel and Nicolai Reshetikhin \cite{frenkel-reshetikhin1998}, Mina Aganagic, Edward Frenkel, and Andrei Okounkov \cite{aganagic2018}, and Peter Koroteev and Anton M. Zeitlin \cite{koroteev-zeitlin2022} are meromorphic $q$-difference connections with respect to a multiplicative shift $z \mapsto qz$ on $\mathbb{P}^1$ or $\mathbb{C}^\times$, the $q$-opers considered here replace that multiplicative shift by the contact-deformed differential $d_q$ so that the Borel transversality condition remains defined on a compact curve $X$ of genus $g \ge 2$.
+
+\begin{conjecture}[{$q$-Opers are $q$-Hecke eigensheaves}]
+  \label{conj:q-oper-hecke}
+  \blockannot[drafted]{conj:q-oper-hecke}{HeckeTemperleyLieb.q_oper_hecke}{speculative-open-problems/q-geometric-langlands/q-oper-hecke.md}
+  \uses{def:q-oper, conj:q-geometric-langlands}
+$q$-Hecke eigensheaves are constructed explicitly from $q$-opers. Every $q$-oper $(\mathcal{P}_{\check{G}_q}, \nabla_q) \in \mathrm{Op}_{\check{G}_q}(X)$ defines a point $\nabla_q \in \mathrm{LocSys}_{\check{G}_q}(X)$. The $q$-Geometric Langlands equivalence (\hyperref[conj:q-geometric-langlands]{$q$-GL conjecture}) maps the corresponding skyscraper sheaf $\delta_{\nabla_q}$ to a $q$-Hecke eigensheaf $\mathcal{M}_{\nabla_q}$ on $\mathrm{Bun}_{G_q}(X)$:
+
+\[
+  \mathcal{M}_{\nabla_q} = \mathbb{L}_q^{-1}(\delta_{\nabla_q}).
+\]
+
+The eigenvalue $q$-local system is the $q$-oper connection itself. For each point $x \in X$ and dominant weight $\lambda$, the Hecke action yields
+
+\[
+  \mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}_{\nabla_q})
+  \simeq
+  \mathcal{M}_{\nabla_q} \otimes
+  V_\lambda^{(q)}(\nabla_q)_x.
+\]
+
+The transversality condition defining the $q$-oper ensures that $\mathcal{M}_{\nabla_q}$ is irreducible as a $q$-$\mathcal{D}$-module. Transversality to the Borel subgroup prevents the existence of non-trivial sub-$q$-$\mathcal{D}$-modules.
+\end{conjecture}
+
+\phantomsection\label{rem:q-oper-hecke-sketch}\section{Classical limit and physical interpretation}
+\label{sec:q-gl-classical-limit}
+\sectionannot{sec:q-gl-classical-limit}
+\phantomsection\label{sec:q-gl-classical-limit-intro}
+With the conjecture stated on the non-torsion locus, this section
+checks that the $q \to 1$ degeneration recovers familiar geometry and
+reads the resulting structure physically. The classical-limit conjecture asserts that
+specialising at $q = 1$ recovers the classical Geometric Langlands
+equivalence of Beilinson–Drinfeld, and an accompanying remark sketches how the degeneration of $q$-opers and
+$q$-Hecke eigensheaves recovers their classical counterparts. A further remark refines this picture: the
+obstruction classes $\kappa_n$ vanish identically at $q = 1$ but persist
+on the full non-torsion locus, forcing the correspondence to be
+intrinsically $q$-deformed away from the classical fibre. The section
+closes with two interpretive remarks, which read the equivalence as the observability
+condition that the fibre functor $\tau$ supplies for a quantum
+observable universe.
+
+\begin{conjecture}[{Classical limit of the $q$-Geometric Langlands correspondence}]
+  \label{conj:q-gl-classical-limit}
+  \blockannot[drafted]{conj:q-gl-classical-limit}{QOU.InformationTheory.q_gl_classical_limit}{speculative-open-problems/q-geometric-langlands/q-gl-classical-limit.md}
+  \uses{conj:q-geometric-langlands}
+Any $q$-deformation of Geometric Langlands must reduce to the
+classical Beilinson–Drinfeld equivalence $\mathbb{L}_{\mathrm{BD}}$ at
+$q = 1$; the $q$-correspondence passes this consistency check, and it
+does so through three compatible limits of its defining data
+(differential, Hecke, and dual-group).  Accordingly, as $q \to 1$ in
+the $\mathbb{G}_m$-family, the $q$-Geometric Langlands correspondence
+recovers the classical Geometric Langlands equivalence:
+
+\[
+  \lim_{q \to 1} \mathbb{L}_q =  \mathbb{L}_{\mathrm{BD}}
+  \colon \mathcal{D}\text{-}\mathrm{mod}(\mathrm{Bun}_G(X))
+  \xrightarrow{ \sim }
+  \mathrm{QCoh}(\mathrm{LocSys}_{\check{G}}(X)).
+\]
+
+This degeneration factors into three limits:
+
+\begin{enumerate}
+  \item \textbf{Differential limit}: $d_q \to d$ and $d_q^2 \to 0$ (\href{quantum-observable-universe:prop:categorical-dq-squared}{non-vanishing of $d_q^2$}). \href{quantum-observable-universe:def:quantum-flatness}{Quantum flat} connections become classical flat connections. Quantum local systems become classical local systems.
+  \item \textbf{Hecke limit}: The Hecke relation $(T-q)(T+q^{-1}) = 0$ degenerates to $(T-1)(T+1) = 0$. This recovers the symmetric group action. Quantum Hecke operators become classical Hecke correspondences.
+  \item \textbf{Dual group limit}: $\check{G}_q =\allowbreak{} G_{q^{-1}}^\vee \to\allowbreak{} G^\vee =\allowbreak{} \check{G}$ as the quantum deformation vanishes.
+\end{enumerate}
+\end{conjecture}
+
+\phantomsection\label{rem:q-gl-classical-limit-sketch}\phantomsection\label{rem:q-gl-obstruction-classical-compatibility}\phantomsection\label{rem:q-gl-physical-interpretation}\phantomsection\label{rem:q-gl-automorphic-observability}\section{Spectral trace and Tannaka--Krein duality}
+\label{sec:q-gl-spectral-trace-tannaka}
+\sectionannot{sec:q-gl-spectral-trace-tannaka}
+\phantomsection\label{sec:spectral-trace-preamble}
+Having identified the unit particle as a cohomological defect, these defects are counted across the spectral fiber. The maximal ideals of $\mathcal{O}_q(\mathcal{B})$ act as the primes of the quantum geometry. Counting them with appropriate weights yields $q$-analogs of classical arithmetic functions. Defect-counting on the geometric side is dual to spectral decomposition on the algebraic side.
+
+Tannaka--Krein duality bridges these two perspectives. The category of localized representations at defects is equivalent to the category of comodules over the Hopf algebra reconstructed from the Reeb spectrum. This equivalence converts the geometric sum over defects into a spectral trace over Reeb eigenvalues, providing the non-commutative analog of the classical explicit formula from prime number theory.
+
+\begin{definition}[{The $q$-von Mangoldt function}]
+  \label{def:q-von-mangoldt-function}
+  \blockannot[compiled]{def:q-von-mangoldt-function}{QOU.BringsSurface.QVonMangoldtFunction}{speculative-open-problems/q-geometric-langlands/q-von-mangoldt-function.md}
+  \uses{quantum-observable-universe:def:brings-coordinate-ring, quantum-observable-universe:def:aether-parameter-planck}
+To measure the arithmetic weight of fundamental defects in a \href{quantum-observable-universe:def:quantum-observable-universe}{quantum observable universe}, the classical von Mangoldt function is deformed.
+
+Define the \defterm{q-von-mangoldt-function}{$q$-von Mangoldt function} over the maximal ideals $\mathfrak{m}$ of the coordinate ring $\mathcal{O}_q(\mathcal{B})$. Let $N(\mathfrak{m})$ denote the norm of $\mathfrak{m}$, given by the cardinality of its residue field. Set:
+
+\[
+\Lambda_q(\mathfrak{m}) = \begin{cases}
+\dfrac{N(\mathfrak{m})^{\hbar_q} - 1}{\hbar_q} & \text{if } \mathfrak{m} \text{ corresponds to a fundamental defect}, \\[6pt]
+0 & \text{otherwise}.
+\end{cases}
+\]
+
+A \href{quantum-observable-universe:def:maximal-ideal-defect}{maximal ideal} constitutes a fundamental defect if it lies over a prime ideal of the center of $A$. The fraction $\frac{N(\mathfrak{m})^{\hbar_q} - 1}{\hbar_q}$ deforms the classical logarithm. As $q \to 1$, $\hbar_q \to 0$. L'Hôpital's rule recovers $\Lambda_q(\mathfrak{m}) \to\allowbreak{} \log N(\mathfrak{m}) =\allowbreak{} \Lambda(\mathfrak{m})$, restoring the classical von Mangoldt function.
+\end{definition}
+
+\begin{definition}[{The $q$-Chebyshev function}]
+  \label{def:q-chebyshev-function}
+  \blockannot[compiled]{def:q-chebyshev-function}{QOU.BringsSurface.QChebyshevFunction}{speculative-open-problems/q-geometric-langlands/q-chebyshev-function.md}
+  \uses{def:q-von-mangoldt-function}
+The \defterm{q-chebyshev-function}{$q$-Chebyshev function} is the partial sum of the \hyperref[def:q-von-mangoldt-function]{$q$-von Mangoldt
+function} over the geometry:
+
+\[
+\psi_q(X) = \sum_{\substack{\mathfrak{m} \in \mathrm{MaxSpec}(\mathcal{O}_q(\mathcal{B})) \\ N(\mathfrak{m}) \le X}} \Lambda_q(\mathfrak{m}).
+\]
+\end{definition}
+
+\phantomsection\label{rem:q-chebyshev-function-remark}\begin{conjecture}[{Tannaka--Krein duality for the aether}]
+  \label{conj:tannaka-krein-isomorphism}
+  \blockannot[spec]{conj:tannaka-krein-isomorphism}{QOU.AlgebraicSubstrate.IsTannakaKreinDual}{speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.md}
+  \uses{quantum-observable-universe:def:categorical-reeb-derivation, quantum-observable-universe:def:local-cohomology-group}
+Tannaka--Krein duality establishes a self-duality between two perspectives on the \href{quantum-observable-universe:rem:glossary-aether}{aether}:
+
+\[
+\mathbf{Rep}_{\mathrm{loc}}(A) \simeq \mathbf{Comod}(\mathcal{H}_\xi),
+\]
+an equivalence of categories lying over the fibre functor $\tau$.
+
+Here, $\mathbf{Rep}_{\mathrm{loc}}(A)$ is the category of localized $A$-module representations, supported at maximal ideals. The category $\mathbf{Comod}(\mathcal{H}_\xi)$ consists of comodules over the Hopf algebra $\mathcal{H}_\xi$ reconstructed from the Reeb spectrum. The geometric side of localized representations at defects matches the spectral side of global \href{quantum-observable-universe:def:quantum-su2}{quantum group} symmetries of the Reeb flow. The fibre functor $\tau$ underlying this equivalence sends each localized module to its fiber at the unit defect. The reconstruction theorem guarantees that $\mathcal{H}_\xi$ is uniquely determined by the monoidal structure of $\mathbf{Rep}_{\mathrm{loc}}(A)$.
+
+\textbf{Compatibility with $\tau$ is part of the statement, not a decoration.} An equivalence that did not commute with the fibre functors would not be the duality claimed here: many inequivalent Hopf algebras have equivalent comodule categories, and it is precisely $\tau$ that separates them. The statement therefore carries the equivalence and its compatibility as a single condition --- $\tau_{\mathbf{Comod}} \circ e \cong\allowbreak{} \tau_{\mathbf{Rep}}$ for the same $e$ --- rather than as two independent assertions, which would permit an equivalence and an unrelated natural isomorphism.
+
+\textbf{What is open.} The two categories above are different categories, and nothing in the framework relates them. The condition, stated over arbitrary parameter categories, is satisfiable --- a category is dual to itself over its own fibre functor --- but that witness is the identity equivalence and establishes only that the condition is satisfiable in principle. No instance is supplied for $\mathbf{Rep}_{\mathrm{loc}}(A)$ and $\mathbf{Comod}(\mathcal{H}_\xi)$; supplying one is the conjecture.
+\end{conjecture}
+
+\phantomsection\label{ex:tannaka-krein-su2}\begin{conjecture}[{Explicit formula as a spectral--geometric trace identity}]
+  \label{conj:explicit-formula}
+  \blockannot[spec]{conj:explicit-formula}{QOU.AlgebraicSubstrate.explicit_formula}{speculative-open-problems/q-geometric-langlands/explicit-formula.md}
+  \uses{def:q-chebyshev-function, conj:tannaka-krein-isomorphism}
+\textbf{Conjecturally}, the explicit formula expands the geometric defect sum
+$\psi_q(X)$ over the Reeb spectrum:
+
+\[
+\psi_q(X) = X - \sum_{\rho \in \mathrm{Spec}(\xi_q)} \frac{X^\rho}{[\rho]_q} - \ln_q(2\pi\Omega_q)
+\]
+where $[\rho]_q =\allowbreak{} \frac{q^{\rho} - q^{-\rho}}{q - q^{-1}}$ is the $q$-integer, $\Omega_q$ is the Reeb period, and $\ln_q$ is the $q$-logarithm. The spectrum contains the trivial eigenvalues $\rho = -2k$, $k \ge 1$, weighted like every other eigenvalue. Since $[-\rho]_q = -[\rho]_q$, their part of the sum is
+
+\[
+-\sum_{k \ge 1} \frac{X^{-2k}}{[-2k]_q} = \sum_{k \ge 1} \frac{X^{-2k}}{[2k]_q}.
+\]
+
+Classically the trivial zeros give $\sum_{k \ge 1} x^{-2k}/(2k) =\allowbreak{} -\tfrac{1}{2}\log(1 -\allowbreak{} x^{-2})$. Writing a separate tail $-\tfrac{1}{2}\ln_q(1 - X^{-2})$ instead weights the trivial eigenvalue $-2k$ by $1/(2k \ln q)$ rather than by $1/[2k]_q$, which is a different series. Including the trivial eigenvalues directly in $\mathrm{Spec}(\xi_q)$ weights all eigenvalues uniformly.
+
+The leading term $X$ represents the smooth background growth of defect
+density. The oscillatory sum over $\mathrm{Spec}(\xi_q)$ encodes the
+fluctuations due to the Reeb eigenvalues — each eigenvalue $\rho$
+contributes a wave of amplitude $X^\rho / [\rho]_q$. The constant term arises
+from the symmetry of the functional equation. Assembled, this expansion equates the geometric sum (over defects)
+to the spectral trace (over Reeb eigenvalues) — the Tannaka--Krein
+self-duality of the spectral-geometric space, realized as a discrete Fourier
+transform. This formula is the non-commutative analog of the classical
+explicit formula of prime number theory \cite{reshetikhin1991}.
+
+The identity is stated for a single $q$-zeta datum --- the maximal ideals and the
+Reeb spectrum \emph{of one geometry}, together with its constants. That bundling is
+part of the statement, not presentation: the two sides are the geometric and
+spectral faces of the same object, and the identity is false for an unrelated
+pair (with no ideals, no spectrum and $\Omega_q = 1/2\pi$, the left side is $0$
+while the right side exceeds $2$).
+
+The intended route is a Mellin-transform identity relating $\psi_q$ to the local
+zeta function $Z(\mathcal{B}, t)$, followed by contour integration of
+$-Z'/Z$, each pole at $\alpha_i = q^{\rho_i}$ contributing
+$X^{\rho_i}/[\rho_i]_q$. That route is not carried out here, and the identity is
+not established: the classical explicit formula for a curve over a finite field
+is a theorem of Weil, but its $q$-deformation --- the $[\rho]_q$, $\ln_q$ and
+$\Omega_q$ terms --- is a claim of this framework.
+
+\textbf{With a separate $-\tfrac{1}{2}\ln_q(1 - X^{-2})$ tail, a finite spectrum is uninhabitable.} Stated with that $-\tfrac{1}{2}\ln_q(1 - X^{-2})$ tail and the spectral side as a \emph{finite} list of eigenvalues, the
+identity holds for \textbf{no datum at all} --- any ideals, any spectrum, any
+$\Omega_q$, any $q>1$. The mechanism is a mismatch of boundedness. The geometric
+side $\psi_q(X)$ is a sum over finitely many maximal ideals whose terms are
+switched on and off by $N(\mathfrak{m}) \le X$, never grown, so it is bounded
+uniformly in $X$; the spectral sum is likewise bounded on $X \in (1,\sqrt2]$,
+being finitely many terms of norm $X^{\mathrm{Re}\,\rho}$ with $X \le \sqrt2$; while
+$-\tfrac{1}{2}\ln_q\!\left(1 -\allowbreak{} X^{-2}\right)$ diverges to $+\infty$ as
+$X \to 1^{+}$. A bounded function cannot equal an unbounded one.
+
+This is a defect of the finite-spectrum formulation, not of the mathematics. The classical
+explicit formula carries the same $-\tfrac{1}{2}\log(1-x^{-2})$ term and is
+true, because there the spectral sum runs over \emph{infinitely many} zeros and
+converges only conditionally: that term is the closed form of the trivial-zero
+series, and its blow-up near $x=1$ is cancelled by the divergence of the
+non-trivial-zero sum. A finite sum cannot reproduce that cancellation. A
+faithful carrier therefore needs the spectral side to be an infinite sum with a
+specified summation order, not a list.
+
+\textbf{With the trivial eigenvalues inside the spectrum, the finite form is satisfiable.} The tail $\sum_{k} X^{-2k}/[2k]_q$ converges at $X = 1$ for $q > 1$, so there is no blow-up to cancel. The datum with no maximal ideals, spectrum $\{1\}$ and $\Omega_q = 1/2\pi$ satisfies the identity at every $q > 1$, because $[1]_q = 1$. That datum has no geometry; it shows only that the statement is not empty. Whether the Reeb spectrum of an actual geometry satisfies it remains the conjecture.
+\end{conjecture}
+
+\phantomsection\label{rem:yekutieli-quantum-li}\section{Geometric stability via the Weil bound}
+\label{sec:q-gl-weil-bound-stability}
+\sectionannot{sec:q-gl-weil-bound-stability}
+\phantomsection\label{sec:weil-bound-preamble}
+Throughout this section $q = \vert \mathbb{F}_q\vert $ denotes the cardinality of a finite field—a prime power, not the real deformation parameter of the archimedean chapters—so no continuous limit $q \to 1$ is taken here.
+
+For a smooth projective curve of genus $g$ over $\mathbb{F}_q$, Weil (1948) proved that the Frobenius eigenvalues $\alpha_1, \dots, \alpha_{2g}$ on $H^1$ satisfy $\vert \alpha_i\vert  = q^{1/2}$. Taking Weil's two structural inputs as named hypotheses—the functional-equation pairing $\alpha \mapsto q/\alpha$ and the Castelnuovo--Severi inequality $\vert \alpha\vert ^2 \le q$—the Hasse--Weil theorem below derives equality $\vert \alpha_i\vert  = q^{1/2}$, and its spectral-half-line corollary rewrites that equality as $\mathrm{Re}(\rho_i) = 1/2$ under $\alpha_i = q^{\rho_i}$ (with the functional equation alone forcing $\sum_{i=1}^{2g} \mathrm{Re}(\rho_i) =\allowbreak{} g$).
+
+For Bring's genus-four curve $\mathcal{B}$, the Jacobian is isogenous to $E^4$ for the elliptic curve $E : y^2 + xy + y = x^3 - x - 2$ (Cremona $50\mathrm{a}1$). At every prime $p \nmid 10$ of good reduction, the local curve zeta function has numerator $(1 - a_p T + pT^2)^4$ with $a_p =\allowbreak{} p +\allowbreak{} 1 -\allowbreak{} \vert E(\mathbb{F}_p)\vert$, reducing $\vert \alpha_i\vert  = p^{1/2}$ to the integer Hasse inequality $a_p^2 \le 4p$, verified directly for $7 \le p \le 41$ below. Multiplying the local curve zeta functions over good primes produces $\zeta(s)\zeta(s - 1)/L(E, s)^4$, in which the Frobenius eigenvalues build $L(E, s)$ while $\zeta(s)$ enters only as the $H^0$ factor with no Frobenius eigenvalues beyond $1$; accordingly, these finite-field curve bounds carry no implication for the \href{quantum-observable-universe:def:classical-riemann-zeta}{classical Riemann zeta function}.
+
+\begin{definition}[{Local $q$-zeta function of Bring's curve}]
+  \label{def:local-q-zeta-function}
+  \blockannot[drafted]{def:local-q-zeta-function}{QOU.BringsSurface.LocalQZetaFunction}{speculative-open-problems/q-geometric-langlands/local-q-zeta-function.md}
+  \uses{quantum-observable-universe:def:brings-coordinate-ring, quantum-observable-universe:def:aether-parameter-planck}
+The \defterm{local-q-zeta-function}{local $q$-zeta function} of Bring's curve $\mathcal{B}$ is
+the generating function for point counts over finite extensions:
+
+\[
+Z(\mathcal{B}, t) = \exp\!\left(\sum_{n=1}^{\infty} \frac{|\mathcal{B}(\mathbb{F}_{q^n})|}{n} t^n\right) = \frac{P(t)}{(1-t)(1-qt)},
+\]
+where $P(t) =\allowbreak{} \prod_{i=1}^{2g}(1 -\allowbreak{} \alpha_i t)$ is the characteristic polynomial of the Frobenius endomorphism $\mathrm{Fr}_q : H^1(\mathcal{B}) \to\allowbreak{} H^1(\mathcal{B})$.
+\end{definition}
+
+\phantomsection\label{rem:local-q-zeta-function-remark}\begin{theorem}[{Hasse--Weil bound for the fundamental eigenvalues}]
+  \label{thm:hasse-weil-bound}
+  \blockannot[compiled]{thm:hasse-weil-bound}{QOU.AlgebraicSubstrate.hasse_weil_bound}{speculative-open-problems/q-geometric-langlands/hasse-weil-bound.md}
+  \uses{def:local-q-zeta-function}
+\textbf{Conditional on the Weil datum.} Let $Z$ be the
+local $q$-zeta function of a smooth projective geometrically irreducible curve
+over $\mathbb{F}_q$ --- concretely, assume the functional equation pairs each
+Frobenius eigenvalue $\alpha_i$ with $q/\alpha_i$, and that the
+Castelnuovo--Severi inequality on $\mathcal{B} \times \mathcal{B}$ gives
+$\vert \alpha_i\vert ^2 \le q$. Then the eight fundamental eigenvalues of the Frobenius
+endomorphism satisfy
+
+\[
+|\alpha_i| = q^{1/2} \qquad \text{for all } i = 1, \ldots, 8.
+\]
+
+The two hypotheses are the classical theorems of Weil; what is derived here is
+that together they force equality rather than the inequality $|\alpha_i|^2 \le
+q$ alone. They are hypotheses rather than properties of the zeta datum as such:
+\hyperref[def:local-q-zeta-function]{the local $q$-zeta function} records the shape of a
+zeta function --- a field size, eight nonvanishing eigenvalues, and a degree-$8$
+characteristic polynomial factoring over them --- and that shape alone does not
+determine that the data arise from a curve.
+\end{theorem}
+
+\begin{proof}[{Proof of Hasse--Weil bound for the fundamental eigenvalues}]
+  \label{prf:hasse-weil-bound}
+  \blockannot[drafted]{prf:hasse-weil-bound}{}{speculative-open-problems/q-geometric-langlands/hasse-weil-bound-proof.md}
+  \uses{thm:hasse-weil-bound}
+Write $\mathcal{B}$ for Bring's curve over $\mathbb{F}_q$, of genus $g = 4$, and let $N_n =\allowbreak{} \vert \mathcal{B}(\mathbb{F}_{q^n})\vert$ denote the point count over the degree-$n$ extension. By the definition of the \hyperref[def:local-q-zeta-function]{local $q$-zeta function}, the numerator $P(t) =\allowbreak{} \prod_{i=1}^{2g}(1 -\allowbreak{} \alpha_i t)$ encodes the point counts through
+
+\[
+N_n = q^n + 1 - \sum_{i=1}^{2g} \alpha_i^n ,
+\]
+obtained by taking the logarithmic derivative of $Z(\mathcal{B}, t) =\allowbreak{} P(t)/\bigl((1-\allowbreak{}t)(1-\allowbreak{}qt)\bigr)$ and comparing coefficients. The proof bounds $N_n - (q^n + 1)$ by intersection theory on the self-product and then converts the point-count bound into the eigenvalue bound; this is Weil's argument \cite{weil1948}, in the form given by \cite{rosen2002} (Ch. 5) and \cite{milne2013} (§27).
+
+\textbf{Step 1: Intersection numbers on $\mathcal{B} \times \mathcal{B}$.} Work on the smooth projective surface $S = \mathcal{B} \times \mathcal{B}$. Let $h =\allowbreak{} \mathcal{B} \times \{\mathrm{pt}\}$ and $v =\allowbreak{} \{\mathrm{pt}\} \times \mathcal{B}$ be the horizontal and vertical fibre classes, so that
+
+\[
+h \cdot h = 0, \qquad v \cdot v = 0, \qquad h \cdot v = 1 .
+\]
+
+Let $\Delta \subset S$ be the diagonal and $\Gamma_n \subset S$ the graph of the $n$-th power Frobenius $\mathrm{Fr}_q^n : \mathcal{B} \to\allowbreak{} \mathcal{B}$. Their intersection numbers with the fibre classes are
+
+\[
+\Delta \cdot h = \Delta \cdot v = 1, \qquad
+\Gamma_n \cdot v = 1, \qquad
+\Gamma_n \cdot h = \deg(\mathrm{Fr}_q^n) = q^n ,
+\]
+since $\Gamma_n$ meets a vertical fibre $\{x\} \times \mathcal{B}$ in the single reduced point $(x, \mathrm{Fr}_q^n x)$, while its scheme-theoretic intersection with a horizontal fibre $\mathcal{B} \times \{c\}$ is the fibre $(\mathrm{Fr}_q^n)^{-1}(c)$, of degree $q^n$. The self-intersections are the standard graph formulas: the diagonal has $\Delta^2 =\allowbreak{} \deg T_{\mathcal{B}} =\allowbreak{} 2 -\allowbreak{} 2g$, and for a morphism $f : \mathcal{B} \to \mathcal{B}$ of degree $\deg f$ the graph satisfies $\Gamma_f^2 = (\deg f)(2 - 2g)$, so
+
+\[
+\Delta^2 = 2 - 2g, \qquad \Gamma_n^2 = q^n (2 - 2g) .
+\]
+
+Finally, $\Delta \cdot \Gamma_n$ counts the fixed points of $\mathrm{Fr}_q^n$, which are exactly the $\mathbb{F}_{q^n}$-rational points. Every such fixed point is transverse: the differential of Frobenius vanishes identically, so $1$ is not an eigenvalue of $d(\mathrm{Fr}_q^n)$ at any fixed point and each fixed point carries intersection multiplicity one. Hence
+
+\[
+\Delta \cdot \Gamma_n = N_n .
+\]
+
+\textbf{Step 2: The Castelnuovo--Severi inequality from the Hodge index theorem.} Let $D$ be any divisor class on $S$ and set $d_h = D \cdot h$, $d_v = D \cdot v$. The class $D' = D - d_v h - d_h v$ is orthogonal to both $h$ and $v$:
+
+\[
+D' \cdot h = d_h - d_v (h \cdot h) - d_h (v \cdot h) = 0,
+\qquad
+D' \cdot v = d_v - d_v (h \cdot v) - d_h (v \cdot v) = 0 .
+\]
+
+In particular $D'$ is orthogonal to the ample class $h + v$, so the Hodge index theorem on the surface $S$ gives $D'^2 \leq 0$. Expanding $D = d_v h + d_h v + D'$ and using $h^2 = v^2 = 0$, $h \cdot v = 1$:
+
+\[
+D^2 = 2 d_h d_v + D'^2 \leq 2\,(D \cdot h)(D \cdot v) .
+\]
+
+This is the Castelnuovo--Severi inequality on $\mathcal{B} \times \mathcal{B}$.
+
+\textbf{Step 3: The point-count bound.} Fix $n \geq 1$ and apply Step 2 to $D = r\Delta + s\Gamma_n$ for arbitrary integers $r, s$. From Step 1,
+
+\[
+D^2 = r^2(2-2g) + 2rs\,N_n + s^2 q^n (2-2g),
+\qquad
+D \cdot h = r + s q^n,
+\qquad
+D \cdot v = r + s ,
+\]
+and the inequality $D^2 \leq 2(D \cdot h)(D \cdot v)$ becomes, after expanding the right side as $2r^2 + 2rs(1 + q^n) + 2s^2 q^n$ and cancelling,
+
+\[
+2rs\,\bigl(N_n - (q^n + 1)\bigr) \;\leq\; 2g\,\bigl(r^2 + s^2 q^n\bigr)
+\qquad \text{for all } r, s \in \mathbb{Z} .
+\]
+
+Choosing the sign of $rs$ to match the sign of $N_n - (q^n+1)$ gives $\vert rs\vert \cdot \vert N_n -\allowbreak{} (q^n+\allowbreak{}1)\vert \leq\allowbreak{} g\,(r^2 +\allowbreak{} s^2 q^n)$. Both sides are homogeneous of degree $2$ in $(r,s)$ and depend only on $\vert r\vert $ and $\vert s\vert $, so the inequality extends from integers to all positive rational ratios $x = \vert r/s\vert $ and, by continuity, to all real $x > 0$:
+
+\[
+\bigl|N_n - (q^n + 1)\bigr| \;\leq\; g \cdot \frac{x^2 + q^n}{x} .
+\]
+
+The right side is minimized at $x = q^{n/2}$, where it equals $2g\,q^{n/2}$. Therefore
+
+\[
+\bigl|N_n - (q^n + 1)\bigr| \;\leq\; 2g\,q^{n/2}
+\qquad \text{for every } n \geq 1 .
+\]
+
+\textbf{Step 4: From the point-count bound to $\vert \alpha_i\vert  \leq q^{1/2}$.} By the trace formula stated at the outset, the bound of Step 3 reads $\bigl\vert \sum_{i=1}^{2g} \alpha_i^n\bigr\vert \leq\allowbreak{} 2g\,q^{n/2}$ for all $n \geq 1$. Consider the rational function
+
+\[
+f(t) \;=\; \sum_{n=1}^{\infty} \Bigl(\sum_{i=1}^{2g} \alpha_i^n\Bigr) t^n
+\;=\; \sum_{i=1}^{2g} \frac{\alpha_i t}{1 - \alpha_i t} .
+\]
+
+The coefficient bound forces the power series to converge absolutely on the open disc $\vert t\vert  < q^{-1/2}$, so $f$ is holomorphic there. Grouping equal eigenvalues, each distinct value $\alpha$ among the $\alpha_i$, occurring with multiplicity $m_\alpha \geq 1$, contributes a simple pole of $f$ at $t = 1/\alpha$ with residue $-m_\alpha/\alpha \neq 0$; poles at distinct locations cannot cancel. Hence no $1/\alpha_i$ lies in the disc $\vert t\vert  < q^{-1/2}$, i.e.
+
+\[
+|\alpha_i| \;\leq\; q^{1/2} \qquad \text{for all } i .
+\]
+
+\textbf{Step 5: The functional equation forces equality.} The zeta function of a smooth projective curve satisfies the functional equation
+
+\[
+P(t) \;=\; q^g\, t^{2g}\, P\!\Bigl(\frac{1}{qt}\Bigr),
+\]
+a consequence of the Riemann--Roch theorem on $\mathcal{B}$ \cite{rosen2002} (Ch. 5, Thm. 5.9). Comparing root sets on both sides, the involution $\alpha \mapsto q/\alpha$ permutes the multiset $\{\alpha_1, \ldots, \alpha_{2g}\}$. Applying Step 4 to the eigenvalue $q/\alpha_i$ gives $\vert q/\alpha_i\vert  \leq q^{1/2}$, i.e. $\vert \alpha_i\vert  \geq q^{1/2}$. Combined with Step 4 itself,
+
+\[
+|\alpha_i| \;=\; q^{1/2} \qquad \text{for all } i = 1, \ldots, 2g .
+\]
+
+Since $g = 4$ for Bring's curve, this is the asserted bound on all eight fundamental eigenvalues. $\square$
+\end{proof}
+
+\begin{corollary}[{All fundamental Reeb modes lie on the critical line}]
+  \label{cor:spectral-half-line}
+  \blockannot[compiled]{cor:spectral-half-line}{QOU.AlgebraicSubstrate.spectral_half_line}{speculative-open-problems/q-geometric-langlands/spectral-half-line.md}
+  \uses{thm:hasse-weil-bound, quantum-observable-universe:def:categorical-reeb-derivation}
+The spectral coordinate mapping $\alpha_i = q^{\rho_i}$ translates the Hasse--Weil bound into a restriction on the Reeb spectrum. Here $\vert \alpha_i\vert  = q^{1/2}$ and $\vert q^{\rho_i}\vert =\allowbreak{} q^{\mathrm{Re}(\rho_i)}$. Equating exponents yields:
+
+\[
+\mathrm{Re}(\rho_i) = \frac{1}{2} \qquad \text{for all } \rho_i \in \mathrm{Spec}(\xi_q), \quad i = 1, \ldots, 8.
+\]
+
+All eight spectral exponents lie on the line $\mathrm{Re}(\rho_i) = 1/2$. This expresses the finite-field Weil bound in logarithmic spectral coordinates; reading those exponents as eigenvalues $\mathrm{Spec}(\xi_q)$ of a Reeb derivation is an interpretive identification rather than an established theorem (see the closing paragraph). In an explicit-formula expansion, each mode has amplitude $\vert X^{\rho_i}/[\rho_i]_q\vert =\allowbreak{} X^{1/2}/\vert [\rho_i]_q\vert$, giving square-root scaling.
+
+The Hasse--Weil bound is the deep input here, and it is worth separating out what the \emph{shallow} half of the Weil package already forces. The functional equation alone pairs the Frobenius eigenvalues by $\alpha \mapsto q/\alpha$; in the spectral coordinate this is $\rho \mapsto 1 - \rho$, so the eight real parts form a multiset symmetric about $1/2$ without yet lying on it. Summing that symmetry over the pairing gives
+
+\[
+\sum_{i=1}^{8} \mathrm{Re}(\rho_i) = 4 = g,
+\]
+the genus of Bring's curve, since the $8 = 2g$ eigenvalues pair off into $g$ reflected pairs each contributing $1$.
+
+This is a weaker statement than the critical line --- real parts $\{0.3, 0.7\}$ satisfy it and violate the line --- but it is weaker in a useful direction. It is a single real number, it is the trace of the Reeb derivation on the eight fundamental modes, and it does not depend on the Castelnuovo--Severi inequality. The identification of $\mathrm{Spec}(\xi_q)$ with the Frobenius exponents is not established; this supplies a necessary condition against which a candidate $\xi_q$ can be tested before any of the harder machinery is invoked.
+\end{corollary}
+
+\phantomsection\label{rem:unitary-stability}\phantomsection\label{rem:geometric-rh-exposition}\section{$L$-values, mirror symmetry, and the quantum Langlands dual}
+\label{sec:q-geometric-langlands-orphan-reconnect}
+\sectionannot{sec:q-geometric-langlands-orphan-reconnect}
+\phantomsection\label{prose:intro-orphan-reconnect}
+At the \href{quantum-observable-universe:rem:glossary-aether}{aether} level, the spectral and automorphic sides of the
+Langlands correspondence are tied together by a single chain of
+constructions.  The mutant-Jones / Bloch-group bridge carries the
+aether side into the cyclotomic $L$-value decomposition, which
+expresses the automorphic data through Dirichlet $L$-values.  The
+modular $S$-transform then exchanges the aether
+parameter with its dual, and — matched across the mirror 3d-3d
+correspondence — the quantum Langlands dual pins the resulting
+spectral / automorphic interchange.
+
+\begin{proposition}[{Cyclotomic depth-$n$ generators decompose into Dirichlet $L$-values: $\beta(3) = \pi^3/32$ as a corollary}]
+  \label{prop:cyclotomic-l-value-decomposition}
+  \blockannot[drafted]{prop:cyclotomic-l-value-decomposition}{QOU.BraidKnot.CyclotomicLValueDecomposition.beta_3_from_jonquiere}{speculative-open-problems/q-geometric-langlands/cyclotomic-l-value-decomposition.md}
+  \uses{quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality}
+The cyclotomic $\mathrm{Cl}_n$ values established as a basis for the depth-$n$ content over $\mathbb{Q}(\zeta_K)$ are $\mathbb{Q}(\zeta_K)$-linearly equivalent to Dirichlet $L$-values $L(\chi, n)$ for Dirichlet characters $\chi$ mod $K$ with $\chi(-1) = (-1)^{n+1}$, together with $\zeta(n)$ when $n$ is odd.
+
+Here $\mathrm{Cl}_n$ is the standard Clausen function: $\mathrm{Cl}_n(\theta) =\allowbreak{} \sum_{m \geq 1} \cos(m\theta)/m^n$ for odd $n$ and $\sum_{m \geq 1} \sin(m\theta)/m^n$ for even $n$. Let $K \geq 3$ be prime, $n \geq 2$, and let $\chi$ be a non-trivial character mod $K$ with $\chi(-1) = (-1)^{n+1}$. Then
+
+\[
+  L(\overline{\chi}, n) \;=\; \frac{\varepsilon_n}{G(\chi)}\, \sum_{a = 1}^{K - 1} \chi(a) \cdot \mathrm{Cl}_n(2\pi a/K),
+  \qquad
+  \varepsilon_n = \begin{cases} 1, & n \text{ odd},\\ i, & n \text{ even},\end{cases}
+\]
+where $G(\chi) =\allowbreak{} \sum_{a = 1}^{K - 1} \chi(a) \zeta_K^a$ is the Gauss sum. This follows from $\sum_{a} \chi(a) \mathrm{Li}_n(\zeta_K^a) =\allowbreak{} G(\chi)\, L(\overline{\chi}, n)$, by taking real or imaginary parts. For $\chi$ of the opposite parity, $\chi(-1) = (-1)^n$, the sum on the right vanishes identically, so those characters do not appear. Inverting via character orthogonality, for $1 \leq a \leq K - 1$:
+
+\[
+  \mathrm{Cl}_n(2\pi a/K)
+  \;=\;
+  \frac{1}{K - 1} \Bigl( \delta_{n\,\mathrm{odd}}\,(K^{1-n} - 1)\,\zeta(n) \;+\; \sum_{\chi \neq 1,\ \chi(-1) = (-1)^{n+1}} \overline{\chi}(a)\, \frac{G(\chi)}{\varepsilon_n}\, L(\overline{\chi}, n) \Bigr).
+\]
+
+Each $\mathrm{Cl}_n(2\pi a/K)$ is therefore a $\mathbb{Q}(\zeta_K)$-linear combination of these $L$-values, and vice versa. At $K = 5$, $n = 3$ the only non-trivial even character is the quadratic character $\left(\tfrac{\cdot}{5}\right)$, with $G = \sqrt{5}$, and the genuinely new depth-3 generator is
+
+\[
+  \mathrm{Cl}_3(2\pi/5) - \mathrm{Cl}_3(4\pi/5) \;=\; \frac{\sqrt{5}}{2}\, L\!\left(\left(\tfrac{\cdot}{5}\right), 3\right) \;\approx\; 0.955723.
+\]
+
+The companion sine sums give the opposite-parity values. At $K = 4$ the sine sum at $n = 3$ gives the Dirichlet beta value
+
+\[
+  \beta(3) \;=\; L(\chi_4, 3) \;=\; \mathrm{Im}\,\mathrm{Li}_3(i) \;=\; \frac{\pi^3}{32},
+\]
+where $\chi_4$ is the non-trivial Dirichlet character mod 4 ($\chi_4(1) = 1, \chi_4(3) = -1$) and $\beta$ is the Dirichlet beta function. This value is classical (Euler) and is not an instance of the displayed formula, since $\chi_4$ is odd and $n = 3$ is odd.
+
+\textbf{Constructive proof from Theorem A.}  By
+\href{quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality}{General Jonquière Tate-rationality}
+at $(n, K) = (3, 4)$:
+
+\[
+  \mathrm{Im}\,\mathrm{Li}_3(\zeta_4) \;=\; \frac{(K - 1)(K - 2)\pi^3}{3 K^3}
+  \;=\; \frac{3 \cdot 2 \cdot \pi^3}{3 \cdot 64} \;=\; \frac{\pi^3}{32}.
+\]
+
+Since $\zeta_4 = i$:
+
+\[
+  \mathrm{Im}\,\mathrm{Li}_3(i) \;=\; \sum_{m=0}^{\infty} \frac{\sin((2m+1)\pi/2)}{(2m+1)^3}
+  \;=\; \sum_{m=0}^{\infty} \frac{(-1)^m}{(2m+1)^3}
+  \;=\; \beta(3).
+\]
+
+So $\beta(3) = \pi^3/32$, a classical result, is a \textbf{corollary of
+Theorem A}. $\square$
+
+The numerical verification, the $N=5$ instance, the analytic-number-theory bridge, the Catalan-constant instance, and cross-references are recorded in the \hyperref[rem:cyclotomic-l-value-decomposition-details]{details note}.
+\end{proposition}
+
+\phantomsection\label{rem:cyclotomic-l-value-decomposition-details}\begin{conjecture}[{3d–3d correspondence — Hecke partition functions on hyperbolic 3-manifolds ↔ 3d $\mathcal{N}{=}2$ gauge theories}]
+  \label{conj:mirror-3d-3d-correspondence}
+  \blockannot[spec]{conj:mirror-3d-3d-correspondence}{QOU.BraidsAndKnots.Mirror3d3dCorrespondence}{speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.md}
+  \uses{quantum-observable-universe:conj:borromean-bloch-group-element}
+The Dimofte–Gaiotto–Gukov 3d–3d correspondence maps a hyperbolic 3-manifold $M^3$ to a 3d $\mathcal{N}{=}2$ gauge theory $T[M^3]$. The partition function $Z_{T[M^3]}(q)$ on a squashed 3-sphere $S^3_b$ equals the state-integral invariant of $M^3$ constructed from the quantum dilogarithm $\Phi_q$. Applied to the Borromean rings complement $\mathbf{S}^3 \setminus \mathcal{B}_3$, the 3d–3d theory $T[\mathbf{S}^3 \setminus \mathcal{B}_3]$ yields a partition function whose $h^4$ coefficient matches the framework's Markov-trace coefficient $h^4 = -3/4$.
+
+\paragraph{Significance}
+
+The 3d–3d correspondence gives the framework a \textbf{gauge-theory
+realisation} of every hyperbolic-3-manifold mass formula.
+Concretely, the Borromean coefficient $h^4 = -3/4$ is expected to
+reappear as the four-loop perturbative contribution to
+$Z_{T[\mathcal{B}_3]}$, and the framework's \textbf{dimensionless} Borromean
+dressing as the value of that partition function at $q_0$:
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.472\linewidth}>{\raggedright\arraybackslash}p{0.472\linewidth}}
+\toprule
+Framework side & 3d gauge theory side \\
+\midrule
+$\mathcal{B}_3$ (Borromean rings complement) & $T[\mathcal{B}_3]$ — a 3d $\mathcal{N}{=}2$ theory \\
+the dimensionless Borromean dressing $F_{\mathcal{B}} =\allowbreak{} \lvert\mathrm{tr}_M(\beta_{\mathcal{B}})\rvert\,[3]_q!/q^3$ & partition function $Z_{T[\mathcal{B}_3]}(q_0)$ on $S^3_b$ \\
+$h^4 = -3/4$ Markov-trace coefficient & 4-loop perturbative contribution to $Z_{T[\mathcal{B}_3]}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+The middle row is not $m_p \leftrightarrow Z_{T[\mathcal{B}_3]}(q_0)$,
+an \textbf{absolute} proton mass in MeV as the value of the partition function.
+That form is excluded for two independent reasons. The framework no longer claims, targets, or scores an absolute
+nucleon mass as a prediction: absolute mass is $\mathfrak{m}_e$ times a
+dimensionless ratio, and $\mathfrak{m}_e$ is the calibration that fixes the MeV
+scale, so the MeV figure carries no content beyond the ratio. Independently of
+that, a partition function is a \textbf{dimensionless} number, so setting it
+equal to a quantity carried in MeV was never dimensionally coherent.
+
+\textbf{What is not settled, and is not settled here:} \emph{which} dimensionless
+Borromean quantity the correspondence should be tested against. $F_{\mathcal{B}}$
+is the natural candidate because it is the dimensionless factor that dresses the
+muon anchor in the canonical nucleon relation, but no normalisation of
+$Z_{T[\mathcal{B}_3]}$ has been matched to it. The row above states the
+comparison the correspondence \emph{ought} to make, not one that has been made — the
+$h^4$ row remains the block's only quantitatively pinned claim.
+
+This is \textbf{mirror symmetry} in the sense that the framework's mass
+formula and a quantum-field-theory partition function on a curved
+spacetime are two computations of the same hyperbolic invariant.
+
+\paragraph{Structural position}
+
+\begin{itemize}
+  \item \textbf{GB filtration.} None: the duality is at the partition-function
+/ observable level, not at a specific Hecke-element level.
+  \item \textbf{Jet order.} All orders: the partition function has a full $q$ /
+perturbative expansion, and the $h^4$ coefficient corresponds to a
+specific perturbative order in the gauge theory.
+  \item \textbf{Bar-symmetry.} Depends on the gauge theory side; for
+$\mathcal{N}{=}2$ theories with a real-mass parameter, the
+bar-symmetry corresponds to the parity-reversal of the squashed
+3-sphere $S^3_b \to S^3_{1/b}$.
+\end{itemize}
+
+\paragraph{Which theory the DGG construction produces (literature)}
+
+The construction cited in Open Question 1 does not by itself produce the theory the dictionary above assumes. For a knot complement $N$ the theory $T^{DGG}[N]$ built from an ideal triangulation has as its vacua only a subset of the irreducible flat $SL(2,\mathbb{C})$ connections on $N$, because a triangulation captures only part of the character variety; it therefore describes a subsector of the six-dimensional theory $T^{6d}[N]$, not all of it, and generically carries only a $U(1)$ flavour symmetry where $T^{6d}$ carries $su(2)$ \cite[§2.3]{arxiv-1803.04009v2}. The same source gives a topological criterion for when that $U(1)$ enhances to $SU(2)$ or $SO(3)$ \cite[§3]{arxiv-1803.04009v2}, and identifies the field-theoretic operation that corresponds to Dehn filling, which builds theories for closed $3$-manifolds \cite[§4.1]{arxiv-1803.04009v2}. All three statements are made for a $3$-manifold with a single torus boundary. The Borromean complement $\mathbf{S}^3 \setminus \mathcal{B}_3$ has three cusps, so whether the criterion or the filling operation transfers to it has not been checked, and the equality of partition functions stated at the top of this block should be read as holding at most for the subsector that $T^{DGG}$ realises.
+
+\paragraph{Open questions}
+
+\begin{enumerate}
+  \item Identify the 3d $\mathcal{N}{=}2$ theory $T[\mathcal{B}_3]$
+explicitly (Dimofte–Gaiotto–Gukov 2014 provides the construction).
+The DGG theory realises only part of the flat $SL(2,\mathbb{C})$
+connections as vacua, and the closing (Dehn-filling) operation on it is
+identified in \cite{arxiv-1803.04009v2} (§2.3, §4.1); both are stated for a
+single torus boundary, while $\mathcal{B}_3$ has three cusps.
+  \item Cross-check the $h^4 = -3/4$ coefficient as a 4-loop contribution
+in $T[\mathcal{B}_3]$ partition function.
+  \item Closing the conjecture remains distant: the QFT-side
+formalisation it would require has not been developed.
+\end{enumerate}
+
+\paragraph{Cross-references}
+
+\begin{itemize}
+  \item \href{../mass-theory/borromean-bloch-group-element.md}{Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$}
+— K-theoretic regulator parallel
+  \item \href{../mass-theory/kashaev-volume-conjecture.md}{Kashaev–Murakami–Murakami volume conjecture}
+— Volume Conjecture is the leading-order 3d–3d statement
+  \item [Dimofte–Gaiotto–Gukov 2014; Terashima–Yamazaki 2011]
+\end{itemize}
+\end{conjecture}
+
+\begin{conjecture}[{Modular $S$-transform $q \leftrightarrow \tilde q = \exp(-2\pi i / \tau)$ for Hecke parameter analytic continuation}]
+  \label{conj:modular-s-transform-q-q-tilde}
+  \blockannot[spec]{conj:modular-s-transform-q-q-tilde}{QOU.BraidsAndKnots.ModularSTransformQQTilde}{speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.md}
+  \uses{quantum-observable-universe:def:bar-involution, quantum-observable-universe:def:hecke-normal-form, quantum-observable-universe:rem:vol-as-motivic-period}
+The framework's $H_n(q)$ Hecke algebra carries a small-$q$
+$\leftrightarrow$ root-of-unity duality, and the conjecture below
+supplies its modular mechanism.
+
+\textbf{Conjecture (modular $S$-transform closure).}
+\emph{Writing the Hecke parameter as $q = e^{2\pi i \tau}$ for a complex
+parameter $\tau \in \mathbb{H}$ in the upper half-plane, the modular
+$S$-transform $\tau \mapsto -1/\tau$ induces the analytic continuation}
+
+\[
+  q  \;\longmapsto\;  \tilde q \;:=\; \exp\!\bigl(-2\pi i / \tau\bigr).
+\]
+
+The \href{quantum-observable-universe:rem:glossary-aether}{aether} enters this picture through its bar image $q_0^{-1}$, not through $q_0$. Modular convergence requires $\mathrm{Im}\tau > 0$. Because $q_0 \approx 1.11 > 1$, the value $q_0 = e^{2\pi i\tau_0}$ has $\mathrm{Im}\tau_0 < 0$. Only $q_0^{-1} \approx 0.901 < 1$ lands in $\mathbb{H}$. The modular sector is intrinsically bar-symmetric. A proved instance of a $q \leftrightarrow \tilde q$ pairing of this kind: the Andersen--Kashaev state integral of the figure-eight knot is a bilinear combination of two $q$-hypergeometric series, each evaluated once at $q$ and once at the modular partner $\tilde q = e^{-2\pi i/\tau}$, with $\tau = b^2$ \cite[§1.3]{garoufalidis2013}.
+
+The $S$-transform provides a structural duality. The parameter $q$ admits a bar-symmetric real parameterisation ($q \in \mathbb{R}_{>0}$) and a modular parameterisation ($q = e^{2\pi i \tau}$). The analytic continuation of every Hecke quantity to the modular parameter is well-defined. The $S$-transform $\tau \mapsto -1/\tau$ provides a categorical duality complementing the \href{quantum-observable-universe:def:bar-involution}{bar involution}.
+
+\paragraph{The structural duality}
+
+The Hecke parameter has two natural parameterisations:
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.493\linewidth}l}
+\toprule
+Parameterisation & Relation \\
+\midrule
+Bar-symmetric \texttt{q} (real, framework standard) & $q \in \mathbb{R}_{>0}$, bar: $q \mapsto q^{-1}$ \\
+Modular \texttt{τ} (complex, upper half-plane) & $q = e^{2\pi i \tau}$, $S$: $\tau \mapsto -1/\tau$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+These are \textbf{distinct} parameterisations of the same Hecke
+algebra. Bar is an involution on the "real" axis of the q-plane;
+$S$ is an involution on the modular parameter $\tau$.
+
+\textbf{The conjecture}: the analytic continuation of every Hecke
+quantity to modular parameter is well-defined, and the $S$-transform
+$\tau \mapsto -1/\tau$ gives a categorical duality complementing
+bar.
+
+\paragraph{Connection to TQFT / Volume Conjecture}
+
+The \href{quantum-observable-universe:conj:kashaev-volume-conjecture}{Kashaev–Murakami–Murakami volume conjecture}
+asymptotics are governed by the limit $q \to e^{2\pi i / k}$ as
+$k \to \infty$, that is $\tau \to 0$ along rationals $1/k$ on the real
+axis. The aether does not reach this limit. Writing the bar image
+$q_0^{-1} = e^{2\pi i \tau_0}$ gives $\tau_0 \approx +0.0166\,i$, on the
+imaginary axis near the cusp $\tau = 0$, which corresponds to the radial
+limit $q \to 1$. The $S$-transform sends $\tau_0 \mapsto\allowbreak{} -1/\tau_0 \approx\allowbreak{} +60.2\,i$, where the nome $\tilde q \approx e^{-378}$ is close to $0$. A
+nome near $0$ is not a root of unity, so this point is not the
+root-of-unity or TQFT limit.
+
+Every Hecke quantity of $H_n(q)$ at fixed $n$ is a Laurent polynomial
+in $q$, so its continuation to $q = e^{2\pi i \tau}$ is automatic. The
+conjecture has content only for genuine $q$-series, such as Habiro-ring
+elements and state integrals, where the Garoufalidis--Kashaev pairing
+above is the established example.
+
+\paragraph{Relationship to the complex-$q$ lift}
+
+The complex-$q$ extension
+(\href{quantum-observable-universe:prop:q-zero-complex-extension}{The pre-Archimedean aether is polymorphic in its base ring}
+
+\begin{itemize}
+  \item \href{quantum-observable-universe:prop:lusztig-vs-hermitian-bar}{Lusztig bar vs Hermitian-$\ast$ on the complex Hecke algebra})
+extends the framework's aether to complex $q$ with $\vert q\vert  > 1$.
+The modular $S$-transform of this conjecture is the natural
+\textbf{continuation of bar} beyond the real axis:
+\end{itemize}
+
+\begin{itemize}
+  \item The bar involution and the Hermitian $*$ coincide on the real axis ($q \in
+\mathbb{R}$); they split for $\mathrm{Im}(q) \neq 0$.
+  \item The modular $S$-transform (this conjecture) extends the duality structure
+to the \textbf{modular upper half-plane} by treating $q = e^{2\pi i
+\tau}$ as the natural parameterisation.
+\end{itemize}
+
+Together the bar involution, the Hermitian $*$ and the modular $S$-transform
+give the framework three distinct $\mathbb{Z}/2$
+involutions on the Hecke parameter, each acting on a different
+parameter manifold:
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l l}
+\toprule
+Involution & Parameter manifold & Action \\
+\midrule
+bar & real positive axis & $q \mapsto q^{-1}$ \\
+Hermitian $*$ & complex with $\|q\| > 1$ & $q \mapsto \bar q^{-1}$ \\
+\textbf{modular $S$} & modular $\tau \in \mathbb{H}$ & $\tau \mapsto -1/\tau$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\paragraph{Structural position}
+
+\begin{itemize}
+  \item \textbf{GB filtration level.} None: the $S$-transform is at the
+parameter level, not the Hecke-element level.
+  \item \textbf{Jet order.} All orders: the modular action acts on the entire
+$q$-expansion of every quantity.
+  \item \textbf{Bar-symmetry.} Distinct from bar. The $S$-transform composed
+with bar gives a $\mathbb{Z}/2 \times \mathbb{Z}/2$ structure on
+the modular q-parameter space.
+\end{itemize}
+
+\paragraph{Open R\&D}
+
+\begin{enumerate}
+  \item \textbf{Analytic continuation framework}: verify every framework
+quantity (Hecke generators, Frobenius pairing, Markov trace,
+Wedderburn weights $y_\lambda$) has well-defined modular
+continuation to complex $\tau$.
+  \item \textbf{Numerical check}: at the bar image $q_0^{-1}$ (the convergent
+branch), compute the $S$-transform $\tilde q_0$ and verify the Volume
+Conjecture asymptotic on $\tilde q_0$ matches the framework's bare-volume
+evaluation.
+  \item \textbf{Do not conflate with the named elliptic curves.} The modular
+$\tau$ here is \textbf{not} the period $\tau$ of the Descartes/color curve
+$\mathcal{E}_q$ (\href{../brings-surface/descartes-elliptic-curve.md}{The Descartes elliptic curve $\mathcal{E}_q$}):
+the modular nome is $q_0^{-1} \approx 0.90$ (near the cusp) while
+$\mathcal{E}_q$'s period nome is $\approx 0.0029$ (deep in the
+fundamental domain) — a $\sim\!312\times$ mismatch.
+  \item \textbf{Connect to the Bloch-group route}: the modular $S$-transform on the
+$K_3(\mathbb{C})$ regulator gives a natural framework-side
+handle on the analytic structure of the Bloch-Wigner
+dilogarithm.
+  \item Closing the conjecture requires a numerical witness verifying the
+volume-conjecture asymptotic on $\tilde q_0$.
+\end{enumerate}
+
+\paragraph{Cross-references}
+
+\begin{itemize}
+  \item The complex-$q$ lift: \href{quantum-observable-universe:prop:q-zero-complex-extension}{The pre-Archimedean aether is polymorphic in its base ring} +
+\href{quantum-observable-universe:prop:lusztig-vs-hermitian-bar}{Lusztig bar vs Hermitian-$\ast$ on the complex Hecke algebra}
+  \item Volume Conjecture: \href{quantum-observable-universe:conj:kashaev-volume-conjecture}{Kashaev–Murakami–Murakami volume conjecture}
+  \item The Bloch-group route: \href{../mass-theory/borromean-bloch-group-element.md}{Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$}
+\end{itemize}
+
+\textbf{Archimedean specialisation.} Modular convergence is an archimedean statement: the estimates use $\mathrm{Im}\,\tau$ and $\exp$ over $\mathbb{R}$, so it sits on the archimedean side of the algebraic→archimedean wall.
+\end{conjecture}
+
+\phantomsection\label{sec:mutant-jones-bloch-group-preamble}
+The Jones polynomial is blind to knot mutation: the Kinoshita–Terasaka and Conway knots form a mutant pair that its closure trace cannot separate, and any invariant read off that trace alone inherits the same blindness. The pair is therefore a sharp falsifiability test for the \href{quantum-observable-universe:rem:glossary-aether}{aether} construction, whose Hecke-level, knot-indexed convolutions track more refined data than the closure trace alone: they either separate the mutants or they do not. The blocks gathered here pose that test and identify the Bloch-group closure as the categorical residue that would resolve the mutant ambiguity, tying the knot-theoretic question back to the q-geometric-Langlands machinery.
+
+\begin{conjecture}[{Quantum Langlands duality — $H_n(q)$ ↔ $H_n(q^{-1})$ via Cartan folding (Type $A_{n-1}$ ↔ ${}^L\!A_{n-1}$)}]
+  \label{conj:quantum-langlands-dual}
+  \blockannot[drafted]{conj:quantum-langlands-dual}{QOU.Core.QuantumLanglandsDual}{speculative-open-problems/q-geometric-langlands/quantum-langlands-dual.md}
+  \uses{quantum-observable-universe:conj:type-b-folding-cpt, quantum-observable-universe:conj:reverse-limit-q-to-infinity}
+The Iwahori–Hecke algebra $H_n(q)$ admits a quantum Langlands dual $H_n(q^{-1})$ obtained by inverting the deformation parameter, in the sense of the deformed-$W$-algebra duality $W_{q,t}(\mathfrak{g}) =\allowbreak{} W_{t,q}({}^L\mathfrak{g})$ \cite{frenkel-reshetikhin1998}. Under Cartan-folding, this duality satisfies:
+
+\begin{enumerate}
+  \item It is distinct from the \href{quantum-observable-universe:def:bar-involution}{bar involution} $\bar q = q^{-1}$. Langlands duality acts on the Hecke algebra structure at fixed generators, whereas the bar involution acts on the generator action at fixed root data.
+  \item It coincides with the reverse-limit $q \to \infty$ for non-classical specialisations.
+  \item For non-simply-laced types, it yields a genuinely distinct dual algebra.
+\end{enumerate}
+
+For Type $A_{n-1}$, the Langlands dual is self-dual at the algebra level. The parameter inversion $q \to q^{-1}$ produces a non-trivial $\mathbb{Z}/2$ duality. The $H_n(q)$ algebra possesses a natural Langlands-dual perspective at $q^{-1}$ that connects to the reverse-limit at $q \to \infty$ and to Type-B folding for non-simply-laced extensions. It supplies a categorical origin for the symmetric/antisymmetric mass-tower decomposition, equating matter with Langlands-dual antimatter.
+
+\textbf{What is proved for Type $A_{n-1}$, for every $n$.} Present $H_n(q)$ over a commutative ring in which $q$ is a unit by generators $T_1, \dots, T_{n-1}$ with $(T_i - q)(T_i + 1) = 0$, the braid relations and far commutation. Two algebra isomorphisms $H_n(q^{-1}) \xrightarrow{\sim} H_n(q)$, both linear over the ground ring, exist for every $n$:
+
+\[
+  T_i \mapsto -q^{-1} T_i
+  \qquad\text{and}\qquad
+  T_i \mapsto T_i^{-1}.
+\]
+
+Their composite is the automorphism $\theta(T_i) = (q - 1) - T_i$ of $H_n(q)$, which is an involution. It exchanges the index character $T_i \mapsto q$ with the sign character $T_i \mapsto -1$, so for $n \ge 2$ and $q \neq -1$ it is not the identity: this is the non-trivial $\mathbb{Z}/2$ of the statement above. The bar involution sends $q$ to $q^{-1}$ on scalars, and no map linear over the ground ring can do that unless $q = q^{-1}$, which separates it from the duality (item 1). In the balanced normalisation $\sigma_i^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i +\allowbreak{} 1$ the same duality is $\sigma_i \mapsto -\sigma_i$. Items 2 and 3 remain open.
+\end{conjecture}
+
+\phantomsection\label{rem:higher-rank-ptolemy-and-quantum-teichmuller-gluing}\phantomsection\label{prose:outro-q-geometric-langlands}
+This chapter proposes a single functorial picture in which the
+\href{quantum-observable-universe:def:aether-parameter}{aether parameter} $q$ controls both the
+categorical structure of $\mathbf{C}$ and the spectral distribution of
+its associated $L$-functions. The picture is not established. Its
+central statement is a conjecture; it is formulated with the
+quasi-coherent spectral side and with $q \mapsto q^{-1}$ as the duality,
+neither of which matches the geometric Langlands correspondence as
+proved; and its Lean carrier class has a trivial instance, so it does
+not yet encode the conjecture.
+
+The established content of the chapter is classical: Weil's bound for
+the local zeta function of Bring's curve, the Frobenius traces of
+Cremona $50\mathrm{a}1$, the Tannaka--Krein reconstruction of
+$\mathrm{SU}_q(2)$, the isomorphism $H_n(q) \cong H_n(q^{-1})$, and the
+Dirichlet $L$-value identities of the cyclotomic Clausen values. A
+genuine contribution would be a computation inside the framework that
+matches a known quantity of quantum geometric Langlands, for example
+an Aganagic--Frenkel--Okounkov or Dimofte--Gaiotto--Gukov partition
+function. No such computation is recorded here.
+ \clearpage
 \chapter{Cross-Problem Speculative Tables and Analogies}
 \label{chap:cross-problem-unification}
 
@@ -885,11 +2017,23 @@ S.~Aaronson and A.~Wigderson.
 \newblock {Algebrization: A New Barrier in Complexity Theory}.
 \newblock {\em ACM Transactions on Computation Theory}, 1(1):2:1--2:54, 2009.
 
+\bibitem{aganagic2018}
+Mina Aganagic, Edward Frenkel, and Andrei Okounkov.
+\newblock {Quantum $q$-Langlands Correspondence}.
+\newblock {\em Transactions of the Moscow Mathematical Society}, 79:1--83,
+  2018.
+
 \bibitem{aharonov2009}
 D.~Aharonov, V.~Jones, and Z.~Landau.
 \newblock {A Polynomial Quantum Algorithm for Approximating the Jones
   Polynomial}.
 \newblock {\em Algorithmica}, 55(3):395--421, 2009.
+
+\bibitem{arinkin-gaitsgory2015}
+Dima Arinkin and Dennis Gaitsgory.
+\newblock {Singular support of coherent sheaves and the geometric Langlands
+  conjecture}.
+\newblock {\em Selecta Mathematica (N.S.)}, 21:1--199, 2015.
 
 \bibitem{bakergillsolovay1975}
 T.~Baker, J.~Gill, and R.~Solovay.
@@ -931,6 +2075,33 @@ M.~H. Freedman, A.~Kitaev, M.~J. Larsen, and Z.~Wang.
 \newblock {\em Bulletin of the American Mathematical Society}, 40(1):31--38,
   2003.
 
+\bibitem{frenkel2007}
+Edward Frenkel.
+\newblock {Lectures on the Langlands Program and Conformal Field Theory}.
+\newblock {\em Frontiers in Number Theory, Physics, and Geometry II}, pages
+  387--533, 2007.
+
+\bibitem{frenkel-reshetikhin1998}
+Edward Frenkel and Nikolai Reshetikhin.
+\newblock {Deformations of W-algebras associated to simple Lie algebras}.
+\newblock {\em Communications in Mathematical Physics}, 197(1):1--32, 1998.
+
+\bibitem{gaitsgory-raskin2024-glc1}
+Dennis Gaitsgory and Sam Raskin.
+\newblock {Proof of the geometric Langlands conjecture I: construction of the
+  functor}.
+\newblock 2024.
+
+\bibitem{arxiv-1803.04009v2}
+Dongmin Gang and Kazuya Yonekura.
+\newblock {Symmetry enhancement and closing of knots in 3d/3d correspondence}.
+\newblock 2018.
+
+\bibitem{garoufalidis2013}
+Stavros Garoufalidis and Rinat Kashaev.
+\newblock {FROM STATE INTEGRALS TO q-SERIES}.
+\newblock 2013.
+
 \bibitem{geckpfeiffer2000}
 Meinolf Geck and G{\"o}tz Pfeiffer.
 \newblock {\em {Characters of Finite Coxeter Groups and Iwahori-Hecke
@@ -969,6 +2140,12 @@ Minhyong Kim.
   Dessins d'Enfants}, number 330 in Springer Proceedings in Mathematics \&
   Statistics, pages 155--180. Springer, 2020.
 
+\bibitem{koroteev-zeitlin2022}
+Peter Koroteev and Anton~M. Zeitlin.
+\newblock {q-Opers, QQ-systems, and Bethe Ansatz II: Generalized Minors}.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik (Crelle's
+  Journal)}, 2022.
+
 \bibitem{lagarias2010}
 Jeffrey~C. Lagarias.
 \newblock {\em {The Ultimate Challenge: The $3x+1$ Problem}}.
@@ -979,10 +2156,26 @@ Frederick~Carl Leitner.
 \newblock {The Mechanics and Elements of Quantum Observable Universes}.
 \newblock 2026.
 
+\bibitem{milne2013}
+James~S. Milne.
+\newblock {\em {Lectures on {\'{E}}tale Cohomology}}.
+\newblock online notes, 2013.
+
 \bibitem{razborovrudich1997}
 A.~A. Razborov and S.~Rudich.
 \newblock {Natural Proofs}.
 \newblock {\em Journal of Computer and System Sciences}, 55(1):24--35, 1997.
+
+\bibitem{reshetikhin1991}
+N.~Reshetikhin and V.~G. Turaev.
+\newblock {Invariants of 3-Manifolds via Link Polynomials and Quantum Groups}.
+\newblock {\em Inventiones Mathematicae}, 103(1):547--597, 1991.
+
+\bibitem{rosen2002}
+Michael Rosen.
+\newblock {\em {Number Theory in Function Fields}}, volume 210 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer, 2002.
 
 \bibitem{tate1974}
 John Tate.
@@ -1007,10 +2200,22 @@ Andr{\'{e}} Weil.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (1 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (10 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
+\par\medskip{\bfseries L}\par\nopagebreak
+\hangindent=1em\hyperref[def:local-q-zeta-function]{Local $q$-zeta function of Bring's curve}\dotfill\ref{def:local-q-zeta-function}, p.\,\pageref{def:local-q-zeta-function}\,\folioleanhref{QOU.BringsSurface.LocalQZetaFunction}{$\forall$}\par
 \par\medskip{\bfseries O}\par\nopagebreak
 \hangindent=1em\hyperref[def:collatz-contact-boundary]{Orbit $[2]_q$-contact average and heuristic contact locus}\dotfill\ref{def:collatz-contact-boundary}, p.\,\pageref{def:collatz-contact-boundary}\,\folioleanhref{QOU.BringsSurface.collatz_contact_boundary}{$\forall$}\par
+\par\medskip{\bfseries Q}\par\nopagebreak
+\hangindent=1em\hyperref[def:q-flat-connection]{$q$-Flat connection}\dotfill\ref{def:q-flat-connection}, p.\,\pageref{def:q-flat-connection}\,\folioleanhref{QOU.QFlatConnection}{$\forall$}\par
+\hangindent=1em\hyperref[def:q-hecke-eigensheaf]{$q$-Hecke eigensheaf}\dotfill\ref{def:q-hecke-eigensheaf}, p.\,\pageref{def:q-hecke-eigensheaf}\,\folioleanhref{QOU.QHeckeEigensheaf}{$\forall$}\par
+\hangindent=1em\hyperref[def:q-hecke-operator]{$q$-Hecke operator}\dotfill\ref{def:q-hecke-operator}, p.\,\pageref{def:q-hecke-operator}\,\folioleanhref{QOU.QHeckeOperator}{$\forall$}\par
+\hangindent=1em\hyperref[def:q-langlands-dual]{$q$-Langlands dual group}\dotfill\ref{def:q-langlands-dual}, p.\,\pageref{def:q-langlands-dual}\,\folioleanhref{QOU.QLanglandsDual}{$\forall$}\par
+\hangindent=1em\hyperref[def:q-local-system]{$q$-Local system}\dotfill\ref{def:q-local-system}, p.\,\pageref{def:q-local-system}\,\folioleanhref{QOU.QLocalSystem}{$\forall$}\par
+\hangindent=1em\hyperref[def:q-oper]{$q$-Oper}\dotfill\ref{def:q-oper}, p.\,\pageref{def:q-oper}\,\folioleanhref{QOU.QOper}{$\forall$}\par
+\par\medskip{\bfseries T}\par\nopagebreak
+\hangindent=1em\hyperref[def:q-chebyshev-function]{The $q$-Chebyshev function}\dotfill\ref{def:q-chebyshev-function}, p.\,\pageref{def:q-chebyshev-function}\,\folioleanhref{QOU.BringsSurface.QChebyshevFunction}{$\forall$}\par
+\hangindent=1em\hyperref[def:q-von-mangoldt-function]{The $q$-von Mangoldt function}\dotfill\ref{def:q-von-mangoldt-function}, p.\,\pageref{def:q-von-mangoldt-function}\,\folioleanhref{QOU.BringsSurface.QVonMangoldtFunction}{$\forall$}\par
 \end{multicols}
  
 \end{document}
