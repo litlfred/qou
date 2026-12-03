@@ -41,4 +41,15 @@ Diagnostic (comparison only): the c each pair needs is ³H 1.241, ⁷Li 1.278, �
 - **A single c cannot serve every pair** (1.07 to 1.52). Part of the spread is the A-law (PR #10975
   §E7/E8), part is ¹⁴C's isospin term.
 
+## 4. R5: two steps for the unknot (owner proposal, 2026-12-03, non-blind)
+
+Owner: *"The unknot is two steps, no?"* Reading: the binding pair 𝓑 = σ₀σ₁ (two crossings, closes to
+the unknot; ruling 2026-11-28) and one lattice step (length factor q₀) per crossing give
+`c = q₀^{ℓ(𝓑)} = q₀² = 1.232052`. Comparison only: ³H split +0.76 %, Q(³H) = +0.0118 (AME +0.0186),
+Q(¹⁴C) = −0.355; ⁷Li +3.7 %, ¹¹B −11.8 %, ¹³C −7.9 %, ¹⁵N −13.0 %.
+
+Not blind: §2 had already shown ³H wanting `q₀^{2.07}`. Under the stabilization ruling (2026-11-30)
+the step count belongs to the canonical word 𝓑, not to the unknot's knot type (closures of 1, σ₁,
+σ₀σ₁ are all the unknot). A Lean conjecture class is required before any Conditional row.
+
 Scope (a). Nothing is wired; c = 1 stays the labelled placeholder. No measured value is in any proof.
