@@ -58,7 +58,7 @@ def Tnn (q : Rˣ) : Matrix (Fin 2) (Fin 2) R := T q 1 (-hq q)
 theorem T_eq_smul (q : Rˣ) (c d : R) :
     T q c d = c • Tpp q + d • (1 : Matrix (Fin 2) (Fin 2) R) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [T, Tpp] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [T, Tpp]
 
 theorem T_comm (q : Rˣ) (c d c' d' : R) :
     T q c d * T q c' d' = T q c' d' * T q c d := by
@@ -69,26 +69,28 @@ theorem T_mulVec_plus (q : Rˣ) (c d : R) :
     T q c d *ᵥ ![(q : R), 1] = (c * q + d) • ![(q : R), 1] := by
   have hq1 : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := Units.mul_inv q
   ext i
-  fin_cases i <;> simp [T, hq, mulVec, dotProduct, Fin.sum_univ_two]
-  · linear_combination (-c) * hq1
-  · ring
+  fin_cases i <;> simp [T, hq, mulVec, dotProduct, Fin.sum_univ_two] <;>
+    first
+    | ring1
+    | linear_combination (-c) * hq1
 
 theorem T_mulVec_minus (q : Rˣ) (c d : R) :
     T q c d *ᵥ ![1, -(q : R)] = (d - c * ((q⁻¹ : Rˣ) : R)) • ![1, -(q : R)] := by
   have hq1 : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := Units.mul_inv q
   ext i
-  fin_cases i <;> simp [T, hq, mulVec, dotProduct, Fin.sum_univ_two]
-  · ring
-  · linear_combination c * hq1
+  fin_cases i <;> simp [T, hq, mulVec, dotProduct, Fin.sum_univ_two] <;>
+    first
+    | ring1
+    | linear_combination (-c) * hq1
 
 theorem T_nn_mul_T_pp (q : Rˣ) : Tnn q * Tpp q = (1 : Matrix (Fin 2) (Fin 2) R) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Tnn, Tpp, T, hq, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    simp [Tnn, Tpp, T, hq, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem typeChange_eq_smul_one (q : Rˣ) (c d d' : R) :
     T q c d' - T q c d = (d' - d) • (1 : Matrix (Fin 2) (Fin 2) R) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [T] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [T]
 
 end QOU.Nuclear.TransferMatrixEdgeSignature
