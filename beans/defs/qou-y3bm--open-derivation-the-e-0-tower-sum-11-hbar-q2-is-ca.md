@@ -172,3 +172,5 @@ W13 (PR #8648): tower total IS a positive word count, E0^tower/m_e = sum_k (1-2^
 ## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)
 
 Parent set to `qou-avtq`: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.
+
+2026-12-03 (issue #11048, PR #11050): the q-heat equation is dissipative (PR #11039), so the all-plus series has the sign that rules out. Dissipative readings A=(1+2x)/(1+x) (+0.972 %) and B=1/(1+x) (−0.972 %), Lean QOU.Nuclear.TowerDissipativeReadings. Owner card ~17:34Z: "Keep the ruled 1/(1−x)". Neither reading adopted; owner: "Keep the other Tower as back up", so A and B stay as labelled backups; the conflict is recorded, the series stays canonical by ruling and open by proof. Stays todo.
