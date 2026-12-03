@@ -165,6 +165,60 @@
    "nine_strand_Weyl_sinh (WeylBalancedFiniteQDilogScale)": "-0.502949"
   }
  },
+ "live_chain_charge_symmetry": {
+  "source": "computations/probes/light_nuclei_a2_a3/light-nuclei-a2-a3.witness.json (issue #9039, order not ruled)",
+  "note": "live chain unbinds every A=3 row (keV, wrong sign); only the mirror difference is read here",
+  "mirror_pairs": [
+   {
+    "3H_order": "nnp",
+    "3He_order": "ppn",
+    "entered_3H": "np",
+    "entered_3He": "pn",
+    "B_diff_keV": {
+     "DeltaB_strong_keV": "0.3254279299",
+     "shift_of_Q3H_pct": "-1.75045",
+     "times_1pct_tolerance": "1.75045"
+    },
+    "B_log_keV": {
+     "DeltaB_strong_keV": "0.0",
+     "shift_of_Q3H_pct": "0.0",
+     "times_1pct_tolerance": "0.0"
+    }
+   },
+   {
+    "3H_order": "npn",
+    "3He_order": "pnp",
+    "entered_3H": "pn",
+    "entered_3He": "np",
+    "B_diff_keV": {
+     "DeltaB_strong_keV": "0.3254279299",
+     "shift_of_Q3H_pct": "-1.75045",
+     "times_1pct_tolerance": "1.75045"
+    },
+    "B_log_keV": {
+     "DeltaB_strong_keV": "0.0",
+     "shift_of_Q3H_pct": "0.0",
+     "times_1pct_tolerance": "0.0"
+    }
+   },
+   {
+    "3H_order": "pnn",
+    "3He_order": "npp",
+    "entered_3H": "nn",
+    "entered_3He": "pp",
+    "B_diff_keV": {
+     "DeltaB_strong_keV": "0.9494247278",
+     "shift_of_Q3H_pct": "-5.10688",
+     "times_1pct_tolerance": "5.10688"
+    },
+    "B_log_keV": {
+     "DeltaB_strong_keV": "3.772511566",
+     "shift_of_Q3H_pct": "-20.292",
+     "times_1pct_tolerance": "20.292"
+    }
+   }
+  ]
+ },
  "checks": [
   {
    "name": "AME identity reproduces Q(3H)=18.591 keV",
@@ -176,6 +230,18 @@
   },
   {
    "name": "AME identity reproduces Q(14C)=156.48 keV",
+   "passed": true
+  },
+  {
+   "name": "A1: B_log cancels for nnp/ppn and npn/pnp",
+   "passed": true
+  },
+  {
+   "name": "A1: B_log does not cancel for pnn/npp",
+   "passed": true
+  },
+  {
+   "name": "A2: B_diff cancels for no mirror pair",
    "passed": true
   }
  ],

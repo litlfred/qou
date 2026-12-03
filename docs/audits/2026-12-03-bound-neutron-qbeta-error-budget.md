@@ -79,3 +79,32 @@ free); it does not go through Q_n and is not a derivation.
 
 Negative results stand as recorded: no derived nuclear Q_β exists today; every scored nuclear row either uses a
 measured binding split or a chosen scale.
+
+## Addendum (2026-12-03, 14:10Z): the weak error is absolute, and the live chain's charge symmetry
+
+**The weak vertex contributes the same absolute error to every nucleus.** Since δQ = δQ_n − δΔB in keV, the
+weak-vertex part is −0.79 keV (Weyl-sinh) or −0.95 keV (9-strand KMS) on every β⁻ emitter. A nuclear Q_β
+can therefore test the weak vertex only where ΔB is derived to better than ~1 keV. Relative figures (×42 on ³H, ×5
+on ¹⁴C) only re-express this. The free neutron stays the one clean test of the weak vertex.
+
+**Charge symmetry in the live γγ chain** (preregistered as A1–A3 in the preregistration addendum; all held).
+`fifteen_strand_tritium_qbeta_reduction` assumes `χpp = χnn`. The live chain of issue #9039
+(`light-nuclei-a2-a3.witness.json`; order not ruled; every A = 3 row unbinds at the keV scale) gives
+the strong part of B(³H) − B(³He), for each mirror pair of orders:
+
+| ³H order | ³He order | bonds enter | ΔB_strong, B_log | ΔB_strong, B_diff |
+|---|---|---|---:|---:|
+| nnp | ppn | n,p / p,n | **0** (exact) | +0.325 keV |
+| npn | pnp | p,n / n,p | **0** (exact) | +0.325 keV |
+| pnn | npp | n,n / p,p | +3.773 keV | +0.949 keV |
+
+- Under B_log the chain law makes the binding depend only on the multiset of nucleons the bonds enter, so two of the
+  three mirror pairs cancel exactly. That is a model-internal reason for `χpp = χnn` on those orders, not a general
+  derivation: the third pair breaks it.
+- Under B_diff no pair cancels, because the free traces tr(p) and tr(n) differ.
+- Sizes: up to 3.77 keV, 0.5 % of the 764 keV split, but **20×** the 186 eV that a 1 % ³H Q_β needs. The unruled
+  nucleon order and the unruled binding form (B_log vs B_diff) each move Q(³H) by 1.8 % to 20 %.
+- Sign: where nonzero, ³H comes out more bound than ³He, the same sign as the measured split. Magnitude is 200× short.
+
+So before a derived ³H Q_β can be stated at the percent level, the owner-ruled open items "nucleon order must be
+derived" (2026-11-21) and "binding form B_log vs B_diff" have to be settled; neither is touched here.

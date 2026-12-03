@@ -36,3 +36,14 @@ E8. Weak side for ³H with the three Q_n rows on main: T³ split (−58 %) makes
 ## What would count as a derived nuclear Q_β
 Q_n from a derived weak vertex (C9-F, C9-H, C9-Λ discharged) AND ΔB from a derived strong + Coulomb sector with
 no selected radius, no AME input, and charge symmetry either derived or its breaking computed. None exists today.
+
+## Addendum 2026-12-03 14:05Z: charge symmetry in the live γγ chain (written before the mirror differences were formed)
+
+Seen already: the per-row B_diff / B_log values of `light-nuclei-a2-a3.witness.json` (issue #9039), and that the
+bond factor depends on which nucleon the bond enters (μ_p − 1 = 1.06e-3, μ_n − 1 = 6.1e-4).
+Expectations:
+A1. B_log depends only on the multiset of entered nucleons (chain law), so the mirror orders nnp↔ppn and npn↔pnp
+    give ΔB_strong = 0 exactly under B_log, and pnn↔npp does not.
+A2. B_diff also carries tr_free, which differs between ³H and ³He, so B_diff never cancels.
+A3. The size is keV, i.e. below 1 % of the 764 keV split, but above the 186 eV that a 1 % ³H Q_β needs.
+    So the unruled order and form choice alone would move Q(³H) by more than the 1 % target.

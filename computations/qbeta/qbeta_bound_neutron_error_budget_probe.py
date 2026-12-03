@@ -124,6 +124,37 @@ def main():
     }
     checks.append(("AME identity reproduces Q(14C)=156.48 keV", abs(Q14 - F("156.477")) < F("0.002")))
 
+    # Charge symmetry in the live gamma-gamma chain (issue #9039 witness). The K3 reduction
+    # assumes chi_pp = chi_nn; here we read what the model's own A = 3 rows give.
+    lw = os.path.join(HERE, "..", "probes", "light_nuclei_a2_a3", "light-nuclei-a2-a3.witness.json")
+    with open(lw) as fh:
+        live = json.load(fh)
+    rows = {(r["nucleus"], r["order"]): r for r in live["rows"]}
+    swap = str.maketrans("pn", "np")
+    mirror = []
+    for o in ("nnp", "npn", "pnn"):
+        h3, he3 = rows[("3H", o)], rows[("3He", o.translate(swap))]
+        ent = {}
+        for form in ("B_diff_keV", "B_log_keV"):
+            dB = F(h3[form]) - F(he3[form])  # B(3H) - B(3He), strong part only
+            ent[form] = {"DeltaB_strong_keV": mp.nstr(mp.mpf(dB.numerator) / dB.denominator, 10),
+                         "shift_of_Q3H_pct": pct(-dB / Q3),
+                         "times_1pct_tolerance": mp.nstr(abs(mp.mpf(dB.numerator) / dB.denominator) / (mp.mpf(Q3.numerator) / Q3.denominator / 100), 6)}
+        mirror.append({"3H_order": o, "3He_order": o.translate(swap),
+                       "entered_3H": h3["bonds_enter"], "entered_3He": he3["bonds_enter"], **ent})
+    out["live_chain_charge_symmetry"] = {
+        "source": "computations/probes/light_nuclei_a2_a3/light-nuclei-a2-a3.witness.json (issue #9039, order not ruled)",
+        "note": "live chain unbinds every A=3 row (keV, wrong sign); only the mirror difference is read here",
+        "mirror_pairs": mirror}
+    blog = {m["3H_order"]: m["B_log_keV"]["DeltaB_strong_keV"] for m in mirror}
+    checks.append(("A1: B_log cancels for nnp/ppn and npn/pnp",
+                   F(rows[("3H", "nnp")]["B_log_keV"]) == F(rows[("3He", "ppn")]["B_log_keV"])
+                   and F(rows[("3H", "npn")]["B_log_keV"]) == F(rows[("3He", "pnp")]["B_log_keV"])))
+    checks.append(("A1: B_log does not cancel for pnn/npp",
+                   F(rows[("3H", "pnn")]["B_log_keV"]) != F(rows[("3He", "npp")]["B_log_keV"])))
+    checks.append(("A2: B_diff cancels for no mirror pair",
+                   all(F(m["B_diff_keV"]["DeltaB_strong_keV"]) != 0 for m in mirror)))
+
     out["checks"] = [{"name": n, "passed": bool(p)} for n, p in checks]
     out["allPassed"] = all(p for _, p in checks)
     path = os.path.join(HERE, "qbeta-bound-neutron-error-budget.witness.json")
