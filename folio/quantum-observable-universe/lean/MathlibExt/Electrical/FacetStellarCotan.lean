@@ -124,6 +124,41 @@ theorem qBarycentre_weights (q : K) (hq : q ≠ 0) :
   refine ⟨?_, ?_, ?_⟩ <;>
   · rw [hS]; simp only [x, y, z]; field_simp
 
+/-- The **Kennelly q-barycentre** of a facet with corners `a, b, c` and side conductances
+`x = c(a,b)`, `y = c(b,c)`, `z = c(c,a)`: barycentric weights proportional to the reciprocal of the
+opposite side, `(1/y : 1/z : 1/x)`. Adopted as the q-centre of the 1→3 facet split (owner, 2026-12-03). -/
+def qBarycentre (x y z : K) (a b c : K × K) : K × K :=
+  let S := 1 / y + 1 / z + 1 / x
+  (((1 / y) * a.1 + (1 / z) * b.1 + (1 / x) * c.1) / S,
+   ((1 / y) * a.2 + (1 / z) * b.2 + (1 / x) * c.2) / S)
+
+/-- At the Kennelly q-barycentre the affine field equals the harmonic centre value of the Kennelly star
+with legs `s/y, s/z, s/x` (`s = xy + yz + zx`), the corpus star–mesh refinement of the facet. -/
+theorem aff_qBarycentre_eq_kennelly (x y z : K) (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0)
+    (hs : x * y + y * z + z * x ≠ 0) (g a b c : K × K) (k : K) :
+    let s := x * y + y * z + z * x
+    let La := s / y
+    let Lb := s / z
+    let Lc := s / x
+    aff g k (qBarycentre x y z a b c) =
+      (La * aff g k a + Lb * aff g k b + Lc * aff g k c) / (La + Lb + Lc) := by
+  intro s La Lb Lc
+  have hs' : s ≠ 0 := hs
+  have hS : 1 / y + 1 / z + 1 / x = s / (x * y * z) := by
+    simp only [s]; field_simp; ring
+  have hS0 : 1 / y + 1 / z + 1 / x ≠ 0 := by
+    rw [hS]; exact div_ne_zero hs' (mul_ne_zero (mul_ne_zero hx hy) hz)
+  have hL : La + Lb + Lc = s * s / (x * y * z) := by
+    simp only [La, Lb, Lc]; field_simp; simp only [s]; ring
+  have hL0 : La + Lb + Lc ≠ 0 := by
+    rw [hL]; exact div_ne_zero (mul_ne_zero hs' hs') (mul_ne_zero (mul_ne_zero hx hy) hz)
+  rw [eq_div_iff hL0]
+  simp only [aff, qBarycentre]
+  rw [hS]
+  simp only [La, Lb, Lc]
+  field_simp
+  ring
+
 /-- A stellar refinement tree; each node carries the (twice signed) area of its facet. -/
 inductive Tri (K : Type*) where
   | leaf (a : K) : Tri K
