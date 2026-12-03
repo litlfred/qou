@@ -244,3 +244,20 @@ discrete two-level step, with no continuous parameter.
     E12 HF ratios (already > 1) worse, and moves the direct ratios (0.80–0.90) up toward 1.
   - P14b: the direct median falls below E12's 17 %.
   - P14c: no absolute length follows; d is still not derived.
+
+## Addendum E15 (2026-12-03, before computing): work the BallMatching conjecture (#11013)
+
+Owner: "work BallMatching". As stated in #11013 the class is a definition, not a conjecture:
+its fields d, λ₀, R_b are free reals tied only by λ₀ = 2d²(π/R_b)², so an instance exists for
+every λ₀ > 0 (take R_b := π√2·d/√λ₀). The content a real conjecture must add is that R_b is a
+geometric radius of the site set. Test here, on the FCC shell-ordered clusters A = 2..120:
+
+* R_b(A) := π√2·d·R_Q(A) from the lowest mode of L_D (as in E11), in units of d.
+* R_V(A) := volume-equivalent radius of A FCC cells, R_V³ = 3A·(d³/√2)/(4π) (cell volume d³/√2).
+* Predictions:
+  - BM1: R_b/R_V → 1 as A grows (Weyl/continuum limit), from above.
+  - BM2: R_b − R_V tends to a constant δ of order one bond (the grounding sits one bond
+    outside the last site: Dirichlet extrapolation length). If both hold, the conjecture becomes
+    "R_b = R_V + δ·d + o(1)", i.e. the A^{1/3} law plus a derived surface shift.
+  - BM3: at A ≤ 16 the ratio is far from 1, which is where E11 lost to main on the p-shell.
+No measured value enters.
