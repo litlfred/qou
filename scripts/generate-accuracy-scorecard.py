@@ -14,7 +14,7 @@ Usage:
     python3 scripts/generate-accuracy-scorecard.py --self-test
 
 `--write` also emits the authors'-note content block
-`folio/quantum-observable-universe/authors-note/accuracy-dashboard.{md,ts}` from
+`folio/quantum-observable-universe/introduction/accuracy-dashboard.{md,ts}` from
 `scripts/templates/accuracy-dashboard.md.tmpl`, built from the same computed
 values; `--check` fails when that block drifts.
 """
@@ -43,8 +43,8 @@ ACCURACY_REL = "ACCURACY.md"
 README_REL = "README.md"
 QA_OUT_REL = "test/results/compute-qa/accuracy-scorecard.json"
 DASHBOARD_TEMPLATE_REL = "scripts/templates/accuracy-dashboard.md.tmpl"
-DASHBOARD_MD_REL = "folio/quantum-observable-universe/authors-note/accuracy-dashboard.md"
-DASHBOARD_TS_REL = "folio/quantum-observable-universe/authors-note/accuracy-dashboard.ts"
+DASHBOARD_MD_REL = "folio/quantum-observable-universe/introduction/accuracy-dashboard.md"
+DASHBOARD_TS_REL = "folio/quantum-observable-universe/introduction/accuracy-dashboard.ts"
 # Headline accuracy values for prose (the introduction reads them through the
 # Liquid resolver: {{ qou.computations.accuracy.accuracy-headlines.data.<key> }}).
 HEADLINES_REL = "computations/accuracy/accuracy-headlines.witness.json"
@@ -367,7 +367,7 @@ def _diag_dashboard_line(dg: dict) -> str:
 
 
 def render_all(root: Path) -> tuple[str, str, list[str]]:
-    """Render ACCURACY.md and the authors'-note accuracy-dashboard block.
+    """Render ACCURACY.md and the Introduction's accuracy-dashboard block.
 
     Both come from one pass over the same witnesses, so the dashboard can never
     quote a number the scorecard does not.

@@ -2,4 +2,4 @@
 
 **Where the gaps are.** The open problems are collected where they arise. The two main collections are the [open problems of the mass theory](#sec:mass-open-problems) and the [open problems of the Standard Model appendix](#sec:sm-open-problems). Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line.
 
-The current comparison with experiment is in the [accuracy dashboard](#sec:authors-note-accuracy-dashboard).
+The current comparison with experiment is in the [accuracy dashboard](#prose:accuracy-dashboard).
