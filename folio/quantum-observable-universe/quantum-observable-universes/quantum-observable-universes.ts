@@ -263,6 +263,8 @@ export default chapter({
         "categorical-reeb-derivation",
         "categorical-reeb-derivation-remark",
         "categorical-reeb-derivation-su2",
+        "reeb-thermal-circle",
+        "reeb-charge-circle",
         "reeb-flow-bridge",
         "reeb-contact-universal-computer",
         // conj:magic-numbers-bring relocated to observations/
