@@ -609,3 +609,14 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 ## 2026-12-03 — TowerDissipativeReadings / LogDetThreeBodySign / BringHeatTrace (branch claude/project-thread-ap1eq2), fresh container
 - BASELINE: toolchain via `setup-lean-toolchain.sh` (mkdir trick) in parallel with throwaway fetch of head 7c61a1b (1m51s); streamed extract PIPESTATUS 0 0 -> 3697 mathlib / 3466 QOU; then gap + refresh addon scripts. `lean-direct-cone.sh QOU.BringsSurface.BringFosterSunsetOperator -j2`: 8-module cone, 7 built, 595 s (BringDiscreteSunset 417 s).
 - TRAP (v4.24 Mathlib): `hasSum_geometric_of_abs_lt_one` lives in `Mathlib.Analysis.SpecificLimits.Normed`, not `.Basic` — `Unknown identifier` from a Basic-only import. Fix = import Normed.
+
+## 2026-12-03 — fresh container, Mathlib-only file (BindingIntegerWeights.lean)
+- No elan, no zstd: installed toolchain from GitHub asset `lean-4.24.0-linux.zip` (unzip) into
+  `~/.elan/toolchains/leanprover--lean4---v4.24.0` (real dir, not /tmp symlink). Worked.
+- Restore: throwaway repo fetch of `cat/folio-assistant-sci/lake-cache/qou-v4-24-0` (head
+  `7c61a1ba876`, 24 parts) 2m51s; streamed into tar with `--exclude='content/*' --exclude='folio/*'`
+  (Mathlib-only cone) -> 3975 package oleans, disk 19G->25G used. `lean-direct-env.sh` sufficed.
+- TRAP (authoring): with `open Equiv Equiv.Perm`, bare `sign_mul` is AMBIGUOUS
+  (`_root_.sign_mul` for SignType vs `Perm.sign_mul`) — write `Perm.sign_mul`.
+- TRAP (v4.24 field_simp): `field_simp` now closes `(1+1)/((1+1)*(1+1)) = 1/2`-style goals; a
+  trailing `ring` errors "No goals". 
