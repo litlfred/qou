@@ -3617,3 +3617,7 @@ A=4 (12 strands), length ≤ 4: 1392 bond words, 12 pass reading 3 at q0. All 12
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-03 — residual (ii): the block WEIGHTS decide integrality (PR #11058, issue #11057)
+
+Binding and mass are two weightings of one Wedderburn sum on Sₙ. Probe (exact, n = 2..7, Frobenius formula cited): only the Schur–Weyl weights s_λ(1^t) make the sum ∝ t^{c(π)}, so the log law gives (c_free − c_atom)·log t; convention D at q = 1 is t = 2 (ln 2 per merge), and at t = 2 the weights vanish exactly on ≥3-row λ. Lean `QOU/Transcendental/MassTheory/BindingIntegerWeights.lean` (7 theorems, lean-direct exit 0, no sorryAx): `lw`'s unit weights are the Gelfand character (square-root count); no permutation squares to a transposition (sign), so it vanishes on one bond and is not A·t^{c} for ANY invariant c (`sqrtCount_not_exponential`). On K = diag(1,q²) the merge factor is 1/2 for all orbit sizes at q² = 1 and size-dependent otherwise (`mergeFactor_11_eq_12_iff'`). Still open: why the mass channel uses unit weights (definition of m = m_e Vol lw/ħ_q²); Hecke braiding deformation; ħ_q² saturation value. Audit docs/audits/2026-12-03-brng-integer-binding-weights.md. Bean stays open.
