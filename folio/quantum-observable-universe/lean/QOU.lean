@@ -2582,6 +2582,7 @@ import QCalculus.GGMFigureEightWronskian
 import QCalculus.GaroufalidisWheelerSlash
 import QCalculus.GaroufalidisWheelerPochhammerModule
 import QOU.BringsSurface.BringH1Standard
+import QOU.BringsSurface.BringM1bM3ProposalVet
 import QOU.FluidDynamics.KhesinHelicityAlgebraic
 import QOU.MassTheory.MTower.MassStatesDownstream
 import QOU.StandardModel.KoideQVersion
