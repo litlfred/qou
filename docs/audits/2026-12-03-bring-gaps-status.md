@@ -62,7 +62,7 @@ points is unique: `y² = f₁₂`, genus 5. So **the genus-5 curve is the resolv
 Their fibre product is the Galois closure, an `S₃`-cover branched in transpositions at 12 points:
 `χ = 6(2 − 12·½) = −24`, genus 13.
 
-- Status: Derived classically (resolvent theory, Riemann–Hurwitz); **not in Lean**.
+- Status: the monodromy and arithmetic content is **in Lean** (`BringResolventWeyl.lean`, owner "lean prove all assertions", 22:48Z): odd elements of `S₃` are exactly the transpositions; the double cover branched at 12 points has unique `ℤ/2` monodromy; Riemann–Hurwitz gives genus 4, 5, 13. The step from monodromy data to curves (Riemann existence) is not formalised.
 - Reading: "least degree" compared a cover with its own resolvent, so it is not a rival selection
   principle. This does not derive why degree 3; G2 stays a named choice (owner, option A).
 - Reading: the odd local monodromy matches the odd half of `S₅` (parity).
@@ -85,3 +85,81 @@ Their fibre product is the Galois closure, an `S₃`-cover branched in transposi
   three rather than more. This motivates G3; it does not prove it.
 - Heat trace sweep (`/mnt/project-files/heat-gap-sweep/findings.md`): the Bring graph heat trace
   `1 + 11e^{-2t} + …` is read off Bring, so it cannot select the genus. No gap here closes from it.
+
+## G3 research front: literature first (2026-12-03, after PR #11138 merged)
+
+Owner ruling (card, 22:33Z): drop G3 from the chain and work it as a research question on the
+period equations. Literature read first.
+
+1. **Irreducibility is a consequence of the branch data, not an independent input.** The
+   Chevalley–Weil formula (cited in `BringSymmetryQuotientGenus.lean`, not formalised) computes
+   the character of `H¹` of a curve with a group action from the signature of the quotient. So
+   once the signature is fixed, `H¹ = 2W` is forced. On the S5 route the chain now runs: S5 on
+   the base (owner, G2 option A) and the S5 genus bound give genus 4, hence Bring; on Bring,
+   `H¹ = 2(W ⊗ sgn)` is proved cellularly from its regular map (`BringH1Standard.lean`). So G3
+   is **Conditional** on the same two items as the genus (the S5 choice and the existence step),
+   and **no longer circular**: genus 4 no longer comes from reading Bring off.
+2. **The period route does not single out Bring by symmetry alone (Negative, from the
+   literature).** Braden and Disney-Hogg, *Bring's curve: Old and New*
+   ([arXiv:2208.13692](https://arxiv.org/abs/2208.13692)), footnote 8: there is a one-parameter
+   family of 4-dimensional A5-invariant principally polarised abelian varieties deforming the
+   Jacobian of Bring's curve (their refs [Zi21], [LZ21]; see also
+   [arXiv:2109.01810](https://arxiv.org/abs/2109.01810)). So "no proper invariant subsystem of
+   periods" under A5 cannot fix the period lattice. Riera and Rodríguez (Pacific J. Math. 154
+   (1992)) fix it from the j-invariants of quotient elliptic curves, modulo Γ₀(5).
+3. **No Picard–Fuchs / Gauss–Manin treatment of a family containing Bring was found** in that
+   survey. Not evidence of absence elsewhere.
+
+Verdict: the period-equation route is unnecessary for irreducibility (Chevalley–Weil from the
+signature suffices) and insufficient for rigidity (A5 leaves one modulus). Recommended next step
+for the research front: formalise the Chevalley–Weil character count for the signature
+`(0;2,4,5)` in Lean, which turns G3 into a theorem Conditional only on the S5 choice and the
+existence step. Bean `qou-w8es` stays open.
+
+## Several dart orbits (bean `qou-gu23`): plan
+
+The regular case is proved. For several dart orbits the classical route is Gross–Tucker: every
+free action on a map is a derived map of the quotient map under a voltage assignment
+(Gross–Tucker, *Topological Graph Theory*, §4; see also
+[arXiv:1411.4358](https://arxiv.org/abs/1411.4358)). The lifting half is in `VoltageLift.lean`.
+Missing: (i) the converse (a section of the free action gives the voltages), (ii) a combinatorial
+Riemann–Hurwitz (orbit counting of vertices, edges, faces with stabiliser orders), (iii) on a planar
+quotient, gauge the voltages trivial on a spanning tree and read off local voltages whose product
+in the planar order is 1. Step (iii) carries the planarity and is the large one.
+
+## Several dart orbits, step (ii) done: combinatorial Riemann–Hurwitz
+
+`QOU/BringsSurface/CombinatorialRiemannHurwitz.lean`, sorry-free, axioms
+`[propext, Classical.choice, Quot.sound]`. For a finite group acting on the vertices, edges and faces
+of a finite map, `euler_eq` gives `V − E + F = |G|·(V/G − E/G + F/G) − (defect V − defect E + defect F)`,
+with `defect X = Σ_orbits (|G| − |G|/|Stab|)` (`defect_eq_zero_of_free` for free actions). Pure orbit
+counting from Mathlib's class formula. Still open: step (i), the voltage converse, and step (iii),
+which identifies the alternating orbit count with the Euler characteristic of a planar quotient and
+gives the product-one relation. Bean `qou-gu23` stays open.
+
+## Reading logged: S3 monodromy and W(G2) (bean `qou-mdod`)
+
+The Galois group of the degree-3 Bring cover is `S3 = W(SU(3))`, and `W(G2) ≅ S3 × Z2` with
+`SU(3) ⊂ G2` the stabiliser of an imaginary octonion unit (the corpus's G2 colour stabiliser,
+`eightfold-way/dictionary-flavor-layer.md`). Reading only: it is not shown that the deck group
+`S3` and the `S5` parity combine into `W(G2)`.
+
+## Lean: every assertion of the resolvent and W(G2) replies (owner, 22:48Z)
+
+`QOU/BringsSurface/BringResolventWeyl.lean`, sorry-free, axioms `[propext, Classical.choice, Quot.sound]`:
+`sign_eq_neg_one_iff_isSwap`, `sign_finRotate_three`, `double_cover_monodromy_unique`, `bring_genus`,
+`resolvent_genus`, `galois_fibre_size`, `galois_closure_genus`, and the Weyl groups defined as the
+subgroups of `GL₂(ℤ)` generated by the simple reflections of the `A₂` and `G₂` Cartan matrices:
+`wA2EquivPerm : W(A₂) ≃* S₃`, `wG2EquivPermProd : W(G₂) ≃* S₃ × ℤ/2`, `wG2EquivWA2Prod`, `card_WG2 = 12`.
+Not formalised: Riemann existence (monodromy ↔ curve), `SU(3) ⊂ G₂` (corpus octonion files), and
+whether the deck `S₃` and the `S₅` parity realise `W(G₂)` inside `G₂` (Reading, bean `qou-mdod`).
+
+## Several dart orbits, step (i) done: the voltage converse
+
+`MathlibExt/VoltageRecover.lean`, sorry-free, axioms `[propext, Classical.choice, Quot.sound]`.
+For a free action of `G` on darts, `toLiftEquiv : D ≃ Lift G (D/G)` is `G`-equivariant
+(`toLiftEquiv_smul`) and carries every equivariant permutation to the voltage lift of its quotient
+(`toLiftEquiv_perm`); involution voltages are inverse-symmetric (`voltage_involution`). With
+`VoltageLift.lean` this gives both directions of Gross–Tucker at the level of permutations. Only
+step (iii) remains for bean `qou-gu23`: on a planar quotient, gauge the voltages and derive the
+product-one relation.

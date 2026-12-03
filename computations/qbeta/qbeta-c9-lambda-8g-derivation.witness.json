@@ -1,0 +1,132 @@
+{
+ "q0Anchor": "proton",
+ "q0Value": "1.10997858275138080759166909561",
+ "need_Lambda_over_me": "7.33648655133961",
+ "eightG": "7.3277247534177521204",
+ "window_rel": "0.0011942771",
+ "Zstar_exp_minus_inv_8G": "0.872434230761364",
+ "P2_dressed": {
+  "Lambda_over_me": "746.418007598",
+  "Qbeta_MeV": "79.59502856",
+  "err_pct": "10074.1"
+ },
+ "P2_undressed_8G": {
+  "Lambda_over_me": "7.32772475342",
+  "Qbeta_MeV": "0.7813992363",
+  "err_pct": "-0.119428"
+ },
+ "P3_vol_over_2pi": {
+  "Lambda_over_me": "1.16624361612",
+  "Qbeta_MeV": "0.124363551",
+  "err_pct": "-84.1035"
+ },
+ "P2_hbar_q_sq": "0.00981718645428",
+ "P4": {
+  "family_size": 1520,
+  "states_in_0_1": 1264,
+  "distinct_scales": 85,
+  "distinct_in_band_need_x_half_to_2": 17,
+  "expected_hits_if_random": "0.0292731",
+  "hits_within_8G_window": [],
+  "nearest_five": [
+   [
+    "tr_D(-1, -1, -1, -1)",
+    "7.25569551022",
+    "1.1012 %"
+   ],
+   [
+    "tr_D(-1, -1, -1, -1, -1, -1)",
+    "6.89356208834",
+    "6.0373 %"
+   ],
+   [
+    "q^-3/2",
+    "6.38932398229",
+    "12.91 %"
+   ],
+   [
+    "[7]/[8]",
+    "6.26195042849",
+    "14.646 %"
+   ],
+   [
+    "tr_D(1, 1, 1)",
+    "6.08813783606",
+    "17.016 %"
+   ]
+  ]
+ },
+ "P5": {
+  "window_log_width": "0.00238713",
+  "round1_menu": {
+   "N": 6,
+   "log_range": "6.61529",
+   "p_any_hit": "0.002163"
+  },
+  "volume_menu": {
+   "N": 24,
+   "log_range": "2.66998",
+   "p_any_hit": "0.02124",
+   "hits": [
+    [
+     "borromeanx1",
+     "0.11943 %"
+    ]
+   ]
+  },
+  "note": "log-uniform prior; a probability for the menu, not for the 8G route"
+ },
+ "round5": {
+  "traces": {
+   "e": "0.691166478358445",
+   "mu": "0.526928735058188",
+   "tau": "0.619565651746157",
+   "pi": "1.12808874411435"
+  },
+  "K1_mmu_over_me_pred": "1.73452651006",
+  "K1_mmu_over_me_CODATA": "206.7682827",
+  "K4_mtau_over_me_pred": "1.29607357804",
+  "K4_mtau_over_me_PDG": "3477.36526191",
+  "K2_muon_anchor": {
+   "Lambda_over_me": "322.727517664",
+   "Qbeta_MeV": "34.41437067",
+   "err_pct": "4298.94"
+  },
+  "K3_pion_anchor": {
+   "note": "trace >= 1: anchor energy not positive",
+   "trace": "1.12808874411435"
+  },
+  "electron_anchor_ruled": {
+   "Lambda_over_me": "2.70727902561",
+   "Qbeta_MeV": "0.2886933986",
+   "err_pct": "-63.0984"
+  },
+  "releases_on_ruled_unit": {
+   "R1_closure_full_quantum_trace": {
+    "with_C9H": {
+     "Lambda_over_me": "2.70727902561",
+     "Qbeta_MeV": "0.2886933986",
+     "err_pct": "-63.0984"
+    },
+    "without_C9H_err_pct": "-128.416"
+   },
+   "R2_conserved_K_charge": {
+    "with_C9H": {
+     "Lambda_over_me": "20.4342222376",
+     "Qbeta_MeV": "2.179023665",
+     "err_pct": "178.529"
+    },
+    "without_C9H_err_pct": "113.211"
+   },
+   "R3_sector_trace_no_K_weight": {
+    "with_C9H": {
+     "Lambda_over_me": "23.1415012632",
+     "Qbeta_MeV": "2.467717064",
+     "err_pct": "215.43"
+    },
+    "without_C9H_err_pct": "150.113"
+   }
+  },
+  "needed_release_over_Lambda_on_ruled_unit": "0.565508234756"
+ }
+}
