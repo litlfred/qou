@@ -1,0 +1,18 @@
+{
+ "bean": "qou-sv7h",
+ "q": "3/2 (exact fmpq)",
+ "convention": "D (TL quotient)",
+ "variants": {
+  "over": {
+   "rho_depends_on_receiver_only": true,
+   "product_exact": "120/120",
+   "orders": "all p/n orders, A = 3..6"
+  },
+  "under": {
+   "rho_depends_on_receiver_only": true,
+   "product_exact": "120/120",
+   "orders": "all p/n orders, A = 3..6"
+  }
+ },
+ "pass": true
+}
