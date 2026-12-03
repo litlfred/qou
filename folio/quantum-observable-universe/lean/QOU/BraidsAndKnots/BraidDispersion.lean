@@ -137,4 +137,28 @@ theorem qCasimir_unbounded (q ε : ℝ) (hq : 1 < q) (hε : 0 < ε) :
 
 end Archimedean
 
+section EdgeWeight
+
+/-- **Pure-braid letter.** If a braid letter `s` satisfies the Hecke relation
+`(s - q)(s + q⁻¹) = 0`, then its square satisfies `(s² - q²)(s² - q⁻²) = 0`:
+the pure-braid generator `σ²` has the eigenvalues `q²` and `q⁻²`.  Stated in a
+commutative ring because everything here is a polynomial in the one letter `s`;
+`qi` plays `q⁻¹`, and no relation between `q` and `qi` is needed. -/
+theorem sq_letter_eigenvalues {A : Type*} [CommRing A] (s q qi : A)
+    (hHecke : (s - q) * (s + qi) = 0) :
+    (s ^ 2 - q ^ 2) * (s ^ 2 - qi ^ 2) = 0 := by
+  linear_combination (s + q) * (s - qi) * hHecke
+
+/-- **Uniform edge weight.** Multiplying every edge of a graph operator `L` by a
+nonzero weight `κ` divides its Green function `L⁻¹` by `κ`.  So a uniform
+letter weight `κ = q₀²` gives exactly the factor `q₀⁻²` on the lattice Green
+function; nothing here says which letter sits on the edge. -/
+theorem greenFunction_uniform_weight {R : Type*} [Field R] {n : Type*} [Fintype n]
+    [DecidableEq n] (κ : R) (hκ : κ ≠ 0) (L : Matrix n n R) (hL : IsUnit L.det) :
+    (κ • L)⁻¹ = κ⁻¹ • L⁻¹ := by
+  have := Matrix.inv_smul' (A := L) (Units.mk0 κ hκ) hL
+  simpa [Units.smul_def] using this
+
+end EdgeWeight
+
 end QOU.BraidsAndKnots.BraidDispersion
