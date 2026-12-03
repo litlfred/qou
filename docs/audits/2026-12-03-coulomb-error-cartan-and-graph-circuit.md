@@ -284,6 +284,40 @@ Absolute errors at d = q₀²λ̄_π (HF): ³H −26 % (equal to H2 by construct
 * Post hoc, not a result: the direct variant's near-constant ratio suggests the ³H normalisation,
   not the A-law, is the remaining miss. That reading is not tested here.
 
+## E13. Capacitance kernel: the cluster's own grounded Green function (preregistered in `713e45c4f`)
+
+Probe `coulomb_graph_capacitance_probe.py`, witness `coulomb-graph-capacitance.witness.json`. E12's
+Pauli density, kernel K_C = k·(L_D⁻¹)_ij: each missing neighbour is a bond to ground, so surface bonds
+leak charge. The prereg took k = 8π. The infinite-lattice check it required measured k = 8π/3 instead
+(the evaluator's I_FCC(0) is W/3); the probe uses the measured value. c-free ratios do not depend on k.
+
+| pair | HF | direct |
+|---|---|---|
+| ⁷Li/⁷Be | 1.25 | 0.76 |
+| ¹¹B/¹¹C | 1.35 | 0.77 |
+| ¹³C/¹³N | 1.91 | 0.96 |
+| ¹⁵N/¹⁵O | 1.45 | 0.80 |
+| ²³Na/²³Mg | 1.31 | 0.70 |
+| ²⁷Al/²⁷Si | 1.35 | 0.72 |
+| ³⁹K/³⁹Ca | 1.65 | 0.86 |
+| **median dev** | **35 %** | **23 %** |
+
+* P13a failed (⁷Li, ²³Na, ²⁷Al ratios went down, not up). P13b failed (direct 23 % > 17 %).
+  P13c failed (HF 35 % < 55 %; HF improved). P13d held: absolute ³H at d = q₀²λ̄_π is −93 %.
+* Grounding screens far too hard in absolute terms (−86 to −93 % everywhere): a grounded surround is
+  not what a nucleus sits in. As a shape correction it helps HF and hurts direct.
+
+## E14. Braid-eigenvalue bond stiffness, a discrete step (preregistered in `465c78837`)
+
+Probe `coulomb_braid_stiffness_probe.py`, witness `coulomb-braid-stiffness.witness.json`, applied on
+top of E12. Bond stiffness |eigenvalue of σ|²: q₀² in T = 1, q₀⁻² in T = 0, weighted by the isospin
+pair count p₁(A,T) (½ at ³H, 0.64 at ⁷Li, 0.73 at ³⁹K). Energy × √w̄(A) via the H1 anchor.
+
+* The factor relative to ³H is +2.9 % (⁷Li) to +4.6 % (³⁹K): a real step, but small.
+* Direct median 17 % → **14.4 %** (P14b held); HF 55 % → 62 % (P14a held). P14c held: no d.
+* So the braid step moves the A-law in the right direction for the direct density, by a few
+  percent. It does not close the gap, and it rests on the stated reading "stiffness = |eigenvalue|²".
+
 ## What would move this
 
 1. Derive the bond length ℓ (E8) or lattice spacing d (E9): it is now the only absolute length,
