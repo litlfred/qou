@@ -55,6 +55,11 @@ NUCLEI = {"2H": (1, 1), "3H": (1, 2), "3He": (2, 1), "4He": (2, 2), "5He": (2, 3
           "13C": (6, 7), "14C": (6, 8), "14N": (7, 7)}
 
 
+
+def _refuse(o):
+    """json default=: every number is written as a decimal string first; anything else is a bug."""
+    raise TypeError(f"not JSON-serialisable without a decimal string: {type(o).__name__}")
+
 def log(m):
     print(f"[{time.time() - T0:8.1f}s] {m}", flush=True)
 
@@ -84,7 +89,7 @@ def encode(program):
 def run(jobs, prec, q, digits=None, log_every=0):
     """One subprocess per batch. Returns {name: result dict}, and the child's peak RSS in GB."""
     digits = digits or max(60, int(prec * 0.30103) - 5)
-    payload = json.dumps({"prec": prec, "q": q, "digits": digits, "log_every": log_every,
+    payload = json.dumps(default=_refuse, obj={"prec": prec, "q": q, "digits": digits, "log_every": log_every,
                           "jobs": [{"name": n, "program": encode(p)} for n, p in jobs]})
     before = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
     res = subprocess.run([BIN], input=payload, stdout=subprocess.PIPE, text=True,
@@ -149,12 +154,11 @@ def witness_rows():
     return json.load(open(WITNESS_TL))["rows"]
 
 
-def rows_for(names, precs=(256, 512)):
+def rows_for(names, precs=(256, 512), cells=None):
     """Every route/variant of the named nuclei at each precision. Returns {(name, route, v): {prec: (ratio, res)}}."""
     out = {}
     for name in names:
-        cells = [("gg chain", "-"), ("sequential capture", "over"), ("sequential capture", "under")]
-        for route, v in cells:
+        for route, v in cells or [("gg chain", "-"), ("sequential capture", "over"), ("sequential capture", "under")]:
             order, prog = cell_program(name, route, v)
             per = {}
             for prec in precs:
@@ -260,13 +264,16 @@ def new_rows(checks, r2_rows, rows):
         new.append("14N")
     from codata_constants import _ame_binding_mev  # comparison only
     E0 = mp.mpf(E0_STR)
-    rows = [r for r in rows if r["nucleus"] not in new]
+    done = {(r["nucleus"], r["route"], r["variant"]) for r in rows}
     for name in new:
-        got = rows_for([name])
         Z, N = NUCLEI[name]
-        for (nm, route, v), per in got.items():
+        for route, v in (("gg chain", "-"), ("sequential capture", "over"), ("sequential capture", "under")):
+            if (name, route, v) in done:
+                log(f"{name} {route} {v}: already in the witness, skipped (resume)")
+                continue
+            per = rows_for([name], cells=[(route, v)])[(name, route, v)]
             ratio = per[512][0]
-            rows.append({"nucleus": nm, "Z": Z, "N": N, "order": "p" * Z + "n" * N, "route": route,
+            rows.append({"nucleus": name, "Z": Z, "N": N, "order": "p" * Z + "n" * N, "route": route,
                          "variant": v, "ratio_atom_over_free": mp.nstr(ratio, 60),
                          "digits_256_vs_512": mp.nstr(rel_digits(per[256][0], ratio), 4),
                          "B_log_keV": mp.nstr(E0 * 1000 * (-mp.log(ratio)), 30),
@@ -277,8 +284,8 @@ def new_rows(checks, r2_rows, rows):
                          "seconds_512": round(per[512][1]["secs"], 1),
                          "peak_rss_gb": round(max(per[256][2], per[512][2]), 2),
                          "AME_keV_comparison_only": mp.nstr(_ame_binding_mev(Z, Z + N) * 1000, 12)})
-            log(f"{nm} {route} {v}: B_log {rows[-1]['B_log_keV'][:14]} keV")
-            write(checks, r2_rows, rows)
+            log(f"{name} {route} {v}: B_log {rows[-1]['B_log_keV'][:14]} keV")
+            write(checks, r2_rows, rows)     # after every cell, so an interrupted run resumes here
     log("done")
 
 
@@ -296,7 +303,7 @@ def write(checks, r2_rows, rows):
            "note": "PROBE, adopts nothing. AME values are comparison fields only. Values are MPFR, "
                    "not certified balls; accuracy is the 256-vs-512-bit agreement plus the R1/R2 gates."}
     with open(OUT, "w") as fh:
-        json.dump(out, fh, indent=1, ensure_ascii=False)
+        json.dump(out, fh, indent=1, ensure_ascii=False, default=_refuse)
 
 
 if __name__ == "__main__":

@@ -306,6 +306,11 @@ required-features = ["mpfr"]
 # (port of computations/probes/light_nuclei_a2_a3/hecke_tl.py, bean qou-sv7h).
 # JSON jobs on stdin; see `src/tl_sweep_mpfr.rs`.
 [[bin]]
+name = "fusion-qtrace-mpfr"
+path = "src/bin/fusion_qtrace_mpfr.rs"
+required-features = ["mpfr"]
+
+[[bin]]
 name = "tl-sweep-mpfr"
 path = "src/bin/tl_sweep_mpfr.rs"
 required-features = ["mpfr"]
