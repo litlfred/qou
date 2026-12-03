@@ -133,3 +133,31 @@ reading 3 exact over ℚ(q), evaluated at q₀), grouped by q = 1 image.
 For V(2)³ nothing moves. For B10 / reverse, κ_eff/κ* goes 0.550 → 1.303 and 0.398 → 0.943
 (comparison only, §4). No row is wired; a Conditional row would first need a compiled Lean
 conjecture class for (i)–(iv), which is not written here.
+
+## 8. Owner card "Search 7-8 vertices first", and the Lean class ("add lean")
+
+Preregistration `computations/probes/bond_letter_long_junction/preregistration.md` (committed first).
+All 384 junction words of 7 and 8 vertices, reading 3 exact over ℚ(q), evaluated at q₀, at q = 1,
+and on a 40-point grid of (1, q₀] (grid is numeric evidence, not a proof).
+
+| vertices | words | pass at q₀ | non-trivial and pass at q₀ | non-trivial and pass at q₀, q = 1 and the grid |
+|---|---|---|---|---|
+| 7 | 128 | 20 | 6 | 0 |
+| 8 | 256 | 22 | 8 | 0 |
+
+- P1 and P2 held. Every non-trivial passer at q₀ is window type: either it fails at q = 1
+  (minimum −1), or it passes at q = 1 with minimum 0 and dips negative just above 1 (grid minimum
+  −0.0013 to −0.0044). This is the same pattern as ≤ 6 vertices (2026-11-29 audit, open item 4).
+- So under "junction-only + non-trivial + passes reading 3 at q₀ + fewest vertices", B10 and its
+  reverse (6 vertices) are still selected; nothing shorter or cleaner exists up to 8.
+- Under "passes reading 3 on the whole interval (1, q₀]" the selection is **empty** up to 8 vertices.
+  Scope (a): longer words are not searched.
+
+**Lean.** `QOU/Nuclear/JunctionBondSelection.lean` (namespace `QOU.Nuclear.JunctionBond`):
+Conditional class `JunctionBondSelection P` (a junction word, non-trivial at q = 1, satisfying the
+reading-3 predicate `P`, fewest vertices among such words), **no instance**. Proved by `decide`:
+`wordPerm_V1cube`, `wordPerm_V2cube` (identity at q = 1), `wordPerm_b10`, `wordPerm_b10rev`,
+`wordPerm_b10_ne_one`, `sign_wordPerm` (every junction word is even). Proved from the class:
+`selected_ne_cubes`, `selected_length_eq_six` (given B10 passes and no shorter non-trivial word does).
+`lean -DautoImplicit=false -s 65536` exit 0, 0 sorry, axioms propext / Classical.choice / Quot.sound.
+Reading 3 itself is a predicate parameter, not formalised. No row is wired.
