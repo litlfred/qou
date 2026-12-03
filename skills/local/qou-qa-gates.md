@@ -34,6 +34,34 @@ GATE](formalizer.md). History: added 2026-06-25 after
 a gratuitous `(q : ℝ)` / `SL₂(ℝ)` landed on a purely-algebraic τ-kernel
 lemma in a library file (no sidecar ⇒ unswept); the owner caught it by eye.
 
+**Lean audits — the fast ratchets before every commit, the full table on publish
+(owner, 2026-12-03).** Verbatim: *"three should be LOTS of lean audits...
+vacuity, axioms, etc."* and *"add QA checks these to skills/process tools for
+authoring and QA on publish"*. [`scripts/lean-qa.py`](../../scripts/lean-qa.py)
+runs every source-level Lean audit and writes one record per gate to
+`test/results/lean-qa/<gate>.json`, in the shared `counts` vocabulary.
+
+- **Before a commit that touches `.lean`:** `python3 scripts/lean-qa.py --fast`
+  (also run by `scripts/check-sidecars.sh`). It runs the four drain-only
+  ratchets: transcendental boundary, divided powers, base ring (§7c), MathlibExt
+  namespace. Red means this tree added something across a line that only drains.
+  Fix at the source; never rebaseline to grow a baseline.
+- **On publish:** `qa-writer.sh lean-audits` runs `--all` (32 gates: ratchets,
+  vacuity and self-assumption, axioms and claims, conventions and names, and two
+  that need a built library). It is declared in `qou.json` `qa.writers`, so the
+  integrated QA page counts it on the `lean` axis.
+- **Verdicts:** a ratchet that exits non-zero is FAIL; a detector is WARN; a
+  census is WARN unless its output is clean. A gate that cannot start, or needs
+  `LEAN_PATH` this checkout lacks, is UNKNOWN, never PASS.
+- `python3 scripts/lean-qa.py --list` names every gate; `--gate <id>` runs one.
+
+**Per-block QA is published too.** `qa-writer.sh block-qa` runs
+[`scripts/block-qa-export.py`](../../scripts/block-qa-export.py) over every
+`<block>.qa.json`, so the agent reviews (narrative proof ↔ Lean, statement
+integrity, one voice, Milnor exposition, devil's advocate) reach the QA page and
+the paper site's per-block panel. A stale verdict counts as `unknown`, never as
+its old result. Format: [`docs/qa/block-qa-format.md`](../../docs/qa/block-qa-format.md).
+
 **Precision preflight — run before every commit that touches a witness or a
 `computations/` script (STRICT, 2026-08-09).**
 [`scripts/precision-gates.sh`](../../scripts/precision-gates.sh) runs the whole

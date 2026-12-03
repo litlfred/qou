@@ -1,20 +1,18 @@
-import QOU.InformationTheory.QGeometricLanglands
-
+import QOU.QLanglands.QDifferenceConnection
 
 /-!
-# QOU.QFlatConnection
+# q-Flat connection (def:q-flat-connection)
 
-q-Flat connection: ∇_q² = (q−1)·F_q where F_q = HKR⁻¹(κ₀).
-
-Co-located sibling for content block `def:q-flat-connection`.
-Full formalization: `QOU/QGeometricLanglands.lean`
+The flat sections of `∇_A = σ - A` are the `s` with `σ s = A s`. A gauge
+transformation `g` carries flat sections of `A` to flat sections of `g • A`
+(`QOU.QLanglands.flat_gauge`).
 -/
 
-namespace QOU
+namespace QOU.QLanglands.QFlatConnection
 
-/-- Re-export of `QOU.QGeometricLanglands.QFlatConnection`, the library structure for
-    content block `def:q-flat-connection`. (This sibling was `def QFlatConnection := trivial` until
-    issue #11011, which shadowed the real structure.) -/
-abbrev QFlatConnection := @QOU.QGeometricLanglands.QFlatConnection
+variable {G : Type*} [Group G] (σ : G →* G)
 
-end QOU
+theorem gauge_preserves_flat {A s : G} (g : G) (hs : σ s = A * s) :
+    σ (g * s) = gauge σ g A * (g * s) := flat_gauge σ g hs
+
+end QOU.QLanglands.QFlatConnection

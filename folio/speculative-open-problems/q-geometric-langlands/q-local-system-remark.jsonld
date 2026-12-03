@@ -12,14 +12,21 @@
   ],
   "label": "rem:q-local-system",
   "kind": "remark",
-  "title": "From monodromy to $q$-monodromy",
+  "title": "$q$-Local systems as bundles on $E_q$",
   "uses": [
     "papers/speculative-open-problems/blocks/def-q-local-system"
   ],
   "interprets": "papers/speculative-open-problems/blocks/def-q-local-system",
+  "cites": [
+    "references/forster1981",
+    "references/vanderput-reversat2007",
+    "references/sauloy2000",
+    "references/birkhoff1913"
+  ],
   "tags": [
     "geometric-langlands",
-    "monodromy"
+    "elliptic-curve",
+    "q-difference"
   ],
   "text": "q-local-system-remark.md",
   "provenance": "authored"
