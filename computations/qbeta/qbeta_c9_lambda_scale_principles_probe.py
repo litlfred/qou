@@ -11,7 +11,6 @@ mpmath throughout, proton q0 pin; CODATA enters only at the comparison boundary.
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -83,4 +82,9 @@ def run() -> dict:
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(), indent=1, ensure_ascii=False))
+    out = run()
+    for k, v in out.items():
+        if k != "rows":
+            print(f"{k}: {v}")
+    for r in out["rows"]:
+        print(f"{r['id']:24s} Lambda/m_e={r['Lambda_over_me']:>16s}  Q_beta={r['Q_beta_MeV']:>14s} MeV  err={r['rel_err_pct']:>10s} %  ({r['principle']})")
