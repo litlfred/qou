@@ -24,7 +24,7 @@ import sympy as sp
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/qou-substrate/python"))
 from qou_substrate.constants import Q_50_DIGIT_STR  # proton pin (package default)
 
-mp.mp.dps = 60
+mp.mp.dps = 80
 checks = []
 
 
