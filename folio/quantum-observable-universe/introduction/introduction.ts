@@ -65,6 +65,7 @@ export default chapter({
         "intro-particles-as-knots",
         "intro-structure-to-numbers",
         "intro-model-and-measurement",
+        "intro-observation-as-cut",
         "intro-sm-26-parameters",
       ],
     }),
@@ -84,6 +85,7 @@ export default chapter({
       renamedFrom: ["sec:introduction-why-not-the-reals"],
       blocks: [
         "intro-why-not-the-reals",
+        "intro-math-highlights",
       ],
     }),
     section({
