@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # qa-writer — one of qou's QA writers, as qou.json `qa.writers` declares them.
 #
-#   bash "${INSTANCE:-.}/scripts/qa-writer.sh" <rendering|lean|lean-build|compute|accuracy>
+#   bash "${INSTANCE:-.}/scripts/qa-writer.sh" <rendering|lean|lean-audits|lean-build|compute|block-qa|accuracy>
 #
 # The integrated QA page (cat-harness-tools scripts/qa-page.ts) draws one
 # section per QA axis from the records a layer publishes to its qa-reports
@@ -22,7 +22,7 @@
 # (layer-qa-publish.yml fails the job on a failing writer, so a partial record
 # is never published).
 set -euo pipefail
-WHO=${1:?usage: qa-writer.sh <rendering|lean|lean-build|compute|accuracy>}
+WHO=${1:?usage: qa-writer.sh <rendering|lean|lean-audits|lean-build|compute|block-qa|accuracy>}
 CALLER=$(pwd)
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 QA_HOME=${QA_HOME:-test/results}
@@ -121,6 +121,27 @@ PY2
     # The observational accuracy scorecard (ACCURACY.md against its witnesses).
     pydeps
     python3 scripts/generate-accuracy-scorecard.py --check --qa-report || true
+    ;;
+  lean-audits)
+    # Every Lean audit in one table (scripts/lean-qa.py, owner 2026-12-03:
+    # "three should be LOTS of lean audits... vacuity, axioms, etc."). One
+    # record per gate under lean-qa/; a gate that needs a built library this
+    # checkout lacks reads unknown, never pass. lean-qa.py puts back any
+    # tracked file an audit rewrote.
+    python3 scripts/lean-qa.py --all || true
+    if [ "$HOME_ABS" != "$HERE/test/results" ]; then
+      rm -rf "$HOME_ABS/lean-qa"; cp -r test/results/lean-qa "$HOME_ABS/lean-qa"
+    fi
+    ;;
+  block-qa)
+    # The per-block sidecars (<block>.qa.json): agent reviews (narrative proof
+    # <-> Lean, statement integrity, one voice, exposition, devil's advocate)
+    # and scripted checks. Format: docs/qa/block-qa-format.md.
+    rm -rf test/results/block-qa
+    python3 scripts/block-qa-export.py
+    if [ "$HOME_ABS" != "$HERE/test/results" ]; then
+      rm -rf "$HOME_ABS/block-qa"; cp -r test/results/block-qa "$HOME_ABS/block-qa"
+    fi
     ;;
   *) echo "qa-writer: unknown writer '$WHO'" >&2; exit 2 ;;
 esac

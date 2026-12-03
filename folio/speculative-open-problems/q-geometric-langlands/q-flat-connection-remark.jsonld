@@ -12,18 +12,15 @@
   ],
   "label": "rem:q-flat-connection",
   "kind": "remark",
-  "title": "The $d_q^2 \\neq 0$ obstruction as curvature",
+  "title": "Flatness and the limit $q \\to 1$",
   "uses": [
-    "papers/speculative-open-problems/blocks/def-q-flat-connection",
-    "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared",
-    "papers/speculative-open-problems/blocks/def-q-local-system",
-    "papers/quantum-observable-universe/blocks/rem-kummer-filtration-obstruction"
+    "papers/speculative-open-problems/blocks/def-q-flat-connection"
   ],
   "interprets": "papers/speculative-open-problems/blocks/def-q-flat-connection",
   "tags": [
     "geometric-langlands",
-    "curvature",
-    "q-deformation"
+    "classical-limit",
+    "q-difference"
   ],
   "text": "q-flat-connection-remark.md",
   "provenance": "authored"

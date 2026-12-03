@@ -1,4 +1,4 @@
-Each outcome below distinguishes what is proved from the axioms, what rests on a named hypothesis or modelling choice, and what is still open; the [accuracy dashboard](#sec:authors-note-accuracy-dashboard) records the complete numerical comparison with experiment.
+Each outcome below distinguishes what is proved from the axioms, what rests on a named hypothesis or modelling choice, and what is still open; the [accuracy dashboard](#prose:accuracy-dashboard) records the complete numerical comparison with experiment.
 
 1. *Emergent spin, charge, and circuit electrodynamics.* From composable processes equipped with a non-degenerate trace and an observation map onto modules over a commutative ring, classical volume compatibility and emergent unitarity force the smallest non-trivial representation to be two-dimensional. That two-dimensional space yields quantum $\mathrm{SU}_q(2)$ spin-$1/2$ symmetry, exact electric charge quantization from braid writhe, Kirchhoff circuit laws at strand junctions, three-dimensional cross products, and discrete Maxwell equations on cell complexes as proved consequences of the axioms.
 

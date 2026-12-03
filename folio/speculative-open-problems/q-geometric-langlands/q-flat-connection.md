@@ -1,23 +1,7 @@
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable
-universe and let
-$\mathcal{V}$ be a $G_q$-equivariant object in $\mathbf{C}$ over the
-[brane](quantum-observable-universe:rem:glossary-brane) curve $X$.  A **:defterm[$q$-flat connection]{#q-flat-connection}** on $\mathcal{V}$ is a
-$q$-connection
-$\nabla_q \colon \mathcal{V} \to \Omega^1_q \otimes \mathcal{V}$
-([categorical $q$-connection](quantum-observable-universe:def:categorical-q-connection))
-whose total curvature $\nabla_q^2$ equals the intrinsic
-$q$-curvature determined by $d_q^2$:
+Let $A$ be a $q$-local system of rank $n$ ([$q$-local system](#def:q-local-system)). The **:defterm[$q$-flat connection]{#q-flat-connection}** of $A$ is the $q$-difference operator
 
 $$
-  \nabla_q^2 = (q - 1)\mathcal{F}_q^{\mathrm{intr}}.
+  \nabla_A = \sigma_q - A \colon \mathcal{O}^n \longrightarrow \mathcal{O}^n, \qquad (\nabla_A s)(z) = s(qz) - A(z)\,s(z).
 $$
 
-Here, $\mathcal{F}_q^{\mathrm{intr}} \in \mathrm{End}(\mathcal{V}) \otimes \Omega^2_q$ is the **intrinsic $q$-curvature**, defined as the image of the obstruction class $\kappa_0$ under the Hochschild--Kostant--Rosenberg map ([Kummer filtration](quantum-observable-universe:rem:kummer-filtration-obstruction)):
-
-$$
-  \mathcal{F}_q^{\mathrm{intr}}
-  = 
-  \mathrm{HKR}^{-1}(\kappa_0)
-   \in 
-  HH^2(\mathcal{U}_q, \mathrm{Ad}).
-$$
+Its kernel is the space of solutions of the equation $s(qz) = A(z)s(z)$, its flat sections. A gauge transformation $g$ intertwines the operators: $\nabla_{g \cdot A} \circ g = \sigma_q(g) \circ \nabla_A$, where $g$ and $\sigma_q(g)$ act by multiplication. In particular $g$ carries flat sections of $A$ to flat sections of $g \cdot A$.
