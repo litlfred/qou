@@ -34,6 +34,16 @@ ball-radius growth, not by cancellation in the value.
 - **R4 (speed).** The 12C sequential-capture cell (15,500 s in the witness, 3072-bit `arb`)
   runs at least 10x faster at 256 bits on this 4-core container. Peak memory is reported.
 
+**Amendment A1 (2026-12-03, written after the first R2 run, before any new row).** R2 as
+written cannot be met by any engine on two rows: the witness stores the 8Be
+sequential-capture ratios (over and under) only to 13 digits, with ball radii 3.7e-13 and
+2.9e-13 and the value printed to 12 decimals. The first run matched the other 28 rows
+(A ≤ 10) to 1e-40 and missed these two by 1.9e-13 and 3.9e-13. For a witness row whose
+stored radius exceeds 1e-39, R2 now requires both (a) agreement with the witness within its
+radius plus half a unit in its last printed digit, and (b) agreement to 1e-39 with an
+independent recomputation by the Python engine `hecke_tl.sweep_trace` at 256-bit gmpy2 MPFR.
+Rows whose witness radius is below 1e-39 keep the original 1e-39 test unchanged.
+
 Falsifiers: R1 or R2 failing means the port is wrong; stop and report, add no rows.
 R3 failing means 256 bits is not enough; raise the precision until two precisions agree to
 60 digits, and report that precision. R4 failing is reported as measured.

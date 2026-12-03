@@ -109,6 +109,8 @@ pub mod sturm_psd;
 #[cfg(feature = "mpfr")]
 pub mod tl_cable_mpfr;
 #[cfg(feature = "mpfr")]
+pub mod tl_sweep_mpfr;
+#[cfg(feature = "mpfr")]
 pub mod tr_m_atomic_mpfr;
 #[cfg(feature = "mpfr")]
 pub mod tr_m_word_lq;

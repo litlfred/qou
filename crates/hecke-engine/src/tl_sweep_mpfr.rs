@@ -1,0 +1,406 @@
+//! Convention-D Ocneanu trace through the Temperley–Lieb quotient, as a
+//! width-changing sweep, at MPFR precision (bean `qou-sv7h`).
+//!
+//! Rust port of `computations/probes/light_nuclei_a2_a3/hecke_tl.py::sweep_trace`.
+//! The semantics are kept identical so the Python engine (exact `fmpq` at a
+//! rational q, certified `arb` balls at the pin) gates this port:
+//!
+//! * an element of TL_m is a vector over the Catalan(m) planar diagrams on
+//!   2m boundary points (top 0..m−1, bottom m..2m−1, bottom j = m+j), the
+//!   same labelling as `tl_cable_mpfr` and as the Python engine;
+//! * letters act by right multiplication, σ_i ↦ q − e_i (`S`),
+//!   σ_i⁻¹ ↦ q⁻¹ − e_i (`I`), σ_i − h/2 ↦ [2]/2 − e_i (`A`), with
+//!   e_i² = δ e_i, δ = q + q⁻¹ (note: NOT the Kauffman δ of `tl_cable_mpfr`);
+//! * `open` is x ↦ x ⊗ 1 (a through strand appended on the right);
+//! * `close` / `lclose` are the trace-preserving conditional expectations
+//!   on the rightmost / leftmost strand (a closed loop keeps the coefficient,
+//!   an open arc multiplies it by δ⁻¹);
+//! * the final value is Σ_t c_t · δ^{loops(closure t) − m}, the normalised
+//!   Markov trace, which equals tr_D at z_D = q³/(q²+1).
+//!
+//! The only change from the Python engine is the data layout: a dense
+//! vector per width indexed by the Dyck-mask basis of `tl_cable_mpfr`, with
+//! precomputed index maps for e_i, open and close, and rayon over target
+//! ranges. Every scalar step is the same product or sum, so at a given
+//! precision the two engines differ only in rounding order.
+//!
+//! Precision. The arithmetic is plain MPFR (no balls). The Python probe's
+//! `arb` radii grow by ~|σ|₁ ≈ q + δ per letter while the coefficients stay
+//! O(1) (measured, see the PR), so the ball radius, not the value, is what
+//! forced 2048–3072 bits there. Callers check accuracy by running two
+//! precisions and comparing.
+
+use rayon::prelude::*;
+use rug::ops::CompleteRound;
+use rug::{Assign, Float};
+use rustc_hash::FxHashMap;
+
+use crate::tl_cable_mpfr::{catalan, closure_loops, decode, encode, gen_masks, mul_u};
+
+const LP_BIT: u32 = 1 << 31;
+
+/// One item of a sweep program.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Op {
+    Open,
+    Close,
+    LClose,
+    /// (kind, i): kind 0 = S, 1 = I, 2 = A; i is the 0-indexed left strand.
+    Letter(u8, usize),
+}
+
+/// Basis and index maps for one width m.
+struct Width {
+    n: usize,
+    dim: usize,
+    masks: Vec<u64>,
+    index: FxHashMap<u64, u32>,
+    /// tables[i] = right multiplication by e_i (0-indexed), built on first use.
+    tables: Vec<Option<Vec<u32>>>,
+    /// map to width n+1 under x ↦ x ⊗ 1 (injective), built on first use.
+    open: Option<Vec<u32>>,
+    /// map to width n−1 under the right / left conditional expectation,
+    /// LP_BIT set when the closure made a loop. Built on first use.
+    close_r: Option<Vec<u32>>,
+    close_l: Option<Vec<u32>>,
+}
+
+impl Width {
+    fn new(n: usize) -> Self {
+        assert!(n <= 31, "Dyck masks are u64 over 2n ≤ 62 positions; widths above 31 unsupported");
+        let masks = gen_masks(n);
+        let dim = masks.len();
+        assert_eq!(dim as u64, catalan(n));
+        let mut index = FxHashMap::with_capacity_and_hasher(dim, Default::default());
+        for (i, &m) in masks.iter().enumerate() {
+            index.insert(m, i as u32);
+        }
+        Width {
+            n,
+            dim,
+            masks,
+            index,
+            tables: (0..n.saturating_sub(1)).map(|_| None).collect(),
+            open: None,
+            close_r: None,
+            close_l: None,
+        }
+    }
+
+    fn ident(&self) -> u32 {
+        let n = self.n;
+        let mut p = vec![0u8; 2 * n];
+        for j in 0..n {
+            p[j] = (n + j) as u8;
+            p[n + j] = j as u8;
+        }
+        self.index[&encode(&p, n)]
+    }
+}
+
+/// Python `_open`: f(p) = p if p < m else p + 1; the new strand is top m ↔ bottom 2m+1.
+fn open_partner(t: &[u8], m: usize) -> Vec<u8> {
+    let f = |p: u8| -> u8 { if (p as usize) < m { p } else { p + 1 } };
+    let mut out = Vec::with_capacity(2 * m + 2);
+    for p in 0..m {
+        out.push(f(t[p]));
+    }
+    out.push((2 * m + 1) as u8);
+    for p in m..2 * m {
+        out.push(f(t[p]));
+    }
+    out.push(m as u8);
+    out
+}
+
+/// Python `_close(t, m, k)`: partial closure of strand k (k = m−1 or 0).
+fn close_partner(t: &[u8], m: usize, k: usize) -> (Vec<u8>, bool) {
+    let (top, bot) = (k, m + k);
+    let mut l = t.to_vec();
+    let lp = l[top] as usize == bot;
+    if !lp {
+        let (u, v) = (l[top] as usize, l[bot] as usize);
+        l[u] = v as u8;
+        l[v] = u as u8;
+    }
+    // keep = all points except top, bot, in order; pos[p] = new label
+    let mut pos = vec![u8::MAX; 2 * m];
+    let mut c = 0u8;
+    for p in 0..2 * m {
+        if p != top && p != bot {
+            pos[p] = c;
+            c += 1;
+        }
+    }
+    let mut out = Vec::with_capacity(2 * m - 2);
+    for p in 0..2 * m {
+        if p != top && p != bot {
+            out.push(pos[l[p] as usize]);
+        }
+    }
+    (out, lp)
+}
+
+/// Scalars at a fixed q.
+pub struct Ring {
+    pub prec: u32,
+    pub q: Float,
+    pub qi: Float,
+    pub d: Float,
+    pub di: Float,
+    pub half_d: Float,
+}
+
+impl Ring {
+    pub fn new(q_dec: &str, prec: u32) -> Self {
+        let q = Float::with_val(prec, Float::parse(q_dec).expect("bad q decimal"));
+        let one = Float::with_val(prec, 1);
+        let qi = (&one / &q).complete(prec);
+        let d = (&q + &qi).complete(prec);
+        let di = (&one / &d).complete(prec);
+        let half = (&one / 2u32).complete(prec);
+        let half_d = (&d * &half).complete(prec);
+        Ring { prec, q, qi, d, di, half_d }
+    }
+}
+
+/// Statistics of a sweep (same names as the Python engine).
+#[derive(Debug, Clone, Default)]
+pub struct Stats {
+    pub peak_terms: usize,
+    pub peak_width: usize,
+    pub peak_dim: usize,
+    pub final_width: usize,
+    pub steps: usize,
+}
+
+/// Cache of widths shared across sweeps in one process.
+#[derive(Default)]
+pub struct Engine {
+    widths: FxHashMap<usize, Width>,
+}
+
+fn nonzero(v: &[Float]) -> usize {
+    v.par_iter().filter(|c| !c.is_zero()).count()
+}
+
+/// out[j] += Σ_{k: map[k] → j} coef(k) · vin[k], parallel over target ranges.
+/// `coef(lp)` gives the multiplier for an entry with / without the loop bit;
+/// `None` means multiply by 1.
+fn scatter(vin: &[Float], map: &[u32], out: &mut [Float], c_plain: Option<&Float>, c_loop: Option<&Float>, prec: u32) {
+    let nchunks = rayon::current_num_threads().max(1);
+    let chunk = out.len().div_ceil(nchunks).max(1);
+    out.par_chunks_mut(chunk).enumerate().for_each(|(ci, o)| {
+        let lo = ci * chunk;
+        let hi = lo + o.len();
+        let mut tmp = Float::new(prec);
+        for (k, &e) in map.iter().enumerate() {
+            let j = (e & !LP_BIT) as usize;
+            if j < lo || j >= hi || vin[k].is_zero() {
+                continue;
+            }
+            let c = if e & LP_BIT != 0 { c_loop } else { c_plain };
+            match c {
+                Some(c) => {
+                    tmp.assign((&vin[k] * c).complete(prec));
+                    o[j - lo] += &tmp;
+                }
+                None => o[j - lo] += &vin[k],
+            }
+        }
+    });
+}
+
+impl Engine {
+    pub fn new() -> Self {
+        Engine::default()
+    }
+
+    fn width(&mut self, n: usize) -> &mut Width {
+        self.widths.entry(n).or_insert_with(|| Width::new(n))
+    }
+
+    fn ensure_table(&mut self, n: usize, i: usize) {
+        let w = self.width(n);
+        if w.tables[i].is_none() {
+            let g = i + 1;
+            let t: Vec<u32> = w
+                .masks
+                .par_iter()
+                .map(|&m| {
+                    let mut p = decode(m, n);
+                    let lp = mul_u(&mut p, g, n);
+                    let j = w.index[&encode(&p, n)];
+                    if lp == 1 { j | LP_BIT } else { j }
+                })
+                .collect();
+            w.tables[i] = Some(t);
+        }
+    }
+
+    fn ensure_open(&mut self, n: usize) {
+        self.width(n + 1);
+        if self.widths[&n].open.is_none() {
+            let up = &self.widths[&(n + 1)];
+            let w = &self.widths[&n];
+            let t: Vec<u32> = w
+                .masks
+                .par_iter()
+                .map(|&m| up.index[&encode(&open_partner(&decode(m, n), n), n + 1)])
+                .collect();
+            self.widths.get_mut(&n).unwrap().open = Some(t);
+        }
+    }
+
+    fn ensure_close(&mut self, n: usize, left: bool) {
+        self.width(n - 1);
+        let have = if left { self.widths[&n].close_l.is_some() } else { self.widths[&n].close_r.is_some() };
+        if !have {
+            let dn = &self.widths[&(n - 1)];
+            let w = &self.widths[&n];
+            let k = if left { 0 } else { n - 1 };
+            let t: Vec<u32> = w
+                .masks
+                .par_iter()
+                .map(|&m| {
+                    let (p, lp) = close_partner(&decode(m, n), n, k);
+                    let j = dn.index[&encode(&p, n - 1)];
+                    if lp { j | LP_BIT } else { j }
+                })
+                .collect();
+            let wm = self.widths.get_mut(&n).unwrap();
+            if left { wm.close_l = Some(t) } else { wm.close_r = Some(t) }
+        }
+    }
+
+    /// Normalised convention-D trace of `program` (starting from width 0).
+    /// `log` is called every `every` steps with a progress line.
+    pub fn sweep_trace(&mut self, program: &[Op], r: &Ring, mut log: impl FnMut(&str), every: usize) -> (Float, Stats) {
+        let prec = r.prec;
+        let zero_vec = |dim: usize| -> Vec<Float> { (0..dim).map(|_| Float::with_val(prec, 0)).collect() };
+        let mut m = 0usize;
+        self.width(0);
+        let mut x = zero_vec(1);
+        x[self.widths[&0].ident() as usize].assign(1);
+        let mut st = Stats { peak_terms: 1, peak_dim: 1, steps: program.len(), ..Default::default() };
+        let neg_one = Float::with_val(prec, -1);
+        let neg_d = (-&r.d).complete(prec);
+        let t0 = std::time::Instant::now();
+        for (s, op) in program.iter().enumerate() {
+            match *op {
+                Op::Open => {
+                    self.ensure_open(m);
+                    let dim = self.widths[&(m + 1)].dim;
+                    let mut y = zero_vec(dim);
+                    scatter(&x, self.widths[&m].open.as_ref().unwrap(), &mut y, None, None, prec);
+                    x = y;
+                    m += 1;
+                }
+                Op::Close | Op::LClose => {
+                    let left = *op == Op::LClose;
+                    self.ensure_close(m, left);
+                    let dim = self.widths[&(m - 1)].dim;
+                    let mut y = zero_vec(dim);
+                    let w = &self.widths[&m];
+                    let map = if left { w.close_l.as_ref() } else { w.close_r.as_ref() }.unwrap();
+                    // loop: keep c; open arc: c·δ⁻¹
+                    scatter(&x, map, &mut y, Some(&r.di), None, prec);
+                    x = y;
+                    m -= 1;
+                }
+                Op::Letter(kind, i) => {
+                    assert!(i + 1 < m, "letter e_{i} out of range at width {m}");
+                    self.ensure_table(m, i);
+                    let a = match kind {
+                        0 => &r.q,
+                        1 => &r.qi,
+                        2 => &r.half_d,
+                        _ => panic!("bad letter kind {kind}"),
+                    };
+                    let mut y: Vec<Float> = x.par_iter().map(|c| (c * a).complete(prec)).collect();
+                    // y[t·e] += −c (open) or −δ·c (loop)
+                    scatter(&x, self.widths[&m].tables[i].as_ref().unwrap(), &mut y, Some(&neg_one), Some(&neg_d), prec);
+                    x = y;
+                }
+            }
+            let dim = self.widths[&m].dim;
+            if dim > st.peak_dim {
+                st.peak_dim = dim;
+            }
+            if m > st.peak_width {
+                st.peak_width = m;
+            }
+            if every > 0 && (s % every == 0 || dim >= 1_000_000) {
+                let nz = nonzero(&x);
+                if nz > st.peak_terms {
+                    st.peak_terms = nz;
+                }
+                if s % every == 0 {
+                    log(&format!("step {s}/{} m={m} dim={dim} nonzero={nz} ({:.1}s)", program.len(), t0.elapsed().as_secs_f64()));
+                }
+            }
+        }
+        // final: Σ c · δ^{loops − m}
+        let w = &self.widths[&m];
+        let tot = w
+            .masks
+            .par_iter()
+            .zip(x.par_iter())
+            .filter(|(_, c)| !c.is_zero())
+            .map(|(&mk, c)| {
+                let k = closure_loops(&decode(mk, m), m) as i64 - m as i64;
+                let mut f = Float::with_val(prec, 1);
+                if k > 0 {
+                    for _ in 0..k {
+                        f *= &r.d;
+                    }
+                } else {
+                    for _ in 0..(-k) {
+                        f *= &r.di;
+                    }
+                }
+                (c * &f).complete(prec)
+            })
+            .reduce(|| Float::with_val(prec, 0), |mut a, b| {
+                a += &b;
+                a
+            });
+        st.final_width = m;
+        (tot, st)
+    }
+}
+
+/// Parse the Python program encoding: ("open",) → ["o"], ("close",) → ["c"],
+/// ("lclose",) → ["l"], (kind, i) → [kind, i].
+pub fn parse_op(tag: &str, i: Option<usize>) -> Op {
+    match tag {
+        "o" | "open" => Op::Open,
+        "c" | "close" => Op::Close,
+        "l" | "lclose" => Op::LClose,
+        "S" => Op::Letter(0, i.expect("letter needs index")),
+        "I" => Op::Letter(1, i.expect("letter needs index")),
+        "A" => Op::Letter(2, i.expect("letter needs index")),
+        _ => panic!("unknown op {tag}"),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// tr(1) on n strands is 1; tr(σ_0) on 2 strands is z_D = q²/[2].
+    #[test]
+    fn small_traces() {
+        let r = Ring::new("1.5", 128);
+        let mut e = Engine::new();
+        let (v, _) = e.sweep_trace(&[Op::Open, Op::Open, Op::Open], &r, |_| {}, 0);
+        assert!((v - 1u32).abs() < 1e-30);
+        let (v, _) = e.sweep_trace(&[Op::Open, Op::Open, Op::Letter(0, 0)], &r, |_| {}, 0);
+        let zd = (&r.q * &r.q).complete(128) / &r.d;
+        assert!((v - zd).abs() < 1e-30);
+        // closing both strands of σ_0 gives the same trace
+        let (v2, _) = e.sweep_trace(&[Op::Open, Op::Open, Op::Letter(0, 0), Op::Close, Op::LClose], &r, |_| {}, 0);
+        let (v1, _) = e.sweep_trace(&[Op::Open, Op::Open, Op::Letter(0, 0)], &r, |_| {}, 0);
+        assert!((v1 - v2).abs() < 1e-30);
+    }
+}
