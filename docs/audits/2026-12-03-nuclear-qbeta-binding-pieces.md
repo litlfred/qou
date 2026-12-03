@@ -77,3 +77,23 @@ moves this number).
 
 No derived nuclear Q_β exists. Nothing here is wired; a Conditional row would first need a
 compiled Lean conjecture class (owner rule 2026-12-03).
+
+## 5. Step 1 run: the weight-space twist (scope (b), negative for the trace route)
+
+Preregistration: `computations/probes/nuclear_qbeta_binding/preregistration-weight-space-twist.md`
+(own commit). Probe: `weight_space_twist_probe.py` → `weight-space-twist.witness.json`.
+
+Tracing Φ_n over the whole T_z weight space, W(T_z) = Σ_{T ≥ |T_z|} d(n,T) q^{2c(n,T)}, with no
+block chosen:
+
+| | lowest-block reading (#10932) | weight-space trace | bar-symmetric |
+|---|---:|---:|---:|
+| ¹⁴C (n = 42) | 1.5628 MeV | −1.2 × 10⁻³¹ MeV | −1.2 × 10⁻³¹ MeV |
+| ³H (n = 9) | 0 | 0 | 0 |
+
+Both expectations held. The reason is structural: parent and daughter share every block with
+T ≥ 1; the daughter adds only the T = 0 block, whose q^{2c} is smaller than the top block's by
+q^{−2·21·22}. So **no trace over the weight space carries an isobar splitting**; the T(T+1) term
+exists only if the nucleus state is pinned to its lowest block. Deriving the ¹⁴C isospin term is
+therefore the G5 question (which state of the word the nucleus is), not a choice of trace or
+scale. Invariant cited: d(n,T) > 0 and c strictly increasing in T (`contentSum_twoRow_lt`).
