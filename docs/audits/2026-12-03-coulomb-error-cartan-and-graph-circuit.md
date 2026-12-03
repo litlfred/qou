@@ -288,6 +288,9 @@ Absolute errors at d = q₀²λ̄_π (HF): ³H −26 % (equal to H2 by construct
 
 1. Derive the bond length ℓ (E8) or lattice spacing d (E9): it is now the only absolute length,
    one number for all A. E8 suggests the A-dependence can come from the pressure radius.
+   PR #11013 (`CoulombCellGammaGammaVertex.lean`): if the cell is one γγ vertex, the step count 2 is
+   forced, but the value is 1 under signed holonomy and q₀² under unsigned. d = q₀²λ̄_π rests on the
+   unsigned reading, pending the owner's ruling.
 2. A reason for a definite (Thomson) placement over the isospin average, or the average with a
    different kernel.
 3. Owner call on #10871's q₀⁻² factor.
