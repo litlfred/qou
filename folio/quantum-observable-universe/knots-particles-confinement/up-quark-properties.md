@@ -1,8 +1,8 @@
-**Crossing orientation.**
-Within $\mathcal{B}_3$, each component passes over and under the other two at specific crossings. The positive orientation means the up quark's crossings contribute $+q$ to the Skein polynomial at each crossing point.
+**Two markers.**
+Crossing orientation and flavour are separate data. The orientation of the crossings marks particle against antiparticle: positive crossings are the forward direction of time, so every quark carries them, and reversing every crossing gives the antiquark. Flavour is the weight of the strand in the fibre $V$: the up quark carries $T_3 = +\tfrac12$, the weight $q$ of $K = \mathrm{diag}(q, q^{-1})$. One marker cannot do both jobs: if reversing the crossings also exchanged up and down, the anti-up would be the down quark, and a neutral :refterm[neutron]{#categorical-neutron} would force every quark charge to vanish.
 
 **What the orientation fixes, and what it does not.**
-The [Coulomb charge](#def:coulomb-charge) $Q = \tfrac{1}{2}(n_+ - n_-)$ is odd under reversal of every crossing. Orientation therefore fixes the *sign* of the up quark's charge, and fixes its magnitude relative to the [down quark](#def:down-quark) — the two are exact mirrors, so their charges are equal and opposite. It does not fix the value $+\tfrac{2}{3}$, for two independent reasons: a mirror pair has ratio $-1$, whereas $(+\tfrac{2}{3}, -\tfrac{1}{3})$ has ratio $-2$; and $Q$ takes values in $\tfrac{1}{2}\mathbb{Z}$, so thirds lie outside its range for every braid word. The Standard Model values are adopted here, not derived from the crossing count.
+Reversing every crossing sends the up quark to the anti-up, and the charge $Q = T_3 + B/2$ with baryon number $B = \tfrac13$ changes sign with it, $+\tfrac23 \mapsto -\tfrac23$. The up and [down quark](#def:down-quark) are not mirrors of each other: they have the same crossings and differ in the weight $T_3$. The value $+\tfrac23$ is not read off the crossings: the halved writhe $\tfrac12(n_+ - n_-)$ of the [Coulomb charge](#def:coulomb-charge) is not the electric charge. It follows from the strand charges of [the neutral-lepton proposition](#prop:neutral-lepton-fixes-charges).
 
 **Isolation.**
 An isolated up quark does not exist. Removing it from $\mathcal{B}_3$ unlinks the remaining two unknots, which destroys the baryon.

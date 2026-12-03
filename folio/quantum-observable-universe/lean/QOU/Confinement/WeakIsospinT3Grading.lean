@@ -8,6 +8,13 @@ import Mathlib.Tactic
 
 ## A weak-isospin (up/down-type) grading `T₃` orthogonal to the generation winding
 
+**Superseding reading of `sign κ` (owner ruling 2026-12-03, issue #11023).**
+Crossing orientation marks particle against antiparticle (positive = forward
+time); flavour is the weight of the strand. So `sign κ` is read as the strand
+weight `2·T₃`, a module datum, not as the quark strand's crossing orientation.
+Every definition and theorem below is unchanged; only the reading of the sign
+moves. The paragraph that follows records the earlier reading.
+
 **Reading of `κ` (owner rulings 2026-11-20 and 2026-11-21).** A quark is an
 **unknot strand** of the pure braid `B₃`, carrying one crossing letter (`σ` or
 `σ⁻¹`); it is **not** a torus knot `T(2,n)`. The torus knot `T(2,n)` is the
