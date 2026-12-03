@@ -278,3 +278,37 @@ strength made without the target.
 
 What would close the rows: P2b with a **derived** κ ≈ 0.750 closes `μ_p/μ_n`; `g_A` keeps its
 own −0.51 % (P2 does not touch the axial channel).
+
+**Precision correction (2026-12-03, §15).** `channel_split_probe.py` built the proton-pin
+matrices from a 55-digit `sp.Float`, and the sympy simplification lost precision at the 17th
+digit (`⟨M_V⟩` read 1.68581271451670726172 against the exact 1.68581271451670726681 from
+`3 − 4/[3]_q`). It now builds over the exact surd `sqrt(Rational(Q_50_DIGIT_STR))`. Every value
+quoted in §15 is unchanged to the digits quoted; the witness's trailing digits were wrong.
+`κ_req` is 0.7500932688768238069 (was …238219).
+
+## 16. Derivation attempt I for κ (`PREREGISTRATION_I_kappa_derivation.md`)
+
+Producer `kappa_derivation_probe.py`, output `result_I.txt`, witness
+`kappa-derivation.witness.json` (exact surd at the proton pin, 60 digits; and q = 1). 6/6.
+Premise Π1 (labelled): the vector current is conserved, so the crossing forces an exchange
+current in the magnetic channel only; the axial channel gets none.
+
+**The preregistered route fails, as predicted.** The second-order Baker–Campbell–Hausdorff term
+of the crossing's own logarithm, `E_L = ½Σ[L,[L,M_V]]`, `L = log(Ř⊗Ř)`, is dominated by the
+`iπ` of the eigenvalue `−1/q`: `⟨E_L⟩ = −26.3189 = −8π²/3` already at q = 1 (prediction 1) and
+`−26.106 ∓ 3.484i` at q₀, 297 times too large and of the wrong sign (prediction 2). The branch
+sign changes only the imaginary part.
+
+**A quantity reported in the preregistration, and a reading of it made after seeing it.** The
+all-orders conjugation by each chiral crossing, `Σ⟨p|X M_V X⁻¹ − M_V|p⟩`, is branch-free and
+equals 0.11738669057996615717 at q₀, the same value as P2b's `⟨E⟩` to every digit computed
+(observed, not proved). It is 0 at q = 1, so the undeformed nucleon keeps −3/2. Read as κ = 1
+(one full crossing, no free number), it gives `G_M = 1.80320`, `μ_p/μ_n = −1.45356`, which is
+**0.43 %** smaller in magnitude than CODATA (the q-CG baseline is 2.26 % larger). κ = 1 is
+33 % above the κ_req = 0.7501 that would close the row exactly.
+
+Status: κ = 1 is a **reading, not a derivation**. "Dress the magnetic operator by one full
+crossing" was not the preregistered rule (the BCH second order was), and premise Π1 is a
+physics premise with no QOU proof. The `g_A` row is untouched (−0.51 %). Nothing is wired.
+What would make it a derivation: a QOU statement that the conserved (vector) current must be
+conjugated by exactly one crossing per strand pair while the axial current is not.

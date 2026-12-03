@@ -1,0 +1,11 @@
+PASS q=1: Pi_A idempotent 
+q=1 chiral {'chiral all-orders shift': '(0.0 + 0.0j)', 'chiral eps=1': {'first_order': '(0.0 + 0.0j)', 'E_L': '(-26.31894506957162298355864 + 0.0j)', 'rel_miss_vs_needed': 'n/a'}, 'chiral eps=-1': {'first_order': '(0.0 + 0.0j)', 'E_L': '(-26.31894506957162298355864 + 0.0j)', 'rel_miss_vs_needed': 'n/a'}}
+q=1 mirror {'mirror all-orders shift': '(0.0 + 0.0j)', 'mirror eps=1': {'first_order': '(0.0 + 0.0j)', 'E_L': '(0.0 + 0.0j)', 'rel_miss_vs_needed': 'n/a'}, 'mirror eps=-1': {'first_order': '(0.0 + 0.0j)', 'E_L': '(0.0 + 0.0j)', 'rel_miss_vs_needed': 'n/a'}}
+PASS q=1: exp(log R) = R 
+PASS q0 proton: Pi_A idempotent 
+q0 proton chiral {'chiral all-orders shift': '(0.1173866905799661571740429 + 0.0j)', 'chiral eps=1': {'first_order': '(1.5874635898880640083e-62 - 9.5576877911482096346e-62j)', 'E_L': '(-26.10570205245534382934879 - 3.483532097507434563486599j)', 'rel_miss_vs_needed': '-297.483992193'}, 'chiral eps=-1': {'first_order': '(1.5874635898880640083e-62 + 9.5576877911482096346e-62j)', 'E_L': '(-26.10570205245534382934879 + 3.483532097507434563486599j)', 'rel_miss_vs_needed': '-297.483992193'}}
+q0 proton mirror {'mirror all-orders shift': '(0.0 + 0.0j)', 'mirror eps=1': {'first_order': '(0.0 + 0.0j)', 'E_L': '(-2.0995176613621332117491e-62 - 3.809608223888975225853854e-63j)', 'rel_miss_vs_needed': '-1.0'}, 'mirror eps=-1': {'first_order': '(0.0 + 0.0j)', 'E_L': '(-2.0995176613621332117491e-62 + 3.809608223888975225853854e-63j)', 'rel_miss_vs_needed': '-1.0'}}
+PASS q0 proton: exp(log R) = R 
+PASS prediction 1: Re<E_L> != 0 at q = 1 (-26.3189450695716229835586426663364030275031984193087750037689 + 0.0j)
+PASS prediction 2: Re<E_L> at q0 not within 1 % of 0.08805 -297.483992193
+6/6
