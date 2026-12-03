@@ -145,6 +145,166 @@ theorem noncross (w : List Bool) {e e' : ℕ × ℕ} (he : e ∈ pairs w) (he' :
     ¬(e.1 < e'.1 ∧ e'.1 < e.2 ∧ e.2 < e'.2) :=
   noncross_go w 0 [] (by simp) (by simp) e he e' he'
 
+/-! ### L1b, part 2: a non-crossing involution is the matching of a balanced word -/
+
+/-- A fixed-point-free involution of `[0, N)`. -/
+def IsInvol (N : ℕ) (π : ℕ → ℕ) : Prop :=
+  ∀ p < N, π p < N ∧ π p ≠ p ∧ π (π p) = p
+
+/-- No two arcs `(a, π a)`, `(b, π b)` cross. -/
+def NonCross (N : ℕ) (π : ℕ → ℕ) : Prop :=
+  ∀ a < N, ∀ b < N, a < π a → b < π b → ¬(a < b ∧ b < π a ∧ π a < π b)
+
+/-- The word of an involution: position `p` opens an arc iff its partner is later. -/
+def wordOf (N : ℕ) (π : ℕ → ℕ) : List Bool := (List.range N).map fun p => decide (p < π p)
+
+theorem wordOf_length (N : ℕ) (π : ℕ → ℕ) : (wordOf N π).length = N := by simp [wordOf]
+
+theorem wordOf_getD (N : ℕ) (π : ℕ → ℕ) {p : ℕ} (hp : p < N) :
+    (wordOf N π).getD p false = decide (p < π p) := by
+  simp [wordOf, List.getD_eq_getElem?_getD, hp]
+
+/-- The stack run of `pairsGo` on the word of a non-crossing involution. The stack holds exactly the
+positions opened before `i` whose partner is at or after `i`, in decreasing order. -/
+theorem ofInvol_go (W : List Bool) (π : ℕ → ℕ) (hI : IsInvol W.length π)
+    (hX : NonCross W.length π) (hW : ∀ p < W.length, W.getD p false = decide (p < π p)) :
+    ∀ (w : List Bool) (i : ℕ) (st : List ℕ), W.drop i = w → i ≤ W.length →
+      st.Pairwise (· > ·) → (∀ s ∈ st, s < i ∧ i ≤ π s) →
+      (∀ p < i, i ≤ π p → p ∈ st) →
+      balGo st.length w = true ∧ (∀ s ∈ st, (s, π s) ∈ pairsGo w i st []) ∧
+        (∀ p, i ≤ p → p < W.length → p < π p → (p, π p) ∈ pairsGo w i st [])
+  | [], i, st, hw, hi, _, hst, _ => by
+      have hiN : W.length ≤ i := by
+        by_contra hc; push_neg at hc
+        have : (W.drop i).length = W.length - i := List.length_drop
+        rw [hw] at this; simp at this; omega
+      have hnil : st = [] := by
+        rcases st with _ | ⟨s, st⟩
+        · rfl
+        · exfalso
+          obtain ⟨h1, h2⟩ := hst s (by simp)
+          have := (hI s (by omega)).1
+          omega
+      subst hnil
+      refine ⟨by simp [balGo], by simp, fun p hp hpN _ => by omega⟩
+  | b :: w, i, st, hw, _, hpw, hst, hcomp => by
+      obtain ⟨hb, hw', hiN⟩ := drop_cons hw
+      rw [hW i hiN] at hb
+      obtain ⟨hπN, hπne, hππ⟩ := hI i hiN
+      cases hdec : decide (i < π i)
+      · -- `i` closes the arc from `a = π i`
+        rw [hdec] at hb; subst hb
+        have hai : π i < i := by
+          have : ¬ i < π i := by simpa using hdec
+          omega
+        set a := π i with ha_def
+        have haS : a ∈ st := hcomp a hai (by rw [hππ])
+        obtain ⟨s, rest, rfl⟩ : ∃ s rest, st = s :: rest := by
+          rcases st with _ | ⟨s, rest⟩
+          · simp at haS
+          · exact ⟨s, rest, rfl⟩
+        have hpw' := List.pairwise_cons.mp hpw
+        have hsa : s = a := by
+          rcases List.mem_cons.mp haS with h | h
+          · exact h.symm
+          · exfalso
+            have has : a < s := hpw'.1 a h
+            obtain ⟨hs1, hs2⟩ := hst s (by simp)
+            have hsne : π s ≠ i := by
+              intro h'; have := congrArg π h'; rw [(hI s (by omega)).2.2] at this
+              omega
+            have hsN : s < W.length := by omega
+            have haN : a < W.length := by omega
+            exact hX a haN s hsN (by rw [hππ]; exact hai) (by omega)
+              ⟨has, by rw [hππ]; exact hs1, by rw [hππ]; omega⟩
+        subst hsa
+        simp only [pairsGo]
+        rw [acc_split]
+        have ih := ofInvol_go W π hI hX hW w (i + 1) rest hw' (by omega) hpw'.2
+          (fun s hs => by
+            obtain ⟨h1, h2⟩ := hst s (List.mem_cons_of_mem _ hs)
+            have hsa : s < π i := hpw'.1 s hs
+            refine ⟨by omega, ?_⟩
+            rcases Nat.lt_or_ge i (π s) with h | h
+            · omega
+            · exfalso
+              have : π s = i := by omega
+              have := congrArg π this; rw [(hI s (by omega)).2.2] at this; omega)
+          (fun p hp hp2 => by
+            have hpi : p ≠ i := by intro h; subst h; omega
+            have hmem := hcomp p (by omega) (by omega)
+            rcases List.mem_cons.mp hmem with h | h
+            · exfalso; subst h; rw [hππ] at hp2; omega
+            · exact h)
+        refine ⟨by simpa [balGo] using ih.1, ?_, ?_⟩
+        · intro s hs
+          rcases List.mem_cons.mp hs with h | h
+          · subst h; rw [hππ]; simp
+          · exact List.mem_append_left _ (ih.2.1 s h)
+        · intro p hp hpN hpp
+          have : p ≠ i := by intro h; subst h; omega
+          exact List.mem_append_left _ (ih.2.2 p (by omega) hpN hpp)
+      · -- `i` opens an arc
+        rw [hdec] at hb; subst hb
+        have hlt : i < π i := by simpa using hdec
+        simp only [pairsGo]
+        have ih := ofInvol_go W π hI hX hW w (i + 1) (i :: st) hw' (by omega)
+          (List.Pairwise.cons (fun a ha => (hst a ha).1) hpw)
+          (fun s hs => by
+            rcases List.mem_cons.mp hs with h | h
+            · subst h; omega
+            · obtain ⟨h1, h2⟩ := hst s h
+              refine ⟨by omega, ?_⟩
+              rcases Nat.lt_or_ge i (π s) with h' | h'
+              · omega
+              · exfalso
+                have : π s = i := by omega
+                have := congrArg π this; rw [(hI s (by omega)).2.2] at this; omega)
+          (fun p hp hp2 => by
+            rcases Nat.lt_or_ge p i with h | h
+            · exact List.mem_cons_of_mem _ (hcomp p h (by omega))
+            · have : p = i := by omega
+              subst this; simp)
+        refine ⟨by simpa [balGo] using ih.1, fun s hs => ih.2.1 s (List.mem_cons_of_mem _ hs), ?_⟩
+        intro p hp hpN hpp
+        rcases Nat.lt_or_ge i p with h | h
+        · exact ih.2.2 p (by omega) hpN hpp
+        · have : p = i := by omega
+          subst this; exact ih.2.1 p (by simp)
+
+/-- L1b (converse): the word of a fixed-point-free non-crossing involution of `[0, N)` is balanced,
+and its `partner` map recovers the involution. -/
+theorem ofInvol (N : ℕ) (π : ℕ → ℕ) (hI : IsInvol N π) (hX : NonCross N π) :
+    balanced (wordOf N π) = true ∧ ∀ p < N, partner (wordOf N π) p = π p := by
+  have hL := wordOf_length N π
+  have hI' : IsInvol (wordOf N π).length π := by rw [hL]; exact hI
+  have hX' : NonCross (wordOf N π).length π := by rw [hL]; exact hX
+  have hW : ∀ p < (wordOf N π).length, (wordOf N π).getD p false = decide (p < π p) := by
+    intro p hp; rw [hL] at hp; exact wordOf_getD N π hp
+  obtain ⟨hbal, -, hmem⟩ := ofInvol_go (wordOf N π) π hI' hX' hW (wordOf N π) 0 [] (by simp)
+    (by omega) (by simp) (by simp) (by simp)
+  refine ⟨by simpa [balanced] using hbal, fun p hp => ?_⟩
+  obtain ⟨hπN, hπne, hππ⟩ := hI p hp
+  rcases Nat.lt_or_ge p (π p) with h | h
+  · exact partner_fst _ (e := (p, π p)) (hmem p (by omega) (by omega) h)
+  · have hq : π p < π (π p) := by rw [hππ]; omega
+    have := partner_snd _ (e := (π p, π (π p))) (hmem (π p) (by omega) (by omega) hq)
+    simpa [hππ] using this
+
+/-- A balanced word is the word of its own `partner` involution. -/
+theorem wordOf_partner (w : List Bool) (hb : balanced w = true) :
+    wordOf w.length (partner w) = w := by
+  apply List.ext_getElem (by simp [wordOf])
+  intro p h1 h2
+  simp only [wordOf, List.getElem_map, List.getElem_range]
+  obtain ⟨e, he, hp⟩ := covered w hb h2
+  have s := wsound w e he
+  have hget : ∀ q (hq : q < w.length), w[q] = w.getD q false := fun q hq => by
+    simp [List.getD_eq_getElem?_getD, hq]
+  rcases hp with rfl | rfl
+  · rw [partner_fst w he, hget _ h2, s.2.2.1]; simp [s.1]
+  · rw [partner_snd w he, hget _ h2, s.2.2.2]; simp; omega
+
 end Assoc
 
 end RTL
