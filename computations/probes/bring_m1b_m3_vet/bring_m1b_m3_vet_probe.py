@@ -320,4 +320,7 @@ print(json.dumps(out, indent=1))
 here = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(here, "bring_m1b_m3_vet_probe.witness.json"), "w") as fh:
     json.dump({"producer": "computations/probes/bring_m1b_m3_vet/bring_m1b_m3_vet_probe.py",
-               "arithmetic": "exact (int, Fraction)", "results": out}, fh, indent=1)
+               "arithmetic": "exact (int, Fraction)",
+               "q0Anchor": "independent",
+               "q0AnchorReason": "pure combinatorics over S5 and the Bring cell complex; reads no q0",
+               "results": out}, fh, indent=1)
