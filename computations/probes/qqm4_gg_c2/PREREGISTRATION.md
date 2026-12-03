@@ -76,3 +76,14 @@ involution) and its reverse σ₁σ₀ ⊔ 1. Predictions:
 - A2: c₂(σ₀σ₁) = −c₂(σ₁σ₀);
 - A3: at least one of them is nonzero (if both are 0 the commutator reading is wrong
   or c ± c⁻¹ pairs trivially here, and that is reported).
+
+## Addendum B (written after run 2, before run 3)
+
+Run 2 (`run2.out.txt`): A1 and A2 pass, **A3 fails**: c₂ = 0 for every split word tested,
+3-cycles included. So the commutator reading does not explain the zero (A2 passed only as
+0 = −0). Every word tried so far lies in H₃(0,1,2) ⊗ H₃(3,4,5), the nucleon-split
+subalgebra. Hypothesis B: the zero is a property of that subalgebra, not of H₆.
+
+**Test:** words containing σ₂ (the letter that crosses between the two nucleons):
+σ₂, σ₂σ₃, σ₃σ₂, σ₁σ₂σ₃. Prediction B1: c₀ = c₁ = 0 (unchanged). Prediction B2: c₂ ≠ 0 for
+at least one of them. If B2 fails, c₂ = 0 on all of H₆ tested and the mechanism is open.
