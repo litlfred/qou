@@ -145,5 +145,54 @@
    ]
   },
   "note": "R2 x m_e was seen while drafting the preregistration (post hoc). Lambda = m_e has no anchor-state derivation (needs L(Z_X) = -1). Reading only."
+ },
+ "round8": {
+  "preregistration": "docs/audits/2026-12-03-c9-lambda-round8-r2-anchor-preregistration.md",
+  "electron_weight_traces": {
+   "0": "1.36755183695138518796672402991",
+   "1": "1.36755183695138518796672402991",
+   "2": "1.36755183695138518796672402991",
+   "3": "1.36755183695138518796672402991"
+  },
+  "needed_Z_X": "0.357430535208133283009310172165",
+  "anchors": {
+   "A1_sector_u1_normalised": {
+    "Z": "0.45585061231712839598890800997",
+    "Lambda_over_me": "1.27292841995809879887869987982",
+    "Q_beta_MeV": "1.0245494184291234766",
+    "rel_err_pct": "30.960689"
+   },
+   "A1_check_u2": {
+    "Z": "0.45585061231712839598890800997",
+    "Lambda_over_me": "1.27292841995809879887869987982",
+    "Q_beta_MeV": "1.0245494184291234766",
+    "rel_err_pct": "30.960689"
+   },
+   "A2_normalised_quantum_trace_K": {
+    "Z": "0.691166478358444526147719530979",
+    "Lambda_over_me": "2.70727902560515221168602111787",
+    "Q_beta_MeV": "2.1790236652116122074",
+    "rel_err_pct": "178.52872"
+   },
+   "A2_check_K_inverse": {
+    "Z": "0.691166478358444526147719530979",
+    "Lambda_over_me": "2.70727902560515221168602111787",
+    "Q_beta_MeV": "2.1790236652116122074",
+    "rel_err_pct": "178.52872"
+   },
+   "tau_e_convention_D_for_reference": {
+    "Z": "0.691166478358444526147719530979",
+    "Lambda_over_me": "2.70727902560515221168602111787",
+    "Q_beta_MeV": "2.1790236652116122074",
+    "rel_err_pct": "178.52872"
+   },
+   "POSTHOC_t_Omega_neutral_lepton_sector": {
+    "Z": "0.372890016708989335633098924097",
+    "Lambda_over_me": "1.01371375877407356763283557963",
+    "Q_beta_MeV": "0.81591378252028154668",
+    "rel_err_pct": "4.2923153"
+   }
+  },
+  "note": "Principled: A1 and A2. t_Omega anchor was seen while drafting (post hoc). Reading only."
  }
 }

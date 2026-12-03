@@ -95,4 +95,17 @@ theorem kWeight_unique (w : ℕ → ℕ → Rˣ) (q : Rˣ) (h0 : w 0 0 = 1)
   rw [two_mul, pow_add, pow_add]
   group
 
+/-! ## Round 8: an anchor under R2
+
+Preregistration: `docs/audits/2026-12-03-c9-lambda-round8-r2-anchor-preregistration.md`.
+Under R2 the release is `Λ·(L t_L − L t_Ω)`. With an anchor `m_e = −Λ·L Z_X` the scale drops
+out: `Q·L Z_X = −m_e·(L t_L − L t_Ω)`. So the anchor state alone decides `Q_β/m_e`. -/
+
+theorem r2_anchor_release_ratio (L : UnitLog R K) (Λ me Q : K) (tL tΩ ZX : Rˣ)
+    (hanchor : me = kmsEnergy L Λ ZX) (hQ : Q = Λ * (L tL - L tΩ)) :
+    Q * L ZX = -(me * (L tL - L tΩ)) := by
+  subst hanchor hQ
+  unfold kmsEnergy
+  ring
+
 end QOU.Nuclear.NineStrandReleaseRule
