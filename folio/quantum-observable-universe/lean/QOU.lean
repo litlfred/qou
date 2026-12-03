@@ -68,6 +68,7 @@ import QCalculus.HabiroDoubleTwist
 import QCalculus.HabiroColoredJones
 import QCalculus.HabiroTrefoil
 import QCalculus.HabiroTrefoilUniversal
+import QOU.Observations.FigureEightKashaevOscillation
 import QOU.Core.TarskiSignUnbounded
 import QOU.Core.TarskiSignBernstein
 import QOU.Core.TarskiSignKashaevGen2
