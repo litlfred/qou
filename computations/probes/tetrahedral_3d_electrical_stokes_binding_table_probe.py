@@ -271,7 +271,25 @@ def compute_k2_slot1_invariants_85dps(q: mp.mpf) -> dict[str, mp.mpf]:
     b1_p2_weight_pn = two * m1_nuc_weight - eval_word_m1(6, w_p2_chain, weight_w0)
     b1_p2_weight_like = two * m1_nuc_weight - eval_word_m1(6, w_p2_chain, weight_w2)
 
+    # Level-consistent zero point (strand-level audit, PR #10984, owner choice B):
+    # the slot-1 functional is not additive, so two nucleons with NO bond letters on the
+    # same 6 strands already give a nonzero "binding". Measure B against that bond-free
+    # word (split union), i.e. B_bond = m1(split) - m1(bonded).
+    w_split = [(0, 1), (1, -1)] * 3 + [(3, 1), (4, -1)] * 3
+    m1_split_markov = eval_word_m1(6, w_split, markov_fn)
+    m1_split_w0 = eval_word_m1(6, w_split, weight_w0)
+    m1_split_w2 = eval_word_m1(6, w_split, weight_w2)
+    b1_k2_markov_bond = m1_split_markov - eval_word_m1(6, w_k2_appended, markov_fn)
+    b1_p2_pn_bond = m1_split_w0 - eval_word_m1(6, w_p2_chain, weight_w0)
+    b1_p2_like_bond = m1_split_w2 - eval_word_m1(6, w_p2_chain, weight_w2)
+
     return {
+        "m1_nuc_markov": m1_nuc_markov,
+        "b1_k2_markov_bond": b1_k2_markov_bond,
+        "b1_k2_split_zero_point_markov": two * m1_nuc_markov - m1_split_markov,
+        "b1_p2_pn_bond": b1_p2_pn_bond,
+        "b1_p2_like_bond": b1_p2_like_bond,
+        "w_like_over_pn_bond": b1_p2_like_bond / b1_p2_pn_bond,
         "b1_k2_markov": b1_k2_markov,
         "b1_k2_weight_pn": b1_k2_weight_pn,
         "b1_p2_weight_pn": b1_p2_weight_pn,
@@ -513,8 +531,15 @@ def eval_nuclide_3d(
     eta_tv: mp.mpf,
     e_coul_beta: mp.mpf,
     e_coul_cas: mp.mpf,
+    fullword_ratio: dict[int, mp.mpf] | None = None,
 ) -> dict[str, mp.mpf | int]:
-    """Evaluate zero-fit 3D q-tetrahedral electrical-Stokes + hinge - 3D Coulomb binding."""
+    """Evaluate zero-fit 3D q-tetrahedral electrical-Stokes + hinge - 3D Coulomb binding.
+
+    If `fullword_ratio` has an entry for this A (A = 3, 4), the strong part is the
+    full 3A-strand word's bond-only slot-1 Markov binding, B(K_A)/B(K_2) x b_pair,
+    instead of the graph's edge + face + tetrahedron + hinge sum. The Markov arm is
+    isospin-blind in Cell G, so it is the same for every (Z, N) with that A.
+    """
     a_val = comp["A"]
     is_p = assign_wigner_isospin(comp, z_val)
 
@@ -572,6 +597,12 @@ def eval_nuclide_3d(
         )
 
     b_strong = e_sum + f_sum + t_sum + h_sum
+    b_strong_no_hinge = e_sum + f_sum + t_sum
+    strong_source = "graph"
+    if fullword_ratio is not None and a_val in fullword_ratio:
+        b_strong = fullword_ratio[a_val] * b_pair
+        b_strong_no_hinge = b_strong
+        strong_source = f"full {3 * a_val}-strand word (Markov arm, bond-only)"
     coul_beta = e_coul_beta * coul_geom
     coul_cas = e_coul_cas * coul_geom
     return {
@@ -589,7 +620,8 @@ def eval_nuclide_3d(
         "coul_cas_MeV": coul_cas,
         "b_pred_beta_MeV": b_strong - coul_beta,
         "b_pred_cas_MeV": b_strong - coul_cas,
-        "b_pred_no_hinge_beta_MeV": (e_sum + f_sum + t_sum) - coul_beta,
+        "b_pred_no_hinge_beta_MeV": b_strong_no_hinge - coul_beta,
+        "strong_source": strong_source,
     }
 
 
@@ -715,6 +747,14 @@ def median_mp(xs: list[mp.mpf]) -> mp.mpf:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="skip writing witness JSON")
+    ap.add_argument(
+        "--fullword-a34",
+        action="store_true",
+        help=(
+            "comparison arm: score A = 3, 4 with the full 9/12-strand word instead of the graph "
+            "(owner ruled against scoring this, 2026-12-03: it mixes levels across the A = 4/5 seam)"
+        ),
+    )
     args = ap.parse_args()
 
     t0 = time.monotonic()
@@ -738,8 +778,52 @@ def main() -> int:
 
     slot1 = compute_k2_slot1_invariants_85dps(q0)
     b1_k2_markov = slot1["b1_k2_markov"]
-    w_like_ratio = slot1["w_like_over_pn"]
-    b_pair_mev = me_mev * q_m1_lin * b1_k2_markov
+    # Level-consistent zero point (PR #10984): the pair scale and the like/pn ratio are
+    # measured against the bond-free 6-strand word, not against 2 x (3-strand nucleon).
+    b1_k2_markov_bond = slot1["b1_k2_markov_bond"]
+    w_like_ratio = slot1["w_like_over_pn_bond"]
+    b_pair_mev = me_mev * q_m1_lin * b1_k2_markov_bond
+    b_pair_mev_old_zero_point = me_mev * q_m1_lin * b1_k2_markov
+    w_like_ratio_old_zero_point = slot1["w_like_over_pn"]
+
+    # Full 9/12-strand word for A = 3, 4 (owner choice B). Bond-only slot-1 Markov values
+    # B(K_A) = m1(split union) - m1(K_A) are read from the k4-colour-tower-slots witness
+    # (Cell G, k = 1); its 2H entry must equal this probe's b1_k2_markov_bond.
+    w_k4 = json.loads(
+        (
+            REPO / "computations" / "probes" / "k4_colour_tower_slots_k2"
+            / "k4-colour-tower-slots-k2.witness.json"
+        ).read_text(encoding="utf-8"),
+        parse_float=str,
+    )
+
+    def _k4_bond(nuc: str, graph: str, route: str, variant: str) -> mp.mpf:
+        r = next(
+            x for x in w_k4["data"]["slot_and_tower_results"]
+            if x["nuclide"] == nuc and x["graph"] == graph and x["route"] == route
+            and x["variant"] == variant and x["cell"] == "G"
+        )
+        return mp.mpf(r["per_slot"]["1"]["markov"]["B_k_split_union_dimless"])
+
+    k2_bond_k4w = _k4_bond("2H", "K_2", "single pair", "-")
+    diff_k2_bond_k4w = abs(b1_k2_markov_bond - k2_bond_k4w)
+    fullword_ratio = {
+        3: _k4_bond("3H", "K_3", "all pairs", "over") / k2_bond_k4w,
+        4: _k4_bond("4He", "K_4", "D+D pairing a", "over") / k2_bond_k4w,
+    }
+    fullword_ratio_spread = {
+        "A3_K3_over": fullword_ratio[3],
+        "A3_K3_under": _k4_bond("3H", "K_3", "all pairs", "under") / k2_bond_k4w,
+        "A4_K4_DD_over": fullword_ratio[4],
+        "A4_K4_DD_under": _k4_bond("4He", "K_4", "D+D pairing a", "under") / k2_bond_k4w,
+        "A4_K4_3H_plus_p_over": _k4_bond("4He", "K_4", "3H+p", "over") / k2_bond_k4w,
+    }
+    # Owner ruling 2026-12-03 (card on PR #10984): score with the zero point only; the
+    # full-word A = 3, 4 values are a diagnostic, because Q_alpha and fusion would subtract
+    # a full-word 4He from graph-weight nuclei (0 of 1051 alpha decays exothermic).
+    fullword_diag_ratio = dict(fullword_ratio)
+    if not args.fullword_a34:
+        fullword_ratio = {}
 
     # Cross-check direct 85-dps quantum-6j invariants against `#10804` witness
     w_10804 = json.loads(
@@ -872,6 +956,7 @@ def main() -> int:
                 eta_tv,
                 e_coul_beta_mev,
                 e_coul_cas_mev,
+                fullword_ratio=fullword_ratio,
             )
 
     def b3d_beta_of(z_i: int, n_i: int) -> mp.mpf:
@@ -1320,6 +1405,7 @@ def main() -> int:
         eta_tv,
         e_coul_beta_mev,
         e_coul_cas_mev,
+        fullword_ratio=fullword_ratio,
     )["b_pred_beta_MeV"]
     b2_1d_ref = mp.mpf(str(mt_by_zn[(1, 1)]["B_pred_MeV"]))
 
@@ -1340,6 +1426,7 @@ def main() -> int:
             eta_tv,
             e_coul_beta_mev,
             e_coul_cas_mev,
+            fullword_ratio=fullword_ratio,
         )
         kirch_ratio = eval_kirchhoff_cushion_ratio(
             comp, z_i, w_like_ratio, alpha_sm, beta_sm
@@ -1521,8 +1608,24 @@ def main() -> int:
             "M1_linear_q_inv": fmt(m1_lin),
             "q0_times_M1_linear": fmt(q_m1_lin),
             "B1_K2_markov_dimless": fmt(b1_k2_markov),
+            "B1_K2_markov_bond_only_dimless": fmt(b1_k2_markov_bond),
+            "B1_K2_split_union_zero_point_markov": fmt(slot1["b1_k2_split_zero_point_markov"]),
             "w_like_over_w_pn_slot1": fmt(w_like_ratio),
+            "w_like_over_w_pn_slot1_old_zero_point": fmt(w_like_ratio_old_zero_point),
             "b_pair_me_q0_MeV": fmt(b_pair_mev),
+            "b_pair_me_q0_MeV_old_zero_point": fmt(b_pair_mev_old_zero_point),
+            "zero_point_convention": (
+                "level-consistent (PR #10984): B measured against the same 3A strands with no bond "
+                "letters (split union), not against A x (3-strand nucleon)"
+            ),
+            "A3_A4_strong_source": (
+                "graph weights (edge + face rho_Q1 + tetrahedron rho_Q1^2 + hinge) for every A; the full "
+                "9/12-strand word values are recorded under fullword_a34_diagnostic and are not scored "
+                "(owner ruling 2026-12-03, PR #10984)"
+                if not args.fullword_a34
+                else "COMPARISON ARM: full 9/12-strand word at A = 3, 4, graph weights at A >= 5"
+            ),
+            "fullword_bond_ratio_over_K2": {k: fmt(v) for k, v in fullword_ratio_spread.items()},
             "rho_Q1_kenyon_qtet": fmt(rho_q1),
             "eta_TV_hinge_gluing": fmt(eta_tv),
             "alpha_em_inv_form_B": fmt(one / alpha_em),
@@ -1537,6 +1640,38 @@ def main() -> int:
             "tait_cushion_D_inf": fmt(alpha_sm / beta_sm),
             "legacy_1d_alpha_qclt_MeV": fmt(alpha_qclt),
             "legacy_1d_f_like_ruled": fmt(f_like_ruled),
+        },
+    )
+    fullword_diag = {}
+    for lab, z_i, n_i in (("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)):
+        a_i = z_i + n_i
+        r_fw = eval_nuclide_3d(
+            comp_by_a[a_i], z_i, b_pair_mev, w_like_ratio, rho_q1, eta_tv,
+            e_coul_beta_mev, e_coul_cas_mev, fullword_ratio=fullword_diag_ratio,
+        )
+        r_gr = eval_nuclide_3d(
+            comp_by_a[a_i], z_i, b_pair_mev, w_like_ratio, rho_q1, eta_tv,
+            e_coul_beta_mev, e_coul_cas_mev,
+        )
+        b_exp_i = mp.mpf(str(ame_by_zn[(z_i, n_i)]["binding_energy_total_keV"])) / thousand
+        fullword_diag[lab] = {
+            "fullword_strong_over_b_pair": fmt(fullword_diag_ratio[a_i]),
+            "fullword_B_beta_MeV": fmt(r_fw["b_pred_beta_MeV"]),
+            "fullword_rel_err_vs_AME": fmt(r_fw["b_pred_beta_MeV"] / b_exp_i - one),
+            "graph_B_beta_MeV": fmt(r_gr["b_pred_beta_MeV"]),
+            "graph_rel_err_vs_AME": fmt(r_gr["b_pred_beta_MeV"] / b_exp_i - one),
+            "graph_strong_over_b_pair": fmt(r_gr["b_strong_MeV"] / b_pair_mev),
+        }
+    wb.add_data(
+        "fullword_a34_diagnostic",
+        {
+            "status": "DIAGNOSTIC, NOT SCORED (owner ruling 2026-12-03, PR #10984)",
+            "source": "k4-colour-tower-slots-k2.witness.json, Cell G, k = 1, Markov arm, bond-only (split union)",
+            "why_not_scored": (
+                "Q_alpha and fusion Q-values subtract B(4He) from graph-weight nuclei; scoring the full-word "
+                "4He mixes levels across the A = 4/5 seam (0 of 1051 alpha decays exothermic vs 233)"
+            ),
+            "nuclides": fullword_diag,
         },
     )
     wb.add_data("ame2020_band_comparison_2542", band_summary)
@@ -1571,6 +1706,13 @@ def main() -> int:
         expected="0",
         tolerance="1e-22",
         source="85-dps quantum-6j K_2 B1_dimensionless vs whole-nucleus-weight-state.witness.json",
+    )
+    wb.add_assertion(
+        "k2_bond_only_matches_k4_colour_tower_witness",
+        computed=fmt(diff_k2_bond_k4w, 15),
+        expected="0",
+        tolerance="1e-20",
+        source="this probe's m1(split) - m1(K_2) vs k4-colour-tower-slots-k2 2H B_k_split_union_dimless (k=1, Cell G)",
     )
     wb.add_assertion(
         "cholesky_kirchhoff_matches_cushion_dropOne_K3_K4",

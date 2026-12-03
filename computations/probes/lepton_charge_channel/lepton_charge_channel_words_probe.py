@@ -7,6 +7,11 @@ Convention-D trace: y_lambda = dim_q W_lambda / [2]^n, W_lambda the U_q(gl2) irr
 """
 import json, itertools
 import sympy as sp
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
+import _path_bridge  # noqa: E402, F401
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 q = sp.symbols('q', positive=True)
 qint = lambda d: sp.simplify((q**d - q**-d) / (q - 1/q))
@@ -124,6 +129,9 @@ check("P2_electron_n4_V01_F2_nonzero", not isz(res["n4_electron_photon01"]["V"][
 p3 = all(not isz(v["F2"]) for key, r in res.items() for cn, v in r.items() if cn != "V")
 check("P3_single_letters_always_noncentral", p3)
 
-json.dump({"q0Anchor": "independent", "q0AnchorReason": "symbolic q only; reads no numeric q0", "preregistration": "PREREGISTRATION_B_more_words.md", "results": res, "checks": checks},
-          open("lepton-charge-channel-words.witness.json", "w"), indent=1, default=str)
+atomic_write_json("lepton-charge-channel-words.witness.json",
+                  {"preregistration": "PREREGISTRATION_B_more_words.md", "results": res, "checks": checks,
+                   "q0Anchor": "independent",
+                   "q0AnchorReason": "exact in Q(q) with q symbolic; evaluated only at q = 1; never reads q0"},
+                  indent=1, ensure_ascii=True)
 print(f"{sum(c['pass'] for c in checks)}/{len(checks)} (a FAIL on a P-check is a recorded outcome)")

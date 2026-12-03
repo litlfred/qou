@@ -312,3 +312,45 @@ computation.)
 exchange-current terms of 13.1.5; (b) a vector/axial distinction on strands, which is the
 QOU counterpart of the relativistic lower components. Of all the interactions above, only
 (b) can separate the magnetic row from the axial row, so only (b) can address the 5.2 % gap.
+## 14. Test G: edge changes of the dictionary (`PREREGISTRATION_G_axial_edge.md`)
+
+Producer `axial_edge_probe.py`, output `result_G.txt`, witness `axial-edge.witness.json`
+(exact sympy, q = 1 and q^{1/2} = 21/20). **27/27 checks pass; the predicted negative held.**
+
+- The axial operator `Σσ_zτ_3` and the isovector magnetic operator `M_V` are the same matrix.
+- Each edge change C1–C5 of #10957, applied to the first crossing of the chiral and mirror
+  nucleon actions, moves `⟨A⟩` and `⟨M_V⟩` on `p` by exactly the same amount. (C5 is not
+  invertible and is used as a compression `X O X`, so its shift is large; it is still equal.)
+- Single-crossing mirror-odd part = `(h/2)·I`; joint spin⊗isospin odd part =
+  `(h/2)(1⊗Ř + Ř⁻¹⊗1)`, both exact. On `p` the joint odd part has expectation **0** at both q.
+
+So no edge change and no mirror grading separates the g_A row from the magnetic ratio on three
+strands. This is a scope-(a) negative about the three-strand one-body operators.
+
+## 15. Provisional definitions H (`PREREGISTRATION_H_provisional_channel_split.md`)
+
+Producer `channel_split_probe.py`, output `result_H.txt`, witness `channel-split.witness.json`
+(proton pin, 50 digits; and q = 1). Lean: `QOU/StandardModel/NucleonExchangeCurrent.lean`
+(lean-direct exit 0, `-DautoImplicit=false`, no `sorry`). All three predictions held.
+
+Labelled alternatives:
+
+| label | definition | status |
+|---|---|---|
+| P1a | V = mirror-even, A = mirror-odd | excluded (test G: odd part is 0 on `p`) |
+| P1b | A through the chiral action, V through the mirror action | excluded (test E: `g_A` −53 %) |
+| P1c | axial = `G·d`, vector = `G` (already in the corpus) | stands; no free parameter; leaves the 5.2 % gap |
+| P2a | magnetic only: `M_V + κ W`, `W = Σ_{i≠j}σ_z^iτ_3^j` | **not independent**: on `p`, `⟨W⟩ = 1 − ⟨M_V⟩` (−0.68581 at q₀), so it is a rescaling; needs κ = −0.12839 |
+| P2b | magnetic only: `M_V + κ E`, `E = ½Σ[X,[X,M_V]]` over the chiral crossings | `⟨E⟩ = 0.117387` at q₀ (0 at q = 1), isoscalar part 0; needs **κ = 0.750093** |
+
+**κ is a free parameter.** The derivation attempt failed: none of the four candidates fixed in
+advance (`h²/4`, `h/2`, `1 − d`, `(q−1)²`) is within 1 % (closest for P2b: `1 − d`, −67 %).
+
+Post-hoc observation, labelled as such: the required P2b value 0.750093 is 0.012 % from `3/4`
+and 0.35 % from `d = [3]_q/[2]_q^2 = 0.752702`. Neither was in the fixed list. Matching a
+number after seeing it is selection against the target, so neither is adopted, and the row is
+not wired. A κ would count only if it came from a derivation of the crossing Hamiltonian's
+strength made without the target.
+
+What would close the rows: P2b with a **derived** κ ≈ 0.750 closes `μ_p/μ_n`; `g_A` keeps its
+own −0.51 % (P2 does not touch the axial channel).

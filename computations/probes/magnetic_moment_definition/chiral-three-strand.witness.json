@@ -1,6 +1,4 @@
 {
- "q0Anchor": "proton",
- "q0AnchorReason": "evaluates the chiral projection at the proton pin (Q_50_DIGIT_STR); q = 1 and 21/20 rows are exact",
  "preregistration": "PREREGISTRATION_E_chiral_three_strand.md",
  "results": {
   "q=1": {
@@ -157,5 +155,7 @@
    "pass": true,
    "detail": ""
   }
- ]
+ ],
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

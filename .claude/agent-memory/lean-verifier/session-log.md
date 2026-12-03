@@ -587,6 +587,9 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
   on field division, so use `norm_num [h2, h4]` + `rw [h4, div_zero]`). Fixing it needs `[CharZero K]`, which is a statement change.
 - STABLE: `#print axioms` on a scratch copy works with `ELAN_TOOLCHAIN=leanprover/lean4:v4.24.0` from a scratchpad cwd.
 
+## 2026-12-03 — fresh container, no elan (GammaGammaBondTraceOrder verify)
+- STABLE: GitHub release asset for v4.24.0 reachable (460 MB); `zstd` absent and apt failed, `pip install zstandard` + python `copy_stream | tar -x` works. Throwaway-repo fetch of cache head `7c61a1b` 2m06s; streamed extract (no tarball) 56 s, 3697 mathlib oleans at root.
+- TRAP: `simp [V, S0, S1, Matrix.mul_apply, ...]` on a product of `!![..]` literals rewrites to `vecMul` (`![a,b] ᵥ* M`) and stalls. Fix: `rw [Matrix.trace_fin_two]`/`det_fin_two`, then `simp only [V, Matrix.mul_apply, Fin.sum_univ_two]` BEFORE unfolding the literals, then `simp [defs]; field_simp; ring`.
 ## 2026-12-03 — fresh container, NucleonMagneticMoment.lean (branch claude/project-thread-e35kzd)
 
 - STABLE: no elan, no `zstd`, no apt. Toolchain = GitHub release `lean-4.24.0-linux.tar.zst`

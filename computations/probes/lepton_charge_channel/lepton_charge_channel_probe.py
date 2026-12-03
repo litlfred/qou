@@ -8,6 +8,12 @@ Photon: 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. Electron: e = s0 s1 s0.
 """
 import json, sys
 import sympy as sp
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
+import _path_bridge  # noqa: E402, F401
+from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 q = sp.symbols('q', positive=True)
 S = lambda x: sp.factor(sp.simplify(x))
@@ -112,13 +118,11 @@ out["post_registration_commutes_with_e"] = post
 print("commutes with e (post-registration):", post)
 
 # orientation only (not a conclusion): value at proton pin
-import os as _os
-sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../../../tools/qou-substrate/python"))
-from qou_substrate.constants import Q_50_DIGIT_STR
-q0 = sp.Rational(Q_50_DIGIT_STR)  # proton pin, 50 digits
+q0 = sp.Rational(Q_50_DIGIT_STR)  # proton pin, package constant
 out["orientation_at_proton_q0_not_compared"] = {n: str(sp.N(sp.sympify(r["a"]).subs(q, q0), 15)) for n, r in res.items() if r["a"] != "None"}
 out["checks"] = [{"name": n, "pass": ok, "detail": d} for n, ok, d in checks]
 out["q0Anchor"] = "proton"
-out["q0AnchorReason"] = "orientation values evaluated at the proton pin Q_50_DIGIT_STR (reported, not compared)"
-json.dump(out, open("lepton-charge-channel.witness.json", "w"), indent=1, default=str)
+out["q0Value"] = Q_50_DIGIT_STR
+out["q0AnchorReason"] = "q0 is read only for the labelled orientation values at the proton pin; the checks are exact in Q(q)"
+atomic_write_json("lepton-charge-channel.witness.json", out, indent=1, ensure_ascii=True)
 print(f"{sum(ok for _, ok, _ in checks)}/{len(checks)} checks pass (FAIL on a prediction is a recorded outcome)")

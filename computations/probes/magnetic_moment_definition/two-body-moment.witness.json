@@ -1,6 +1,4 @@
 {
- "q0Anchor": "independent",
- "q0AnchorReason": "exact sympy at q^(1/2) = 21/20 only; reads no numeric q0",
  "preregistration": "PREREGISTRATION_D_two_body.md",
  "q_half": "21/20",
  "S_one_body": "1",
@@ -177,5 +175,7 @@
    "pass": true,
    "detail": ""
   }
- ]
+ ],
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact over Q at the test point q^(1/2) = 21/20; never reads q0"
 }

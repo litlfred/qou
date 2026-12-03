@@ -1,6 +1,4 @@
 {
- "q0Anchor": "independent",
- "q0AnchorReason": "symbolic q only; reads no numeric q0",
  "preregistration": "PREREGISTRATION_B_more_words.md",
  "results": {
   "n3_electron_photon01": {
@@ -297,5 +295,7 @@
    "pass": true,
    "detail": ""
   }
- ]
+ ],
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact in Q(q) with q symbolic; evaluated only at q = 1; never reads q0"
 }
