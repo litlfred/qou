@@ -4,7 +4,14 @@ title: 'Probe: does one B3(C) radiative factor tighten Ft and tau_n together (no
 status: todo
 type: task
 created_at: 2026-12-02T22:31:12Z
-updated_at: 2026-12-02T22:31:12Z
+updated_at: 2026-12-03T03:20:00Z
 ---
 
 Item 3 of the 2026-12-02 map. Main: g_A -1.64%, |V_ud| +0.55%, tau_n(f_C) +5.85%. Checked: g_A alone gives (1+3*1.2754^2)/(1+3*1.2545^2) = 1.028 (the +2.8% is right), but |V_ud|^2 is +1.10% high, which shortens tau_n, so about 4% stays unexplained; the paste's split ignored that sign. Importing Sirlin's Delta_R ~ 2.4% is an imported empirical term and is fitting. Only a factor derived from the corpus B3(C) photon dressing qualifies. First step: find whether any Delta_R is already in the Ft and tau_n producers.
+
+## 2026-12-03 result (thread "Derive radiative factor from B3(C)", main 67b94c613)
+
+- No Delta_R exists in the tau_n producer (`weak_kms_passivity_couplings_and_tau_n_probe.py`); there is no Ft producer.
+- Diagnostic, using the imported outer delta_R' = 1.49% for tau_n only (NOT for any proof): the inner factor X needed with model g_A and model V_ud is 4.30% (tau_n) vs 1.34% (Ft). With PDG g_A it is 1.49% vs 1.34%. So one factor fits both only if g_A is fixed; it is ~1.4%, not 2.4%, because |V_ud| +0.55% already supplies ~1.1%.
+- No B3(C) weak-vertex factor is derived anywhere on main (`c2^Bloch` is the alpha_EM two-loop term). Not hunted, to avoid fitting.
+- g_A, OPEN (owner chose "record as open", 2026-12-03): from 4[3]_q - 3[2]_q^2 = h^2, g_A^(0) = (5/3)[3]_q/[2]_q^2 = 5/4 + 5h^2/(12[2]_q^2) = 1.25 + 0.004504 at q0. PDG 1.2754 is 0.0254 above 5/4; the deformation supplies 0.0045 (5.6x short). A q-correction of this shape cannot close it; a new structural axial ingredient is needed, none derived in the corpus.
