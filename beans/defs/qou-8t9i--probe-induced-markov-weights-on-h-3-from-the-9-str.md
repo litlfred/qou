@@ -27,3 +27,5 @@ Lean `QBetaChiralityMarkovGap.lean` (sorry-free): for a Markov trace on H₃, (q
 
 ## 2026-12-03 — four routes (owner: "try all options"), PR #11145
 Preregistered. Route 1: no corpus scale (8 listed) or admissible γγ element supplies ×1.76. Route 2: Lean QBetaIsospinHalfBlind — a trace on the isospin-½ (2,1) block gives τ(Δ_S) = 0, so label C needs a new Δ. Route 3: cJ/2 +0.33/+1.32 %, non-Markov, not n↔p. Route 4 (reading): Fermi ±3.4 %, worsens best candidate. y₃ not derived; qou-99qc stays open.
+
+2026-12-03 23:10Z: label B as decay channel tested (PR #11150). Not derived: the weak vertex changes the round trip (4(q^4+1)/(q^4+q^2+1)^2, -19.4 %); in C-lep J4 does not commute with the n/p projector; the model own n<->p round trip is (q^2+1)/(q^4+q^2+1) (-33.1 %) or 2/3 (-25.0 %). Class LabelBDecayChannel, no instance.
