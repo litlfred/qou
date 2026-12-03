@@ -24,6 +24,7 @@ import sys
 from itertools import combinations
 
 import mpmath as mp
+from qou_substrate.witness import atomic_write_json
 import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as spla
@@ -275,9 +276,7 @@ def main() -> int:
         "fitted_parameters": 0,
         "inputs": {"edge_witness": "computations/probes/edge_isospin_channels/edge-isospin-channels.witness.json"},
     }
-    with open(os.path.join(HERE, "isobar-ground-state-chain.witness.json"), "w") as f:
-        json.dump(witness, f, indent=1)
-        f.write("\n")
+    atomic_write_json(os.path.join(HERE, "isobar-ground-state-chain.witness.json"), witness)
     return 0 if all(checks.values()) else 1
 
 

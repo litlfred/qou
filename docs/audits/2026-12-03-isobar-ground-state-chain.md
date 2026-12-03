@@ -81,3 +81,19 @@ would be a fit; none is adopted.
   complete-graph coefficient by a factor 0.246 for ¹⁴C.
 - Open: H-add and H-var are hypotheses (no Lean class yet; one is needed before any Conditional row);
   the energy unit E₀ for this channel; Coulomb for A ≥ 5.
+
+## 5. Chain gap across A (second preregistration, `preregistration-gap-across-A.md`, `38066313a`)
+
+g(A) = λ_min(T=1) − λ_min(T=0) on the open chain; all expectations G1–G3 held (5/5 PASS).
+
+| A | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 |
+|---|---|---|---|---|---|---|---|---|---|
+| pair | | | ⁶He/⁶Li | | ¹⁰Be/¹⁰B | | ¹⁴C/¹⁴N | | ¹⁸O/¹⁸F |
+| g(A) | 1 | 0.65892 | 0.49158 | 0.39269 | 0.32736 | 0.28094 | 0.24623 | 0.21928 | 0.19773 |
+| A·g(A) | 2 | 2.636 | 2.949 | 3.142 | 3.274 | 3.371 | 3.447 | 3.508 | 3.559 |
+
+g falls close to 1/A: A·g stays within −15 % / +3 % of its A = 14 value for A ≥ 6, but drifts upward
+(local exponent d ln g/d ln A = −0.78 at A = 6–8, −0.88 at A = 16–18, approaching −1). So on the ruled
+chain the isobar term has close to the 1/A shape that the empirical symmetry term has; the A-shape
+is not where the problem is. The magnitude still needs a ruled letter with w₀ > w₁. Diagnostic only;
+no magnitude compared, nothing fitted.
