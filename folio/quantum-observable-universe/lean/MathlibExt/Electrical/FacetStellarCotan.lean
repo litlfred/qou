@@ -1,5 +1,6 @@
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 
 /-!
@@ -90,7 +91,7 @@ theorem split_sum (E A a1 a2 a3 : K) (hA : A ≠ 0) (h : a1 + a2 + a3 = A) :
 
 /-- The cotangent refinement at the q-barycentre (barycentric weights ∝ 1/opposite side) has
 legs `2s/(opposite side)` and old sides `−(parent conductance)`; this checks its Kron reduction
-returns the parent (the geometric identification is probe evidence only, not proved here). -/
+returns the parent. The geometric identification is `qBarycentre_refinement_doubledKennelly`. -/
 theorem doubledKennelly_reversed_kronExact (x y z : K) (h2 : (2 : K) ≠ 0)
     (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) (hs : x * y + y * z + z * x ≠ 0) :
     let s := x * y + y * z + z * x
@@ -196,6 +197,122 @@ theorem leafEnergies_sum (t : Tri K) (ht : t.Additive) (E : K) :
 
 end Tri
 
+
+/-- Cotangent conductance of the edge `u v` in a triangle of twice-area `A`, opposite vertex `o`
+(`cot` of the angle at `o`, since `dot = |u-o||v-o| cos` and `A = |u-o||v-o| sin`). -/
+def cotW (u v o : K × K) (A : K) : K := dot (sub u o) (sub v o) / A
+
+/-- The Kennelly q-barycentre in cleared coordinates: barycentric weights
+`(D_b D_c : D_c D_a : D_a D_b)`, where `D_o` is the cotangent numerator at corner `o`,
+divided by `area2 a b c ^ 2` (which equals the sum of the weights, `kenSigma_eq`). -/
+def kenPt (a b c : K × K) : K × K :=
+  let Da := dot (sub b a) (sub c a)
+  let Db := dot (sub c b) (sub a b)
+  let Dc := dot (sub a c) (sub b c)
+  ((Db * Dc * a.1 + Dc * Da * b.1 + Da * Db * c.1) / area2 a b c ^ 2,
+   (Db * Dc * a.2 + Dc * Da * b.2 + Da * Db * c.2) / area2 a b c ^ 2)
+
+theorem kenSigma_eq (a b c : K × K) :
+    dot (sub c b) (sub a b) * dot (sub a c) (sub b c) +
+      dot (sub a c) (sub b c) * dot (sub b a) (sub c a) +
+      dot (sub b a) (sub c a) * dot (sub c b) (sub a b) = area2 a b c ^ 2 := by
+  simp only [dot, sub, area2]; ring
+
+set_option maxHeartbeats 4000000 in
+theorem kenPt_area_ab (a b c : K × K) (hA : area2 a b c ≠ 0) :
+    area2 (kenPt a b c) a b = dot (sub b a) (sub c a) * dot (sub c b) (sub a b) / area2 a b c := by
+  rw [eq_div_iff hA]
+  simp only [kenPt, area2] at hA ⊢
+  field_simp
+  simp only [dot, sub]; ring
+
+set_option maxHeartbeats 4000000 in
+theorem kenPt_oldSide_ab (a b c : K × K) (hA : area2 a b c ≠ 0)
+    (ha : dot (sub b a) (sub c a) ≠ 0) (hb : dot (sub c b) (sub a b) ≠ 0) :
+    cotW a b (kenPt a b c) (area2 (kenPt a b c) a b) = - cotW a b c (area2 a b c) := by
+  rw [kenPt_area_ab a b c hA]
+  simp only [cotW]
+  rw [div_div_eq_mul_div, div_eq_iff (mul_ne_zero ha hb), ← neg_div, div_mul_eq_mul_div, eq_div_iff hA]
+  simp only [kenPt, dot, sub] at hA ⊢
+  field_simp
+  simp only [area2]; ring
+
+
+/-- `kenPt` does not depend on which corner is listed first. -/
+theorem kenPt_rotate (a b c : K × K) : kenPt b c a = kenPt a b c := by
+  have h : area2 b c a = area2 a b c := by simp only [area2]; ring
+  simp only [kenPt, h]
+  ext <;> simp only [dot, sub] <;> ring
+
+set_option maxHeartbeats 4000000 in
+/-- The leg from the centre to `a` gets twice the Kennelly leg `2 s / y`; for cotangent
+conductances `s = xy + yz + zx = 1`, so this is `2 A / D_a`. -/
+theorem kenPt_leg_a (a b c : K × K) (hA : area2 a b c ≠ 0)
+    (ha : dot (sub b a) (sub c a) ≠ 0) (hb : dot (sub c b) (sub a b) ≠ 0)
+    (hc : dot (sub a c) (sub b c) ≠ 0) :
+    cotW (kenPt a b c) a b (area2 (kenPt a b c) a b) +
+      cotW (kenPt a b c) a c (area2 (kenPt a b c) c a) =
+      2 * area2 a b c / dot (sub b a) (sub c a) := by
+  have hca : area2 (kenPt a b c) c a =
+      dot (sub a c) (sub b c) * dot (sub b a) (sub c a) / area2 a b c := by
+    have h1 := kenPt_area_ab c a b (by simp only [area2] at hA ⊢; intro h; apply hA; linear_combination h)
+    rw [kenPt_rotate, kenPt_rotate] at h1
+    have h2 : area2 c a b = area2 a b c := by simp only [area2]; ring
+    rw [h1, h2]
+  rw [kenPt_area_ab a b c hA, hca]
+  simp only [cotW]
+  rw [div_div_eq_mul_div, div_div_eq_mul_div, div_add_div _ _ (mul_ne_zero ha hb) (mul_ne_zero hc ha),
+    div_eq_div_iff (mul_ne_zero (mul_ne_zero ha hb) (mul_ne_zero hc ha)) ha]
+  simp only [kenPt, dot, sub] at hA ⊢
+  field_simp
+  simp only [area2]; ring
+
+theorem kennelly_weights_cleared (Da Db Dc A u v w : K) (hA : A ≠ 0) (ha : Da ≠ 0) (hb : Db ≠ 0)
+    (hc : Dc ≠ 0) (hs : Db * Dc + Dc * Da + Da * Db = A ^ 2) :
+    ((1 / (Da / A)) * u + (1 / (Db / A)) * v + (1 / (Dc / A)) * w) /
+        (1 / (Da / A) + 1 / (Db / A) + 1 / (Dc / A)) =
+      (Db * Dc * u + Dc * Da * v + Da * Db * w) / A ^ 2 := by
+  have hS : 1 / (Da / A) + 1 / (Db / A) + 1 / (Dc / A) = A ^ 3 / (Da * Db * Dc) := by
+    field_simp; linear_combination hs
+  rw [hS, div_div_eq_mul_div, div_eq_div_iff (pow_ne_zero 3 hA) (pow_ne_zero 2 hA)]
+  field_simp
+
+/-- The Kennelly q-barycentre of the parent's cotangent conductances is `kenPt`. -/
+theorem qBarycentre_eq_kenPt (a b c : K × K) (hA : area2 a b c ≠ 0)
+    (ha : dot (sub b a) (sub c a) ≠ 0) (hb : dot (sub c b) (sub a b) ≠ 0)
+    (hc : dot (sub a c) (sub b c) ≠ 0) :
+    qBarycentre (cotW a b c (area2 a b c)) (cotW b c a (area2 a b c)) (cotW c a b (area2 a b c))
+      a b c = kenPt a b c := by
+  have hs := kenSigma_eq a b c
+  have hs' : dot (sub c b) (sub a b) * dot (sub a c) (sub b c) +
+      dot (sub a c) (sub b c) * dot (sub b a) (sub c a) +
+      dot (sub b a) (sub c a) * dot (sub c b) (sub a b) = area2 a b c ^ 2 := hs
+  simp only [qBarycentre, kenPt, cotW]
+  ext
+  · exact kennelly_weights_cleared _ _ _ _ _ _ _ hA ha hb hc hs'
+  · exact kennelly_weights_cleared _ _ _ _ _ _ _ hA ha hb hc hs'
+
+
+/-- **At the Kennelly q-barycentre the cotangent refinement is the doubled, reversed Kennelly star.**
+With parent cotangent conductances `x = cotW a b c A`, `y = cotW b c a A`, `z = cotW c a b A`
+(for which `xy + yz + zx = 1`, `kenSigma_eq`), the centre `p = qBarycentre x y z a b c` gives the old
+side `a b` the conductance `-x` and the leg `p a` the conductance `2 A / D_a = 2 / y`. The other two
+old sides and legs follow by `kenPt_rotate`. -/
+theorem qBarycentre_refinement_doubledKennelly (a b c : K × K) (hA : area2 a b c ≠ 0)
+    (ha : dot (sub b a) (sub c a) ≠ 0) (hb : dot (sub c b) (sub a b) ≠ 0)
+    (hc : dot (sub a c) (sub b c) ≠ 0) :
+    let p := qBarycentre (cotW a b c (area2 a b c)) (cotW b c a (area2 a b c))
+      (cotW c a b (area2 a b c)) a b c
+    cotW a b p (area2 p a b) = - cotW a b c (area2 a b c) ∧
+      cotW p a b (area2 p a b) + cotW p a c (area2 p c a) = 2 * area2 a b c / dot (sub b a) (sub c a) := by
+  intro p
+  have hp : p = kenPt a b c := qBarycentre_eq_kenPt a b c hA ha hb hc
+  rw [hp]
+  exact ⟨kenPt_oldSide_ab a b c hA ha hb, kenPt_leg_a a b c hA ha hb hc⟩
+
 end Field
+
+
+
 
 end MathlibExt.Electrical.FacetStellarCotan
