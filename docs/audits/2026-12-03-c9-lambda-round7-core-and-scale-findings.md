@@ -41,7 +41,7 @@ R2 needs Λ/m_e = 0.97199.
   `e^{−1}`, and none is in the corpus.
 - **Selection check.** Of the 36 cells (9 lepton rules × 4 scales), 2 are within 3 %
   and 3 within 10 %. Over a spread of about two decades, about 1.3 % of the log range
-  falls within ±3 % per cell, so at least one hit in 36 is expected about half the
+  falls within ±3 % per cell, so at least one hit in 36 is expected about 38 % of the
   time. Neither cell is evidence on its own.
 
 ## 5. What changed
