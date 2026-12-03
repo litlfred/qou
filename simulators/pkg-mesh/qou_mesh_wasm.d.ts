@@ -89,6 +89,14 @@ export class MeshEngine {
     steps(): number;
 }
 
+/**
+ * Run a braid word and report the crossing matrix, before and after flipping letter `flip`
+ * (`-1` for none), as JSON. `word` is space-separated signed generator indices, 1-based
+ * (`1 -2` is sigma_1 sigma_2^{-1}). `gamma` are circulations (residues mod `modulus`) used for
+ * twice the mutual helicity; `q` feeds the Hecke crossing projectors.
+ */
+export function braid_json(strands: number, word: string, flip: number, modulus: number, gamma: BigInt64Array, q: bigint): string;
+
 export function qou_mesh_moduli(): Uint32Array;
 
 export function qou_mesh_version(): string;
@@ -98,6 +106,7 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly __wbg_meshengine_free: (a: number, b: number) => void;
+    readonly braid_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: bigint) => [number, number];
     readonly meshengine_amplitude: (a: number) => [number, number];
     readonly meshengine_currents_json: (a: number, b: number, c: number) => [number, number];
     readonly meshengine_cycle: (a: number, b: number) => [number, number];
@@ -122,9 +131,9 @@ export interface InitOutput {
     readonly qou_mesh_moduli: () => [number, number];
     readonly qou_mesh_version: () => [number, number];
     readonly __wbindgen_externrefs: WebAssembly.Table;
-    readonly __wbindgen_free: (a: number, b: number, c: number) => void;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
+    readonly __wbindgen_free: (a: number, b: number, c: number) => void;
     readonly __externref_table_dealloc: (a: number) => void;
     readonly __wbindgen_start: () => void;
 }
