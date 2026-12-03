@@ -70,3 +70,7 @@ fixed before any result was used. The S2 rows were not affected.
     PYTHONPATH=computations:tools/qou-substrate/python \
       python3 -u computations/probes/np_em_cell_and_strand/np_em_cell_and_strand_probe.py
     lean -DautoImplicit=false -s 65536 folio/quantum-observable-universe/lean/QOU/Nuclear/NucleonContactGeometry.lean
+
+## 8. Owner ruling
+
+2026-12-03 ~20:48Z, card answer: *"Keep as candidate, no adoption"*. `NucleonContactBall` stays without instance; nothing is wired. Recorded in `docs/coordination/owner-rulings.md`.
