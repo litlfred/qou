@@ -3,19 +3,18 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:q-local-system",
   defines: ["q-local-system"],
-  lean: { ref: "qou:QOU.QLocalSystem", validation: "not_checked" },
+  lean: { ref: "qou:QOU.QLanglands.gaugeAction", validation: "leanok" },
   title: "$q$-Local system",
   uses: [
-    // The q != 1 non-vanishing that keeps L_q from reducing to a classical
-    // flat bundle. def:aether-parameter, fixed in the same opening
-    // sentence, is omitted: it is already reached through
-    // rem:kummer-filtration-obstruction.
-    "quantum-observable-universe:prop:categorical-dq-squared",
-    "quantum-observable-universe:rem:kummer-filtration-obstruction",
-    "quantum-observable-universe:def:categorical-q-connection",
+    "quantum-observable-universe:def:aether-parameter",
   ],
+  cites: ["aganagic2018", "birkhoff1913", "vanderput-reversat2007"],
   authorNotes: [
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([q-flat connection](#def:q-flat-connection))" },
+    {
+      kind: "note",
+      date: "2026-12-03",
+      body: "Rewritten along route 2 (owner ruling 2026-12-03, issue #11010): q is the multiplicative difference parameter. The earlier definition, a functor on the fundamental groupoid with non-identity monodromy on contractible loops, was inconsistent, since a functor sends an identity morphism to an identity.",
+    },
   ],
-  tags: ["geometric-langlands", "local-system", "q-deformation"],
+  tags: ["geometric-langlands", "local-system", "q-difference"],
 });

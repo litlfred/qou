@@ -1,15 +1,17 @@
-Let $(\mathbf{C}, A, \tau)$ be a [quantum observable universe](quantum-observable-universe:def:quantum-observable-universe) with aether parameter $q \in \mathbb{G}_m^{\mathrm{nt}}(k)$ ([aether parameter](quantum-observable-universe:def:aether-parameter)), and let $X$ be a [brane](quantum-observable-universe:rem:glossary-brane) curve. A **:defterm[$q$-local system]{#q-local-system}** on $X$ with structure group $G_q$ is a functor
+Let $q \in \mathbb{C}^\times$ with $|q| \neq 1$ ([aether parameter](quantum-observable-universe:def:aether-parameter)). Let $\mathcal{O}$ be the ring of holomorphic functions on $\mathbb{C}^\times$, and let $\sigma_q$ be the ring automorphism $(\sigma_q f)(z) = f(qz)$, applied entrywise to vectors and matrices.
+
+A **:defterm[$q$-local system]{#q-local-system}** of rank $n$ on $\mathbb{C}^\times$ is a matrix $A \in \mathrm{GL}_n(\mathcal{O})$. It is read as the $q$-difference equation
 
 $$
-  \mathcal{L}_q \colon \Pi_1(X) \longrightarrow \mathbf{Rep}(G_q)
+  s(qz) = A(z)\, s(z), \qquad s \colon \mathbb{C}^\times \to \mathbb{C}^n .
 $$
 
-from the fundamental groupoid $\Pi_1(X)$ to the category of finite-dimensional representations of $G_q$. This functor must satisfy the **$q$-monodromy condition**: for every contractible loop $\varrho \colon \mathbf{1} \to \mathbf{1}$ in $\Pi_1(X)$, the monodromy obeys
+A **gauge transformation** is a matrix $g \in \mathrm{GL}_n(\mathcal{O})$. It acts on $q$-local systems by
 
 $$
-  \mathcal{L}_q(\varrho) = \mathrm{id} + (q - 1)\Omega_q(\varrho),
+  g \cdot A = \sigma_q(g)\, A\, g^{-1}.
 $$
 
-where $\Omega_q(\varrho) \in \mathrm{End}(\tau(\mathcal{L}_q))$ is the **$q$-holonomy residue** determined by the underlying $q$-connection.
+This is an action of the group $\mathrm{GL}_n(\mathcal{O})$: $1 \cdot A = A$ and $(gh) \cdot A = g \cdot (h \cdot A)$. If $s$ solves the equation for $A$, then $gs$ solves the equation for $g \cdot A$. Two $q$-local systems are **equivalent** if they lie in the same orbit.
 
-The $q$-monodromy condition reflects the local geometry of the $\mathbb{G}_m$-family. At $q = 1$, the residue vanishes and $\mathcal{L}_1$ reduces to a classical flat bundle. For $q \neq 1$, the non-vanishing curvature $d_q^2 \neq 0$ ([non-vanishing of $d_q^2$](quantum-observable-universe:prop:categorical-dq-squared)) obstructs trivial monodromy. The Kummer reduction of the obstruction class $\kappa_0$ at level $n$ ([Kummer filtration](quantum-observable-universe:rem:kummer-filtration-obstruction)) controls lifting through the brane tower. A $q$-local system $\mathcal{L}_q$ lifts from level $n$ to $n+1$ if and only if $\kappa_0 \equiv 0 \pmod n$, which occurs precisely when $n \mid \chi(A)$. The moduli stack of $q$-local systems on $X$ is denoted $\mathrm{LocSys}_{G_q}(X)$.
+For a connected complex reductive group $G$, a $G$-valued $q$-local system is defined in the same way, with $G(\mathcal{O})$ in place of $\mathrm{GL}_n(\mathcal{O})$. The aether parameter enters the chapter only as this difference parameter. The level $\kappa$ of the quantum-group form of geometric Langlands is a separate parameter and is not identified with $q$.

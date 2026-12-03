@@ -2,7 +2,7 @@
 ([observation](#def:observation)) have probe directions $\delta q_1 := w_1$ and $\delta q_2 := w_2$ in
 $h\,W_1[[h]]$, viewed as increments in the non-commutative Hecke algebra
 $H_n(R[[h]], q)$. Their commutator equals the $q$-curvature $F_q$
-of the $q$-connection (a $q$-flat connection, defined in the $q$-Geometric Langlands chapter)
+of the $q$-connection
 evaluated on the loop spanned by the two observation directions:*
 
 $$
@@ -29,9 +29,6 @@ hence $F_q$, non-trivial; over a commutative ring the parallelogram
 would close and $F_q$ would vanish identically.
 
 The identity $[\delta q_1, \delta q_2] = F_q$ is unconditional
-(structural); the identification of $F_q$ with the intrinsic
-$q$-curvature $(q-1)\mathcal{F}_q^{\mathrm{intr}}$ of the
-$q$-flat connection is the narrative bridge. Together these promote the
-parallelogram's $\delta q(p)$ to the curvature of the $q$-connection —
-the kinematic half of how the :refterm[aether parameter]{#aether-parameter} $q$ evolves locally
+(structural). It promotes the parallelogram's $\delta q(p)$ to the
+curvature of the $q$-connection — the kinematic half of how the :refterm[aether parameter]{#aether-parameter} $q$ evolves locally
 at a point.
