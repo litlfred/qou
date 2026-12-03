@@ -102,7 +102,7 @@ def run() -> dict:
         "R3b_hagedorn_2pi_over_vol": (2 * mp.pi / G8, "inverse", "reading"),
         "C9L_8G": (G8, "C9-Lambda as stated", "selected"),
     }
-    out = {"q0": mp.nstr(q, 30), "need_Lambda_over_me": mp.nstr(need, 15),
+    out = {"q0Anchor": "proton", "q0Value": mp.nstr(q, 30), "q0": mp.nstr(q, 30), "need_Lambda_over_me": mp.nstr(need, 15),
            "need_lnZ_over_lnq": mp.nstr(-1 / (need * lq), 15),
            "traces": {"tr_D(s1s2s1)": mp.nstr(Ze, 20), "tr_D(mirror)": mp.nstr(Ze_mirror, 20),
                       "framed": mp.nstr(Ze_framed, 20)},
