@@ -876,6 +876,40 @@ dependencies = [
 ]
 
 [[package]]
+name = "qou-modular"
+version = "0.1.0"
+dependencies = [
+ "gs-basis",
+ "num-bigint",
+ "num-integer",
+ "num-rational",
+ "num-traits",
+]
+
+[[package]]
+name = "qou-scene"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "qou-shaders"
+version = "0.1.0"
+
+[[package]]
+name = "qou-tower"
+version = "0.1.0"
+dependencies = [
+ "gs-basis",
+ "num-bigint",
+ "num-rational",
+ "num-traits",
+ "qou-modular",
+]
+
+[[package]]
 name = "qou-values"
 version = "0.1.0"
 dependencies = [
