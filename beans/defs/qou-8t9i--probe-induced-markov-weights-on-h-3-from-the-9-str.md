@@ -34,3 +34,8 @@ Preregistered. Route 1: no corpus scale (8 listed) or admissible γγ element su
 ## 2026-12-03T23:20Z 9-strand blind expectation, corpus coupler (PR #11150)
 
 Coupler V0^3 V3^2 V4 (corpus beta word). Induced functional phi(x)=tau(x V^3)/tau(V^3), V=s1 s2^-1. Lean: tau(Delta_S V^3)=tau(Delta_S) for all block weights. At z_D: y_eff=0.506132, Q_beta -43.08% / -42.51%. Scope (a) negative: the Markov value back. Needs tau(V^3)~0.568 to reach 0.889. Bean stays open.
+
+
+## 2026-12-03T23:35Z preregistered couplers K1-K4 (PR #11150, audit section 7)
+
+Electron s1s2s1: y3_eff=0.644141 (-27.55%). nuc11 p/n: 1.3309/1.4932 (+49.7/+67.9%, not positive). V: (q^4+1)/q^2 (+130%). Photon: free phi, not tuned. Scope (a) negative. Bean stays open.
