@@ -244,3 +244,11 @@ q⁻¹(1 − q⁻¹)·(1 + q⁻¹) and its mass is q⁻¹(1 − q⁻¹)². Again
 So the walk matches the corpus Δ_q **iff** the cross operator acts as (1 + q⁻¹) and Δ_ξ acts
 as q⁻¹ on the sector the walk sees. Checking that needs the corpus eigenvalues of
 L_ξ / Δ_ξ on the lowest Reeb charge, which is the next step. Not derived yet, nothing wired.
+
+**Result of the check (corpus eigenvalues).** `q-heat-kernel-peter-weyl-proof`: Δ_ξ^{(q)} acts on
+a Jucys–Murphy cell of content c by (q − q⁻¹)²[c][c+1]. That is 0 at c = 0 and (q − q⁻¹)²[2]_q
+at c = 1, and it never equals the q⁻¹ that the walk would need: the needed value is ≈ 1 near
+q = 1, while every corpus value is O(ħ²). So on the corpus's own spectrum the q-walk mass is
+**not** the spin term. Caveat: that block's Δ_ξ^{(q)} carries its own (q − q⁻¹)², and the
+expansion block puts a (1 − q⁻¹)² in front of Δ_ξ, so the two corpus normalisations may
+differ. This is recorded as a mismatch under the stated normalisations, not a refutation.
