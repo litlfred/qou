@@ -165,7 +165,7 @@
       "source_kind": "lemma",
       "number": "2.17",
       "name": "[1, Thm. 3.1]",
-      "statement": null,
+      "statement": "For B2 (α1 long), the Lusztig data for the other reduced word is given by an explicit piecewise-linear transition (via quantities π1, π2 defined by min expressions); quoted from [1, Thm. 3.1].",
       "section_file": null,
       "section_title": "PBW bases and enumerations of B() by Kostant partitions",
       "pages": "5-9",
@@ -179,7 +179,7 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "short statement in our words identifying a result this folio formalises; read the source for the full statement"
     },
     {
       "kind": "lemma",
@@ -319,7 +319,7 @@
       "source_kind": "lemma",
       "number": "4.19",
       "name": null,
-      "statement": null,
+      "statement": "For sl3 and i = (1,2,1), the crystal operator f2 on an i-Lusztig datum is computed by a bracketing rule on a string of c_{α1+α2} right, c_{α1} left and c_{α2} right brackets.",
       "section_file": null,
       "section_title": "Bracketing rules in rank 2",
       "pages": "16-19",
@@ -328,30 +328,30 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "short statement in our words identifying a result this folio formalises; read the source for the full statement"
     },
     {
       "kind": "lemma",
       "source_kind": "lemma",
       "number": "2.16",
       "name": null,
-      "statement": null,
+      "statement": "Rank-2 change of reduced word for Lusztig data of b ∈ B(∞): for sl2×sl2 the two data agree (order reversed); for sl3 they are related by the piecewise-linear tropical Plücker (min) formula. Quoted from Lusztig [14, §2.1].",
       "section_file": null,
       "section_title": "Bracketing rules in rank 2",
       "pages": "16-19",
-      "evidence_location": "none",
+      "evidence_location": "elsewhere",
       "external_refs": [],
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "short statement in our words identifying a result this folio formalises; read the source for the full statement"
     },
     {
       "kind": "lemma",
       "source_kind": "lemma",
       "number": "4.20",
       "name": null,
-      "statement": null,
+      "statement": "For B2 (α2 short) and i = (1,2,1,2), f2 on an i-Lusztig datum is computed by a bracketing rule on a five-block bracket string.",
       "section_file": null,
       "section_title": "Bracketing rules in rank 2",
       "pages": "16-19",
@@ -360,7 +360,7 @@
       "formalization_candidate": true,
       "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
       "route_to": "formalizer",
-      "fair_use": "index only: no text kept (not a formalisation target)"
+      "fair_use": "short statement in our words identifying a result this folio formalises; read the source for the full statement"
     },
     {
       "kind": "lemma",
