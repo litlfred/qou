@@ -76,7 +76,10 @@ An Ocneanu–Markov trace with `tr σ = w` gives `tr(σ³)/tr(σ) = h/w + ∇₃
 | `q` | no | 1.021853 | −2.13 % |
 | `q³/(q²+1)` (convention D, ruled for the decay channel) | no | 0.955339 | −8.50 % |
 
-So the Conway reading is the reading of every bar-invariant Markov trace. Convention D, which
+So the Conway reading is the reading of every bar-invariant Markov trace. This holds for every
+two-strand word (`markov_pow`, `even_part_markov_knot`, `even_part_markov_link`):
+`tr(σⁿ⁺¹) = ∇ₙ + ∇ₙ₊₁ w`, and with `w` bar-invariant the bar-even part of `tr(σⁿ⁺¹)/tr(σ)` is
+`∇ₙ₊₁(h)` for knots `T(2, 2k+1)` and `∇ₙ(h)/w` for links `T(2, 2k+2)`. Convention D, which
 the owner ruled for the decay channel on 2026-09-08, is not bar-invariant. Which trace the
 deuteron channel uses is a convention question for the owner; nothing is wired.
 

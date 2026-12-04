@@ -130,6 +130,15 @@ theorem hecke_cube_coeff {A : Type*} [CommRing A] {z s : A} (hs : s ^ 2 = z * s 
   rw [conwayT2_two] at this
   simpa using this
 
+/-- Conway polynomials commute with ring maps. -/
+theorem conwayT2_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (z : R) :
+    ∀ n : ℕ, f (conwayT2 z n) = conwayT2 (f z) n
+  | 0 => by simp
+  | 1 => by simp
+  | n + 2 => by
+    rw [conwayT2_succ_succ, conwayT2_succ_succ, map_add, map_mul, conwayT2_map f z n,
+      conwayT2_map f z (n + 1)]
+
 end Conway
 
 /-! ## The value at `z = h = q − q⁻¹` -/
@@ -204,6 +213,35 @@ theorem even_part_markov_barinvariant (σ : R →+* R) {h w : R} (hh : σ h = -h
   rw [conwayT2_three, map_add, map_div₀, hh, hw, map_add, map_one, map_pow, hh]
   ring
 
+/-- `σ` acts on Conway values by the parity sign. -/
+theorem sigma_conwayT2 (σ : R →+* R) {h : R} (hh : σ h = -h) (m : ℕ) :
+    σ (conwayT2 h m) = (-1) ^ (m + 1) * conwayT2 h m := by
+  rw [conwayT2_map, hh, conwayT2_neg]
+
+/-- **Every two-strand knot.** For `σ^(2k+1)` (closure `T(2,2k+1)`), with a bar-invariant Markov
+parameter, the bar-even part of `tr(σ^(2k+1))/tr(σ) = ∇_{2k}/w + ∇_{2k+1}` is `∇_{2k+1}(h)`. -/
+theorem even_part_markov_knot (σ : R →+* R) {h w : R} (hh : σ h = -h) (hw : σ w = w) (k : ℕ) :
+    twiceEven σ (conwayT2 h (2 * k) / w + conwayT2 h (2 * k + 1)) = 2 * conwayT2 h (2 * k + 1) := by
+  unfold twiceEven
+  rw [map_add, map_div₀, sigma_conwayT2 σ hh, sigma_conwayT2 σ hh, hw]
+  have e1 : (-1 : R) ^ (2 * k + 1) = -1 := by rw [pow_succ, pow_mul]; norm_num
+  have e2 : (-1 : R) ^ (2 * k + 1 + 1) = 1 := by rw [pow_succ, e1]; norm_num
+  rw [e1, e2]; ring
+
+/-- **Every two-strand link.** For `σ^(2k+2)` (closure `T(2,2k+2)`), the bar-even part of
+`∇_{2k+1}/w + ∇_{2k+2}` is `∇_{2k+1}(h)/w`. -/
+theorem even_part_markov_link (σ : R →+* R) {h w : R} (hh : σ h = -h) (hw : σ w = w) (k : ℕ) :
+    twiceEven σ (conwayT2 h (2 * k + 1) / w + conwayT2 h (2 * k + 2))
+      = 2 * (conwayT2 h (2 * k + 1) / w) := by
+  unfold twiceEven
+  rw [map_add, map_div₀, sigma_conwayT2 σ hh, sigma_conwayT2 σ hh, hw]
+  have e1 : (-1 : R) ^ (2 * k + 1 + 1) = 1 := by
+    rw [show 2 * k + 1 + 1 = 2 * (k + 1) by ring, pow_mul]; norm_num
+  have e2 : (-1 : R) ^ (2 * k + 2 + 1) = -1 := by
+    rw [show 2 * k + 2 + 1 = 2 * (k + 1) + 1 by ring, pow_succ, pow_mul]; norm_num
+  rw [e1, e2]; ring
+
+
 end Markov
 
 /-! ## Invariance under the centre average `E_Z` (PR #11420)
@@ -213,15 +251,6 @@ coefficients, so it passes through any such map unchanged; and the Conway coeffi
 quotient of the two channel characters (Binet form), which `E_Z` keeps exactly. -/
 
 section CentreAverage
-
-/-- Conway polynomials commute with ring maps. -/
-theorem conwayT2_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (z : R) :
-    ∀ n : ℕ, f (conwayT2 z n) = conwayT2 (f z) n
-  | 0 => by simp
-  | 1 => by simp
-  | n + 2 => by
-    rw [conwayT2_succ_succ, conwayT2_succ_succ, map_add, map_mul, conwayT2_map f z n,
-      conwayT2_map f z (n + 1)]
 
 /-- **The skein resolution passes through any scalar-linear map** (in particular the centre
 conditional expectation `E_Z`, linear over the coefficient ring `R ∋ h`):
@@ -263,6 +292,14 @@ theorem conwayT2_binet (q : K) (hq : q ≠ 0) :
 theorem trefoil_channel_quotient (q : K) (hq : q ≠ 0) :
     (q + q⁻¹) * (1 + (q - q⁻¹) ^ 2) = q ^ 3 + q⁻¹ ^ 3 := by
   field_simp; ring
+
+/-- The Markov trace of `σ^(n+1)` from the skein: `tr 1 = 1`, `tr σ = w` give
+`tr(σ^(n+1)) = ∇ₙ + ∇ₙ₊₁ w` (any `R`-linear trace on a commutative `R`-algebra). -/
+theorem markov_pow {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {z : R} {s : A}
+    (hs : s ^ 2 = algebraMap R A z * s + 1) (tr : A →ₗ[R] R) (h1 : tr 1 = 1) {w : R}
+    (hw : tr s = w) (n : ℕ) :
+    tr (s ^ (n + 1)) = conwayT2 z n + conwayT2 z (n + 1) * w := by
+  rw [centre_avg_pow hs tr n, h1, hw, smul_eq_mul, smul_eq_mul, mul_one]
 
 end CentreAverage
 
