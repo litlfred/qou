@@ -45,7 +45,7 @@ nonzero is enough for independence.
 
 open scoped BigOperators TensorProduct
 
-namespace QOU.MathlibExt.RepresentationCharacter
+namespace RepresentationCharacter
 
 open Representation LinearMap Module
 
@@ -324,4 +324,4 @@ theorem card_le_card_conjClasses_of_orthogonal {ι : Type*} [Fintype ι]
 
 end Count
 
-end QOU.MathlibExt.RepresentationCharacter
+end RepresentationCharacter
