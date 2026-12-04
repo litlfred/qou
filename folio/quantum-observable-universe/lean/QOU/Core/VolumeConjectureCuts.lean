@@ -25,8 +25,10 @@ The pieces, all over `ℚ`:
 with `2πa < Vol(4₁) < 2πb` (witnessed by positivity of `3S² − 4a²π²` and
 `4b²π² − 3S²` on probe boxes), eventually `exp(N a) < J_N < exp(N b)`, compared
 by rational probes. This is `(2π/N) log J_N → Vol(4₁)` with no `log`, `√` or
-`ℝ`. It is proved in the real form (`tendsto_log_kashaev_vol`); identifying
-`cosCut N` with `cos(2π/N)` is the realisation step still to be written.
+`ℝ`. It is a theorem: `volumeConjectureFourOneCut` in
+`QOU/Transcendental/Bridges/Periods/VolumeConjectureFourOne.lean` derives it from the
+real form (`tendsto_log_kashaev_vol`), with `realise (cosCut N) = cos(2π/N)` for
+`N ≥ 4` (`Bridges/Exponential/CosRootOfUnity.lean`).
 
 No `sorry`, no axiom, no `[Coev]`, no empirical input.
 -/

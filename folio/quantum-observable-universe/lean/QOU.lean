@@ -74,6 +74,9 @@ import QOU.Transcendental.Realisation.AlgebraicRootRealisation
 import QOU.Core.PolynomialCut
 import QOU.Transcendental.Realisation.PolynomialCutRealisation
 import QOU.Core.VolumeConjectureCuts
+import QOU.Transcendental.Bridges.Exponential.CosRootOfUnity
+import QOU.Transcendental.Realisation.CutOrderRealisation
+import QOU.Transcendental.Bridges.Periods.VolumeConjectureFourOne
 import QOU.Core.CutAtlas
 import QOU.Core.ExpAtlas
 import QOU.Core.TowerProfile

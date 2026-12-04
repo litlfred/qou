@@ -79,6 +79,14 @@ plain `Prop` (that *is* the conjecture); where a rate is known it is a theorem.
 - **P3.** Volume conjecture: `CutsConverge (kashaevLevelCut K) (volCut K)`.
   4₁, Whitehead chain, Borromean: `CutsConvergeRate` theorems from the level
   cuts (#11408, #11452, #11492). General hyperbolic knot: rate-free `Prop`.
+  *Status (cos-root-cut branch):* the 4₁ case is a **theorem** on cuts:
+  `Bridges/Periods/VolumeConjectureFourOne.volumeConjectureFourOneCut`
+  (eventually `exp(Na) < J_N < exp(Nb)` by rational probes when
+  `2πa < Vol(4₁) < 2πb` on probe boxes), derived from the proved real limit
+  `tendsto_log_kashaev_vol`. The inputs are `realise (cosCut N) = cos(2π/N)`, N ≥ 4
+  (`Bridges/Exponential/CosRootOfUnity`, Chebyshev `U` sign change plus
+  `sin(Nθ/2)` zeros), and `Realisation/CutOrderRealisation` (probe order and
+  probe-box positivity at the real point).
 
 ### Exponential: Schanuel
 - **E1.** `SchanuelConjecture` (real form): if `LinIndepCuts z` then some
