@@ -68,6 +68,7 @@ __all__ = [
     "eval_exact",
     "PROTON_RESIDUAL",
     "PROTON_RESIDUAL_TWO_TERM",
+    "certified_poly_root",
 ]
 
 _LOG2_10 = math.log2(10)
@@ -437,3 +438,44 @@ def q_muon_ball(prec: int) -> arb:
         vol = vol_4_1_ball(prec + 32)
         r = arb(_ratio(MASS_RATIO_MU_E_STR))
         return 1 / (1 - (vol / r).sqrt())
+
+
+def certified_poly_root(coeffs: Sequence[arb], guess, delta) -> arb:
+    """Certified simple real root of ``Σ coeffs[i]·x^i`` (ball coefficients,
+    caller sets ``ctx.prec``) in ``X = [guess − delta, guess + delta]``.
+
+    Interval Newton: ``N(X) = m − p(m)/p'(X)``; ``N(X) ⊂ X`` proves the root
+    exists and is unique in X.  Iterates (each step a proof) until the ball
+    stops shrinking.  Raises if X does not isolate a simple root."""
+    dcoeffs = [i * c for i, c in enumerate(coeffs)][1:]
+
+    def ev(cs, x):
+        acc = arb(0)
+        for c in reversed(cs):
+            acc = acc * x + c
+        return acc
+
+    X = arb(guess).union(arb(guess) + arb(delta)).union(arb(guess) - arb(delta))
+    proved = False
+    for _ in range(400):
+        d = ev(dcoeffs, X)
+        if d.contains(0):
+            raise ArithmeticError("derivative vanishes on X: root not isolated")
+        m = arb(X.mid())
+        NX = m - ev(coeffs, m) / d
+        inside = bool(NX.lower() >= X.lower()) and bool(NX.upper() <= X.upper())
+        if inside:
+            proved = True
+            if not (NX.rad() < X.rad() * 0.75):
+                return NX
+            X = NX
+            continue
+        if proved:
+            return X
+        lo_, hi_ = max(NX.lower(), X.lower()), min(NX.upper(), X.upper())
+        if lo_ > hi_:
+            raise ArithmeticError("no root in X")
+        X = arb(lo_).union(arb(hi_))
+    if proved:
+        return X
+    raise ArithmeticError("interval Newton did not converge")
