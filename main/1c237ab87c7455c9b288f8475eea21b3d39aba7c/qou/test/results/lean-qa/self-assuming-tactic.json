@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "self-assuming-tactic",
+  "title": "Self-assuming projections in tactic mode",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-self-assuming-tactic-mode-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 1.1,
+  "output_sha256": "e311807422f8ce0de514745a3f03268686c8d940d4281792271f2476dee1524f",
+  "output_head": "tactic-mode self-assuming CANDIDATES: 48\n  mirror3d3d_four_loop_value\n    folio/speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.lean:134  [ctx: h]\n  dominant_ne_trivial_rep\n    folio/quantum-observable-universe/mass-theory/he4-two-row-dominance.lean:177  [ctx: h]\n  magic_A_binding_formula\n    folio/quantum-observable-universe/mass-theory/magic-A-binding-formula.lean:121  [ctx: hMA]\n  MassCoefficientShadowPrice.shadow_price_weight_form\n    folio/quantum-observable-universe/mass-theory/mass-coefficient-shadow-price.lean:124  [ctx: c]\n  graded_hecke_energy_work_bound\n    folio/quantum-observable-universe/mass-theory/graded-hecke-energy-truncation-bound.lean:130  [ctx: c]\n  WedderburnWeightCanonical.beta_mul_h_eq_neg_C\n    folio/quantum-observable-universe/mass-theory/wedderburn-weight-canonical.lean:148  [ctx: c]\n  archimedean_agreement_of_sameElement",
+  "counts": {
+    "warn": 1
+  }
+}
