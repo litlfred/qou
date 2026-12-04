@@ -42,12 +42,26 @@ The prior art closest to QOU (braided fermions) does **not** derive mass either.
   $E_0 = m_e/(q(q-1))$ needs one choice, U-1 (PR 11269, owner card pending).
 - **Ratios:** $m_\mu/m_e$ is the CAL-2 proxy (+211 ppb at the proton pin). $m_\tau/m_e$ is the
   Koide resolvent welded to $(m_e,m_\mu)$. The scorecard says Derived. The 2026-12-01 audit
-  says conditional on the fibre trace. **These two labels disagree; not resolved here.**
+  says conditional on the fibre trace. **Resolved (2026-12-04, second pass):** not a live
+  disagreement. The 2026-12-01 audit predates the same-day owner rulings Q1-A + Q1-B (two-layer
+  readout, `fibreTrace = tr_R` on post-τ generation operators; owner-rulings row 557) and the
+  Canonical Mathematical Object ruling. Those rulings are cited in the `authorNotes` of
+  `prop:koide-fibre-generation-weight` (2026-12-01), which promotes the row to Derived. The
+  dated audit is a historical record and is left unchanged.
 - **Higgs:** field read as $4_1$ (remark), boson as $T(2,8)=\sigma_0^8$ (conjecture chain).
   No electron–Higgs vertex and no $y_e$ anywhere. The electron's Hopf link is the excluded
   trivial endpoint of the torus-link triplet.
 - **Not in the corpus:** zitterbewegung, electron radius, a self-energy origin of $m_e$.
-- **Library gap:** no Koide paper is held, though four are cited.
+- **Library gap:** no Koide paper is held, though four are cited. Full-text ingestion is
+  blocked in this sandbox (arxiv.org is refused by the network policy). Three open-access
+  papers were read through the web reader and added to the bibliography instead:
+  \cite{koide2005challenge}, \cite{koide2018flasy}, \cite{sumino2009family}. All three
+  derive the Koide quotient from the VEV of a 3×3 family scalar (U(3) nonet, or Z₄×S₃
+  triplets), with `√m_i ∝ ⟨Φ⟩_ii`. In all three, the relation fixes ratios only, and the
+  absolute scale comes from free potential parameters. That agrees with m_e = CAL-1 here.
+  Koide 2018 also gives the second relation `κ = √(m_e m_μ m_τ)/(Σ√m_i)³ = 1/486` and notes
+  that the near-exactness at pole masses needs Sumino's family-gauge cancellation of the QED
+  running.
 
 ## 4. Probe results
 
