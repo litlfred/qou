@@ -1,0 +1,484 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-math-0611399v4",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "591ec433e81b4746db0e55801ee2cfc2ac892c74365c9b3bc8264dc241809f97",
+  "file": "arxiv-math-0611399v4.pdf"
+ },
+ "provenance": {
+  "title": "6j-SYMBOLS, HYPERBOLIC STRUCTURES AND THE VOLUME CONJECTURE",
+  "authors": "FRANCESCO COSTANTINO",
+  "arxiv": {
+   "id": "math/0611399",
+   "version": "4",
+   "primary_class": null,
+   "stamp_date": "30 Oct 2007"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 25,
+  "by_kind": {
+   "conjecture": 3,
+   "theorem": 11,
+   "example": 1,
+   "proposition": 3,
+   "remark": 5,
+   "lemma": 2
+  },
+  "formalization_candidates": 16
+ },
+ "candidates": [
+  {
+   "kind": "conjecture",
+   "source_kind": "conjecture",
+   "number": null,
+   "name": null,
+   "statement": "Conjecture 1.3 (Kashaev [11], Murakamy-Murakamy [16]) . Let L be a link in S3, and J \u2032",
+   "section_file": "sections/sec-000-1-introduction.md",
+   "section_title": "Introduction",
+   "pages": "1-3",
+   "evidence_location": "elsewhere",
+   "external_refs": [
+    {
+     "marker": "[11]",
+     "locator": null
+    },
+    {
+     "marker": "[16]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1.5",
+   "name": null,
+   "statement": "The answer to Question 1.4 is \u201cyes\u201d for the in\ufb01nite family of f undamental shadow",
+   "section_file": "sections/sec-000-1-introduction.md",
+   "section_title": "Introduction",
+   "pages": "1-3",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "example",
+   "source_kind": "example",
+   "number": "2.2",
+   "name": null,
+   "statement": "The most remarkable example is when all the dihedral angles are 0: in t hat case T",
+   "section_file": "sections/sec-002-21-truncated-tetrahedra-and-d-blocks.md",
+   "section_title": "Truncated tetrahedra and D-blocks",
+   "pages": "3-6",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "2.3",
+   "name": null,
+   "statement": "A truncated tetrahedron with dihedral angles given by the en tries of \u20d7 \u03b1\u2208 [0, \u03c0)6",
+   "section_file": "sections/sec-002-21-truncated-tetrahedra-and-d-blocks.md",
+   "section_title": "Truncated tetrahedra and D-blocks",
+   "pages": "3-6",
+   "evidence_location": "both",
+   "external_refs": [
+    {
+     "marker": "[21]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": "proof of the Lemma in Section 1.1 of [21]). Let us call in what f ollows z+ (z\u2212) the solution with positive (negative) imaginary part. Let moreover be: \u02c6\u2206( a, b, c) = \u2212 1 4 (Li2(\u2212abc\u22121) + Li2(\u2212bca\u22121) + Li2(\u2212acb\u22121) + Li2(\u2212a\u22121b\u22121c\u22121) +(Log a ",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "2.5",
+   "name": "Murakamy-Yano [21], Ushijima [27]",
+   "statement": "(3) V ol(T (\u20d7 \u03b1)) = Im(U (z+, T ) + \u02c6\u2206( T )) = \u2212Im(U (z\u2212, T ) + \u02c6\u2206( T )) = \u2212V (T )",
+   "section_file": "sections/sec-002-21-truncated-tetrahedra-and-d-blocks.md",
+   "section_title": "Truncated tetrahedra and D-blocks",
+   "pages": "3-6",
+   "evidence_location": "elsewhere",
+   "external_refs": [
+    {
+     "marker": "[21]",
+     "locator": null
+    },
+    {
+     "marker": "[27]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "2.7",
+   "name": "F.C. & D.P. Thurston, [6]",
+   "statement": "Let L be a fundamental shadow link obtained from a",
+   "section_file": "sections/sec-003-23-fundamental-shadow-links.md",
+   "section_title": "Fundamental shadow links",
+   "pages": "6-7",
+   "evidence_location": "elsewhere",
+   "external_refs": [
+    {
+     "marker": "[6]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "2.8",
+   "name": null,
+   "statement": "There exists a neighborhood U of \u20d70 \u2208 Rr such that for each \u20d7 a\u2208 U the metric",
+   "section_file": "sections/sec-003-23-fundamental-shadow-links.md",
+   "section_title": "Fundamental shadow links",
+   "pages": "6-7",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof of 2.8. If one equips Ds with the structure of the thesis, when gluing two di\ufb00erent D-blocks along their boundary spheres according to the combinatorial stru cture of G and L, the blocks geometrically match up correctly because their ",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "3.3",
+   "name": null,
+   "statement": "If \u20d7\u03b8 is of hyperbolic-type then it cannot be Reshetikhin-Turaev and vice -versa.",
+   "section_file": "sections/sec-005-31-quantum-objects.md",
+   "section_title": "Quantum objects",
+   "pages": "7-8",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "3.4",
+   "name": "Taylor and Woodward,[26]",
+   "statement": "Let T (\u20d7\u03b8) be the spherical tetrahedron whose edge",
+   "section_file": "sections/sec-005-31-quantum-objects.md",
+   "section_title": "Quantum objects",
+   "pages": "7-8",
+   "evidence_location": "elsewhere",
+   "external_refs": [
+    {
+     "marker": "[26]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "3.5",
+   "name": null,
+   "statement": "We stated Taylor and Woodward\u2019s result in a very simpli\ufb01ed way and not in its",
+   "section_file": "sections/sec-005-31-quantum-objects.md",
+   "section_title": "Quantum objects",
+   "pages": "7-8",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "3.6",
+   "name": "Milnor, [14]",
+   "statement": "Let T be an ideal hyperbolic tetrahedron having moduli z0, z1, z2.",
+   "section_file": "sections/sec-006-32-the-asymptotic-behavior-in-the-hyperbolic-cas.md",
+   "section_title": "The asymptotic behavior in the hyperbolic case",
+   "pages": "8-13",
+   "evidence_location": "elsewhere",
+   "external_refs": [
+    {
+     "marker": "[14]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "3.7",
+   "name": null,
+   "statement": "Let \u03b1 \u2208 [0, 1] and bn, n \u2208 N be a sequence such that limn\u2192\u221e bn",
+   "section_file": "sections/sec-006-32-the-asymptotic-behavior-in-the-hyperbolic-cas.md",
+   "section_title": "The asymptotic behavior in the hyperbolic case",
+   "pages": "8-13",
+   "evidence_location": "both",
+   "external_refs": [
+    {
+     "marker": "[0, 1]",
+     "locator": null
+    },
+    {
+     "marker": "[9]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": "Proof of 3.7. The \ufb01rst statement was proved by Garoufalidis and Le ([9], Propos ition 8.2). The latter equality is a consequence of the former. Indeed, let us \ufb01rst note that lim n\u2192\u221e \u2212 \u03c0 n Log(evn{n + bn}!) = lim n\u2192\u221e \u2212 \u03c0 n Log(evn {n + bn}! ",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "3.8",
+   "name": null,
+   "statement": "For su\ufb03ciently large n \u2208 N the function (\u2206( bn",
+   "section_file": "sections/sec-006-32-the-asymptotic-behavior-in-the-hyperbolic-cas.md",
+   "section_title": "The asymptotic behavior in the hyperbolic case",
+   "pages": "8-13",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof of 3.8. For n large enough, the 3-tuple \u20d7bn .= ( bn 0 , bn 1 , bn 2 ) is admissible and \u20d7bn n satis\ufb01es condition 3) of De\ufb01nition 3.1. So, for n large enough, all the three factors in the numerator of \u2206 2(bn 0 , bn 1 , bn 2 ) are quant",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "3.9",
+   "name": null,
+   "statement": "There exists a unique z0 \u2208 [T, min(2\u03c0, Q0)] satisfying :",
+   "section_file": "sections/sec-006-32-the-asymptotic-behavior-in-the-hyperbolic-cas.md",
+   "section_title": "The asymptotic behavior in the hyperbolic case",
+   "pages": "8-13",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof of 3.9. Let us \ufb01rst note that by hypothesis \u03c0 < T i < 2\u03c0, \u2200i and 0 < Q j \u2212 Ti < \u03c0, \u2200i, j. It is clear that g(x) > 0, \u2200x \u2208 (T, min(2\u03c0, Q0)), that lim x\u2192T + g(x) = \u221e and lim x\u2192min(Q0,2\u03c0)\u2212 g(x) = 0. Hence, since g is continuous on ( T, m",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": null,
+   "name": null,
+   "statement": "the limit considered has a factor of 2\u03c0",
+   "section_file": "sections/sec-006-32-the-asymptotic-behavior-in-the-hyperbolic-cas.md",
+   "section_title": "The asymptotic behavior in the hyperbolic case",
+   "pages": "8-13",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "3.10",
+   "name": null,
+   "statement": "The analysis in the end of the proof of the preceding theorem is similar in spirit",
+   "section_file": "sections/sec-006-32-the-asymptotic-behavior-in-the-hyperbolic-cas.md",
+   "section_title": "The asymptotic behavior in the hyperbolic case",
+   "pages": "8-13",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "proof) belongs to the summation interval so that saddle point method applies rigorously. It is also important to stress that in our case \u20d7\u03b8 is of hyperbolic type and this, through Theorem 2.3, allows us to associate to it a truncated tetrah",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "3.11",
+   "name": null,
+   "statement": "Let f (x) : [ a, b] \u2192 R+ be a continuous function whose maximum is attained in",
+   "section_file": "sections/sec-006-32-the-asymptotic-behavior-in-the-hyperbolic-cas.md",
+   "section_title": "The asymptotic behavior in the hyperbolic case",
+   "pages": "8-13",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof of 3.11. It is clear that \u2211 an i \u2264 n(b \u2212 a)Exp( n \u03c0 f (x0)) and hence that lim sup n\u2192\u221e \u03c0 n Log( \u2211 i\u2208[na,nb] an i ) \u2264 f (x0) For each \u01eb > 0 there exists a \u03b4 > 1 such that for each x \u2208 [ 1 \u03b4 x0, \u03b4x0], it holds f (x) \u2265 f (x0) \u2212 \u01eb. Now, i",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "4.1",
+   "name": null,
+   "statement": "Let L = L1 \u222a . . . \u222a Lr be a fundamental shadow link associated to a graph G",
+   "section_file": "sections/sec-008-41-recalls-on-jones-invariants-of-fundamental-sh.md",
+   "section_title": "Recalls on Jones invariants of fundamental shadow links",
+   "pages": "13-14",
+   "evidence_location": "elsewhere",
+   "external_refs": [],
+   "proof_excerpt": "Proof of 4.1. We limit ourselves to sketch the key-idea of the proof: we refer to [5 ] for the details. If L is a fundamental shadow link, one can \ufb01nd a shadow P of L in which each 2-dimensional stratum contains a component of \u2202P = L. Moreo",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "4.2",
+   "name": null,
+   "statement": "In the above discussion we did not mention the fact that links need to be framed",
+   "section_file": "sections/sec-008-41-recalls-on-jones-invariants-of-fundamental-sh.md",
+   "section_title": "Recalls on Jones invariants of fundamental shadow links",
+   "pages": "13-14",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "conjecture",
+   "source_kind": "conjecture",
+   "number": "4.3",
+   "name": null,
+   "statement": "Let k be a hyperbolic knot in S3 and let J \u2032",
+   "section_file": "sections/sec-009-42-the-generalized-volume-conjecture.md",
+   "section_title": "The Generalized Volume Conjecture",
+   "pages": "14-16",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "conjecture",
+   "source_kind": "conjecture",
+   "number": null,
+   "name": null,
+   "statement": "s in terms of the evaluations evn he does no longer have to bother about the correct",
+   "section_file": "sections/sec-009-42-the-generalized-volume-conjecture.md",
+   "section_title": "The Generalized Volume Conjecture",
+   "pages": "14-16",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "4.7",
+   "name": null,
+   "statement": "For every knot in S3 there exists a compact neighborhood U of 0 \u2208 C such that",
+   "section_file": "sections/sec-009-42-the-generalized-volume-conjecture.md",
+   "section_title": "The Generalized Volume Conjecture",
+   "pages": "14-16",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "4.7",
+   "name": null,
+   "statement": "is a re\ufb01nement of the Melvin-Morton-Rozansky Conjec ture, and its proof uses in",
+   "section_file": "sections/sec-009-42-the-generalized-volume-conjecture.md",
+   "section_title": "The Generalized Volume Conjecture",
+   "pages": "14-16",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "4.8",
+   "name": null,
+   "statement": "The answer to Question 4.6 is \u201cyes\u201d for all the fundamental sh adow links. More",
+   "section_file": "sections/sec-009-42-the-generalized-volume-conjecture.md",
+   "section_title": "The Generalized Volume Conjecture",
+   "pages": "14-16",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof of 4.8. Let G be a 4-valent graph used to construct L containing g vertices. Let for each n \u2208 N, let bn j (i), j = 0 , . . . ,5 i = 1 , . . . , g be the colors of the six strands passing through the ith vertex so that bn j (i) and bn ",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": null,
+   "name": null,
+   "statement": "that since by hypothesis \u20d7bn \u2208 N, the 6-tuples bn",
+   "section_file": "sections/sec-009-42-the-generalized-volume-conjecture.md",
+   "section_title": "The Generalized Volume Conjecture",
+   "pages": "14-16",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  }
+ ]
+}

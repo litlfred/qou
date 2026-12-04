@@ -1,0 +1,281 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-1302.6298v3",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "ea50f3161eece08cfa27656697cc1bd0e576b9da9ff85b4f189469bdb399d347",
+  "file": "arxiv-1302.6298v3.pdf"
+ },
+ "provenance": {
+  "title": "A Common Structure in PBW Bases of the Nilpotent Subalgebra of Uq(g) and Quantized Algebra of Functions \u22c6",
+  "authors": "Atsuo KUNIBA \u2020, Masato OKADO \u2021 and Yasuhiko YAMADA \u00a7",
+  "arxiv": {
+   "id": "1302.6298",
+   "version": "3",
+   "primary_class": "math.QA",
+   "stamp_date": "19 Jul 2013"
+  },
+  "doi": "10.3842/SIGMA.2013.049"
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 14,
+  "by_kind": {
+   "theorem": 5,
+   "proposition": 2,
+   "lemma": 2,
+   "example": 3,
+   "conjecture": 1,
+   "remark": 1
+  },
+  "formalization_candidates": 9
+ },
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1",
+   "name": null,
+   "statement": "As a Uq(g)-bimoduleAq(g) is isomorphic to \u2a01",
+   "section_file": "sections/sec-005-31-definition.md",
+   "section_title": "Definition",
+   "pages": "4-6",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "2",
+   "name": "Theorem 2.1.12 of [16]",
+   "statement": "The right quotient ring RS exists, if and only if (Ore)",
+   "section_file": "sections/sec-006-32-right-quotient-ring-aqgs.md",
+   "section_title": "Right quotient ring Aq(g)S",
+   "pages": "6-8",
+   "evidence_location": "elsewhere",
+   "external_refs": [
+    {
+     "marker": "[16]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "1",
+   "name": "Corollary 9.1.4 of [9]",
+   "statement": "Let \u03d5\u03bb\u00b5 be an element of Aq(g) such that ki\u03d5\u03bb\u00b5 =",
+   "section_file": "sections/sec-006-32-right-quotient-ring-aqgs.md",
+   "section_title": "Right quotient ring Aq(g)S",
+   "pages": "6-8",
+   "evidence_location": "both",
+   "external_refs": [
+    {
+     "marker": "[9]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": "Proof. Without loss of generality one can assume \u03d5\u03bb\u00b5 = \u03a8\u03bd(v\u03bb\u2297u\u00b5) for some \u03bd,v\u03bb\u2208Vr(\u03bd), u\u00b5\u2208V (\u03bd) such that kiu\u00b5 =q\u27e8hi,\u00b5\u27e9 i u\u00b5, v\u03bbki =q\u27e8hi,\u03bb\u27e9 i v\u03bb. In view of (9), (10) we have R(uw0\u03d6i\u2297u\u00b5) =q(w0\u03d6i,\u00b5)uw0\u03d6i\u2297u\u00b5, (v\u03d6i\u2297v\u03bb)R =q(\u03d6i,\u03bb)v\u03d6i\u2297v\u03bb. Then (11",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "1",
+   "name": null,
+   "statement": "Let s be a nonzero element in Im \u03a8\u03bb satisfying fis =sfi = 0 for any i\u2208I. Then",
+   "section_file": "sections/sec-006-32-right-quotient-ring-aqgs.md",
+   "section_title": "Right quotient ring Aq(g)S",
+   "pages": "6-8",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof. By (7), (8) fi\u03c3\u03bb1 1 \u00b7\u00b7\u00b7 \u03c3\u03bbn n =\u03c3\u03bb1 1 \u00b7\u00b7\u00b7 \u03c3\u03bbn n fi = 0 for any i and\u03c3\u03bb1 1 \u00b7\u00b7\u00b7 \u03c3\u03bbn n belongs to Im \u03a8\u03bb. By Theorem 1 such an element is unique up to an element of Q(q)\u00d7. \u25a0 In particular \u03c3i is characterized as the unique element (up to a",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "3",
+   "name": null,
+   "statement": "The right quotient ring Aq(g)S exists.",
+   "section_file": "sections/sec-006-32-right-quotient-ring-aqgs.md",
+   "section_title": "Right quotient ring Aq(g)S",
+   "pages": "6-8",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof. In view of Theorem 2 it is enough to show that (1) if \u03d5\u2044= 0, then \u03d5s\u2044= 0 for any s\u2208S , (1\u2032) if \u03d5\u2044= 0, then s\u03d5\u2044= 0 for any s\u2208S , and (2) the right Ore condition is satisfied, since (1) implies assS = 0, then (1) and (1\u2032) implyS =S con",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "1",
+   "name": null,
+   "statement": "it coincides with cs\u2032 with some c\u2208 Q(q)\u00d7, s\u2032\u2208S . Then",
+   "section_file": "sections/sec-006-32-right-quotient-ring-aqgs.md",
+   "section_title": "Right quotient ring Aq(g)S",
+   "pages": "6-8",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "4",
+   "name": "[22, 23]",
+   "statement": "(1) For each vertex i of the Dynkin diagram of g, Aq(g) has an irreducible representation \u03c0i",
+   "section_file": "sections/sec-011-41-general-remarks.md",
+   "section_title": "General remarks",
+   "pages": "9-10",
+   "evidence_location": "elsewhere",
+   "external_refs": [
+    {
+     "marker": "[22, 23]",
+     "locator": null
+    }
+   ],
+   "proof_excerpt": null,
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "example",
+   "source_kind": "example",
+   "number": "1",
+   "name": null,
+   "statement": "The following is the list of all the nonzero Rabc",
+   "section_file": "sections/sec-012-42-a2-case.md",
+   "section_title": "A2 case",
+   "pages": "10-11",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "example",
+   "source_kind": "example",
+   "number": "2",
+   "name": null,
+   "statement": "The following is the list of all the nonzero Kabcd",
+   "section_file": "sections/sec-013-43-c2-case.md",
+   "section_title": "C2 case",
+   "pages": "11-12",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "example",
+   "source_kind": "example",
+   "number": "3",
+   "name": null,
+   "statement": "The following is the list of all the nonzero Fabcdef",
+   "section_file": "sections/sec-014-44-g2-case.md",
+   "section_title": "G2 case",
+   "pages": "12-13",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "2",
+   "name": null,
+   "statement": "For g of rank 2, \u03c0i(\u03c3i) is invertible and the following equality is valid:",
+   "section_file": "sections/sec-017-52-proof-of-theorem-5-for-rank-2-cases.md",
+   "section_title": "Proof of Theorem 5 for rank 2 cases",
+   "pages": "14-16",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof of Theorem 5 for rank 2 case. We write the both sides of (37) as Mi AB and the one for i\u2032 instead of i as M\u2032i AB. From \u2211 B,C \u02dcEC i\u2032M\u2032i CB \u02dc\u03b3A B =ei \u2211 B \u02dcEB i\u2032 \u02dc\u03b3A B =ei \u02dcEA i = \u2211 B \u02dcEB i Mi BA = \u2211 B,C \u02dcEC i\u2032 \u02dc\u03b3B CMi BA we have \u2211 BM\u2032i ",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "conjecture",
+   "source_kind": "conjecture",
+   "number": "1",
+   "name": null,
+   "statement": "The equality (37) is valid for any g.",
+   "section_file": "sections/sec-017-52-proof-of-theorem-5-for-rank-2-cases.md",
+   "section_title": "Proof of Theorem 5 for rank 2 cases",
+   "pages": "14-16",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "6",
+   "name": null,
+   "statement": "In Aq(g)S the following relation holds for any i, j (i\u2044=j):",
+   "section_file": "sections/sec-022-6-discussion.md",
+   "section_title": "Discussion",
+   "pages": "21-22",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof. By relabeling of Dynkin indices we can assume i = 1, j = 2. Set \u03c4i =\u03c3iei for i = 1, 2. Then from Proposition 1 we have \u03c3i\u03c4i =qi\u03c4i\u03c3i, i = 1, 2, \u03c3 i\u03c4j =\u03c4j\u03c3i, i,j = 1, 2; i\u2044=j. (43) Using (12) with these relations one verifies \u03b7r 1\u03b72\u03b7s ",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "1",
+   "name": null,
+   "statement": "The special case w = w0 of [26, Theorem 3.7] gives Theorem 6 here. Moreover",
+   "section_file": "sections/sec-022-6-discussion.md",
+   "section_title": "Discussion",
+   "pages": "21-22",
+   "evidence_location": "both",
+   "external_refs": [
+    {
+     "marker": "[26]",
+     "locator": "Theorem 3.7"
+    }
+   ],
+   "proof_excerpt": "proof of Theorem 5, we expect that the basic constituents are R and K only, and their compatibility condition is reduced to the rank 2 cases (2) and (3). Acknowledgments The authors thank Ivan C.H. Ip, Anatol N. Kirillov, Toshiki Nakashima ",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  }
+ ]
+}
