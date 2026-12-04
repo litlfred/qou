@@ -118,6 +118,8 @@ import QOU.Core.QExpAtlas
 import QOU.Transcendental.Realisation.AgreeRealisation
 import QOU.Core.GammaStep
 import QOU.Transcendental.Bridges.Gamma.GammaRat
+import QOU.Core.GammaAtlas
+import QOU.Transcendental.Bridges.Gamma.GammaAtlas
 import QOU.Core.ConjectureCutForms
 import QOU.Transcendental.Realisation.ConjectureCutRealisation
 import QOU.Core.AlternatingSeriesStep
