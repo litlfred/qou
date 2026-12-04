@@ -1,6 +1,9 @@
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Algebra.GroupWithZero.Basic
 import Mathlib.Algebra.Group.Int.Defs
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.GroupWithZero.Commute
+import Mathlib.Algebra.Ring.Units
 
 /-!
 # Integer powers through the ring inverse
@@ -33,5 +36,35 @@ theorem ringZpow_eq_zpow {G₀ : Type*} [GroupWithZero G₀] (q : G₀) (k : ℤ
   · rw [← zpow_natCast, Int.toNat_of_nonneg h]
   · rw [Ring.inverse_eq_inv', inv_pow, ← zpow_natCast, Int.toNat_of_nonneg (by omega), ← zpow_neg,
       neg_neg]
+
+@[simp] theorem ringZpow_natCast {R : Type*} [MonoidWithZero R] (q : R) (n : ℕ) :
+    ringZpow q (n : ℤ) = q ^ n := by
+  simp [ringZpow]
+
+/-! ## `Ring.inverse` over a commutative monoid with zero
+
+`Ring.inverse` is multiplicative over any commutative monoid with zero (a product is a unit iff
+each factor is), so it commutes with finite products and powers with no hypothesis. -/
+
+theorem inverse_prod {R ι : Type*} [CommMonoidWithZero R] (s : Finset ι) (f : ι → R) :
+    Ring.inverse (∏ i ∈ s, f i) = ∏ i ∈ s, Ring.inverse (f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+      rw [Finset.prod_insert ha, Finset.prod_insert ha, Ring.mul_inverse_rev, ih, mul_comm]
+
+theorem inverse_pow {R : Type*} [CommMonoidWithZero R] (a : R) (n : ℕ) :
+    Ring.inverse (a ^ n) = Ring.inverse a ^ n := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [pow_succ, pow_succ, Ring.mul_inverse_rev, ih, mul_comm]
+
+theorem inverse_neg {R : Type*} [Ring R] (a : R) : Ring.inverse (-a) = -Ring.inverse a := by
+  by_cases h : IsUnit a
+  · obtain ⟨u, rfl⟩ := h
+    rw [← Units.val_neg, Ring.inverse_unit, Ring.inverse_unit, ← Units.val_neg, inv_neg]
+  · rw [Ring.inverse_non_unit _ h, Ring.inverse_non_unit _ (fun h' => h (by simpa using h'.neg)),
+      neg_zero]
 
 end QOU.QInteger
