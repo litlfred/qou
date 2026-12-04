@@ -126,7 +126,7 @@ end Generic
 
 section Tower
 
-variable {K : Type*} [Field K] (δ : K)
+variable {K : Type*} [CommRing K] (δ : K)
 
 /-- The inclusion `TL_{n+1} → TL_{n+2}`, `e_i ↦ e_i`. -/
 noncomputable def incl (n : ℕ) : TLFin K δ n →ₐ[K] TLFin K δ (n + 1) :=
@@ -298,6 +298,12 @@ theorem exists_last_mul_eq (n : ℕ) (y : TLFin K δ (n + 1)) :
   obtain ⟨w', hw'⟩ := hJ z hz
   exact ⟨c + w', by rw [mul_add, hw', map_add, mul_add]; rfl⟩
 
+end Tower
+
+section TowerJW
+
+variable {K : Type*} [Field K] (δ : K)
+
 /-! ## Chebyshev numbers and Jones–Wenzl projectors -/
 
 /-- The Chebyshev numbers `[0] = 0`, `[1] = 1`, `[k+2] = δ[k+1] − [k]`. -/
@@ -415,13 +421,13 @@ theorem jw_spec (n : ℕ) (hg : ∀ k ≤ n, qint δ (k + 1) ≠ 0) : JWSpec δ 
   | succ n ih =>
     exact jwSpec_succ δ n (hg n (by omega)) (hg (n + 1) le_rfl) (ih fun k hk => hg k (by omega))
 
-end Tower
+end TowerJW
 
 /-! ## Markov traces on the tower -/
 
-section Markov
+section MarkovDefs
 
-variable {K : Type*} [Field K] (δ ε : K)
+variable {K : Type*} [CommRing K] (δ ε : K)
 
 /-- **A Markov trace on the Temperley–Lieb tower** with parameter `ε`. -/
 structure MarkovTower where
@@ -441,6 +447,12 @@ def Nondegenerate (n : ℕ) : Prop :=
 theorem rad_mul_left {n : ℕ} {x : TLFin K δ n} (hx : ∀ y, T.τ n (x * y) = 0)
     (a : TLFin K δ n) : ∀ y, T.τ n (a * x * y) = 0 := by
   intro y; rw [mul_assoc, T.tr_comm, mul_assoc]; exact hx _
+
+end MarkovDefs
+
+section Markov
+
+variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
 
 theorem tau_jw (hε : δ * ε = 1) (n : ℕ) (hg : ∀ k ≤ n, qint δ (k + 1) ≠ 0)
     (hS : ∀ m ≤ n, JWSpec δ m) : T.τ n (jw δ n) = qint δ (n + 2) * ε ^ (n + 1) := by
