@@ -53,15 +53,23 @@ namespace QOU.Infra.ZetaInvolutionParity
 open PowerSeries Nat
 
 /-- **`k = 0` defect of the `q`-involution.** `Li₀(q) = q/(1−q)` satisfies
-`Li₀(q⁻¹) + Li₀(q) = −1`, in any field, for `q ≠ 0, 1`. -/
-theorem li0_bar_add {K : Type*} [Field K] (q : K) (h0 : q ≠ 0) (h1 : q ≠ 1) :
-    q⁻¹ / (1 - q⁻¹) + q / (1 - q) = -1 := by
-  have h1' : (1 : K) - q ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
-  have h2 : q - 1 ≠ 0 := sub_ne_zero.mpr h1
-  have : (1 : K) - q⁻¹ = (q - 1) / q := by field_simp
-  rw [this, div_div_eq_mul_div, inv_mul_cancel₀ h0]
-  field_simp
-  ring
+`Li₀(q⁻¹) + Li₀(q) = −1` in any commutative ring, for a unit `q` with `1 − q` a unit (over a
+field: `q ≠ 0, 1`). The division is `Ring.inverse`. -/
+theorem li0_bar_add {K : Type*} [CommRing K] (q : Kˣ) (h1 : IsUnit (1 - (q : K))) :
+    ((q⁻¹ : Kˣ) : K) * Ring.inverse (1 - ((q⁻¹ : Kˣ) : K)) +
+      (q : K) * Ring.inverse (1 - (q : K)) = -1 := by
+  have hq : (q : K) * ((q⁻¹ : Kˣ) : K) = 1 := Units.mul_inv q
+  have e : (1 : K) - ((q⁻¹ : Kˣ) : K) = -(1 - (q : K)) * ((q⁻¹ : Kˣ) : K) := by
+    linear_combination -hq
+  have hu : IsUnit (1 - ((q⁻¹ : Kˣ) : K)) := by
+    rw [e]; exact h1.neg.mul q⁻¹.isUnit
+  have ha := Ring.mul_inverse_cancel _ hu
+  have hb := Ring.mul_inverse_cancel _ h1
+  generalize Ring.inverse (1 - ((q⁻¹ : Kˣ) : K)) = a at ha ⊢
+  generalize Ring.inverse (1 - (q : K)) = b at hb ⊢
+  generalize ((q⁻¹ : Kˣ) : K) = w at ha hq ⊢
+  linear_combination (-a * b * w * q + a * b * w - a * w - b * q - 1) * ha +
+    (a * (w - 1) * (a * w + 1)) * hb + (-a * b) * hq
 
 /-- The exponential generating series `B(h) = Σ B'_n hⁿ/n! = h eʰ/(eʰ − 1)` over `ℚ`. -/
 noncomputable def bernoulli'Series : ℚ⟦X⟧ := mk fun n => bernoulli' n / (n ! : ℚ)
@@ -139,9 +147,9 @@ theorem formalZetaEven_eq {A : Type*} [CommRing A] [Algebra ℚ A] (P : A) (n : 
   congr 2
   have h2 : 2 * (n + 1) = (2 * n + 1) + 1 := by ring
   rw [h2, factorial_succ]
-  have : ((2 * n + 1)! : ℚ) ≠ 0 := by exact_mod_cast factorial_ne_zero _
   push_cast
-  field_simp
+  rw [div_div]
+  congr 1
   ring
 
 end QOU.Infra.ZetaInvolutionParity

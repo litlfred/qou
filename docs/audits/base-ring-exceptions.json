@@ -131,6 +131,17 @@
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
+  "MathlibExt/Tetrahedron/KunibaOkadoTriad.lean": {
+   "field-class": 2,
+   "field-tactic": 3,
+   "pr": "BR-4e",
+   "reason": "The cited Kuniba-Okado birational 3D R (eq. 2.42) is defined through a generic Div, shared verbatim with the tropical semiring; a commutative ring has no Div, so the rational-map statements need a field."
+  },
+  "MathlibExt/TowerMittagLeffler.lean": {
+   "field-class": 1,
+   "pr": "BR-4e",
+   "reason": "Corollary for finite-dimensional vector spaces, which needs a field by definition; the ring statement is shift_surjective_of_isArtinian in the same file, of which this is the one-line field instance."
+  },
   "QOU/Confinement/KIndependenceNearOne.lean": {
    "field-class": 1,
    "pr": "#11409",
