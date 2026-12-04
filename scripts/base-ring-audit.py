@@ -45,6 +45,11 @@ LEAN = ROOT / "folio/quantum-observable-universe/lean"
 BOUNDARY = "QOU/Transcendental/"
 TRANS_BASELINE = ROOT / "docs/audits/transcendental-boundary-baseline.json"
 BASELINE = ROOT / "docs/audits/base-ring-baseline.json"
+# Reviewed field-bound exceptions: files whose statement genuinely needs a field
+# (e.g. a semisimple quotient at a root of unity). Each entry carries its counts
+# and a one-line mathematical reason. Hand-added only, one PR per batch, never to
+# get past --check for a file that could be restated. Shrink-only, like the baseline.
+EXCEPTIONS = ROOT / "docs/audits/base-ring-exceptions.json"
 SCHEMA = "base-ring-audit/v1"
 
 CLASSES = {
@@ -108,7 +113,15 @@ def selftest() -> int:
         if got != want:
             bad += 1
             print(f"FAIL {src!r}: got {got}, want {want}")
-    print(f"selftest: {len(SELFTEST) - bad}/{len(SELFTEST)} passed")
+    eff = with_exceptions({"a.lean": {"field-class": 1}},
+                          {"a.lean": {"field-class": 3, "reason": "x" * 20},
+                           "b.lean": {"field-tactic": 2, "reason": "x" * 20}})
+    want = {"a.lean": {"field-class": 3}, "b.lean": {"field-tactic": 2}}
+    if eff != want:
+        bad += 1; print(f"FAIL with_exceptions: {eff}")
+    if bad_exceptions({"c.lean": {"field-class": 1, "reason": "short"}}) != ["c.lean"]:
+        bad += 1; print("FAIL bad_exceptions")
+    print(f"selftest: {len(SELFTEST) + 2 - bad}/{len(SELFTEST) + 2} passed")
     return 1 if bad else 0
 
 
@@ -134,6 +147,43 @@ def scan():
 
 def load_full():
     return json.loads(BASELINE.read_text())
+
+
+def load_exceptions():
+    if not EXCEPTIONS.exists():
+        return {}
+    return json.loads(EXCEPTIONS.read_text()).get("files", {})
+
+
+def bad_exceptions(exc):
+    """Entries without a real reason, or with no counted class."""
+    return sorted(f for f, e in exc.items()
+                  if len(str(e.get("reason", "")).strip()) < 20
+                  or not any(e.get(k, 0) for k in CLASSES))
+
+
+def with_exceptions(base, exc):
+    eff = {f: dict(c) for f, c in base.items()}
+    for f, e in exc.items():
+        cur = eff.setdefault(f, {})
+        for k in CLASSES:
+            if e.get(k, 0) > cur.get(k, 0):
+                cur[k] = e[k]
+    return eff
+
+
+def shrink_exceptions(hits, exc):
+    out = {}
+    for f, e in exc.items():
+        h = hits.get(f, {})
+        m = {k: min(e.get(k, 0), h.get(k, 0)) for k in CLASSES}
+        m = {k: v for k, v in m.items() if v}
+        if m:
+            out[f] = {**m, **{k: v for k, v in e.items() if k not in CLASSES}}
+    full = json.loads(EXCEPTIONS.read_text())
+    full["files"] = out
+    EXCEPTIONS.write_text(json.dumps(full, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
+    return out
 
 
 def load():
@@ -188,7 +238,7 @@ def main():
         return selftest()
     hits = scan()
     if "--triage" in sys.argv:
-        return triage(hits, load())
+        return triage(hits, with_exceptions(load(), load_exceptions()))
     if "--write" in sys.argv:
         if BASELINE.exists():
             print(f"refusing: {BASELINE.relative_to(ROOT)} exists; use --shrink")
@@ -216,21 +266,30 @@ def main():
                 new[f] = m
         save(new, analytic_modules())
         print(f"shrunk baseline: {len(base)} -> {len(new)} files; totals {totals(new)}")
-        grew, _ = compare(hits, new)
+        exc = load_exceptions()
+        if exc:
+            exc2 = shrink_exceptions(hits, exc)
+            print(f"shrunk exceptions: {len(exc)} -> {len(exc2)} files")
+            exc = exc2
+        grew, _ = compare(hits, with_exceptions(new, exc))
         for f, k, b, h in grew:
             print(f"GREW {f} {k}: {b} -> {h}  (not absorbed; restate over a ring)")
         return 1 if grew else 0
     if "--check" in sys.argv:
         base = load()
-        grew, stale = compare(hits, base)
+        exc = load_exceptions()
+        for f in bad_exceptions(exc):
+            print(f"BAD-EXCEPTION {f}  (needs counts and a one-line mathematical reason)")
+        grew, stale = compare(hits, with_exceptions(base, exc))
         for f, k, b, h in grew:
             tag = "NEW " if f not in base else "GREW"
             print(f"{tag} {f}  {k}: {b} -> {h}")
         for f, k, b, h in stale:
             print(f"STALE {f}  {k}: {b} -> {h}  (run --shrink)")
-        print(f"algebraic side: {len(hits)} files (baseline {len(base)}); "
+        print(f"algebraic side: {len(hits)} files (baseline {len(base)}, "
+              f"field-bound exceptions {len(exc)}); "
               f"totals {totals(hits)}; grew {len(grew)}, stale {len(stale)}")
-        return 1 if (grew or stale) else 0
+        return 1 if (grew or stale or bad_exceptions(exc)) else 0
     t = totals(hits)
     print(f"algebraic-side files with field markers: {len(hits)}")
     for k, v in t.items():
