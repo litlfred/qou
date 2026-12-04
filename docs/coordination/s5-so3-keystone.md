@@ -758,3 +758,14 @@ is out of reach. What IS formalizable now: the genus saturation
 statement (g(T(3,5)) = 4 = the Bring bound, pure arithmetic) and the
 group-theoretic layer (2I as the binary icosahedral group). Neither is
 started; this entry records the link and the assessment.
+
+## Rule (2026-12-04): quotient first, then quantize
+
+Podleś (CMP 170, 1995, Thm 2.1): for `0 < |q| < 1` the only quantum subgroups of `SU_q(2)` are
+`SU_q(2)`, `U(1)` and cyclic `ℤ_n`. Since `SU_q(2) ≅ SU_{1/q}(2)`, this covers the corpus `q₀`.
+So `2I` (and any `A₅` symmetry from Bring) cannot act on the deformed group at `q₀`. A keystone
+route using the icosahedral symmetry must take the classical quotient `S³/2I` first and bring `q` in
+afterwards (Witten–Reshetikhin–Turaev at roots of unity, then the Lawrence–Zagier / Habiro
+continuation), as the existing routes already do. The symmetry survives on the group itself only at
+`q = −1` (Podleś Prop. 2.4(h)) and, as the `E₈` module category, at level 28 (Kirillov–Ostrik).
+Source: `docs/audits/2026-12-04-bring-su2-weyl-deformation-duality.md`, R11 and Addendum 2.
