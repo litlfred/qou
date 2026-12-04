@@ -47,10 +47,16 @@ MAX_SITES = 64
 
 
 class _NoWitness:
-    """Stand-in for the probe's WitnessBuilder so running the probe here writes nothing."""
+    """Stand-in for the probe's WitnessBuilder so running the probe here writes nothing.
+    It keeps the q0 stamp the probe passes to save(), so this witness carries the same anchor."""
+
+    saved_extra: dict = {}
 
     def __init__(self, *a, **k) -> None:
         pass
+
+    def save(self, extra=None, *a, **k) -> None:
+        _NoWitness.saved_extra = dict(extra or {})
 
     def __getattr__(self, name):
         return lambda *a, **k: None
@@ -156,7 +162,11 @@ def main() -> int:
 
     attempted = [r for r in rows if r["status"] != "not attempted (search space too large for this bound)"]
     all_proved = all(r["status"] == "proved global minimum" for r in attempted)
+    anchor = _NoWitness.saved_extra
+    assert anchor.get("q0Anchor") == "proton" and anchor.get("q0Value"), anchor
     out = {
+        "q0Anchor": anchor["q0Anchor"],
+        "q0Value": anchor["q0Value"],
         "schema": "thomson-minimum-bnb-certificate/v1",
         "description": __doc__.strip().splitlines()[0],
         "producer": "computations/audits/thomson_minimum_bnb_certificate.py",

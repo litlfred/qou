@@ -1,4 +1,6 @@
 {
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "schema": "thomson-minimum-bnb-certificate/v1",
   "description": "Exact certificate that the Watson FCC probe's Thomson proton placements are global minima.",
   "producer": "computations/audits/thomson_minimum_bnb_certificate.py",
@@ -237,7 +239,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 441863,
       "energy_tolerance_MeV": "3.42e-12",
-      "wall_s": 3.8
+      "wall_s": 3.6
     },
     {
       "A_sites": 39,
@@ -269,7 +271,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 555953,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_s": 4.9
+      "wall_s": 4.3
     },
     {
       "A_sites": 39,
@@ -300,7 +302,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 371153,
       "energy_tolerance_MeV": "3.42e-12",
-      "wall_s": 3.2
+      "wall_s": 2.8
     },
     {
       "A_sites": 39,
@@ -332,7 +334,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 469463,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_s": 4.1
+      "wall_s": 4.4
     },
     {
       "A_sites": 40,
@@ -364,7 +366,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 772691,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_s": 6.3
+      "wall_s": 6.5
     },
     {
       "A_sites": 40,
@@ -396,7 +398,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 669271,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_s": 5.7
+      "wall_s": 5.5
     },
     {
       "A_sites": 40,
@@ -428,7 +430,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 279889,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_s": 2.3
+      "wall_s": 2.5
     },
     {
       "A_sites": 40,
@@ -460,7 +462,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 300189,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_s": 2.5
+      "wall_s": 2.4
     },
     {
       "A_sites": 208,
@@ -827,5 +829,5 @@
       "status": "not attempted (search space too large for this bound)"
     }
   ],
-  "wall_s_total": 33.4
+  "wall_s_total": 32.6
 }
