@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-27T20:11:35Z
-updated_at: 2026-12-04T15:59:53Z
+updated_at: 2026-12-04T16:00:08Z
 parent: qou-myts
 ---
 
@@ -67,3 +67,7 @@ Literature: the model's EM objects match only the elastic Born term of the Cotti
 
 
 2026-12-04T16:00Z Correction to the 15:55Z note: the sign is NOT settled. EnergyScaleOrientation.lean (#9767), log_chart_np_delta_opposite / mass_chart_np_delta_opposite: in either chart, n−p and Δ−N take opposite signs for any electron unit. The [4]/q³ reading gives n−p +0.805 m_e but Δ−N −0.166 m_e. Orientation open; no thread is deriving E.
+
+
+
+2026-12-04T15:55Z #9767 and #9789 are merged; #9777 is merged. My next-lever card was closed on its recommendation (wait for the orientation). Under ruling A (the framing-corrected trace, def:mass-identity), #9789 gives the cell as +2/U_e m_e = +0.411 MeV, the right sign. Size remains 3.15× short of 1.293. The open lever is a derivation of the scale E. Conjecture still open; the bean stays open.
