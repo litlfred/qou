@@ -115,3 +115,24 @@ If P11 fails in the good direction (all four bound and RMS lowered), the result 
 on the C premise of RadialSpinOrbitReductionHypothesis and on the bond-range premise (each
 crossing strand decays as e^{−r/λ̄_π}), never Derived. Every number is reported as measured; no
 point is chosen.
+
+## Addendum 2026-12-04 16:05Z: D11, labelled diagnostic (owner card "Yes, as a labelled diagnostic")
+
+D9 failed for two separable reasons: Strutinsky smoothing over box continuum states, and a shallow
+well from the production radius. D11 separates them. Nothing is wired; D11b uses a fitted radius
+and is a **Reading** only (owner rule Dec 1: never add a fitted parameter to the compute).
+
+Continuum-safe smoothing (Kruppa 1998, Phys. Lett. B 431, 237): the smooth level count is the
+smoothed count of the box levels of V minus that of the free box (V = 0, same box, same l ≤ 16),
+Ñ(λ) = Σᵢ dᵢ n((λ − eᵢ)/γ) − Σⱼ dⱼ n((λ − e⁰ⱼ)/γ), and likewise Ẽ. Shell sum over the lowest
+levels of V. The l·s shift C ħω(A) (l·s) is applied to the levels of V only (as D9b). γ, M as D9.
+
+- D11a: D9b geometry (radius λ̄_π A^{1/3}, range λ̄_π, corpus C), Kruppa smoothing.
+- D11b: the same with the literature radius r₀ = 1.2 fm (fitted, comparison only); depth
+  V₀ = E_F(ρ = 3/(4π r₀³)) + S̄(A); range λ̄_π unchanged.
+
+Predictions:
+- P15 (D11a): the light-band blow-up disappears (light RMS after < 15 MeV), but the heavy RMS is
+  still not below 12.68 MeV (the shallow well remains).
+- P16 (D11b): heavy RMS below 12.68 MeV, and 28, 50, 82, 126 all shell minima at A = 208. If it
+  fails, fitting the radius is not worth an owner card.
