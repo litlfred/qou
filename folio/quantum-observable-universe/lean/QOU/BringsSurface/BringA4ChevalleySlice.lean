@@ -176,4 +176,33 @@ theorem inversion_realised : ∃ τ : Equiv.Perm (Fin 5), τ * σ₅ * τ⁻¹ =
 
 theorem squaring_realised : ∃ τ : Equiv.Perm (Fin 5), τ * σ₅ * τ⁻¹ = σ₅ ^ 2 := by decide
 
+/-! ### The real slice: `S₅` acts on `Σ xᵢ = 0, Σ xᵢ² = 1`
+
+The fibre `Σ xᵢ² = 1` of the hyperplane `Σ xᵢ = 0` is, over `ℝ`, a round `S³`; complexified it is
+`SL(2, ℂ)` (audit 2026-12-04, R9). Coordinate permutation preserves every power sum, so `S₅` acts on
+that fibre as well as on Bring. The determinant of a permutation matrix is the sign (Mathlib `Matrix.det_permutation`,
+not re-proved here), which is why the odd elements reverse orientation (R10). This gives the homomorphism from Bring's `S₅` to the
+isometries of an `S³` that bean `qou-b5ic` reports missing. It does not fix how this `S³` is
+identified with the model cone's unit quaternions. -/
+
+/-- Power sums are invariant under permuting coordinates. -/
+theorem powerSum_perm (σ : Equiv.Perm (Fin 5)) (k : ℕ) (x : Fin 5 → R) :
+    powerSum k (fun i => x (σ i)) = powerSum k x :=
+  Equiv.sum_comp σ (fun i => x i ^ k)
+
+/-- The fibre `Σ xᵢ = 0, Σ xᵢ² = 1` of the hyperplane. -/
+def OnUnitSlice (x : Fin 5 → R) : Prop := powerSum 1 x = 0 ∧ powerSum 2 x = 1
+
+/-- `S₅` acts on the unit fibre. -/
+theorem onUnitSlice_perm (σ : Equiv.Perm (Fin 5)) (x : Fin 5 → R) (h : OnUnitSlice x) :
+    OnUnitSlice (fun i => x (σ i)) := by
+  refine ⟨?_, ?_⟩ <;> simp only [powerSum_perm] <;> [exact h.1; exact h.2]
+
+/-- `S₅` acts on Bring. -/
+theorem onBring_perm (σ : Equiv.Perm (Fin 5)) (x : Fin 5 → R) (h : OnBring x) :
+    OnBring (fun i => x (σ i)) := by
+  obtain ⟨h1, h2, h3⟩ := h
+  exact ⟨(powerSum_perm σ 1 x).trans h1, (powerSum_perm σ 2 x).trans h2,
+    (powerSum_perm σ 3 x).trans h3⟩
+
 end QOU.BringsSurface.BringA4ChevalleySlice
