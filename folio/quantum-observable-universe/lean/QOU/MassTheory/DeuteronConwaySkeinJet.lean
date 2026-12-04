@@ -1,0 +1,181 @@
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
+
+/-!
+# The deuteron bar-even quadratic gap `h²` as an exact skein jet
+
+**Context.** The deuteron first-order binding (the canonical rotational tier) is
+`E_rot = E⁺ · (1 − t)` with `E⁺ = m_e [3]_q [4]_q / 3` bar-even and `t = (q − 1)/(q + 1)` bar-odd
+(`docs/audits/2026-07-24-eunit-magnus-order2.md`). The bar-even remainder was measured against
+`1 + g₂ h²`, `h = q − q⁻¹`, with `g₂ ≈ 1.0087` **underived** (`FourDilogFirstOrder.lean`, the
+"shared remaining open" of the octahedral and Magnus routes).
+
+**Method** (the 4₁ exact-jet method of `FourOneShapeDilogJet`, PR #11408): (i) inversion parity
+fixes which orders a single factor can carry; (ii) every coefficient is a closed form; (iii) the
+remainder obeys a difference recursion, so it is either bounded or, here, **identically zero**.
+
+**What this file proves** (generic `CommRing` / `Field`, no `ℝ`, no limits):
+
+* `hecke_cube`: in the Hecke algebra `σ² = h σ + 1` (the counit skein `σ − σ⁻¹ = h`, the same
+  relation that defines the first-order tier), the deuteron channel word `σ³` resolves exactly as
+  `σ³ = h · 1 + (1 + h²) · σ`. The constant `h` is bar-odd and the one-crossing coefficient
+  `1 + h²` is bar-even.
+* `conwayT2` (Fibonacci polynomials) and `conwayT2_three`: the skein recursion
+  `∇ₙ₊₂ = ∇ₙ + z ∇ₙ₊₁` gives the Conway polynomial of the torus link `T(2,n)`; for the trefoil
+  (closure of `σ³`) it is `1 + z²`. The recursion **terminates**: `∇ₙ` is a polynomial, so the jet
+  has no remainder (`hecke_pow_eq`, the closed form of `σⁿ` in the skein basis).
+* `conwayT2_neg`: `∇ₙ(−z) = (−1)^(n+1) ∇ₙ(z)`; odd `n` (knots) are bar-even. So the bar-odd
+  linear term the first-order tier carries cannot appear in `∇₃`: `g₁ = 0` exactly.
+* `one_add_h_sq`: at `z = h = q − q⁻¹`, `1 + h² = q² − 1 + q⁻²`, the balanced Alexander polynomial
+  of the trefoil at `t = q²`.
+* `bar_even_part_mul_even`: the bar-even projection commutes with multiplication by a bar-even
+  factor, so `E⁺ · ∇₃(h)` is the bar-even part of `E_rot · ∇₃(h)`, whichever order one applies
+  them in.
+
+**Result.** If the deuteron binding is the counit skein evaluated through the whole channel word
+(not only its first-order tier), the bar-even gap coefficient is `g₂ = 1` **exactly**, with
+`g₄ = g₆ = … = 0`. Numerically (probe, not used in any proof):
+`E⁺ (1 + h²) = 2.223761 MeV` against AME `2.2245662 MeV`, `−0.036 %`; that residual is now a
+model miss, not a truncation error. The reading `E⁺ / ∇₃(h)` (the Melvin–Morton–Rozansky
+large-colour form) belongs to another regime (colour `N → ∞`, `N ħ` fixed) and is recorded as the
+alternative, `−8.23 %`; neither was chosen by its miss.
+
+**Single tetrahedra carry no `h²`.** By Faddeev inversion parity (`FourOneShapeDilogJet`,
+`inversion_parity`) one quantum dilogarithm has only odd `ħ` orders. The bar-even quadratic is
+therefore a cross term (`FourDilogFirstOrder.e2_bar_even`) — here the product `z · ∇(Hopf)` of the
+skein step.
+
+**Centre average.** The mass tower now evaluates on `E_Z` (PR #11420). `H₂(q)` is commutative, so
+`E_Z` is the identity on the deuteron channel word, and `[j]_q[j+1]_q` is central; nothing here
+changes under `E_Z`.
+
+Ref: [conway1970] J. H. Conway, An enumeration of knots and links (Conway skein, 1970).
+Ref: [kauffman1983] L. H. Kauffman, Formal Knot Theory (Conway polynomial of torus links).
+Ref: [melvin-morton1995] P. Melvin, H. Morton, The coloured Jones function, CMP 169 (1995).
+-/
+
+namespace QOU.MassTheory.DeuteronConwaySkeinJet
+
+/-! ## The skein recursion in the Hecke algebra -/
+
+section Hecke
+
+variable {A : Type*} [CommRing A] {h s : A}
+
+/-- **The deuteron channel word in the skein basis.** With `σ² = h σ + 1`,
+`σ³ = h + (1 + h²) σ`. -/
+theorem hecke_cube (hs : s ^ 2 = h * s + 1) : s ^ 3 = h + (1 + h ^ 2) * s := by
+  linear_combination (s + h) * hs
+
+end Hecke
+
+/-! ## Conway polynomials of `T(2,n)`: the Fibonacci polynomials -/
+
+section Conway
+
+variable {R : Type*} [CommRing R]
+
+/-- `∇_{T(2,n)}(z)`: `∇₀ = 0` (the 2-component unlink), `∇₁ = 1` (the unknot), and the Conway
+skein `∇ₙ₊₂ = ∇ₙ + z ∇ₙ₊₁`. -/
+def conwayT2 (z : R) : ℕ → R
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => conwayT2 z n + z * conwayT2 z (n + 1)
+
+@[simp] theorem conwayT2_zero (z : R) : conwayT2 z 0 = 0 := rfl
+@[simp] theorem conwayT2_one (z : R) : conwayT2 z 1 = 1 := rfl
+theorem conwayT2_succ_succ (z : R) (n : ℕ) :
+    conwayT2 z (n + 2) = conwayT2 z n + z * conwayT2 z (n + 1) := rfl
+
+/-- The Hopf link `T(2,2)`: `∇ = z`. -/
+theorem conwayT2_two (z : R) : conwayT2 z 2 = z := by
+  simp [conwayT2_succ_succ]
+
+/-- **The trefoil `T(2,3)`** (closure of the deuteron word `σ³`): `∇ = 1 + z²`. -/
+theorem conwayT2_three (z : R) : conwayT2 z 3 = 1 + z ^ 2 := by
+  rw [conwayT2_succ_succ, conwayT2_two]; simp; ring
+
+theorem conwayT2_four (z : R) : conwayT2 z 4 = 2 * z + z ^ 3 := by
+  rw [conwayT2_succ_succ, conwayT2_three, conwayT2_two]; ring
+
+theorem conwayT2_five (z : R) : conwayT2 z 5 = 1 + 3 * z ^ 2 + z ^ 4 := by
+  rw [conwayT2_succ_succ, conwayT2_four, conwayT2_three]; ring
+
+/-- **Parity.** `∇ₙ(−z) = (−1)^(n+1) ∇ₙ(z)`: knots (`n` odd) are even in `z`, so bar-even. -/
+theorem conwayT2_neg (z : R) : ∀ n : ℕ, conwayT2 (-z) n = (-1) ^ (n + 1) * conwayT2 z n
+  | 0 => by simp
+  | 1 => by simp
+  | n + 2 => by
+    rw [conwayT2_succ_succ, conwayT2_succ_succ, conwayT2_neg z n, conwayT2_neg z (n + 1)]
+    ring
+
+/-- **The skein jet closes.** In `σ² = z σ + 1`, `σⁿ⁺¹ = ∇ₙ + ∇ₙ₊₁ σ` for every `n`: the whole
+power is a polynomial in `z` with Conway coefficients, so there is no remainder series. -/
+theorem hecke_pow_eq {A : Type*} [CommRing A] {z s : A} (hs : s ^ 2 = z * s + 1) :
+    ∀ n : ℕ, s ^ (n + 1) = conwayT2 z n + conwayT2 z (n + 1) * s
+  | 0 => by simp
+  | n + 1 => by
+    rw [pow_succ, hecke_pow_eq hs n, conwayT2_succ_succ]
+    linear_combination (conwayT2 z (n + 1)) * hs
+
+/-- The deuteron word again, now read off the general closed form: the `σ`-coefficient of `σ³`
+is the trefoil Conway polynomial. -/
+theorem hecke_cube_coeff {A : Type*} [CommRing A] {z s : A} (hs : s ^ 2 = z * s + 1) :
+    s ^ 3 = z + conwayT2 z 3 * s := by
+  have := hecke_pow_eq hs 2
+  rw [conwayT2_two] at this
+  simpa using this
+
+end Conway
+
+/-! ## The value at `z = h = q − q⁻¹` -/
+
+section Value
+
+variable {K : Type*} [Field K]
+
+/-- `1 + (q − q⁻¹)² = q² − 1 + q⁻²`: the trefoil's balanced Alexander polynomial at `t = q²`. -/
+theorem one_add_h_sq (q : K) (hq : q ≠ 0) :
+    1 + (q - q⁻¹) ^ 2 = q ^ 2 - 1 + q⁻¹ ^ 2 := by
+  field_simp; ring
+
+/-- The same, as the Conway value: `∇₃(q − q⁻¹) = q² − 1 + q⁻²`. -/
+theorem conway_trefoil_at_h (q : K) (hq : q ≠ 0) :
+    conwayT2 (q - q⁻¹) 3 = q ^ 2 - 1 + q⁻¹ ^ 2 := by
+  rw [conwayT2_three, one_add_h_sq q hq]
+
+/-- The quadratic coefficient is exactly one and nothing follows it:
+`∇₃(h) − 1 − 1·h² = 0`. This is `g₂ = 1`, `g_{2k} = 0` for `k ≥ 2`. -/
+theorem trefoil_jet_exact (z : K) : conwayT2 z 3 - 1 - 1 * z ^ 2 = 0 := by
+  rw [conwayT2_three]; ring
+
+end Value
+
+/-! ## Bar-even projection and even factors -/
+
+section Projection
+
+variable {R : Type*} [CommRing R]
+
+/-- Twice the bar-even part of `g` for a ring involution `σ`. -/
+def twiceEven (σ : R →+* R) (g : R) : R := g + σ g
+
+/-- **The projection commutes with even factors.** If `σ f = f`, then the bar-even part of `g · f`
+is (bar-even part of `g`) · `f`. -/
+theorem bar_even_part_mul_even (σ : R →+* R) {f : R} (hf : σ f = f) (g : R) :
+    twiceEven σ (g * f) = twiceEven σ g * f := by
+  unfold twiceEven; rw [map_mul, hf]; ring
+
+/-- **The first-order form, split.** With `σ E⁺ = E⁺`, `σ t = −t` and `σ ∇ = ∇`, the bar-even
+part of `E⁺ (1 − t) ∇` is `E⁺ ∇`: the impurity `t` drops out and the skein factor survives. -/
+theorem even_part_rot_times_conway (σ : R →+* R) {E t c : R} (hE : σ E = E) (ht : σ t = -t)
+    (hc : σ c = c) : twiceEven σ (E * (1 - t) * c) = 2 * (E * c) := by
+  unfold twiceEven
+  simp only [map_mul, map_sub, map_one, hE, ht, hc]
+  ring
+
+end Projection
+
+end QOU.MassTheory.DeuteronConwaySkeinJet
