@@ -147,7 +147,22 @@ _(thread to update)_
 Blocked on user. _(thread to update)_
 
 ### Update business-process docs for fsh-guts — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu3jfKQHi22kGhnWnyw8zDYP
-Blocked on user. _(thread to update)_
+- **Purpose:** make "fsh-guts is the Recycle Bin, never delete, no KG deletion without the user's explicit consent" functional across qou's skills, scripts and processes, and make deletion a reusable auditable KG event.
+- **Status:** done and merged. PR #11129 merged 2026-12-03 ~22:51Z (head dea3e59af). On main:
+  - `scripts/retire-to-fsh-guts.sh`, which supports `--pending-delete`
+  - `scripts/fsh-guts-deletion-guard.py`, which warns only and never blocks (user card)
+  - `docs/coordination/deletion-consent.json`
+  - skill `skills/local/fsh-guts-recycle-bin.md`
+  - `processes/content/auditable-event.bpmn` and `scripts/audit-event.py`, with the ledger at `docs/coordination/audit-events.jsonl` and a PROV-O export; it covers delete, retire, supersede, rename, merge-ruling and promote
+  - the literature-first and chapter-intro-highlight checks
+  - owner-rulings rows
+  - First audit event `ae-2026-12-03-001`: the third-party Neumann PDF was deleted on the user's tap "Delete outright, PDFs only". The consent covers tracked third-party PDFs only; the Leitner papers are excluded. The file is still in git history.
+- **Open PRs:** none.
+- **Branch:** claude/project-thread-o532ij (merged).
+- **Beans:** none of its own.
+- **Waiting on user:** placement card "Where should the reusable auditable-event process live?". The options are cat-harness only, qou only, or qou now offered upstream (recommended). The process is already built in qou.
+- **Next step:** if the user picks "offered upstream", offer the process to cat-harness through kg-contribution-offer. Otherwise nothing; resolve the thread.
+- **Updated:** 2026-12-04T15:15Z
 
 ### Visualize tetrahedra folding and Bring's surface — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSFwtcp52PGJnsXYToojYqq
 Blocked on user. _(thread to update)_
