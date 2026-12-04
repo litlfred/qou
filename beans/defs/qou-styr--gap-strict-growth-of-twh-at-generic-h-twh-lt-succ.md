@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: low
 created_at: 2026-12-04T18:31:35Z
-updated_at: 2026-12-04T18:33:43Z
+updated_at: 2026-12-04T18:55:19Z
 parent: qou-rtxm
 ---
 
@@ -100,3 +100,13 @@ generic-`h` model would close both.
 
 The `h = q − q⁻¹` / char-zero-field case of non-faithfulness is a separate,
 tractable ~10-line wire and is NOT in this bean's scope.
+
+
+### Independently confirmed (adversarial re-check, same day)
+
+A second pass instructed to *refute* the verdict sustained it, including the
+diagnosis: `twH_lt_succ` is sorry-free, but its conclusion is about
+`twH (q - q⁻¹)` over a characteristic-zero **field** at generic `q`, whereas the
+baseline it is measured against (`twH`, `twH_mono`, `twH_zero_lt_one`) lives
+over `{R : Type*} [CommRing R]` with `h : R` **free**. The generic statement is
+not what landed, so this bean is a real gap, not a bookkeeping artefact.

@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-04T18:33:42Z
-updated_at: 2026-12-04T18:33:42Z
+updated_at: 2026-12-04T18:55:19Z
 parent: qou-rtxm
 ---
 
@@ -90,3 +90,20 @@ not substring, across the whole cone — the single hit is a historical docstrin
 note at `HeckeCoset.lean:33`). No conjecture class involved:
 `heckeTowerMarkovTrace` takes only `hz : z * z = h * z + 1`, and
 `not_isFaithful_trLim` only ordinary genericity side conditions on `q`.
+
+
+### Independently confirmed (adversarial re-check, same day)
+
+The load-bearing negative — that caveat (i) was never converted into a
+machine-checked theorem — was re-derived by a second pass instructed to *refute*
+it, which reproduced the decisive grep: a whole-tree search for
+`IsFaithful|isFaithful` across all 5357 `.lean` files on `origin/main`
+(`25f554a716`) hits only **three** files — the definition site plus the two
+colimit consumers — and there is no `¬ IsFaithful (heckeTowerMarkovTrace …)`
+anywhere. Verdict sustained, not corrected.
+
+Corroborating tree-wide census from the same pass (comment/string-stripping
+tokenizer, validated on a positive control): **exactly one** real `sorry` in the
+whole repo (`QOU/Transcendental/BraidKnotOctonion/JonquiereCyclotomicTateRationalityReal.lean:34`),
+**zero** `axiom` declarations, 41 `opaque`, one `native_decide` — and none of
+those hits lands in any cone relevant to this bean.
