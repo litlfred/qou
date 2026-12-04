@@ -306,3 +306,25 @@ channel rule); Lean `QOU/MassTheory/LabelledMassTrace.lean`, conjecture class
 `proton_colour_factor_one`, `meson_colour_factor_ne_one`. No scored row uses the labelled mass
 yet, so no row is Conditional and q₀ does not move. Ratchet: U-mes (qou-wp3y) moves from open to
 "conditional on N30"; the named-choice count rises by one (N30), by the owner's card.
+## N23 research path: the bar anti-involution as dagger
+
+Literature first. Squier (*The Burau representation is unitary*, Proc. AMS 90, 1984) makes
+the braid group act unitarily for an antilinear form with q ↦ q⁻¹; Kazhdan–Lusztig
+(*Representations of Coxeter groups and Hecke algebras*, Invent. Math. 53, 1979) give the bar
+involution of the Hecke algebra (q ↦ q⁻¹, T_w ↦ T_{w⁻¹}⁻¹). Garside / Elrifai–Morton
+canonical forms (super summit set) are the other route: averaging over a finite
+conjugation-invariant set.
+
+The chart's dagger today is linear, s† = s, and R̂ changes under conjugation (that is N23).
+Composing the bar map with word reversal gives an antilinear anti-involution ι with
+ι(σᵢ) = σᵢ⁻¹, hence ι(y) = y⁻¹ for every braid y. Then ω̂(ι(yWy⁻¹)·yWy⁻¹) = ω̂(ι(W)W), so
+R̂^ι(W) = ω̂(ι(W)W)/ω̂(W)² is conjugation-invariant by construction. Probe
+`computations/probes/meson_electron/n23_bar_dagger_probe.py` (exact, illustrative four-term
+element, conjugation by σ₀): current chart 1.03002 → 1.02827 (changes); ι chart 0.911558 →
+0.911558 (invariant). On a pure braid, ι(W)W = 1.
+
+The cost: ι is not a positive dagger at real q, so Cauchy–Schwarz is lost and R̂^ι can drop
+below 1. In the test, x = 1/R̂^ι = 1.097 > q = 1.06 lies outside the disc of f, so adopting ι
+would close N23 but reopen the domain question of N25. Next step: evaluate R̂^ι on the
+production pieces (their letter coefficients must be carried as functions of q for the bar
+map), then put the switch to the owner on a card.
