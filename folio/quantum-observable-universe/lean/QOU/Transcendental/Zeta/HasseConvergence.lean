@@ -1,0 +1,318 @@
+import MathlibExt.HasseNewtonZeta
+import QOU.Transcendental.Zeta.HasseNegativeIntegers
+import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
+import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
+import Mathlib.Analysis.SpecificLimits.Normed
+
+/-!
+# Convergence of the Hasse–Sondow series, and its value
+
+The Hasse–Sondow series is `Σ_{n ≥ 0} 2^{−n−1} Δ_n(s)`, where
+`Δ_n(s) = Σ_{k ≤ n} (−1)^k C(n,k) (k+1)^{−s}` is the `n`-th forward difference of
+`k ↦ (k+1)^{−s}` (Hasse, Math. Z. 32 (1930) 458–464; Sondow, Proc. AMS 120 (1994) 421–424).
+
+**The idea.** The Newton kernel `e^{−t}(1 − e^{−t})^n` lies in `[0, e^{−t}]` for `t ≥ 0`. Its
+Mellin transform is `Γ(s) Δ_n(s)` (`mellin_kernel`). So `‖Γ(s) Δ_n(s)‖ ≤ Γ(Re s)`, uniformly
+in `n`, and the series is dominated by a geometric series. This is the analytic shadow of the
+algebraic fact in `MathlibExt.HasseNewtonZeta`: `e^t(1 − e^t)^n ∈ (t^n)`.
+
+**Results** (sorry-free, no new axioms):
+* `norm_delta_le`: `‖Δ_n(s)‖ ≤ Γ(Re s)/‖Γ(s)‖` for `Re s > 0`, for every `n`.
+* `summable_hasse`: the series converges absolutely for `Re s > 0`.
+* `norm_tsum_hasse_le`: its sum has norm at most `Γ(Re s)/‖Γ(s)‖`.
+* `hasSum_hasse_neg_nat`: at `s = −m` the series is a finite sum, with value
+  `(1 − 2^{1+m}) ζ(−m)`.
+* `hasSum_hasse_zeta`: for `Re s > 1` the series sums to `(1 − 2^{1−s}) ζ(s)`. Proof: sum the
+  kernels under the Mellin integral to get `e^{−t}/(1 + e^{−t})`, whose Mellin transform is
+  `Γ(s) Σ_k (−1)^k (k+1)^{−s}` (Dirichlet `η`), and `η = (1 − 2^{1−s}) ζ`.
+
+**Still open here, named as Props with citations:** convergence for every `s`
+(`HasseConvergesEverywhere`), and the identity for all `s ≠ 1` (`HasseZetaIdentity`). The second
+follows from the first by analytic continuation. For `Re s ≤ 0`, `s ∉ −ℕ`, the Mellin bound
+is unavailable, and the proof needs a Nörlund–Rice contour estimate showing that `Δ_n(s)` grows
+subexponentially in `n`.
+-/
+
+namespace QOU.Transcendental.Zeta.HasseConvergence
+
+open Finset MeasureTheory Set Filter
+
+/-- The `n`-th forward difference of `k ↦ (k+1)^{−s}` at `0`. -/
+noncomputable def delta (n : ℕ) (s : ℂ) : ℂ :=
+  ∑ k ∈ range (n + 1), (-1 : ℂ) ^ k * (n.choose k : ℂ) * ((k : ℂ) + 1) ^ (-s)
+
+/-- The Newton kernel `e^{−t}(1 − e^{−t})^n`. -/
+noncomputable def kernel (n : ℕ) (t : ℝ) : ℝ := Real.exp (-t) * (1 - Real.exp (-t)) ^ n
+
+/-- Binomial expansion of the kernel into exponentials. -/
+theorem kernel_expand (n : ℕ) (t : ℝ) :
+    ∑ k ∈ range (n + 1), (-1 : ℝ) ^ k * (n.choose k : ℝ) * Real.exp (-((k : ℝ) + 1) * t) =
+      kernel n t := by
+  rw [kernel, show 1 - Real.exp (-t) = -Real.exp (-t) + 1 by ring, add_pow, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [show -((k : ℝ) + 1) * t = -t + k * (-t) by ring, Real.exp_add, Real.exp_nat_mul,
+    neg_pow, one_pow]
+  ring
+
+theorem kernel_nonneg (n : ℕ) {t : ℝ} (ht : 0 ≤ t) : 0 ≤ kernel n t := by
+  have : Real.exp (-t) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
+  exact mul_nonneg (Real.exp_pos _).le (pow_nonneg (by linarith) _)
+
+theorem kernel_le (n : ℕ) {t : ℝ} (ht : 0 ≤ t) : kernel n t ≤ Real.exp (-t) := by
+  have h1 : Real.exp (-t) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
+  have h0 := Real.exp_pos (-t)
+  exact mul_le_of_le_one_right h0.le (pow_le_one₀ (by linarith) (by linarith))
+
+/-- **Mellin transform of the Newton kernel**: `∫₀^∞ t^{s−1} e^{−t}(1−e^{−t})^n dt = Γ(s) Δ_n(s)`
+for `Re s > 0`. -/
+theorem mellin_kernel (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
+    mellin (fun t => (kernel n t : ℂ)) s = Complex.Gamma s * delta n s := by
+  have hp : ∀ k : ℕ, ((-1 : ℂ) ^ k * (n.choose k : ℂ)) = 0 ∨ 0 < ((k : ℝ) + 1) :=
+    fun k => Or.inr (by positivity)
+  have hz : ∀ k ∉ range (n + 1), ((-1 : ℂ) ^ k * (n.choose k : ℂ)) = 0 := fun k hk => by
+    rw [Finset.mem_range, not_lt] at hk
+    rw [Nat.choose_eq_zero_of_lt (by omega)]; simp
+  have hF : ∀ t ∈ Ioi (0 : ℝ), HasSum (fun k : ℕ => ((-1 : ℂ) ^ k * (n.choose k : ℂ)) *
+      (Real.exp (-((k : ℝ) + 1) * t) : ℂ)) (kernel n t : ℂ) := by
+    intro t _
+    have := hasSum_sum_of_ne_finset_zero (s := range (n + 1))
+      (f := fun k : ℕ => ((-1 : ℂ) ^ k * (n.choose k : ℂ)) *
+        (Real.exp (-((k : ℝ) + 1) * t) : ℂ)) (fun k hk => by simp only [hz k hk, zero_mul])
+      (L := SummationFilter.unconditional ℕ)
+    convert this using 1
+    rw [← kernel_expand]; push_cast; rfl
+  have hsum : Summable fun k : ℕ => ‖(-1 : ℂ) ^ k * (n.choose k : ℂ)‖ / ((k : ℝ) + 1) ^ s.re :=
+    summable_of_ne_finset_zero (s := range (n + 1)) fun k hk => by simp [hz k hk]
+  have H := hasSum_mellin hp hs hF hsum
+  rw [← H.tsum_eq, tsum_eq_sum (s := range (n + 1)), delta, Finset.mul_sum]
+  · refine Finset.sum_congr rfl fun k _ => ?_
+    push_cast
+    rw [Complex.cpow_neg, div_eq_mul_inv]; ring
+  · intro k hk; simp [hz k hk]
+
+/-- **Uniform bound**: `‖Γ(s) Δ_n(s)‖ ≤ Γ(Re s)` for every `n`, when `Re s > 0`. -/
+theorem norm_Gamma_mul_delta_le (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
+    ‖Complex.Gamma s * delta n s‖ ≤ Real.Gamma s.re := by
+  rw [← mellin_kernel n hs, mellin, Real.Gamma_eq_integral hs]
+  refine norm_integral_le_of_norm_le (Real.GammaIntegral_convergent hs) ?_
+  refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun t ht => ?_)
+  rw [smul_eq_mul, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos ht, Complex.sub_re,
+    Complex.one_re, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (kernel_nonneg n
+      (le_of_lt ht)), mul_comm]
+  exact mul_le_mul_of_nonneg_right (kernel_le n (le_of_lt ht)) (Real.rpow_nonneg ht.le _)
+
+/-- **Explicit bound on the forward differences**: `‖Δ_n(s)‖ ≤ Γ(Re s)/‖Γ(s)‖`, uniformly
+in `n`, for `Re s > 0`. -/
+theorem norm_delta_le (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
+    ‖delta n s‖ ≤ Real.Gamma s.re / ‖Complex.Gamma s‖ := by
+  have hG : 0 < ‖Complex.Gamma s‖ := norm_pos_iff.2 (Complex.Gamma_ne_zero_of_re_pos hs)
+  rw [le_div_iff₀ hG, mul_comm, ← norm_mul]
+  exact norm_Gamma_mul_delta_le n hs
+
+/-- **The Hasse–Sondow series converges absolutely for `Re s > 0`.** -/
+theorem summable_hasse {s : ℂ} (hs : 0 < s.re) :
+    Summable fun n : ℕ => (1 / 2 : ℂ) ^ (n + 1) * delta n s := by
+  refine Summable.of_norm_bounded
+    (g := fun n : ℕ => (1 / 2 : ℝ) ^ (n + 1) * (Real.Gamma s.re / ‖Complex.Gamma s‖)) ?_ ?_
+  · exact ((summable_geometric_two.mul_left (1 / 2)).mul_right
+      (Real.Gamma s.re / ‖Complex.Gamma s‖)).congr fun n => by ring
+  · intro n
+    rw [norm_mul, norm_pow, show ‖(1 / 2 : ℂ)‖ = 1 / 2 by norm_num]
+    exact mul_le_mul_of_nonneg_left (norm_delta_le n hs) (by positivity)
+
+/-- **Explicit bound on the sum**: `‖Σ_n 2^{−n−1} Δ_n(s)‖ ≤ Γ(Re s)/‖Γ(s)‖` for `Re s > 0`. -/
+theorem norm_tsum_hasse_le {s : ℂ} (hs : 0 < s.re) :
+    ‖∑' n : ℕ, (1 / 2 : ℂ) ^ (n + 1) * delta n s‖ ≤ Real.Gamma s.re / ‖Complex.Gamma s‖ := by
+  refine tsum_of_norm_bounded (g := fun n : ℕ => (1 / 2 : ℝ) ^ (n + 1) *
+    (Real.Gamma s.re / ‖Complex.Gamma s‖)) ?_ ?_
+  · have := (hasSum_geometric_two.mul_left (1 / 2)).mul_right (Real.Gamma s.re / ‖Complex.Gamma s‖)
+    convert this using 1
+    · funext n; ring
+    · ring
+  · intro n
+    rw [norm_mul, norm_pow, show ‖(1 / 2 : ℂ)‖ = 1 / 2 by norm_num]
+    exact mul_le_mul_of_nonneg_left (norm_delta_le n hs) (by positivity)
+
+
+/-! ## The negative integers: the series is a finite sum -/
+
+open QOU.Infra.HasseNewton in
+/-- At `s = −m` the forward difference is the rational `d(n, m)` of `MathlibExt.HasseNewtonZeta`. -/
+theorem delta_neg_nat (n m : ℕ) : delta n (-(m : ℂ)) = (d n m : ℂ) := by
+  rw [delta, d]; push_cast
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [neg_neg, Complex.cpow_natCast]
+
+open QOU.Infra.HasseNewton in
+/-- **At `s = −m` the Hasse series converges to `(1 − 2^{1+m}) ζ(−m)`**: its terms vanish for
+`n > m` (the Newton filtration), and the finite sum is `H(m)`. -/
+theorem hasSum_hasse_neg_nat (m : ℕ) :
+    HasSum (fun n : ℕ => (1 / 2 : ℂ) ^ (n + 1) * delta n (-(m : ℂ)))
+      ((1 - 2 ^ (m + 1)) * riemannZeta (-(m : ℂ))) := by
+  rw [HasseNegativeIntegers.one_sub_two_pow_mul_riemannZeta_neg_nat, H]
+  have := hasSum_sum_of_ne_finset_zero (s := range (m + 1)) (L := SummationFilter.unconditional ℕ)
+    (f := fun n : ℕ => (1 / 2 : ℂ) ^ (n + 1) * delta n (-(m : ℂ))) (fun n hn => by
+      rw [Finset.mem_range, not_lt] at hn
+      simp only [delta_neg_nat, d_eq_zero_of_lt (show m < n by omega), Rat.cast_zero, mul_zero])
+  convert this using 1
+  push_cast
+  refine Finset.sum_congr rfl fun n _ => ?_
+  rw [delta_neg_nat]
+
+/-! ## The identity with `ζ` for `Re s > 1` -/
+
+/-- The generating kernel `Σ_n 2^{−n−1} e^{−t}(1−e^{−t})^n = e^{−t}/(1+e^{−t})`. -/
+noncomputable def etaKernel (t : ℝ) : ℝ := Real.exp (-t) / (1 + Real.exp (-t))
+
+theorem hasSum_kernel {t : ℝ} (ht : 0 < t) :
+    HasSum (fun n : ℕ => (1 / 2 : ℝ) ^ (n + 1) * kernel n t) (etaKernel t) := by
+  have h0 := Real.exp_pos (-t)
+  have h1 : Real.exp (-t) < 1 := Real.exp_lt_one_iff.2 (by linarith)
+  have hg := (hasSum_geometric_of_lt_one (r := (1 - Real.exp (-t)) / 2) (by linarith)
+    (by linarith)).mul_left (Real.exp (-t) / 2)
+  have h2 : 1 + Real.exp (-t) ≠ 0 := by positivity
+  convert hg using 1
+  · funext n; simp only [kernel, div_pow, one_div, inv_pow, pow_succ]; ring
+  · rw [etaKernel, show 1 - (1 - Real.exp (-t)) / 2 = (1 + Real.exp (-t)) / 2 by ring]
+    field_simp
+
+/-- `e^{−t}/(1+e^{−t}) = Σ_k (−1)^k e^{−(k+1)t}` for `t > 0`. -/
+theorem hasSum_etaKernel {t : ℝ} (ht : 0 < t) :
+    HasSum (fun k : ℕ => (-1 : ℂ) ^ k * (Real.exp (-((k : ℝ) + 1) * t) : ℂ))
+      (etaKernel t : ℂ) := by
+  have h0 := Real.exp_pos (-t)
+  have h1 : Real.exp (-t) < 1 := Real.exp_lt_one_iff.2 (by linarith)
+  have hg := (hasSum_geometric_of_abs_lt_one (r := -Real.exp (-t))
+    (by rw [abs_neg, abs_of_pos h0]; exact h1)).mul_right (Real.exp (-t))
+  have hc := Complex.hasSum_ofReal.2 hg
+  convert hc using 1
+  · funext k
+    rw [show -((k : ℝ) + 1) * t = -t + k * (-t) by ring, Real.exp_add, Real.exp_nat_mul, neg_pow]
+    push_cast; ring
+  · rw [etaKernel, sub_neg_eq_add, add_comm, div_eq_mul_inv, mul_comm]
+
+/-- Mellin transform of the generating kernel, as the alternating Dirichlet series
+`Γ(s) Σ_k (−1)^k (k+1)^{−s}`, for `Re s > 1`. -/
+theorem hasSum_mellin_etaKernel {s : ℂ} (hs : 1 < s.re) :
+    HasSum (fun k : ℕ => Complex.Gamma s * (-1 : ℂ) ^ k / (((k : ℝ) + 1 : ℝ) : ℂ) ^ s)
+      (mellin (fun t => (etaKernel t : ℂ)) s) := by
+  refine hasSum_mellin (fun k => Or.inr (by positivity)) (by linarith)
+    (fun t ht => hasSum_etaKernel ht) ?_
+  refine ((Real.summable_one_div_nat_add_rpow 1 s.re).2 hs).congr fun k => ?_
+  rw [norm_pow, norm_neg, norm_one, one_pow, abs_of_pos (by positivity)]
+
+/-- The Newton kernels, weighted by `2^{−n−1}`, sum under the Mellin integral:
+`Σ_n 2^{−n−1} Γ(s) Δ_n(s) = ∫₀^∞ t^{s−1} e^{−t}/(1+e^{−t}) dt` for `Re s > 0`. -/
+theorem hasSum_mellin_kernels {s : ℂ} (hs : 0 < s.re) :
+    HasSum (fun n : ℕ => (1 / 2 : ℂ) ^ (n + 1) * (Complex.Gamma s * delta n s))
+      (mellin (fun t => (etaKernel t : ℂ)) s) := by
+  set F : ℕ → ℝ → ℂ := fun n t => (t : ℂ) ^ (s - 1) * (((1 / 2 : ℝ) ^ (n + 1) * kernel n t : ℝ) : ℂ)
+    with hFdef
+  set g : ℕ → ℝ → ℝ := fun n t => (1 / 2 : ℝ) ^ (n + 1) * (Real.exp (-t) * t ^ (s.re - 1))
+    with hgdef
+  have hgi : ∀ n, Integrable (g n) (volume.restrict (Ioi 0)) := fun n =>
+    (Real.GammaIntegral_convergent hs).const_mul _
+  have hcp : ContinuousOn (fun t : ℝ => (t : ℂ) ^ (s - 1)) (Ioi 0) := fun x hx =>
+    ((continuousAt_cpow_const (Complex.ofReal_mem_slitPlane.2 hx)).comp
+      Complex.continuous_ofReal.continuousAt).continuousWithinAt
+  have hkc : ∀ n, Continuous fun t : ℝ => (((1 / 2 : ℝ) ^ (n + 1) * kernel n t : ℝ) : ℂ) :=
+    fun n => Complex.continuous_ofReal.comp (by unfold kernel; fun_prop)
+  have hbound : ∀ n, ∀ t ∈ Ioi (0 : ℝ), ‖F n t‖ ≤ g n t := fun n t ht => by
+    simp only [hFdef, hgdef]
+    rw [norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos ht, Complex.sub_re, Complex.one_re,
+      Complex.norm_real, Real.norm_eq_abs,
+      abs_of_nonneg (mul_nonneg (by positivity) (kernel_nonneg n (le_of_lt ht)))]
+    have := kernel_le n (le_of_lt (show (0 : ℝ) < t from ht))
+    have hp := Real.rpow_nonneg (le_of_lt (show (0 : ℝ) < t from ht)) (s.re - 1)
+    nlinarith [mul_le_mul_of_nonneg_left this hp, pow_pos (show (0 : ℝ) < 1 / 2 by norm_num) (n + 1)]
+  have hFi : ∀ n, Integrable (F n) (volume.restrict (Ioi 0)) := fun n =>
+    (hgi n).mono' ((hcp.mul (hkc n).continuousOn).aestronglyMeasurable measurableSet_Ioi)
+      ((ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall (hbound n)))
+  have hsum : Summable fun n => ∫ t in Ioi (0 : ℝ), ‖F n t‖ := by
+    refine Summable.of_nonneg_of_le (fun n => integral_nonneg fun _ => norm_nonneg _)
+      (fun n => integral_mono_of_nonneg (Eventually.of_forall fun _ => norm_nonneg _) (hgi n)
+        ((ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall (hbound n))))
+      ?_
+    simp only [hgdef, integral_const_mul]
+    exact (summable_geometric_two.mul_left (1 / 2)).mul_right _ |>.congr fun n => by ring
+  have H := hasSum_integral_of_summable_integral_norm hFi hsum
+  convert H using 1
+  · funext n
+    rw [← mellin_kernel n hs, mellin, ← integral_const_mul]
+    refine setIntegral_congr_fun measurableSet_Ioi fun t _ => ?_
+    simp only [hFdef, smul_eq_mul]; push_cast; ring
+  · rw [mellin]
+    refine setIntegral_congr_fun measurableSet_Ioi fun t ht => ?_
+    simp only [hFdef, smul_eq_mul]
+    rw [tsum_mul_left, ← Complex.ofReal_tsum, (hasSum_kernel ht).tsum_eq]
+
+/-- `Σ_k (−1)^k (k+1)^{−s} = (1 − 2^{1−s}) ζ(s)` for `Re s > 1`. -/
+theorem hasSum_alternating_zeta {s : ℂ} (hs : 1 < s.re) :
+    HasSum (fun k : ℕ => (-1 : ℂ) ^ k / ((k : ℂ) + 1) ^ s)
+      ((1 - 2 ^ (1 - s)) * riemannZeta s) := by
+  let a : ℕ → ℂ := fun k => 1 / ((k : ℂ) + 1) ^ s
+  have hsa : Summable a := by
+    have := (summable_nat_add_iff 1).2 (Complex.summable_one_div_nat_cpow.2 hs)
+    refine this.congr fun k => ?_
+    simp only [a, Nat.cast_add, Nat.cast_one]
+  have hA : HasSum a (riemannZeta s) := by
+    rw [zeta_eq_tsum_one_div_nat_add_one_cpow hs]; exact hsa.hasSum
+  have hodd : ∀ j : ℕ, a (2 * j + 1) = 2 ^ (-s) * a j := fun j => by
+    simp only [a]
+    rw [show ((2 * j + 1 : ℕ) : ℂ) + 1 = ((2 : ℝ) : ℂ) * (((j : ℝ) + 1 : ℝ) : ℂ) by push_cast; ring,
+      Complex.mul_cpow_ofReal_nonneg (by norm_num) (by positivity), Complex.cpow_neg]
+    push_cast
+    rw [one_div, one_div, mul_inv]
+  let b : ℕ → ℂ := fun k => if Odd k then a k else 0
+  have hb : HasSum b (2 ^ (-s) * riemannZeta s) := by
+    have he : HasSum (fun j : ℕ => b (2 * j)) 0 := by
+      convert (hasSum_zero : HasSum (fun _ : ℕ => (0 : ℂ)) 0) using 1
+      funext j; simp only [b, if_neg (Nat.not_odd_iff_even.2 (even_two_mul j))]
+    have ho : HasSum (fun j : ℕ => b (2 * j + 1)) (2 ^ (-s) * riemannZeta s) := by
+      convert hA.mul_left (2 ^ (-s)) using 1
+      funext j; simp only [b, if_pos (odd_two_mul_add_one j), hodd]
+    have := he.even_add_odd ho
+    rwa [zero_add] at this
+  have hab := hA.sub (hb.mul_left 2)
+  convert hab using 1
+  · funext k
+    rcases Nat.even_or_odd k with h | h
+    · simp only [b, a, h.neg_one_pow, if_neg (Nat.not_odd_iff_even.2 h)]; ring
+    · simp only [b, a, h.neg_one_pow, if_pos h]; ring
+  · rw [Complex.cpow_sub _ _ two_ne_zero, Complex.cpow_one, Complex.cpow_neg]; ring
+
+/-- **Hasse–Sondow identity for `Re s > 1`** (Hasse 1930; Sondow 1994):
+`Σ_n 2^{−n−1} Σ_{k ≤ n} (−1)^k C(n,k) (k+1)^{−s} = (1 − 2^{1−s}) ζ(s)`. -/
+theorem hasSum_hasse_zeta {s : ℂ} (hs : 1 < s.re) :
+    HasSum (fun n : ℕ => (1 / 2 : ℂ) ^ (n + 1) * delta n s)
+      ((1 - 2 ^ (1 - s)) * riemannZeta s) := by
+  have hG : Complex.Gamma s ≠ 0 := Complex.Gamma_ne_zero_of_re_pos (by linarith)
+  have h1 := hasSum_mellin_kernels (s := s) (by linarith)
+  have h2 := hasSum_mellin_etaKernel hs
+  have h3 := (hasSum_alternating_zeta hs).mul_left (Complex.Gamma s)
+  have h2' : HasSum (fun k : ℕ => Complex.Gamma s * ((-1 : ℂ) ^ k / ((k : ℂ) + 1) ^ s))
+      (mellin (fun t => (etaKernel t : ℂ)) s) := by
+    convert h2 using 1; funext k; push_cast; ring
+  have e : mellin (fun t => (etaKernel t : ℂ)) s = Complex.Gamma s * ((1 - 2 ^ (1 - s)) *
+      riemannZeta s) := h2'.unique h3
+  rw [e] at h1
+  have := h1.mul_left (Complex.Gamma s)⁻¹
+  convert this using 1
+  · funext n; field_simp
+  · field_simp
+
+/-! ## What remains: named statements with citations -/
+
+/-- **Hasse (1930), Sondow (1994)**: the Hasse series converges for every complex `s`.
+Proved here for `Re s > 0` (`summable_hasse`) and at `s = −m` (`hasSum_hasse_neg_nat`). -/
+def HasseConvergesEverywhere : Prop :=
+  ∀ s : ℂ, Summable fun n : ℕ => (1 / 2 : ℂ) ^ (n + 1) * delta n s
+
+/-- **Hasse (1930), Sondow (1994)**: the Hasse series sums to `(1 − 2^{1−s}) ζ(s)` for all
+`s ≠ 1`. Proved here for `Re s > 1` (`hasSum_hasse_zeta`) and at `s = −m`
+(`hasSum_hasse_neg_nat`). -/
+def HasseZetaIdentity : Prop :=
+  ∀ s : ℂ, s ≠ 1 → HasSum (fun n : ℕ => (1 / 2 : ℂ) ^ (n + 1) * delta n s)
+    ((1 - 2 ^ (1 - s)) * riemannZeta s)
+
+end QOU.Transcendental.Zeta.HasseConvergence
