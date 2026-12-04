@@ -1,8 +1,8 @@
 {
   "engine": "fractions",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T23:12:13.765566+00:00",
-  "commitSha": "c9dff2a8e094480de98e306dfdfddd8945c387b1",
+  "computedAt": "2026-12-04T23:30:13.597496+00:00",
+  "commitSha": "adad5d74cdbb761013a144c1cca3f4ffb62c0745",
   "assertions": [
     {
       "name": "closed_form_matches_q_form_exactly",
@@ -75,6 +75,41 @@
       "tolerance": "1e-20"
     },
     {
+      "name": "all_k_closed_form_matches_exact_to_1e-40",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "rho_is_1_over_x_star_unique",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "all_N_witt_tail_bound_holds",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "h_frame_same_lead",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "h_frame_odd_rungs_odd_over_power_of_2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
       "name": "ladder_resums_to_scored_value",
       "computed": "1",
       "expected": "1",
@@ -86,8 +121,8 @@
   "durationMs": 3,
   "computation": "qbeta-d-frame-ck-ladder-exact",
   "scriptFile": "qbeta_d_frame_ck_ladder_exact_probe.py",
-  "scriptHash": "49fe4dd4f1f4",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "8c537ae303cd",
+  "scriptCommitSha": "adad5d74cdbb761013a144c1cca3f4ffb62c0745",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -113,7 +148,7 @@
     "n_rungs": 40,
     "variable": "x = hbar_q = 1 - 1/q",
     "q0_cut_source": "probes/q0-80dps-anchor-roundtrip.witness.json",
-    "m_e_MeV_CAL1": "0.51099895069"
+    "m_e_MeV_CAL1": "0.510998950690000000000000000000000000000000000000000565443472"
   },
   "data": {
     "closed_form": {
@@ -341,7 +376,105 @@
         "tail_T_N_at_x_lo": "-2.124168e-25",
         "tail_cut_halfwidth": "1.624e-102"
       }
-    ]
+    ],
+    "all_k_closed_form": {
+      "formula": "a_n = (1/n) sum_{d|n} mu(n/d) g_d;  g_d = p_d(den) - p_d(num), p_d = sum of d-th powers of reciprocal roots",
+      "den_reciprocal_roots": "1 (x5), -1, (1+i)/2 (x3), (1-i)/2 (x3)",
+      "num_reciprocal_roots": "1/(1-z) for z^4 = -1;  q/(q-1) for P(q) = 0, q^2 + q^-2 = 1 + 2cos((6j+1)pi/9), j = 0,1,2 (Phi_18; Lean Pq_eq_zero_of_phi18)",
+      "max_abs_err_vs_exact_ghost_n_le_40": "1.35e-43",
+      "max_abs_err_vs_exact_witt_n_le_40": "2.8e-45",
+      "P_root_residual": "2.33e-60",
+      "reciprocal_root_moduli_top4": [
+        "2.7441528634",
+        "1.7441528634",
+        "1.64113647845",
+        "1.64113647845"
+      ],
+      "rho_equals_1_over_x_star_unique_max": true,
+      "rho_upper_bound_rational": "120892581961462917470617600/440546091924...",
+      "all_N_witt_tail_cut": [
+        {
+          "N": 1,
+          "log_remainder": "0.0132426",
+          "rigorous_bound": "2.482e+00"
+        },
+        {
+          "N": 2,
+          "log_remainder": "-0.00155597",
+          "rigorous_bound": "4.500e-01"
+        },
+        {
+          "N": 4,
+          "log_remainder": "-0.00041612",
+          "rigorous_bound": "1.996e-02"
+        },
+        {
+          "N": 6,
+          "log_remainder": "-1.90077e-5",
+          "rigorous_bound": "1.054e-03"
+        },
+        {
+          "N": 10,
+          "log_remainder": "-7.2465e-8",
+          "rigorous_bound": "3.665e-06"
+        },
+        {
+          "N": 20,
+          "log_remainder": "-8.52711e-14",
+          "rigorous_bound": "4.240e-12"
+        },
+        {
+          "N": 30,
+          "log_remainder": "-1.28208e-19",
+          "rigorous_bound": "6.342e-18"
+        },
+        {
+          "N": 40,
+          "log_remainder": "-2.14627e-25",
+          "rigorous_bound": "1.059e-23"
+        }
+      ],
+      "bound": "C (rho x)^(N+1)/((N+1)(1-x)(1-rho x)), C = 26 rho/(rho-1), x = upper end of the q0 cut",
+      "certificate_note": "the closed form is checked against the exact series to 1e-40; the ordering of root moduli (only the real root reaches rho) is a 60-dps numerical certificate, not interval arithmetic"
+    },
+    "h_frame": {
+      "variable": "h = q - 1/q (bean qou-cwin); q = (h + sqrt(h^2+4))/2 expanded exactly over Q",
+      "lead": "3/4",
+      "c_k": {
+        "1": "-1/2",
+        "2": "1/2",
+        "3": "-1/16",
+        "4": "-57/64",
+        "5": "-5/256",
+        "6": "-247/768",
+        "7": "-15/2048",
+        "8": "-1583/16384",
+        "9": "-169/65536",
+        "10": "-32597/98304",
+        "11": "-529/524288",
+        "12": "-211729/2097152",
+        "13": "-3233/8388608",
+        "14": "-16763971/50331648"
+      },
+      "odd_rungs_1_to_21": {
+        "1": "-1/2",
+        "3": "-1/16",
+        "5": "-5/256",
+        "7": "-15/2048",
+        "9": "-169/65536",
+        "11": "-529/524288",
+        "13": "-3233/8388608",
+        "15": "-9907/67108864",
+        "17": "-254417/4294967296",
+        "19": "-812445/34359738368",
+        "21": "-5163251/549755813888"
+      },
+      "odd_rungs_k_ge_3_are_odd_over_power_of_2": true,
+      "h0": "0.209060298795639",
+      "h_star_eps_flavour_sign_flip": "0.937755427375292",
+      "h0_over_h_star": "0.222937",
+      "note": "same function as the hbar frame; the per-rung gain at q0 is h0/h* ~ 0.22 vs x0/x* ~ 0.27, and the odd-h rungs (bar-odd part) are 2-adically small"
+    }
   },
   "caveats": [
     "The full ladder equals the scored closed form, so it cannot move Q_beta: the -55.3 % miss is C1 / E0, not truncation.",

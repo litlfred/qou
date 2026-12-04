@@ -8,7 +8,7 @@ row 15 ("c_k ladder TRUNCATED at N = 0").
 **Lean:** `QOU/Nuclear/DFrameCkLadderExact.lean` (namespace `QOU.QBeta.DFrameCkLadder`), sorry-free, axioms
 `[propext, Classical.choice, Quot.sound]`, generic `CommRing`, no new strangler crossing.
 **Probe:** `computations/probes/qbeta_d_frame_ck_ladder_exact_probe.py` → `qbeta-d-frame-ck-ladder-exact.witness.json`
-(11/11, exact `fractions`).
+(16/16; exact `fractions`, with mpmath only to check the closed form).
 
 ## Result
 
@@ -66,13 +66,55 @@ the mass-tower thread).
   ladder that *closes the gap* on an admissible base. That stays `false`, and this PR does not touch the
   dashboard.
 
+
+## All-k closed form and the all-N error cut (second pass)
+
+**Where the zeros are.** `P(q)` is palindromic in `q²`, so `P(q) = q⁶(s³ − 3s² + 1)` with `s = q² + q⁻²`.
+With `s = 1 + u` the cubic becomes `u³ − 3u − 1`, and its roots are `u = ζ + ζ⁻¹` for `ζ` a primitive 18th root
+of unity, i.e. `u = 2cos(π/9), 2cos(7π/9), 2cos(13π/9)`. Lean proves this over any commutative ring:
+`Pq_eq_cubic`, `cubic_of_phi18`, `Pq_eq_zero_of_phi18`. So the zeros of `ε_flavour(V³)` lie over
+`ℚ(ζ₁₈)⁺`. The real one, `q*² + q*⁻² = 1 + 2cos(π/9)`, gives `q* = 1.57334`.
+
+**All-k formula.** The Witt exponents of `(4/3)R = ∏(1 − x^k)^{−a_k}` are, for every `n`,
+
+    a_n = (1/n) Σ_{d | n} μ(n/d) g_d,     g_d = p_d(den) − p_d(num),
+
+where `p_d` is the sum of `d`-th powers of the reciprocal roots:
+
+* `den`: `1` (×5), `−1`, and `(1 ± i)/2` (×3 each);
+* `num`: `1/(1 − z)` for `z⁴ = −1`, and `q/(q − 1)` for the twelve roots of `P`.
+
+Each `g_d` is therefore a finite sum of powers of algebraic numbers in a cyclotomic tower. The probe
+checks the formula against the exact series for `n ≤ 40`. The ghost components agree to 1e−43 and the
+Witt exponents to 1e−45. The tower factor is the `−1` and one of the `1`s in `den`, i.e. Witt rung 2.
+
+**Radius.** The largest reciprocal root is `ρ = q*/(q* − 1) = 2.74415`, attained only at the real root.
+The next one is `ρ − 1 = 1.74415`, at `1/q*`. That the other moduli are smaller is a 60-dps numerical
+certificate.
+
+**All-N error cut.** For every `N`, at `x` the upper end of the `q₀` cut,
+
+    | log((4/3)R) − Σ_{k≤N} −a_k log(1 − x^k) | ≤ C (ρx)^{N+1} / ((N+1)(1 − x)(1 − ρx)),   C = 26ρ/(ρ − 1),
+
+using `|g_d| ≤ 26ρ^d`, with 26 the number of zeros and poles. Here `ρx₀ = 0.272`. The bound is about
+50× the actual remainder:
+
+| N | 4 | 10 | 20 | 40 |
+|---|---|---|---|---|
+| remainder | −4.2e−4 | −7.2e−8 | −8.5e−14 | −2.1e−25 |
+| bound | 2.0e−2 | 3.7e−6 | 4.2e−12 | 1.1e−23 |
+
+**The h = q − 1/q frame** (bean `qou-cwin`). The same function has the same leading term 3/4 and much
+smaller rungs: c₁ = −1/2, c₂ = 1/2, c₃ = −1/16, c₄ = −57/64, … Each rung gains `h₀/h* = 0.223` at q₀
+(against 0.272 in ℏ_q). The odd-h rungs (the bar-odd part) all have an odd numerator over a power of 2,
+e.g. −1/16, −5/256, −15/2048. This echoes the 2-adic parity grading of `DLadderTwoAdicGrading`.
+
 ## The phase α (`qou-q2oa`)
 
-The D-frame scored form has **no phase factor**. Its first-order datum is the rung `c₁ = −1`, a rational
+**Closed as superseded for the scored row** (Carl's standing rule, beans PR #11617). The D-frame scored form has **no phase factor**. Its first-order datum is the rung `c₁ = −1`, a rational
 number with no trigonometric content (at `N = 1` the ladder is `(3/4)(1 − ℏ_q) = (3/4)/q`). So "derive α
 from the Wedderburn weights" is not a question the scored D-frame row asks. It is a question about the
-C-frame ansatz only. Recommendation: mark `qou-q2oa` superseded for the scored row, and keep it open only
-if the C-frame cos ansatz is revived. That is a bean-status call for the owner.
+C-frame ansatz only. It reopens only if the C-frame cos ansatz is revived.
 
 ## Reproduce
 

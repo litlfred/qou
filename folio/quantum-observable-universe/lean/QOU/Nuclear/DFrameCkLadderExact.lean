@@ -47,6 +47,11 @@ and `num 0 / den 0 = 3/4`.
 4. `tower_rungs`: the ruled tower factor alone is the product ladder with `c_k = 1` exactly at
    `k = 2, 4, 8, …` and `0` elsewhere: `(1 − x²) · ∏_{j<J} (1 + x^(2^(j+1))) = 1 − x^(2^(J+1))`.
 
+5. `Pq_eq_cubic`, `cubic_of_phi18`, `Pq_eq_zero_of_phi18`: `P(q) = q⁶(s³ − 3s² + 1)` with
+   `s = q² + q⁻²`, and `s = 1 + ζ + ζ⁻¹` with `Φ₁₈(ζ) = 0` is a zero. These zeros, with those of
+   `den`, give every Witt exponent in closed form (`a_n = (1/n)Σ_{d|n} μ(n/d) g_d`, see the audit), and
+   the largest reciprocal root `q*/(q*−1)` sets the all-N error cut.
+
 ## What is NOT claimed
 
 * The ladder is the scored closed form expanded, so its full product equals the scored value:
@@ -137,6 +142,35 @@ theorem scored_ratio_in_hbar (q qi : R) (h : q * qi = 1) :
   unfold Pq num den Pt
   linear_combination (q^17*qi^11 - 2*q^17*qi^10 + 3*q^17*qi^9 - 6*q^17*qi^8 + 3*q^17*qi^7 - 6*q^17*qi^6 + q^17*qi^5 - 2*q^17*qi^4 + q^16*qi^10 - 2*q^16*qi^9 + 3*q^16*qi^8 - 6*q^16*qi^7 + 3*q^16*qi^6 - 6*q^16*qi^5 + q^16*qi^4 - 2*q^16*qi^3 - 4*q^15*qi^11 + 8*q^15*qi^10 - 11*q^15*qi^9 + 22*q^15*qi^8 - 9*q^15*qi^7 + 18*q^15*qi^6 - q^15*qi^5 + 2*q^15*qi^4 + q^15*qi^3 - 2*q^15*qi^2 - 4*q^14*qi^10 + 8*q^14*qi^9 - 11*q^14*qi^8 + 22*q^14*qi^7 - 9*q^14*qi^6 + 18*q^14*qi^5 - q^14*qi^4 + 2*q^14*qi^3 + q^14*qi^2 - 2*q^14*qi - q^13*qi^17 + 2*q^13*qi^16 + 3*q^13*qi^15 - 6*q^13*qi^14 - 4*q^13*qi^13 + 8*q^13*qi^12 + 15*q^13*qi^11 - 30*q^13*qi^10 + 11*q^13*qi^9 - 22*q^13*qi^8 + 18*q^13*qi^7 - 36*q^13*qi^6 - 6*q^13*qi^5 + 12*q^13*qi^4 + 2*q^13*qi^3 - 4*q^13*qi^2 - q^12*qi^16 + 2*q^12*qi^15 + 3*q^12*qi^14 - 6*q^12*qi^13 - 4*q^12*qi^12 + 8*q^12*qi^11 + 15*q^12*qi^10 - 30*q^12*qi^9 + 11*q^12*qi^8 - 22*q^12*qi^7 + 18*q^12*qi^6 - 36*q^12*qi^5 - 6*q^12*qi^4 + 12*q^12*qi^3 + 2*q^12*qi^2 - 4*q^12*qi - 2*q^11*qi^17 + 4*q^11*qi^16 + 5*q^11*qi^15 - 10*q^11*qi^14 - 5*q^11*qi^13 + 10*q^11*qi^12 - 33*q^11*qi^9 + 66*q^11*qi^8 - 9*q^11*qi^7 + 18*q^11*qi^6 - 2*q^11*qi^5 + 4*q^11*qi^4 - 2*q^10*qi^16 + 4*q^10*qi^15 + 5*q^10*qi^14 - 10*q^10*qi^13 - 5*q^10*qi^12 + 10*q^10*qi^11 - 33*q^10*qi^8 + 66*q^10*qi^7 - 9*q^10*qi^6 + 18*q^10*qi^5 - 2*q^10*qi^4 + 4*q^10*qi^3 - 2*q^9*qi^15 + 4*q^9*qi^14 + 5*q^9*qi^13 - 10*q^9*qi^12 + 9*q^9*qi^11 - 18*q^9*qi^10 + 42*q^9*qi^9 - 84*q^9*qi^8 + 9*q^9*qi^7 - 18*q^9*qi^6 + 5*q^9*qi^5 - 10*q^9*qi^4 - 2*q^9*qi^3 + 4*q^9*qi^2 - 2*q^8*qi^14 + 4*q^8*qi^13 + 5*q^8*qi^12 - 10*q^8*qi^11 + 9*q^8*qi^10 - 18*q^8*qi^9 + 42*q^8*qi^8 - 84*q^8*qi^7 + 9*q^8*qi^6 - 18*q^8*qi^5 + 5*q^8*qi^4 - 10*q^8*qi^3 - 2*q^8*qi^2 + 4*q^8*qi + 2*q^7*qi^17 - 4*q^7*qi^16 - 6*q^7*qi^15 + 12*q^7*qi^14 + 6*q^7*qi^13 - 12*q^7*qi^12 - 25*q^7*qi^11 + 50*q^7*qi^10 - 21*q^7*qi^9 + 42*q^7*qi^8 - 16*q^7*qi^7 + 32*q^7*qi^6 + 3*q^7*qi^5 - 6*q^7*qi^4 - q^7*qi^3 + 2*q^7*qi^2 + 2*q^6*qi^16 - 4*q^6*qi^15 - 6*q^6*qi^14 + 12*q^6*qi^13 + 6*q^6*qi^12 - 12*q^6*qi^11 - 25*q^6*qi^10 + 50*q^6*qi^9 - 21*q^6*qi^8 + 42*q^6*qi^7 - 16*q^6*qi^6 + 32*q^6*qi^5 + 3*q^6*qi^4 - 6*q^6*qi^3 - q^6*qi^2 + 2*q^6*qi + q^5*qi^17 - 2*q^5*qi^16 - q^5*qi^15 + 2*q^5*qi^14 - 2*q^5*qi^13 + 4*q^5*qi^12 + 10*q^5*qi^11 - 20*q^5*qi^10 + 17*q^5*qi^9 - 34*q^5*qi^8 + 7*q^5*qi^7 - 14*q^5*qi^6 + q^4*qi^16 - 2*q^4*qi^15 - q^4*qi^14 + 2*q^4*qi^13 - 2*q^4*qi^12 + 4*q^4*qi^11 + 10*q^4*qi^10 - 20*q^4*qi^9 + 17*q^4*qi^8 - 34*q^4*qi^7 + 7*q^4*qi^6 - 14*q^4*qi^5 + q^3*qi^15 - 2*q^3*qi^14 - q^3*qi^13 + 2*q^3*qi^12 - 9*q^3*qi^11 + 18*q^3*qi^10 - 11*q^3*qi^9 + 22*q^3*qi^8 - 4*q^3*qi^7 + 8*q^3*qi^6 + q^2*qi^14 - 2*q^2*qi^13 - q^2*qi^12 + 2*q^2*qi^11 - 9*q^2*qi^10 + 18*q^2*qi^9 - 11*q^2*qi^8 + 22*q^2*qi^7 - 4*q^2*qi^6 + 8*q^2*qi^5 + q*qi^13 - 2*q*qi^12 + 3*q*qi^11 - 6*q*qi^10 + 3*q*qi^9 - 6*q*qi^8 + q*qi^7 - 2*q*qi^6 + qi^12 - 2*qi^11 + 3*qi^10 - 6*qi^9 + 3*qi^8 - 6*qi^7 + qi^6 - 2*qi^5) * h
 
+
+/-! ### The zeros of `ε_flavour(V³)` are cyclotomic (ninth roots of unity)
+
+These fix the growth of every rung. `P(q)` is palindromic in `q²`, so it is `q⁶` times a cubic in
+`s = q² + q⁻²`, and that cubic is `s³ − 3s² + 1`. With `s = 1 + u` it becomes `u³ − 3u − 1`, whose
+roots are `u = ζ + ζ⁻¹` for `ζ` a primitive 18th root of unity (`Φ₁₈(ζ) = ζ⁶ − ζ³ + 1 = 0`); over `ℝ`,
+`u = 2cos(π/9), 2cos(7π/9), 2cos(13π/9)`. The real root `s* = 1 + 2cos(π/9)` gives `q* = 1.5733…`,
+the first `q > 1` where `ε_flavour(V³)` changes sign, and the ladder's radius in `ℏ_q` is
+`x* = 1 − 1/q*` (probe). -/
+
+/-- `P(q) = q⁶ · (s³ − 3s² + 1)` with `s = q² + q⁻²`. -/
+theorem Pq_eq_cubic (q qi : R) (h : q * qi = 1) :
+    Pq q = q ^ 6 * ((q ^ 2 + qi ^ 2) ^ 3 - 3 * (q ^ 2 + qi ^ 2) ^ 2 + 1) := by
+  unfold Pq
+  linear_combination (-3*q^9*qi - 3*q^8 - 3*q^7*qi^3 + 6*q^7*qi - 3*q^6*qi^2 + 6*q^6 - q^5*qi^5 + 3*q^5*qi^3 - 3*q^5*qi - q^4*qi^4 + 3*q^4*qi^2 - 3*q^4 - q^3*qi^3 + 3*q^3*qi - q^2*qi^2 + 3*q^2 - q*qi - 1) * h
+
+/-- A primitive 18th root of unity gives a root `u = ζ + ζ⁻¹` of `u³ − 3u − 1`. -/
+theorem cubic_of_phi18 (ζ ζi : R) (h : ζ * ζi = 1) (hΦ : ζ ^ 6 - ζ ^ 3 + 1 = 0) :
+    (ζ + ζi) ^ 3 - 3 * (ζ + ζi) - 1 = 0 := by
+  linear_combination (-ζ^5*ζi^2 - ζ^4*ζi - ζ^3 + ζ^2*ζi^2 + ζ*ζi + 3*ζ + 3*ζi + 1) * h + ζi ^ 3 * hΦ
+
+/-- **The zeros of `P`, hence of `ε_flavour(V³)`, are cyclotomic:** if `q² + q⁻² = 1 + ζ + ζ⁻¹`
+with `ζ` a primitive 18th root of unity, then `P(q) = 0`. -/
+theorem Pq_eq_zero_of_phi18 (q qi ζ ζi : R) (h : q * qi = 1) (hζ : ζ * ζi = 1)
+    (hΦ : ζ ^ 6 - ζ ^ 3 + 1 = 0) (hs : q ^ 2 + qi ^ 2 = 1 + (ζ + ζi)) : Pq q = 0 := by
+  rw [Pq_eq_cubic q qi h, hs]
+  have hu := cubic_of_phi18 ζ ζi hζ hΦ
+  linear_combination q ^ 6 * hu
+
 end Link
 
 end QOU.QBeta.DFrameCkLadder
@@ -145,3 +179,4 @@ end QOU.QBeta.DFrameCkLadder
 #print axioms QOU.QBeta.DFrameCkLadder.ladder_six_rungs
 #print axioms QOU.QBeta.DFrameCkLadder.tower_rungs
 #print axioms QOU.QBeta.DFrameCkLadder.scored_ratio_in_hbar
+#print axioms QOU.QBeta.DFrameCkLadder.Pq_eq_zero_of_phi18
