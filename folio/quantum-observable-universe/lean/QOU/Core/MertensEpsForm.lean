@@ -12,6 +12,13 @@ Littlewood's equivalence with RH as `LittlewoodMertens`
 statement for every rational `ε = p/q > 0`, with integer powers only, is the
 same `Prop`, so there is one RH statement and not two.
 
+**Not the Mertens conjecture.** Both forms quantify over `ε > 0` only
+(`MertensSqrtBound` has `ε = 1/(2k)`, `k ≥ 1`; here `p ≥ 1`). The `ε = 0` bound
+`|M(n)| ≤ C√n` is *not* RH: it is false (Odlyzko–te Riele 1985 disproved
+`|M(n)| < √n`, and under RH with linear independence of the zeros Ingham
+showed `M(n)/√n` unbounded). Despite its name, `MertensSqrtBound` is the
+`√n · n^ε` form, which Littlewood showed equivalent to RH.
+
 RH stays open: nothing here assumes either side.
 
 No `sorry`, no axiom, no empirical input.
