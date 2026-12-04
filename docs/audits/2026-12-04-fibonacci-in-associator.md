@@ -11,6 +11,7 @@ Follow-up to `docs/audits/2026-12-04-bring-degree-five-forcing.md` (PR #11360). 
 | Can a truncation, or the ħ-adic limit, of the rational tower `Φ ∈ ℚ⟨⟨X,Y⟩⟩` contain it? | **No.** A golden power series `A² + A = 1` in `K⟦ħ⟧` (char ≠ 5) is constant (rigidity), and over ℚ there is no constant since `x² = 5` has no rational root. | `fib_rigid_powerSeries`, `no_golden_powerSeries_rat`, `no_fib_pentagon_rat` |
 | Does it appear at a root of unity? | **Yes, algebraically.** With ζ = q² a primitive fifth root, `[3]² = 1 + [3] + [5]` (Clebsch–Gordan), `[5] = 0` (spin 2 negligible), so `[3]² = [3] + 1` and `A = [3]⁻¹, B = 1, C = A, D = −A, E = 1` solves the pentagon. | `qdim3_sq`, `qdim5_eq_zero`, `qdim3_golden`, `fib_pentagon_of_primitive_five`, `isPentagon_of_primitive_five`, `fib_pentagon_of_primitive_ten` |
 | Where is √5? | Gauss sum `√5 = 2[3] − 1 = ζ − ζ² − ζ³ + ζ⁴`. | `gauss_sqrt_five` |
+| Same as `pentad_fibonacci` (#11360)? | Yes: `[3]⁻¹ = ζ + ζ⁴` for the same ζ. | `qdim3_inv`, `fib_pentagon_of_primitive_five_eq_pentad` |
 | Fibonacci vs Yang–Lee | Galois pair ζ, ζ²: `[3](ζ) + [3](ζ²) = 1`, product `−1`. | `qdim3_galois_pair`, `primitive_five_sq` |
 | Is the bridge "KZ at ħ = 1/5 equals this" proved? | **No, cited only.** It needs convergence of the KZ holonomy at a numerical ħ, so it belongs in `QOU/Transcendental/`. | none |
 
