@@ -20,6 +20,8 @@
 
   -- Ref: [leitner2026] QOU/Knot/KashaevFullSum.lean
   -- Ref: [leitner2026] QOU/Knot/KashaevLogAsymptotic.lean
+
+Archimedean step: T2 kashaev_bounds_of_model (the peak-term bounds read through the log asymptotic).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevFullSum
 import QOU.Transcendental.BraidKnotOctonion.KashaevLogAsymptotic

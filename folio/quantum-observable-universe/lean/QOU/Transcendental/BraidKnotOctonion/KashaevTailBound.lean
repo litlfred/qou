@@ -76,6 +76,8 @@
   -- Ref: [leitner2026] QOU/Knot/LobTaylorSaddle.lean
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianThetaSum.lean
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianSumBound.lean
+
+Archimedean step: T2 kashaev_le_argmax_mul (Gaussian tails from the concavity of log(2 sin θ)).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle

@@ -32,6 +32,8 @@ etc.) where the conjecture is actually proved.
   https://doi.org/10.1007/BF02392716
 - [leitner2026] Ch 3 §sec:calibration-algebraic-mass /
   kashaev-volume-conjecture
+
+Archimedean step: T2 kashaevLimit_fourOne (the 4₁ anchor: the Kashaev limit field equals the proved 4₁ volume limit).
 -/
 
 namespace QOU.Kashaev

@@ -41,6 +41,8 @@
   -- Ref: [leitner2026] QOU/Knot/KashaevProdEndpoint.lean
   -- Ref: [leitner2026] QOU/Archimedean/LobachevskyDerivative.lean
   -- Ref: [leitner2026] computations/probes/kashaev_reflection_probe.py
+
+Archimedean step: T2 kashaevErr_add_reflect (the reflected trapezoid error of ∫ log(2 sin)).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevProdEndpoint
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative

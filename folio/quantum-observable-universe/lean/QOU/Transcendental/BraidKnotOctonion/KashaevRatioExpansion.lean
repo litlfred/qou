@@ -36,6 +36,8 @@
   -- Ref: [leitner2026] QOU/Knot/KashaevPeakValue.lean
   -- Ref: [leitner2026] QOU/Knot/LobTaylorSaddle.lean
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianThetaBound.lean
+
+Archimedean step: T2 abs_log_kashaevProd_ratio_gaussian (the Gaussian expansion of the term ratio).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue
 

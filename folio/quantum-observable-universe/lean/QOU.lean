@@ -52,6 +52,7 @@ import QOU.Core.HeckeDiracCovarianceObstructions
 import QOU.Core.LawvereCut
 import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
+import QOU.Core.KashaevLevelProduct
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.PhotonConeSpeed
 import QOU.Core.QStep
@@ -482,6 +483,7 @@ import QOU.Transcendental.BraidKnotOctonion.LogSincNearZero
 import QOU.Transcendental.BraidKnotOctonion.LobNearZero
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
+import QOU.Transcendental.BraidKnotOctonion.KashaevFactorSigns
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle
 import QOU.Transcendental.BraidKnotOctonion.KashaevTailBound
 import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue

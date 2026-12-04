@@ -51,6 +51,8 @@
   -- Ref: [leitner2026] QOU/MathlibExt/StirlingRobbins.lean
   -- Ref: [leitner2026] QOU/MathlibExt/CompositeEulerMaclaurin.lean
   -- Ref: [leitner2026] computations/probes/kashaev_assembly_bound_probe.py
+
+Archimedean step: T2 kashaev_log_sum_asymptotic (Euler–Maclaurin remainder of the log-sine sum, O(1/N²)).
 -/
 import QOU.Transcendental.BraidKnotOctonion.LobNearZero
 import QOU.Transcendental.MathlibExt.StirlingRobbins

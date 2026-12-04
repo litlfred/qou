@@ -27,6 +27,8 @@
 
   -- Ref: [leitner2026] QOU/OneLoopPrefactorInvariance.lean
   -- Ref: [leitner2026] QOU/Knot/KashaevAsymptoticBounds.lean
+
+Archimedean step: T2 cSigma_saddle (the one-loop constant 3^{-1/4} at the saddle).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptoticBounds
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance
