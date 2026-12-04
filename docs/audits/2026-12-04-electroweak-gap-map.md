@@ -143,3 +143,59 @@ case only `L mod 2` survives on the word. Which reading holds is an owner questi
 | `qou-ukqh` | stays open, note added | lk inconsistency, §2 |
 | `qou-h72x` | stays open | the 3/8 part is proved; the low-energy value is not |
 | others (`qou-myxi`, `qou-rpt1`, `qou-z3x8`, `qou-zd6l`, `qou-pgzo`, `qou-ud3o`, `qou-pj82`, `qou-y0mq`, `qou-20sx`, `qou-buxs`) | unchanged | no landed work found on main since their last update |
+
+## 5. Check A reduced to two premises (`TwistChargeAnomalyReduction.lean`)
+
+Literature: Babu & Mohapatra, Phys. Rev. Lett. 63 (1989) 938; Foot, Joshi, Lew & Volkas, Mod.
+Phys. Lett. A 5 (1990) 2721 (charge quantisation from anomaly cancellation); Bilson-Thompson,
+hep-ph/0503213 (charge as total twist over three).
+
+Under the twist reading (`Q = T/3`; leptons have three equal twists, so `T_ℓ ∈ {−3,0,3}`; quarks a
+three-element colour orbit, so `T_q ∈ {±1,±2}`; doublet members differ by `ΔT = 3`; right-handed
+singlets carry their partners' charges), one generation is fixed by `(Q_u, Q_ν)`.
+
+| Theorem | Content | Tier |
+|---|---|---|
+| `anomalyFree_doublet_iff` | anomaly free ⟺ `Q_ν = 0` and `Q_u = 2/3`. The gravitational anomaly is exactly `Q_ν`; `SU(2)²U(1)` is `3Q_u + Q_ν − 2`; `SU(3)²U(1)` vanishes identically | standard |
+| `anomalyFree_of_neutrino_iff_hydrogen` | with `Q_ν = 0`: anomaly free ⟺ `Q(uud) + Q(e) = 0` | standard |
+| `allowed_doublet_twists`, `twist_anomaly_unique`, `other_pairs_anomalous` | the colour rule leaves four doublet pairs `T_u ∈ {1,2}`, `T_ν ∈ {0,3}`; exactly one, `(2, 0)`, is anomaly free. It is the corpus survivor table | framework |
+| `checkA_of_neutrino_and_hydrogen`, `checkA_twist` | the two fields of `CategoricalRibbonHyperchargeDerivationHypothesis` follow from an untwisted neutrino and a neutral hydrogen | framework |
+
+**Gap move.** Check A goes from "four anomaly conditions plus a neutral lepton" to two named
+premises: (N) the neutrino carries no twist (`def:neutrino-knot` is the empty word), and (H) the
+nucleon `uud` neutralises the charged lepton. Neither is derived here. No instance of the class is
+written (Rule 13a).
+
+**Sign bit.** Of the four allowed pairs, the antimatter-ordered pair `(1, 3)` fails the
+gravitational anomaly when read as a left-handed doublet. So once the doublets are labelled
+left-handed, anomaly freedom fixes which twist sign is matter. That is the content of
+`prop:chirality-sign-is-hypercharge-sign`; the value of the chirality bit itself (`qou-h0zz`) is
+still open.
+
+## 6. Colour-content probe for the meson (`ColourContentMesonProbe.lean`)
+
+Carl, 2026-12-04 16:01Z, card choice *"Keep open, research slots"*, then *"probe - colour content"*,
+*"use knot particle operation tables"*, *"and graph/edge view"*.
+
+Literature: Gell-Mann, Oakes & Renner, Phys. Rev. 175 (1968) 2195 (GMOR,
+`m_π² f_π² = (m_u + m_d)|⟨q̄q⟩|`): the pion's mass is chiral-condensate and binding energy, not
+constituent mass. Turaev (1994), Kassel (1995) for quantum dimensions and twists.
+
+Model (S3 thread, `colour-on-strand-slots.md`): `C_colour ⊠ C_weak`; lepton strands `𝟙 ⊠ V`,
+quark strands `W ⊠ V`; the colour factor is the unlink-normalised `sl₃` invariant of the quark
+sub-braid. In the crossing-graph view (strand slots as vertices, crossings as edges) only
+quark–quark edges carry colour.
+
+| Particle | Crossing graph | Colour factor |
+|---|---|---|
+| electron `σ₀σ₁σ₀` | lepton slots only | `1` (mass `[4]/q³` unchanged) |
+| meson `σ₀²` as `(W, W̄)` | one doubled quark–antiquark edge | `F = X/Y > 1` for `q ≠ 1`, `F = 1` at `q = 1` |
+| proton `(σ₀σ₁⁻¹)³`, singlet channel | quark triangle, writhe `0` | exactly `1` (proton and `q₀` pin unmoved) |
+
+`meson_colour_excess`: with `q = t³`, `X − Y = (t² − 1)(t⁸ − 1)(t¹² + t⁶ + 1)(t⁸ + t² + 1)`, a
+double zero at `q = 1`. So colour content separates the meson from the electron, in the right
+direction, without touching the proton. But it is a second-order correction near `q = 1`: it
+cannot be the binding scale that makes a meson much heavier than an electron. (Non-proof remark:
+at the proton pin `F ≈ 1.02`, against a physical pion-to-electron ratio of about 273.) This agrees
+with Carl's reading that an internal chiral or binding energy is what is missing from the mass
+identity. That term is not identified here.

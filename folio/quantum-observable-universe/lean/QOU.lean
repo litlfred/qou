@@ -269,6 +269,8 @@ import QOU.StandardModel.LeptonNumberGradingObstruction
 -- to the SAME knot. The carrier must be chiral, or L must see framing.
 import QOU.StandardModel.LeptonNumberCarrierChirality
 import QOU.StandardModel.LeptonNumberBraidLevel
+import QOU.StandardModel.TwistChargeAnomalyReduction
+import QOU.StandardModel.ColourContentMesonProbe
 -- The p/n same-Y test falsifies only an INJECTIVE writhe->Y map, not every
 -- function of the writhe (Y = w^2/4 reproduces both rows). Independence needs
 -- the converse pattern: equal writhe, different Y.
