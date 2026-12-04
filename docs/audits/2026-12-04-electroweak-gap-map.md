@@ -275,3 +275,24 @@ on all four and each pair still coincides. Colour content fixes only coincidence
 quark (the meson and the electron). The lepton–boson pairs need a different datum on the weak
 slot, for example the boson strand reading the adjoint `V ⊗ V*` of the weak factor rather than
 `V`. That is not formalised here.
+
+### 5a. Can the two premises be derived from the corpus definitions?
+
+- **(N) untwisted / neutral neutrino.** `def:neutrino-knot` already asserts `Q(ν) = 0`, justified
+  by "zero crossing chirality". So (N) is supplied by an existing definition. But its
+  justification reads the charge off the word, which `rem:lepton-word-gauge-ledger` (2026-11-29)
+  rules out ("the electric charge lives on the module"). What the reduction actually needs is
+  the module statement: one member of the lepton doublet has charge `0`. That is the same single
+  input as `prop:neutral-lepton-fixes-charges`. It is not derived; the wording of
+  `def:neutrino-knot` should eventually say it is a module datum (an owner edit, not made here).
+- **(H) neutral hydrogen.** On the Georgi–Glashow route (matter convention
+  `Λ^even(C ⊕ V) = 1 ⊕ 10 ⊕ 5̄`), anomaly freedom, hence hydrogen neutrality, is automatic
+  (`checkA_of_su5Pattern`, via `su5Pattern_anomalyFree`). So on that route Check A needs only
+  (N). The matter convention itself is a named input (`rem:su5-hypercharge-n3-gate`).
+- **Sign of `Y`.** `hypercharge_sign_is_neutrino_isospin`: on the `5̄ ⊕ Λ²5` pattern the upper
+  (`T₃ = +½`) lepton is neutral iff `yQ = +1/6`, the lower iff `yQ = −1/6`. So the hypercharge
+  sign bit is exactly the choice of which isospin member is the neutrino, i.e. the `T₃` sign
+  convention on the fibre. Passed to the sign front ("Fix every open sign from deg-lex order").
+
+Net: Check A is now conditional on one module datum (a neutral lepton) plus a named matter
+convention, and its sign bit equals the `T₃` orientation of the fibre.

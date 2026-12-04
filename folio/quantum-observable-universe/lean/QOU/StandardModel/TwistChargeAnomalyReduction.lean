@@ -183,4 +183,27 @@ theorem checkA_twist (Tu Tnu : ℤ) (hν : Tnu = 0) (hH : 2 * Tu + (Tu - 3) + (T
   have := hasNeutralLepton_doublet ((2 : ℤ) / 3 : ℚ)
   simpa [twistCharges] using this
 
+/-! ## The Georgi–Glashow route, and the sign of `Y`
+
+The corpus also carries the matter convention `Λ^even(C ⊕ V) = 1 ⊕ 10 ⊕ 5̄`, i.e. the
+`5̄ ⊕ Λ²5` pattern (`AnomalyFreeHypercharge.IsSU5Pattern`). On that route anomaly freedom is
+automatic (`su5Pattern_anomalyFree`), so Check A needs only the neutral lepton, which
+`def:neutrino-knot` asserts (`Q(ν) = 0`). The sign of `Y` is then the choice of **which isospin
+member of the lepton doublet is the neutrino**. -/
+
+/-- **Check A on the Georgi–Glashow route:** the `5̄ ⊕ Λ²5` pattern with one neutral lepton
+gives both fields of the carrier. -/
+theorem checkA_of_su5Pattern (c : Charges ℚ) (hp : IsSU5Pattern c) (hn : HasNeutralLepton c) :
+    AnomalyFree c ∧ HasNeutralLepton c :=
+  ⟨su5Pattern_anomalyFree c hp, hn⟩
+
+/-- **The sign of `Y` is the isospin of the neutrino.** On the `5̄ ⊕ Λ²5` pattern, the upper
+(`T₃ = +½`) lepton is neutral iff `yQ = +1/6`, and the lower (`T₃ = −½`) iff `yQ = −1/6`. -/
+theorem hypercharge_sign_is_neutrino_isospin (c : Charges ℚ) (hp : IsSU5Pattern c) :
+    (charge c (.L 0) = 0 ↔ c.yQ = 1 / 6) ∧ (charge c (.L 1) = 0 ↔ c.yQ = -1 / 6) := by
+  obtain ⟨y2, y3, htr, hL, -, hQ, -, -⟩ := hp
+  have hy3 : y3 = -2 / 3 * y2 := by linarith
+  simp only [charge, twoT3, hyp, hL, hQ, hy3]
+  constructor <;> constructor <;> intro h <;> linarith
+
 end QOU.StandardModel.TwistChargeAnomalyReduction
