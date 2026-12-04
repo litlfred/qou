@@ -137,3 +137,26 @@ Ocneanu trace with h and z independent).
 
 Which representative fixes the unit (minimal braid index 2, or the ruled B₃ word) is a definition
 choice for the owner, not derived here.
+
+## T11 (post-hoc Reading, unscored): the representative-independent channel
+
+Worked out by hand while writing T10, so it is a Reading. Probe:
+`computations/qbeta/e0_hopf_invariant_channel_probe.py`. Normalise the trace into a link invariant,
+I(β) = a^{writhe} c^{n−1} tr(β) with a c z = 1 and c(z − h)/a = 1, so both stabilisations are free.
+In convention D, **a² = q⁻⁴**, so a = q⁻², and c = I(2-component unlink) = q + q⁻¹ = [2].
+
+I(Hopf) = a h + a/z for every braid representative. Its h-part **a h = (q²−1)/q³** is the only
+rewrite channel of the Hopf link that does not depend on the braid chosen. It is θ-odd.
+
+| unit | weight | weight / q(q−1) at q = 1 | Q_β/m_e at q → +1, −1 | depends on braid? | ratio to E₀ weight at q₀ |
+|---|---|---|---|---|---|
+| E₀ (U-1) | q(q−1) | 1 | −3/4, 0 | n/a (breaks θ) | 1 |
+| 2-braid σ₁² | h z | 1 | −3/4, −3/4 | yes | 1.0493 |
+| ruled 3-braid | h z² | 1/2 | −3/2, +3/2 | yes | 0.6429 |
+| link invariant | a h = (q²−1)/q³ | 2 | −3/8, +3/8 | **no** | 1.3900 |
+
+(The last column is the weight ratio; the unit ratio is its inverse. Comparison only, not scored.)
+
+So two different principles pick two different units. Representative independence picks
+m_e/(a h) = m_e q³/(q²−1). Agreement with E₀ at q = 1 picks m_e/(h z). Neither is derived from
+the axioms as *the* electron unit; this is the open choice in the owner card.
