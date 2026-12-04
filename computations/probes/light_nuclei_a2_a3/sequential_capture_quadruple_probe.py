@@ -27,6 +27,8 @@ exec(open(os.path.join(HERE, "sequential_capture_variance_probe.py")).read().spl
 F, q0_exact = _v["F"], _v["q0_exact"]
 from hecke_numeric_mp import PointTrace  # noqa: E402
 from mpmath import mp, mpf, nstr  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "tools", "qou-substrate", "python"))
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 T0 = time.time()
 ORDER, A = "pnpnp", 5
 n = 3 * A - 2
@@ -75,7 +77,7 @@ if __name__ == "__main__":
                   "Q1": bool(c4 < c3), "Q2": bool(c4 / c3 <= c3 / c2),
                   "A_max_KP_geometric": Amax, "Q3": bool(Amax < 452)}
         print(v, out[v], flush=True)
-    with open(os.path.join(HERE, "sequential-capture-quadruple.witness.json"), "w") as fh:
-        json.dump({"q0Anchor": "proton", "q0Source": q0src, "description": __doc__.strip(),
-                   "engine": "mpmath point evaluation at 80 digits (hecke_numeric_mp.PointTrace)", "exploratory": True,
-                   "results": out}, fh, indent=1)
+    atomic_write_json(os.path.join(HERE, "sequential-capture-quadruple.witness.json"),
+                      {"q0Anchor": "proton", "q0Source": q0src, "description": __doc__.strip(),
+                       "engine": "mpmath point evaluation at 80 digits (hecke_numeric_mp.PointTrace)",
+                       "exploratory": True, "results": out}, indent=1)
