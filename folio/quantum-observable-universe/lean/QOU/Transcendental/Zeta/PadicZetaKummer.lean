@@ -10,7 +10,7 @@ Fix a prime `p` and an even residue class `i` with `(p − 1) ∤ i`. Along the 
 
 `ζ*(1 − k) = −(1 − p^{k−1}) B_k / k = (1 − p^{k−1}) ζ(1 − k)`
 
-satisfy Kummer's congruences (`KummerAdams.kummerCongruence`, proved for every prime
+satisfy Kummer's congruences (`MathlibExt.KummerAdams.kummerCongruence`, proved for every prime
 and every level): if `n ≡ n'` mod `p^{e−1}` then the values agree mod `p^e`. That is exactly
 uniform continuity of `n ↦ ζ*(1 − k)` for the `p`-adic metric on `n`. The natural numbers are
 dense in `ℤ_p` and `ℚ_p` is complete, so the map extends uniquely to a uniformly continuous
@@ -42,9 +42,9 @@ Math. 214/215 (1964).
 Sorry-free, axiom-free.
 -/
 
-open Kummer PadicZetaKummer
+namespace QOU.Infra.PadicZetaKummer
 
-namespace QOU.Transcendental.Zeta.PadicZetaKummer
+open QOU.Infra.Kummer
 
 variable {p : ℕ} [hp : Fact p.Prime] {i : ℕ}
 
@@ -55,30 +55,23 @@ def natPts : Set ℤ_[p] := Set.range (Nat.cast : ℕ → ℤ_[p])
 
 lemma dense_natPts : Dense (natPts p) := PadicInt.denseRange_natCast
 
-/-- `ℕ` carrying the `p`-adic pseudometric pulled back along `ℕ → ℤ_p`: the points of
-`ℤ_p` that are named by a natural number, each carrying its name (no choice). -/
-def NatP (_p : ℕ) : Type := ℕ
-
-noncomputable instance : PseudoMetricSpace (NatP p) :=
-  PseudoMetricSpace.induced (fun n : ℕ => (n : ℤ_[p])) inferInstance
-
-/-- The inclusion `ℕ → ℤ_p`, on the named points. -/
-noncomputable def natEmb : NatP p → ℤ_[p] := fun n : ℕ => (n : ℤ_[p])
-
 /-- The Kummer values as a function on `ℕ ⊆ ℤ_p`. -/
-noncomputable def onNat (n : NatP p) : ℚ_[p] :=
-  (zetaReg p (weight p i (show ℕ from n)) : ℚ_[p])
+noncomputable def onNat (x : natPts p) : ℚ_[p] :=
+  (zetaReg p (weight p i (Classical.choose x.2)) : ℚ_[p])
 
 variable {p i}
 
-lemma onNat_eq (n : ℕ) : onNat p i (show NatP p from n) = (zetaReg p (weight p i n) : ℚ_[p]) :=
-  rfl
+lemma onNat_eq (x : natPts p) (n : ℕ) (h : (n : ℤ_[p]) = x.1) :
+    onNat p i x = (zetaReg p (weight p i n) : ℚ_[p]) := by
+  have hc := Classical.choose_spec x.2
+  have : Classical.choose x.2 = n := Nat.cast_injective (R := ℤ_[p]) (hc.trans h.symm)
+  simp only [onNat, this]
 
-lemma uniformInducing_val : IsUniformInducing (natEmb p) :=
-  isUniformInducing_iff_uniformSpace.2 rfl
+lemma uniformInducing_val : IsUniformInducing (Subtype.val : natPts p → ℤ_[p]) :=
+  isUniformEmbedding_subtype_val.isUniformInducing
 
-lemma denseRange_val : DenseRange (natEmb p) :=
-  PadicInt.denseRange_natCast
+lemma denseRange_val : DenseRange (Subtype.val : natPts p → ℤ_[p]) :=
+  (dense_natPts p).denseRange_val
 
 /-- **Kummer = uniform continuity.** -/
 theorem uniformContinuous_onNat (hi : Admissible p i) : UniformContinuous (onNat p i) := by
@@ -87,14 +80,9 @@ theorem uniformContinuous_onNat (hi : Admissible p i) : UniformContinuous (onNat
   have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.out.one_lt
   obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one hε (inv_lt_one_of_one_lt₀ hp1)
   refine ⟨(p : ℝ) ^ (-(m : ℤ)), zpow_pos (by linarith) _, ?_⟩
-  intro n n' hab
-  change dist ((show ℕ from n : ℕ) : ℤ_[p]) ((show ℕ from n' : ℕ) : ℤ_[p]) < _ at hab
-  change dist (zetaReg p (weight p i (show ℕ from n)) : ℚ_[p])
-    (zetaReg p (weight p i (show ℕ from n')) : ℚ_[p]) < ε
-  generalize (show ℕ from n) = n at hab ⊢
-  generalize (show ℕ from n') = n' at hab ⊢
-  rw [dist_eq_norm, ← Rat.cast_sub, Padic.eq_padicNorm]
-  rw [dist_eq_norm] at hab
+  rintro ⟨a, n, rfl⟩ ⟨b, n', rfl⟩ hab
+  rw [onNat_eq _ n rfl, onNat_eq _ n' rfl, dist_eq_norm, ← Rat.cast_sub, Padic.eq_padicNorm]
+  rw [Subtype.dist_eq, dist_eq_norm] at hab
   have hdiv : ((p : ℤ) ^ m) ∣ ((n : ℤ) - n') := by
     rw [← PadicInt.norm_int_le_pow_iff_dvd]
     push_cast; exact hab.le
@@ -128,7 +116,8 @@ theorem continuous_padicZeta (hi : Admissible p i) : Continuous (padicZeta p i) 
 theorem padicZeta_natCast (hi : Admissible p i) (n : ℕ) :
     padicZeta p i (n : ℤ_[p]) = (zetaReg p (i + (p - 1) * n) : ℚ_[p]) := by
   have := uniformly_extend_of_ind uniformInducing_val denseRange_val (uniformContinuous_onNat hi)
-    (show NatP p from n)
+    ⟨(n : ℤ_[p]), n, rfl⟩
+  rw [onNat_eq _ n rfl] at this
   exact this
 
 /-- **Uniqueness.** `ζ_{p,i}` is the only continuous function on `ℤ_p` with these values on `ℕ`. -/
@@ -151,4 +140,4 @@ theorem zetaReg_eq_riemannZeta (p : ℕ) {k : ℕ} (hk : 2 ≤ k) (he : Even k) 
   push_cast
   ring
 
-end QOU.Transcendental.Zeta.PadicZetaKummer
+end QOU.Infra.PadicZetaKummer
