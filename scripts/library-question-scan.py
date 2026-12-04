@@ -16,10 +16,14 @@ what the library already holds about it, with no network and no model:
   * the manifest `narrative` when present
   * candidate statements, names and section titles in `candidates.json`
   * the `note` of the `folio/references/*.json` entry that points at it
+  * every `folio/references/*.json` entry with no library copy (kind `reference`):
+    its title, authors, container and note, so a work cited in the bibliography but
+    never ingested is still found (and flagged as having no held text)
 
 and ranks them with BM25 against the question's terms. A referenced
-(fair-use) source has only its title and result index, so it scores lower
-than a fully ingested one; the scan says which kind each hit is.
+(fair-use) source has only its title and result index, and a bibliography-only
+reference only its citation, so they score lower than a fully ingested one; the
+scan says which kind each hit is ([full], [referenced], [reference] = no held copy).
 
 The number is topical proximity, not relevance. Open the top hits and decide;
 record the verdict per the `document-intake` §Usefulness report.
@@ -55,15 +59,23 @@ STOP = set(
 
 def tokens(text: str) -> list[str]:
     out = []
+    raw = []
     for t in re.findall(r"[a-z0-9][a-z0-9\-]*", text.lower()):
         t = t.strip("-")
+        raw.append(t)
+        if "-" in t:  # "neumann-zagier", "three-manifold": keep the compound and its parts
+            raw.extend(x for x in t.split("-") if x)
+    for t in raw:
         if len(t) < 2 or t in STOP:
             continue
         # light stemming: plural and common suffixes
-        for suf in ("ies", "es", "s"):
-            if len(t) > 4 and t.endswith(suf):
-                t = t[: -len(suf)] + ("y" if suf == "ies" else "")
-                break
+        if len(t) > 4 and not t.endswith(("ss", "us", "is")):
+            if t.endswith("ies"):
+                t = t[:-3] + "y"
+            elif t.endswith(("ses", "xes", "zes", "ches", "shes")):
+                t = t[:-2]
+            elif t.endswith("s"):
+                t = t[:-1]
         out.append(t)
     return out
 
@@ -97,16 +109,19 @@ def reference_notes() -> dict[str, list[str]]:
         r = load_json(p)
         if not isinstance(r, dict):
             continue
-        doc = None
+        docs = []
         lib = r.get("library")
         if isinstance(lib, dict):
-            doc = lib.get("docId")
+            docs += [lib.get("docId")] + list(lib.get("alternates") or [])
         note = str(r.get("note", ""))
-        m = re.search(r"library/([A-Za-z0-9._\-]+)/", note)
-        if not doc and m:
-            doc = m.group(1)
-        if doc:
-            out.setdefault(doc, []).append(f"{r.get('id','')} {r.get('title','')} {note}")
+        docs += re.findall(r"library/([A-Za-z0-9._\-]+)/", note)
+        if os.path.isdir(os.path.join(LIB, str(r.get("id", "")))):
+            docs.append(r["id"])
+        authors = " ".join(f"{a.get('family','')} {a.get('given','')}" for a in r.get("author") or []
+                           if isinstance(a, dict))
+        line = f"{r.get('id','')} {r.get('title','')} {authors} {r.get('container-title','')} {note}"
+        for doc in dict.fromkeys(d for d in docs if d):
+            out.setdefault(doc, []).append(line)
     return out
 
 
@@ -120,8 +135,8 @@ def corpus() -> list[dict]:
         ref = load_json(os.path.join(d, "referenced.json")) or {}
         cand = load_json(os.path.join(d, "candidates.json")) or {}
         title = man.get("title") or (ref.get("identity") or {}).get("title") or ""
-        if not title or title == doc_id:
-            title = briefs.get(doc_id, "").split(" — ")[0]
+        if not title or title == doc_id or title.startswith("PII:") or title.lower().startswith("arxiv:"):
+            title = briefs.get(doc_id, "").split(" — ")[0] or title
         kind = "referenced" if ref else ("full" if os.path.isdir(os.path.join(d, "sections")) else "other")
         parts = [title, title, briefs.get(doc_id, ""), str(man.get("narrative", ""))]
         for c in (cand.get("candidates") or []) if isinstance(cand, dict) else []:
@@ -133,6 +148,20 @@ def corpus() -> list[dict]:
             continue
         docs.append({"id": doc_id, "title": title or briefs.get(doc_id, "")[:90], "kind": kind,
                      "tf": Counter(tokens(text)), "len": 0})
+    for p in sorted(glob.glob(os.path.join(ROOT, "folio", "references", "*.json"))):
+        r = load_json(p)
+        if not isinstance(r, dict) or not r.get("id"):
+            continue
+        rid = r["id"]
+        lib = r.get("library") if isinstance(r.get("library"), dict) else {}
+        held = [lib.get("docId"), rid] + re.findall(r"library/([A-Za-z0-9._\-]+)/", str(r.get("note", "")))
+        if any(h and os.path.isdir(os.path.join(LIB, h)) for h in held):
+            continue  # already scored through its library copy
+        authors = " ".join(f"{a.get('family','')} {a.get('given','')}" for a in r.get("author") or []
+                           if isinstance(a, dict))
+        title = str(r.get("title", ""))
+        text = " ".join([title, title, authors, str(r.get("container-title", "")), str(r.get("note", ""))])
+        docs.append({"id": rid, "title": title, "kind": "reference", "tf": Counter(tokens(text)), "len": 0})
     for doc in docs:
         doc["len"] = sum(doc["tf"].values())
     return docs
@@ -169,7 +198,12 @@ def main() -> int:
     ap.add_argument("--questions", help="file with one question per line ('label: terms' allowed)")
     ap.add_argument("--top", type=int, default=12)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--root", help="qou checkout to scan (default: the one holding this script)")
     a = ap.parse_args()
+    if a.root:
+        global ROOT, LIB
+        ROOT = os.path.abspath(a.root)
+        LIB = os.path.join(ROOT, "library")
     qs: list[tuple[str, str]] = []
     if a.questions:
         with open(a.questions, encoding="utf-8") as fh:
@@ -185,6 +219,11 @@ def main() -> int:
     if not qs:
         ap.error("give a question or --questions FILE")
     docs = corpus()
+    held = sum(1 for d in docs if d["kind"] != "reference")
+    if held == 0:
+        print(f"library-question-scan: no library documents found under {LIB}. Is library/ "
+              "checked out (a sparse or shallow clone may omit it)? Results cover "
+              "folio/references only.", file=sys.stderr)
     results = {label: bm25(docs, terms, a.top) for label, terms in qs}
     if a.json:
         json.dump(results, sys.stdout, ensure_ascii=False, indent=1)
