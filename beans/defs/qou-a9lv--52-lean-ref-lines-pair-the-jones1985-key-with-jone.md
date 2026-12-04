@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-04T16:01:54Z
-updated_at: 2026-12-04T16:01:54Z
+updated_at: 2026-12-04T18:30:00Z
 ---
 
 Measured on `main` `36dceb9d9b7`, 2026-12-04T16:01:54Z.
@@ -74,3 +74,5 @@ nor `uploads/`, so corpus-grep path 5 cannot reach the Annals paper at all.
 (2) now, (1) when someone is already in those files. Do not attempt (1) as an idle sweep —
 24 of the original 55 were ambiguous, and an agent guessing at those is how a wrong DOI
 becomes a wrong citation with a confident commit message behind it.
+
+2026-12-04 triage (thread "Fix repo hygiene beans from watch batch 1"): Option 2 done on PR branch claude/repo-hygiene-batch1: key -> jones1987 at 23 sites whose subject is Hecke / TL / Markov trace on H_n (all 10 HeckeTemperleyLieb/, markov-trace-inductive-limit, two-row-projection, mass-coefficient-shadow-price, wedderburn-weight-canonical, TwoRowStratum, BraidGroupNStrand:270, categorical-chain-convergence x2, q-beta-spectral-bridge, q-beta-cos-resummation x2, chi-v3, chi-v21). 29 left: Jones-polynomial value sites (Hopf/trefoil/Borromean at q=1, T(2,n)) and untagged ladder refs, where either paper fits. Bean stays open for those.

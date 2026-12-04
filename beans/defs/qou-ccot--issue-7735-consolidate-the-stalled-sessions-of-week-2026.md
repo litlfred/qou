@@ -1,14 +1,14 @@
 ---
 # qou-ccot
 title: 'Issue #7735: Consolidate the stalled sessions of week 2026-10-05 into four work streams'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-04T18:30:00Z
 parent: qou-5vkl
 ---
 
@@ -30,3 +30,5 @@ About 14 sessions stalled during the week, either on usage limits or on owner qu
 The plan is in `docs/coordination/2026-10-12-stalled-sessions-four-streams.md`.
 
 Session: https://claude.ai/code/session_01M5GA1LmsEf8tSMxFjMkmnn
+
+2026-12-04 triage (thread "Fix repo hygiene beans from watch batch 1"): Settled: the October 2026-10-05 consolidation is done; the plan docs/coordination/2026-10-12-stalled-sessions-four-streams.md is on main and the stream PRs (#7579 ... #7887) are all merged. Remaining research lives in its own beans.

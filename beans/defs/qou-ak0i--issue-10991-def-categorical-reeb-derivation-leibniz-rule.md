@@ -1,14 +1,14 @@
 ---
 # qou-ak0i
 title: 'Issue #10991: def:categorical-reeb-derivation: Leibniz rule plus periodicity forces the aether to be zero'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-04T18:30:00Z
 parent: qou-5vkl
 ---
 
@@ -39,3 +39,5 @@ Downstream blocks citing the definition are listed in the PR.
 
 
 [... truncated; see the issue]
+
+2026-12-04 triage (thread "Fix repo hygiene beans from watch batch 1"): Settled: def:categorical-reeb-derivation is repaired on main (categorical-reeb-derivation.md now defines xi as a difference phi_u - id and states the Leibniz+periodicity obstruction, l.8 and l.20); Lean proof that a periodic Leibniz derivation forces the zero algebra merged in #10996.
