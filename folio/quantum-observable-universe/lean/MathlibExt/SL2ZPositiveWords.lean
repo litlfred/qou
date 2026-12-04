@@ -24,7 +24,7 @@ by conjugating with a power of `R`, and uses conjugation by
 either the conjugate or its `S`-conjugate to be non-negative.
 -/
 
-namespace QOU.MathlibExt.SL2Z
+namespace SL2Z
 
 open Matrix
 
@@ -273,4 +273,4 @@ theorem exists_conj_posProd (M : SpecialLinearGroup (Fin 2) ℤ)
         simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, s00, s01, s10, s11] <;> omega)
     exact ⟨u, hu ▸ hN2⟩
 
-end QOU.MathlibExt.SL2Z
+end SL2Z

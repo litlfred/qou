@@ -47,7 +47,7 @@ need them, isolated so the cost of the part that does is visible.
 Archimedean (ℝ, ℂ).
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Filter Topology
 
@@ -218,4 +218,4 @@ theorem tendsto_log_div_of_sandwich_const {S m : ℕ → ℝ} {L c : ℝ} (hcpos
   tendsto_log_div_of_sandwich hm (Eventually.of_forall fun _ => hcpos) hlo hhi
     (by simpa using tendsto_const_div_natCast_atTop (Real.log c)) hmlog
 
-end QOU.MathlibExt
+end MathlibExt

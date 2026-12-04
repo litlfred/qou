@@ -2675,6 +2675,9 @@ import QOU.MassTheory.ReadingThreeChebyshevPeriod
 import QOU.MassTheory.ReadingThreeCrystalSign
 import QOU.MassTheory.QEhrhartSegment
 import QOU.MassTheory.RacahSchultenGordon
+import QOU.MassTheory.RacahSchultenGordonProof
+import QOU.MassTheory.RacahSchultenGordonHalf
+import QOU.MassTheory.RacahSchultenGordonBoundary
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.Nuclear.QBetaConventionDBarParity
 import QOU.Core.KinematicInertiaDispersion
@@ -2704,6 +2707,9 @@ import QOU.Transcendental.FluidDynamics.LogMeanChainRule
 import QOU.MassTheory.ReceiverUnitCount
 import QOU.MassTheory.ReceiverUnitClusterBound
 import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
+import QOU.Transcendental.MassTheory.FigureEightVolumeCDT
+import QOU.Transcendental.MassTheory.DirichletLChiMinus3DoubleIntegral
+import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation
 import QOU.Audit.ConjectureAuditChunkC
 import QOU.MassTheory.CayleyMengerGram
 import QOU.MassTheory.TetrahedronDimerPacking
