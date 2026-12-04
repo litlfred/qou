@@ -2712,3 +2712,4 @@ import QOU.Transcendental.MassTheory.BlochDefectExactJet
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
 import QOU.Core.HeatKernelDividedPower
 import QOU.Transcendental.MassTheory.BernoulliInvExpSeries
+import QOU.Transcendental.MassTheory.BlochDefectJetAssembly
