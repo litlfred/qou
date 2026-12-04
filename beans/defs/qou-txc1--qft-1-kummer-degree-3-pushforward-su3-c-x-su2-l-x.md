@@ -1,11 +1,11 @@
 ---
 # qou-txc1
 title: 'QFT-1 (math): S(U(3)×U(2)) ≅ (SU(3)×SU(2)×U(1))/Z₆ and sin²θ_W = 3/8 as a hypercharge trace ratio; Bring pushforward producing the embedding as a conjecture'
-status: todo
+status: completed
 type: task
 priority: high
 created_at: 2026-11-19T16:48:44Z
-updated_at: 2026-11-29T10:23:43Z
+updated_at: 2026-12-04T16:00:00Z
 parent: qou-3fjn
 ---
 
@@ -52,3 +52,6 @@ Carl card 21:53Z "Retire carrier, link to flavour W". BringKummerSU5EmbeddingHyp
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-04 — completed (S4 electroweak sibling, stability epic qou-5vkl)
+Re-measured on main 673c10b84. (a) and (b) are proved sorry-free in `QOU/StandardModel/Su3Su2U1Z6GroupAndCommutant.lean`. (c) was retired on Carl's card of 2026-11-27 ("Retire carrier, link to flavour W") and `W` was adopted as an axiom datum the same day (owner-rulings row 79); its remaining content is tracked in `qou-j3w6`. Nothing is left on this bean. Gap map: `docs/audits/2026-12-04-electroweak-gap-map.md`.

@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - 8f-ew
 created_at: 2026-08-09T11:07:51Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-04T16:00:00Z
 parent: qou-20sx
 ---
 
@@ -114,3 +114,6 @@ Owner decision 7b (ofri, 2026-10-10): the electroweak (`8f-ew`) beans are groupe
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8211, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-04 — linking number cannot be the whole of L (S4 electroweak sibling)
+`QOU/StandardModel/LeptonNumberBraidLevel.lean`: σ₀(σ₀σ₁σ₀)σ₀⁻¹ = σ₀²σ₁ in any group, so the ruled electron is conjugate to the Markov stabilisation of the ruled Hopf meson σ₀². Every closure invariant takes one value on both, so no Markov-invariant L has L(e) = 1, L(M₊) = 0 (scope b). The linking sum is mirror-odd on all 3-strand words and gives 2, 4, 6 on e, μ, τ, but also 2 on σ₀²σ₁. L must read the strand count (tower level) or a normal form; which one is an owner choice. Side effect: the Markov-invariant mass identity gives the meson σ₀² the electron's mass. Gap map: `docs/audits/2026-12-04-electroweak-gap-map.md` §3.

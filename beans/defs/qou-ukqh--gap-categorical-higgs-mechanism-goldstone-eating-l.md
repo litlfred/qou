@@ -10,7 +10,7 @@ tags:
     - gap
     - 8f-ew
 created_at: 2026-09-03T09:08:31Z
-updated_at: 2026-11-24T17:36:19Z
+updated_at: 2026-12-04T16:00:00Z
 parent: qou-20sx
 ---
 
@@ -34,3 +34,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8211, closed o
 Claimed 2026-11-24 by Worker 53 on branch `claude/electroweak-mw-mz-weinberg-higgs-thresholds-20261124` (first-principles 80-dps , M_Z, \sin^2\theta_W(M_Z), m_H$ evaluation atop QOU-derived {\mathrm{weak}}$ & $\alpha_{\mathrm{EM}}$ + `QOU/StandardModel/ElectroweakBosonThresholdsAndWeinberg.lean`).
 
 Progress 2026-11-24 (https://github.com/litlfred/qou/pull/9390, commits 05766e3c573 / 749a28f2775): landed QOU/StandardModel/ElectroweakBosonThresholdsAndWeinberg.lean (0 sorry, [Field K] zero-spread W/Z-anchor Higgs unification, v-independent Higgs quartic lambda_H, ordered-field 0 < sin^2 theta_W^Planch < 1, non-vacuous §3b-cond ElectroweakBosonThresholdSystemClass + def trivialModel) and 80-dps self-consistent threshold probe computations/probes/electroweak_mw_mz_weinberg_higgs_probe.py (L2a M_W = 80.2471 GeV [-0.152%], M_Z = 91.0650 GeV [-0.134%]; L2b M_W = 80.5362 GeV [+0.208%], M_Z = 91.3931 GeV [+0.225%]; reconciled m_H = 125.3007 GeV [+0.92 sigma] / 125.0816 GeV [-1.08 sigma] with |m_H^(W) - m_H^(Z)| = 0). Categorical functor / H_6 Hoefsmit automorphism instance intentionally kept open (status -> todo).
+
+## 2026-12-04 — inconsistency noted (S4 electroweak sibling)
+`CategoricalHiggsMechanism` asks for three massive bosons with lk = 1, but `conj:electroweak-higgs-torus-link-triplet` gives W, Z, H = T(2,4), T(2,6), T(2,8) with lk = 2, 3, 4. Resolve before either is instanced. Higgs knot: 4₁ and T(2,8) both kept open (Carl's tap, 2026-12-04). Gap map: `docs/audits/2026-12-04-electroweak-gap-map.md`.
