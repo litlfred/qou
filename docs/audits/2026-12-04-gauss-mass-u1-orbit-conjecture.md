@@ -402,3 +402,22 @@ question never arises on it.
 
 **Consistent picture:** Betti route (adopted) + Reeb plane + J-symmetric cone extension. Φ
 remains the only open input linking it to the heat kernel. Nothing is wired.
+
+### Form C: δ = Δ_B₃ in the corpus's thermal language (owner card ~20:26Z)
+
+`QOU/Transcendental/MassTheory/FormCThermalCharge.lean` (sorry-free):
+
+- `deltaB3_eq_thermal`: Δ_B₃(q) = Σ_{n≥1} (1 − σ_q|_{A_n})/n³, where σ_q = φ_{q⁻²} is the
+  corpus thermal step (`def:reeb-thermal-circle`: the Haar-state modular automorphism, KMS at
+  unit inverse temperature), A_n is Reeb weight n, and n⁻³ = |ξ|⁻³.
+- `kmsMeanCharge_eq`: in the KMS state of σ_q with one mode per weight n ≥ 0, the mean Reeb
+  charge is ⟨ξ⟩ = 1/(q² − 1).
+- `kmsMeanCharge_eq_bose`: that is 1/(eˣ − 1) at x = 2ħ, which is exactly Δ_B₃''' (the exact
+  jet, PRs 11449/11455/11459).
+
+**Reading.** Δ_B₃ is the triple x-antiderivative of the KMS mean Reeb charge, fixed by the
+classical-point data Δ(0) = 0, Δ'(0) = ζ(2) and Δ'' ~ log x. Form C's open identification
+(`FormCPinned`) becomes the statement that the two-loop slot is the triple proper-time
+antiderivative of the mean thermal charge. This narrows the claim but does not prove it.
+Why three antiderivatives (weight 3 = B₃ = dim of the Bring link UT(Σ₄)) is the open
+question. It is not derived.
