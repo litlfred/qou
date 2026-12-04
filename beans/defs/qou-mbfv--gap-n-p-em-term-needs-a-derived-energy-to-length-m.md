@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-27T20:11:35Z
-updated_at: 2026-12-03T19:40:00Z
+updated_at: 2026-12-04T15:59:53Z
 parent: qou-myts
 ---
 
@@ -63,3 +63,7 @@ Coulomb law S (radius from the shared q-Hankel lattice, one length): 0p orbital 
 
 ## 2026-12-04 — PR #11270 (issue #11257)
 Literature: the model's EM objects match only the elastic Born term of the Cottingham sum (GLR elastic 0.75 MeV, subtraction −0.17(16)); no model object for inelastic or subtraction pieces. Strong/EM split is a scheme convention (strong 1.87–3.5 MeV), so compare totals. Ledger: EM length is Conditional, model −0.36…−0.72 MeV. Bean stays open.
+
+
+
+2026-12-04T16:00Z Correction to the 15:55Z note: the sign is NOT settled. EnergyScaleOrientation.lean (#9767), log_chart_np_delta_opposite / mass_chart_np_delta_opposite: in either chart, n−p and Δ−N take opposite signs for any electron unit. The [4]/q³ reading gives n−p +0.805 m_e but Δ−N −0.166 m_e. Orientation open; no thread is deriving E.
