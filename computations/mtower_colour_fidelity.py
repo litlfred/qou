@@ -224,8 +224,9 @@ def main() -> int:
     # Owner 2026-11-30: Q_beta(n) is the scored unit (a calibration choice); E0_tower (posited, the ruled
     # row's unit) and m_e are shown as labelled, unscored alternatives. The scored unit is MEV_UNIT above.
     # Owner card 2026-12-04 ("Apply all three", PR #11328): the binding unit is the ruled energy unit
-    # U-1 = m_e/f, f = q^2 (q^2 - 1)/(q^4 + 1); Q_beta(n) (a measured value) is kept as a comparison only.
-    u1 = m_e * (q ** 4 + 1) / (q ** 2 * (q ** 2 - 1))
+    # U-1 = m_e/f, f = q^2 (q^2 - 1)/(q^4 + 1), tower-summed; Q_beta(n) (a measured value) is kept as a comparison only.
+    # Same tower factor 1/(1 - hbar_q^2), hbar_q = 1 - 1/q, as qbeta_e0.canonical (PR #11327).
+    u1 = m_e * (q ** 4 + 1) / (q ** 2 * (q ** 2 - 1)) / (1 - (1 - 1 / q) ** 2)
     units = {"U1_me_over_f": u1, "Q_beta(n)": qbeta, "E0_tower": e0, "m_e": m_e}
 
     cs = ("P", "G")

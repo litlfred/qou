@@ -33,7 +33,7 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 | N18 | Piece-locality | choice | keep; it is mass extensivity on # (§2) | — |
 | N19 | Cluster decomposition | **closed: derived** from N18 (owner card 2026-12-04) | — (§2) | N18 |
 | N20 | Positivity of the slot product (exclusion) | choice | keep | — |
-| N21 | Binding unit Q_β(n) | **closed: merged** into U-1 (owner card 2026-12-04); scored row now in U = 4.5004 MeV at q₀ | — (§3) | U-1 |
+| N21 | Binding unit Q_β(n) | **closed: merged** into U-1 (owner card 2026-12-04); scored row now in U = m_e/f/(1−ħ_q²) = 4.5450 MeV at q₀ (qbeta_e0.canonical, PR #11327) | — (§3) | U-1 |
 | N23 | Fixed presentations | choice | keep; research path: conjugation-invariant chart (§4) | — |
 | N24 | Vacuum form (sign of the subtraction) | choice, one bit | keep; group with N25 (§4) | N18 |
 | N25 | Orientation x_k = 1/R̂_k | choice | keep; group with N24 (§4) | — |
