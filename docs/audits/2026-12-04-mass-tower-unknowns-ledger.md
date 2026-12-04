@@ -587,3 +587,16 @@ Findings:
 - qou-jkyz stays open. Lead: a Markov-compatible average, E_Z composed with the tower conditional
   expectation E_n : TL_{n+1} → TL_n (E_n(x σ_n) = z x for x ∈ TL_n, Jones 1983), so that a
   stabilised word averages back to z times the original.
+
+### N20 lead: exclusion vs boson is one more sign of the same kind as N24 and N25
+
+Termwise, the bosonic slot functional is f_B(x) = −h Σ ln(1 − x q^{−(2m+1)}) = −f(−x), where
+f is the exclusion slot functional. So N20 is the choice of the involution x ↦ −x, f ↦ −f, the
+same kind of bit as N24 (f ↦ −f on the subtracted form) and, modulo the Gaussian term Θ of F12e,
+N25 (x ↦ 1/x acts as f ↦ Θ − f). Divided powers do not separate the two: exclusion gives
+E(x) = Σ xⁿ q^{−n²}/(q^{−2};q^{−2})_n, boson gives Σ xⁿ q^{−n}/(q^{−2};q^{−2})_n, and both are
+Euler q-exponentials (e_q · E_q = 1 up to x ↦ −x). What separates them is only that E is entire.
+So N20, N24, N25 are three generators acting on (x, f), and the binding sign (the stretch ruling)
+fixes one product of them. Next: find which products are already fixed by derived facts
+(x ∈ (0,1] by Cauchy–Schwarz on the centre chart; vacuum mass 0 by N18), to see how many bits
+are really free.
