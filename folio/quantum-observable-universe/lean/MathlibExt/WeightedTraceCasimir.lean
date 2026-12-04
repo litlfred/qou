@@ -189,4 +189,36 @@ theorem wTr_handle (c : ι → Rˣ) :
   have hu : (c i : R) * ((↑(c i)⁻¹ : Rˣ) : R) = 1 := Units.mul_inv _
   linear_combination ((Fintype.card (J i) : R) * (Fintype.card (J i) : R)) * hu
 
+/-! ## Dual-basis expansion (the master formula with `G⁻¹` made explicit) -/
+
+/-- **Pairing with a dual unit reads off a matrix entry**: `τ(x · E^{i∨}_{ab}) = (x_i)_{ab}`. -/
+theorem wTr_mul_dualUnit (c : ι → Rˣ) (x : ∀ j, Matrix (J j) (J j) R) (i : ι) (a b : J i) :
+    wTr (fun j => (c j : R)) (x * dualUnit c i a b) = x i a b := by
+  have hx : x * dualUnit c i a b
+      = Pi.single i (x i * Matrix.single b a ((↑(c i)⁻¹ : Rˣ) : R)) := by
+    funext j
+    rw [Pi.mul_apply, dualUnit]
+    rcases eq_or_ne j i with rfl | hji
+    · rw [Pi.single_eq_same, Pi.single_eq_same]
+    · rw [Pi.single_eq_of_ne hji, Pi.single_eq_of_ne hji, mul_zero]
+  rw [hx, wTr_single, Matrix.trace_mul_single, MulOpposite.smul_eq_mul_unop,
+    MulOpposite.unop_op, ← mul_assoc]
+  rw [mul_right_comm, Units.mul_inv, one_mul]
+
+/-- **Every element is its dual-basis expansion**:
+`x = Σ_{i,a,b} τ(x · E^{i∨}_{ab}) · E^i_{ab}`. This is `T^∨ = Σ x_i^* (G⁻¹)_{ij} b_j` with the
+inverse Gram written out: `G⁻¹` sends `E^i_{ab}` to `c_i⁻¹ E^i_{ba}`. -/
+theorem eq_sum_wTr_mul_dualUnit (c : ι → Rˣ) (x : ∀ j, Matrix (J j) (J j) R) :
+    x = ∑ i, ∑ a : J i, ∑ b : J i,
+      wTr (fun j => (c j : R)) (x * dualUnit c i a b) • unit (J := J) i a b := by
+  simp_rw [wTr_mul_dualUnit]
+  funext j
+  simp only [Finset.sum_apply, Pi.smul_apply, unit]
+  rw [Finset.sum_eq_single j]
+  · simp only [Pi.single_eq_same, Matrix.smul_single, smul_eq_mul, mul_one]
+    exact Matrix.matrix_eq_sum_single (x j)
+  · intro i _ hij
+    simp [Pi.single_eq_of_ne' hij]
+  · intro h; exact absurd (Finset.mem_univ j) h
+
 end MathlibExt.WeightedTraceCasimir
