@@ -50,9 +50,12 @@ construction. Bean `tqcp` asks instead for a colour-singlet writhe cancellation.
 * Only colour singlets being asymptotic (confinement) is bean `qou-1jqd`.
 * The smallness residual `|θ| < 10⁻¹⁰` is not addressed: the result is exact
   zero at the level of the framing phase.
-* Multi-baryon singlets `(A, A, A)` need `κ` and `t` separately; the relation
-  `θ_{W*} = θ_W` with `Λ²W ≅ W*` gives `κ² t = q²`, which is the same equation,
-  so one more relation is needed.
+* Multi-baryon singlets `(A, A, A)` are isomorphic to `𝟙`, so their twist is `1`
+  by naturality alone. What they add is a constraint: the baryon and two-baryon
+  singlet equations together force `κ¹⁸ = q⁻⁶`, `t⁹ = q²⁴`, the `SU(3)`
+  normalisation up to roots of unity (§4,
+  `singlet_pair_forces_su3_normalisation`). That theorem takes the `n = 6`
+  Jucys–Murphy eigenvalue on `(2,2,2)` as the named hypothesis `hJM6`.
 
 ## Literature
 
@@ -211,5 +214,51 @@ theorem decuplet_not_cpEven {q : F} (hq0 : 0 < q) (hq1 : q ≠ 1)
     (qpow_cpEven_imp q hq0.ne' hbarq 12 h)
 
 end RealCP
+
+/-! ## 4. Two singlet equations force the SU(3) normalisation (bean `qou-c3kt`)
+
+On `W^{⊗n}` the ribbon twist on the `λ`-summand is `κ^{n(n−1)} t^n · q^{2c(λ)}`
+(R-matrix normalisation `κ`, strand twist `t = θ_W`, Jucys–Murphy eigenvalue
+`q^{2c(λ)}` of the full twist on `S^λ`). Any summand isomorphic to `𝟙` has twist
+`1` by naturality, whatever `κ` and `t` are. Applied to the baryon `(1³)`
+(`n = 3`, `c = −3`) and the two-baryon singlet `(2,2,2)` (`n = 6`, `c = −3`), the
+two equations fix `κ¹⁸ = q⁻⁶` and `t⁹ = q²⁴`: the `SU(3)` values
+`κ = q^{−1/3}`, `t = q^{8/3}` up to roots of unity, and not the `U(3)` ones.
+
+The `n = 6` Jucys–Murphy eigenvalue `q^{2c(2,2,2)} = q⁻⁶` is the standard
+theorem (Dipper–James; Mathas 1999, Ch. 3). It is the hypothesis `hJM6` below,
+not proved here, since the `(2,2,2)` Specht module is five-dimensional. -/
+
+/-- **Singlet consistency forces the `SU(3)` normalisation.** From the baryon
+    singlet `κ⁶ t³ q⁻⁶ = 1` and the two-baryon singlet `κ³⁰ t⁶ q⁻⁶ = 1`:
+    `κ¹⁸ = q⁻⁶` and `t⁹ = q²⁴`. -/
+theorem singlet_pair_forces_su3_normalisation (q κ t : K) (hq : q ≠ 0) (hκ : κ ≠ 0)
+    (h3 : κ ^ 6 * t ^ 3 * (q ^ 6)⁻¹ = 1)
+    (hJM6 : κ ^ 30 * t ^ 6 * (q ^ 6)⁻¹ = 1) :
+    κ ^ 18 = (q ^ 6)⁻¹ ∧ t ^ 9 = q ^ 24 := by
+  have hq6 : q ^ 6 ≠ 0 := pow_ne_zero 6 hq
+  have e3 : κ ^ 6 * t ^ 3 = q ^ 6 := by field_simp at h3; exact h3
+  have e6 : κ ^ 30 * t ^ 6 = q ^ 6 := by field_simp at hJM6; exact hJM6
+  have hk18 : κ ^ 18 * q ^ 6 = 1 := by
+    have h12 : κ ^ 12 * t ^ 6 = q ^ 12 := by
+      calc κ ^ 12 * t ^ 6 = (κ ^ 6 * t ^ 3) ^ 2 := by ring
+        _ = q ^ 12 := by rw [e3]; ring
+    have hk12 : κ ^ 12 ≠ 0 := pow_ne_zero 12 hκ
+    have : κ ^ 18 * (κ ^ 12 * t ^ 6) = κ ^ 30 * t ^ 6 := by ring
+    rw [h12, e6] at this
+    have h' : κ ^ 18 * q ^ 6 * q ^ 6 = 1 * q ^ 6 := by linear_combination this
+    exact mul_right_cancel₀ hq6 h'
+  refine ⟨eq_inv_of_mul_eq_one_left hk18, ?_⟩
+  have : (κ ^ 6 * t ^ 3) ^ 3 * q ^ 6 = t ^ 9 * (κ ^ 18 * q ^ 6) := by ring
+  rw [e3, hk18] at this
+  linear_combination -this
+
+/-- The `SU(3)` values `κ = s⁻¹`, `t = s⁸` with `q = s³` (that is, `κ = q^{−1/3}`,
+    `t = q^{8/3}`) satisfy both singlet equations: the hypotheses above are
+    consistent. -/
+theorem su3_normalisation_solves (s : K) (hs : s ≠ 0) :
+    (s⁻¹) ^ 6 * (s ^ 8) ^ 3 * ((s ^ 3) ^ 6)⁻¹ = 1 ∧
+    (s⁻¹) ^ 30 * (s ^ 8) ^ 6 * ((s ^ 3) ^ 6)⁻¹ = 1 := by
+  constructor <;> field_simp
 
 end QOU.StandardModel.ColourSingletFraming

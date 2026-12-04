@@ -36,9 +36,17 @@ writhe-cancellation hypothesis. It complements `ColourSingletSelectionRule`
 
 **Not addressed:** the smallness residual `|θ| < 10⁻¹⁰` (the framing phase is
 exactly `1`, so any residual has to come from elsewhere); confinement
-(`qou-1jqd`); multi-baryon singlets `(A, A, A)`, which need the R-matrix
-normalisation `κ` and the strand twist `t` separately (the duality relation
-`θ_{W*} = θ_W` gives `κ²t = q²`, the same equation again).
+(`qou-1jqd`).
+
+**Multi-baryon singlets (`qou-c3kt`).** A summand isomorphic to `𝟙` has twist
+`1` by naturality, so `(A, A, A)` needs nothing new for `θ`. What the
+two-baryon singlet `(2,2,2)` adds is a constraint: with the baryon equation
+it forces `κ¹⁸ = q⁻⁶` and `t⁹ = q²⁴`, the `SU(3)` normalisation `κ = q^{−1/3}`,
+`t = q^{8/3}` up to roots of unity, not the `U(3)` one
+(`singlet_pair_forces_su3_normalisation`; `su3_normalisation_solves` shows the
+hypotheses are consistent). The `n = 6` Jucys–Murphy eigenvalue
+`q^{2c(2,2,2)} = q⁻⁶` is the named hypothesis `hJM6` (standard, cited; the
+Specht module is five-dimensional and not built here).
 
 ## 2. Gap map
 
@@ -83,11 +91,12 @@ normalisation `κ` and the strand twist `t` separately (the duality relation
 
 ## 4. Next cheapest steps
 
-1. Fix `κ` and `t` separately from one more categorical relation (quantum
-   dimension `[3]_q` of `W` via the trace of the twist), which extends §1 to
-   every multi-baryon singlet `(A, A, A)`.
-2. `qou-ni4b`: decide whether K0 (colour as a fixed-position label) counts. That
-   is an owner call; it changes what "framework-native" means.
+1. Discharge `hJM6`: either build the five-dimensional seminormal `(2,2,2)`
+   representation of `H₆(q)`, or prove the general Jucys–Murphy eigenvalue
+   `q^{2c(λ)}` of the full twist (Mathas Ch. 3).
+2. `qou-ni4b`: owner ruling 2026-12-04 15:21Z keeps `W` with `Λ³W ≅ 𝟙` a named
+   hypothesis (no colour axiom datum, no reuse of flavour `W`, K0 not counted).
+   The bean stays a derivation target.
 3. `qou-lxh5`: the level-3 channel still has no colour observable with a corpus
    map from a Markov trace; the CP-even singlet phase above is a candidate
    structural check (it is 1 exactly on `(1³)`), not a measurement.
