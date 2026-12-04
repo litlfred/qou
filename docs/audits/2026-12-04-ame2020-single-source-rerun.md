@@ -7,7 +7,7 @@ Owner, 2026-12-04: card "Upgrade all to AME2020" (bean qou-sdx12), then "use on 
 - 39 ran cleanly both times; 15 of those print something different. 39 fail or time out on both branches for reasons unrelated to this change (missing data files or optional dependencies, 180 s limit); they exit the same way on both branches, and their printed AME reference lines change the same way as below.
 - 26 witness files changed in data (not just timestamps) and are committed with this PR. Two assertions flip from FAILED to passed: `binding-depth-stratified-knot-weighted` and `binding-depth-stratified-selfconj` compared against a mistyped deuteron B (2.22456607); against the AME2020 value 2.2245662 they pass.
 
-Predictions do not change. What changes is the AME reference and what is computed from it: errors and ratios (4th–5th significant digit), and the fitted c_S in `b_over_a_evaluator.py` (−509.0026 → −509.0027).
+Predictions do not change. What changes is the AME reference and what is computed from it: errors and ratios (4th–5th significant digit), and the c_S that `b_over_a_evaluator.py` fits to measured ⁴He (−509.0026 → −509.0027). That fit inverts a measured value; it is flagged as bean qou-sdx13 and was not refitted or changed here.
 
 ## Changed output, before → after (first lines per script)
 
