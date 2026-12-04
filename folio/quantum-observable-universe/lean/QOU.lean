@@ -52,6 +52,12 @@ import QOU.Core.HeckeDiracCovarianceObstructions
 import QOU.Core.LawvereCut
 import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
+import QOU.Core.Cech.CoefficientChange
+import QOU.Core.Cech.DominantCover
+import QOU.Core.Cech.CofinalCover
+import QOU.Core.Cech.SimplicialCohomology
+import QOU.Core.Cech.TetrahedronNerve
+import QOU.Core.Cech.Genus4DegreeLinear
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.CuspExcursion
 import QOU.Core.QLiouville
