@@ -2,7 +2,7 @@ import QOU.Transcendental.MassTheory.BlochRigidity.Abstract
 import QOU.MassTheory.BlochRigidity.ReebPlane
 import QOU.Transcendental.MathlibExt.Dolbeault
 import QOU.Transcendental.MassTheory.BlochRigidity.Regularity
-import QOU.MassTheory.BlochRigidity.Instance
+import QOU.Transcendental.MassTheory.BlochRigidity.Instance
 
 /-!
 # The smooth instance of the Dolbeault structure

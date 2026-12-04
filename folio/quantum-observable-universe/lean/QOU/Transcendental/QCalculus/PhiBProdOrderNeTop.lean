@@ -1,4 +1,4 @@
-import QCalculus.ModularDoubleShiftCocycle
+import QOU.Transcendental.QCalculus.ModularDoubleShiftCocycle
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Meromorphic.Divisor
 
