@@ -64,6 +64,7 @@ Tiers as in `docs/sm-eightfold-derivation-cheat-sheet.md` §2.
 | `dim V = 2` from `C(n,2) = 1` (T0) | `AtomicityFromSelfDuality.dim_two_of_choose_two_eq_one` | proved |
 | `sp₂ = sl₂` (T6 closeable core) | `AtomicitySelfDualToSymplectic.sp_fin_one_eq_sl` | proved |
 | Lie rank is a Lie-equivalence invariant (infinite field) | `AtomicityLieChain.rank_eq_of_lieEquiv` (new) | proved |
+| `A` annihilates the pairing `ε(x,y) = xᵀJy` as a derivation ⟺ `A ∈ 𝔰𝔭(l)`; so T6 reduces to "Lie(G) annihilates ε" | `AtomicityFormInvariance.annihilates_iff_mem_sp`, `selfDualToSymplectic_of_annihilates` (new) | proved |
 | Every Lie subalgebra of `𝔰𝔭(2)` has rank ≤ 1 (T3 at the Lie level, no `rank Sp(2m) = m` hypothesis) | `AtomicityLieChain.rank_le_one_of_le_sl` (new) | proved |
 
 ### Conditional (named open premise)
@@ -82,7 +83,7 @@ Tiers as in `docs/sm-eightfold-derivation-cheat-sheet.md` §2.
 |---|---|---|
 | Framework-native `W` (gerbe route) | `qou-y7vg`, `qou-8pl3` | decide whether `Out(SU(3)) = ℤ/2` obstructs every gerbe route |
 | Flavour `SU(3)` = colour `SU(3)`? | `qou-cb3r` | none cheap; no object-level gate separates them (#5819) |
-| Time orientation `χ` of the Murphy mass operator (one bit; decides both signs, §5) | `qou-s9zb` | owner 2026-12-04: record both, adopt neither; derive `χ` |
+| Time orientation `χ` of the Murphy mass operator (one bit; decides both signs, §5) | `qou-s9zb` | owner 2026-12-04: record both, adopt neither; derive `χ`. Sign front (#11357): at real q₀, `χ` covers ε/GMO, Λ–Σ⁰, Gm orientation and crossing; hypercharge Y and chirality sit on a second bit C (complex structure); on the unit circle `χ` and C coincide |
 | GMO deviation ≈ 6 % | `qou-8pl2` | needs a derived second-order coefficient `ε`; currently none |
 | Strangeness / charm as knot charges | `qou-yw3v`, `qou-n6ls`, `qou-10zv`, `qou-wyy9` | blocked on a framework-native `W` |
 | Group rank = Lie rank, connected reductive (T4); Tannakian `𝔤 ≤ 𝔰𝔭(V)` (T6) | `qou-atsd-t4`, `qou-atsd-t6` | Mathlib maximal-torus theory (multi-session). T3 is no longer needed on the Lie route (`AtomicityLieChain`). |
