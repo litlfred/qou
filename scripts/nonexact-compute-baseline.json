@@ -2433,6 +2433,9 @@
 "computations/pauli_ladder_conditional.py": {
 "precision": 1
 },
+"computations/pbw_crystal_bracketing.py": {
+"truncation": 3
+},
 "computations/per_atom_audit_witnesses.py": {
 "literal": 16
 },
@@ -2744,6 +2747,10 @@
 },
 "computations/probes/beta3_deviation_is_isolated_to_the_coefficient_probe.py": {
 "precision": 1
+},
+"computations/probes/beta_decay_conjecture_tests_probe.py": {
+"precision": 1,
+"rootfind": 3
 },
 "computations/probes/beta_pair_creation_word/beta_pair_creation_word_probe.py": {
 "precision": 1
@@ -7042,7 +7049,7 @@
 "precision": 1
 },
 "computations/qbeta/qbeta_nine_strand_stinespring_volume_probe.py": {
-"precision": 1
+"precision": 2
 },
 "computations/qbeta/qbeta_no_regime_of_validity_probe.py": {
 "precision": 1
