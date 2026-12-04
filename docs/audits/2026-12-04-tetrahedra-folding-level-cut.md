@@ -98,6 +98,45 @@ exponentially faster than `q_N` grows; these cuts are in `(2π/N) log J_N` with
 `1/N` error. Status stays as in the vol41 thread: open; √3·Vol irrational by
 Calegari–Dimitrov–Tang (arXiv:2408.15403).
 
+## Turaev–Viro 6j form and q-NS triads (probe)
+
+`computations/probes/turaev_viro_41/tv41.py`: the 4₁ complement as two tetrahedra,
+both coloured `{a a b; a b b}` (the folded pair), at `q = e^{2πi/r}`,
+`TV_r = Σ_{a,b} |e_a||e_b|·{a a b; a b b}²`.
+
+| r | (2π/r) log TV_r | (2π/r) log max term |
+|---|---|---|
+| 41 | 2.0897 | 5.845 |
+| 81 | 2.0845 | 6.462 |
+| 121 | 2.0671 | 6.710 |
+
+`TV_r` heads to Vol(4₁) = 2.0299 (with a log r/r term), as Detcherry–Kalfagianni–Yang
+prove. But single terms grow far faster, towards about `2·v₈ = 7.33` (Costantino's
+6j growth). So the 6j sum reaches Vol only through cancellation of
+`e^{r(7.3 − 2.0)/2π}`; the Kashaev form of the same invariant is a sum of positive
+squares with no cancellation. Every face triad is `(a, a, b)`, the same triangle
+condition as the q-NS triads `(k, m, n) = (b, a, a)`, and the q-NS triple-product
+positivity is a positivity of q-3j squares. That positivity does not survive at
+roots of unity, where `[n]` changes sign and the 6j sum is signed. **Verdict:** for
+error bounds use the folded (Kashaev) form; q-NS positivity has no grip on the
+signed 6j sum at roots of unity. At real q the sum is positive but its growth is
+not Vol(4₁) (Bonzom et al.).
+
+## 5₂ (probe)
+
+`computations/probes/kashaev_52/cancellation.py`: `⟨5₂⟩_N` is a sum of complex terms.
+
+| N | (2π/N) log abs ⟨5₂⟩_N | (2π/N) log max term |
+|---|---|---|
+| 100 | 3.236 | 3.190 |
+| 400 | 2.963 | 3.092 |
+
+Vol(5₂) = 2.8281. The largest term grows faster than the sum, so `N² · max`
+does not give an upper envelope converging to Vol(5₂), and the positivity method
+behind both 4₁ cuts does not transfer. qou keeps Ohtsuki's asymptotic (A) as the
+one cited axiom (`FiveTwoOhtsukiBridge.lean`); a 5₂ level cut needs a Lean
+steepest-descent argument, which is a separate project.
+
 ## Not done
 
 - The exact constant `3^{−1/4}` inside the band needs
