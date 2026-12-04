@@ -10,7 +10,7 @@ Fix a prime `p` and an even residue class `i` with `(p − 1) ∤ i`. Along the 
 
 `ζ*(1 − k) = −(1 − p^{k−1}) B_k / k = (1 − p^{k−1}) ζ(1 − k)`
 
-satisfy Kummer's congruences (`MathlibExt.KummerAdams.kummerCongruence`, proved for every prime
+satisfy Kummer's congruences (`KummerAdams.kummerCongruence`, proved for every prime
 and every level): if `n ≡ n'` mod `p^{e−1}` then the values agree mod `p^e`. That is exactly
 uniform continuity of `n ↦ ζ*(1 − k)` for the `p`-adic metric on `n`. The natural numbers are
 dense in `ℤ_p` and `ℚ_p` is complete, so the map extends uniquely to a uniformly continuous
@@ -42,9 +42,9 @@ Math. 214/215 (1964).
 Sorry-free, axiom-free.
 -/
 
-namespace QOU.Infra.PadicZetaKummer
+open Kummer PadicZetaKummer
 
-open QOU.Infra.Kummer
+namespace QOU.Transcendental.Zeta.PadicZetaKummer
 
 variable {p : ℕ} [hp : Fact p.Prime] {i : ℕ}
 
@@ -140,4 +140,4 @@ theorem zetaReg_eq_riemannZeta (p : ℕ) {k : ℕ} (hk : 2 ≤ k) (he : Even k) 
   push_cast
   ring
 
-end QOU.Infra.PadicZetaKummer
+end QOU.Transcendental.Zeta.PadicZetaKummer
