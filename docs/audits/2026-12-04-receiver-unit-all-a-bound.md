@@ -130,3 +130,17 @@ keeps falling at size 5 is not measured.
 
 The geometric KP model on the complete graph gives A_max = 235 with these values (sequential-capture
 thread). That remains a finite window, consistent with B2.
+
+## Addendum 2 (2026-12-04): the decay hypothesis as a Lean conjecture class
+
+`QOU/MassTheory/ReceiverUnitClusterBound.lean` (lean-direct exit 0, `-DautoImplicit=false`;
+axioms `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`).
+
+| Item | Status |
+|---|---|
+| `abs_cluster_sum_le`: if every bond's clusters through it sum (in absolute value) to at most `s`, the whole cluster sum is at most `|S| · s` | **Proved** (finite Möbius bookkeeping, any finite bond set) |
+| `UniformClusterDecay F s`: that per-bond bound holds with one `s` for every `A` | **Open conjecture class, no instance** (measured support: sizes 2–4 only) |
+| `defect_le_of_uniformClusterDecay`: under the class, `0 ≤ s` and at most `d · A` bonds, the defect is at most `d · s · A` | **Proved conditional on the class** |
+
+No measured value enters the Lean. The class is the compiled conjecture a Conditional row
+would cite; no ACCURACY.md row is added here (owner decision).
