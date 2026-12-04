@@ -160,6 +160,7 @@ def main() -> int:
         return arb(x.p) / arb(x.q) if isinstance(x, fmpq) else x
     out = {
         "n_states": len(states), "n_feasible_q0": len(feas), "n_feasible_germ": len(feas_germ),
+        "feasible_states": sorted(list(x) for x in feas),
         "N_by_cost": {str(c): N[c] for c in sorted(N)},
         "ilp_cost": cmin, "ilp_optima": ilp_opt,
         "P1_leading_term_is_ilp": P1,

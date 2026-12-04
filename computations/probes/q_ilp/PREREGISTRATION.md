@@ -57,3 +57,17 @@ production): average chain observables over Z(q0).
   optimum, the Z-average <O> and the Z-spread sqrt(<O²> − <O>²), for weight 1 and for the
   trace weight. Prediction: <cost> exceeds the ILP cost by more than one spread under weight 1.
   No prediction for tr_D.
+
+## Addendum 3 (2026-12-04, Ehrhart reading; written after seeing the 40 feasible states, before the extended run)
+
+Seen: the 40 feasible states are exactly {3,6}³ × D with D = {(1,2),(2,1),(2,2),(2,3),(3,2)}
+(the lattice points of the diamond |m0−2| + |m1−2| ≤ 1). In the lattice 3ℤ³ × ℤ² they are the
+lattice points of the polytope Q = [3,6]³ × ◇, and Z factorises:
+Z(q) = q^-30 (1 + q^-6)³ (2 + q^-4 + 2 q^-8).
+
+- **P8 (cone, not box).** Extending k to 1..12 and m to 1..4, the feasible set is
+  {3,6,9,12}³ × D: the k-constraint is exactly k ≡ 0 (mod 3) (unbounded in k; the old box
+  k ≤ 6 was the only upper bound), and D is unchanged.
+- If P8 holds, Z_n(q) over k' = k/3 ∈ [1, n] equals q^-30 · (q^-6 [n]_{q^-6})³/q^-18 · (2 + q^-4 + 2q^-8)
+  up to the stated normalisation, i.e. a polynomial in the q-integer [n]_{q^6}: Chapoton's
+  q-Ehrhart form, with dilation n = the cap on the tower level k/3.
