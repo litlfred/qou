@@ -549,8 +549,7 @@
 "precision": 3
 },
 "computations/borromean_volume_100dps.py": {
-"precision": 1,
-"quadrature": 1
+"precision": 1
 },
 "computations/borromean_volume_propagation_to_m_p.py": {
 "precision": 1
@@ -758,8 +757,7 @@
 "literal": 5
 },
 "computations/convergence_safe_vhat_tower.py": {
-"precision": 1,
-"quadrature": 4
+"precision": 1
 },
 "computations/cp/delta_cp_theta_order_and_mass_asymmetry_probe.py": {
 "precision": 1
@@ -1948,12 +1946,6 @@
 "computations/log_channel_does_not_rescue_simplex_basis_probe.py": {
 "precision": 1
 },
-"computations/logsine_sharp_constant_check.py": {
-"quadrature": 1
-},
-"computations/logsine_smooth_defect_constant.py": {
-"quadrature": 1
-},
 "computations/lp-duality-check.py": {
 "literal": 2
 },
@@ -2275,12 +2267,11 @@
 "precision": 1
 },
 "computations/mtower_diagnostics.py": {
-"precision": 1,
-"quadrature": 1
+"precision": 1
 },
 "computations/mtower_slot_diagnostics.py": {
 "precision": 1,
-"quadrature": 2
+"quadrature": 1
 },
 "computations/mu2_vanishing_is_a_normalisation_identity_probe.py": {
 "precision": 1
@@ -7683,8 +7674,7 @@
 "precision": 1
 },
 "computations/vhat_tower_im_cancellation.py": {
-"precision": 1,
-"quadrature": 4
+"precision": 1
 },
 "computations/volume_def_reconcile.py": {
 "precision": 1
@@ -7694,9 +7684,6 @@
 },
 "computations/wedderburn_jones_markov.py": {
 "precision": 1
-},
-"computations/wedderburn_mass_table_convention_d.py": {
-"quadrature": 1
 },
 "computations/wedderburn_mass_table_z1_20.py": {
 "precision": 1
@@ -7748,8 +7735,7 @@
 },
 "computations/whitehead_saddle.py": {
 "fit": 1,
-"literal": 1,
-"quadrature": 1
+"literal": 1
 },
 "computations/whitehead_van_der_veen.py": {
 "literal": 1
