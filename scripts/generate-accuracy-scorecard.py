@@ -84,7 +84,8 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/obs/collision_and_network_predictions_scorecard.witness.json", "§2, §3.7a–c"),
     ("computations/probes/high-energy-folding-rebound.witness.json", "§2, §3.7b"),
     ("computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json", "§2, §3.2c, §3.4b, §3.5b, §3.7a, §4, §5.1"),
-    ("computations/probes/extensive_term_contact/w6-reading.witness.json", "§3.2c (W6 row, conditional)"),
+    ("computations/probes/extensive_term_contact/w6-reading.witness.json", "§3.2c (W6 row, backup)"),
+    ("computations/probes/strong_deficit_port_cap/min-rule-simplex-cap.witness.json", "§3.2c (min-rule row, conditional)"),
     ("computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json", "§3.7c"),
     ("computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json", "§3.5b, §4"),
     ("computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json", "§3.5a, §4"),
@@ -689,10 +690,18 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     w6 = loaded["computations/probes/extensive_term_contact/w6-reading.witness.json"]["data"]
     w6_n = int(w6["count"])
     binding_3d_band_rows.append(
-        f"| W6 reading: bonds on one fundamental port, $\\mathrm{{cap}}=\\min(1, 6/\\deg)$ (all $A \\ge 2$) | `{w6_n}` | — | — | "
+        f"| W6 reading (**backup**, retired 2026-12-04; not scored): bonds on one fundamental port, $\\mathrm{{cap}}=\\min(1, 6/\\deg)$ (all $A \\ge 2$) | `{w6_n}` | — | — | "
         f"`{_fmt_fixed(_m(w6['mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(w6['median_abs_pct']), 2)}%` (`{int(w6['within_10pct'])}/{w6_n}` $\\le 10\\%$; "
         f"signed `{_fmt_fixed(_m(w6['signed_pct_2-16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(w6['signed_pct_151-400']), 1, signed=True)}%` $A > 150$) | "
         f"`{_fmt_ppq(_m(w6['median_abs_pct']) / HUNDRED)}` | {_st('binding_w6_fundamental_port')} |"
+    )
+    mr = loaded["computations/probes/strong_deficit_port_cap/min-rule-simplex-cap.witness.json"]["data"]
+    mr_n = int(mr["count"])
+    binding_3d_band_rows.append(
+        f"| Per-nucleon port budget: every simplex on the min of its vertex caps (all $A \\ge 2$; corpus Coulomb; production on the same Coulomb `{_fmt_fixed(_m(mr['production_same_coulomb_mean_abs_pct']), 2)}%`) | `{mr_n}` | — | — | "
+        f"`{_fmt_fixed(_m(mr['mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(mr['median_abs_pct']), 2)}%` "
+        f"(signed `{_fmt_fixed(_m(mr['signed_pct_2-16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(mr['signed_pct_151-400']), 1, signed=True)}%` $A > 150$) | "
+        f"`{_fmt_ppq(_m(mr['median_abs_pct']) / HUNDRED)}` | {_st('binding_min_port_budget')} |"
     )
 
     binding_3d_bench_rows: list[str] = []

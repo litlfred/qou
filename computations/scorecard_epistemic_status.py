@@ -141,10 +141,19 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                             "(ladderShift_isobar_diff); conditional on FermiSpacing and the production binding"),
     # 2026-12-04 (user "Pursue leads"; coordinator: W6 as Conditional): bonds draw one fundamental
     # port of the 6-port density web instead of a strand pair. Reading, not derived. Bean qou-brng.
-    "binding_w6_fundamental_port": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
+    # Owner card 2026-12-04 16:43Z "Retire W6 to a backup": W6 admits K5..K7 against the K4 = 4He
+    # strand-pair saturation (NuclearBindingConjectures.one_port_admits_seven). Shown as a flagged backup.
+    "binding_w6_fundamental_port": ("Unclassified", "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
                                     "class BondUsesOneFundamentalPort",
-                                    "conditional on BondUsesOneFundamentalPort (one fundamental port per bond, cap min(1, 6/deg); "
-                                    "no instance); cells keep the strand-pair cap; light band overbinds (+49%), not derived"),
+                                    "BACKUP, retired 2026-12-04 (owner card): one fundamental port per bond, cap min(1, 6/deg); "
+                                    "contradicts the K4 strand-pair saturation; not scored"),
+    # Owner card 2026-12-04 16:46Z "Add it as a Conditional row" (KG req:math-sci-discipline#conditional-admission):
+    # production binding with every simplex on the MIN of its vertex caps (per-nucleon 3-port budget).
+    "binding_min_port_budget": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NuclearBindingConjectures.lean",
+                                "class PerNucleonPortBudget",
+                                "conditional on PerNucleonPortBudget (min of vertex caps on every simplex; each nucleon keeps "
+                                "its 3 strand-pair ports; no instance); more faithful to the colour-port count than the "
+                                "geometric mean, same error scale (mean ~44% vs 31%); no fitted parameter"),
     "tetrahedral_3d_simplicial": ("Conditional", "computations/tetrahedral_3d_simplicial_binding.py",
                                   "zero fitted parameters",
                                   "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) "
@@ -285,7 +294,8 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                     "inductance L_eff = gamma(q_0)^2 C > 0 derived; fm^3 spatial scale open"),
     "be8_wkb_width": ("Conditional", COLLISION_NET, "be8_quasibound_resonance_width",
                       "zero-parameter Gamow-Gurney-Condon WKB width from Form-B alpha_EM(q_0) and r_0^{FCC} "
-                      "conditional on measured Q_alpha^{AME} input and S_{alpha alpha} = 1"),
+                      "conditional on measured Q_alpha^{AME} input and S_{alpha alpha} <= 1 (bound, owner 2026-12-04); "
+                      "Gamma_exp > Gamma_WKB, so the touching radius fails, not S"),
     "network_cycle_rank_jump": ("Derived", CUSHION_LEAN, "theorem cushion_oneport_nogo",
                                 "passive Kirchhoff concavity ceiling (<=2, <=3) and non-abelian TL cycle-rank "
                                 "amplification [2]_q^3 > 8 derived; exact 12-strand K_4 weight-state ratio open"),
@@ -308,8 +318,8 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "tetrahedral_3d_simplicial": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure"],
     "nuclear_rest_mass_3d": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "binding_w6_fundamental_port": ["conj:bond-uses-one-fundamental-port", "conj:linear-spectral-measure"],
     "q_beta_free_neutron": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
                             "conj:decay-energy-scale"],
     "m_n": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",

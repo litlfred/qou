@@ -21,8 +21,8 @@ The reference is A-only, so it cancels in every isobaric difference (Q_beta).
 
 Hypothesis (conj:pauli-ladder-fermi-spacing, Lean class
 QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing, no instance): the spacing is the
-Fermi-gas spacing d = 8 eps_F / (3A) at the corpus radius-law density rho = 3/(4 pi lambda_pi^3),
-eps_F = (9 pi / 8)^(2/3) (hbar c)^2 / (2 m_N lambda_pi^2). Both pieces are Readings: the radius
+Fermi-gas spacing d = 8 eps_F / (3A) at the FCC bond-network density rho = 3/(4 pi r0_FCC^3)
+(owner tap 2026-12-04; was lambda_pi), eps_F = (9 pi / 8)^(2/3) (hbar c)^2 / (2 m_N r0_FCC^2). Both pieces are Readings: the radius
 law R = lambda_pi A^(1/3) is the corpus's underived step shared with the corpus Coulomb
 (coulomb_energy.R0_FM), and the Fermi gas is a continuum reading of the level density. No
 parameter is fitted; nothing was scanned. Audit: docs/audits/2026-12-04-pauli-ladder-asymmetry-and-odd-even.md.
@@ -92,7 +92,11 @@ def main() -> int:
     mt = json.loads(MASS_TABLE.read_text())["data"]
     summ = mt["summary"]
     m_n_model = (mpf(summ["m_p_pred_MeV"]) + mpf(summ["m_n_pred_MeV"])) / 2
-    eps_f = (9 * pi / 8) ** (mpf(2) / 3) * HBAR_C_MEV_FM ** 2 / (2 * m_n_model * R0_FM ** 2)
+    # Owner tap 2026-12-04 16:43Z ("FCC packing of the network"): the Fermi density is the density
+    # of the FCC bond network the ladder corrects, one Wigner-Seitz cell l^3/sqrt2 per nucleon with
+    # l = (3/2) lambda_pi, i.e. a sphere of radius r0_FCC = (3/(4 pi sqrt2))^(1/3) (3/2) lambda_pi.
+    r0_fermi = (mpf(3) / (4 * pi * mp.sqrt(2))) ** (mpf(1) / 3) * (mpf(3) / 2) * R0_FM
+    eps_f = (9 * pi / 8) ** (mpf(2) / 3) * HBAR_C_MEV_FM ** 2 / (2 * m_n_model * r0_fermi ** 2)
     a_kin = eps_f / 3
 
     b_pred: dict[tuple[int, int], mpf] = {}
@@ -171,17 +175,17 @@ def main() -> int:
     wb = WitnessBuilder("pauli-ladder-conditional", engine="mpmath 50 dps", output_dir=HERE)
     wb.set_description(
         "Production binding B_pred plus the Pauli-ladder occupation energy at the Fermi-gas spacing "
-        "d = 8 eps_F/(3A) (radius-law density); Conditional on conj:pauli-ladder-fermi-spacing. Also the "
+        "d = 8 eps_F/(3A) (FCC network density); Conditional on conj:pauli-ladder-fermi-spacing. Also the "
         "composite Q_beta- row on the production binding (owner tap 2026-12-04, qou-isow).")
     wb.add_data("hypothesis", {
         "conjecture": "conj:pauli-ladder-fermi-spacing",
         "lean_class": "QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
         "derived_part": "ladder identities sym_energy_even, delta3_even_centre, delta3_odd_centre (PauliLadderSymmetry.lean)",
-        "readings": ["radius law R = lambda_pi A^(1/3) (coulomb_energy.R0_FM)",
+        "readings": ["Fermi density of the FCC bond network: R = r0_FCC A^(1/3), r0_FCC = (3/(4 pi sqrt2))^(1/3) (3/2) lambda_pi (owner tap 2026-12-04)",
                      "Fermi-gas level spacing d = 8 eps_F / (3A)"],
         "no_fit": "no parameter fitted, scanned or chosen against data",
     })
-    wb.add_data("inputs", {"m_N_model_MeV": s(m_n_model, 15), "lambda_pi_fm": s(R0_FM, 15),
+    wb.add_data("inputs", {"m_N_model_MeV": s(m_n_model, 15), "lambda_pi_fm": s(R0_FM, 15), "r0_fermi_fcc_fm": s(r0_fermi, 15),
                            "eps_F_MeV": s(eps_f, 15), "a_kin_MeV": s(a_kin, 15),
                            "qbeta_free_neutron_model_MeV": s(q_n, 15)})
     wb.add_data("binding", binding)

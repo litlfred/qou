@@ -180,3 +180,39 @@ binding model.** Card: keep the provisional row, or move it to a flagged backup 
 - New blocks: `observations/{uniform-sphere-fcc-charge, alpha-preformation-unity, ruled-trace-deuteron-bond, colour-fidelity-bond-premise}.{ts,md,jsonld}`, listed in `observations.ts`.
 - `computations/scorecard_epistemic_status.py`: the four NOT_YET rows now name their conjectures.
 - `computations/obs/collision_and_network_predictions_scorecard.py`: 6/5 fix; witness and `ACCURACY.md` regenerated.
+
+## Addendum, 2026-12-04 afternoon: owner taps applied and follow-ups
+
+**Taps applied (owner cards, 16:43–16:46Z).**
+- *Retire W6 to a backup*: block retitled as a backup with the K₅–K₇ reason; row `binding_w6_fundamental_port`
+  is Unclassified and labelled "backup, not scored".
+- *FCC packing of the network* (Pauli density): `pauli_ladder_conditional.py` now uses `r₀^FCC`.
+  ε_F = 35.03 MeV, a_kin = 11.68 MeV. Binding mean 33.6 % → 35.3 % (production 30.4 %, same scale);
+  composite Q_β median 62.2 % → 47.1 %, exothermic 771 → 939 of 1009. Stays Conditional.
+  The FCC-vs-Coulomb-cell tension is tracked as bean `qou-fcct`.
+- *Split the class* (Watson): `FccLatticeGreen` carries the three lattice facts;
+  `WatsonFccThomsonBlobCoulombClass` extends it and only its two physics fields are conjectural.
+  Both Lean files re-checked lean-direct, exit 0.
+- *Restate as the bound S ≤ 1*: `AlphaPreformationUnity` now has `0 ≤ S ≤ 1`; theorem `width_le`.
+  The quasi-spin rule is a refinement inside the bound (sibling #11341 agrees).
+- *Add it as a Conditional row* (min rule): new conjecture `conj:per-nucleon-port-budget`, Lean class
+  `PerNucleonPortBudget` with theorem `budget`, row `binding_min_port_budget` (mean 44.18 %, median
+  44.80 %; production on the same Coulomb 30.76 %). Admitted under the new KG rule
+  `req:math-sci-discipline#conditional-admission` (folio-assistant-sci PR #271).
+
+**Min-rule probe** (preregistered in `computations/probes/strong_deficit_port_cap/PREREGISTRATION.md`):
+strong part −18 % at ¹⁶O, −13 % at ⁵⁶Fe, −10 % at ²⁰⁸Pb, ⁴He unchanged. Prediction (8–14 %, more at small A)
+held in direction; ¹⁶O fell more than predicted.
+
+**Po-212/214 quartet factor `1 + [2]_q/3 = 1.670`** (owner review, 16:42Z): matches only the miss; not adopted.
+One number against one shared offset (the ²¹⁰Po denominator); the independent ratio ²¹⁴Po/²¹²Po is
+1.60 vs 1.62 (1.2 %, not 0.3 %). The power is not fixed (amplitude vs probability: 1.67 vs 2.79). No
+proposition links the 2→3 bipyramid stiffening to p–n pairing. The effect itself is in the literature
+(Andreyev et al., PRL 110, 242502 (2013)). Out-of-sample test card open (Rn, Ra, Th at N = 126 → 128).
+Also noted: the review's c(A) interpolation gives 1.108 at A = 3, not its anchor q₀².
+
+**Colour fidelity without premise P** (owner, 16:48Z: P is a bad assumption; binding comes from knot
+operators that depend on topology; see the knot convolution operator and the q-ILP). Under
+`KnotConvolutionOperator.act_comp` a connected sum multiplies block scalars, so P is the tower of a
+connected sum of bond pieces. Step 1 (preregistered, `computations/probes/mtower_closed_web/`): the tower on
+the whole cluster word. Step 2: the link topology chosen by the q-ILP (PR #11348).
