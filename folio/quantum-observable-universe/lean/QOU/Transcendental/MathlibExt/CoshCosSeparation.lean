@@ -45,7 +45,7 @@ refutation independent of the value of `q₀`.
 Archimedean (ℝ).
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Real
 
@@ -97,4 +97,4 @@ term enters `cosh` with `+` and `cos` with `−`, so `1` always sits between the
 theorem cos_le_one_le_cosh (x : ℝ) : Real.cos x ≤ 1 ∧ 1 ≤ Real.cosh x :=
   ⟨Real.cos_le_one x, Real.one_le_cosh x⟩
 
-end QOU.MathlibExt
+end MathlibExt

@@ -956,7 +956,7 @@ because it shows the volume-conjecture *conclusion* follows from the asymptotic
 and `⟨5₂⟩_N ≠ 0` — are the two theorems above rather than assumptions.
 
 The content is entirely generic, and lives in
-`QOU.MathlibExt.tendsto_log_norm_div_of_tendsto_one`: *a sub-exponential factor
+`MathlibExt.tendsto_log_norm_div_of_tendsto_one`: *a sub-exponential factor
 cannot change an exponential growth rate*. Nothing here is about `5₂`, which is
 why it is stated once for every knot with such an expansion rather than per
 knot. -/
@@ -965,7 +965,7 @@ theorem growth_rate_eq_two_pi_re_zeta
     Filter.Tendsto
       (fun N : ℕ => (2 * Real.pi / N) * Real.log ‖kashaev N‖)
       Filter.atTop (nhds (2 * Real.pi * ζ.re)) := by
-  have hgr := QOU.MathlibExt.tendsto_log_norm_div_of_tendsto_one
+  have hgr := MathlibExt.tendsto_log_norm_div_of_tendsto_one
     (omega_ne_zero kashaev y ζ ω) (3 / 2 : ℝ)
     (kashaev_eventually_ne_zero kashaev y ζ ω) h.ratio_tendsto_one
   have := hgr.const_mul (2 * Real.pi)
