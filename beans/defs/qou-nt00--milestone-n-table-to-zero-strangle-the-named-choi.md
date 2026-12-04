@@ -9,7 +9,6 @@ tags:
     - strangler
 created_at: 2026-12-04T16:00:00Z
 updated_at: 2026-12-04T16:00:00Z
-parent: qou-s028
 ---
 
 Owner, 2026-12-04 15:52Z (msg cmsg_01CLiYvjTLE97k3bqmy2GDQM9hnUueyp8VBtbJWs9miYp7), verbatim: "make that a milestone-- Ntable to strangle". Goal: the register of named choices (folio/quantum-observable-universe/introduction/intro-named-choices.md) drains to zero: every choice is derived, merged, or moved to a cited premise. Ratchet: scripts/named-choices-ratchet.py --check (baseline scripts/named-choices-baseline.json, strict gate `named-choices` in scripts/lean-qa.py); the active count only goes down. Changing or retiring a choice needs the owner's card.
