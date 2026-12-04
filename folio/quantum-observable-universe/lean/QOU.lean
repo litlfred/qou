@@ -73,6 +73,7 @@ import QOU.Core.HeckeBlockTLHecke51
 import QOU.Core.HeckeBlockBondCubicY311
 import QOU.Core.HeckeBlockBondCubicY2111
 import QOU.Core.HeckeBlockBondCubicY221
+import QOU.Core.HeckeBlockPairTraces
 import QOU.Core.HorizontalTranslationGroup
 import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Transcendental.Realisation.CutRealisation
