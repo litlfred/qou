@@ -74,7 +74,7 @@ section GammaGamma
 open QOU.QBeta.DecayConjectures QOU.QBeta.FlavourWeightSplit
 open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The weight-trace split, as a functional of the two elements. -/
 def weightTraceFunctional (q : R) :
