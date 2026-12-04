@@ -403,7 +403,7 @@
   "QOU/Transcendental/MassTheory/GrothendieckPeriodDownstreamConjectures.lean": 10,
   "QOU/Transcendental/MassTheory/GroundStateOrderingRefutationReal.lean": 7,
   "QOU/Transcendental/MassTheory/GrowingWidthCutShapeExclusionReal.lean": 1,
-  "QOU/Transcendental/MassTheory/HeckePairTracesReal.lean": 22,
+  "QOU/Transcendental/MassTheory/HeckePairTracesReal.lean": 3,
   "QOU/Transcendental/MassTheory/HyperbolicConformalAngle.lean": 1,
   "QOU/Transcendental/MassTheory/HyperbolicDihedralAngle.lean": 7,
   "QOU/Transcendental/MassTheory/HyperbolicGeodesic.lean": 4,
