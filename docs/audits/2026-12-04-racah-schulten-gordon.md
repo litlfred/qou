@@ -94,8 +94,26 @@ The certificate's form was guessed from the classical (q = 1) case, where R(z) i
 (z−a₁+1)(z−a₂+1)(z−a₃)(z−a₄) times a quadratic; this is a search aid only, and the Lean proof
 does not depend on it.
 
+## Half-integer spins (added 2026-12-04, `RacahSchultenGordonHalf.lean`)
+
+The Racah sum depends on the six spins only through the four face sums aᵢ and the three
+opposite-pair sums bₖ (with a₁+a₂+a₃+a₄ = b₁+b₂+b₃). For half-integer spins these sums are
+still natural numbers whenever each face sum is an integer, so the sum and the recursion are
+restated in Racah data.
+
+- `racahSumAB` is the Racah sum in data (a, b); `racahSumB_eq_AB` says the spin form is this
+  sum at the spin-to-data map (by `rfl`).
+- The certificate R(u) has only even powers of x = q^{j}, y = q^{j₂}, …, so it rewrites
+  into the atoms q, u, A₁…A₄, B₁, B₂ (with B₃ = A₁A₂A₃A₄/(B₁B₂)); no √q is needed.
+  `wz_identityAB` is checked by `field_simp; ring`.
+- `qSchultenGordon_AB`: for natural aᵢ, bₖ with Σa = Σb and a₁, a₂, b₁, b₂ ≥ 1,
+  `cupAB·S⁺ + pAB·S + cdnAB·S⁻ = 0`, where moving the edge j by ±1 moves a₁, a₂, b₁, b₂
+  together. No triangle hypotheses are needed.
+- `qSchultenGordon_half`: doubled labels J, J₂, …, J₆ with every face sum even and J ≥ 2;
+  `racahSumHalf` is the Racah sum at halved data, and the recursion moves J by ±2.
+- Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
+
 ## Open
 
 - The `Δ = 0` form `QSchultenGordon` at the top boundary: it needs the plain Racah sum to vanish
   just above the top of the admissible range (true in 2,078 exact checks, not yet proved).
-- Half-integer spins (labels in ½ℕ): restate with doubled labels.
