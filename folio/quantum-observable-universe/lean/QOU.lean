@@ -52,6 +52,8 @@ import QOU.Core.HeckeDiracCovarianceObstructions
 import QOU.Core.LawvereCut
 import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
+import QOU.Core.HorizontalTranslationGroup
+import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.CuspExcursion
 import QOU.Core.QLiouville
@@ -191,7 +193,7 @@ import QOU.Observations.EnergyScaleOrientation
 import QOU.MassTheory.NucleusBondValence
 import QOU.MassTheory.StrandEndMergeCeiling
 -- Weierstrass primary-factor estimate ‖1 - E_p(z)‖ ≤ ‖z‖^{p+1}: the Mathlib-gap
--- infrastructure that closes PI-2 of QOU.Mathlib.HadamardFactorization.
+-- infrastructure that closes PI-2 of HadamardFactorization.
 -- Sorry-free, so it is wired here for CI type-checking (unlike
 -- HadamardFactorization itself, which still carries PI-3 / the full theorem).
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate
@@ -203,7 +205,7 @@ import QOU.StandardModel.OneLoopEdgeLattice
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance
 -- Borel-Carathéodory inequality: a one-sided bound on Re f gives a two-sided
 -- bound on ‖f‖. A genuine Mathlib v4.24.0 gap and a PI-5 prerequisite for
--- QOU.Mathlib.HadamardFactorization. Sorry-free, so wired here for CI.
+-- HadamardFactorization. Sorry-free, so wired here for CI.
 import QOU.Transcendental.MathlibExt.BorelCaratheodory
 -- Scoping check for the Hadamard chain: phiBProd is a RATIO whose denominator
 -- factor vanishes at an explicit point for every b /= 0, so it is not entire and
