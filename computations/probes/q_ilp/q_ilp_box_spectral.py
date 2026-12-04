@@ -72,9 +72,29 @@ def main() -> int:
     k2s.sort(key=lambda t: t[0].mid())
     mids = [t[0].mid() for t in k2s]
     wts = [qa ** (-2 * t[1]) for t in k2s]
-    pref = [arb(0)]
-    for w_ in wts:
+    pref, prefC, prefS = [arb(0)], [arb(0)], [arb(0)]
+    for (phi_, k_), w_ in zip(k2s, wts):
+        vk = vec(k_)
         pref.append(pref[-1] + w_)
+        prefC.append(prefC[-1] + w_ * vk[1])
+        prefS.append(prefS[-1] + w_ * vk[2])
+    # P7 probe B ring weight (same as q_ilp_box_fast): y_lam hook-content, sum y_lam f^lam = 1
+    from math import comb
+    def qi(n_):
+        return (qa ** n_ - qa ** (-n_)) / (qa - 1 / qa)
+    def ylam(lam):
+        v = arb(1)
+        for i, row in enumerate(lam):
+            for j in range(row):
+                arm = row - j - 1
+                leg = sum(1 for r in lam[i + 1:] if r > j)
+                v *= qi(2 + j - i) / qi(arm + leg + 1)
+        return v
+    fl = [comb(9, lam[1] if len(lam) > 1 else 0) - (comb(9, lam[1] - 1) if len(lam) > 1 else 0) for lam in B.BLOCKS]
+    raw = [ylam(lam) for lam in B.BLOCKS]
+    nrm = sum((raw[i] * fl[i] for i in range(5)), arb(0))
+    yw = [r / nrm for r in raw]
+    TRN = arb(0)   # sum over feasible states of q^-cost * tr_D (probe B numerator, weight 1)
     gaps = [mids[i + 1] - mids[i] for i in range(len(mids) - 1)]
     min_gap = min(gaps) if gaps else arb(1)
     V = {k: vec(k) for k in ks}
@@ -150,22 +170,31 @@ def main() -> int:
                 if empty:
                     continue
                 w01 = wm * qa ** (-2 * (k0 + k1))
+                dv = tuple(sum((yw[li] * cs[li][t] for li in range(5)), arb(0)) for t in range(3))
+                def trterm(idx):
+                    v_ = V[k2s[idx][1]]
+                    return wts[idx] * (dv[0] + dv[1] * v_[1] + dv[2] * v_[2])
                 if fallback:
                     ambiguous += 1
                     for idx, (_, k2) in enumerate(k2s):
                         r = direct(cs, k2)
                         assert r is not None, f"undecided {k0, k1, k2, m}"
                         if r:
-                            n_feas += 1; Z += w01 * wts[idx]
+                            n_feas += 1; Z += w01 * wts[idx]; TRN += w01 * trterm(idx)
                     continue
                 # error radius of arc ends must be below half the minimal angular gap
                 rad = max((e.rad() for e in ends), default=arb(0))
                 assert rad < min_gap / 4
-                chosen = set()
-                for (lo, hi) in intervals:
-                    i0 = bisect_left(mids, lo); i1 = bisect_right(mids, hi)
-                    chosen.update(range(i0, i1))
-                # re-check the neighbours of every interval end directly
+                ranges = []
+                for (lo, hi) in intervals:   # disjoint by construction
+                    a_ = bisect_left(mids, lo); b_ = bisect_right(mids, hi)
+                    if a_ < b_:
+                        ranges.append((a_, b_))
+                zs, cS, sS, cnt = arb(0), arb(0), arb(0), 0
+                for a_, b_ in ranges:
+                    zs += pref[b_] - pref[a_]; cS += prefC[b_] - prefC[a_]; sS += prefS[b_] - prefS[a_]
+                    cnt += b_ - a_
+                # re-check the neighbours of every interval end directly; correct the range sums
                 check = set()
                 for (lo, hi) in intervals:
                     for x in (lo, hi):
@@ -175,16 +204,76 @@ def main() -> int:
                     r = direct(cs, k2s[i][1])
                     assert r is not None, f"undecided {k0, k1, k2s[i][1], m}"
                     rechecked += 1
-                    if r:
-                        chosen.add(i)
-                    else:
-                        chosen.discard(i)
-                for i in chosen:
-                    Z += w01 * wts[i]
-                n_feas += len(chosen)
+                    inb = any(a_ <= i < b_ for a_, b_ in ranges)
+                    sgn = 1 if (r and not inb) else (-1 if (inb and not r) else 0)
+                    if sgn:
+                        v_ = V[k2s[i][1]]
+                        zs += sgn * wts[i]; cS += sgn * wts[i] * v_[1]; sS += sgn * wts[i] * v_[2]
+                        cnt += sgn
+                Z += w01 * zs
+                TRN += w01 * (dv[0] * zs + dv[1] * cS + dv[2] * sS)
+                n_feas += cnt
+    # ---- certified tail bound for the probe-B numerator (all states outside the box, feasible or not) ----
+    # |tr_D(s)| <= sum_li |y_li| sum_abc u_a u_b u_c |tr(L_abc R_m)|, u_a = sum_p |U[a][p]| (|cos|,|sin| <= 1),
+    # |tr(L R)| <= ||L||_F ||Bd0^m0||_F ||Bd1^m1||_F, ||Bd^m||_F <= G N^floor(m/c) (submultiplicative).
+    def umax(a, b):
+        a, b = arb(a.upper()), arb(b.upper())
+        return a if a > b else b
+    def fro(M):
+        return sum((M[i, j] * M[i, j] for i in range(M.nrows()) for j in range(M.ncols())), arb(0)).sqrt()
+    # Per block li: Wb[i] = sum_{r<=M} q^-4r ||Bd_i^r||_F (exact norms in the box), N_i = ||Bd_i^M||_F;
+    # for m = jM + r (j >= 1): ||Bd^m|| <= N^j ||Bd^r||, so sum_{m>M} q^-4m ||Bd^m|| <= Wb * rho/(1-rho), rho = N q^-4M.
+    uu = [sum((abs(U[a][p]) for p in range(3)), arb(0)) for a in range(3)]
+    Nq, Dq = int(Q0.p), int(Q0.q)
+    num_all = arb(0); num_box = arb(0); rat = []
+    Ak_all = 1 / (1 - qa ** (-2)); Ak_box = (1 - qa ** (-2 * (KMAX + 1))) / (1 - qa ** (-2))
+    for li in range(5):
+        def wm(word):
+            return arb_mat(F.word_matrix(9, li, word, Nq, Dq)) / (arb(Nq) * arb(Dq)) ** len(word)
+        Vw = [wm(B.Vw(g)) for g in (0, 3, 6)]
+        Bd = [wm(B.bondw(i)) for i in (0, 1)]
+        d = Vw[0].nrows()
+        I = arb_mat(d, d)
+        for i in range(d):
+            I[i, i] = 1
+        def pw(M, e):
+            R = I
+            for _ in range(e):
+                R = R * M
+            return R
+        lsum = arb(0)
+        for a, b, c in product(range(3), repeat=3):
+            lsum += uu[a] * uu[b] * uu[c] * fro(pw(Vw[0], a) * pw(Vw[1], b) * pw(Vw[2], c))
+        kli = abs(yw[li]) * lsum
+        mb, ma = [], []
+        for i in range(2):
+            P = I; Wb = arb(0); Win = arb(0)
+            for r in range(MMAX + 1):
+                f_ = fro(P)
+                Wb += qa ** (-4 * r) * f_
+                if r >= 1:
+                    Win += qa ** (-4 * r) * f_
+                P = P * Bd[i]
+            # P = Bd^(M+1); N = ||Bd^M|| recomputed
+            rho = fro(pw(Bd[i], MMAX)) * qa ** (-4 * MMAX)
+            assert rho < 1, "m-direction growth not beaten by q^-4M"
+            rat.append(rho)
+            mb.append(Win); ma.append(Win + Wb * rho / (1 - rho))
+        num_all += kli * Ak_all ** 3 * ma[0] * ma[1]
+        num_box += kli * Ak_box ** 3 * mb[0] * mb[1]
+    num_tail = num_all - num_box
+    tailw = json.loads((_HERE / "q_ilp_horn_tail.witness.json").read_text())
+    zrow = [r for r in tailw["tail_rows"] if (r["K"], r["M"]) == (KMAX, MMAX)]
+    z_tail = arb(zrow[0]["tail_bound_over_Zbox"]) * arb(tailw["Z_box"]) * (1 + arb("1e-15")) if zrow else None
+    mean_box = TRN / Z
+    mean_err = (num_tail + abs(mean_box) * z_tail) / Z if z_tail is not None else None
     out = {"KMAX": KMAX, "MMAX": MMAX, "prec_bits": ctx.prec, "theta": theta.str(20, radius=False),
            "cos_theta": ct.str(20, radius=False), "n_passing_k": len(ks), "n_feasible": n_feas,
            "Z_box_q0": Z.str(20, radius=False), "Z_box_q0_rad": Z.rad().str(3),
+           "probeB_trD_numerator": TRN.str(20, radius=False), "probeB_trD_mean_box": (TRN / Z).str(12, radius=False),
+           "probeB_numerator_tail_le": num_tail.upper().str(6), "m_block_ratio_le": max(float(r_.upper()) for r_ in rat),
+           "Z_tail_le": (z_tail.upper().str(6) if z_tail is not None else None),
+           "probeB_trD_mean_certified_err_le": (mean_err.upper().str(6) if mean_err is not None else None),
            "pairs_needing_direct_scan": ambiguous, "endpoint_rechecks": rechecked,
            "seconds_char_tables": round(t1 - t0, 1), "seconds_states": round(time.time() - t1, 1)}
     txt = json.dumps(out, indent=1)
