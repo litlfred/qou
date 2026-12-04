@@ -92,3 +92,35 @@ to every step).
   placement, and that was not isolated here.
 - Whether a pyramid (layer) placement in the production evaluator would improve the
   scorecard. Changing production is an owner decision.
+
+## 5. Addendum: production switched to layer folding (owner, 2026-12-04 14:15Z)
+
+Owner instruction, verbatim: *"Change production to fold by layers."*
+
+Change: `build_fcc_shell_ordering` in `computations/tetrahedral_3d_simplicial_binding.py`
+now groups sites by tetrahedral layer, the taxicab shells |2x−1|+|2y−1|+|2z−1| = 3, 5,
+7, ... about the hole (½,½,½). Cumulative layer sizes are 4, 16, 40, 80, 140, 224: the
+oscillator closures (Cook's FCC model). Inside a layer the existing most-contacts greedy
+rule is kept, with Euclidean distance as the next tie-break. `layers=False` restores
+the old radial order. No parameter was added or tuned.
+
+Effect, measured on the 2548 AME2020 nuclides with A ≤ 420
+(`layer_vs_radial_compare.py`, witness `layer-vs-radial.witness.json`), plus the
+regenerated production mass table:
+
+| | radial (old) | layers (new) |
+|---|---|---|
+| mean abs binding error, production mass table | 29.73 % | **31.57 %** |
+| mean abs error, A 2–16 | 32.15 % | 32.15 % (identical: layers agree up to 16) |
+| A 17–56 / 57–150 / 151–420 | 22.4 / 28.9 / 33.6 % | 23.8 / 31.0 / 35.4 % |
+| S2n drop at N = 20 (AME 4.42 MeV) | 7.87 | 16.81 |
+| S2n drop at N = 28 (AME 5.17) | 7.53 | 13.29 |
+| S2n drop at N = 50 / 82 / 126 (AME 4.6 / 4.5 / 3.6) | 2.31 / 0.31 / −0.04 | 0.48 / 0.12 / −0.34 |
+| N = Z rebound rms (AME 2.18) | 9.86 | 29.78 |
+
+So layer folding gives the model shell gaps at N = 20 and 28, about three times too
+large, and still none at 50, 82, 126. It costs 1.8 points of mean binding error, because
+a layer is less compact than a sphere of the same size (fewer contacts) and the model is
+already underbound by about 30 %. The step-by-step N = Z rebound becomes much jumpier,
+because the in-layer greedy rule builds lopsided partial layers. This matches finding 4:
+the fold count alone cannot produce 50/82/126, and partial layers need a surface term.

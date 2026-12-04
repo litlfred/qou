@@ -142,10 +142,10 @@ if __name__ == "__main__":
             if f"act_{tag}" in r and f"act_{tag}" in nx:
                 r[f"reb_{tag}"] = r[f"act_{tag}"] - nx[f"act_{tag}"]
 
-    tet_hole_shells = shell_closures((1, 1, 1))  # production placement centre (1/2,1/2,1/2)
+    tet_hole_shells = shell_closures((1, 1, 1))  # radial (pre-2026-12-04 production) placement about (1/2,1/2,1/2)
     pyramid_closures = [4 * (s * (s + 1) * (s + 2) // 6) for s in range(1, 7)]  # 4 nucleons per alpha site
     strong_reb = {Z // 2: 2 * Bstr[Z] - Bstr[Z - 2] - Bstr[Z + 2] for Z in range(4, 2 * nmax, 2)}
-    print("production placement shells (A):", tet_hole_shells)
+    print("radial placement shells (A), production before 2026-12-04:", tet_hole_shells)
     print("tetrahedral-pyramid closures (A, N=Z):", pyramid_closures)
     pyr = pyramid(3)
     C_pyr = contacts(pyr)
