@@ -31,7 +31,7 @@ diagonal entry at `⟨j, k⟩` is `(b j).repr (f j (b j k)) k`, because a block-
 per-block matrix traces.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open LinearMap Module
 
@@ -84,4 +84,4 @@ theorem trace_piDiag (f : ∀ i, M i →ₗ[K] M i) :
   rw [LinearMap.trace_eq_matrix_trace K (b j) (f j)]
   rfl
 
-end QOU.MathlibExt
+end MathlibExt

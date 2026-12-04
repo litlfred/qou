@@ -45,6 +45,7 @@ Archimedean (ℝ).
 namespace QOU.Knot.Rivin
 
 open Real Set QOU.MathlibExt
+open _root_.MathlibExt
 
 /-- The angle simplex of one ideal tetrahedron: three positive dihedral angles
 summing to `π`. Points are `(α, β, γ)`. -/

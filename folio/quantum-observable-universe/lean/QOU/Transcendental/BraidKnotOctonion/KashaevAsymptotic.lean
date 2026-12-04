@@ -73,8 +73,8 @@ theorem abs_robbins_centred {k : ℕ} (hk : k ≠ 0) :
         - ((k : ℝ) * Real.log k - k + Real.log k / 2 + Real.log (2 * π) / 2))
       - 1 / (12 * (k : ℝ))| ≤ 1 / (144 * (k : ℝ) ^ 2) := by
   have hkR : (0 : ℝ) < k := by exact_mod_cast Nat.pos_of_ne_zero hk
-  have hup := QOU.MathlibExt.log_factorial_le_stirling_robbins hk
-  have hlo := QOU.MathlibExt.le_log_factorial_stirling_robbins hk
+  have hup := MathlibExt.log_factorial_le_stirling_robbins hk
+  have hlo := MathlibExt.le_log_factorial_stirling_robbins hk
   rw [abs_le]
   constructor
   · have h1 : (0 : ℝ) < 12 * (k : ℝ) + 1 := by linarith

@@ -1,0 +1,147 @@
+import Mathlib.NumberTheory.Bernoulli
+import Mathlib.RingTheory.PowerSeries.WellKnown
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+
+/-!
+# The `q`-involution gives the trivial zeros, and only those
+
+This file answers the question of whether the functional equation `s ↦ 1 − s` of `ζ` comes
+from the `q`-involution `q ↦ q⁻¹`. Write `q = e^h`, so the involution is `h ↦ −h`. The answer
+is **half of it**. The involution gives the parity half: the trivial zeros `ζ(−2m) = 0`,
+equivalently `B_{2m+1} = 0` for `m ≥ 1`. The other half, `ζ(1 − 2m) ↔ ζ(2m)`, cannot come
+from `h ↦ −h`. The values `ζ(2m)` never occur in the `h`-adic jet at `q = 1`, and relating
+them to `ζ(1 − 2m)` needs a formal period `P` (`P = 2πi` under evaluation).
+
+## The `h`-adic jet and the involution
+
+For `k ≥ 0` the negative-index polylogarithm `Li_{−k}(q) = Σ_{n ≥ 1} n^k qⁿ` is a rational
+function of `q`. In `q = e^h` its expansion at `h = 0` is
+`Li_{−k}(e^h) = k! (−h)^{−k−1} + Σ_{n ≥ 0} ζ(−k−n) hⁿ / n!`.
+The `q`-involution acts on these rational functions as follows.
+
+* **`k = 0`:** `Li₀(q⁻¹) + Li₀(q) = −1` (`li0_bar_add`). The defect `−1` is the only
+  constant that survives.
+* **`k ≥ 1`:** `Li_{−k}(q⁻¹) = (−1)^{k+1} Li_{−k}(q)` (Eulerian palindromy, in
+  `MathlibExt.Polylog.Formal`). It follows from `k = 0` by applying `(q d/dq)^k = (d/dh)^k`,
+  which anticommutes with `h ↦ −h` and kills the constant `−1`.
+
+In the `h`-adic variable, the `k = 0` statement is an identity of power series. Let
+`B(h) = Σ B'_n hⁿ / n! = h eʰ / (eʰ − 1) = −h · Li₀(e^h)`. Then
+`B(−h) = B(h) − h` (`bar_bernoulli'Series`). Comparing odd coefficients gives
+`B'_{2m+1} = 0` for `m ≥ 1` (`bernoulli'_odd_eq_zero_of_bar`). Through
+`ζ(−j) = −B'_{j+1}/(j+1)` that is exactly `ζ(−2m) = 0`; the bridge is in
+`QOU.Transcendental.Zeta.IntegerFunctionalEquation`. The coefficient at `h¹` is the defect
+`−1`, which gives `B'_1 = 1/2`, i.e. `ζ(0) = −1/2`.
+
+## What the involution cannot see
+
+`h ↦ −h` is `τ ↦ −τ` on the upper half plane, an element of determinant `−1` in `GL₂(ℤ)`. It
+fixes both cusps `q = 0` and `q = 1`. The relation `ζ(1 − 2m) ↔ ζ(2m)` instead uses `S`,
+which swaps the cusps (Lipschitz's formula / the Eisenstein series `G_{2m}`). Its algebraic
+shadow is the formal-period identity `formalZetaEven_eq` below: with an indeterminate period
+`P`, the formal even value `−B_{2m} P^{2m} / (2 (2m)!)` equals
+`ζ(1−2m) · P^{2m} / (2 (2m−1)!)`. Over `ℚ` this is a definition-level rewriting. Its content
+is the bridge theorem `riemannZeta_two_mul_eq_formalPeriod`, which shows that Mathlib's
+analytic `ζ(2m)` is this formal value at `P = 2πi`.
+
+Sorry-free, axiom-free, no analysis.
+-/
+
+namespace QOU.Infra.ZetaInvolutionParity
+
+open PowerSeries Nat
+
+/-- **`k = 0` defect of the `q`-involution.** `Li₀(q) = q/(1−q)` satisfies
+`Li₀(q⁻¹) + Li₀(q) = −1`, in any field, for `q ≠ 0, 1`. -/
+theorem li0_bar_add {K : Type*} [Field K] (q : K) (h0 : q ≠ 0) (h1 : q ≠ 1) :
+    q⁻¹ / (1 - q⁻¹) + q / (1 - q) = -1 := by
+  have h1' : (1 : K) - q ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
+  have h2 : q - 1 ≠ 0 := sub_ne_zero.mpr h1
+  have : (1 : K) - q⁻¹ = (q - 1) / q := by field_simp
+  rw [this, div_div_eq_mul_div, inv_mul_cancel₀ h0]
+  field_simp
+  ring
+
+/-- The exponential generating series `B(h) = Σ B'_n hⁿ/n! = h eʰ/(eʰ − 1)` over `ℚ`. -/
+noncomputable def bernoulli'Series : ℚ⟦X⟧ := mk fun n => bernoulli' n / (n ! : ℚ)
+
+theorem bernoulli'Series_mul : bernoulli'Series * (exp ℚ - 1) = X * exp ℚ := by
+  simpa [bernoulli'PowerSeries, bernoulli'Series] using bernoulli'PowerSeries_mul_exp_sub_one ℚ
+
+theorem exp_sub_one_ne_zero : (exp ℚ - 1 : ℚ⟦X⟧) ≠ 0 := by
+  intro h
+  have := congrArg (coeff 1) h
+  simp at this
+
+/-- **The `q`-involution in the `h`-adic variable.** `h ↦ −h` (`evalNegHom`) sends
+`B(h) = −h · Li₀(eʰ)` to `B(h) − h`. This is `Li₀(q⁻¹) + Li₀(q) = −1` multiplied by `h`. -/
+theorem bar_bernoulli'Series : evalNegHom bernoulli'Series = bernoulli'Series - X := by
+  set B := bernoulli'Series
+  have h : B * (exp ℚ - 1) = X * exp ℚ := bernoulli'Series_mul
+  -- apply `h ↦ −h` to `h`, then multiply by `eʰ`
+  have hneg : evalNegHom B * (exp ℚ - 1) = X := by
+    have e := congrArg (fun F => evalNegHom F * exp ℚ) h
+    simp only [map_mul, map_sub, map_one] at e
+    have hx : evalNegHom (X : ℚ⟦X⟧) = -X := by simp [evalNegHom]
+    rw [hx] at e
+    have he : evalNegHom (exp ℚ) * exp ℚ = 1 := by
+      rw [mul_comm]; exact exp_mul_exp_neg_eq_one
+    have : evalNegHom B * (exp ℚ - 1) = -(evalNegHom B * (evalNegHom (exp ℚ) - 1) * exp ℚ) := by
+      linear_combination (evalNegHom B) * he
+    rw [this, e]
+    linear_combination X * he
+  have : (evalNegHom B - (B - X)) * (exp ℚ - 1) = 0 := by
+    linear_combination hneg - h
+  have key : evalNegHom B - (B - X) = 0 :=
+    (mul_eq_zero.mp this).resolve_right exp_sub_one_ne_zero
+  exact sub_eq_zero.mp key
+
+/-- **Odd Bernoulli numbers vanish, from the `q`-involution.** Comparing the coefficient of
+`hⁿ`, `n` odd, `n > 1`, in `B(−h) = B(h) − h` gives `−B'_n = B'_n`. -/
+theorem bernoulli'_odd_eq_zero_of_bar {n : ℕ} (hodd : Odd n) (h1 : 1 < n) :
+    bernoulli' n = 0 := by
+  have e := congrArg (coeff n) bar_bernoulli'Series
+  have hn1 : n ≠ 1 := by omega
+  simp only [evalNegHom, rescale, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, coeff_mk,
+    bernoulli'Series, map_sub, coeff_X, hn1, if_false, sub_zero, hodd.neg_one_pow] at e
+  have hf : (n ! : ℚ) ≠ 0 := by exact_mod_cast factorial_ne_zero n
+  have : bernoulli' n / (n ! : ℚ) = 0 := by linarith
+  rcases div_eq_zero_iff.mp this with h | h
+  · exact h
+  · exact absurd h hf
+
+/-- **The defect gives `B'₁ = 1/2`** (equivalently `ζ(0) = −1/2`): the coefficient of `h¹` in
+`B(−h) = B(h) − h` reads `−B'₁ = B'₁ − 1`. -/
+theorem bernoulli'_one_of_bar : bernoulli' 1 = 1 / 2 := by
+  have e := congrArg (coeff 1) bar_bernoulli'Series
+  simp only [evalNegHom, rescale, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, coeff_mk,
+    bernoulli'Series, map_sub, coeff_X, if_true, pow_one, factorial_one, cast_one,
+    div_one] at e
+  linarith
+
+/-! ## The other half needs a period -/
+
+/-- The formal value `ζ(1 − 2m) = −B_{2m}/(2m)` (a rational number). -/
+def zetaOneSubTwoMul (m : ℕ) : ℚ := -bernoulli (2 * m) / (2 * m)
+
+/-- The formal even value with an indeterminate period `P` (standing for `2πi`):
+`ζ_P(2m) = −B_{2m} P^{2m} / (2 · (2m)!)`. -/
+def formalZetaEven {A : Type*} [CommRing A] [Algebra ℚ A] (P : A) (m : ℕ) : A :=
+  algebraMap ℚ A (-bernoulli (2 * m) / (2 * (2 * m)! : ℚ)) * P ^ (2 * m)
+
+/-- **The integer functional equation in formal-period form.** For `m ≥ 1`,
+`ζ_P(2m) = ζ(1 − 2m) · P^{2m} / (2 (2m−1)!)`. -/
+theorem formalZetaEven_eq {A : Type*} [CommRing A] [Algebra ℚ A] (P : A) (n : ℕ) :
+    formalZetaEven P (n + 1) =
+      algebraMap ℚ A (zetaOneSubTwoMul (n + 1) / (2 * (2 * n + 1)! : ℚ)) * P ^ (2 * (n + 1)) := by
+  unfold formalZetaEven zetaOneSubTwoMul
+  congr 2
+  have h2 : 2 * (n + 1) = (2 * n + 1) + 1 := by ring
+  rw [h2, factorial_succ]
+  have : ((2 * n + 1)! : ℚ) ≠ 0 := by exact_mod_cast factorial_ne_zero _
+  push_cast
+  field_simp
+  ring
+
+end QOU.Infra.ZetaInvolutionParity
