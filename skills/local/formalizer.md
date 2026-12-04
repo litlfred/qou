@@ -218,6 +218,16 @@ specialisation is cheap (drop the parameter); `ℝ` → generic refactor
 is much harder once downstream code accretes archimedean assumptions
 silently. When in doubt, start generic.
 
+### Transcendental results: one archimedean step (STRICT, owner 2026-12-04)
+
+Before drafting anything that touches exp, log, π, Γ, ζ, Li_s, θ, Φ_b, a limit, an
+integral or a norm: follow `qou-lean-rules` §7e. State it on cuts in Core
+(`QOU.Core.ArchimedeanStep.AdelicStep`: q-tower + one tail rate), reach ℝ only through
+`QOU/Transcendental/Realisation/`, identify Mathlib functions only in
+`QOU/Transcendental/Bridges/`, and give any other Transcendental file exactly one
+`Archimedean step: T1|T2|T3 <decl>`. Run
+`python3 scripts/transcendental-per-theorem-audit.py --check` before committing.
+
 ### Pre-commit Lean ratchets (STRICT, owner 2026-12-03)
 
 Before committing any `.lean` change, run `python3 scripts/lean-qa.py --fast`.
