@@ -82,8 +82,32 @@ What this says:
 - Some long cycles stay inside one nucleon (for example (6,7,8)). Cycles that span all three
   nucleons occur in the (3) and (3,3) classes only (6 words).
 
+## A = 2, 3, 4: the merge-cap censuses by cycle type
+
+The same probe classifies the merge-cap censuses (#9618: A = 2 length ≤ 6, A = 3 length ≤ 4,
+A = 3 length 5 single-component four-merge, A = 4 length 5) and the A = 4 length ≤ 4 passers (#9786).
+
+| A | pair bound ⌊3A/2⌋ | top merges that pass at q0 | cycle types of those passers | pair-only words at that count |
+|---|---|---|---|---|
+| 2 | 3 | 2 | (2,2) 358, (3) 4 | pass |
+| 3 | 4 | 4 | (3,2,2) 13, (4,2) 9 (length 5) | (2,2,2,2): 72 of 72 fail (length ≤ 4) |
+| 4 | 6 | 4 | (3,2,2) 12 (length ≤ 4) | none pass |
+
+Above the pair bound (A = 3: 6 and 8 merges, 522 words; A = 4 length 5: 6 and 8 merges,
+92 words) every word routes through long cycles, as item 2 forces, and every one fails reading 3
+at q0.
+
+So on the measured populations:
+- At A = 3 and 4, the largest merge count that passes at q0 is reached **only** by routings
+  with a cycle of length 3 or 4. Pair-only routings with the same count fail.
+- Nothing measured passes above the pair bound. The many-body half of item 3 is not reached
+  at A ≤ 4 and q0 on these word lengths.
+
+Scope (a): bounded word lengths, A ≤ 4. Whether longer words or larger A pass above ⌊3A/2⌋
+is the question that decides whether the bulk reaches the W6 budget.
+
 ## Next derivation step
 
-The A = 4 analogue: split the 12 passing V2V3V4V8 rearrangements (#9786) and a length-5
-sample by cycle type, and check whether any pair-only routing above 4 merges passes at q0.
-That decides whether the bulk can reach the pair bound 3A/2 without long cycles.
+Find whether any bond word passes reading 3 at q0 above the pair bound ⌊3A/2⌋, at A = 4
+with length 6 or at A = 5. Such a word is necessarily a long-cycle routing (item 2).
+If none exists, the bulk cannot reach the W6 budget through classical merges.

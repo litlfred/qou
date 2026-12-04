@@ -95,6 +95,47 @@ res["note"] = ("Length <= 4 is fully evaluated at q0 in the source witness; at l
                "word-level non-products and nonzero classical b3 were evaluated, so pass=False at "
                "length 5 can mean not evaluated.")
 
+def cycles_n(n, gens):
+    p = list(range(n))
+    for g in gens:
+        for s in (g, g + 1):
+            t = list(range(n))
+            t[s], t[s + 1] = t[s + 1], t[s]
+            p = [p[t[i]] for i in range(n)]
+    seen, out = set(), []
+    for i in range(n):
+        if i not in seen:
+            c, j = [], i
+            while j not in seen:
+                seen.add(j)
+                c.append(j)
+                j = p[j]
+            out.append(c)
+    return out
+
+
+MC = os.path.join(HERE, "..", "binding_merge_cap")
+CENSUS = [("A2_L<=6", "merge-cap-census-A2-L6.jsonl", 6), ("A3_L<=4", "merge-cap-census-A3-L4.jsonl", 9),
+          ("A3_L5_m4_c1", "merge-cap-A3-L5-m4-c1.jsonl", 9), ("A4_L5_m4_c1", "merge-cap-A4-L5-m4-c1.jsonl", 12),
+          ("A4_L5_m6_c2", "merge-cap-A4-L5-m6-c2.jsonl", 12), ("A4_L5_m8_c2", "merge-cap-A4-L5-m8-c2.jsonl", 12)]
+census = {}
+for name, fn, n in CENSUS:
+    c = collections.Counter()
+    for line in open(os.path.join(MC, fn)):
+        r = json.loads(line)
+        cs = cycles_n(n, r["gens"])
+        assert n - len(cs) == r["merges"], (fn, r["word"])
+        c[(r["merges"], str(ctype(cs)), r["pass_q0"])] += 1
+    census[name] = {f"merges={k[0]} type={k[1]} pass={k[2]}": v for k, v in sorted(c.items())}
+a4 = json.load(open(os.path.join(HERE, "..", "binding_ceiling_q0", "binding-ceiling-q0-A4-L4.witness.json")))["data"]["passing"]
+c = collections.Counter()
+for w in a4:
+    cs = cycles_n(12, list(map(int, re.findall(r"V(\d+)", w["word"]))))
+    assert 12 - len(cs) == w["merges"]
+    c[(w["merges"], str(ctype(cs)))] += 1
+census["A4_L<=4_passing"] = {f"merges={k[0]} type={k[1]}": v for k, v in sorted(c.items())}
+res["merge_cap_census_by_cycle_type"] = census
+
 pure_pair_4 = [w for ws in groups.values() for w in ws if w["merges"] == 4 and set(ctype(cycles(perm(w["word"])))) == {2}]
 assert not pure_pair_4
 assert all(any(l >= 3 for l in ctype(cycles(perm(w["word"])))) for w in passing if w["merges"] == 4)
