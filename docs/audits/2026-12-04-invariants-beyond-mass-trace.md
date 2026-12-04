@@ -222,3 +222,6 @@ mirror reflection. N30 reads the antiquark colour label as the dual, which is or
 For the meson, these two readings give different masses: the reversed-strand reading gives `q⁶ m(e)`.
 Which reading the meson's weak part uses is a named-choice question (N9/N26), so it is Carl's call.
 Nothing here changes a definition.
+
+**Owner ruling (21:32Z).** *"Record both, adopt none."* N9 and N26 are unchanged. The mirror
+reading and the reversed-strand reading are both recorded here, with Lean L7–L9.
