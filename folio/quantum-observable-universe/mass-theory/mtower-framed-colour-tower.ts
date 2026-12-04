@@ -2,8 +2,8 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:mtower-framed-colour-tower",
-  title: "The framed colour tower: the ribbon bond lemma at colour one",
-  lean: { ref: "qou:QOU.SchurWeyl.MTowerF6b.ribbon_bond_colour_one", validation: "validated" },
+  title: "The framed colour tower: the ribbon bond lemma at every colour",
+  lean: { ref: "qou:QOU.MTower.RibbonBondColour.ribbon_bond_colour_hecke", validation: "validated" },
   uses: ["def:mtower-slot-ratio", "rem:colour-tower-ladder"],
   cites: ["reshetikhin-turaev1990"],
   tags: ["mass-tower", "coloured-jones", "framing"],
