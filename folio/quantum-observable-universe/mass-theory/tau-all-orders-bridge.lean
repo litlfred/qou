@@ -160,4 +160,41 @@ noncomputable def tau_h2_anchor : ℝ := -(1 : ℝ) / 64
 
 theorem tau_h2_anchor_eq : tau_h2_anchor = -(1 : ℝ) / 64 := rfl
 
+/-! ### Audit witness (conjecture audit M2, 2026-11-28)
+
+The dichotomy is decided by a support condition alone. If the algebraic
+sequence `α` is eventually zero (it is a polynomial in `h`, as the probes
+`α₆ = α₈ = 0` suggest) while the Markov-trace sequence `κ` is not, then no
+finitely supported kernel can carry `α` to `κ`: at a large enough order
+every term `f(k − j)·α_j` vanishes. So hypothesis (2) holds, and the
+dichotomy holds through its right side. What stays open is only the
+support question for the actual Borromean sequences. -/
+
+/-- If `α` is eventually zero and `κ` is not, the two sides are distinct
+invariants: every finitely supported kernel fails at some order. -/
+theorem tauDistinctInvariants_of_finite_support (α κ : ℕ → ℝ)
+    (hα : ∃ M : ℕ, ∀ j : ℕ, j > M → α j = 0)
+    (hκ : ∀ K : ℕ, ∃ k : ℕ, k > K ∧ κ k ≠ 0) :
+    Nonempty (TauDistinctInvariants α κ) := by
+  obtain ⟨M, hM⟩ := hα
+  refine ⟨⟨fun f N hf => ?_⟩⟩
+  obtain ⟨k, hk, hκk⟩ := hκ (N + M)
+  refine ⟨k, ?_⟩
+  have hsum : (Finset.range (k + 1)).sum (fun j => f (k - j) * α j) = 0 := by
+    apply Finset.sum_eq_zero
+    intro j _
+    by_cases hj : j > M
+    · rw [hM j hj, mul_zero]
+    · have : k - j > N := by omega
+      rw [hf (k - j) this, zero_mul]
+  rw [hsum]; exact hκk
+
+/-- Under the same support condition the dichotomy
+`tau_all_orders_bridge` holds, through its right disjunct. -/
+theorem tau_all_orders_bridge_of_finite_support (α κ : ℕ → ℝ)
+    (hα : ∃ M : ℕ, ∀ j : ℕ, j > M → α j = 0)
+    (hκ : ∀ K : ℕ, ∃ k : ℕ, k > K ∧ κ k ≠ 0) :
+    tau_all_orders_bridge α κ :=
+  Or.inr (tauDistinctInvariants_of_finite_support α κ hα hκ)
+
 end QOU.MassTheory

@@ -30,6 +30,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict NOT-A-CONJECTURE. A definition / index of the six terms; superseded by def:mass-identity.",
+    },
+    {
       kind: "caveat",
       date: "2026-11-24",
       body: "Formalisation audit (`qou-x60n`, `qou-z9ws`): `2026-08-30-context-classes-are-inhabited-by-zero.lean` inhabits `QOU.BraidKnot.SixTermMassFormulaContext` with six zeros, showing its `[Context]` binder is unconditional.",
