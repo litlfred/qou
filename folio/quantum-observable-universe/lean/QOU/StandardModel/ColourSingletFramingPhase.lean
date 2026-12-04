@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import Mathlib.CategoryTheory.Monoidal.Category
 import QOU.StandardModel.ThetaQcdFramingCp
 
 /-!
@@ -48,14 +49,20 @@ construction. Bean `tqcp` asks instead for a colour-singlet writhe cancellation.
   such a `W` as an axiom datum for *flavour*; using it for colour is not ruled.
   The theorem below takes the singlet equation as a hypothesis and names it.
 * Only colour singlets being asymptotic (confinement) is bean `qou-1jqd`.
-* The smallness residual `|θ| < 10⁻¹⁰` is not addressed: the result is exact
-  zero at the level of the framing phase.
+* The total `θ̄ = θ + arg det M` also needs the quark-mass phase; the framing
+  part is exactly zero (§6), so any residual must come from the mass matrices.
 * Multi-baryon singlets `(A, A, A)` are isomorphic to `𝟙`, so their twist is `1`
   by naturality alone. What they add is a constraint: the baryon and two-baryon
   singlet equations together force `κ¹⁸ = q⁻⁶`, `t⁹ = q²⁴`, the `SU(3)`
   normalisation up to roots of unity (§4,
-  `singlet_pair_forces_su3_normalisation`). That theorem takes the `n = 6`
-  Jucys–Murphy eigenvalue on `(2,2,2)` as the named hypothesis `hJM6`.
+  `singlet_pair_forces_su3_normalisation`). The `n = 6` full-twist eigenvalue
+  `q⁻⁶` on the five-dimensional `S^{(2,2,2)}` is proved in §5 from a
+  Temperley–Lieb certificate (`fullTwist_222`), so `su3_normalisation_of_singlets`
+  has no Jucys–Murphy hypothesis left.
+* §6 (`twist_eq_id_of_iso_unit`): any object isomorphic to `𝟙` has twist `id`,
+  by naturality alone. So the framing phase is exactly `1` on every colour
+  singlet, at every baryon number and every `q`; the framing leaves no residual
+  `θ` at any order.
 
 ## Literature
 
@@ -260,5 +267,262 @@ theorem su3_normalisation_solves (s : K) (hs : s ≠ 0) :
     (s⁻¹) ^ 6 * (s ^ 8) ^ 3 * ((s ^ 3) ^ 6)⁻¹ = 1 ∧
     (s⁻¹) ^ 30 * (s ^ 8) ^ 6 * ((s ^ 3) ^ 6)⁻¹ = 1 := by
   constructor <;> field_simp
+
+/-! ## 5. Discharging `hJM6`: the full twist on `S^{(2,2,2)}` is `q⁻⁶`
+
+The two-row Specht module `S^{(3,3)}` of `H₆(q)` is the Temperley–Lieb module on
+the five non-crossing perfect matchings of six points (Catalan number `C₃ = 5`),
+with `e_i` acting by joining points `i, i+1` (a closed loop costs
+`δ = q + q⁻¹`) and the corpus convention `σ_i = q − e_i`. Its conjugate
+`S^{(2,2,2)}` is the same space with `σ'_i = e_i − q⁻¹ = −σ_i⁻¹`, which swaps the
+eigenvalues `q ↔ −q⁻¹` (the automorphism that sends `S^λ` to `S^{λ'}`).
+
+Basis order (pairs of points `0 … 5`):
+`{01,23,45}`, `{01,25,34}`, `{03,12,45}`, `{05,12,34}`, `{05,14,23}`.
+
+The computation is short because `σ'_1 σ'_2 σ'_3 σ'_4 σ'_5 = q⁻¹ · P` with `P` a
+permutation matrix (rotation of the hexagon on matchings) and `P⁶ = 1`. -/
+
+/-- Temperley–Lieb generator `e_1` on the five matchings. -/
+def tlE0 (q : K) : Matrix (Fin 5) (Fin 5) K :=
+  !![q + q⁻¹, 0, 1, 0, 1; 0, q + q⁻¹, 0, 1, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0]
+
+/-- Temperley–Lieb generator `e_2` on the five matchings. -/
+def tlE1 (q : K) : Matrix (Fin 5) (Fin 5) K :=
+  !![0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 1, 0, q + q⁻¹, 0, 0; 0, 1, 0, q + q⁻¹, 1; 0, 0, 0, 0, 0]
+
+/-- Temperley–Lieb generator `e_3` on the five matchings. -/
+def tlE2 (q : K) : Matrix (Fin 5) (Fin 5) K :=
+  !![q + q⁻¹, 1, 1, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 1, q + q⁻¹]
+
+/-- Temperley–Lieb generator `e_4` on the five matchings. -/
+def tlE3 (q : K) : Matrix (Fin 5) (Fin 5) K :=
+  !![0, 0, 0, 0, 0; 1, q + q⁻¹, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 1, q + q⁻¹, 1; 0, 0, 0, 0, 0]
+
+/-- Temperley–Lieb generator `e_5` on the five matchings. -/
+def tlE4 (q : K) : Matrix (Fin 5) (Fin 5) K :=
+  !![q + q⁻¹, 1, 0, 0, 1; 0, 0, 0, 0, 0; 0, 0, q + q⁻¹, 1, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0]
+
+/-- `σ'_1 = e_1 − q⁻¹` on `S^{(2,2,2)}`. -/
+def sc0 (q : K) : Matrix (Fin 5) (Fin 5) K :=
+  !![q, 0, 1, 0, 1; 0, q, 0, 1, 0; 0, 0, -q⁻¹, 0, 0; 0, 0, 0, -q⁻¹, 0; 0, 0, 0, 0, -q⁻¹]
+
+/-- `σ'_2 = e_2 − q⁻¹` on `S^{(2,2,2)}`. -/
+def sc1 (q : K) : Matrix (Fin 5) (Fin 5) K :=
+  !![-q⁻¹, 0, 0, 0, 0; 0, -q⁻¹, 0, 0, 0; 1, 0, q, 0, 0; 0, 1, 0, q, 1; 0, 0, 0, 0, -q⁻¹]
+
+/-- `σ'_3 = e_3 − q⁻¹` on `S^{(2,2,2)}`. -/
+def sc2 (q : K) : Matrix (Fin 5) (Fin 5) K :=
+  !![q, 1, 1, 0, 0; 0, -q⁻¹, 0, 0, 0; 0, 0, -q⁻¹, 0, 0; 0, 0, 0, -q⁻¹, 0; 0, 0, 0, 1, q]
+
+/-- `σ'_4 = e_4 − q⁻¹` on `S^{(2,2,2)}`. -/
+def sc3 (q : K) : Matrix (Fin 5) (Fin 5) K :=
+  !![-q⁻¹, 0, 0, 0, 0; 1, q, 0, 0, 0; 0, 0, -q⁻¹, 0, 0; 0, 0, 1, q, 1; 0, 0, 0, 0, -q⁻¹]
+
+/-- `σ'_5 = e_5 − q⁻¹` on `S^{(2,2,2)}`. -/
+def sc4 (q : K) : Matrix (Fin 5) (Fin 5) K :=
+  !![q, 1, 0, 0, 1; 0, -q⁻¹, 0, 0, 0; 0, 0, q, 1, 0; 0, 0, 0, -q⁻¹, 0; 0, 0, 0, 0, -q⁻¹]
+
+/-- Prefix product `σ'_1 ⋯ σ'_2` (intermediate certificate). -/
+def scPre1 (q : K) : Matrix (Fin 5) (Fin 5) K :=
+  !![0, 0, q, 0, -q⁻¹; 0, 0, 0, q, 1; -q⁻¹, 0, -1, 0, 0; 0, -q⁻¹, 0, -1, -q⁻¹; 0, 0, 0, 0, q⁻¹ ^ 2]
+
+/-- Prefix product `σ'_1 ⋯ σ'_3` (intermediate certificate). -/
+def scPre2 (q : K) : Matrix (Fin 5) (Fin 5) K :=
+  !![0, 0, -1, -q⁻¹, -1; 0, 0, 0, 0, q; -1, -q⁻¹, 0, 0, 0; 0, q⁻¹ ^ 2, 0, 0, -1; 0, 0, 0, q⁻¹ ^ 2, q⁻¹]
+
+/-- Prefix product `σ'_1 ⋯ σ'_4` (intermediate certificate). -/
+def scPre3 (q : K) : Matrix (Fin 5) (Fin 5) K :=
+  !![0, 0, 0, -1, 0; 0, 0, 0, 0, -1; 0, -1, 0, 0, 0; q⁻¹ ^ 2, q⁻¹, 0, 0, q⁻¹; 0, 0, q⁻¹ ^ 2, q⁻¹, 0]
+
+/-- The rotation permutation matrix. -/
+def rotP : Matrix (Fin 5) (Fin 5) K :=
+  !![0, 0, 0, 1, 0; 0, 0, 0, 0, 1; 0, 1, 0, 0, 0; 1, 0, 0, 0, 0; 0, 0, 1, 0, 0]
+
+section Specht222
+variable (q : K) (hq : q ≠ 0)
+include hq
+
+omit hq in
+theorem sc0_eq : sc0 q = tlE0 q - q⁻¹ • 1 := by
+  ext a b; fin_cases a <;> fin_cases b <;> simp [sc0, tlE0, Matrix.one_apply]
+
+omit hq in
+theorem sc1_eq : sc1 q = tlE1 q - q⁻¹ • 1 := by
+  ext a b; fin_cases a <;> fin_cases b <;> simp [sc1, tlE1, Matrix.one_apply]
+
+omit hq in
+theorem sc2_eq : sc2 q = tlE2 q - q⁻¹ • 1 := by
+  ext a b; fin_cases a <;> fin_cases b <;> simp [sc2, tlE2, Matrix.one_apply]
+
+omit hq in
+theorem sc3_eq : sc3 q = tlE3 q - q⁻¹ • 1 := by
+  ext a b; fin_cases a <;> fin_cases b <;> simp [sc3, tlE3, Matrix.one_apply]
+
+omit hq in
+theorem sc4_eq : sc4 q = tlE4 q - q⁻¹ • 1 := by
+  ext a b; fin_cases a <;> fin_cases b <;> simp [sc4, tlE4, Matrix.one_apply]
+
+set_option maxHeartbeats 1000000 in
+/-- Hecke quadratic for `σ'_1`. -/
+theorem sc0_quadratic : sc0 q * sc0 q = (q - q⁻¹) • sc0 q + 1 := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sc0, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+/-- Hecke quadratic for `σ'_2`. -/
+theorem sc1_quadratic : sc1 q * sc1 q = (q - q⁻¹) • sc1 q + 1 := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sc1, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+/-- Hecke quadratic for `σ'_3`. -/
+theorem sc2_quadratic : sc2 q * sc2 q = (q - q⁻¹) • sc2 q + 1 := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sc2, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+/-- Hecke quadratic for `σ'_4`. -/
+theorem sc3_quadratic : sc3 q * sc3 q = (q - q⁻¹) • sc3 q + 1 := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sc3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+/-- Hecke quadratic for `σ'_5`. -/
+theorem sc4_quadratic : sc4 q * sc4 q = (q - q⁻¹) • sc4 q + 1 := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+/-- Braid relation for `σ'_1, σ'_2`. -/
+theorem sc_braid0 : sc0 q * sc1 q * sc0 q = sc1 q * sc0 q * sc1 q := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sc0, sc1, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+/-- Braid relation for `σ'_2, σ'_3`. -/
+theorem sc_braid1 : sc1 q * sc2 q * sc1 q = sc2 q * sc1 q * sc2 q := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sc1, sc2, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+/-- Braid relation for `σ'_3, σ'_4`. -/
+theorem sc_braid2 : sc2 q * sc3 q * sc2 q = sc3 q * sc2 q * sc3 q := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sc2, sc3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+/-- Braid relation for `σ'_4, σ'_5`. -/
+theorem sc_braid3 : sc3 q * sc4 q * sc3 q = sc4 q * sc3 q * sc4 q := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sc3, sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem sc_comm02 : sc0 q * sc2 q = sc2 q * sc0 q := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sc0, sc2, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem sc_comm03 : sc0 q * sc3 q = sc3 q * sc0 q := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sc0, sc3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem sc_comm04 : sc0 q * sc4 q = sc4 q * sc0 q := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sc0, sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem sc_comm13 : sc1 q * sc3 q = sc3 q * sc1 q := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sc1, sc3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem sc_comm14 : sc1 q * sc4 q = sc4 q * sc1 q := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sc1, sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem sc_comm24 : sc2 q * sc4 q = sc4 q * sc2 q := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sc2, sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem scPre1_eq : sc0 q * sc1 q = scPre1 q := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [sc0, sc1, scPre1, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem scPre2_eq : scPre1 q * sc2 q = scPre2 q := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [scPre1, sc2, scPre2, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem scPre3_eq : scPre2 q * sc3 q = scPre3 q := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [scPre2, sc3, scPre3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem scPre4_eq : scPre3 q * sc4 q = q⁻¹ • (rotP : Matrix (Fin 5) (Fin 5) K) := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [scPre3, sc4, rotP, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+
+/-- `σ'_1 ⋯ σ'_5 = q⁻¹ · P`. -/
+theorem sc_product :
+    sc0 q * sc1 q * sc2 q * sc3 q * sc4 q = q⁻¹ • (rotP : Matrix (Fin 5) (Fin 5) K) := by
+  rw [scPre1_eq q hq, scPre2_eq q hq, scPre3_eq q hq, scPre4_eq q hq]
+
+omit hq in
+theorem rotP_pow_six : (rotP : Matrix (Fin 5) (Fin 5) K) ^ 6 = 1 := by
+  ext a b; fin_cases a <;> fin_cases b <;>
+    simp [rotP, pow_succ, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply]
+
+/-- **`hJM6` discharged:** the full twist `(σ'_1 ⋯ σ'_5)⁶` acts on `S^{(2,2,2)}`
+    by `q⁻⁶ = q^{2c(2,2,2)}`. -/
+theorem fullTwist_222 :
+    (sc0 q * sc1 q * sc2 q * sc3 q * sc4 q) ^ 6 =
+      (q ^ 6)⁻¹ • (1 : Matrix (Fin 5) (Fin 5) K) := by
+  rw [sc_product q hq, smul_pow, rotP_pow_six, inv_pow]
+
+end Specht222
+
+/-- **The `SU(3)` normalisation from the baryon and two-baryon singlets**, with
+    both full-twist eigenvalues proved in this file (`fullTwist_111`,
+    `fullTwist_222`). The singlet equations say: normalisation times full twist
+    is the identity on the singlet summand. -/
+theorem su3_normalisation_of_singlets (q κ t : K) (hq : q ≠ 0) (hκ : κ ≠ 0)
+    (h3 : κ ^ 6 * t ^ 3 * ((-q⁻¹) * (-q⁻¹)) ^ 3 = 1)
+    (h6 : (κ ^ 30 * t ^ 6) • (sc0 q * sc1 q * sc2 q * sc3 q * sc4 q) ^ 6 =
+      (1 : Matrix (Fin 5) (Fin 5) K)) :
+    κ ^ 18 = (q ^ 6)⁻¹ ∧ t ^ 9 = q ^ 24 := by
+  rw [fullTwist_111] at h3
+  rw [fullTwist_222 q hq, smul_smul] at h6
+  have h6' : κ ^ 30 * t ^ 6 * (q ^ 6)⁻¹ = 1 := by
+    have := congrFun (congrFun h6 0) 0
+    simpa using this
+  exact singlet_pair_forces_su3_normalisation q κ t hq hκ h3 h6'
+
+/-! ## 6. Every colour-singlet summand has twist exactly `1` (all baryon numbers)
+
+The singlet equations above were imposed on `(1³)` and `(2,2,2)`. In fact they
+hold for every summand isomorphic to the unit, by naturality of the twist alone:
+no ribbon identity and no `κ`, `t` are needed. So the colour-sector framing phase
+is exactly `1` on the whole singlet sector, at every `q` and every baryon number:
+there is no residual `θ` from the framing at any order. -/
+
+open CategoryTheory MonoidalCategory in
+/-- **Twist is trivial on anything isomorphic to `𝟙`.** For a natural
+    automorphism `θ` of the identity functor of a monoidal category with
+    `θ_𝟙 = id`, every object `X ≅ 𝟙` has `θ_X = id`. -/
+theorem twist_eq_id_of_iso_unit {C : Type*} [Category C] [MonoidalCategory C]
+    (θ : 𝟭 C ≅ 𝟭 C) (hθ : θ.hom.app (𝟙_ C) = 𝟙 _) {X : C} (i : X ≅ 𝟙_ C) :
+    θ.hom.app X = 𝟙 X := by
+  have hnat : θ.hom.app X ≫ i.hom = i.hom := by
+    have := θ.hom.naturality i.hom
+    simp only [Functor.id_map, Functor.id_obj] at this
+    rw [← this, hθ]; exact Category.comp_id _
+  calc θ.hom.app X = θ.hom.app X ≫ i.hom ≫ i.inv := by rw [i.hom_inv_id]; exact (Category.comp_id _).symm
+    _ = i.hom ≫ i.inv := by rw [← Category.assoc, hnat]
+    _ = 𝟙 X := i.hom_inv_id
 
 end QOU.StandardModel.ColourSingletFraming
