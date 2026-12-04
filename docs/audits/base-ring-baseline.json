@@ -2092,16 +2092,7 @@
    "field-tactic": 2
   },
   "QOU/BraidsAndKnots/MuPFullHeckeWeights.lean": {
-   "field-class": 1,
-   "field-tactic": 15
-  },
-  "QOU/BraidsAndKnots/MuPOpenWorldlineWOrder.lean": {
-   "field-class": 1,
-   "field-tactic": 5
-  },
-  "QOU/BraidsAndKnots/MuPProjectorInsertionWOrder.lean": {
-   "field-class": 1,
-   "field-tactic": 10
+   "field-tactic": 2
   },
   "QOU/BraidsAndKnots/MuonFigureEightFBorPoincareIdentities.lean": {
    "field-class": 1,
