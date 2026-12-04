@@ -19,9 +19,9 @@ At $q = 1$ it reduces to the ordinary covariant derivative. Coupling the Dirac o
 $$
   \mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^{2} + \psi^{\ast} \otimes \mathcal{D}_\nabla\psi \in \mathrm{End}_{\mathbf{C}}(A),
 $$
-where $\psi^{\ast} = \int_A \circ S(\psi)$ is the adjoint section. The Lagrangian exists and is unique once $\nabla$, $\psi$, $q$ and $\xi$ are chosen. The [categorical action](#def:categorical-action) is its trace,
+where $\psi^{\ast} \colon A \to \mathbf{1}$, $\psi^{\ast}(a) = \int_A S(\psi)\,a$, is the adjoint section. The Lagrangian exists and is unique once $\nabla$, $\psi$, $q$ and $\xi$ are chosen. Its trace is a [categorical action](#def:categorical-action),
 $$
-  \mathfrak{S}_q = \mathrm{tr}(\mathcal{L}_q),
+  \mathrm{tr}(\mathcal{L}_q) \in R,
 $$
 and every categorical action arises in this way, as the trace of a single Lagrangian endomorphism. The [canonical action](#prop:qou-canonical-action) adds one summand built from the Frobenius form, since no power of $\mathcal{D}_\nabla$ depends on $\int_A$ ([powers of the Dirac operator](#prop:dirac-power-expansion)):
 $$
