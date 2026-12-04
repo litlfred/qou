@@ -153,6 +153,8 @@ def main():
               [(x["2S"], x["2T"]) for x in r["allowed"]], "->", r["max_stab"], "sel 2T", r["selected_2T"], "| all-f sel", r["all_f_selected_2T"])
     print(json.dumps(summary, indent=1))
     json.dump({"schema": "probe/v1", "issue": 11207,
+               "q0Anchor": "independent",
+               "q0AnchorReason": "pure representation theory (SU(4) > SU(2)xSU(2) branching, stabilizers); q never enters",
                "preregistration": "docs/audits/2026-12-04-g5-isospin-stabilizer-preregistration.md",
                "arithmetic": "sympy exact (Schur bialternant, integer multiplicities)",
                "summary": summary, "isobars": out},
