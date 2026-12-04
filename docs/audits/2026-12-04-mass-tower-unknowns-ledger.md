@@ -134,7 +134,7 @@ def:mass-identity is a Markov invariant, so it reads only the oriented link clas
 σ₁² (meson) and σ₁σ₂σ₁ (electron) both close to the positive Hopf link, so both
 masses are [4]/q³.
 
-What separates the two words (computed by hand, to be put in Lean):
+What separates the two words (Lean, sorry-free, `QOU/Observations/MesonElectronSeparatingInvariants.lean`, checked with Lean 4.24.0 by kernel evaluation):
 
 | Word | strands | components (strands) | winding around the braid axis | writhe | lk |
 |---|---|---|---|---|---|
