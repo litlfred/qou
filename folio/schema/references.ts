@@ -738,6 +738,11 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Edge 1978 ─────────────────────────────────────────────────
   { id: "edge1978" },
+  { id: "brieskorn1970" },
+  { id: "slodowy1980" },
+  { id: "shcherbak1988" },
+  { id: "yang2015icosahedron" },
+  { id: "caradot2018" },
 
   // ── Seiberg and Witten 1994 ───────────────────────────────────
   { id: "seiberg1994" },
