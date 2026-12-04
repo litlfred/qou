@@ -20,8 +20,8 @@
 use std::time::Instant;
 use std::collections::HashMap;
 
-const VOL_FIGURE_EIGHT: f64 = qou_named_inputs::VOL_4_1_15DP;
-const MASS_RATIO_MU_E: f64 = 206.7682830;
+const VOL_FIGURE_EIGHT: f64 = 2.029883212819307;
+const MASS_RATIO_MU_E: f64 = 206.7682827; // CODATA 2022, allascii.txt "muon-electron mass ratio" (was the 2018 value 206.7682830)
 
 fn compute_q0() -> f64 {
     let hbar_q = (VOL_FIGURE_EIGHT / MASS_RATIO_MU_E).sqrt();
@@ -356,7 +356,7 @@ fn main() {
         let binding = phi_ref - phi_mol;
         let e_ev = binding * e_mol;
 
-        let marker = if (e_ev - qou_named_inputs::D0_H2_EV).abs() < 0.5 { " <--" } else { "" };
+        let marker = if (e_ev - 4.478).abs() < 0.5 { " <--" } else { "" };
         eprintln!("  {:>4} {:>12.6} {:>12.6} {:>10.4}{}",
             k, phi_mol, binding, e_ev, marker);
 
