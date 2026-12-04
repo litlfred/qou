@@ -540,7 +540,7 @@ end ExpGroupLike
 
 section Subst
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 /-- Two `K`-algebra maps out of `K ⊗ ℚ⟨X, Y⟩` congruent modulo `FF2K m` on `X` and `Y` are
 congruent modulo `FF2K m` everywhere. -/
@@ -760,7 +760,7 @@ end Subst
 
 section GroupLikeInduction
 
-variable {K : Type*} [Field K] [Algebra ℚ K] {N d : ℕ}
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N d : ℕ}
 
 /-- **The induction step of gap B1, with `hprim` derived from group-likeness.** If the
 `K`-associator `1 ⊗ Φ + z` is group-like modulo `FF2K N` (`GLK`), then there is a rational
