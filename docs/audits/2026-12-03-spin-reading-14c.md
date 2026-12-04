@@ -74,3 +74,11 @@ Owner card answer (2026-12-03 ~22:41Z): *"Record the negative (default)"*. The s
 here as a negative reading. The letter stays V(2)³ read on flavour, and gap A stays open: it needs a bond
 letter with an exchange at order h⁰. The spatial p-shell test (option B) was not run and is kept as an
 alternative in a bean.
+
+## 5. Amendment (2026-12-04): p-shell test
+
+Option B was run (bean `qou-1n5o`, issue #11181): [`2026-12-04-pshell-exchange-sign.md`](2026-12-04-pshell-exchange-sign.md).
+In a 0p shell with full antisymmetry the spin reading gives ⁶Li (L, S, T) = (0, 1, 0), ⁸Be (0, 0, 0),
+¹⁴N (0, 1, 0) and ¹⁴C (0, 0, 1), and T = |T_z| with S ≤ 1 for every A = 5 to 16. The A ≥ 6 spin failure in §2
+was an artefact of the site model. The size is unchanged (¹⁴N T = 1 − T = 0 gap 0.019 MeV, 122 times short),
+so gap A stays open. The ruling in §4 is not changed by this amendment.
