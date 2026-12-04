@@ -36,4 +36,10 @@ big = [o for o in out if o[0] >= 16]
 X = [mp.mpf(a)**(-mp.mpf(1)/3) for a, _, _ in big]; Y = [(B-b6)/a for a, B, b6 in big]
 n = len(X); sx, sy = mp.fsum(X), mp.fsum(Y); sxx = mp.fsum(t*t for t in X); sxy = mp.fsum(a*b for a, b in zip(X, Y))
 sl = (n*sxy-sx*sy)/(n*sxx-sx*sx); res["resid_mV"] = mp.nstr((sy-sl*sx)/n, 5); res["resid_mS"] = mp.nstr(-sl, 5)
-json.dump({"probe": "w6_reading", "beans": ["qou-brng", "qou-h1e0"], "data": res}, open(os.path.join(HERE, "w6-reading.witness.json"), "w"), indent=2); print(json.dumps(res, indent=2))
+from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
+_w = {"probe": "w6_reading", "beans": ["qou-brng", "qou-h1e0"], "data": res}
+_w.setdefault("scriptFile", os.path.basename(__file__))
+_WB.stamp_staleness_metadata(_w, script_path=__file__, q0_anchor="proton",
+                             q0_anchor_reason="reuses the base probe evaluator at q_at(85), the proton pin")
+atomic_write_json(os.path.join(HERE, "w6-reading.witness.json"), _w)
+print(json.dumps(res, indent=2))

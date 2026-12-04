@@ -61,6 +61,10 @@ res = {
     "bands": bands,
     "note": "Diagnostic shape measurement against AME2020 (comparison boundary). Not a fit that enters anything.",
 }
-json.dump({"probe": "extensive_term_contact", "beans": ["qou-brng", "qou-h1e0"], "q0_pin": "proton", "result": res},
-          open(os.path.join(HERE, "extensive-term-contact.witness.json"), "w"), indent=2)
-print(json.dumps(res, indent=2))
+from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
+_w = {"probe": "extensive_term_contact", "beans": ["qou-brng", "qou-h1e0"], "q0_pin": "proton", "result": res}
+_w.setdefault("scriptFile", os.path.basename(__file__))
+_WB.stamp_staleness_metadata(_w, script_path=__file__, q0_anchor="proton",
+                             q0_anchor_reason="evaluator built at q_at(85), the proton pin")
+atomic_write_json(os.path.join(HERE, "extensive-term-contact.witness.json"), _w)
+for _k, _v in res.items(): print(_k, _v)

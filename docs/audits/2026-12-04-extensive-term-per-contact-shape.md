@@ -29,12 +29,12 @@ Residual R = B_AME + E_C - B_strong.
 
 | reading | result |
 |---|---|
-| P1 capped edge term flat per nucleon (< 3 %) | **fails**: spread 6.6 % (isospin mix varies); still nearly flat |
-| P2 R tracks raw contacts E_raw better than A | **passes, weakly**: R^2 0.9849 vs 0.9813; w = 0.5663 MeV per contact |
-| P3 R/A = m_V - m_S A^(-1/3) with m_S > 0 | **passes**: m_V 3.86, m_S 6.82 MeV |
+| P1 capped edge term flat per nucleon (< 3 %) | **fails**: spread 6.8 % (isospin mix varies); still nearly flat |
+| P2 R tracks raw contacts E_raw better than A | **passes, weakly**: R^2 0.9801 vs 0.9790; w = 0.5775 MeV per contact |
+| P3 R/A = m_V - m_S A^(-1/3) with m_S > 0 | **passes**: m_V 3.98, m_S 7.16 MeV |
 
-Residual per raw contact, by band: 0.396 (A 16–40), 0.570 (41–100), 0.573
-(101–160), 0.567 (161–300) MeV. Above A = 40 it is constant to about 1 %.
+Residual per raw contact, by band: 0.396 (A 16–40), 0.585 (41–100), 0.583
+(101–160), 0.581 (161–300) MeV. Above A = 40 it is constant to about 1 %.
 
 **What this says.** Above A = 40 the missing binding is a fixed amount per
 nearest-neighbour contact, counted without the port cap. The production edge term
@@ -43,7 +43,7 @@ surface energy; the missing piece does not saturate and so carries its own surfa
 reduction (P3). The light band (A < 40) is the separate asymmetry/pairing problem
 already on `qou-o16c` and `qou-r6r0`.
 
-**Flagged, not adopted.** w / b_pair = 0.2486, close to 1/4, which is also the bulk
+**Flagged, not adopted.** w / b_pair = 0.2535, close to 1/4, which is also the bulk
 value of the port cap (3/12). Read literally, the missing term is a second copy of
 the bulk edge weight placed on every contact without saturating at the surface.
 Taking 1/4 from this number would be numerology; it is recorded so a derivation can
@@ -54,7 +54,7 @@ be checked against it.
 A spectral gap of the Doob-transformed W_lambda bond walk bounds how fast connected
 correlations decay with distance. That makes a connected series converge and be
 extensive, but it gives no sign and no size. It therefore cannot by itself supply
-the 0.57 MeV per contact; at most it would certify that a per-contact term is the
+the 0.58 MeV per contact; at most it would certify that a per-contact term is the
 leading connected piece. Scope (a): the lead does not close the deficit alone; it
 stays useful as the convergence half of a derivation.
 
@@ -64,7 +64,10 @@ A corpus weight per contact that is not consumed by the strand-pair port budget.
 The sl_3 web reading (`prop:ckm-web-port-cap-and-mode-sum`) caps *bonds* at 3 per
 nucleon; a contact that does not use a strand pair (an exchange or colour-singlet
 contact at the next order) is not limited by that cap. Deriving its weight from the
-web, without reading it off the 0.57, is the open step on `qou-brng`.
+web, without reading it off the 0.58, is the open step on `qou-brng`.
+
+> **Re-measured 2026-12-04 15:15Z after merging main's F1 fold ordering (PR 11289).** All
+> numbers below are post-F1; the W6 heavy-band prediction moved from a narrow fail to a pass.
 
 ## Reading W6: bonds on the 6-port budget (preregistered addendum, 13:25Z)
 
@@ -80,20 +83,20 @@ per nucleon; the 6-port budget would allow 3.
 
 W6 puts edges on the 6-port budget, `cap_edge = min(1, 6/d)`, and leaves faces,
 tetrahedra and hinges on the 3-pair caps. Probe `w6_reading_probe.py`, witness
-`w6-reading.witness.json` (2542 rows).
+`w6-reading.witness.json` (2548 rows).
 
 | | production | W6 |
 |---|---|---|
-| mean abs error | 30.1 % (these 2542 rows) | 8.1 % |
+| mean abs error | 30.8 % (these 2548 rows) | 7.3 % (median 5.2 %; 2229 within 10 %) |
 | A <= 16 signed | +17.3 % | +49.4 % |
-| 17–56 | −21 % | +12.9 % |
-| 57–150 | −29 % | +6.7 % |
-| > 150 | −34 % | +5.3 % |
+| 17–56 | −21.5 % | +12.9 % |
+| 57–150 | −29.6 % | +5.8 % |
+| > 150 | −34.4 % | +4.2 % |
 
-Predictions: W6a (heavy within ±5 %) **fails narrowly** (+5.3 %); W6b (light band no
+Predictions: W6a (heavy within ±5 %) **holds** (+4.2 %; it failed narrowly at +5.3 % before main's F1 fold ordering); W6b (light band no
 better) holds, much worse; W6c (residual keeps a positive surface coefficient) holds,
-m_S 4.67, m_V 0.42 MeV. So W6 supplies the volume part of the deficit almost exactly
-(residual volume 0.42 MeV per nucleon, against 3.86 before) and overbinds the surface,
+m_S 5.09, m_V 0.58 MeV. So W6 supplies the volume part of the deficit almost exactly
+(residual volume 0.58 MeV per nucleon, against 3.98 before) and overbinds the surface,
 because the 6-port cap still saturates per nucleon and cannot reproduce the unsaturated
 shape found above. W6 is a reading of the proposition, not a derivation that a bond
 draws one fundamental port rather than a strand pair; that rule is the open step.
@@ -101,6 +104,6 @@ Nothing is wired.
 
 **Where W6's light-band overbinding sits.** Split by |N − Z|: A <= 16 is +11.8 % for
 |N − Z| <= 1 (22 rows) and +66.2 % for |N − Z| >= 2 (49 rows); 17–56 is +9.4 % / +13.7 %;
-57–150 is +7.8 % / +6.6 %; A > 150 (all |N − Z| >= 2) +5.3 %. So the +49 % is mostly the
+57–150 is +7.3 % / +5.8 %; A > 150 (all |N − Z| >= 2) +4.2 %. So the +49 % is mostly the
 missing asymmetry energy in neutron- or proton-rich light nuclei (bean `qou-o16c`, PR #11229),
 on top of a uniform +5 % to +12 % overbinding.

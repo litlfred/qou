@@ -181,7 +181,7 @@ Evaluating the 3D $\Lambda_{\mathrm{FCC}}$ simplicial complex (`prop:tetrahedral
 | Very High-$A$ ($\ge 151$) | `1067` | `5.51%` | `4.90%` / `4.78%` (`1042/1067` $\le 10\%$) | `11.76%` / `11.83%` (`303/1067` $\le 10\%$) | `4.78e+13` | `8.216` vs `7.844` |
 | **All Table-3.2b ($A \ge 2$)** | `2542` | `5.51%` | `4.48%` / `3.61%` (`2452/2542` $\le 10\%$) | `7.60%` / `5.74%` (`1709/2542` $\le 10\%$) | `3.61e+13` | `8.136` vs `8.064` |
 | **All AME2020 Measured ($A \ge 2$, incl. ${}^3\mathrm{He}, {}^4\mathrm{He}$)** | `2548` | `5.61%` | `5.04%` / `3.61%` (`2453/2548` $\le 10\%$) | **`8.15%` / `5.76%`** (**`1710/2548`** $\le 10\%$) | `5.76e+13` | **[Conditional](folio/quantum-observable-universe/notation/glossary-estimate-status.md)** |
-| W6 reading: bonds on one fundamental port, $\mathrm{cap}=\min(1, 6/\deg)$ (all $A \ge 2$) | `2548` | — | — | `8.13%` / `6.03%` (`2218/2548` $\le 10\%$; signed `+49.4%` $A \le 16$, `+5.3%` $A > 150$) | `6.03e+13` | **[Conditional](folio/quantum-observable-universe/notation/glossary-estimate-status.md)** |
+| W6 reading: bonds on one fundamental port, $\mathrm{cap}=\min(1, 6/\deg)$ (all $A \ge 2$) | `2548` | — | — | `7.30%` / `5.21%` (`2229/2548` $\le 10\%$; signed `+49.4%` $A \le 16$, `+4.2%` $A > 150$) | `5.21e+13` | **[Conditional](folio/quantum-observable-universe/notation/glossary-estimate-status.md)** |
 
 | Nuclide $(Z, N, A)$ | $(E, F, T, H, \beta_1)$ | Mass table $B_{\mathrm{pred}}/B_{\mathrm{AME}}$ (`Err`) | 3D $\beta$-Gap $B$ (MeV) [`Err`] | 3D Casimir $B$ (MeV) [`Err`] | $B_{\mathrm{AME}}$ (MeV) | Unit-Free $B_{3\mathrm{D}}^{(\beta)}/B_{3\mathrm{D}}^{(\beta)}({}^2\mathrm{H})$ vs `AME` |
 |---|---|---:|---:|---:|---:|---:|
@@ -455,7 +455,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 | [`computations/obs/collision_and_network_predictions_scorecard.witness.json`](computations/obs/collision_and_network_predictions_scorecard.witness.json) | `f31c5fc8cc49` | `allPassed: true` | §2, §3.7a–c |
 | [`computations/probes/high-energy-folding-rebound.witness.json`](computations/probes/high-energy-folding-rebound.witness.json) | `7f8d4f4ca330` | `allPassed: true` | §2, §3.7b |
 | [`computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json`](computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json) | `cd87441fdcd2` | `allPassed: true` | §2, §3.2c, §3.4b, §3.5b, §3.7a, §4, §5.1 |
-| [`computations/probes/extensive_term_contact/w6-reading.witness.json`](computations/probes/extensive_term_contact/w6-reading.witness.json) | `d4fe20a9f09d` | Audit witness (`verified`) | §3.2c (W6 row, conditional) |
+| [`computations/probes/extensive_term_contact/w6-reading.witness.json`](computations/probes/extensive_term_contact/w6-reading.witness.json) | `dba060e32608` | Audit witness (`verified`) | §3.2c (W6 row, conditional) |
 | [`computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json`](computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json) | `8f6a1c1e026f` | `allPassed: true` | §3.7c |
 | [`computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json`](computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json) | `cc15005acd30` | `allPassed: true` | §3.5b, §4 |
 | [`computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json`](computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json) | `827e32ccb859` | `allPassed: true` | §3.5a, §4 |
