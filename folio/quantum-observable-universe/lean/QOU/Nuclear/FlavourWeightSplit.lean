@@ -65,18 +65,23 @@ open Matrix
 open QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
-section Generic
+section Defs
 
-variable {R : Type*} [Field R]
+/-! The trace components are defined over any commutative ring, with `q⁻¹` and `x / y` read as
+`Ring.inverse q` and `x * Ring.inverse y`. Over a field these are `q⁻¹` and `x / y`
+(`qd2_eq`, `epsP_eq`, `epsN_eq` below); the theorems are stated over a field. -/
+
+variable {R : Type*} [CommRing R]
 
 /-- The quantum dimension `[2]_q = q + q⁻¹` of one strand. -/
-def qd2 (q : R) : R := q + q⁻¹
+def qd2 (q : R) : R := q + Ring.inverse q
 
 /-- Proton (`T³ = +½`) component of the convention-D trace: `K^{⊗3}` acts by `q`. -/
-def epsP (q : R) (M : Matrix (Fin 3) (Fin 3) R) : R := q * trace M / qd2 q ^ 3
+def epsP (q : R) (M : Matrix (Fin 3) (Fin 3) R) : R := q * trace M * Ring.inverse (qd2 q ^ 3)
 
 /-- Neutron (`T³ = −½`) component of the convention-D trace: `K^{⊗3}` acts by `q⁻¹`. -/
-def epsN (q : R) (M : Matrix (Fin 3) (Fin 3) R) : R := q⁻¹ * trace M / qd2 q ^ 3
+def epsN (q : R) (M : Matrix (Fin 3) (Fin 3) R) : R :=
+  Ring.inverse q * trace M * Ring.inverse (qd2 q ^ 3)
 
 /-- The flavour functional on the γγ base: `ε_n(V³) − ε_p(V³)`. -/
 def epsFlavourV3 (q : R) : R := epsN q (borromeanV3B q) - epsP q (borromeanV3A q)
@@ -84,11 +89,28 @@ def epsFlavourV3 (q : R) : R := epsN q (borromeanV3B q) - epsP q (borromeanV3A q
 /-- The palindromic polynomial in `tr(V³) = −P(q)/q⁶`. -/
 def polyP (q : R) : R := q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1
 
+end Defs
+
+section Generic
+
+variable {R : Type*} [Field R]
+
+/-- Field form of `qd2`. -/
+theorem qd2_eq (q : R) : qd2 q = q + q⁻¹ := by simp [qd2]
+
+/-- Field form of `epsP`. -/
+theorem epsP_eq (q : R) (M : Matrix (Fin 3) (Fin 3) R) :
+    epsP q M = q * trace M / qd2 q ^ 3 := by simp [epsP, div_eq_mul_inv]
+
+/-- Field form of `epsN`. -/
+theorem epsN_eq (q : R) (M : Matrix (Fin 3) (Fin 3) R) :
+    epsN q M = q⁻¹ * trace M / qd2 q ^ 3 := by simp [epsN, div_eq_mul_inv]
+
 /-- The closed form of `ε_flavour(V³)`. -/
 def fV3 (q : R) : R := (q ^ 2 - 1) * polyP q / (q ^ 4 * (q ^ 2 + 1) ^ 3)
 
 theorem qd2_ne_zero (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : qd2 q ≠ 0 := by
-  unfold qd2
+  simp only [qd2_eq]
   intro h
   apply hq2
   have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
@@ -97,7 +119,8 @@ theorem qd2_ne_zero (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : qd2 q ≠ 0
 /-- **The flavour functional on `V³`, closed form.** -/
 theorem epsFlavour_V3_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     epsFlavourV3 q = fV3 q := by
-  unfold epsFlavourV3 epsN epsP fV3 polyP qd2
+  unfold epsFlavourV3 fV3 polyP
+  simp only [epsN_eq, epsP_eq, qd2_eq]
   rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq]
   have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp; try ring
   rw [e2]
@@ -109,7 +132,7 @@ theorem epsFlavour_V3_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
 theorem epsP_bar_eq_epsN (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     epsP q⁻¹ (borromeanV3A q⁻¹) = epsN q (borromeanV3B q) := by
   have hqi : q⁻¹ ≠ 0 := inv_ne_zero hq
-  unfold epsP epsN qd2
+  simp only [epsP_eq, epsN_eq, qd2_eq]
   rw [trace_borromeanV3A q⁻¹ hqi, trace_borromeanV3B q hq, inv_inv]
   have e1 : q⁻¹ + q = (q ^ 2 + 1) / q := by field_simp; try ring
   have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp; try ring

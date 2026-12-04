@@ -72,7 +72,8 @@ def fClosed (q : R) : R :=
 
 theorem fOneSided_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     fOneSided q = fClosed q := by
-  unfold fOneSided leptonFactor epsN epsP fClosed polyS polyP qd2
+  unfold fOneSided leptonFactor fClosed polyS polyP
+  simp only [epsN_eq, epsP_eq, qd2_eq]
   rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq]
   have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp; try ring
   rw [e2]

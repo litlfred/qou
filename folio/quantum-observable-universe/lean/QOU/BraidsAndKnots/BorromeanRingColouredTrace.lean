@@ -318,7 +318,7 @@ theorem sum_tauN_eq_epsN (q : R) (M : Matrix (Fin 3) (Fin 3) R) :
 
 theorem epsP_V3_eq_qsq_mul_epsN_V3 (q : R) (hq : q ≠ 0) :
     epsP q (borromeanV3A q) = q ^ 2 * epsN q (borromeanV3B q) := by
-  unfold epsP epsN
+  simp only [epsP_eq, epsN_eq]
   rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq]
   field_simp
 

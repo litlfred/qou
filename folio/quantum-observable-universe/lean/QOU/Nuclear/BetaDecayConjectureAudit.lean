@@ -26,6 +26,8 @@ No measured value enters any statement below.
 -- Ref: [leitner2026] docs/audits/2026-12-04-beta-decay-conjecture-tests.md
 -/
 
+noncomputable section
+
 namespace QOU.Nuclear.BetaDecayConjectureAudit
 
 open QOU.Nuclear.NineStrandBetaAmplitude
