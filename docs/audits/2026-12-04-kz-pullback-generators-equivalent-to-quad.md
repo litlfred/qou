@@ -75,3 +75,35 @@ proved KZ braid representation `kzBraidRep` through a representation `A → End(
 the equivalence recorded, or retire it to `fsh-guts` is put to the owner in the project thread. If
 nothing is decided, the class stays as it is, with the three theorems above documenting what it
 says.
+
+## 5. Owner ruling and the strengthened class (2026-12-04)
+
+The owner chose **strengthen** (card ~00:57Z; recorded in `docs/coordination/owner-rulings.md`).
+The new class is
+[`QOU/Transcendental/MassTheory/KZPullbackGeneratorsKZ.lean`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZPullbackGeneratorsKZ.lean):
+
+    class KZPullbackGeneratorsKZ (T : MarkovTrace R A) (φ : A →+* End(V^{⊗3})) (ι : Fin 2 → ℕ) (c : ℂ) (t : ℝ)
+      conj_kz : ∀ j, ∃ u, φ (T.g (ι j)) = u · kzGen3 c t j · u⁻¹
+
+where `kzGen3 c t j = kzHeckeRep 2 c t (σ_j) = e^{2πiκc} θ_κ(σ_j)` is the corpus's KZ monodromy
+generator on `V^{⊗3}`, `V = ℂ²`, at coupling `κ(t) = t/(2πi)`, `q = e^t` (`kzGen3_eq`, by
+`kzHeckeRep_σ`). It lives on the transcendental side because `kzBraidRep` is analytic.
+
+Derived, sorry-free (axioms `propext, Classical.choice, Quot.sound`):
+
+| Declaration | Statement |
+|---|---|
+| `kzGen3_quad` | `K_j² = (q − q⁻¹)K_j + 1`, `q = e^t` |
+| `kzGen3_braid` | `K₀K₁K₀ = K₁K₀K₁` |
+| `image_quad` | under the class, each `φ (T.g (ι j))` satisfies the same quadratic |
+| `image_braid_of_common` | with one conjugator for both generators (option C) the images braid |
+
+Unlike the old class, this one is not discharged by an arbitrary Hecke tower: `φ` must send each
+generator to a conjugate of the specific KZ matrix. It is inhabited by the KZ tower itself, so the
+open content is which tower and which `φ`: no instance is given for the substrate, and building a
+framework connection that realises `φ` remains bean `qou-d0qq`. The old class is kept, with its
+equivalence to the quadratic recorded.
+
+Verification: the 200-module import cone of the new file was compiled from source with
+`scripts/lean-direct-cone.sh` (199 ok or up to date), then the file with
+`lean -DautoImplicit=false -s 65536`, exit 0.

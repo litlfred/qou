@@ -104,3 +104,14 @@ The forced flavour cell is 2E₀ ln q₀ = 0.882 MeV per flipped strand; the two
 
     PYTHONPATH=computations:tools/qou-substrate/python \
       python3 -u computations/probes/coulomb_same_lattice_radius/coulomb_same_lattice_radius_probe.py
+
+## 5. Lean (added 2026-12-04, owner card "Both, counting identity first")
+
+[`QOU/Nuclear/TwoBodyIsovectorCount.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/TwoBodyIsovectorCount.lean),
+generic `[CommRing R]`, lean-direct `-DautoImplicit=false -s 65536` exit 0, `#print axioms`: propext,
+Classical.choice, Quot.sound (no `sorryAx`):
+- `sum_pairs_lt`: `Σ_{a<b} (t a + t b) = (n − 1)·Σ_a t a` for any `n`.
+- `sum_pairs_lt_three`: at three strands the pair sum is exactly `2·Σ_a t a`.
+
+This proves the counting behind ×2, nothing more. That the n − p strong part *is* a two-body term
+stays a Reading; no class and no row are added.

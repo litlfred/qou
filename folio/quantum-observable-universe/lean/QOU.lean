@@ -1988,6 +1988,7 @@ import QOU.MassTheory.YangMillsVacuumFlat
 import QOU.MassTheory.InfinitesimalPureBraid
 import QOU.MassTheory.LagrangianKZIdentification
 import QOU.MassTheory.KZPullbackHypothesis
+import QOU.Transcendental.MassTheory.KZPullbackGeneratorsKZ
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands
 import QOU.MassTheory.LagrangianKZInputs
 import QOU.MassTheory.TripleCollisionResidueConstant

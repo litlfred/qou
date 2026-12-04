@@ -153,7 +153,9 @@ the class is **equivalent** to the Hecke quadratic on every generator (`iff_quad
 (`of_heckeMonodromy`), and the rank-one Laurent model `HeckeMonodromy.LaurentModel.tower` inhabits
 it (`laurentModel`). The open mathematical content named in the module docstring, that the
 substrate connection *is* the pulled-back `𝔰𝔩₂` KZ connection, is therefore **not encoded** in this
-type. These are statements about the class, not an instance for the substrate tower. -/
+type. These are statements about the class, not an instance for the substrate tower. The
+strengthened class that names the KZ monodromy generators is
+`QOU.Mass.KZPullbackKZ.KZPullbackGeneratorsKZ` (owner ruling 2026-12-04). -/
 
 /-- **The class is equivalent to the Hecke quadratic on every generator.** -/
 theorem iff_quad :
