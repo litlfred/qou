@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-04T16:08:50.388200+00:00",
-  "commitSha": "d7df75a62eb880f83e52b3f385c3f0969c082c90",
+  "computedAt": "2026-12-04T17:23:37.587919+00:00",
+  "commitSha": "f6687a4fd098e674ec5f0c1e154e6a758e68f93d",
   "assertions": [
     {
       "name": "prediction_P15",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "shell-coulomb-attribution-kruppa-radius",
   "scriptFile": "kruppa_radius_probe.py",
-  "scriptHash": "bb53c1c8c963",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "ac91951a8aa2",
+  "scriptCommitSha": "3b1a1646b640f0afb6bc8dc6120ad5e1405d78f3",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -110,5 +110,7 @@
       "rms_light_after": "9.98225551711",
       "dB_Pb208": "17.7405698371"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

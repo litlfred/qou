@@ -47,7 +47,7 @@ def cum(t):
     return n0, n1
 
 
-def box_levels(A, r0, C, free):
+def box_levels(A, r0, C, free, rng=None):
     """(energies, degeneracies) of all box levels with l <= LMAX, 40 radial states each."""
     R = r0 * A ** (1.0 / 3.0)
     Rb = R + 8 * F.LAM
@@ -60,7 +60,8 @@ def box_levels(A, r0, C, free):
         rho = 3.0 / (4.0 * math.pi * r0 ** 3)
         kF = (3.0 * math.pi ** 2 * rho / 2.0) ** (1.0 / 3.0)
         V0 = F.HB2M * kF ** 2 / 2.0 + SBAR[A]
-        V = -V0 * F.fold_shape(r, R) / F.fold_shape(np.array([0.0]), R)[0]
+        rng = F.LAM if rng is None else rng
+        V = -V0 * F.fold_shape(r, R, rng) / F.fold_shape(np.array([0.0]), R, rng)[0]
     hw = float(P.hbar_omega(A))
     es, ds = [], []
     for l in range(LMAX + 1):
@@ -113,12 +114,12 @@ def kruppa_dE(lv, lv0, npart, gamma):
 SBAR = {}
 
 
-def run(rows, rt, r0, C):
+def run(rows, rt, r0, C, rng=None):
     cache = {}
 
     def dE(A, n):
         if A not in cache:
-            cache[A] = (box_levels(A, r0, C, False), box_levels(A, r0, 0, True))
+            cache[A] = (box_levels(A, r0, C, False, rng), box_levels(A, r0, 0, True))
         g = 1.2 * float(P.hbar_omega(A))
         return kruppa_dE(cache[A][0], cache[A][1], n, g)
 
@@ -133,7 +134,7 @@ def run(rows, rt, r0, C):
     hv = [i for i, r in enumerate(rows) if r["A"] > 40]
     lt = [i for i, r in enumerate(rows) if r["A"] <= 40]
     hw208 = float(P.hbar_omega(208))
-    lv208 = cache.get(208) or (box_levels(208, r0, C, False), box_levels(208, r0, 0, True))
+    lv208 = cache.get(208) or (box_levels(208, r0, C, False, rng), box_levels(208, r0, 0, True))
     pb = [i for i, r in enumerate(rows) if r["Z"] == 82 and r["N"] == 126]
     return dict(
         dE_magic_A208_hw={n: mp.mpf(repr(float(kruppa_dE(lv208[0], lv208[1], n, 1.2 * hw208)[0] / hw208)))

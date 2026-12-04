@@ -131,3 +131,37 @@ D11b uses a fitted radius and is a Reading.**
   shorter range. Open: does the bond range per crossing strand shrink with the number of
   strands crossing (`strands_compose`: k strands give range λ̄_π/k), and is k = 2 forced at the
   surface? That would give 0.71 fm without a fit. Not tested here.
+
+## D12. Surface range λ̄_π/2 from production's strand-pair bond rule
+
+Preregistered (addendum D12, written after D11; disclosure there). Production bonds use one
+conjugate strand pair (p = 2, `portCap_two_eq_cap3Strand`). Under the owner-ruled
+`CrossingStrandBondRangeHypothesis` (PR #11342, merged), `strands_compose` gives a two-strand bond
+the range λ̄_π/2 = 0.707 fm. No constant is chosen. Probe `two_strand_range_probe.py`, witness
+`shell-coulomb-attribution-two-strand-range.witness.json`; Kruppa smoothing, corpus C, depth
+rule as D11.
+
+| case | r₀ (fm) | δE at 28, 40, 50, 82, 126 (ħω, A = 208) | bound levels A = 208 | heavy RMS | light RMS | ²⁰⁸Pb δB |
+|---|---|---|---|---|---|---|
+| D12a production | 1.414 | **−0.13, +0.09, −0.56, −1.06, −0.96** | 126 | 12.68 → 14.81 | 9.37 → 9.26 | +10.2 MeV |
+| D12b corpus FCC | 1.172 | +0.19, −0.37, −0.21, −0.76, −1.27 | 112 | 12.68 → 14.23 | 9.37 → 10.41 | +10.2 MeV |
+
+- **Surface thickness 2.31 fm** at A = 208, against Hofstadter's 2.3 fm and the Woods–Saxon
+  2.4 fm. No fit: it follows from the ruled bond range and the production p = 2 rule.
+- **D12a gives the spin-orbit magic pattern at A = 208:** 28, 50, 82 and 126 are all shell
+  minima and the oscillator closure 40 is not. No earlier case (D4–D11) did this without a
+  scanned constant. This was *not* a preregistered prediction for D12a (P19 was stated for
+  D12b), so it is reported as observed. The well also binds exactly 126 levels at A = 208.
+- **P18 fails.** Adding the shell energy at coefficient 1 still raises the heavy RMS
+  (12.68 → 14.81 MeV). ²⁰⁸Pb gains 10.2 MeV against the 3.5–6.3 MeV magic underbinding found in
+  #11271, so the shell energy is about twice too large where it is right in sign. Candidate
+  reasons, untested: the depth rule (E_F at the production density), the Strutinsky width, or
+  shell structure already partly present in the layered F1 placement.
+- **P19 fails.** At the FCC radius 28 is not a minimum.
+
+Status: the shell *pattern* and the surface *thickness* come out of corpus objects at the
+production radius, Conditional on `CrossingStrandBondRangeHypothesis` and on the C premise of
+`RadialSpinOrbitReductionHypothesis`. The shell *energy* does not yet improve the binding table,
+so nothing is wired. Note (thread "Test the nuclear binding conjectures", PR #11366): if the
+port-cap rule in production changes (geometric mean → min), the baseline here moves and D9–D12
+should be rerun.
