@@ -2793,6 +2793,7 @@ import QOU.Nuclear.NeutronProtonIsospinTwoRowBridge
 import QOU.BraidsAndKnots.BlockMultiplicativityVFree
 import QOU.Nuclear.KirchhoffTellegenLightBinding
 import QOU.Nuclear.CKMWebPortCapAndModeSum
+import QOU.Nuclear.ConfinementBlockDecomposition
 import QOU.Nuclear.StrandRoutingMergeCount
 import QOU.Nuclear.StrandRoutingVertexBound
 import QOU.Nuclear.StrandRoutingReductionBound
