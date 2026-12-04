@@ -490,5 +490,30 @@ theorem mass3_electron (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
 
 end L10
 
+/-! ## N32: antiparticles are read at `q⁻¹` (named readout rule, conjecture class) -/
+
+section N32
+
+variable {K : Type*} [Field K]
+
+/-- **Named choice N32, the antiparticle readout** (conjecture class, no instance; owner tap
+2026-12-04 21:54Z). `matter` marks the particle words (the corpus words of N5, N9, N26, …).
+The observed mass `mObs` reads a particle word at `q` and its antiparticle (crossing reversal,
+`def:antiparticle`) at `q⁻¹`: crossing reversal is time reversal, and by L10 time reversal on
+the word is `q ↦ q⁻¹` on the value. -/
+class AntiparticleReadout (q : K) (matter : Word → Prop) (mObs : Word → K) : Prop where
+  particle : ∀ w, matter w → mObs w = mass3 q w
+  antiparticle : ∀ w, matter w → mObs (mirror w) = mass3 q⁻¹ (mirror w)
+
+/-- **Given N32, every antiparticle has its particle's mass** (by L10). -/
+theorem antiparticle_mass_eq (q : K) (hq : q ≠ 0) (matter : Word → Prop) (mObs : Word → K)
+    [AntiparticleReadout q matter mObs] (w : Word) (hw : matter w) :
+    mObs (mirror w) = mObs w := by
+  rw [AntiparticleReadout.antiparticle (q := q) (matter := matter) (mObs := mObs) w hw,
+    AntiparticleReadout.particle (q := q) (matter := matter) (mObs := mObs) w hw,
+    mass3_mirror q⁻¹ (inv_ne_zero hq), inv_inv]
+
+end N32
+
 end QOU.MassTheory.InvariantsBeyondMassTrace
 

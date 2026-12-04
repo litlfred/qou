@@ -260,3 +260,8 @@ formula behaves the same way for every `w` (probe).
    **Readout option (not adopted):** read an antiparticle at `q⁻¹`, i.e.
    `m_obs(β̄) := m(β̄)(q⁻¹) = m(β)(q)`. Then particle and antiparticle masses are equal by L10, no
    matter value moves, and q₀ is unchanged. This changes how masses are read, so it is Carl's call.
+
+**Owner ruling (21:54Z).** *"Yes, antiparticles read at 1/q."* Applied as named choice N32: block
+`def:antiparticle-mass-readout`, Lean class `AntiparticleReadout` (no instance), and the theorem
+`antiparticle_mass_eq` (given N32, `m_obs(β̄) = m_obs(β)` for every matter word). Register 22 → 23
+active.

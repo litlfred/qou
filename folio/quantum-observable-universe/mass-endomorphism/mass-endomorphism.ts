@@ -45,6 +45,7 @@ export default chapter({
             "mass-identity",
             "labelled-mass-trace",
             "annular-particle-label",
+            "antiparticle-mass-readout",
             "mass-identity-exists",
             "mass-identity-unique",
             "mass-identity-unique-proof",
