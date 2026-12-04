@@ -2715,3 +2715,5 @@ import QOU.Transcendental.MassTheory.BernoulliInvExpSeries
 import QOU.Transcendental.MassTheory.BlochDefectJetAssembly
 import QOU.Transcendental.MassTheory.BlochDefectCalculus
 import QOU.Transcendental.MassTheory.BlochDefectCalculusInstance
+import QOU.Transcendental.MathlibExt.Polylog.Basic
+import QOU.Transcendental.MathlibExt.Polylog.DilogBridge
