@@ -2,6 +2,12 @@ import Mathlib.Algebra.Group.Subgroup.Basic
 import Mathlib.Algebra.Group.Pi.Lemmas
 import Mathlib.Tactic.Abel
 import Mathlib.Algebra.Group.Action.Defs
+import Mathlib.Algebra.Module.Rat
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Group.Units.Hom
+import Mathlib.Data.ZMod.Defs
 
 /-!
 # Quantum modular forms as functional equations modulo a submodule
@@ -37,6 +43,17 @@ Eichler–Shimura (`H¹_par(SL₂(ℤ), V_{k−2}) ≅ S_k ⊕ S̄_k`) and Manin
 classical instances of the bound; Bruggeman–Choie–Diamantis, *Holomorphic automorphic forms
 and cohomology* (Mem. AMS 1212, 2018), compute `H¹` for the larger modules relevant to
 quantum modular forms. Those are cited, not formalised here.
+
+**Finite levels carry no cohomology** (`isCoboundary_of_finite`, `quantumModular_finite`).
+When `G` is finite and `M` is a `ℚ`-vector space, every `V`-valued cocycle is the defect of
+the average `v = |G|⁻¹ Σ_γ h(γ) ∈ V`, so `H¹(G, V) = 0`. Then every quantum modular element
+modulo `V` is an invariant plus an element of `V`. In QOU this applies at each single level
+of the tower: the Galois group `(ℤ/N)ˣ` acting on functions on `N`-th roots of unity
+(`unitsZModAutFactor`), the bar involution `q ↦ q⁻¹` (a group of order 2), and any
+`SL₂(ℤ)` action that factors through `SL₂(ℤ/N)`, such as the TL modular data at level `k`.
+Nontrivial functional equations, and with them the cohomology that carries `L`-values,
+exist only on the whole tower (the inverse limit over levels, or `SL₂(ℤ)` itself acting on
+`ℙ¹(ℚ)`), never at a finite level.
 
 Everything is sorry-free, axiom-free and generic.
 -/
@@ -167,6 +184,50 @@ modular elements modulo slash-stable `V` give `V`-valued cocycles. -/
 theorem defect_mem_of_mem {V : AddSubgroup M} (hV : SlashStable S V) {v : M} (hv : v ∈ V)
     (γ : G) : defect S v γ ∈ V := V.sub_mem hv (hV γ v hv)
 
+/-! ## Finite levels: `H¹ = 0` over `ℚ` -/
+
+section Finite
+
+variable [Fintype G] [Module ℚ M]
+
+/-- **`H¹` of a finite group in a `ℚ`-vector space vanishes.** If `h` is a cocycle with values
+in a slash-stable `ℚ`-subspace `V`, then `h` is the defect of the average
+`v = |G|⁻¹ • Σ_γ h(γ)`, which lies in `V`. Proof: `v − v|δ = |G|⁻¹ Σ_γ (h(γ) − h(γ)|δ)
+= |G|⁻¹ Σ_γ (h(δ) − h(γδ) + h(γ)) = h(δ)`, reindexing `γ ↦ γδ`. -/
+theorem isCoboundary_of_finite (V : Submodule ℚ M) (h : G → M) (hc : IsCocycle S h)
+    (hV : ∀ γ, h γ ∈ V) : IsCoboundaryIn S V.toAddSubgroup h := by
+  refine ⟨(Fintype.card G : ℚ)⁻¹ • ∑ γ, h γ, ?_, fun δ => ?_⟩
+  · exact V.smul_mem _ (Submodule.sum_mem V fun γ _ => hV γ)
+  · have hcard : (Fintype.card G : ℚ) ≠ 0 := by
+      exact_mod_cast Fintype.card_ne_zero
+    have hsl : S.slash δ ((Fintype.card G : ℚ)⁻¹ • ∑ γ, h γ) =
+        (Fintype.card G : ℚ)⁻¹ • ∑ γ, S.slash δ (h γ) := by
+      rw [map_rat_smul, map_sum]
+    have hre : ∑ γ, h (γ * δ) = ∑ γ, h γ :=
+      Fintype.sum_equiv (Equiv.mulRight δ) _ _ (fun _ => rfl)
+    have key : ∑ γ, S.slash δ (h γ) = ∑ γ, h γ - (Fintype.card G : ℚ) • h δ := by
+      have : ∀ γ, S.slash δ (h γ) = h (γ * δ) - h δ := fun γ => by rw [hc γ δ]; abel
+      simp only [this, Finset.sum_sub_distrib, hre, Finset.sum_const, Finset.card_univ]
+      rw [← Nat.cast_smul_eq_nsmul ℚ]
+    simp only [defect, hsl, key, smul_sub, smul_smul, inv_mul_cancel₀ hcard, one_smul]
+    abel
+
+/-- **At a finite level every functional equation is trivial.** If `G` is finite, `M` is a
+`ℚ`-vector space and `V` any subspace, every `f` that is quantum modular modulo `V`
+is an invariant element plus an element of `V`. -/
+theorem quantumModular_finite (V : Submodule ℚ M) (f : M)
+    (hf : IsQuantumModular S V.toAddSubgroup f) :
+    ∃ m ∈ invariants S, ∃ v ∈ V, f = m + v := by
+  obtain ⟨v, hv, hdef⟩ := isCoboundary_of_finite S V (defect S f) (isCocycle_defect S f) hf
+  obtain ⟨m, hm, w, hw, he⟩ := (defect_sub_mem_coboundary_iff S V.toAddSubgroup f 0).1
+    ⟨v, hv, fun γ => by
+      have := hdef γ
+      simp only [defect, map_zero, sub_zero] at this ⊢
+      exact this⟩
+  exact ⟨m, hm, w, hw, by simpa using he⟩
+
+end Finite
+
 /-! ## The slash operator of an automorphy factor -/
 
 section AutFactor
@@ -201,6 +262,13 @@ def trivialAutFactor : AutFactor G X K where
   j _ _ := 1
   j_one _ := rfl
   j_mul _ _ _ := by simp
+
+/-- **The Galois level.** `(ℤ/N)ˣ ≅ Gal(ℚ(ζ_N)/ℚ)` acts on exponents `a ∈ ℤ/N` of
+`ζ_N^a` by multiplication, so functions `ℤ/N → K` are functions on the `N`-th roots of unity
+with their Galois action (`σ_u : ζ^a ↦ ζ^{ua}`), in weight `0`. By `quantumModular_finite`,
+Galois functional equations at one level are trivial over `ℚ`. -/
+def unitsZModAutFactor (N : ℕ) (K : Type*) [Field K] : AutFactor (ZMod N)ˣ (ZMod N) K :=
+  trivialAutFactor
 
 end AutFactor
 
