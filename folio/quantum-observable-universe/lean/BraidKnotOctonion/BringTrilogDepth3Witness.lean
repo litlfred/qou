@@ -45,7 +45,7 @@ History (bean 5e79 / T1): full de-abstraction record in
 
 namespace QOU.BraidKnot
 
-open QOU.Infra.Polylogarithm
+open Polylogarithm
 
 /-- **Bring trilog at $\zeta_5$ as depth-3 grouplike value** — §3b conjecture
     class carrying the archimedean components and the K = 5 distribution
