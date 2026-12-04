@@ -477,24 +477,34 @@ theorem rad_mul_left {n : ℕ} {x : TLFin K δ n} (hx : ∀ y, T.τ n (x * y) = 
 
 end MarkovDefs
 
-section Markov
+section MarkovRing
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
 
-theorem tau_jw (hε : δ * ε = 1) (n : ℕ) (hg : ∀ k ≤ n, qint δ (k + 1) ≠ 0)
+/-- `τ(p_n) = [n+2] ε^{n+1}` over a commutative ring, when each `[k+1]`, `k ≤ n`, is a unit. -/
+theorem tau_jw_of_isUnit (hε : δ * ε = 1) (n : ℕ) (hg : ∀ k ≤ n, IsUnit (qint δ (k + 1)))
     (hS : ∀ m ≤ n, JWSpec δ m) : T.τ n (jw δ n) = qint δ (n + 2) * ε ^ (n + 1) := by
   induction n with
   | zero => rw [jw, T.tr_one, qint_two, zero_add, pow_one, hε]
   | succ n ih =>
     have ih := ih (fun k hk => hg k (by omega)) (fun m hm => hS m (by omega))
     obtain ⟨-, -, hidem, -⟩ := hS n (by omega)
-    have h2 : qint δ (n + 2) ≠ 0 := hg (n + 1) le_rfl
-    have hc : qint δ (n + 1) / qint δ (n + 2) * qint δ (n + 2) = qint δ (n + 1) :=
-      div_mul_cancel₀ _ h2
+    have hc : qint δ (n + 1) * Ring.inverse (qint δ (n + 2)) * qint δ (n + 2) = qint δ (n + 1) := by
+      rw [mul_assoc, Ring.inverse_mul_cancel _ (hg (n + 1) le_rfl), mul_one]
     simp only [show n + 1 + 2 = n + 3 from rfl, show n + 1 + 1 = n + 2 from rfl]
-    rw [jw_succ, map_sub, map_smul, T.tr_incl, T.tr_comm, ← mul_assoc, ← map_mul, hidem,
+    rw [jw_succ_inverse, map_sub, map_smul, T.tr_incl, T.tr_comm, ← mul_assoc, ← map_mul, hidem,
       T.tr_markov, ih, smul_eq_mul, show qint δ (n + 3) = δ * qint δ (n + 2) - qint δ (n + 1) from rfl]
     linear_combination (-(ε * ε ^ (n + 1))) * hc + (-(qint δ (n + 2) * ε ^ (n + 1))) * hε
+
+end MarkovRing
+
+section Markov
+
+variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+
+theorem tau_jw (hε : δ * ε = 1) (n : ℕ) (hg : ∀ k ≤ n, qint δ (k + 1) ≠ 0)
+    (hS : ∀ m ≤ n, JWSpec δ m) : T.τ n (jw δ n) = qint δ (n + 2) * ε ^ (n + 1) :=
+  tau_jw_of_isUnit T hε n (fun k hk => (hg k hk).isUnit) hS
 
 theorem nondegenerate_zero : Nondegenerate T 0 := by
   intro x hx
