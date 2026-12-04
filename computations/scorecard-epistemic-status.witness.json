@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T16:31:31.938107+00:00",
-  "commitSha": "69ba1cbae84bdbe11238f1ab15757d970e9569dd",
+  "computedAt": "2026-12-04T17:12:40.320939+00:00",
+  "commitSha": "3b7f4fca483a57accdf3c87597792a8becc11967",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 2,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "172df414608c",
-  "scriptCommitSha": "89a6708b7b9ea261911b6a571ea5f48311bc7fc1",
+  "scriptHash": "3f0436b4d514",
+  "scriptCommitSha": "b94546d2a7499dd0ea48ca5c79e0278a4d3c9b4d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -428,7 +428,7 @@
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/NeutronOuterRadiativeCorrection.lean",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean",
         "basis_excerpt": "class OuterRadiativeDressingClass",
         "gloss": "free-neutron lifetime tau_n^{f_C} divided by (1 + delta_out), delta_out = (alpha/2pi) gbar the spectrum average of Sirlin's outer function with the model alpha and recoil endpoint (owner card 2026-12-04); the inner correction Delta_R^V and delta_RC^lambda are not included; conditional on OuterRadiativeDressingClass (no instance) and the tau_n^{f_C} classes"
       },
