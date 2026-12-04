@@ -63,7 +63,7 @@
 -/
 import Mathlib.Analysis.SpecialFunctions.Stirling
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Real Filter Stirling
 open scoped Topology Nat
@@ -282,4 +282,4 @@ theorem le_log_factorial_stirling_robbins {n : ℕ} (hn : n ≠ 0) :
   rw [hlog2pi]
   linarith
 
-end QOU.MathlibExt
+end MathlibExt

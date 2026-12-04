@@ -53,7 +53,7 @@ of the envelope step, not the envelope step.
 
 namespace QOU.QBeta.FiveTwoDeformedSaddle
 
-open QOU.MathlibExt
+open _root_.MathlibExt
 
 /-- `∂(curve)/∂x` at `(x, y)`. -/
 noncomputable def curveDx (x y : ℂ) : ℂ := y ^ 3 - 2 * x * y ^ 2 + (2 * x + 1) * y - 1

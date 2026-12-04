@@ -356,7 +356,7 @@ usable form" — which this header carried until 2026-08-09 — is out of date:
     it says exactly the display above with the `O(1/N)` made explicit:
     `log g_k = −(2N/π)Λ(θ) + log(2N sin θ) + (π/6N)cot θ + O(1/N²)`;
   * Laplace's method for the sum,
-    `QOU.MathlibExt.hasSum_gaussian_theta` and `…_tilt` — an EXACT Jacobi-theta
+    `MathlibExt.hasSum_gaussian_theta` and `…_tilt` — an EXACT Jacobi-theta
     identity for the Gaussian sum, so sum/integral `= 1 + O(e^{−π²/a})`.
 
 WHAT IS STILL ASSUMED, as of 2026-08-09, is `hτ` ONLY.  `hc` is now DERIVED,

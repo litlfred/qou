@@ -7,7 +7,7 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:em-coupling-form-b-additive",
-  title: "Additive Form-B assembly of the fine-structure constant",
+  title: "Form B: one-loop truncation of the two-loop fine-structure fixed point",
   lean: { ref: "qou:QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass" },
   tags: ["alpha-em"],
 });

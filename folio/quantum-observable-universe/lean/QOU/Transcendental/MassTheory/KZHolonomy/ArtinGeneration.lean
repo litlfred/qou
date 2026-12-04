@@ -35,7 +35,7 @@ set_option linter.unusedSectionVars false
 
 namespace QOU.Mass.KZHolonomy
 
-open Set CategoryTheory QOU.MathlibExt QOU.MathlibExt.Braid Metric
+open Set CategoryTheory QOU.MathlibExt _root_.MathlibExt QOU.MathlibExt.Braid Metric
 
 variable {m : ℕ}
 
@@ -289,7 +289,7 @@ theorem generic_path_mem (hm : 0 < m) {a b : confSet (m + 1)} (P : Path a b)
       (halfTurnGen m).arrows (FundamentalGroupoid.mk (baseOf a))
         (FundamentalGroupoid.mk (baseOf b)) := by
   have key := Subgroupoid.mem_of_locally
-    (QOU.MathlibExt.Subgroupoid.conjAnchor (halfTurnGen m) (fun x => FundamentalGroupoid.mk (baseOf x.as))
+    (MathlibExt.Subgroupoid.conjAnchor (halfTurnGen m) (fun x => FundamentalGroupoid.mk (baseOf x.as))
       (fun x => pathHom (anchorPath x.as)))
     (fun i : Equiv.Perm (Fin (m + 1)) × Fin m =>
       (Subtype.val ⁻¹' region i.1 i.2 : Set (confSet (m + 1))))
@@ -415,7 +415,7 @@ theorem artin_generation (hm : 0 < m)
     q ∈ (Subgroupoid.generated (halfTurnArrows m)).arrows _ _ := by
   refine Quotient.inductionOn q fun γ => ?_
   have key := Subgroupoid.mem_of_locally
-    (QOU.MathlibExt.Subgroupoid.conjAnchor (halfTurnGen m) (fun x => FundamentalGroupoid.mk (baseOf (hatC hm x.as)))
+    (MathlibExt.Subgroupoid.conjAnchor (halfTurnGen m) (fun x => FundamentalGroupoid.mk (baseOf (hatC hm x.as)))
       (fun x => anchor2 hm x.as))
     (fun c : confSet (m + 1) => (Subtype.val ⁻¹' ball (c : Fin (m + 1) → ℂ)
       (dC (c : Fin (m + 1) → ℂ) / 4) : Set (confSet (m + 1))))
