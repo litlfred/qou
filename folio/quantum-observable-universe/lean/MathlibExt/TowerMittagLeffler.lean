@@ -48,7 +48,7 @@ analytic.
 Sorry-free, generic, no analysis, no empirical input.
 -/
 
-namespace QOU.Infra.TowerML
+namespace TowerML
 
 section General
 
@@ -405,4 +405,4 @@ theorem bc_not_shift (p : ℤ) (hp : 3 ≤ p) :
 
 end TwoAdic
 
-end QOU.Infra.TowerML
+end TowerML

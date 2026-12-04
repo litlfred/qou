@@ -4,7 +4,7 @@ import Mathlib.Tactic
 /-!
 # The colour cubic is the elliptic curve `y² + xy + y = x³ − x − 2`
 
-The homogenised colour cubic `h₃(X, z, w) = 0` (`QOU.Mass.ColourCubicHomogeneous`) is a plane
+The homogenised colour cubic `h₃(X, z, w) = 0` (`ColourCubicHomogeneous`) is a plane
 cubic. This file gives an explicit birational map, with an explicit inverse, between it and the
 Weierstrass curve
 
@@ -52,7 +52,7 @@ Base ring §7c: `CommRing` identities, plus `Field` corollaries.
 
 namespace QOU.Mass.ColourCubicElliptic
 
-open QOU.Mass.ColourCubicHomogeneous
+open ColourCubicHomogeneous
 
 section Generic
 
