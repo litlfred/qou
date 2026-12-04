@@ -1,13 +1,13 @@
 {
   "engine": "mpmath 50 dps",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T16:46:06.865237+00:00",
-  "commitSha": "6a74ed586868d12d0bd0fc38d4b2253408c83504",
+  "computedAt": "2026-12-04T19:53:19.184134+00:00",
+  "commitSha": "3518da7256a6368a5d2cc45cd51fc4ffb9cef182",
   "assertions": [
     {
       "name": "a_kin_is_eps_F_over_3",
-      "computed": "11.6770861499",
-      "expected": "11.6770861499",
+      "computed": "8.02505340083",
+      "expected": "8.02505340083",
       "passed": true,
       "tolerance": "0",
       "source": "sym_energy_even with d = 8 eps_F/(3A)"
@@ -33,8 +33,8 @@
   "durationMs": 3,
   "computation": "pauli-ladder-conditional",
   "scriptFile": "pauli_ladder_conditional.py",
-  "scriptHash": "b52baa54e05c",
-  "scriptCommitSha": "bddc02d468bc504781d59b1d6302800c312b7a78",
+  "scriptHash": "a524ad0db5aa",
+  "scriptCommitSha": "89ddec6612ea07c56cb336e76e84e01991b2f12c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -44,9 +44,8 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -55,14 +54,14 @@
     ],
     "reproduce": "python3 -u computations/pauli_ladder_conditional.py"
   },
-  "description": "Production binding B_pred plus the Pauli-ladder occupation energy at the Fermi-gas spacing d = 8 eps_F/(3A) (FCC network density); Conditional on conj:pauli-ladder-fermi-spacing. Also the composite Q_beta- row on the production binding (owner tap 2026-12-04, qou-isow).",
+  "description": "Production binding B_pred plus the Pauli-ladder occupation energy at the Fermi-gas spacing d = 8 eps_F/(3A) (radius-law density); Conditional on conj:pauli-ladder-fermi-spacing. Also the composite Q_beta- row on the production binding (owner tap 2026-12-04, qou-isow).",
   "data": {
     "hypothesis": {
       "conjecture": "conj:pauli-ladder-fermi-spacing",
       "lean_class": "QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
       "derived_part": "ladder identities sym_energy_even, delta3_even_centre, delta3_odd_centre (PauliLadderSymmetry.lean)",
       "readings": [
-        "Fermi density of the FCC bond network: R = r0_FCC A^(1/3), r0_FCC = (3/(4 pi sqrt2))^(1/3) (3/2) lambda_pi (owner tap 2026-12-04)",
+        "radius law R = lambda_pi A^(1/3) (coulomb_energy.R0_FM)",
         "Fermi-gas level spacing d = 8 eps_F / (3A)"
       ],
       "no_fit": "no parameter fitted, scanned or chosen against data"
@@ -70,45 +69,44 @@
     "inputs": {
       "m_N_model_MeV": "938.690305867037",
       "lambda_pi_fm": "1.41381693076304",
-      "r0_fermi_fcc_fm": "1.17206015343023",
-      "eps_F_MeV": "35.0312584496374",
-      "a_kin_MeV": "11.6770861498791",
+      "eps_F_MeV": "24.0751602024836",
+      "a_kin_MeV": "8.02505340082786",
       "qbeta_free_neutron_model_MeV": "0.325433928734692"
     },
     "binding": {
       "count": 2542,
-      "production_mean_abs_pct": "30.366831",
-      "production_median_abs_pct": "31.77596",
-      "conditional_mean_abs_pct": "35.326166",
-      "conditional_median_abs_pct": "35.75841",
-      "conditional_within_10pct": 4,
-      "conditional_bound": 2540,
+      "production_mean_abs_pct": "30.005661",
+      "production_median_abs_pct": "31.653191",
+      "conditional_mean_abs_pct": "33.278691",
+      "conditional_median_abs_pct": "34.19693",
+      "conditional_within_10pct": 13,
+      "conditional_bound": 2541,
       "conditional_signed_mean_pct_by_band": {
-        "A_2_to_16": "-46.0552",
-        "A_17_to_56": "-27.3582",
-        "A_57_to_150": "-33.1372",
-        "A_151_plus": "-39.3363"
+        "A_2_to_16": "-31.1533",
+        "A_17_to_56": "-26.1481",
+        "A_57_to_150": "-31.6537",
+        "A_151_plus": "-37.2279"
       }
     },
     "composite_qbeta": {
       "count": 1009,
-      "production_mean_abs_pct": "610.74963",
-      "production_median_abs_pct": "166.77811",
-      "production_exothermic": 228,
+      "production_mean_abs_pct": "609.28957",
+      "production_median_abs_pct": "173.43493",
+      "production_exothermic": 273,
       "production_median_abs_pct_by_band": {
-        "A_2_to_16": "76.1704",
-        "A_17_to_56": "85.5266",
-        "A_57_to_150": "151.777",
-        "A_151_plus": "450.156"
+        "A_2_to_16": "73.285",
+        "A_17_to_56": "84.2995",
+        "A_57_to_150": "160.908",
+        "A_151_plus": "460.652"
       },
-      "conditional_mean_abs_pct": "199.08989",
-      "conditional_median_abs_pct": "47.139211",
-      "conditional_exothermic": 939,
+      "conditional_mean_abs_pct": "246.98892",
+      "conditional_median_abs_pct": "76.881696",
+      "conditional_exothermic": 721,
       "conditional_median_abs_pct_by_band": {
-        "A_2_to_16": "27.3445",
-        "A_17_to_56": "27.2956",
-        "A_57_to_150": "43.2577",
-        "A_151_plus": "88.6191"
+        "A_2_to_16": "25.5708",
+        "A_17_to_56": "38.6111",
+        "A_57_to_150": "59.0848",
+        "A_151_plus": "176.871"
       }
     }
   },

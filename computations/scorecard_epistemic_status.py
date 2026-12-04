@@ -98,9 +98,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # 2026-11-29: m_mu = m_e Vol(4_1)/hbar_q^2 is CAL-2, which the owner ruled a calibration
     # (#9952; level one excluded by MuonLevelRatio.level_one_ne_cal2). So the row is not Derived.
     "m_mu": ("Conditional", MUON_RELATION, "CAL-2 is a calibration (#9952)",
-             "conditional on CAL-2 (m_mu/m_e = Vol(4_1)/hbar_q^2, ruled a calibration, #9952) and on the "
-             "proton identity m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12 that fixes q0; the +211 ppb is that "
-             "identity's residual (the 12 would need to be 11.99955)"),
+             "conditional on the lepton relation m_mu/m_e = Vol(4_1)/hbar_q^2 (conj:muon-lepton-relation), "
+             "evaluated at the q0 fixed by the proton calibration m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12; "
+             "the +211 ppb is the gap between the two pins (the 12 would need to be 11.99955)"),
     "m_tau_over_m_e": ("Derived", KOIDE_FIBRE_PROP, "canonical module trace",
                        "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical "
                        "post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational "
@@ -123,12 +123,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "ruled_trace_2h": ("Conditional", BLFE, "tower factor ruled, not derived",
                        "gamma-gamma bond V(2)^3 picked by the cheapest-passing rule, not by the binding; "
                        "the tower E_0 factor is ruled, not derived; p = n in this cell, so flavour is not resolved"),
-    # Owner-thread card 2026-12-04 (taken on the standing rule): the bond premise P forces B3/B2 = 2, B4/B2 = 3
-    # (proved); the whole word (2.59, 4.26) and every closed web up to K4 (4.21-4.30) stay far from 3.81, 12.72.
-    "colour_fidelity_tower": ("Unclassified", COLOUR_FIDELITY, "adopted provisionally",
-                              "BACKUP, retired 2026-12-04: the bond premise P forces B3/B2 = 2, B4/B2 = 3 (proved, "
-                              "NuclearBindingConjectures.ColourFidelityBondPremise.ratios); the whole cluster word and "
-                              "every closed web through K4 give B4/B2 4.21-4.30 at K = 6 (AME 12.72); not scored"),
+    "colour_fidelity_tower": ("Conditional", COLOUR_FIDELITY, "adopted provisionally",
+                              "derived colour-fidelity tower, adopted provisionally; conditional on the bond premise P "
+                              "and on the provisional measure and vacuum choices; MeV unit is a measured anchor (Q_beta(n), "
+                              "the CAL-2 modulus; owner B-prime 2026-12-01), so only the chart-free ratios test the tower"),
     "hecke_1d_chain": ("Unclassified", MASS_TABLE, "Comprehensive mass/binding table",
                        "diagnostic 1D sorted-chain Q-CLT baseline; no corpus artefact classifies this row"),
     # 2026-12-04 owner (thread "Wire proven and conditional results into compute"): "wire up
@@ -144,29 +142,24 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                             "(ladderShift_isobar_diff); conditional on FermiSpacing and the production binding"),
     # 2026-12-04 (user "Pursue leads"; coordinator: W6 as Conditional): bonds draw one fundamental
     # port of the 6-port density web instead of a strand pair. Reading, not derived. Bean qou-brng.
-    # Owner card 2026-12-04 16:43Z "Retire W6 to a backup": W6 admits K5..K7 against the K4 = 4He
-    # strand-pair saturation (NuclearBindingConjectures.one_port_admits_seven). Shown as a flagged backup.
-    "binding_w6_fundamental_port": ("Unclassified", "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
+    "binding_w6_fundamental_port": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
                                     "class BondUsesOneFundamentalPort",
-                                    "BACKUP, retired 2026-12-04 (owner card): one fundamental port per bond, cap min(1, 6/deg); "
-                                    "contradicts the K4 strand-pair saturation; not scored"),
-    # Owner card 2026-12-04 16:46Z "Add it as a Conditional row" (KG req:math-sci-discipline#conditional-admission):
-    # production binding with every simplex on the MIN of its vertex caps (per-nucleon 3-port budget).
-    "binding_min_port_budget": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NuclearBindingConjectures.lean",
-                                "class PerNucleonPortBudget",
-                                "conditional on PerNucleonPortBudget (min of vertex caps on every simplex; each nucleon keeps "
-                                "its 3 strand-pair ports; no instance); more faithful to the colour-port count than the "
-                                "geometric mean, same error scale (mean ~44% vs 31%); no fitted parameter"),
+                                    "conditional on BondUsesOneFundamentalPort (one fundamental port per bond, cap min(1, 6/deg); "
+                                    "no instance); cells keep the strand-pair cap; light band overbinds (+49%), not derived"),
     "tetrahedral_3d_simplicial": ("Conditional", "computations/tetrahedral_3d_simplicial_binding.py",
                                   "zero fitted parameters",
                                   "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) "
                                   "and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral "
-                                  "electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0)"),
+                                  "electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0); "
+                                  "radial placement plus the folded-Yukawa shell term for A >= 16 (owner card "
+                                  "2026-12-04, 'Switch, as a Conditional row'; class ShellTerm, resting on the bond-range "
+                                  "and radial spin-orbit classes)"),
     "nuclear_rest_mass_3d": ("Conditional", "computations/mass_table_comprehensive.py",
                              "TetrahedralSimplicialEvaluator",
                              "composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured "
                              "AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and "
-                             "linear spectral measure (plus conditional constituent m_n)"),
+                             "linear spectral measure (plus conditional constituent m_n) and, for A >= 16, on the "
+                             "folded-Yukawa shell term (class ShellTerm)"),
     # Table 3.3a
     "charge_Q": ("Derived", U1, "c is NOT a free knob",
                  "Q = writhe/2 with the fixed coupling c = 1/2"),
@@ -177,18 +170,22 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # is expected false and not needed, since 2/(3pi) is derived from the tiling and
     # Gauss-Bonnet. What stays conditional is the additive form itself.
     "alpha_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
-                     "conditional on the additive form 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) "
-                     "(prop:em-coupling-bring-zero-mode; Delta_2 dropped). Its pieces are proved: 2/(3pi) "
-                     "from the tiling and Gauss-Bonnet, the 1-loop factor by EmFermionLoopFourTopology"),
+                     "one-loop truncation of Form C (owner, 2026-12-04): 1/alpha = q[9][10] + 2/(3pi) + "
+                     "alpha*H*(1 - h^2 alpha) with the two-loop term c2 dropped; not a separate conjecture "
+                     "(formB_formC_exclusive). Its pieces are proved: 2/(3pi) from the tiling and Gauss-Bonnet, "
+                     "the 1-loop factor by EmFermionLoopFourTopology"),
     "alpha_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
                      "conditional on AlphaEmTwoLoopBlochSchwingerClass"),
-    "alpha_seifert": ("Conditional", SEIFERT, "Conditional/unproved",
-                      "Seifert determinant ratio exact; its derivation as the CS Gram Jacobian is open"),
+    # Owner tap 2026-12-04 ("Retire both to backups"): parameter-free and refuted as exact
+    # (Seifert -160 sigma, Witten -3052 sigma); labelled backups, not Conditional.
+    "alpha_seifert": ("Unclassified", SEIFERT, "Conditional/unproved",
+                      "retired backup (owner, 2026-12-04): refuted as an exact formula at -160 sigma; "
+                      "kappa_Seifert = q^8/(Delta_T(2,9) Delta_T(3,5)) kept as mathematics (MMR / torsion term)"),
     "alpha_legacy_cs": ("Unclassified", MASTER_ATLAS, 'obs["alpha_em_inv_cs"]',
-                        "legacy baseline; no corpus artefact classifies it"),
+                        "retired backup (owner, 2026-12-04): legacy Witten 2x2 baseline, refuted as exact at -3052 sigma"),
     "rydberg_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is "
-                       "-2x the alpha^-1 error; inherits its conditional additive form"),
+                       "-2x the alpha^-1 error; one-loop truncation of Form C"),
     "rydberg_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form C alpha, so its error is "
                        "-2x the alpha^-1 error; inherits its hypothesis"),
@@ -238,10 +235,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                      "(red team 2026-12-04, look-elsewhere 1.0-2.3 %; owner card 2026-12-04 'Yes, all four fixes'); "
                                      "also conditional on C9-F, C9-H and the restated carrier WeylBalancedHermitianScale"),
     "q_beta_tritium_15_strand": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
-                                 "class TritiumMirrorCoulombClosure",
+                                 "class StrongChargeSymmetryK3",
                                  "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) "
                                  "(Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on "
-                                 "the selected Weyl-balanced scale and TritiumMirrorCoulombClosure"),
+                                 "the selected Weyl-balanced scale and StrongChargeSymmetryK3 (chi_pp = chi_nn); scored on the production derived Coulomb, owner card 2026-12-04"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
                "conditional on ElectroweakVevFixedPointClass"),
     "g_a_zero": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
@@ -304,8 +301,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                     "inductance L_eff = gamma(q_0)^2 C > 0 derived; fm^3 spatial scale open"),
     "be8_wkb_width": ("Conditional", COLLISION_NET, "be8_quasibound_resonance_width",
                       "zero-parameter Gamow-Gurney-Condon WKB width from Form-B alpha_EM(q_0) and r_0^{FCC} "
-                      "conditional on measured Q_alpha^{AME} input and S_{alpha alpha} <= 1 (bound, owner 2026-12-04); "
-                      "Gamma_exp > Gamma_WKB, so the touching radius fails, not S"),
+                      "conditional on measured Q_alpha^{AME} input and S_{alpha alpha} = 1"),
     "network_cycle_rank_jump": ("Derived", CUSHION_LEAN, "theorem cushion_oneport_nogo",
                                 "passive Kirchhoff concavity ceiling (<=2, <=3) and non-abelian TL cycle-rank "
                                 "amplification [2]_q^3 > 8 derived; exact 12-strand K_4 weight-state ratio open"),
@@ -327,23 +323,24 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
 CONJECTURES: dict[str, list[str]] = {
     "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "tetrahedral_3d_simplicial": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure"],
-    "nuclear_rest_mass_3d": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "q_beta_free_neutron": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
-                            "conj:decay-energy-scale"],
-    "m_n": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
-            "conj:decay-energy-scale"],
-    "delta_m_np": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
-                   "conj:decay-energy-scale"],
-    "alpha_form_b": ["conj:em-coupling-form-b-additive"],
-    "rydberg_form_b": ["conj:em-coupling-form-b-additive"],
-    "m_mu": ["conj:proton-borromean-assembly"],
+    "tetrahedral_3d_simplicial": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
+    "nuclear_rest_mass_3d": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
+    "binding_w6_fundamental_port": ["conj:bond-uses-one-fundamental-port", "conj:linear-spectral-measure"],
+    "q_beta_free_neutron": ["conj:decay-energy-scale"],
+    "m_n": ["conj:decay-energy-scale"],
+    "delta_m_np": ["conj:decay-energy-scale"],
+    # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
+    # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
+    "alpha_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
+    "rydberg_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
+    # Owner tap 2026-12-04 ("Relabel both"): the proton assembly is the q0 calibration; the muon
+    # row tests the lepton relation.
+    "m_mu": ["conj:muon-lepton-relation"],
     "gamma_p_kms": ["conj:baryon-number-superselection"],
     "tau_n_outer": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
     "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond"],
-    "alpha_seifert": ["conj:seifert-gram-jacobian"],
+    "colour_fidelity_tower": ["conj:colour-fidelity-bond-premise"],
     "dd_mirror_split_fcc": ["conj:uniform-sphere-fcc-charge"],
     "be8_wkb_width": ["conj:uniform-sphere-fcc-charge", "conj:alpha-preformation-unity"],
     "alpha_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
@@ -352,8 +349,6 @@ CONJECTURES: dict[str, list[str]] = {
     "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
-    # Stated 2026-12-04 (thread "Test the nuclear binding conjectures"); were NOT_YET.
-    "be8_wkb_width": ["conj:uniform-sphere-fcc-charge", "conj:alpha-preformation-unity"],
     "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
                            "conj:nine-strand-electron-anchor"],
     "q_beta_tritium_15_strand": ["conj:weyl-balanced-finite-qdilog-scale", "conj:tritium-mirror-coulomb-closure"],
@@ -368,6 +363,11 @@ CONJECTURES: dict[str, list[str]] = {
 }
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
 NOT_YET: dict[str, str] = {
+    # owner card 2026-12-04 16:40Z "C1 definition, C2 selection": C1/C2 are now def: blocks; the
+    # open step is the reading below, not yet stated as its own conjecture.
+    "q_beta_free_neutron": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+    "m_n": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+    "delta_m_np": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
 }
 
 

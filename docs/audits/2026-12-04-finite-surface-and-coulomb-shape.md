@@ -388,3 +388,22 @@ Method choices, not fitted to this table: Strutinsky width 1.2 ħω and order M 
 Brack et al. 1972), Kruppa continuum subtraction, depth E_F + S̄ from production. Switching
 production back to the radial placement reverses the 2026-12-04 layer-fold ruling, so it is put
 to the owner on a card. Nothing wired here.
+
+## Wiring (owner card 2026-12-04 19:34Z, "Switch, as a Conditional row")
+
+Production now places nucleons radially (`build_fcc_shell_ordering(layers=False)` is the default
+again) and adds the shell term of `computations/nuclear_shell_term.py` to `B_pred_MeV` for A ≥ 16
+(column `B_shell_MeV`). The reason is the derivation, not the score: the layer fold builds shell
+closures into the placement, so a shell energy on top of it counts the shell twice (D13); radial
+placement has none of its own, so the shell enters once (D14).
+
+Changes from the D14 probe: the depth uses the nucleus's own pre-shell binding
+(radial strong part minus corpus Coulomb) instead of the mean production B/A at A, so the term
+never reads production; ħ²/m uses the predicted proton mass instead of CODATA m_p. Lean:
+`QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm` (no instance; `range_pair`, `spinOrbit_eq`,
+`deltaB_swap`, `binding_sub_place` proved), `conj:folded-yukawa-shell-term`.
+
+Impact (reported, not the reason): on the 2,542 measured nuclides the production binding mean
+error goes 30.37 % → 30.01 %; on the 2,484 with A ≥ 16 the detrended heavy RMS goes
+12.68 → 9.76 MeV and the magic-Z dip +3.90 → +0.69 MeV (N dip −1.97 → −2.32 MeV).
+δB_shell(²⁰⁸Pb) = 10.16 MeV. Measured with the corpus Coulomb cell c = 1 (PR #11344 not on main).
