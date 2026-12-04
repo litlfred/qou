@@ -41,3 +41,19 @@ matches $N^*$. Any match noticed afterwards is reported as post hoc and is not p
 - $m_e/M_{\mathrm{Pl}}$: CODATA 2022 $m_e$ and $M_{\mathrm{Pl}} = \sqrt{\hbar c/G}$. These are
   comparison data only and enter no formal statement.
 - Arithmetic: mpmath at 60 dps. No float64.
+
+## Addendum (2026-12-04 14:30Z, before P5–P6 were run; owner asked to "run the argument the other way")
+
+**P5 (reverse calibration, arithmetic).** Take $R_\infty hc$ as the dimensional input instead
+of $m_e$ and invert $R_\infty hc = \tfrac12 m_e c^2\alpha^2$ on the corpus $\alpha$:
+$m_e^{\mathrm{rev}} = 2R_\infty hc/\alpha_{\mathrm{QOU}}^2$. Prediction:
+$m_e^{\mathrm{rev}}/m_e - 1 = (\alpha^{-1}_{\mathrm{QOU}}/\alpha^{-1}_{\mathrm{meas}})^2 - 1$, i.e.
+$-0.730$ ppb (Form B) and $-0.044$ ppb (Form C), to 0.005 ppb. It is the same single test of
+$\alpha$ seen from the mass side, not a new test.
+
+**P6 (requirement, report only).** In the scale balance $\mathcal E(s) = K/s^2 - \kappa/s$
+(`prop:rydberg-scale-balance`), hydrogen has $\tau = \hbar^2/(2m)$ and $\kappa = \alpha\hbar c$.
+In the corpus algebraic units $\hbar_q c_q = 1/q$, so an electron with rest weight $W_e$
+($= m_e c_q^2$) must have localisation coefficient $\tau_e = 1/(2q^2 W_e)$, and then
+$E_1/W_e = \alpha^2/2$ for every $W_e$. Report $\tau_e$ for $W_e = q(q-1)$ (the U-1 weight).
+**Commitment:** no search of corpus objects for this value.
