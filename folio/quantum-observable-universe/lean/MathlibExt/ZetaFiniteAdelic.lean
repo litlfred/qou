@@ -19,14 +19,14 @@ admissible residue class `i` (`FiniteAdelicZetaData`):
   (`kummer`; `MathlibExt.KummerAdams.kummerCongruence`, including `p ∣ k`).
 
 The structure holds only the compatible system, which is algebra over `ℚ`. Its completion, the
-unique continuous `ζ_{p,i} : ℤ_p → ℚ_p` with these values, is `PadicZetaKummer.padicZeta`
+unique continuous `ζ_{p,i} : ℤ_p → ℚ_p` with these values, is `PadicZetaKummer.padicZeta` (in `QOU.Transcendental.Zeta.PadicZetaKummer`)
 (`padicZeta_natCast`, `padicZeta_unique`); that step is non-archimedean and stays in its own
 module.
 
 `finiteAdelicZetaData` builds the structure from those theorems for every prime `p` and every
 admissible class. Every field is proved; no field is a hypothesis.
 
-The link to Mathlib's `riemannZeta` is `PadicZetaKummer.zetaReg_eq_riemannZeta`; this file does
+The link to Mathlib's `riemannZeta` is `PadicZetaKummer.zetaReg_eq_riemannZeta` (in `QOU.Transcendental.Zeta.PadicZetaKummer`); this file does
 not use it, so it contains no analysis.
 
 Sorry-free, axiom-free.
