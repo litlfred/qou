@@ -39,4 +39,39 @@ existential witness. That difference is the whole finding.
 
 ## 3. Results
 
-_(filled in after the Lean check; see §3 below once verified.)_
+P1–P3 hold, sorry-free, in `KZPullbackHypothesis.lean`:
+
+| Declaration | Statement | Prediction |
+|---|---|---|
+| `KZPullbackGenerators.iff_quad` | class `↔ ∀ i, T.g i² = (q − q⁻¹)•T.g i + 1` | P1, confirmed |
+| `KZPullbackGenerators.of_heckeMonodromy` | `[HeckeMonodromy T q ε] → KZPullbackGenerators T q` | P2, confirmed |
+| `KZPullbackGenerators.laurentModel` | the rank-one Laurent tower over `ℤ[q, q⁻¹]` satisfies the class | P3, confirmed |
+
+Verification: `lean -DautoImplicit=false -s 65536` exit 0 on the file, its import
+`HeckeTemperleyLieb/HeckeMonodromy.lean` and `OcneanuTrace.lean`; `lean-library-sweep.py --report`
+shows 0 dirty modules in the import closure of `HeckeTemperleyLieb.HeckeMonodromy`. `#print axioms`
+on `iff_quad` and `laurentModel`: `propext, Classical.choice, Quot.sound`. The witness is a
+`theorem`, not an `instance`, in line with the 2026-12-03 ruling (no instance for the substrate).
+
+**What this means.** The class has the same content as `HeckeMonodromy.quad`. `quad_of_kz` and
+`heckeMonodromy_of_kz` remain correct but derive nothing the quadratic did not already state. The
+claim the module docstring names (the substrate connection is the `𝔰𝔩₂` KZ connection pulled back
+along the root map at level `k + 2 = iπ / ln q`) is not in the type. It is blocked by the same
+thing recorded in `qou-d0qq` on 2026-10-11: the framework side has no connection object
+(`QFlatConnection` is trivial in its content sibling), so there is nothing to pull back or compare.
+
+**Options B and C, re-read.** B (construct the connection) is the genuinely open item and needs a
+framework connection object first. C (common conjugator) would supply the `braid` field, and by
+P4 is equivalent to the braid relation in `B₃`, so it is a reformulation, not new content.
+
+**Classical recovery.** `iff_quad` is the standard remark that a conjugacy class is determined by
+the minimal polynomial only up to similarity: being *some* conjugate of a Hecke element is the
+same as satisfying the Hecke relation. No new formula is recovered.
+
+## 4. Decision for the owner
+
+The class is a named open input that is already inhabited. Whether to strengthen it (tie `k` to the
+proved KZ braid representation `kzBraidRep` through a representation `A → End(V^{⊗3})`), keep it with
+the equivalence recorded, or retire it to `fsh-guts` is put to the owner in the project thread. If
+nothing is decided, the class stays as it is, with the three theorems above documenting what it
+says.
