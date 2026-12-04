@@ -16,10 +16,12 @@ Put together (`isLimCoboundary_of_finiteDimensional_invariants`): if every level
 level-wise coboundaries always glue. Combined with `quantumModular_finite` (no cohomology at
 a finite level), a tower of this kind carries **no** nontrivial functional equation at all.
 
-So in QOU a nontrivial functional equation on the tower needs integral coefficients (the
-Habiro levels `ℤ[q]/((q;q)_n)` over `ℤ`, where `two_adic_not_shift` shows `lim¹ ≠ 0` can
-happen, and the obstruction is a `p`-adic number that is not an integer), or levels whose
-invariants are infinite-dimensional over `ℚ`, or `SL₂(ℤ)` acting on `ℙ¹(ℚ)` directly.
+The `Integral` section does the same over `ℤ` for a single finite group with onto transition
+maps and finitely generated levels (`isLimCoboundary_of_finite_group`, by a norm sandwich),
+which covers the integral Habiro levels `ℤ[q]/((q;q)_n)` under the bar involution. So a
+non-torsion functional equation on the QOU tower needs a group acting through finite quotients
+that grow with the level (the cyclotomic tower with `N` growing), or `SL₂(ℤ)` acting on
+`ℙ¹(ℚ)` directly. `two_adic_not_shift` shows integral `lim¹` does occur in general.
 
 Additive maps between `ℚ`-vector spaces are `ℚ`-linear, so the slash operators and the
 transition maps need no extra hypothesis. Sorry-free, generic, no analysis.
