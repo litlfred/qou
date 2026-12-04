@@ -1,6 +1,7 @@
 import QOU.MassTheory.MTower.ChebyshevStates
 import QOU.StandardModel.OpenStrandTraceUniqueness
 import Mathlib.RingTheory.Polynomial.Chebyshev
+import Mathlib.Tactic.FieldSimp
 
 /-!
 # Is the v_weak factor `[2]/2` a single state? (algebraic `[Field K]` core)

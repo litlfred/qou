@@ -12,11 +12,11 @@
   ],
   "label": "conj:baryon-number-superselection",
   "kind": "conjecture",
-  "title": "Baryon-number superselection and the proton ground state",
+  "title": "Baryon number modulo three and the proton ground state",
   "tags": [
     "proton-decay"
   ],
-  "leanRef": "qou:QOU.StandardModel.BaryonSector.BaryonNumberSuperselection",
+  "leanRef": "qou:QOU.StandardModel.BaryonSector.BaryonNumberModSuperselection",
   "text": "baryon-number-superselection.md",
   "provenance": "authored"
 }

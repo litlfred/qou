@@ -18,7 +18,7 @@
     "two-loop",
     "bloch-group"
   ],
-  "leanRef": "qou:QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger.AlphaEmTwoLoopBlochSchwingerClass",
+  "leanRef": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
   "text": "alpha-em-two-loop-bloch-schwinger.md",
   "provenance": "authored"
 }
