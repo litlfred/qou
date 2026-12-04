@@ -5,6 +5,7 @@ import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadVolumeConjecture
 import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
+import QOU.Transcendental.Confinement.WedderburnCatalanBridge
 
 /-!
 # Inverse-square series as located cuts, with an explicit rate
@@ -29,7 +30,8 @@ Applied to three transcendental quantities of the corpus:
   `G = Cl₂(π/2)` and `Cl₂(π/3)` inherit the rate;
 * the dilogarithm `Li₂ x` (`QOU.QPochhammer.LiTwo`) on its closed disc `|x| ≤ 1`;
 * Catalan's constant `G = ∑ (−1)ⁿ/(2n+1)²` (`QOU.Knot.WhiteheadVC.catalanG`,
-  and its copy `QOU.Transcendental.Volumes.catalanConstant`);
+  and its copies `QOU.Transcendental.Volumes.catalanConstant` and
+  `QOU.Interactions.WedderburnCatalanBridge.catalanDirichletSeries`);
 * `Cl₂(π/3)` as `QOU.Transcendental.Volumes.clausenPiThird`.
 
 No `[Coev E]`, no `axiom`, no empirical value.
@@ -185,6 +187,13 @@ statements. -/
 theorem catalanConstant_convergesTo :
     ConvergesTo (fun n => ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (2 * (k : ℝ) + 1) ^ 2)
       QOU.Transcendental.Volumes.catalanConstant :=
+  convergesTo_tsum_of_abs_le_inv_sq abs_catalanTerm_le
+
+/-- The same rate for the Dirichlet-beta copy `catalanDirichletSeries`
+(`G = β(2)`) in the Wedderburn–Catalan bridge. -/
+theorem catalanDirichletSeries_convergesTo :
+    ConvergesTo (fun n => ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (2 * (k : ℝ) + 1) ^ 2)
+      QOU.Interactions.WedderburnCatalanBridge.catalanDirichletSeries :=
   convergesTo_tsum_of_abs_le_inv_sq abs_catalanTerm_le
 
 /-- **`Cl₂(π/3)` (`clausenPiThird`) is a located cut, by the rate `2/(n+1)`.** -/
