@@ -81,8 +81,20 @@ def _load_err(key: str) -> mpf:
 # it is a genuine 9.5σ PREDICTION. The ~210 ppb gap vs the CODATA ratio
 # is the real μ-p tension (not a rounding artifact); see
 # observations/substrate-anchor-alternatives.md.
-_M_MU_MEV = M_E_MEV * M_MU_OVER_M_E
-_M_MU_MEV_ERR = mpf("0.0000023")
+#
+# 2026-12-04 (red-team E item 20): both read from the CODATA table as
+# strings rather than from a hand-typed literal / a product of re-exported
+# names. `_M_MU_MEV_ERR` was `mpf("0.0000023")` typed by hand; it is now the
+# table's own uncertainty on "muon mass energy equivalent in MeV" (same
+# digits). `_M_MU_MEV` is the exact decimal product of the two table strings
+# at COMPUTE_DPS (both have < 12 significant digits, so the product is exact).
+from qou_substrate.constants import (  # noqa: E402
+    M_E_MEV_STR as _M_E_MEV_STR,
+    MASS_RATIO_MU_E_STR as _MU_E_STR,
+)
+with mp.workdps(max(70, mp.dps)):
+    _M_MU_MEV = +(mpf(_M_E_MEV_STR) * mpf(_MU_E_STR))
+_M_MU_MEV_ERR = _codata.codata("muon mass energy equivalent in MeV").uncertainty
 _MU_QUOTED = (
     f"COMPARISON TARGET (codata_MeV), NOT the prediction: "
     f"m_e × (m_μ/m_e)_CODATA = {M_E_MEV} × {M_MU_OVER_M_E} "
@@ -119,7 +131,7 @@ def _m_mu_pred_at(q_str: str) -> mpf:
     from qou_substrate.constants import vol_4_1_at as _vol
     with mp.workdps(max(70, mp.dps)):
         q = mpf(q_str)
-        return mpf(str(M_E_MEV)) * _vol(70) / ((q - 1) / q) ** 2
+        return mpf(_M_E_MEV_STR) * _vol(70) / ((q - 1) / q) ** 2
 
 
 def _proton_pin_strings() -> tuple[str, str]:
@@ -140,8 +152,12 @@ _M_MU_PRED_SOURCE = (
 OBSERVABLES: dict[str, tuple[mpf, mpf, str, str]] = {
     "m_e":      (M_E_MEV,         M_E_MEV_ERR,            "CAL-1 anchor",
                  "codata_constants.M_E_MEV"),
-    "Q_beta":   (Q_BETA_MEV,      Q_BETA_MEV_ERR,         "derived (CAL-1+CAL-2)",
-                 "codata_constants.Q_BETA_MEV (← cal-3-q-beta.witness.json; CODATA validation value — Q_β is derived, not CAL-3)"),
+    # Role label corrected 2026-12-04 (red-team E item 21): the scored value
+    # is CONDITIONAL on conjectures C1-C3 (QOU.QBeta.DecayConjectures, no
+    # instances), not "derived". Label only; the number is unchanged.
+    "Q_beta":   (Q_BETA_MEV,      Q_BETA_MEV_ERR,
+                 "conditional on C1-C3 (QOU.QBeta.DecayConjectures; CAL-2 proxy)",
+                 "codata_constants.Q_BETA_MEV (← cal-3-q-beta.witness.json; CODATA comparison value — Q_β is the CAL-2 proxy, not CAL-3)"),
     "m_p":      (M_P_MEV_VALIDATION, M_P_MEV_VALIDATION_ERR, "CAL-2 numerical anchor",
                  "codata_constants.M_P_MEV_VALIDATION"),
     "m_n":      (M_N_MEV_VALIDATION, M_N_MEV_VALIDATION_ERR, "validation",
@@ -1552,10 +1568,22 @@ def main() -> dict:
                 )
             rows.append(_row_for(
                 "Q_beta", Q_pred,
-                f"Q_N{k} from qbeta-ck-cache.witness.json (deepest DERIVED-tier "
-                f"rung). c_2 = -1 PROVED via "
-                f"qou:QOU.BraidKnot.q_beta_categorical_precision_ladder + "
-                f"Kashiwara N2_factor. Higher c_k are tier='cal-anchored' "
+                # Preamble corrected 2026-12-04 (red-team E item 21): it named
+                # the C-frame cache rung Q_N{k} as the scored value and called
+                # c_2 = -1 "PROVED". The scored value is chosen above (the
+                # conditional / ruled base, else the retired laddered cell);
+                # c_2 = -1 is STRUCTURAL (a one-line `ring` re-reading of the
+                # bare-def N2_factor), not proved — AGENTS.md c_k banner
+                # correction 2026-08-16 (qou-f09n). Text only.
+                (f"Scored value: the conditional zero-rung base (see note "
+                 f"below); the C-frame cache rung Q_N{k} from "
+                 f"qbeta-ck-cache.witness.json is NOT scored. "
+                 if _cond["calibrated"] or _ruled["calibrated_against_probe_witness"]
+                 else f"Scored value: the retired z = 1 laddered cell Q_N{k} "
+                      f"from qbeta-ck-cache.witness.json (C-frame). ")
+                + f"In that cache c_2 = -1 is STRUCTURAL (no fit, no CODATA, "
+                f"no q₀; the Lean N2_factor is a bare def re-read by `ring`), "
+                f"not proved. Higher c_k are tier='cal-anchored' "
                 f"(extracted from CODATA Q_β, circular, q₀-dependent) — cached "
                 f"for downstream reuse but NOT credited as a prediction. See "
                 f"deep audit docs/audits/2026-05-30-qbeta-ck-mp-dk-deep-audit.md "

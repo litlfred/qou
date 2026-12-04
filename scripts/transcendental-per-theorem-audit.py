@@ -78,6 +78,7 @@ BASELINE = ROOT / "docs/audits/transcendental-per-theorem-baseline.json"
 DEBT = {
     "transcendental": r"\bReal\.(exp|log|pi|cos|sin|tan|arctan|arcsin|arccos|cosh|sinh|tanh|Gamma|logb)\b"
         r"|\bComplex\.(exp|log|cos|sin|cpow|Gamma)\b|\bReal\.rpow\b|\bcpow\b|\brexp\b|\bdilog\b|\bClausen\b"
+        r"|\bComplex\.arg\b|(?<=[\w)])\.arg\b|\barg_\w+|\bComplex\.abs\b"
         r"|\bLobachevsky\b|\bNormedSpace\.exp\b|\briemannZeta\b|\bpolylog\b|\bcLiTwo\b|\bGamma\b"
         r"|\bReal\.(exp|log|sin|cos|sinh|cosh|tan|pi)_\w+|\bexp_\w+|\blog_\w+|\bsin_\w+|\bcos_\w+"
         r"|\bpi_(pos|ne_zero|nonneg|gt_\w+|lt_\w+|div_\w+|le_\w+)\b",
@@ -149,16 +150,32 @@ def split_statement(body: str) -> tuple[str, str]:
     return body, ""
 
 
+def _defrx(names: set[str]) -> re.Pattern | None:
+    return re.compile(r"(?<![\w.])(?:\w+\.)*(" + "|".join(map(re.escape, sorted(names, key=len, reverse=True)))
+                      + r")(?![\w'])") if names else None
+
+
+def _nameable(short: str) -> bool:
+    # >= 4 chars, or a short name that cannot be an ordinary bound variable (dH, Cl₂, Li3).
+    return len(short) >= 4 or (len(short) >= 2 and bool(re.search(r"[A-Z0-9₀-₉]", short)))
+
+
 def analytic_def_names() -> set[str]:
-    """Short names (>= 4 chars) of definitions inside the boundary whose body is analytic.
-    A statement that names one is analytic through the definition."""
-    names = set()
-    for p in sorted(TRANS.rglob("*.lean")):
-        for d in scan_module(p)["decls"]:
-            short = d["name"].split(".")[-1]
-            if d["side"] == "def-analytic" and len(short) >= 4:
-                names.add(short)
-    return names
+    """Short names of definitions inside the boundary whose statement or body is analytic,
+    closed transitively (Lob := Cl₂ …, BlochWigner_lob uses Lob). A statement that names
+    one is analytic through the definition."""
+    files = sorted(TRANS.rglob("*.lean"))
+    names: set[str] = set()
+    while True:
+        defrx, grown = _defrx(names), set(names)
+        for p in files:
+            for d in scan_module(p, defrx)["decls"]:
+                short = d["name"].split(".")[-1]
+                if d["side"] == "def-analytic" and _nameable(short):
+                    grown.add(short)
+        if grown == names:
+            return names
+        names = grown
 
 
 def scan_module(p: Path, defrx: re.Pattern | None = None) -> dict:
@@ -179,6 +196,8 @@ def scan_module(p: Path, defrx: re.Pattern | None = None) -> dict:
         sd, pd = debts(stmt, open_real), debts(proof, open_real)
         if defrx is not None and not sd and defrx.search(stmt):
             sd = ["via-definition"]
+        if defrx is not None and kind not in ("theorem", "lemma") and not pd and defrx.search(proof):
+            pd = ["via-definition"]
         line = code.count("\n", 0, s) + 1
         if kind in ("theorem", "lemma"):
             side = "archimedean" if sd else ("analytic-proof" if pd else "algebraic")
@@ -208,9 +227,7 @@ def tally(mod: dict) -> dict:
 
 
 def scan_all() -> dict:
-    names = analytic_def_names()
-    defrx = re.compile(r"(?<![\w.])(?:\w+\.)*(" + "|".join(map(re.escape, sorted(names, key=len, reverse=True)))
-                       + r")(?![\w'])") if names else None
+    defrx = _defrx(analytic_def_names())
     out = {}
     for p in sorted(TRANS.rglob("*.lean")):
         rel = p.relative_to(LEAN).as_posix()
@@ -275,7 +292,8 @@ def write_triage(path: str, inv: dict) -> None:
 
 # Tiny-Transcendental layout (owner card 2026-12-04, "Build it with a swarm"; folders and sub-KG
 # isolation, owner 20:35Z): the real place once in Realisation/, one naming bridge per
-# Mathlib function in Bridges/ (its own sub-KG). A Bridges module is imported only by another
+# Mathlib function in Bridges/ (its own sub-KG), split by family (owner 20:47Z):
+# Bridges/Periods/, Bridges/Exponential/, Bridges/Gamma/, Bridges/Liouville/. A Bridges module is imported only by another
 # Bridges module or by the root; everything else states results on cuts.
 REALISATION = "QOU/Transcendental/Realisation/"
 BRIDGES = "QOU/Transcendental/Bridges/"
