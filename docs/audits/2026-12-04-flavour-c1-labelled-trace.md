@@ -107,10 +107,23 @@ axiom, no `ℝ`, no `field_simp`, no measured value. Polynomial identities use
 | 3 | `refined_sectors_identity_sum` | `(q³ + 3q + 3qi + qi³)d = 1` when `d[2]³ = 1` |
 | 3 | `refinedDecay_eq_C1`, `refinedDecay_V3_with_colour` | Refined labelled `n − p` satisfies the C1 equation for every pair; with colour factor `1` on the Borromean word it is the C1 value on `V³` |
 | 4 | `full_derivative_minus_C1`, `full_derivative_ne_C1` | Full `2T₃` insertion minus C1 is `−3(q³ − qi³)d`, non-zero when that is |
+| 5 | `CartanRefinedLabelledDecay` (class, no instance) | Named choice: decay functional = refined labelled mass(n) − mass(p) |
+| 5 | `cartanRefined_eq_colour_C1`, `cartanRefined_C1` | Under the class, `ε = F·C1`; with `F = 1` exactly C1 |
+| 5 | `refined_equal_blocks` | Any Cartan-refined functional on `V³` is `(c_n·qi − c_p·q)(χ₍₃₎ + χ₍₂,₁₎)`: equal block weights |
 
 Verification: `lean -DautoImplicit=false -s 65536` exits 0 on the restored cache (cone built
 with `scripts/lean-direct-cone.sh`); `#print axioms` on thirteen main declarations gives
 `[propext, Classical.choice, Quot.sound]`.
+
+### Why the vertex is `[E,F]` (§5)
+
+The earlier audit left open why C1 puts equal coefficients on the two isotypic blocks of `H₃`
+(an `FE` insertion gives `[3]` and `0`). Answer: every functional built from Cartan-refined
+sector traces has equal block weights on `V³`, whatever its sector coefficients, because both
+nucleon sectors are the q-permutation module `M^{(2,1)}`. The coefficients come from labels,
+which are p/n-blind, so the functional is `F·C1`. Within span`{EF, FE}`, the only Cartan
+element (up to scale) is `EF − FE = [E,F]`. So the `[E,F]` shape is forced by "the insertion is
+Cartan". What stays underived is input (ii): that the decay functional is a difference of masses.
 
 ## 7. Status for front G
 

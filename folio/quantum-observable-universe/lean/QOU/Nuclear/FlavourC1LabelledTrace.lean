@@ -314,4 +314,59 @@ theorem full_derivative_ne_C1 (q qi d : R) (hne : 3 * (q ^ 3 - qi ^ 3) * d ≠ 0
   rw [h, sub_self] at e
   exact hne (by linear_combination e)
 
+/-! ## 5. The named class, and why the vertex is Cartan (`[E,F]`)
+
+**Named choice (no instance, not wired).** `CartanRefinedLabelledDecay` says the decay functional
+is the refined labelled mass of the neutron sector minus that of the proton sector. It packages
+inputs (i) Cartan refinement of weak labels and (ii) decay = difference of labelled masses.
+Input (ii) extends `def:mass-identity`, so an instance needs the owner's own card.
+
+**Why `[E,F]`.** The earlier audit (`2026-12-04-gg-gap-flavour-c1.md`) left open why C1 has
+*equal* coefficients on the two isotypic blocks of `H₃`, unlike e.g. an `FE` insertion
+(`[3]` on the isospin-3/2 block, `0` on the 1/2 block). Here: any functional built from
+Cartan-refined sector traces, whatever its sector coefficients, has equal block weights on `V³`
+(`refined_equal_blocks`), because both nucleon sectors carry the character
+`χ₍₃₎ + χ₍₂,₁₎` of the q-permutation module. And the coefficients themselves come from the labels,
+which are p/n-blind (`colourFactor_p_eq_n`), so the functional is `F · C1`
+(`cartanRefined_eq_colour_C1`). `[E,F] = (K − K⁻¹)/(q − q⁻¹)` is the Cartan element that the
+`{EF, FE}` span contains; so the equal-block shape of C1 is forced once the insertion is
+Cartan. What is not derived is input (ii).
+-/
+
+/-- **Named choice: the decay functional is the Cartan-refined labelled mass difference.**
+Conjecture class, no instance. `F` is the colour factor, `w` the baryon word. -/
+class CartanRefinedLabelledDecay (q qi d : R) (F : List StrandLabel → List Letter → R)
+    (w : List Letter) (ε : Matrix (Fin 3) (Fin 3) R → Matrix (Fin 3) (Fin 3) R → R) : Prop where
+  eq_refined : ∀ Mp Mn, ε Mp Mn =
+    refinedLabelledMass q qi d (F neutronLabels w) .udd Mn -
+      refinedLabelledMass q qi d (F protonLabels w) .uud Mp
+
+/-- Under the named class, the decay functional is the colour factor times the C1 functional. -/
+theorem cartanRefined_eq_colour_C1 (q qi d : R) (F : List StrandLabel → List Letter → R)
+    (w : List Letter) (ε : Matrix (Fin 3) (Fin 3) R → Matrix (Fin 3) (Fin 3) R → R)
+    [CartanRefinedLabelledDecay q qi d F w ε] (Mp Mn : Matrix (Fin 3) (Fin 3) R) :
+    ε Mp Mn = F protonLabels w * (epsN' qi d Mn - epsP' q d Mp) := by
+  rw [CartanRefinedLabelledDecay.eq_refined (q := q) (qi := qi) (d := d) (F := F) (w := w)
+    (ε := ε) Mp Mn, ← colourFactor_p_eq_n F w]
+  simp only [refinedLabelledMass, sectorWeight, epsN', epsP']
+  ring
+
+/-- With colour factor `1` on the word (N30 on the Borromean baryon), the named class gives
+exactly the C1 equation. -/
+theorem cartanRefined_C1 (q qi d : R) (F : List StrandLabel → List Letter → R)
+    (w : List Letter) (hF : F protonLabels w = 1)
+    (ε : Matrix (Fin 3) (Fin 3) R → Matrix (Fin 3) (Fin 3) R → R)
+    [CartanRefinedLabelledDecay q qi d F w ε] (Mp Mn : Matrix (Fin 3) (Fin 3) R) :
+    ε Mp Mn = epsN' qi d Mn - epsP' q d Mp := by
+  rw [cartanRefined_eq_colour_C1 q qi d F w ε Mp Mn, hF, one_mul]
+
+/-- **Every Cartan-refined functional has equal isotypic block weights on `V³`.** For any
+sector coefficients `cp`, `cn`, the functional `cn·qi·tr_{W_n} − cp·q·tr_{W_p}` on `V³` is
+`(cn·qi − cp·q)·(χ₍₃₎ + χ₍₂,₁₎)`, with `χ₍₃₎(V³) = 1`. -/
+theorem refined_equal_blocks (q qi cp cn : R) (hq : q * qi = 1) :
+    cn * (qi * trace (V3B q qi)) - cp * (q * trace (V3A q qi)) =
+      (cn * qi - cp * q) * (1 + chi21 q qi) := by
+  rw [trace_V3B_eq_V3A q qi hq, chi21]
+  ring
+
 end QOU.QBeta.FlavourC1LabelledTrace
