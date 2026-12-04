@@ -1,0 +1,93 @@
+# Accuracy and β-decay gap campaign: ranked unknowns (2026-12-04)
+
+Campaign epic `qou-2tzh` under milestone `qou-10v9`. Lead thread "Run research campaign on accuracy and
+beta decay gaps". Labels are kept honest: nothing below is wired, no measured value enters a proof, and
+textbook coefficients appear only as comparison (they name what is missing, they do not supply it).
+
+Constants: the Rust CODATA/AME correction (PR 11248) does not feed any Python witness used here; its
+ACCURACY.md rerun (0a5cc68ac) moved no displayed number. All targets below are from
+`qou_substrate` CODATA 2022 and `computations/data/ame2020.json`.
+
+## 1. Where the error is (measured)
+
+Two independent probes agree: this thread's
+`computations/probes/composite_beta_error_split/` (preregistered, `PREREGISTRATION.md` beside it) and the
+error-attribution thread's `computations/probes/error_attribution/` (branch `claude/project-thread-2zgwe8`,
+issue #11256, audit `2026-12-04-error-attribution.md`).
+
+| scored quantity | current | share of its squared error by source |
+|---|---|---|
+| binding, 2542 nuclides | 29.7 % mean | strong part 97–98 %, corpus Coulomb 2–3 % (vs a textbook reference Coulomb) |
+| nuclear rest masses | 0.231 % mean | binding 99 %, nucleon masses 1 % |
+| composite β⁻ Q, 1009 transitions | 59.9 % median (row) | binding difference 99 %, free-neutron Q_n under 1 % |
+| α-decay Q, 1051 emitters | 192 % median | parent–daughter binding difference 98 %, ⁴He 1–2 % |
+| free-neutron Q_β | −58.4 % | one unknown with m_n and Δ_pn (Q_β = Δ_pn − m_e exactly): missing factor 2.40 |
+| m_μ | +211 ppb | structural μ–p identity residual; q₀ input floor 0.015 ppb |
+| m_τ/m_e, α⁻¹ | 61 ppm, −0.37 ppb | **measurement-limited**: CODATA–PDG spread is 64 % of the m_τ residual; the Rb–Cs spread is 3× the α residual |
+
+**Composite β⁻ split (this thread, exact frame Q = Q_n + B(Z+1) − B(Z), AME frame check 4e-5 MeV):**
+
+| binding model | median |Q err|/Q | with Q_n exact | Q_n only |
+|---|---|---|---|
+| `B_3d_beta` (lattice Coulomb; what the scorecard row uses) | 59.9 % | 59.4 % | 10.8 % |
+| `B_pred` (production since PR 11205, corpus Coulomb) | **175.9 %** | 165.2 % | 10.8 % |
+
+By A band on production: 76 % (A < 20), 88 % (20–59), 164 % (60–149), 454 % (≥ 150). The scorecard row
+and the binding row therefore describe two different binding models (bean `qou-isow`).
+
+Diagnostic regression of the production ΔB residual (comparison only, never wired):
+Δ[(N−Z)²/A] coefficient +14.0 MeV, pairing −9.2/√A MeV, Coulomb shape ≈ 0, constant +3.0 MeV;
+after those shapes the median falls 176 % → 43 % (Q_n exact). So nuclear β-decay is the asymmetry and
+pairing problem plus one per-conversion constant (`qou-ymc9`), not the free-neutron problem.
+
+## 2. Ranked gaps
+
+Rank = error share × reach (how many scored rows it moves), then tractability.
+
+| # | gap | error it carries | rows it moves | beans | literature (verified) | tractability | child thread |
+|---|---|---|---|---|---|---|---|
+| 1 | **Extensive strong deficit**: one factor ≈ 1.29 on the strong part above A = 16; residual 99.6 % volume-shaped | 97–98 % of binding; 99 % of rest-mass; most of Q_α | binding, masses, Q_α, fusion | `qou-h1e0`, `qou-brng`, `qou-m1js` | Weizsäcker 1935; Bethe–Bacher 1936 (comparison); FCC lattice nuclear models, arXiv:1101.4251 | medium: three loci left (bond weight `b_pair` incl. the Peter–Weyl shell weight `q·M₁(q⁻¹)`, which was **selected** against ²H; cell terms; the one-strand-pair-per-bond premise) | Derive the extensive many-body binding term |
+| 2 | **Asymmetry ≈ half missing; no pairing term** | dominant shapes of ΔB: composite β 176 % → 43 % once removed; light band +17 % | composite β, light binding, drip lines | `qou-o16c`, `qou-r6r0`, `qou-ymc9`, `qou-nvoq` | Wigner, Phys. Rev. 51 (1937) 106 (SU(4) supermultiplet symmetry energy); Bohr–Mottelson–Pines, Phys. Rev. 110 (1958) 936 (pairing) | medium-high: model already has isospin edge classes (like = 0.788 × pn) and an SU(4)-type Casimir is a corpus-shaped object | Derive asymmetry and pairing binding terms |
+| 3 | **No shell term; Coulomb shape for A ≥ 5** | residual −0.58 MeV per unit distance to a magic number; Q_α kinks at 82/126 | binding near closures, Q_α, Q_β steps | `qou-jn4w`, `qou-mgq3` | Mayer 1949; Haxel–Jensen–Suess 1949; Strutinsky, Nucl. Phys. A95 (1967) 420 | low-medium (needs a spin–orbit object in the strand picture) | Derive shell structure and Coulomb shape |
+| 4 | **Free-neutron Q_β = (h[2]/2)·y₃·E₀**: needs ×2.40 = y₃ ×1.76 · scale ×1.37 | 100 % of Q_β, Δ_pn, most of m_n's 486 ppm | Q_β, m_n, Δ_pn, (τ_n via phase space) | `qou-99qc` (owner call), `qou-8t9i`, `qou-1j51`, `qou-8pt8`, `qou-jm0v`, `qou-pdix`, `qou-cds1` | Jones, Ann. Math. 126 (1987) 335; Wenzl, Invent. Math. 92 (1988) 349 (Markov traces); Borodin–Bufetov arXiv:1905.04692 | low: y₃ above y_D is **excluded for every positive Markov trace** (Lean `QBetaChiralityMarkovGap`); every scale route on record misses (C9-Λ rounds 1–11, E₀ currents) | Close neutron–proton splitting and Q_β gap; Derive the E0 energy scale |
+| 5 | **g_A −1.6 % (16σ), \|V_ud\| +0.5 % (17σ)** | 100 % of those rows | g_A, V_ud, τ_n | none found | — | unknown; **unassigned lead** | none yet |
+| 6 | **m_μ +211 ppb** (μ–p identity) | 100 % of the row | m_μ, every μ-pinned witness | held by owner | — | low | none (owner hold) |
+| 7 | **Deuteron, ruled pipeline −99.7 %; Gap A exchange sign** | 100 % of the row | ²H, A ≤ 4 chains | Gap A audits | — | blocked: no word is right under both readings (Lean no-go); needs a reading ruling | none (owner call) |
+| 8 | Structural honesty (no number): GB spectral sequence stops at E3/E5/E7 not E2; convergence bounds vacuous | 0 % (but blocks "Derived" labels) | step-7/8 claims | `qou-533j`, `qou-alds` | Féray–Méliot arXiv:1001.2180 | high, needs owner consent for content edits | — |
+| 9 | Reporting: composite β row on the wrong binding model; §5.1 frontier stale (4.48 % binding) | — | the page | `qou-isow`, `qou-ewhv` | — | trivial, owner call (numbers on a reader page) | this thread |
+
+Literature gap: the library holds none of the nuclear-structure references above (`qou-zghj`).
+
+## 3. Preregistered tests (definitions fixed before any number)
+
+Each child thread writes its own preregistration file before computing; these are the minimum outputs
+every candidate must report so results are comparable across threads.
+
+- **T1 (gap 1).** A candidate strong-part change is reported as: mean/median binding over 2542; the
+  A > 16 uniform-scale diagnostic before and after (target: wanted factor → 1.00 with no fitted constant);
+  light band separately; and **whether the ²H normalisation of `q·M₁(q⁻¹)` is still used** (if so, the
+  result is Selected, not Derived).
+- **T2 (gap 2).** Asymmetry/pairing candidates report: composite β⁻ median on the 1009 set (production
+  binding), the diagnostic shape coefficients of the residual after the candidate, and the |N−Z| ≤ 1 vs
+  ≥ 2 light-band split. The β-differences test asymmetry more sharply than total binding because volume and
+  surface cancel in ΔB.
+- **T2b (`qou-ymc9`).** Compute the model's own change in strong part per n→p conversion at fixed A, split
+  into edge, face, tetrahedron and hinge pieces, before comparing to the +3.0 MeV constant.
+- **T3 (gap 3).** Shell candidates report the residual's distance-to-magic slope and the Q_α median, with the
+  magic numbers derived, not inserted.
+- **T4 (gap 4).** Any route reports y₃ and the scale separately (the product is not enough), and states which
+  Markov/non-Markov functional it uses; a non-Markov functional needs a named Lean class before any row.
+- **T5 (gap 5).** First step is a corpus grep for how g_A^{(0)} and V_ud are produced and what they are
+  conditional on; no derivation before that.
+
+## 4. What closes what
+
+| if closed | binding mean | composite β median | free-neutron rows |
+|---|---|---|---|
+| gap 1 alone (strong factor) | 29.7 % → ~3 % (diagnostic s = 1.297) | little (ΔB largely cancels it) | none |
+| gap 2 alone (asymmetry + pairing) | light band and drip lines | 176 % → ~43 % (diagnostic) | none |
+| gap 1 + 2 + 3 | textbook-SEMF level | binding-exact limit is 10.8 % (Q_n residual) | none |
+| gap 4 | none | 10.8 % → ~0 | Q_β, m_n, Δ_pn |
+
+The diagnostic numbers in this table are what a perfect fix of each shape would buy; they are measured
+on the target and are not predictions of any candidate.
