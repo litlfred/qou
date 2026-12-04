@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "mayer1991-selberg",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/Download (2).pdf",
+  "sha256": "f14b6feac9311e7a487df7c16ed0d39540562c7d78833f73b79666b2d9e9f859"
+ },
+ "provenance": {
+  "title": "The thermodynamic formalism approach to Selberg's zeta function for PSL(2,Z)",
+  "authors": "Dieter H. Mayer",
+  "year": 1991
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

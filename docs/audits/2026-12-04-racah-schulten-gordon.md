@@ -66,9 +66,36 @@ Residual of the recursion, exact arithmetic, all admissible labels with j₂…j
 cases at each of q = 3/2, 5/7, 2, zero non-zero; symbolic q (sympy), labels ≤ 2: 151 cases,
 zero non-zero. These are finite checks; the Lean keeps the recursion as a cited hypothesis.
 
+## Proof of the recursion (added 2026-12-04, `RacahSchultenGordonProof.lean`)
+
+**Theorem (`qSchultenGordon_proved`).** Let K be a field, q ∈ Kˣ with q − q⁻¹ ≠ 0 and every
+[n] ≠ 0 for n ≥ 1. For natural spins with j ≥ 1 and all four faces admissible,
+coefUp(j)·S(j+1) + midP(j)·S(j) + coefDn(j)·S(j−1) = 0, where S(i) = `racahSumB` at edge i
+(plain Racah sums). Sorry-free; `#print axioms` shows only propext, Classical.choice,
+Quot.sound.
+
+**Proof.** Extend each Racah term t(z) to all integers z with 1/[n]! = 0 for n < 0, so
+1/[n−1]! = [n]·1/[n]! holds for every integer n (`rf_pred`). Put u = q^z and
+G(z) = W(z)·R(u), where W is the Racah term with the four face factorials lowered by one and
+R(u) = c₋₂u⁻² + c₀ + c₂u². The c's are explicit Laurent polynomials in q, q^j, q^{j₂}, …, q^{j₆}
+(16, 32 and 16 monomials, monomial denominators), found by exact elimination
+(`computations/probes/racah_schulten_gordon/q_zeilberger_certificate.py`; the c₋₁ and c₁
+terms vanish). For z ≥ −1 the recursion applied term-wise equals G(z+1) − G(z) (`wz_step`).
+After lowering every reciprocal factorial to a common base this is one Laurent-polynomial
+identity (`wz_identity`), which Lean checks with `field_simp; ring` (about 25 s). Summing over
+z = −1, …, N telescopes to G(N) − G(−1) = 0 (`wz_telescope`), and the integer-indexed sums
+are the balanced Racah sums (`sum_tZ_eq`).
+
+**Corollary (`racahCol_eq_overlap_proved`).** The Leonard-column theorem of §3 holds with no
+hypothesis: the Racah column in one edge is its bottom value times `overlapColumn`. The bottom
+row uses that the Racah window is empty just below the bottom (`racahSumB_below`).
+
+The certificate's form was guessed from the classical (q = 1) case, where R(z) is
+(z−a₁+1)(z−a₂+1)(z−a₃)(z−a₄) times a quadratic; this is a search aid only, and the Lean proof
+does not depend on it.
+
 ## Open
 
-- Prove `QSchultenGordon` in Lean. Route: a q-Zeilberger (WZ) certificate G(z) = R(z)·t(z)
-  with L(z) = G(z+1) − G(z); the certificate exists at every checked label set but its numerator
-  is an irreducible polynomial in q^z, so a closed form needs an ansatz solve.
+- The `Δ = 0` form `QSchultenGordon` at the top boundary: it needs the plain Racah sum to vanish
+  just above the top of the admissible range (true in 2,078 exact checks, not yet proved).
 - Half-integer spins (labels in ½ℕ): restate with doubled labels.
