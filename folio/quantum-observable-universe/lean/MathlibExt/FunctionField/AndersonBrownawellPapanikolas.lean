@@ -37,7 +37,7 @@ predicate on a datum; the cited theorem says it holds for Thakur's datum. It is 
 an axiom; a declaration that needs it takes it as an instance argument.
 -/
 
-namespace QOU.MathlibExt.FunctionField
+namespace FunctionField
 
 open Polynomial
 
@@ -45,7 +45,7 @@ open Polynomial
 set of special arguments (proper fractions `a/f`), the Γ-values at them, the Carlitz period `π̃`,
 and the subgroup of exponent vectors of the standard functional equations
 (translation, reflection, multiplication). -/
-structure ABPDatum (F : Type*) [Field F] where
+structure ABPDatum (F : Type*) [CommRing F] where
   C : Type
   [field : Field C]
   [alg : Algebra F[X] C]
@@ -56,7 +56,7 @@ structure ABPDatum (F : Type*) [Field F] where
 
 attribute [instance] ABPDatum.field ABPDatum.alg
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- The value `π̃^n ∏ Γ(x)^{m x}` of the exponent vector `(m, n)`. -/
 noncomputable def ABPDatum.monomialValue (D : ABPDatum F) (v : (D.arg →₀ ℤ) × ℤ) : D.C :=
@@ -84,4 +84,4 @@ theorem ABPDatum.mem_saturation_of_isAlgebraic (D : ABPDatum F)
     (h : IsAlgebraic F[X] (D.monomialValue v)) : v ∈ D.saturation :=
   AndersonBrownawellPapanikolas.relations v h
 
-end QOU.MathlibExt.FunctionField
+end FunctionField

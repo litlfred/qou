@@ -1,5 +1,12 @@
 {
  "schema": "base-ring-exceptions/v1",
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
- "files": {}
+ "files": {
+  "MathlibExt/FunctionField/ThakurGammaFinite.lean": {
+   "field-class": 2,
+   "field-tactic": 1,
+   "pr": "#11557",
+   "reason": "Thakur's Γ over F_q[T]: F is the finite constant field (Wilson's theorem, the product of F_q^× is −1, needs a field), and the Carlitz products take values in a field K over F_q[T] (standing for C_∞) where the distribution identity divides by g."
+  }
+ }
 }

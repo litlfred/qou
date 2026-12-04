@@ -31,7 +31,7 @@ Sorry-free, axiom-free.
 
 open Polynomial
 
-namespace QOU.MathlibExt.FunctionField
+namespace FunctionField
 
 open scoped Classical
 
@@ -271,4 +271,4 @@ theorem carlitzE_mul_eq_carlitzP (hinj : Function.Injective (algebraMap F[X] K))
   field_simp
   ring
 
-end QOU.MathlibExt.FunctionField
+end FunctionField

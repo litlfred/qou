@@ -9,7 +9,7 @@ export default remark({
     "rem:rh-where-analysis-enters",
   ],
   lean: {
-    ref: "qou:QOU.MathlibExt.FunctionField.thakurPi_reflection",
+    ref: "qou:FunctionField.thakurPi_reflection",
     validation: "leanok",
   },
   authorNotes: [

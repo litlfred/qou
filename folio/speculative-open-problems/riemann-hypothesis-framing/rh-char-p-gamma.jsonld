@@ -31,7 +31,7 @@
     "function-field",
     "speculative"
   ],
-  "leanRef": "qou:QOU.MathlibExt.FunctionField.thakurPi_reflection",
+  "leanRef": "qou:FunctionField.thakurPi_reflection",
   "text": "rh-char-p-gamma.md",
   "provenance": "authored"
 }

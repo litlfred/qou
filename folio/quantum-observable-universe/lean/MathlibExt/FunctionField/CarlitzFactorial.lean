@@ -29,7 +29,7 @@ Sorry-free, axiom-free.
 
 open Polynomial
 
-namespace QOU.MathlibExt.FunctionField
+namespace FunctionField
 
 variable {R : Type*} [CommRing R]
 
@@ -105,4 +105,4 @@ theorem carlitzFactorial_of_lt {q n : ℕ} (hn : n < q) :
   · rw [carlitzFactorial, Nat.digits_of_lt q n hpos.ne' hn]
     simp
 
-end QOU.MathlibExt.FunctionField
+end FunctionField
