@@ -99,3 +99,21 @@ Heavy α WKB at S = 1 (dex): L1 −4.1 to −5.5; L2 −1.6 to −2.0 (²¹⁰Po
 **Reading.** The skin law is the first data-free c(A) that tracks the A = 11–39 Coulomb rows. It breaks in two places: at A ≤ 7, where the nucleus is all skin, and in the α touching geometry. Neither is fixed here. Nothing is wired. Next: take the skin from the network tower (the q^k step count of the boundary layer), not from one cell, and preregister it.
 
 *Cross-check, seen after the run:* the packing thread's greedy max-contact FCC growth (`/mnt/project-files/ilp-polytope-qtet-2026-12-04/fcc_greedy_seq.json`) gives φ = 0.128 / 0.348 / 0.366 at A = 39 / 210 / 238. That is the same slow approach, so L1 fails on either sequence. That thread also reported that a mean-coordination variant z̄/12 gives c ≈ 0.95 / 0.89 at A = 39 / 210 but misses A = 3. It was seen after the data and is not adopted. Any use of it needs its own structural preregistration.
+
+## Addendum 2 (owner "go", 16:13Z): the skin from the step count. Both new forms fail
+
+Preregistered in [`PREREGISTRATION-skin.md`](../../computations/probes/coulomb_alpha_one_radius/PREREGISTRATION-skin.md). Probe `skin_probe.py`, witness `skin.witness.json`.
+T1: skin = q₀² − 1 (unsigned minus signed holonomy of one γγ vertex). T3: fold one q₀² cell into the FCC packing in quadrature,
+ρ² = c_fcc²(A^{2/3} − 1) + q₀⁴. Reference: L2 (one-cell skin).
+
+| | L2 | T1 | T3 |
+|---|---|---|---|
+| mirror median abs ΔE_C err | **7.8 %** | 16.3 % | 17.8 % |
+| ³H/³He | +12.0 % | +25.4 % | +19.1 % |
+| ³⁹K/³⁹Ca | −1.1 % | +4.4 % | +7.5 % |
+| heavy α WKB dex (²¹²Po … ²³⁸U) | −2.0 … −1.6 | −1.3 … −0.8 | −1.1 … −0.5 |
+| ²¹⁰Po | −3.1 | −2.3 | −2.1 |
+
+* K1 fails, K2 fails, K3 fails, K4 holds. Both step-count skins are too thin for the light Coulomb rows, and still too thick for α.
+* The disclosed head estimate for T3 (c_eff ≈ 1.21 at A = 3) was an arithmetic slip (q₀⁴ = 1.518, not 2.30); the probe value is 1.042.
+* **Reading.** The Coulomb rows and the α touching radius pull in opposite directions on the skin: Coulomb wants a thick skin at small A, α wants a thin one at large A. One skin term on one sharp radius cannot serve both. That points back to the shape: a diffuse surface, rather than a sharp touching radius plus a uniform ball. No candidate is adopted. L2 stays the best data-free law for A = 11–39 Coulomb.
