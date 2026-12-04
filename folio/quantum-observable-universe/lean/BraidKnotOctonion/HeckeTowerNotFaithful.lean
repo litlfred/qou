@@ -29,7 +29,9 @@ The work is showing `a ≠ 0`. A commutative target cannot do it
 characteristic-zero field, `h = q - q⁻¹`, `q ≠ 0` and `q` not a root of unity.
 
 The Markov parameter `z` plays no role: the trace is non-faithful for **every**
-admissible `z`. Generic `(R, h)` remains open (bean `qou-styr`).
+admissible `z`. At generic `(R, h)` (any nontrivial commutative ring, any `h`) the same
+conclusion is `HeckeTowerGenericStrict.not_isFaithful_generic` (bean `qou-styr`), which
+separates `σ₀` from `σ₁` with the coset representation instead of the colimit.
 -/
 
 namespace QOU.SchurWeyl.HeckeTowerNotFaithful
