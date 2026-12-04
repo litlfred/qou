@@ -88,7 +88,7 @@ theorem strictConcaveOn_of_line_deriv2_neg {U : Set E} (hU : Convex ℝ U)
     (hneg : ∀ x ∈ U ∩ (A : Set E), ∀ v ∈ A.direction, v ≠ 0 → x + v ∈ U ∩ (A : Set E) →
       ∀ t ∈ Ioo (0 : ℝ) 1, deriv^[2] (fun s : ℝ => F (x + s • v)) t < 0) :
     StrictConcaveOn ℝ (U ∩ (A : Set E)) F := by
-  refine QOU.MathlibExt.strictConcaveOn_of_deriv2_neg_along_segments
+  refine MathlibExt.strictConcaveOn_of_deriv2_neg_along_segments
     (convex_inter_affineSubspace hU A) ?_ ?_
   · intro x hx y hy
     by_cases hxy : x = y
@@ -142,7 +142,7 @@ theorem strict_max_of_line_deriv_zero_on_affine_slice {U : Set E} {A : AffineSub
   set g : ℝ → ℝ := fun t => F (p + t • (y - p))
   have hg_deriv : HasDerivAt g 0 0 := hcrit (y - p) hv_dir hv_ne hp_add
   have hg_strict : StrictConcaveOn ℝ (Icc (0 : ℝ) 1) g :=
-    QOU.MathlibExt.StrictConcaveOn.restrict_segment hstrict hp hy hy_ne.symm
+    MathlibExt.StrictConcaveOn.restrict_segment hstrict hp hy hy_ne.symm
   have hg0 : g 0 = F p := by simp [g]
   have hg1 : g 1 = F y := by simp [g]
   have hmid_ineq : (1 / 2 : ℝ) * g 0 + (1 / 2 : ℝ) * g 1 < g (1 / 2) := by

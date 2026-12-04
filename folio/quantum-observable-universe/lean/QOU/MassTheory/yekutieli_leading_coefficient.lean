@@ -45,7 +45,7 @@ sorry-free** and progressively fewer inputs are axiomatised:
 This is a *rigorous conditional result*: verified by Lean modulo the named
 class instance standing in for the non-abelian Stokes machinery (which a
 full formalisation would build in
-[`QOU.MathlibExt.YekutieliIntegration`](../../MathlibExt/YekutieliIntegration.lean),
+[`YekutieliIntegration`](../../MathlibExt/YekutieliIntegration.lean),
 whose discrete holonomy / Stokes layer is already sorry-free).  It is **not**
 a claim that the categorical `H²`-class identity is derived (AGENTS.md
 "Axiomatization is NOT a Proof"); the raw `d_q²` non-vanishing (1), the
@@ -204,7 +204,7 @@ theorem leadingCoeff_C_mul_monicCheb [IsDomain R] (c : R) (n : ℕ) :
       generating polynomial is the raw `d_q²` curvature times the monic
       genus-filtration Chebyshev basis, `genusPoly = C κ_raw · monicCheb`.
       A future formalisation of the `d_q²` curvature could *discharge* this
-      by computing `genusPoly` (`QOU.MathlibExt.YekutieliIntegration`);
+      by computing `genusPoly` (`YekutieliIntegration`);
     * `raw_normalised` — the geometric data is unit-normalised so the top
       genus coordinate is `1` (`κ_raw = 1`), the irreducible normalisation.
 

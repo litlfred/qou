@@ -66,9 +66,71 @@ Residual of the recursion, exact arithmetic, all admissible labels with j₂…j
 cases at each of q = 3/2, 5/7, 2, zero non-zero; symbolic q (sympy), labels ≤ 2: 151 cases,
 zero non-zero. These are finite checks; the Lean keeps the recursion as a cited hypothesis.
 
+## Proof of the recursion (added 2026-12-04, `RacahSchultenGordonProof.lean`)
+
+**Theorem (`qSchultenGordon_proved`).** Let K be a field, q ∈ Kˣ with q − q⁻¹ ≠ 0 and every
+[n] ≠ 0 for n ≥ 1. For natural spins with j ≥ 1 and all four faces admissible,
+coefUp(j)·S(j+1) + midP(j)·S(j) + coefDn(j)·S(j−1) = 0, where S(i) = `racahSumB` at edge i
+(plain Racah sums). Sorry-free; `#print axioms` shows only propext, Classical.choice,
+Quot.sound.
+
+**Proof.** Extend each Racah term t(z) to all integers z with 1/[n]! = 0 for n < 0, so
+1/[n−1]! = [n]·1/[n]! holds for every integer n (`rf_pred`). Put u = q^z and
+G(z) = W(z)·R(u), where W is the Racah term with the four face factorials lowered by one and
+R(u) = c₋₂u⁻² + c₀ + c₂u². The c's are explicit Laurent polynomials in q, q^j, q^{j₂}, …, q^{j₆}
+(16, 32 and 16 monomials, monomial denominators), found by exact elimination
+(`computations/probes/racah_schulten_gordon/q_zeilberger_certificate.py`; the c₋₁ and c₁
+terms vanish). For z ≥ −1 the recursion applied term-wise equals G(z+1) − G(z) (`wz_step`).
+After lowering every reciprocal factorial to a common base this is one Laurent-polynomial
+identity (`wz_identity`), which Lean checks with `field_simp; ring` (about 25 s). Summing over
+z = −1, …, N telescopes to G(N) − G(−1) = 0 (`wz_telescope`), and the integer-indexed sums
+are the balanced Racah sums (`sum_tZ_eq`).
+
+**Corollary (`racahCol_eq_overlap_proved`).** The Leonard-column theorem of §3 holds with no
+hypothesis: the Racah column in one edge is its bottom value times `overlapColumn`. The bottom
+row uses that the Racah window is empty just below the bottom (`racahSumB_below`).
+
+The certificate's form was guessed from the classical (q = 1) case, where R(z) is
+(z−a₁+1)(z−a₂+1)(z−a₃)(z−a₄) times a quadratic; this is a search aid only, and the Lean proof
+does not depend on it.
+
+## Half-integer spins (added 2026-12-04, `RacahSchultenGordonHalf.lean`)
+
+The Racah sum depends on the six spins only through the four face sums aᵢ and the three
+opposite-pair sums bₖ (with a₁+a₂+a₃+a₄ = b₁+b₂+b₃). For half-integer spins these sums are
+still natural numbers whenever each face sum is an integer, so the sum and the recursion are
+restated in Racah data.
+
+- `racahSumAB` is the Racah sum in data (a, b); `racahSumB_eq_AB` says the spin form is this
+  sum at the spin-to-data map (by `rfl`).
+- The certificate R(u) has only even powers of x = q^{j}, y = q^{j₂}, …, so it rewrites
+  into the atoms q, u, A₁…A₄, B₁, B₂ (with B₃ = A₁A₂A₃A₄/(B₁B₂)); no √q is needed.
+  `wz_identityAB` is checked by `field_simp; ring`.
+- `qSchultenGordon_AB`: for natural aᵢ, bₖ with Σa = Σb and a₁, a₂, b₁, b₂ ≥ 1,
+  `cupAB·S⁺ + pAB·S + cdnAB·S⁻ = 0`, where moving the edge j by ±1 moves a₁, a₂, b₁, b₂
+  together. No triangle hypotheses are needed.
+- `qSchultenGordon_half`: doubled labels J, J₂, …, J₆ with every face sum even and J ≥ 2;
+  `racahSumHalf` is the Racah sum at halved data, and the recursion moves J by ±2.
+- Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
+
+## Δ = 0 boundary closed (added 2026-12-04, `RacahSchultenGordonBoundary.lean`)
+
+`qSchultenGordon_holds`: the named hypothesis `QSchultenGordon` holds over every field with
+q − q⁻¹ ≠ 0 and [n] ≠ 0 for n ≥ 1. The step thought to be open was elementary:
+
+- Above the top: if j is admissible and j + 1 is not, then j + 1 > j₂ + j₃ or j + 1 > j₅ + j₆.
+  The face sum j+1+j₅+j₆ (or j+1+j₂+j₃) then exceeds the pair sum j₂+j₃+j₅+j₆, so the
+  Racah window is empty and the plain sum is 0 (`racahSumB_above`). The 2,078 exact checks of
+  `raw_vanishing_check.py` are instances of this empty window.
+- j = 0: admissibility forces j₂ = j₃, j₅ = j₆, so coefUp and midP carry a factor [0] = 0.
+
+Literature checked on the coordinator's pointer (library backlog review, PR 11437):
+Buffenoir–Roche, arXiv:math/9910147 §7.1, uses the same balanced [x] and the q-Racah 4φ3
+form; Ito–Terwilliger's q-tetrahedron algebra (Leonard pairs) is the structure behind
+`racahCol_eq_overlap_proved`. Neither was needed for the boundary, which is combinatorial.
+
 ## Open
 
-- Prove `QSchultenGordon` in Lean. Route: a q-Zeilberger (WZ) certificate G(z) = R(z)·t(z)
-  with L(z) = G(z+1) − G(z); the certificate exists at every checked label set but its numerator
-  is an irreducible polynomial in q^z, so a closed form needs an ansatz solve.
-- Half-integer spins (labels in ½ℕ): restate with doubled labels.
+- Integrality of the recursion over ℤ[q, q⁻¹] itself is not needed (term-wise integrality
+  is proved); the field hypotheses of `qSchultenGordon_holds` could be removed by mapping
+  into the fraction field of ℤ[q, q⁻¹] if wanted.

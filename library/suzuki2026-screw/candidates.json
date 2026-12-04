@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "suzuki2026-screw",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/2606.09096v4.pdf",
+  "sha256": "d6b8a9e563514ac1b8940ef8c21273575856474b5b5bc8842e9844f613d157c5"
+ },
+ "provenance": {
+  "title": "Weil's quadratic form via the screw function",
+  "authors": "Masatoshi Suzuki",
+  "year": 2026
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}
