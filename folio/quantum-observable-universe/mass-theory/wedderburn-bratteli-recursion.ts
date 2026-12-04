@@ -24,6 +24,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict KNOWN-THEOREM. Proved sorry-free in Lean and the normalisation checks at n = 3; demoted only by cascade. Promotion back to a proposition is Carl's call.",
+    },
+    {
       kind: "refined-framing",
       date: "2026-11-20",
       body: "Owner ruling 2026-11-20 (bean `qou-w8cg`): the statement wrote the recursion as $y_\\lambda^{(n+1)} = z\\sum_{\\mu\\nearrow\\lambda} F_q\\, y_\\mu^{(n)}$ with $F_q$ unspecified. Each single edge already gives $y_\\lambda$ (checked at $(3,1)$ from both parents), so the sum double-counts. Restated as the two proved forms (restriction sum rule and single-edge relation) with $F_q = [d\\pm1]_q/([2]_q[d]_q)$ explicit. The proof sketch now gives the proof; its older empirical sections are marked convention-C history.",
