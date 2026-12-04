@@ -11,6 +11,7 @@ from mpmath import mp, mpf, pi, nstr
 mp.dps = 50
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "tools", "qou-substrate", "python"))
 from qou_substrate.precision import fmt  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 def mmed(v):
     v = sorted(v); n = len(v)
@@ -51,6 +52,6 @@ for v in (0, 1, 2):
     for lo, hi in [(1, 20), (20, 60), (60, 150), (150, 400)]:
         S = [e for (A, Z), e in zip(T, errs) if lo <= A < hi]
         out[f"V{v}_median_A{lo}-{hi-1}"] = fmt(med(S), 5)
-print(json.dumps(out, indent=1))
+for _k, _v in out.items(): print(_k, _v)
 out.update(q0Anchor="proton", q0AnchorReason="reads the proton-pinned production mass table; no q0 evaluation of its own")
-json.dump(out, open(os.path.join(HERE, "beta-q-check.witness.json"), "w"), indent=1)
+atomic_write_json(os.path.join(HERE, "beta-q-check.witness.json"), out)

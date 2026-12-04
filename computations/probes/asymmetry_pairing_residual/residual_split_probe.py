@@ -21,6 +21,7 @@ from mpmath import mp, mpf, sqrt, nstr
 mp.dps = 50
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "tools", "qou-substrate", "python"))
 from qou_substrate.precision import fmt  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 def mmed(v):
     v = sorted(v); n = len(v)
@@ -102,6 +103,6 @@ for r in rows:
 out["D4_sqrtA_Delta3_residual_median"] = {k: fmt(mmed(v), 15) for k, v in res.items()}
 out["D4_sqrtA_Delta3_AME_median"] = {k: fmt(mmed(v), 15) for k, v in resB.items()}
 out["D4_n"] = {k: len(v) for k, v in res.items()}
-print(json.dumps(out, indent=1))
+for _k, _v in out.items(): print(_k, _v)
 out.update(q0Anchor="proton", q0AnchorReason="reads the proton-pinned production mass table; no q0 evaluation of its own")
-json.dump(out, open(os.path.join(HERE, "residual-split.witness.json"), "w"), indent=1)
+atomic_write_json(os.path.join(HERE, "residual-split.witness.json"), out)
