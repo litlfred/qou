@@ -9084,3 +9084,5 @@ Conclusion: any density functional can give any y3; no rule on record fixes it. 
 ## 2026-12-04 — largest-symmetry selection (PR #11213, issue #11210): negative
 
 Preregistered (18278c7c0) before computing. Neutral arm-B γγ words ≤ 12 crossings are exactly V¹…V⁶. Rule S (largest Whitten-group symmetry, 3 components, non-split) is decided: V³ (Borromean, |Sym| = 48 = index 2 in Γ₃, cut out by ε₁ε₂ε₃ = sgn π) beats V⁶ (12). It drops the five census letters instead of replacing them; p = n, Δ = 0, Q_β = 0. Maximal symmetry is flavour-blind; flavour needs a rule breaking colour S₃ to S₂. Reading only; no Lean, nothing wired. Bean stays open.
+
+CORRECTION 2026-12-04 (26527974a): the 'Q_β = 0' above is wrong for the scoring path. V³ is already the scored element (both nucleons, C1 flavour weighting); Rule S leaves Q_β at 0.3254 MeV, conditional on C1–C3.
