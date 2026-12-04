@@ -70,8 +70,8 @@ open _root_.QOU.QBeta.WenzlWeight (hook nPart one_le_hook)
 open _root_.QOU.QInteger (qIntGeo qIntGeo_def)
 open _root_.QOU.Mathlib (numStandardYoungTableaux
   numStandardYoungTableaux_mul_hookLengthProduct fintypeDiagramsOfCard)
-open _root_.QOU.Mathlib.PermutationEnumeration (coxeterLength)
-open _root_.QOU.MathlibExt.SymmetricGroupPoincare (sum_pow_length)
+open _root_.PermutationEnumeration (coxeterLength)
+open _root_.SymmetricGroupPoincare (sum_pow_length)
 
 /-! ## Section 1: Geometric `q`-Factorial & Division-Free Laurent Schur Elements -/
 

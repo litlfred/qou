@@ -1,0 +1,129 @@
+import Mathlib.Tactic
+
+/-!
+# QOU.MassTheory.CentreAveragingRing
+
+The centre projection `E_Z` of the mass tower over a commutative ring (bean qou-nt06, M5 averaging
+check; owner ruling 2026-12-04 1:08 PM ET: the averaging must be divided-power friendly).
+
+On one channel block `M_J` (dimension `d`) the centre projection is `E(A) = (tr A / d) · 1`
+(`QOU/MassTheory/CentreAveraging.lean`, over a field). This file asks what survives over a
+commutative ring `R`, the setting of divided powers, where `d` need not be invertible.
+
+* `tracial_eq_smul_trace`: every `R`-linear functional `φ` on `n × n` matrices with
+  `φ (A * B) = φ (B * A)` is `φ (E₁₁) · trace`. So conjugation averaging has no freedom: it is the
+  trace, up to one scalar.
+* `isUnit_card_of_tracial_state`: if such a `φ` also has `φ 1 = 1`, then `d = card n` is a unit
+  of `R`. So a normalised conjugation average (an expectation onto the scalars) exists on a block
+  **exactly when** `d` is invertible in `R`; `avgR` below is that average.
+* The average itself, over `R` with `d` a unit, is `CentreAveraging.avg`: conjugation invariant,
+  unital, trace preserving; central elements, hence divided powers of the twist, pass through.
+* `chart_cleared`: multiplying by `Π d` turns the chart's only division, `Σ w t² d⁻¹`, into a ring
+  expression, so the chart is `N / D` over `R[1/D]` for one element `D`, without inverting the
+  block dimensions one by one.
+* `boson_slot_factor_pos`: in `p = q⁻¹ ∈ [0,1)`, the bosonic slot factor is positive for `x ≤ 1`.
+
+Human statement (lean-semantic-equivalent ruling): *a block average that is invariant under
+conjugation and fixes the identity exists on a block of dimension d over R if and only if d is a
+unit in R; when it exists it is the normalised trace. Divided powers of the twist always pass
+through it. The fidelity chart itself needs only one denominator, D.*
+
+Ref: [ghj1989] F. Goodman, P. de la Harpe, V. F. R. Jones, Coxeter graphs and towers of
+algebras, MSRI Publ. 14, Springer (1989), Ch. 2 (conditional expectations onto centres).
+-/
+
+namespace QOU.MassTheory.CentreAveragingRing
+
+open Matrix
+
+variable {R : Type*} [CommRing R] {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- A tracial linear functional vanishes on off-diagonal matrix units. -/
+theorem tracial_single_offdiag (φ : Matrix n n R →ₗ[R] R)
+    (hφ : ∀ A B : Matrix n n R, φ (A * B) = φ (B * A)) {i j : n} (hij : i ≠ j) :
+    φ (single i j 1) = 0 := by
+  have h := hφ (single i j (1 : R)) (single j j 1)
+  rw [single_mul_single_same, mul_one] at h
+  rw [h, single_mul_single_of_ne (1 : R) j j i (Ne.symm hij) 1, map_zero]
+
+/-- A tracial linear functional takes the same value on every diagonal matrix unit. -/
+theorem tracial_single_diag (φ : Matrix n n R →ₗ[R] R)
+    (hφ : ∀ A B : Matrix n n R, φ (A * B) = φ (B * A)) (i j : n) :
+    φ (single i i 1) = φ (single j j 1) := by
+  have h := hφ (single i j (1 : R)) (single j i 1)
+  rwa [single_mul_single_same, single_mul_single_same, mul_one] at h
+
+/-- **Uniqueness**: every tracial linear functional is a scalar multiple of the trace. -/
+theorem tracial_eq_smul_trace (φ : Matrix n n R →ₗ[R] R)
+    (hφ : ∀ A B : Matrix n n R, φ (A * B) = φ (B * A)) (i₀ : n) (A : Matrix n n R) :
+    φ A = φ (single i₀ i₀ 1) * A.trace := by
+  conv_lhs => rw [matrix_eq_sum_single A]
+  rw [map_sum, Matrix.trace, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [map_sum, Finset.sum_eq_single i]
+  · rw [show single i i (A i i) = A i i • single i i (1 : R) by
+        rw [smul_single, smul_eq_mul, mul_one], map_smul, smul_eq_mul,
+      tracial_single_diag φ hφ i i₀, mul_comm, Matrix.diag_apply]
+  · intro j _ hji
+    rw [show single i j (A i j) = A i j • single i j (1 : R) by
+        rw [smul_single, smul_eq_mul, mul_one], map_smul,
+      tracial_single_offdiag φ hφ (Ne.symm hji), smul_zero]
+  · intro h; exact absurd (Finset.mem_univ i) h
+
+/-- **Existence forces invertibility**: a tracial state (`φ 1 = 1`) on `n × n` matrices over `R`
+exists only if the block dimension `card n` is a unit of `R`. -/
+theorem isUnit_card_of_tracial_state [Nonempty n] (φ : Matrix n n R →ₗ[R] R)
+    (hφ : ∀ A B : Matrix n n R, φ (A * B) = φ (B * A)) (h1 : φ 1 = 1) :
+    IsUnit (Fintype.card n : R) := by
+  obtain ⟨i₀⟩ := ‹Nonempty n›
+  have h := tracial_eq_smul_trace φ hφ i₀ 1
+  rw [h1, trace_one] at h
+  exact isUnit_of_mul_eq_one_right _ _ h.symm
+
+/-! The average itself, over `R` with an inverse of `d` supplied, is
+`QOU.MassTheory.CentreAveraging.avg` (conjugation invariant, unital, trace preserving, and central
+elements, hence divided powers of the twist, pass through). -/
+
+/-- **The chart needs no division by the block dimensions.** Over a commutative ring, with
+`dinv i` an inverse of `d i` for each channel, the only place `1/d` enters the chart,
+`Σ w t² d⁻¹`, becomes a ring expression after multiplying by `Π d`:
+`(Σᵢ wᵢ tᵢ² dinvᵢ) · Π d = Σᵢ wᵢ tᵢ² Π_{j ≠ i} dⱼ`. So the chart
+`x = (Σ w t)² / (Σ w d · Σ w t² d⁻¹)` is `N / D` with `N = (Σ w t)² Π d` and
+`D = (Σ w d) · Σᵢ wᵢ tᵢ² Π_{j ≠ i} dⱼ`. -/
+theorem chart_cleared {ι : Type*} [DecidableEq ι] (s : Finset ι) (w d t dinv : ι → R)
+    (hd : ∀ i ∈ s, d i * dinv i = 1) :
+    (∑ i ∈ s, w i * t i ^ 2 * dinv i) * ∏ j ∈ s, d j =
+      ∑ i ∈ s, w i * t i ^ 2 * ∏ j ∈ s.erase i, d j := by
+  rw [Finset.sum_mul]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  rw [← Finset.mul_prod_erase s d hi]
+  calc w i * t i ^ 2 * dinv i * (d i * ∏ j ∈ s.erase i, d j)
+      = w i * t i ^ 2 * (d i * dinv i) * ∏ j ∈ s.erase i, d j := by ring
+    _ = w i * t i ^ 2 * ∏ j ∈ s.erase i, d j := by rw [hd i hi, mul_one]
+
+/-! ### What the bound `x ≤ 1` does to N20 and N25
+
+On the centre chart the fidelity `x_k = 1/R̂_k` satisfies `0 < x_k ≤ 1`
+(`CentreAveraging.channel_cauchy_schwarz`). The slot factors are `1 + x q^{-(2m+1)}` (exclusion)
+and `(1 - x q^{-(2m+1)})⁻¹` (boson), with `q > 1`. The lemma below shows that on `0 ≤ x ≤ 1` the
+bosonic factor is positive too, so positivity of the slot product on the fugacities the chart
+actually produces does not single out exclusion: N20 bites only for fugacities `x ≥ q`. -/
+
+/-- With `p = q⁻¹ ∈ [0, 1)` (so `q > 1`), `x ≤ 1` and every `m`, the bosonic slot factor
+`1 - x p^{2m+1}` is positive. Stated in `p`, so no inverse is needed. -/
+theorem boson_slot_factor_pos {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+    (p x : S) (hp0 : 0 ≤ p) (hp1 : p < 1) (hx1 : x ≤ 1) (m : ℕ) :
+    0 < 1 - x * p ^ (2 * m + 1) := by
+  have hpow0 : 0 ≤ p ^ (2 * m + 1) := pow_nonneg hp0 _
+  have hpow1 : p ^ (2 * m + 1) < 1 := pow_lt_one₀ hp0 hp1 (by omega)
+  have : x * p ^ (2 * m + 1) ≤ p ^ (2 * m + 1) := mul_le_of_le_one_left hpow0 hx1
+  linarith
+
+/-- The exclusion slot factor `1 + x p^{2m+1}` is positive for `x ≥ 0`, `p ≥ 0`. -/
+theorem exclusion_slot_factor_pos {S : Type*} [CommRing S] [LinearOrder S]
+    [IsStrictOrderedRing S] (p x : S) (hp0 : 0 ≤ p) (hx0 : 0 ≤ x) (m : ℕ) :
+    0 < 1 + x * p ^ (2 * m + 1) := by
+  have : 0 ≤ x * p ^ (2 * m + 1) := mul_nonneg hx0 (pow_nonneg hp0 _)
+  linarith
+
+end QOU.MassTheory.CentreAveragingRing

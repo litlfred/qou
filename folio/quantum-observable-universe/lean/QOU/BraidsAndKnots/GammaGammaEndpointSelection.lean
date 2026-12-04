@@ -416,7 +416,7 @@ section H3Definitions
 variable {K : Type*} [Field K]
 
 /-- Inverse `σ₀⁻¹ = σ₀ - h·1` on the `(2,1)` block of `PhotonPairPolygon`. -/
-def s0inv (q : K) : Matrix (Fin 2) (Fin 2) K :=
+noncomputable def s0inv (q : K) : Matrix (Fin 2) (Fin 2) K :=
   s0 q - hq q • 1
 
 theorem s0inv_eq (q : K) : s0inv q = !![q⁻¹, 1; 0, -q] := by
@@ -435,7 +435,7 @@ theorem s1inv_mul_s1 {q : K} (hq0 : q ≠ 0) : s1inv q * s1 q = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [hq0]
 
 /-- Matrix image of one three-strand crossing on `(2,1)`. -/
-def crossingMat (q : K) (c : Crossing3) : Matrix (Fin 2) (Fin 2) K :=
+noncomputable def crossingMat (q : K) (c : Crossing3) : Matrix (Fin 2) (Fin 2) K :=
   match c.gen, c.pos with
   | false, true => s0 q
   | false, false => s0inv q
@@ -443,7 +443,7 @@ def crossingMat (q : K) (c : Crossing3) : Matrix (Fin 2) (Fin 2) K :=
   | true, false => s1inv q
 
 /-- Matrix image of a three-strand braid word on `(2,1)`. -/
-def stdMat (q : K) (w : BraidWord3) : Matrix (Fin 2) (Fin 2) K :=
+noncomputable def stdMat (q : K) (w : BraidWord3) : Matrix (Fin 2) (Fin 2) K :=
   (w.map (crossingMat q)).prod
 
 theorem stdMat_append (q : K) (u v : BraidWord3) :
@@ -467,7 +467,7 @@ theorem sgnVal_append (q : K) (u v : BraidWord3) :
   simp [sgnVal, List.map_append, List.prod_append]
 
 /-- Block-character data for `BraidWord3` across the three blocks of `H₃(q)`. -/
-def h3Chars (q : K) : BlockCharData K BraidWord3 H3Block where
+noncomputable def h3Chars (q : K) : BlockCharData K BraidWord3 H3Block where
   char w b :=
     match b with
     | .triv => trivVal q w
@@ -572,13 +572,13 @@ theorem vtx_traces_zero_to_seven {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
   have t0 : (V q ^ 0).trace = 2 := by
     simp [Matrix.trace_one, Fintype.card_fin]
   have t1 : (V q ^ 1).trace = -(1 + hq q ^ 2) := by
-    rw [pow_one, V_trace hq0]
-  have r2 := V_trace_rec hq0 0
-  have r3 := V_trace_rec hq0 1
-  have r4 := V_trace_rec hq0 2
-  have r5 := V_trace_rec hq0 3
-  have r6 := V_trace_rec hq0 4
-  have r7 := V_trace_rec hq0 5
+    rw [pow_one, V_trace (isUnit_iff_ne_zero.mpr hq0)]
+  have r2 := V_trace_rec (isUnit_iff_ne_zero.mpr hq0) 0
+  have r3 := V_trace_rec (isUnit_iff_ne_zero.mpr hq0) 1
+  have r4 := V_trace_rec (isUnit_iff_ne_zero.mpr hq0) 2
+  have r5 := V_trace_rec (isUnit_iff_ne_zero.mpr hq0) 3
+  have r6 := V_trace_rec (isUnit_iff_ne_zero.mpr hq0) 4
+  have r7 := V_trace_rec (isUnit_iff_ne_zero.mpr hq0) 5
   simp only [Nat.reduceAdd] at r2 r3 r4 r5 r6 r7
   have t2 : (V q ^ 2).trace = (hq q ^ 2) ^ 2 + 2 * hq q ^ 2 - 1 := by
     rw [r2, t1, t0]; ring
@@ -646,10 +646,10 @@ theorem hq_sq_bounds {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing 
     have hnum : ((23 : K) / 20)⁻¹ = 20 / 23 := by norm_num
     rwa [hnum] at hinv
   have hh_pos : 0 < hq q := by
-    unfold hq stepTwo
+    simp only [hq, stepTwo, Ring.inverse_eq_inv']
     linarith
   have hh_ub : hq q ≤ 3 / 10 := by
-    unfold hq stepTwo
+    simp only [hq, stepTwo, Ring.inverse_eq_inv']
     linarith
   exact ⟨sq_pos_of_pos hh_pos, by nlinarith⟩
 
@@ -875,7 +875,7 @@ theorem oldT25MesonWord_not_reading3Confined
     reading3Confined_fullTwist_append_iff hq_pos]
   intro hc
   have hge := hc .std hy
-  simp only [h3Chars, stdMat_vtxWord, V_trace hq_pos.ne'] at hge
+  simp only [h3Chars, stdMat_vtxWord, V_trace (isUnit_iff_ne_zero.mpr hq_pos.ne')] at hge
   nlinarith [sq_nonneg (hq q)]
 
 theorem oldT25MesonWord_not_endpoint
@@ -1032,7 +1032,7 @@ every `q > 1` it is strictly interior at `h3MarkovWeight q`. -/
 theorem hopfStabilisedNeg_hook_char {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
     (h3Chars q).char hopfStabilisedNeg .std = hq q * (2 + hq q ^ 2) := by
   simp only [h3Chars, stdMat, hopfStabilisedNeg, crossingMat, List.map_cons, List.map_nil,
-    List.prod_cons, List.prod_nil, mul_one, s0inv_eq, s1, hq, stepTwo,
+    List.prod_cons, List.prod_nil, mul_one, s0inv_eq, s1, hq, stepTwo, Ring.inverse_eq_inv',
     Matrix.mul_fin_two, Matrix.trace_fin_two_of]
   field_simp [hq0]; ring
 
@@ -1043,7 +1043,7 @@ theorem hopfStabilisedNeg_strictlyInterior_markov
   have hq_pos : 0 < q := by linarith
   obtain ⟨_, _, hsgn⟩ := h3MarkovWeight_active hq_pos.ne'
   have hqi : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq1
-  have hh_pos : 0 < hq q := by unfold hq stepTwo; linarith
+  have hh_pos : 0 < hq q := by simp only [hq, stepTwo, Ring.inverse_eq_inv']; linarith
   intro b hb
   cases b with
   | triv =>
@@ -1076,9 +1076,9 @@ theorem gamma_gamma_endpoint_selection
       OnZeroBoundary (h3Chars q) (h3MarkovWeight q) hopfStabilisedPos ∧
       StrictlyInterior (h3Chars q) (h3MarkovWeight q) hopfStabilisedNeg) ∧
     (((2 + stepTwo q q⁻¹ ^ 2) * (1 + stepTwo q q⁻¹ ^ 2)) •
-        (twoStrandPhoton (s0 q) ⟨s1 q, s1inv q, s1_mul_s1inv (by linarith),
+        (twoStrandPhoton (s0 q) ⟨s1 q, s1inv q, s1_mul_s1inv (isUnit_iff_ne_zero.mpr (by linarith)),
             s1inv_mul_s1 (by linarith)⟩ (stepTwo q q⁻¹) *
-          twoStrandPhoton (s0 q) ⟨s1 q, s1inv q, s1_mul_s1inv (by linarith),
+          twoStrandPhoton (s0 q) ⟨s1 q, s1inv q, s1_mul_s1inv (isUnit_iff_ne_zero.mpr (by linarith)),
             s1inv_mul_s1 (by linarith)⟩ (-stepTwo q q⁻¹ / (1 + stepTwo q q⁻¹ ^ 2))) =
       hopfMesonPos q q⁻¹ (s0 q) + hopfMesonNeg q q⁻¹ (s0 q)) := by
   have hq_pos : 0 < q := by linarith
@@ -1096,8 +1096,8 @@ theorem gamma_gamma_endpoint_selection
       hopfStabilisedPos_onZeroBoundary_markov hq_pos,
       hopfStabilisedNeg_strictlyInterior_markov hq1⟩,
     hopfMeson_neutral_eq_two_photon q (s0 q)
-      ⟨s1 q, s1inv q, s1_mul_s1inv hq_pos.ne', s1inv_mul_s1 hq_pos.ne'⟩
-      (s0_quad hq_pos.ne') h1_ne⟩
+      ⟨s1 q, s1inv q, s1_mul_s1inv (isUnit_iff_ne_zero.mpr hq_pos.ne'), s1inv_mul_s1 hq_pos.ne'⟩
+      (by simpa only [hq, Ring.inverse_eq_inv'] using s0_quad (isUnit_iff_ne_zero.mpr hq_pos.ne')) h1_ne⟩
 
 end TwistLeptonHopf
 

@@ -6,18 +6,24 @@ import Mathlib.Tactic
 The averaging operation of the mass tower, on one channel block (owner idea, 2026-12-04 ~18:06Z:
 "the observable is potentially many states, and we see the average across the Hecke class").
 At colour `k` a word acts on `V_k^{⊗n} = ⊕_J V_J ⊗ M_J`; averaging over conjugation projects each
-block `M_J` onto its scalars, `E(A) = (tr A / d) · 1`. This file proves, for one block over a field
-of characteristic zero:
+block `M_J` onto its scalars, `E(A) = (tr A · d⁻¹) · 1`. Stated over a commutative ring `R` with an
+inverse `dinv` of the block dimension supplied as data (base-ring rule §7c; that such an inverse is
+needed at all is `CentreAveragingRing.isUnit_card_of_tracial_state`):
 
 * `avg_conj`: `E(P A P⁻¹) = E(A)` for every invertible `P` (no presentation dependence);
-* `avg_idem`, `trace_avg`: `E` is idempotent and trace-preserving;
-* `avg_mul_scalar`: `E(c • A) = c • E(A)` and `avg_central`: `E(z • 1 * A) = z • E(A)`, so divided-power
-  series in a central element (the twist) pass through the average;
-* `channel_cauchy_schwarz`: `(Σ w t)² ≤ (Σ w d)(Σ w t²/d)` for positive weights and dimensions,
-  which gives the centre-projected fidelity `x^Z ≤ 1`.
+* `trace_avg`, `avg_idem`, `avg_one`: `E` preserves the trace, is idempotent and unital;
+* `avg_mul_scalar`, `avg_central`: `E` is `R`-linear and central elements pass through, so every
+  divided power of the twist does too;
+* `channel_cauchy_schwarz`: for weights `a_J = w_J d_J ≥ 0` and channel values `u_J = t_J / d_J`,
+  `(Σ a u)² ≤ (Σ a)(Σ a u²)` over an ordered commutative ring (no square roots, no division).
+  With `Σ a = [k+1]ⁿ` this is `x^Z ≤ 1`.
+
+Human statement: *averaging a block over conjugation replaces it by its normalised trace; this is
+conjugation invariant, unital, idempotent and trace preserving, commutes with central elements,
+and the averaged fidelity is at most 1 (weighted Cauchy–Schwarz).*
 
 Probe: `computations/probes/meson_electron/n23_centre_projection_probe.py`.
-Ledger: `docs/audits/2026-12-04-mass-tower-unknowns-ledger.md` (N23 route 3). Ground ring: a field `K`.
+Ledger: `docs/audits/2026-12-04-mass-tower-unknowns-ledger.md` (N23 route 3).
 
 -- Ref: [jones1983] V. F. R. Jones, Index for subfactors, Invent. Math. 72 (1983) 1–25.
 -- Ref: [ghj1989] F. Goodman, P. de la Harpe, V. F. R. Jones, Coxeter graphs and towers of
@@ -28,55 +34,78 @@ namespace QOU.MassTheory.CentreAveraging
 
 open Matrix
 
-variable {K : Type*} [Field K] {n : Type*} [Fintype n] [DecidableEq n]
+variable {R : Type*} [CommRing R] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The block average: `E(A) = (tr A / d) · 1`, `d = dim M_J`. -/
-noncomputable def avg (A : Matrix n n K) : Matrix n n K :=
-  (A.trace / (Fintype.card n : K)) • (1 : Matrix n n K)
+/-- The block average: `E(A) = (tr A · dinv) · 1`, `dinv` an inverse of `d = dim M_J`. -/
+def avg (dinv : R) (A : Matrix n n R) : Matrix n n R :=
+  (A.trace * dinv) • (1 : Matrix n n R)
 
 /-- **No presentation dependence**: conjugate words have the same average. -/
-theorem avg_conj (A P : Matrix n n K) (hP : IsUnit P.det) :
-    avg (P * A * P⁻¹) = avg A := by
+theorem avg_conj (dinv : R) (A P : Matrix n n R) (hP : IsUnit P.det) :
+    avg dinv (P * A * P⁻¹) = avg dinv A := by
   unfold avg
-  congr 2
   rw [Matrix.trace_mul_cycle, Matrix.nonsing_inv_mul _ hP, Matrix.one_mul]
 
-/-- `E` preserves the trace (needs a nonempty block). -/
-theorem trace_avg [CharZero K] [Nonempty n] (A : Matrix n n K) : (avg A).trace = A.trace := by
-  have h : (Fintype.card n : K) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
-  simp [avg, Matrix.trace_smul, Matrix.trace_one, h]
+/-- `E` preserves the trace. -/
+theorem trace_avg (dinv : R) (hd : (Fintype.card n : R) * dinv = 1) (A : Matrix n n R) :
+    (avg dinv A).trace = A.trace := by
+  simp only [avg, trace_smul, trace_one, smul_eq_mul]
+  rw [mul_assoc, mul_comm dinv, hd, mul_one]
+
+/-- `E` fixes the identity. -/
+theorem avg_one (dinv : R) (hd : (Fintype.card n : R) * dinv = 1) :
+    avg dinv (1 : Matrix n n R) = 1 := by
+  simp [avg, trace_one, hd]
 
 /-- `E` is idempotent. -/
-theorem avg_idem [CharZero K] [Nonempty n] (A : Matrix n n K) : avg (avg A) = avg A := by
+theorem avg_idem (dinv : R) (hd : (Fintype.card n : R) * dinv = 1) (A : Matrix n n R) :
+    avg dinv (avg dinv A) = avg dinv A := by
   unfold avg
-  rw [show ((A.trace / (Fintype.card n : K)) • (1 : Matrix n n K)).trace = A.trace from
-    trace_avg A]
+  rw [show ((A.trace * dinv) • (1 : Matrix n n R)).trace = A.trace from trace_avg dinv hd A]
 
 /-- `E` is linear over scalars. -/
-theorem avg_mul_scalar (c : K) (A : Matrix n n K) : avg (c • A) = c • avg A := by
-  simp [avg, Matrix.trace_smul, smul_smul, mul_div_assoc]
+theorem avg_mul_scalar (dinv c : R) (A : Matrix n n R) :
+    avg dinv (c • A) = c • avg dinv A := by
+  simp only [avg, trace_smul, smul_eq_mul, smul_smul]
+  ring_nf
 
 /-- A central element `z • 1` (the twist on a block) passes through the average, so any
 (divided-power) series in it does too. -/
-theorem avg_central (z : K) (A : Matrix n n K) : avg ((z • (1 : Matrix n n K)) * A) = z • avg A := by
+theorem avg_central (dinv z : R) (A : Matrix n n R) :
+    avg dinv ((z • (1 : Matrix n n R)) * A) = z • avg dinv A := by
   rw [Matrix.smul_mul, Matrix.one_mul, avg_mul_scalar]
 
-/-- **Channel Cauchy–Schwarz**: with positive channel weights `w` and dimensions `d`,
-`(Σ w t)² ≤ (Σ w d)(Σ w t²/d)`. With `Σ w d = [k+1]ⁿ` this is `x^Z ≤ 1`. -/
-theorem channel_cauchy_schwarz {ι : Type*} (s : Finset ι) (w d t : ι → ℝ)
-    (hw : ∀ i ∈ s, 0 < w i) (hd : ∀ i ∈ s, 0 < d i) :
-    (∑ i ∈ s, w i * t i) ^ 2 ≤ (∑ i ∈ s, w i * d i) * (∑ i ∈ s, w i * t i ^ 2 / d i) := by
-  have key : ∀ i ∈ s, w i * t i = Real.sqrt (w i * d i) * (Real.sqrt (w i / d i) * t i) := by
-    intro i hi
-    have h1 := hw i hi; have h2 := hd i hi
-    rw [← mul_assoc, ← Real.sqrt_mul (by positivity), show w i * d i * (w i / d i) = w i ^ 2 by
-      field_simp, Real.sqrt_sq h1.le]
-  rw [Finset.sum_congr rfl key]
-  refine (Finset.sum_mul_sq_le_sq_mul_sq s _ _).trans (le_of_eq ?_)
-  congr 1
-  · exact Finset.sum_congr rfl fun i hi => by
-      rw [Real.sq_sqrt (by have := hw i hi; have := hd i hi; positivity)]
-  · exact Finset.sum_congr rfl fun i hi => by
-      rw [mul_pow, Real.sq_sqrt (by have := hw i hi; have := hd i hi; positivity)]; ring
+/-- **Channel Cauchy–Schwarz** (weighted, division-free): for `a ≥ 0`,
+`(Σ a u)² ≤ (Σ a)(Σ a u²)`. With `a_J = [J+1] d_J`, `u_J = t_J / d_J` and `Σ a = [k+1]ⁿ` this is
+`x^Z ≤ 1`. Proof: twice the gap is `Σᵢ Σⱼ aᵢ aⱼ (uᵢ − uⱼ)² ≥ 0`. -/
+theorem channel_cauchy_schwarz {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+    {ι : Type*} (s : Finset ι) (a u : ι → S) (ha : ∀ i ∈ s, 0 ≤ a i) :
+    (∑ i ∈ s, a i * u i) ^ 2 ≤ (∑ i ∈ s, a i) * ∑ i ∈ s, a i * u i ^ 2 := by
+  have key : 2 * ((∑ i ∈ s, a i) * (∑ i ∈ s, a i * u i ^ 2) - (∑ i ∈ s, a i * u i) ^ 2) =
+      ∑ i ∈ s, ∑ j ∈ s, a i * a j * (u i - u j) ^ 2 := by
+    have A1 : (∑ i ∈ s, a i) * (∑ i ∈ s, a i * u i ^ 2) =
+        ∑ i ∈ s, ∑ j ∈ s, a i * a j * u j ^ 2 := by
+      rw [Finset.sum_mul_sum]
+      exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+    have A2 : (∑ i ∈ s, a i) * (∑ i ∈ s, a i * u i ^ 2) =
+        ∑ i ∈ s, ∑ j ∈ s, a i * a j * u i ^ 2 := by
+      rw [A1, Finset.sum_comm]
+      exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+    have B : (∑ i ∈ s, a i * u i) ^ 2 = ∑ i ∈ s, ∑ j ∈ s, a i * u i * (a j * u j) := by
+      rw [sq, Finset.sum_mul_sum]
+    have e1 : ∀ i j, a i * a j * (u i - u j) ^ 2 =
+        a i * a j * u i ^ 2 + a i * a j * u j ^ 2 - 2 * (a i * u i * (a j * u j)) := fun i j => by ring
+    have R : ∑ i ∈ s, ∑ j ∈ s, a i * a j * (u i - u j) ^ 2 =
+        ∑ i ∈ s, ∑ j ∈ s, a i * a j * u i ^ 2 + ∑ i ∈ s, ∑ j ∈ s, a i * a j * u j ^ 2 -
+          2 * ∑ i ∈ s, ∑ j ∈ s, a i * u i * (a j * u j) := by
+      simp only [e1, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.mul_sum]
+    rw [R, ← A1, ← A2, ← B]
+    ring
+  have hnn : 0 ≤ ∑ i ∈ s, ∑ j ∈ s, a i * a j * (u i - u j) ^ 2 :=
+    Finset.sum_nonneg fun i hi => Finset.sum_nonneg fun j hj =>
+      mul_nonneg (mul_nonneg (ha i hi) (ha j hj)) (sq_nonneg _)
+  have : 0 ≤ (∑ i ∈ s, a i) * (∑ i ∈ s, a i * u i ^ 2) - (∑ i ∈ s, a i * u i) ^ 2 := by
+    rw [← key] at hnn; linarith
+  linarith
 
 end QOU.MassTheory.CentreAveraging

@@ -37,7 +37,7 @@ Nothing here bears on the P≠NP wall; semisimplicity is a magnitude-axis fact.
 
 namespace QOU.Hecke.TwBasis
 
-open QOU.MathlibExt LinearMap
+open MathlibExt LinearMap
 
 variable (K : Type*) [Field K] (q : K) (n : ℕ)
 

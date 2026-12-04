@@ -323,7 +323,7 @@ theorem moduleCat_braiding_tensorUnit_self_eq_id (R : Type w) [CommRing R] :
 noncomputable def moduleCatUnitRingFreeQU (R : Type w) [CommRing R] :
     RingFreeQuantumUniverse.{w + 1, w} :=
   letI : QOU.BraidKnot.Balanced.BalancedCategory (ModuleCat.{w} R) :=
-    QOU.MathlibExt.BalancedCategory.ofSymmetric (ModuleCat.{w} R)
+    MathlibExt.BalancedCategory.ofSymmetric (ModuleCat.{w} R)
   { C := ModuleCat.{w} R
     hopfHaar := unitHopfHaarDataOfUnitBraidingId (ModuleCat.{w} R)
       (moduleCat_braiding_tensorUnit_self_eq_id R)
@@ -671,7 +671,7 @@ structure QOUModel (R : Type w) [CommRing R]
   twistScalarInv : R
   twistScalar_mul_inv : twistScalar * twistScalarInv = 1
   twist_fundamental :
-    _root_.QOU.MathlibExt.BalancedCategory.twist (transcribe.obj fundamentalSource) =
+    _root_.MathlibExt.BalancedCategory.twist (transcribe.obj fundamentalSource) =
       twistScalar • 𝟙 (transcribe.obj fundamentalSource)
   exteriorSquare_antisym :
     (β_ (transcribe.obj fundamentalSource) (transcribe.obj fundamentalSource)).hom ≫

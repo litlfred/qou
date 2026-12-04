@@ -44,4 +44,4 @@ out = {
     "miss_pct": mp.nstr((Q / codata - 1) * 100, 6),
     "status": "Reading, post-hoc, unscored",
 }
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=str))
