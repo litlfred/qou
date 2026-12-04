@@ -3,8 +3,11 @@
 title: 'Research: does the S3 Galois group of the Bring cover realise W(SU(3)) inside the G2 colour stabilizer?'
 status: todo
 type: task
+priority: normal
 created_at: 2026-12-03T22:47:17Z
-updated_at: 2026-12-03T22:47:17Z
+updated_at: 2026-12-04T06:41:56Z
 ---
 
 Related: qou-qhcr (Bring gaps), qou-khmu (G2 lift). Reading only, literature first. Degree-3 Bring map to icosahedral sphere has S3 Galois closure (genus 13); S3 = W(SU(3)); W(G2) = S3 x Z2; SU(3) subset G2 stabilises an imaginary octonion unit (eightfold-way/dictionary-flavor-layer.md). Not shown: S3 deck group and S5 parity combine into W(G2). Thread Close the Bring surface gaps, coordinator 2026-12-03 22:46Z.
+
+2026-12-04 (thread Bring/SU(2), PR 11197, audit Addendum 2 C1-C3): parity acts on SU_q(2) as the unitary antipode; on the U(1) torus S^2=id so it is exactly -1 on the Cartan at every q (Derived); the q^{±2} twist sits only in horizontal directions. -1 on a Cartan is the central element of W(G2) (3<->3bar) but on the rank-1 SU(2) torus it is also the Weyl reflection, so distinguishing kappa needs the rank-2 SU(3) torus. Reading; stays open.
