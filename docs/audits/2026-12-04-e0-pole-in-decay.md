@@ -68,3 +68,49 @@ longest element, and its 2×2 matrix is traceless for every q). Under convention
 its weight y_(3) = (q⁴+1)/(q²+1)² is regular at q = 1 (value 1/2). So the (2,1) block contributes
 nothing to τ_e at any q. It cannot supply the pole factor q − 1, U-1's g = q, or the Q_β deficit. The
 rewrite channel h z² of T5 is a channel of the Markov peel, not a Wedderburn block. Derived.
+
+## T7–T9 (preregistered, all predictions held)
+
+Preregistration: [2026-12-04-electron-closure-unit-preregistration.md](2026-12-04-electron-closure-unit-preregistration.md),
+commit `870c1bbd1`, pushed before the run. Probe: `computations/qbeta/e0_closure_unit_parity_probe.py`
+(exact sympy). Lean: `QOU/Observations/E0ParityNoGo.lean` (no `sorry`; axioms propext,
+Classical.choice, Quot.sound).
+
+θ is the sign automorphism σᵢ ↦ −σᵢ, q ↦ −q of the Hecke algebra (it keeps σ² = hσ + 1).
+
+| Test | Result | Label |
+|---|---|---|
+| T7a | tr(w)(−q) = (−1)^ℓ tr(w)(q): the six basis traces of H₃ satisfy it, so every word does (induction on σᵢT_w); 5,461 words of length ≤ 6 checked, 0 failures | Derived |
+| T7b | weight of Λ_cl = h z²: odd. Of Λ_free = τ_e: odd. Of E₀ = q(q−1): **neither** | Derived (Lean `u1_weight_not_homogeneous`, `closure_channel_odd`) |
+| T7c | Q_β/m_e at q → +1 / −1: E₀ −3/4 / 0; Λ_cl −3/2 / +3/2; Λ_free 0 / 0 | Derived |
+| T8a | electron σ₁σ₂σ₁: crossings inter, self, inter. In the conjugate σ₁²σ₂ the rewritten pair σ₁² is two crossings **between the two loops**. The h-channel σ₁σ₂ closes to **one** component: a merger, not a self-reconnection | Derived |
+| T8b | 1-channel σ₂ closes to the 2-component unlink (crossing change) | Derived |
+| T8c | τ_e(1) = z(1) = 1/2: classically the linked and unlinked pair have the same trace; the linking is carried only by the h-channel | Derived |
+| T9a | θ-homogeneous w = (q−1)g forces g(−1) = 0; so g = q is the leftover of no Hecke/Markov quantity | Derived (Lean `parity_simple_zero_forces_zero_at_neg_one`, `u1_leftover_not_from_homogeneous`) |
+| T9b | 1/(q(q−1)) = 1/(q²−1) + q⁻¹/(q²−1): even sector plus odd sector of Σ_{k≥2} q^{−k}, each with pole q²−1 | Derived (Lean `u1_parity_sectors`) |
+| T9c | Iwahori T = qσ: T² = (q²−1)T + q², coefficient product q²(q²−1) = q³h, not q(q−1) | Derived |
+
+**Why T5 is not scored.** Λ_cl/E₀ = r(q) = (q²+1)²/(q⁴(q+1)), r(1) = 2, r(q₀) = 1.5555 (comparison
+only). Every E₀-scaled row moves by this one factor, so data cannot test Λ_cl without fitting a unit.
+T7 is the structural test, and Λ_cl passes it where E₀ fails.
+
+### Readings
+
+1. **U-1's factor q has no Hecke reason.** Every trace in convention D respects θ. The weight
+   q(q−1) does not: its factor q (with no matching q+1) comes only from adding the even-length and
+   odd-length parts of the resolvent with weights 1 and q⁻¹. That is the precise sense in which U-1
+   is a choice. The θ-respecting completions of the pole are (q²−1)·(unit); the electron's own
+   closure gives one of them, h z².
+2. **E₀ breaks the q ↦ −q symmetry of the classical limit.** At the two points where h = 0, E₀
+   gives Q_β → (3/4)m_e at q = 1 and 0 at q = −1. The closure unit gives (3/2)m_e at both.
+3. **Reconnection.** The one rewrite in the electron's closure acts on the two crossings between
+   its two loops, and its h-channel merges them into one loop. So it is an *internal* reconnection
+   of the electron's own pair (consistent with "the electron does not interact": nothing outside
+   the word takes part), but it is a merger, not a self-reconnection of one loop. The third
+   crossing is the only self-crossing (a kink), and it is a Markov peel, not a rewrite. At q = 1
+   the merger channel vanishes, so classically the linking costs nothing; it enters at order h.
+   In fluid terms (Scheeler et al. 2014: helicity survives reconnection by turning linking into
+   twist) this is the expected bookkeeping, but the energy attribution stays a Reading.
+
+Open, not decided here: whether to adopt a θ-respecting unit (Λ_cl or another (q²−1)-pole unit)
+in place of U-1. That changes a calibration-adjacent convention, so it is the owner's call.
