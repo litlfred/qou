@@ -55,6 +55,33 @@ spread. Under ruling A the spread of tr_D is larger than the ILP value itself, s
 ground-state pick is far from the Z-average; under B the trace moves by +52 % (weight 1) or
 +158 % (trace weight). Production unchanged.
 
+## P8: Ehrhart reading (preregistered Addendum 3) — fails as stated, sharper structure found
+
+Seen at k ≤ 6, m ≤ 3: the 40 feasible states are {3,6}³ × {(1,2),(2,1),(2,2),(2,3),(3,2)}.
+Extended run k ≤ 12, m ≤ 4 (`q_ilp_ehrhart_extend.py`, witness `..._k12_m4.witness.json`): 770 feasible states.
+
+- **k part holds.** The single-strand condition (cheb₂(k) ≥ 0 at q0) is exactly k ≡ 0 (mod 3) through k = 12:
+  a cone in the lattice 3ℤ, not a box. The old cap k ≤ 6 was the only upper bound.
+- **m part fails as predicted (diamond).** For 62 of 64 k-triples the allowed (m0, m1) are exactly the pairs
+  that are **not both odd** (a parity condition, i.e. a union of cosets of 2ℤ², not a polytope); in m ≤ 3 this
+  coincides with the diamond. For the two triples (12,12,9) and (12,12,12) the pair (1,1) is also allowed,
+  so the product structure has a small exception at large k.
+
+**Consequence (Ehrhart / Brion reading).** Ignoring the two exceptions, the uncapped feasible set is a lattice
+cone in k times a parity class in m, and its q-partition function is a rational function in q (Stanley/Brion
+cone generating function), convergent because q0 > 1:
+
+  Z_∞(q) = (y/(1−y))³ · [ (x/(1−x))² − (x/(1−x²))² ],  y = q^-6, x = q^-4.
+
+The cap on the box plays the role of Ehrhart's dilation n; capped sums over k/3 ≤ n are polynomials in the
+q-integer [n]_{q^-6} (Chapoton, arXiv:1301.1844; Beck–Kunze, arXiv:2505.22900). The ILP optimum (cost 30) does
+not change with the cap, but its share falls as the box grows: 15.7 % (k ≤ 6, m ≤ 3) → 4.8 % (k ≤ 12, m ≤ 4)
+→ 2.4 % (uncapped, Z_∞). So under ruling A the spread grows with the dilation, and the uncapped object is exact.
+
+Crystal reading: Kuniba–Okado (arXiv:1208.1586) show the 3D R / K matrix elements are polynomials in q whose
+q = 0 limit equals the tropicalisation of birational maps. That is the same "combinatorial = q → 0 / tropical
+limit of a q-polynomial object" structure as ILP = leading term of Z here.
+
 ## Reading
 
 The ILP is exactly the crystal (q -> infinity) leading term of the q-partition function, so it
