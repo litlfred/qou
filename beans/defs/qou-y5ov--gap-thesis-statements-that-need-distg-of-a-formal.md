@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-04T07:07:21Z
-updated_at: 2026-12-04T07:22:55Z
+updated_at: 2026-12-04T07:37:14Z
 ---
 
 From the 2026-12-04 Lean backfill of the leitner2005 folio (issue #11200 thread). No Lean object Dist(G) (distribution algebra of a formal group) exists yet, so these 13 blocks have no honest Lean statement: lem:product-lemma (6.2.11), lem:commutator-lemma (6.2.6), prop:change-of-coordinates (6.3.1), prop:commutative-model (6.2.2), prop:morphism-to-skew-poisson (6.3.3), prop:skew-poisson-from-group (6.2.5), prop:spl1-to-fg1 (6.3.2), prop:weak-deformation-family (6.2.9), prop:change-of-basis (5.1.3), prop:ug-first-order (3.2.3), thm:main-equivalence (1.0.1), plus the field-case Gröbner results prop:field-normal-forms (3.1.5) and prop:field-gs-criterion (3.1.6), which need the general-A Def 5.1 theory. Next honest step: define Dist(G) for QOU.FormalGroups.FormalGroupLaw (dual of the coordinate ring, Dieudonné II.2), prove the basis {delta^I} (Prop 5.1.3), then state the rest. Do not add trivial-true placeholders.
@@ -13,3 +13,5 @@ From the 2026-12-04 Lean backfill of the leitner2005 folio (issue #11200 thread)
 
 
 2026-12-04 correction: the body above says no Lean Dist(G) exists. That was wrong. QOU.FormalGroups.Dist (QOU/LiftingDescent/Distributions.lean) is Dist(G), with conv proved associative and unital, sorry-free; Leitner2005.DistPresentation.DistConvAlg makes it a ring. The real gap is the leading-term structure. Done in PR #11218 (issue #11217): Leitner2005.Thesis.DistFiltration, i.e. structure constants, the degree bound, Dist_m*Dist_n in Dist_{m+n}, and Rem 4.2.10 (mem_filt_iff). Next: (5.1.1.1.2), meaning delta_d*delta_e = C(d+e,d) delta_{d+e} + lower; then Prop 5.1.3.
+
+2026-12-04 (PR #11218): done. (5.1.1.1.2) is conv_single_single_leading. Prop 5.1.3 (prop:change-of-basis) is DistMultBasis.multiplicativeBasis, together with mulBasis_hasLead (leading coefficient I!_p) and triangularBasis. All sorry-free. Remaining items: 6.2.11, 6.2.6, 6.3.1, 6.2.2, 6.3.3, 6.2.5, 6.3.2, 6.2.9, 3.2.3, 1.0.1, 3.1.5, 3.1.6. Next to try: lem:product-lemma (6.2.11).
