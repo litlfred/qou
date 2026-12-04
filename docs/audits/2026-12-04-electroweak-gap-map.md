@@ -296,3 +296,31 @@ slot, for example the boson strand reading the adjoint `V ⊗ V*` of the weak fa
 
 Net: Check A is now conditional on one module datum (a neutral lepton) plus a named matter
 convention, and its sign bit equals the `T₃` orientation of the fibre.
+
+### 7c. Widened search: four strands, up to 7 crossings
+
+`computations/probes/higgs_lk0_nstrand_search.py 4 7` (exact `sympy`; output
+`higgs_lk0_nstrand_search.N4L7.txt`). Among four-strand words of length ≤ 7 using every generator,
+with two-component closure and `lk = 0`, six Jones classes occur and two are symmetric:
+
+| Word | Jones (`A`) | Alexander | Reading |
+|---|---|---|---|
+| `σ₀σ₁σ₀⁻¹σ₂` | `−A² − A⁻²` | `0` | two-component unlink |
+| `σ₀σ₁σ₂⁻¹σ₁σ₀⁻¹σ₂⁻¹` | `−A¹⁰ − A⁻¹⁰ = (−A² − A⁻²)·V(4₁)` | `0` | matches the split link **`4₁ ⊔ ○`** |
+
+(The identification of the second as `4₁ ⊔ ○` is by Jones factorisation and vanishing Alexander
+polynomial, not a proved isotopy.) `4₁ ⊔ ○` has two components, `lk = 0`, and is amphichiral, so it
+passes both tests of §7. It contains `4₁` itself: the Higgs field knot together with one unknotted
+component. As a reading it would reconcile the two rulings ("`4₁` is the field, the boson is a
+two-component link") without `T(2,8)`'s self-conjugacy failure. It is a split link, so it conflicts
+with named choice N26 (fewest crossings, components = constituents) unless the unknot is read as a
+constituent. **Research lead only; `4₁` and `T(2,8)` both stay open.**
+
+## 8a. Lepton-slot grading against the jet tower (#9945)
+
+The jet-tower level weight (`LevelWeightEnergy.lean`: `U(ℏ_q^k m) = U(m) − k/(q − 1)`) acts by
+Markov stabilisation, which adds one strand. For lepton number to be preserved the added strand
+must carry slot grade `0`, and that holds for `ℤ` and for `ℤ/2` alike. The level weight reads no
+lepton grade. So the jet tower does **not** decide Dirac (`ℤ`) versus Majorana (`ℤ/2`). A
+discriminating test would need a level-changing term that moves the lepton slot itself, such as a
+Majorana-type `ΔL = 2` vertex. None is in the corpus.
