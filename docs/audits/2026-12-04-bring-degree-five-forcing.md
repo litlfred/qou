@@ -106,17 +106,81 @@ category with associator `φ = dF`, which satisfies the pentagon automatically (
 outside Lean (not committed) also finds that the hexagons hold for every `n`, `R` is a bicharacter
 only for `n ≤ 2`, and `F` is a 2-cocycle only for `n ≤ 2`.
 
+`cd_composition`: the polarised composition law `⟨ab, cd⟩ + ⟨ad, cb⟩ = 2⟨a,c⟩⟨b,d⟩` holds on
+every basis quadruple for `n = 3` and fails for `n = 4` (Hurwitz: the norm is multiplicative
+exactly for `ℝ, ℂ, ℍ, 𝕆`). `cross_products`: on `Im ℍ` and `Im 𝕆` distinct imaginary units
+anticommute and multiply to the unit of index `x ⊕ y` (the Fano-plane lines for `n = 3`), and each
+squares to `−1`. This is the trivalent vertex of the `SO(3)_q` and `(G₂)_q` families (§7).
+
 **Negative.** Every Cayley–Dickson `φ` is a coboundary, so the doubling never produces a
 cohomologically new pentagon solution, and nothing in `ℝ → ℂ → ℍ → 𝕆` forces the number 5. The
 "5" of the owner's pattern is the 5 bracketings of four objects (§3); the first pentagon solution
 that forces something new is Fibonacci (§4), and the bridge from octonions to it is `G₂ = Aut(𝕆)`
 with `(G₂)₁` Fibonacci (cited).
 
+## 6. The degree-five branch itself (Derived, Lean; added after the owner card, recommended option)
+
+- `ico_vector`, `ico_generates`: `a = (0 1)(2 3)`, `b = (0 4 2)`, `c = (0 1 2 3 4)` satisfy
+  `abc = 1`, have orders `2, 3, 5`, and generate `A₅` (closure order is a multiple of 30 dividing
+  60; order 30 would be an index-2 normal subgroup of the simple `A₅`).
+- `bring_vector`: `(0 1)`, a 4-cycle, `(0 1 2 3 4)` (the corpus Bring vector, generating `S₅`).
+- `degree_five_covers_rational`: by Riemann–Hurwitz both degree-5 covers have genus 0. The
+  icosahedral one is Klein's resolvent quintic `ℙ¹/A₄ → ℙ¹/A₅`; the Bring one is
+  `Bring/S₄ → Bring/S₅`.
+- `degree_five_galois_closures`: their Galois closures have genus 0 (`|A₅| = 60` over `(2,3,5)`,
+  the icosahedral sphere) and genus 4 (`|S₅| = 120` over `(2,4,5)`, Bring).
+
+**Impact.** Bring is the Galois closure of a rational degree-5 cover with monodromy `S₅`. This is a
+second route to Bring that does not go through the degree-3 trigonal map, so the open G2 question
+"why degree 3" (`qou-khmu`) can be replaced by "why full `S₅` monodromy on a degree-5 cover", which
+§2 answers as "least non-solvable degree". The step from monodromy to curve is Riemann existence
+(cited; map-first route as in the corpus).
+
+- `pentad_fibonacci`: for any primitive fifth root `ζ` (`Φ₅(ζ) = 0`), `A = ζ + ζ⁴` solves the
+  Fibonacci pentagon. So Bring's order-5 points supply the `√5 = 2(ζ + ζ⁴) + 1` the pentagon needs.
+- `no_natural_golden_dimension`: no natural number satisfies `n² = n + 1`, so the Fibonacci
+  solution has no fibre functor and no `Aut⊗(τ)`.
+
+## 7. Owner follow-ups (2026-12-04 16:32Z)
+
+**Can the `S₅` symmetry be transformed smoothly?** Not as a group: a finite group action on a
+compact curve is rigid (Bring has no `S₅`-invariant deformation), and `S₅` has no 2- or
+3-dimensional representation, so it does not sit in `SU(2)` or `SO(3)`. What can be done smoothly
+is to carry `S₅` along a smooth family on which it acts:
+1. the quadric family `Σxᵢ² = ε` in the hyperplane `Σxᵢ = 0` (#11197, R9–R10): `S₅` preserves every
+   fibre; `ε = 0` is the cone over Bring's quadric, `ε ≠ 0` is `SL(2,ℂ)` with real points `SU(2)`;
+   even elements act by `M ↦ gMh⁻¹`, odd ones also swap left and right;
+2. Brieskorn–Grothendieck: `S₅ = W(A₄)` acts on `𝔥 = ℂ⁴`, `𝔥 → 𝔥/S₅` is the base of the
+   semi-universal deformation of `x² + y² + z⁵`, and after base change to `𝔥` the family has a
+   simultaneous resolution, smooth, with `S₅` acting (classical, cited: Brieskorn 1970, Slodowy 1980).
+Under `q`-deformation the icosahedral `2I` survives only at special `q` (Podleś), so the smooth
+route is classical first, then quantize.
+
+**How to use the unused symmetries.**
+
+| Symmetry | Use | Next step |
+|---|---|---|
+| `S₅ × C₂` on the degree-3 cover | the two trigonal maps (two rulings) are one `S₅`-object; a selection principle for G2: Bring is where both rulings give icosahedral degree-3 covers swapped by parity | Lean: fibre product of the two trigonal maps and its genus |
+| `√5` Galois swap | acts on pentagon solutions (Fibonacci ↔ Yang–Lee) and on `T₁ ↔ T₂`; unitarity (`d > 0`) picks one, so the chirality bit and the Galois choice may be the same choice | Reading until a ruling; Lean: positivity selects `A = (√5 − 1)/2` |
+| Coble's `W(E₈)/±1` on 120 tritangents | links Bring to `E₈`, the McKay partner of `2I` (a different `E₈` from the cyclotomic boundary) | explicit `S₅ ⊂ W(E₈)` check by matrices |
+| degree-5 cover | done in §6: Bring is its Galois closure | replace G2's degree-3 question |
+
+**`G₂ = Aut(𝕆)` and `τ`.** Literature: `G₂ = Aut(𝕆)` (Cartan 1914; Baez, *The Octonions*, 2002,
+§4.1). Kuperberg (*Spiders for rank 2 Lie algebras*, 1996) presents `Rep(U_q 𝔤₂)` by a trivalent
+vertex on the 7-dimensional object, the `q`-version of the octonion cross product;
+Morrison–Peters–Snyder (*Categories generated by a trivalent vertex*, 2017) classify such
+categories: the `SO(3)_q` family (cross product on `Im ℍ`, dimension 3) and the `(G₂)_q` family
+(cross product on `Im 𝕆`, dimension 7). Fibonacci is `(G₂)₁` and `SO(3)_q` at `q = e^{πi/5}`.
+Tannaka: for `Rep(G₂)` with fibre functor `τ`, `Aut⊗(τ) = G₂`, and a tensor automorphism of `τ`
+is determined by its value on the 7-dimensional object, where it must preserve the trivalent
+vertex, i.e. the cross product: that is `Aut(𝕆)`. So **`τ` relates to `𝕆` as: `G₂` is the
+symmetry of `τ` restricted to the octonion object.** For the golden quotient no `τ` exists
+(`no_natural_golden_dimension`). Provable here next: the cross product on the 7 imaginary units
+from `cdMul` (Fano table), and that a linear map preserving it preserves the octonion product.
+
 ## Next steps
 
-1. The degree-5 branch proper: Lean model of the `A₅`-cover `ℙ¹/A₄ → ℙ¹/A₅` (degree 5, monodromy
-   `A₅` on 5 cosets) next to the `d = 2, 3` covers; compute its Galois closure and compare with
-   Bring.
+1. Done in §6.
 2. ~~`(2,3,5)` versus Bring's `(2,4,5)`: the index-2 relation between the `A₅` and `S₅` orbifolds.~~
    Done: [`2026-12-04-icosahedral-bring-index-two.md`](2026-12-04-icosahedral-bring-index-two.md).
 3. Whether QOU's associator tower (`RationalAssociator`, degree `d` steps) at a root of unity

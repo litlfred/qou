@@ -6,6 +6,10 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.IntervalCases
+import Mathlib.GroupTheory.Index
+import Mathlib.GroupTheory.IndexNormal
+import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.Field.Basic
 
@@ -363,6 +367,26 @@ theorem fib_pentagon_exists (s : K) (hs : s ^ 2 = 5) (h2 : (2 : K) ≠ 0) :
   field_simp
   linear_combination hs
 
+
+/-- **Bring's pentad gives the Fibonacci solution.** If `ζ` is a primitive fifth root of unity
+(`Φ₅(ζ) = 0`), then `A = ζ + ζ⁴` (= `2 cos 72°` over `ℂ`) solves the pentagon. The `√5` the
+pentagon needs is `2(ζ + ζ⁴) + 1`, built from the order-5 points of Bring's curve. -/
+theorem pentad_fibonacci (ζ : K) (h : ζ ^ 4 + ζ ^ 3 + ζ ^ 2 + ζ + 1 = 0) :
+    FibPentagon (ζ + ζ ^ 4) 1 (ζ + ζ ^ 4) (-(ζ + ζ ^ 4)) 1 := by
+  have h5 : ζ ^ 5 = 1 := by linear_combination (ζ - 1) * h
+  refine (fib_pentagon_iff _ _ _ _ _).mpr ⟨rfl, ?_, rfl, by ring⟩
+  linear_combination (ζ ^ 3 + 2) * h5 + h
+
+
+/-- **The golden category has no fibre functor.** A fibre functor sends `τ` to a vector space
+of natural-number dimension `n` with `n² = n + 1` (from `τ ⊗ τ ≅ 1 ⊕ τ`); there is none. So
+`Aut⊗(τ)` does not exist for the Fibonacci solution. -/
+theorem no_natural_golden_dimension : ¬∃ n : ℕ, n ^ 2 = n + 1 := by
+  rintro ⟨n, hn⟩
+  rcases Nat.lt_or_ge n 2 with h | h
+  · interval_cases n <;> simp at hn
+  · nlinarith
+
 /-! ## 5. The Cayley–Dickson ladder on basis signs
 
 `cdMul n x y = (s, z)` means `e_x e_y = s e_z` in the algebra of dimension `2ⁿ` built by the
@@ -416,5 +440,148 @@ theorem cd_ladder :
     (cdAssocB 2 = true ∧ cdAssocB 3 = false) ∧
     (cdAltB 3 = true ∧ cdAltB 4 = false) := by
   decide +kernel
+
+/-- Inner product of two signed basis vectors `s₁ e_i`, `s₂ e_j`. -/
+def sip (u v : ℤ × ℕ) : ℤ := if u.2 = v.2 then u.1 * v.1 else 0
+
+/-- Polarised composition law `⟨ab, cd⟩ + ⟨ad, cb⟩ = 2⟨a,c⟩⟨b,d⟩` on all basis quadruples. By
+multilinearity this is `N(xy) = N(x) N(y)` for all elements (over a field with `2 ≠ 0`). -/
+def cdCompB (n : ℕ) : Bool :=
+  (List.range (2 ^ n)).all fun a => (List.range (2 ^ n)).all fun b =>
+    (List.range (2 ^ n)).all fun c => (List.range (2 ^ n)).all fun d =>
+      sip (cdMul n a b) (cdMul n c d) + sip (cdMul n a d) (cdMul n c b) ==
+        2 * (if a = c then 1 else 0) * (if b = d then 1 else 0)
+
+/-- **Hurwitz on the doubling**: the norm is multiplicative for `ℝ, ℂ, ℍ, 𝕆` and fails for the
+sedenions. -/
+theorem cd_composition : cdCompB 3 = true ∧ cdCompB 4 = false := by
+  decide +kernel
+
+/-- **The cross products.** On `Im ℍ` (`n = 2`) and `Im 𝕆` (`n = 3`), distinct imaginary units
+anticommute and multiply to a third imaginary unit with index `x ⊕ y`, and each squares to `−1`.
+In `n = 3` the 7 triples `{x, y, x ⊕ y}` are the lines of the Fano plane. -/
+def crossB (n : ℕ) : Bool :=
+  (List.range (2 ^ n)).all fun x => (List.range (2 ^ n)).all fun y =>
+    (x == 0 || y == 0) ||
+      (if x = y then cdMul n x y == (-1, 0)
+       else (cdMul n x y).1 == -(cdMul n y x).1 && (cdMul n x y).2 == x ^^^ y &&
+         (cdMul n x y).2 != 0)
+
+theorem cross_products : crossB 2 = true ∧ crossB 3 = true := by
+  decide +kernel
+
+/-! ## 6. The degree-five branch: covers of degree 5 and their Galois closures
+
+A transitive generating vector `(c₁, c₂, c₃)` in `S₅` with `c₁ c₂ c₃ = 1` is the monodromy of a
+degree-5 cover of `ℙ¹` branched over three points (Riemann existence, cited). Its genus is given by
+Riemann–Hurwitz, `2g − 2 = 5·(−2) + Σᵢ (5 − #cycles(cᵢ))`, and its Galois closure is the
+`G`-cover, `G = ⟨c₁, c₂, c₃⟩`, with `2g − 2 = |G|·(−2 + Σᵢ (1 − 1/mᵢ))`.
+
+* Icosahedral: `a = (0 1)(2 3)`, `b = (0 4 2)`, `c = (0 1 2 3 4)`, orders `(2,3,5)`, generating
+  `A₅`. This is Klein's resolvent quintic `ℙ¹/A₄ → ℙ¹/A₅`: genus 0, Galois closure the
+  icosahedral sphere (genus 0).
+* Bring: `(0 1)`, a 4-cycle, `(0 1 2 3 4)`, orders `(2,4,5)`, generating `S₅` (corpus
+  `ChevalleyWeilS5.generates`). The degree-5 cover `Bring/S₄ → Bring/S₅` has genus 0, and its
+  Galois closure has genus 4: Bring.
+
+So both degree-five branches are rational curves; what separates the icosahedral sphere from
+Bring is only the passage from `A₅` to `S₅` (the parity), which changes the signature from
+`(2,3,5)` to `(2,4,5)`. -/
+
+/-- Ramification of a permutation of five points: `5 − #cycles = Σ (length − 1)`. -/
+def ram5 (g : Perm (Fin 5)) : ℕ := g.cycleType.sum - g.cycleType.card
+
+/-- The icosahedral generating vector. -/
+def icoA : Perm (Fin 5) := swap 0 1 * swap 2 3
+/-- The icosahedral generating vector (order 3). -/
+def icoB : Perm (Fin 5) := swap 0 4 * swap 4 2
+/-- The icosahedral generating vector (order 5). -/
+def icoC : Perm (Fin 5) := finRotate 5
+
+theorem ico_vector :
+    icoA * icoB * icoC = 1 ∧ orderOf icoA = 2 ∧ orderOf icoB = 3 ∧ orderOf icoC = 5 ∧
+      ram5 icoA = 2 ∧ ram5 icoB = 2 ∧ ram5 icoC = 4 := by
+  refine ⟨by decide, ?_, ?_, ?_, by decide, by decide, by decide⟩
+  · rw [orderOf_eq_iff (by norm_num)]
+    exact ⟨by decide, fun m hm hm0 => by interval_cases m; decide⟩
+  · rw [orderOf_eq_iff (by norm_num)]
+    exact ⟨by decide, fun m hm hm0 => by interval_cases m <;> decide⟩
+  · rw [orderOf_eq_iff (by norm_num)]
+    exact ⟨by decide, fun m hm hm0 => by interval_cases m <;> decide⟩
+
+/-- The icosahedral vector lies in `A₅`. -/
+theorem ico_closure_le_alternating :
+    Subgroup.closure ({icoA, icoB, icoC} : Set (Perm (Fin 5))) ≤ alternatingGroup (Fin 5) := by
+  rw [Subgroup.closure_le]
+  intro x hx
+  rcases hx with rfl | rfl | rfl <;> rw [SetLike.mem_coe, Perm.mem_alternatingGroup] <;> decide
+
+/-- **The icosahedral vector generates `A₅`.** Its closure has elements of order 2, 3 and 5, so
+its order is a multiple of 30 dividing 60; order 30 would be a normal subgroup of index 2 in the
+simple group `A₅`. -/
+theorem ico_generates :
+    Subgroup.closure ({icoA, icoB, icoC} : Set (Perm (Fin 5))) = alternatingGroup (Fin 5) := by
+  set H := Subgroup.closure ({icoA, icoB, icoC} : Set (Perm (Fin 5))) with hH
+  have hle : H ≤ alternatingGroup (Fin 5) := ico_closure_le_alternating
+  obtain ⟨-, hA, hB, hC, -⟩ := ico_vector
+  have mA : icoA ∈ H := Subgroup.subset_closure (by simp)
+  have mB : icoB ∈ H := Subgroup.subset_closure (by simp)
+  have mC : icoC ∈ H := Subgroup.subset_closure (by simp)
+  have d2 : 2 ∣ Nat.card H := by
+    have := Subgroup.orderOf_dvd_natCard H mA; rwa [hA] at this
+  have d3 : 3 ∣ Nat.card H := by
+    have := Subgroup.orderOf_dvd_natCard H mB; rwa [hB] at this
+  have d5 : 5 ∣ Nat.card H := by
+    have := Subgroup.orderOf_dvd_natCard H mC; rwa [hC] at this
+  have hA5 : Nat.card (alternatingGroup (Fin 5)) = 60 := by
+    rw [Nat.card_eq_fintype_card]; decide
+  have hdvd : Nat.card H ∣ 60 := hA5 ▸ Subgroup.card_dvd_of_le hle
+  -- `K` = `H` inside `A₅`
+  set K := H.subgroupOf (alternatingGroup (Fin 5)) with hK
+  have hKcard : Nat.card K = Nat.card H := Nat.card_congr (Subgroup.subgroupOfEquivOfLe hle).toEquiv
+  have hidx : K.index * Nat.card K = 60 := by rw [mul_comm, Subgroup.card_mul_index, hA5]
+  have h30 : 30 ∣ Nat.card H := by omega
+  have hle60 : Nat.card H ≤ 60 := Nat.le_of_dvd (by norm_num) hdvd
+  have hpos : 0 < Nat.card H := Nat.card_pos
+  have hcases : Nat.card H = 30 ∨ Nat.card H = 60 := by
+    obtain ⟨u, hu⟩ := h30
+    have : u ≤ 2 := by omega
+    interval_cases u <;> omega
+  rcases hcases with h | h
+  · exfalso
+    have hi : K.index = 2 := by rw [hKcard, h] at hidx; omega
+    haveI := Subgroup.normal_of_index_eq_two hi
+    rcases (alternatingGroup.isSimpleGroup_five).eq_bot_or_eq_top_of_normal K this with hb | ht'
+    · have : Nat.card K = 1 := by rw [hb]; exact Subgroup.card_bot
+      omega
+    · have : K.index = 1 := by rw [ht']; exact Subgroup.index_top
+      omega
+  · exact Subgroup.eq_of_le_of_card_ge hle (by rw [h, hA5])
+
+/-- The Bring generating vector. -/
+def bringC1 : Perm (Fin 5) := swap 0 1
+/-- The Bring generating vector (the 4-cycle `c₁⁻¹ c₃⁻¹`). -/
+def bringC2 : Perm (Fin 5) := bringC1⁻¹ * (finRotate 5)⁻¹
+/-- The Bring generating vector (order 5). -/
+def bringC3 : Perm (Fin 5) := finRotate 5
+
+theorem bring_vector :
+    bringC1 * bringC2 * bringC3 = 1 ∧ ram5 bringC1 = 1 ∧ ram5 bringC2 = 3 ∧ ram5 bringC3 = 4 :=
+  by decide
+
+/-- **Genus of the degree-5 covers** by Riemann–Hurwitz `2g − 2 = 5·(−2) + Σ ram`: both 0. -/
+theorem degree_five_covers_rational :
+    (2 * 0 - 2 : ℤ) = 5 * (-2) + (ram5 icoA + ram5 icoB + ram5 icoC : ℕ) ∧
+    (2 * 0 - 2 : ℤ) = 5 * (-2) + (ram5 bringC1 + ram5 bringC2 + ram5 bringC3 : ℕ) := by
+  obtain ⟨-, -, -, -, h1, h2, h3⟩ := ico_vector
+  obtain ⟨-, b1, b2, b3⟩ := bring_vector
+  rw [h1, h2, h3, b1, b2, b3]; norm_num
+
+/-- **Galois closures**: `|A₅| = 60` over `(2,3,5)` gives genus 0 (the icosahedral sphere);
+`|S₅| = 120` over `(2,4,5)` gives genus 4 (Bring). -/
+theorem degree_five_galois_closures :
+    (2 * 0 - 2 : ℚ) = 60 * (-2 + (1 - 1 / 2) + (1 - 1 / 3) + (1 - 1 / 5)) ∧
+    (2 * 4 - 2 : ℚ) = 120 * (-2 + (1 - 1 / 2) + (1 - 1 / 4) + (1 - 1 / 5)) := by
+  constructor <;> norm_num
 
 end QOU.BringsSurface.DegreeFiveForcing
