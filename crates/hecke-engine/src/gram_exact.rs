@@ -338,3 +338,207 @@ mod tests {
         assert_eq!(mul(&mul(&p, &g), &p), p);
     }
 }
+
+// GMP integers when `mpfr` (rug) is on — the product below is ~10⁴ big
+// multiplications for a heavy nucleus — else num-bigint. Both exact.
+#[cfg(feature = "mpfr")]
+type Int = rug::Integer;
+#[cfg(feature = "mpfr")]
+fn to_int(x: &BigInt) -> Int {
+    Int::from_str_radix(&x.to_str_radix(16), 16).unwrap()
+}
+#[cfg(feature = "mpfr")]
+fn from_int(x: &Int) -> BigInt {
+    BigInt::parse_bytes(x.to_string_radix(16).as_bytes(), 16).unwrap()
+}
+#[cfg(not(feature = "mpfr"))]
+type Int = BigInt;
+#[cfg(not(feature = "mpfr"))]
+fn to_int(x: &BigInt) -> Int {
+    x.clone()
+}
+#[cfg(not(feature = "mpfr"))]
+fn from_int(x: &Int) -> BigInt {
+    x.clone()
+}
+
+// ─── Atom normal form, exactly ───────────────────────────────────────
+
+/// Source → target table of `x ↦ x·(σ_gen + d)` on the NF basis, with each
+/// target coefficient written as `(a, b)` meaning `a·h + b·d + (1 if b==2)`.
+/// Kept as code below rather than data so it reads like [`crate::gram::hm`].
+///
+/// Exact `hm` with `c = 1` over a common power-of-two scale: every input
+/// (`h`, `d`) is a dyadic rational `m / 2^E`, so after `k` steps the vector is
+/// `N / 2^{kE}` with `N` integral. No gcd, no rounding, no threshold.
+fn hm_scaled(n: &[Int; 6], d: &Int, gen: u8, h: &Int, one: &Int) -> [Int; 6] {
+    // r = nf·σ_gen + d·nf, all scaled by `one` = 2^E.
+    let mut r: [Int; 6] = Default::default();
+    let mut add = |t: usize, v: Int| r[t] += v;
+    let tables: [(usize, &[(usize, u8)]); 6] = if gen == 0 {
+        [
+            (0, &[(1, 0)]),
+            (1, &[(1, 1), (0, 0)]),
+            (2, &[(3, 0)]),
+            (3, &[(3, 1), (2, 0)]),
+            (4, &[(5, 0)]),
+            (5, &[(5, 1), (4, 0)]),
+        ]
+    } else {
+        [
+            (0, &[(2, 0)]),
+            (1, &[(4, 0)]),
+            (2, &[(2, 1), (0, 0)]),
+            (3, &[(5, 0)]),
+            (4, &[(4, 1), (1, 0)]),
+            (5, &[(5, 1), (3, 0)]),
+        ]
+    };
+    for (si, tgts) in tables.iter() {
+        let x = &n[*si];
+        if x.is_zero() {
+            continue;
+        }
+        for (ti, kind) in tgts.iter() {
+            // kind 1: coefficient h; kind 0: coefficient 1
+            add(*ti, if *kind == 1 { Int::from(x * h) } else { Int::from(x * one) });
+        }
+        add(*si, Int::from(x * d));
+    }
+    r
+}
+
+fn dyadic(x: f64) -> (BigInt, u32) {
+    // x = m · 2^-e with e ≥ 0
+    let r = rat(x);
+    let den = r.denom().clone();
+    let e = den.bits() as u32 - 1;
+    debug_assert_eq!(den, BigInt::one() << e);
+    (r.numer().clone(), e)
+}
+
+/// Exact atom NF from dyadic `h` and p-n offset `d_pn` (both `f64`, read
+/// losslessly). Same construction as [`crate::gram::build_atom_nf`]; returns
+/// the exact rational vector.
+pub fn build_atom_nf(z_count: u32, n_count: u32, h: f64, d_pn: f64) -> [BigRational; 6] {
+    let a = z_count + n_count;
+    let unit = || {
+        let mut v: [BigRational; 6] = Default::default();
+        v[0] = BigRational::one();
+        v
+    };
+    if a == 0 {
+        return unit();
+    }
+    let (hm_, he) = dyadic(h);
+    let (dm, de) = dyadic(d_pn);
+    let (half_m, half_e) = dyadic(0.5 * h);
+    let e = he.max(de).max(half_e);
+    let one = to_int(&(BigInt::one() << e));
+    let hs = to_int(&(&hm_ << (e - he)));
+    let ds = to_int(&(&dm << (e - de)));
+    let halfs = to_int(&(&half_m << (e - half_e)));
+    let zero = Int::from(0);
+    let neg_h = Int::from(-&hs);
+    let neg_half = Int::from(-&halfs);
+
+    let mut ordering: Vec<u8> = Vec::with_capacity(a as usize);
+    let (mut pc, mut nc) = (0u32, 0u32);
+    for k in 0..a {
+        if (k % 2 == 0 && pc < z_count) || nc >= n_count {
+            ordering.push(b'p');
+            pc += 1;
+        } else {
+            ordering.push(b'n');
+            nc += 1;
+        }
+    }
+
+    let mut n: [Int; 6] = Default::default();
+    n[0] = Int::from(1);
+    let mut steps: u64 = 0;
+    let mut op = |n: &mut [Int; 6], d: &Int, gen: u8| {
+        *n = hm_scaled(n, d, gen, &hs, &one);
+        steps += 1;
+    };
+    for k in 0..a as usize {
+        for _ in 0..3 {
+            op(&mut n, &zero, 0);
+            op(&mut n, &neg_h, 1);
+        }
+        if ordering[k] == b'p' {
+            op(&mut n, &zero, 0);
+            op(&mut n, &neg_half, 0);
+            op(&mut n, &neg_half, 1);
+        } else {
+            op(&mut n, &neg_half, 0);
+            op(&mut n, &neg_half, 0);
+            op(&mut n, &neg_h, 1);
+        }
+        op(&mut n, &zero, 0);
+        op(&mut n, &zero, 0);
+        for prev in 0..k {
+            let (ti, tj) = (ordering[prev], ordering[k]);
+            if ti == b'p' && tj == b'p' {
+                op(&mut n, &zero, 0);
+            } else if ti == b'n' && tj == b'n' {
+                op(&mut n, &neg_h, 0);
+            } else {
+                op(&mut n, &ds, 0);
+            }
+        }
+    }
+    for _ in 0..z_count {
+        op(&mut n, &neg_h, 1);
+    }
+    let shift = e as u64 * steps;
+    let den = BigInt::one() << shift as usize;
+    let mut out: [BigRational; 6] = Default::default();
+    for i in 0..6 {
+        out[i] = BigRational::new_raw(from_int(&n[i]), den.clone());
+    }
+    out
+}
+
+/// [`build_atom_nf`] rounded once to `f64` without forming a reduced
+/// fraction: `N / 2^K` is rounded by taking `N` to 53 bits (round to
+/// nearest-even on the exact integer) and scaling by a power of two.
+pub fn atom_nf_to_f64(v: &[BigRational; 6]) -> [f64; 6] {
+    let mut out = [0.0f64; 6];
+    for i in 0..6 {
+        out[i] = dyadic_to_f64(v[i].numer(), v[i].denom());
+    }
+    out
+}
+
+fn dyadic_to_f64(n: &BigInt, d: &BigInt) -> f64 {
+    use num_bigint::Sign;
+    if n.is_zero() {
+        return 0.0;
+    }
+    let k = d.bits() as i64 - 1; // d = 2^k
+    let mag = n.magnitude();
+    let nb = mag.bits() as i64;
+    // keep 53 significant bits, round half to even on the exact remainder
+    let drop = (nb - 53).max(0);
+    let mut m = mag >> drop as usize;
+    if drop > 0 {
+        let rem = mag - (&m << drop as usize);
+        let half = num_bigint::BigUint::one() << (drop - 1) as usize;
+        if rem > half || (rem == half && (&m & num_bigint::BigUint::one()) == num_bigint::BigUint::one()) {
+            m += 1u32;
+        }
+    }
+    let mf = m.to_f64().unwrap(); // ≤ 2^53, exact
+    let exp = drop - k;
+    let v = if exp > 1023 {
+        f64::INFINITY
+    } else if exp < -1074 - 53 {
+        0.0
+    } else {
+        // two exact steps keep 2^exp in range
+        let e1 = exp / 2;
+        mf * 2f64.powi(e1 as i32) * 2f64.powi((exp - e1) as i32)
+    };
+    if n.sign() == Sign::Minus { -v } else { v }
+}
