@@ -21,7 +21,8 @@ finite-place factors by finite character sums. Nothing here is analytic.
 * **The local functional equation** (`local_functional_equation`,
   `local_functional_equation_sum`): `s ↦ 1 − s` is `T ↦ (pT)^{−1}` (`dualVar`); the Fourier
   factor `p^{−a}` exactly cancels `(pT)^a`, so `γ_p = 1` for every `ℤ_p^×`-invariant
-  Schwartz–Bruhat function. An identity in any field.
+  Schwartz–Bruhat function. An identity over any commutative ring in which `p`, `T`, `1 − T`
+  and `1 − pT` are units (`Ring.inverse` for the Euler factor).
 * **A ramified quadratic place** (`ramified_epsilon_sq`): the `ε`-factor is a normalised Gauss
   sum `G` with `G² = χ(−1)·p` (Mathlib `gaussSum_sq`).
 
@@ -32,7 +33,7 @@ over the levels `ℤ/N` reaches it.
 Sorry-free, axiom-free, no analysis; importable without `QOU.Transcendental`.
 -/
 
-namespace QOU.MathlibExt.TateLocal
+namespace TateLocal
 
 open Finset AddChar
 
@@ -212,44 +213,59 @@ theorem layerSum_mul_one_sub (K : Type*) [CommRing K] (a : ℕ) :
       · rw [if_pos (by omega), if_neg h1, if_pos h2, sub_zero]
       · rw [if_neg (by omega), if_neg h1, if_neg h2, sub_zero]
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
-/-- The local Euler factor `L_p(s) = (1 − p^{−s})^{−1}` as a function of `T = p^{−s}`. -/
-def eulerFactor (T : K) : K := (1 - T)⁻¹
+/-- The local Euler factor `L_p(s) = (1 − p^{−s})^{−1}` as a function of `T = p^{−s}`, over a
+commutative ring (`Ring.inverse`, the inverse wherever `1 − T` is a unit). -/
+noncomputable def eulerFactor (T : R) : R := Ring.inverse (1 - T)
 
-/-- The local zeta integral of `1_{p^a ℤ_p}` (`a ∈ ℤ`): `T^a/(1 − T)`. -/
-def latticeZeta (a : ℤ) (T : K) : K := T ^ a * (1 - T)⁻¹
+/-- The local zeta integral of `1_{p^a ℤ_p}` (`a ∈ ℤ`): `T^a/(1 − T)`, for a unit `T`. -/
+noncomputable def latticeZeta (a : ℤ) (T : Rˣ) : R := ((T ^ a : Rˣ) : R) * Ring.inverse (1 - (T : R))
 
 /-- `s ↦ 1 − s` in the variable `T = p^{−s}`: `p^{−(1−s)} = (pT)^{−1}`. -/
-def dualVar (p T : K) : K := (p * T)⁻¹
+def dualVar (p T : Rˣ) : Rˣ := (p * T)⁻¹
+
+/-- `Z(1_{p^a ℤ_p})/L_p = T^a` whenever `1 − T` is a unit. -/
+theorem latticeZeta_mul_inverse_eulerFactor (a : ℤ) (T : Rˣ) (hT1 : IsUnit (1 - (T : R))) :
+    latticeZeta a T * Ring.inverse (eulerFactor (T : R)) = ((T ^ a : Rˣ) : R) := by
+  obtain ⟨v, hv⟩ := hT1
+  rw [latticeZeta, eulerFactor, ← hv, Ring.inverse_unit, Ring.inverse_unit, mul_assoc,
+    inv_inv, Units.inv_mul, mul_one]
+
+/-- If `1 − u` is a unit then so is `1 − u⁻¹ = −u⁻¹(1 − u)`. -/
+theorem isUnit_one_sub_inv (u : Rˣ) (hu : IsUnit (1 - (u : R))) :
+    IsUnit (1 - ((u⁻¹ : Rˣ) : R)) := by
+  have h : (1 - ((u⁻¹ : Rˣ) : R)) = -((u⁻¹ : Rˣ) : R) * (1 - (u : R)) := by
+    linear_combination (-1 : R) * Units.inv_mul u
+  rw [h]
+  exact ((Units.isUnit u⁻¹).neg).mul hu
 
 /-- **Tate's local functional equation at an unramified prime, for the lattice family.**
 The Fourier transform of `1_{p^a ℤ_p}` is `p^{−a}·1_{p^{−a} ℤ_p}` (`fourier_ind_lattice`).
-Then `Z(f̂, 1 − s)/L_p(1 − s) = Z(f, s)/L_p(s)` with `γ`-factor `1`, as an identity of rational
-functions in `T`: both sides equal `T^a`. -/
-theorem local_functional_equation (p T : K) (hp : p ≠ 0) (hT : T ≠ 0) (hpT : p * T ≠ 1)
-    (hT1 : T ≠ 1) (a : ℤ) :
-    p ^ (-a) * latticeZeta (-a) (dualVar p T) / eulerFactor (dualVar p T) =
-      latticeZeta a T / eulerFactor T := by
-  have h1 : (1 : K) - T ≠ 0 := sub_ne_zero.mpr (Ne.symm hT1)
-  have h2 : (1 : K) - (p * T)⁻¹ ≠ 0 := by
-    rw [sub_ne_zero]; intro h
-    exact hpT (by rw [eq_comm, inv_eq_one] at h; exact h)
-  simp only [latticeZeta, eulerFactor, dualVar, div_eq_mul_inv, inv_inv]
-  rw [inv_zpow', neg_neg, mul_zpow, zpow_neg]
-  field_simp
-  exact div_self (sub_ne_zero.mpr hpT)
+Then `Z(f̂, 1 − s)/L_p(1 − s) = Z(f, s)/L_p(s)` with `γ`-factor `1`, as an identity over any
+commutative ring in which `p`, `T`, `1 − T` and `1 − pT` are units (over a field: `p, T ≠ 0`,
+`T ≠ 1`, `pT ≠ 1`): both sides equal `T^a`. -/
+theorem local_functional_equation (p T : Rˣ) (hT1 : IsUnit (1 - (T : R)))
+    (hpT : IsUnit (1 - ((p * T : Rˣ) : R))) (a : ℤ) :
+    ((p ^ (-a) : Rˣ) : R) * latticeZeta (-a) (dualVar p T) *
+        Ring.inverse (eulerFactor ((dualVar p T : Rˣ) : R)) =
+      latticeZeta a T * Ring.inverse (eulerFactor (T : R)) := by
+  have hd : IsUnit (1 - ((dualVar p T : Rˣ) : R)) := isUnit_one_sub_inv (p * T) hpT
+  rw [mul_assoc, latticeZeta_mul_inverse_eulerFactor _ _ hd,
+    latticeZeta_mul_inverse_eulerFactor _ _ hT1, ← Units.val_mul, dualVar, inv_zpow', neg_neg,
+    mul_zpow, ← mul_assoc, ← zpow_add, neg_add_cancel, zpow_zero, one_mul]
 
 /-- By linearity the local functional equation holds for every finite combination
 `f = Σ_a c_a 1_{p^a ℤ_p}`, i.e. every `ℤ_p^×`-invariant Schwartz–Bruhat function
 (`1_{p^a ℤ_p^×} = 1_{p^a ℤ_p} − 1_{p^{a+1} ℤ_p}`). -/
-theorem local_functional_equation_sum (p T : K) (hp : p ≠ 0) (hT : T ≠ 0) (hpT : p * T ≠ 1)
-    (hT1 : T ≠ 1) (s : Finset ℤ) (c : ℤ → K) :
-    (∑ a ∈ s, c a * (p ^ (-a) * latticeZeta (-a) (dualVar p T))) / eulerFactor (dualVar p T) =
-      (∑ a ∈ s, c a * latticeZeta a T) / eulerFactor T := by
-  rw [Finset.sum_div, Finset.sum_div]
+theorem local_functional_equation_sum (p T : Rˣ) (hT1 : IsUnit (1 - (T : R)))
+    (hpT : IsUnit (1 - ((p * T : Rˣ) : R))) (s : Finset ℤ) (c : ℤ → R) :
+    (∑ a ∈ s, c a * (((p ^ (-a) : Rˣ) : R) * latticeZeta (-a) (dualVar p T))) *
+        Ring.inverse (eulerFactor ((dualVar p T : Rˣ) : R)) =
+      (∑ a ∈ s, c a * latticeZeta a T) * Ring.inverse (eulerFactor (T : R)) := by
+  rw [Finset.sum_mul, Finset.sum_mul]
   refine Finset.sum_congr rfl fun a _ => ?_
-  rw [mul_div_assoc (c a), local_functional_equation p T hp hT hpT hT1 a, mul_div_assoc]
+  rw [mul_assoc (c a), local_functional_equation p T hT1 hpT a, mul_assoc]
 
 end LocalZeta
 
@@ -270,5 +286,5 @@ theorem ramified_epsilon_sq {p : ℕ} [Fact p.Prime] {R' : Type*} [CommRing R'] 
 
 end Ramified
 
-end QOU.MathlibExt.TateLocal
+end TateLocal
 
