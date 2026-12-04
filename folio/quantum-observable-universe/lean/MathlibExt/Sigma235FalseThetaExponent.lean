@@ -43,7 +43,7 @@ archimedean structure, no `ℝ`. Sorry-free. Nothing wired; no fit.
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 /-- The eight residues mod 60 on which the `Σ(2,3,5)` character `χ` is nonzero:
 `{1, 11, 19, 29}` where `χ = +1`, and their partners `60 − r` where `χ = −1`. -/
@@ -90,4 +90,4 @@ normalisations cannot be silently identified. -/
 theorem sigma235_lz_exponent_not_integral :
     ¬ ((120 : ℤ) ∣ 1 ^ 2) := by decide
 
-end QOU.MathlibExt
+end MathlibExt

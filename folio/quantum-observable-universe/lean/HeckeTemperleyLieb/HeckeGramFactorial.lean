@@ -30,6 +30,7 @@ formula — which no fabricated instance may stand in for.
 -/
 
 namespace QOU.MathlibExt
+open _root_.MathlibExt
 
 open Algebra
 

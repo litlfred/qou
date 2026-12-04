@@ -31,7 +31,7 @@ import Mathlib.Tactic.Positivity
 
 Uniform `O(1 / √a)` sum-integral comparison bound for discrete Gaussians.
 -/
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Real MeasureTheory
 
@@ -104,4 +104,4 @@ theorem sum_exp_neg_mul_mul_pred_le {a : ℝ} (ha : 0 < a) (m : ℕ) :
       have hbound := sum_exp_neg_mul_sq_le (a := a) ha n
       linarith
 
-end QOU.MathlibExt
+end MathlibExt
