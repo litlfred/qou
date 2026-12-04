@@ -221,3 +221,72 @@ gives 16 = dim(V⊗V)², against 4 for μ. The reason it separates is that the c
 changes the link class, so (e) is a change of the boson words (register row N12,
 owned by the register and electroweak threads), not a new reading of the mass.
 It needs a card there. Framing caveat: the blackboard framing of the cable is used.
+
+## Labelled-mass prototype: (A) labelled trace vs (B) labelled invariant
+
+Carl, in the hub thread (2026-12-04 ~16:17Z): *"so we need some "colour" aware trace in
+addition to current mass trace?"*, then *"or if not trace, incariant?"*; card choice
+"Prototype the labelled trace first". This is a prototype beside def:mass-identity, not a
+change to it. The three tests: (1) reduces to the current mass when every strand is 𝟙 ⊠ V;
+(2) separates meson/e, W/μ, Z/τ; (3) the proton singlet stays at 1, so q₀ does not move.
+
+**A first constraint on both candidates.** On lepton words (all strands 𝟙 ⊠ V), test (1)
+forces the candidate to equal the current mass, which is a function of the link class
+(PR #11313). So on unlabelled words no candidate can use the writhe, the axis winding, the
+strand count or the length parity: those are the readings (a)–(c), which change
+def:mass-identity. Any separation that keeps def:mass-identity must come from the labels.
+
+### (A) Labelled RT trace on C_colour ⊠ C_weak
+
+Strand labels: quark W ⊠ V, lepton 𝟙 ⊠ V, W/Z boson 𝟙 ⊠ (V ⊗ V*). The RT invariant of a
+Deligne product factorises: m_lab = F_colour · m_weak. F_colour is the sl₃ invariant of the
+quark sub-link normalised by its unlink; m_weak is the current mass of the weak-labelled
+link, with a V ⊗ V* strand read as its 2-cable (V* ≅ V for sl₂).
+
+1. **Reduction: yes.** 𝟙-labelled strands are transparent with trivial twist, so
+   F_colour = 1 on lepton words, and with every weak label V, m_weak is the current mass.
+2. **Separation: yes.** Meson/e by F_colour (S4, `ColourContentMesonProbe.lean`, F > 1 on
+   the full W ⊗ W̄ channel). W/μ and Z/τ by m_weak (cable probe above: the 2-cabled σ₁⁴ is not
+   T(2,4)).
+3. **Proton: only on the singlet channel.** `computations/probes/meson_electron/sl3_colour_factor_probe.py`
+   (explicit sl₃ R-matrix): the Borromean baryon (σ₀σ₁⁻¹)³ on the full channel W^{⊗3} has
+   F_full = −(t⁴⁸ − 2t⁴² − t³⁶ − 5t²⁴ − t¹² − 2t⁶ + 1)/(t¹²(t⁶−t³+1)²(t⁶+t³+1)²) ≠ 1
+   (= 1 at q = 1), so q₀ would move. On the singlet channel Λ³W ≅ 𝟙 it is exactly 1 (S4).
+
+So (A) passes all three only with a **channel rule**: a hadron is read on its colour-singlet
+channel. That rule must then apply to the meson too. On the singlet 𝟙 ⊂ W ⊗ W̄ the Hopf clasp
+acts by θ_𝟙/(θ_W θ_W̄) = q^{−16/3} (θ_W = q^{8/3}), so the singlet-channel meson factor is
+q^{−16/3} < 1, not S4's full-channel F > 1. It still separates the meson from the electron,
+but in the other direction. The channel rule is a new named choice inside (A).
+
+### (B) A labelled invariant that is not a trace
+
+- **Pre-closure data** (writhe, winding, strand count, length parity) fail test (1) on lepton
+  words, by the constraint above. The length parity (−1)^ℓ is the sign of the closure
+  permutation, (−1)^{n−c} (Lean `parity_law_all`); after stabilisation it is (−1)^c, which is
+  +1 on both members of every pair (S4, #11308 §6b). It is option (c) read mod 2.
+- **The mass's own ℤ/2.** Under θ: q ↦ −q, m(β̂)(−q) = (−1)^c m(β̂)(q) (from [2]^n and
+  tr(w)(−q) = (−1)^ℓ tr(w)(q)); every pair has c = 2, so it does not separate.
+- **A label character** (a factor depending only on the multiset of labels): with the
+  proton fixed at 1 and invariance under the antiparticle map, the quark and antiquark
+  characters are 1, so it is 1 on the meson and fails test (2).
+- **The 8-dimensional classification.** The closest match in the corpus is the (ℤ/2)⁸ =
+  H¹(Bring; ℤ/2) classifying trace-preserving outer automorphisms of TL₃ over Bring
+  (docs/audits/2026-11-27-observer-intent-outer-automorphisms.md, item 2e; dim ker Δ₁ = 8).
+  It is a group of symmetries that preserve the mass trace, so it leaves every word's mass
+  unchanged and cannot separate the pairs. (The Hecke centre, the other match, is spanned by
+  symmetric functions of Jucys–Murphy elements; on H₃ it has dimension 3, not 8.)
+
+### Verdict
+
+(A) is the minimal candidate. It keeps def:mass-identity on unlabelled words, separates all
+three pairs, and keeps the proton at 1, given two named data: the strand labels (quark
+W ⊠ V, lepton 𝟙 ⊠ V, boson 𝟙 ⊠ (V ⊗ V*)) and the colour-singlet channel rule. Under that
+rule the meson's colour factor is q^{−16/3}. No candidate of type (B) passes all three tests.
+Adopting (A) is the owner's tap.
+
+Literature: P. Deligne, *Catégories tannakiennes* (1990), §5 (Deligne product);
+B. Bakalov, A. Kirillov Jr., *Lectures on tensor categories and modular functors* (2001),
+§1–3 (ribbon categories, RT invariant, multiplicativity); V. G. Turaev, *Quantum Invariants
+of Knots and 3-Manifolds* (1994), Ch. I–II; M. Jimbo, *A q-analogue of U(gl(N+1)), Hecke
+algebra, and the Yang–Baxter equation*, Lett. Math. Phys. 11 (1986).
