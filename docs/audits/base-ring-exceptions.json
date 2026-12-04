@@ -147,10 +147,48 @@
    "pr": "#11549",
    "reason": "chiral_odd_rank_two is a matrix-rank statement (Matrix.rank, rank_diagonal) over a field; rank as dimension count needs a division ring, so there is no ring core to split off."
   },
+  "QOU/BraidsAndKnots/PhotonSixJ.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "pr": "#11549",
+   "reason": "Upstream-bound: every importer of PhotonSixJ is over a field, so restating it alone gains nothing; revisit when its importers are restated (shrink-only entry)."
+  },
   "QOU/Confinement/KIndependenceNearOne.lean": {
    "field-class": 1,
    "pr": "#11409",
    "reason": "the witness ε = min 1 (|r₀|/B) divides by a Lipschitz bound B that is an arbitrary positive element, not a unit of a general ordered ring"
+  },
+  "QOU/Core/ArchimedeanStep.lean": {
+   "field-class": 2,
+   "pr": "#11513",
+   "reason": "the real place: K is the ordered field the q-tower is realised in, and its Cut K / seqCut (QOU.Core.LawvereCut, CutLimit) are defined over an ordered field; the finite places stay over the commutative ring R"
+  },
+  "QOU/Core/ConcaveHermiteHadamardStagedCut.lean": {
+   "field-class": 1,
+   "pr": "#11549",
+   "reason": "Hermite–Hadamard telescoping bounds over a strictly ordered field, with step L/N and midpoint/trapezoid weights 1/2 inside the inequalities. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
+  },
+  "QOU/Core/HuygensQGeodesicAndTetrahedralReggeBridge.lean": {
+   "field-class": 1,
+   "pr": "#11549",
+   "reason": "five_tet_regge_gap_ordered_field evaluates Chebyshev polynomials at 1/3 and compares with 1/2 in a strictly ordered field (the exact values are already proved over ℚ). Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
+  },
+  "QOU/Core/QStepIdentities.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "pr": "#11549",
+   "reason": "p_down_rate is a ratio bound over a strictly ordered field. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
+  },
+  "QOU/Core/TarskiSignBernstein.lean": {
+   "field-class": 3,
+   "field-tactic": 2,
+   "pr": "#11549",
+   "reason": "Tarski sign certificates in the Bernstein basis over a strictly ordered field: the change of basis divides by binomial weights inside sign conditions. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
+  },
+  "QOU/Core/TarskiSignUnbounded.lean": {
+   "field-class": 2,
+   "pr": "#11549",
+   "reason": "Sign behaviour of polynomials at large arguments over an ordered (Archimedean) field: the bounds divide by leading coefficients. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
   },
   "QOU/Core/YekutieliZhangReesDualizing.lean": {
    "field-class": 1,
@@ -161,6 +199,33 @@
    "field-class": 1,
    "pr": "#11549",
    "reason": "gs_implies_flat_false quantifies over fields under a negation (¬ ∀ k [Field k], ...); replacing Field by CommRing would change, and weaken, the refuted statement."
+  },
+  "QOU/GrobnerShirshov/QSerreCriticalPairs.lean": {
+   "field-class": 1,
+   "pr": "#11549",
+   "reason": "PBW / Gröbner–Shirshov basis through UGB's diamond lemma (NormalFormBasis): the result is a Module.Basis of the quotient algebra over a base field k, and the relations divide by q-numbers in k."
+  },
+  "QOU/GrobnerShirshov/QSerreGS.lean": {
+   "field-class": 2,
+   "field-tactic": 6,
+   "pr": "#11549",
+   "reason": "PBW / Gröbner–Shirshov basis through UGB's diamond lemma (NormalFormBasis): the result is a Module.Basis of the quotient algebra over a base field k, and the relations divide by q-numbers in k."
+  },
+  "QOU/GrobnerShirshov/QSerrePBW.lean": {
+   "field-class": 2,
+   "pr": "#11549",
+   "reason": "PBW / Gröbner–Shirshov basis through UGB's diamond lemma (NormalFormBasis): the result is a Module.Basis of the quotient algebra over a base field k, and the relations divide by q-numbers in k."
+  },
+  "QOU/GrobnerShirshov/QSerreStandard.lean": {
+   "field-class": 1,
+   "field-tactic": 2,
+   "pr": "#11549",
+   "reason": "PBW / Gröbner–Shirshov basis through UGB's diamond lemma (NormalFormBasis): the result is a Module.Basis of the quotient algebra over a base field k, and the relations divide by q-numbers in k."
+  },
+  "QOU/GrobnerShirshov/UqSu2PBWCorollary.lean": {
+   "field-class": 1,
+   "pr": "#11549",
+   "reason": "PBW / Gröbner–Shirshov basis through UGB's diamond lemma (NormalFormBasis): the result is a Module.Basis of the quotient algebra over a base field k, and the relations divide by q-numbers in k."
   },
   "QOU/Nuclear/CKMWebPortCapAndModeSum.lean": {
    "field-class": 3,
