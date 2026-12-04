@@ -159,3 +159,10 @@ is dim_q A ∈ {0, 1}? Not computed yet (needs the categorical dimension of A in
 normalised Markov trace). Whether the comultiplication restricts along r (lem:descent step 2) for
 noncommutative A remains open. Lean attempt blocked: Mathlib.LinearAlgebra.TensorProduct.Finite is
 missing from the olean cache here.
+
+**dim_q A for the QOU algebra.** By quantum Peter–Weyl (fluid-dynamics/quantum-peter-weyl), A = ⊕_j V_j ⊗ V_j^*
+with dim_q(V_j ⊗ V_j^*) = [2j+1]_q², so formally d = Σ_j [2j+1]_q², which diverges at q > 1. Every
+partial sum over j ≤ J with J ≥ 1/2 is ≥ 1 + [2]_q² > 1, so no positive truncation gives d ∈ {0, 1}.
+The unknot test is therefore not decided without a regularisation of dim_q A (a choice); with any
+regularisation that keeps the partial sums' positivity it fails. Recorded as the open part of
+qou-m2tr.
