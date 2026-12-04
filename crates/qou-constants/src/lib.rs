@@ -25,19 +25,27 @@ mod generated;
 
 pub use generated::{ame2020, codata2018, codata2022, AME_2020_TABLE, CODATA_2018_TABLE, CODATA_2022_TABLE};
 
-/// The default CODATA edition (2022).
-#[cfg(not(feature = "codata-2018"))]
-pub use generated::codata2022 as codata;
+/// The default CODATA edition. It is set in the KG file
+/// [`library/reference-dataset-defaults.json`](https://github.com/litlfred/qou/blob/main/library/reference-dataset-defaults.json);
+/// the cargo features `codata-2018` and `codata-2022` override it.
+#[cfg(not(any(feature = "codata-2018", feature = "codata-2022")))]
+pub use generated::kg_default_codata as codata;
 /// The default CODATA edition (2018, selected by the `codata-2018` feature).
 #[cfg(feature = "codata-2018")]
 pub use generated::codata2018 as codata;
+/// The default CODATA edition (2022, selected by the `codata-2022` feature).
+#[cfg(all(feature = "codata-2022", not(feature = "codata-2018")))]
+pub use generated::codata2022 as codata;
 
 /// The year of the default CODATA edition.
-#[cfg(not(feature = "codata-2018"))]
-pub const DEFAULT_CODATA_EDITION: u16 = 2022;
+#[cfg(not(any(feature = "codata-2018", feature = "codata-2022")))]
+pub const DEFAULT_CODATA_EDITION: u16 = generated::KG_DEFAULT_CODATA_EDITION;
 /// The year of the default CODATA edition.
 #[cfg(feature = "codata-2018")]
 pub const DEFAULT_CODATA_EDITION: u16 = 2018;
+/// The year of the default CODATA edition.
+#[cfg(all(feature = "codata-2022", not(feature = "codata-2018")))]
+pub const DEFAULT_CODATA_EDITION: u16 = 2022;
 
 /// Whether a measured value may enter a derivation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

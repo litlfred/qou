@@ -3,6 +3,11 @@
 
 use crate::{CodataValue, Nuclide, Role};
 
+/// Default CODATA edition from [`library/reference-dataset-defaults.json`](https://github.com/litlfred/qou/blob/main/library/reference-dataset-defaults.json).
+pub const KG_DEFAULT_CODATA_EDITION: u16 = 2022;
+/// The named constants of the KG default CODATA edition (2022).
+pub use self::codata2022 as kg_default_codata;
+
 /// Every row of CODATA 2018, sorted by slug (`library/codata-2018/values.json`).
 pub static CODATA_2018_TABLE: [CodataValue; 354] = [
     CodataValue { slug: "alpha-particle-electron-mass-ratio", quantity: "alpha particle-electron mass ratio", value: "7294.29954142", sigma: Some("0.00000024"), unit: None, exact: false, edition: 2018, role: Role::ComparisonOnly },

@@ -438,7 +438,8 @@
       "bins": [],
       "defaultFeatures": [],
       "features": [
-        "codata-2018"
+        "codata-2018",
+        "codata-2022"
       ]
     },
     {
