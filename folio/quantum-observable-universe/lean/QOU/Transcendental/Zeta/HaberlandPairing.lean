@@ -38,7 +38,7 @@ In this file:
 * `haberland_constant_re_eq_zero`: under the cited class, for even `k`, if some Petersson
   product is nonzero then the constant is purely imaginary. The proof is algebraic: the
   Petersson form is Hermitian and the Haberland form is antisymmetric
-  (`QOU.Infra.PeriodPairing.haberlandForm_swap`). This matches the `(2i)^{k-1}` of
+  (`PeriodPolynomial.haberlandForm_swap`). This matches the `(2i)^{k-1}` of
   Kohnen–Zagier, `k - 1` odd;
 * `petersson_eq_zero_of_periods_zero`: under the cited class, a cusp form with zero period
   polynomial has `(f, f) = 0`. With positivity of the Petersson norm (a theorem of analysis,
@@ -49,7 +49,7 @@ Base ring: `ℂ`, behind the transcendental boundary.
 
 namespace QOU.Transcendental.Zeta.Haberland
 
-open Complex ComplexConjugate MeasureTheory Polynomial QOU.Infra.PeriodPairing
+open Complex ComplexConjugate MeasureTheory Polynomial PeriodPolynomial
 
 /-- **Level-one cusp forms of weight `k`**, stated directly on `ℂ → ℂ`. -/
 def IsLevelOneCuspForm (k : ℕ) (f : ℂ → ℂ) : Prop :=
