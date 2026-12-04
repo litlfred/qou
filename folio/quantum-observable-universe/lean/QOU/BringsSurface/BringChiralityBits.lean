@@ -75,4 +75,26 @@ theorem cubic_sgn_twist (σ : Equiv.Perm (Fin 5)) (x : Fin 5 → ℤ) :
   · rw [h]; simp only [Units.val_neg, Units.val_one, neg_mul, one_mul]
     rw [cubic_neg (fun i => x (σ i)), cubic_perm σ x]
 
+/-- Twisted action of a permutation on `ℤ⁵`. -/
+def twist (σ : Equiv.Perm (Fin 5)) (x : Fin 5 → ℤ) : Fin 5 → ℤ :=
+  fun i => (Equiv.Perm.sign σ : ℤ) * x (σ i)
+
+/-- In the sign-twisted representation a transposition fixing the last
+coordinate sends the simplex vertex to its negative, the dual vertex. So the
+twisted orbit contains both, and the simplex/dual bit is no longer a choice. -/
+theorem twist_vtx5 : twist (Equiv.swap 0 1) vtx5 = -vtx5 := by
+  funext i
+  simp only [twist, Equiv.Perm.sign_swap (show (0 : Fin 5) ≠ 1 by decide), Pi.neg_apply]
+  fin_cases i <;> decide
+
+/-- At real `q > 1` the positive crossing `σ` has its larger eigenvalue `q` on
+the symmetric (plain) channel; the negative crossing `σ⁻¹` has its larger
+eigenvalue `-q` on the antisymmetric (sign) channel. -/
+theorem dominant_channel {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 1 < q) : |q⁻¹| < |q| ∧ |q⁻¹| < |-q| := by
+  have h0 : 0 < q := lt_trans one_pos hq
+  have hi : q⁻¹ < q := lt_trans (inv_lt_one_of_one_lt₀ hq) hq
+  rw [abs_neg, abs_of_pos h0, abs_of_pos (inv_pos.mpr h0)]
+  exact ⟨hi, hi⟩
+
 end QOU.BringsSurface.BringChiralityBits
