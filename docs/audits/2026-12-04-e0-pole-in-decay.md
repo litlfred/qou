@@ -38,3 +38,24 @@ interact. What remains a choice:
 
 So ruling U-1 (e_E = q(q−1)) splits into a part with a reason (the factor q − 1: keep Q_β finite as
 q → 1) and a part without one (the factor g = q).
+
+## T5 (post-hoc): the electron closure supplies a pole of the right order
+
+Owner prompt (13:25Z): *"Electron needs to close braid, three steps?"*. **Post-hoc**: this test was
+formed after the T4 numbers were known, so it is a Reading and is not scored.
+
+Closing σ₁σ₂σ₁ under the Markov trace at z = q³/(q²+1) takes three steps: one Hecke rewrite
+σ₂² → hσ₂ + 1 (after conjugating to σ₁σ₂²) and two Markov peels, each a factor z. So
+τ_e = h z² + z. The open word does not rewrite, but its closure rewrites exactly once.
+
+The rewrite channel h z² = q⁵(q−1)(q+1)/(q²+1)² vanishes to order 1 at q = 1. The candidate unit
+m_e/(h z²) is therefore of the form m_e/((q−1)g) with g = q⁵(q+1)/(q²+1)², g(1) = 1/2. This is a
+reason, from the electron's own closure, for the factor q − 1. It does not give U-1's g = q.
+
+| unit | Q_β/m_e at q → 1 | Q_β at q₀ (MeV) | miss |
+|---|---|---|---|
+| E₀ (U-1, g = q) | −3/4 | 0.322239 | −58.81 % |
+| m_e/(h z²), closure rewrite channel | −3/2 | 0.501246 | −35.93 % |
+
+Probe: `computations/qbeta/e0_electron_closure_probe.py`. Choosing between these units by their
+misses would be a fit; the comparison is reported, not used.
