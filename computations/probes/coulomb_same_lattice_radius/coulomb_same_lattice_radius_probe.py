@@ -3,7 +3,6 @@ Preregistered in preregistration.md (same directory, committed first). mpmath 60
 proton pin. AME splits appear in comparison columns only."""
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -138,5 +137,6 @@ for n, ok in pr.items():
 out["checks"] = {n: bool(v) for n, v in checks}
 out["predictions"] = {n: bool(v) for n, v in pr.items()}
 out["q0Anchor"], out["q0Value"], out["mp_dps"] = "proton", Q_50_DIGIT_STR, 60
-(HERE / "coulomb-same-lattice-radius.result.json").write_text(json.dumps(out, indent=1) + "\n")
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+atomic_write_json(HERE / "coulomb-same-lattice-radius.result.json", out, default=str)
 sys.exit(0 if all(v for _, v in checks) else 1)
