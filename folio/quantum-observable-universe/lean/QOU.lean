@@ -63,6 +63,8 @@ import QOU.Core.CutAtlas
 import QOU.Core.ExpAtlas
 import QOU.Core.TowerProfile
 import QOU.Transcendental.Realisation.AgreeRealisation
+import QOU.Core.GammaStep
+import QOU.Transcendental.Bridges.Gamma.GammaRat
 import QOU.Core.PhotonConeSpeed
 import QOU.Core.QStep
 import QOU.Core.TarskiSign
