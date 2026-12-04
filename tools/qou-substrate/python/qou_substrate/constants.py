@@ -10,6 +10,10 @@ Derivation (2026-05-28: re-pinned from m_p/m_e — the most precise anchor):
         m_p/m_e = 2·(Vol(4_1)/ℏ_q²)·F_Bor(q) − 12,
         F_Bor(q) = |tr_M(β_Bor,q)|·[3]_q!/q³,
         |tr_M(β_Bor,q)| = (4 + h² − 3h⁴ − h⁶)/(h² + 4)   (closed form).
+    FITTED INPUT: the offset 12 is fitted, not derived (owner ruling
+    2026-12-04, "Label as fitted; derive later"; derivation bean
+    qou-694w). The factor 2 and the q⁻³ normaliser are asserted
+    readings (owner card 2026-12-04, "Label pin as asserted identity").
     m_μ/m_e is now a PREDICTION (agrees to ~9.5σ). The muon-anchor
     closed form q = 1/(1 − √(Vol/(m_μ/m_e))) is kept as q_muon_at()
     for cross-check.
