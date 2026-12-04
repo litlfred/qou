@@ -787,8 +787,9 @@ theorem s_gpmt_egf_eq_exp_mul_a_gpmt {R : Type*} [CommRing R] [Algebra ℚ R] (a
     have h2_ne : (j.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero j)
     have hch : (K.choose j : ℚ) * (j.factorial : ℚ) * ((K - j).factorial : ℚ) = (K.factorial : ℚ) := by
       exact_mod_cast Nat.choose_mul_factorial_mul_factorial hle
-    field_simp [hfac_ne, h1_ne, h2_ne]
-    linear_combination hch
+    have hC : (K.choose j : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.choose_pos hle).ne'
+    simp only [one_div]
+    rw [← hch, mul_inv, mul_inv, mul_comm, ← mul_assoc, ← mul_assoc, mul_inv_cancel₀ hC, one_mul]
   have halg :
       algebraMap ℚ R (1 / (K.factorial : ℚ)) * (K.choose j : R) =
         algebraMap ℚ R (1 / (j.factorial : ℚ)) * algebraMap ℚ R (1 / ((K - j).factorial : ℚ)) := by
@@ -992,16 +993,20 @@ theorem pade11_order_three_syzygy {R : Type*} [CommRing R] (c0 c1 c2 u : R) :
   unfold pade11Num pade11Den
   ring
 
-/-- Rational `[1/1]` Padé cluster approximant over `[Field F]`. -/
-def pade11Cluster {F : Type*} [Field F] (c0 c1 c2 u : F) : F :=
-  pade11Num c0 c1 c2 u / pade11Den c1 c2 u
+/-- Rational `[1/1]` Padé cluster approximant `P/Q` over `[CommRing R]` (`Ring.inverse`; over a
+field this is `P / Q`). -/
+noncomputable def pade11Cluster {R : Type*} [CommRing R] (c0 c1 c2 u : R) : R :=
+  pade11Num c0 c1 c2 u * Ring.inverse (pade11Den c1 c2 u)
 
-theorem pade11_cluster_error_formula {F : Type*} [Field F] (c0 c1 c2 u : F)
-    (hden : pade11Den c1 c2 u ≠ 0) :
+/-- `[1/1]` error formula when the denominator is a unit (over a field: nonzero). -/
+theorem pade11_cluster_error_formula {R : Type*} [CommRing R] (c0 c1 c2 u : R)
+    (hden : IsUnit (pade11Den c1 c2 u)) :
     (c0 + c1 * u + c2 * u ^ 2) - pade11Cluster c0 c1 c2 u =
-      -(c2 ^ 2) * u ^ 3 / pade11Den c1 c2 u := by
+      -(c2 ^ 2) * u ^ 3 * Ring.inverse (pade11Den c1 c2 u) := by
+  have e := Ring.mul_inverse_cancel _ hden
+  have hs := pade11_order_three_syzygy c0 c1 c2 u
   unfold pade11Cluster
-  rw [sub_div' hden, pade11_order_three_syzygy]
+  linear_combination Ring.inverse (pade11Den c1 c2 u) * hs - (c0 + c1 * u + c2 * u ^ 2) * e
 
 /-- `2 × 2` Hankel determinant `Δ_2 = c_1 c_3 - c_2^2` for `[2/2]` Padé resummation (`K = 3..7`). -/
 def pade22HankelDet {R : Type*} [CommRing R] (c1 c2 c3 : R) : R :=
@@ -1036,19 +1041,24 @@ theorem pade22_hankel_order_five_syzygy {R : Type*} [CommRing R] (c0 c1 c2 c3 c4
   unfold pade22Den pade22Num pade22HankelDet pade22Q1 pade22Q2
   ring
 
-/-- Rational `[2/2]` Padé cluster approximant over `[Field F]`. -/
-def pade22Cluster {F : Type*} [Field F] (c0 c1 c2 c3 c4 u : F) : F :=
-  pade22Num c0 c1 c2 c3 c4 u / pade22Den c1 c2 c3 c4 u
+/-- Rational `[2/2]` Padé cluster approximant `P/Q` over `[CommRing R]` (`Ring.inverse`; over a
+field this is `P / Q`). -/
+noncomputable def pade22Cluster {R : Type*} [CommRing R] (c0 c1 c2 c3 c4 u : R) : R :=
+  pade22Num c0 c1 c2 c3 c4 u * Ring.inverse (pade22Den c1 c2 c3 c4 u)
 
-theorem pade22_cluster_error_formula {F : Type*} [Field F] (c0 c1 c2 c3 c4 u : F)
-    (hden : pade22Den c1 c2 c3 c4 u ≠ 0) :
+/-- `[2/2]` error formula when the denominator is a unit (over a field: nonzero). -/
+theorem pade22_cluster_error_formula {R : Type*} [CommRing R] (c0 c1 c2 c3 c4 u : R)
+    (hden : IsUnit (pade22Den c1 c2 c3 c4 u)) :
     (c0 + c1 * u + c2 * u ^ 2 + c3 * u ^ 3 + c4 * u ^ 4) - pade22Cluster c0 c1 c2 c3 c4 u =
       u ^ 5 *
         ((c3 * pade22Q2 c2 c3 c4 + c4 * pade22Q1 c1 c2 c3 c4) +
-          c4 * pade22Q2 c2 c3 c4 * u) /
-        pade22Den c1 c2 c3 c4 u := by
+          c4 * pade22Q2 c2 c3 c4 * u) *
+        Ring.inverse (pade22Den c1 c2 c3 c4 u) := by
+  have e := Ring.mul_inverse_cancel _ hden
+  have hs := pade22_hankel_order_five_syzygy c0 c1 c2 c3 c4 u
   unfold pade22Cluster
-  rw [sub_div' hden, pade22_hankel_order_five_syzygy]
+  linear_combination Ring.inverse (pade22Den c1 c2 c3 c4 u) * hs -
+    (c0 + c1 * u + c2 * u ^ 2 + c3 * u ^ 3 + c4 * u ^ 4) * e
 
 end PadeClusterResummation
 
