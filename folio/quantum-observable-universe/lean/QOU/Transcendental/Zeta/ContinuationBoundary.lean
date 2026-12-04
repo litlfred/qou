@@ -3,6 +3,8 @@ import QOU.Transcendental.Zeta.HasseConvergence
 /-!
 # Where analysis enters the continuation of `ζ`
 
+Archimedean step: T1 QOU.Transcendental.Zeta.ContinuationBoundary.ContinuationInputs.strip_bound
+
 `QOU.Transcendental.Zeta.HasseConvergence` continues `(1 − 2^{1−s}) ζ(s)` to every `s ≠ 1`
 through the Hasse–Sondow series `Σ_n 2^{−n−1} Δ_n(s)`. This file separates that proof into
 its analytic inputs and its algebra.
