@@ -51,6 +51,7 @@ pub mod gb_nf_reducer;
 #[cfg(feature = "mpfr")]
 pub mod geck_pfeiffer;
 pub mod gram;
+pub mod gram_exact;
 pub mod joint_tower_sdp_certificate;
 pub mod kazhdan_lusztig;
 #[cfg(feature = "mpfr")]
