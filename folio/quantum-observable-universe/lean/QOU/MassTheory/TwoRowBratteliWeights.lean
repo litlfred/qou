@@ -4,7 +4,7 @@ import HeckeTemperleyLieb.QIntegerCanonical
 /-!
 # QOU.Mass.TwoRowBratteliWeights — the two-row weights `y_(a,b)`, derived from the Ocneanu trace
 
-`conj:wedderburn-bratteli-recursion` states that at convention D (`z = q³/(q²+1)`) the
+`prop:wedderburn-bratteli-recursion` states that at convention D (`z = q³/(q²+1)`) the
 Jones–Markov weight of a two-row shape `(a, b)`, `a ≥ b`, is
 
 ```

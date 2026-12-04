@@ -1,6 +1,6 @@
 import QOU.Transcendental.QCalculus.ComplexDilogBridge
 import QOU.Transcendental.MathlibExt.AlternatingZetaTwoReal
-import QCalculus.ComplexDilogarithmBoundary
+import QOU.Transcendental.QCalculus.ComplexDilogarithmBoundary
 
 /-!
 # `Li₂(−1) = −π²/12`, real and complex

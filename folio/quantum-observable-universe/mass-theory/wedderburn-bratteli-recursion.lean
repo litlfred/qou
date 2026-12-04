@@ -61,7 +61,7 @@
   Base ring: a generic field (§7c). The divisions are genuine: `[2]_q` and the
   balanced q-integers vanish at roots of unity, excluded as "generic `q`".
 
-  Refs: conj:wedderburn-bratteli-recursion,
+  Refs: prop:wedderburn-bratteli-recursion,
         prop:y-lambda-closed-form-wenzl-bridge,
         thm:jones-markov-trace
 -/

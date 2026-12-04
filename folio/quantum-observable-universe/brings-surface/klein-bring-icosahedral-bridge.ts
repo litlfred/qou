@@ -27,6 +27,7 @@ export default conjecture({
     "poincare-sphere",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: KNOWN-THEOREM core + FALSE sub-claim + VACUOUS-LEAN. Icosahedral A₅ ⊂ PGL₂(ℂ) with ℙ¹/A₅ = S²(2,3,5) is Klein (1884). Sub-claim \"EM involution z ↦ 1/z lies in the coset S₅∖A₅\" acting on ℙ(V)=ℙ¹ is false: S₅ is not a finite subgroup of PGL₂(ℂ) (only cyclic, dihedral, A₄, S₄, A₅). Lean class has G, P, act, KB, proj all free: satisfied by A₅ acting on itself with KB = Unit.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "status",
       date: "2026-06-28",
