@@ -60,8 +60,7 @@ ground-state pick is far from the Z-average; under B the trace moves by +52 % (w
 Seen at k ≤ 6, m ≤ 3: the 40 feasible states are {3,6}³ × {(1,2),(2,1),(2,2),(2,3),(3,2)}.
 Extended run k ≤ 12, m ≤ 4 (`q_ilp_ehrhart_extend.py`, witness `..._k12_m4.witness.json`): 770 feasible states.
 
-- **k part holds.** The single-strand condition (cheb₂(k) ≥ 0 at q0) is exactly k ≡ 0 (mod 3) through k = 12:
-  a cone in the lattice 3ℤ, not a box. The old cap k ≤ 6 was the only upper bound.
+- **k part holds through k = 12 (see the Correction below: only through k = 22).** The single-strand condition (cheb₂(k) ≥ 0 at q0) is k ≡ 0 (mod 3) in this range. The old cap k ≤ 6 was the only upper bound.
 - **m part fails as predicted (diamond).** For 62 of 64 k-triples the allowed (m0, m1) are exactly the pairs
   that are **not both odd** (a parity condition, i.e. a union of cosets of 2ℤ², not a polytope); in m ≤ 3 this
   coincides with the diamond. For the two triples (12,12,9) and (12,12,12) the pair (1,1) is also allowed,
@@ -101,6 +100,22 @@ of a polytope with a cost that differs at the two ends of every edge?
   where E collects the exceptional states. At n = 4, M = 4 this equals the enumerated Z exactly (rational
   arithmetic at q0), with E = q0^-74 + q0^-80 from the two states (12,12,9,1,1) and (12,12,12,1,1).
   So the 4096-box enumeration is replaced by a product formula plus a short exception list.
+
+## Correction (same day): the k condition is quasi-periodic, not a cone
+
+The single-strand reading-3 polynomial has a closed form. With s(q) = q² − 1 + q⁻², the recursion in the
+probe is a Chebyshev recursion, cheb₂(k) = λ^k + λ^-k = 2 T_k(−s/2), where λ + λ⁻¹ = −s. Writing
+cos θ(q) = −s/2, the condition is cos(k θ(q₀)) ≥ 0.
+
+- At q = 1, s = 1 and θ = 2π/3 exactly, so the condition is exactly 3 | k (period three).
+- At q₀, θ − 2π/3 = 0.02542, so the period drifts. Exact rational check (Fractions, k ≤ 259):
+  3 | k holds only through k = 22. k = 23 (≡ 2 mod 3) is the first non-multiple that passes, and
+  k = 63 is the first multiple of 3 that fails. The allowed set is a Sturmian (Beatty-type) set
+  {k : cos(k θ(q₀)) ≥ 0}, not a cone.
+- So the "k is a cone" statement of P8 holds only for k ≤ 22, and the Z_∞ product formula above is a
+  truncation of the true uncapped Z. The ILP optimum (k = 3) is unaffected because the cost increases with k.
+- The exactly periodic object is the q = 1 limit, not q₀. A Lean theorem "passes iff 3 | k for all k"
+  at q₀ would be false; the true statements are the closed form cheb₂(k) = 2 T_k(−s/2) and period three at s = 1.
 
 ## Reading
 
