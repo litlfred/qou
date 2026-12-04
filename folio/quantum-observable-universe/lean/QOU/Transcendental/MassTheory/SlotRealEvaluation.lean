@@ -5,7 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.Normed.Group.InfiniteSum
-import QOU.Core.QPochhammerHornSplit
+import QOU.Transcendental.MassTheory.SlotCoeffBounds
+import QOU.Core.CutLimit
 
 /-!
 # Real evaluation of the slot series: convergence, positivity, certified remainder
@@ -32,7 +33,7 @@ set_option autoImplicit false
 
 namespace QOU.Transcendental.SlotRealEvaluation
 
-open Finset Filter QOU.Core.QPochhammerHornSplit
+open Finset Filter QOU.Core.QPochhammerHornSplit QOU.Core.CutLimit
 
 /-- `E(x) = Σ_n e_n xⁿ`. -/
 noncomputable def slotE (p x : ℝ) : ℝ := ∑' n, slotCoeff p n * x ^ n
@@ -130,5 +131,20 @@ theorem slotE_sub_partial_le {p x : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (hx : 0 �
     sum_congr rfl fun m _ => by rw [add_comm m (N + 1)]
   rw [e]
   exact h
+
+/-- **`E(x)` as a located cut** (route (a) of the owner ruling 2026-11-30). The partial sums
+converge to `slotE p x` in the sense of `QOU.Core.CutLimit.ConvergesTo`; the explicit rate is
+`slotE_sub_partial_le`. -/
+theorem slotE_convergesTo {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (x : ℝ) :
+    ConvergesTo (fun N => ∑ n ∈ range N, slotCoeff p n * x ^ n) (slotE p x) := by
+  have h : Tendsto (fun N => ∑ n ∈ range N, slotCoeff p n * x ^ n) atTop (nhds (slotE p x)) :=
+    (summable_slot hp0 hp1 x).hasSum.tendsto_sum_nat
+  apply convergesTo_of_tendstoEps
+  intro ε hε
+  have h1 := (tendsto_order.1 h).1 (slotE p x - ε) (by linarith)
+  have h2 := (tendsto_order.1 h).2 (slotE p x + ε) (by linarith)
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (h1.and h2)
+  exact ⟨N, fun n hn => abs_lt.mpr
+    ⟨by linarith [(hN n hn).1], by linarith [(hN n hn).2]⟩⟩
 
 end QOU.Transcendental.SlotRealEvaluation

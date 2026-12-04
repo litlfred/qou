@@ -34,8 +34,9 @@ Two readings of the same identity:
   `∏ sin(jπ/N)/sin(π/N)`, an algebraic integer (`QOU/Transcendental/MassTheory/HornRepackReal.lean`);
 * real `q = e^s` (the mass-tower slot): `q^j − q^{−j} = 2 sinh(js)`, `δ = 2cosh s`, and
   `q − q⁻¹` is the slot's `h`. Then the slot coefficient is
-  `e_n = p^{n(n−1)/2} / (hⁿ ⟨n⟩!)`, `p = q⁻¹` (`slotCoeff_eq_area_volume`): area `hⁿ`, volume
-  the quantum factorial.
+  `(p²;p²)_n = p^{n(n+1)/2} · hⁿ · ⟨n⟩!`, `p = q⁻¹` (`qPochSelf_sq_eq`): area `hⁿ`, volume the
+  quantum factorial. The quotient forms (`e_n` as area × volume, `∏ ⟨j⟩/j`) are in
+  `QOU/Transcendental/MassTheory/HornRepackReal.lean`.
 
 So `π` (resp. `log q`) enters only through the area's normalisation `q − q⁻¹ ↔ 2πi/N`; the volume
 is packed by integer polynomials in `δ`, one per level.
@@ -89,17 +90,6 @@ theorem volume_at_classical (k : ℕ) :
   push_cast
   ring
 
-/-- **Area × volume in a `ℚ`-algebra.** `∏ (q^j − q'^j) = ((q − q')ᵏ k!) · ∏ (⟨j⟩ / j)`;
-the volume factor is `1` at `δ = 2`. -/
-theorem prod_sub_inv_pow_eq_area_mul_volume {K : Type*} [Field K] [CharZero K]
-    (q q' : K) (hq : q * q' = 1) (k : ℕ) :
-    ∏ i ∈ range k, (q ^ (i + 1) - q' ^ (i + 1)) =
-      ((q - q') ^ k * (k.factorial : K)) * ∏ i ∈ range k, (qsym q q' i / ((i + 1 : ℕ) : K)) := by
-  rw [prod_sub_inv_pow_eq q q' hq, prod_div_distrib, ← Nat.cast_prod,
-    prod_range_add_one_eq_factorial]
-  have : (k.factorial : K) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero k
-  field_simp
-
 /-- `1 − q'^{2j} = q'^j (q^j − q'^j)` when `q q' = 1`. -/
 theorem one_sub_sq_pow (q q' : R) (hq : q * q' = 1) (j : ℕ) :
     1 - (q' ^ 2) ^ j = q' ^ j * (q ^ j - q' ^ j) := by
@@ -115,13 +105,5 @@ theorem qPochSelf_sq_eq (q q' : R) (hq : q * q' = 1) (k : ℕ) :
   unfold QOU.Core.QPochhammerHornSplit.qPochSelf
   rw [← prod_sub_inv_pow_eq q q' hq, ← prod_pow_eq_pow_sum, ← prod_mul_distrib]
   exact prod_congr rfl fun i _ => one_sub_sq_pow q q' hq (i + 1)
-
-/-- **Slot coefficient = area × volume.** In a field, with `p = q⁻¹`, `h = q − p`:
-`e_n = p^{n²} / (p²;p²)_n = p^{n² − Σ_{j≤n} j} / (hⁿ ∏_{j≤n} ⟨j⟩)`. -/
-theorem slotCoeff_eq_area_volume {K : Type*} [Field K] (q p : K) (hq : q * p = 1) (n : ℕ) :
-    QOU.Core.QPochhammerHornSplit.slotCoeff p n =
-      p ^ (n ^ 2) / (p ^ (∑ i ∈ range n, (i + 1)) * ((q - p) ^ n * ∏ i ∈ range n, qsym q p i)) := by
-  unfold QOU.Core.QPochhammerHornSplit.slotCoeff
-  rw [qPochSelf_sq_eq q p hq]
 
 end QOU.Core.HornAlgebraicRepack
