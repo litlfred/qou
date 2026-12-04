@@ -71,7 +71,6 @@ block is empty, and its scalar is set to `1`. -/
 def habiroOp41 : ConvOp K⟦X⟧ :=
   ⟨fun N => if N = 0 then 1 else habiroJ41R (gmExp (X : K⟦X⟧)) (gmExp (-X)) N⟩
 
-omit [CharZero K] in
 /-- **`c_N(4₁) = 1` at `ℏ = 0`, for every colour.** -/
 theorem isUnipotent_habiroOp41 : IsUnipotent (habiroOp41 (K := K)) := by
   intro N
