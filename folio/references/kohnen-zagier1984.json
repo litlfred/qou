@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kohnen-zagier1984",
+  "type": "chapter",
+  "title": "Modular forms with rational periods",
+  "author": [
+    {
+      "family": "Kohnen",
+      "given": "Winfried"
+    },
+    {
+      "family": "Zagier",
+      "given": "Don"
+    }
+  ],
+  "container-title": "Modular Forms (Durham, 1983)",
+  "editor": [
+    {
+      "family": "Rankin",
+      "given": "Robert A."
+    }
+  ],
+  "publisher": "Ellis Horwood",
+  "publisher-place": "Chichester",
+  "page": "197-249",
+  "issued": {
+    "date-parts": [
+      [
+        1984
+      ]
+    ]
+  }
+}
