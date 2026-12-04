@@ -45,19 +45,19 @@ namespace QOU.BraidKnot
     the central weight `y_{λ_shell}(q_0)`, the absolute character
     `|χ^{λ_shell}(β_K)|`, the absolute Markov trace `|tr_M(β_K)|`,
     and the extracted shell magnitude `y_target(A_magic)`. -/
-structure SigmaShellAtMagic where
+structure SigmaShellAtMagic (K : Type*) where
   /-- Magic anchor (one of {2, 8, 20, 28, 50, 82, 126}). -/
   A_magic   : ℕ
   /-- Wedderburn coefficient at the staircase partition. -/
-  C_lambda  : Float
+  C_lambda  : K
   /-- Jones-Markov central coefficient `y_{λ_shell}(q_0)`. -/
-  y_lambda  : Float
+  y_lambda  : K
   /-- `|χ^{λ_shell}(β_K)|` at q_0. -/
-  abs_chi   : Float
+  abs_chi   : K
   /-- `|tr_M(β_K)|` at q_0. -/
-  abs_tr_M  : Float
+  abs_tr_M  : K
   /-- Extracted σ_shell magnitude. -/
-  y_target  : Float
+  y_target  : K
 
 /-- **The closed-form extraction (conjecture carrier; no instance).**
 
@@ -72,8 +72,8 @@ structure SigmaShellAtMagic where
     with the staircase partition of `3·A_magic`; the field states the equation pointwise on
     `data : SigmaShellAtMagic`. Under convention D the identity forces
     `y_target = 0` at every magic staircase (see the module header). -/
-class SigmaShellFromBetaChainDerivation : Prop where
-  identity : ∀ (data : SigmaShellAtMagic),
+class SigmaShellFromBetaChainDerivation (K : Type*) [Field K] : Prop where
+  identity : ∀ (data : SigmaShellAtMagic K),
     data.y_target =
       data.C_lambda * data.y_lambda * data.abs_chi / data.abs_tr_M
 

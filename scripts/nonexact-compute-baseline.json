@@ -1,13 +1,6 @@
 {
 "$comment": "Ratchet baseline for scripts/nonexact-compute-audit.py --check (milestone qou-sdx0): per scope, file -> cluster -> hits. Drains only; never add a file here to make the gate pass.",
-"lean": {
-"folio/quantum-observable-universe/knots-particles-confinement/compound-beta-shell-calibration.lean": {
-"float": 7
-},
-"folio/quantum-observable-universe/mass-theory/sigma-shell-from-beta-chain-derivation.lean": {
-"float": 5
-}
-},
+"lean": {},
 "python": {
 "computations/_b0vf_chi_branch_decomp.py": {
 "precision": 2
