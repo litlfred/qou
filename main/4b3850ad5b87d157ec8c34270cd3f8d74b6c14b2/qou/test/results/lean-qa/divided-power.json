@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "divided-power",
+  "title": "Divided powers until the archimedean layer (no factorial inverted)",
+  "mode": "strict",
+  "because": "owner rulings 2026-11-29, 2026-12-03; milestone qou-ifwe",
+  "command": "python3 scripts/divided-power-survey.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 0.0,
+  "output_sha256": "87e950f1ce5d511a18351f542a841ebc73d6e5f0239ba3db96d00977a004a854",
+  "output_head": "drained: folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/HAdicDrinfeld/Sl2HeckeAndMassTrace.lean  (19 -> 0); run --rebaseline to lock it in\ndrained: folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/HabiroJetGsFiltrationBridge.lean  (1 -> 0); run --rebaseline to lock it in\ndrained: folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/RationalAssociator/GRTFlow.lean  (1 -> 0); run --rebaseline to lock it in\ndrained: folio/quantum-observable-universe/lean/QOU/Core/ColorAntisymmetric.lean  (1 -> 0); run --rebaseline to lock it in\ndrained: folio/quantum-observable-universe/lean/QOU/Core/GaroufalidisZagierTorsionDenominators.lean  (1 -> 0); run --rebaseline to lock it in\ndrained: folio/quantum-observable-universe/lean/QOU/Core/ProtonMassEMSignBlock.lean  (2 -> 0); run --rebaseline to lock it in\ndrained: folio/quantum-observable-universe/lean/QOU/Core/QBesselAndQJacobiPerturbationJets.lean  (7 -> 0); run --rebaseline to lock it in\ndrained: folio/quantum-observable-universe/lean/QOU/LiftingDescent/ChenMultiplicativeIntegralBridge.lean  (1 -> 0); run --rebaseline to lock it in\ndrained: folio/quantum-observable-universe/lean/QOU/MassTheory/GeneralKGPMTGeneratingFunctionAndPadeResummation.lean  (11 -> 0); run --rebaseline to lock it in\ndrained: folio/quantum-observable-universe/lean/QOU/MassTheory/KeystoneBridgeC1Binding.lean  (7 -> 0); run --rebaseline to lock it in\ndrained: folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonMuonCarrierAndFactorTwoBridge.lean  (2 -> 0); run --rebaseline to lock it in\ndrained: folio/quantum-observable-universe/lean/QOU/Nuclear/ToddDilogExpansion.lean  (10 -> 0); run --rebaseline to lock it in\ndrained: folio/quantum-observable-universe/lean/QOU/Observations/FigureEightKashaevOscillation.lean  (1 -> 0); run --rebaseline to lock it in\ndivided-power gate green: 0 files in baseline scope, 0 new, 0 grown",
+  "counts": {
+    "pass": 1
+  }
+}

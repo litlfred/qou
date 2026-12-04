@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "definition-collapsed",
+  "title": "Theorems made true by a local definition",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-definition-collapsed-audit.py --strict",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 9.5,
+  "output_sha256": "00aff8e2e18f1b3cb5510a830519b8be8dcdacb45ec5bbabbafd9e91789ec7bc",
+  "output_head": "  folio/quantum-observable-universe/lean/QOU/Observations/collatz_eisenstein_norm.lean:62  eis_one  (proof is `simp`/`unfold` over local def(s): eis)\n  folio/quantum-observable-universe/lean/QOU/Observations/collatz_eisenstein_norm.lean:87  eis_alpha  (proof is `simp`/`unfold` over local def(s): eis)\n  folio/quantum-observable-universe/lean/QOU/Observations/collatz_eisenstein_norm.lean:115  chainData_zero  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/Observations/collatz_eisenstein_norm.lean:117  chainData_succ  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/Observations/KnotConvolutionHabiro41.lean:50  map_habiroJ41R  (proof is `simp`/`unfold` over local def(s): habiroJ41R)\n  folio/quantum-observable-universe/lean/QOU/Observations/KnotConvolutionHabiro41.lean:56  habiroJ41R_inv  (proof is `simp`/`unfold` over local def(s): habiroJ41R)\n  folio/quantum-observable-universe/lean/QOU/Observations/SubstrateParameterLocality.lean:104  kappaMu_eq_neg_two_cq  (proof is `simp`/`unfold` over local def(s): cq, kappaMu)\n  folio/quantum-observable-universe/lean/QOU/Observations/SubstrateParameterLocality.lean:119  covariation_ratio_alpha3  (proof is `simp`/`unfold` over local def(s): kappaAlpha3, kappaMu)\n  folio/quantum-observable-universe/lean/QOU/Observations/SubstrateParameterLocality.lean:127  covariation_ratio_alpha2  (proof is `simp`/`unfold` over local def(s): kappaAlpha2, kappaMu)\n  folio/quantum-observable-universe/lean/QOU/Observations/CasimirNStability.lean:76  normalizedTrace_nStable  (proof is `intro; rfl`)\n  folio/quantum-observable-universe/lean/QOU/Observations/GenuineDyadicBirthday.lean:138  ringFlatBirthday_zero  (proof is `simp`/`unfold` over local def(s): ringFlatBirthday)\n  folio/quantum-observable-universe/lean/QOU/Observations/GenuineDyadicBirthday.lean:142  ringFlatBirthday_one  (proof is `simp`/`unfold` over local def(s): ringFlatBirthday)\n  folio/quantum-observable-universe/lean/QOU/Observations/GenuineDyadicBirthday.lean:146  ringFlatBirthday_neg  (proof is `simp`/`unfold` over local def(s): ringFlatBirthday)\n  ... and 5032 more",
+  "counts": {
+    "warn": 1
+  }
+}
