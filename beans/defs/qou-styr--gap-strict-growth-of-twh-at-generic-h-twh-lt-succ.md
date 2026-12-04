@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: low
 created_at: 2026-12-04T18:31:35Z
-updated_at: 2026-12-04T18:31:35Z
+updated_at: 2026-12-04T18:33:43Z
 parent: qou-rtxm
 ---
 
@@ -87,3 +87,16 @@ growth — every production trace lives at convention D over a field. This is a
 completeness / §7c base-ring-hygiene item, not a blocker. Recorded so the next
 reader does not mistake `twH_lt_succ` for the generic statement its neighbours
 `twH_mono` / `twH_zero_lt_one` are phrased in.
+
+
+### 2026-12-04 — companion leg: generic-`h` NON-FAITHFULNESS is blocked by the same obstruction
+
+The generic-`(R, h)` case of *formal non-faithfulness* for the presented-tower
+trace is blocked for exactly the reason given above: no non-commutative model of
+the presented tower at free `h`, and `eq_of_braid_of_comm` shows no commutative
+target can separate two stages. So this bean covers **two** legs of the same
+obstruction — strict growth and non-faithfulness — and a single non-commutative
+generic-`h` model would close both.
+
+The `h = q − q⁻¹` / char-zero-field case of non-faithfulness is a separate,
+tractable ~10-line wire and is NOT in this bean's scope.

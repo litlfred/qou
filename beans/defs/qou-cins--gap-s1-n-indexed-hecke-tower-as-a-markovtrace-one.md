@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T11:54:27Z
-updated_at: 2026-12-04T18:26:48Z
+updated_at: 2026-12-04T18:33:43Z
 parent: qou-rtxm
 ---
 
@@ -131,3 +131,24 @@ trT` on main returns no `trT_eq_trLim`-shaped result). It is already named in
 
 Status left at `todo` deliberately: not mine to close (§13a, and closure is the
 merge-steward's `close-merged-pr-beans.py` call).
+
+
+### 2026-12-04 (same day, later) — CORRECTION to the note above: qualify the carrier
+
+The note above says "faithfulness is settled — as a proved NEGATIVE" without
+naming a carrier. That is **too strong as written**. Corrected:
+
+- Settled on the **colimit** carrier (`not_isFaithful_trLim`) and for `wtrace`
+  on `H_n` (`exists_nonzero_wtrace_orthogonal`). Both sorry-free. ✓
+- **NOT** settled on the **presented tower** — there is no
+  `¬ IsFaithful (heckeTowerMarkovTrace h z hz)` on `origin/main`. A repo-wide
+  grep for `IsFaithful` returns only `HeckeColimitNotFaithful.lean` and
+  `HeckeColimitRadicalDescent.lean`. On this bean's own carrier the caveat is
+  still **prose that was never machine-checked** — which is precisely what it
+  was a caveat about.
+
+The good news: the separator that was missing has landed, so it is now a
+~10-line wire (`towerToColimit` + `gLim_notMem_H`, witness `twGen 0 − twGen 1`).
+Tracked as its own bean together with three stale claims in the
+`HeckeTowerWitness.lean` module docstring. The `qou-8iru` TL-radical framing in
+the note above is unaffected and stands.
