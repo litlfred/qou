@@ -56,6 +56,14 @@ compares against an origin/main that is ahead of HEAD.
 - **coev-routing** (once PR #11316 merges): route the non-constructive step
   through `Located` / `WithinResolution` / `AdicCut` / a named `[Coev]`
   conjecture.
+- **saddle-exactness** (milestone qou-sdx0): give the saddle location in exact
+  form (closed form over Q, Q(zeta), rational multiples of pi, radicals, or a
+  named root of an explicit Z-polynomial with a root selector such as the sign of
+  Im or a rational bracket) and prove the critical equation there. A decimal,
+  `Float`, or a location known only by compactness / choice / IVT is a hit; so is
+  a saddle docstring that says "numerically", "≈" or "truncated". If the point is
+  pinned exactly later in the same declaration, list the marker with that reason
+  in `scripts/saddle-exactness-exclusions.json`.
 - **baseline grew:** never absorb growth. The only legitimate growth is a
   designed admit (`base-ring-audit.py --shrink` admitting a module that left the
   transcendental baseline, `coev-routing-audit.py --admit-moved` on a git
