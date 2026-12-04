@@ -40,6 +40,21 @@ Weight w_s = tr_D(word_s) (convention D, SU(2) hook-content y_λ, Σ y_λ f^λ =
 All 40 weights are positive (0.183 to 1.062). The ILP optimum's share falls to 10.3 % (prediction < 1/2 held);
 the largest level is now cost 40 (22.7 %), then 36 (16.5 %) and 34 (14.2 %).
 
+## Owner ruling and probe B (P7, preregistered)
+
+Owner (16:26Z): *"A , explore B as probe to see what happens"*: the ILP pick is the ground
+state and Z(q0) gives its spread (A); averaging over Z(q0) is a labelled probe only (B).
+
+| Observable | ILP pick | Z-average, weight 1 | Z-average, trace weight |
+|---|---|---|---|
+| Markov trace tr_D | 0.2543 | 0.386 ± 0.323 | 0.656 ± 0.411 |
+| cost (crossings) | 30 | 39.0 ± 6.0 | 39.2 ± 5.6 |
+
+(± is the Z-spread.) Prediction held: the mean cost exceeds the ILP cost by more than one
+spread. Under ruling A the spread of tr_D is larger than the ILP value itself, so the
+ground-state pick is far from the Z-average; under B the trace moves by +52 % (weight 1) or
++158 % (trace weight). Production unchanged.
+
 ## Reading
 
 The ILP is exactly the crystal (q -> infinity) leading term of the q-partition function, so it
