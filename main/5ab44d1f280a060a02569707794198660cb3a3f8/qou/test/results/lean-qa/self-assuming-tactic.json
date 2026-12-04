@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "self-assuming-tactic",
+  "title": "Self-assuming projections in tactic mode",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-self-assuming-tactic-mode-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 1.4,
+  "output_sha256": "a84a57eb8a9fe9095c26758b0ce3961b0ab0506b05a90f6397b52f2f3c2ba195",
+  "output_head": "tactic-mode self-assuming CANDIDATES: 48\n  q_beta_cos_resummation\n    folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean:513  [ctx: h]\n  qbeta_is_trace_mass_difference\n    folio/quantum-observable-universe/nuclear-interactions/qbeta-trace-counit-convergence.lean:52  [ctx: h]\n  MassCoefficientShadowPrice.shadow_price_weight_form\n    folio/quantum-observable-universe/mass-theory/mass-coefficient-shadow-price.lean:124  [ctx: c]\n  magic_A_binding_formula\n    folio/quantum-observable-universe/mass-theory/magic-A-binding-formula.lean:121  [ctx: hMA]\n  archimedean_agreement_of_sameElement\n    folio/quantum-observable-universe/mass-theory/habiro-residue-sum-equivalence.lean:189  [ctx: h]\n  graded_hecke_energy_work_bound\n    folio/quantum-observable-universe/mass-theory/graded-hecke-energy-truncation-bound.lean:130  [ctx: c]\n  WedderburnWeightCanonical.beta_mul_h_eq_neg_C",
+  "counts": {
+    "warn": 1
+  }
+}

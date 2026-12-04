@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "prop-field-carrier",
+  "title": "Bare `Prop` fields beside a sibling that asserts them",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-prop-field-carrier-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 14.9,
+  "output_sha256": "333529522a011c1e26bf048f763dbbf70011b13abfb3c3767c4dcfb62a642c9b",
+  "output_head": "SHAPE A candidates: 12  across 11 files\n  B1TorusKnotRowsContext.h_bloch_suslin : bloch_suslin   B1TorusKnotRowsTheorem.lean:18\n  B1TorusKnotRowsContext.h_garoufalidis_le : garoufalidis_le   B1TorusKnotRowsTheorem.lean:18\n  ComplexityDictionary.witnesses_leak : witnessVerifiable   JetHorizonScaffold.lean:69\n  VorticityLowerBoundContext.bound_active : vorticity_bounded_below   vorticity_lower_bound.lean:19\n  QuantumPeterWeylContext.peter_weyl_active : peter_weyl_holds   quantum_peter_weyl.lean:17\n  QOUFluidUniverse.observability_holds : observability   qou_ns_in_qou.lean:88\n  DecoyContext.premise_holds : premise   SelfAssumingContexts.lean:181\n  BraneBoundaryContext.boundary_active : brane_boundary_regular   brane_boundary_structure.lean:33\n  MassDecompositionCategoricalContext.decomposition_active : mass_decomposes   mass_decomposition_categorical.lean:18\n  AntiparticleCrossingReversalContext.reversal_active : crossing_reversal_holds   antiparticle_crossing_reversal.lean:17\n  KnotParticleGenerationContext.generation_active : particle_spectrum_generated   KnotParticleGeneration.lean:17\n  WeakEquivInvarianceContext.invariance_active : weak_equiv_invariant   weak_equiv_invariance.lean:18",
+  "counts": {
+    "warn": 1
+  }
+}

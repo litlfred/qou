@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "markov-convention",
+  "title": "Markov parameter: convention C vs D in .lean",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-markov-convention-audit.py --strict",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 15.0,
+  "output_sha256": "f28eaaf195ac19729eb8fff8bd3884294821994c68d42dbb4cd3b4fe9414a7a7",
+  "output_head": "       q ^ 3 / (q ^ 2 + 1)\n   [D                         ] folio/quantum-observable-universe/nuclear-interactions/generator-volume-decomposition.lean:32  (generatorVolume)\n       let z := q ^ 3 / (q ^ 2 + 1)   -- convention D\n ~ [C-plain/deliberate        ] folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean:72  (markovZC)\n       noncomputable def markovZC (q : ℝ) : ℝ := 1 / (Real.sqrt q + (Real.sqrt q)⁻¹)\n   [D                         ] folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean:81  (markovZD)\n       noncomputable def markovZD (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)\n   [D                         ] folio/quantum-observable-universe/nuclear-interactions/q-beta-spectral-bridge.lean:36  (markovZ)\n       noncomputable def markovZ (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)\n   [D                         ] folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean:34  (zD)\n       noncomputable def zD : ℝ := q0 ^ 3 / (q0 ^ 2 + 1)\nSTRICT: 29 non-D site(s). Convention D is canonical (owner ruling R1, 2026-08-15).\n/home/runner/work/qou/qou/fa/qou/scripts/lean-markov-convention-audit.py:70: SyntaxWarning: invalid escape sequence '\\w'\n  \"\"\"`RE_C_SQRTVAR` with two guards the bare regex lacks (found 2026-09-06).",
+  "counts": {
+    "warn": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "definition-collapsed",
+  "title": "Theorems made true by a local definition",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-definition-collapsed-audit.py --strict",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 12.0,
+  "output_sha256": "e286281227a40d1f073926787b8c556237e8716382c06172e032c87733c2ee2c",
+  "output_head": "  folio/quantum-observable-universe/lean/QOU/Observations/QCltMarkovCumulantsGeneral.lean:124  mom_one  (proof is `simp`/`unfold` over local def(s): mom)\n  folio/quantum-observable-universe/lean/QOU/Observations/QCltMarkovCumulantsGeneral.lean:126  mom_zero  (proof is `simp`/`unfold` over local def(s): mom)\n  folio/quantum-observable-universe/lean/QOU/Observations/QCltMarkovCumulantsGeneral.lean:128  mom_two  (proof is `simp`/`unfold` over local def(s): mom)\n  folio/quantum-observable-universe/lean/QOU/Observations/QCltMarkovCumulantsGeneral.lean:130  mom_three  (proof is `simp`/`unfold` over local def(s): mom)\n  folio/quantum-observable-universe/lean/QOU/Observations/RydbergContentLadder.lean:157  knLevel_one  (proof is `simp`/`unfold` over local def(s): knLevel, qHalfInt)\n  folio/quantum-observable-universe/lean/QOU/Observations/InhomogeneousLeptonLoopResolvent.lean:257  singPart_eq_zero_of_vol_zero  (proof is `simp`/`unfold` over local def(s): singPart)\n  folio/quantum-observable-universe/lean/QOU/Observations/InhomogeneousLeptonLoopResolvent.lean:265  eval_eq_wAlg_of_vol_zero  (proof is `simp`/`unfold` over local def(s): eval)\n  folio/quantum-observable-universe/lean/QOU/Observations/InhomogeneousLeptonLoopResolvent.lean:385  reidemeisterDisc41_eq_wCoord  (proof is `simp`/`unfold` over local def(s): reidemeisterDisc41, wCoord)\n  folio/quantum-observable-universe/lean/QOU/Observations/LeptonTwoColourTorus.lean:188  S_zero  (proof is `simp`/`unfold` over local def(s): S)\n  folio/quantum-observable-universe/lean/QOU/Observations/LeptonTwoColourTorus.lean:191  U_zero  (proof is `simp`/`unfold` over local def(s): U)\n  folio/quantum-observable-universe/lean/QOU/Observations/LeptonTwoColourTorus.lean:194  S_one  (proof is `simp`/`unfold` over local def(s): S)\n  folio/quantum-observable-universe/lean/QOU/Observations/LeptonTwoColourTorus.lean:196  U_one  (proof is `simp`/`unfold` over local def(s): U)\n  folio/quantum-observable-universe/lean/QOU/Observations/LeptonTwoColourTorus.lean:198  U_three  (proof is `simp`/`unfold` over local def(s): U)\n  ... and 5069 more",
+  "counts": {
+    "warn": 1
+  }
+}
