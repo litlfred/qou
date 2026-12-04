@@ -17,6 +17,8 @@ pole at `q = 1` as `U(q) = m / ((q − 1)·g(q))`, with `g` continuous at 1 and 
 * `cell_tendsto_two_div`: `2·U(q)·log q → 2m / g(1)`. So the "`q = 1` count" of the cell is
   `2 / g(1)`, a property of the unit.
 * `cell_tendsto_E0`: the U-1 unit `E₀ = m/(q(q − 1))` (`g = q`) gives `2m`.
+* `cell_tendsto_classUnit`: the U-1 class unit adopted 2026-12-04, `m/f` with
+  `f = q²(q² − 1)/(q⁴ + 1) = (q − 1)·q²(q + 1)/(q⁴ + 1)` (`g(1) = 1`), gives `2m`.
 * `cell_tendsto_closure`: the electron-closure unit `m/((q − 1)·q⁵(q + 1)/(q² + 1)²)`
   (`g(1) = 1/2`, a post-hoc Reading of the E₀ thread) gives `4m`.
 * `cell_tendsto_zero_of_continuous`: a unit without a pole (continuous at 1) gives `0`.
@@ -70,6 +72,22 @@ theorem cell_tendsto_closure (m : ℝ) :
   have h := cell_tendsto_two_div m _ hc (by norm_num)
   have e : 2 * m / ((1 : ℝ) ^ 5 * (1 + 1) / (1 ^ 2 + 1) ^ 2) = 4 * m := by ring
   rwa [e] at h
+
+/-- The U-1 class unit `m/f`, `f = (q − 1)·q²(q + 1)/(q⁴ + 1)`, gives `2m` at `q = 1`. -/
+theorem cell_tendsto_classUnit (m : ℝ) :
+    Tendsto (fun q : ℝ => 2 * (m / ((q - 1) * (q ^ 2 * (q + 1) / (q ^ 4 + 1)))) * Real.log q)
+      (𝓝[≠] 1) (𝓝 (2 * m)) := by
+  have hc : ContinuousAt (fun q : ℝ => q ^ 2 * (q + 1) / (q ^ 4 + 1)) 1 := by
+    apply ContinuousAt.div (by fun_prop) (by fun_prop)
+    positivity
+  have h := cell_tendsto_two_div m _ hc (by norm_num)
+  have e : 2 * m / ((1 : ℝ) ^ 2 * (1 + 1) / (1 ^ 4 + 1)) = 2 * m := by ring
+  rwa [e] at h
+
+/-- `f = q²(q² − 1)/(q⁴ + 1)` is `(q − 1)·g` with `g = q²(q + 1)/(q⁴ + 1)`. -/
+theorem classUnit_f_eq (q : ℝ) :
+    q ^ 2 * (q ^ 2 - 1) / (q ^ 4 + 1) = (q - 1) * (q ^ 2 * (q + 1) / (q ^ 4 + 1)) := by
+  ring
 
 /-- A unit without a pole (continuous at 1) gives the cell value `0` at `q = 1`. -/
 theorem cell_tendsto_zero_of_continuous (U : ℝ → ℝ) (hU : ContinuousAt U 1) :

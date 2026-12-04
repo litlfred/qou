@@ -36,7 +36,8 @@ check("tau_e = h z^2 + z = q^3(q^4+1)/(q^2+1)^2",
 
 # units in m_e, written m_e/((q-1) g(q)) where they have a pole
 units = {
-    "E0 (U-1)": 1 / (x * (x - 1)),
+    "U-1 class unit m_e/f (adopted 2026-12-04)": (x**4 + 1) / (x**2 * (x**2 - 1)),
+    "E0 (backup, was U-1)": 1 / (x * (x - 1)),
     "E0 tower": 1 / (x * (x - 1)) / (1 - (1 - 1 / x)**2),
     "T5 closure m_e/(h z^2) [post-hoc Reading]": 1 / (hx * zx**2),
     "free electron m_e/tau_e": 1 / tau_e_x,
@@ -50,9 +51,11 @@ for name, U in units.items():
     exact[name] = {"g(q)": str(sp.factor(g)), "g(1)": str(g1), "lim cell/m_e": str(lim_cell)}
     if g1 != 0 and g1.is_finite:
         check(f"P1 {name}: lim cell/m_e == 2/g(1)", sp.simplify(lim_cell - 2 / g1) == 0)
-check("P1 E0 limit 2", sp.limit(2 * units["E0 (U-1)"] * sp.log(x), x, 1) == 2)
+check("P1 E0 limit 2", sp.limit(2 * units["E0 (backup, was U-1)"] * sp.log(x), x, 1) == 2)
 check("P1 closure limit 4",
       sp.limit(2 * units["T5 closure m_e/(h z^2) [post-hoc Reading]"] * sp.log(x), x, 1) == 4)
+check("POST class unit limit 2 (added after the 2026-12-04 U-1 ruling)",
+      sp.limit(2 * units["U-1 class unit m_e/f (adopted 2026-12-04)"] * sp.log(x), x, 1) == 2)
 check("P1 free-electron limit 0", sp.limit(2 * units["free electron m_e/tau_e"] * sp.log(x), x, 1) == 0)
 
 # ------------------------------------------------------------------ values at q0 (mpmath)
@@ -75,7 +78,7 @@ vals = {}
 for name, U in units.items():
     f = sp.lambdify(x, U, "mpmath")
     vals[name] = f(q)
-E0v = vals["E0 (U-1)"]
+E0v = vals["E0 (backup, was U-1)"]
 
 print(f"q0 = {nstr(q, 25)}   ln q0 = {nstr(lnq, 12)}   m_e = {nstr(me, 12)} MeV")
 print("\n== exact (sympy): unit = m_e/((q-1) g(q)); q=1 cell count = 2/g(1)")
@@ -109,7 +112,7 @@ check("P3 strong ratio to E0 in [1.9, 2.9]", all(mpf("1.85") < r < mpf("2.9") fo
 c9 = need["C9-H: cell = Q_beta = D - m_e"]
 misses = {k: v / c9 - 1 for k, v in vals.items()}
 check("P4 E0, tower, closure within 15% of C9-H need",
-      all(abs(misses[k]) < mpf("0.15") for k in ["E0 (U-1)", "E0 tower", "T5 closure m_e/(h z^2) [post-hoc Reading]"]))
+      all(abs(misses[k]) < mpf("0.15") for k in ["E0 (backup, was U-1)", "E0 tower", "T5 closure m_e/(h z^2) [post-hoc Reading]"]))
 check("P4 none within 5% of C9-H need", all(abs(m) > mpf("0.05") for m in misses.values()))
 gcl = sp.lambdify(x, sp.simplify(1 / ((x - 1) * units["T5 closure m_e/(h z^2) [post-hoc Reading]"])), "mpmath")
 drift = gcl(q) / mpf("0.5")

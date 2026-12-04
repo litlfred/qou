@@ -79,6 +79,27 @@ about 40 %, held. The result files are left as recorded.
 - The n–p strong gap is ×1.9 to ×2.9 on the unit (one-body), or ×0.90 (C9-H). Open.
 - Owned by the electron-mass thread (E₀/U-1); this note does not re-derive E₀ and changes no label.
 
+## 6. Re-score under the adopted U-1 class unit (owner tap, 2026-12-04 10:44 AM ET)
+
+Carl adopted U-1 = m_e/f, f = q²(q² − 1)/(q⁴ + 1), on the electron-mass thread's card; E₀ = m_e/(q(q − 1))
+is kept as the backup. Added to the probe after the ruling (marked POST, not preregistered).
+
+- f = (q − 1)·g with g = q²(q + 1)/(q⁴ + 1), g(1) = 1, so the q = 1 count stays **2** (Lean
+  `cell_tendsto_classUnit`, `classUnit_f_eq`). §1's collapse is unchanged.
+- At q₀: U = 8.8071 m_e = 1.0751 E₀; cell 2U ln q₀ = **0.9392 MeV** (E₀ backup 0.8735).
+
+| target | U* / m_e | U*/U | miss of the class unit |
+|---|---:|---:|---:|
+| C9-H: cell = Q_β | 7.336 | 0.833 | +20.0 % |
+| total, no EM | 12.128 | 1.377 | −27.4 % |
+| strong, model EM pair only | 15.570 | 1.768 | −43.4 % |
+| strong, model EM total density | 17.296 | 1.964 | −49.1 % |
+| strong, Cottingham GLR | 17.536 | 1.991 | −49.8 % |
+| strong, lattice BMW | 23.632 | 2.683 | −62.7 % |
+
+The adopted unit moves the strong n–p cell 7.5 % toward the targets; the one-body gap is now ×1.77
+to ×2.68 on the unit. Under C9-H it moves away (+11.7 % → +20.0 %). These are comparisons, not scored rows.
+
 ## Reproduce
 
     PYTHONPATH=computations:tools/qou-substrate/python \
