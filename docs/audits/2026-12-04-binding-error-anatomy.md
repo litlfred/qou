@@ -139,3 +139,35 @@ picture, that says what a port attaches to (an edge, a cell, or a strand). Measu
 What would decide it: a derived port-to-cell rule from the nucleon's strand content, for example
 the Lean `port_cluster` per-port expectation in `computations/probes/mtower/f9d_port_cluster.lean`,
 evaluated on one FCC up-tetrahedron. That is the next step on `qou-h1e0`.
+
+## Corpus electrical-network and k-tower review (user request 2026-12-04)
+
+**The corpus already derives P = 3, from the sl_3 web, not from the lattice.**
+`prop:ckm-web-port-cap-and-mode-sum` item 1: a baryon density operator in
+`End_{sl_3}(V^{⊗3})` is a (3,3)-web with 6 fundamental ports (3 conjugate quark–antiquark
+strand pairs). If each inter-nucleon bond consumes one strand pair, a nucleon carries at most
+3 bonds, which is the cap `min(1, 3/deg)`. The same proposition excludes `K_5` because it would
+need 8 ports. Under that premise a port count of 4 would need 8 ports per nucleon, so **P = 4 is
+excluded by the corpus web reading**, the same way `K_5` is. Production saturates this budget in
+the bulk (1.5 bonds per nucleon = 3 per node / 2 ends).
+
+**Edge-cap mean.** That proposition bounds the edge weight by the arithmetic mean of the two
+vertex caps; production uses the geometric mean (smaller on the surface). Preregistered test
+(`arith_mean_probe.py`): mean 30.1 % → 29.5 %, median 31.3 % → 30.7 %, light band slightly more
+overbound. As predicted, a surface effect only.
+
+**k-tower.** The colour tower enters through the bond weight, not the port count. The spectral
+multiplier in `b_pair`, `q·M₁(q⁻¹) = Σ_k k² q^{2−k} = (1+q)/ħ_q³`, is already a sum over the
+whole colour tower (2026-12-02 review P3, the Peter–Weyl shell reading), and `rem:colour-tower-ladder`
+and `mtower-network-reading` read one colour step as one Kron ladder rung (unknot fixed point
+`q`, Dirichlet-to-Neumann conductance `1 − 1/q`). Cabling a strand at colour k does not change
+the number of strands, so it does not change the port count. Recorded mtower negatives
+(F14c, F15c, F15d, F17 in `2026-11-30-mtower-open-questions.md`): placing derived conductances
+on a nucleus graph does not supply binding, and log-det glue is sub-pairwise.
+
+**Isolation, updated.** With the corpus premise "one strand pair per bond", the bond count is
+capped and already saturated, so the missing ~30 % of the bulk strong part cannot come from
+more edges. It has to come from the weight per bond (`b_pair`, including how much of the colour
+tower each bond carries), from the cell terms (faces, tetrahedra, hinges), or from the premise
+itself (a bond that shares a strand pair between two neighbours). These are the three places
+left to derive; none is adopted.
