@@ -4,7 +4,7 @@ export default remark({
   label: "rem:rh-associator-gamma-relations",
   title: "The two standard relations among values of $\\Gamma$ come from braid data",
   lean: {
-    ref: "qou:QOU.MathlibExt.AssociatorGamma.reflection_iff",
+    ref: "qou:AssociatorGamma.reflection_iff",
     validation: "leanok",
   },
   uses: ["conj:classical-riemann-hypothesis"],

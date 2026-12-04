@@ -28,7 +28,7 @@
     "gamma-function",
     "transcendental-strangulation"
   ],
-  "leanRef": "qou:QOU.MathlibExt.AssociatorGamma.reflection_iff",
+  "leanRef": "qou:AssociatorGamma.reflection_iff",
   "text": "rh-associator-gamma-relations.md",
   "provenance": "authored"
 }

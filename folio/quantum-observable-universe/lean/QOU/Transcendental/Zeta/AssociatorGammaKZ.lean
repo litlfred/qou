@@ -7,7 +7,8 @@ import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 For the Knizhnik–Zamolodchikov associator, normalised so that its hexagon parameter is
 `μ = 2πi`, the depth-one data are the zeta values: `z n = ζ(n)`. Euler's evaluation of the even
 values (Mathlib's `riemannZeta_two_mul_nat`) is exactly Drinfeld's depth-one hexagon condition
-`z (2k) = −B_{2k} (2πi)^{2k} / (2 (2k)!)`, so the formal reflection identity of
+`z (2k) = −B_{2k} (2πi)^{2k} / (2 (2k)!)` (in the multiplied form
+`2 (2k)! z (2k) = −B_{2k} (2πi)^{2k}`), so the formal reflection identity of
 `MathlibExt.AssociatorGammaRelations` holds for these data (`kz_reflectionIdentity`).
 
 Not formalised here: the identification of the formal series
@@ -19,7 +20,7 @@ Archimedean step: T2 QOU.Transcendental.Zeta.AssociatorGammaKZ.kz_isDepthOneHexa
 
 namespace QOU.Transcendental.Zeta.AssociatorGammaKZ
 
-open QOU.MathlibExt.AssociatorGamma Complex
+open AssociatorGamma Complex
 open scoped Nat Real
 
 /-- The KZ depth-one data: `z n = ζ(n)`. -/
@@ -29,7 +30,7 @@ noncomputable def kzDepthOne (n : ℕ) : ℂ := riemannZeta n
 theorem kz_isDepthOneHexagon : IsDepthOneHexagon (2 * π * I) kzDepthOne := by
   intro k hk
   have hk0 : k ≠ 0 := by omega
-  simp only [kzDepthOne, zetaBernoulli]
+  simp only [kzDepthOne, eq_ratCast]
   rw [show ((2 * k : ℕ) : ℂ) = 2 * (k : ℂ) by push_cast; ring, riemannZeta_two_mul_nat hk0]
   have hf : ((2 * k)! : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero _
   have h2 : (2 : ℂ) ^ (2 * k) = 2 * 2 ^ (2 * k - 1) := by
