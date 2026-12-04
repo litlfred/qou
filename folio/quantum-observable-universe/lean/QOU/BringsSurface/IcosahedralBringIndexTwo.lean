@@ -3,6 +3,7 @@ import Mathlib.GroupTheory.Perm.Closure
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.GroupTheory.SpecificGroups.Alternating
 import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.GroupTheory.PresentedGroup
 import Mathlib.Tactic
 
 /-!
@@ -54,6 +55,11 @@ first place where the parity becomes a symmetry.
    `S₅` has trivial centre (`s5_centre_trivial`), so it is not `A₅ × ℤ/2`. Conjugation by an odd
    permutation swaps the two `A₅`-classes of 5-cycles (`five_cycle_classes_swapped`): the extra
    `ℤ/2` of `S₅` is outer.
+5. **The map of triangle groups.** `Δ(p,q,r)` as a Mathlib `PresentedGroup` (`Tri`). The map
+   `ι : Δ(2,5,5) →* Δ(2,4,5)`, `x ↦ y²`, `y ↦ yx` (`triIota`) has image exactly the kernel of the
+   parity `Δ(2,4,5) →* ℤˣ` (`triIota_range`), of index 2 (`triIota_range_index`). The parity is
+   the sign pulled back along Bring's `Δ(2,4,5) ↠ S₅` (`sign_comp_triToS5`, `triToS5_surjective`),
+   and `Δ(2,5,5)` maps onto `A₅` through `ι` (`triIota_to_A5`).
 
 ## Classical input (cited, not formalised)
 
@@ -440,5 +446,158 @@ theorem five_cycle_classes_swapped :
     (∀ g : Perm (Fin 5), Perm.sign g = 1 → g * finRotate 5 * g⁻¹ ≠ finRotate 5 ^ 2) ∧
       ∃ g : Perm (Fin 5), Perm.sign g = -1 ∧ g * finRotate 5 * g⁻¹ = finRotate 5 ^ 2 := by
   refine ⟨by decide, ⟨swap 1 2 * swap 2 4 * swap 4 3, by decide, by decide⟩⟩
+
+/-! ## 5. The index-two map of triangle groups `Δ(2,5,5) → Δ(2,4,5)`
+
+The orientation-preserving triangle group `Δ(p,q,r) = ⟨x, y | xᵖ, y^q, (xy)ʳ⟩` as a Mathlib
+`PresentedGroup` (`Tri`). The parity `π : Δ(2,4,5) →* ℤˣ` sends both generators to `−1`
+(`triParity`). The map `ι : Δ(2,5,5) →* Δ(2,4,5)`, `x ↦ y²`, `y ↦ yx` (`triIota`) has image
+exactly `ker π` (`triIota_range`), which has index 2 (`triParity_ker_index`). Composed with Bring's
+`Δ(2,4,5) ↠ S₅` (`triToS5`, surjective) it lands onto `A₅` (`triIota_to_A5`), and the parity is the
+sign (`sign_comp_triToS5`). This is the orbifold double cover `B/A₅ → B/S₅` at the level of
+fundamental groups. -/
+
+/-- Relators of `Δ(p,q,r)`. -/
+def triRels (p q r : ℕ) : Set (FreeGroup (Fin 2)) :=
+  {FreeGroup.of 0 ^ p, FreeGroup.of 1 ^ q, (FreeGroup.of 0 * FreeGroup.of 1) ^ r}
+
+/-- The orientation-preserving triangle (von Dyck) group `Δ(p,q,r)`. -/
+abbrev Tri (p q r : ℕ) := PresentedGroup (triRels p q r)
+
+def tx (p q r : ℕ) : Tri p q r := PresentedGroup.of 0
+
+def ty (p q r : ℕ) : Tri p q r := PresentedGroup.of 1
+
+theorem tx_pow (p q r : ℕ) : tx p q r ^ p = 1 := by
+  have h := PresentedGroup.one_of_mem (rels := triRels p q r) (x := FreeGroup.of 0 ^ p)
+    (by simp [triRels])
+  simpa [tx] using h
+
+theorem ty_pow (p q r : ℕ) : ty p q r ^ q = 1 := by
+  have h := PresentedGroup.one_of_mem (rels := triRels p q r) (x := FreeGroup.of 1 ^ q)
+    (by simp [triRels])
+  simpa [ty] using h
+
+theorem txy_pow (p q r : ℕ) : (tx p q r * ty p q r) ^ r = 1 := by
+  have h := PresentedGroup.one_of_mem (rels := triRels p q r)
+    (x := (FreeGroup.of 0 * FreeGroup.of 1) ^ r) (by simp [triRels])
+  simpa [tx, ty] using h
+
+theorem tri_closure (p q r : ℕ) :
+    Subgroup.closure ({tx p q r, ty p q r} : Set (Tri p q r)) = ⊤ := by
+  rw [← PresentedGroup.closure_range_of]
+  congr 1
+  ext g
+  constructor
+  · rintro (rfl | rfl)
+    · exact ⟨0, rfl⟩
+    · exact ⟨1, rfl⟩
+  · rintro ⟨i, rfl⟩
+    fin_cases i
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+
+/-- Universal property: a triple `(a, b)` with `aᵖ = b^q = (ab)ʳ = 1` in `G` gives a hom. -/
+def triLift {G : Type*} [Group G] {p q r : ℕ} {a b : G}
+    (ha : a ^ p = 1) (hb : b ^ q = 1) (hab : (a * b) ^ r = 1) : Tri p q r →* G :=
+  PresentedGroup.toGroup (f := ![a, b]) (by
+    intro w hw
+    rcases hw with rfl | rfl | rfl <;> simp [ha, hb, hab])
+
+theorem triLift_tx {G : Type*} [Group G] {p q r : ℕ} {a b : G}
+    (ha : a ^ p = 1) (hb : b ^ q = 1) (hab : (a * b) ^ r = 1) :
+    triLift ha hb hab (tx p q r) = a := PresentedGroup.toGroup.of _
+
+theorem triLift_ty {G : Type*} [Group G] {p q r : ℕ} {a b : G}
+    (ha : a ^ p = 1) (hb : b ^ q = 1) (hab : (a * b) ^ r = 1) :
+    triLift ha hb hab (ty p q r) = b := PresentedGroup.toGroup.of _
+
+theorem triLift_range {G : Type*} [Group G] {p q r : ℕ} {a b : G}
+    (ha : a ^ p = 1) (hb : b ^ q = 1) (hab : (a * b) ^ r = 1) :
+    (triLift ha hb hab).range = Subgroup.closure {a, b} := by
+  rw [MonoidHom.range_eq_map, ← tri_closure, MonoidHom.map_closure, Set.image_pair,
+    triLift_tx, triLift_ty]
+
+/-- The parity of `Δ(2,4,5)`: both generators odd. -/
+def triParity : Tri 2 4 5 →* ℤˣ :=
+  triLift (p := 2) (q := 4) (r := 5) (a := (-1 : ℤˣ)) (b := -1) (by decide) (by decide) (by decide)
+
+theorem triParity_tx : triParity (tx 2 4 5) = -1 := triLift_tx _ _ _
+
+theorem triParity_ty : triParity (ty 2 4 5) = -1 := triLift_ty _ _ _
+
+theorem triParity_surjective : Function.Surjective triParity := by
+  intro u
+  rcases Int.units_eq_one_or u with rfl | rfl
+  · exact ⟨1, map_one _⟩
+  · exact ⟨tx 2 4 5, triParity_tx⟩
+
+/-- `ker π` has index 2. -/
+theorem triParity_ker_index : triParity.ker.index = 2 := by
+  rw [Subgroup.index_ker, MonoidHom.range_eq_top.mpr triParity_surjective, Subgroup.card_top,
+    Nat.card_eq_fintype_card]
+  rfl
+
+/-- The `(2,5,5)` triple `(y², yx)` inside `Δ(2,4,5)`. -/
+theorem tri245_index_two_triple :
+    (ty 2 4 5 ^ 2) ^ 2 = 1 ∧ (ty 2 4 5 * tx 2 4 5) ^ 5 = 1 ∧
+      (ty 2 4 5 ^ 2 * (ty 2 4 5 * tx 2 4 5)) ^ 5 = 1 :=
+  index_two_triple (tx_pow 2 4 5) (ty_pow 2 4 5) (txy_pow 2 4 5)
+
+/-- **The index-two map** `ι : Δ(2,5,5) →* Δ(2,4,5)`, `x ↦ y²`, `y ↦ yx`. -/
+def triIota : Tri 2 5 5 →* Tri 2 4 5 :=
+  triLift tri245_index_two_triple.1 tri245_index_two_triple.2.1 tri245_index_two_triple.2.2
+
+/-- **The image of `ι` is exactly the kernel of the parity.** -/
+theorem triIota_range : triIota.range = triParity.ker := by
+  rw [triIota, triLift_range]
+  have hle : Subgroup.closure ({ty 2 4 5 ^ 2, ty 2 4 5 * tx 2 4 5} : Set (Tri 2 4 5)) ≤
+      triParity.ker := by
+    rw [Subgroup.closure_le]
+    rintro g (rfl | rfl)
+    · show triParity _ = 1
+      rw [map_pow, triParity_ty]; decide
+    · show triParity _ = 1
+      rw [map_mul, triParity_ty, triParity_tx]; decide
+  refine le_antisymm hle ?_
+  intro g hg
+  have hgen : g ∈ Subgroup.closure ({tx 2 4 5, ty 2 4 5} : Set (Tri 2 4 5)) := by
+    rw [tri_closure]; exact Subgroup.mem_top g
+  rcases mem_or_mul_mem_of_closure (tx_pow 2 4 5) hgen with h | h
+  · exact h
+  · exfalso
+    have h1 : triParity (ty 2 4 5 * g) = 1 := hle h
+    have h2 : triParity g = 1 := hg
+    rw [map_mul, h2, triParity_ty] at h1
+    exact absurd h1 (by decide)
+
+/-- So `ι(Δ(2,5,5))` has index 2 in `Δ(2,4,5)`. -/
+theorem triIota_range_index : triIota.range.index = 2 := by
+  rw [triIota_range, triParity_ker_index]
+
+/-- Bring's `Δ(2,4,5) ↠ S₅`. -/
+def triToS5 : Tri 2 4 5 →* Perm (Fin 5) :=
+  triLift bring_triple_relations.1 bring_triple_relations.2.1 bring_triple_relations.2.2
+
+theorem triToS5_surjective : Function.Surjective triToS5 := by
+  rw [← MonoidHom.range_eq_top, triToS5, triLift_range]
+  exact bring_triple_generates
+
+/-- The parity of `Δ(2,4,5)` is the sign of `S₅` pulled back along Bring's map. -/
+theorem sign_comp_triToS5 :
+    (Perm.sign : Perm (Fin 5) →* ℤˣ).comp triToS5 = triParity := by
+  apply PresentedGroup.ext
+  intro i
+  fin_cases i
+  · show Perm.sign (triToS5 (tx 2 4 5)) = triParity (tx 2 4 5)
+    rw [triToS5, triLift_tx, triParity_tx]; decide
+  · show Perm.sign (triToS5 (ty 2 4 5)) = triParity (ty 2 4 5)
+    rw [triToS5, triLift_ty, triParity_ty]; decide
+
+/-- **`Δ(2,5,5)` maps onto Bring's `A₅`** through `ι` and Bring's `S₅`. -/
+theorem triIota_to_A5 : (triToS5.comp triIota).range = alternatingGroup (Fin 5) := by
+  rw [MonoidHom.range_comp, triIota, triLift_range, MonoidHom.map_closure, Set.image_pair,
+    map_pow, map_mul, triToS5, triLift_tx, triLift_ty]
+  exact bring_index_two_subgroup
 
 end QOU.BringsSurface.IcosahedralBringIndexTwo
