@@ -55,9 +55,35 @@ does not instantiate `BondUsesOneFundamentalPort`.
 - The energy per merge at q0 versus production's b_pair per edge is not identified.
   The argument counts merges; it does not price them.
 
+## A = 3 check: which q0-passing words route through long cycles
+
+Probe `computations/probes/strand_routing_cycle_type/` reads the 116 words that pass reading 3
+at q0 (front A, #9587, proton pin) and classifies each strand permutation by cycle type.
+Integer data; the merge count of every word agrees with the source witness.
+
+| cycle type | words | merges | b3(q0) > 0 | b3(q0) range (merge units) | classical b3 |
+|---|---|---|---|---|---|
+| (2,2), pairs only | 105 | 2 | 82 | −2.067 to +0.655 | 0, −2 |
+| (3) | 2 | 2 | 2 | +0.218 | 0 |
+| (3,2,2) | 2 | 4 | 2 | +0.331 | 0 |
+| (3,3) | 4 | 4 | 4 | +0.223 | 0 |
+| (4,2) | 3 | 4 | 3 | +0.331 | 0 |
+
+What this says:
+
+- **Every four-merge word that passes at q0 contains a cycle of length 3 or 4.** No pair-only
+  routing reaches four merges and passes: all 72 four-merge (2,2,2,2) words of length ≤ 4 fail.
+  Length ≤ 4 is fully evaluated; at length 5 only part of the population was evaluated. So at
+  A = 3 the top of the measured merge range is reached only through the long-cycle part of item 1.
+- **All 11 long-cycle passers have b3(q0) > 0, but positive b3 is not specific to them.**
+  82 of the 105 pair-only passers are also positive, and the largest value (+0.655) is pair-only.
+  Classical b3 is 0 on every long-cycle passer. The positive part is a q-deformation at A = 3,
+  not a classical count, so this check does not show a classical many-body merge term at A = 3.
+- Some long cycles stay inside one nucleon (for example (6,7,8)). Cycles that span all three
+  nucleons occur in the (3) and (3,3) classes only (6 words).
+
 ## Next derivation step
 
-Compute, for A = 3 and A = 4, which reading-3-passing bond words at q0 have strand
-cycles of length ≥ 3 in their closure, and whether their deformation b3 is positive.
-Front A (#9587) found b3(q0) > 0 on 93 passing words; splitting those by cycle type
-tests item 1 directly.
+The A = 4 analogue: split the 12 passing V2V3V4V8 rearrangements (#9786) and a length-5
+sample by cycle type, and check whether any pair-only routing above 4 merges passes at q0.
+That decides whether the bulk can reach the pair bound 3A/2 without long cycles.

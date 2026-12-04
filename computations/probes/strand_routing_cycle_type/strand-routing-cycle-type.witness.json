@@ -1,0 +1,118 @@
+{
+  "probe": "strand_routing_cycle_type",
+  "beans": [
+    "qou-brng"
+  ],
+  "data": {
+    "n_pass_q0": 116,
+    "by_cycle_type": {
+      "(2, 2)": {
+        "n": 105,
+        "merges": [
+          2
+        ],
+        "n_b3_q0_positive": 82,
+        "b3_q0_min": "-2.0672928",
+        "b3_q0_max": "0.65516253",
+        "classical_b3": [
+          -2,
+          0
+        ],
+        "n_intrinsic_three_body": 16
+      },
+      "(3,)": {
+        "n": 2,
+        "merges": [
+          2
+        ],
+        "n_b3_q0_positive": 2,
+        "b3_q0_min": "0.21825158",
+        "b3_q0_max": "0.21825158",
+        "classical_b3": [
+          0
+        ],
+        "n_intrinsic_three_body": 0
+      },
+      "(3, 2, 2)": {
+        "n": 2,
+        "merges": [
+          4
+        ],
+        "n_b3_q0_positive": 2,
+        "b3_q0_min": "0.33147739",
+        "b3_q0_max": "0.33147739",
+        "classical_b3": [
+          0
+        ],
+        "n_intrinsic_three_body": 0
+      },
+      "(3, 3)": {
+        "n": 4,
+        "merges": [
+          4
+        ],
+        "n_b3_q0_positive": 4,
+        "b3_q0_min": "0.22289841",
+        "b3_q0_max": "0.22289841",
+        "classical_b3": [
+          0
+        ],
+        "n_intrinsic_three_body": 0
+      },
+      "(4, 2)": {
+        "n": 3,
+        "merges": [
+          4
+        ],
+        "n_b3_q0_positive": 3,
+        "b3_q0_min": "0.33147739",
+        "b3_q0_max": "0.33147739",
+        "classical_b3": [
+          0
+        ],
+        "n_intrinsic_three_body": 0
+      }
+    },
+    "four_merge_words_by_length": {
+      "1": {},
+      "2": {
+        "(3, 3) pass=False": 6,
+        "(5,) pass=False": 2
+      },
+      "3": {
+        "(3, 2, 2) pass=False": 36,
+        "(3, 3) pass=False": 18,
+        "(4, 2) pass=False": 24,
+        "(5,) pass=False": 9
+      },
+      "4": {
+        "(2, 2, 2, 2) pass=False": 72,
+        "(3, 2, 2) pass=False": 168,
+        "(3, 3) pass=False": 194,
+        "(4, 2) pass=False": 136,
+        "(5,) pass=False": 102
+      },
+      "5": {
+        "(2, 2, 2, 2) pass=False": 120,
+        "(3, 2, 2) pass=False": 1473,
+        "(3, 2, 2) pass=True": 2,
+        "(3, 3) pass=False": 991,
+        "(3, 3) pass=True": 4,
+        "(4, 2) pass=False": 1537,
+        "(4, 2) pass=True": 3,
+        "(5,) pass=False": 1025
+      }
+    },
+    "note": "Length <= 4 is fully evaluated at q0 in the source witness; at length 5 only word-level non-products and nonzero classical b3 were evaluated, so pass=False at length 5 can mean not evaluated."
+  },
+  "scriptFile": "strand_routing_cycle_type_probe.py",
+  "scriptHash": "058d36243b45",
+  "scriptCommitSha": "unknown",
+  "commitSha": "fe438aec59f96de0d35540400d4bba94a6abe3bb",
+  "engine": "python",
+  "computedAt": "2026-12-04T15:55:28.844454+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "pass set read from the front-A witness at the proton pin"
+}
