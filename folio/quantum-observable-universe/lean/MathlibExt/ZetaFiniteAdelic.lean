@@ -16,7 +16,7 @@ admissible residue class `i` (`FiniteAdelicZetaData`):
 * **The Euler factor at `p`.** Along the class `k = i + (p − 1) n`, the value at `p` is
   `ζ*(1 − k) = (1 − p^{k−1}) · ζ(1 − k)` (`euler`).
 * **The compatible system on the tower `ℚ / p^e ℤ_(p)`.** Kummer's congruences at every level
-  (`kummer`; `MathlibExt.KummerAdams.kummerCongruence`, including `p ∣ k`).
+  (`kummer`; `KummerAdams.kummerCongruence`, including `p ∣ k`).
 
 The structure holds only the compatible system, which is algebra over `ℚ`. Its completion, the
 unique continuous `ζ_{p,i} : ℤ_p → ℚ_p` with these values, is `PadicZetaKummer.padicZeta` (in `QOU.Transcendental.Zeta.PadicZetaKummer`)
@@ -32,9 +32,9 @@ not use it, so it contains no analysis.
 Sorry-free, axiom-free.
 -/
 
-namespace QOU.Infra.ZetaFiniteAdelic
+namespace ZetaFiniteAdelic
 
-open QOU.Infra.Kummer QOU.Infra.PadicZetaKummer
+open Kummer PadicZetaKummer
 
 /-- `ζ(1 − k) = −B_k / k` as a rational number, independent of the place. -/
 def globalZetaNeg (k : ℕ) : ℚ := -bernoulli k / k
@@ -71,4 +71,4 @@ theorem euler_quotient {q : ℕ} [Fact q.Prime] (k : ℕ) :
   rw [zetaReg_eq_euler, zetaReg_eq_euler]
   ring
 
-end QOU.Infra.ZetaFiniteAdelic
+end ZetaFiniteAdelic
