@@ -34,8 +34,8 @@ compute. Φ stays open.
 - G. Riera, R. Rodríguez, *The period matrix of Bring's curve*, Pacific J. Math. 154 (1992)
   179–200. Serre's result `Jac(Bring) ~ E⁴`, `E : y² = x³ − 675x − 79650`, `j = −25/2`
   (corpus: `QOU/Nuclear/BringEllipticCurveJInvariant.lean`, `ColourCubicIso50a1.lean`).
-- H. W. Braden, T. P. Northover, *Bring's curve: its period matrix, boundary behaviour,
-  and conjugate curves*, SIGMA 8 (2012); H. W. Braden, L. Disney-Hogg, *Bring's curve: old and
+- H. W. Braden, T. P. Northover, *Bring's Curve: its Period Matrix and the Vector of Riemann
+  Constants*, SIGMA 8 (2012) 065, arXiv:1206.6004 (title corrected 2026-12-04; it does not state Jac ~ E⁴); H. W. Braden, L. Disney-Hogg, *Bring's curve: old and
   new* (arXiv:2208.13692). The elliptic quotients have `j(τ₀) = −5·29³/2⁵`, `j(5τ₀) = −25/2`,
   `j(3τ₀)`, `j(15τ₀)`, all with a power of `2` in the denominator. Disney-Hogg states it does
   not treat positive characteristic. Neither paper gives a stable reduction of Bring's curve.
