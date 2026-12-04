@@ -56,9 +56,11 @@ theorem markovState_eq_qdim {K : Type*} [Field K] [LinearOrder K] [IsStrictOrder
     markovState q k = qi (q + q⁻¹) (k + 1) / (qi (q + q⁻¹) 2) ^ k := by
   have hq0 : q ≠ 0 := (lt_trans zero_lt_one hq).ne'
   have hd : q - q⁻¹ ≠ 0 := sub_ne_zero.mpr (lt_trans (inv_lt_one_of_one_lt₀ hq) hq).ne'
-  rw [qdim_bridge q hq0 hd, qi_two]
+  have hb := qdim_bridge (Units.mk0 q hq0) (isUnit_iff_ne_zero.mpr (by simpa using hd)) (k + 1)
+  simp only [Units.val_inv_eq_inv_val, Units.val_mk0, Ring.inverse_eq_inv'] at hb
+  rw [hb, qi_two]
   unfold markovState colourWeight
-  rw [inv_pow]
+  rw [div_eq_mul_inv _ (q - q⁻¹)]
 
 theorem markovState_zero {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (q : K) (hq : 1 < q) : markovState q 0 = 1 := by

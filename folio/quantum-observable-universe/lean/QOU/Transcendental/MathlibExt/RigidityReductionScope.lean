@@ -1,7 +1,7 @@
 /-
   The `hratio` reduction is circular — `hratio` IS the conclusion.
 
-  THE CLAIM BEING CHECKED. `QOU.MathlibExt.DoublyPeriodicLiouville` presents
+  THE CLAIM BEING CHECKED. `DoublyPeriodicLiouville` presents
 
       ratio_const_of_entire_ratio (hr : Differentiable ℂ (Ψ/Φ)) (hper : …)
         : ∃ c, ∀ z, Ψ z / Φ z = c
@@ -56,7 +56,7 @@ import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal
 
 namespace QOU.Mathlib.RigidityReductionScope
 
-open QOU.MathlibExt.DoublyPeriodicLiouville Module
+open DoublyPeriodicLiouville Module
 
 /-- **The reduction is an identity, not a reduction.** Given double periodicity
 of the ratio, "the ratio is entire" and "the ratio is constant" are the same

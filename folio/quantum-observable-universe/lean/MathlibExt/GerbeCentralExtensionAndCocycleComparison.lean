@@ -57,7 +57,7 @@ namespace MathlibExt.GerbeCentralExtensionAndCocycleComparison
 open CategoryTheory Opposite
 open QOU.CentralExtension
 open QOU.CentralExtension.CechGerbe
-open QOU.MathlibExt.StackGerbe
+open StackGerbe
 
 /-! ## §1. Nikolaus–Waldorf Cover-Trivialized `𝒜`-Banded Gerbes ↔ `CechGerbe.H2 U 𝒜` -/
 

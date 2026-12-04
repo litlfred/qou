@@ -2854,9 +2854,6 @@
    "field-class": 1,
    "field-tactic": 1
   },
-  "QOU/MassTheory/BindingHyperbolicRecurrence.lean": {
-   "field-tactic": 1
-  },
   "QOU/MassTheory/BindingQBesselKernel.lean": {
    "field-class": 1
   },

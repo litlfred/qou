@@ -72,16 +72,16 @@ theorem reebJ_apply (α : ℂ →L[ℝ] ℂ) (v : ℂ) : reebJ α v = α (I * v)
 
 theorem decomp_apply (α : ℂ →L[ℝ] ℂ) (v : ℂ) :
     α v = cOne α * v + cTwo α * (starRingEnd ℂ) v :=
-  QOU.MathlibExt.Dolbeault.rlinear_eq α v
+  Dolbeault.rlinear_eq α v
 
 theorem ext_c {α β : ℂ →L[ℝ] ℂ} (h1 : cOne α = cOne β) (h2 : cTwo α = cTwo β) : α = β := by
   ext1 v; rw [decomp_apply α, decomp_apply β, h1, h2]
 
 theorem cOne_fderiv (f : ℂ → ℂ) (z : ℂ) :
-    cOne (fderiv ℝ f z) = QOU.MathlibExt.Dolbeault.dz f z := rfl
+    cOne (fderiv ℝ f z) = Dolbeault.dz f z := rfl
 
 theorem cTwo_fderiv (f : ℂ → ℂ) (z : ℂ) :
-    cTwo (fderiv ℝ f z) = QOU.MathlibExt.Dolbeault.dzbar f z := rfl
+    cTwo (fderiv ℝ f z) = Dolbeault.dzbar f z := rfl
 
 
 /-- `dz` as a real-linear map: the identity. -/
@@ -202,7 +202,7 @@ noncomputable def smoothDolbeault : DolbeaultStructure where
     rw [(hh.differentiableAt.hasDerivAt.hasFDerivAt.restrictScalars ℝ).fderiv]
     ext v; simp [mul_comm]
   d_comp {z f g} hg hf := by
-    rw [(QOU.MathlibExt.Dolbeault.hasFDerivAt_comp_holo hf.differentiableAt
+    rw [(Dolbeault.hasFDerivAt_comp_holo hf.differentiableAt
       hg.differentiableAt.hasDerivAt).fderiv]
     ext v
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_restrictScalars',
@@ -224,11 +224,11 @@ noncomputable def smoothDolbeault : DolbeaultStructure where
       Complex.conj_conj]
     ring
   d_comm {z f} hf := by
-    show QOU.MathlibExt.Dolbeault.dzbar (QOU.MathlibExt.Dolbeault.dz f) z
-      = QOU.MathlibExt.Dolbeault.dz (QOU.MathlibExt.Dolbeault.dzbar f) z
-    exact QOU.MathlibExt.Dolbeault.dzbar_dz_eq_dz_dzbar (hf.contDiffAt.of_le (WithTop.coe_le_coe.2 le_top))
+    show Dolbeault.dzbar (Dolbeault.dz f) z
+      = Dolbeault.dz (Dolbeault.dzbar f) z
+    exact Dolbeault.dzbar_dz_eq_dz_dzbar (hf.contDiffAt.of_le (WithTop.coe_le_coe.2 le_top))
   cont hf := hf.contDiffAt.continuousAt
-  cauchyRiemann hf h := (QOU.MathlibExt.Dolbeault.dzbar_eq_zero_iff hf.differentiableAt).1 h
+  cauchyRiemann hf h := (Dolbeault.dzbar_eq_zero_iff hf.differentiableAt).1 h
   const hU hpre h z hz w hw :=
     hU.is_const_of_fderiv_eq_zero (𝕜 := ℝ) hpre
       (fun y hy => (h y hy).1.differentiableAt.differentiableWithinAt) (fun y hy => (h y hy).2)
