@@ -44,3 +44,11 @@ File `QOU/Transcendental/MassTheory/FiveTwoInnerRecurrence.lean` (sorry-free).
   Measured K_N = max_i |F(ζ^{−i})|·∏_{k≤i}2 sin(πk/2N) = 1.014, 1.047, 1.003, 1.002 (N = 30…240).
 - Conditional on that horn law (`norm_ohtsukiSum_le_of_innerF`), the rate drops to max_a (2Λ(πa/2)+Λ(πa))/π = 0.45876, saddle 4 sin(πa/2) sin(πa) = 1. True value 0.45011; the remaining 0.0087 is cancellation in the outer i-sum.
 - Open: prove the horn law for F (transfer matrix tracking + an a priori bound on F(1); |F(1)| → 1 numerically). Elementary: no complex dilogarithm needed.
+
+## Follow-up 3: horn law from two boundary values, explicit loss
+File `QOU/Transcendental/MassTheory/FiveTwoInnerGronwall.lean` (sorry-free).
+- Substitution R_i = F(ζ^{−i})·(p;p)_i, p = e^{−iπ/N}, gives a neutral recurrence (`Rseq_rec`).
+- `horn_law_const_loss`: for i ≤ N/3, |F_i|·σ_i ≤ e^{5π/6}(|R₁| + 1.5|R₁−R₀| + 2.5·i·B_N). Constant loss e^{5π/6} < 14 (Carl asked for exact loss, 2:59 PM).
+- `horn_law_first_half`: up to N/2 with loss (1+√(π/N))^{2i} ≤ e^{√(πN)} (turning point).
+- Literature/library: Lovejoy–Osburn (double twist knots, KZ series) and Hikami (torus links, math-ph/0305039, math-ph/0406042) do not evaluate Σ_j 1/(q)_j² at roots of unity. The convolution F(1) = (1/N)Σ_k e(q^k)e(q^{−k}) through the cyclic q-exponential has terms of rate 0.16, so it gives no a priori bound.
+- Open: |F(1)|, |F(ζ)| ≤ e^{o(N)} (measured ≈ 1 and N^{−1/2}), and the mirror half N/2 ≤ i < N.
