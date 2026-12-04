@@ -271,6 +271,45 @@ theorem two_adic_not_shift : ¬ ∃ a : ℕ → ℤ, altOne = shift twoTower a :
   have hlt : (b 0).natAbs < 4 ^ (b 0).natAbs := Nat.lt_pow_self (by norm_num)
   omega
 
+/-- The tower `ℤ ←×p ℤ ←×p ⋯`. It is the invariant tower of the cyclotomic tower
+`ℤ[ζ_{p^n}]` with trace transition maps (the trace of `1` is `p`). -/
+def pTower (p : ℤ) : ∀ n, (fun _ : ℕ => ℤ) (n + 1) →ₗ[ℤ] (fun _ : ℕ => ℤ) n :=
+  fun _ => p • LinearMap.id
+
+/-- **`lim¹ ≠ 0` on `ℤ ←×p ℤ ←×p ⋯` for `p ≥ 3`.** The constant sequence `1` is not a shift:
+a solution would make `(p−1)·a₀ + 1` divisible by every power of `p`, and it is `≡ 1` mod
+`p − 1`, so it is not zero. (In `ℤ_p` the solution is `a₀ = 1/(1−p)`, not an integer.) -/
+theorem p_adic_not_shift (p : ℤ) (hp : 3 ≤ p) :
+    ¬ ∃ a : ℕ → ℤ, (fun _ => (1 : ℤ)) = shift (pTower p) a := by
+  rintro ⟨a, ha⟩
+  have hrec : ∀ n, (1 : ℤ) = a n - p * a (n + 1) := fun n => by
+    have := congrFun ha n
+    simpa [shift, pTower] using this
+  let b : ℕ → ℤ := fun m => (p - 1) * a m + 1
+  have hb : ∀ m, b m = p * b (m + 1) := fun m => by
+    simp only [b]
+    have := hrec m
+    have e : a m = 1 + p * a (m + 1) := by linarith
+    rw [e]; ring
+  have hb0 : ∀ m, b m ≠ 0 := fun m => by
+    simp only [b]
+    intro h
+    have h1 : (p - 1) ∣ (1 : ℤ) := ⟨-a m, by linarith⟩
+    have := Int.le_of_dvd one_pos h1
+    omega
+  have hpow : ∀ m, b 0 = p ^ m * b m := fun m => by
+    induction m with
+    | zero => simp
+    | succ m ih => rw [ih, hb m, pow_succ]; ring
+  have key : ∀ m, p.natAbs ^ m ≤ (b 0).natAbs := fun m => by
+    rw [hpow m, Int.natAbs_mul, Int.natAbs_pow]
+    have : 1 ≤ (b m).natAbs := Int.natAbs_pos.2 (hb0 m)
+    simpa using Nat.mul_le_mul_left (p.natAbs ^ m) this
+  have hp1 : 1 < p.natAbs := by omega
+  have := key (b 0).natAbs
+  have hlt : (b 0).natAbs < p.natAbs ^ (b 0).natAbs := Nat.lt_pow_self hp1
+  omega
+
 end TwoAdic
 
 end QOU.Infra.TowerML

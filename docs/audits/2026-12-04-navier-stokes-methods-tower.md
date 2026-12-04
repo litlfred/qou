@@ -34,6 +34,7 @@ rank 6, which is a reading of Apéry's criterion, not a new input.
   finite abelian levels are all Mittag-Leffler.
 * `mittagLeffler_of_sandwich`, `img_eq_top_of_surjective`, `map_img_le`: images that all
   contain a fixed submodule with Artinian quotient stabilise; tower maps send images into images.
+* `p_adic_not_shift`: on `ℤ ←×p ℤ ←×p ⋯` (`p ≥ 3`), the constant sequence 1 is not a shift.
 * `two_adic_not_shift`: on `ℤ ←×2 ℤ ←×2 ⋯`, `(1,0,1,0,…)` is not a shift, because a solution
   would make the 2-adic number `Σ 4ᵏ = −1/3` an integer. So integral towers can carry `lim¹`.
 
@@ -72,6 +73,29 @@ Iwasawa-type situation), or an infinite group acting directly (`SL₂(ℤ)` on `
 2-adic example `two_adic_not_shift` shows integral `lim¹` exists in general, so the
 remaining room is real but must come from growing groups. Next concrete step: test the
 cyclotomic tower with growing `N` for Mittag-Leffler failure.
+
+## Growing groups: the cyclotomic tower
+
+Levels: functions on (or the ring of) `μ_{p^n}`, with `(ℤ/p^n)ˣ` acting, so the acting group
+grows with the level. The answer depends on the transition maps.
+
+* **Restriction transitions** (restrict a function on `μ_{p^{n+1}}` to `μ_{p^n}`; this is the
+  direction of the Habiro projections `ℤ[q]/((q;q)_{n+1}) → ℤ[q]/((q;q)_n)`). The Galois orbits
+  on `μ_{p^n}` are the sets of primitive `p^j`-th roots, `j = 0..n`, so the invariants are
+  `ℤ^{n+1}` and restriction drops the last coordinate. That is onto, so `lim¹ = 0`. No room.
+* **Trace transitions** (`Tr : ℤ[ζ_{p^{n+1}}] → ℤ[ζ_{p^n}]`, the Iwasawa direction). The
+  invariants are `ℤ` at every level and the trace of `1` is `p` (for `n ≥ 1`), so the invariant
+  tower is `ℤ ←×p ℤ ←×p ⋯`, and `lim¹ = ℤ_p/ℤ ≠ 0`. Proved: `p_adic_not_shift` (`p ≥ 3`, the
+  constant sequence 1 is not a shift; its `p`-adic solution is `1/(1−p)`) and
+  `two_adic_not_shift` (`p = 2`, solution `−1/3`).
+
+So the only `lim¹` room found for a non-torsion functional equation is the norm-compatible
+(Iwasawa) direction, where the obstruction is a `p`-adic number. That is where `p`-adic
+`L`-functions live in Iwasawa theory (Kubota–Leopoldt, via norm-compatible systems; cited,
+not formalised). The QOU Habiro tower runs in the restriction direction, so it has no room. A
+functional equation carrying `L`-values on the QOU side would need either trace-type
+transitions or `SL₂(ℤ)` acting on `ℙ¹(ℚ)` directly. RH stays open: this locates where the
+structure can sit, it proves nothing about zeros.
 
 ## Not done
 
