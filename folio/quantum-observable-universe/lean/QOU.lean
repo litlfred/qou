@@ -2670,6 +2670,7 @@ import QOU.Nuclear.TetrahedronEdgeQWeylBridge
 import QOU.MassTheory.QTetrahedronAlgebraBridge
 import QOU.MassTheory.RacahSumIntegrality
 import QOU.MassTheory.ReadingThreeChebyshevPeriod
+import QOU.MassTheory.ReadingThreeCrystalSign
 import QOU.MassTheory.QEhrhartSegment
 import QOU.MassTheory.RacahSchultenGordon
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
