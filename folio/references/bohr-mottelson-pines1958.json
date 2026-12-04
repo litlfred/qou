@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bohr-mottelson-pines1958",
+  "type": "article-journal",
+  "title": "Possible Analogy between the Excitation Spectra of Nuclei and Those of the Superconducting Metallic State",
+  "author": [
+    {
+      "family": "Bohr",
+      "given": "A."
+    },
+    {
+      "family": "Mottelson",
+      "given": "B. R."
+    },
+    {
+      "family": "Pines",
+      "given": "D."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "110",
+  "issue": "4",
+  "page": "936",
+  "issued": {
+    "date-parts": [
+      [
+        1958
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.110.936",
+  "note": "Nuclear pairing gap as the analogue of the BCS gap. DOI resolved 2026-12-04 (APS record, received 7 January 1958). ACCESS: APS subscription; no open-access copy found. Light ingest (owner 2026-12-04): citation only, no full text; snapshot a specific result only when a derivation thread cites it. Bean qou-zghj."
+}

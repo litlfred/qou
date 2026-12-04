@@ -21,5 +21,8 @@
       ]
     ]
   },
-  "note": "Cited from mass-theory/term6-binding-density.ts beside [weizsacker1935]; that block's own authorNotes name the `five-parameter Bethe-Weizsacker SEMF`, which pins the pair. NOTE THE AUTHOR LIST: the key names only Bethe, but the 1936 Reviews of Modern Physics article standardly carries Bethe AND Bacher; both are recorded here so the entry is not narrower than the work. Year 1936 from the key. UNVERIFIED: volume and page range, plus DOI — omitted rather than guessed (egress closed, 2026-08-23). Registered by the dangling-citation drain, bean qou-ghy5."
+  "note": "Cited from mass-theory/term6-binding-density.ts beside [weizsacker1935]; that block's own authorNotes name the `five-parameter Bethe-Weizsacker SEMF`, which pins the pair. NOTE THE AUTHOR LIST: the key names only Bethe, but the 1936 Reviews of Modern Physics article standardly carries Bethe AND Bacher; both are recorded here so the entry is not narrower than the work. Year 1936 from the key. UNVERIFIED: volume and page range, plus DOI — omitted rather than guessed (egress closed, 2026-08-23). Registered by the dangling-citation drain, bean qou-ghy5. UPDATE 2026-12-04: Rev. Mod. Phys. 8, 82 (April 1936), DOI 10.1103/RevModPhys.8.82, confirmed by the NASA ADS and Caltech Authors records; page range left out. ACCESS: APS subscription. Bean qou-zghj.",
+  "volume": "8",
+  "page": "82",
+  "DOI": "10.1103/RevModPhys.8.82"
 }

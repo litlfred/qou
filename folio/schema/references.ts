@@ -693,6 +693,23 @@ const ORDER: Array<FileSlot | Reference> = [
   // lem:bring-cone-reeb-quaternionic-twist).
   { id: "fothleitner2003" },
 
+  // Works cited by Foth–Leitner (arXiv:math/0104104), added 2026-12-04 for its
+  // Lean ingestion (issue #11246).
+  { id: "azcarraga-perelomov-perezbueno1996" },
+  { id: "dieudonne1943" },
+  { id: "draxl1983" },
+  { id: "drinfeld1983" },
+  { id: "evens-lu1999" },
+  { id: "ibanez-deleon-marrero-padron1998" },
+  { id: "kostant1963" },
+  { id: "lu-ratiu1991" },
+  { id: "lu1999" },
+  { id: "massey1962" },
+  { id: "semenov-tian-shansky1985" },
+  { id: "soibelman1991" },
+  { id: "takhtajan1994" },
+  { id: "vaisman1994" },
+
   // Morita: the left–right symmetric SU(2)_L × SU(2)_R × U(1) quaternionic
   // reformulation of Weinberg–Salam theory.
   { id: "morita1981" },
@@ -1740,6 +1757,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bachoc-vallentin2008" },
   { id: "perdew-parr-levy-balduz1982" },
   { id: "haxel-jensen-suess1949" },
+  { id: "bohr-mottelson-pines1958" },
+  { id: "strutinsky1967" },
   { id: "zauner-verstraete2016" },
   { id: "viro2001" },
   { id: "lee-yang1952" },
@@ -3502,6 +3521,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "morrison-peters-snyder2017" },
   // ── FCC nuclear lattice, Watson triple integrals, & resistor-network lattice Green's functions (2026-12-02) ──
   { id: "cook-dallacasa1987" },
+  { id: "cook2011" },
   { id: "michel1971" },
   { id: "gaeta-morando2002" },
   { id: "hafstad-teller1938" },
