@@ -37,10 +37,18 @@ T4 = [(0, 4), (1, 4), (2, 4), (3, 4)]
 
 def run(variant, h0, z0):
     P = PointTrace(h0, z0, dps=80)
+    cache_path = os.path.join(HERE, f"sequential-capture-quadruple-{variant}.traces.json")
+    stored = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
     val = {}
     for k in range(5):
         for U in itertools.combinations(T4, k):
+            key = str([list(b) for b in U])
+            if key in stored:
+                val[U] = mpf(stored[key])
+                continue
             val[U] = P.trace(n, F.atom_word(ORDER, list(U), variant, start=1))
+            stored[key] = nstr(val[U], 75)
+            atomic_write_json(cache_path, stored, indent=1)
             print(f"[{time.time() - T0:7.1f}s] {variant} {U} done", flush=True)
 
     def K(T):
@@ -51,10 +59,12 @@ def run(variant, h0, z0):
                 out = out * r if (len(T) - k) % 2 == 0 else out / r
         return out
 
-    mags = {}
+    mags, signed = {}, {}
     for m in (2, 3, 4):
+        for T in itertools.combinations(T4, m):
+            signed[str([list(b) for b in T])] = nstr(K(T) - 1, 10)
         mags[m] = max(abs(K(T) - 1) for T in itertools.combinations(T4, m))
-    return mags
+    return mags, signed
 
 
 if __name__ == "__main__":
@@ -64,8 +74,9 @@ if __name__ == "__main__":
     ctri = mpf(sm["checks"]["ctri"])
     thr = 1 / (3 * mp.e)
     out = {}
-    for v in ("over", "under"):
-        mg = run(v, h0, z0)
+    variants = sys.argv[1:] or ["over", "under"]
+    for v in variants:
+        mg, signed = run(v, h0, z0)
         c2, c3, c4 = (mg[m] for m in (2, 3, 4))
         rho = max(c3 / c2, c4 / c3)
         S = lambda A: ctri * 2 * (A - 2) + (c2 / rho) * mp.expm1(rho * (A - 2))
@@ -75,9 +86,9 @@ if __name__ == "__main__":
         out[v] = {"c2": nstr(c2, 6), "c3": nstr(c3, 6), "c4": nstr(c4, 6),
                   "c3_over_c2": nstr(c3 / c2, 6), "c4_over_c3": nstr(c4 / c3, 6),
                   "Q1": bool(c4 < c3), "Q2": bool(c4 / c3 <= c3 / c2),
-                  "A_max_KP_geometric": Amax, "Q3": bool(Amax < 452)}
+                  "A_max_KP_geometric": Amax, "Q3": bool(Amax < 452), "K_minus_1_signed": signed}
         print(v, out[v], flush=True)
-    atomic_write_json(os.path.join(HERE, "sequential-capture-quadruple.witness.json"),
+    atomic_write_json(os.path.join(HERE, "sequential-capture-quadruple-" + "-".join(variants) + ".witness.json"),
                       {"q0Anchor": "proton", "q0Source": q0src, "description": __doc__.strip(),
                        "engine": "mpmath point evaluation at 80 digits (hecke_numeric_mp.PointTrace)",
                        "exploratory": True, "results": out}, indent=1)
