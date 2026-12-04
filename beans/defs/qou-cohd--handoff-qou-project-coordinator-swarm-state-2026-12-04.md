@@ -192,7 +192,15 @@ Blocked on user. _(thread to update)_
 - **Updated:** 2026-12-04T15:15Z
 
 ### Sweep stale language from the paper — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuJPKkx1jRWCt7HivjZWWCcR
-PRs: 11106 (draft). _(thread to update)_
+- **Purpose:** remove old or confusing language from the paper (owner: "excise/fix up/resolve old language in paper ... same for things like 'Convention C'"). Issue #11104.
+- **Status:** four tranches done on PR #11106 (draft). (1) "convention D", "Form A/B", "Option E" and "reading 3" are renamed by content; (2) the definition index follows the new titles; (3) the retired blocks are sorted per the owner's ruling of 2026-12-03 ("if junk goes to fsh-guts repo branch, if salvagable, do a light clean up put in speculations"): 7 are parked on `cat/cat-harness/fsh-guts` under `fsh-guts/retired-blocks/` (commit c93cbdf72), and 3 have moved to `folio/speculative-open-problems/volume-trace-bridges/`; (4) changelog sentences in 6 blocks have moved from the prose to `authorNotes`. Validator: same 2 errors as main (the engine enum in sequential-capture-variance-factor, the `thurston` citation), neither in this PR's files. The ruling is recorded in docs/coordination/owner-rulings.md.
+- **Open PRs:** #11106 (draft, conflicts with main again as of 2026-12-04, so it needs main merged in).
+- **Branches:** `claude/project-thread-r61jso` (qou); `cat/cat-harness/fsh-guts` (append only).
+- **Beans:** none of its own; issue #11104 is the tracker.
+- **Waiting on user:** review of #11106 and OK to merge (rebase-merge).
+- **Not done (deliberately):** Lean docstrings and `.ts` authorNotes history that mention convention letters; the Gram-matrix z^3 table entries (a maths question: these entries are traces of inverses); text about the T(2,3/5/7) quark partners, which PR #11097 owns.
+- **Next step:** merge main into the branch, re-run the validator, then mark it ready when the user says so.
+- **Updated:** 2026-12-04T15:20Z
 
 ### Mock up q-tetrahedra visuals — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuT7XbizojwT3LGGK7QtsaNL
 - **Purpose:** visual mockups of the chiral q-tetrahedron (conductances 1, q, q⁻¹) and its q-barycentric subdivision, put on the home page as a simulator.
