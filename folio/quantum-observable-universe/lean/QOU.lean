@@ -2715,6 +2715,7 @@ import QOU.Core.HeatKernelDividedPower
 import QOU.Transcendental.Core.GeometricSeriesLocatedCut
 import QOU.Transcendental.MassTheory.BernoulliInvExpSeries
 import QOU.Transcendental.MassTheory.BlochDefectJetAssembly
+import QOU.Transcendental.Core.InvSquareRateLocatedCut
 import QOU.Transcendental.MassTheory.BlochDefectCalculus
 import QOU.Transcendental.MassTheory.BlochDefectCalculusInstance
 import QOU.Transcendental.MassTheory.GaussMassLatticeTheta
