@@ -47,3 +47,33 @@ The vanishing `τ(J)(z*) = 0` does not use positivity at all, so it holds on eit
 ## Files
 - Lean: `folio/quantum-observable-universe/lean/QOU/Confinement/QBetaChiralitySymmetricPoint.lean` — lean-direct (`-DautoImplicit=false -s 65536`) exit 0, no warnings; `#print axioms` on all five theorems: propext, Classical.choice, Quot.sound only (no sorryAx)
 - Probe: `computations/qbeta/qbeta_y3_symmetric_point_probe.py` (11/11; writes no witness)
+
+## Part 2: a derived input that breaks λ↔λ′ (owner chose "search for a chiral input", 07:23Z)
+
+Preregistration 2 (written before the probe): `/mnt/project-files/y3-symmetric-point/preregistration-chiral-input.md`.
+
+Literature and corpus: in a ribbon category handedness enters only through the twist θ_λ
+(Reshetikhin–Turaev); the corpus agrees (chiral-holonomy audit, PRs 10967/10992: planar q-6j is
+mirror-invariant). The content κ_λ is odd under transposition, so weights carrying q^κ break the symmetry.
+On H₃ the full twist Δ² = (σ₁σ₂)³ is central and acts by q^{2κ_λ} = (q⁶, 1, q⁻⁶).
+
+| candidate | τ(J) at proton pin | Q_β (order-zero E₀ / tower E₀) |
+|---|---|---|
+| needed | 0.8891 / 0.8804 | 0 % |
+| C1 Molien trace, y_λ = q^{−κ}dim_q(λ)/[3]! | −0.1040 = (q⁻³−q³)/([2][3]) | −111.7 % / −111.8 % |
+| C1 mirror (q^{+κ}) | +0.1040 | −88.3 % / −88.2 % |
+| C2 convention D × one full twist | 0.6565 = (q⁴+1)q⁶/((q⁴+1)q⁶+2q²) | −26.2 % / −25.4 % |
+| reference: convention D | 0.5054 | −43.2 % / −42.6 % |
+
+Both preregistered candidates miss, as predicted (probe `qbeta_y3_chiral_input_probe.py`, 7/7, exact sympy
+plus mpmath 40 dps). Scope (a).
+
+**Diagnostic only, not admissible.** Taking the twist power m as free, τ(J) rises through 0.656 (m=1),
+0.781 (m=2), 0.870 (m=3, −2.2 %), 0.926 (m=4, +4.1 %); the exact hit is m = 3.291, not an integer.
+Before preregistering I had estimated m ≈ 3.3 by hand; that is disclosed in the preregistration. m = 3 is
+**not** proposed: nothing derived fixes the number of full twists, and choosing it because it lands near the
+target is selection against the target. Recorded so no later agent "discovers" m = 3 and wires it.
+
+What would make the twist route a derivation: a reason, from the decay construction itself, for the
+framing of the decay channel (a definite number of full twists). None is on record. Lean: none added in
+part 2 (the two closed forms are one-line algebra, checked exactly in sympy).
