@@ -883,6 +883,10 @@ import HeckeTemperleyLieb.PiBlockSeparation
 import BraidKnotOctonion.HeckeProductSurjective
 import BraidKnotOctonion.HeckeWedderburnGeneral
 import BraidKnotOctonion.OcneanuMarkovTraceEveryZ
+-- qou-alds: Ocneanu weights coherent on the whole Young graph (C_q = 0); level-n trace binding.
+import QOU.MassTheory.OcneanuCoherentTower
+import QOU.MassTheory.OcneanuCoherentTowerBounds
+import QOU.Transcendental.MassTheory.OcneanuCoherentTowerReal
 import BraidKnotOctonion.OcneanuTraceFaithful
 import BraidKnotOctonion.SpinSectorMeasure
 import BraidKnotOctonion.HeckeSemisimpleGeneral
