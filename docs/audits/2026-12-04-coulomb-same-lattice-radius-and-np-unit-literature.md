@@ -115,3 +115,35 @@ Classical.choice, Quot.sound (no `sorryAx`):
 
 This proves the counting behind ×2, nothing more. That the n − p strong part *is* a two-body term
 stays a Reading; no class and no row are added.
+
+## 6. The 0p orbital sits inside the 0s one at every q > 1 (closed form, Lean)
+
+**Literature first.** The Hahn–Exton q-Bessel orbital `J_ν(p^k; p²)` on the Jackson lattice
+`x_k = p^k` (`p = 1/q`) is orthonormal with weight `p^{2k}` (Koornwinder–Swarttouw 1992,
+`koornwinderswarttouw1992`). It also satisfies the three-term q-difference equation
+
+`x_k² J(k) = (1 + p^{2ν}) J(k) − p^ν (J(k−1) + J(k+1))`
+
+(Hahn–Exton; the lattice form was checked here, residual below 1e-36 at four q values).
+
+**Result.** Multiply the recurrence by `p^{2k} J(k)` and sum. The cross terms vanish by
+orthogonality, so the mean square radius is the diagonal coefficient:
+
+`⟨x²⟩_ν = 1 + p^{2ν}`.
+
+So `ρ_p/ρ_s = √((1 + p³)/(1 + p))`, which is below 1 for every `0 < p < 1`. At q₀ it is
+0.954325, matching the law-S probe (§1) to its printed digits. An index shift `n` multiplies
+the ratio by exactly `q^n`, so only `n_p ≥ 1` can place the 0p orbital outside the 0s one.
+
+**Status.**
+- Lean, sorry-free: `QOU/Nuclear/LatticeOrbitalMoment.lean`. It contains:
+  - `second_moment`, the general lemma: normalisation, orthogonality to both neighbours and the recurrence together give `⟨x²⟩ = a`;
+  - `rms_ratio_p_over_s_lt_one`;
+  - `p_orbital_inside_s`.
+
+  The inputs are carried as hypotheses in the structure `LatticeOrbital`: the literature orthogonality and the q-difference equation. They are not proved in Lean. Axioms: propext, Classical.choice, Quot.sound.
+- Numerical check: `lattice_orbital_moment_check.py` (PASS at q₀, 1.5, 2, 3).
+- Scope (b) for law S with `n_p = 0`. The invariant is the moment identity, so the "0p outside 0s" rule that §3 leaves open cannot come from the shared lattice without a shift. It is not a matter of tuning.
+- **Preregistration P1** (ρ_p/ρ_s > 1) is now a theorem-level miss.
+- **Preregistration P4** held exactly in substance: a shift moves the radius by `q₀^{±1}`, measured 1.10998. The probe's check line printed MISSED because it multiplied the ratio by q₀ instead of comparing to it. That is a defect in the check, not in the prediction. The result file is left as recorded.
+- No ACCURACY.md row changes.
