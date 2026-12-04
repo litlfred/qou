@@ -502,6 +502,9 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 | [`computations/scorecard-epistemic-status.witness.json`](computations/scorecard-epistemic-status.witness.json) | `7e068eece671` | `allPassed: true` | §2, §3.1a, §3.2a, §3.3a, §3.4a, §3.7a–c (row labels) |
 | [`computations/mtower-colour-fidelity.witness.json`](computations/mtower-colour-fidelity.witness.json) | `f97ed2ea98d5` | `allPassed: true` | §3.2a (derived colour-fidelity tower, provisional) |
 | [`computations/binding-qhamiltonian-rotational-scale.witness.json`](computations/binding-qhamiltonian-rotational-scale.witness.json) | `95d502c5f594` | `allPassed: true` | §3.2a (deuteron on the counit skein, conditional) |
+| [`computations/gg-hadron-datum-table.witness.json`](computations/gg-hadron-datum-table.witness.json) | `285fc1a5f20f` | `allPassed: true` | §3.2a (ruled trace-pipeline A=2..4 K_A rows) |
+| [`computations/scorecard-epistemic-status.witness.json`](computations/scorecard-epistemic-status.witness.json) | `31667aaa26e5` | `allPassed: true` | §2, §3.1a, §3.2a, §3.3a, §3.4a, §3.7a–c (row labels) |
+| [`computations/mtower-colour-fidelity.witness.json`](computations/mtower-colour-fidelity.witness.json) | `d1a662964b1d` | `allPassed: true` | §3.2a (derived colour-fidelity tower, provisional) |
 | [`computations/mtower-diagnostics.witness.json`](computations/mtower-diagnostics.witness.json) | `d4d5854e5874` | `allPassed: true` | §3.2a diagnostic routes (unscored) |
 | [`computations/obs/collision_and_network_predictions_scorecard.witness.json`](computations/obs/collision_and_network_predictions_scorecard.witness.json) | `f31c5fc8cc49` | `allPassed: true` | §2, §3.7a–c |
 | [`computations/probes/high-energy-folding-rebound.witness.json`](computations/probes/high-energy-folding-rebound.witness.json) | `7f8d4f4ca330` | `allPassed: true` | §2, §3.7b |
