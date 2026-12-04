@@ -86,6 +86,13 @@ is Bring's genus-4 curve (genus `≥ 4` for every `S₅`-surface is corpus `S5Ma
 
 ## Open
 
-- Wire `bring_index_two_subgroup` into the von Dyck groups: the hom `Δ(2,5,5) → Δ(2,4,5)`,
-  `a ↦ y², b ↦ yx`, onto the kernel of the parity (the abstract lemmas are already group-generic).
-- No content block was changed, so no KG node changes in this PR.
+- ~~Wire `bring_index_two_subgroup` into the von Dyck groups.~~ Done (§5 of the Lean file, Dec 4):
+  `triIota : Δ(2,5,5) →* Δ(2,4,5)`, `x ↦ y²`, `y ↦ yx`, has range exactly `ker` of the parity
+  (`triIota_range`), index 2 (`triIota_range_index`); the parity is the pulled-back sign of `S₅`
+  (`sign_comp_triToS5`); `Δ(2,5,5)` maps onto `A₅` (`triIota_to_A5`). Triangle groups are defined
+  in the file as Mathlib `PresentedGroup`s, so it stays Mathlib-only; the corpus `VonDyckGroup` of
+  `HurwitzBoundAndTriangleGroups.lean` is the same presentation.
+- Not proved: injectivity of `ι` (that `Δ(2,5,5)` *is* the kernel, not just maps onto it). For
+  the infinite hyperbolic groups this is the Reidemeister–Schreier presentation of the kernel
+  (Singerman 1972); it needs the kernel presentation, not formalised here.
+- No content block was changed, so no KG node changes.
