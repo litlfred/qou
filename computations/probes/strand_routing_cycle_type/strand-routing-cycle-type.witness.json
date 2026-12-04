@@ -158,17 +158,23 @@
       "A4_L7_m8_c2": {
         "merges=8 type=(5, 4, 2) pass=False": 322
       },
+      "A5_L5_m8_c2": {
+        "merges=8 type=(5, 4, 2) pass=False": 16
+      },
+      "A5_L5_m8_c3": {
+        "merges=8 type=(4, 3, 3, 2) pass=False": 16
+      },
       "A4_L<=4_passing": {
         "merges=4 type=(3, 2, 2)": 12
       }
     }
   },
   "scriptFile": "strand_routing_cycle_type_probe.py",
-  "scriptHash": "2ef7430d6b92",
-  "scriptCommitSha": "d55380ba231132f0a83f42773ed298b45f841070",
-  "commitSha": "9eb4e2f81f2aa22f43f8ba00f34c1c1de9899691",
+  "scriptHash": "d3e8fea9e931",
+  "scriptCommitSha": "29015692223836d43ccc55dbaa86a79fb4ce83f1",
+  "commitSha": "29015692223836d43ccc55dbaa86a79fb4ce83f1",
   "engine": "python",
-  "computedAt": "2026-12-04T18:53:57.525583+00:00",
+  "computedAt": "2026-12-04T19:49:46.590105+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
