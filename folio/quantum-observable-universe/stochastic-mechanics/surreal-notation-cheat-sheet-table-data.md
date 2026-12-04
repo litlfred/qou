@@ -8,5 +8,5 @@
 | $\mathrm{ord}_\omega\,x$ | The **$\omega$-adic order** — leading exponent of $x$ in Conway normal form. Direct surreal analogue of $\mathrm{ord}_p$ in $p$-adic analysis. Used to grade $\mathcal{H}_q$ and to formulate Goncharov-period-depth identifications. |
 | $\{L \mid R\}$ | Conway's **simplest-form construction**: a surreal whose left set is $L$ and right set is $R$. Birthday-graded; the surreal's complexity is the minimum number of construction steps from $\{\,\mid\,\} = 0$. |
 | $b(x)$ | **Birthday** of a surreal $x$ — the ordinal at which $x$ first appears in the Conway construction. $b(0) = 0$, $b(1) = b(-1) = 1$, $b(\omega) = \omega$, $b(\varepsilon) = \omega$. |
-| $a \sim b$ | $a$ and $b$ have the **same standard part** — i.e. $a - b$ is infinitesimal (or zero). Used in Millennium-bound statements: the surreal bound holds **up to a $1 + \varepsilon$ multiplier**, which collapses to equality under $\mathrm{st}$. |
+| $a \sim b$ | $a$ and $b$ have the **same standard part** — i.e. $a - b$ is infinitesimal (or zero). Used in surreal-bound statements: the surreal bound holds **up to a $1 + \varepsilon$ multiplier**, which collapses to equality under $\mathrm{st}$. |
 | $a \prec b$ | $a$ is **infinitesimal relative to** $b$, i.e. $|a/b|$ is infinitesimal. Conway's asymptotic-domination order. |
