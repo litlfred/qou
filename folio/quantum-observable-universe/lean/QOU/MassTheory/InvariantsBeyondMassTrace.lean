@@ -380,6 +380,50 @@ diquark `(2,0)` → 2. Only the meson and the baryon have triality zero. -/
 theorem triality_table : 3 ∣ (1 - 1 : ℕ) ∧ 3 ∣ (3 - 0 : ℕ) ∧ ¬ 3 ∣ (1 - 0 : ℕ) ∧
     ¬ 3 ∣ (2 - 0 : ℕ) := by decide
 
+/-- Weights of `sl₃` in coordinates `ℤ³` (modulo `(1,1,1)`); the fundamental `W` has the weights
+`e₀, e₁, e₂` and `W̄` has `−e₀, −e₁, −e₂`. Triality is the coordinate sum modulo 3, which is
+well defined on `ℤ³/(1,1,1)ℤ`. -/
+def triality (v : Fin 3 → ℤ) : ZMod 3 := ((v 0 + v 1 + v 2 : ℤ) : ZMod 3)
+
+def eW (i : Fin 3) : Fin 3 → ℤ := fun j => if i = j then 1 else 0
+
+theorem triality_add (u v : Fin 3 → ℤ) : triality (u + v) = triality u + triality v := by
+  simp only [triality, Pi.add_apply]; push_cast; ring
+
+theorem triality_W (i : Fin 3) : triality (eW i) = 1 := by fin_cases i <;> decide
+theorem triality_Wbar (i : Fin 3) : triality (-eW i) = -1 := by fin_cases i <;> decide
+
+/-- A weight of `W^{⊗a} ⊗ W̄^{⊗b}`: a choice of `a` fundamental weights and `b` dual weights. -/
+def tensorWeight (ups downs : List (Fin 3)) : Fin 3 → ℤ :=
+  (ups.map eW).sum - (downs.map eW).sum
+
+/-- **L8′ (triality of every weight).** Every weight of `W^{⊗a} ⊗ W̄^{⊗b}` has triality `a − b`. -/
+theorem triality_tensorWeight (ups downs : List (Fin 3)) :
+    triality (tensorWeight ups downs) = (ups.length : ZMod 3) - downs.length := by
+  have key : ∀ l : List (Fin 3), triality (l.map eW).sum = l.length := by
+    intro l
+    induction l with
+    | nil => decide
+    | cons i l ih =>
+      simp only [List.map_cons, List.sum_cons, List.length_cons, triality_add, ih, triality_W]
+      push_cast; ring
+  have hneg : ∀ v : Fin 3 → ℤ, triality (-v) = -triality v := by
+    intro v; simp only [triality, Pi.neg_apply]; push_cast; ring
+  rw [tensorWeight, sub_eq_add_neg, triality_add, hneg, key, key, sub_eq_add_neg]
+
+/-- **Colour singlets need triality zero.** A singlet is an invariant vector, so it has weight `0`
+(modulo `(1,1,1)`, i.e. triality `0`); hence `a ≡ b (mod 3)`. Mesons `(1,1)`, baryons `(3,0)`,
+tetraquarks `(2,2)` and pentaquarks `(4,1)` qualify; single quarks `(1,0)` and diquarks `(2,0)`
+do not. -/
+theorem singlet_weight_needs (ups downs : List (Fin 3))
+    (h0 : triality (tensorWeight ups downs) = 0) : (ups.length : ZMod 3) = downs.length := by
+  rw [triality_tensorWeight, sub_eq_zero] at h0; exact h0
+
+theorem exotic_table :
+    ((2 : ℕ) : ZMod 3) = ((2 : ℕ) : ZMod 3) ∧ ((4 : ℕ) : ZMod 3) = ((1 : ℕ) : ZMod 3) ∧
+      ((2 : ℕ) : ZMod 3) ≠ ((0 : ℕ) : ZMod 3) ∧ ((1 : ℕ) : ZMod 3) ≠ ((0 : ℕ) : ZMod 3) := by
+  decide
+
 end L8
 
 section L9

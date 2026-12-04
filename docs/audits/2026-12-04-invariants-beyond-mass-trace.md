@@ -339,3 +339,21 @@ that `N₁`, `N₂` and every `P` have only positive coefficients in `t = q − 
 "the mass" is the existing chart question (energy-scale bridge, U-1 = m_e/f). This result
 says only that the energy chart orders e < μ < τ everywhere. Whether the observed mass is read in
 this chart is Carl's call.
+
+## 13. Lead 5: triality as a weight statement (Lean L8′)
+
+L8 proved the centre form: if `ω` acts by `ω^{a−b}` and fixes a nonzero vector, then `3 ∣ a − b`.
+L8′ proves it at the level of weights, with no centre and no roots of unity. Take `sl₃` weights in
+`ℤ³/(1,1,1)ℤ` and let triality be the coordinate sum mod 3. Then **every** weight of
+`W^{⊗a} ⊗ W̄^{⊗b}` has triality `a − b` (`triality_tensorWeight`). A colour singlet has weight 0, so
+it needs `a ≡ b (mod 3)` (`singlet_weight_needs`).
+
+- Allowed: mesons (1,1), baryons (3,0), tetraquarks (2,2), pentaquarks (4,1).
+- Excluded: single quarks (1,0), diquarks (2,0).
+
+That is the algebraic content of colour confinement. The existence direction (an invariant exists
+when `3 ∣ a − b`, built from `ε` tensors and pairings) is classical and cited, not formalised.
+
+**Link to N30 and N31.** N30 reads a hadron's colour factor on its singlet channel. L8′ says that
+channel exists only at triality zero. In the mixed annular skein, the bidegree `(a,b)` of the N31
+label fixes the triality, so triality is a coordinate of the label.
