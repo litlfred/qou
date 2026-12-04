@@ -24,3 +24,11 @@ and the model m_N only.
 * **Q4 (Q_β⁻, 1009 set).** Reported, no prediction.
 
 No production change. Comparison values never fed back.
+
+## Addendum (written after Q1–Q4 ran, before Q5 ran): pairing-gap shape
+
+* **Q5.** Seniority in a degenerate shell gives Δ = G·Ω_F/2 (Racah 1943; single-j formula
+  E = −(G/4)(n−v)(2Ω−n−v+2)). With the corpus shells Ω_F = (N_F+1)(N_F+2)/2 ∝ A^{2/3} and a
+  contact force averaged over the nucleus, G ∝ 1/A, so Δ ∝ A^{−1/3}. The SEMF shape is A^{−1/2}.
+  Test: log–log slope of the residual's odd-centre Δ3 against A (A ≥ 20). Prediction: slope
+  between −0.40 and −0.25. This tests the **shape only**; the strength is not derived.
