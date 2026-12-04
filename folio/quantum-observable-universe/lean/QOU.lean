@@ -65,6 +65,8 @@ import QOU.Transcendental.Bridges.Periods.Catalan
 import QOU.Transcendental.Bridges.Periods.ClausenPiThird
 import QOU.Core.ExpStep
 import QOU.Transcendental.Bridges.Exponential.Exp
+import QOU.Core.ThetaStep
+import QOU.Transcendental.Bridges.Exponential.Theta
 import QOU.Core.OddPowerStep
 import QOU.Transcendental.Bridges.Periods.Log
 import QOU.Transcendental.Bridges.Periods.Arctan
