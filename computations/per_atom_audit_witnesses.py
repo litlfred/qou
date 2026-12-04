@@ -94,11 +94,11 @@ ATOM_AUDITS = [
      ["Same as 8Be — fix 4He propagates here"]),
     ("16O",  16, 8, 8, _NI.AME2020_B_O16_MEV_5DP, 134.3846, "Type 2 (α-cluster inheritance from 4He)",
      ["Same — fix 4He propagates here"]),
-    ("20Ne", 20, 10, 10, 160.64486, 174.0483, "Type 2 (α-cluster inheritance from 4He)",
+    ("20Ne", 20, 10, 10, _NI.AME2020_B_Ne20_MEV_5DP, 174.0483, "Type 2 (α-cluster inheritance from 4He)",
      ["Same — fix 4He propagates here"]),
-    ("24Mg", 24, 12, 12, 198.25690, 216.1389, "Type 2 (α-cluster accumulation)",
+    ("24Mg", 24, 12, 12, _NI.AME2020_B_Mg24_MEV_5DP, 216.1389, "Type 2 (α-cluster accumulation)",
      ["Same — fix 4He propagates here"]),
-    ("40Ca", 40, 20, 20, 342.05210, 408.7713, "Type 2 (α-cluster accumulation, largest)",
+    ("40Ca", 40, 20, 20, _NI.AME2020_B_Ca40_MEV_5DP, 408.7713, "Type 2 (α-cluster accumulation, largest)",
      ["Same — fix 4He propagates here"]),
 ]
 

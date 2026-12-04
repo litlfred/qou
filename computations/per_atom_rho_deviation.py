@@ -89,11 +89,11 @@ KNOT_VOL = {
 # AME2020 light-atom data
 AME = {
     # sym  -> (knot, rho_struct, A, B_AME)
-    "2H":  ("6_2",     1, 2,  2.22456612),
-    "3H":  ("8_11",    2, 3,  8.4817984),
-    "3He": ("L6a4",    2, 3,  7.7180375),
+    "2H":  ("6_2",     1, 2,  _NI.AME2020_B_H2_MEV_8DP_ALT2),
+    "3H":  ("8_11",    2, 3,  _NI.AME2020_B_H3_MEV_7DP_ALT2),
+    "3He": ("L6a4",    2, 3,  _NI.AME2020_B_He3_MEV_7DP),
     # ⁴He uses 4·8G (magic-A); list separately for direct comparison.
-    "4He": ("L6a4_x4", 2, 4, 28.2956912),
+    "4He": ("L6a4_x4", 2, 4, _NI.AME2020_B_He4_MEV_7DP_ALT2),
 }
 
 
@@ -290,9 +290,9 @@ def main() -> int:
         ("8Be",   2,  1,  _NI.AME2020_B_Be8_MEV_5DP),
         ("12C",   3,  3,  _NI.AME2020_B_C12_MEV_5DP_ALT2),
         ("16O",   4,  6, _NI.AME2020_B_O16_MEV_5DP),
-        ("20Ne",  5, 10, 160.64486),
-        ("24Mg",  6, 15, 198.25690),
-        ("40Ca", 10, 45, 342.05212),
+        ("20Ne",  5, 10, _NI.AME2020_B_Ne20_MEV_5DP),
+        ("24Mg",  6, 15, _NI.AME2020_B_Mg24_MEV_5DP),
+        ("40Ca", 10, 45, _NI.AME2020_B_Ca40_MEV_5DP_ALT2),
     ]
     propagation_rows = []
     print(f"  B(⁴He)_corr = {B_4He_corr:.6f} MeV  (was 29.9557; AME 28.2957)")

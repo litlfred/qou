@@ -21,6 +21,9 @@ Run from repo root:
 Output:
     computations/level1-qvalues.witness.json
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
@@ -68,7 +71,7 @@ nuclei = [
     {"name": "⁶⁰Co",  "p": 27, "n": 33, "Q_exp_MeV": 0.318},
     {"name": "⁹⁰Sr",  "p": 38, "n": 52, "Q_exp_MeV": 0.546},
     {"name": "¹³⁷Cs", "p": 55, "n": 82, "Q_exp_MeV": 0.514},
-    {"name": "²¹⁰Bi", "p": 83, "n": 127,"Q_exp_MeV": 1.163},
+    {"name": "²¹⁰Bi", "p": 83, "n": 127,"Q_exp_MeV": _NI.Q_BI210_MEV},
 ]
 
 # ── Engine ───────────────────────────────────────────────────────

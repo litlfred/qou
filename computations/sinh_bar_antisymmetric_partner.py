@@ -285,7 +285,7 @@ def main() -> int:
         "Q_Z_over_Q_H": Q_Z / Q_H,
         "Q_W_over_Q_H": Q_W / Q_H,
         "comparison_P_W_over_P_Z": ew_q[0]["P_m_at_q0"] / ew_q[1]["P_m_at_q0"],
-        "comparison_SM_cos_theta_W": 80.379 / _NI.M_Z_GEV_PDG2024,
+        "comparison_SM_cos_theta_W": _NI.M_W_GEV_PDG2020 / _NI.M_Z_GEV_PDG2024,
     }
     print(f"  Q_W / Q_Z = sinh(5η) / sinh(7η) = {Q_ratios['Q_W_over_Q_Z']:.6f}")
     print(f"  Q_Z / Q_H = sinh(7η) / sinh(9η) = {Q_ratios['Q_Z_over_Q_H']:.6f}")

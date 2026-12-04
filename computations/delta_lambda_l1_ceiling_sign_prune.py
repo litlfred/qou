@@ -124,7 +124,7 @@ ISOTOPES = {
     "D":   ("atom-chi-rust-d.witness.json",   "6",  _NI.AME2020_B_H2_MEV_6DP, 1, 1, 2),
     "T":   ("atom-chi-rust-t.witness.json",   "9",  _NI.AME2020_B_H3_MEV_6DP, 1, 2, 3),
     "3He": ("atom-chi-rust-3he.witness.json", "9",  _NI.AME2020_B_He3_MEV_6DP, 2, 1, 3),
-    "4He": ("atom-chi-rust-4he.witness.json", "12", 28.295673, 2, 2, 4),
+    "4He": ("atom-chi-rust-4he.witness.json", "12", _NI.AME2020_B_He4_MEV_6DP, 2, 2, 4),
 }
 
 

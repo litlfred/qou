@@ -44,7 +44,7 @@ import re
 import sys
 
 Q_PROTON = _NI.Q0_PROTON_PIN_16DP
-Q_MUON = 1.1099785955541805
+Q_MUON = _NI.Q0_MUON_PIN_CODATA2018
 
 # Canonical 50-dps muon q0, DERIVED not typed: `q_muon_at(60)` from CODATA
 # m_mu/m_e = 206.7682830 and Vol(4_1) = 2*Cl_2(pi/3) reproduces exactly this.

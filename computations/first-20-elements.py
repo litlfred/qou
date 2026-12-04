@@ -41,26 +41,26 @@ m_e = M_E_MEV                             # electron (CODATA 2022)
 
 # (Z, N, symbol, name, B/A in MeV from AME2020, observed atomic mass MeV)
 elements = [
-    ( 1,  0, "H-1",   "Hydrogen",     0.0000,    938.783),
+    ( 1,  0, "H-1",   "Hydrogen",     0.0000,    _NI.AME2020_ATOMIC_MASS_H1_MEV),
     ( 2,  2, "He-4",  "Helium",       _NI.AME2020_BA_He4_MEV_4DP,   float(M_HE4_ATOMIC_MEV_VALIDATION)),
     ( 3,  4, "Li-7",  "Lithium",      _NI.AME2020_BA_Li7_MEV_4DP,   _NI.AME2020_ATOMIC_MASS_Li7_MEV_3DP),
     ( 4,  5, "Be-9",  "Beryllium",    _NI.AME2020_BA_Be9_MEV_4DP,   _NI.AME2020_ATOMIC_MASS_Be9_MEV),
     ( 5,  6, "B-11",  "Boron",        _NI.AME2020_BA_B11_MEV_4DP,  _NI.AME2020_NUCLEAR_MASS_B11_MEV),
-    ( 6,  6, "C-12",  "Carbon",       _NI.AME2020_BA_C12_MEV,  float(M_C12_ATOMIC_MEV_VALIDATION)),
+    ( 6,  6, "C-12",  "Carbon",       _NI.AME2020_BA_C12_MEV_4DP,  float(M_C12_ATOMIC_MEV_VALIDATION)),
     ( 7,  7, "N-14",  "Nitrogen",     _NI.AME2020_BA_N14_MEV,  _NI.AME2020_ATOMIC_MASS_N14_MEV),
     ( 8,  8, "O-16",  "Oxygen",       _NI.AME2020_BA_O16_MEV,  _NI.AME2020_ATOMIC_MASS_O16_MEV),
     ( 9, 10, "F-19",  "Fluorine",     _NI.AME2020_BA_F19_MEV,  _NI.AME2020_NUCLEAR_MASS_F19_MEV),
-    (10, 10, "Ne-20", "Neon",         _NI.AME2020_BA_Ne20_MEV,  _NI.AME2020_ATOMIC_MASS_Ne20_MEV),
-    (11, 12, "Na-23", "Sodium",       _NI.AME2020_BA_Na23_MEV,  _NI.AME2020_ATOMIC_MASS_Na23_MEV),
-    (12, 12, "Mg-24", "Magnesium",    _NI.AME2020_BA_Mg24_MEV,  _NI.AME2020_ATOMIC_MASS_Mg24_MEV),
+    (10, 10, "Ne-20", "Neon",         _NI.AME2020_BA_Ne20_MEV,  _NI.AME2020_ATOMIC_MASS_Ne20_MEV_3DP_ALT2),
+    (11, 12, "Na-23", "Sodium",       _NI.AME2020_BA_Na23_MEV,  _NI.AME2020_ATOMIC_MASS_Na23_MEV_3DP_ALT2),
+    (12, 12, "Mg-24", "Magnesium",    _NI.AME2020_BA_Mg24_MEV,  _NI.AME2020_ATOMIC_MASS_Mg24_MEV_3DP_ALT2),
     (13, 14, "Al-27", "Aluminium",    _NI.AME2020_BA_Al27_MEV,  25132.892),
-    (14, 14, "Si-28", "Silicon",      _NI.AME2020_BA_Si28_MEV,  26060.349),
-    (15, 16, "P-31",  "Phosphorus",   _NI.AME2020_BA_P31_MEV,  28851.883),
+    (14, 14, "Si-28", "Silicon",      _NI.AME2020_BA_Si28_MEV,  _NI.AME2020_ATOMIC_MASS_Si28_MEV_3DP_ALT2),
+    (15, 16, "P-31",  "Phosphorus",   _NI.AME2020_BA_P31_MEV,  _NI.AME2020_ATOMIC_MASS_P31_MEV_3DP_ALT2),
     (16, 16, "S-32",  "Sulfur",       _NI.AME2020_BA_S32_MEV,  29789.154),
     (17, 18, "Cl-35", "Chlorine",     _NI.AME2020_BA_Cl35_MEV,  32573.454),
-    (18, 22, "Ar-40", "Argon",        _NI.AME2020_BA_Ar40_MEV,  37224.720),
+    (18, 22, "Ar-40", "Argon",        _NI.AME2020_BA_Ar40_MEV,  _NI.AME2020_ATOMIC_MASS_Ar40_MEV_3DP_ALT2),
     (19, 20, "K-39",  "Potassium",    _NI.AME2020_BA_K39_MEV,  _NI.AME2020_ATOMIC_MASS_K39_MEV),
-    (20, 20, "Ca-40", "Calcium",      _NI.AME2020_BA_Ca40_MEV,  37224.924),
+    (20, 20, "Ca-40", "Calcium",      _NI.AME2020_BA_Ca40_MEV_4DP,  _NI.AME2020_ATOMIC_MASS_Ca40_MEV_3DP_ALT2),
 ]
 
 print()

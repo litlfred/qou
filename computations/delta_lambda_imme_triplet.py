@@ -52,10 +52,10 @@ from qou_substrate.constants import q_at  # noqa: E402
 
 # (name, Z, N, B_AME[MeV])  per isobaric triplet, ordered T₃ = -1, 0, +1.
 TRIPLETS = {
-    6: [("6He", 2, 4, _NI.AME2020_B_He6_MEV), ("6Li", 3, 3, 31.9946), ("6Be", 4, 2, 26.9241)],
-    8: [("8Li", 3, 5, 41.2770), ("8Be", 4, 4, _NI.AME2020_B_Be8_MEV_4DP), ("8B", 5, 3, _NI.AME2020_B_B8_MEV)],
-    10: [("10Be", 4, 6, 64.9771), ("10B", 5, 5, _NI.AME2020_B_B10_MEV_4DP), ("10C", 6, 4, 60.3210)],
-    12: [("12B", 5, 7, _NI.AME2020_B_B12_MEV), ("12C", 6, 6, _NI.AME2020_B_C12_MEV_4DP_ALT2), ("12N", 7, 5, 74.0410)],
+    6: [("6He", 2, 4, _NI.AME2020_B_He6_MEV_4DP), ("6Li", 3, 3, _NI.AME2020_B_Li6_MEV_4DP_ALT2), ("6Be", 4, 2, _NI.AME2020_B_Be6_MEV_4DP)],
+    8: [("8Li", 3, 5, _NI.AME2020_B_Li8_MEV), ("8Be", 4, 4, _NI.AME2020_B_Be8_MEV_4DP), ("8B", 5, 3, _NI.AME2020_B_B8_MEV)],
+    10: [("10Be", 4, 6, _NI.AME2020_B_Be10_MEV_4DP), ("10B", 5, 5, _NI.AME2020_B_B10_MEV_4DP), ("10C", 6, 4, _NI.AME2020_B_C10_MEV)],
+    12: [("12B", 5, 7, _NI.AME2020_B_B12_MEV), ("12C", 6, 6, _NI.AME2020_B_C12_MEV_4DP_ALT2), ("12N", 7, 5, _NI.AME2020_B_N12_MEV)],
 }
 
 # SAME-T correction: the T₃=0 GROUND state is T=0; its T=1 isobaric-analog state

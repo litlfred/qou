@@ -25,7 +25,7 @@ def delta_n(n):
 PHI = delta_n(1)
 DELTA_SILVER = delta_n(2)
 DELTA_BRONZE = delta_n(3)
-Q0 = 1.1099785955541805
+Q0 = _NI.Q0_MUON_PIN_CODATA2018
 
 
 def q_int(k, q):
