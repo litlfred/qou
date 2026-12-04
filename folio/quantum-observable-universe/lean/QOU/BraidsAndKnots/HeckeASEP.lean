@@ -19,7 +19,7 @@ acting on columns. It is `q` on `00` and `11`, and on the one-particle block it 
 
   `σ e₀₁ = (q − q⁻¹) e₀₁ + q⁻¹ e₁₀`,   `σ e₁₀ = q e₀₁`.
 
-Results, all over a generic field `K` (§7c), with `q ≠ 0`:
+Results, all over any commutative ring `K` (§7c), with `q : Kˣ` and `/` read as `Ring.inverse`:
 
 1. `asepSigma_hecke`: `σ² = (q − q⁻¹)σ + 1`, the corpus Hecke quadratic.
 2. `asepSigma_colSum`: each column sums to `q`, so `σ/q` conserves probability.
