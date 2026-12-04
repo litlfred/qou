@@ -7,6 +7,7 @@ import Leitner2005.Thesis.Basic
 import Leitner2005.Thesis.DistFiltration
 import Leitner2005.Thesis.DistMultBasis
 import Leitner2005.Thesis.DistPresentation
+import Leitner2005.Thesis.DistProduct
 import Leitner2005.Thesis.Errata
 import Leitner2005.Thesis.ErrataFormalGroupLaw
 import Leitner2005.Thesis.FormalGroups
@@ -43,6 +44,8 @@ Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the prep
 * `Thesis.DistFiltration` (imports `QOU`): `Dist(G)` is a filtered algebra; Rem. 4.2.10;
   (5.1.1.1.2);
 * `Thesis.DistMultBasis` (imports `QOU`): the multiplicative basis of `Dist(G)` (Prop. 5.1.3);
+* `Thesis.DistProduct` (imports `QOU`): `δ_I δ_J = δ_{I+J}` for products of one-dimensional laws
+  (Lemma 6.2.11);
 * `Thesis.Pending`: Prop. 2.2.5, statement formalized, proof pending (`sorry`);
 * `Thesis.DistPresentation`, `Thesis.FormalGroups` (import `QOU`): the presentation of `Dist(G)`
   (Prop. 5.2.2) and the integration theorem (Prop. 6.2.13).
