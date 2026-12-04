@@ -52,6 +52,8 @@ Tiers as in `docs/sm-eightfold-derivation-cheat-sheet.md` §2.
 | Two flavours give only the `Δ` quartet; `Σ*, Ξ*, Ω⁻` need `s` | `isospin_symCube_weights_perm_delta`, `strange_decuplet_members_carry_s` (new) | standard |
 | First-order GMO for the general spurion operator on `End W` | `firstOrder_gmo_adjoint` (new) | standard |
 | Second-order spurion defect `−2ε(t − t_s)²` | `secondOrder_gmo_defect` (new) | standard (shape only) |
+| q-deformed GMO, `Σ⁰ − Λ`, `Ξ − N` of the weighted Murphy operator, both time orientations, closed forms | `MurphyOctetQDeformedGmo` (new): `gmo_isospin_symmetric`, `gmo_isospin_symmetric_rev`, `sigma0_minus_lambda(_rev)`, `xi_minus_n(_rev)`, `gmo_at_one` | derived (fixed operator; order deg-lex `u<d<s`) |
+| One orientation bit `χ` decides both signs; `GMO > 0 ↔ Λ > Σ⁰` | `signs_of_orientation`, `gmo_sign_iff_lambda_above_sigma0` (new) | derived |
 | GMO / decuplet equal spacing hold for any first-order ansatz | `GellMannOkuboIdentity`, `DecupletEqualSpacing` | proved-neg as targets |
 | Second-order GMO under-determined (2 equations, 3 unknowns) | `GellMannOkuboSecondOrder` | proved-neg |
 | `Λ`, `Σ⁰` share weight `(0,0)`; no weight function separates them | `OctetWeightDegeneracy` | standard |
@@ -77,8 +79,7 @@ Tiers as in `docs/sm-eightfold-derivation-cheat-sheet.md` §2.
 |---|---|---|
 | Framework-native `W` (gerbe route) | `qou-y7vg`, `qou-8pl3` | decide whether `Out(SU(3)) = ℤ/2` obstructs every gerbe route |
 | Flavour `SU(3)` = colour `SU(3)`? | `qou-cb3r` | none cheap; no object-level gate separates them (#5819) |
-| q-deformed operator GMO in Lean (octet ⋅ isospin projectors of the weighted Murphy operator) | new bean (this PR) | restrict to the `uud` (3-dim) and `uds` (6-dim) weight blocks; probe `computations/flavour_strange_strand/octet_gmo_operator_probe.py` |
-| Flavour order `u < d < s` (sets the q-GMO sign) | — (audit 2026-11-21 §4) | open, no route |
+| Time orientation `χ` of the Murphy mass operator (one bit; decides both signs, §5) | `qou-s9zb` | owner 2026-12-04: record both, adopt neither; derive `χ` |
 | GMO deviation ≈ 6 % | `qou-8pl2` | needs a derived second-order coefficient `ε`; currently none |
 | Strangeness / charm as knot charges | `qou-yw3v`, `qou-n6ls`, `qou-10zv`, `qou-wyy9` | blocked on a framework-native `W` |
 | `rank Sp(2m) = m`, connected reductive (T3, T4) | `qou-atsd-t3`, `qou-atsd-t4` | Mathlib maximal-torus theory (multi-session) |
@@ -108,3 +109,34 @@ Tiers as in `docs/sm-eightfold-derivation-cheat-sheet.md` §2.
 No content block, axiom or definition is changed. `prop:borromean-decuplet` still points
 its `lean.ref` at `RowCapObstruction`; repointing it to the new file is a content change
 left for the owner's card.
+
+## 5. The sign of ε: deg-lex and time orientation (owner question 2026-12-04)
+
+Owner: *"but nothing fixes the sign of ε yet. --> dlex/time?"*. In the weighted Murphy
+operator the second-order coefficient is not free: the flavour order and the time
+orientation fix it. Exact closed forms (`MurphyOctetQDeformedGmo.lean`), ratios to `Ξ − N`
+at the proton pin `q₀` (data for comparison only):
+
+| order | orientation | GMO/(Ξ − N) | (Σ⁰ − Λ)/(Ξ − N) |
+|---|---|---|---|
+| `u<d<s` (deg-lex) | forward `σ` | +0.0185 | −0.098 |
+| `u<d<s` (deg-lex) | reversed `σ⁻¹` | −0.0172 | +0.108 |
+| `s<u<d` | forward | −0.0184 | −0.098 |
+| `s<u<d` | reversed | +0.0174 | +0.109 |
+| data (PDG) | | −0.068 | +0.203 |
+
+The order flips only the GMO sign; the orientation flips both. With deg-lex fixed, one bit
+`χ` decides both signs and locks them (`GMO > 0 ↔ Λ > Σ⁰`). Owner card 2026-12-04:
+*"Record both, adopt neither"*: both are theorems; the reversed one has both data signs, with
+magnitudes ≈ 4× (GMO) and 2× (Σ⁰ − Λ) short. Orders with `s` between `u` and `d` need the
+non-simple-root `U_q(sl₃)` coproduct and were not run.
+
+## 6. N = 3: the next attack
+
+The axiom datum `W` is the ruled position. The only framework-native 3-dimensional space
+in sight is the multiplicity space of spin 1 in `V^{⊗4}` (the `(3,1)` block of TL₄, size 3),
+whose commutant unit group contains `U(3)` (`conj:sm-gauge-truncation`, 2026-12-01 ruling).
+It is already read as the gluon block (colour). Reading flavour as a commutant (global)
+symmetry on such multiplicity spaces is a lead, not a derivation: it is not an object of
+the category, and identifying it with the flavour `W` would merge flavour and colour, which
+needs the owner's tap.
