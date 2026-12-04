@@ -297,3 +297,12 @@ W ↦ (q²−q+1)(q²+q+1)(q²⁴+q¹⁸−q¹⁴+q¹²−q⁸+2q⁶−q²+1)/q�
 Z ↦ (q²−q+1)(q²+q+1)(q³⁶+q³⁰−q²⁶+q²⁴−q²⁰+q¹⁸−q¹⁴+q¹²+q¹⁰−q⁸+q⁶−q²+1)/q⁶⁰;
 Z with V ⊗ V*: (q²+1)²(q³⁶−q³⁴+2q³²−2q³⁰+3q²⁸−4q²⁶+5q²⁴−4q²²+6q²⁰−6q¹⁸+6q¹⁶−6q¹⁴+6q¹²−5q¹⁰+5q⁸−4q⁶+3q⁴−2q²+1)/q⁶⁰.
 V ⊗ V* versus V₂ alone is a further choice inside the boson label.
+
+### Wired (owner card "Wire as a named conditional", 2026-12-04 ~16:31Z)
+
+Block `def:labelled-mass-trace` beside def:mass-identity; named choice N30 (colour-singlet
+channel rule); Lean `QOU/MassTheory/LabelledMassTrace.lean`, conjecture class
+`ColourSingletChannelRule`, sorry-free given the class: `labelledMass_colourless`,
+`proton_colour_factor_one`, `meson_colour_factor_ne_one`. No scored row uses the labelled mass
+yet, so no row is Conditional and q₀ does not move. Ratchet: U-mes (qou-wp3y) moves from open to
+"conditional on N30"; the named-choice count rises by one (N30), by the owner's card.
