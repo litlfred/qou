@@ -424,6 +424,7 @@ import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
 import QOU.BraidsAndKnots.RationalAssociator.KZTowerLowLevels
 import QOU.BraidsAndKnots.NonResonantInt
 import QOU.Transcendental.BraidsAndKnots.SmallHbar
+import QOU.BraidsAndKnots.ZigZagAlgebra
 import QOU.Transcendental.BraidsAndKnots.ZigZag
 import BraidKnotOctonion.CuspShapeBarParity
 import BraidKnotOctonion.FigureEightDeformedMeridianWinding
