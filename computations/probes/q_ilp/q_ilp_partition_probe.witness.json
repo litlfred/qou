@@ -412,5 +412,7 @@
   0,
   2
  ],
- "seconds": 51.5
+ "seconds": 39.0,
+ "q0Anchor": "proton",
+ "q0AnchorReason": "feasibility and weights at photon_pair_chain_hadic_probe.Q0, built from q_parameter.Q_50_DIGIT_STR (proton pin)"
 }

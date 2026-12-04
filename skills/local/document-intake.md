@@ -436,6 +436,27 @@ or not), an issue, a chat request. The platform rule is
    A result the source proves elsewhere names the external work, which gets
    its own ingest request.
 
+## Usefulness report (owner 2026-12-04)
+
+Owner, 2026-12-04: "ingestion agent should report back when part of research project - was
+anything useful". Every ingest done for a research project ends with a **usefulness report**,
+sent to the project (the coordinator, which posts it in the project chat) and written into the
+PR's audit doc (`docs/audits/<date>-<topic>-intake.md`). Per paper, one short entry:
+
+1. **Verdict**: useful now, useful later, or not useful. Say "not useful" plainly; a list that
+   finds every paper useful is not a report.
+2. **What it proved or unblocked**: the Lean declarations and PRs it produced, the named `Prop`
+   or hypothesis it discharged, or the derivation step it supplies. "Recorded only" if nothing.
+3. **Which open gaps and threads it helps**: name the gap (bean, register row, named `Prop`) and
+   the thread, and send that thread a message with what it can use.
+4. **Impact**: one line. Does it close a gap, narrow one, or only give literature support?
+   Name any result that would need a measured value or an analytic input that cannot enter a
+   formal proof, and leave it out of the proofs.
+
+Lead with the papers that changed something. Group the papers that changed nothing in one line
+at the end. Check the open threads (`list_threads`) and the open gaps (register, beans) before
+writing, not only the thread that asked for the ingest.
+
 ## Integration with Other Skills
 
 | Skill | Integration point |
@@ -473,3 +494,4 @@ Before marking intake complete:
 - [ ] Cross-references mapped to `uses[]`
 - [ ] `intake.json` stage set to `generated`
 - [ ] Content validation passes (`content_validate`)
+- [ ] Research-project ingest: usefulness report sent to the project and written in the audit doc (§Usefulness report)

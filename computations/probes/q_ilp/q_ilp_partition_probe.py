@@ -182,6 +182,8 @@ def main() -> int:
         "Z_times_q^cmax_coeffs_desc_cost": coeffs,
         "seconds": round(time.time() - t0, 1),
     }
+    out["q0Anchor"] = "proton"
+    out["q0AnchorReason"] = "feasibility and weights at photon_pair_chain_hadic_probe.Q0, built from q_parameter.Q_50_DIGIT_STR (proton pin)"
     print(json.dumps(out, indent=1))
     (_HERE / "q_ilp_partition_probe.witness.json").write_text(json.dumps(out, indent=1) + "\n")
     assert P1
