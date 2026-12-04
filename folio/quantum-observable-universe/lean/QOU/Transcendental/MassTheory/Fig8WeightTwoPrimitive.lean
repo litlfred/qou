@@ -34,6 +34,14 @@ formalised.
 * `vol41_transcendental_of_R2`: the real-number statement, with (R2) and the
   linear relation as named hypotheses.
 
+Honest scope: `vol41_transcendental_of_R2` takes three inputs, (R2), the expansion
+`Vol = c·y + r·x`, and (implicitly, via that expansion) the cited Suslin–Borel
+identification of `y` with the period of the extension motive of `2[ζ₆]`. In real terms
+(R2) is essentially "π and Vol(4₁) are algebraically independent"; the lemma is
+bookkeeping. What the file adds is that the hypothesis is placed on a named motive, and
+(R1) shows that motive is a non-split extension, so the period conjecture predicts
+transcendence degree 2 rather than 1.
+
 Nothing here proves Vol(4₁) transcendental or irrational.
 
 -- Ref: [brown2012] F. Brown, Mixed Tate motives over ℤ, Ann. of Math. 175 (2012).
