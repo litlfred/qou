@@ -107,3 +107,16 @@ replaced by a ring statement: **(T) the slot series converges at every fugacity 
 MassInRing ruling (mass valued in the ring) and the base-ring strangler. It is still a principle,
 not a derivation from the axioms: a word whose fugacity has t-adic valuation ≤ −1 would make (T)
 a consequence of ring-valued masses, and no such word has been exhibited (not checked).
+
+## 5. Lead on conj:descended-level-zero (qou-m2tr): the vacuum
+
+Lean `vacuum_transient_trace` (same file): for the identity integrand on a split level M → N → M
+(free, finite), the transient trace is rank N − rank M, the rank of the jet complement
+Ω¹ = ker r. With the integrand of the vacuum taken to be the identity, the literal display fails at
+level 1 on any finite free model whose Ω¹ has rank not zero in R. It holds trivially when Ω¹ = 0
+(e.g. A finite étale), where the tower is constant. So in a finite free model the conjecture can
+hold non-trivially only if the trace used for the mass kills the Ω¹ block. Caveat: the QOU A
+(O_q(SU(2))-type) is not finite, and the mass uses the Markov trace, not the End trace; whether the
+Markov trace on the jet level sees Ω¹ is the open question of qou-m2tr. Q6 (carried form, colour
+measure): closed in the paper since the 2026-12-04 N16 derivation (colour weights τ(P_k) read at
+level k, def:mass-tower-colour-fidelity item 3); nothing to add here.

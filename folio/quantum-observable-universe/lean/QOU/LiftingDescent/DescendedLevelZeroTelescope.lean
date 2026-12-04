@@ -18,6 +18,9 @@ is `τ̂_n = L n ∘ D n`.
 * `literal_iff_transients_traceless`: the block's displayed identity, "the descended component
   equals the base trace at **every** level", holds iff every transient part is traceless. So the
   literal display is not implied by the setting; it is an extra condition.
+* `vacuum_transient_trace`: for the identity integrand the transient trace is
+  `rank N − rank M`, so the literal display fails at the vacuum whenever the jet complement has
+  nonzero rank in `R`.
 * `trace_ascent_end`: trace compatibility for `E n = End(M)`, `L(Y) = ℓ ∘ Y ∘ r`, `r ∘ ℓ = id`
   (cyclicity of the trace): `tr(ℓ Y r) = tr Y`, for free finite modules.
 
@@ -81,5 +84,17 @@ theorem trace_ascent_end {M N : Type*} [AddCommGroup M] [Module R M] [Module.Fre
     (ℓ : M →ₗ[R] N) (r : N →ₗ[R] M) (hrl : r ∘ₗ ℓ = LinearMap.id) (Y : M →ₗ[R] M) :
     LinearMap.trace R N (ℓ ∘ₗ Y ∘ₗ r) = LinearMap.trace R M Y := by
   rw [LinearMap.trace_comp_comm', LinearMap.comp_assoc, hrl, LinearMap.comp_id]
+
+
+/-- The vacuum integrand (the identity) on a split level `M → N → M`: its transient trace is
+`rank N − rank M`, the rank of the jet complement. So the literal display of
+`conj:descended-level-zero` fails at the vacuum on any finite free model whose complement
+`ker r` has rank not zero in `R`. -/
+theorem vacuum_transient_trace {M N : Type*} [AddCommGroup M] [Module R M] [Module.Free R M]
+    [Module.Finite R M] [AddCommGroup N] [Module R N] [Module.Free R N] [Module.Finite R N]
+    (ℓ : M →ₗ[R] N) (r : N →ₗ[R] M) (hrl : r ∘ₗ ℓ = LinearMap.id) :
+    LinearMap.trace R N (LinearMap.id - ℓ ∘ₗ LinearMap.id ∘ₗ r) =
+      (Module.finrank R N : R) - (Module.finrank R M : R) := by
+  rw [map_sub, trace_ascent_end ℓ r hrl, LinearMap.trace_id, LinearMap.trace_id]
 
 end QOU.Descent.Telescope
