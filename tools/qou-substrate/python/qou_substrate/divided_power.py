@@ -484,3 +484,23 @@ def q_fact_poly_int(q_int: int, n_max: int) -> list[int]:
         out.append(acc)
     return out
 
+
+# The public API of this module: what `from qou_substrate.divided_power import *`
+# exports and what the API pages document. Names that start with an
+# underscore are private. tests/test_public_api.py checks this list.
+__all__ = [
+    "qi_homog_pair",
+    "colour_weight_partial_sum_exact",
+    "qi_ladder_mpf",
+    "colour_weight_ladder_mpf",
+    "colour_weight_tail_closed_mpf",
+    "phi_q_divided_power",
+    "plethystic_slot_log_exact",
+    "slot_f_commring_mpf",
+    "ggm_wronskian_g0_exact",
+    "ggm_casoratian_coeffs_int",
+    "hurwitz_mul_int",
+    "to_hurwitz_int",
+    "to_hurwitz2_int",
+    "q_fact_poly_int",
+]

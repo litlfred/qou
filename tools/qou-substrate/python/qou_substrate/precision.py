@@ -295,3 +295,35 @@ def f_1_witness(): return -(mpf('7') / mpf('6')) * mpsqrt(3)
 def f_2_witness(): return -(mpf('5407') / mpf('72')) + (mpf('1') / mpf('3')) * mpsqrt(3)
 def f_4_witness(): return -(mpf('2774900693') / mpf('120960')) - (mpf('2461') / mpf('108')) * mpsqrt(3)
 def f_5_witness(): return (mpf('8572817') / mpf('9720')) + (mpf('11795319232141') / mpf('97977600')) * mpsqrt(3)
+
+
+# The public API of this module: what `from qou_substrate.precision import *`
+# exports and what the API pages document. Names that start with an
+# underscore are private. tests/test_public_api.py checks this list.
+__all__ = [
+    "PRECISION_GUARD_DEFAULT",
+    "OUTPUT_DPS_DEFAULT",
+    "COMPUTE_DPS_DEFAULT",
+    "COMPUTE_DPS",
+    "OUTPUT_DPS",
+    "PRECISION_GUARD",
+    "set_compute_dps",
+    "str_at_true_precision",
+    "fmt",
+    "NONFINITE_MARKERS",
+    "json_safe_float",
+    "mpsin",
+    "mpcos",
+    "mpsqrt",
+    "mpexp",
+    "mpasin",
+    "mpacos",
+    "mpatan2",
+    "mppi",
+    "QOU_OPM1",
+    "f_3_witness",
+    "f_1_witness",
+    "f_2_witness",
+    "f_4_witness",
+    "f_5_witness",
+]

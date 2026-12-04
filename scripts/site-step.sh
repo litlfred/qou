@@ -75,6 +75,12 @@
 #              with the reason it has none (scripts/build-rust-api-site.py).
 #              The landing links it because qou.json declares it as the crates
 #              directory's visualiser. Skipped, and said, without cargo.
+#   python-api (site) the Python API, /en/python-api/: pdoc's pages for every
+#              Python package the tools graph registers
+#              (tool-defs/python-packages.json, from scripts/gen-python-package-tools.py),
+#              and the rows of the API hub's "Python packages" table, which the
+#              rust-api step adds to the same hub (scripts/build-python-api-site.py).
+#              Runs before rust-api. Installs pdoc if absent. Issue #11252.
 #   repo-files (site) CONTRIBUTING (/contributing/) and LICENSE (/LICENSE.txt).
 #   qa-fetch   (pre) the derived QA corpus from the cat/cat-harness/qa-reports
 #              branch into test/results/ (qa-store fetch --ref main), so the
@@ -341,8 +347,19 @@ rust-api)
   # lean-ref check's own report, linked into the site's Lean render.
   python3 -I scripts/lean-ref-check.py --out "$TGT/lean-ref-check.json" >/dev/null \
     || echo "::warning::site-step rust-api: lean-ref-check failed; the hub has no Lean table"
+  PYHUB="${TMPDIR:-/tmp}/qou-python-api-hub.json"
   python3 -I scripts/build-rust-api-site.py --out "$DIR/en/rust-api" --doc "$TGT/doc" \
-    --lean-refs "$TGT/lean-ref-check.json" --lean-site "$DIR/en/lean"
+    --lean-refs "$TGT/lean-ref-check.json" --lean-site "$DIR/en/lean" \
+    $( [ -f "$PYHUB" ] && printf -- '--python-packages %s' "$PYHUB" )
+  ;;
+python-api)
+  # Owner, 2026-12-04: the Python API rendered like the Rust API and listed
+  # on the same hub (issue #11252).
+  python3 -c "import pdoc" >/dev/null 2>&1 || python3 -m pip install --quiet pdoc
+  python3 -c "import mpmath" >/dev/null 2>&1 || python3 -m pip install --quiet mpmath
+  python3 scripts/build-python-api-site.py --out "$DIR/en/python-api" \
+    --hub-json "${TMPDIR:-/tmp}/qou-python-api-hub.json" \
+    || echo "::warning::site-step python-api: the builder failed; the hub has no Python table"
   ;;
 repo-files)
   mkdir -p "$DIR/contributing"

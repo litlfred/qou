@@ -172,6 +172,8 @@ def main() -> int:
     ap.add_argument("--lean-refs", help="scripts/lean-ref-check.py's report (lean-ref-check/v1); "
                     "its tag and schema references become the hub's 'Tied to Lean' table")
     ap.add_argument("--lean-site", help="the site's Lean render root (SITE/en/lean), to link each declaration")
+    ap.add_argument("--python-packages", help="build-python-api-site.py's --hub-json rows; they become the hub's "
+                    "'Python packages' table, so Rust and Python share one API hub (issue #11252)")
     a = ap.parse_args()
 
     if not CRATES.is_file():
@@ -254,6 +256,32 @@ name against the Lean sources; <em>resolves</em> is that check's verdict. {len(l
 </tbody>
 </table></div>"""
 
+    py_html = ""
+    if a.python_packages and Path(a.python_packages).is_file():
+        prows = []
+        for p in json.loads(Path(a.python_packages).read_text(encoding="utf-8")).get("packages", []):
+            src = f"https://github.com/{repo}/tree/main/{p['path']}" if repo else ""
+            if p.get("pages"):
+                first = p["pages"][0]
+                name = f'<a href="../python-api/{esc(first)}"><code>{esc(p["name"])}</code></a>'
+                status = ", ".join(f'<a href="../python-api/{esc(pg)}">{esc(pg[:-5])}</a>' for pg in p["pages"])
+            else:
+                name, status = f"<code>{esc(p['name'])}</code>", esc(p.get("reason", ""))
+            prows.append("<tr>"
+                         f"<td>{name}</td><td>{esc(p.get('version', ''))}</td><td>{esc(p.get('description', ''))}</td>"
+                         f"<td>{status}</td><td>{f'<a href={chr(34)}{esc(src)}{chr(34)}>source</a>' if src else ''}</td>"
+                         "</tr>")
+        py_html = f"""<h2 id="python">Python packages</h2>
+<p>The Python packages of this repository, as the <code>tools</code> knowledge graph registers them
+(<code>tool-defs/python-packages.json</code>, generated from every <code>pyproject.toml</code>). Each links to
+its pages, built by <code>pdoc</code> at publish; a package without pages is listed with the reason.</p>
+<div class="fa-hub-table"><table>
+<thead><tr><th>Package</th><th>Version</th><th>Description</th><th>Pages</th><th>Source</th></tr></thead>
+<tbody>
+{chr(10).join(prows)}
+</tbody>
+</table></div>"""
+
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -284,6 +312,7 @@ a crate without pages is listed with the reason.</p>
 {chr(10).join(rows)}
 </tbody>
 </table></div>
+{py_html}
 {lean_html}
 </main>
 </body>
