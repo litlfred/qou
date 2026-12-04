@@ -1,11 +1,11 @@
 ---
 # qou-k6x5
 title: 'qou-mass mirror --check is RED on main: 125 .witness.json + 9 .py + 1 missing — and the 9 is the exact population qou-hp3g was COMPLETED on'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-04T16:00:39Z
-updated_at: 2026-12-04T18:30:00Z
+updated_at: 2026-12-04T20:20:00Z
 ---
 
 Measured on `main` `36dceb9d9b7`, 2026-12-04T16:00:39Z, with
@@ -57,3 +57,5 @@ Do (1) now as a scoped commit; leave (2) alone until the witness question is ans
 offer (3) once, since without it this bean will be re-minted a fourth time.
 
 2026-12-04 triage (thread "Fix repo hygiene beans from watch batch 1"): Code half done on PR branch claude/repo-hygiene-batch1: 9 drifted .py regenerated and hoefsmit_mpmath added by sync-qou-mass-vendor.py --apply; --check now reports only the 125 witness JSON. qou-mass tests: same 7 pre-existing failures (test_p2_integration) before and after. Witness half measured: in 123/125 the source is newer (later computedAt), 120 raise output_dps 60->85, and 0 lower it; but many rows differ in content too (new keys, B_source L4->L2, prediction_MeV_50dps rows), so the mirror ships an older model. Syncing changes what the package ships; held for the owner's card.
+
+2026-12-04 close (thread "Fix repo hygiene beans from watch batch 1"): PR #11422 merged. Both halves synced: 9 .py + hoefsmit_mpmath, and the 125 witness JSON (owner card, recommended "sync all", no witness value fitted or chosen by its miss). On main e47663fe1, `python3 scripts/sync-qou-mass-vendor.py --check` exits 0: "vendored copies are in sync (51 modules, 26 witness JSON, 122 package-data witness JSON)". Side effect: qou-mass tests went 7 -> 9 failures; the 2 new ones (test_8be_alpha_cluster, test_40ca_alpha_cluster) assert the old label "L2-alpha-cluster", which the synced witnesses now write differently. Item 3 (make --check block) changes a hook and stays an owner call, not done here.
