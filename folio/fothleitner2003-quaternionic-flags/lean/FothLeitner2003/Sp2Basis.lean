@@ -23,7 +23,9 @@ With `⁅A, B⁆ = A B − B A` the matrices satisfy
 No single bracket convention repairs both: `⁅A, B⁆ = B A − A B` would also flip
 `⁅H_x, E⁆ = 2 S_x`, which holds as printed (`comm_H_E`). The invariance of
 `Λ = E ∧ S_i ∧ S_j ∧ S_k` under the spheroid (Proposition 4.1) does not depend on these
-two signs; see `FothLeitner2003.LambdaInvariance`.
+two signs: it uses only brackets with `M_x` and `H_x`, and the one corrected bracket
+among them, `⁅H_x, S_x⁆`, is a multiple of `E`, so its term in `ad_{H_x} Λ` repeats `E`
+and vanishes. That check is by hand; `ad_X Λ = 0` is not yet formalised.
 -/
 
 namespace FothLeitner2003.Sp2
