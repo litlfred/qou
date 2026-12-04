@@ -353,6 +353,13 @@ energy is a word quantity: the split diagram of `4₁ ⊔ ○` with the strand k
 binding term is not an isotopy invariant, which `prop:brunnian-binding-channel` already accepts for
 nuclei. **Research lead; `4₁` and `T(2,8)` stay open.**
 
+**N-table thread's answer (2026-12-04).** Under the drafted pure-braid rule, `4₁ ⊔ ○` does not fit:
+the `4₁` component runs over three strands, so it is not a pure-braid constituent (only unknotted
+strands can be), and the rule asks for a non-split closure. Reading the `○` as neutrino-type is
+therefore a reading, not a consequence. `T(2,8)` does fit: the pure 2-braid `σ⁸`, two constituents
+with `lk = 4`. So the rule, if adopted, favours `T(2,8)` over `4₁ ⊔ ○`, and `T(2,8)` still fails
+self-conjugacy (§7).
+
 -- Ref: [barnatan1995] D. Bar-Natan, On the Vassiliev knot invariants, Topology 34 (1995) 423–472.
 -- Ref: [ohtsuki2002] T. Ohtsuki, Quantum Invariants, World Scientific (2002), Ch. 6.
 
