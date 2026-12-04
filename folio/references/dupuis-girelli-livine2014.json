@@ -4,11 +4,7 @@
   "library": {
     "docId": "arxiv-1403.7482v1",
     "dir": "library/arxiv-1403.7482v1",
-    "pdf": "library/arxiv-1403.7482v1/arxiv-1403.7482v1.pdf",
-    "stage": "candidates",
-    "pages": 15,
-    "sections": 10,
-    "arxiv": "1403.7482v1"
+    "stage": "candidates"
   },
   "type": "article",
   "title": "Deformed spinor networks for loop gravity: towards hyperbolic twisted geometries",

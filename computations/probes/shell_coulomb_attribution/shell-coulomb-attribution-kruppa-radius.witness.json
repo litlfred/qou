@@ -1,0 +1,116 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-04T17:23:37.587919+00:00",
+  "commitSha": "f6687a4fd098e674ec5f0c1e154e6a758e68f93d",
+  "assertions": [
+    {
+      "name": "prediction_P15",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D11"
+    },
+    {
+      "name": "prediction_P16",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D11"
+    },
+    {
+      "name": "prediction_P17",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D11"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 4,
+  "computation": "shell-coulomb-attribution-kruppa-radius",
+  "scriptFile": "kruppa_radius_probe.py",
+  "scriptHash": "ac91951a8aa2",
+  "scriptCommitSha": "3b1a1646b640f0afb6bc8dc6120ad5e1405d78f3",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_coulomb_attribution/kruppa_radius_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_coulomb_attribution/kruppa_radius_probe.py"
+  },
+  "description": "D11: continuum-safe (Kruppa) Strutinsky for the folded-Yukawa well with corpus C, at the production radius and at the fitted literature radius (Reading); nothing wired.",
+  "data": {
+    "D11a_kruppa_production_radius": {
+      "dE_magic_A208_hw": {
+        "8": "-0.228899868531",
+        "20": "-0.357800445962",
+        "28": "0.0705753548566",
+        "40": "-0.378313617816",
+        "50": "-0.353959536526",
+        "82": "-0.708515721212",
+        "126": "0.462147507779"
+      },
+      "bound_levels_A208": 112,
+      "species_short_of_bound_levels": 1856,
+      "rms_heavy_before": "12.6849619492",
+      "rms_heavy_after": "13.6154137307",
+      "rms_light_before": "9.36818058677",
+      "rms_light_after": "9.39763270493",
+      "dB_Pb208": "1.23526967991"
+    },
+    "D11b_kruppa_literature_radius_FITTED": {
+      "dE_magic_A208_hw": {
+        "8": "-0.378339924069",
+        "20": "-0.635196685169",
+        "28": "0.458738873866",
+        "40": "-0.833327961824",
+        "50": "0.171105475405",
+        "82": "0.0991407738643",
+        "126": "-3.05790402097"
+      },
+      "bound_levels_A208": 106,
+      "species_short_of_bound_levels": 2375,
+      "rms_heavy_before": "12.6849619492",
+      "rms_heavy_after": "14.1846897521",
+      "rms_light_before": "9.36818058677",
+      "rms_light_after": "9.90790768489",
+      "dB_Pb208": "14.8349922186"
+    },
+    "D11c_kruppa_corpus_fcc_packing_radius": {
+      "dE_magic_A208_hw": {
+        "8": "-0.401032228758",
+        "20": "-0.674450609976",
+        "28": "0.523618681239",
+        "40": "-0.898061348815",
+        "50": "0.264153868272",
+        "82": "0.268553371267",
+        "126": "-3.80681919866"
+      },
+      "bound_levels_A208": 96,
+      "species_short_of_bound_levels": 2430,
+      "rms_heavy_before": "12.6849619492",
+      "rms_heavy_after": "14.8380138594",
+      "rms_light_before": "9.36818058677",
+      "rms_light_after": "9.98225551711",
+      "dB_Pb208": "17.7405698371"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

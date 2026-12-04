@@ -9,32 +9,9 @@
   "@type": [
     "cat-harness:SourceDocument"
   ],
-  "title": "A Closer Look at Chapoton's q-Ehrhart Polynomials",
-  "contains": [
-    "library/arxiv-2505.22900v2/sections/page-001",
-    "library/arxiv-2505.22900v2/sections/page-002",
-    "library/arxiv-2505.22900v2/sections/page-003",
-    "library/arxiv-2505.22900v2/sections/page-004",
-    "library/arxiv-2505.22900v2/sections/page-005",
-    "library/arxiv-2505.22900v2/sections/page-006",
-    "library/arxiv-2505.22900v2/sections/page-007",
-    "library/arxiv-2505.22900v2/sections/page-008",
-    "library/arxiv-2505.22900v2/sections/page-009",
-    "library/arxiv-2505.22900v2/sections/page-010"
-  ],
+  "title": "A closer look at Chapoton's $q$-Ehrhart polynomials",
+  "contains": [],
   "provenance": "ingested",
-  "narrative": [
-    {
-      "text": "A Closer Look at Chapoton's q-Ehrhart Polynomials — If P is a lattice polytope (i.e., P is the convex hull of finitely many integer points in Rd ), Ehrhart’s famous theorem (1962) asserts that the\n\n**A Closer Look at Chapoton's q-Ehrhart Polynomials**\n\n*MATTHIAS BECK AND THOMAS KUNZE*\n\n10 pp, 10 sections.\n\n**Abstract.** If P is a lattice polytope (i.e., P is the convex hull of finitely many integer points in Rd ), Ehrhart’s famous theorem (1962) asserts that the integer-point counting function |tP ∩Z d | is a polynomial in the integer variable t. Chapoton (2016) proved that, given a fixed integral form λ : Zd →Z , there exists a polynomial chaλ P (q,x ) ∈Q (q)[x] such that the refined enumeration function ∑m∈tPqλ(m) equals the evaluation chaλ P (q, [t]q) where, as usual, [ t]q := qt−1 q−1 ; naturally, for q = 1 we recover the Ehrhart polynomial. Our motivating goal is to view Chapoton’s work through the lens of Brion’s Theorem (1988), which expresses the integer-point structure of a given polytope via that of its vertex cones.\n\n**Outline.** Page 1; Page 2; Page 3; Page 4; Page 5; Page 6; Page 7; Page 8; Page 9; Page 10\n\n**Extracted claims (proposals, not verified).**\n- Theorem 1: If P is a lattice polytope and λ is an integral form that is generic and positive\n- Theorem 2: If P is a lattice polytope and λ is an integral form that is generic and positive with respect\n- Theorem 2: can easily be restated in terms of the coefficients of the Chapoton polynomials:\n- Theorem 2: Theorem 8(Chapoton).If P is a lattice polytope and λ is an integral form that is generic and positive\n- Theorem 9: IfPis a rational polytope with denominatorp, andλis an integral form that is generic\n- Theorem 12: If P is a rational polytope with denominator p, and λ is an integral form which is generic",
-      "lang": "en",
-      "state": "draft",
-      "drafted_by": {
-        "kind": "script",
-        "id": "scripts/summarize-library.py"
-      },
-      "drafted_at": "2026-12-04"
-    }
-  ],
   "inSubgraph": "https://litlfred.github.io/qou/directory/library",
   "licenceRecord": {
     "status": "unknown",
@@ -50,20 +27,10 @@
   },
   "meta": {
     "doc_id": "arxiv-2505.22900v2",
-    "title_source": "pdf-info",
-    "title_from": "structure.json metadata.docinfo.Title",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
     "source_file": "arxiv-2505.22900v2.pdf",
     "source_sha256": "3ffcb8637132df40581c9cd66daa8f5d3028b6c3de5fa2b21649e31ba3931ff3",
-    "pages": 10,
-    "arxiv": {
-      "id": "2505.22900",
-      "version": "2",
-      "primary_class": "math.CO",
-      "stamp_date": "3 May 2026"
-    },
-    "doi": null,
-    "document_class": "math",
-    "extractor_validated": true,
-    "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean"
+    "disposition": "referenced source — recorded, text withheld by licence"
   }
 }

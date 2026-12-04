@@ -2668,6 +2668,10 @@ import QOU.Transcendental.BraidKnotOctonion.UnknotReal
 import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal
 import QOU.Nuclear.TetrahedronEdgeQWeylBridge
 import QOU.MassTheory.QTetrahedronAlgebraBridge
+import QOU.MassTheory.RacahSumIntegrality
+import QOU.MassTheory.ReadingThreeChebyshevPeriod
+import QOU.MassTheory.ReadingThreeCrystalSign
+import QOU.MassTheory.QEhrhartSegment
 import QOU.MassTheory.RacahSchultenGordon
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.Nuclear.QBetaConventionDBarParity
@@ -2699,3 +2703,5 @@ import QOU.MassTheory.ReceiverUnitCount
 import QOU.MassTheory.ReceiverUnitClusterBound
 import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
 import QOU.Audit.ConjectureAuditChunkC
+import QOU.MassTheory.CayleyMengerGram
+import QOU.MassTheory.TetrahedronDimerPacking

@@ -9,41 +9,9 @@
   "@type": [
     "cat-harness:SourceDocument"
   ],
-  "title": "arxiv-1501.00855v1",
-  "contains": [
-    "library/arxiv-1501.00855v1/sections/sec-front-matter",
-    "library/arxiv-1501.00855v1/sections/sec-000",
-    "library/arxiv-1501.00855v1/sections/sec-001",
-    "library/arxiv-1501.00855v1/sections/sec-002",
-    "library/arxiv-1501.00855v1/sections/sec-003",
-    "library/arxiv-1501.00855v1/sections/sec-004",
-    "library/arxiv-1501.00855v1/sections/sec-005",
-    "library/arxiv-1501.00855v1/sections/sec-006",
-    "library/arxiv-1501.00855v1/sections/sec-007",
-    "library/arxiv-1501.00855v1/sections/sec-008",
-    "library/arxiv-1501.00855v1/sections/sec-009",
-    "library/arxiv-1501.00855v1/sections/sec-010",
-    "library/arxiv-1501.00855v1/sections/sec-011",
-    "library/arxiv-1501.00855v1/sections/sec-012",
-    "library/arxiv-1501.00855v1/sections/sec-013",
-    "library/arxiv-1501.00855v1/sections/sec-014",
-    "library/arxiv-1501.00855v1/sections/sec-015",
-    "library/arxiv-1501.00855v1/sections/sec-016",
-    "library/arxiv-1501.00855v1/sections/sec-017"
-  ],
+  "title": "Closure constraints for hyperbolic tetrahedra",
+  "contains": [],
   "provenance": "ingested",
-  "narrative": [
-    {
-      "text": "Closure constraints for hyperbolic tetrahedra — 19 sections: Front matter; Introduction; I The flat tetrahedron from normal\n\n**Closure constraints for hyperbolic tetrahedra**\n\n*Christoph Charles 1,∗ and Etera R. Livine 1,†*\n\n24 pp, 19 sections.\n\n**Outline.** Front matter; Introduction; I The flat tetrahedron from normal vectors; A Closure constraints; B Reconstructing the tetrahedron; C The flat tetrahedron phase space; II The hyperbolic triangle; A The 3-hyperboloid: boosts and triangular mat; B The triangle from tangent boosts; C The normal rotation; III Compact closure constraint for the hyperbo; A Closure constraint for the normal rotations; B Reconstructing the Hyperbolic Tetrahedron; IV Non-compact closure constraint for the hype; A From a compact to non-compact closure constr; B Non-compact closure constraint and reconstru; Conclusion & Outlook; A SL(2,C): relating the Cartan and Iwasawa dec",
-      "lang": "en",
-      "state": "draft",
-      "drafted_by": {
-        "kind": "script",
-        "id": "scripts/summarize-library.py"
-      },
-      "drafted_at": "2026-12-04"
-    }
-  ],
   "inSubgraph": "https://litlfred.github.io/qou/directory/library",
   "licenceRecord": {
     "status": "unknown",
@@ -59,19 +27,10 @@
   },
   "meta": {
     "doc_id": "arxiv-1501.00855v1",
-    "title_source": "slug",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
     "source_file": "arxiv-1501.00855v1.pdf",
     "source_sha256": "f5da871cbb1c94a1709efd49e4a03582da2847df94e52bc7b6eaa6833f88a425",
-    "pages": 24,
-    "arxiv": {
-      "id": "1501.00855",
-      "version": "1",
-      "primary_class": "gr-qc",
-      "stamp_date": "5 Jan 2015"
-    },
-    "doi": null,
-    "document_class": "math",
-    "extractor_validated": true,
-    "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean"
+    "disposition": "referenced source — recorded, text withheld by licence"
   }
 }

@@ -4,10 +4,7 @@
   "library": {
     "docId": "arxiv-14022323v1",
     "dir": "library/arxiv-14022323v1",
-    "pdf": "library/arxiv-14022323v1/arxiv-1402.2323v1.pdf",
-    "stage": "candidates",
-    "pages": 30,
-    "sections": 22
+    "stage": "candidates"
   },
   "type": "article",
   "title": "Deformed phase space for 3d loop gravity and hyperbolic discrete geometries",

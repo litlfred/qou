@@ -346,7 +346,7 @@ theorem haarState_zeta_pow_mul_lap (hq : ∀ n, qSqNum q n ≠ 0) (j k : ℕ) :
   have h2 : jk ((q : K) * q) (j + k + 2) ≠ 0 := by
     rw [show j + k + 2 = (j + k + 1) + 1 from rfl, ← qSqNum_eq_jk]; exact hq _
   rw [lap_zeta_pow, mul_add, mul_smul_comm, mul_smul_comm, ← pow_add, ← pow_add, map_add,
-    map_smul, map_smul, haarState_zetaB_pow, haarState_zetaB_pow, haarMoment, haarMoment,
+    map_smul, map_smul, haarState_zetaB_pow, haarState_zetaB_pow, haarMoment_eq_div, haarMoment_eq_div,
     qSqNum_eq_jk, qSqNum_eq_jk, smul_eq_mul, smul_eq_mul, jk_inv_eq,
     show j + (k + 1) + 1 = j + k + 2 by omega, show j + (k + 1) = j + k + 1 by omega]
   have e2 : jk ((q : K) * q) (j + k + 2) = 1 + (q : K) * q * jk ((q : K) * q) (j + k + 1) :=
@@ -441,7 +441,7 @@ theorem haarState_budget_zeta_pow (hq : ∀ n, qSqNum q n ≠ 0) (j k : ℕ) :
     alphaGamma_zeta_pow, smul_mul_assoc, mul_smul_comm, smul_smul, mul_assoc (zetaB q ^ k),
     alphaGamma_betaDelta, ← mul_assoc (zetaB q ^ j), ← pow_add, mul_add, mul_smul_comm,
     mul_smul_comm, ← mul_assoc, ← pow_succ, ← pow_succ, map_smul, map_add, map_smul, map_smul,
-    haarState_zetaB_pow, haarState_zetaB_pow, haarMoment, haarMoment, qSqNum_eq_jk, qSqNum_eq_jk,
+    haarState_zetaB_pow, haarState_zetaB_pow, haarMoment_eq_div, haarMoment_eq_div, qSqNum_eq_jk, qSqNum_eq_jk,
     jk_inv_eq, qi_eq_inv, smul_eq_mul, smul_eq_mul, smul_eq_mul]
   rw [show j + 1 + k = j + k + 1 by omega]
   have h2 : jk ((q : K) * q) (j + k + 1 + 1) ≠ 0 := by rw [← qSqNum_eq_jk]; exact hq _
