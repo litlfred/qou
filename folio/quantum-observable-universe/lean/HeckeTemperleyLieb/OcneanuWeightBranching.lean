@@ -173,7 +173,7 @@ theorem schurPrincipal_twoRow {R : Type*} [Field R] (Q : R)
   have hdisj : Disjoint ((range m).image (fun j => ((0:ℕ), j)))
       ((range k).image (fun j => ((1:ℕ), j))) := by
     simp [Finset.disjoint_left]
-  rw [schurPrincipal, nPart, nPart_twoRow h, hcells, Finset.prod_union hdisj,
+  rw [schurPrincipal_def, nPart, nPart_twoRow h, hcells, Finset.prod_union hdisj,
     Finset.prod_image (by intro a _ b _ hab; simpa using hab),
     Finset.prod_image (by intro a _ b _ hab; simpa using hab)]
   -- rewrite the row-0 and row-1 factors into nat-power form

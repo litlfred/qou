@@ -99,6 +99,7 @@
 import HeckeTemperleyLieb.QHookDimension
 import HeckeTemperleyLieb.QHookDimensionBalanced
 import HeckeTemperleyLieb.QIntegerBarParity
+import HeckeTemperleyLieb.RingZpow
 
 namespace QOU.QInteger
 
@@ -167,14 +168,6 @@ section IntegerIndex
 
 variable {R : Type*} [CommRing R]
 
-/-- Integer powers of `q` over a commutative ring, through the ring inverse: `q^k` for
-`k ≥ 0` and `(q⁻¹)^{−k}` for `k < 0`, with `q⁻¹ = Ring.inverse q`.  At a unit `q` this is
-the group power; over a field it is `zpow` (`ringZpow_eq_zpow`). -/
-noncomputable def ringZpow (q : R) (k : ℤ) : R :=
-  if 0 ≤ k then q ^ k.toNat else Ring.inverse q ^ (-k).toNat
-
-@[simp] theorem ringZpow_zero (q : R) : ringZpow q 0 = 1 := by simp [ringZpow]
-
 /-- **The canonical quantum integer at integer index**,
 `[k]_q = (q^k − q^{−k})/(q − q⁻¹)` for `k : ℤ`, over a commutative ring: the powers are
 `ringZpow` and the denominator is inverted by `Ring.inverse` (owner card 2026-12-04,
@@ -200,14 +193,6 @@ end IntegerIndex
 section IntegerIndexField
 
 variable {R : Type*} [Field R]
-
-/-- Over a field `ringZpow` is `zpow`. -/
-theorem ringZpow_eq_zpow (q : R) (k : ℤ) : ringZpow q k = q ^ k := by
-  unfold ringZpow
-  split_ifs with h
-  · rw [← zpow_natCast, Int.toNat_of_nonneg h]
-  · rw [Ring.inverse_eq_inv', inv_pow, ← zpow_natCast, Int.toNat_of_nonneg (by omega), ← zpow_neg,
-      neg_neg]
 
 /-- Defining equation over a field, exposed for the same `simp`-after-migration reason as
 `qIntBal_def`. -/
