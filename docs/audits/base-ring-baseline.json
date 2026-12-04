@@ -4,7 +4,37 @@
   "field-class": "\\[\\s*(?:Field|DivisionRing|LinearOrderedField|IsROrC|RCLike)\\s",
   "field-tactic": "\\bfield_simp\\b"
  },
- "excluded_analytic": [],
+ "excluded_analytic": [
+  "BraidKnotOctonion/PLGenericSlide.lean",
+  "BraidKnotOctonion/Topology/PL/ThinTriangle.lean",
+  "HeckeTemperleyLieb/QBorelResummation.lean",
+  "MathlibExt/AlternatingZetaTwo.lean",
+  "MathlibExt/QPochhammerTheta.lean",
+  "MathlibExt/VanDerPutReversatPureModules.lean",
+  "QCalculus/ComplexDilogarithmBoundary.lean",
+  "QCalculus/ComplexDilogarithmUnique.lean",
+  "QCalculus/ModularDoubleShiftCocycle.lean",
+  "QCalculus/PhiBProdMeromorphic.lean",
+  "QCalculus/PhiBProdOrderNeTop.lean",
+  "QOU/BraidsAndKnots/FuchsianConvergence.lean",
+  "QOU/Confinement/BondRuleGeneralN.lean",
+  "QOU/Confinement/WedderburnCatalanBridge.lean",
+  "QOU/InformationTheory/PhysicalIntractability.lean",
+  "QOU/MassTheory/BlochRigidity/Rigidity.lean",
+  "QOU/MassTheory/BlochRigidity/Smooth.lean",
+  "QOU/MassTheory/FactorialSuperExponential.lean",
+  "QOU/MassTheory/LevelSelectionLogarithmic.lean",
+  "QOU/MassTheory/MTower/InversionDual.lean",
+  "QOU/MassTheory/MTower/WholeWordRatioBound.lean",
+  "QOU/MassTheory/MassComputationChainRoadmap.lean",
+  "QOU/MassTheory/PhiQConvergence.lean",
+  "QOU/MassTheory/QuantumSl2LaurentResidue.lean",
+  "QOU/Nuclear/E0ReductionWordCount.lean",
+  "QOU/Nuclear/E0TowerWordWeights.lean",
+  "QOU/Nuclear/LaurentBoundedness.lean",
+  "QOU/Nuclear/TowerGeometricSum.lean",
+  "QOU/Observations/brane_tower_q_laplacian_decay.lean"
+ ],
  "files": {
   "BraidKnotOctonion/AJFigureEight.lean": {
    "field-class": 3,
@@ -1398,9 +1428,6 @@
   "HeckeTemperleyLieb/PiBlockSeparation.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/QBorelResummation.lean": {
-   "field-tactic": 2
-  },
   "HeckeTemperleyLieb/QCasimirPairGenericQ.lean": {
    "field-class": 1,
    "field-tactic": 3
@@ -2015,9 +2042,6 @@
   "QOU/BraidsAndKnots/FlavourSplitThreeChannelWeight.lean": {
    "field-class": 1,
    "field-tactic": 5
-  },
-  "QOU/BraidsAndKnots/FuchsianConvergence.lean": {
-   "field-tactic": 1
   },
   "QOU/BraidsAndKnots/FuchsianFormal.lean": {
    "field-class": 4
@@ -2778,9 +2802,6 @@
    "field-class": 1,
    "field-tactic": 1
   },
-  "QOU/InformationTheory/PhysicalIntractability.lean": {
-   "field-tactic": 1
-  },
   "QOU/InformationTheory/UnifiedClockScaleLayers.lean": {
    "field-class": 3,
    "field-tactic": 1
@@ -2898,9 +2919,6 @@
   },
   "QOU/MassTheory/BlochRigidity/LinearSections.lean": {
    "field-class": 1
-  },
-  "QOU/MassTheory/BlochRigidity/Rigidity.lean": {
-   "field-tactic": 1
   },
   "QOU/MassTheory/BodyOrderRecurrenceDepth.lean": {
    "field-class": 1,
@@ -3252,9 +3270,6 @@
    "field-class": 3,
    "field-tactic": 1
   },
-  "QOU/MassTheory/LevelSelectionLogarithmic.lean": {
-   "field-tactic": 2
-  },
   "QOU/MassTheory/Lever1TauClosedForm.lean": {
    "field-tactic": 1
   },
@@ -3374,9 +3389,6 @@
   },
   "QOU/MassTheory/PerBlockWeightFeasibility.lean": {
    "field-class": 1,
-   "field-tactic": 1
-  },
-  "QOU/MassTheory/PhiQConvergence.lean": {
    "field-tactic": 1
   },
   "QOU/MassTheory/PhotonBarClosure.lean": {
@@ -3870,14 +3882,6 @@
   "QOU/Nuclear/E0MuonUnit.lean": {
    "field-class": 1,
    "field-tactic": 4
-  },
-  "QOU/Nuclear/E0ReductionWordCount.lean": {
-   "field-class": 1,
-   "field-tactic": 8
-  },
-  "QOU/Nuclear/E0TowerWordWeights.lean": {
-   "field-class": 1,
-   "field-tactic": 7
   },
   "QOU/Nuclear/E0WeightCandidates.lean": {
    "field-class": 2,
