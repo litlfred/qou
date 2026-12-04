@@ -2028,6 +2028,7 @@ import QOU.Core.ReebHamiltonianChartBridge
 import QOU.Transcendental.Core.ReebHamiltonianChartBridgeReal
 import QOU.Core.AffineCausalityCone
 import QOU.Core.ReebWorldlineSignature
+import QOU.Core.BondCubic
 import QOU.Core.BoostCovarianceRigidity
 import QOU.MassTheory.GPMTThreeRowCumulantBridge
 import QOU.MassTheory.ThreeRowSpringerSYTDerivation
