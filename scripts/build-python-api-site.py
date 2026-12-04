@@ -99,6 +99,26 @@ def postprocess(page: Path) -> None:
     page.write_text(t, encoding="utf-8")
 
 
+def with_submodules(p: dict) -> list[str]:
+    """A package's import modules and their public submodules, by file layout.
+
+    pdoc hides the submodules of a package whose __init__ declares __all__
+    without listing them (qou_substrate, qou_mass), so they are named here.
+    Private (_name) modules and tests are left out, as pdoc does.
+    """
+    root = ROOT / p["importRoot"]
+    mods: list[str] = []
+    for top in p["modules"]:
+        mods.append(top)
+        for f in sorted((root / top).rglob("*.py")):
+            rel = f.relative_to(root).with_suffix("")
+            parts = rel.parts if rel.name != "__init__" else rel.parts[:-1]
+            if len(parts) < 2 or any(x.startswith(("_", "test")) for x in parts):
+                continue
+            mods.append(".".join(parts))
+    return list(dict.fromkeys(mods))
+
+
 def run_pdoc(modules: list[str], roots: list[Path], out: Path) -> tuple[int, str]:
     env = dict(os.environ)
     env["PYTHONPATH"] = os.pathsep.join(str(p) for p in roots + COMPUTATIONS_PATHS)
@@ -128,13 +148,13 @@ def main() -> int:
     # One pdoc run over every package, so the search index covers them all;
     # only if that fails, one run per package, so a failure stays that
     # package's own and the others still get pages.
-    all_mods = [m for p in docable for m in p["modules"]]
+    all_mods = [m for p in docable for m in with_submodules(p)]
     rc, tail = run_pdoc(all_mods, roots, out)
     failed: dict[str, str] = {}
     if rc != 0:
         print(f"::warning::build-python-api-site: one run over all packages failed ({tail}); retrying one at a time", file=sys.stderr)
         for p in docable:
-            prc, ptail = run_pdoc(p["modules"], roots, out)
+            prc, ptail = run_pdoc(with_submodules(p), roots, out)
             if prc != 0:
                 failed[p["name"]] = ptail
                 print(f"::warning::build-python-api-site: {p['name']}: {ptail}", file=sys.stderr)
