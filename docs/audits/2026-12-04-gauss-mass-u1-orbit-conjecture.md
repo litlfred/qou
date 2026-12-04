@@ -161,3 +161,25 @@ standing rule, alternatives are never chosen by their miss. The status rests on 
 alone. The variant is unwired because one step is unproved: that the corpus heat kernel is
 the diffusive limit of the q-walk. The walk's variance rate [2]_q is proved
 (`QWalkHeatFactor.secondMoment_eq`).
+
+### Toward deriving the step "the corpus heat kernel is the q-walk"
+
+Literature/corpus first. The corpus already defines a q-heat equation:
+`information-theory/q-gaussian-solves-q-heat.lean` (`prop:q-gaussian-solves-q-heat`). On
+Reeb-invariant data, −Δ_q reduces to q⁻²∇², so ∂_t G_q = q⁻² ∇² G_q, and
+
+  G_q(t, x) = (4π q⁻² t)^{−n/2} exp(−q²|x|²/(4t)),  variance n·t/q².
+
+So the corpus's own deformation of the heat factor is a **time rescaling by q⁻²**, not 2 ↦ [2]_q.
+At n = 2 its leading coefficient is t·G_q(t, 0) = q²/(4π). Consequences:
+
+- The step "corpus heat kernel = q-walk with rate [2]_q" is **not** what the corpus has. As
+  written, the corpus q-heat equation contradicts it: q² ≠ [2]_q/2 = cosh ħ. Also, q² is not
+  bar-invariant, while [2]_q is.
+- Clause A (`HeatKernelLeadingCoeffGaussian`) uses the q = 1 kernel. If the per-loop measure
+  were read from the corpus q-heat kernel instead, a₀ = q²/(4π) and μ₁ = q²/(8π). That is a
+  third reading. Its compute impact (probe, information only): 1/α moves by +989 ppb.
+- What is derivable: a symmetric q-walk whose rate is [2]_q **and** whose drift is removed
+  would need weights normalised by the bar involution. The corpus Reeb reduction instead
+  picks the one-sided factor q⁻². Which one the per-loop measure uses is a modelling choice
+  (core definition, owner's tap). It is not settled by compute.

@@ -12,3 +12,9 @@ variant   mu1 = 1/(4 pi [2]_q)
   shift vs baseline = -3.16341e-6 (-23.085 ppb)
   [comparison only] 1/alpha - CODATA = -3.16672e-6 (-23.109 ppb)
 
+corpus q-heat (dt = q^-2 Lap)  mu1 = q^2/(8 pi)
+  H = 0.0985778032390583  c2 = 0.00133248810662
+  1/alpha = 137.0361346421715917695335
+  shift vs baseline = 0.000135468 (988.56 ppb)
+  [comparison only] 1/alpha - CODATA = 0.000135465 (988.54 ppb)
+

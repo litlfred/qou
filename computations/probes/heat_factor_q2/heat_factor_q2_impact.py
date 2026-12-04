@@ -25,7 +25,8 @@ def inv_alpha(mu1):
 
 
 rows = [("baseline  mu1 = 1/(8 pi)", 1 / (8 * pi)),
-        ("variant   mu1 = 1/(4 pi [2]_q)", 1 / (4 * pi * s2))]
+        ("variant   mu1 = 1/(4 pi [2]_q)", 1 / (4 * pi * s2)),
+        ("corpus q-heat (dt = q^-2 Lap)  mu1 = q^2/(8 pi)", q ** 2 / (8 * pi))]
 base = None
 print(f"q0 = {q}   [2]_q = {mp.nstr(s2, 20)}   [2]_q/2 - 1 = {mp.nstr(s2/2-1, 6)}\n")
 for name, mu1 in rows:
