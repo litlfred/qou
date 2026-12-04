@@ -46,7 +46,7 @@ open QOU.Mass.QuantumSl2 QOU.Mass.QuantumSl2.Residue
 open QOU.Mass.QuantumSl2.MarkovTrace (qWt thetaU)
 open QOU.Mass.QuantumSl2.Markov (rCheckInv theta)
 open QOU.Mass.QuantumSl2.LinkDiagram (rModel rModel_invariant)
-open QOU.MathlibExt.PL.Diagram
+open PLDiagram
 open QOU.Observations.KnotConvolutionOperator (ConvOp IsUnipotent expOp logOp expOp_logOp)
 
 universe u
