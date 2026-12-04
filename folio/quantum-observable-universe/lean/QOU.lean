@@ -52,6 +52,7 @@ import QOU.Core.HeckeDiracCovarianceObstructions
 import QOU.Core.LawvereCut
 import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
+import QOU.Core.BindingIntegerWeights
 import QOU.Core.FlatSunsetConnectedPeriod
 import QOU.Core.BringMaassTypes
 import QOU.Core.BringSpectralSunset
