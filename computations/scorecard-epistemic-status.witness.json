@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T16:03:32.203014+00:00",
-  "commitSha": "89ddec6612ea07c56cb336e76e84e01991b2f12c",
+  "computedAt": "2026-12-04T16:11:43.010221+00:00",
+  "commitSha": "4d50044c7136d05e3cf322ac8c25f6f12cbf43c9",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "2426903c4bef",
-  "scriptCommitSha": "89ddec6612ea07c56cb336e76e84e01991b2f12c",
+  "scriptHash": "f845c876cd3c",
+  "scriptCommitSha": "4d50044c7136d05e3cf322ac8c25f6f12cbf43c9",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -121,8 +121,14 @@
         "basis": "docs/audits/2026-11-28-muon-mass-relation.md",
         "basis_excerpt": "CAL-2 is a calibration (#9952)",
         "gloss": "conditional on CAL-2 (m_mu/m_e = Vol(4_1)/hbar_q^2, ruled a calibration, #9952) and on the proton identity m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12 that fixes q0; the +211 ppb is that identity's residual (the 12 would need to be 11.99955)",
-        "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "conjectures": [
+          {
+            "label": "conj:proton-borromean-assembly",
+            "md": "folio/quantum-observable-universe/observations/proton-borromean-assembly.md",
+            "lean_ref": "qou:QOU.AppendixQValues.ProtonBorromeanAssembly",
+            "title": "Proton Borromean mass assembly"
+          }
+        ]
       },
       "m_tau_over_m_e": {
         "status": "Derived",
@@ -155,8 +161,26 @@
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "INHERITS A CONDITIONAL Q_beta",
         "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3. The gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it",
-        "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "conjectures": [
+          {
+            "label": "conj:decay-functional-weight-trace",
+            "md": "folio/quantum-observable-universe/observations/decay-functional-weight-trace.md",
+            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayFunctionalIsWeightTrace",
+            "title": "C1: the decay functional is the weight-space trace"
+          },
+          {
+            "label": "conj:nucleon-elements-gamma-gamma-base",
+            "md": "folio/quantum-observable-universe/observations/nucleon-elements-gamma-gamma-base.md",
+            "lean_ref": "qou:QOU.QBeta.DecayConjectures.NucleonElementsAreGammaGammaBase",
+            "title": "C2: the nucleon elements are the γγ base"
+          },
+          {
+            "label": "conj:decay-energy-scale",
+            "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
+            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
+            "title": "C3: the β-decay energy scale"
+          }
+        ]
       },
       "delta_m_np": {
         "status": "Conditional",
@@ -165,8 +189,26 @@
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "INHERITS A CONDITIONAL Q_beta",
         "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3); the gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it",
-        "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "conjectures": [
+          {
+            "label": "conj:decay-functional-weight-trace",
+            "md": "folio/quantum-observable-universe/observations/decay-functional-weight-trace.md",
+            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayFunctionalIsWeightTrace",
+            "title": "C1: the decay functional is the weight-space trace"
+          },
+          {
+            "label": "conj:nucleon-elements-gamma-gamma-base",
+            "md": "folio/quantum-observable-universe/observations/nucleon-elements-gamma-gamma-base.md",
+            "lean_ref": "qou:QOU.QBeta.DecayConjectures.NucleonElementsAreGammaGammaBase",
+            "title": "C2: the nucleon elements are the γγ base"
+          },
+          {
+            "label": "conj:decay-energy-scale",
+            "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
+            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
+            "title": "C3: the β-decay energy scale"
+          }
+        ]
       },
       "ka_rows": {
         "status": "Selected",
@@ -184,7 +226,7 @@
         "basis_excerpt": "tower factor ruled, not derived",
         "gloss": "gamma-gamma bond V(2)^3 picked by the cheapest-passing rule, not by the binding; the tower E_0 factor is ruled, not derived; p = n in this cell, so flavour is not resolved",
         "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "conjecture_missing": "the ruled tower factor E_0 and the cheapest-passing choice of the bond V(2)^3"
       },
       "colour_fidelity_tower": {
         "status": "Conditional",
@@ -194,7 +236,7 @@
         "basis_excerpt": "adopted provisionally",
         "gloss": "derived colour-fidelity tower, adopted provisionally; conditional on the bond premise P and on the provisional measure and vacuum choices; MeV unit is a measured anchor (Q_beta(n), the CAL-2 modulus; owner B-prime 2026-12-01), so only the chart-free ratios test the tower",
         "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "conjecture_missing": "the bond premise P and the provisional measure, vacuum and Markov-state choices"
       },
       "hecke_1d_chain": {
         "status": "Unclassified",
@@ -217,9 +259,20 @@
             "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
           }
-        ],
-        "conjecture_missing": "the production binding's three-strand port cap and linear spectral measure"
+        ]
       },
       "q_beta_pauli_ladder": {
         "status": "Conditional",
@@ -234,9 +287,20 @@
             "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
           }
-        ],
-        "conjecture_missing": "the production binding's three-strand port cap and linear spectral measure"
+        ]
       },
       "binding_w6_fundamental_port": {
         "status": "Conditional",
@@ -245,8 +309,20 @@
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
         "basis_excerpt": "class BondUsesOneFundamentalPort",
         "gloss": "conditional on BondUsesOneFundamentalPort (one fundamental port per bond, cap min(1, 6/deg); no instance); cells keep the strand-pair cap; light band overbinds (+49%), not derived",
-        "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "conjectures": [
+          {
+            "label": "conj:bond-uses-one-fundamental-port",
+            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
+            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
+            "title": "W6: a nuclear bond uses one fundamental port"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          }
+        ]
       },
       "tetrahedral_3d_simplicial": {
         "status": "Conditional",
@@ -255,8 +331,20 @@
         "basis": "computations/tetrahedral_3d_simplicial_binding.py",
         "basis_excerpt": "zero fitted parameters",
         "gloss": "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0)",
-        "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "conjectures": [
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          }
+        ]
       },
       "nuclear_rest_mass_3d": {
         "status": "Conditional",
@@ -265,8 +353,20 @@
         "basis": "computations/mass_table_comprehensive.py",
         "basis_excerpt": "TetrahedralSimplicialEvaluator",
         "gloss": "composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and linear spectral measure (plus conditional constituent m_n)",
-        "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "conjectures": [
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          }
+        ]
       },
       "charge_Q": {
         "status": "Derived",
@@ -283,8 +383,14 @@
         "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/EmCouplingBringZeroMode.lean",
         "basis_excerpt": "theorem bringZeroMode_fully_tiling_derived",
         "gloss": "conditional on the additive form 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) (prop:em-coupling-bring-zero-mode; Delta_2 dropped). Its pieces are proved: 2/(3pi) from the tiling and Gauss-Bonnet, the 1-loop factor by EmFermionLoopFourTopology",
-        "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "conjectures": [
+          {
+            "label": "conj:em-coupling-form-b-additive",
+            "md": "folio/quantum-observable-universe/observations/em-coupling-form-b-additive.md",
+            "lean_ref": "qou:QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass",
+            "title": "Additive Form-B assembly of the fine-structure constant"
+          }
+        ]
       },
       "alpha_form_c": {
         "status": "Conditional",
@@ -310,7 +416,7 @@
         "basis_excerpt": "Conditional/unproved",
         "gloss": "Seifert determinant ratio exact; its derivation as the CS Gram Jacobian is open",
         "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "conjecture_missing": "the Seifert determinant ratio as the Chern-Simons Gram Jacobian"
       },
       "alpha_legacy_cs": {
         "status": "Unclassified",
@@ -327,8 +433,14 @@
         "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/EmCouplingBringZeroMode.lean",
         "basis_excerpt": "theorem bringZeroMode_fully_tiling_derived",
         "gloss": "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is -2x the alpha^-1 error; inherits its conditional additive form",
-        "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "conjectures": [
+          {
+            "label": "conj:em-coupling-form-b-additive",
+            "md": "folio/quantum-observable-universe/observations/em-coupling-form-b-additive.md",
+            "lean_ref": "qou:QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass",
+            "title": "Additive Form-B assembly of the fine-structure constant"
+          }
+        ]
       },
       "rydberg_form_c": {
         "status": "Conditional",
@@ -441,8 +553,26 @@
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "qbeta_conditional_t3_split",
         "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); T^3 weight-trace split on V^3; conditional on C1-C3",
-        "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "conjectures": [
+          {
+            "label": "conj:decay-functional-weight-trace",
+            "md": "folio/quantum-observable-universe/observations/decay-functional-weight-trace.md",
+            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayFunctionalIsWeightTrace",
+            "title": "C1: the decay functional is the weight-space trace"
+          },
+          {
+            "label": "conj:nucleon-elements-gamma-gamma-base",
+            "md": "folio/quantum-observable-universe/observations/nucleon-elements-gamma-gamma-base.md",
+            "lean_ref": "qou:QOU.QBeta.DecayConjectures.NucleonElementsAreGammaGammaBase",
+            "title": "C2: the nucleon elements are the γγ base"
+          },
+          {
+            "label": "conj:decay-energy-scale",
+            "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
+            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
+            "title": "C3: the β-decay energy scale"
+          }
+        ]
       },
       "q_beta_nine_strand": {
         "status": "Conditional",
@@ -463,9 +593,14 @@
             "md": "folio/quantum-observable-universe/observations/nine-strand-hopf-quantum.md",
             "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandHopfQuantum",
             "title": "C9-H: the electron's Hopf quantum is carried through"
+          },
+          {
+            "label": "conj:nine-strand-electron-anchor",
+            "md": "folio/quantum-observable-universe/observations/nine-strand-electron-anchor.md",
+            "lean_ref": "qou:QOU.Nuclear.NineStrandC9LambdaAnchor.NineStrandElectronAnchor",
+            "title": "C9-Λe: the electron anchors the release temperature"
           }
-        ],
-        "conjecture_missing": "C9-Λe, the electron anchor of the release temperature"
+        ]
       },
       "q_beta_nine_strand_weyl_sinh": {
         "status": "Conditional",
@@ -588,8 +723,14 @@
         "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
         "basis_excerpt": "proton_groundState_exact_stability",
         "gloss": "exact Gamma_p = 0 on superselected B = 1 baryon ground state via Pusz-Woronowicz KMS passivity; conditional on B = 1 baryon-number superselection",
-        "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "conjectures": [
+          {
+            "label": "conj:baryon-number-superselection",
+            "md": "folio/quantum-observable-universe/observations/baryon-number-superselection.md",
+            "lean_ref": "qou:QOU.StandardModel.BaryonSector.BaryonNumberSuperselection",
+            "title": "Baryon-number superselection and the proton ground state"
+          }
+        ]
       },
       "tau_n_bare": {
         "status": "Conditional",
@@ -687,7 +828,7 @@
         "basis_excerpt": "dq_dd_qou_fcc_mev",
         "gloss": "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio with 3He+3He vs t+t derived; MeV magnitude evaluated conditionally on uniform-sphere r_0^{FCC} geometry",
         "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "conjecture_missing": "the uniform-sphere r_0^FCC charge geometry"
       },
       "dd_mirror_split_watson_fcc": {
         "status": "Conditional",
@@ -745,7 +886,7 @@
         "basis_excerpt": "be8_quasibound_resonance_width",
         "gloss": "zero-parameter Gamow-Gurney-Condon WKB width from Form-B alpha_EM(q_0) and r_0^{FCC} conditional on measured Q_alpha^{AME} input and S_{alpha alpha} = 1",
         "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "conjecture_missing": "the uniform-sphere r_0^FCC charge geometry and the preformation factor S_aa = 1"
       },
       "network_cycle_rank_jump": {
         "status": "Derived",
@@ -780,19 +921,9 @@
       "Unclassified": 6
     },
     "conditional_without_paper_conjecture": [
-      "m_mu",
-      "m_n",
-      "delta_m_np",
       "ruled_trace_2h",
       "colour_fidelity_tower",
-      "binding_w6_fundamental_port",
-      "tetrahedral_3d_simplicial",
-      "nuclear_rest_mass_3d",
-      "alpha_form_b",
       "alpha_seifert",
-      "rydberg_form_b",
-      "q_beta_free_neutron",
-      "gamma_p_kms",
       "dd_mirror_split_fcc",
       "be8_wkb_width"
     ]

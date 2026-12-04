@@ -305,15 +305,29 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
 # Conditional row with no entry, or with fewer conjectures than hypotheses (NOT_YET), is shown on
 # the scorecard and dashboard as "no paper conjecture yet" for the missing part.
 CONJECTURES: dict[str, list[str]] = {
-    "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing"],
-    "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing"],
+    "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "tetrahedral_3d_simplicial": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "nuclear_rest_mass_3d": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "binding_w6_fundamental_port": ["conj:bond-uses-one-fundamental-port", "conj:linear-spectral-measure"],
+    "q_beta_free_neutron": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
+                            "conj:decay-energy-scale"],
+    "m_n": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
+            "conj:decay-energy-scale"],
+    "delta_m_np": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
+                   "conj:decay-energy-scale"],
+    "alpha_form_b": ["conj:em-coupling-form-b-additive"],
+    "rydberg_form_b": ["conj:em-coupling-form-b-additive"],
+    "m_mu": ["conj:proton-borromean-assembly"],
+    "gamma_p_kms": ["conj:baryon-number-superselection"],
     "alpha_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
     "rydberg_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
     "mirror_coulomb_cell_q0sq": ["conj:coulomb-cell-fibre-steps"],
     "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
-    "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum"],
+    "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
+                           "conj:nine-strand-electron-anchor"],
     "q_beta_nine_strand_weyl_sinh": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
                                      "conj:weyl-balanced-finite-qdilog-scale"],
     "q_beta_tritium_15_strand": ["conj:weyl-balanced-finite-qdilog-scale", "conj:tritium-mirror-coulomb-closure"],
@@ -328,9 +342,11 @@ CONJECTURES: dict[str, list[str]] = {
 }
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
 NOT_YET: dict[str, str] = {
-    "binding_pauli_ladder": "the production binding's three-strand port cap and linear spectral measure",
-    "q_beta_pauli_ladder": "the production binding's three-strand port cap and linear spectral measure",
-    "q_beta_nine_strand": "C9-Λe, the electron anchor of the release temperature",
+    "ruled_trace_2h": "the ruled tower factor E_0 and the cheapest-passing choice of the bond V(2)^3",
+    "colour_fidelity_tower": "the bond premise P and the provisional measure, vacuum and Markov-state choices",
+    "alpha_seifert": "the Seifert determinant ratio as the Chern-Simons Gram Jacobian",
+    "dd_mirror_split_fcc": "the uniform-sphere r_0^FCC charge geometry",
+    "be8_wkb_width": "the uniform-sphere r_0^FCC charge geometry and the preformation factor S_aa = 1",
 }
 
 
@@ -399,7 +415,7 @@ def main() -> int:
                 conj.append({"label": lab, **c})
         r["conjectures"] = conj
         if not conj:
-            r["conjecture_missing"] = "every hypothesis"
+            r["conjecture_missing"] = NOT_YET.get(rid, "every hypothesis")
             missing.append(rid)
         elif rid in NOT_YET:
             r["conjecture_missing"] = NOT_YET[rid]
