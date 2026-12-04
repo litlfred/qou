@@ -53,8 +53,8 @@ import QOU.Core.PolylogArgumentAlgebra
 
 namespace QOU.Knot
 
-/-! The algebraic lemmas of this file live in `QOU.Core.PolylogArgumentAlgebra` (over a
-field); they are re-exported here under their old names. -/
+/-! The algebraic lemmas of this file live in `QOU.Core.PolylogArgumentAlgebra` (over any
+additive commutative group); they are re-exported here under their old names. -/
 export QOU.Core.PolylogArgumentAlgebra (sum_Icc_succ_eq_sum_Ico sum_Ico_eq_add_sum_Icc_sub)
 
 open Real intervalIntegral MeasureTheory Filter Topology
