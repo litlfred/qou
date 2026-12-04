@@ -155,8 +155,10 @@ formation amplitudes (sibling thread, PR #11341).
 **Verdict.** `S` is a probability, so `S ≤ 1`, and then `Γ ≤ Γ_WKB` (`width_le_wkb`). The ⁸Be width is
 `Γ_exp/Γ_WKB ≈ 7.7`, so **no `S ≤ 1` fits** (`no_preformation_of_width_gt`): the miss refutes the WKB
 inputs (touching radius `2·r₀^FCC·4^{1/3}`, barrier, assault rate), not `S`. **Restatement (card):** state
-`S_αα = 1` as the upper bound and file the miss against the radius. Must be reconciled with the
-quasi-spin law `S = κ W_p W_n` (κ open); one formulation, the other a backup.
+`S_αα = 1` as the upper bound and file the miss against the radius. The radius/preformation sibling
+(PR #11341) agrees: the quasi-spin law `S = κ W_p W_n` (κ open) is a refinement inside the bound
+(`κ W_p W_n ≤ 1`) that predicts only κ-free ratios, not a rival formulation. The same sibling finds the
+FCC packing is the corpus-consistent bulk length, which supports the §4 recommendation.
 
 ## 9. Ruled-trace deuteron bond (new conjecture block)
 
