@@ -92,6 +92,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/neutron-outer-rc-and-ft-ratio-probe.witness.json", "§3.4a (tau_n outer-correction row, conditional)"),
     ("computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json", "§3.4a (mu_p/mu_n row, conditional)"),
     ("computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json", "§2, §3.3a, §3.7a, §4"),
+    ("computations/pauli-ladder-conditional.witness.json", "§2b, §3.2b, §3.4b (Pauli-ladder rows and production-binding Q_beta row, conditional)"),
     ("computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json", "§2, §3.4b (production-binding beta row)"),
 ]
 
@@ -416,6 +417,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     aqi = loaded["computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json"]["data"]
     asp = loaded["computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json"]["data"]
     wfcc = loaded["computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json"]["data"]
+    pl = loaded["computations/pauli-ladder-conditional.witness.json"]["data"]
     cbeta_prod = loaded["computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json"]["data"]
 
     def _status(rid: str) -> str:
@@ -451,8 +453,21 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "within-3-sigma": "within 3σ", "discrepant": "discrepant", "not-compared": "not compared",
     }
 
+    # A Conditional row names the paper conjectures it rests on (owner, 2026-12-04: "condtional
+    # needs conjecture in a paper and llinked in things like accuracy dashboard"). The list comes
+    # from the epistemic-status witness; a hypothesis with no paper conjecture yet is said so.
+    def _conj_md(rid: str) -> str:
+        r = es_rows.get(rid, {})
+        if r.get("status") != "Conditional":
+            return ""
+        links = [f"[`{c['label']}`]({c['md']})" for c in r.get("conjectures", [])]
+        out = " on " + ", ".join(links) if links else ""
+        if r.get("conjecture_missing"):
+            out += f" (no paper conjecture yet for {r['conjecture_missing']})"
+        return out
+
     def _st(rid: str) -> str:
-        return f"**[{_status(rid)}]({gl_rel})**"
+        return f"**[{_status(rid)}]({gl_rel})**{_conj_md(rid)}"
 
     def _ag(rid: str | None, pull: Any) -> str:
         a = _agreement(rid, pull)
@@ -604,6 +619,24 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_ppq(_median(b_rels))}` | `{_fmt_fixed(bpa_pred, 3)}` | `{_fmt_fixed(bpa_exp, 3)}` |"
         )
 
+    cond_ledger_rows: list[str] = []
+    for _rid, _r in es_rows.items():
+        if _r["status"] != "Conditional":
+            continue
+        _cj = _r.get("conjectures", [])
+        cond_ledger_rows.append(
+            f"| `{_rid}` | " + ("; ".join(f"[{c['title']}]({c['md']}) (`{c['label']}`)" for c in _cj) or "—") + " | "
+            + (", ".join(f"`{c['lean_ref'].removeprefix('qou:')}`" for c in _cj) or "—") + " | "
+            + (_r.get("conjecture_missing") or "—") + " |"
+        )
+    plb = pl["binding"]
+    binding_band_rows.append(
+        f"| Pauli-ladder variant: $B_{{\\mathrm{{pred}}}}$ minus the two-species ladder energy at $d = 8\\varepsilon_F/(3A)$ "
+        f"(all $A \\ge 2$) | `{int(plb['count'])}` | `{int(plb['conditional_bound'])}/{int(plb['count'])}` | "
+        f"`{_fmt_fixed(_m(plb['conditional_mean_abs_pct']), 2)}%` | `{_fmt_fixed(_m(plb['conditional_median_abs_pct']), 2)}%` | "
+        f"`{_fmt_ppq(_m(plb['conditional_median_abs_pct']) / HUNDRED)}` | — | {_st('binding_pauli_ladder')} |"
+    )
+
     # ── Zero-Fit 3D q-Tetrahedral Simplicial Network (3.2c) ───────────────────
     t3d_bands = t3d["ame2020_band_comparison_2542"]
     t3d_all2548 = t3d["ame2020_all_measured_2548"]
@@ -736,9 +769,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}: canonical post-$\\tau$ module trace $\\operatorname{{tr}}_R$ on $\\operatorname{{End}}_R(\\tau(V)^{{\\otimes 3}})$ ([Koide fibre generation weight](folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md), `QOU.StandardModel.OpenStrandTraceUniqueness.tracial_eq_smul_trace`) with proved $\\dim\\tau(V) = 2$ and rational emergent unitarity forces $Q = 2/3$ identically at every $q$; welded to $(m_e, m_\\mu^{{\\mathrm{{QOU}}}})$ at proton-pinned $q_0$ (resolvent `R2a`; measured-$m_\\mu$ resolvent `R1` shows the same `{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm` Koide residual; `docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md`) |"
         ),
         _elem_row("Charged pion $m_{\\pi^\\pm}$", "m_pi_pm_MeV", None, _st("m_pi") + ": calibration input 3", rid="m_pi"),
-        _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`)", rid="mk_over_mpi"),
+        _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`); conditional on the $q_0$ pin identity (owner 2026-12-04, `docs/audits/2026-12-04-gg-gap-q0-pin.md`)", rid="mk_over_mpi"),
         _elem_row("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", None, _st("m_k") + " (dependent row, not an independent test: $m_K/m_\\pi$ times the $m_\\pi$ pin, same error; `< 0.002σ`)", rid="m_k"),
-        _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input 2 ($q_0$ pin)", rid="m_p"),
+        _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input 2 ($q_0$ pin, through the **asserted identity** $m_p/m_e = a\\,(\\operatorname{Vol}(4_1)/\\hbar_q^2)\\,\\lvert\\mathrm{tr}_M(\\beta_{\\mathrm{Bor}})\\rvert\\,q^{k}[3]_q! - c$; $a = 2$ and $k = -3$ are rulings, $c = 12$ is a fit; owner 2026-12-04, `docs/audits/2026-12-04-gg-gap-q0-pin.md`)", rid="m_p"),
         _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); unit $E_0$ in convention U-1, a Reading; **calibration cross-check**, fails $\\times 2.404$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="m_n"),
         _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); unit $E_0$ in convention U-1, a Reading; **calibration cross-check**, fails $\\times 2.404$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="delta_m_np"),
     ]
@@ -985,13 +1018,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Schwinger Form B, 4-topology) | `{_fmt_fixed(_m(alpha_fb['pred']), 9)}` | "
             f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_fb_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(alpha_fb_ppb / TEN_9)}` | `{_fmt_fixed(alpha_fb_pull, 2, signed=True)}σ` | "
-            f"{_st('alpha_form_b')} on the additive form $1/\\alpha = q[9]_q[10]_q + 2/(3\\pi) + \\alpha H(1 - h^2\\alpha)$, $H = [2]_q/(8\\pi)$, $h = q - q^{{-1}}$, with the $[10]_q$ tree coefficient and the $H$ normalisation; $2/(3\\pi)$ and the 4-topology vertex-pair scalar $-h^2$ (`barOdd_eq`) are proved, its use as the $\\alpha^2$ coefficient is the 2026-11-28 bar-odd ruling, and `ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass` no longer gate it (`docs/audits/2026-11-28-form-b-alpha-premise-status.md`) |"
+            f"{_st('alpha_form_b')} on the additive form $1/\\alpha = q[9]_q[10]_q + 2/(3\\pi) + \\alpha H(1 - h^2\\alpha)$, $H = [2]_q/(8\\pi)$, $h = q - q^{{-1}}$, with the $[10]_q$ tree coefficient and the $H$ normalisation; $2/(3\\pi)$ and the 4-topology vertex-pair scalar $-h^2$ (`barOdd_eq`) are proved, its use as the $\\alpha^2$ coefficient is the 2026-11-28 bar-odd ruling, and `ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass` no longer gate it (`docs/audits/2026-11-28-form-b-alpha-premise-status.md`); conditional on the $q_0$ pin identity (owner 2026-12-04, `docs/audits/2026-12-04-gg-gap-q0-pin.md`) |"
         ),
         (
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (2-loop Bloch-$B_3$ Form C) | `{_fmt_fixed(_m(alpha_fc['pred']), 9)}` | "
             f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_fc_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(alpha_fc_ppb / TEN_9)}` | **`{_fmt_fixed(alpha_fc_pull, 2, signed=True)}σ`** | "
-            f"{_st('alpha_form_c')}: two-loop Bloch-$B_3(\\mathbb{{C}})$ trilogarithm defect (within $1\\sigma_{{\\mathrm{{exp}}}}$!) |"
+            f"{_st('alpha_form_c')}: two-loop Bloch-$B_3(\\mathbb{{C}})$ trilogarithm defect (within $1\\sigma_{{\\mathrm{{exp}}}}$!); conditional on the $q_0$ pin identity (owner 2026-12-04, `docs/audits/2026-12-04-gg-gap-q0-pin.md`) |"
         ),
         (
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ ($8\\times 8$ Seifert $\\kappa_{{\\mathrm{{Seifert}}}}$) | `{_fmt_fixed(_m(alpha_seif['pred']), 9)}` | "
@@ -1146,10 +1179,17 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"(`{_fmt_fixed(n9s_dm_ppm, 1, signed=True)} ppm`); agreement [discrepant]({gl_rel}) |"
     )
     tri15 = n9sv["section6_fifteen_strand_tritium_mirror_doublet_bridge"]["kinematic_reduction_check_keV"]
-    tri_pred = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_mirror_Coul_MeV"])
+    # Owner card 2026-12-04 (16:41Z): scored on the production derived Coulomb under chi_pp = chi_nn;
+    # the AME-mirror value only restates the neutron row (qValueTritium_eq_kinematic).
+    tri_pred = _m(tri15["Q_beta_3H_weyl_2sinh_at_production_Coul_MeV"])
     tri_exp = _m(tri15["Q_beta_3H_AME2020_measured_atomic_MeV"])
-    tri_rel = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_rel_err_pct"]) / HUNDRED
-    tri_pull = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_pull_sigma"])
+    tri_rel = _m(tri15["Q_beta_3H_weyl_2sinh_at_production_rel_err_pct"]) / HUNDRED
+    tri_pull = _m(tri15["Q_beta_3H_weyl_2sinh_at_production_pull_sigma"])
+    tri_coul = _m(tri15["Delta_E_Coul_production_derived_MeV"])
+    tri_ame_restate = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_mirror_Coul_MeV"])
+    tri_coul_q0sq = _m(tri15["Delta_E_Coul_cell_q0sq_MeV"])
+    tri_q0sq = _m(tri15["Q_beta_3H_weyl_2sinh_at_cell_q0sq_Coul_MeV"])
+    tri_q0sq_pct = _m(tri15["Q_beta_3H_weyl_2sinh_at_cell_q0sq_rel_err_pct"])
     tri_wat = _m(tri15["Q_beta_3H_weyl_2sinh_at_0p75783_Coul_MeV"])
     tri_wat_pct = _m(tri15["Q_beta_3H_weyl_2sinh_at_0p75783_rel_err_pct"])
     tri_fcc = _m(tri15["Q_beta_3H_weyl_2sinh_at_FccDiscretePoisson_MeV"])
@@ -1159,8 +1199,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"($\\Delta B_{{\\mathrm{{strong+Tellegen}}}} \\equiv 0$ on $K_3$) | "
         f"`{_fmt_fixed(tri_pred, 5)} MeV` | `{_fmt_fixed(tri_exp, 5)} MeV` | "
         f"`{_fmt_rel_human(tri_rel)}` | `{_fmt_ppq(tri_rel)}` | `{_fmt_fixed(tri_pull, 1, signed=True)}σ` | "
-        f"{_st('q_beta_tritium_15_strand')}: strong+Tellegen determinants cancel identically (`fifteen_strand_tritium_qbeta_reduction`); "
-        f"conditional on `C9-F`, `C9-H`, the selected Weyl-balanced scale above and `TritiumMirrorCoulombClosure` (at AME2020 mirror split `0.76375 MeV`; "
+        f"{_st('q_beta_tritium_15_strand')}: $Q_\\beta({{}}^3\\mathrm{{H}}) = Q_\\beta(n) - (B({{}}^3\\mathrm{{H}}) - B({{}}^3\\mathrm{{He}}))$ is kinematic (`qValueTritium_eq_kinematic`); "
+        f"conditional on `C9-F`, `C9-H`, the selected Weyl-balanced scale above and strong charge symmetry $\\chi_{{pp}} = \\chi_{{nn}}$ (`StrongChargeSymmetryK3`), "
+        f"scored on the production derived Coulomb at cell coefficient $c = 1$ (main) `{_fmt_fixed(tri_coul, 5)} MeV` (owner card 2026-12-04); "
+        f"with the owner-tapped cell $c = q_0^2$ (PR #11344, not yet merged) $\\Delta E_C$ = `{_fmt_fixed(tri_coul_q0sq, 5)} MeV` gives "
+        f"`{_fmt_fixed(tri_q0sq, 5)} MeV` (`{_fmt_fixed(tri_q0sq_pct, 2, signed=True)}%`); the AME2020 mirror split `0.76375 MeV` gives "
+        f"`{_fmt_fixed(tri_ame_restate, 5)} MeV`, which only restates the neutron row; "
         f"Watson–FCC Thomson-blob `0.75783 MeV` gives `{_fmt_fixed(tri_wat, 5)} MeV`, `{_fmt_fixed(tri_wat_pct, 2, signed=True)}%`, and `FccDiscretePoissonCoulomb` `0.73521 MeV` gives `{_fmt_fixed(tri_fcc, 5)} MeV`, beside `+97.50%` TM); "
         f"agreement [discrepant]({gl_rel}) |"
     )
@@ -1329,6 +1373,17 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     t3d_qb_n = int(t3d_qbeta["n_composite_transitions"])
     cbp = cbeta_prod["scored"]
     cbp_n = int(cbeta_prod["n_transitions"])
+    plq = pl["composite_qbeta"]
+    plq_n = int(plq["count"])
+    for _k, _lbl, _rid, _diag in (
+        ("conditional", "**Production binding + Pauli ladder ($A \\ge 2$)**", "q_beta_pauli_ladder",
+         "adds the Pauli occupation energy (asymmetry and mean-field odd-even); no pairing gap, no shell term"),
+    ):
+        beta_band_rows.append(
+            f"| {_lbl} | `{plq_n}` | `{int(plq[_k + '_exothermic'])}/{plq_n}` | "
+            f"`{_fmt_fixed(_m(plq[_k + '_mean_abs_pct']), 1)}%` | **`{_fmt_fixed(_m(plq[_k + '_median_abs_pct']), 1)}%`** | "
+            f"`{_fmt_ppq(_m(plq[_k + '_median_abs_pct']) / HUNDRED)}` | {_st(_rid)}: {_diag} |"
+        )
     beta_band_rows.append(
         f"| **3D $q$-Tetrahedral, production binding ($A \\ge 2$, $\\beta$-gap)** | `{cbp_n}` | "
         f"`{int(cbp['exothermic'])}/{cbp_n}` | `{_fmt_fixed(_m(cbp['mean_abs_rel_err']) * HUNDRED, 1)}%` | "
@@ -1521,10 +1576,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # ── Pin sensitivity (3.6a): error at the held muon pin, from pred_at_muon_pin ──
     pin_specs = [
         ("Muon $m_\\mu$", "m_mu_MeV", "the muon pin itself; $0$ by construction"),
-        ("Proton $m_p$", "m_p_MeV", "the proton pin itself; $0$ at the active pin"),
-        ("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "independent row"),
+        ("Proton $m_p$", "m_p_MeV", "the proton pin itself; $0$ at the active pin; the pin is an asserted identity"),
+        ("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "independent row; conditional on the $q_0$ pin identity"),
         ("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", "dependent: same error as $m_K/m_\\pi$"),
-        ("$\\alpha_{\\mathrm{EM}}^{-1}$ (Form B)", "alpha_em_inv_form_b", "independent row"),
+        ("$\\alpha_{\\mathrm{EM}}^{-1}$ (Form B)", "alpha_em_inv_form_b", "independent row; conditional on the $q_0$ pin identity"),
         ("$\\alpha_{\\mathrm{EM}}^{-1}$ (Form C)", "alpha_em_inv_form_c_bloch_b3", "Form B plus the two-loop Bloch-$B_3$ term"),
         ("$R_\\infty h c$ (Form B)", "rydberg_form_b_eV", "dependent: $-2\\times$ the Form B $\\alpha^{-1}$ error"),
         ("$R_\\infty h c$ (Form C)", "rydberg_form_c_eV", "dependent: $-2\\times$ the Form C $\\alpha^{-1}$ error"),
@@ -2024,6 +2079,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "N_BETA_COMPOSITE": f"{len(beta_records) - 1:,}",
         "N_BETA_COMPOSITE_EXO": f"{sum(1 for x in beta_records if x['exo'] and x['A'] > 1):,}",
         "BETA_BAND_ROWS": "\n".join(beta_band_rows),
+        "CONDITIONAL_LEDGER_ROWS": "\n".join(cond_ledger_rows),
+        "N_CONDITIONAL": str(sum(1 for r in es_rows.values() if r["status"] == "Conditional")),
+        "N_CONDITIONAL_UNSTATED": str(sum(1 for r in es_rows.values()
+                                          if r["status"] == "Conditional" and not r.get("conjectures"))),
         "QBETA_BASE_MEV": _fmt_fixed(qbeta_base, 6),
         "BETA_PROD_MED_PCT": _fmt_fixed(_m(cbeta_prod["scored"]["median_abs_rel_err"]) * HUNDRED, 1),
         "BETA_PROD_EXO": f"{int(cbeta_prod['scored']['exothermic']):,}",
@@ -2102,7 +2161,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     def _made(rid: str | None) -> str:
         st = _status(rid) if rid else "Unclassified"
-        return _ref(st.lower(), st.lower())
+        cell = _ref(st.lower(), st.lower())
+        r = es_rows.get(rid or "", {})
+        if st == "Conditional":
+            # Paper-internal links to the conjectures the row rests on (owner, 2026-12-04).
+            links = [f"[{c['label'].split(':', 1)[1]}](#{c['label']})" for c in r.get("conjectures", [])]
+            if links:
+                cell += " on " + ", ".join(links)
+            if r.get("conjecture_missing"):
+                cell += " (hypothesis not yet stated as a conjecture)" if not links else " and an unstated hypothesis"
+        return cell
 
     def _agree(rid: str | None, pull: Any) -> str:
         a = _agreement(rid, pull)
@@ -2198,6 +2266,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"{_made('tetrahedral_3d_simplicial')} | {_ref('not compared', 'not-compared')} |"
         ),
         (
+            f"| $\\beta^-$ decays of nuclei, 3D $q$-tetrahedral, production binding with Pauli ladder | ${int(plq['conditional_exothermic'])}$ of ${plq_n}$ | "
+            f"${plq_n}$ of ${plq_n}${_src('ame2020')} | median ${_fmt_fixed(_m(plq['conditional_median_abs_pct']), 0)}\\%$ in $Q$ | "
+            f"{_made('q_beta_pauli_ladder')} | {_ref('not compared', 'not-compared')} |"
+        ),
+        (
             f"| $\\beta^-$ decays of nuclei, 3D $q$-tetrahedral, earlier lattice-Coulomb binding (comparison) | ${int(t3d_qb_b['exothermic'])}$ of ${t3d_qb_n}$ | "
             f"${t3d_qb_n}$ of ${t3d_qb_n}${_src('ame2020')} | median ${_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}\\%$ in $Q$ | "
             f"{_made('tetrahedral_3d_simplicial')} | {_ref('not compared', 'not-compared')} |"
@@ -2218,6 +2291,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Binding, all ${len(nuclide_records)}$ nuclides with $A \\ge 2$ (3D $q$-tetrahedral) | 3D simplicial | AME2020{_src('ame2020')} | "
             f"median ${_fmt_fixed(_median(all_b_rels) * HUNDRED, 2)}\\%$ (${_fmt_fixed(_mean(all_b_rels) * HUNDRED, 2)}\\%$ mean) | "
             f"{_made('tetrahedral_3d_simplicial')} | {_agg([x['b_pull'] for x in nuclide_records])} |"
+        ),
+        (
+            f"| Binding, all ${int(plb['count'])}$ nuclides, with Pauli ladder | 3D simplicial + ladder | AME2020{_src('ame2020')} | "
+            f"median ${_fmt_fixed(_m(plb['conditional_median_abs_pct']), 2)}\\%$ (${_fmt_fixed(_m(plb['conditional_mean_abs_pct']), 2)}\\%$ mean) | "
+            f"{_made('binding_pauli_ladder')} | {_ref('not compared', 'not-compared')} |"
         ),
         (
             f"| Nuclear rest masses, all ${len(nuclide_records)}$ nuclides with $A \\ge 2$ | 3D simplicial | AME2020{_src('ame2020')} | "

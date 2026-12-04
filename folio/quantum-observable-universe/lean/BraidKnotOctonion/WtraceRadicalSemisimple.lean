@@ -59,32 +59,41 @@ sum-of-squares identity is proved **at general `n`, sorry-free**:
 `QOU.Mathlib.ballot_sq_sum_catalan` (reflection + Vandermonde — no induction, no tableau) and
 `QOU.Mathlib.dimHLF_two_row_sq_sum`.  Bean `qou-7wf6`, PR #5360.
 
-So what blocks `finrank_traceQuot = catalan (n+1)` is **neither** of those, but the two bridges
-between them:
+So what blocks `finrank_traceQuot = catalan (n+1)` is **neither** of those, but the bridges
+between them.
 
-* **The hook length formula, and this is the real gap.**  `dimHLF l := (sz l).factorial /
-  prodHooks l` is the hook-length *formula*, while `finrank_traceQuot` counts
-  `Fintype.card (StandardYoungTableau …)`.  Identifying them is the Frame–Robinson–Thrall
-  theorem, which is **absent from Mathlib** (`Mathlib/Combinatorics/Young/` carries no such
-  result and not even `numStandardYoungTableaux`) and is proved in this corpus only for
-  `n ≤ 4` — `QOU.Mathlib.SYTEnum.numStandardYoungTableaux_eq_dimHLF_le4`, whose hypothesis is
-  literally `hmem : l ∈ shapesLE4`, discharged by `decide` — plus `n = 5` in
-  `QOU.Mathlib.SYTFrobeniusDim`.
-* **A reindexing** of `TwoRowIdx n` by second-row length, to meet
-  `dimHLF_two_row_sq_sum`'s `∑ k ∈ Finset.range (n / 2 + 1)`.  Bounded finite combinatorics.
+### 🟩 CORRECTED AGAIN — the hook-length bridge is SUPPLIED on the shapes this chain uses
 
-Consequence worth stating plainly: `QOU.Mathlib.TwoRowDimCatalan`'s own module docstring
-describes `dimHLF_two_row_sq_sum` as *"a statement about actual standard-Young-tableau counts,
-not about binomial coefficients"*.  Under `dimHLF`'s definition that is an **over-claim at
-general `n`** — it is a statement about hook-length-formula values, and their identification
-with actual counts is exactly the `n ≤ 4` bridge above.  Flagged, not edited: that file is not
-in this tranche.
+This docstring previously named the hook length formula as *"the real gap"*, **absent from
+Mathlib** and proved in this corpus *"only for `n ≤ 4` … plus `n = 5`"*.  That described the
+general-shape FRT theorem, and the general-shape statement is indeed still open — but **this
+chain never quantifies over general shapes.**  `finrank_traceQuot` sums over `TwoRowIdx n`, so
+the only identification it needs is on **two-row** shapes, and that is proved at general
+`(m, k)`, sorry-free:
+
+* `QOU.SchurWeyl.TwoRowSYTBallot.numSYT_twoRow_eq_dimHLF (m k : ℕ) (h : k ≤ m)` —
+  `numStandardYoungTableaux (twoRow m k h) = dimHLF [m, k]`, via the ballot-number route
+  (`numSYT_twoRow_eq_ballot` ∘ `dimHLF_two_row_eq_ballot`).  No `decide`, no shape enumeration,
+  no hypothesis confining `n`.
+
+So the `n ≤ 4` / `n = 5` figures above are **not the state of this bridge** and must not be
+quoted as such.  `shapesLE4` and `SYTFrobeniusDim` remain the only general-shape coverage, which
+is a different and still-open claim.
+
+* **The one bridge that remains** is the **reindexing** of `TwoRowIdx n` by second-row length,
+  to meet `dimHLF_two_row_sq_sum`'s `∑ k ∈ Finset.range (n / 2 + 1)`.  Bounded finite
+  combinatorics — mechanical, not research-grade.
+
+And the `TwoRowDimCatalan` over-claim this docstring flagged is **repaired**: that module now
+cites `numSYT_twoRow_eq_dimHLF` directly (`TwoRowDimCatalan.lean:32`), so its
+"actual standard-Young-tableau counts" reading is now *true on two-row shapes* rather than an
+over-claim.  Do not re-flag it.
 
 ## The Mathlib position, measured
 
 `IsSemisimpleRing (Matrix ι ι K)` is a **`proof_wanted`** in the pinned Mathlib
 (`RingTheory/SimpleModule/Basic.lean`) — not proved there.  It is supplied by this corpus as
-`QOU.MathlibExt.MatrixSemisimple.instIsSemisimpleRing_matrix`, which is why the import above
+`MatrixSemisimple.instIsSemisimpleRing_matrix`, which is why the import above
 is to the corpus file.  Mathlib's own contributions are the finite-product instance,
 `RingEquiv.isSemisimpleRing`, `Module.finrank_pi_fintype` and `Module.finrank_matrix`.
 

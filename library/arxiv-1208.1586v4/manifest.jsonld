@@ -9,41 +9,9 @@
   "@type": [
     "cat-harness:SourceDocument"
   ],
-  "title": "arxiv-1208.1586v4",
-  "contains": [
-    "library/arxiv-1208.1586v4/sections/sec-front-matter",
-    "library/arxiv-1208.1586v4/sections/sec-000",
-    "library/arxiv-1208.1586v4/sections/sec-001",
-    "library/arxiv-1208.1586v4/sections/sec-002",
-    "library/arxiv-1208.1586v4/sections/sec-003",
-    "library/arxiv-1208.1586v4/sections/sec-004",
-    "library/arxiv-1208.1586v4/sections/sec-005",
-    "library/arxiv-1208.1586v4/sections/sec-006",
-    "library/arxiv-1208.1586v4/sections/sec-007",
-    "library/arxiv-1208.1586v4/sections/sec-008",
-    "library/arxiv-1208.1586v4/sections/sec-009",
-    "library/arxiv-1208.1586v4/sections/sec-010",
-    "library/arxiv-1208.1586v4/sections/sec-011",
-    "library/arxiv-1208.1586v4/sections/sec-012",
-    "library/arxiv-1208.1586v4/sections/sec-013",
-    "library/arxiv-1208.1586v4/sections/sec-014",
-    "library/arxiv-1208.1586v4/sections/sec-015",
-    "library/arxiv-1208.1586v4/sections/sec-016",
-    "library/arxiv-1208.1586v4/sections/sec-017"
-  ],
+  "title": "Tetrahedron and 3D reflection equations from quantized algebra of functions",
+  "contains": [],
   "provenance": "ingested",
-  "narrative": [
-    {
-      "text": "TETRAHEDRON AND 3D REFLECTION EQUATIONS FROM QUANTIZED ALGEBRA OF FUNCTIONS — Soibelman’s theory of quantized function algebra Aq(SLn) provides a representation theoretical scheme to construct a\n\n**TETRAHEDRON AND 3D REFLECTION EQUATIONS FROM QUANTIZED ALGEBRA OF FUNCTIONS**\n\n*ATSUO KUNIBA AND MASATO OKADO*\n\n26 pp, 19 sections.\n\n**Abstract.** Soibelman’s theory of quantized function algebra Aq(SLn) provides a representation theoretical scheme to construct a solution of the Zamolodchikov tetrahedron equation. We extend this idea originally due to Kapranov and Voevodsky to Aq(Sp2n) and obtain the intertwiner K cor- responding to the quartic Coxeter relation. Together with the pre viously known 3-dimensional (3D) R matrix, the K yields the ﬁrst ever solution to the 3D analogue of the reﬂection equ ation proposed by Isaev and Kulish. It is shown that matrix elements of R and K are polynomials in q and that there are combinatorial and birational counterparts fo r R and K. The combinatorial ones arise either at q = 0 or by tropicalization of the birational ones. A conjectural desc ription for the type B and F4 cases is also given.\n\n**Outline.** Front matter; 1 Introduction; 2 SL case; 2.1 Quantized algebra of functions Aq(SLn); 2.3 Aq(SL3) and intertwiner; 2.4 Aq(SL4) and tetrahedron equation; 2.5 Classical aspects and triad of 3D R; 3 Sp case; 3.1 Quantized algebra of functions Aq(Sp2n); 3.2 Representations of Aq(Sp6); 3.3 Constraints on parameters; 3.6 Relation involving R and K; 3.7 Birational 3D K; 4 Type B and F4 cases; Appendix A. Intertwining relations for K; Appendix B. Proof of Theorem 3.4; Appendix C. Outline of the proof of Theorem 3.; Acknowledgments\n\n**Extracted claims (proposals, not verified).**\n- Theorem 3.4: yields the ﬁrst ever solution to it.\n- Theorem 2.2: (i) The Aq(SLn)-module πi1,i2,...,ir is irreducible if si1 si2 · · ·sir is a\n- Theorem 2.3: The equation (2.15) with R000\n- Theorem 3.4: The unique solution to the equation (3.22) satisfying K 0000\n- Theorem 3.5: (i) The matrix elements Kcmdn\n- Theorem 3.8: Given indeterminates (a, b, c, d), each of the two matrix equations",
-      "lang": "en",
-      "state": "draft",
-      "drafted_by": {
-        "kind": "script",
-        "id": "scripts/summarize-library.py"
-      },
-      "drafted_at": "2026-12-04"
-    }
-  ],
   "inSubgraph": "https://litlfred.github.io/qou/directory/library",
   "licenceRecord": {
     "status": "unknown",
@@ -59,19 +27,10 @@
   },
   "meta": {
     "doc_id": "arxiv-1208.1586v4",
-    "title_source": "slug",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
     "source_file": "arxiv-1208.1586v4.pdf",
     "source_sha256": "489a020274ec1316f9062624c50aa5f84bdc93ed9198b6331559b84da15caf06",
-    "pages": 26,
-    "arxiv": {
-      "id": "1208.1586",
-      "version": "4",
-      "primary_class": "math-ph",
-      "stamp_date": "26 Feb 2019"
-    },
-    "doi": null,
-    "document_class": "math",
-    "extractor_validated": true,
-    "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean"
+    "disposition": "referenced source — recorded, text withheld by licence"
   }
 }

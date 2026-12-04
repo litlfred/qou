@@ -182,7 +182,7 @@ local notation "qi" => (((q⁻¹ : Kˣ) : K))
 local notation "tw" => torusScaleAlgHom q q⁻¹ q⁻¹⁻¹
 
 theorem jk_inv_ne_zero (k : ℕ) (h : qSqNum q k ≠ 0) : jk (qi * qi) (k + 1) ≠ 0 := by
-  rw [jk_inv_eq, ← qSqNum_eq_jk]
+  rw [jk_inv_eq, qi_eq_inv, ← qSqNum_eq_jk]
   have hq0 : (q : K)⁻¹ ≠ 0 := inv_ne_zero q.ne_zero
   exact mul_ne_zero (pow_ne_zero _ (mul_ne_zero hq0 hq0)) h
 

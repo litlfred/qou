@@ -14,7 +14,7 @@ only the Markov one.
 Fix a splitting `E : H_n(q) ≃ₐ ∏_i M_{d_i}(K)` (Wedderburn).
 
 1. Every trace is a weighted sum of block traces
-   (`QOU.MathlibExt.eq_weightedTrace_of_algEquiv`): `t = Σ_i y_i tr_i`, `τ = Σ_i c_i tr_i`.
+   (`MathlibExt.eq_weightedTrace_of_algEquiv`): `t = Σ_i y_i tr_i`, `τ = Σ_i c_i tr_i`.
 2. `c_i ≠ 0` for every block and every `q ≠ 0`
    (`QOU.Hecke.TwBasis.traceWeight_tau_ne_zero`; the abstract Schur element is
    `s_i = 1 / c_i`).
@@ -47,7 +47,7 @@ Generic over `[Field K]` with `q : K`; no ordering, no archimedean structure (§
 
 namespace QOU.Hecke.KnotFactor
 
-open QOU.MathlibExt Matrix
+open MathlibExt Matrix
 
 section General
 

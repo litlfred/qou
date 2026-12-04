@@ -8,6 +8,7 @@ import MathlibExt.Core
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace QOU.MathlibExt
+open _root_.MathlibExt
 
 /-! ## §4  `Real.rpow` numerical helpers
 

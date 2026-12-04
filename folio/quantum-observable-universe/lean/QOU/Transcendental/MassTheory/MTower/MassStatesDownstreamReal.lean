@@ -20,9 +20,15 @@ open QOU.MTower.SuqStates (qi)
 theorem colour_weight_sum (q : ℝ) (hq : 1 < q) :
     HasSum (fun k => qi (q + q⁻¹) (k + 1) / qi (q + q⁻¹) 2 ^ k) ((q + q⁻¹) ^ 2) := by
   have e : (fun k => qi (q + q⁻¹) (k + 1) / qi (q + q⁻¹) 2 ^ k) =
-      QOU.MTower.ColourFidelity.colourWeight q := by
+      QOU.MTower.ColourFidelity.colourWeight q q⁻¹ := by
     funext k
-    exact (QOU.MTower.SuqStates.markovState_eq_qdim q hq k).symm
+    have hq0 : q ≠ 0 := by positivity
+    have hd : q - q⁻¹ ≠ 0 := sub_ne_zero.mpr (lt_trans (inv_lt_one_of_one_lt₀ hq) hq).ne'
+    have h := QOU.MTower.SuqStates.markovState_eq_qdim (Units.mk0 q hq0)
+      (by simpa only [Units.val_inv_eq_inv_val, Units.val_mk0] using isUnit_iff_ne_zero.mpr hd) k
+    simp only [Units.val_inv_eq_inv_val, Units.val_mk0, Ring.inverse_eq_inv',
+      ← div_eq_mul_inv] at h
+    exact h.symm
   rw [e]
   exact QOU.MTower.ColourFidelity.colourWeight_hasSum hq
 
@@ -41,7 +47,9 @@ theorem colour_weight_tail_hasSum (q : ℝ) (hq : 1 < q) (N : ℕ) :
       (q + q⁻¹) ^ 2 *
         (1 - qi (q + q⁻¹) (N + 1) / (q + q⁻¹) ^ N + qi (q + q⁻¹) N / (q + q⁻¹) ^ (N + 1)) := by
     rw [(qi_vals (q + q⁻¹)).2.2.1]
-    exact colour_weight_partial_sum (q + q⁻¹) hδ N
+    have h := colour_weight_partial_sum (q + q⁻¹) (isUnit_iff_ne_zero.mpr hδ) N
+    simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at h
+    exact h
   rw [hpart] at hshift
   convert hshift using 1
   ring

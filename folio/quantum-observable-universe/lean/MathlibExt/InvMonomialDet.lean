@@ -28,7 +28,7 @@ generic `[CommRing K]` (`[Field K]` only for the non-vanishing corollary), per
 the §7c base-ring convention.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Matrix
 
@@ -69,4 +69,4 @@ theorem det_of_inv_monomial_ne_zero [Field K] {G : Type*} [Group G] [Fintype G]
   rcases Int.units_eq_one_or (Equiv.Perm.sign (Equiv.inv G)) with h | h <;>
     rw [h] <;> simp
 
-end QOU.MathlibExt
+end MathlibExt
