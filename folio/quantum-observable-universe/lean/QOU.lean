@@ -65,6 +65,8 @@ import QOU.Core.AlternatingSeriesStep
 import QOU.Core.PeriodConjectureCuts
 import QOU.Transcendental.Bridges.Periods.Catalan
 import QOU.Transcendental.Bridges.Periods.ClausenPiThird
+import QOU.Core.PeriodTranscendenceCuts
+import QOU.Transcendental.Bridges.Periods.PeriodTranscendence
 import QOU.Core.PhotonConeSpeed
 import QOU.Core.QStep
 import QOU.Core.TarskiSign
