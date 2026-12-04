@@ -82,7 +82,14 @@ Blocks with c₀ − |c| > 0 (or c₀ + |c| < 0) are decided for every angle usi
 | (24, 8) | 21 088 | 2.9475218582891568805 | — | 0.3 s |
 | (48, 16) | 1 264 930 | 3.2084170975678741253 | 1338 s | 6 s |
 | (96, 32) | 26 669 001 | 3.2144216115071331062 | — | 86 s |
+| (200, 64) | 1 057 012 163 | 3.2144281252088358437 | — | 1763 s (768 bits) |
 
 With the certified tail at (96, 32) (1.0242 × 10⁻⁵ · Z_box(12, 4) = 1.88 × 10⁻⁵):
 **Z(q₀) ∈ [3.214422, 3.214441]** (relative width 6 × 10⁻⁶). The ILP optimum is still cost 30.
 Precision: 512 bits at (96, 32); every sign decided by its ball, no direct-scan fallbacks.
+
+With the certified tail at (200, 64) (2.97 × 10⁻¹¹): **Z(q₀) ∈ [3.21442812520884, 3.21442812523855]**,
+inside the (96, 32) interval. Probe B (labelled, weight 1) ⟨tr_D⟩ on the box: 0.5642 (48,16), 0.5767 (96,32),
+0.5772 (200,64), now computed from prefix sums of w, w·cos, w·sin over the same arcs. Its m-direction
+tail converges (block ratio ≤ 8.2 × 10⁻⁶ at M = 64), but the Frobenius-norm bound (±8.0) is far too
+loose to quote; a sharp bound needs the bond-matrix eigenvalues.
