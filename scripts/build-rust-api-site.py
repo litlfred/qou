@@ -33,6 +33,8 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
+import urllib.parse
 import shutil
 import sys
 from pathlib import Path
@@ -50,6 +52,49 @@ RUSTDOC_CHROME_CSS = (
     "top:calc(var(--fa-staging-offset,0px) + var(--fa-page-bar-h,0px));"
     "height:calc(100vh - var(--fa-staging-offset,0px) - var(--fa-page-bar-h,0px))}}\n"
 )
+
+
+def lean_linker(lean_site: Path | None, out: Path):
+    """name -> href into the site's Lean render, from its own index (names.json
+    [name, moduleIdx, kindIdx, stem?] and index.json modules[].page), the
+    addressing its viewer uses; None when the render or the name is absent."""
+    tables = {}
+    def link(ref: str) -> str | None:
+        pkg, _, name = ref.partition(":")
+        if lean_site is None or not name:
+            return None
+        if pkg not in tables:
+            data = lean_site / pkg / "data"
+            try:
+                names = json.loads((data / "names.json").read_text(encoding="utf-8"))
+                mods = json.loads((data / "index.json").read_text(encoding="utf-8"))["modules"]
+                tables[pkg] = ({n[0]: n for n in names}, mods)
+            except (OSError, ValueError, KeyError):
+                tables[pkg] = None
+        t = tables[pkg]
+        if not t or name not in t[0]:
+            return None
+        row, mods = t[0][name], t[1]
+        base = os.path.relpath(lean_site / pkg, out).replace(os.sep, "/")
+        if len(row) > 3 and row[3]:
+            return f"{base}/d/{row[3]}/"
+        return f"{base}/{mods[row[1]]['page']}#{urllib.parse.quote(name, safe='')}"
+    return link
+
+
+def lean_rows(report: Path, link, repo: str) -> list[str]:
+    """One row per API function or schema field that names its Lean declaration."""
+    refs = json.loads(report.read_text(encoding="utf-8")).get("references", [])
+    rows = []
+    for r in sorted((r for r in refs if r.get("kind") in ("tag", "schema")), key=lambda r: r["where"]):
+        path, _, line = r["where"].partition(":")
+        src = f"https://github.com/{repo}/blob/main/{path}" + (f"#L{line}" if line.isdigit() else "")
+        href = link(r["ref"])
+        decl = esc(r["ref"].partition(":")[2] or r["ref"])
+        decl = f'<a href="{esc(href)}"><code>{decl}</code></a>' if href else f"<code>{decl}</code>"
+        rows.append(f'<tr><td><a href="{esc(src)}"><code>{esc(r["where"])}</code></a></td>'
+                    f'<td>{esc(r.get("role") or "")}</td><td>{decl}</td><td>{esc(r.get("resolves", ""))}</td></tr>')
+    return rows
 
 
 def esc(s: str) -> str:
@@ -79,6 +124,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", required=True, help="the page directory, e.g. SITE/en/rust-api")
     ap.add_argument("--doc", help="rustdoc output (target/doc); omitted: hub only")
+    ap.add_argument("--lean-refs", help="scripts/lean-ref-check.py's report (lean-ref-check/v1); "
+                    "its tag and schema references become the hub's 'Tied to Lean' table")
+    ap.add_argument("--lean-site", help="the site's Lean render root (SITE/en/lean), to link each declaration")
     a = ap.parse_args()
 
     if not CRATES.is_file():
@@ -138,6 +186,21 @@ def main() -> int:
             "</tr>"
         )
 
+    lean_html = ""
+    if a.lean_refs and Path(a.lean_refs).is_file():
+        lrows = lean_rows(Path(a.lean_refs), lean_linker(Path(a.lean_site) if a.lean_site else None, out), repo)
+        lean_html = f"""<h2 id="lean">Tied to Lean</h2>
+<p>Each API function or schema field that states the Lean declaration it means, with a
+<code>lean-ref:</code> tag next to it or an <code>x-leanRef</code> keyword. Read from the
+<code>lean-ref-check/v1</code> report (<code>scripts/lean-ref-check.py</code>), which resolves every
+name against the Lean sources; <em>resolves</em> is that check's verdict. {len(lrows)} reference(s).</p>
+<table>
+<thead><tr><th>Where</th><th>Role</th><th>Lean declaration</th><th>Resolves</th></tr></thead>
+<tbody>
+{chr(10).join(lrows)}
+</tbody>
+</table>"""
+
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -164,6 +227,7 @@ a crate without pages is listed with the reason.</p>
 {chr(10).join(rows)}
 </tbody>
 </table>
+{lean_html}
 </body>
 </html>
 """

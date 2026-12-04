@@ -337,7 +337,12 @@ rust-api)
     [ "$rc" = 0 ] || echo "::warning::site-step rust-api: cargo doc for $d (outside the workspace) exited $rc"
   done
   set -e
-  python3 -I scripts/build-rust-api-site.py --out "$DIR/en/rust-api" --doc "$TGT/doc"
+  # The functions and schema fields tied to Lean (issue #11069), from the
+  # lean-ref check's own report, linked into the site's Lean render.
+  python3 -I scripts/lean-ref-check.py --out "$TGT/lean-ref-check.json" >/dev/null \
+    || echo "::warning::site-step rust-api: lean-ref-check failed; the hub has no Lean table"
+  python3 -I scripts/build-rust-api-site.py --out "$DIR/en/rust-api" --doc "$TGT/doc" \
+    --lean-refs "$TGT/lean-ref-check.json" --lean-site "$DIR/en/lean"
   ;;
 repo-files)
   mkdir -p "$DIR/contributing"
