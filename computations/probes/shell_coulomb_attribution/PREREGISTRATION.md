@@ -136,3 +136,9 @@ Predictions:
   still not below 12.68 MeV (the shallow well remains).
 - P16 (D11b): heavy RMS below 12.68 MeV, and 28, 50, 82, 126 all shell minima at A = 208. If it
   fails, fitting the radius is not worth an owner card.
+
+D11c (added 16:03Z, before the full D11 run; spot values of D11a/b at A = 40 and 208 had been
+seen while debugging the energy cut, none at this radius): the corpus α-WKB FCC packing radius
+r₀ = (3/(4π√2))^{1/3} · (3/2) λ̄_π = 1.172 fm (Table 3.5a; density 0.148 fm⁻³), from the
+Coulomb-radius thread. It is a corpus length, not a fit, but it is not yet the production
+radius law. Prediction P17: same criterion as P16.
