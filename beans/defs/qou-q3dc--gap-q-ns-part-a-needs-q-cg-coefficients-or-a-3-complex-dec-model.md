@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-27T18:40:00Z
-updated_at: 2026-12-04T16:26:48Z
+updated_at: 2026-12-04T16:41:15Z
 parent: qou-a3n3
 ---
 
@@ -140,3 +140,5 @@ Parent `qou-pa7n` -> `qou-a3n3`. The old parent `qou-pa7n` is a task; walking up
 2026-12-04: dissipation window (PR #11338, q_ns_qlegendre_dissipation_window.lean, sorry-free). nu*lambda <= 4u(u+delta)/delta and >= u(u+delta)/(12 delta(1+u)). Finite energy on modes with u(u+delta)/delta uniformly infinitesimal carries infinitesimal dissipation; so saturation (alpha=1, D non-infinitesimal) needs energy at deep modes. Reading: window delta^{-1/2} <~ m <~ delta^{-1}. Part A OPEN: moving energy into the window needs chain dynamics.
 
 2026-12-04: PR #11356. Scales now PROVED in Lean (q_ns_qlegendre_scales, no logs): window n^2 delta/24 <= nu*lambda <= 24 n^2 delta; rho_s of exact order ((s+1)delta)^-2; coupling of order one exactly while delta*2^k is (s+1 ~ k/delta). Chain model (q_ns_chain_cut_flux): cut balance, one-way flux for nonnegative transfers, non-infinitesimal shallow loss forces non-infinitesimal flux into the window. Part A OPEN: shallow loss and transfer signs along a solution unproved.
+
+2026-12-04: PR #11367 eigenvalue cut (q_ns_eigenvalue_cut.lean, sorry-free). Role coeff lambda_k-lambda_m-lambda_n (#11364): at most one gainer per triad, top by eigenvalue and by index; deep never feeds shallow gains across any eigenvalue cut; gain forces m^2+n^2<576k^2 (kdelta<=1/2). Assumes triple products >=0 (numerical only). Gamma is dissipative budget, not advection. Part A OPEN.
