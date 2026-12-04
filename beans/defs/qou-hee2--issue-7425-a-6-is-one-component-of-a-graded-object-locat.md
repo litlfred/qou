@@ -1,14 +1,14 @@
 ---
 # qou-hee2
 title: 'Issue #7425: χ(A) = −6 is one component of a graded object — locate the implicit scalar assumption, and add the HH / HKR / Chern / trace exposition the chain needs'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-04T18:30:00Z
 parent: qou-5vkl
 ---
 
@@ -33,3 +33,5 @@ The only two consequences of `−6` the framework actually needs are (i) the **g
 1. Survey where the corpus defines / assumes / uses: Hochschild homology and cohomology, HKR, distinguished triangles, Chern character (explicit `\mathrm{ch}` notation) and its relation to χ, the categorical trace into `HH_0` as a generalised trace, χ as an alternating sum vs χ as the functional `K_0(X) → ℤ`, `HH_n(X) ≅ ⊕_i H^i(X, Ω^{i+n})`, the non-abelian Stokes / Yekutieli setting (DG categories, non-abelian Čech–de Rham), Fourier–Muka
 
 [... truncated; see the issue]
+
+2026-12-04 triage (thread "Fix repo hygiene beans from watch batch 1"): Settled: the chi(A) = -6 graded-object exposition and the implicit scalar assumption landed in #7426, with follow-ups #7429, #7430.

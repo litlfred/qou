@@ -1,14 +1,14 @@
 ---
 # qou-2fof
 title: 'Issue #7942: Instantiate (or narrow / refute) the three α_em Lean classes: ArchimedeanLimit, BlochSuslinUniqueness, BringZeroModeBlochClass'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-04T18:30:00Z
 parent: qou-5vkl
 ---
 
@@ -29,3 +29,5 @@ The α_em⁻¹ chain (form B in `computations/alpha_em_schwinger_ladder_probe.py
 Goal per class: prove sorry-free with standard axioms; otherwise narrow to the smallest honest hypothesis; if false or unprovable as stated, prove that and propose a corrected statement. No empirical numbers inside proofs. Owner is asked before any PR or content change.
 
 Found by the Q_β/α_EM thread; related Bloch/Rogers work on PR #7913.
+
+2026-12-04 triage (thread "Fix repo hygiene beans from watch batch 1"): Settled: #7946 (merged) settles all three alpha_em classes: BlochSuslinUniqueness iff D=0, BringZeroModeBlochClass via Cl2 IVT, ArchimedeanLimit false for x<-1.

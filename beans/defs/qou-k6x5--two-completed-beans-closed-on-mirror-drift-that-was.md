@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-04T16:00:39Z
-updated_at: 2026-12-04T16:00:39Z
+updated_at: 2026-12-04T18:30:00Z
 ---
 
 Measured on `main` `36dceb9d9b7`, 2026-12-04T16:00:39Z, with
@@ -55,3 +55,5 @@ precision, and the corpus does not fix which side is right for a drifted witness
 
 Do (1) now as a scoped commit; leave (2) alone until the witness question is answered;
 offer (3) once, since without it this bean will be re-minted a fourth time.
+
+2026-12-04 triage (thread "Fix repo hygiene beans from watch batch 1"): Code half done on PR branch claude/repo-hygiene-batch1: 9 drifted .py regenerated and hoefsmit_mpmath added by sync-qou-mass-vendor.py --apply; --check now reports only the 125 witness JSON. qou-mass tests: same 7 pre-existing failures (test_p2_integration) before and after. Witness half measured: in 123/125 the source is newer (later computedAt), 120 raise output_dps 60->85, and 0 lower it; but many rows differ in content too (new keys, B_source L4->L2, prediction_MeV_50dps rows), so the mirror ships an older model. Syncing changes what the package ships; held for the owner's card.
