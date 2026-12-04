@@ -87,9 +87,9 @@ Plain statements of the added theorems, with the Mathlib definitions (`sign`, `c
    orbits of σ is at most the number of orbits of (a b)·σ plus one.
    `card_le_cycleCount_word_add`: for a list of L vertices (aᵢ bᵢ)(bᵢ cᵢ), the number of
    orbits of their product is at least n − 2L. So a bond word of length L merges at most 2L
-   times. Here merges is counted as n − (number of orbits), the same quantity as item 1. The
-   formal link between that orbit count and the `cycleType` count of the first file is not yet
-   in Lean.
+   times. `cycleCount_eq` / `merges_add_cycleCount` prove that the orbit count equals
+   #(nontrivial cycles) + #(fixed strands), so this is the same merges as item 1, and
+   `merges_word_le` states merges(word) ≤ 2L directly.
 
 ## A = 3 check: which q0-passing words route through long cycles
 

@@ -3,6 +3,8 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.GroupTheory.Perm.Cycle.Basic
+import Mathlib.GroupTheory.Perm.Cycle.Type
+import QOU.Nuclear.StrandRoutingMergeCount
 import Mathlib.SetTheory.Cardinal.Finite
 
 
@@ -24,6 +26,10 @@ merge count of a routing is `n − cycleCount σ`.
 * `card_le_cycleCount_word_add`: a word of `L` vertices has at least `n − 2L` cycles, i.e. it
   merges at most `2L` times. With the parity result this is why the measured bond words at
   length `L` reach at most `2L` merges, in even steps.
+
+* `cycleCount_eq`, `merges_add_cycleCount`: `cycleCount σ = #(nontrivial cycles) + #(fixed
+  strands)`, so `n − cycleCount σ` is exactly `StrandRoutingMergeCount.merges σ`, and
+  `merges_word_le` states the `2L` bound for that `merges`.
 
 This is the Cayley-distance subadditivity step for one transposition (Cayley 1849), proved
 here because Mathlib has no lemma for how a transposition changes the cycle count.
@@ -148,5 +154,108 @@ theorem card_le_cycleCount_word_add [DecidableEq α] [Finite α] (w : List (α �
     have := cycleCount_le_vertex_mul_add_two
       (w.map (fun v => swap v.1 v.2.1 * swap v.2.1 v.2.2)).prod v.1 v.2.1 v.2.2
     omega
+
+/-! ## Link to the cycle-type merge count -/
+
+section Link
+
+variable [Fintype α] [DecidableEq α]
+
+/-- Orbit label: a fixed strand labels itself, a moved strand labels its cycle factor. -/
+def orbitLabel (σ : Perm α) (x : α) : α ⊕ Perm α :=
+  if x ∈ σ.support then Sum.inr (σ.cycleOf x) else Sum.inl x
+
+theorem orbitLabel_eq_iff (σ : Perm α) (x y : α) :
+    orbitLabel σ x = orbitLabel σ y ↔ SameCycle σ x y := by
+  unfold orbitLabel
+  constructor
+  · intro h
+    split_ifs at h with hx hy hy
+    · have hy' : y ∈ (σ.cycleOf y).support := mem_support_cycleOf_iff.mpr ⟨SameCycle.refl σ y, hy⟩
+      rw [← Sum.inr.inj h] at hy'
+      exact (mem_support_cycleOf_iff.mp hy').1
+    all_goals first | (cases h; done) | (cases h; exact SameCycle.refl σ _)
+  · intro h
+    have hiff : x ∈ σ.support ↔ y ∈ σ.support := by
+      simp only [mem_support]; exact not_congr h.apply_eq_self_iff
+    by_cases hx : x ∈ σ.support
+    · rw [if_pos hx, if_pos (hiff.mp hx), h.cycleOf_eq]
+    · rw [if_neg hx, if_neg (fun hy => hx (hiff.mpr hy))]
+      have : σ x = x := by simpa [mem_support] using hx
+      rw [h.eq_of_left this]
+
+theorem image_orbitLabel (σ : Perm α) :
+    Finset.univ.image (orbitLabel σ) =
+      σ.supportᶜ.map Function.Embedding.inl ∪ σ.cycleFactorsFinset.map Function.Embedding.inr := by
+  ext z
+  simp only [Finset.mem_image, Finset.mem_univ, true_and, Finset.mem_union, Finset.mem_map,
+    Finset.mem_compl, Function.Embedding.inl_apply, Function.Embedding.inr_apply]
+  constructor
+  · rintro ⟨x, rfl⟩
+    unfold orbitLabel
+    split_ifs with hx
+    · exact Or.inr ⟨_, cycleOf_mem_cycleFactorsFinset_iff.mpr hx, rfl⟩
+    · exact Or.inl ⟨x, hx, rfl⟩
+  · rintro (⟨x, hx, rfl⟩ | ⟨c, hc, rfl⟩)
+    · exact ⟨x, by unfold orbitLabel; rw [if_neg hx]⟩
+    · have hcyc := (mem_cycleFactorsFinset_iff.mp hc)
+      obtain ⟨a, ha⟩ : ∃ a, a ∈ c.support := by
+        by_contra hne
+        push_neg at hne
+        exact hcyc.1.ne_one (support_eq_empty_iff.mp (Finset.eq_empty_of_forall_notMem hne))
+      have hσa : a ∈ σ.support := by
+        rw [mem_support, ← hcyc.2 a ha]; exact mem_support.mp ha
+      refine ⟨a, ?_⟩
+      unfold orbitLabel
+      rw [if_pos hσa, ← cycle_is_cycleOf ha hc]
+
+/-- **Orbit count = cycle-type count.** `cycleCount σ = #(nontrivial cycles) + #(fixed strands)`,
+so `n − cycleCount σ` is the `merges` of `StrandRoutingMergeCount`. -/
+theorem cycleCount_eq (σ : Perm α) :
+    cycleCount σ = σ.cycleType.card + (Fintype.card α - σ.support.card) := by
+  have hbij : Function.Bijective (fun q : Quotient (SameCycle.setoid σ) =>
+      (⟨Quotient.lift (orbitLabel σ) (fun x y h => (orbitLabel_eq_iff σ x y).mpr h) q,
+        Quotient.inductionOn q (fun x => Finset.mem_image_of_mem _ (Finset.mem_univ x))⟩ :
+        Finset.univ.image (orbitLabel σ))) := by
+    constructor
+    · intro q₁ q₂ h
+      induction q₁ using Quotient.inductionOn with | h x => ?_
+      induction q₂ using Quotient.inductionOn with | h y => ?_
+      exact Quotient.sound ((orbitLabel_eq_iff σ x y).mp (Subtype.ext_iff.mp h))
+    · rintro ⟨z, hz⟩
+      obtain ⟨x, _, rfl⟩ := Finset.mem_image.mp hz
+      exact ⟨Quotient.mk _ x, rfl⟩
+  unfold cycleCount
+  rw [Nat.card_eq_of_bijective _ hbij, Nat.card_eq_fintype_card, Fintype.card_coe,
+    image_orbitLabel, Finset.card_union_of_disjoint, Finset.card_map, Finset.card_map,
+    Finset.card_compl, cycleType_def, Multiset.card_map, add_comm]
+  · rfl
+  · rw [Finset.disjoint_left]
+    intro z hz1 hz2
+    obtain ⟨x, _, rfl⟩ := Finset.mem_map.mp hz1
+    obtain ⟨c, _, hc⟩ := Finset.mem_map.mp hz2
+    cases hc
+
+
+/-- `merges σ + cycleCount σ = n`: the orbit count here and the `cycleType` count of
+`StrandRoutingMergeCount` describe the same merges. -/
+theorem merges_add_cycleCount (σ : Perm α) :
+    StrandRoutingMergeCount.merges σ + cycleCount σ = Fintype.card α := by
+  rw [cycleCount_eq]
+  unfold StrandRoutingMergeCount.merges
+  have := StrandRoutingMergeCount.two_mul_card_cycleType_le σ
+  have := Finset.card_le_univ σ.support
+  omega
+
+/-- **A bond word of `L` vertices merges at most `2L` times.** -/
+theorem merges_word_le (w : List (α × α × α)) :
+    StrandRoutingMergeCount.merges (w.map (fun v => swap v.1 v.2.1 * swap v.2.1 v.2.2)).prod
+      ≤ 2 * w.length := by
+  have h1 := card_le_cycleCount_word_add w
+  have h2 := merges_add_cycleCount (w.map (fun v => swap v.1 v.2.1 * swap v.2.1 v.2.2)).prod
+  rw [Nat.card_eq_fintype_card] at h1
+  omega
+
+end Link
 
 end QOU.Nuclear.StrandRoutingVertexBound
