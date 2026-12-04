@@ -169,7 +169,7 @@ def main() -> None:
 
     # Boiling-point sanity via Trouton (T_boil = L / ΔS_vap); ΔS_vap is the
     # next q-quantity (the ⟨S_q⟩ / ice-residual term). Report water only.
-    dS_water = 0.10902  # kJ/mol/K, measured ΔS_vap(H₂O) (Trouton-violating)
+    dS_water = _NI.DS_VAP_H2O_KJ_PER_MOL_K  # kJ/mol/K, measured ΔS_vap(H₂O) (Trouton-violating)
     t_boil_water = h2o[6] / dS_water
     print()
     print(f"  T_boil(H₂O) ≈ L_pred/ΔS_vap = {float(h2o[6]):.1f}/{float(dS_water):.4f} "

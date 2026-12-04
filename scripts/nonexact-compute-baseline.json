@@ -73,7 +73,7 @@
 "truncation": 4
 },
 "computations/all-elements-knot-table.py": {
-"literal": 33
+"literal": 27
 },
 "computations/all_nuclides_sdp_admissibility_mp.py": {
 "precision": 3
@@ -520,7 +520,7 @@
 "literal": 3
 },
 "computations/branching-qvalue-chain.py": {
-"literal": 2
+"literal": 1
 },
 "computations/branching_q_threading_probe.py": {
 "precision": 1
@@ -602,16 +602,13 @@
 "literal": 2
 },
 "computations/categorical_q_decay_ba_low_isotopes.py": {
-"literal": 8
+"literal": 6
 },
 "computations/ch-bond-writhe-lp.py": {
 "literal": 1
 },
 "computations/chain_bond_arrangement_dependence_probe.py": {
 "precision": 1
-},
-"computations/charm_frobenius_block_projection_probe.py": {
-"literal": 1
 },
 "computations/check_conversion.py": {
 "literal": 2,
@@ -1416,9 +1413,6 @@
 "computations/derive_b2.py": {
 "literal": 1
 },
-"computations/derive_binding_bond_sum.py": {
-"literal": 1
-},
 "computations/derive_e_0_lp_dual_h3.py": {
 "literal": 5
 },
@@ -1434,9 +1428,6 @@
 },
 "computations/deuteron_from_scratch_ledger.py": {
 "precision": 1
-},
-"computations/deuteron_real_sdp.py": {
-"literal": 1
 },
 "computations/deuteron_two_body_kernel_overshoot_probe.py": {
 "rootfind": 2
@@ -1494,9 +1485,6 @@
 "quadrature": 2,
 "rootfind": 4
 },
-"computations/evaluate_fmap_impact.py": {
-"literal": 1
-},
 "computations/extend_y_lambda_at_q0_from_wenzl.py": {
 "precision": 1
 },
@@ -1536,20 +1524,16 @@
 "literal": 1
 },
 "computations/free-neutron-decay.py": {
-"literal": 1,
 "precision": 1
 },
 "computations/from_scratch/derive_he3.py": {
-"literal": 3
+"literal": 2
 },
 "computations/from_scratch/derive_t_h5.py": {
 "literal": 2
 },
 "computations/fusion_process_joint_h15_lp.py": {
 "precision": 1
-},
-"computations/garside-irrep-qvalues.py": {
-"literal": 1
 },
 "computations/gb_depth_period_bring_fig8.py": {
 "precision": 1
@@ -1558,10 +1542,10 @@
 "precision": 4
 },
 "computations/generate-appendix-table-v2.py": {
-"literal": 62
+"literal": 56
 },
 "computations/generate-appendix-table.py": {
-"literal": 35
+"literal": 29
 },
 "computations/generate-knot-plots.py": {
 "grid": 5
@@ -1589,22 +1573,19 @@
 },
 "computations/h2o_angle_activeset_gb.py": {
 "fit": 2,
-"literal": 3
+"literal": 1
 },
 "computations/h2o_angle_gb_truncation_inverse.py": {
-"fit": 2,
-"literal": 2
+"fit": 2
 },
 "computations/h2o_angle_knot_correction.py": {
-"literal": 2
+"literal": 1
 },
 "computations/h2o_angle_q2_symmetric_block.py": {
-"fit": 2,
-"literal": 2
+"fit": 2
 },
 "computations/h2o_bond_angle_magnitude_vsepr.py": {
-"fit": 2,
-"literal": 2
+"fit": 2
 },
 "computations/h4_residual_higher_precision_pslq.py": {
 "identify": 2
@@ -1645,7 +1626,7 @@
 "identify": 1
 },
 "computations/hbond_categorical_action.py": {
-"literal": 5,
+"literal": 4,
 "precision": 1
 },
 "computations/hbond_vdw_energy_ladder.py": {
@@ -1709,11 +1690,8 @@
 "precision": 1,
 "truncation": 2
 },
-"computations/joint_tower_sdp_solver_v2.py": {
-"literal": 2
-},
 "computations/kahler_lift.py": {
-"literal": 5
+"literal": 4
 },
 "computations/kashaev_state_sum.py": {
 "precision": 1
@@ -1726,9 +1704,6 @@
 },
 "computations/keystone_wlambda_defect_dn_subleading.py": {
 "precision": 2
-},
-"computations/kl_betti_cell_dependence_probe.py": {
-"literal": 1
 },
 "computations/kms_length_dynamics_exclusion_probe.py": {
 "precision": 1
@@ -1877,9 +1852,6 @@
 },
 "computations/manybody_term_admissible_window_probe.py": {
 "precision": 1
-},
-"computations/markov-free-energy-qvalues.py": {
-"literal": 1
 },
 "computations/markov/beta_rate_skein_power_audit.py": {
 "precision": 1
@@ -2121,20 +2093,18 @@
 "literal": 1
 },
 "computations/molecular_angle_derive_related.py": {
-"fit": 2,
-"literal": 3
+"fit": 2
 },
 "computations/molecular_angle_master_table.py": {
 "fit": 3,
-"literal": 3
+"literal": 1
 },
 "computations/molecular_angle_symmetric_block_general.py": {
-"fit": 2,
-"literal": 3
+"fit": 2
 },
 "computations/molecular_braid_angle_table.py": {
 "fit": 2,
-"literal": 2
+"literal": 1
 },
 "computations/mp_habiro_c4_keystone_probe.py": {
 "rootfind": 2
@@ -2199,7 +2169,7 @@
 },
 "computations/nicer_mass_radius_qou_silver_kink.py": {
 "grid": 1,
-"literal": 9
+"literal": 3
 },
 "computations/no_free_parameter_certificate.py": {
 "literal": 3
@@ -2322,7 +2292,6 @@
 "precision": 1
 },
 "computations/per_braid_tower.py": {
-"literal": 1,
 "precision": 1
 },
 "computations/per_nucleon_shift_derivation.py": {
@@ -2345,7 +2314,7 @@
 "literal": 5
 },
 "computations/pn_alpha_lp_dual.py": {
-"literal": 2
+"literal": 1
 },
 "computations/pn_letter_causal_test_probe.py": {
 "precision": 1
@@ -2372,14 +2341,8 @@
 "computations/probe_9b_manybody_expansion.py": {
 "precision": 1
 },
-"computations/probe_binding_measure_search.py": {
-"literal": 1
-},
 "computations/probe_collective_binding_residual.py": {
 "precision": 1
-},
-"computations/probe_content_energy_signed_phase.py": {
-"literal": 1
 },
 "computations/probe_he4_canonical_tr_m_fingerprint.py": {
 "literal": 8
@@ -2579,9 +2542,6 @@
 "computations/probes/atomic_trace_and_ribbon_hypercharge_probe.py": {
 "precision": 2
 },
-"computations/probes/av_surface_correction_probe.py": {
-"literal": 1
-},
 "computations/probes/awzero_asymptotics_probe.py": {
 "precision": 3,
 "truncation": 3
@@ -2596,7 +2556,7 @@
 "precision": 2
 },
 "computations/probes/b3_is_the_deuteron_deficit_probe.py": {
-"literal": 2
+"literal": 1
 },
 "computations/probes/b3_sign_one_root_probe.py": {
 "precision": 1
@@ -3068,9 +3028,6 @@
 },
 "computations/probes/delta_bar_anchor_writhe_layout_isospin_probe.py": {
 "precision": 2
-},
-"computations/probes/delta_lambda_bar_involution_probe.py": {
-"literal": 1
 },
 "computations/probes/delta_lambda_closure_tl_support_probe.py": {
 "precision": 1
