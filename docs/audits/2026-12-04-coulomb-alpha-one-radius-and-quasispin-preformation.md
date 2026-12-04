@@ -69,3 +69,31 @@ The first run read `S_req = 10^{−dex}` (sign slip in the probe, not in the pre
 3. Lean: a sorry-free `QuasiSpinPairRemoval` with `W(N, Ω) = N(Ω − N + 1)`, its particle–hole symmetry, and κ-freeness of the ratios (existing `mayerJensenFourWeight_eq_four_racah` already carries the identity).
 
 Scope (a). No measured value is in any proof.
+
+## Addendum (same day): two data-free laws c(A) from FCC packing
+
+Owner: *"are we missing polytope / (q-)tetrahedra packing work? the packing is in the electrical network / graph q^k tower."*
+Preregistered in [`PREREGISTRATION-c-of-A.md`](../../computations/probes/coulomb_alpha_one_radius/PREREGISTRATION-c-of-A.md) before code
+(not blind: both end points were known). Probe `c_of_A_probe.py`, witness `c-of-A.witness.json`. Packing sequence fixed from
+geometry: site-centred FCC ball, bulk = all 12 neighbours present.
+
+| pair | φ(A) | c, L1 | c, L2 | ΔE_C err, c = q₀² | L1 | L2 |
+|---|---|---|---|---|---|---|
+| ³H/³He | 0 | 1.232 | 1.108 | +0.8 % | +0.8 % | +12.0 % |
+| ⁷Li/⁷Be | 0 | 1.232 | 1.040 | +3.7 % | +3.7 % | +22.9 % |
+| ¹¹B/¹¹C | 0 | 1.232 | 1.010 | −11.8 % | −11.8 % | +7.6 % |
+| ¹³C/¹³N | 0.077 | 1.193 | 1.000 | −7.9 % | −4.9 % | +13.5 % |
+| ¹⁵N/¹⁵O | 0.067 | 1.198 | 0.992 | −13.0 % | −10.6 % | +8.0 % |
+| ²³Na/²³Mg | 0.043 | 1.210 | 0.971 | −20.7 % | −19.2 % | +0.7 % |
+| ²⁷Al/²⁷Si | 0.037 | 1.213 | 0.963 | −23.2 % | −22.0 % | −1.7 % |
+| ³⁹K/³⁹Ca | 0.026 | 1.219 | 0.948 | −23.9 % | −23.1 % | −1.1 % |
+| **median abs** | | | | **12.4 %** | **11.2 %** | **7.8 %** |
+
+Heavy α WKB at S = 1 (dex): L1 −4.1 to −5.5; L2 −1.6 to −2.0 (²¹⁰Po −3.1).
+
+* **C0:** c_fcc / q₀⁻² − 1 = +2.14 %. The FCC end point is near q₀⁻² but not equal to it.
+* **C1 holds:** the FCC ball reaches φ = 0.39 at A = 240. A bulk-fraction law converges far too slowly, and L1 is little better than c = q₀².
+* **C2 holds:** L2 (packed FCC core plus a skin of one q₀² cell) brings the mirror median from 12.4 % to 7.8 %. It is within 2 % for A = 23–39, and too large at A ≤ 7 (+12 %, +23 %).
+* **C3 fails:** L2 makes heavy α 1.6–2.0 dex too fast. The touching radius R(A_d) + R(⁴He) carries two skins, and the α's own skin (0.40 λ̄_π against a 1.32 λ̄_π core) is the bulk of the excess.
+
+**Reading.** The skin law is the first data-free c(A) that tracks the A = 11–39 Coulomb rows. It breaks in two places: at A ≤ 7, where the nucleus is all skin, and in the α touching geometry. Neither is fixed here. Nothing is wired. Next: take the skin from the network tower (the q^k step count of the boundary layer), not from one cell, and preregister it.
