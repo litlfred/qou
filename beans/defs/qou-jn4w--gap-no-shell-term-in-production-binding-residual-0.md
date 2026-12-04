@@ -20,3 +20,10 @@ make work; the q₀-scaled D is 4.35× the MHO value. Shell term remains underiv
 
 ## 2026-12-04 D5/D6 (PR #11271)
 D5: corpus class point C=-(q0-1), D=-(q0-1)/4 gives no supported shell energy (126 unbound, heavy RMS worse). D6: Lean QCentrifugalSign.lean (sorry-free) proves l(l+1) <= [l][l+1]; the q-centrifugal deformation cannot supply D<0 (scope b). Open: D from a radial mechanism, C; shell term still underived.
+
+## 2026-12-04 D7/D8 square-well (sharp surface) shell correction
+Preregistered (PREREGISTRATION.md addendum D7/D8), probe square_well_probe.py, PR #11271.
+- D7 square well at R = λ̄_π A^{1/3}, no l·s: closes 2,8,18,20,34,40,58,92,132,138; heavy RMS 10.31→18.70. P7 held (scope a).
+- D8 + corpus C = −(q₀−1): 28, 50, 82 become minima with no D constant (the flat bottom is the l² term), but 126 stays unbound (+0.70 ħω); heavy RMS 10.31→11.05; ²⁰⁸Pb δB −2.0 MeV. P8 failed.
+- Diagnostic C scan −0.06…−0.30 (square_well_c_scan.py): 126 unbound at every C, so it is not the size of C.
+- Reading: both radial ends (HO with class D, sharp surface) fail 126 at corpus C; points to a finite surface thickness (Woods–Saxon-like profile), not fixed by the corpus. Nothing wired.
