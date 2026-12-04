@@ -11,6 +11,7 @@ export default chapter({
         "vol41-transcendence-framing-intro",
         "vol41-weight-two-requirements",
         "vol41-linear-form-gap",
+        "vol41-function-field-analogue",
       ],
     }),
   ],
