@@ -357,3 +357,38 @@ when `3 ∣ a − b`, built from `ε` tensors and pairings) is classical and cit
 **Link to N30 and N31.** N30 reads a hadron's colour factor on its singlet channel. L8′ says that
 channel exists only at triality zero. In the mixed annular skein, the bidegree `(a,b)` of the N31
 label fixes the triality, so triality is a coordinate of the label.
+
+## 14. Lead 2: four strands (H₄ blocks, labels, spin split)
+
+Probe: `probes/invariants_beyond_mass/h4_labels.py`. It builds Hoefsmit seminormal representations of
+all five `H₄` blocks and checks the quadratic, braid and commuting relations symbolically. The
+cocenter basis is `1, σ₁, σ₁σ₃, σ₁σ₂, σ₁σ₂σ₃`, whose closures are `A₁⁴, A₁²A₂, A₂², A₁A₃, A₄`.
+Convention D (rank two) gives weight only to blocks with at most two rows:
+`V^{⊗4} = V₂ ⊕ 3V₁ ⊕ 2V₀`, and the mass is
+`m = q^{−2w}([5]χ₍₄₎ + [3]χ₍₃,₁₎ + [1]χ₍₂,₂₎)`.
+
+**Checks.**
+
+- **Markov consistency.** The stabilised electron `σ₁σ₂σ₁σ₃^{±1}` has mass `(q²+1)(q⁴+1)/q⁶ = m_e`
+  for both signs of stabilisation. This confirms the four-strand weights.
+- **The label is determined by the characters** unless `q` is a primitive 3rd, 4th, 6th or 8th
+  root of unity. `det = (q²+1)⁴(q⁴+1)(q⁴+q²+1)/q⁸`, so the extra factor `q⁴ + 1` (where `[4]_q = 0`)
+  enters at `n = 4`.
+
+**Results.**
+
+| word (4 strands) | spin 2 / spin 1 / spin 0 | annular label |
+|---|---|---|
+| electron `σ₁σ₂σ₁σ₃` | `[5]q⁻⁴` / `0` / `−q⁻⁸` | `A₁A₃ + hA₄` |
+| electron `σ₁σ₂σ₁σ₃⁻¹` | `[5]q⁻²` / `−(q²−1)(q⁴+q²+1)/q⁴` / `−q⁻⁴` | `A₁A₃ + hA₄ − hA₁²A₂ − h²A₁A₃` |
+| meson `σ₁²σ₂σ₃` | same as the first electron row (conjugate) | `A₁A₃ + hA₄` |
+| `T(2,8)` stabilised `σ₁⁸σ₂σ₃` | see probe | `(1+6h²+5h⁴+h⁶)A₁A₃ + (4h+10h³+6h⁵+h⁷)A₄` |
+
+1. **The spin split depends on the level.** At `n = 3` the electron is pure spin-3/2. Stabilised
+   to `n = 4`, it becomes spin 2 plus a negative spin-0 part, with the same total. So the spin
+   split, like the annular label, reads the strand count. It is a level invariant, not a link
+   invariant.
+2. **The label depends on the sign of the stabilisation.** The positive and negative stabilisations
+   of the electron have the same mass but different labels. So N31 is a function of the *chosen
+   word*: it needs the corpus words (N5, N26, N12), including their strand count and stabilisation
+   signs, to be fixed, as they are. This caveat belongs in the N31 block.
