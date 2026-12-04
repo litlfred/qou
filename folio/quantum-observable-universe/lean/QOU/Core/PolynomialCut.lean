@@ -75,7 +75,7 @@ theorem polyCut_located (P : ℚ[X]) {c : Cut ℚ} (hc : c.Located) : (polyCut P
     ⟨a', b', ha', hb', fun y h1 h2 => by linarith [(abs_le.mp (hclose y h1 h2)).2]⟩, ?_⟩
   have : 2 * L * δ ≤ ε := by
     have hδe : δ * (2 * (L + 1)) = ε := by
-      simp only [δ]; field_simp
+      simp only [δ]; exact div_mul_cancel₀ _ (ne_of_gt (by linarith))
     nlinarith
   linarith
 

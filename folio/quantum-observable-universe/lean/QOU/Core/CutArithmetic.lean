@@ -113,7 +113,8 @@ theorem mulPos_located {c d : Cut ℚ} (hc : c.Located) (hd : d.Located) (hcp : 
   have e2 : a * (b' - b) ≤ B * δ := mul_le_mul (by linarith) h2 (by linarith) hB.le
   have : δ * D + B * δ = ε := by
     have hBD : B + D ≠ 0 := by linarith
-    rw [hδ]; field_simp; ring
+    rw [hδ, show ε / (B + D) * D + B * (ε / (B + D)) = ε / (B + D) * (B + D) by ring,
+      div_mul_cancel₀ _ hBD]
   linarith
 
 /-! ## Image under a monotone family -/
