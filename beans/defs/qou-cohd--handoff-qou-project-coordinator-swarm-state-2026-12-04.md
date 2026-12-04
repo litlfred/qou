@@ -114,7 +114,14 @@ _(thread to update)_
 Blocked on user (Pages / default branch). _(thread to update)_
 
 ### Ingest Leitner arXiv paper fully into Lean — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuDLrKVngXNjPXScCmSiqNxU
-PRs: 11218 (draft?). Beans: qou-y5ov, qou-rako. _(thread to update)_
+- **Purpose:** ingest Foth–Leitner, "Geometry of four-vector fields on quaternionic flag manifolds" (CMP 238, 2003; arXiv math/0104104) fully into Lean (Lake package fothleitner2003, issue litlfred/qou#11246), with errata adjudicated by the author. Also: an erratum-pair process (the printed statement kept with a cited sorry, the corrected one proved) and one Lean viewer per paper package.
+- **Status:** qou PR 11251 is MERGED (acc9a2ff3): paper, Lean, 3 errata as pairs (E3.1 Lemma 3.6 false, E4.1 sp(2) signs, E4.2 g(ρ)), Lean store re-rendered (4643 modules). sci PR 268 (per-package Lean viewers) is MERGED.
+- **Open PRs:** litlfred/folio-assistant-sci#270 (erratum-pair process: BPMN, paper-importer Phase 4b, erratum-pairs checker, requirement math-sci-discipline#erratum-pair; closes sci#269). Labelled ready-to-merge. It is blocked only by the gate cat-harness-tools:gen:jsonld:check (25 stale library manifests, not this PR's). It clears when folio-assistant PR 3229 (repin to cat-harness 6b992ca) merges; then re-run 270's checks.
+- **Branches:** qou and sci claude/project-thread-uitjhr.
+- **Beans:** qou-y5ov, qou-rako (Leitner 2005 Dist(G) in Lean; not touched here).
+- **Waiting on user:** nothing required. Optional: allow seeding an addon Lean cache branch (lake-cache/qou-v4-24-0-fothleitner2003-cone) for the 21 Mathlib oleans FothLeitner2003 needs that the main cache lacks (pushing other branches is refused here).
+- **Next step:** after 3229 merges, re-run sci 270's checks, then the merge bot lands it. Later (separate work): pair the Leitner 2005 thesis errata (E6.8, E6.29, E6.30, …), which the new checker reports.
+- **Updated:** 2026-12-04T15:20Z
 
 ### Mock up single per-block menu icon — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuM6N4NTsfhCgQBkKes6APsS
 Blocked on user. _(thread to update)_
