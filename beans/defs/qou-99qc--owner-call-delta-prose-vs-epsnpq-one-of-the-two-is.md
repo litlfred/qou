@@ -8,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-08-26T07:35:22Z
-updated_at: 2026-12-02T22:40:00Z
+updated_at: 2026-12-04T07:40:00Z
 parent: qou-10v9
 ---
 
@@ -4399,7 +4399,7 @@ tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-08-26T07:35:22Z
-updated_at: 2026-11-21T06:59:28Z
+updated_at: 2026-12-04T07:40:00Z
 parent: qou-10v9
 ---
 
@@ -9080,3 +9080,7 @@ Needed tau(J)=y3-y111: 0.889126 (order-zero E0) / 0.880397 (tower). Ruled z_D gi
 - Corpus couplers: electron -27.6%, nuc11 +50/+68%, V +130%, photon free.
 - Weak-vertex functionals: +39.7%, 1/y_D, -60.8%, -48.9%.
 Conclusion: any density functional can give any y3; no rule on record fixes it. Open: a corpus rule fixing the decay functional. Bean stays open.
+
+## 2026-12-04 — largest-symmetry selection (PR #11213, issue #11210): negative
+
+Preregistered (18278c7c0) before computing. Neutral arm-B γγ words ≤ 12 crossings are exactly V¹…V⁶. Rule S (largest Whitten-group symmetry, 3 components, non-split) is decided: V³ (Borromean, |Sym| = 48 = index 2 in Γ₃, cut out by ε₁ε₂ε₃ = sgn π) beats V⁶ (12). It drops the five census letters instead of replacing them; p = n, Δ = 0, Q_β = 0. Maximal symmetry is flavour-blind; flavour needs a rule breaking colour S₃ to S₂. Reading only; no Lean, nothing wired. Bean stays open.
