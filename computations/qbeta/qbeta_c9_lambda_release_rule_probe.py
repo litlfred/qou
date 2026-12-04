@@ -288,6 +288,46 @@ def main():
         "D3_words": d3,
         "note": "Readings only. D1 limit arithmetic was done while drafting (disclosed).",
     }
+    # ---- round 10: core clock (statistical dimension) + dimension-normalised rules ----
+    def qi(m):
+        return (q**m - q**(-m)) / (q - 1 / q)
+
+    release_R1 = 2 * lnq
+    Ds = {"A1_[2]": qi(2), "A2_[2]^2": qi(2)**2, "A3_[2]^3": qi(2)**3,
+          "A4_[2]^6": qi(2)**6, "A5_[4]": qi(4), "A6_[4]^2": qi(4)**2}
+    r10a = {}
+    errs = []
+    for k, D in Ds.items():
+        lam_x = me / mp.log(D)
+        cell = {"D": fmt(D), "Lambda_over_me": fmt(lam_x / me)}
+        for rn, rel in (("R1", release_R1), ("R2", release_R2)):
+            qb = lam_x * rel
+            e = 100 * (qb / qb_exp - 1)
+            errs.append(e)
+            cell[rn + "_rel_err_pct"] = fmt(e, 8)
+        r10a[k] = cell
+    b1 = mp.log((tL / mp.binomial(6, 2)) / (tO / mp.binomial(6, 3)))
+    b2 = mp.log((tL / qbinom(6, 2, q)) / (tO / qbinom(6, 3, q)))
+    r10b = {}
+    for k, rel in (("B1_classical_dim", b1), ("B2_quantum_dim", b2)):
+        qb = lam * rel
+        e = 100 * (qb / qb_exp - 1)
+        errs.append(e)
+        r10b[k] = {"release_over_Lambda": fmt(rel), "rel_err_pct": fmt(e, 8)}
+    # chance of >=1 of 14 cells within 10 %: log-uniform over observed spread of Q/Q_exp
+    ratios = [1 + e / 100 for e in errs if e > -100]
+    lo, hi = min(ratios), max(ratios)
+    p1 = (mp.log(mp.mpf("1.1")) - mp.log(mp.mpf("0.9"))) / (mp.log(hi) - mp.log(lo))
+    p1 = min(p1, 1)
+    res["round10"] = {
+        "preregistration": "docs/audits/2026-12-04-c9-lambda-round10-core-clock-and-functionals-preregistration.md",
+        "route_A_statistical_dimension": r10a,
+        "route_B_dimension_normalised": r10b,
+        "cells": len(errs),
+        "cells_within_10pct": sum(1 for e in errs if abs(e) < 10),
+        "chance_at_least_one_within_10pct": fmt(1 - (1 - p1) ** len(errs), 6),
+        "note": "Readings only.",
+    }
     out = _HERE.with_name("qbeta-c9-lambda-release-rule.witness.json")
     atomic_write_json(out, res, indent=1)
     print(out)
@@ -300,6 +340,7 @@ def main():
     print("within3", res["round7"]["selection_check"]["cells_within_3pct"])
     print("round8", res["round8"])
     print("round9", res["round9"])
+    print("round10", res["round10"])
     print("within10", res["round7"]["selection_check"]["cells_within_10pct"])
 
 
