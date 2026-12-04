@@ -1,5 +1,93 @@
 {
  "schema": "transcendental-boundary/v1",
  "boundary": "QOU/Transcendental/",
- "modules": {}
+ "modules": {
+  "BraidKnotOctonion/PLGenericSlide.lean": [
+   "series-topology"
+  ],
+  "BraidKnotOctonion/Topology/PL/ThinTriangle.lean": [
+   "series-topology"
+  ],
+  "HeckeTemperleyLieb/QBorelResummation.lean": [
+   "series-topology"
+  ],
+  "MathlibExt/AlternatingZetaTwo.lean": [
+   "series-topology"
+  ],
+  "MathlibExt/QPochhammerTheta.lean": [
+   "series-topology"
+  ],
+  "MathlibExt/VanDerPutReversatPureModules.lean": [
+   "series-topology"
+  ],
+  "QCalculus/ComplexDilogarithmBoundary.lean": [
+   "series-topology"
+  ],
+  "QCalculus/ComplexDilogarithmUnique.lean": [
+   "series-topology"
+  ],
+  "QCalculus/ModularDoubleShiftCocycle.lean": [
+   "series-topology"
+  ],
+  "QCalculus/PhiBProdMeromorphic.lean": [
+   "series-topology"
+  ],
+  "QCalculus/PhiBProdOrderNeTop.lean": [
+   "series-topology"
+  ],
+  "QOU/BraidsAndKnots/FuchsianConvergence.lean": [
+   "series-topology"
+  ],
+  "QOU/Confinement/BondRuleGeneralN.lean": [
+   "series-topology"
+  ],
+  "QOU/Confinement/WedderburnCatalanBridge.lean": [
+   "series-topology"
+  ],
+  "QOU/InformationTheory/PhysicalIntractability.lean": [
+   "series-topology"
+  ],
+  "QOU/MassTheory/BlochRigidity/Rigidity.lean": [
+   "series-topology"
+  ],
+  "QOU/MassTheory/BlochRigidity/Smooth.lean": [
+   "series-topology"
+  ],
+  "QOU/MassTheory/FactorialSuperExponential.lean": [
+   "series-topology"
+  ],
+  "QOU/MassTheory/LevelSelectionLogarithmic.lean": [
+   "series-topology"
+  ],
+  "QOU/MassTheory/MTower/InversionDual.lean": [
+   "series-topology"
+  ],
+  "QOU/MassTheory/MTower/WholeWordRatioBound.lean": [
+   "series-topology"
+  ],
+  "QOU/MassTheory/MassComputationChainRoadmap.lean": [
+   "series-topology"
+  ],
+  "QOU/MassTheory/PhiQConvergence.lean": [
+   "series-topology"
+  ],
+  "QOU/MassTheory/QuantumSl2LaurentResidue.lean": [
+   "series-topology"
+  ],
+  "QOU/Nuclear/E0ReductionWordCount.lean": [
+   "series-topology"
+  ],
+  "QOU/Nuclear/E0TowerWordWeights.lean": [
+   "series-topology"
+  ],
+  "QOU/Nuclear/LaurentBoundedness.lean": [
+   "series-topology"
+  ],
+  "QOU/Nuclear/TowerGeometricSum.lean": [
+   "series-topology"
+  ],
+  "QOU/Observations/brane_tower_q_laplacian_decay.lean": [
+   "series-topology"
+  ]
+ }
 }

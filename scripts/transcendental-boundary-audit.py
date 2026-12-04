@@ -36,6 +36,14 @@ CLASSES = {
         # the KZ / Drinfeld chain is built over `[NormedAlgebra ℂ R] [CompleteSpace R]` and was
         # previously classed algebraic (measured 2026-11-27: 26 modules).
         r"|\bCompleteSpace\b|\bNormedAlgebra\s+ℂ",
+    # Infinite sums and products, convergence norms and topological limits (detector widened
+    # 2026-12-04, qou-dk7p). Measured: the four classes above missed these and about 50
+    # modules sat outside the boundary with them. `tprod` is excluded on purpose: in this
+    # corpus it is `PiTensorProduct.tprod`, a tensor product, not an infinite product.
+    "series-topology": r"\bSummable\b|\bMultipliable\b|\bHasProd\b|∑'|∏'|\bsummable_\w+|\bmultipliable_\w+"
+        r"|\bnhds\b|\batTop\b|\bIsCompact\b|\bCauchySeq\b"
+        # A norm bounded by 1 is a convergence hypothesis (|q| < 1 for a q-series).
+        r"|‖[^‖\n]{1,40}‖\s*<\s*1\b",
 }
 RX = {k: re.compile(v) for k, v in CLASSES.items()}
 # A bare `π` is Real.pi only under `open Real` / `open scoped Real`; elsewhere it is an
