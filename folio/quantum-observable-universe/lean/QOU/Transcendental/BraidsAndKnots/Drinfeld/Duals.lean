@@ -427,7 +427,7 @@ def pairing : (X : Obj) → ExactPairing (C := DH Ψ c) X (dualObj X)
   | .unit => (exactPairingUnit : ExactPairing (C := DH Ψ c) (𝟙_ (DH Ψ c)) (𝟙_ (DH Ψ c)))
   | .V => exactPairingV Ψ c
   | .tensor X Y =>
-      @QOU.MathlibExt.tensorExactPairing (DH Ψ c) _ _ X (dualObj X) Y (dualObj Y)
+      @MathlibExt.tensorExactPairing (DH Ψ c) _ _ X (dualObj X) Y (dualObj Y)
         (pairing X) (pairing Y)
 
 /-- **`D_ℏ` is right rigid** for every associator `Ψ` and transcendental `ℏ`. -/

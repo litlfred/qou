@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "connes1999-trace-formula",
+  "type": "article",
+  "title": "Trace formula in noncommutative geometry and the zeros of the Riemann zeta function",
+  "author": [
+    {
+      "family": "Connes",
+      "given": "Alain"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "container-title": "Selecta Mathematica (New Series)",
+  "volume": "5",
+  "page": "29-106",
+  "URL": "https://arxiv.org/abs/math/9811068",
+  "note": "Referenced source (text withheld, fair use): library/connes1999-trace-formula/. Uploaded copy: 9811068v1.pdf."
+}

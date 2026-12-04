@@ -113,7 +113,7 @@ class MarkovDisjointStabilisation (q : ℝ) where
 def stabIter (q : ℝ) [inst : MarkovDisjointStabilisation q] (k : ℕ) (t : ℝ) : ℝ :=
   inst.stab^[k] t
 
--- Ref: [jones1985] doi:10.2307/1971403   (Markov axiom M3)
+-- Ref: [jones1987] doi:10.2307/1971403   (Markov axiom M3)
 /-- **z-power law for iterated disjoint stabilisation.** Appending `k`
     unlinked strands multiplies the trace by `z^k`.  Proved by induction
     on `k`, *using* the atomic Markov-M3 axiom `stab_spec` at every rung:
@@ -135,7 +135,7 @@ Under the single-strand Markov-M3 axiom, two unlinked braids' joint
 Markov trace factorises as product times z-power. -/
 
 -- Ref: [leitner2026] prop:categorical-chain-convergence-mechanisms §"Mechanism 2"
--- Ref: [jones1985] doi:10.2307/1971403   (Markov axiom M3)
+-- Ref: [jones1987] doi:10.2307/1971403   (Markov axiom M3)
 /-- **Inter-knot decoupling theorem.** For two braids on disjoint strands
     (linking number zero), forming the disjoint union appends the `k`
     strands of `K_2` to `K_1` and closes.  The joint Markov trace is the

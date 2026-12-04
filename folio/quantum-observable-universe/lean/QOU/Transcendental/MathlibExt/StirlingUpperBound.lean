@@ -28,7 +28,7 @@ import Mathlib.Analysis.SpecialFunctions.Stirling
 Explicit Stirling upper bound for factorials.
 -/
 
-namespace QOU.Mathlib.Borel
+namespace Borel
 
 open Stirling Real
 open scoped Nat
@@ -73,4 +73,4 @@ theorem factorial_le_stirling_upper {n : ℕ} (hn : 1 ≤ n) :
   have h2 : Real.sqrt 2 ≠ 0 := by positivity
   field_simp
 
-end QOU.Mathlib.Borel
+end Borel

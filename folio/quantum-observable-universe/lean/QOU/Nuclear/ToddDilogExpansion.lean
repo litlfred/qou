@@ -32,8 +32,10 @@ import Mathlib.Tactic
      (`0 sorry`) that `2ⁿ (2ⁿ - 1) B'_n = (dyadicToddInt n : ℚ) ∈ ℤ` (plus explicit table check
      `dyadicCayleyKummer_bernoulli'_int_through_12` through `n = 12`).
 
-3. **Characteristic-zero field specialization (`[Field A] [CharZero A]`):**
-   Retains the normalized series `hbarLogPochCoeff A m = m⁻² · Todd(mħ)` and double-series expansion
+3. **`ℚ`-algebra specialization (`[CommRing A] [Algebra ℚ A]`, §7c; over a characteristic-zero
+   field this is the former `[Field A] [CharZero A]` statement):**
+   Retains the normalized series `hbarLogPochCoeff A m = m⁻² · Todd(mħ)` (with `m⁻¹` the image of
+   `(m : ℚ)⁻¹`) and double-series expansion
    `ħ · log (x; e^{−ħ})_∞ = Σ_{n ≥ 0} (B'_n / n!) · ħⁿ · Li_{2−n}(x)` (`hbarLogPoch_eq_todd_expansion`).
 
 Audit: `/mnt/project-files/qou-categorify-audit/analytic-steps-ranked-2026-11-15.md`, item 11; bean `qou-vipn`.
@@ -132,11 +134,14 @@ theorem dpSeries_dyadicCayleyKummerTodd_eq_diff (b : ℕ → R) {a : R} (ha : a 
 
 end DividedPowerTodd
 
-/-! ### 2. Characteristic-zero field Todd–dilogarithm series & unconditional `bernoulli'` bridge -/
+/-! ### 2. `ℚ`-algebra Todd–dilogarithm series & unconditional `bernoulli'` bridge
+
+Over any commutative `ℚ`-algebra `A` (§7c: the rational coefficients `1/m`, `1/m²`, `B'_n/n!` enter
+through `algebraMap ℚ A`; over a characteristic-zero field these are the former `(m : A)⁻¹` etc.). -/
 
 section FieldTodd
 
-variable (A : Type*) [Field A] [CharZero A]
+variable (A : Type*) [CommRing A] [Algebra ℚ A]
 
 /-- The Todd series `t/(1 − e^{−t}) = Σ_n B'_n tⁿ/n!`. -/
 noncomputable abbrev todd : PowerSeries A := bernoulli'PowerSeries A
@@ -155,50 +160,79 @@ theorem todd_mul_one_sub_exp_neg : todd A * (1 - evalNegHom (exp A)) = X := by
 noncomputable def oneSubQPow (m : ℕ) : PowerSeries A := 1 - rescale (m : A) (evalNegHom (exp A))
 
 /-- **The `xᵐ` coefficient of `ħ · log (x; e^{−ħ})_∞`**, i.e. `ħ/(m(1 − e^{−mħ}))`, as
-`m⁻² · Todd(mħ)`. -/
+`m⁻² · Todd(mħ)` (`m⁻¹ := algebraMap ℚ A (m⁻¹)`). -/
 noncomputable def hbarLogPochCoeff (m : ℕ) : PowerSeries A :=
-  C ((m : A)⁻¹ ^ 2) * rescale (m : A) (todd A)
+  C (algebraMap ℚ A ((m : ℚ)⁻¹) ^ 2) * rescale (m : A) (todd A)
 
-omit [CharZero A] in
+omit [Algebra ℚ A] in
 theorem rescale_X' (a : A) : rescale a (X : PowerSeries A) = C a * X := by
   ext n; rw [coeff_rescale, coeff_C_mul, coeff_X]; split_ifs with h <;> simp [h]
 
 /-- `hbarLogPochCoeff m` satisfies `F · (1 − e^{−mħ}) = ħ/m`. -/
 theorem hbarLogPochCoeff_spec (m : ℕ) (hm : m ≠ 0) :
-    hbarLogPochCoeff A m * oneSubQPow A m = C (m : A)⁻¹ * X := by
-  have hm' : (m : A) ≠ 0 := Nat.cast_ne_zero.mpr hm
+    hbarLogPochCoeff A m * oneSubQPow A m = C (algebraMap ℚ A ((m : ℚ)⁻¹)) * X := by
+  have hm' : (m : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hm
   have h := congrArg (rescale (m : A)) (todd_mul_one_sub_exp_neg A)
   rw [map_mul, map_sub, map_one, rescale_X'] at h
   rw [hbarLogPochCoeff, oneSubQPow, mul_assoc, h, ← mul_assoc, ← map_mul]
   congr 2
-  field_simp
+  rw [← map_natCast (algebraMap ℚ A) m, ← map_pow, ← map_mul]
+  congr 1
+  rw [sq, mul_assoc, inv_mul_cancel₀ hm', mul_one]
 
-theorem oneSubQPow_ne_zero (m : ℕ) (hm : m ≠ 0) : oneSubQPow A m ≠ 0 := by
+theorem oneSubQPow_ne_zero [Nontrivial A] (m : ℕ) (hm : m ≠ 0) : oneSubQPow A m ≠ 0 := by
   intro h
   have h1 := congrArg (coeff 1) h
-  have hm' : (m : A) ≠ 0 := Nat.cast_ne_zero.mpr hm
+  have hm' : (m : A) ≠ 0 := by
+    rw [← map_natCast (algebraMap ℚ A) m]
+    exact (map_ne_zero_iff _ (algebraMap ℚ A).injective).mpr (Nat.cast_ne_zero.mpr hm)
   simp [oneSubQPow, evalNegHom, coeff_rescale, coeff_exp] at h1
-  exact hm h1
+  exact hm' h1
 
 /-- **Uniqueness:** the equation `F · (1 − e^{−mħ}) = ħ/m` determines `F`. -/
 theorem hbarLogPochCoeff_unique (m : ℕ) (hm : m ≠ 0) {F : PowerSeries A}
-    (hF : F * oneSubQPow A m = C (m : A)⁻¹ * X) : F = hbarLogPochCoeff A m := by
-  have h := hF.trans (hbarLogPochCoeff_spec A m hm).symm
-  exact mul_right_cancel₀ (oneSubQPow_ne_zero A m hm) h
+    (hF : F * oneSubQPow A m = C (algebraMap ℚ A ((m : ℚ)⁻¹)) * X) :
+    F = hbarLogPochCoeff A m := by
+  have hm' : (m : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hm
+  have h := congrArg (rescale (m : A)) (todd_mul_one_sub_exp_neg A)
+  rw [map_mul, map_sub, map_one, rescale_X'] at h
+  -- `oneSubQPow · Todd(mħ) = m X`, so `(F − hbar) · (m X) = 0`
+  have key : ∀ G : PowerSeries A, G * oneSubQPow A m = C (algebraMap ℚ A ((m : ℚ)⁻¹)) * X →
+      G * (C (m : A) * X) = C (algebraMap ℚ A ((m : ℚ)⁻¹)) * X * rescale (m : A) (todd A) := by
+    intro G hG
+    rw [← hG, ← h, oneSubQPow]; ring
+  have hdiff : (F - hbarLogPochCoeff A m) * (C (m : A) * X) = 0 := by
+    rw [sub_mul, key F hF, key _ (hbarLogPochCoeff_spec A m hm), sub_self]
+  have hmu : C (algebraMap ℚ A ((m : ℚ)⁻¹)) * C (m : A) = 1 := by
+    rw [← map_natCast (algebraMap ℚ A) m, ← map_mul, ← map_mul, inv_mul_cancel₀ hm', map_one,
+      map_one]
+  have hX : (F - hbarLogPochCoeff A m) * X = 0 := by
+    have := congrArg (· * C (algebraMap ℚ A ((m : ℚ)⁻¹))) hdiff
+    simp only [zero_mul] at this
+    rw [← this]
+    calc (F - hbarLogPochCoeff A m) * X
+        = (F - hbarLogPochCoeff A m) * X * (C (algebraMap ℚ A ((m : ℚ)⁻¹)) * C (m : A)) := by
+          rw [hmu, mul_one]
+      _ = _ := by ring
+  have h0 : F - hbarLogPochCoeff A m = 0 := by
+    ext n
+    have := congrArg (coeff (n + 1)) hX
+    simpa [coeff_succ_mul_X] using this
+  exact sub_eq_zero.mp h0
 
 /-- The formal polylogarithm `Li_{2−n}(x) = Σ_{m ≥ 1} m^{n−2} xᵐ`. -/
 noncomputable def polylogNeg (n : ℕ) : PowerSeries A :=
-  mk fun m => (m : A) ^ n / (m : A) ^ 2
+  mk fun m => algebraMap ℚ A ((m : ℚ) ^ n / (m : ℚ) ^ 2)
 
 /-- **The `ħⁿ xᵐ` coefficient** is `(B'_n/n!) · m^{n−2}`. -/
 theorem coeff_hbarLogPochCoeff (m n : ℕ) :
     coeff n (hbarLogPochCoeff A m) =
       algebraMap ℚ A (bernoulli' n / n.factorial) * coeff m (polylogNeg A n) := by
   rw [hbarLogPochCoeff, coeff_C_mul, coeff_rescale, todd, bernoulli'PowerSeries, coeff_mk,
-    polylogNeg, coeff_mk]
-  rcases eq_or_ne (m : A) 0 with h | h
-  · rw [h]; simp
-  · field_simp
+    polylogNeg, coeff_mk, ← map_natCast (algebraMap ℚ A) m, ← map_pow, ← map_pow, ← map_mul,
+    ← map_mul, ← map_mul]
+  congr 1
+  ring
 
 /-- `ħ · log (x; e^{−ħ})_∞` as a power series in `x` with coefficients in `A⟦ħ⟧`. -/
 noncomputable def hbarLogPoch : PowerSeries (PowerSeries A) := mk (hbarLogPochCoeff A)
@@ -213,17 +247,20 @@ theorem hbarLogPoch_eq_todd_expansion :
 
 /-- The leading term is `Li₂`: the `ħ⁰` coefficient of each `xᵐ` is `1/m²`. -/
 theorem coeff_zero_hbarLogPochCoeff (m : ℕ) :
-    coeff 0 (hbarLogPochCoeff A m) = 1 / (m : A) ^ 2 := by
-  rw [coeff_hbarLogPochCoeff, polylogNeg, coeff_mk]; simp
+    coeff 0 (hbarLogPochCoeff A m) = algebraMap ℚ A (1 / (m : ℚ) ^ 2) := by
+  rw [coeff_hbarLogPochCoeff, polylogNeg, coeff_mk, ← map_mul]; congr 1; simp
 
 /-- The first correction is `−½ log(1 − x)`: the `ħ¹` coefficient of each `xᵐ` is
 `1/(2m)`. -/
 theorem coeff_one_hbarLogPochCoeff (m : ℕ) :
-    coeff 1 (hbarLogPochCoeff A m) = 1 / (2 * (m : A)) := by
-  rw [coeff_hbarLogPochCoeff, polylogNeg, coeff_mk, bernoulli'_one]
-  rcases eq_or_ne (m : A) 0 with h | h
+    coeff 1 (hbarLogPochCoeff A m) = algebraMap ℚ A (1 / (2 * (m : ℚ))) := by
+  rw [coeff_hbarLogPochCoeff, polylogNeg, coeff_mk, bernoulli'_one, ← map_mul]
+  congr 1
+  rcases eq_or_ne (m : ℚ) 0 with h | h
   · rw [h]; simp
-  · simp; field_simp
+  · simp only [Nat.factorial_one, Nat.cast_one, div_one, pow_one]
+    rw [sq, div_mul_cancel_left₀ h]
+    simp only [one_div, mul_inv]
 
 end FieldTodd
 
@@ -389,7 +426,8 @@ theorem dyadicToddInt_eq_dyadicCayleyKummer_bernoulli' (n : ℕ) :
           dyadicCayleyKummerTodd, Algebra.algebraMap_self, RingHom.id_apply]
         have hpow : (4 : ℚ) ^ r = (2 : ℚ) ^ r * (2 : ℚ) ^ r := by rw [← mul_pow]; norm_num
         rw [hpow]
-        field_simp
+        linear_combination
+          ((2 : ℚ) ^ r * (2 : ℚ) ^ r - (2 : ℚ) ^ r) * mul_div_cancel₀ (bernoulli' r) hrf
       have hmul := congrArg (fun f : PowerSeries ℚ => ((m + 1)! : ℚ) * coeff (m + 1) f)
         dyadicToddDiff_mul_one_add_exp_neg_two
       dsimp only at hmul

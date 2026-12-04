@@ -16,6 +16,7 @@ Run:  PYTHONPATH=computations:tools/qou-substrate/python python3 -u <this file>
 from __future__ import annotations
 
 import json
+from qou_substrate.witness import atomic_write_json
 from pathlib import Path
 
 from mpmath import mp, mpf, log, sqrt, atan, catalan, quad, nstr
@@ -276,4 +277,4 @@ res = dict(schema="np-qbeta-error-isolation/v1", q0Anchor="proton", q0=q, dps=mp
            item3=dict(Oh_R1=Oh_R1, need_q1=need_q1, candidates=cand_rows, near_rationals=near,
                       Oh_shapes=Oh_shapes),
            checks=dict(checks))
-(HERE / "result.json").write_text(json.dumps(ser(res), indent=1) + "\n")
+atomic_write_json(HERE / "result.json", ser(res), indent=1, ensure_ascii=True)

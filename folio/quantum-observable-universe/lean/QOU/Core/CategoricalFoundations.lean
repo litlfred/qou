@@ -38,6 +38,7 @@ LaTeX source: `chapters/quantum-observable-universe.tex`, §1.
 open scoped CategoryTheory CategoryTheory.MonoidalCategory
 
 namespace QOU
+open _root_.MathlibExt
 
 /-! ## §1  Categorical Foundations -/
 
@@ -512,7 +513,7 @@ structure QuantumObservableUniverse (R : Type w) [CommRing R]
   twistScalar_mul_inv : twistScalar * twistScalarInv = 1
   /-- `θ_V = s • 𝟙_V`. -/
   twist_fundamental :
-    _root_.QOU.MathlibExt.BalancedCategory.twist fundamentalObj = twistScalar • 𝟙 fundamentalObj
+    _root_.MathlibExt.BalancedCategory.twist fundamentalObj = twistScalar • 𝟙 fundamentalObj
   /-- **`Λ²V` is the antisymmetric quotient** (adopted 2026-11-27, proposal
       `docs/audits/2026-11-27-pin-exterior-quotients-proposal.md`): the braiding acts on it by
       `-s⁻¹`.  Without this field `exteriorSquare` could be any quotient of `V ⊗ V`, and
