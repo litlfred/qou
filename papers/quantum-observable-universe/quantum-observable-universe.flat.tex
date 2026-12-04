@@ -329,7 +329,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-04 (commit \href{https://github.com/litlfred/qou/commit/66cbcd82d815e35363b0a649fdda93674772f4bb}{\texttt{66cbcd82d}})}
+\date{2026-12-04 (commit \href{https://github.com/litlfred/qou/commit/2fb517f2eac62570030a52276d866d00cb4481c0}{\texttt{2fb517f2e}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -348,7 +348,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-04 (commit \href{https://github.com/litlfred/qou/commit/66cbcd82d815e35363b0a649fdda93674772f4bb}{\texttt{66cbcd82d}})}
+{\large 2026-12-04 (commit \href{https://github.com/litlfred/qou/commit/2fb517f2eac62570030a52276d866d00cb4481c0}{\texttt{2fb517f2e}})}
 \end{center}
 
 \vspace{0.8em}
@@ -822,6 +822,39 @@ Euler–Maclaurin factor $\widehat{A}(\ln q)^{2}$, whose first correction has
 coefficient $-\tfrac{1}{12}$. Which of them truncates cleanly is an open derivation
 (\hyperref[rem:cal2-carrier-stokes-relation]{two carriers}). The calibration is
 discussed below.
+
+\phantomsection\label{prose:intro-worked-miniature}
+Here is the whole pipeline on the smallest example that is not trivial. Every step except the last is exact algebra in $\mathbb{Q}(q)$, and the last step is the only place a measured number enters.
+
+\textbf{1. A braid word.} Take two strands and cross them twice in the same direction: the word $\beta =\allowbreak{} \sigma_1\sigma_1 =\allowbreak{} \sigma_1^2$ in the braid group $B_2$. Joining the top of each strand to its own bottom (the Markov closure) gives two loops that are linked once, the positive Hopf link.
+
+\begin{tikzpicture}[scale=0.9, line width=1.2pt, line cap=round]
+\draw (1,0) .. controls (1,0.5) and (0,0.5) .. (0,1);
+  \draw[white, line width=5pt] (0,0) .. controls (0,0.5) and (1,0.5) .. (1,1);
+  \draw (0,0) .. controls (0,0.5) and (1,0.5) .. (1,1);
+  \draw (1,1) .. controls (1,1.5) and (0,1.5) .. (0,2);
+  \draw[white, line width=5pt] (0,1) .. controls (0,1.5) and (1,1.5) .. (1,2);
+  \draw (0,1) .. controls (0,1.5) and (1,1.5) .. (1,2);
+  \draw (0,2) .. controls (0,2.75) and (2.2,2.75) .. (2.2,2) -- (2.2,0) .. controls (2.2,-0.75) and (0,-0.75) .. (0,0);
+  \draw (1,2) .. controls (1,2.45) and (1.6,2.45) .. (1.6,2) -- (1.6,0) .. controls (1.6,-0.45) and (1,-0.45) .. (1,0);
+  \node[anchor=north] at (1.10,-0.9) {$\beta = \sigma_{1} \sigma_{1} \in B_{2}$};
+\end{tikzpicture}
+
+\emph{Figure.} The braid $\sigma_1^2$ (left part) and its closure (the arcs on the right). In each crossing the strand moving from left to right passes over. The drawing is generated from the word by \texttt{scripts/\allowbreak{}braid-\allowbreak{}word-\allowbreak{}tikz.\allowbreak{}py}.
+
+\textbf{2. An element of the Hecke algebra.} In the Hecke algebra a crossing satisfies the quadratic relation $\sigma_1^2 = h\,\sigma_1 + 1$, with $h = q - q^{-1}$. So the braid becomes the algebra element $h\,\sigma_1 + 1$: one crossing, weighted by $h$, plus no crossing at all.
+
+\textbf{3. A trace in $\mathbb{Q}(q)$.} The Markov trace (\hyperref[thm:jones-markov-trace]{Jones–Ocneanu trace}) sends the empty braid to $1$ and one crossing to the Markov parameter $z$, which in Convention D is $z = q^3/(q^2+1)$. Because the trace is linear,
+
+\[
+  \mathrm{tr}_M(\sigma_1^2) \;=\; h\,z + 1 \;=\; \frac{(q^2 - 1)\,q^2}{q^2 + 1} + 1 \;=\; \frac{q^4 + 1}{q^2 + 1}.
+\]
+
+This is a rational function of $q$ with rational coefficients, and it is proved in Lean as \texttt{trace\_\allowbreak{}sigma\_\allowbreak{}sq\_\allowbreak{}convention\allowbreak{}D} (\hyperref[prop:trm-hopf-sigma1-sq-closed-form]{closed form}). Normalising for the number of strands and the writhe turns it into a link invariant, $q^{-1} + q^{-5}$, the standard Jones value of the positive Hopf link (Lean \texttt{hopf\_\allowbreak{}link}). Setting $q = 1$ makes $\sigma_1^2 = 1$, and the trace returns $1$, the value of the trivial braid: the deformation $q \neq 1$ is what lets the trace see the linking.
+
+\textbf{4. A number.} Only now is a value of $q$ substituted. At the aether parameter $q_0 \approx 1.10997858$, fixed by the proton pin (\hyperref[prose:intro-aether-parameter]{the aether parameter}), the trace is $\mathrm{tr}_M(\sigma_1^2) =\allowbreak{} 1.128088744114\ldots$ and the Hopf invariant is $q_0^{-1} +\allowbreak{} q_0^{-5} =\allowbreak{} 1.494426868007\ldots$.
+
+Every result in the paper follows this pattern with longer words and more strands. The algebra stays exact in $\mathbb{Q}(q)$, and $q_0$ enters only at the end.
 
 \phantomsection\label{prose:intro-particles-as-knots}
 The state space on which all of this lives is not free to take any
@@ -19506,7 +19539,7 @@ so the twist fixes the braiding scalar only up to a cube root of unity. That amb
 
 \begin{proposition}[{Eightfold-way multiplets via quantum Schur--Weyl duality}]
   \label{prop:schur-weyl-eightfold}
-  \blockannot[compiled]{prop:schur-weyl-eightfold}{QOU.Eightfold.RowCapObstruction.weyl_dim_alt_eq_zero_iff}{quantum-observable-universe/eightfold-way/schur-weyl-eightfold.md}
+  \blockannot[compiled]{prop:schur-weyl-eightfold}{RowCapObstruction.weyl_dim_alt_eq_zero_iff}{quantum-observable-universe/eightfold-way/schur-weyl-eightfold.md}
   \uses{prop:a2-from-three-strands, prop:quantum-schur-weyl-duality}
 \emph{The eightfold-way multiplets --- decuplet ($\mathbf{10}$), octet
 ($\mathbf{8}$), and singlet ($\mathbf{1}$) --- are the quantum
@@ -19665,7 +19698,7 @@ remains open.
 
 \begin{proposition}[{The baryon decuplet as symmetric Borromean channel}]
   \label{prop:borromean-decuplet}
-  \blockannot[compiled]{prop:borromean-decuplet}{QOU.Eightfold.RowCapObstruction.eightfold_channels_at_three}{quantum-observable-universe/eightfold-way/borromean-decuplet-derivation.md}
+  \blockannot[compiled]{prop:borromean-decuplet}{RowCapObstruction.eightfold_channels_at_three}{quantum-observable-universe/eightfold-way/borromean-decuplet-derivation.md}
   \uses{prop:schur-weyl-eightfold, def:borromean-baryon}
 \emph{The baryon decuplet --- the $10$-dimensional fully symmetric channel
 of the Schur--Weyl decomposition $V^{\otimes 3}$ --- is realized by
@@ -38241,7 +38274,7 @@ $\infty$ & — & Alexander polynomial & classical / homological \\
 
 \phantomsection\label{rem:pre-tau-vs-post-tau}\phantomsection\label{rem:vol-as-motivic-period}\phantomsection\label{rem:kashaev-as-archimedean-realization}\begin{definition}[{Φ$_q$-piece sub-link $K_S$ of a braid closure}]
   \label{def:phi-q-piece}
-  \blockannot[compiled]{def:phi-q-piece}{QOU.PhiQPiece.subLink}{quantum-observable-universe/mass-theory/phi-q-piece.md}
+  \blockannot[compiled]{def:phi-q-piece}{PhiQPiece.subLink}{quantum-observable-universe/mass-theory/phi-q-piece.md}
   \uses{def:quantum-bloch-group, thm:jones-markov-trace}
 Let $\beta \in B_n$ be a braid. For each subset $S \subseteq \{0, \dots, n-2\}$, the \textbf{\defterm{phi-q-piece}{$\Phi_q$-piece $K_S \subseteq S^3$}} is the link obtained from $\widehat{\beta}$ by $L_0$-smoothing every crossing not in $S$ while leaving crossings in $S$ intact.
 \end{definition}
@@ -42724,7 +42757,7 @@ candidates remain live.
 
 \phantomsection\label{rem:c3-s-imq-decay-projection}\phantomsection\label{rem:qstar-decay-sector-q0}\phantomsection\label{rem:ohtsuki-tower-bar-parity}\begin{proposition}[{The 1-loop prefactor law splits: the exponent $-1/2$ is normalisation-invariant and measured, and the constant $k = 2^{-1/2}$ is forced by the saddle condition rather than calibrated on $4_1$}]
   \label{prop:one-loop-prefactor-provenance}
-  \blockannot[compiled]{prop:one-loop-prefactor-provenance}{QOU.OneLoopPrefactorInvariance.k_const_iff_exponent_neg_half}{quantum-observable-universe/mass-theory/one-loop-prefactor-provenance.md}
+  \blockannot[compiled]{prop:one-loop-prefactor-provenance}{OneLoopPrefactorInvariance.k_const_iff_exponent_neg_half}{quantum-observable-universe/mass-theory/one-loop-prefactor-provenance.md}
 Write the sub-leading constant of the volume-conjecture asymptotic as a power law in the Dimofte–Garoufalidis 1-loop invariant,
 
 \[
@@ -75903,7 +75936,7 @@ beyond $q^{0}$ and $\det W_{-1}(q) = 2$ at all orders are not proved here.
 
 \begin{proposition}[{The level-seven ladder: three five-term instances give the three $\mathbb{Q}(\zeta_7)^{+}$ numerators, with the $7$ supplied by the quadratic residues mod $7$}]
   \label{prop:fivetwo-level-seven-ladder}
-  \blockannot[compiled]{prop:fivetwo-level-seven-ladder}{QOU.QBeta.FiveTwoLevelSevenLadder.sum_of_numerators}{quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-level-seven-ladder.md}
+  \blockannot[compiled]{prop:fivetwo-level-seven-ladder}{FiveTwoLevelSevenLadder.sum_of_numerators}{quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-level-seven-ladder.md}
   \uses{prop:fivetwo-saddle-sum-rule}
 \emph{Let $R$ be a commutative ring, $L : R \to R$ an abstract
 function, and $L_1, w_2, q, r, s \in R$. Assume the four reflection relations}
@@ -80144,7 +80177,7 @@ For $\deg \Psi_N = 1$ the value is rational and nothing needs deciding. The floo
 
 \begin{definition}[{Écalle–Borel resummation: the Borel transform $\mathcal{B}$ and its lateral and median sums}]
   \label{def:ecalle-borel-resummation}
-  \blockannot[compiled]{def:ecalle-borel-resummation}{QOU.Mathlib.Borel.borelCoeff}{quantum-observable-universe/appendix-surreals/ecalle-borel-resummation.md}
+  \blockannot[compiled]{def:ecalle-borel-resummation}{Borel.borelCoeff}{quantum-observable-universe/appendix-surreals/ecalle-borel-resummation.md}
 \textbf{Archimedean specialisation.} A divergent Gevrey-1 asymptotic series acquires a canonical analytic
 meaning through the Borel transform and its Laplace–Borel sums
 \cite{ecalle1981}.
@@ -83112,7 +83145,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[def:leray-profile]{def} & Discretely self-similar Leray profile & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/FluidDynamics.LerayProfile/QOU.FluidDynamics.LerayProfile.DSSLerayProfile}{\texttt{QOU.\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}Leray\allowbreak{}Profile.\allowbreak{}DSSLeray\allowbreak{}Profile}} \\
 \hyperref[def:down-quark]{def} & Down quark & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.ParticleKnots/QOU.Archimedean.DownQuark}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Down\allowbreak{}Quark}} \\
 \hyperref[def:dressed-particle]{def} & Dressed particle via shell-attachment morphism & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.DressedParticle}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Dressed\allowbreak{}Particle}} \\
-\hyperref[def:ecalle-borel-resummation]{def} & Écalle–Borel resummation: the Borel transform $\mathcal{B}$ and its lateral and median sums & Surreal and Non-Archimedean Aether Lift and Continuum Boundary & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MathlibExt.BorelResummation/QOU.Mathlib.Borel.borelCoeff}{\texttt{QOU.\allowbreak{}Mathlib.\allowbreak{}Borel.\allowbreak{}borel\allowbreak{}Coeff}} \\
+\hyperref[def:ecalle-borel-resummation]{def} & Écalle–Borel resummation: the Borel transform $\mathcal{B}$ and its lateral and median sums & Surreal and Non-Archimedean Aether Lift and Continuum Boundary & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MathlibExt.BorelResummation/Borel.borelCoeff}{\texttt{Borel.\allowbreak{}borel\allowbreak{}Coeff}} \\
 \hyperref[def:electron-knot]{def} & Electron & Ch 15 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.ParticleKnots/QOU.Archimedean.Electron}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Electron}} \\
 \hyperref[def:electron-shell-braid-capacity]{def} & Electron shell as braid bonding capacity & Ch 17 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.ElectronShellBraidCapacity/QOU.Molecular.ElectronShell}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}Electron\allowbreak{}Shell}} \\
 \hyperref[def:embeddable-knot-operator]{def} & Embeddable knot operator with geometric overlap weight & Ch 17 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.EmbeddableKnotOperator/QOU.Molecular.embeddableBinding}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}embeddable\allowbreak{}Binding}} \\
@@ -83293,7 +83326,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[def:weight-decomposition]{def} & Weight decomposition & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalReebExists/QOU.WeightDecomposition}{\texttt{QOU.\allowbreak{}Weight\allowbreak{}Decomposition}} \\
 \hyperref[def:wenzl-A-operator]{def} & Wenzl A-operator $A^\lambda_{\mu\nu}(I)$: the $(\mu, \nu)$-block of an interface generator & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.OperatorValuedCombiner/QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Operator\allowbreak{}Valued\allowbreak{}Combiner.\allowbreak{}Wenzl\allowbreak{}AOperator}} \\
 \hyperref[def:witt-vector-lift]{def} & Witt vector lift of a formal group & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ModelsOfQous.WittVectorLift/QOU.WittVectorLift}{\texttt{QOU.\allowbreak{}Witt\allowbreak{}Vector\allowbreak{}Lift}} \\
-\hyperref[def:phi-q-piece]{def} & Φ$_q$-piece sub-link $K_S$ of a braid closure & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.PhiQPiece/QOU.PhiQPiece.subLink}{\texttt{QOU.\allowbreak{}Phi\allowbreak{}QPiece.\allowbreak{}sub\allowbreak{}Link}} \\
+\hyperref[def:phi-q-piece]{def} & Φ$_q$-piece sub-link $K_S$ of a braid closure & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.PhiQPiece/PhiQPiece.subLink}{\texttt{Phi\allowbreak{}QPiece.\allowbreak{}sub\allowbreak{}Link}} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -83571,7 +83604,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:descent-eigenspaces]{prop} & Eigenspaces of the descent involution & Ch 5 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.Descent/QOU.Torsion.EigenspaceDecomposition}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Eigenspace\allowbreak{}Decomposition}} \\
 \hyperref[prop:eigenvalue-product-expansion]{prop} & Eigenvalue product expansion of the nuclear braid Markov trace & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.eigenvalue_product_expansion}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}eigenvalue\_\allowbreak{}product\_\allowbreak{}expansion}} \\
 \hyperref[prop:unit-modulus-eigenvalue]{prop} & Eigenvalues of even braids on $V_{(2,1)}$ and the Borromean trace & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.UnitModulusEigenvalue/QOU.BraidsAndKnots.borromean_trace_standard}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}borromean\_\allowbreak{}trace\_\allowbreak{}standard}} \\
-\hyperref[prop:schur-weyl-eightfold]{prop} & Eightfold-way multiplets via quantum Schur--Weyl duality & Ch 9 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.RowCapObstruction/QOU.Eightfold.RowCapObstruction.weyl_dim_alt_eq_zero_iff}{\texttt{QOU.\allowbreak{}Eightfold.\allowbreak{}Row\allowbreak{}Cap\allowbreak{}Obstruction.\allowbreak{}weyl\_\allowbreak{}dim\_\allowbreak{}alt\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}iff}} \\
+\hyperref[prop:schur-weyl-eightfold]{prop} & Eightfold-way multiplets via quantum Schur--Weyl duality & Ch 9 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.RowCapObstruction/RowCapObstruction.weyl_dim_alt_eq_zero_iff}{\texttt{Row\allowbreak{}Cap\allowbreak{}Obstruction.\allowbreak{}weyl\_\allowbreak{}dim\_\allowbreak{}alt\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}iff}} \\
 \hyperref[prop:em-coupling-projection]{prop} & Electromagnetic coupling from the antisymmetric braiding and force-carrier crossings & Ch 15 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.EmCouplingProjection/QOU.Archimedean.isEmCoupling_iff}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}is\allowbreak{}Em\allowbreak{}Coupling\_\allowbreak{}iff}} \\
 \hyperref[prop:jucys-murphy-central-elements-qou]{prop} & Elementary symmetric polynomials in Jucys–Murphy elements are central in $H_n(q)$ with closed-form spectrum on each Wedderburn block & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.JucysMurphyCentralElementsQou/QOU.BraidKnot.jm_esymm_central}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}jm\_\allowbreak{}esymm\_\allowbreak{}central}} \\
 \hyperref[prop:borromean-hopf-energy-crossover]{prop} & Energy crossover between Borromean and Hopf-diquark phases & Ch 16 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.borromean_hopf_energy_crossover}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}borromean\_\allowbreak{}hopf\_\allowbreak{}energy\_\allowbreak{}crossover}} \\
@@ -83866,12 +83899,12 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:gram-matrix-h3-symbolic]{prop} & The $H_3(q)$ Hoefsmit-seminormal Gram matrix on the 6-element normal-form basis, with the Markov weight $z$ carried symbolically: its determinant factors so that the canonical weight $z = q^3/(q^2+1)$ is a root, hence the canonical Gram is singular with the three-strand $q$-antisymmetriser as its radical. & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.GramMatrixH3Symbolic/QOU.Interactions.GramMatrixH3Symbolic.gramMatrix}{\texttt{QOU.\allowbreak{}Interactions.\allowbreak{}Gram\allowbreak{}Matrix\allowbreak{}H3\allowbreak{}Symbolic.\allowbreak{}gram\allowbreak{}Matrix}} \\
 \hyperref[prop:q-exp-entire]{prop} & The $q$-exponential is entire & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QExpEntire/QOU.QExp.qExpTerm_summable}{\texttt{QOU.\allowbreak{}QExp.\allowbreak{}q\allowbreak{}Exp\allowbreak{}Term\_\allowbreak{}summable}} \\
 \hyperref[prop:q-laplacian-spectral-tower]{prop} & The $q$-Laplacian spectral tower $[k]_q^2$ and its root-of-unity (Verlinde/ADE) truncation & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.QLaplacianSpectralTower/QOU.QuantumObservableUniverses.qIntegerNumerator_vanishes_at_truncRoot}{\texttt{QOU.\allowbreak{}Quantum\allowbreak{}Observable\allowbreak{}Universes.\allowbreak{}q\allowbreak{}Integer\allowbreak{}Numerator\_\allowbreak{}vanishes\_\allowbreak{}at\_\allowbreak{}trunc\allowbreak{}Root}} \\
-\hyperref[prop:one-loop-prefactor-provenance]{prop} & The 1-loop prefactor law splits: the exponent $-1/2$ is normalisation-invariant and measured, and the constant $k = 2^{-1/2}$ is forced by the saddle condition rather than calibrated on $4_1$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.OneLoopPrefactorInvariance/QOU.OneLoopPrefactorInvariance.k_const_iff_exponent_neg_half}{\texttt{QOU.\allowbreak{}One\allowbreak{}Loop\allowbreak{}Prefactor\allowbreak{}Invariance.\allowbreak{}k\_\allowbreak{}const\_\allowbreak{}iff\_\allowbreak{}exponent\_\allowbreak{}neg\_\allowbreak{}half}} \\
+\hyperref[prop:one-loop-prefactor-provenance]{prop} & The 1-loop prefactor law splits: the exponent $-1/2$ is normalisation-invariant and measured, and the constant $k = 2^{-1/2}$ is forced by the saddle condition rather than calibrated on $4_1$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.OneLoopPrefactorInvariance/OneLoopPrefactorInvariance.k_const_iff_exponent_neg_half}{\texttt{One\allowbreak{}Loop\allowbreak{}Prefactor\allowbreak{}Invariance.\allowbreak{}k\_\allowbreak{}const\_\allowbreak{}iff\_\allowbreak{}exponent\_\allowbreak{}neg\_\allowbreak{}half}} \\
 \hyperref[prop:interface-band-between-isospin-weights]{prop} & The admissible interface band $[z-h,\,z]$ lies strictly between $\mu_-$ and $\mu_+$ & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.GramSignature/QOU.QBeta.GramSignature.band_strictly_between}{\texttt{QOU.\allowbreak{}QBeta.\allowbreak{}Gram\allowbreak{}Signature.\allowbreak{}band\_\allowbreak{}strictly\_\allowbreak{}between}} \\
 \hyperref[prop:ordering-jet-compatibility]{prop} & The admissible ordering extends through the jet tower & Ch 5 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/LiftingAndDescent.OrderingJetCompatibility/QOU.Torsion.degLex_wellFounded}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}deg\allowbreak{}Lex\_\allowbreak{}well\allowbreak{}Founded}} \\
 \hyperref[prop:photon-augmentation-jet]{prop} & The augmentation jet of $H_n(q)$ vanishes, and a photon is not augmentation-normalised & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.PhotonJet/QOU.PhotonJet.hecke_sub_mul_self}{\texttt{QOU.\allowbreak{}Photon\allowbreak{}Jet.\allowbreak{}hecke\_\allowbreak{}sub\_\allowbreak{}mul\_\allowbreak{}self}} \\
 \hyperref[prop:binding-period-involution-statistic]{prop} & The balanced dimension sum is the involution generating function for $2\,\mathrm{maj} +\allowbreak{} \mathrm{content} \circ \mathrm{RSK}$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.BindingPeriodInvolutionStatistic/QOU.Mass.BindingInvolutionStatistic.binding_period_involution_statistic_four}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}Binding\allowbreak{}Involution\allowbreak{}Statistic.\allowbreak{}binding\_\allowbreak{}period\_\allowbreak{}involution\_\allowbreak{}statistic\_\allowbreak{}four}} \\
-\hyperref[prop:borromean-decuplet]{prop} & The baryon decuplet as symmetric Borromean channel & Ch 9 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.RowCapObstruction/QOU.Eightfold.RowCapObstruction.eightfold_channels_at_three}{\texttt{QOU.\allowbreak{}Eightfold.\allowbreak{}Row\allowbreak{}Cap\allowbreak{}Obstruction.\allowbreak{}eightfold\_\allowbreak{}channels\_\allowbreak{}at\_\allowbreak{}three}} \\
+\hyperref[prop:borromean-decuplet]{prop} & The baryon decuplet as symmetric Borromean channel & Ch 9 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.RowCapObstruction/RowCapObstruction.eightfold_channels_at_three}{\texttt{Row\allowbreak{}Cap\allowbreak{}Obstruction.\allowbreak{}eightfold\_\allowbreak{}channels\_\allowbreak{}at\_\allowbreak{}three}} \\
 \hyperref[prop:baryon-octet-decomposition]{prop} & The baryon octet and the degeneracy of its weight diagram & Ch 9 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.OctetWeightDegeneracy/QOU.Eightfold.OctetWeightDegeneracy.weight_function_cannot_separate_lambda_sigma0}{\texttt{QOU.\allowbreak{}Eightfold.\allowbreak{}Octet\allowbreak{}Weight\allowbreak{}Degeneracy.\allowbreak{}weight\_\allowbreak{}function\_\allowbreak{}cannot\_\allowbreak{}separate\_\allowbreak{}lambda\_\allowbreak{}sigma0}} \\
 \hyperref[prop:binding-genfun-qdifference]{prop} & The binding generating function's q-difference equation gives a depth-d recurrence & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.BindingGenfunQdifference/QOU.Mass.binding_qdifference_recurrence}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}binding\_\allowbreak{}qdifference\_\allowbreak{}recurrence}} \\
 \hyperref[prop:brunnian-binding-channel]{prop} & The binding multiplier is the unsigned coordination count, not a Gauss linking number: forced by Brunnian topology and bar-parity & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.BrunnianBindingChannel/QOU.Mass.BrunnianBindingChannel.brunnian_energy_is_count_channel}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}Brunnian\allowbreak{}Binding\allowbreak{}Channel.\allowbreak{}brunnian\_\allowbreak{}energy\_\allowbreak{}is\_\allowbreak{}count\_\allowbreak{}channel}} \\
@@ -83907,7 +83940,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:jet-filtration-binding-extensive]{prop} & The jet-filtration binding is extensive (monotone in body order) & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.JetFiltrationExtensive/QOU.Mass.jetBinding_mono}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}jet\allowbreak{}Binding\_\allowbreak{}mono}} \\
 \hyperref[prop:linear-chain-bond-count]{prop} & The jet-filtration multiplicity is the linear-chain bond count $M_n = n-1$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.LinearChainBondCount/QOU.Mass.linear_chain_cluster_measure}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}linear\_\allowbreak{}chain\_\allowbreak{}cluster\_\allowbreak{}measure}} \\
 \hyperref[prop:fivetwo-stokes-unimodular]{prop} & The leading $5_2$ Stokes matrices are unimodular and mutually inverse under transposition, and the $W_{-1}$ block has determinant $-2$ & Computational, Dual-Certificate, and Transfer-Matrix Algorithms & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.FiveTwoStokesMatrixIdentities/QOU.QBeta.FiveTwoStokes.Splus0_transpose_mul_Sminus0}{\texttt{QOU.\allowbreak{}QBeta.\allowbreak{}Five\allowbreak{}Two\allowbreak{}Stokes.\allowbreak{}Splus0\_\allowbreak{}transpose\_\allowbreak{}mul\_\allowbreak{}Sminus0}} \\
-\hyperref[prop:fivetwo-level-seven-ladder]{prop} & The level-seven ladder: three five-term instances give the three $\mathbb{Q}(\zeta_7)^{+}$ numerators, with the $7$ supplied by the quadratic residues mod $7$ & Computational, Dual-Certificate, and Transfer-Matrix Algorithms & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.FiveTwoLevelSevenLadder/QOU.QBeta.FiveTwoLevelSevenLadder.sum_of_numerators}{\texttt{QOU.\allowbreak{}QBeta.\allowbreak{}Five\allowbreak{}Two\allowbreak{}Level\allowbreak{}Seven\allowbreak{}Ladder.\allowbreak{}sum\_\allowbreak{}of\_\allowbreak{}numerators}} \\
+\hyperref[prop:fivetwo-level-seven-ladder]{prop} & The level-seven ladder: three five-term instances give the three $\mathbb{Q}(\zeta_7)^{+}$ numerators, with the $7$ supplied by the quadratic residues mod $7$ & Computational, Dual-Certificate, and Transfer-Matrix Algorithms & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.FiveTwoLevelSevenLadder/FiveTwoLevelSevenLadder.sum_of_numerators}{\texttt{Five\allowbreak{}Two\allowbreak{}Level\allowbreak{}Seven\allowbreak{}Ladder.\allowbreak{}sum\_\allowbreak{}of\_\allowbreak{}numerators}} \\
 \hyperref[prop:core-levi-form]{prop} & The Levi datum of the vorticity plane field is the single scalar $\xi\cdot\mathrm{curl}\,\xi$ & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/FluidDynamics.CoreLeviForm/QOU.FluidDynamics.CoreLevi.core_levi_form}{\texttt{QOU.\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}Core\allowbreak{}Levi.\allowbreak{}core\_\allowbreak{}levi\_\allowbreak{}form}} \\
 \hyperref[prop:linking-does-not-fix-charge]{prop} & The linking number does not fix the charge sign & Standard Model Parameter and Categorical Gauge Ledger & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.LinkingDoesNotFixCharge/QOU.EightfoldWay.LinkingDoesNotFixCharge.charge_not_function_of_linkSum}{\texttt{QOU.\allowbreak{}Eightfold\allowbreak{}Way.\allowbreak{}Linking\allowbreak{}Does\allowbreak{}Not\allowbreak{}Fix\allowbreak{}Charge.\allowbreak{}charge\_\allowbreak{}not\_\allowbreak{}function\_\allowbreak{}of\_\allowbreak{}link\allowbreak{}Sum}} \\
 \hyperref[prop:markov-trace-hecke-functional]{prop} & The Markov trace is a linear functional on $H_n(q)$, and the connected-sum rule & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.MarkovTraceHeckeFunctional/QOU.BraidKnot.HeckeFunctional.towerTr_connectedSum}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Hecke\allowbreak{}Functional.\allowbreak{}tower\allowbreak{}Tr\_\allowbreak{}connected\allowbreak{}Sum}} \\
@@ -84492,7 +84525,7 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:ccg-cosimplicial-identities]{def} & Cosimplicial identities for the jet/descent face and degeneracy maps & Lifting and Descent & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.ccg_cosimplicial_identities}{\texttt{QOU.\allowbreak{}Lifting\allowbreak{}Descent.\allowbreak{}ccg\_\allowbreak{}cosimplicial\_\allowbreak{}identities}} \\
 \hyperref[def:brane-boundary]{def} & Defining boundary of the brane & Lifting and Descent & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.Descent/QOU.Torsion.BraneBoundary}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Brane\allowbreak{}Boundary}} \\
 \hyperref[def:descent-involution]{def} & Descent involution & Lifting and Descent & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/LiftingAndDescent.DescentInvolution/QOU.DescentInvolution}{\texttt{QOU.\allowbreak{}Descent\allowbreak{}Involution}} \\
-\hyperref[def:ecalle-borel-resummation]{def} & Écalle–Borel resummation & Surreal and Non-Archimedean Aether Lift and Continuum Boundary & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MathlibExt.BorelResummation/QOU.Mathlib.Borel.borelCoeff}{\texttt{QOU.\allowbreak{}Mathlib.\allowbreak{}Borel.\allowbreak{}borel\allowbreak{}Coeff}} \\
+\hyperref[def:ecalle-borel-resummation]{def} & Écalle–Borel resummation & Surreal and Non-Archimedean Aether Lift and Continuum Boundary & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MathlibExt.BorelResummation/Borel.borelCoeff}{\texttt{Borel.\allowbreak{}borel\allowbreak{}Coeff}} \\
 \hyperref[def:exceptional-divisor]{def} & Exceptional divisor at $p$ & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.ExceptionalDivisor/QOU.ExceptionalDivisor}{\texttt{QOU.\allowbreak{}Exceptional\allowbreak{}Divisor}} \\
 \hyperref[def:fermion-boson-decomposition]{def} & Fermion--Boson decomposition & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.Particles/QOU.Fermion}{\texttt{QOU.\allowbreak{}Fermion}} \\
 \hyperref[def:frobenius-pairing]{def} & Frobenius pairing & Quantum Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumUniverses.FrobeniusPairing/QOU.FrobeniusPairing}{\texttt{QOU.\allowbreak{}Frobenius\allowbreak{}Pairing}} \\
@@ -84746,7 +84779,7 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:vertex-operator]{def} & Vertex operator on the exceptional divisor & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.VertexOperator/QOU.VertexOperator}{\texttt{QOU.\allowbreak{}Vertex\allowbreak{}Operator}} \\
 \hyperref[def:virtual-subword]{def} & Virtual subword, entanglement across a cut, and connected parts & Physical Observations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.VirtualSubword/QOU.VirtualSubword.IsVirtual}{\texttt{QOU.\allowbreak{}Virtual\allowbreak{}Subword.\allowbreak{}Is\allowbreak{}Virtual}} \\
 \hyperref[def:wenzl-A-operator]{def} & Wenzl A-operator $A^\lambda_{\mu\nu}(I)$: the $(\mu, \nu)$-block of an interface generator & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.OperatorValuedCombiner/QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Operator\allowbreak{}Valued\allowbreak{}Combiner.\allowbreak{}Wenzl\allowbreak{}AOperator}} \\
-\hyperref[def:phi-q-piece]{def} & Φ$_q$-piece sub-link $K_S$ of a braid closure & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.PhiQPiece/QOU.PhiQPiece.subLink}{\texttt{QOU.\allowbreak{}Phi\allowbreak{}QPiece.\allowbreak{}sub\allowbreak{}Link}} \\
+\hyperref[def:phi-q-piece]{def} & Φ$_q$-piece sub-link $K_S$ of a braid closure & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.PhiQPiece/PhiQPiece.subLink}{\texttt{Phi\allowbreak{}QPiece.\allowbreak{}sub\allowbreak{}Link}} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -87650,7 +87683,7 @@ Every definition in the text, alphabetically (302 entries). Each term links to i
 \hangindent=1em\hyperref[def:brings-surface]{Bring's surface}\dotfill\ref{def:brings-surface}, p.\,\pageref{def:brings-surface}\,\folioleanhref{QOU.BringsSurface.BringsSurfaceRoot}{$\forall$}\par
 \hangindent=1em\hyperref[def:bundle-initial-conditions]{Bundle initial conditions}\dotfill\ref{def:bundle-initial-conditions}, p.\,\pageref{def:bundle-initial-conditions}\,\folioleanhref{QOU.BundleInitialConditions}{$\forall$}\par
 \par\medskip{\bfseries C}\par\nopagebreak
-\hangindent=1em\hyperref[def:ecalle-borel-resummation]{Écalle–Borel resummation: the Borel transform $\mathcal{B}$ and its lateral and median sums}\dotfill\ref{def:ecalle-borel-resummation}, p.\,\pageref{def:ecalle-borel-resummation}\,\folioleanhref{QOU.Mathlib.Borel.borelCoeff}{$\forall$}\par
+\hangindent=1em\hyperref[def:ecalle-borel-resummation]{Écalle–Borel resummation: the Borel transform $\mathcal{B}$ and its lateral and median sums}\dotfill\ref{def:ecalle-borel-resummation}, p.\,\pageref{def:ecalle-borel-resummation}\,\folioleanhref{Borel.borelCoeff}{$\forall$}\par
 \hangindent=1em\hyperref[def:canonical-braid-interface-composition]{Canonical-braid interface composition $(n_{pp}, n_{pn}, n_{nn})$ for atom $(Z, N)$ in pppnnn ordering}\dotfill\ref{def:canonical-braid-interface-composition}, p.\,\pageref{def:canonical-braid-interface-composition}\,\folioleanhref{QOU.BraidsAndKnots.InterfaceComposition}{$\forall$}\par
 \hangindent=1em\hyperref[def:co2-molecular-braid]{Carbon dioxide $CO_2$ as a molecular braid}\dotfill\ref{def:co2-molecular-braid}, p.\,\pageref{def:co2-molecular-braid}\,\folioleanhref{QOU.Molecular.CO2Braid}{$\forall$}\par
 \hangindent=1em\hyperref[def:co-molecular-braid]{Carbon monoxide $CO$ as a molecular braid}\dotfill\ref{def:co-molecular-braid}, p.\,\pageref{def:co-molecular-braid}\,\folioleanhref{QOU.Molecular.COBraid}{$\forall$}\par
@@ -87835,7 +87868,7 @@ Every definition in the text, alphabetically (302 entries). Each term links to i
 \hangindent=1em\hyperref[def:q-hodge-star]{$q$-Hodge star}\dotfill\ref{def:q-hodge-star}, p.\,\pageref{def:q-hodge-star}\,\folioleanhref{QOU.QHodgeStar}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-logarithm]{$q$-Logarithm (categorical adjoint)}\dotfill\ref{def:q-logarithm}, p.\,\pageref{def:q-logarithm}\,\folioleanhref{QOU.QLogarithm}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-momentum]{$q$-Momentum from the braid writhe}\dotfill\ref{def:q-momentum}, p.\,\pageref{def:q-momentum}\,\folioleanhref{QOU.MassTheory.QMomentum}{$\forall$}\par
-\hangindent=1em\hyperref[def:phi-q-piece]{Φ$_q$-piece sub-link $K_S$ of a braid closure}\dotfill\ref{def:phi-q-piece}, p.\,\pageref{def:phi-q-piece}\,\folioleanhref{QOU.PhiQPiece.subLink}{$\forall$}\par
+\hangindent=1em\hyperref[def:phi-q-piece]{Φ$_q$-piece sub-link $K_S$ of a braid closure}\dotfill\ref{def:phi-q-piece}, p.\,\pageref{def:phi-q-piece}\,\folioleanhref{PhiQPiece.subLink}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-pochhammer-partial-product]{$q$-Pochhammer partial product $\Phi_n(x; q)$}\dotfill\ref{def:q-pochhammer-partial-product}, p.\,\pageref{def:q-pochhammer-partial-product}\,\folioleanhref{QOU.QPochhammer.partialProduct}{$\forall$}\par
 \hangindent=1em\hyperref[def:Q-value-transition]{$\mathcal{Q}_q$-Value as Categorical Action Difference}\dotfill\ref{def:Q-value-transition}, p.\,\pageref{def:Q-value-transition}\,\folioleanhref{QOU.MassTheory.Archimedean.QqValue.value}{$\forall$}\par
 \hangindent=1em\hyperref[def:tau-decay-q-value]{$\mathcal{Q}_q$-value of $\tau$ decay, with $W^{*}$ as a virtual subword}\dotfill\ref{def:tau-decay-q-value}, p.\,\pageref{def:tau-decay-q-value}\,\folioleanhref{QOU.TauDecay.qValue}{$\forall$}\par
