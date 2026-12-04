@@ -143,4 +143,4 @@ a follow-up before any of them enters block text.
 
 1. ~~Wigner axiom: which Ad?~~ Answered 2026-12-04: the bimodule U_q itself, now pinned in the definition and the axiom. Under the finite-dimensional reading (W1) would be false.
 2. `B1HyperbolicRowsTheorem`: replace the `axiom` by a hypothesis class.
-3. Stale muon pin sentences in kashaev-surreal and casimir-first-q-correction: hand to the q₀ migration thread.
+3. ~~Stale muon pin sentences in kashaev-surreal and casimir-first-q-correction.~~ Fixed 2026-12-04: both now say q₀ is pinned by the proton anchor (CAL-2), per the 2026-11-28 ruling.
