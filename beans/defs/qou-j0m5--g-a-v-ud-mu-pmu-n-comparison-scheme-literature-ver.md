@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-04T09:49:27Z
-updated_at: 2026-12-04T13:38:32Z
+updated_at: 2026-12-04T14:00:51Z
 parent: qou-2tzh
 ---
 
@@ -48,3 +48,6 @@ tau_n consequence (Reading, comparison side only): the probe's tau_n = G_F^2 m_e
 
 
 2026-12-04 leads: outer correction probe done (0.015035062 vs CMS 0.015035; tau_n 929.82 -> 916.04 s, +4.29 %). tau_n/Ft ratio: lambda_eff 1.276393, model (1+3g^2) -2.82 % (z -34) since ratio keeps delta_RC^lambda. Lean class OuterRadiativeDressingClass written (compile check running). Inner box + axial RC split to qou-serz.
+
+
+2026-12-04 13:58Z owner card: wire outer correction Conditional. Done in PR #11279 (8aab8ad75): row tau_n^{f_C,out} 916.04 s, +4.29 %.
