@@ -8,7 +8,7 @@ tags:
     - mathlib-gap
     - bring-foundations
 created_at: 2026-11-27T22:05:07Z
-updated_at: 2026-12-04T01:25:48Z
+updated_at: 2026-12-04T01:29:28Z
 parent: qou-6qbv
 blocking:
     - qou-yslf
@@ -39,3 +39,6 @@ Regular-map case done: S5RegularMapTorus.no_S5_regular_map_on_torus (sorry-free,
 
 
 2026-12-04: torus input PROVED in Lean (PR #11159, d41d9d728). isComm_hol_of_genusLe_one (MathlibExt/VoltageTorus.lean), TorusHolonomyAbelian instance and s5_voltage_least_genus_four_unconditional (QOU/BringsSurface/S5TorusUnconditional.lean). Sorry-free, standard axioms. Bean stays open: other Bring gaps (several-orbit maps) remain.
+
+
+2026-12-04 (thread Close the Bring surface gaps): several-orbit case PROVED. s5_free_hypermap_least_genus_four in QOU/BringsSurface/S5MapLeastGenus.lean (PR 11159, commit 3de3ca0b4) gives genus >= 4 for any connected free S5-hypermap with any number of dart orbits. No sorry; standard axioms only. Still open, so the bean stays open: the topological step from a Riemann surface to a voltage map (a backup route, not needed by the map-first route).
