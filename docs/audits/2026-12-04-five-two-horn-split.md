@@ -29,3 +29,9 @@ Brief: horn survey item 3 (`/mnt/project-files/horn-survey-2026-12-04/survey.md`
 | 96 | 0.517 | 0.603 |
 | 160 | 0.495 | 0.564 |
 Polar form and phase split agree with direct evaluation to < 1e-80.
+
+## Follow-up: where the cancellation lives (Dec 4, later)
+- `sinProd_reflect`: S_i·S_{N−1−i} = N, so `ohtsukiAmp_reflect`: N²/(S_i S_j²) = S_{N−1−i}·S_{N−1−j}²/N (amplitudes are 4₁ horn terms read backwards).
+- Masbaum form is worse for modulus bounds: max-term rate of the outer sum ≈ 0.95 (`masbaum_rate.py`; inner Σ_k|[n,k]| gives 0.612). So the q-binomial horn route does not beat 0.4846.
+- Ohtsuki form, summing over j first (V_i = Σ_j ζ^{−ij}/(ζ)_j², then max_i |V_i/(ζ)_i|): measured rate ≈ 0.454–0.456 from N = 150, 300, 600 (`inner_sum_rate.py`), against termwise 0.4846 and true 0.4501. Almost all the cancellation is in the one-variable j-sum.
+- After reflection, V_i is a 4₁-amplitude sum Σ_{m≥i} (−1)^m w^{4im−2m(m+1)} S_m² with a linear-in-m phase drift over the √N-wide 4₁ peak. Summation by parts only removes polynomial factors; the exponential gain needs a contour shift, i.e. the horn asymptotic at complex angle (complex dilogarithm). That is the next analytic step, and it is one-dimensional.

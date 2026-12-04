@@ -368,4 +368,57 @@ theorem norm_ohtsukiSum_le_rate {N : ℕ} (hN : 6 ≤ N) :
   rw [e]
   linarith [mul_le_mul_of_nonneg_left hL hc]
 
+/-! ## Reflection: `S_i · S_{N−1−i} = N`, so the amplitudes are 4₁ terms read backwards -/
+
+theorem sinProd_endpoint {N : ℕ} (hN : N ≠ 0) : sinProd N (N - 1) = N := by
+  have h := kashaevProd_endpoint hN
+  rw [← sinProd_sq] at h
+  have hpos := sinProd_pos (show N - 1 < N by omega)
+  have hN0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
+  nlinarith [sq_nonneg (sinProd N (N - 1) - N), sq_nonneg (sinProd N (N - 1) + N)]
+
+/-- **Horn reflection.** `S_i · S_{N−1−i} = N` for `i < N`: the factor
+`2 sin((N−j)π/N) = 2 sin(jπ/N)` moves from one product to the other, and the
+endpoint is `∏_{j<N} 2 sin(jπ/N) = N`. -/
+theorem sinProd_reflect {N i : ℕ} (hi : i < N) :
+    sinProd N i * sinProd N (N - 1 - i) = N := by
+  have hN : N ≠ 0 := by omega
+  induction i with
+  | zero =>
+    have h0 : sinProd N 0 = 1 := by simp [sinProd]
+    simp only [Nat.sub_zero, h0, one_mul, sinProd_endpoint hN]
+  | succ i ih =>
+    have ih := ih (by omega)
+    have h1 : sinProd N (i + 1)
+        = sinProd N i * (2 * Real.sin (((i + 1 : ℕ) : ℝ) * π / N)) := by
+      unfold sinProd; rw [Finset.prod_Icc_succ_top (by omega)]
+    have h2 : sinProd N (N - 1 - i)
+        = sinProd N (N - 1 - (i + 1)) * (2 * Real.sin (((N - 1 - i : ℕ) : ℝ) * π / N)) := by
+      rw [show N - 1 - i = (N - 1 - (i + 1)) + 1 by omega]
+      unfold sinProd; rw [Finset.prod_Icc_succ_top (by omega)]
+    have hsin : Real.sin (((N - 1 - i : ℕ) : ℝ) * π / N)
+        = Real.sin (((i + 1 : ℕ) : ℝ) * π / N) := by
+      have hNR : (N : ℝ) ≠ 0 := by exact_mod_cast hN
+      rw [show ((N - 1 - i : ℕ) : ℝ) * π / N = π - ((i + 1 : ℕ) : ℝ) * π / N by
+        rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; field_simp; push_cast; ring,
+        Real.sin_pi_sub]
+    rw [h2, hsin] at ih
+    rw [h1]; linarith
+
+/-- The Ohtsuki amplitude in reflected form: `N²/(S_i S_j²) = S_{N−1−i} S_{N−1−j}² / N`. -/
+theorem ohtsukiAmp_reflect {N i j : ℕ} (hi : i < N) (hj : j < N) :
+    ohtsukiAmp N i j = sinProd N (N - 1 - i) * sinProd N (N - 1 - j) ^ 2 / N := by
+  have hri := sinProd_reflect hi
+  have hrj := sinProd_reflect hj
+  have hSi := (sinProd_pos hi).ne'
+  have hSj := (sinProd_pos hj).ne'
+  have hN : (N : ℝ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
+  have ei : sinProd N (N - 1 - i) = N / sinProd N i := by
+    rw [eq_div_iff hSi, ← hri]; ring
+  have ej : sinProd N (N - 1 - j) = N / sinProd N j := by
+    rw [eq_div_iff hSj, ← hrj]; ring
+  unfold ohtsukiAmp
+  rw [ei, ej]
+  field_simp
+
 end QOU.Knot.FiveTwoHorn
