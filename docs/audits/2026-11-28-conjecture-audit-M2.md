@@ -35,7 +35,7 @@ Witnesses are `theorem` or `def`, never `instance`, so nothing downstream picks 
 - **Empirical values in statements.** CODATA, AME or semi-empirical mass formula numbers sit inside several statements; those are retired, per the rule that empirical values do not enter formal statements.
 - **Vacuous carriers.** Many classes have free fields with no tie to the mathematics they name (see the VACUOUS-LEAN rows, and the note on stokes-dt-bps-bridge from another thread: it needs Borel resummation, bean qou-vr3q).
 - **topological-mass-formula.ts** has two `authorNotes` keys (pre-existing); only the second takes effect, so the audit note went into that one. Merging the two is left for a cleanup.
-- **wedderburn-bratteli-recursion** is a proved theorem demoted only by cascade. Promotion back to a proposition is put to Carl on a card.
+- **wedderburn-bratteli-recursion** is a proved theorem demoted only by cascade. Carl tapped promotion (2026-12-04); it is now `prop:wedderburn-bratteli-recursion`.
 
 ## Table
 
@@ -86,5 +86,5 @@ Witnesses are `theorem` or `def`, never `instance`, so nothing downstream picks 
 | 43 | `conj:two-filtration-bridge-general` | NOT-A-CONJECTURE | Restates a definition; the Lean is a self-assuming projection. | Retired (deprecated note, block kept) |
 | 44 | `conj:two-filtration-bridge` | UNFORMALIZED | The 'canonical lift' is undefined; the Lean has free dII and isChiralPair. | Audit note added |
 | 45 | `conj:weak-symmetric-normalization` | ALREADY-RETIRED | Already deprecated; the identity is trivial algebra. | None (already retired) |
-| 46 | `conj:wedderburn-bratteli-recursion` | KNOWN-THEOREM | Proved sorry-free in Lean and the normalisation checks at n = 3; demoted only by cascade. Promotion back to a proposition is Carl's call. | Audit note added; promotion is a card for Carl |
+| 46 | `conj:wedderburn-bratteli-recursion` | KNOWN-THEOREM | Proved sorry-free in Lean and the normalisation checks at n = 3; demoted only by cascade. Promoted back to a proposition on Carl's tap (2026-12-04). | Promoted to `prop:wedderburn-bratteli-recursion`; dropped the citational edge to `conj:alpha-k-derivation-procedure` |
 | 47 | `conj:z-eq-n-rho-correction` | NOT-A-CONJECTURE | An empirical regularity; the Lean bindingEnergy is a free field. | Retired (deprecated note, block kept) |
