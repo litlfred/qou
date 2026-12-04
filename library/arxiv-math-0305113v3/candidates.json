@@ -1,347 +1,321 @@
 {
- "_schema": "ingest-candidates/v1",
- "doc_id": "arxiv-math-0305113v3",
- "document_class": "math",
- "validated": true,
- "aspects": [],
- "source": {
-  "structure_sha256": "7b42bc025aa8212ee2880bb0771cc3486ccafab5a798485a8a3b8501eaf86edf",
-  "file": "arxiv-math-0305113v3.pdf"
- },
- "provenance": {
-  "title": "6j SYMBOLS FOR Uq(sl2) AND NON-EUCLIDEAN TETRAHEDRA",
-  "authors": "YUKA U. TAYLOR AND CHRISTOPHER T. WOODW ARD",
-  "arxiv": {
-   "id": "math/0305113",
-   "version": "3",
-   "primary_class": null,
-   "stamp_date": "13 May 2005"
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-math-0305113v3",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "7b42bc025aa8212ee2880bb0771cc3486ccafab5a798485a8a3b8501eaf86edf",
+    "file": "arxiv-math-0305113v3.pdf"
   },
-  "doi": null
- },
- "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
- "summary": {
-  "candidates": 17,
-  "by_kind": {
-   "theorem": 7,
-   "proposition": 4,
-   "lemma": 2,
-   "corollary": 1,
-   "remark": 3
+  "provenance": {
+    "title": "6j SYMBOLS FOR Uq(sl2) AND NON-EUCLIDEAN TETRAHEDRA",
+    "authors": "YUKA U. TAYLOR AND CHRISTOPHER T. WOODW ARD",
+    "arxiv": {
+      "id": "math/0305113",
+      "version": "3",
+      "primary_class": null,
+      "stamp_date": "13 May 2005"
+    },
+    "doi": null
   },
-  "formalization_candidates": 14
- },
- "candidates": [
-  {
-   "kind": "theorem",
-   "source_kind": "theorem",
-   "number": "1.0.1",
-   "name": null,
-   "statement": "Let r > 2, j12, . . . , j34 \u2208 [0, (r \u2212 2)/2] \u2229 Z/2 and",
-   "section_file": "sections/sec-000-1-introduction.md",
-   "section_title": "Introduction",
-   "pages": "1-6",
-   "evidence_location": "both",
-   "external_refs": [
+  "disposition": "fair-use profile (owner, 2026-12-04): result index plus short statement excerpts for the results this folio formalises in Lean; no full text, no proofs. Read the source via the reference's URL.",
+  "summary": {
+    "candidates": 15,
+    "by_kind": {
+      "theorem": 7,
+      "proposition": 5,
+      "lemma": 2,
+      "corollary": 1
+    },
+    "formalization_candidates": 15
+  },
+  "candidates": [
     {
-     "marker": "[0]",
-     "locator": "(r \u2212 2)/2"
-    }
-   ],
-   "proof_excerpt": "proof of the main theore m. Section 8 contains a short discussion of the classically forbidden case. The r esults for the hyperbolic case, that is, the case q real and positive, are stated without proof in Section 9. Various questions we we",
-   "formalization_candidate": true,
-   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
-   "route_to": "formalizer"
-  },
-  {
-   "kind": "proposition",
-   "source_kind": "proposition",
-   "number": "2.4.1",
-   "name": null,
-   "statement": "(a) If an n-simplex \u03c3 with edge lengths lab exists in En,",
-   "section_file": "sections/sec-005-24-non-euclidean-tetrahedra.md",
-   "section_title": "Non-Euclidean tetrahedra",
-   "pages": "11-14",
-   "evidence_location": "both",
-   "external_refs": [
-    {
-     "marker": "[8]",
-     "locator": null
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "1.0.1",
+      "name": null,
+      "statement": "Let r > 2, j12, . . . , j34 ∈ [0, (r − 2)/2] ∩ Z/2 and",
+      "section_file": null,
+      "section_title": "Introduction",
+      "pages": "1-6",
+      "evidence_location": "both",
+      "external_refs": [
+        {
+          "marker": "[0]",
+          "locator": "(r − 2)/2"
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
     },
     {
-     "marker": "[17]",
-     "locator": "p.303"
-    }
-   ],
-   "proof_excerpt": "Proof. (a-d) are all discussed in [8]. Note that the non-degenerate cases of (c,d) can be treated uniformly using a theorem of Jacobi [17, p.303], as was po inted out to us by F. Luo. The case of degenerate hyperbolic simplices is slightly ",
-   "formalization_candidate": true,
-   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
-   "route_to": "formalizer"
-  },
-  {
-   "kind": "lemma",
-   "source_kind": "lemma",
-   "number": "2.4.2",
-   "name": null,
-   "statement": "For a, b \u2208 {1, . . . , n} distinct, let \u03b8ab be the exterior dihedral angle",
-   "section_file": "sections/sec-005-24-non-euclidean-tetrahedra.md",
-   "section_title": "Non-Euclidean tetrahedra",
-   "pages": "11-14",
-   "evidence_location": "in-paper",
-   "external_refs": [],
-   "proof_excerpt": "Proof. Let ha denote the orthogonal projection of va to onto the orthogonal com- plement of the span of \u03c3(a, b) for i = a, b. n(n \u2212 1) Vol(\u03c3) = \u2016ha\u2016\u2016hb\u2016 sin \u03b8 Vol(\u03c3(a, b)). Using (n \u2212 1) Vol(\u03c3(a)) = \u2016hb\u2016 Vol(\u03c3(a, b)) and similarly for \u03c3(b) ",
-   "formalization_candidate": true,
-   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
-   "route_to": "formalizer"
-  },
-  {
-   "kind": "corollary",
-   "source_kind": "corollary",
-   "number": "2.4.3",
-   "name": null,
-   "statement": "Let \u03c4 be a spherical tetrahedron with vertices va, vb, vc, vd \u2208 S3.",
-   "section_file": "sections/sec-005-24-non-euclidean-tetrahedra.md",
-   "section_title": "Non-Euclidean tetrahedra",
-   "pages": "11-14",
-   "evidence_location": "in-paper",
-   "external_refs": [],
-   "proof_excerpt": "Proof. (15) is a special case of Lemma 2.4.2. (16) is the derivative of (15) wit h respect to cos lcd. We start with squaring (15): (17) |G+(\u03c4 )| sin2 lab = |G+(\u03c4 (d))||G+(\u03c4 (c))| sin2 \u03b8ab. Taking the derivative of the left hand side gives ",
-   "formalization_candidate": true,
-   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
-   "route_to": "formalizer"
-  },
-  {
-   "kind": "theorem",
-   "source_kind": "theorem",
-   "number": "4.1.2",
-   "name": null,
-   "statement": "Let K be a compact subset of TS and 1 \u2264 a < b \u2264 4. There",
-   "section_file": "sections/sec-008-41-the-schulten-gordon-recursion.md",
-   "section_title": "The Schulten-Gordon recursion",
-   "pages": "18-20",
-   "evidence_location": "none",
-   "external_refs": [],
-   "proof_excerpt": null,
-   "formalization_candidate": true,
-   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
-   "route_to": "formalizer"
-  },
-  {
-   "kind": "remark",
-   "source_kind": "remark",
-   "number": "4.1.3",
-   "name": null,
-   "statement": "One may extend this recursion to the subset of R6 of 6-tuples lab",
-   "section_file": "sections/sec-008-41-the-schulten-gordon-recursion.md",
-   "section_title": "The Schulten-Gordon recursion",
-   "pages": "18-20",
-   "evidence_location": "in-paper",
-   "external_refs": [],
-   "proof_excerpt": "Proof. Let cd be the opposite edge of ab. A somewhat long computation involving standard trigonometric identities shows that (24) \u23d0\u23d0\u23d0\u23d0P (jab) ( sin \u03c0 r )5 \u2212 1 4 d d cos(lcd) |G+(l)| \u23d0\u23d0\u23d0\u23d0 < Cr \u22122. Substituting this into the recursion (21) an",
-   "formalization_candidate": false,
-   "formalization_note": null,
-   "route_to": null
-  },
-  {
-   "kind": "remark",
-   "source_kind": "remark",
-   "number": "4.1.4",
-   "name": null,
-   "statement": "An examination of the proof shows that the constant C depends",
-   "section_file": "sections/sec-008-41-the-schulten-gordon-recursion.md",
-   "section_title": "The Schulten-Gordon recursion",
-   "pages": "18-20",
-   "evidence_location": "none",
-   "external_refs": [],
-   "proof_excerpt": null,
-   "formalization_candidate": false,
-   "formalization_note": null,
-   "route_to": null
-  },
-  {
-   "kind": "theorem",
-   "source_kind": "theorem",
-   "number": "4.2.1",
-   "name": null,
-   "statement": "Let K be a compact subset of T +",
-   "section_file": "sections/sec-009-42-second-order-recursion-for-the-asymptotic-for.md",
-   "section_title": "Second-order recursion for the asymptotic formula",
-   "pages": "20-21",
-   "evidence_location": "in-paper",
-   "external_refs": [],
-   "proof_excerpt": "Proof. Let \u03b8 = \u03b8ab. By Taylor\u2019s theorem (28) \u03c6(lab \u00b1 2\u03c0 r ) = \u03c6(lab) \u00b1 \u2202\u03c6 \u2202lab 2\u03c0 r (lab) + 1 2 \u22022\u03c6 \u2202lab 2 (2\u03c0 r )2 (lab + \u01eb) for some \u01eb \u2208 [\u2212 2\u03c0 r , 2\u03c0 r ]. Because K is compact, \u22022\u03c6 \u2202lab 2 is bounded on an open neighborhood of K. By 2.4.1 ",
-   "formalization_candidate": true,
-   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
-   "route_to": "formalizer"
-  },
-  {
-   "kind": "remark",
-   "source_kind": "remark",
-   "number": "4.2.2",
-   "name": null,
-   "statement": "An examination of the proof shows that the constant C depends",
-   "section_file": "sections/sec-009-42-second-order-recursion-for-the-asymptotic-for.md",
-   "section_title": "Second-order recursion for the asymptotic formula",
-   "pages": "20-21",
-   "evidence_location": "none",
-   "external_refs": [],
-   "proof_excerpt": null,
-   "formalization_candidate": false,
-   "formalization_note": null,
-   "route_to": null
-  },
-  {
-   "kind": "proposition",
-   "source_kind": "proposition",
-   "number": "4.3.1",
-   "name": null,
-   "statement": "Let jab \u2208 [0, (r \u2212 2)/2] and \u03b4ab be half-integers, for 1 \u2264 a <",
-   "section_file": "sections/sec-010-43-euclidean-limit-of-the-6j-symbol.md",
-   "section_title": "Euclidean limit of the 6j symbol",
-   "pages": "21-22",
-   "evidence_location": "elsewhere",
-   "external_refs": [
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "2.4.1",
+      "name": null,
+      "statement": "(a) If an n-simplex σ with edge lengths lab exists in En,",
+      "section_file": null,
+      "section_title": "Non-Euclidean tetrahedra",
+      "pages": "11-14",
+      "evidence_location": "both",
+      "external_refs": [
+        {
+          "marker": "[8]",
+          "locator": null
+        },
+        {
+          "marker": "[17]",
+          "locator": "p.303"
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
     {
-     "marker": "[0]",
-     "locator": "(r \u2212 2)/2"
-    }
-   ],
-   "proof_excerpt": "proof relies on the",
-   "formalization_candidate": true,
-   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
-   "route_to": "formalizer"
-  },
-  {
-   "kind": "lemma",
-   "source_kind": "lemma",
-   "number": "4.3.2",
-   "name": null,
-   "statement": "There exist C, c > 0 such that if r/n < c then | ln ([n]!/n!) | <",
-   "section_file": "sections/sec-010-43-euclidean-limit-of-the-6j-symbol.md",
-   "section_title": "Euclidean limit of the 6j symbol",
-   "pages": "21-22",
-   "evidence_location": "in-paper",
-   "external_refs": [],
-   "proof_excerpt": "Proof. Applying the logarithm to (4) gives ln[n]! = n\u2211 j=1 ln ( sin (\u03c0j r )) \u2212 ln ( sin (\u03c0 r )) . Note that | sin(x) \u2212 x| < x3 6 and ln(sin( x)) = ln( x) + (sin( x) \u2212 x)/y for some y \u2208 [x, sin(x)]. For x su\ufb03ciently small, sin(x) \u2208 [x \u2212 x3 6",
-   "formalization_candidate": true,
-   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
-   "route_to": "formalizer"
-  },
-  {
-   "kind": "proposition",
-   "source_kind": "proposition",
-   "number": "4.4.1",
-   "name": null,
-   "statement": "Let jab \u2208 [0, (r \u2212 2)/2], 1 \u2264 a < b \u2264 4 be such that a",
-   "section_file": "sections/sec-011-44-euclidean-limit-of-the-asymptotic-formula.md",
-   "section_title": "Euclidean limit of the asymptotic formula",
-   "pages": "22-22",
-   "evidence_location": "both",
-   "external_refs": [
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "2.4.2",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Non-Euclidean tetrahedra",
+      "pages": "11-14",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
     {
-     "marker": "[0]",
-     "locator": "(r \u2212 2)/2"
-    }
-   ],
-   "proof_excerpt": "Proof. By 2.4.1 (j) r(kp)3/2|G+(l)| \u223c || G0(j + 1 2 )||. Since the edge lengths are O(k1\u2212p), the volume Vol( \u03c4 ) is O(k3\u22123p). Let \u03b8E ab denote the dihedral angles of the Euclidean tetrahedron with edge lengths lab, if it exists. It follows ",
-   "formalization_candidate": true,
-   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
-   "route_to": "formalizer"
-  },
-  {
-   "kind": "theorem",
-   "source_kind": "theorem",
-   "number": "4.5.1",
-   "name": null,
-   "statement": "Let j12(k), . . . , j34(k) \u2208 Z/2 be functions of k such that lab(k) =",
-   "section_file": "sections/sec-012-45-all-edge-lengths-equal.md",
-   "section_title": "All edge lengths equal",
-   "pages": "22-24",
-   "evidence_location": "both",
-   "external_refs": [
+      "kind": "corollary",
+      "source_kind": "corollary",
+      "number": "2.4.3",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Non-Euclidean tetrahedra",
+      "pages": "11-14",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
     {
-     "marker": "[34]",
-     "locator": null
-    }
-   ],
-   "proof_excerpt": "Proof. It seems that this follows by the same method used by Roberts [34]. A lter- natively, the 6 j symbols for q = 1 as a function of any jab satisfy the Schulten- Gordon second-order di\ufb00erence equation up to an error term dep ending line",
-   "formalization_candidate": true,
-   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
-   "route_to": "formalizer"
-  },
-  {
-   "kind": "theorem",
-   "source_kind": "theorem",
-   "number": "4.5.2",
-   "name": null,
-   "statement": "Let r > 2, j12(k), . . . , j34(k) \u2208 [0, (r \u2212 2)/2] \u2229 Z/2 be functions",
-   "section_file": "sections/sec-012-45-all-edge-lengths-equal.md",
-   "section_title": "All edge lengths equal",
-   "pages": "22-24",
-   "evidence_location": "elsewhere",
-   "external_refs": [
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "4.1.1",
+      "name": null,
+      "statement": "q-Schulten–Gordon recursion: the quantum 6j symbol, as a function of one label j23, satisfies a three-term recursion P(j23)·{6j} + [2j23]Q(j23+1)·{6j with j23+1} + [2j23+2]Q(j23)·{6j with j23−1} = 0, with P and Q explicit products of quantum integers in the six labels.",
+      "section_file": null,
+      "section_title": "The Schulten-Gordon recursion",
+      "pages": "18",
+      "evidence_location": "elsewhere",
+      "external_refs": [
+        {
+          "marker": "[36]",
+          "locator": "pentagon identities (5)"
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short statement in our words identifying a result this folio formalises; read the source for the full statement",
+      "added_by_hand": "2026-12-04, cited-result-escalation step: the extractor missed it",
+      "extraction_note": "The printed Q(j23) has a typo in its second-face factors: it prints [j24+j34−j23+1][j24+j34−j23], and face symmetry forces [j24+j23−j34][j24+j34−j23+1]. P is correct as printed. (Found while stating it in Lean, qou PR 11379.)"
+    },
     {
-     "marker": "[0]",
-     "locator": "(r \u2212 2)/2"
-    }
-   ],
-   "proof_excerpt": null,
-   "formalization_candidate": true,
-   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
-   "route_to": "formalizer"
-  },
-  {
-   "kind": "theorem",
-   "source_kind": "theorem",
-   "number": "5.0.4",
-   "name": null,
-   "statement": "Let jab(k) \u2208 [0, (r \u2212 2)/2] \u2229 Z/2 be a sequence of labels such",
-   "section_file": "sections/sec-013-5-a-degenerate-tetrahedron-with-non-degenerate-f.md",
-   "section_title": "A degenerate tetrahedron with non-degenerate faces",
-   "pages": "24-28",
-   "evidence_location": "both",
-   "external_refs": [
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "4.1.2",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "The Schulten-Gordon recursion",
+      "pages": "18-20",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
     {
-     "marker": "[0]",
-     "locator": "(r \u2212 2)/2"
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "4.2.1",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Second-order recursion for the asymptotic formula",
+      "pages": "20-21",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "4.3.1",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Euclidean limit of the 6j symbol",
+      "pages": "21-22",
+      "evidence_location": "elsewhere",
+      "external_refs": [
+        {
+          "marker": "[0]",
+          "locator": "(r − 2)/2"
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "4.3.2",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Euclidean limit of the 6j symbol",
+      "pages": "21-22",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "4.4.1",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Euclidean limit of the asymptotic formula",
+      "pages": "22-22",
+      "evidence_location": "both",
+      "external_refs": [
+        {
+          "marker": "[0]",
+          "locator": "(r − 2)/2"
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "4.5.1",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "All edge lengths equal",
+      "pages": "22-24",
+      "evidence_location": "both",
+      "external_refs": [
+        {
+          "marker": "[34]",
+          "locator": null
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "4.5.2",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "All edge lengths equal",
+      "pages": "22-24",
+      "evidence_location": "elsewhere",
+      "external_refs": [
+        {
+          "marker": "[0]",
+          "locator": "(r − 2)/2"
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "5.0.4",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "A degenerate tetrahedron with non-degenerate faces",
+      "pages": "24-28",
+      "evidence_location": "both",
+      "external_refs": [
+        {
+          "marker": "[0]",
+          "locator": "(r − 2)/2"
+        }
+      ],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "6.0.5",
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "One face degenerate",
+      "pages": "28-29",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "index only: no text kept (not a formalisation target)"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "9.0.6",
+      "name": null,
+      "statement": "Let jab, 1 ≤ a < b ≤ 4 be non-negative half-integers, r > 2 and",
+      "section_file": null,
+      "section_title": "The hyperbolic case",
+      "pages": "29-30",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
     }
-   ],
-   "proof_excerpt": "Proof. By the discussion above, the sequence has asymptotics given by (3 6). By Schl\u00a8 a\ufb02i\u2019s formula and Taylor\u2019s theorem,\u03c6 \u2212 \u03c60 < C (\u03b8ab \u2212 \u03b80 ab) = O(k\u22121/2). Hence the argument in the Airy function in (36) goes to zero, which complet es the",
-   "formalization_candidate": true,
-   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`. Its proof is cited elsewhere: resolve the external result and build on that node.",
-   "route_to": "formalizer"
-  },
-  {
-   "kind": "proposition",
-   "source_kind": "proposition",
-   "number": "6.0.5",
-   "name": null,
-   "statement": "(q-Stirling) Set q = exp(\u03c0i/kr). Then as k \u2192 \u221e,",
-   "section_file": "sections/sec-014-6-one-face-degenerate.md",
-   "section_title": "One face degenerate",
-   "pages": "28-29",
-   "evidence_location": "none",
-   "external_refs": [],
-   "proof_excerpt": null,
-   "formalization_candidate": true,
-   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
-   "route_to": "formalizer"
-  },
-  {
-   "kind": "theorem",
-   "source_kind": "theorem",
-   "number": "9.0.6",
-   "name": null,
-   "statement": "Let jab, 1 \u2264 a < b \u2264 4 be non-negative half-integers, r > 2 and",
-   "section_file": "sections/sec-017-9-the-hyperbolic-case.md",
-   "section_title": "The hyperbolic case",
-   "pages": "29-30",
-   "evidence_location": "none",
-   "external_refs": [],
-   "proof_excerpt": null,
-   "formalization_candidate": true,
-   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
-   "route_to": "formalizer"
-  }
- ]
+  ]
 }

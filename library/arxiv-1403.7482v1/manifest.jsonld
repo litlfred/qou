@@ -9,32 +9,9 @@
   "@type": [
     "cat-harness:SourceDocument"
   ],
-  "title": "arxiv-1403.7482v1",
-  "contains": [
-    "library/arxiv-1403.7482v1/sections/sec-front-matter",
-    "library/arxiv-1403.7482v1/sections/sec-000",
-    "library/arxiv-1403.7482v1/sections/sec-001",
-    "library/arxiv-1403.7482v1/sections/sec-002",
-    "library/arxiv-1403.7482v1/sections/sec-003",
-    "library/arxiv-1403.7482v1/sections/sec-004",
-    "library/arxiv-1403.7482v1/sections/sec-005",
-    "library/arxiv-1403.7482v1/sections/sec-006",
-    "library/arxiv-1403.7482v1/sections/sec-007",
-    "library/arxiv-1403.7482v1/sections/sec-008"
-  ],
+  "title": "Deformed spinor networks for loop gravity: towards hyperbolic twisted geometries",
+  "contains": [],
   "provenance": "ingested",
-  "narrative": [
-    {
-      "text": "Deformed Spinor Networks for Loop Gravity: Towards Hyperbolic Twisted Geometries — 10 sections: Front matter; Introduction; I Standard spinor phase space and\n\n**Deformed Spinor Networks for Loop Gravity: Towards Hyperbolic Twisted Geometries**\n\n*Ma¨ ıté Dupuis,1,∗ Florian Girelli ,1,† and Etera R. Livine 2,‡*\n\n15 pp, 10 sections.\n\n**Outline.** Front matter; Introduction; I Standard spinor phase space and holonomy rec; II SL(2,C) phase space; III New spinor variables and deformed action o; IV The tilded sector - An exact copy of the st; V q-Deformed holonomy reconstruction; VI Towards hyperbolic twisted geometries; Discussion; Acknowledgement\n\n**Extracted claims (proposals, not verified).**\n- Theorem: V.1. ConsiderSκ∼ C2 the phase space given in terms of the following (non-canonical) Poisson brackets",
-      "lang": "en",
-      "state": "draft",
-      "drafted_by": {
-        "kind": "script",
-        "id": "scripts/summarize-library.py"
-      },
-      "drafted_at": "2026-12-04"
-    }
-  ],
   "inSubgraph": "https://litlfred.github.io/qou/directory/library",
   "licenceRecord": {
     "status": "unknown",
@@ -50,19 +27,10 @@
   },
   "meta": {
     "doc_id": "arxiv-1403.7482v1",
-    "title_source": "slug",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
     "source_file": "arxiv-1403.7482v1.pdf",
     "source_sha256": "9eabd4bbf29b1dfa828006dfd00c0e77e634de093fd2bb84389df2275727dce3",
-    "pages": 15,
-    "arxiv": {
-      "id": "1403.7482",
-      "version": "1",
-      "primary_class": "gr-qc",
-      "stamp_date": "28 Mar 2014"
-    },
-    "doi": null,
-    "document_class": "math",
-    "extractor_validated": true,
-    "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean"
+    "disposition": "referenced source — recorded, text withheld by licence"
   }
 }
