@@ -1,7 +1,7 @@
 import QOU.MassTheory.DeltaMaxUniformBound
 import QOU.MassTheory.MassEndomorphismConjecture
 import QOU.MassTheory.MassLeftMulEndomorphism
-import QOU.MassTheory.PhiQConvergence
+import QOU.Transcendental.MassTheory.PhiQConvergence
 import QOU.MassTheory.VolumeBridge
 import QOU.MassTheory.ZHabiroCauchy
 -- `MassEndomorphismTrivial` deliberately NOT aggregated here:

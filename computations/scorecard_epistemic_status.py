@@ -85,6 +85,7 @@ WATSON_FCC_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraC
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
 WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
 PAULI_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean"
+OUTER_RC_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/NeutronOuterRadiativeCorrection.lean"
 # Generated outputs may not be a basis: a label checked against the page it labels is circular.
 GENERATED = ("ACCURACY.md",)
 
@@ -251,6 +252,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                       "free-neutron lifetime tau_n^{f_C} with Behrens-Buhring Dirac Coulomb phase space f_C = 1.6887; "
                       "conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and "
                       "NeutronLifetimeWeakBridgeClass"),
+    "tau_n_outer": ("Conditional", OUTER_RC_LEAN, "class OuterRadiativeDressingClass",
+                    "free-neutron lifetime tau_n^{f_C} divided by (1 + delta_out), delta_out = (alpha/2pi) gbar the "
+                    "spectrum average of Sirlin's outer function with the model alpha and recoil endpoint (owner card "
+                    "2026-12-04); the inner correction Delta_R^V and delta_RC^lambda are not included; conditional on "
+                    "OuterRadiativeDressingClass (no instance) and the tau_n^{f_C} classes"),
     # Section 3.7 (Collision Landscapes, Fusion Topology & Quantum-Network Predictions)
     "bbn_mass5_gap": ("Derived", COLLISION_NET, "tait_a5_excess == 0",
                       "proper 3-edge-colouring bond cap gives n_Tait(5) = n_Tait(4) + n_Tait(1) (0 excess bonds), "
@@ -320,6 +326,8 @@ CONJECTURES: dict[str, list[str]] = {
     "rydberg_form_b": ["conj:em-coupling-form-b-additive"],
     "m_mu": ["conj:proton-borromean-assembly"],
     "gamma_p_kms": ["conj:baryon-number-superselection"],
+    "tau_n_outer": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+                    "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
     "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond"],
     "colour_fidelity_tower": ["conj:colour-fidelity-bond-premise"],
     "alpha_seifert": ["conj:seifert-gram-jacobian"],

@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-neutron-outer-radiative-dressing",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:neutron-outer-radiative-dressing",
+  "kind": "conjecture",
+  "title": "Outer radiative dressing of the neutron-decay electron",
+  "tags": [
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
+  "text": "neutron-outer-radiative-dressing.md",
+  "provenance": "authored"
+}

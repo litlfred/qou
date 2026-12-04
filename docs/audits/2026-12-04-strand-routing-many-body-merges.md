@@ -116,11 +116,17 @@ So on the measured populations:
 - Nothing measured passes above the pair bound. The many-body half of item 3 is not reached
   at A ≤ 4 and q0 on these word lengths.
 
+**A = 4, length 6, above the pair bound (run 2026-12-04).** Every classically admissible
+eight-merge bond word of length 6 bonding all three junctions was enumerated with
+`binding_merge_cap/merge_cap_a4_targeted.py 6 8 c` for c = 1, 2, 3. Only c = 2 has words:
+60 commutation classes, all of cycle type (5,4,2), and **all 60 fail reading 3 at q0**
+(`merge-cap-A4-L6-m8-c2.jsonl`). So through length 6 at A = 4, nothing passes above ⌊3A/2⌋ = 6.
+
 Scope (a): bounded word lengths, A ≤ 4. Whether longer words or larger A pass above ⌊3A/2⌋
 is the question that decides whether the bulk reaches the W6 budget.
 
 ## Next derivation step
 
-Find whether any bond word passes reading 3 at q0 above the pair bound ⌊3A/2⌋, at A = 4
-with length 6 or at A = 5. Such a word is necessarily a long-cycle routing (item 2).
+Find whether any bond word passes reading 3 at q0 above the pair bound ⌊3A/2⌋ at A = 5,
+or at A = 4 with length ≥ 7 (length 6 done: none). Such a word is necessarily a long-cycle routing (item 2).
 If none exists, the bulk cannot reach the W6 budget through classical merges.

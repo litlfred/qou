@@ -1,7 +1,7 @@
 import Mathlib.LinearAlgebra.Basis.Defs
 import Mathlib.LinearAlgebra.Basis.Basic
 import QCalculus.FaddeevStripGrowthFKV
-import QCalculus.FaddeevPhiStripGrowth
+import QOU.Transcendental.QCalculus.FaddeevPhiStripGrowth
 
 /-!
 # Constructing `StripGrowthComparable` from the FKV eq-22 compact bound

@@ -150,6 +150,7 @@ export default chapter({
         "seifert-gram-jacobian",
         "uniform-sphere-fcc-charge",
         "alpha-preformation-unity",
+        "neutron-outer-radiative-dressing",
       ],
     }),
     section({
