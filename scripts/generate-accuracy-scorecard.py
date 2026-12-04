@@ -939,7 +939,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(ruled_r4, 3)}` (`{_fmt_fixed((ruled_r4 - ame_r4) / ame_r4 * HUNDRED, 2, signed=True)}%`) |"
         ),
         (
-            f"| Derived colour-fidelity tower (provisional; γγ $V^3$ bonds, $p=n$ cell) | "
+            f"| Derived colour-fidelity tower (**backup**, retired 2026-12-04; not scored; γγ $V^3$ bonds, $p=n$ cell) | "
             f"{_fb_cell(b2_cf, b2_ame)} | {_fb_cell(b3_cf, b3h_ame)} | "
             f"{_fb_cell(b3_cf, b3he_ame)} | {_fb_cell(b4_cf, b4_ame)} | "
             f"`{_fmt_fixed(cf_r3, 3)}` (`{_fmt_fixed((cf_r3 - ame_r3h) / ame_r3h * HUNDRED, 2, signed=True)}%`, `3H`) | "
@@ -2236,7 +2236,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         _bind_row("Deuteron binding (MeV)", b2_m3a, b2_ame, 3, "ka_rows", 1, 1),
         _bind_row("Deuteron binding, ruled trace pipeline (MeV)", b2_gg, b2_ame, 5, "ruled_trace_2h", 1, 1),
-        _bind_row("Deuteron binding, derived colour-fidelity tower, provisional (MeV)", b2_cf, b2_ame, 4,
+        _bind_row("Deuteron binding, derived colour-fidelity tower, backup (retired 2026-12-04; MeV)", b2_cf, b2_ame, 4,
                   "colour_fidelity_tower", 1, 1),
         _bind_row("Helium-4 binding (MeV)", b4_m3a, b4_ame, 2, "ka_rows", 2, 2),
         (
