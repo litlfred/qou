@@ -397,9 +397,10 @@ def trace2 (q : R) (w : ℤ) : R := y2 q * q ^ w + y11 q * (-q⁻¹) ^ w
 def mass2 (q : R) (w : ℤ) : R := (q + q⁻¹) ^ 2 * (q ^ (2 * w))⁻¹ * trace2 q w
 
 /-- **L9.** The reversed-strand meson (negative Hopf link, writhe `−2`) has mass `q⁶` times the
-same-orientation meson (positive Hopf link), which is the electron's mass. So with the antiquark
-strand read as the dual (reversed) strand, `def:mass-identity` alone separates the meson from the
-electron whenever `q⁶ ≠ 1`. -/
+same-orientation meson (positive Hopf link), which is the electron's mass. With the antiquark
+strand read as the dual (reversed) strand this applies to `π⁺ = σ₁²`; for `π⁻ = σ₁⁻²` the
+reversal gives the positive Hopf link and the electron's mass. So the reading swaps which pion
+coincides with the electron; it does not remove the coincidence. -/
 theorem mass2_reversed_meson (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     mass2 q (-2) = q ^ 6 * mass2 q 2 := by
   simp [mass2, trace2, y2, y11, zpow_neg]

@@ -203,10 +203,13 @@ link, `lk = −1`.
 
 **Consequences.**
 
-1. **L9 (Lean).** With the antiquark strand reversed, `def:mass-identity` itself gives the meson
-   `q⁶ · m(σ₀²) = q⁶ · m(e)`. That is `(q²+1)(q⁴+1)` against the electron's `(q²+1)(q⁴+1)/q⁶`.
-   The two differ whenever `q⁶ ≠ 1`. So the meson/electron coincidence comes from orienting both
-   meson strands the same way. It is not forced by the mass.
+1. **L9 (Lean).** With the antiquark strand reversed, `def:mass-identity` gives `π⁺ = σ₀²`
+   the mass `q⁶ · m(e)`, that is `(q²+1)(q⁴+1)` against the electron's `(q²+1)(q⁴+1)/q⁶`.
+   **Correction (same day):** the reading swaps the chiralities rather than removing the
+   coincidence. Reversing the antiquark strand of `π⁻ = σ₀⁻²` turns its closure into the
+   *positive* Hopf link, so `π⁻` then has the electron's mass. Under either reading, one of the
+   two pions has the electron's mass. The annular label (N31) separates both pions from the
+   electron.
 2. **The electron and the meson have different bidegrees,** `(3,0)` against `(1,1)`, so their
    annular labels differ for this reason as well.
 3. **L8 (Lean), triality.** The centre `ω` of `SU(3)` acts on bidegree `(a,b)` by `ω^{a−b}`. A
