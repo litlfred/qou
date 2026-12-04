@@ -26,6 +26,11 @@ and cannot do with the words now ruled in the corpus.
   the ledger. But the stabilised meson `σ₀²σ₁` has `linkSum = 2` as well
   (`meson_stab_linkSum`), as §1 forces.
 
+* **§3 (path A probe).** `L_A = sign(linkSum)` on three-strand two-component words, `0` else,
+  reproduces the ledger rows and is, as §1 forces, not stabilisation invariant.
+* **§4 (neutrino).** The neutrino is the empty word, its own antiparticle, so every
+  antiparticle-odd function of the word vanishes on it (`no_wordlevel_neutrino_lepton_number`).
+
 **What this leaves open.** `L` must read presentation data that the closure forgets: the strand
 count (the tower level `n` of `A_n`) or a fixed normal form. Which datum is a choice for the owner;
 nothing here selects one. Every statement is over a general group or over `ℤ`; no measured value
@@ -177,5 +182,52 @@ theorem charged_lepton_linkSum_signed :
     first
     | rw [linkSum_mirror]; decide
     | decide
+
+/-! ## §3 Research path A: `L` reads the strand count (probe, not a definition)
+
+Candidate: on a word with its strand count `n`, `L_A = sign(linkSum)` when `n = 3` and the closure
+has two components, and `0` otherwise. This is a **probe**: adopting it would change a core
+definition and needs the owner's card. -/
+
+/-- The path-A probe on three-strand words; two-strand words get `0`. -/
+def leptonA (n : ℕ) (w : List Letter) : ℤ :=
+  if n = 3 ∧ S3.comps (perm w) = 2 then Int.sign (linkSum w) else 0
+
+/-- Path A reproduces the ledger rows: `e, μ, τ` get `+1`, their mirrors `−1`, and the proton,
+the gluon unit and the two-strand meson get `0` (the meson word `σ₀²` read on two strands). -/
+theorem leptonA_rows :
+    leptonA 3 [s1, s2, s1] = 1 ∧ leptonA 3 (mirror [s1, s2, s1]) = -1 ∧
+    leptonA 3 [s1, s1, s1, s1, s2i] = 1 ∧ leptonA 3 [s1, s1, s1, s1, s1, s1, s2i] = 1 ∧
+    leptonA 3 [s1, s2i, s1, s2i, s1, s2i] = 0 ∧ leptonA 3 [s1, s2i] = 0 ∧
+    leptonA 2 [s1, s1] = 0 := by
+  decide
+
+/-- **Path A is not stabilisation invariant**, as §1 forces: the meson read on two strands gets
+`0`, its stabilisation `σ₀²σ₁` read on three strands gets `1`. -/
+theorem leptonA_not_stab_invariant : leptonA 2 [s1, s1] ≠ leptonA 3 [s1, s1, s2] := by
+  decide
+
+/-! ## §4 The neutrino obstruction: no word-level `L` at all
+
+`def:neutrino-knot` makes the neutrino the empty word on one strand, and `def:antiparticle`
+reverses every crossing. The empty word has no crossings, so it is its own antiparticle. Any `L`
+that is a function of the word and is odd under the antiparticle map then vanishes on the
+neutrino. This bites on path A, path B (any normal form of the word) and every other word-level
+reading alike: the neutrino's `L = 1` must come from data that is not on the word. -/
+
+/-- The neutrino word is its own antiparticle. -/
+theorem mirror_nil : mirror [] = [] := rfl
+
+/-- **Any antiparticle-odd function of the word vanishes on the neutrino.** -/
+theorem oddL_neutrino_eq_zero (L : List Letter → ℤ) (hodd : ∀ w, L (mirror w) = -L w) :
+    L [] = 0 := by
+  have h := hodd []
+  rw [mirror_nil] at h
+  omega
+
+/-- So no word-level, antiparticle-odd `L` gives the neutrino `L = 1`. -/
+theorem no_wordlevel_neutrino_lepton_number (L : List Letter → ℤ)
+    (hodd : ∀ w, L (mirror w) = -L w) : L [] ≠ 1 := by
+  rw [oddL_neutrino_eq_zero L hodd]; decide
 
 end QOU.StandardModel.LeptonNumberBraidLevel

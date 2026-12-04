@@ -104,6 +104,33 @@ tower level `n` of `A_n`) or a fixed normal form. Which one is a choice for the 
 
 Verification: `lean`-direct v4.24.0 against the restored cache, exit 0, no warnings. `#print axioms`: §1 theorems use `[propext]` only; §2 uses the standard three. No `sorry`, `native_decide` or `axiom`. Negative control: changing the meson's `linkSum` to `0` makes `decide` fail.
 
+## 3b. Research paths for `L` (standing pick "Research both, no ruling yet", 2026-12-04)
+
+Neither path is adopted. Either would change a core definition and needs Carl's own card.
+
+**Path A — strand count (tower level `A_n`).** Probe `leptonA` (Lean §3):
+`sign(linkSum)` on three-strand two-component words, `0` otherwise. It reproduces every ledger
+row (`e, μ, τ` give `+1`, mirrors `−1`, proton, gluon unit and the two-strand meson `0`), and it
+is, necessarily, not stabilisation invariant. Cost: states become graded by tower level, so a
+Markov move changes a state. That fits "brane = jet-tower level" but it means the closure is no
+longer the state.
+
+**Path B — a fixed normal form.** In Garside form the electron is exactly the half twist
+`Δ₃ = σ₀σ₁σ₀`, with infimum `1`. The stabilised meson `σ₀²σ₁ = σ₀Δ₃σ₀⁻¹` has infimum `0`. So the
+raw infimum separates them. But the conjugation-invariant version (the summit infimum) is `1` on
+both, because they are conjugate. Path B therefore needs a reading that is not conjugation
+invariant either, the same cost as path A in a different place. Not formalised (needs `B₃` with its
+relation and Garside theory, which are not in Mathlib).
+
+**Both paths fail on the neutrino (Lean §4).** `def:neutrino-knot` makes `ν` the empty word on
+one strand, and `def:antiparticle` reverses crossings, so `ν̄ = ν` as words. Any function of the
+word that is odd under the antiparticle map gives `L(ν) = 0` (`no_wordlevel_neutrino_lepton_number`).
+So the neutrino's lepton number cannot be on the word under any path. Two readings, neither ruled:
+(i) `L` lives on the module or strand slot, as the lepton ledger already says of the gauge
+charges; (ii) the current definitions make the neutrino self-conjugate (Majorana-like), in which
+case only `L mod 2` survives on the word. Which reading holds is an owner question; it touches
+`def:neutrino-knot` and `def:antiparticle`.
+
 ## 4. Bean re-measure (2026-12-04)
 
 | Bean | Action | Evidence |
