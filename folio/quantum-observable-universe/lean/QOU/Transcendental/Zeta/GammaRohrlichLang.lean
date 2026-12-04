@@ -20,6 +20,9 @@ by the standard ones) is not stated here.
 
 It is an open conjecture. It is a `Prop`; nothing in the repository assumes it.
 
+Known cases (`QOU.Transcendental.Zeta.GammaKnownCases`): from Chudnovsky's theorems, the
+conjecture holds for denominators `1, 2, 3, 4, 6`; from Wolfart–Wüstholz, on Beta monomials.
+
 What is proved (`QOU.Transcendental.Zeta.GammaStandardRelations`): every standard generator
 (translation, reflection, Gauss multiplication for all `n`, integer values) evaluates to an
 algebraic number, so the conjecture's hypothesis side is about all the standard relations, none
