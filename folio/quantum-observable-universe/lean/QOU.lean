@@ -478,6 +478,8 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevEndpointSplit
 import QOU.Transcendental.BraidKnotOctonion.LogSincNearZero
 import QOU.Transcendental.BraidKnotOctonion.LobNearZero
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
+import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune
+import QOU.Transcendental.BraidKnotOctonion.TwistFillingVolume
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle
 import QOU.Transcendental.BraidKnotOctonion.KashaevTailBound
@@ -2695,6 +2697,8 @@ import QOU.Nuclear.StrandRoutingVertexBound
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.Core.ConcaveHermiteHadamardStagedCut
+import QOU.Core.TwistFillingQuadratic
+import QOU.Core.WhiteheadDeformationCurve
 import QOU.Transcendental.BraidKnotOctonion.SchwarzChristoffelVolumeSqueeze
 import QOU.Nuclear.NineStrandConditionalDischarge
 import QOU.MassTheory.TriangulationBlochClass
