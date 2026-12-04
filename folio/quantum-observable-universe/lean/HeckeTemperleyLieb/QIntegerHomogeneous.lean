@@ -12,7 +12,7 @@ recurring bug (bean `qou-lksc`). Both are restrictions of the binary form
 
   `qIntHom z w n = h_{n-1}(z, w) = ∑_{i<n} zⁱ w^{n-1-i}`
 
-of `QOU.Mass.HomogeneousCoordinates`:
+of `HomogeneousCoordinates`:
 
 * `qIntGeo_eq_qIntHom` — the geometric convention is the chart `w = 1`;
 * `qIntBal_eq_qIntHom` — the balanced convention is the chart `z w = 1`, evaluated at
@@ -27,7 +27,7 @@ of `QOU.Mass.HomogeneousCoordinates`:
 
 namespace QOU.Mass.QIntegerHomogeneous
 
-open QOU.Mass.HomogeneousCoordinates
+open HomogeneousCoordinates
 
 variable {R : Type*} [Field R]
 

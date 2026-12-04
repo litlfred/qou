@@ -18,7 +18,7 @@ is **palindromic** `C_n(q) = C_n(q⁻¹)` and its q-deformation is **bar-even**
 Both facts hold for **every** `n` and follow from a single structural input —
 partition conjugation `λ ↦ λ'` is an anti-invariant involution (`f^{λ'} = f^λ`,
 `content(λ') = −content(λ)`) — proved generally in
-[`QOU.AntiInvolutionPalindrome`](../lean/QOU/Common/AntiInvolutionPalindrome.lean)
+[`AntiInvolutionPalindrome`](../lean/QOU/Common/AntiInvolutionPalindrome.lean)
 (`palindromic_sum_of_antiInvolution`, `first_moment_zero_of_antiInvolution`).
 This sibling records the **concrete `n = 4` instance**, fully machine-checked:
 the five partitions of `4` carry `(f, content)` pairs
