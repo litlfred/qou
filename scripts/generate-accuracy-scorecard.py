@@ -862,7 +862,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"{ {'E0_tower': 'tower $E_0$ (posited; the ruled row unit)', 'm_e': '$m_e$'}[u]}: "
         f"${{}}^2\\mathrm{{H}}$ `{_fmt_fixed(v2, 4)}`, ${{}}^4\\mathrm{{He}}$ `{_fmt_fixed(v4, 4)}` MeV"
         for u, (v2, v4) in cf_alt.items())
-    cf_unit_tex = {"Q_beta(n)": "$Q_\\beta(n) = m_n - m_p - m_e$", "E0_tower": "tower $E_0$"}[cf_unit]
+    cf_unit_tex = {"Q_beta(n)": "$Q_\\beta(n) = m_n - m_p - m_e$", "E0_tower": "tower $E_0$",
+                   "U1_me_over_f": "the energy unit $U = m_e/f$, $f = q^2(q^2-1)/(q^4+1)$"}[cf_unit]
 
     fewbody_rows = [
         (

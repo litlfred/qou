@@ -17,7 +17,7 @@ labelled as one.
 | Date | Open unknowns | Change |
 |---|---|---|
 | 2026-12-04 (start) | 21 | baseline: 10 rows of table A + 11 rows of table B (the q₀ calibration is not counted) |
-| 2026-12-04 (proposed) | 18 | N16 derived, N19 derived, N21 merged into U-1 (pending the owner's card); N17 reworded, no count change |
+| 2026-12-04 15:52Z | 18 | owner card "Apply all three": N16 derived, N19 derived, N21 merged into U-1; N17 reworded, no count change |
 
 ## A. Named choices of the mass tower
 
@@ -28,12 +28,12 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 | Row | Content | Status now | Proposal | Rests on |
 |---|---|---|---|---|
 | N13 | Mass channel read on the closed-diagram layer (categorical trace) | choice | keep | — |
-| N16 | One-row colour tower: level k weighted by w_k = τ(P_k), levels summed | choice | **derive** (§1) | N13, rank two, def:mass-tower-su-q2-valued |
-| N17 | Extensivity (source of the log in f) | choice | keep, **reword** as slot-level additivity (§2) | — |
+| N16 | One-row colour tower: level k weighted by w_k = τ(P_k), levels summed | **closed: derived** (owner card 2026-12-04) | — (§1) | N13, rank two, def:mass-tower-su-q2-valued |
+| N17 | Slot-level additivity (source of the log in f) | choice, reworded 2026-12-04 | keep (§2) | — |
 | N18 | Piece-locality | choice | keep; it is mass extensivity on # (§2) | — |
-| N19 | Cluster decomposition | choice | **derive** from N18 (§2) | N18 |
+| N19 | Cluster decomposition | **closed: derived** from N18 (owner card 2026-12-04) | — (§2) | N18 |
 | N20 | Positivity of the slot product (exclusion) | choice | keep | — |
-| N21 | Binding unit Q_β(n) | choice, and a calibration (measured value) | **merge** into U-1 (§3) | U-1 |
+| N21 | Binding unit Q_β(n) | **closed: merged** into U-1 (owner card 2026-12-04); scored row now in U = 4.5004 MeV at q₀ | — (§3) | U-1 |
 | N23 | Fixed presentations | choice | keep; research path: conjugation-invariant chart (§4) | — |
 | N24 | Vacuum form (sign of the subtraction) | choice, one bit | keep; group with N25 (§4) | N18 |
 | N25 | Orientation x_k = 1/R̂_k | choice | keep; group with N24 (§4) | — |
@@ -160,3 +160,12 @@ reason the coincidence exists.
 - R. Kirby, P. Melvin, *The 3-manifold invariants of Witten and Reshetikhin–Turaev for sl(2,C)*, Invent. Math. 105 (1991): cabling by P_k gives the coloured Jones polynomial.
 - H. R. Morton, *Threading knot diagrams*, Math. Proc. Cambridge Philos. Soc. 99 (1986): closed braid together with its axis.
 - E. A. Elrifai, H. R. Morton, *Algorithms for positive braids*, Quart. J. Math. 45 (1994): super summit set, a finite conjugation-invariant set of representatives.
+
+## Addendum: lead for option (c)
+
+The generations thread (PR #11313) checks that the 2-strand Ocneanu weights
+y₂ = (q⁴+q²+1)/(q²+1)² and y₁₁ = q²/(q²+1)² are the restriction of the 3-strand
+trace, which is why the strand count drops out. Its suggestion: the jet-level
+reading of the level-weight energy (#9945), where the strand count is the jet
+level, is the natural separator. That is option (c). It still changes
+def:mass-identity, so it needs the owner's own tap.
