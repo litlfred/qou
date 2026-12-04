@@ -1,20 +1,20 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-28T10:51:15.511692+00:00",
-  "commitSha": "a03497068ab2c1f5d6e43808bb4069745f0beefd",
+  "computedAt": "2026-11-28T22:41:30.400133+00:00",
+  "commitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 44,
+  "durationMs": 27,
   "computation": "canonical-isotope-witness-Z00",
   "scriptFile": "canonical_isotope_witness.py",
-  "scriptHash": "e56cabeee1ea",
-  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "scriptHash": "2be5e09cdfec",
+  "scriptCommitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
+    "compute_dps": 95,
+    "output_dps": 85,
     "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "truncation_bound": "1e-85"
   },
   "environment": {
     "python": "3.13.12",
@@ -25,7 +25,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
@@ -35,11 +35,13 @@
     ],
     "reproduce": "python3 -u computations/canonical_isotope_witness.py --max-z 118"
   },
-  "description": "Per-Z=0 shard of the recursive atom-knot atlas. Element: n. Covers every (Z=0, N) in AME 2020. Each row carries: prediction_type ∈ {mass, binding_energy}; the prediction value (from L1 canonical |tr_M| via markov_peel+mpmath, OR L2 α-cluster recursion); the AME 2020 reference; err in MeV / % / ppm; L4 composite mass M = N·m_n + Z·m_p − B (when nucleon masses + B are available). L1 source: canonical-mass-table-extended.witness.json; L2 source: alpha-cluster-recursion.witness.json; nucleon masses: m-p-borromean-verification-50dps.witness.json.",
+  "description": "Per-Z=0 shard of the recursive atom-knot atlas (element n, 85 dps, proton pin). Wires the closed-form 3D tetrahedral α-simplex coordination (`TetrahedralAlphaSimplexCoordination`), exact 4x4 Cauchy–Binet Hankel SU(4) Plancherel normalization `Z_{3A}^{(4)}(q_0)`, and two-term QED nucleon baseline (`NucleonWeightSpaceTwoTerm`) across every AME 2020 nuclide with Z=0.",
   "parameters": {
     "Z": 0,
     "element": "n",
-    "q_0": "1.1099785827513808075916690956107688798744991218736",
+    "q_0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "work_dps": 95,
+    "out_dps": 85,
     "rows_total": 1,
     "rows_with_prediction": 1,
     "rows_with_composite_mass": 1
@@ -52,27 +54,39 @@
         "A": 1,
         "element": "n",
         "prediction_type": "mass",
-        "layer": "L1-borromean-via-canonical",
-        "canonical_status": "borromean-tower-via-fitted-lambda",
-        "prediction_MeV_50dps": "939.10852230674893907123100000000000000000000000000",
-        "reference_MeV_50dps": "939.565421940000000000000000000000000000000000000000000000000",
-        "err_MeV": "-0.456899633251060928769000000000000000000000000000000000000000",
-        "err_ppm": "-486.288258999210194762736395897042903047386277890123522099356",
+        "layer": "L1-two-term-qed-borromean-nucleon",
+        "canonical_status": "canonical-two-term-qed",
+        "prediction_MeV_50dps": "939.1085223067489390712310000000000000000000000000000000000000000000000000000000000000",
+        "prediction_MeV_85dps": "939.1085223067489390712310000000000000000000000000000000000000000000000000000000000000",
+        "reference_MeV_50dps": "939.5654219400000000000000000000000000000000000000000000000000000000000000000000000000",
+        "err_MeV": "-0.4568996332510609287690000000000000000000000000000000000000000000000000000000000000000",
+        "err_ppm": "-486.2882589992101947627363958970429030473862778901235220993556437264901162184206125171",
+        "su4_hankel_4x4": {
+          "partition": [
+            1,
+            1,
+            1
+          ],
+          "W_lambda": "0.1633832280562573910406786623368916238837524469753550235309791452784494214462342380145",
+          "Z4_3A": "0.9874402297736877291178752186755445034994480712545790469414649909129560796283981473325",
+          "P4_lambda": "0.1654613850336068774825346635491931792341286772958966115484640940345740079166068454076",
+          "E_hankel4_surprisal_MeV": "7.605316260618981368932166396063793554221525131619444996497587825710741932455939920912"
+        },
         "composite_mass": {
-          "M_pred_MeV": "939.108522306748939071231000000000000000000000000000000000000",
-          "M_AME_MeV": "939.565421790079677148000000000000000000000000000000344063244",
-          "err_MeV": "-0.456899483330738076769000000000000000000000000000344063243886",
-          "err_ppm": "-486.288099513329931396649166252927094469842121075280969379497",
-          "canonical_status": "borromean-tower-via-fitted-lambda",
-          "formula": "N·m_n + Z·m_p + Z·m_e − B(A,Z)",
-          "m_p_source": "borromean-tower (conj:borromean-baryon-mass-formula)",
-          "B_source": "L1-borromean-via-canonical"
+          "M_pred_MeV": "939.1085223067489390712310000000000000000000000000000000000000000000000000000000000000",
+          "M_AME_MeV": "939.5654217900796771480000000000000000000000000000003440632438860799035502346386077369",
+          "err_MeV": "-0.4568994833307380767690000000000000000000000000003440632438860799035502346386077369320",
+          "err_ppm": "-486.2880995133299313966491662529270944698421210752809693794973998512853054185332683566",
+          "canonical_status": "canonical-two-term-qed",
+          "formula": "N·m_n^{2term} + Z·m_p + Z·m_e",
+          "m_p_source": "two_term_nucleon_baseline_mev (NucleonWeightSpaceTwoTerm)",
+          "B_source": "A=1 free nucleon"
         },
         "ame_reference": {
           "B_AME_keV": "0.0",
-          "mass_excess_keV": "8071.31806000000000000000000000000000000000000000000000000000",
-          "atomic_mass_u": "1.00866491590000000000000000000000000000000000000000000000000",
-          "Q_beta_keV": "782.347000000000000000000000000000000000000000000000000000000"
+          "mass_excess_keV": "8071.318060000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "atomic_mass_u": "1.008664915900000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Q_beta_keV": "782.3470000000000000000000000000000000000000000000000000000000000000000000000000000000"
         }
       }
     ],
@@ -86,20 +100,20 @@
         "computedAt": "2026-11-24T15:47:46.529629+00:00"
       },
       {
-        "path": "alpha-cluster-recursion.witness.json",
-        "sha256": "f33ab6d3406d4de4b8dd2150509358fd204d1d5783c747398275edde943716a7",
-        "size_bytes": 5818,
-        "commitSha": null,
-        "scriptCommitSha": null,
-        "computedAt": "2026-08-15T23:34:27.095910+00:00"
+        "path": "tetrahedral-alpha-simplex-coordination-probe.witness.json",
+        "sha256": "fc8b479b0e1516c3cb0e03145fcf01dac08dd76ff8c3da62f10578706bd1cd24",
+        "size_bytes": 24467,
+        "commitSha": "cb91ad64384ebbd431833e95a9b816a2b2ba8828",
+        "scriptCommitSha": "cb91ad64384ebbd431833e95a9b816a2b2ba8828",
+        "computedAt": "2026-11-28T22:12:22.601485+00:00"
       },
       {
-        "path": "low-isotope-binding-sweep.witness.json",
-        "sha256": "49c97f547d01cce14ce6e08780dcb4cbc491606ac04ac8a59652f2b7d6142f5b",
-        "size_bytes": 12002,
-        "commitSha": "601c42efc19f5f7a60d135e7292598fe8594eebf",
-        "scriptCommitSha": "70ae502091a8812b80e72e2a7b49aac0fc2b4e7a",
-        "computedAt": "2026-09-13T18:21:07.944792+00:00"
+        "path": "borromean-binding-recompute.witness.json",
+        "sha256": "a4050c663e938a56251cf99d9f97287c09cb3dac11473fbe60e32fdb434f2964",
+        "size_bytes": 31289,
+        "commitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
+        "scriptCommitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
+        "computedAt": "2026-11-28T22:40:53.835024+00:00"
       },
       {
         "path": "m-p-borromean-verification-50dps.witness.json",
@@ -120,5 +134,6 @@
     ]
   },
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "q0AnchorReason": "proton-ratio substrate pin q_at(95) for Z=0..118 isotope witnesses"
 }

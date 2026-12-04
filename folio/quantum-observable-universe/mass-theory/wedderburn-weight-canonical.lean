@@ -87,7 +87,7 @@ field of characteristic `≠ 2` (`invertibleOfNonzero`, the former
 element, so no inverse of `q` is needed here either.  The Archimedean
 specialisation `q ↦ q₀ ∈ ℝ` is downstream (`QOU.Calculations`).
 
-Ref: [jones1985] https://doi.org/10.2307/1971403
+Ref: [jones1987] https://doi.org/10.2307/1971403
 Ref: [wenzl1988] https://doi.org/10.1007/BF01393378
 Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2
 -/
