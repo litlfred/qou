@@ -41,3 +41,9 @@ N(c) = number of feasible states of cost c. Weight w_s = 1 (no further choice is
   q-ILP's answer with margin s_opt.
 
 No empirical value enters. Mathematics only; model units.
+
+## Addendum (2026-12-04, after the weight-1 run, before the weighted run)
+
+- **P6 (ring weight).** Weight w_s = tr_D(word_s) = Σ_λ y_λ χ_λ(word_s), convention D
+  (SU(2) hook-content weights, Σ y_λ f^λ = 1), exact at q0. Report whether every feasible
+  w_s > 0. If so, Z_w(q0) = Σ w_s q0^(-cost). Prediction: the ILP optimum's share stays < 1/2.
