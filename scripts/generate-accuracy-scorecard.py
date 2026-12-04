@@ -738,8 +738,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`)", rid="mk_over_mpi"),
         _elem_row("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", None, _st("m_k") + " (dependent row, not an independent test: $m_K/m_\\pi$ times the $m_\\pi$ pin, same error; `< 0.002σ`)", rid="m_k"),
         _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input 2 ($q_0$ pin)", rid="m_p"),
-        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); **calibration cross-check**, fails $\\times 2.404$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="m_n"),
-        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); **calibration cross-check**, fails $\\times 2.404$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="delta_m_np"),
+        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); unit $E_0$ in convention U-1, a Reading; **calibration cross-check**, fails $\\times 2.404$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="m_n"),
+        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); unit $E_0$ in convention U-1, a Reading; **calibration cross-check**, fails $\\times 2.404$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="delta_m_np"),
     ]
 
     # ── Representative nuclide benchmarks (3.1c) ──────────────────────────────
@@ -890,7 +890,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`—` (omitted) | {_fb_cell(b4_3d_cas, b4_ame)} | `{_fmt_fixed(b3_3d_mt / b2_3d_mt, 3)}` | `{_fmt_fixed(b4_3d_cas / b2_3d_mt, 3)}` |"
         ),
         (
-            f"| Ruled trace pipeline ($K_A$ γγ $V^3$ bonds, tower $E_0$, $p=n$ cell) | "
+            f"| Ruled trace pipeline ($K_A$ γγ $V^3$ bonds, tower $E_0$ in convention U-1, $p=n$ cell) | "
             f"{_fb_cell(b2_gg, b2_ame)} | {_fb_cell(b3_gg, b3h_ame)} | "
             f"{_fb_cell(b3_gg, b3he_ame)} | {_fb_cell(b4_gg, b4_ame)} | "
             f"`{_fmt_fixed(ruled_r3, 3)}` (`{_fmt_fixed((ruled_r3 - ame_r3h) / ame_r3h * HUNDRED, 2, signed=True)}%`, `3H`) | "
@@ -1080,7 +1080,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     nv_crossing = _m(bd["G_F_decomposition"]["N_v_crossing_count"])
 
     beta_bench_specs = [
-        ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`); **calibration cross-check**, fails $\\times 2.404$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md))"),
+        ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`); unit $E_0$ in convention U-1, a Reading ([energy scale](folio/quantum-observable-universe/nuclear-interactions/energy-scale-planck.md)); **calibration cross-check**, fails $\\times 2.404$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md))"),
         ("${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$", "Bare monotone transfer-matrix skein shift", "qbeta_3H_MeV", "Zero-fit TM proxy"),
         ("${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$", "Bare monotone transfer-matrix skein shift", "qbeta_14C_MeV", "Zero-fit TM proxy (`-8.11%`)"),
         ("${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$", "Bare monotone transfer-matrix skein shift", "qbeta_60Co_MeV", "Zero-fit TM proxy"),
