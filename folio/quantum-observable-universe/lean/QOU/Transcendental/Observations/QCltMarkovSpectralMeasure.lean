@@ -2,6 +2,7 @@ import QOU.Transcendental.Observations.QCltBerryEsseenCited
 import QOU.Observations.QCltMarkovTreeBound
 import Mathlib.Probability.Moments.MGFAnalytic
 import Mathlib.LinearAlgebra.Lagrange
+import QOU.Core.LagrangeSpectralWeight
 
 /-!
 # A probability law for the Markov-trace generator sum, under a spectral hypothesis
@@ -71,6 +72,10 @@ namespace QOU.Observations.QCltMarkovSpectralMeasure
 open MeasureTheory ProbabilityTheory Real Finset Polynomial
 open scoped ContDiff
 open QOU.Observations.QCltBerryEsseenCited QOU.Observations.QCltMarkovCumulantsAllOrders
+
+/-! The spectral weights and the Lagrange expansion are algebraic (any field) and live in
+`QOU.Core.LagrangeSpectralWeight`; they are re-exported here under their old names. -/
+export QOU.Core.LagrangeSpectralWeight (specWeight aeval_eq_sum phi_aeval phi_sq_nonneg)
 
 /-! ## 1. Leibniz rule and the cumulant–moment recursion for a law with an entire mgf -/
 
@@ -184,50 +189,10 @@ section Spectral
 
 variable {A : Type*} [Ring A] [Algebra ℝ A] (φ : A →ₗ[ℝ] ℝ) (s : A) (Λ : Finset ℝ)
 
-/-- The spectral weight `φ(P_λ)`, with `P_λ = Π_{λ'≠λ} (s − λ')/(λ − λ')` the Lagrange
-idempotent of `λ` evaluated at `s`. -/
-noncomputable def specWeight (l : ℝ) : ℝ := φ (aeval s (Lagrange.basis Λ id l))
-
 /-- The candidate law `μ = Σ_{λ∈Λ} φ(P_λ) δ_λ`. -/
 noncomputable def specMeasure : Measure ℝ := atomic Λ (specWeight φ s Λ)
 
 variable {s Λ}
-
-/-- If `Π_{λ∈Λ}(s − λ) = 0` (distinct real roots), every polynomial in `s` is a combination
-of the Lagrange idempotents: `f(s) = Σ_λ f(λ) P_λ`. -/
-theorem aeval_eq_sum (hann : aeval s (Lagrange.nodal Λ id) = 0) (f : ℝ[X]) :
-    aeval s f = ∑ l ∈ Λ, f.eval l • aeval s (Lagrange.basis Λ id l) := by
-  set p := Lagrange.nodal Λ id with hp
-  have hmon : p.Monic := Lagrange.nodal_monic
-  have h1 : aeval s f = aeval s (f %ₘ p) := by
-    conv_lhs => rw [← modByMonic_add_div f hmon]
-    rw [map_add, map_mul, hann, zero_mul, add_zero]
-  have hdeg : (f %ₘ p).degree < (Λ.card : WithBot ℕ) := by
-    rw [← Lagrange.degree_nodal (s := Λ) (v := id)]
-    exact degree_modByMonic_lt f hmon
-  have h2 := Lagrange.eq_interpolate (s := Λ) (v := id) (Set.injOn_id _) hdeg
-  have hev : ∀ l ∈ Λ, (f %ₘ p).eval l = f.eval l := by
-    intro l hl
-    have h0 : p.eval l = 0 := Lagrange.eval_nodal_at_node (v := id) hl
-    conv_rhs => rw [← modByMonic_add_div f hmon]
-    rw [eval_add, eval_mul, h0, zero_mul, add_zero]
-  rw [h1, h2, Lagrange.interpolate_apply, map_sum]
-  refine sum_congr rfl fun l hl => ?_
-  rw [map_mul, aeval_C, Algebra.smul_def, id, hev l hl]
-
-theorem phi_aeval (hann : aeval s (Lagrange.nodal Λ id) = 0) (f : ℝ[X]) :
-    φ (aeval s f) = ∑ l ∈ Λ, specWeight φ s Λ l * f.eval l := by
-  rw [aeval_eq_sum hann, map_sum]
-  refine sum_congr rfl fun l _ => ?_
-  rw [map_smul, smul_eq_mul, specWeight, mul_comm]
-
-/-- Under the annihilation hypothesis, `φ(f(s)²) = Σ_λ φ(P_λ) f(λ)²`; so nonnegative
-spectral weights give a positive moment functional. -/
-theorem phi_sq_nonneg (hann : aeval s (Lagrange.nodal Λ id) = 0)
-    (hpos : ∀ l ∈ Λ, 0 ≤ specWeight φ s Λ l) (f : ℝ[X]) :
-    0 ≤ φ (aeval s f * aeval s f) := by
-  rw [← map_mul, phi_aeval φ hann]
-  exact sum_nonneg fun l hl => by rw [eval_mul]; exact mul_nonneg (hpos l hl) (mul_self_nonneg _)
 
 theorem specMeasure_isProb (hann : aeval s (Lagrange.nodal Λ id) = 0) (h1 : φ 1 = 1)
     (hpos : ∀ l ∈ Λ, 0 ≤ specWeight φ s Λ l) : IsProbabilityMeasure (specMeasure φ s Λ) := by

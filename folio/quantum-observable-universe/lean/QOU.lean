@@ -154,6 +154,11 @@ import QOU.Core.HyperrealStandardPartAndLimitBridge
 import QOU.Core.FloorRemainderFromDerivedShapeFields
 import QOU.Core.ECatBlockDecomposition
 import QOU.Core.BondLengthSumTail
+import QOU.Core.LagrangeSpectralWeight
+import QOU.Core.WeightedBorelCoeff
+import QOU.Core.QPochhammerThetaTerm
+import QOU.Core.BalancedThetaRecentring
+import QOU.Core.CrossingDiscriminant
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.DigitTower
 import QOU.Core.OpenProblemChecks
