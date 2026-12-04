@@ -170,3 +170,19 @@ Gaussian (Wick) sum around it (`decomp.py`).
 `f^{(2r−1)}(x) = −Re[(2i)^{2r−1} Li_{2−2r}(e^{2ix})]`). So the link jet is: these endpoint
 jets at `z = ±i` (closed forms in `ℚ(i)` from `OctahedralShapeDilogJet`), plus the
 Gaussian moments of the Laplace sum. Both are exact rationals times powers of `π/N`.
+
+## The Borromean sum, same method
+
+`log(term_l) = 8 s(l) − 2 s(2l+1−N) − 2 log N` (the reflected denominator, `s(N−1) = log N`).
+Saddle `x = lπ/N = 3π/4`, second point `2x − π + h` near `π/2`, Hessian `−8`. Euler–Maclaurin +
+Laplace in exact rationals (`borromean_laplace_series_exact.py`), `h = π/N`:
+
+    log ⟨𝓑₃⟩_N = 4NG/π + (3/2) log N − 2 log 2
+                 + 25h/48 + 9h²/64 + 6173h³/46080 + 317h⁴/2048 + O(h⁵),
+
+i.e. `⟨𝓑₃⟩_N ~ (N^{3/2}/4) · e^{N·8G/2π}`. The `N^{3/2}` is the same power as 4₁'s
+(`+log N` from the three `½ log N` endpoint constants and the `−2 log N`, `+½ log N` from the
+Gaussian); the one-loop constant is `1/4` where 4₁ has `3^{−1/4}`. Numerics
+(`borromean_series_check.py`, N = 64…512) converge to `25/48`, `9/64`, `6173/46080` at each
+order. Here the peak is not inversion-symmetric (the second point carries a `+h` shift), so
+the peak term has even orders too. Formal derivation, not a Lean proof.
