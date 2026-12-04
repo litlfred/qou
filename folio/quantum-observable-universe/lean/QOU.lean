@@ -2202,6 +2202,7 @@ import QOU.EightfoldWay.GellMannOkuboSecondOrder
 import HeckeTemperleyLieb.HeckeBraidingNonSymmetric
 import QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit
 import QOU.EightfoldWay.MesonRatioSelectionStatus
+import QOU.EightfoldWay.ParabolicPairFamily
 import QOU.EightfoldWay.MesonTwelveDimChannels
 import QOU.EightfoldWay.MesonLabelEmbeddings
 import QOU.EightfoldWay.MirrorSwapCompatibility
