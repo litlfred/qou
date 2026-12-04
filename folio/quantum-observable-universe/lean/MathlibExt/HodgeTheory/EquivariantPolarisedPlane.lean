@@ -34,9 +34,9 @@ structures of the `S₅`-module type `2W`. It says nothing about which point a g
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.HodgeTheory.EquivariantPolarisedPlane
+namespace HodgeTheory.EquivariantPolarisedPlane
 
-open Matrix UpperHalfPlane QOU.MathlibExt.RepresentationTheory.SymFiveStandard
+open Matrix UpperHalfPlane RepresentationTheory.SymFiveStandard
 open scoped Kronecker
 
 /-- Index type of `2W = W ⊕ W`: the first factor is the multiplicity plane `U = ℝ²`, the
@@ -421,4 +421,4 @@ theorem real_iff (p : ℝˣ × ℍ) : (param p).J * conjR = -(conjR * (param p).
     congr 1
     ext i k; fin_cases i <;> fin_cases k <;> simp [jmat, mul_apply, Fin.sum_univ_two, h]
 
-end QOU.MathlibExt.HodgeTheory.EquivariantPolarisedPlane
+end HodgeTheory.EquivariantPolarisedPlane

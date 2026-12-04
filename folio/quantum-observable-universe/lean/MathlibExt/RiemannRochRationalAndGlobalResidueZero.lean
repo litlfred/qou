@@ -58,7 +58,7 @@ Strict base-ring discipline: **zero `ℝ`, zero `ℂ`, zero `NormedSpace`, zero 
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.RiemannRochRational
+namespace RiemannRochRational
 
 open Polynomial CombinatorialMapEuler
 
@@ -1150,4 +1150,4 @@ theorem dartMap_riemann_hurwitz
 
 end FiniteDartMap
 
-end QOU.MathlibExt.RiemannRochRational
+end RiemannRochRational
