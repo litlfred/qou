@@ -61,6 +61,8 @@ import QOU.Transcendental.Bridges.Periods.Arctan
 import QOU.Transcendental.Bridges.Periods.Pi
 import QOU.Core.CutAtlas
 import QOU.Core.ExpAtlas
+import QOU.Core.ArgAtlas
+import QOU.Transcendental.Bridges.Periods.ComplexLog
 import QOU.Core.TowerProfile
 import QOU.Transcendental.Realisation.AgreeRealisation
 import QOU.Core.PhotonConeSpeed
