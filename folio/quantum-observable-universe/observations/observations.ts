@@ -141,6 +141,7 @@ export default chapter({
         "nine-strand-electron-anchor",
         "three-strand-port-cap",
         "linear-spectral-measure",
+        "per-nucleon-port-budget",
         "uniform-sphere-fcc-charge",
         "alpha-preformation-unity",
         "ruled-trace-deuteron-bond",

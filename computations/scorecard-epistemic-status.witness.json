@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T16:36:20.997440+00:00",
-  "commitSha": "bddc02d468bc504781d59b1d6302800c312b7a78",
+  "computedAt": "2026-12-04T16:51:31.946422+00:00",
+  "commitSha": "6a74ed586868d12d0bd0fc38d4b2253408c83504",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "32682079fd83",
-  "scriptCommitSha": "bddc02d468bc504781d59b1d6302800c312b7a78",
+  "scriptHash": "b62616e834ca",
+  "scriptCommitSha": "d5ce3906ef0d0160817ee1e05b54d09d338110e6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,7 +28,9 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "mpmath": "1.4.1",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -313,18 +315,26 @@
         ]
       },
       "binding_w6_fundamental_port": {
+        "status": "Unclassified",
+        "derivation_status": "unclassified",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
+        "basis_excerpt": "class BondUsesOneFundamentalPort",
+        "gloss": "BACKUP, retired 2026-12-04 (owner card): one fundamental port per bond, cap min(1, 6/deg); contradicts the K4 strand-pair saturation; not scored"
+      },
+      "binding_min_port_budget": {
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
-        "basis_excerpt": "class BondUsesOneFundamentalPort",
-        "gloss": "conditional on BondUsesOneFundamentalPort (one fundamental port per bond, cap min(1, 6/deg); no instance); cells keep the strand-pair cap; light band overbinds (+49%), not derived",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/NuclearBindingConjectures.lean",
+        "basis_excerpt": "class PerNucleonPortBudget",
+        "gloss": "conditional on PerNucleonPortBudget (min of vertex caps on every simplex; each nucleon keeps its 3 strand-pair ports; no instance); more faithful to the colour-port count than the geometric mean, same error scale (mean ~44% vs 31%); no fitted parameter",
         "conjectures": [
           {
-            "label": "conj:bond-uses-one-fundamental-port",
-            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
-            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
-            "title": "W6: a nuclear bond uses one fundamental port"
+            "label": "conj:per-nucleon-port-budget",
+            "md": "folio/quantum-observable-universe/observations/per-nucleon-port-budget.md",
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.PerNucleonPortBudget",
+            "title": "Per-nucleon port budget of the binding network"
           },
           {
             "label": "conj:linear-spectral-measure",
@@ -900,7 +910,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
         "basis_excerpt": "be8_quasibound_resonance_width",
-        "gloss": "zero-parameter Gamow-Gurney-Condon WKB width from Form-B alpha_EM(q_0) and r_0^{FCC} conditional on measured Q_alpha^{AME} input and S_{alpha alpha} = 1",
+        "gloss": "zero-parameter Gamow-Gurney-Condon WKB width from Form-B alpha_EM(q_0) and r_0^{FCC} conditional on measured Q_alpha^{AME} input and S_{alpha alpha} <= 1 (bound, owner 2026-12-04); Gamma_exp > Gamma_WKB, so the touching radius fails, not S",
         "conjectures": [
           {
             "label": "conj:uniform-sphere-fcc-charge",
@@ -946,7 +956,7 @@
       "Derived": 13,
       "Selected": 4,
       "Conditional": 32,
-      "Unclassified": 6
+      "Unclassified": 7
     },
     "conditional_without_paper_conjecture": [
       "alpha_seifert"

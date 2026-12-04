@@ -202,19 +202,44 @@ theorem UniformSphereFccCharge.he3 {K : Type*} [Field K] [CharZero K] [h : Unifo
     h.coulomb 2 3 * h.R 3 = 6 / 5 := by
   rw [h.coulomb_eq]; push_cast; norm_num
 
-/-- **Conjecture (no instance): α-cluster formation probability one** (`conj:alpha-preformation-unity`).
-The width of an α-cluster channel is `S·Γ_WKB` with `S = 1`. -/
-class AlphaPreformationUnity (K : Type*) [Field K] where
+/-- **Conjecture (no instance): the α-cluster formation probability is at most one**
+(`conj:alpha-preformation-unity`, restated as a bound by the owner, 2026-12-04). The width of an
+α-cluster channel is `S·Γ_WKB` with `0 ≤ S ≤ 1`; `S = 1` is the largest value, and the quasi-spin
+rule `S = κ W_p W_n` is a refinement inside the bound. -/
+class AlphaPreformationUnity (K : Type*) [Field K] [LinearOrder K] where
   S : K
   Γwkb : K
   Γ : K
   width_eq : Γ = S * Γwkb
-  S_eq_one : S = 1
+  S_nonneg : 0 ≤ S
+  S_le_one : S ≤ 1
 
-/-- Under the conjecture the width is the WKB width. -/
-theorem AlphaPreformationUnity.width_eq_wkb {K : Type*} [Field K] [h : AlphaPreformationUnity K] :
-    h.Γ = h.Γwkb := by
-  rw [h.width_eq, h.S_eq_one, one_mul]
+/-- Under the conjecture the width never exceeds the WKB width. -/
+theorem AlphaPreformationUnity.width_le {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [h : AlphaPreformationUnity K] (hW : 0 ≤ h.Γwkb) : h.Γ ≤ h.Γwkb :=
+  width_le_wkb h.S_le_one hW h.width_eq
+
+/-! ### Per-nucleon port budget (min rule) -/
+
+/-- **Conjecture (no instance): the per-nucleon port budget** (`conj:per-nucleon-port-budget`;
+owner card 2026-12-04, "Add it as a Conditional row"). Each nucleon has three strand-pair ports,
+so no nucleon hands out more than three bonds' worth, and a simplex carries the smallest of its
+vertices' shares: `simplexWeight s = min_{v ∈ s} cap3Strand(deg v)`. By `min_rule_maximal` this is
+the largest symmetric rule that keeps the per-nucleon budget. -/
+class PerNucleonPortBudget (K : Type*) [Field K] [LinearOrder K] (edgeWeight : K → K → K) : Prop where
+  edge_eq : ∀ d d' : K, edgeWeight d d' = min (cap3Strand d) (cap3Strand d')
+
+/-- Under the budget, a nucleon of degree `n ≥ 3` hands out at most `3` on its edges, whatever its
+neighbours' degrees. -/
+theorem PerNucleonPortBudget.budget {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {w : K → K → K} [h : PerNucleonPortBudget K w] {n : ℕ} (hn : (3 : K) ≤ n) (d' : Fin n → K) :
+    ∑ i, w n (d' i) ≤ 3 := by
+  simp_rw [h.edge_eq]
+  apply min_rule_budget
+  rw [cap3Strand_of_three_le hn]
+  have : (0 : K) < n := by linarith
+  field_simp
+  exact le_refl _
 
 /-- **Conjecture (no instance): the ruled-trace deuteron bond** (`conj:ruled-trace-deuteron-bond`).
 The deuteron binding is `unit · L`, with `L` the log ratio of the free and bound canonical traces
