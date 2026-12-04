@@ -62,6 +62,7 @@ import QOU.Transcendental.Bridges.Periods.Pi
 import QOU.Core.CutAtlas
 import QOU.Core.ExpAtlas
 import QOU.Core.TowerProfile
+import QOU.Core.QExpAtlas
 import QOU.Transcendental.Realisation.AgreeRealisation
 import QOU.Core.PhotonConeSpeed
 import QOU.Core.QStep
