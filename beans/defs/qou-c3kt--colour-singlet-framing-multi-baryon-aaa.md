@@ -7,8 +7,11 @@ priority: normal
 tags:
     - 8f-colour
 created_at: 2026-12-04T16:10:00Z
-updated_at: 2026-12-04T16:10:00Z
+updated_at: 2026-12-04T16:40:00Z
 parent: qou-8lxd
 ---
 
 Follow-up to PR #11305 (`ColourSingletFramingPhase.lean`). On three strands the singlet equation fixes only ν = κ⁶t³ = q⁶. On 3A strands the singlet (A,A,A) has full-twist eigenvalue q^{2c}, c = (3A² − 9A)/2, and normalisation κ^{3A(3A−1)} t^{3A}, which needs κ and t separately. The duality relation θ_{W*} = θ_W with Λ²W ≅ W* gives κ²t = q², the same equation. Find one more categorical relation (e.g. the quantum trace of θ_W against dim_q W = [3]_q) and prove the (A,A,A) framing phase is 1 for all A. Tier standard. No empirical input.
+
+## 2026-12-04 — reframed and half done (PR #11305, head f94788b7375)
+Correction to the body above: a summand isomorphic to 𝟙 has twist 1 by naturality, so the (A,A,A) framing phase is 1 for free. The real content is the constraint it adds. `singlet_pair_forces_su3_normalisation` (0 sorry): the baryon (1³) and two-baryon (2,2,2) singlet equations force κ¹⁸ = q⁻⁶, t⁹ = q²⁴, i.e. the SU(3) normalisation κ = q^{−1/3}, t = q^{8/3} up to roots of unity (not U(3)); `su3_normalisation_solves` shows consistency. Remaining: discharge the named hypothesis hJM6 (full twist acts on the 5-dim Specht module S^{(2,2,2)} of H₆(q) by q⁻⁶): build the seminormal rep, or prove the general Jucys–Murphy eigenvalue q^{2c(λ)} (Mathas 1999 Ch. 3). Owner ruling 2026-12-04 15:21Z: colour W stays a named hypothesis.
