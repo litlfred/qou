@@ -1,4 +1,4 @@
-import MathlibExt.QPochhammerTheta
+import QOU.Transcendental.MathlibExt.QPochhammerTheta
 
 /-!
 # M_tower front F3b, dual (b) — the `x ↔ 1/x` inversion of the slot functional

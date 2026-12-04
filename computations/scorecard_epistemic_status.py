@@ -85,7 +85,6 @@ WATSON_FCC_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraC
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
 WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
 PAULI_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean"
-MASS_TABLE_PY = "computations/mass_table_comprehensive.py"
 # Generated outputs may not be a basis: a label checked against the page it labels is circular.
 GENERATED = ("ACCURACY.md",)
 
@@ -140,12 +139,12 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "q_beta_pauli_ladder": ("Conditional", PAULI_LEAN, "class FermiSpacing",
                             "composite Q_beta- on the Pauli-ladder binding; the A-only reference cancels "
                             "(ladderShift_isobar_diff); conditional on FermiSpacing and the production binding"),
-    # 2026-12-04 owner tap "production binding model, both labelled" (bean qou-isow): the composite
-    # Q_beta- row on the production binding B_pred, beside the ruled-law 1D row and the 3D beta-gap row.
-    "q_beta_composite_production": ("Conditional", MASS_TABLE_PY, "TetrahedralSimplicialEvaluator",
-                                    "composite Q_beta- = Q_n + B_pred(A, Z+1) - B_pred(A, Z) on the production binding "
-                                    "(strong part minus corpus Coulomb); inherits its three-strand port cap and linear "
-                                    "spectral measure"),
+    # 2026-12-04 (user "Pursue leads"; coordinator: W6 as Conditional): bonds draw one fundamental
+    # port of the 6-port density web instead of a strand pair. Reading, not derived. Bean qou-brng.
+    "binding_w6_fundamental_port": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
+                                    "class BondUsesOneFundamentalPort",
+                                    "conditional on BondUsesOneFundamentalPort (one fundamental port per bond, cap min(1, 6/deg); "
+                                    "no instance); cells keep the strand-pair cap; light band overbinds (+49%), not derived"),
     "tetrahedral_3d_simplicial": ("Conditional", "computations/tetrahedral_3d_simplicial_binding.py",
                                   "zero fitted parameters",
                                   "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) "
