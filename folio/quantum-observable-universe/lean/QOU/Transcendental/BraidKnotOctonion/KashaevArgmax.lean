@@ -62,20 +62,6 @@ theorem half_le_sin {θ : ℝ} (h1 : π / 6 ≤ θ) (h2 : θ ≤ 5 * π / 6) :
       (x := π / 6) (y := π - θ) (by linarith) (by linarith) (by linarith)
     rwa [Real.sin_pi_div_six] at hm
 
-/-- `sin θ ≤ 1/2` on `[0, π/6]`. -/
-theorem sin_le_half_of_le {θ : ℝ} (h0 : 0 ≤ θ) (h : θ ≤ π / 6) :
-    Real.sin θ ≤ 1 / 2 := by
-  have hpi := Real.pi_pos
-  have hm := Real.sin_le_sin_of_le_of_le_pi_div_two
-    (x := θ) (y := π / 6) (by linarith) (by linarith) h
-  rwa [Real.sin_pi_div_six] at hm
-
-/-- `sin θ ≤ 1/2` on `[5π/6, π]`, by reflection. -/
-theorem sin_le_half_of_ge {θ : ℝ} (h : 5 * π / 6 ≤ θ) (hpi : θ ≤ π) :
-    Real.sin θ ≤ 1 / 2 := by
-  rw [← Real.sin_pi_sub]
-  exact sin_le_half_of_le (by linarith) (by linarith)
-
 /-! ## Part 2 — the exact ratio of successive terms -/
 
 /-- **`kashaevProd N (k+1) = kashaevProd N k · (2 sin((k+1)π/N))²`.**
@@ -88,113 +74,19 @@ theorem kashaevProd_succ (N k : ℕ) :
   rw [Finset.prod_Icc_succ_top (by omega) _, kashaev_factor_eq_sin_sq N (k + 1),
     hcast]
 
-/-- Rising step: `N ≤ 6(k+1) ≤ 5N` puts `(k+1)π/N` in `[π/6, 5π/6]`. -/
-theorem kashaevProd_le_succ {N k : ℕ} (hN : N ≠ 0)
-    (hlo : (N : ℝ) ≤ 6 * ((k : ℝ) + 1)) (hhi : 6 * ((k : ℝ) + 1) ≤ 5 * N) :
-    kashaevProd N k ≤ kashaevProd N (k + 1) := by
-  have hpi := Real.pi_pos
-  have hNR : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
-  have hθ1 : π / 6 ≤ ((k : ℝ) + 1) * π / N := by
-    rw [le_div_iff₀ hNR]; nlinarith
-  have hθ2 : ((k : ℝ) + 1) * π / N ≤ 5 * π / 6 := by
-    rw [div_le_iff₀ hNR]; nlinarith
-  have hs := half_le_sin hθ1 hθ2
-  have hS : (1 : ℝ) ≤ (2 * Real.sin (((k : ℝ) + 1) * π / N)) ^ 2 := by nlinarith
-  rw [kashaevProd_succ]
-  nlinarith [kashaevProd_nonneg N k]
-
-/-- Falling step, near `j = 0`: `6(k+1) ≤ N` puts `(k+1)π/N` in `(0, π/6]`. -/
-theorem kashaevProd_succ_le_of_small {N k : ℕ} (hN : N ≠ 0)
-    (h : 6 * ((k : ℝ) + 1) ≤ N) :
-    kashaevProd N (k + 1) ≤ kashaevProd N k := by
-  have hpi := Real.pi_pos
-  have hNR : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
-  have hkR : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
-  have hθ0 : 0 ≤ ((k : ℝ) + 1) * π / N := by positivity
-  have hθ : ((k : ℝ) + 1) * π / N ≤ π / 6 := by
-    rw [div_le_iff₀ hNR]; nlinarith
-  have hs := sin_le_half_of_le hθ0 hθ
-  have hs0 : 0 ≤ Real.sin (((k : ℝ) + 1) * π / N) := by
-    refine Real.sin_nonneg_of_nonneg_of_le_pi hθ0 ?_
-    linarith
-  have hS : (2 * Real.sin (((k : ℝ) + 1) * π / N)) ^ 2 ≤ 1 := by nlinarith
-  rw [kashaevProd_succ]
-  nlinarith [kashaevProd_nonneg N k]
-
-/-- Falling step, past the saddle: `5N ≤ 6(k+1)` and `k+1 ≤ N` put
-`(k+1)π/N` in `[5π/6, π]`. -/
-theorem kashaevProd_succ_le_of_large {N k : ℕ} (hN : N ≠ 0)
-    (hle : (k : ℝ) + 1 ≤ N) (h : 5 * (N : ℝ) ≤ 6 * ((k : ℝ) + 1)) :
-    kashaevProd N (k + 1) ≤ kashaevProd N k := by
-  have hpi := Real.pi_pos
-  have hNR : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
-  have hkR : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
-  have hθ1 : 5 * π / 6 ≤ ((k : ℝ) + 1) * π / N := by
-    rw [le_div_iff₀ hNR]; nlinarith
-  have hθ2 : ((k : ℝ) + 1) * π / N ≤ π := by
-    rw [div_le_iff₀ hNR]; nlinarith
-  have hs := sin_le_half_of_ge hθ1 hθ2
-  have hs0 : 0 ≤ Real.sin (((k : ℝ) + 1) * π / N) :=
-    Real.sin_nonneg_of_nonneg_of_le_pi (by positivity) hθ2
-  have hS : (2 * Real.sin (((k : ℝ) + 1) * π / N)) ^ 2 ≤ 1 := by nlinarith
-  rw [kashaevProd_succ]
-  nlinarith [kashaevProd_nonneg N k]
-
 /-! ## Part 3 — the factor signs, and the algebra in Core
 
 Everything from here on is the algebra of `QOU.Core.KashaevLevelProduct` (monotone runs
 and the down–up–down argmax of a product of non-negative factors), applied to the factor
 `y_j = 2 − 2cos(2πj/N) = (2 sin(jπ/N))²`. The one analytic input is
-`kashaevFactor_signs` (in `KashaevFactorSigns`): where `2 sin(jπ/N)` crosses `1`. -/
+`kashaevFactor_signs` (in `KashaevFactorSigns`): where `2 sin(jπ/N)` crosses `1`.
 
-/-- Rising run: `kashaevProd N a ≤ kashaevProd N b` when every step between
-lands in the rising window. -/
-theorem kashaevProd_le_of_rising {N a b : ℕ} (hN : N ≠ 0) (hab : a ≤ b)
-    (h : ∀ j : ℕ, a < j → j ≤ b → (N : ℝ) ≤ 6 * (j : ℝ) ∧ 6 * (j : ℝ) ≤ 5 * N) :
-    kashaevProd N a ≤ kashaevProd N b :=
-  QOU.Core.KashaevLevelProduct.levelProd_le_of_rising (fun j => (kashaevFactor_signs hN j).1) hab
-    fun j hj1 hj2 => by
-      obtain ⟨h1, h2⟩ := h j hj1 hj2
-      have h1' : N ≤ 6 * j := by exact_mod_cast h1
-      have h2' : 6 * j ≤ 5 * N := by exact_mod_cast h2
-      exact ((kashaevFactor_signs hN j).2 (by omega)).2.1 h1' h2'
-
-/-- Falling run past the saddle. -/
-theorem kashaevProd_le_of_falling {N a b : ℕ} (hN : N ≠ 0) (hab : a ≤ b)
-    (hbN : b ≤ N) (h : ∀ j : ℕ, a < j → j ≤ b → 5 * (N : ℝ) ≤ 6 * (j : ℝ)) :
-    kashaevProd N b ≤ kashaevProd N a :=
-  QOU.Core.KashaevLevelProduct.levelProd_le_of_falling (fun j => (kashaevFactor_signs hN j).1) hab
-    fun j hj1 hj2 => by
-      have h' : 5 * N ≤ 6 * j := by exact_mod_cast h j hj1 hj2
-      exact ((kashaevFactor_signs hN j).2 (by omega)).2.2 h'
-
-/-- Falling run near `j = 0`. -/
-theorem kashaevProd_le_of_falling_small {N a b : ℕ} (hN : N ≠ 0) (hab : a ≤ b)
-    (h : ∀ j : ℕ, a < j → j ≤ b → 6 * (j : ℝ) ≤ N) :
-    kashaevProd N b ≤ kashaevProd N a :=
-  QOU.Core.KashaevLevelProduct.levelProd_le_of_falling (fun j => (kashaevFactor_signs hN j).1) hab
-    fun j hj1 hj2 => by
-      have h' : 6 * j ≤ N := by exact_mod_cast h j hj1 hj2
-      exact ((kashaevFactor_signs hN j).2 (by omega)).1 h'
+The rising and falling runs are `levelProd_le_of_rising` / `levelProd_le_of_falling` in
+Core, applied to `kashaevFactor N`. The Real-number wrappers that used to sit here
+(`kashaevProd_le_succ`, `kashaevProd_le_of_rising`, …) were retired to the Recycle Bin on
+2026-12-04 (owner card, fsh-guts `retired-lean/kashaev-strangler-2026-12-04`). -/
 
 /-! ## Part 4 — the argmax -/
-
-/-- **`1 ≤ kashaevProd N ⌊5N/6⌋`.**  The sequence falls from `k*` to `N−1`,
-where it equals `N²` exactly. -/
-theorem one_le_kashaevProd_argmax {N : ℕ} (hN : 6 ≤ N) :
-    1 ≤ kashaevProd N (5 * N / 6) := by
-  have hN0 : N ≠ 0 := by omega
-  have hNR : (1 : ℝ) ≤ (N : ℝ) := by exact_mod_cast (by omega : 1 ≤ N)
-  have hks : 5 * N / 6 < N := by
-    rw [Nat.div_lt_iff_lt_mul (by norm_num)]; omega
-  have hdiv := Nat.div_add_mod (5 * N) 6
-  have hmod : 5 * N % 6 < 6 := Nat.mod_lt _ (by norm_num)
-  have hfall : kashaevProd N (N - 1) ≤ kashaevProd N (5 * N / 6) := by
-    refine kashaevProd_le_of_falling hN0 (by omega) (by omega) (fun j hj1 _ => ?_)
-    have hj : 5 * N < 6 * j := by omega
-    exact_mod_cast Nat.le_of_lt hj
-  rw [kashaevProd_endpoint hN0] at hfall
-  nlinarith
 
 /-- **The largest Kashaev term is at `k = ⌊5N/6⌋`** — the discrete saddle, an instance
 of the down–up–down argmax `QOU.Core.KashaevLevelProduct.levelProd_le_argmax` with
@@ -216,12 +108,5 @@ theorem kashaevProd_le_argmax {N k : ℕ} (hN : 6 ≤ N) (hkN : k < N) :
     (fun j hj1 hj2 => ((kashaevFactor_signs hN0 j).2 (by omega)).2.1 (by omega) (by omega))
     (fun j hj1 hj2 => ((kashaevFactor_signs hN0 j).2 (by omega)).2.2 (by omega))
     hend hkN
-
-/-- On the rising arc `[π/6, 5π/6]`, the step multiplier `(2 * Real.sin θ)^2` is at least `1`. -/
-theorem two_sin_sq_ge_one_on_rising_arc {θ : ℝ}
-    (h1 : π / 6 ≤ θ) (h2 : θ ≤ 5 * π / 6) :
-    (1 : ℝ) ≤ (2 * Real.sin θ) ^ 2 := by
-  have hs := half_le_sin h1 h2
-  nlinarith
 
 end QOU.Knot.FigureEightVolume
