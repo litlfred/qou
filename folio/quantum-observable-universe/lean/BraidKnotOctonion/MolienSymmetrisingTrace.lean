@@ -72,7 +72,7 @@ noncomputable def molienWeight (Q : F) (μ : YoungDiagram) : F :=
 /-- **The Molien weight is the Ocneanu weight at Markov parameter `z = 0`.** -/
 theorem ocneanuWeight_zero_eq_molienWeight (q : F) (μ : YoungDiagram) :
     ocneanuWeight q 0 μ = molienWeight (q ^ 2) μ := by
-  unfold ocneanuWeight molienWeight nPart
+  unfold molienWeight nPart; simp only [ocneanuWeight_eq_div]
   simp only [mul_zero, sub_zero, add_zero]
   rw [← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib, ← Finset.prod_div_distrib]
   refine Finset.prod_congr rfl fun x hx => ?_
