@@ -23,13 +23,13 @@ the complex `ζ(s)` off the negative integers, and nothing about its zeros.
 
 Contents (sorry-free, axiom-free; every value is computed from Mathlib's `bernoulli'_def`):
 * `zetaReg p k`, `CongrModPow p e a b` (`a ≡ b` mod `p^e` for `p`-integral differences).
-* `KummerCongruence p`: the general statement, as a named Prop with its citation.
+* `KummerCongruence p`: the general statement. It is proved for every prime `p` in
+  `MathlibExt.KummerAdams` (`kummerCongruence`).
 * `kummerCongruence_level_one`: **the first level (`e = 1`) proved for every prime `p`**, under
-  the extra hypothesis `p ∤ k, k'` (from `MathlibExt.VonStaudtClausen`). The case `p ∣ k` needs
-  Adams' theorem (`p^v ∣ k ⇒ p^v ∣` numerator of `B_k/k`'s Euler-corrected value) and stays
-  inside the named Prop. Every level `e ≥ 2` with `p ∤ k, k'` is proved in
-  `MathlibExt.KummerLevels` (`kummerCongruence_coprime`, Voronoi's congruence over the units
-  mod `p^e`).
+  the extra hypothesis `p ∤ k, k'` (from `MathlibExt.VonStaudtClausen`). Every level with
+  `p ∤ k, k'` is `MathlibExt.KummerLevels` (`kummerCongruence_coprime`, Voronoi's congruence
+  over the units mod `p^e`), and the classes `p ∣ k`, with Adams' theorem, are
+  `MathlibExt.KummerAdams`.
 * Explicit instances at `p = 5` and `p = 7`, the second `5`-adic level
   (`kummer_5_2_22_mod25`), and the excluded pole class at `p = 7`, `k = 6`.
 
@@ -50,8 +50,8 @@ def zetaReg (p k : ℕ) : ℚ := -(1 - (p : ℚ) ^ (k - 1)) * bernoulli k / k
 def CongrModPow (p e : ℕ) (a b : ℚ) : Prop :=
   ∃ n d : ℤ, ¬ (p : ℤ) ∣ d ∧ a - b = (p : ℚ) ^ e * n / d
 
-/-- **Kummer's congruences (cited; level `e = 1` with `p ∤ k, k'` is proved below as
-`kummerCongruence_level_one`).** For an odd prime `p` and even
+/-- **Kummer's congruences** (proved for every prime as
+`MathlibExt.KummerAdams.kummerCongruence`). For an odd prime `p` and even
 `k, k' ≥ 2` with `k ≡ k'` mod `(p − 1) p^{e−1}` and `p − 1 ∤ k`, the regularised values agree
 mod `p^e`. Ref: Washington, *Introduction to Cyclotomic Fields*, Cor. 5.14. -/
 def KummerCongruence (p : ℕ) : Prop :=
@@ -284,7 +284,7 @@ theorem kummer_mod_p {p : ℕ} [hp : Fact p.Prime] {k k' : ℕ} (hk2 : 2 ≤ k) 
 
 /-- **`KummerCongruence p` at level `e = 1`, for every prime `p`, when `p ∤ k, k'`.** The
 levels `e ≥ 2` (with `p ∤ k, k'`) are `MathlibExt.KummerLevels.kummerCongruence_coprime`; the
-remaining content of the named Prop is the classes `p ∣ k`. -/
+full statement is `MathlibExt.KummerAdams.kummerCongruence`. -/
 theorem kummerCongruence_level_one (p : ℕ) [Fact p.Prime] :
     ∀ k k' : ℕ, 2 ≤ k → 2 ≤ k' → Even k → Even k' → ¬ (p - 1) ∣ k → ¬ p ∣ k → ¬ p ∣ k' →
       k ≡ k' [MOD (p - 1) * p ^ (1 - 1)] → CongrModPow p 1 (zetaReg p k) (zetaReg p k') := by
