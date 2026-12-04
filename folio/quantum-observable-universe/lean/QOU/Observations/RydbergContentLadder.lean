@@ -286,12 +286,12 @@ theorem selfSquare_End_pauli {k R : Type*} [CommRing k] [Ring R] [Algebra k R]
       show (4 : k) * c = 2 * c + 2 * c by ring, add_smul, two_mul]
 
 /-- The three Pauli matrices over a field with `i² = −1`. -/
-def pauliMat {F : Type*} [Field F] (i : F) : Fin 3 → Matrix (Fin 2) (Fin 2) F
+def pauliMat {F : Type*} [CommRing F] (i : F) : Fin 3 → Matrix (Fin 2) (Fin 2) F
   | 0 => !![0, 1; 1, 0]
   | 1 => !![0, -i; i, 0]
   | 2 => !![1, 0; 0, -1]
 
-theorem pauliMat_sq_sum {F : Type*} [Field F] (i : F) (hi : i * i = -1) :
+theorem pauliMat_sq_sum {F : Type*} [CommRing F] (i : F) (hi : i * i = -1) :
     ∑ a, pauliMat i a * pauliMat i a = algebraMap F _ 3 := by
   rw [Fin.sum_univ_three]
   ext x y
