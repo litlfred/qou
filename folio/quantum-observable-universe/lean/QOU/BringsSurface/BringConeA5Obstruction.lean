@@ -172,4 +172,56 @@ def vtx : Fin 4 → ℤ := ![3, -1, -1, -1]
 theorem vtx_not_conj_neg : ∀ σ : Equiv.Perm (Fin 4), (fun i => vtx (σ i)) ≠ fun i => -vtx i := by
   decide
 
+
+/-! ### The 4-simplex vertex basepoint in five coordinates
+
+`vtx5 = (1,1,1,1,-4)` lies on the trace-free slice (`Σ x = 0`) with
+`Σ x² = 20`; after scaling by `1/√20` it is a point of the unit slice
+`OnUnitSlice`. Its stabilizer in `S₅` is exactly the copy of `S₄` fixing
+the last index, and `vtx5` and `-vtx5` lie in different `S₅`-orbits.
+Since `-1` commutes with every permutation, the two orbits are swapped
+by `-1`: choosing one of them is a labelling (simplex versus dual
+simplex), not a fact fixed by `S₅`. -/
+
+/-- The 4-simplex vertex of the trace-free slice, unnormalised. -/
+def vtx5 : Fin 5 → ℤ := ![1, 1, 1, 1, -4]
+
+theorem vtx5_eq (j : Fin 5) : vtx5 j = if j = 4 then -4 else 1 := by
+  fin_cases j <;> rfl
+
+theorem vtx5_sum : ∑ i, vtx5 i = 0 := by decide
+
+theorem vtx5_sumSq : ∑ i, vtx5 i ^ 2 = 20 := by decide
+
+/-- The stabilizer of `vtx5` in `S₅` is the `S₄` fixing index `4`. -/
+theorem vtx5_stab_iff :
+    ∀ σ : Equiv.Perm (Fin 5), ((fun i => vtx5 (σ i)) = vtx5 ↔ σ 4 = 4) := by
+  intro σ
+  constructor
+  · intro h
+    have h4 := congrFun h 4
+    by_contra hne
+    rw [vtx5_eq, vtx5_eq, if_neg hne, if_pos rfl] at h4
+    norm_num at h4
+  · intro h
+    funext i
+    by_cases hi : i = 4
+    · subst hi; rw [h]
+    · have hσ : σ i ≠ 4 := fun e => hi (σ.injective (e.trans h.symm))
+      rw [vtx5_eq, vtx5_eq, if_neg hσ, if_neg hi]
+
+/-- `vtx5` and `-vtx5` lie in different `S₅`-orbits. -/
+theorem vtx5_not_conj_neg :
+    ∀ σ : Equiv.Perm (Fin 5), (fun i => vtx5 (σ i)) ≠ fun i => -vtx5 i := by
+  intro σ h
+  have h0 := congrFun h (σ.symm 0)
+  simp only [Equiv.apply_symm_apply] at h0
+  rw [vtx5_eq (σ.symm 0)] at h0
+  split_ifs at h0 <;> simp [vtx5] at h0
+
+/-- Negation commutes with every permutation of coordinates, so it maps the
+`S₅`-orbit of `vtx5` onto the `S₅`-orbit of `-vtx5`. -/
+theorem neg_perm_comm (σ : Equiv.Perm (Fin 5)) (x : Fin 5 → ℤ) :
+    (fun i => -(x (σ i))) = fun i => (fun j => -x j) (σ i) := rfl
+
 end QOU.BringsSurface.BringConeA5Obstruction
