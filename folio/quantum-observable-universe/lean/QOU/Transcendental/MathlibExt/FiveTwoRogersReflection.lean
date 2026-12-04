@@ -38,7 +38,7 @@ and the five-term relation — the other five hypotheses — remain open; see
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 -/
 
-namespace QOU.QBeta.FiveTwoRogersReflection
+namespace FiveTwoRogersReflection
 
 open QOU.QPochhammer QOU.Archimedean
 
@@ -94,4 +94,4 @@ theorem rogersL_deriv_symm (x : ℝ) :
   rw [show (1 : ℝ) - (1 - x) = x by ring]
   ring
 
-end QOU.QBeta.FiveTwoRogersReflection
+end FiveTwoRogersReflection
