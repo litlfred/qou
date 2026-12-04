@@ -54,7 +54,7 @@ Denominators `7, 8, 9, …` have no cited input here.
 
 namespace QOU.Transcendental.Zeta.GammaStandard
 
-open QOU.MathlibExt.GammaRational Complex
+open GammaRational Complex
 open scoped Real
 
 noncomputable section
