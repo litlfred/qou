@@ -17,3 +17,6 @@ Preregistered probe computations/probes/shell_coulomb_attribution/. P1 passed: a
 See `qou-frso` entry of the same date and `docs/audits/2026-12-04-spin-orbit-strength-from-twist.md`.
 The one reading that fixes C and D together (twist on total J) gives μ = 1, which no strength can
 make work; the q₀-scaled D is 4.35× the MHO value. Shell term remains underived; nothing wired.
+
+## 2026-12-04 D5/D6 (PR #11271)
+D5: corpus class point C=-(q0-1), D=-(q0-1)/4 gives no supported shell energy (126 unbound, heavy RMS worse). D6: Lean QCentrifugalSign.lean (sorry-free) proves l(l+1) <= [l][l+1]; the q-centrifugal deformation cannot supply D<0 (scope b). Open: D from a radial mechanism, C; shell term still underived.
