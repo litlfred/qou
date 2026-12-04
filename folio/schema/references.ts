@@ -1757,6 +1757,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bachoc-vallentin2008" },
   { id: "perdew-parr-levy-balduz1982" },
   { id: "haxel-jensen-suess1949" },
+  { id: "bohr-mottelson-pines1958" },
+  { id: "strutinsky1967" },
   { id: "zauner-verstraete2016" },
   { id: "viro2001" },
   { id: "lee-yang1952" },
@@ -3519,6 +3521,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "morrison-peters-snyder2017" },
   // ── FCC nuclear lattice, Watson triple integrals, & resistor-network lattice Green's functions (2026-12-02) ──
   { id: "cook-dallacasa1987" },
+  { id: "cook2011" },
   { id: "michel1971" },
   { id: "gaeta-morando2002" },
   { id: "hafstad-teller1938" },
