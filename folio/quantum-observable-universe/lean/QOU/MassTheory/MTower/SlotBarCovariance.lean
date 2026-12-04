@@ -6,7 +6,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Premise `P_f` from the framing levels alone (M2, Dec 4 2026)
 
-`conj:mtower-verma-origin` asks that the slot functional be bar covariant: its power-series
+`prop:mtower-verma-origin` asks that the slot functional be bar covariant: its power-series
 coefficients are invariant under `q ↦ q⁻¹`. This file proves that this holds for the slot built on
 the derived framing levels `K_m = q^{-(2m+1)}` (`FramingLevels.lean`), for **either** slot
 statistic, so premise `P_f` does not use positivity of the slot product (P+, the exclusion

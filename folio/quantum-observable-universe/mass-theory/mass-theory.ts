@@ -697,6 +697,7 @@ export default chapter({
         "mass-categorical-descent",
         "mass-categorical-descent-proof",
         "wedderburn-trace-identity-context",
+        "descended-counted-once",
         "descended-level-zero",
         "jet-tower-convergence",
         "jet-tower-convergence-proof",
