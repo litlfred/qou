@@ -463,3 +463,28 @@ class-average reading of the observable); errors on the same scale for the score
 factor 0.715). It qualifies as a candidate. Adopting it replaces the production chart (core
 definition), so it is the owner's own tap. If adopted, N23 is retired as derived and the ratchet
 goes 18 → 17.
+
+### Adopted: the conjugation average in production (owner, ~18:06–18:09Z)
+
+Owner, verbatim: *"update this way, especially if fixes compute.   fits in with phislopcial
+ramblings..."* (msg `cmsg_01CLiYvjTLE97k3bqmy2GDQMPBNzsyU2Q5qwcjxycrJeoC`; ruling row in
+`owner-rulings.md`). This supersedes the 18:02Z card "Keep N23, record SSS as backup".
+
+- **Operation**: E_Z, the trace-preserving conditional expectation onto the centre of the colour-k
+  centraliser algebra. Lean `QOU/MassTheory/CentreAveraging.lean` (Mathlib, sorry-free):
+  `avg_conj` (conjugation-invariant), `avg_idem`, `trace_avg`, `avg_central` (central elements, hence
+  any series in the twist, pass through), `channel_cauchy_schwarz` (x ≤ 1).
+- **Prior art**: Umegaki (1954) conditional expectations; Pimsner–Popa (*Entropy and index for
+  subfactors*, Ann. Sci. ÉNS 19, 1986); Jones (1983), Goodman–de la Harpe–Jones (1989). The Markov
+  trace is τ = (centre state with weights [J+1]) ∘ E_Z, so the trace alone is not the operation.
+  The colour mixing Σ_k τ(P_k) plays the role of the Kirby colour Ω = Σ dᵢVᵢ (Reshetikhin–Turaev).
+- **Compute**: the numerator needs the channel traces of W only, not the doubled word W†W. At
+  k = 8, 10 on the 4-strand bond pieces the new numerator costs about one J_k(W) (0.24–1.41 s)
+  against 0.47–2.73 s for the herm pair. K = 20 production: 170 s on 4 processes.
+- **Register**: N23 retired as derived; 21 → 20 active; ratchet baseline lowered.
+- **Before → after (K = 20, unit U-1)**: G cell, the scored ruled-trace row. Every G binding scales by
+  0.7136 and the ratios are unchanged (2, 2, 3): ²H 0.731 → 0.522 MeV, ³H/³He 1.462 → 1.044,
+  ⁴He 2.194 → 1.565, ¹²C 8.04 → 5.74. The P cell (typed p/n words, unscored) was near zero and now
+  anti-binds: ²H −0.010 → −0.555, ⁴He +0.076 → −1.971 MeV. The P-cell sign is a flag for the coupler
+  work, not a reason to revert (no choosing by miss).
+- **Backup**: `QOU_MTOWER_CHART=herm` reproduces the former chart.

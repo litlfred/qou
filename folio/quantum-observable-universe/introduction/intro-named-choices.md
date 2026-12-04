@@ -1,4 +1,4 @@
-Each named choice below is adopted rather than derived; its full statement is in the linked block, and every block that uses it links back here. There are **21** active choices, numbered N1 to N29 (N6, N7, N10, N14, N16, N19, N21, N22 and N27 are retired: merged into another row or derived). The three calibrations, which fix the scale and $q_0$ from measurement, are a separate class and are not counted. The rows are grouped by what they fix, in an order where each choice rests only on its own group or an earlier one; the last column names the choices it is stated in terms of.
+Each named choice below is adopted rather than derived; its full statement is in the linked block, and every block that uses it links back here. There are **20** active choices, numbered N1 to N29 (N6, N7, N10, N14, N16, N19, N21, N22, N23 and N27 are retired: merged into another row or derived). The three calibrations, which fix the scale and $q_0$ from measurement, are a separate class and are not counted. The rows are grouped by what they fix, in an order where each choice rests only on its own group or an earlier one; the last column names the choices it is stated in terms of.
 
 | Group | ID | Choice | Rests on |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Each named choice below is adopted rather than derived; its full statement is in
 | | N12 | Torus links of $W$, $Z$, Higgs ([electroweak triplet](#conj:electroweak-higgs-torus-link-triplet)). | — |
 | | N30 | The colour factor of a hadron in the [labelled mass](#def:labelled-mass-trace) is read on its colour-singlet channel: a baryon word acts on $\Lambda^3 W \cong \mathbf 1$ by $(-q^{-1})^{n_+}(-q)^{n_-}$, the Hopf meson by $q^{-16/3}$. Rows that use the labelled mass are Conditional on it; $q_0$ is unchanged. | N13 |
 | Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable) | N17, N18, N20 | N17 slot-level additivity (the slot functional is the logarithm of the slot product) · N18 piece-locality on the canonical decomposition of a link (split components, then prime pieces), which is extensivity of the mass under $\#$ and $\sqcup$ · N20 positivity of the slot product. | — |
-| | N23–N25 | N23 fixed presentations · N24 vacuum form (rests on N18) · N25 orientation $x_k = 1/\hat R_k$. | N18 |
+| | N24–N25 | N24 vacuum form (rests on N18) · N25 orientation $x_k = 1/\hat R_k$. | N18 |
 | Gravity | N28 | The gravity summand $\mathrm{tr}(q\cdot R_{\int})$ of the [categorical action](#prop:qou-canonical-action) is the Palatini four-form $\tfrac14\varepsilon_{abcd}e^a\wedge e^b\wedge R^{cd}$ with a central frame: rank-four frame with volume form, $\mathrm{tr}_A R_{\int}$ read as scalar curvature, $q$ as normalisation ([variational equations](#prop:variational-equations)). | — |
 | Retired | N6, N7 | Merged into the lepton ladder N5. | N5 |
 | | N16 | Derived: the colour-$k$ slot is computed on the $k$-cable through $P_k$, so its weight is the N13 trace of $P_k$ at level $k$, $\tau(P_k) = [k+1]_q/[2]_q^{\,k}$; in rank two that level is the one-row channel, and summing the levels is the additivity of a state on $K_0$ ([$K_0$-valued mass](#def:mass-tower-su-q2-valued)). | N13 |
@@ -25,6 +25,7 @@ Each named choice below is adopted rather than derived; its full statement is in
 | | N21 | Merged into the energy unit: binding energies are in the unit $U = m_e/f$, $f = q^2(q^2-1)/(q^4+1)$ (owner ruling 2026-12-04); $Q_\beta(n)$ is a comparison value only. | — |
 | | N10 | Merged into the quark strand N9: the down quark is the second weight of $V$. | N9 |
 | | N14 | Derived: the canonical post-$\tau$ trace fixes the Koide quotient $2/3$ ([post-transcription Koide trace](#prop:koide-fibre-generation-weight)). | — |
+| | N23 | Derived: the chart is evaluated on the conjugation average $E_Z(W)$ of the word, the trace-preserving conditional expectation onto the centre, so it is a braid-class invariant and no presentation is fixed ([colour–fidelity chart](#def:mass-tower-colour-fidelity)). | — |
 | | N22 | Derived: the stretch criterion follows from N18, N24, N25 ([colour–fidelity chart](#def:mass-tower-colour-fidelity)). | N18, N24, N25 |
 | | N27 | Derived: the gravity term of the action is the Palatini four-form ([trace reversal](#prop:palatini-trace-reversal)), because the action's gravity summand is $\mathrm{tr}(q\cdot R_{\int})$ and N28 identifies it with that form. | N28 |
 
