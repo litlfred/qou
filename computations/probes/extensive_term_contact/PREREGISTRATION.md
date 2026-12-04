@@ -27,3 +27,16 @@ Residual per nuclide: R = B_AME + E_C(corpus) - B_strong(production).
 
 Falsifiers: P2 fails if R^2(A) >= R^2(E_raw) or w outside the band; P3 fails if
 m_S <= 0.
+
+## Addendum 2026-12-04 13:25Z (before running): reading W6
+
+`prop:ckm-web-port-cap-and-mode-sum` item 1 states two vertex budgets: the
+6-fundamental-port budget sum_j W_ij <= 6 and the 3-strand-pair rule cap(d) =
+min(1, 3/d). Reading W6: an edge (bond) draws on the 6 fundamental ports,
+cap_edge = min(1, 6/d), while faces, tetrahedra and hinges keep the 3-pair caps.
+This is a reading of the proposition, not a derivation that bonds use single ports.
+
+Predictions: (W6a) heavy band (A > 150) mean signed error within +-5 %; (W6b) the
+light band (A <= 16) is no better than production (W6 raises caps only for deg 4-6);
+(W6c) because cap_edge still saturates per nucleon for deg >= 6, the residual after
+W6 keeps a positive surface coefficient (it cannot reproduce P3's surface term).

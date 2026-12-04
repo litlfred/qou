@@ -65,3 +65,36 @@ The sl_3 web reading (`prop:ckm-web-port-cap-and-mode-sum`) caps *bonds* at 3 pe
 nucleon; a contact that does not use a strand pair (an exchange or colour-singlet
 contact at the next order) is not limited by that cap. Deriving its weight from the
 web, without reading it off the 0.57, is the open step on `qou-brng`.
+
+## Reading W6: bonds on the 6-port budget (preregistered addendum, 13:25Z)
+
+`prop:ckm-web-port-cap-and-mode-sum` item 1 carries two vertex budgets: 6 fundamental
+ports (density web) and 3 strand pairs (`cap(d) = min(1, 3/d)`). Its Lean
+(`ckm_discharges_three_strand_port_cap`) bounds the bond sum by 3A under either.
+For the strand-pair rule that bound is loose by 2: the same handshake gives 3A/2
+(new sorry-free lemma `QOU.Nuclear.StrandPairCapHalfBudget.unorderedBondSum_le_three_halves`,
+attained on K4). The 6-port budget allows 3A, and the density web's handshake cap is
+exactly 3A. **So production bonds can use at most half of the bond weight the density
+web's port budget allows.** In the bulk (degree 12) production uses 1.5 bond weights
+per nucleon; the 6-port budget would allow 3.
+
+W6 puts edges on the 6-port budget, `cap_edge = min(1, 6/d)`, and leaves faces,
+tetrahedra and hinges on the 3-pair caps. Probe `w6_reading_probe.py`, witness
+`w6-reading.witness.json` (2542 rows).
+
+| | production | W6 |
+|---|---|---|
+| mean abs error | 30.1 % (these 2542 rows) | 8.1 % |
+| A <= 16 signed | +17.3 % | +49.4 % |
+| 17–56 | −21 % | +12.9 % |
+| 57–150 | −29 % | +6.7 % |
+| > 150 | −34 % | +5.3 % |
+
+Predictions: W6a (heavy within ±5 %) **fails narrowly** (+5.3 %); W6b (light band no
+better) holds, much worse; W6c (residual keeps a positive surface coefficient) holds,
+m_S 4.67, m_V 0.42 MeV. So W6 supplies the volume part of the deficit almost exactly
+(residual volume 0.42 MeV per nucleon, against 3.86 before) and overbinds the surface,
+because the 6-port cap still saturates per nucleon and cannot reproduce the unsaturated
+shape found above. W6 is a reading of the proposition, not a derivation that a bond
+draws one fundamental port rather than a strand pair; that rule is the open step.
+Nothing is wired.
