@@ -253,3 +253,27 @@ antipode gives `S(α) = α*`, `S(γ) = −qγ`, `S(γ*) = −q⁻¹γ*`. So `S²
 | C1 | On the `U(1)` quotient (`γ ↦ 0`, `α ↦ z`) the antipode is `z ↦ z⁻¹` and `S² = id`. So the parity of R10 is **exact** on the Reeb/torus direction at every `q`. The `q^{±2}` failure (the modular twist of R12) lives only in the horizontal `γ` directions. | **Derived** |
 | C2 | `z ↦ z⁻¹` is `−1` on the Cartan. In `W(G₂) = S₃ × ℤ/2` the central `−1` is the element that sends `3 ↔ 3̄`, i.e. colour conjugation `κ`. So parity-as-antipode realises "`−1` on a Cartan" exactly at `q₀`. It does not by itself give `κ`: on the rank-1 torus of `SU(2)`, `−1` is already the Weyl reflection. Telling `κ` apart needs a rank-2 torus, the `SU(3) ⊂ G₂` of `qou-mdod`. | **Reading**; `qou-mdod` stays open |
 | C3 | Combined with R4: the one `S₅` parity acts as the `√5` Galois swap on the pentad, as `T₁ ↔ T₂` on the two icosahedral `SO(3)`s, and as the antipode on `SU_q(2)`, exact on the torus and twisted off it. | **Derived** for each piece; the identification of the three as "one parity" is R10 |
+
+## Addendum 3 (2026-12-04): the photon choice and the S³ identification are linked by the basepoint
+
+The owner asked whether fixing the chirality unit `u` through the photon is the same choice as
+identifying the hyperplane `S³` with the model cone's quaternions, and whether the two can be
+connected.
+
+Lean: `QOU/BringsSurface/BringConeA5Obstruction.lean` (lean-direct exit 0, `#print axioms`
+standard three, no `sorry`).
+
+| # | Statement | Label |
+|---|---|---|
+| D1 | No nontrivial homomorphism from `A₅` to the unit quaternions, over any field with `2 ≠ 0` (`A5_to_unitQuaternion_trivial`). So Bring's `A₅` acts on the model cone by triad-respecting maps only projectively, through `2I`, i.e. modulo `p ↦ −p = M_i(M_i p)`, the Reeb involution. | **Derived (Lean)** |
+| D2 | A triad-commuting isometric involution is `±id` (`triadCommuting_involution`). A double transposition acts on the 4-dimensional representation with trace `0`, so it is not `±id`. Hence **under every identification, Bring's `S₅` moves the Reeb triad.** The natural action is two-sided, `p ↦ g p h⁻¹`. | **Derived** (Lean for the involution step; the character value is cited) |
+| D3 | The identification of `S³` with the unit quaternions splits into three parts: the left factor (commutes with the triad; acts on `u` by conjugation), the right factor (rotates the triad), and orientation (swaps the two sides). The photon data lives in the **left factor**: the Breit–Wheeler table sends the `σ₀, σ₁` axes to `±i`, the Reeb axis, and leaves a `U(1)` rotation `λ` about it free (`ChiralityPolarizationHopf.lean`). So the photon choice and the identification are not the same choice; the photon fixes 2 of the left factor's 3 dimensions. | **Derived** from corpus Lean |
+| D4 | **The connection is the basepoint.** Choosing which point of `S³` is the identity `1` identifies the two `S²`s: the pure quaternions are the tangent space at `1`, the triad axis `M_i` is `i` there, and `u` lives in the same space. Bring's `S₅` has no fixed point on `S³`, since the representation is irreducible. The points with maximal stabilizer are the 10 points `±` (simplex vertices), direction `(1,1,1,1,−4)`, with stabilizer `S₄`. | **Derived** |
+| D5 | At a simplex-vertex basepoint, `S₄` acts on the tangent space as the tetrahedral group `T_d`. Maximal point stabilizers (`C₃ᵥ`, order 6) occur at the 4 vertex directions and the 4 face directions. These are **two different orbits, swapped by `u ↦ −u`** (`vtx_not_conj_neg`). So with this basepoint Bring distinguishes `u` from `−u`, the left-handed from the right-handed polarization line. The icosahedral picture cannot do this, because there every orbit is closed under `u ↦ −u`. | **Derived (Lean for the orbit step)**, given the basepoint rule |
+| D6 | Joining the two: the photon puts `u` on the Reeb axis `i`. Bring's maximal-stabilizer rule puts `u` on a vertex (or a face) direction of the basepoint tetrahedron. Making both hold is one condition on the identification: align the Reeb axis at the basepoint with a tetrahedral vertex. The photon's free `λ` is then a rotation about that axis, which the stabilizer `C₃ᵥ` cuts down to a finite set (rotations by `2π/3`, plus three mirror planes). | **Conditional** on two selection rules (simplex-vertex basepoint; maximal stabilizer for `u`) and on the corpus reading that Breit–Wheeler "perpendicular" means Hermitian orthogonal |
+
+Not derived, and the next step: (i) why the basepoint should be a simplex vertex rather than
+another orbit; (ii) whether vertex versus face carries a physical left/right asymmetry or is a
+labelling. Point (ii) is a red flag to check: the antipodal basepoint `−v` has the same
+stabilizer, and changing the identity from `v` to `−v` may swap the vertex and face orbits. If
+it does, D5 is a choice and not a prediction.
