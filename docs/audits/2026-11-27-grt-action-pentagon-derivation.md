@@ -2085,3 +2085,85 @@ four-strand relations enter as rewriting rules, obtained from the `DK4` commutat
 - **Confluence.** That the eleven rewriting rules are confluent, so that the PBW normal form is
   unique, is checked by the probe only. The Lean proofs do not depend on it: each identity is
   closed by `module` after rewriting, so the Lean stands alone.
+
+## 17r. The general degree step: reduced to two statements, equivalent to the tower; `d = 3, 4, 5` unconditional (bean `qou-3fdg`)
+
+**Question.** For every `d ≥ 3`, does a rational associator modulo `d` for `expHalfTrunc d`,
+group-like modulo `FF2 d`, lift to one modulo `d + 1` for `expHalfTrunc (d + 1)`? A yes fills
+the per-level tower `RationalTower : ∀ N, ∃ Φ, AssocU4 N (expHalfTrunc N) Φ ∧ GL N Φ`.
+
+**Answer: not proved for `d ≥ 6`.** The step is reduced to the two named statements of §17k,
+`PentagonLiftVanishes (E (d+1)) d` and `FurushoGroupStep (E (d+1)) d` (with
+`E = expHalfTrunc`). The reduction is proved both ways, so the tower is *equivalent* to these
+two statements for `d ≥ 6`. They are explicit hypotheses: there is no `sorry` and no axiom.
+
+### Literature
+
+- **Drinfeld 1991**, §5, p. 14, after Prop. 5.8: the degree-by-degree route needs `H⁴ = 0`,
+  which Drinfeld says he does not know. His existence proof goes through KZ over `ℂ` and a
+  descent argument instead.
+- **Bar-Natan 1997, *Non-associative tangles*** (held:
+  `library/bar-natan-1997-non-associative-tangles`). §4 proves `H^n_Harr(A^P) = 0` for
+  `n ≥ 2` (Thm 5, p. 21, proved p. 24) and `H^n_sym(A^P) = 0` for even `n` (Prop. 4.4). §5
+  (pp. 25–29) uses this to solve the pentagon and both hexagons degree by degree, in five
+  correction steps per degree. **So the cohomological obstruction Drinfeld left open is settled
+  in the literature for the chord-diagram complex `A^P`.** The existence of rational
+  associators is not in doubt.
+- **Furusho 2010**, Thm 10 (pentagon ⇒ hexagons) imports `[F06, Thm 6.2.2]`, which is not
+  held. That argument also starts from an existing associator.
+- `HAdicDrinfeld` (#9920) consumes an associator and supplies nothing toward existence.
+
+**What the literature does not give directly.** Bar-Natan's step is not, as written,
+`PentagonLiftVanishes ∧ FurushoGroupStep`:
+
+1. his induction corrects `R` at every degree (`R_{m,i} = R_{m,i-1} + r_i`), while here `R` is
+   fixed by `expHalfTrunc`;
+2. his corrections `ϕ_i` live in `A^P_3`, while here `Φ` lives in the two-generator free
+   algebra `F2` and each correction must be primitive and homogeneous;
+3. his cochains are in `A^P_n`, while `AssocU4` uses the `U4` presentation.
+
+Bridging these three is the open work. The likely route is to formalise Bar-Natan §4–5 with
+`R` fixed. This is a formalisation gap, not an open mathematical question.
+
+### What is proved (`GeneralStep.lean`)
+
+- `exists_lift_expHalfTrunc`: for `d ≥ 2`, the two statements lift every associator modulo
+  `d` for `E d` to one modulo `d + 1` for `E (d + 1)`, keeping it group-like.
+- `compatible_tower_of_steps`, `rationalTower_of_steps`: the two statements for every `d ≥ 6`
+  give a **compatible** tower `Φ : ℕ → F2`, with `Φ 6 = phi5Poly` and
+  `Φ (N+1) − Φ N ∈ FF N` for `N ≥ 6`. The seed is level 6 via `assocU4_six` / `GL_six`
+  (`KZLevelSix.lean`, already on main).
+- `steps_of_exists`, `steps_of_rationalTower`: conversely, the tower gives both statements at
+  every `d ≥ 3`.
+- `rationalTower_iff_steps`, and `rationalTower_iff_class` in `pentClass` form.
+- `steps_expHalfTrunc_three`, `_four`, `_five`: both statements hold at `d = 3, 4, 5`
+  **unconditionally**, from the explicit associators modulo 4, 5 and 6. These are the first
+  `μ ≠ 0` instances of the group-level Furusho step that hold with no hypothesis.
+- `lift_all_of_lift_one`: at each degree, one lift implies all.
+- `pentagonLiftVanishes_of_class_one`: given the Furusho step at `d`, `pentClass = 0` at one
+  associator gives `PentagonLiftVanishes` at every one.
+
+This also closes the §17q open item on compatibility: in the tower built here, each level
+reduces to the previous one modulo `FF N`.
+
+### Verification
+
+- `GeneralStep.lean` compiles lean-direct (`lean -DautoImplicit=false -s 65536`) against a
+  private olean overlay, exit 0. The overlay's `ExplicitLevelFive`, `KZLevelFive`,
+  `ExplicitLevelSixAlg` and `KZLevelSix` oleans were compiled from main's sources. The result
+  is container-scoped.
+- `#print axioms` on all 11 new theorems gives `[propext, Classical.choice, Quot.sound]`.
+- Live false-checks in a scratch file outside the repo:
+  - `FurushoGroupStep (expHalfTrunc 6) 6` proved from `assocU4_six` fails with a type
+    mismatch, because the statement at `d = 6` is not obtainable from the level-6 witness;
+  - a `(2 : ℚ) = 3` control fails with unsolved goals.
+- There is no `sorry`, `axiom`, `native_decide`, `: True` or analysis import, and no
+  `lake build` was run.
+
+### What remains open
+
+- `PentagonLiftVanishes (E (d+1)) d` and `FurushoGroupStep (E (d+1)) d` for `d ≥ 6`,
+  equivalently the tower. The concrete next step is the comparison above with Bar-Natan 1997
+  §4–5 (fixed `R`, `F2` versus `A^P_3`, `U4` versus `A^P`).
+- An explicit witness modulo 7 would give `d = 6` the same way `d = 5` was obtained. This is
+  feasible in principle, but the `module` normalisation cost grows quickly with the level.
