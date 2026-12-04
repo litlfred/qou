@@ -26,6 +26,8 @@ area (the divided power `1/n!`) times a bulk in `(0, 1]`. Classically
 here), so the bulk exponent is a series of even zeta values times the power sums
 `Σ_{j≤n} j^{2k}` (Bernoulli polynomials in `n`). Leading term: `−(s²/6)·n(n+1)(2n+1)/6`.
 
+Archimedean step: T2 QOU.Transcendental.SlotSinhHornSplit.qPochSelf_exp_eq
+
 Archimedean (`ℝ`, `Real.exp`, `Real.sinh`); lives under `QOU/Transcendental/`. The ordered-field
 statements (sandwich, certified tail) are in `QOU/Core/QPochhammerHornSplit.lean`.
 -/
