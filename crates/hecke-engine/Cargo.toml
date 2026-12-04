@@ -302,6 +302,19 @@ required-features = ["mpfr"]
 # every arithmetic step at MPFR so the N=6 certification gates land at
 # ~1e-41. Batch JSON jobs on stdin/--job; engines cached per (k, cN).
 # See `src/tl_cable_mpfr.rs`.
+# Convention-D trace through the TL quotient as a width-changing sweep
+# (port of computations/probes/light_nuclei_a2_a3/hecke_tl.py, bean qou-sv7h).
+# JSON jobs on stdin; see `src/tl_sweep_mpfr.rs`.
+[[bin]]
+name = "fusion-qtrace-mpfr"
+path = "src/bin/fusion_qtrace_mpfr.rs"
+required-features = ["mpfr"]
+
+[[bin]]
+name = "tl-sweep-mpfr"
+path = "src/bin/tl_sweep_mpfr.rs"
+required-features = ["mpfr"]
+
 [[bin]]
 name = "tl-cable-mpfr"
 path = "src/bin/tl_cable_mpfr.rs"

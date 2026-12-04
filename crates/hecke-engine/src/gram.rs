@@ -25,7 +25,7 @@
 //! survives both readings, and is all this note relies on, is that there is
 //! exactly ONE null direction.
 //!
-//! **So there is no 6×6 inverse, and [`gram_inverse`] is gone.** Use
+//! **So there is no 6×6 inverse, and `gram_inverse` is gone.** Use
 //! [`gram_quotient_inverse`] — the Moore–Penrose inverse on `H_3(q)/rad` —
 //! and [`gram_radical`] for the null direction. `gram_inverse` was NOT
 //! repointed at the pseudoinverse: they differ exactly on the radical, and
@@ -306,7 +306,7 @@ fn gram_from_weights(q: f64, tr_m: &[f64; 6]) -> [[f64; 6]; 6] {
 /// Gram matrix under the CORRECT Markov trace ([`trace_weights_markov`]).
 ///
 /// SINGULAR by construction — see [`gram_radical`]. Use
-/// [`gram_quotient_inverse`] rather than [`gram_inverse`] with this.
+/// [`gram_quotient_inverse`] rather than `gram_inverse` with this.
 pub fn gram_matrix_markov(q: f64) -> [[f64; 6]; 6] {
     // Now identical to `gram_matrix`; see `trace_weights_markov`.
     gram_matrix(q)
@@ -334,7 +334,7 @@ pub fn gram_radical(q: f64) -> [f64; 6] {
 /// Inverse of the Markov trace form on the quotient `H_3(q)/rad`.
 ///
 /// The Moore–Penrose pseudoinverse of [`gram_matrix_markov`], and the honest
-/// replacement for [`gram_inverse`] under convention D: that form is singular,
+/// replacement for `gram_inverse` under convention D: that form is singular,
 /// so a 6×6 inverse does not exist and Gauss–Jordan on it either panics or
 /// inverts rounding noise.
 ///

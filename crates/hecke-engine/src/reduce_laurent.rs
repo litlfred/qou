@@ -225,7 +225,7 @@ pub fn incremental_reduce_from_state(
 /// Incremental reduce — mirror of `incremental_reduced_element_fast`
 /// from `computations/hecke_laurent_fast.py:219`.
 ///
-/// Multiplies factors one at a time (via [`LaurentHeckeElement::Mul`])
+/// Multiplies factors one at a time (via `LaurentHeckeElement::Mul`)
 /// and reduces after each step (via [`reduce_laurent_rules`]).
 /// Returns the final reduced [`LaurentHeckeElement`].
 ///

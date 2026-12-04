@@ -23,6 +23,7 @@ The unframed invariant is assembled as in F6b (J = a^n b^(Sum sg) W_k on lifted 
 Arithmetic: python-flint arb balls at ctx.prec bits (no float64); every returned value carries its error radius.
 The engine is cross-checked against F6b at k = 1, 2, 3 by computations/mtower_colour_fidelity.py.
 """
+import os
 from functools import lru_cache
 
 from flint import arb, arb_mat, ctx
@@ -177,6 +178,15 @@ def _sparse_pair(k: int, n: int, g: int):
 
 
 def qtrace(k: int, n: int, letters):
+    """Dispatch: the Rust MPFR kernel by default for n >= 4 (owner, 2026-12-03, decision card in the qou-sv7h
+    thread: "Rust by default"), else the arb path `qtrace_arb`. See `_qtrace_rust_checked` for what the
+    returned radius means on the Rust path. QOU_MTOWER_ENGINE=arb restores the arb path everywhere."""
+    if _ENGINE == "rust" and n >= _RUST_MIN_N and os.path.exists(_RUST_BIN):
+        return _qtrace_rust_checked(k, n, letters)
+    return qtrace_arb(k, n, letters)
+
+
+def qtrace_arb(k: int, n: int, letters):
     """Sum_J [J+1] tr_{M_J}(Prod_i L_i), letters = [(g, coeff_plus, coeff_minus)] meaning
     coeff_plus rho(sigma_g) + coeff_minus rho(sigma_g^-1); product taken left to right.
 
@@ -241,3 +251,78 @@ def J_hecke(word, k: int, n: int, h):
         alpha = 1 - beta
         letters.append((g, alpha * B, beta / B))
     return A ** n * qtrace(k, n, letters)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Optional Rust kernel (bean qou-sv7h). Same blocks, same letters, same column-product order as qtrace above; the
+# product runs in MPFR (crate hecke-engine, CLI fusion-qtrace-mpfr). DEFAULT for n >= 4 since 2026-12-03 (owner
+# decision card, qou-sv7h): the K = 20 gate put 240/240 Rust values inside the arb balls of qtrace_arb, max
+# deviation 0.0029 of the radius, 3.8x faster (computations/probes/binding_scale_tl_rust/
+# mtower-rust-kernel-gate.witness.json). For n = 3 the subprocess overhead makes Rust slower, so arb stays.
+#
+# What the Rust radius is. MPFR carries no error bound and the kernel uses the letters' midpoints only. The
+# returned arb ball has radius 4|v(prec) - v(2 prec)| + 2^-340 |v|: precision agreement plus the input scale
+# of the 360-bit arb letters. That is NOT a certified bound. Certification stays with arb: every
+# QOU_MTOWER_CERTIFY_EVERY-th call (default 25; 1 = every call, 0 = never) also runs qtrace_arb and raises if
+# the Rust midpoint is outside the arb ball.
+
+_RUST_BIN = os.environ.get("FUSION_QTRACE_BIN", "/tmp/qou-shared-cargo-target/release/fusion-qtrace-mpfr")
+_ENGINE = os.environ.get("QOU_MTOWER_ENGINE", "rust")
+_RUST_MIN_N = 4
+_CERTIFY_EVERY = int(os.environ.get("QOU_MTOWER_CERTIFY_EVERY", "25"))
+_calls = [0]
+_STR_DIGITS = 120        # > ctx.prec = 360 bits (~108 digits): the arb midpoints pass through unrounded
+
+
+def _s(a) -> str:
+    return a.mid().str(_STR_DIGITS, radius=False)
+
+
+def _blocks_json(k: int, n: int):
+    blocks = []
+    for J, plist in _paths(k, n).items():
+        ops = []
+        for g in range(n - 1):
+            cols = _sparse_pair(k, n, g)[J]
+            ops.append([[[r, _s(a), _s(b)] for r, a, b in col] for col in cols])
+        blocks.append({"weight": _s(qint(J + 1)), "dim": len(plist), "ops": ops})
+    return blocks
+
+
+def qtrace_rust_batch(k: int, n: int, jobs: dict, prec: int = 448) -> dict:
+    """{name: letters} -> {name: decimal string of Sum_J [J+1] tr_J(Prod letters)} via the Rust kernel."""
+    import json
+    import subprocess
+    payload = {"prec": prec, "digits": int(prec * 0.30103) - 3,
+               "groups": [{"blocks": _blocks_json(k, n),
+                           "jobs": [{"name": nm, "letters": [[g, _s(cp), _s(cm)] for g, cp, cm in lets]}
+                                    for nm, lets in jobs.items()]}]}
+    res = subprocess.run([_RUST_BIN], input=json.dumps(payload), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                         text=True)
+    if res.returncode != 0:
+        raise RuntimeError(f"fusion-qtrace-mpfr exit {res.returncode}: {res.stderr[-2000:]}")
+    return {r["name"]: r["value"] for r in json.loads(res.stdout)["results"]}
+
+
+def _qtrace_rust_checked(k: int, n: int, letters, prec: int = 448):
+    lo = qtrace_rust_batch(k, n, {"x": letters}, prec)["x"]
+    hi = qtrace_rust_batch(k, n, {"x": letters}, 2 * prec)["x"]
+    v = arb(hi)
+    rad = 4 * abs(arb(hi) - arb(lo)) + abs(v) * arb(2) ** -340
+    out = arb(v.mid(), rad.upper())
+    _calls[0] += 1
+    if _CERTIFY_EVERY and _calls[0] % _CERTIFY_EVERY == 1 % _CERTIFY_EVERY:
+        ref = qtrace_arb(k, n, letters)
+        if not ref.contains(arb(v.mid())):
+            raise RuntimeError(f"Rust qtrace outside the arb ball at k={k} n={n}: {v.mid()} vs {ref}")
+    return out
+
+
+def hecke_letters(word, k: int, h):
+    """The (g, c+, c-) letters J_hecke builds for a Hecke word, without the framing factor A^n."""
+    A, B = framing(k)
+    out = []
+    for c, d, g in word:
+        beta = -d / h
+        out.append((g, (1 - beta) * B, beta / B))
+    return out
