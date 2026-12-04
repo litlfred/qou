@@ -100,7 +100,7 @@ DECL = re.compile(
     r"^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|partial|unsafe)\s+)*"
     r"(theorem|lemma|def|abbrev|instance|structure|class|inductive|axiom|opaque)\b\s*([^\s:({\[]*)",
     re.M)
-STOP = re.compile(r"^(?:end\b|namespace\b|section\b|open\b|variable\b|set_option\b|#|attribute\b|noncomputable section)", re.M)
+STOP = re.compile(r"^(?:end\b|namespace\b|section\b|open\b|variable\b|set_option\b|#|attribute\b|noncomputable section|omit\b|include\b|unseal\b|suppress_compilation\b)", re.M)
 # Module docstring marker naming the one archimedean statement and its primitive:
 #   T1  divided-power index continuation (γ_a = x^a/Γ(a+1) from a ∈ ℕ to a ∈ ℂ; Bohr–Mollerup)
 #   T2  evaluation of an integer-index divided-power tower Σ c_n γ_n(x) at a point, with a rate
