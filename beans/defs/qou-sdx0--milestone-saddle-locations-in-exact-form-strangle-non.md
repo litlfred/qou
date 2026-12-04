@@ -1,6 +1,6 @@
 ---
 # qou-sdx0
-title: 'Milestone: saddle locations in exact form — strangle the non-exact forms'
+title: 'Milestone: exact forms everywhere — strangle non-exact saddle locations and all non-exact compute'
 status: todo
 type: milestone
 priority: high
@@ -18,3 +18,7 @@ Exact = closed form over Q, Q(zeta), rational multiples of pi, radicals, or a na
 Audit: docs/audits/2026-12-04-saddle-exactness-audit.md. Ratchet: scripts/saddle-exactness-audit.py --check (baseline scripts/saddle-exactness-baseline.json, exclusions scripts/saddle-exactness-exclusions.json; strict lean-qa row `saddle-exactness`, warn row `saddle-exactness-prose` for paper + compute). Count at introduction: lean 42 files / 89 hits, paper 8 / 8, compute 82 / 214. Drains only.
 
 Children: qou-sdx1 (5_2 saddle-offset zero), qou-sdx2 (5_2 saddle-pair collision), qou-sdx3 (nine-strand beta saddle), qou-sdx4 (lepton-bundle Nahm saddles), qou-sdx5 (exposition + compute drain). Sits beside the stability epic qou-5vkl.
+
+Widened 2026-12-04 18:59Z by the owner (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMHCkk8SU6y6hK5v4w3iqgBm), verbatim: "strangle on non0exact is not just saddles, all comptue". Second ratchet scripts/nonexact-compute-audit.py --check (strict lean-qa row `nonexact-compute`; baseline scripts/nonexact-compute-baseline.json): python 2505 files / 5810 hits, rust 88 / 1534, lean Float 2 / 12. Cluster children: qou-sdx6 (production qou-mass + hecke-engine), qou-sdx7 (typed-in literals), qou-sdx8 (root finders, fits, PSLQ), qou-sdx9 (quadrature, truncation), qou-sdx10 (mp.dps precision), qou-sdx11 (Lean Float).
+
+2026-12-04: qou-sdx2 done on PR 11456 (cos φ₀ = (3 − (5+4√2)√(8√2−11))/4, FiveTwoCollisionExact.lean).
