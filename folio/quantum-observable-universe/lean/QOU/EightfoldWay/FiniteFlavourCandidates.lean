@@ -68,4 +68,41 @@ theorem braid_level7 : sig1 7 * sig2 7 * sig1 7 = sig2 7 * sig1 7 * sig2 7 := by
 theorem central_level5 : (sig1 5 * sig2 5) ^ 3 = -1 := by decide
 theorem central_level7 : (sig1 7 * sig2 7) ^ 3 = -1 := by decide
 
+/-! ## Selection: a complex 3 among the `PSL(2,p)` forces `p = 7`
+
+For an odd prime `p`, the irreducible degrees of `PSL(2,p)` are `1, p, p + 1, p - 1` and two
+of degree `(p + ε)/2`, `ε = (-1)^((p-1)/2)`. The half-degree pair has character values
+`(-1 ± √(εp))/2`, so it is complex exactly when `p ≡ 3 (mod 4)` (standard; Fulton–Harris
+§5.2, Dornhoff Ch. 38). A 3-dimensional irrep therefore needs `(p + ε)/2 = 3` (the other
+degrees are `1` or `≥ p - 1 ≥ 4` once `p ≥ 5`), and a non-self-dual one further needs
+`p ≡ 3 (mod 4)`. The arithmetic below picks `p = 7`; level-selection inequalities are in
+PR #11360 (`DegreeFiveForcing`). -/
+
+/-- The half-degree `(p + ε)/2` with `ε = +1` if `p ≡ 1 (mod 4)`, `-1` if `p ≡ 3 (mod 4)`. -/
+def halfDegree (p : ℕ) : ℕ := if p % 4 = 1 then (p + 1) / 2 else (p - 1) / 2
+
+/-- **Complex 3 forces level 7.** Among odd `p`, the half-degree irreps have degree 3 and are
+complex (`p ≡ 3 mod 4`) exactly at `p = 7`. -/
+theorem complex_three_iff (p : ℕ) (hodd : p % 2 = 1) :
+    (halfDegree p = 3 ∧ p % 4 = 3) ↔ p = 7 := by
+  unfold halfDegree
+  constructor
+  · rintro ⟨h, h4⟩
+    rw [if_neg (by omega)] at h
+    omega
+  · rintro rfl
+    decide
+
+/-- The real case: degree-3 half-degree irreps with `p ≡ 1 (mod 4)` occur exactly at `p = 5`
+(the icosahedral 3 and 3′ of `A₅ = PSL(2,5)`). -/
+theorem real_three_iff (p : ℕ) :
+    (halfDegree p = 3 ∧ p % 4 = 1) ↔ p = 5 := by
+  unfold halfDegree
+  constructor
+  · rintro ⟨h, h4⟩
+    rw [if_pos h4] at h
+    omega
+  · rintro rfl
+    decide
+
 end QOU.EightfoldWay.FiniteFlavourCandidates
