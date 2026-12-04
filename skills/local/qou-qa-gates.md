@@ -59,6 +59,11 @@ runs every source-level Lean audit and writes one record per gate to
   ratchets: transcendental boundary, Coev routing, divided powers, base ring
   (§7c), MathlibExt namespace. Red means this tree added something across a line that only drains.
   Fix at the source; never rebaseline to grow a baseline.
+- **Diff-scoped, on every Lean commit and every PR:**
+  `python3 scripts/strangler-ratchet-diff.py` runs the same strict ratchets on
+  the tree and on the merge base and reports only what this change adds, plus
+  any baseline growth. The commit hook runs it warn-only; the merging agent runs
+  it per PR. Skill: [`strangler-guard`](strangler-guard.md).
 - **On publish:** `qa-writer.sh lean-audits` runs `--all` (32 gates: ratchets,
   vacuity and self-assumption, axioms and claims, conventions and names, and two
   that need a built library). It is declared in `qou.json` `qa.writers`, so the

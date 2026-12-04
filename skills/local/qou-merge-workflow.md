@@ -29,6 +29,14 @@ workflow WAY TOO SLOW"*). Recorded in
   copy and no recorded owner consent: name it in the merge report so the owner
   sees it, and retire the files to the bin in a follow-up. See
   [`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md).
+- **The merging agent also runs the strangler ratchets diff-scoped, as a
+  WARNING** (2026-12-04, pending the owner's card on blocking).
+  `python3 scripts/strangler-ratchet-diff.py` on the PR head names only the
+  transcendental-boundary / base-ring / MathlibExt-namespace / divided-power
+  crossings, and baseline growth, that the PR itself adds. Name each in the
+  merge report and send it back to the PR's thread; accept baseline growth only
+  with a `Strangler-admit:` line in the PR body. See
+  [`strangler-guard`](strangler-guard.md).
 - **Everything else runs after the merge, on `main`:** the Lean sweep,
   `scripts/precision-gates.sh`, `scripts/check-sidecars.sh`,
   `scripts/lint-gates.sh` (every language's linter, see below), producer re-runs,
