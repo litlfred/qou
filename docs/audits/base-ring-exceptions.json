@@ -152,6 +152,11 @@
    "pr": "#11409",
    "reason": "the witness ε = min 1 (|r₀|/B) divides by a Lipschitz bound B that is an arbitrary positive element, not a unit of a general ordered ring"
   },
+  "QOU/Core/ArchimedeanStep.lean": {
+   "field-class": 2,
+   "pr": "#11513",
+   "reason": "the real place: K is the ordered field the q-tower is realised in, and its Cut K / seqCut (QOU.Core.LawvereCut, CutLimit) are defined over an ordered field; the finite places stay over the commutative ring R"
+  },
   "QOU/Nuclear/CKMWebPortCapAndModeSum.lean": {
    "field-class": 3,
    "pr": "#11426",
