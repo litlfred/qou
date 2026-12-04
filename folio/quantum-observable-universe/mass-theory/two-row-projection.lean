@@ -11,5 +11,5 @@ Markov-trace splitting) lives in the Lake-package module
 content-pipeline validator (which requires a sibling `.lean` next to
 the `.ts`/`.md`) is satisfied; the real content is not duplicated here.
 
--- Ref: [jones1985] https://doi.org/10.2307/1971403 — two-row projection
+-- Ref: [jones1987] https://doi.org/10.2307/1971403 — two-row projection
 -/
