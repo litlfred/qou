@@ -10,7 +10,7 @@ Let $\mathfrak{S}_q$ be the :refterm[categorical action]{#categorical-action}. T
    $$
      d_\nabla \star_q F_\nabla =  \star_q J_\psi,
    $$
-   an equation between $\mathrm{End}(A)$-valued $(n-1)$-forms, where $d_\nabla$ is the covariant exterior derivative and the matter current $J_\psi \in \Omega^1(A)$ is defined by $\delta_\nabla \int_A(\psi^* \cdot D_\nabla\psi) = \int_A \mathrm{tr}_A(\delta\nabla \wedge \star_q J_\psi)$. In the abelian case it is $d \star F = \star J$, the Ampère--Maxwell law.
+   an equation between $\mathrm{End}(A)$-valued $(n-1)$-forms (it needs a term quadratic in $F_\nabla$; the [canonical action](#prop:qou-canonical-action) carries none at order two, and the first such term is in $\mathrm{tr}(\mathcal{D}_\nabla^{4})$, so this equation is for the action extended by that term), where $d_\nabla$ is the covariant exterior derivative and the matter current $J_\psi \in \Omega^1(A)$ is defined by $\delta_\nabla \int_A(\psi^* \cdot D_\nabla\psi) = \int_A \mathrm{tr}_A(\delta\nabla \wedge \star_q J_\psi)$. In the abelian case it is $d \star F = \star J$, the Ampère--Maxwell law.
 
 3. **Vary $\psi$ (matter reading)**: $\delta\mathfrak{S}_q / \delta\psi = 0$ yields the *:refterm[categorical transport equation]{#categorical-transport}*:
    $$
