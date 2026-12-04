@@ -50,7 +50,7 @@ Rank = error share × reach (how many scored rows it moves), then tractability.
 | 2 | **Asymmetry ≈ half missing; no pairing term** | dominant shapes of ΔB: composite β 176 % → 43 % once removed; light band +17 % | composite β, light binding, drip lines | `qou-o16c`, `qou-r6r0`, `qou-ymc9`, `qou-nvoq` | Wigner, Phys. Rev. 51 (1937) 106 (SU(4) supermultiplet symmetry energy); Bohr–Mottelson–Pines, Phys. Rev. 110 (1958) 936 (pairing) | medium-high: model already has isospin edge classes (like = 0.788 × pn) and an SU(4)-type Casimir is a corpus-shaped object | Derive asymmetry and pairing binding terms |
 | 3 | **No shell term; Coulomb shape for A ≥ 5** | residual −0.58 MeV per unit distance to a magic number; Q_α kinks at 82/126 | binding near closures, Q_α, Q_β steps | `qou-jn4w`, `qou-mgq3` | Mayer 1949; Haxel–Jensen–Suess 1949; Strutinsky, Nucl. Phys. A95 (1967) 420 | low-medium (needs a spin–orbit object in the strand picture) | Derive shell structure and Coulomb shape |
 | 4 | **Free-neutron Q_β = (h[2]/2)·y₃·E₀**: needs ×2.40 = y₃ ×1.76 · scale ×1.37 | 100 % of Q_β, Δ_pn, most of m_n's 486 ppm | Q_β, m_n, Δ_pn, (τ_n via phase space) | `qou-99qc` (owner call), `qou-8t9i`, `qou-1j51`, `qou-8pt8`, `qou-jm0v`, `qou-pdix`, `qou-cds1` | Jones, Ann. Math. 126 (1987) 335; Wenzl, Invent. Math. 92 (1988) 349 (Markov traces); Borodin–Bufetov arXiv:1905.04692 | low: y₃ above y_D is **excluded for every positive Markov trace** (Lean `QBetaChiralityMarkovGap`); every scale route on record misses (C9-Λ rounds 1–11, E₀ currents) | Close neutron–proton splitting and Q_β gap; Derive the E0 energy scale |
-| 5 | **g_A −1.6 % (16σ), \|V_ud\| +0.5 % (17σ)** | 100 % of those rows | g_A, V_ud, τ_n | none found | — | unknown; **unassigned lead** | none yet |
+| 5 | **g_A^{(0)} −1.6 % (16σ), \|V_ud\| +0.5 % (17σ)**: g_A^{(0)} = (5/3)[3]/[2]² and V_ud from a unitary Cayley collision weight, both on `WeakAxialAndCabibboCayleyClass`; μ_p/μ_n shares the same G and Lean `both_close_iff` shows the two rows need different G (cannot both close) | 100 % of those rows | g_A, V_ud, μ_p/μ_n, τ_n | none found | 5/3 is the static SU(6) quark-model value; lattice QCD gives g_A = 1.271(13) (Chang et al., Nature 558 (2018) 91, doi:10.1038/s41586-018-0161-8); V_ud from superallowed decays carries a ≈2.4 % inner radiative correction (Hardy–Towner, 2020 critical survey). Question to settle first: is g_A^{(0)} meant as the bare or the physical coupling, and is V_ud compared in the same radiative scheme? | unknown; **unassigned lead** | none yet (brief sent to coordinator) |
 | 6 | **m_μ +211 ppb** (μ–p identity) | 100 % of the row | m_μ, every μ-pinned witness | held by owner | — | low | none (owner hold) |
 | 7 | **Deuteron, ruled pipeline −99.7 %; Gap A exchange sign** | 100 % of the row | ²H, A ≤ 4 chains | Gap A audits | — | blocked: no word is right under both readings (Lean no-go); needs a reading ruling | none (owner call) |
 | 8 | Structural honesty (no number): GB spectral sequence stops at E3/E5/E7 not E2; convergence bounds vacuous | 0 % (but blocks "Derived" labels) | step-7/8 claims | `qou-533j`, `qou-alds` | Féray–Méliot arXiv:1001.2180 | high, needs owner consent for content edits | — |
@@ -77,8 +77,9 @@ every candidate must report so results are comparable across threads.
   magic numbers derived, not inserted.
 - **T4 (gap 4).** Any route reports y₃ and the scale separately (the product is not enough), and states which
   Markov/non-Markov functional it uses; a non-Markov functional needs a named Lean class before any row.
-- **T5 (gap 5).** First step is a corpus grep for how g_A^{(0)} and V_ud are produced and what they are
-  conditional on; no derivation before that.
+- **T5 (gap 5).** Producer `computations/probes/weak-kms-passivity-couplings-and-tau-n-probe`. First fix the
+  comparison: state whether g_A^{(0)} is bare or physical and in which scheme V_ud is compared, then report
+  both rows and μ_p/μ_n together (they share G); no change of formula before that.
 
 ## 4. What closes what
 
