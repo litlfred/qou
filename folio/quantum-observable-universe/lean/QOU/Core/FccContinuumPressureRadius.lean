@@ -1,7 +1,7 @@
 import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Real.Pi.Bounds
-import QOU.Transcendental.Nuclear.PressureRadiusGrowth
+import QOU.Core.PressureRadiusGrowth
 
 /-!
 # Continuum anchor for the pressure radius on the FCC graph

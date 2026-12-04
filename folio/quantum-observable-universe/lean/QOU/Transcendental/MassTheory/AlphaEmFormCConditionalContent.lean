@@ -8,7 +8,7 @@ import QOU.Core.AlphaEmFormCConditionalContent
 The algebraic part of this module lives in `QOU.Core.AlphaEmFormCConditionalContent` (same namespace, same
 declaration names). This file keeps what needs the real place.
 
-The real place enters through `habiroNorm_pos` (kept with it, because their statements or proofs are analytic or use it: `deltaReq`, `fixedPoint_iff_delta`, `class_iff`, `class_of_deltaReq_nonneg`, `delta_unique`, `deltaB3`, `deltaB3_summable`, `deltaB3_nonneg`, `deltaB3_one`, `FormCPinned`, `formCPinned_iff`). Every declaration whose statement and proof are algebraic lives in Core.
+The real place enters through `habiroNorm_pos` (kept with it, because their statements or proofs are analytic or use it: `restTerm`, `deltaReq`, `fixedPoint_iff_delta`, `class_iff`, `class_of_deltaReq_nonneg`, `delta_unique`, `deltaB3`, `deltaB3_summable`, `deltaB3_nonneg`, `deltaB3_one`, `FormCPinned`, `formCPinned_iff`). Every declaration whose statement and proof are algebraic lives in Core.
 
 Archimedean step: T2 habiroNorm_pos
 -/
@@ -21,6 +21,11 @@ namespace AlphaEmFormCConditionalContent
 open QOU.QInteger (qIntBal)
 open QOU.Archimedean.BringSchwingerNormalizationDerivation (habiroNorm hHecke)
 open QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger
+
+/-- The part of the fixed-point equation that does not involve `δ`. -/
+noncomputable def restTerm (q α : ℝ) : ℝ :=
+  (q * qIntBal q 9 * qIntBal q 10 + (2 * 4) / bringSurfaceArea) +
+    α * habiroNorm q * (1 - (hHecke q) ^ 2 * α)
 
 /-- The unique `δ` compatible with a given `(q, α)`. -/
 noncomputable def deltaReq (q α : ℝ) : ℝ :=

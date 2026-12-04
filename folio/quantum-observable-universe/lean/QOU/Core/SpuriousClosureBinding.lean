@@ -52,7 +52,9 @@ closure-normalisation convention that `ClosureNormalisationDefect` formalises.
 
 Ground ring `ℝ` (§7c: archimedean — `Real.log`).
 -/
-import QOU.Transcendental.MassTheory.ClosureNormalisationDefect
+import HeckeTemperleyLieb.MarkovTraceMultiplicative
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Tactic
 
 /-!
@@ -63,17 +65,7 @@ import Mathlib.Tactic
 -/
 namespace QOU.Mass.SpuriousClosureBinding
 
-open QOU.Mass.ArchimedeanTraceBridge QOU.Mass.ClosureNormalisationDefect
-
 variable {ι : Type*}
-
-/-- **The substrate loop value exceeds one.** For `q > 1`, `δ = q + q⁻¹ > 1`. `loopValue_ne_one`
-gives only `≠ 1`; the strict inequality is what pins the SIGN of the artefact below. -/
-theorem loopValue_gt_one {q : ℝ} (hq : 1 < q) : 1 < loopValue q := by
-  have hq0 : (0:ℝ) < q := lt_trans one_pos hq
-  have hinv : 0 < q⁻¹ := inv_pos.mpr hq0
-  unfold loopValue
-  linarith
 
 /-- **The correction.** The physical binding is the naively-computed one minus the closure artefact.
 Stated as the identity a consumer needs: whatever `B_naive` a trace-route computation reports for an

@@ -1,7 +1,7 @@
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic
 import QOU.Nuclear.AdjointIndexSetM3
-import QOU.Transcendental.Nuclear.FloorRemainderFromDerivedShapeFields
+import QOU.Core.FloorRemainderFromDerivedShapeFields
 
 /-!
 # QOU.QBeta.PretzelRemainderFromPtolemy — the third knot's `H_floor` inputs, from the solved Ptolemy varieties
@@ -51,18 +51,6 @@ def geoCubic (c : ℝ) : ℝ := c ^ 3 - c - 1
 /-- `c³ − c − 1 = −((−c)³ − (−c) + 1)`: the `5₂` shape cubic in `−c`. -/
 theorem geoCubic_eq_neg_fiveTwo (c : ℝ) : geoCubic c = -fiveTwoShapeCubic (-c) := by
   unfold geoCubic fiveTwoShapeCubic; ring
-
-/-- **Exactly one real root**, inherited from `fiveTwoShapeCubic_existsUnique_root`. -/
-theorem geoCubic_existsUnique_root : ∃! c : ℝ, geoCubic c = 0 := by
-  obtain ⟨θ, hθ, huniq⟩ := fiveTwoShapeCubic_existsUnique_root
-  refine ⟨-θ, ?_, ?_⟩
-  · show geoCubic (-θ) = 0
-    rw [geoCubic_eq_neg_fiveTwo, neg_neg, hθ, neg_zero]
-  · intro c hc
-    have hc' : geoCubic c = 0 := hc
-    rw [geoCubic_eq_neg_fiveTwo, neg_eq_zero] at hc'
-    have := huniq (-c) hc'
-    linarith
 
 /-- The class-0 cubic, `c³ + 4c² + 3c − 1`. -/
 def realCubic (c : ℝ) : ℝ := c ^ 3 + 4 * c ^ 2 + 3 * c - 1

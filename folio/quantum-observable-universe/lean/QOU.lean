@@ -56,7 +56,6 @@ import QOU.Core.StrongCPWritheCancellationAndStringTension
 import QOU.Core.collatz_three_forms
 import QOU.Core.collatz_contact_boundary
 import QOU.Core.WholeWordRatioBound
-import QOU.Core.WhiteheadRegulator
 import QOU.Core.UniformShuntPressure
 import QOU.Core.TwoChannelTotalBindingFloor
 import QOU.Core.TowerHeightAttack
@@ -73,9 +72,7 @@ import QOU.Core.QReebEigenphaseCompact
 import QOU.Core.PressureRadiusGrowth
 import QOU.Core.PhotonDiscussionChecks
 import QOU.Core.OhtsukiKappaDependence
-import QOU.Core.ObtuseTiling
 import QOU.Core.NucleonSplitGibbsEnergyAnalytic
-import QOU.Core.MultiplicativeIntegralCurvature
 import QOU.Core.MassiveKenyonChainReal
 import QOU.Core.MassVolDensity
 import QOU.Core.MassComparison
@@ -84,21 +81,17 @@ import QOU.Core.LadderUniformBound
 import QOU.Core.LadderFactorBound
 import QOU.Core.LadderCosClash
 import QOU.Core.InvSquareSeriesLocatedCut
-import QOU.Core.IntraOrderingInvariance
-import QOU.Core.ImQAnchorCarrier
 import QOU.Core.GrothendieckPeriodDownstreamConjectures
 import QOU.Core.GeometricDepletion
 import QOU.Core.GaugeFieldFluidDynamics
 import QOU.Core.GammaGammaIsospinChannel
 import QOU.Core.GammaGammaEscapesSingleCrossing
-import QOU.Core.FiveTwoReflectionDischarged
 import QOU.Core.FiveTwoFlattenedPentagon
 import QOU.Core.FiveTwoExtendIdentification
 import QOU.Core.FiveTwoEnvelopeWiring
 import QOU.Core.FiveTwoBranchPinnedB
 import QOU.Core.FccContinuumPressureRadius
 import QOU.Core.EnergyScaleMap
-import QOU.Core.EDMultiplierReal
 import QOU.Core.E0ReductionWordCount
 import QOU.Core.E0PlanckReading
 import QOU.Core.DiprotonSecondOrder
@@ -112,7 +105,6 @@ import QOU.Core.BondDecayRates
 import QOU.Core.BindingMassRung
 import QOU.Core.BarReflectionGridSelectionReal
 import QOU.Core.BarEvenForcesStationarity
-import QOU.Core.ArchimedeanLimitNegative
 import QOU.Core.AlphaEmT35Linchpin
 import QOU.Core.AlphaEmFormCConditionalContent
 import QOU.Core.AlphaEmDysonChain
@@ -127,7 +119,6 @@ import QOU.Core.MassComputationChainRoadmap
 import QOU.Core.LinearChainBondFactorization
 import QOU.Core.InterfaceVertexArity
 import QOU.Core.HyperrealStandardPartAndLimitBridge
-import QOU.Core.FreeEnergyReadingIsSigned
 import QOU.Core.FloorRemainderFromDerivedShapeFields
 import QOU.Core.ECatBlockDecomposition
 import QOU.Core.BondLengthSumTail

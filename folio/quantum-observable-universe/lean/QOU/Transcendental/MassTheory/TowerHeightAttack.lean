@@ -9,7 +9,7 @@ import QOU.Core.TowerHeightAttack
 The algebraic part of this module lives in `QOU.Core.TowerHeightAttack` (same namespace, same
 declaration names). This file keeps what needs the real place.
 
-The real place enters through `geomDecomp_level` (kept with it, because their statements or proofs are analytic or use it: `geomDecomp`, `geomDecomp_total`, `relation_does_not_force_closure`, `geomDecomp_relation`, `perpetual_excludes_baseline`, `GradedVolumeTowerDecomposition`, `VolumeTowerDecomposition.toGraded`). Every declaration whose statement and proof are algebraic lives in Core.
+The real place enters through `geomDecomp_level` (kept with it, because their statements or proofs are analytic or use it: `geomDecomp`, `geomDecomp_total`, `relation_does_not_force_closure`, `geomDecomp_relation`, `perpetual_excludes_baseline`, `GradedVolumeTowerDecomposition`, `VolumeTowerDecomposition.toGraded`, `csFaithful_nondividing_not_closedAbove`). Every declaration whose statement and proof are algebraic lives in Core.
 
 Archimedean step: T3 geomDecomp_level
 -/
@@ -126,5 +126,16 @@ noncomputable def VolumeTowerDecomposition.toGraded
   toVolumeTowerDecomposition := vtd
   gradedSeries := QOU.Core.GradedVolumeTowerFiltration.towerPowerSeries vtd.levelContribution
   coeff_eq := rfl
+
+/-- **Cofinal Kummer Non-Vanishing (`n ∤ m`, `m ≥ 2`) Excludes Finite-Height Closure (`qou-zynz`):**
+Even after the `qou-lx8f` restriction (`κ_n ≠ 0` only for `n ∤ χ`, e.g. `m = 6 = |χ(𝒳₅)|`),
+any `CSEvaluationFaithful` witness whose obstruction class is non-empty on `{n | ¬ (m ∣ n)}`
+cannot close above any finite height `H`. -/
+theorem csFaithful_nondividing_not_closedAbove
+    (csf : CSEvaluationFaithful) {m : ℕ} (hm : 2 ≤ m)
+    (hkummer : ∀ n : ℕ, ¬ (m ∣ n) → Nonempty (csf.ylc.obstructionClass n)) :
+    ¬ ∃ H : ℕ, QOU.Core.GradedVolumeTowerFiltration.ClosedAbove csf.vtd.levelContribution H :=
+  QOU.Core.GradedVolumeTowerFiltration.cofinal_obstruction_not_closedAbove hm
+    (fun n hnd => csf.faithful n (hkummer n hnd))
 
 end QOU.Archimedean.TowerHeight

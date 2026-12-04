@@ -1,4 +1,4 @@
-import QOU.Transcendental.Nuclear.PressureRadiusGrowth
+import QOU.Core.PressureRadiusGrowth
 
 /-!
 # A uniform shunt to ground shifts the pressure by a constant and moves nothing else
@@ -33,13 +33,6 @@ namespace QOU.Nuclear.UniformShuntPressure
 open QOU.Nuclear.PressureRadiusGrowth
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
-
-/-- Dirichlet energy plus a uniform shunt `c` to ground at every node. -/
-def shuntEnergy (w : V → V → ℝ) (c : ℝ) (x : V → ℝ) : ℝ := energy w x + c * norm2 x
-
-/-- Rayleigh quotients of the shunted network for amplitudes grounded off `S`. -/
-def shuntRayleighSet (w : V → V → ℝ) (c : ℝ) (S : Finset V) : Set ℝ :=
-  {r | ∃ x : V → ℝ, (∀ i, i ∉ S → x i = 0) ∧ x ≠ 0 ∧ r = shuntEnergy w c x / norm2 x}
 
 theorem norm2_pos {x : V → ℝ} (hx : x ≠ 0) : 0 < norm2 x := by
   obtain ⟨i, hi⟩ := Function.ne_iff.mp hx

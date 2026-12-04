@@ -9,7 +9,7 @@ import QOU.Core.OhtsukiKappaDependence
 The algebraic part of this module lives in `QOU.Core.OhtsukiKappaDependence` (same namespace, same
 declaration names). This file keeps what needs the real place.
 
-The real place enters through `kappa1_4_1_eq_sym` (kept with it, because their statements or proofs are analytic or use it: `kappa1_4_1`, `kappa2_4_1`, `kappa2_4_1_eq_sym`, `kappa_4_1_relation`, `kappa_tail_annihilated`, `kappa1_4_1_pos`, `kappa2_4_1_pos`). Every declaration whose statement and proof are algebraic lives in Core.
+The real place enters through `kappa1_4_1_eq_sym` (kept with it, because their statements or proofs are analytic or use it: `kappa1_4_1`, `kappa2_4_1`, `kappa2_4_1_eq_sym`, `kappa_4_1_relation`, `kappa_tail_annihilated`, `kappa1_4_1_pos`, `kappa2_4_1_pos`, `ohtsuki_4_1_grade_zero`). Every declaration whose statement and proof are algebraic lives in Core.
 
 Archimedean step: T2 kappa1_4_1_eq_sym
 -/
@@ -44,5 +44,18 @@ theorem kappa1_4_1_pos : 0 < kappa1_4_1 :=
 
 theorem kappa2_4_1_pos : 0 < kappa2_4_1 :=
   kappa2Sym_pos Real.pi_pos
+
+/-- **The 4₁ tower has grade `0`.** Its leading coefficient is `Vol(4₁) ≠ 0`, so
+by `grade_pos_iff_leading_vanishes` the grade cannot be positive — and grade `0`
+is exactly the "no relation" reading.
+
+This is the machinery of `DominationTowers` running on real data: the head is
+read by the grade, the (dependent, arithmetic) tail is not. -/
+theorem ohtsuki_4_1_grade_zero {κ : ℕ → ℝ} (h : κ 0 = vol_4_1) :
+    ohtsukiVal κ = 0 := by
+  have hne : κ 0 ≠ 0 := by rw [h]; exact vol_4_1_ne_zero
+  by_contra hcon
+  exact hne ((grade_pos_iff_leading_vanishes κ).mp
+    (lt_of_le_of_ne (by simp) (Ne.symm hcon)))
 
 end QOU.AlgebraicSubstrate
