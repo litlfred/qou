@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T16:11:43.010221+00:00",
-  "commitSha": "4d50044c7136d05e3cf322ac8c25f6f12cbf43c9",
+  "computedAt": "2026-12-04T16:36:20.997440+00:00",
+  "commitSha": "bddc02d468bc504781d59b1d6302800c312b7a78",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 2,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "f845c876cd3c",
-  "scriptCommitSha": "4d50044c7136d05e3cf322ac8c25f6f12cbf43c9",
+  "scriptHash": "32682079fd83",
+  "scriptCommitSha": "bddc02d468bc504781d59b1d6302800c312b7a78",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,9 +28,7 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "1.18.1",
-    "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -225,8 +223,14 @@
         "basis": "computations/binding-log-free-energy.witness.json",
         "basis_excerpt": "tower factor ruled, not derived",
         "gloss": "gamma-gamma bond V(2)^3 picked by the cheapest-passing rule, not by the binding; the tower E_0 factor is ruled, not derived; p = n in this cell, so flavour is not resolved",
-        "conjectures": [],
-        "conjecture_missing": "the ruled tower factor E_0 and the cheapest-passing choice of the bond V(2)^3"
+        "conjectures": [
+          {
+            "label": "conj:ruled-trace-deuteron-bond",
+            "md": "folio/quantum-observable-universe/observations/ruled-trace-deuteron-bond.md",
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.RuledTraceDeuteronBond",
+            "title": "The ruled-trace deuteron bond"
+          }
+        ]
       },
       "colour_fidelity_tower": {
         "status": "Conditional",
@@ -235,8 +239,14 @@
         "basis": "docs/audits/2026-11-30-mtower-colour-fidelity-production.md",
         "basis_excerpt": "adopted provisionally",
         "gloss": "derived colour-fidelity tower, adopted provisionally; conditional on the bond premise P and on the provisional measure and vacuum choices; MeV unit is a measured anchor (Q_beta(n), the CAL-2 modulus; owner B-prime 2026-12-01), so only the chart-free ratios test the tower",
-        "conjectures": [],
-        "conjecture_missing": "the bond premise P and the provisional measure, vacuum and Markov-state choices"
+        "conjectures": [
+          {
+            "label": "conj:colour-fidelity-bond-premise",
+            "md": "folio/quantum-observable-universe/observations/colour-fidelity-bond-premise.md",
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.ColourFidelityBondPremise",
+            "title": "The colour-fidelity bond premise"
+          }
+        ]
       },
       "hecke_1d_chain": {
         "status": "Unclassified",
@@ -827,8 +837,14 @@
         "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
         "basis_excerpt": "dq_dd_qou_fcc_mev",
         "gloss": "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio with 3He+3He vs t+t derived; MeV magnitude evaluated conditionally on uniform-sphere r_0^{FCC} geometry",
-        "conjectures": [],
-        "conjecture_missing": "the uniform-sphere r_0^FCC charge geometry"
+        "conjectures": [
+          {
+            "label": "conj:uniform-sphere-fcc-charge",
+            "md": "folio/quantum-observable-universe/observations/uniform-sphere-fcc-charge.md",
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge",
+            "title": "Uniform-sphere charge on the FCC cell volume"
+          }
+        ]
       },
       "dd_mirror_split_watson_fcc": {
         "status": "Conditional",
@@ -885,8 +901,20 @@
         "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
         "basis_excerpt": "be8_quasibound_resonance_width",
         "gloss": "zero-parameter Gamow-Gurney-Condon WKB width from Form-B alpha_EM(q_0) and r_0^{FCC} conditional on measured Q_alpha^{AME} input and S_{alpha alpha} = 1",
-        "conjectures": [],
-        "conjecture_missing": "the uniform-sphere r_0^FCC charge geometry and the preformation factor S_aa = 1"
+        "conjectures": [
+          {
+            "label": "conj:uniform-sphere-fcc-charge",
+            "md": "folio/quantum-observable-universe/observations/uniform-sphere-fcc-charge.md",
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge",
+            "title": "Uniform-sphere charge on the FCC cell volume"
+          },
+          {
+            "label": "conj:alpha-preformation-unity",
+            "md": "folio/quantum-observable-universe/observations/alpha-preformation-unity.md",
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity",
+            "title": "The α-cluster formation probability is one"
+          }
+        ]
       },
       "network_cycle_rank_jump": {
         "status": "Derived",
@@ -921,11 +949,7 @@
       "Unclassified": 6
     },
     "conditional_without_paper_conjecture": [
-      "ruled_trace_2h",
-      "colour_fidelity_tower",
-      "alpha_seifert",
-      "dd_mirror_split_fcc",
-      "be8_wkb_width"
+      "alpha_seifert"
     ]
   },
   "q0Anchor": "independent",

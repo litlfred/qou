@@ -326,6 +326,11 @@ CONJECTURES: dict[str, list[str]] = {
     "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
+    # Stated 2026-12-04 (thread "Test the nuclear binding conjectures"); were NOT_YET.
+    "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond"],
+    "colour_fidelity_tower": ["conj:colour-fidelity-bond-premise"],
+    "dd_mirror_split_fcc": ["conj:uniform-sphere-fcc-charge"],
+    "be8_wkb_width": ["conj:uniform-sphere-fcc-charge", "conj:alpha-preformation-unity"],
     "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
                            "conj:nine-strand-electron-anchor"],
     "q_beta_nine_strand_weyl_sinh": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
@@ -342,11 +347,7 @@ CONJECTURES: dict[str, list[str]] = {
 }
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
 NOT_YET: dict[str, str] = {
-    "ruled_trace_2h": "the ruled tower factor E_0 and the cheapest-passing choice of the bond V(2)^3",
-    "colour_fidelity_tower": "the bond premise P and the provisional measure, vacuum and Markov-state choices",
     "alpha_seifert": "the Seifert determinant ratio as the Chern-Simons Gram Jacobian",
-    "dd_mirror_split_fcc": "the uniform-sphere r_0^FCC charge geometry",
-    "be8_wkb_width": "the uniform-sphere r_0^FCC charge geometry and the preformation factor S_aa = 1",
 }
 
 
