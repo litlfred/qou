@@ -199,3 +199,21 @@ cannot be the binding scale that makes a meson much heavier than an electron. (N
 at the proton pin `F ≈ 1.02`, against a physical pion-to-electron ratio of about 273.) This agrees
 with Carl's reading that an internal chiral or binding energy is what is missing from the mass
 identity. That term is not identified here.
+
+## 7. A test that tells `4₁` from `T(2,8)` (`HiggsSelfConjugacyTest.lean`)
+
+Carl's tap (2026-12-04) keeps both Higgs readings open. Two structural tests, read with the
+linking sum and the antiparticle map of `def:antiparticle`:
+
+| Test | `4₁` `(σ₀σ₁⁻¹)²` | `T(2,8)` `σ₀⁸σ₁` | `T(2,6)` (`Z`) |
+|---|---|---|---|
+| Self-conjugate (the Higgs boson, like `Z` and `γ`, is its own antiparticle): needs `lk = 0` (`selfConjugate_linkSum_zero`) | passes (`lk = 0`; `4₁` is amphichiral) | **fails** (`lk = 4`) | **fails** (`lk = 3`) |
+| Boson by component count (`prop:fermion-boson-knot-link`, extended past `T(2,n)`) | **fails** (one component) | passes (two) | passes |
+
+So the two tests disagree, and no candidate on the table passes both
+(`no_torus_or_fig8_passes_both`). This is consistent with the 2026-11-29 wording "4₁ is the Higgs
+field, the boson is T(2,8)" only if the boson is allowed not to be its own antiparticle under
+`def:antiparticle`, and the same test then also challenges `Z = T(2,6)`. A boson word passing
+both needs two components and `lk = 0`: a necessary condition for a third candidate, not a
+proposal. S2's lead (S5 fixed points on Bring's surface, PR #11313) is a separate test, not run
+here.
