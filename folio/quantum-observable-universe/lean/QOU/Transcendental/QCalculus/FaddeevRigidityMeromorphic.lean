@@ -42,7 +42,7 @@ Ref: [leitner2026] docs/audits/2026-07-18-endowment-scope-meromorphic-wall.md §
 -/
 
 open Complex Module
-open QOU.MathlibExt.DoublyPeriodicLiouville
+open DoublyPeriodicLiouville
 
 namespace QOU.QBeta.FaddeevRigidityMeromorphic
 

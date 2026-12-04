@@ -253,13 +253,13 @@ theorem removeCorner_sum (lam : Partition) (row : ℕ)
   omega
 
 /-- Sorting a list (by any relation) preserves its sum. Backed by
-    `QOU.MathlibExt.sum_insertionSort_eq` (a candidate Mathlib
+    `MathlibExt.sum_insertionSort_eq` (a candidate Mathlib
     upstream lemma); this alias preserves the local name used by
     `removeCorner_size`. -/
 theorem sum_insertionSort_eq (xs : List ℕ) (r : ℕ → ℕ → Prop)
     [DecidableRel r] :
     (xs.insertionSort r).sum = xs.sum :=
-  QOU.MathlibExt.sum_insertionSort_eq r xs
+  MathlibExt.sum_insertionSort_eq r xs
 
 /-- Removing a corner decreases the partition size by exactly 1. -/
 theorem removeCorner_size (lam : Partition) (row : ℕ)
@@ -357,7 +357,7 @@ theorem Partition.cells_card_eq_size_proved (lam : Partition) :
           = lam.parts.getD i 0 := fun i _ => cells_row_card_eq i _
     rw [Finset.sum_congr rfl h_each]
     -- ∑ i ∈ range parts.length, parts.getD i 0 = parts.sum
-    exact (QOU.MathlibExt.sum_eq_finsetSum_getD lam.parts 0).symm
+    exact (MathlibExt.sum_eq_finsetSum_getD lam.parts 0).symm
   · -- Pairwise disjointness across rows
     intro i _ j _ hne
     exact cells_rows_disjoint_pair lam i j hne

@@ -1,8 +1,9 @@
 import Mathlib.GroupTheory.GroupAction.Quotient
 import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.GroupWithZero.Units.Basic
+import Mathlib.Tactic.LinearCombination
 import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -11,14 +12,15 @@ import Mathlib.Tactic.Ring
 /-!
 # Categorical mass at `q = 1`, and the cut-based energy-to-mass reading of the `n`–`p` cell
 
-Pure combinatorial and `[Field K]` / strict-ordered-field layer (`0` `ℝ`/`ℂ` imports, `0 sorry`)
+Pure combinatorial and `[CommRing K]` / strict-ordered-ring layer (§7c, owner ruling 2026-11-27;
+division is `Ring.inverse`, with the divisors assumed units) (`0` `ℝ`/`ℂ` imports, `0 sorry`)
 used in `docs/audits/2026-11-22-np-gap-at-q-one-unit-map.md`:
 
 * **Part A:** `FixedColouring`, `Components`, `fixedColouringEquiv`, `card_fixedColouring`,
-  `mass_at_one`, `mass_at_one_eq_of_components`, and `[Field K]` `framing_factor_at_one`.
-* **Part B (algebraic & cut-based over strict ordered fields `K`):** `e0_eq`, `cell_mass_eq_of_cut`,
+  `mass_at_one`, `mass_at_one_eq_of_components`, and `[CommRing K]` `framing_factor_at_one`.
+* **Part B (algebraic & cut-based over strict ordered commutative rings `K`):** `e0_eq`, `cell_mass_eq_of_cut`,
   `hbar_cut_bounds`, and `cell_energy_ratio_ge_of_cut` for any symbol `L : K` satisfying the
-  convexity cut `(q - 1) / q ≤ L ≤ q - 1`. The `Real.log q` instantiation lives behind
+  convexity cut `(q - 1) q⁻¹ ≤ L ≤ q - 1`. The `Real.log q` instantiation lives behind
   `QOU/Transcendental/MassTheory/CategoricalMassAtOneReal.lean`.
 * **Part C:** `onesCount`, `zerosCount`, `fixedColouringSwap`, `card_fixed_ones_eq_zeros`.
 -/
@@ -92,53 +94,73 @@ theorem mass_at_one_eq_of_components {m : ℕ} (π : Equiv.Perm (Fin n))
       = (2 : ℚ) ^ m * ((Nat.card (FixedColouring π') : ℚ) / 2 ^ m) := by
   rw [mass_at_one, mass_at_one, h]
 
-/-- Framing factor `(1 + q²)^n q^(-n-2w)` at `q = 1` equals `2^n` over any field `K`. -/
-theorem framing_factor_at_one {K : Type*} [Field K] (w : ℤ) :
-    ((1 : K) + 1 ^ 2) ^ n * (1 : K) ^ (-(n : ℤ) - 2 * w) = 2 ^ n := by
+/-- Framing factor `(1 + q²)^n q^(-n-2w)` at `q = 1` (`q` a unit) equals `2^n` over any
+commutative ring `K`. -/
+theorem framing_factor_at_one {K : Type*} [CommRing K] (w : ℤ) :
+    ((1 : K) + 1 ^ 2) ^ n * (((1 : Kˣ) ^ (-(n : ℤ) - 2 * w) : Kˣ) : K) = 2 ^ n := by
   norm_num
 
-/-! ## Part B (Algebraic & Cut-Based over `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`) -/
+/-! ## Part B (Algebraic & Cut-Based over `[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]`) -/
 
-/-- `E₀ = m c_q² ℏ_q = m / (q (q - 1))` over any field `K` (`q ≠ 0`, `q ≠ 1`). -/
-theorem e0_eq {K : Type*} [Field K] (m q : K) (hq0 : q ≠ 0) (hq1 : q - 1 ≠ 0) :
-    m * (1 / (q - 1)) ^ 2 * (1 - 1 / q) = m / (q * (q - 1)) := by
-  field_simp
+/-- `E₀ = m c_q² ℏ_q = m / (q (q - 1))` over any commutative ring `K` (`q`, `q - 1` units). -/
+theorem e0_eq {K : Type*} [CommRing K] (m q : K) (hq0 : IsUnit q) (hq1 : IsUnit (q - 1)) :
+    m * Ring.inverse (q - 1) ^ 2 * (1 - Ring.inverse q) = m * Ring.inverse (q * (q - 1)) := by
+  have e0 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq0
+  have e1 : (q - 1) * Ring.inverse (q - 1) = 1 := Ring.mul_inverse_cancel _ hq1
+  rw [Ring.mul_inverse_rev]
+  · linear_combination (-m*Ring.inverse (q - 1)*(q*Ring.inverse q*Ring.inverse (q - 1)
+      - Ring.inverse q*Ring.inverse (q - 1) - Ring.inverse q + Ring.inverse (q - 1))) * e0
+      + (q*m*Ring.inverse q^2*Ring.inverse (q - 1)) * e1
 
-/-- Dividing `2 E₀ L` by `c_q² = (1 / (q - 1))²` gives `2 m (1 - 1/q) L` over any field `K`. -/
-theorem cell_mass_eq_of_cut {K : Type*} [Field K] (m q L : K) (hq1 : q - 1 ≠ 0) :
-    (2 * (m * (1 / (q - 1)) ^ 2 * (1 - 1 / q)) * L) / (1 / (q - 1)) ^ 2
-      = 2 * m * (1 - 1 / q) * L := by
-  field_simp
+/-- Dividing `2 E₀ L` by `c_q² = ((q - 1)⁻¹)²` gives `2 m (1 - q⁻¹) L` (`q - 1` a unit). -/
+theorem cell_mass_eq_of_cut {K : Type*} [CommRing K] (m q L : K) (hq1 : IsUnit (q - 1)) :
+    (2 * (m * Ring.inverse (q - 1) ^ 2 * (1 - Ring.inverse q)) * L) *
+        Ring.inverse (Ring.inverse (q - 1) ^ 2)
+      = 2 * m * (1 - Ring.inverse q) * L := by
+  have e1 : (q - 1) * Ring.inverse (q - 1) = 1 := Ring.mul_inverse_cancel _ hq1
+  have hy : Ring.inverse (q - 1) ^ 2 * (q - 1) ^ 2 = 1 := by
+    linear_combination (Ring.inverse (q - 1) * (q - 1) + 1) * e1
+  have hinv : Ring.inverse (Ring.inverse (q - 1) ^ 2) = (q - 1) ^ 2 := by
+    have := Ring.inverse_mul_cancel_left (Ring.inverse (q - 1) ^ 2) ((q - 1) ^ 2)
+      (hq1.ringInverse.pow 2)
+    rwa [hy, mul_one] at this
+  rw [hinv]
+  linear_combination (2 * m * (1 - Ring.inverse q) * L) * (Ring.inverse (q - 1) * (q - 1) + 1) * e1
 
-/-- Over any strict ordered field `K`, if `1 ≤ q` and `0 ≤ L ≤ q - 1`, then
-`0 ≤ (1 - 1/q) * L ≤ (q - 1)²`. -/
-theorem hbar_cut_bounds {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q L : K} (hq : 1 ≤ q) (hL0 : 0 ≤ L) (hL1 : L ≤ q - 1) :
-    0 ≤ (1 - 1 / q) * L ∧ (1 - 1 / q) * L ≤ (q - 1) ^ 2 := by
+/-- In a strict ordered ring the inverse of a positive unit is positive. -/
+theorem inverse_pos_of_unit {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {x : K} (hx : 0 < x) (hu : IsUnit x) : 0 < Ring.inverse x := by
+  have e : x * Ring.inverse x = 1 := Ring.mul_inverse_cancel _ hu
+  by_contra hn; push_neg at hn; nlinarith
+
+/-- Over any strict ordered commutative ring `K`, if `1 ≤ q` (`q` a unit) and `0 ≤ L ≤ q - 1`,
+then `0 ≤ (1 - q⁻¹) * L ≤ (q - 1)²`. -/
+theorem hbar_cut_bounds {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q L : K} (hq : 1 ≤ q) (hu : IsUnit q) (hL0 : 0 ≤ L) (hL1 : L ≤ q - 1) :
+    0 ≤ (1 - Ring.inverse q) * L ∧ (1 - Ring.inverse q) * L ≤ (q - 1) ^ 2 := by
   have hq0 : 0 < q := by linarith
-  have hh0 : 0 ≤ 1 - 1 / q := by
-    rw [sub_nonneg, div_le_one hq0]; exact hq
-  have hh1 : 1 - 1 / q ≤ q - 1 := by
-    have : 1 - 1 / q = (q - 1) / q := by field_simp
-    rw [this, div_le_iff₀ hq0]
-    nlinarith
+  have hi := inverse_pos_of_unit hq0 hu
+  have e : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hu
+  have hh0 : 0 ≤ 1 - Ring.inverse q := by nlinarith
+  have hh1 : 1 - Ring.inverse q ≤ q - 1 := by nlinarith
   refine ⟨mul_nonneg hh0 hL0, ?_⟩
-  calc (1 - 1 / q) * L ≤ (q - 1) * (q - 1) :=
+  calc (1 - Ring.inverse q) * L ≤ (q - 1) * (q - 1) :=
         mul_le_mul hh1 hL1 hL0 (by linarith)
     _ = (q - 1) ^ 2 := by ring
 
-/-- Over any strict ordered field `K`, if `1 < q` and `(q - 1) / q ≤ L`, then
-`2 / q² ≤ 2 * L / (q * (q - 1))`. -/
-theorem cell_energy_ratio_ge_of_cut {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q L : K} (hq : 1 < q) (hL : (q - 1) / q ≤ L) :
-    2 / q ^ 2 ≤ 2 * L / (q * (q - 1)) := by
-  have hq0 : 0 < q := by linarith
-  have hq1 : 0 < q - 1 := by linarith
-  rw [div_le_div_iff₀ (by positivity) (by positivity)]
-  have he : 2 * (q * (q - 1)) = 2 * q ^ 2 * ((q - 1) / q) := by field_simp
-  rw [he]
-  have hq2 : 0 < 2 * q ^ 2 := by positivity
-  nlinarith [mul_le_mul_of_nonneg_left hL hq2.le]
+/-- Over any strict ordered commutative ring `K`, if `1 < q` (`q`, `q - 1` units) and
+`(q - 1) q⁻¹ ≤ L`, then `2 q⁻² ≤ 2 L (q (q - 1))⁻¹`. -/
+theorem cell_energy_ratio_ge_of_cut {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {q L : K} (hq : 1 < q) (hu : IsUnit q) (hu1 : IsUnit (q - 1))
+    (hL : (q - 1) * Ring.inverse q ≤ L) :
+    2 * Ring.inverse (q ^ 2) ≤ 2 * L * Ring.inverse (q * (q - 1)) := by
+  have ha := inverse_pos_of_unit (by linarith : (0 : K) < q) hu
+  have hb := inverse_pos_of_unit (by linarith : (0 : K) < q - 1) hu1
+  have eb : (q - 1) * Ring.inverse (q - 1) = 1 := Ring.mul_inverse_cancel _ hu1
+  rw [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  have key := mul_le_mul_of_nonneg_right hL
+    (by positivity : (0 : K) ≤ 2 * Ring.inverse q * Ring.inverse (q - 1))
+  linear_combination key - 2 * Ring.inverse q ^ 2 * eb
 
 /-! ## Part C: Weight Grading at `q = 1` -/
 

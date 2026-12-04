@@ -54,6 +54,20 @@ theorem sum_tetra_sub_pairwise {ι : Type*} (S : Finset ι) (hS : S.Nonempty) (z
   rw [Finset.mul_sum]
   exact Finset.sum_lt_sum_of_nonempty hS (fun i hi => tetra_sub_pairwise (hz i hi))
 
+private theorem slot_units {q s : ℝ} (hq : 1 < q) (hs : 0 ≤ s) (m : ℕ) :
+    IsUnit q ∧ IsUnit (1 + slotEps q m * s) := by
+  have hu : IsUnit q := isUnit_iff_ne_zero.mpr (by linarith)
+  have he := slotEps_pos hq hu m
+  exact ⟨hu, isUnit_iff_ne_zero.mpr (by positivity)⟩
+
+private theorem slotZ_pos_real {q s c : ℝ} (hq : 1 < q) (hs : 0 ≤ s) (hc : 0 < c) (m : ℕ) :
+    0 < slotZ q s c m :=
+  slotZ_pos hq (slot_units hq hs m).1 hs hc m (slot_units hq hs m).2
+
+private theorem slotZ_le_real {q s c : ℝ} (hq : 1 < q) (hs : 0 ≤ s) (hc : 0 ≤ c) (m : ℕ) :
+    slotZ q s c m ≤ c * slotEps q m :=
+  slotZ_le hq (slot_units hq hs m).1 hs hc m (slot_units hq hs m).2
+
 theorem summable_slotEps {q : ℝ} (hq : 1 < q) : Summable (slotEps q) := by
   have hq0 : 0 < q⁻¹ := inv_pos.mpr (by linarith)
   have hq1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
@@ -62,16 +76,16 @@ theorem summable_slotEps {q : ℝ} (hq : 1 < q) : Summable (slotEps q) := by
   convert hg using 1
   funext m
   unfold slotEps
-  rw [pow_succ, pow_mul]; ring
+  rw [Ring.inverse_eq_inv', pow_succ, pow_mul]; ring
 
 theorem summable_log_level {q s c k : ℝ} (hq : 1 < q) (hs : 0 ≤ s) (hc : 0 < c) (hk : 0 ≤ k) :
     Summable (fun m => Real.log (1 + k * slotZ q s c m)) := by
   refine Summable.of_nonneg_of_le (fun m => ?_) (fun m => ?_)
     ((summable_slotEps hq).mul_left (k * c))
-  · have := slotZ_pos hq hs hc m
+  · have := slotZ_pos_real hq hs hc m
     exact Real.log_nonneg (by nlinarith)
-  · have hz := slotZ_pos hq hs hc m
-    have hle := slotZ_le hq hs hc.le m
+  · have hz := slotZ_pos_real hq hs hc m
+    have hle := slotZ_le_real hq hs hc.le m
     have h1 := Real.log_le_sub_one_of_pos (show 0 < 1 + k * slotZ q s c m by positivity)
     nlinarith
 
@@ -81,8 +95,8 @@ theorem tsum_triangle_sub_pairwise {q s c : ℝ} (hq : 1 < q) (hs : 0 ≤ s) (hc
       3 * ∑' m, Real.log (1 + 2 * slotZ q s c m) := by
   rw [← tsum_mul_left]
   exact Summable.tsum_lt_tsum (i := 0)
-    (fun m => (triangle_sub_pairwise (slotZ_pos hq hs hc m)).le)
-    (triangle_sub_pairwise (slotZ_pos hq hs hc 0))
+    (fun m => (triangle_sub_pairwise (slotZ_pos_real hq hs hc m)).le)
+    (triangle_sub_pairwise (slotZ_pos_real hq hs hc 0))
     ((summable_log_level hq hs hc (by norm_num)).mul_left 2)
     ((summable_log_level hq hs hc (by norm_num)).mul_left 3)
 
@@ -92,8 +106,8 @@ theorem tsum_tetra_sub_pairwise {q s c : ℝ} (hq : 1 < q) (hs : 0 ≤ s) (hc : 
       6 * ∑' m, Real.log (1 + 2 * slotZ q s c m) := by
   rw [← tsum_mul_left]
   exact Summable.tsum_lt_tsum (i := 0)
-    (fun m => (tetra_sub_pairwise (slotZ_pos hq hs hc m)).le)
-    (tetra_sub_pairwise (slotZ_pos hq hs hc 0))
+    (fun m => (tetra_sub_pairwise (slotZ_pos_real hq hs hc m)).le)
+    (tetra_sub_pairwise (slotZ_pos_real hq hs hc 0))
     ((summable_log_level hq hs hc (by norm_num)).mul_left 3)
     ((summable_log_level hq hs hc (by norm_num)).mul_left 6)
 

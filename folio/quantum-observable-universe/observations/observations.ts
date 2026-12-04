@@ -144,6 +144,7 @@ export default chapter({
         "decay-energy-scale",
         "em-coupling-form-b-additive",
         "proton-borromean-assembly",
+        "muon-lepton-relation",
         "baryon-number-superselection",
         "ruled-trace-deuteron-bond",
         "colour-fidelity-bond-premise",
