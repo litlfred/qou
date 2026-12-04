@@ -149,3 +149,31 @@ literature gets its sign from a separate fitted constant, not from q.
 
 Remaining routes for D: a radial (surface-flatness) mechanism, as in the corpus class premise
 D = −(q₀ − 1)/4, which D5 shows does not yield a shell energy the table supports.
+
+## D7–D8. A sharp-surface nucleus supplies the l² term, but still not 126 (preregistered addendum)
+
+Probe `square_well_probe.py`. Infinite spherical square well at the production radius
+R = λ̄_π A^{1/3}, levels ħ² x_{nl}² / (2 m R²) with x_{nl} the zeros of j_l; Strutinsky as in D3
+(γ = 1.2 ħω(A), M = 2), level list recomputed per A. No D and no fitted constant: the flat bottom
+of the well is the l² term. Heavy band A > 40, detrended RMS before 10.31 MeV.
+
+| case | δE at 28, 50, 82, 126 (ħω, A = 208) | heavy RMS after | light RMS after | ²⁰⁸Pb δB |
+|---|---|---|---|---|
+| D7 square well, no l·s | +0.92, +1.21, +1.97, +1.68 | 18.70 | 17.25 | −18.3 MeV |
+| D8 square well + corpus C = −(q₀−1) | −0.13, −0.46, −0.30, **+0.70** | 11.05 | 13.12 | −2.0 MeV |
+
+P7 holds: without l·s the well closes at 2, 8, 18, 20, 34, 40, 58, 92, 132, 138 and makes both bands
+worse (scope a). P8 fails. With the corpus spin-orbit strength the surface shape does what D could
+only do by hand in D4: 28, 50 and 82 become shell minima with no orbit-orbit constant. But 126 is
+still not bound, the heavy RMS rises (10.31 → 11.05), and ²⁰⁸Pb gets 2 MeV *less* binding. This is
+the same failure as the class point in D5, reached from a different D.
+
+It is not the size of C. A diagnostic scan of the square well at A = 208 (no point chosen) gives
+δE(126) = +0.81, +0.70, +0.62, +0.81, +1.16, +1.74 ħω for C = −0.06, −0.11, −0.15, −0.20, −0.25,
+−0.30: 126 is unbound at every strength. The harmonic oscillator (D4/D5) and the sharp surface
+(D8) are the two ends of the radial shape. At the corpus C, the HO end with the class D (D5) and
+the sharp end (D8) both leave 126 unbound; only the scanned HO value D = −0.02 (D4, not adopted)
+binds it. Scope (a): this
+points to the radial profile between them (a finite surface thickness, as in a Woods–Saxon well),
+which the corpus does not yet fix; it does not exclude spin-orbit or the l² term.
+Not adopted; nothing wired.
