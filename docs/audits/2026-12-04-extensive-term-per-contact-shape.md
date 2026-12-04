@@ -98,3 +98,9 @@ because the 6-port cap still saturates per nucleon and cannot reproduce the unsa
 shape found above. W6 is a reading of the proposition, not a derivation that a bond
 draws one fundamental port rather than a strand pair; that rule is the open step.
 Nothing is wired.
+
+**Where W6's light-band overbinding sits.** Split by |N − Z|: A <= 16 is +11.8 % for
+|N − Z| <= 1 (22 rows) and +66.2 % for |N − Z| >= 2 (49 rows); 17–56 is +9.4 % / +13.7 %;
+57–150 is +7.8 % / +6.6 %; A > 150 (all |N − Z| >= 2) +5.3 %. So the +49 % is mostly the
+missing asymmetry energy in neutron- or proton-rich light nuclei (bean `qou-o16c`, PR #11229),
+on top of a uniform +5 % to +12 % overbinding.
