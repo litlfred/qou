@@ -100,6 +100,7 @@ import QOU.Transcendental.Bridges.Periods.Zeta
 import QOU.Core.CutAtlas
 import QOU.Core.ExpAtlas
 import QOU.Core.TowerProfile
+import QOU.Core.QExpAtlas
 import QOU.Transcendental.Realisation.AgreeRealisation
 import QOU.Core.GammaStep
 import QOU.Transcendental.Bridges.Gamma.GammaRat
