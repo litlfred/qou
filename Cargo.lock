@@ -834,6 +834,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "qou-constants"
+version = "0.1.0"
+
+[[package]]
 name = "qou-gg-cli"
 version = "0.1.0"
 dependencies = [
@@ -861,6 +865,7 @@ dependencies = [
 name = "qou-gg-eval"
 version = "0.1.0"
 dependencies = [
+ "qou-constants",
  "rug",
  "serde",
  "serde_json",
@@ -923,6 +928,7 @@ version = "0.1.0"
 dependencies = [
  "chrono",
  "clap",
+ "qou-constants",
  "rug",
  "serde",
  "serde_json",
