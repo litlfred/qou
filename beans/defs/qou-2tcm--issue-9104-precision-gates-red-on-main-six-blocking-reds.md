@@ -8,7 +8,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T19:00:00Z
+updated_at: 2026-12-04T18:45:00Z
 parent: qou-5vkl
 ---
 
@@ -36,3 +36,6 @@ Plan: fix each at the producer (no baseline widening, no hand-edited JSON). The 
 Work: project thread "Fix red precision gates on main", session https://claude.ai/code/session_01Qmmkt7BsFU1kJyGSrrwHB7
 
 2026-12-04 triage (thread "Fix repo hygiene beans from watch batch 1"): kept open. scripts/precision-gates.sh on main 001b11413 (qou_substrate installed) exits 1 with 4 reds: q0-anchor refill ratchet, import-time dps ratchet, reference-literal ratchet, mpf json encoder ratchet. The gates that #9302 turned green have regressed, so this is not settled.
+
+2026-12-04 (thread "Fix repo hygiene beans from watch batch 1"): Same as qou-rlqb: PR #11439.
+2026-12-04 21:30Z: PR #11439 merged (all 4 reds fixed at the producer, plus q_ilp ehrhart 'seconds' -> durationSeconds for the raw-float64 ratchet). Still red on main: 'mixed mpf/f64 -> serializer', with 3 candidates in computations/probes/shell_coulomb_attribution/ (folded_yukawa, kruppa_radius, two_strand_range) from PR #11336. Routed to that thread for a verdict (carry mpmath through, or mark float64-intentional). Close once that lands and precision-gates.sh exits 0.
