@@ -52,6 +52,8 @@ No numerical value enters. No `sorry`, no axiom, no `ℝ`.
 -- Ref: [reshetikhin-turaev1990] Commun. Math. Phys. 127 (1990) (pivotal quantum trace)
 -/
 
+noncomputable section
+
 namespace QOU.QBeta.FlavourDecayIsospinCommutator
 
 open Matrix

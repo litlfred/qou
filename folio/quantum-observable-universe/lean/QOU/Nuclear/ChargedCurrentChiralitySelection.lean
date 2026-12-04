@@ -50,6 +50,8 @@ and fields (§7c: zero `ℝ`, zero empirical literals, zero `sorry`):
 -- Ref: [kassel1995] Quantum Groups, Springer GTM 155, §III
 -/
 
+noncomputable section
+
 namespace QOU.QBeta.ChargedCurrentChiralitySelection
 
 open Matrix

@@ -52,6 +52,8 @@ side, and score `Q_β` on the γγ base `V³` with that `ε`. Beans `qou-99qc`, 
 * No numerical value enters. Generic `[Field R]` except item 3, which needs an order (§7c).
 -/
 
+noncomputable section
+
 namespace QOU.QBeta.FlavourWeightSplit
 
 open Matrix
