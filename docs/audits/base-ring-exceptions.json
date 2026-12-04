@@ -142,6 +142,12 @@
    "pr": "#11519",
    "reason": "Corollary for finite-dimensional vector spaces, which needs a field by definition; the ring statement is shift_surjective_of_isArtinian in the same file, of which this is the one-line field instance."
   },
+  "QOU/BraidsAndKnots/GammaGammaEndpointSelection.lean": {
+   "field-class": 17,
+   "field-tactic": 3,
+   "pr": "#11596",
+   "reason": "Ordered remainder after qou-gg5r 1/5 to 5/5: the 1 < q <= 23/20 vertex-chain sign table, positivity and boundary lemmas (onZeroBoundary, strictlyInterior, full-twist invariance), the ElectronNotTwoPhoton-bound neutral-pair factorisation and the master theorem stay over an ordered field (hub ruling: sign tables that need an order may stay, with a reduced count). All algebra is over a commutative ring with IsUnit q (shrink-only entry)."
+  },
   "QOU/Confinement/KIndependenceNearOne.lean": {
    "field-class": 1,
    "pr": "#11409",
