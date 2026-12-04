@@ -397,6 +397,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
 import QOU.Transcendental.MassTheory.Fig8WeightTwoPrimitive
 import QOU.Transcendental.MassTheory.Fig8PeriodConjecture
 import QOU.Transcendental.MassTheory.Fig8Shadow
+import QOU.Transcendental.MassTheory.Fig8SmallStatements
 import BraidKnotOctonion.NeumannZagierParity
 import BraidKnotOctonion.MortonFranksWilliams
 import BraidKnotOctonion.HomflySkeinReference
