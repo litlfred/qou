@@ -70,3 +70,19 @@ rational (`−1/6, −1/180, −1/2835`); numerically at N = 50, k = 20 the jet 
 The weight-two period appears only after packing all orders. Same identity at real `q`: area `hᵏ`, volume the quantum factorial.
 
 Lean env note: `Mathlib/NumberTheory/Niven.olean` was missing from the lake cache; built locally.
+
+## Gap closed: real evaluation of the slot series (Carl, 20:01Z "close derivation gaps? go")
+
+PR 11444's audit listed "Real evaluation (convergence at real `0 < p < 1`, `E(x) > 0` for `x > −q`) is not formalised".
+`QOU/Transcendental/MassTheory/SlotRealEvaluation.lean` (sorry-free):
+
+| Theorem | Statement |
+|---|---|
+| `slotRatio_le` | `r_n ≤ p^{2n+1}/(1 − p²)` |
+| `exists_ratio_lt_one` | for every `y ≥ 0` some level has `y·r_{N+1} < 1` |
+| `summable_slot` | `Σ e_n xⁿ` converges absolutely for every real `x` |
+| `one_le_slotE` | `E(x) ≥ 1` for `x ≥ 0` |
+| `slotE_sub_partial_le` | `0 ≤ E(x) − Σ_{n≤N} e_n xⁿ ≤ e_{N+1}x^{N+1}/(1 − ρ)` (the production stopping rule, about `E` itself) |
+
+Still open: `E(x) > 0` on `−q < x < 0` (needs Euler's product at real `p`). Production evaluates at `x = 1` and `x = 1/R̂_k > 0`, so the
+production domain is covered.
