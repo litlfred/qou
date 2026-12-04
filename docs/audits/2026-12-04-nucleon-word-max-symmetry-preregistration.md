@@ -105,3 +105,74 @@ bound state. Results without this filter are also reported.
   not a corpus fact and not Michel's theorem.
 - Any row in ACCURACY or the dashboard needs a compiled Lean conjecture class first
   (standing rule, 2026-12-03). None is wired by this preregistration.
+
+---
+
+## 6. RESULTS (added after measurement; §§0–5 above are as committed in `18278c7c0`, unchanged)
+
+Producer: `computations/probes/nucleon_max_symmetry/max_symmetry_probe.py`, output
+`results.json`. SnapPy 3.3.2. No rule was changed after measuring. No Q_β, CODATA, mass or
+trace value was read.
+
+### 6.1 The candidate set is tiny
+
+Arm B reaches 29,211 freely reduced words of at most 12 crossings. **Only 6 are U(1)-neutral,
+and they are exactly the powers `V^k`, k = 1…6** (`V = σ₀σ₁⁻¹`).
+
+| word | crossings | components | closure | `|Sym(L)|` in `Γ_μ` | `|Γ_μ|` | isometries of complement |
+|---|---|---|---|---|---|---|
+| `V` | 2 | 1 | unknot (not hyperbolic) | 4 (literature: unknot is invertible and amphicheiral) | 4 | — |
+| `V²` | 4 | 1 | figure-eight knot | 4 | 4 | D4 (8) |
+| **`V³`** | **6** | **3** | **Borromean rings 6³₂ = L6a4** | **48** | **96** | Z/2 × octahedral (48) |
+| `V⁴` | 8 | 1 | hyperbolic knot, vol 12.3509 | 4 | 4 | D8 (16) |
+| `V⁵` | 10 | 1 | hyperbolic knot, vol 17.0857 | 4 | 4 | D10 (20) |
+| `V⁶` | 12 | 3 | L12a1882, vol 21.6316 | 12 | 96 | D12 (24) |
+
+Check: every link symmetry SnapPy finds acts on every cusp by a diagonal `±1` matrix, so the
+map to `Γ_μ` is well defined (orientation of `S³` = determinant, component orientation =
+longitude sign, colour = cusp permutation).
+
+### 6.2 Rule S: decided, and it picks `V³`
+
+Primary filter (3 components, non-split): `{V³, V⁶}`. **Rule S picks `V³` uniquely**,
+`|Sym| = 48` against 12. The tie rule was not needed. Without the filter `V³` still has the
+largest `|Sym|` (48 against 4); normalised by `|Γ_μ|` the four knots tie at 1 and `V³` is at
+1/2, so the filter matters for the normalised variant only.
+
+**Prediction 2 was right about the class and wrong about the order.** I predicted the full
+`Γ₃` (96). The measured group is index 2. The missing half is fixed by one sign rule,
+measured on all 48 elements: **`ε₁ε₂ε₃ = sgn(π)`** (product of component orientations equals
+the sign of the colour permutation), with mirror image free. So all six colour permutations
+occur (intrinsic symmetry group `S₃`, as in Cantarella et al.), but an odd colour permutation
+must come with an odd number of orientation reversals. This is the sign behaviour of Milnor's
+`μ̄(123)`, which is consistent with `docs/audits/2026-08-29-colour-antisymmetry-from-milnor-mu-bar.md`.
+That identification is a reading, not checked here.
+
+### 6.3 The five census letters, and Q_β
+
+- **Prediction 1 holds.** No quark or gluon letter is in the neutral set, so no rule on it can
+  select them. The selected word is the bare core `V³`, which the γγ ruling already gave.
+  Rule S **adds nothing** to the γγ result at this crossing bound; the neutral set was already
+  a single 3-component class up to `V⁶`.
+- **Prediction 4 holds.** `V³` carries no flavour letter, so the proton and neutron words are
+  the same word, `Δ = n − p = 0`, and `Q_β = |ε(Δ)|·E₀ = 0`: −100 % against CODATA. Reported,
+  not tuned. Maximal symmetry is flavour-blind: any proton/neutron difference has to break
+  the colour `S₃`, which is exactly the symmetry Rule S maximises.
+
+### 6.4 Labels and Lean
+
+- `Sym` orders: **Derived** in the computational sense (SnapPy isometry search on a
+  hyperbolic structure; floating-point, not a verified certificate).
+- "`V³` is the nucleon because it is maximally symmetric": **Reading**, resting on (H-max).
+  Michel's theorem does not apply to a discrete set of words (§1).
+- **No Lean added, no row wired.** The outcome gives `Q_β = 0`, so there is no Conditional
+  row to back with a class. The census-letter exclusion already rests on sorry-free Lean
+  (`gammaGamma_length_even`, `writhe_eq_zero_of_neutral`).
+
+### 6.5 Verdict
+
+Negative for the gap. The largest-symmetry rule is decided and census-free, but on the
+γγ-admissible set it returns `V³` alone, which drops the five census letters instead of
+replacing them, and gives `Q_β = 0`. Flavour (p vs n) cannot come from a symmetry-maximising
+rule; it needs a rule that breaks colour `S₃` down to the `S₂` of uud/udd. Bean `qou-99qc`
+stays open.
