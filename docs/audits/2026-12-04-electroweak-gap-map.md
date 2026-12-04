@@ -253,3 +253,25 @@ Result: 13 distinct Jones classes. The only symmetric one is the **two-component
 **no non-trivial three-strand boson word with at most 7 crossings passes both tests**. A candidate
 needs four or more strands or eight or more crossings, or one of the two tests has to give.
 Neither `4₁` nor `T(2,8)` is dropped.
+
+### 7b. S2's `S₅`-equivariance test on the Higgs readings (`HiggsS5EquivarianceTest.lean`)
+
+Read literally (the fibre embeds in `Σ₄` and its monodromy extends to `g ∈ S₅`):
+- `T(2,8)`: the Milnor fibre `z² + w⁸ = 1` has monodromy of order 8; every element of `S₅` has
+  order dividing 60 (`perm_five_order_dvd_sixty`), so none has order 8 (`no_order_eight_in_S5`).
+  **Excluded.**
+- `4₁`: fibred, genus one, monodromy `!![2,1;1,1]` on `H₁` (Rolfsen §10.I), which has infinite
+  order (`fig8_monodromy_infinite`). A restriction of a finite-order automorphism has finite order.
+  **Excluded.**
+
+The test excludes both readings, so it does not discriminate. With S2's result (only the electron
+survives) it says the literal `S₅` reading does not apply to bosons. Both readings stay open.
+
+### 6a. Does the colour factor separate the lepton–boson pairs? (ask from "Narrow the mass tower's unknowns")
+
+No. `W` (`σ₀⁴`) and `μ` (`σ₀⁴σ₁⁻¹`), `Z` (`σ₀⁶`) and `τ` (`σ₀⁶σ₁⁻¹`) have no quark strands: leptons
+and electroweak bosons are colour singlets, `𝟙 ⊠ V` on every strand. So the colour factor is `1`
+on all four and each pair still coincides. Colour content fixes only coincidences that involve a
+quark (the meson and the electron). The lepton–boson pairs need a different datum on the weak
+slot, for example the boson strand reading the adjoint `V ⊗ V*` of the weak factor rather than
+`V`. That is not formalised here.

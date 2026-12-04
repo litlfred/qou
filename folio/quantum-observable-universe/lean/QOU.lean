@@ -272,6 +272,7 @@ import QOU.StandardModel.LeptonNumberBraidLevel
 import QOU.StandardModel.TwistChargeAnomalyReduction
 import QOU.StandardModel.ColourContentMesonProbe
 import QOU.StandardModel.HiggsSelfConjugacyTest
+import QOU.StandardModel.HiggsS5EquivarianceTest
 -- The p/n same-Y test falsifies only an INJECTIVE writhe->Y map, not every
 -- function of the writhe (Y = w^2/4 reproduces both rows). Independence needs
 -- the converse pattern: equal writhe, different Y.
