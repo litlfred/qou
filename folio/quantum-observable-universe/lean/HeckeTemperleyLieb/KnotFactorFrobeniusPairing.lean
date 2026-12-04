@@ -42,7 +42,7 @@ open QOU.MathlibExt QOU.Hecke.KnotFactor
 /-- **Knot-factor Frobenius pairing on a `K`-algebra `A`.**  A cyclic linear
     trace `markovTrace`, a pairing trace `pairingTrace`, and a central element
     `knotFactor` with `markovTrace x = pairingTrace (x · knotFactor)`. -/
-class KnotFactorFrobeniusPairing (K : Type*) [Field K] (A : Type*) [Ring A]
+class KnotFactorFrobeniusPairing (K : Type*) [CommRing K] (A : Type*) [Ring A]
     [Algebra K A] where
   /-- The Markov trace, as a linear functional. -/
   markovTrace : A →ₗ[K] K
@@ -59,7 +59,7 @@ class KnotFactorFrobeniusPairing (K : Type*) [Field K] (A : Type*) [Ring A]
   factorisation_holds : ∀ x : A, markovTrace x = pairingTrace (x * knotFactor)
 
 /-- The factorisation, read off an instance. -/
-theorem markov_trace_factors {K : Type*} [Field K] {A : Type*} [Ring A] [Algebra K A]
+theorem markov_trace_factors {K : Type*} [CommRing K] {A : Type*} [Ring A] [Algebra K A]
     [inst : KnotFactorFrobeniusPairing K A] (x : A) :
     inst.markovTrace x = inst.pairingTrace (x * inst.knotFactor) :=
   inst.factorisation_holds x
