@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Field.Basic
 import QOU.FluidDynamics.q_ns_spin_chain
 import QOU.FluidDynamics.q_ns_lagrange_square
 import QOU.FluidDynamics.q_ns_triad_eigen_signs
