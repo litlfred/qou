@@ -197,18 +197,6 @@
   "MathlibExt/LieValuedForms.lean": [
    "QOU.Mathlib.LieValuedForms"
   ],
-  "MathlibExt/LinkDiagramClosure.lean": [
-   "QOU.MathlibExt.PL.Diagram"
-  ],
-  "MathlibExt/LinkDiagramCode.lean": [
-   "QOU.MathlibExt.PL.Diagram"
-  ],
-  "MathlibExt/LinkDiagramSl2.lean": [
-   "QOU.MathlibExt.PL.Diagram"
-  ],
-  "MathlibExt/LinkDiagramStateSum.lean": [
-   "QOU.MathlibExt.PL.Diagram"
-  ],
   "MathlibExt/LittlewoodRichardson.lean": [
    "QOU.Mathlib"
   ],
