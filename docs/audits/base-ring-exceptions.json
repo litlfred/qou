@@ -34,56 +34,56 @@
   },
   "HeckeTemperleyLieb/TLBraidedModular.lean": {
    "field-class": 1,
-   "pr": "#TBD",
+   "pr": "#11601",
    "reason": "at a primitive root of unity the q-integers [m] are nonzero, and nonzero implies invertible (needed for the Jones–Wenzl projectors) only over a field; the braid-derived S-matrix equals S via the vacuum and cable rows; S-matrix nondegeneracy itself is over a domain"
   },
   "HeckeTemperleyLieb/TLCableLoop.lean": {
    "field-class": 1,
-   "pr": "#TBD",
+   "pr": "#11601",
    "reason": "at a primitive root of unity the q-integers [m] are nonzero, and nonzero implies invertible (needed for the Jones–Wenzl projectors) only over a field; the cable recursion and cable_trace are over a commutative ring with A and [k] units"
   },
   "HeckeTemperleyLieb/TLGaussSumModulus.lean": {
    "field-class": 1,
-   "pr": "#TBD",
+   "pr": "#11601",
    "reason": "upstream-bound: level_functional_equation_and_modulus uses braid_modular_relation of TLBraidedModular, which is field-bound at a primitive root of unity; the Gauss-sum identity itself is over a commutative ring"
   },
   "HeckeTemperleyLieb/TLHopfLinkRow.lean": {
    "field-class": 1,
-   "pr": "#TBD",
+   "pr": "#11601",
    "reason": "at a primitive root of unity the q-integers [m] are nonzero, and nonzero implies invertible (needed for the Jones–Wenzl projectors) only over a field; the Hopf trace and e·p·e identity are over a commutative ring with A and [k] units"
   },
   "HeckeTemperleyLieb/TLSlideIso.lean": {
    "field-class": 1,
    "field-tactic": 4,
-   "pr": "#TBD",
+   "pr": "#11601",
    "reason": "semisimplification chain (bean hkmt): slide isomorphisms on capEmb/tens of TLCupCapCorner and TLQuotientTensor, field-bound exceptions (#11438); only δ a unit is used here, so it moves with that chain"
   },
   "HeckeTemperleyLieb/TLSpinChainMarkovTrace.lean": {
    "field-class": 1,
    "field-tactic": 8,
-   "pr": "#TBD",
+   "pr": "#11601",
    "reason": "the vacuum row from the spin-chain Markov trace is field-bound at a primitive root of unity (as TLVacuumRowFromJonesWenzl); the U_q(sl₂) spin-chain representation itself is restatable with q a unit (follow-up)"
   },
   "HeckeTemperleyLieb/TLTensorCorner.lean": {
    "field-class": 1,
    "field-tactic": 4,
-   "pr": "#TBD",
+   "pr": "#11601",
    "reason": "semisimplification chain (bean hkmt): tensor corners on capEmb/MvN of TLCupCapCorner and TLQuotientTensor, field-bound exceptions (#11438); only δ a unit is used here, so it moves with that chain"
   },
   "HeckeTemperleyLieb/TLVacuumRowFromJonesWenzl.lean": {
    "field-class": 1,
-   "pr": "#TBD",
+   "pr": "#11601",
    "reason": "at a primitive root of unity the q-integers [m] are nonzero, and nonzero implies invertible (needed for the Jones–Wenzl projectors) only over a field; ring form vacuum_row_eq_sMatrix_of_isUnit is over a commutative ring"
   },
   "HeckeTemperleyLieb/TLZigzag.lean": {
    "field-class": 1,
    "field-tactic": 7,
-   "pr": "#TBD",
+   "pr": "#11601",
    "reason": "semisimplification chain (bean hkmt): mvn_slide builds on MvN and capEmb of TLCupCapCorner and TLQuotientBraiding, which are field-bound exceptions (#11438); only δ a unit is used here, so it moves with that chain"
   },
   "HeckeTemperleyLieb/TemperleyLiebMarkovNondegenerate.lean": {
    "field-class": 2,
-   "pr": "#TBD",
+   "pr": "#11601",
    "reason": "Markov-trace nondegeneracy of TL_{n+1}(δ) is an iff with [k] ≠ 0, whose converse needs nonzero ⇒ unit, i.e. a field; the ring forms jw_spec_of_isUnit, tau_jw_of_isUnit, inclIter and tau_inclIter_mul are over a commutative ring"
   },
   "MathlibExt/Electrical/Exhaustion.lean": {
