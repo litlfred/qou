@@ -27,6 +27,48 @@ KMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 12
 MMAX = int(sys.argv[2]) if len(sys.argv) > 2 else 4
 
 
+def char_table_proj(q, mmax):
+    """Bp[(li, a, b, c, m0, m1)] = chi_li(V0^a V3^b V6^c Bd0^m0 Bd1^m1) from the exact bond cubic
+    (B - 1)(B + q^2)(B + q^-2) = 0: Bd^m = sum_j lam_j^m P_j, so the table is 9 terms per entry,
+    sum_{j,l} lam_j^m0 lam_l^m1 tr(L P_j Q_l). Same table as F.char_table_arb, no matrix powers in m."""
+    N, D = int(q.p), int(q.q)
+    qa = arb(N) / arb(D)
+    lams = [arb(1), -qa * qa, -1 / (qa * qa)]
+    out = {}
+    for li in range(5):
+        def wm(word):
+            return arb_mat(F.word_matrix(9, li, word, N, D)) / (arb(N) * arb(D)) ** len(word)
+        V = [wm(B.Vw(g)) for g in (0, 3, 6)]
+        Bd = [wm(B.bondw(i)) for i in (0, 1)]
+        d = V[0].nrows()
+        I = arb_mat(d, d)
+        for i in range(d):
+            I[i, i] = 1
+        def pw(M, e):
+            R = I
+            for _ in range(e):
+                R = R * M
+            return R
+        def projs(Bm):
+            res = []
+            for j, lj in enumerate(lams):
+                P = I; den = arb(1)
+                for l2, ll in enumerate(lams):
+                    if l2 != j:
+                        P = P * (Bm - I * ll); den *= (lj - ll)
+                res.append(P / den)
+            return res
+        P0, P1 = projs(Bd[0]), projs(Bd[1])
+        pows = [[l_ ** m for m in range(mmax + 1)] for l_ in lams]
+        for a, b, c in product(range(3), repeat=3):
+            L = pw(V[0], a) * pw(V[1], b) * pw(V[2], c)
+            cf = [[(L * P0[j] * P1[l]).trace() for l in range(3)] for j in range(3)]
+            for m0 in range(1, mmax + 1):
+                for m1 in range(1, mmax + 1):
+                    out[(li, a, b, c, m0, m1)] = sum((pows[j][m0] * (cf[j][0] + cf[j][1] * pows[1][m1] + cf[j][2] * pows[2][m1]) for j in range(3)), arb(0))
+    return out
+
+
 def main() -> int:
     t0 = time.time()
     Q0 = B.Q0
@@ -60,7 +102,7 @@ def main() -> int:
     v7 = vec(7)
     for i, val in enumerate((A, Bc, C)):
         assert (sum((U[i][p] * v7[p] for p in range(3)), arb(0)) - val).contains(0)
-    Bp = F.char_table_arb(Q0, MMAX)
+    Bp = char_table_proj(Q0, MMAX) if os.environ.get("QILP_CHAR", "proj") == "proj" else F.char_table_arb(Q0, MMAX)
     t1 = time.time()
     # strand-2 data, sorted by angle
     k2s = []
