@@ -46,4 +46,14 @@ theorem riemannZeta_zero_from_roots_of_unity (N : ℕ) (ζ : ℂ) (hN : 0 < N)
   rw [distributionRelation_zero ℂ N ζ hN hζ, riemannZeta_zero]
   simp
 
+/-- **`ζ(−k)` from roots of unity, every `k`.** For any `N > 0` and primitive `N`-th root of unity
+`ζ ∈ ℂ`, `(N^{k+1} − 1) · riemannZeta (−k) = Σ_{a=1}^{N−1} Li_{−k}(ζ^a)`, a finite sum of values
+of the rational function `Li_{−k}(z) = z A_k(z)/(1 − z)^{k+1}`. The proof is the Bost–Connes
+orthogonality (`distributionRelation`); no analytic continuation enters on the right. -/
+theorem riemannZeta_neg_nat_from_roots_of_unity (k N : ℕ) (ζ : ℂ) (hN : 0 < N)
+    (hζ : IsPrimitiveRoot ζ N) :
+    ((N : ℂ) ^ (k + 1) - 1) * riemannZeta (-k) =
+      ∑ a ∈ Finset.Ico 1 N, negPolylogValue ℂ k (ζ ^ a) := by
+  rw [distributionRelation ℂ k N ζ hN hζ, riemannZeta_neg_nat_eq_bernoulli]
+
 end QOU.Transcendental.Zeta.NegativeIntegerAlgebraic
