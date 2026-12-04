@@ -2697,4 +2697,5 @@ import QOU.Transcendental.FluidDynamics.LogMeanChainRule
 import QOU.MassTheory.ReceiverUnitCount
 import QOU.MassTheory.ReceiverUnitClusterBound
 import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
+import QOU.Transcendental.MassTheory.FigureEightVolumeCDT
 import QOU.Audit.ConjectureAuditChunkC
