@@ -27,6 +27,8 @@ The volume per level in the `h`-variable: `log(sin(jh)/(j sin h)) = Σ_{n≥1} c
 with `cₙ = −ζ(2n)/(n π^{2n}) ∈ ℚ` (`−1/6, −1/180, −1/2835, …`) — rational at every order
 (classical; checked numerically in the audit, not formalised here).
 
+Archimedean step: T2 QOU.Transcendental.HornRepackReal.prod_two_sin_eq
+
 Archimedean (`ℝ`); lives under `QOU/Transcendental/`.
 
 -- Ref: [niven1956] I. Niven, *Irrational Numbers*, Cor. 3.12 (via Mathlib `Mathlib.NumberTheory.Niven`).

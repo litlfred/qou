@@ -23,6 +23,8 @@ certified tail `QOU.Core.QPochhammerHornSplit.slot_tail_le`:
 
 Open: `E(x) > 0` on `−q < x < 0` (needs Euler's product at real `p`, a limit statement).
 
+Archimedean step: T2 QOU.Transcendental.SlotRealEvaluation.summable_slot
+
 Archimedean (`ℝ`, `tsum`); lives under `QOU/Transcendental/`.
 -/
 
