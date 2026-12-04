@@ -1,0 +1,48 @@
+# Preregistration: shell and Coulomb attribution of the production binding residual
+
+Written 2026-12-04 before any run of `shell_coulomb_attribution_probe.py`.
+Bean `qou-jn4w`, issue #11258. Diagnostic plus two derivation tests. Nothing is wired.
+
+Residual r = B_pred − B_AME on `mass-table-comprehensive.witness.json` (production, corpus
+Coulomb since PR #11205). AME2020 values are comparison only; they enter no derived term.
+
+## D1. Detrend (diagnostic)
+Least-squares fit of r on the smooth shapes {A, A^(2/3), (N−Z)²/A, Z(Z−1)/A^(1/3)} for A ≥ 16.
+The fit is a measurement of what is missing, not a term. Report the detrended residual r̃,
+its RMS, and r̃ binned by distance of Z and of N to the nearest magic number
+{2, 8, 20, 28, 50, 82, 126}.
+
+Prediction P1: r̃ is most negative (underbound) at magic Z and magic N, and the Z-binned and
+N-binned profiles have the same sign pattern. Pass if mean r̃ at distance 0 is below mean r̃ at
+distance ≥ 4 for both Z and N.
+
+## D2. Coulomb exchange (derivation, no free parameter)
+Hartree–Fock exchange of a uniform proton Fermi gas in a sphere of radius R (Bethe–Bacher 1936,
+§ Coulomb energy; Slater 1951): E_ex = −(3/4)(3/(2π))^(2/3) Z^(4/3) e²/R. Exact coefficient
+checked symbolically. The derived direct+exchange Coulomb is (3/5)Z² e²/R − 0.4582 Z^(4/3) e²/R,
+against production (3/5)Z(Z−1) e²/R, same R = λ̄_π A^(1/3).
+
+Prediction P2: the change at ²⁰⁸Pb is between −10 and −3 MeV of Coulomb (more binding), and the
+change in mean |error| over all nuclides is below 0.5 percentage points. Coulomb shape is not
+where the 29.7 % sits.
+
+## D3. Harmonic-oscillator shell correction (derivation, Strutinsky smoothing)
+Levels e = N + 3/2 (units ħω), degeneracy (N+1)(N+2). ħω from the corpus radius:
+ħω = (5/4)(3/2)^(1/3) ħ²/(m r₀²) A^(−1/3), r₀ = λ̄_π (leading order, closed shells; Bohr–Mottelson
+vol. I §2-4). Shell correction δE = Σ e_i − Ẽ with Strutinsky Gaussian smoothing,
+curvature order M = 2, width γ = 1.2 ħω (Brack et al. 1972 plateau value), checked for plateau at
+γ ∈ {1.0, 1.2, 1.4}. δB = −(δE_Z + δE_N).
+
+Prediction P3: pure HO closes at 2, 8, 20, 40, 70, 112, so δB improves (lowers RMS of r̃ when
+added at coefficient 1) for A ≤ 40 and does not improve it for A > 40.
+
+## D4. HO plus framing spin-orbit band (Reading)
+Levels e = N + 3/2 + D l(l+1) + C·(l·s), with the shape 2l+1 derived (framing probe) and the
+strength C, D not derived. Run the band C ∈ {−0.06, −0.10434 (= −ln q₀), −0.15, −0.195},
+D ∈ {0, −0.02}. Report the RMS change of r̃ at coefficient 1 for every point; no point is chosen.
+
+Prediction P4: every point in the band lowers the RMS of r̃ for A > 40 (shell structure is real
+and the spin-orbit shape carries it), with the size of the gain depending on C. If any band point
+raises it, the claim "the band captures the heavy shell residual" fails.
+
+Pass/fail of each prediction is reported as measured.
