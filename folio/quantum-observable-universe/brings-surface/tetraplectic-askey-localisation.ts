@@ -27,6 +27,7 @@ export default conjecture({
     "conjectural-framing",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: NOT-A-CONJECTURE (framing, self-declared). Hermite profiles near a non-degenerate quadratic minimum and Bessel profiles near a radial singularity are generic for any smooth potential, so \"aligned with the Askey scheme specifically\" has no content beyond that unless the λ-index is matched to the Askey parameters, which is not stated.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "status",
       date: "2026-08-24",

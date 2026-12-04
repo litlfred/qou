@@ -18,7 +18,7 @@ import pytest
 
 import qou_substrate
 
-MODULES = ["codata", "constants", "divided_power", "divided_powers", "precision", "witness"]
+MODULES = ["codata", "constants", "divided_power", "divided_powers", "library", "precision", "witness"]
 PYPROJECT = Path(__file__).resolve().parent.parent / "pyproject.toml"
 
 
@@ -34,15 +34,28 @@ def _top_level_names(body: list[ast.stmt], out: list[str]) -> None:
             out.append(node.target.id)
         elif isinstance(node, (ast.If, ast.Try)):
             _top_level_names(node.body, out)
-            _top_level_names(getattr(node, "orelse", []), out)
+            _top_level_names(getattr(node, "orelse", []) or [], out)
             for handler in getattr(node, "handlers", []):
                 _top_level_names(handler.body, out)
             _top_level_names(getattr(node, "finalbody", []), out)
 
 
+def _source_files(module) -> list[Path]:
+    """The module's file, plus the private ``_<name>_*.py`` modules it re-exports.
+
+    ``constants`` and ``witness`` are facades over private sibling modules
+    (#11252, PR 4b); their public names must still be listed in the facade's
+    ``__all__``.
+    """
+    path = Path(module.__file__)
+    stem = module.__name__.rsplit(".", 1)[-1]
+    return [path, *sorted(path.parent.glob(f"_{stem}_*.py"))]
+
+
 def _public_defined(module) -> set[str]:
     names: list[str] = []
-    _top_level_names(ast.parse(Path(module.__file__).read_text(encoding="utf-8")).body, names)
+    for path in _source_files(module):
+        _top_level_names(ast.parse(path.read_text(encoding="utf-8")).body, names)
     return {
         n for n in names
         if not n.startswith("_") and n in vars(module) and not inspect.ismodule(vars(module)[n])

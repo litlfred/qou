@@ -27,7 +27,7 @@ A quantity is ROUTED when a declaration names it together with the cut layer
 a located cut from an explicit tail bound, a finite-resolution statement, or a
 named [Coev] conjecture about it. A statement through `Cut.ofPoint` routes
 nothing (the point cut of any real is located with no rate). Example drain:
-QOU/Transcendental/Core/ClausenLocatedCut.lean (`Cl_2` by the rate 2/(n+1)). Theorems are not counted one by one: a tsum
+QOU/Transcendental/Core/InvSquareSeriesLocatedCut.lean (`Cl_2`, `LiTwo`, `catalanG` by the rate 2/(n+1)). Theorems are not counted one by one: a tsum
 identity or a tail bound is about a quantity, and it is routed when the
 quantity is. Comments, docstrings and strings are stripped before matching.
 
