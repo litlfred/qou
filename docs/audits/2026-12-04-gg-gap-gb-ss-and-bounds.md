@@ -121,7 +121,13 @@ So no ladder exists to put a tail bound on. Nothing was wired.
 ## What remains open
 
 - `n ≥ 5` pages. Also the `d_{2(n−1)}` pattern, which is a guess from `n = 2, 3, 4`.
-- A Lean formalisation of the `n = 3, 4` forcing.
+- ~~A Lean formalisation of the `n = 3, 4` forcing.~~ `n = 3`, degree-one row: done (2026-12-04 evening,
+  `QOU/BraidsAndKnots/LengthSpectralSequenceH3.lean`, theorem `h3_degree_one_row`, no sorry, standard axioms).
+  It proves `E₁^{*,1} = ⟨L⟩ ⊕ ⟨δ⟩` (`δ(T₁) = δ(T₂) = T_{w₀}`), `L ∈ Z₂ \ Z₃` with obstruction `h² + 4 = [2]_q²`,
+  `δ ∈ Z₄ \ Z₅` with obstruction `2(h² + 3)(h² + 4) = 2[3]_q[2]_q²`, and that neither class is a boundary.
+  New: at `[3]_q = 0` the class `δ` survives to `E₅`. `lengthClass_dies_any_n` proves that `d₂` kills the length
+  class for every `n`. Certificates: `computations/probes/gb_spectral_sequence_h3_lean_certificates.py`.
+  Still open: the `n = 4` row in Lean (`d₂` rank 3, `d₆`), and the degree-2 row at `n = 3`.
 - `E₁^{*,2}` at `n = 4` over `ℚ` is exact only through the forcing argument. A direct rational rank was
   not computed.
 - Kerov coherence for all `k` in Lean (the Young graph with hook lengths).
