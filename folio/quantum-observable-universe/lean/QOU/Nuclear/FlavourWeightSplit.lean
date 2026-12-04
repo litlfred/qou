@@ -57,6 +57,8 @@ weight space / line `0`; under the ruling that space is the **neutron** and line
 so the physical `m_n − m_p` is `−ε_flavour(V³) > 0` and `β⁻` is the positive crossing.
 -/
 
+noncomputable section
+
 namespace QOU.QBeta.FlavourWeightSplit
 
 open Matrix

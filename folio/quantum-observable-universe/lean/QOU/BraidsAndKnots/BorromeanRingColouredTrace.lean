@@ -55,6 +55,8 @@ the Reshetikhin–Turaev normalisation with quantum dimension `[2]_q` on each co
 No numerical value enters. Generic `[Field R]`.
 -/
 
+noncomputable section
+
 namespace QOU.BraidsAndKnots.BorromeanRingColouredTrace
 
 open Matrix

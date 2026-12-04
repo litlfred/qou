@@ -44,6 +44,8 @@ commutative rings and fields (§7c, zero `ℝ`, zero empirical literals, zero `s
 -- Ref: [kassel1995] Quantum Groups, Springer GTM 155, §III (Sweedler 4-dimensional Hopf algebra)
 -/
 
+noncomputable section
+
 namespace QOU.QBeta.SweedlerChargedCurrentBridge
 
 open Matrix

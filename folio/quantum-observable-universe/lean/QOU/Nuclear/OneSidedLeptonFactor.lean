@@ -34,6 +34,8 @@ Thread "Find where the n–p mass error comes from", 2026-11-21. Audit
 That `E₀·F` is `Q_β` or `m_n − m_p`: that is the reading the owner rules. No numerical value.
 -/
 
+noncomputable section
+
 namespace QOU.QBeta.OneSidedLeptonFactor
 
 open QOU.QBeta.FlavourWeightSplit
