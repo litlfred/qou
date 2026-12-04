@@ -188,4 +188,48 @@ theorem electron_figEight_commutator (h : R) :
       (1 + h ^ 2) • (b h - a h + h • (a h * b h - b h * a h)) := by
   gs_reduce
 
+/-! ### Torus words on two strands, and the electron against them
+
+These carry the four-strand table (`computations/probes/spoly_particle_table/four_strand/`):
+there, every composition between particle words in different strand slots that is a multiple of
+one word is an instance of `electron_torus_composition`, and every linear relation among at most
+three slotted words is a slot copy of `lepton_ladder_relation` or of `torus_ladder`. -/
+
+/-- The Chebyshev–Fibonacci polynomials in `h`: `F 0 = 0`, `F 1 = 1`,
+`F (n + 2) = h·F (n + 1) + F n`. -/
+def fibH (h : R) : ℕ → R
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => h * fibH h (n + 1) + fibH h n
+
+/-- `σ₁^{n+1} = F_{n+1}·σ₁ + F_n` in `H₃`. -/
+theorem b_pow (h : R) (n : ℕ) : b h ^ (n + 1) = fibH h (n + 1) • b h + fibH h n • (1 : M6 R) := by
+  induction n with
+  | zero => simp [fibH]
+  | succ n ih =>
+    rw [pow_succ, ih, add_mul, smul_mul_assoc, smul_mul_assoc, one_mul, rw_bb0]
+    simp only [fibH, smul_add, smul_smul, add_smul, mul_smul_comm, mul_one]
+    module
+
+/-- **Electron against a torus word on its second strand pair.** The inclusion composition of
+`e = σ₀σ₁σ₀` with `σ₁^{n+1}` at `a[b]a` is `F_{n+1}·e − σ₀σ₁^{n+1}σ₀ = −F_n·σ₀²`. For `n + 1 = 2, 4,
+6, 8` (`π⁺, W, Z, H` in the slot `σ₁`) this is `−F_n` times the pion word `σ₀²`. -/
+theorem electron_torus_composition (h : R) (n : ℕ) :
+    fibH h (n + 1) • electron h - a h * b h ^ (n + 1) * a h = -(fibH h n • (a h * a h)) := by
+  rw [b_pow]
+  simp only [electron, mul_add, add_mul, mul_smul_comm, smul_mul_assoc, mul_one]
+  module
+
+/-- `σ₀⁴ = (h² + 2)·σ₀² − 1`: the square `σ₀²` has eigenvalues `q², q⁻²`, with sum `h² + 2`. -/
+theorem a_four (h : R) : a h ^ 4 = (h ^ 2 + 2) • a h ^ 2 - 1 := by
+  gs_reduce
+
+/-- **Torus ladder** `σ₀^{n+4} − (h² + 2)·σ₀^{n+2} + σ₀ⁿ = 0`. For `n = 2, 4` it reads
+`π⁺ − (h² + 2)·W + Z = 0` and `W − (h² + 2)·Z + H = 0`, a Chebyshev recurrence with step
+`q² + q⁻²`. -/
+theorem torus_ladder (h : R) (n : ℕ) :
+    a h ^ (n + 4) - (h ^ 2 + 2) • a h ^ (n + 2) + a h ^ n = 0 := by
+  rw [pow_add, pow_add, a_four, mul_sub, mul_smul_comm, mul_one]
+  module
+
 end QOU.ParticleSPolyRelations
