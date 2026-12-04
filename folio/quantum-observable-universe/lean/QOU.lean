@@ -2717,3 +2717,5 @@ import QOU.Transcendental.MassTheory.GaussMassLatticeTheta
 import QOU.Transcendental.MassTheory.GaussMassPolarSplit
 import QOU.Core.QWalkHeatFactor
 import QOU.StandardModel.QWalkNeutrinoStabilisation
+import QOU.Transcendental.MassTheory.HeatKernelQDeformations
+import QOU.Core.QWalkDoobTransform

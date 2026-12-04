@@ -183,3 +183,28 @@ At n = 2 its leading coefficient is t·G_q(t, 0) = q²/(4π). Consequences:
   would need weights normalised by the bar involution. The corpus Reeb reduction instead
   picks the one-sided factor q⁻². Which one the per-loop measure uses is a modelling choice
   (core definition, owner's tap). It is not settled by compute.
+
+### Explore both kernels (owner card ~19:30Z) and the exact q-walk (Carl 2:30 PM)
+
+`QOU/Transcendental/MassTheory/HeatKernelQDeformations.lean`: corpus q-heat a₀ = q²/(4π)
+(not bar-invariant, `qHeat_inv`); q-walk CLT reading a₀ = 1/(2π[2]_q) (bar-invariant,
+`qWalk_inv`). Both equal 1/(4π) at q = 1.
+
+`QOU/Core/QWalkDoobTransform.lean` (Core, no ℝ): **the exact q-walk heat kernel.**
+`doob_transform`: L_q(q^{−n}g) = q^{−n}(Δ_flat g − ([2]_q − 2)g). The q-walk is the flat walk,
+conjugated by the ground state q^{−n}, plus a constant mass [2]_q − 2 = (q−1)²/q
+(`massTerm_eq`). The mass is bar-invariant and vanishes at q = 1. On the diagonal the
+conjugation cancels, so:
+
+- **a₀ stays flat** (1/(4π) on ℝ²). The derivation does not support the 2 ↦ [2]_q reading of
+  a₀. That reading was the CLT width, which folds the drift into the variance.
+- **[2]_q − 2 is a mass / potential**, entering at a₁.
+
+**Electrical network (Carl 2:31 PM).** `detailed_balance`: the walk is reversible for
+π(n) = q^{2n}. `conductance_eq`: as a network it has conductances c(n, n+1) = q^{2n+1}.
+Symmetrising by √π = q^n (`groundState_sq`) gives unit resistors plus a **leak to ground** of
+conductance [2]_q − 2 at each node, i.e. the screened Laplacian Δ − ([2]_q − 2). Its Green
+function decays like q^{−|n|} = e^{−ħ|n|}, so the screening length is 1/ħ (the roots of
+λ + λ⁻¹ = [2]_q are λ = q^{±1}). The corpus already uses the unit-resistor side (the
+Kirchhoff index of the Bring sunset, `bring-heat-trace-remark`). The q-deformation adds the
+ground leak.
