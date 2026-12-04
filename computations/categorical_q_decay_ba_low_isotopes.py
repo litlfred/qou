@@ -204,9 +204,9 @@ def compute_delta_m_shell_bare(Z: int, N: int) -> float:
 Q_AME_REFERENCE = {
     "n → p":     (Q_NEUTRON_MEV, Q_NEUTRON_MEV_ERR),
     "³H → ³He":  (Q_TRITIUM_MEV, Q_TRITIUM_MEV_ERR),
-    "⁶He → ⁶Li": (3.508,         0.001),
+    "⁶He → ⁶Li": (_NI.AME2020_QBETA_He6_MEV,         0.001),
     "¹⁴C → ¹⁴N": (Q_C14_MEV,     Q_C14_MEV_ERR),
-    "⁸Li → ⁸Be": (16.004,        0.001),
+    "⁸Li → ⁸Be": (_NI.AME2020_QBETA_Li8_MEV,        0.001),
 }
 
 

@@ -128,6 +128,10 @@ for e in ame['entries']:
         me_ = mp.mpf(str(e['mass_excess_keV']))
         add(f'AME2020_MASS_EXCESS_{tag}_MEV', me_/1000, 'measured', AMESRC, f'mass excess {A}{el}, MeV')
         add(f'AME2020_MASS_EXCESS_{tag}_KEV', me_, 'measured', AMESRC, f'mass excess {A}{el}, keV')
+    if e.get('beta_decay_energy_keV') is not None and not e.get('beta_decay_energy_estimated'):
+        qb = mp.mpf(str(e['beta_decay_energy_keV']))
+        if qb > 0:
+            add(f'AME2020_QBETA_{tag}_MEV', qb/1000, 'measured', AMESRC, f'beta-decay Q-value of {A}{el}, MeV')
     if e.get('atomic_mass_micro_u') is not None and not e.get('atomic_mass_estimated'):
         mu = mp.mpf(str(e['atomic_mass_micro_u'])) / 10**6
         add(f'AME2020_ATOMIC_MASS_{tag}_U', mu, 'measured', AMESRC, f'atomic mass {A}{el}, u')
@@ -158,6 +162,56 @@ add('Q0_PROTON_PIN', '1.1099785827513808075916690956107688798744991218736', 'q0-
     'q₀ proton pin (computations/substrate/q_parameter.py; witness q0Value)', 'q₀ (proton pin) as typed')
 add('Q0_MUON_PIN_LEGACY', '1.1099785955573347', 'q0-snapshot', 'legacy q₀ (muon CAL-2 pin)', 'legacy q₀ (muon pin) as typed')
 add('Q0_MUON_PIN_CODATA2018', '1.1099785955541805', 'q0-snapshot', 'legacy q₀ (CODATA-2018 muon pin, #2603 witness)', 'legacy q₀ (CODATA-2018 muon pin) as typed')
+
+
+
+# Hand classification (bean qou-sdx7): sites the value matcher cannot place from the line
+# alone. (file suffix, typed literal) -> catalogue key. Each was read in context.
+HAND_ENTRIES = {
+ 'M_TOP_MEV_PDG2024': ('172570', 'measured', 'PDG 2024 (named here)', 'top-quark mass, MeV'),
+ 'NICER_J0030_R_KM_MILLER': ('13.02', 'measured', 'NICER PSR J0030+0451, Miller et al. (as cited in the file)', 'radius, km'),
+ 'NICER_J0030_R_KM_RILEY2019': ('12.71', 'measured', 'NICER PSR J0030+0451, Riley et al. 2019', 'radius, km'),
+ 'PSR_J0740_MASS_MSUN': ('2.072', 'measured', 'PSR J0740+6620 mass (Fonseca et al. 2021, used by Riley+ / Miller+ 2021)', 'mass, solar masses'),
+ 'NICER_J0740_R_KM_RILEY2021': ('12.39', 'measured', 'NICER PSR J0740+6620, Riley et al. 2021', 'radius, km'),
+ 'ANGLE_H2O_HOH_DEG_TEXTBOOK': ('104.5', 'measured', 'textbook rounded value (source not recorded in the files)', 'observed H–O–H angle of water, degrees'),
+ 'ANGLE_C2H4_HCH_DEG_TEXTBOOK': ('116.6', 'measured', 'textbook value (source not recorded in the file)', 'observed H–C–H angle of ethylene, degrees'),
+ 'DS_VAP_H2O_KJ_PER_MOL_K': ('0.10902', 'measured', 'as recorded in the file (measured ΔS_vap of water)', 'entropy of vaporisation of water, kJ/(mol K)'),
+ 'SEMF_A_V_MEV_LIT': ('15.75', 'measured', 'semi-empirical mass formula literature coefficient (as typed)', 'SEMF volume coefficient a_V, MeV'),
+ 'AME_B_RATIO_He4_OVER_H2': (None, 'measured', 'AME2020 B(4He)/B(2H)', 'binding ratio B(⁴He)/B(D)'),
+}
+HAND = {
+ ('kahler_lift.py', '2.22452'): 'AME2020_B_H2_MEV', ('kl_betti_cell_dependence_probe.py', '2.22452'): 'AME2020_B_H2_MEV',
+ ('delta_lambda_bar_involution_probe.py', '2.22452'): 'AME2020_B_H2_MEV', ('pn_alpha_lp_dual.py', '2.22452'): 'AME2020_B_H2_MEV',
+ ('deuteron_real_sdp.py', '2.22456607'): 'AME2020_B_H2_MEV', ('per_braid_tower.py', '2.224573'): 'AME2020_B_H2_MEV',
+ ('joint_tower_sdp_solver_v2.py', '2.2246'): 'AME2020_B_H2_MEV', ('joint_tower_sdp_solver_v2.py', '7.7180'): 'AME2020_B_He3_MEV',
+ ('derive_he3.py', '7.7181'): 'AME2020_B_He3_MEV',
+ ('evaluate_fmap_impact.py', '0.7823336'): 'Q_BETA_MEV_AME', ('free-neutron-decay.py', '0.78233'): 'Q_BETA_MEV_AME',
+ ('branching-qvalue-chain.py', '3.508'): 'AME2020_QBETA_He6_MEV',
+ ('charm_frobenius_block_projection_probe.py', '172_570.0'): 'M_TOP_MEV_PDG2024',
+ ('nicer_mass_radius_qou_silver_kink.py', '13.02'): 'NICER_J0030_R_KM_MILLER',
+ ('nicer_mass_radius_qou_silver_kink.py', '12.71'): 'NICER_J0030_R_KM_RILEY2019',
+ ('nicer_mass_radius_qou_silver_kink.py', '2.072'): 'PSR_J0740_MASS_MSUN',
+ ('nicer_mass_radius_qou_silver_kink.py', '12.39'): 'NICER_J0740_R_KM_RILEY2021',
+ ('h2o_angle_activeset_gb.py', '104.5'): 'ANGLE_H2O_HOH_DEG_TEXTBOOK', ('h2o_angle_gb_truncation_inverse.py', '104.5'): 'ANGLE_H2O_HOH_DEG_TEXTBOOK',
+ ('h2o_angle_knot_correction.py', '104.5'): 'ANGLE_H2O_HOH_DEG_TEXTBOOK', ('h2o_angle_q2_symmetric_block.py', '104.5'): 'ANGLE_H2O_HOH_DEG_TEXTBOOK',
+ ('molecular_angle_symmetric_block_general.py', '104.5'): 'ANGLE_H2O_HOH_DEG_TEXTBOOK',
+ ('molecular_angle_derive_related.py', '104.5'): 'ANGLE_H2O_HOH_DEG_TEXTBOOK', ('molecular_angle_master_table.py', '104.5'): 'ANGLE_H2O_HOH_DEG_TEXTBOOK',
+ ('molecular_braid_angle_table.py', '104.5'): 'ANGLE_H2O_HOH_DEG_TEXTBOOK',
+ ('molecular_angle_derive_related.py', '116.6'): 'ANGLE_C2H4_HCH_DEG_TEXTBOOK', ('molecular_angle_master_table.py', '116.6'): 'ANGLE_C2H4_HCH_DEG_TEXTBOOK',
+ ('hbond_categorical_action.py', '0.10902'): 'DS_VAP_H2O_KJ_PER_MOL_K',
+ ('av_surface_correction_probe.py', '15.75'): 'SEMF_A_V_MEV_LIT',
+ ('probe_content_energy_signed_phase.py', '12.72'): 'AME_B_RATIO_He4_OVER_H2',
+}
+
+for _k, (_v, _kind, _src, _lab) in HAND_ENTRIES.items():
+    if _v is None:
+        continue
+    add(_k, _v, _kind, _src, _lab)
+_b = {k: c for k, c, *_ in CAT}
+add('AME_B_RATIO_He4_OVER_H2', _b['AME2020_B_He4_MEV'] / _b['AME2020_B_H2_MEV'], 'measured', 'AME2020 B(4He)/B(2H)', 'binding ratio B(⁴He)/B(D)')
+CATD = {}
+for _k, _c, _kind, _src, _lab in CAT:
+    CATD.setdefault(_k, (_k, _c, _kind, _src, _lab))
 
 import bisect
 CATS = sorted(CAT, key=lambda t: float(t[1]))
@@ -227,6 +281,13 @@ def edition(rec, v, ulp, isos):
     return good[0] if len({g[0] for g in good}) == 1 else None
 
 def classify(rec):
+    hk = HAND.get((rec.get('f', '').rsplit('/', 1)[-1], rec['lit']))
+    if hk:
+        k, c, kind, src, lab = CATD[hk]
+        v0, u0 = lit_interval(rec['lit'])
+        d = abs(v0 - c) / u0
+        how = 'hand: rounded' if d <= mp.mpf('0.5000001') else 'hand: near, %s units of the last typed digit from the reference' % mp.nstr(d, 3)
+        return (k, kind, src, lab, how)
     v, ulp = lit_interval(rec['lit'])
     if v == 0: return None
     v = abs(v)
@@ -259,6 +320,9 @@ def classify(rec):
             if len(base) == 1:
                 return [h for h in good if h[0] == keys[0]][0]
             return None
+        if not ame_hits or not good:
+            n = near(rec, v, ulp)
+            if n: return n
     if other:
         if isos:  # an isotope line wants an AME value, or a key that names the isotope
             names_iso = [h for h in other if any(i.upper() in h[0].upper() for i in isos)]
@@ -266,6 +330,9 @@ def classify(rec):
         elif nd < 4 or (nd == 4 and any(h[1] != 'measured' for h in other)):
             other = []
         keys = {h[0] for h in other}
+        closed = {h[0] for h in other if h[2] == 'closed form'}
+        if len(keys) > 1 and len(closed) == 1:  # a closed form beats a typed registry decimal
+            keys = closed
         if len(keys) > 1:  # several editions match: the newest wins
             newer = {k for k in keys if '2018' not in k and '2020' not in k[-8:]}
             if newer: keys = newer
@@ -385,7 +452,7 @@ def write_flag_report(inputs, hit, names):
     used = collections.defaultdict(set)
     for s in hit:
         used[names[(s["match"][0], s["lit"].replace("_", ""))]].add(s["f"])
-    rows = [(k, e) for k, e in inputs.items() if e["match"].startswith(("near", "other"))]
+    rows = [(k, e) for k, e in inputs.items() if e["match"].startswith(("near", "other", "hand: near"))]
     rel = lambda e: abs(mp.mpf(e["value"]) - mp.mpf(e["reference"])) / abs(mp.mpf(e["reference"]))
     rows.sort(key=lambda kv: -rel(kv[1]))
     out = ["# Named inputs whose typed digits disagree with the reference (flagged, not corrected)", "",
@@ -393,14 +460,14 @@ def write_flag_report(inputs, hit, names):
            "`scripts/drain-literals-to-named-inputs.py --apply`.", "",
            "Each row is a decimal that compute used to type in and now reads from "
            "`computations/named_inputs.json` **with its typed value unchanged**. The typed digits "
-           "are not a correct rounding or truncation of the AME2020 value they name: an older "
+           "are not a correct rounding or truncation of the AME2020 (or CODATA 2022) value they name: an older "
            "AME edition, a different u, or a typo. Correcting one changes compute output, so each "
            "is the owner's call (bean qou-sdx12).", "",
            f"{len(rows)} names, sorted by relative difference.", "",
            "| Name | Typed | AME2020 | Relative difference | How | Used in |", "|---|---|---|---|---|---|"]
     for k, e in rows:
         files = ", ".join(f"`{f}`" for f in sorted(used.get(k, ())))
-        how = "older edition or typo" if e["match"].startswith("other") else "last digit off"
+        how = "older edition or typo" if e["match"].startswith("other") else ("last digit off (hand-placed)" if e["match"].startswith("hand") else "last digit off")
         out.append(f"| `{k}` | {e['value']} | {mp.nstr(mp.mpf(e['reference']), 12)} | "
                    f"{mp.nstr(rel(e), 2)} | {how} | {files} |")
     REPORT.write_text("\n".join(out) + "\n")

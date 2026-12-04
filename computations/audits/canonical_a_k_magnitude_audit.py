@@ -135,9 +135,9 @@ CANONICAL_A_K = {
 M_CODATA = {
     "p":    M_P_MEV_VALIDATION,  # noqa: P31 — audit-only comparison value (6Li sweep dict; not in `_VALIDATION` registry)
     "n":    M_N_MEV_VALIDATION,  # noqa: P31 — audit-only comparison value
-    "D":   _NI.M_DEUTERON_MEV_CODATA2018,
-    "T":   _NI.M_TRITON_MEV_CODATA2018,
-    "3He": _NI.M_HELION_MEV_CODATA2018,
+    "D":   _NI.AME2020_NUCLEAR_MASS_H2_MEV,
+    "T":   _NI.AME2020_NUCLEAR_MASS_H3_MEV,
+    "3He": _NI.AME2020_NUCLEAR_MASS_He3_MEV,
     "4He": _NI.AME2020_NUCLEAR_MASS_He4_MEV,
     "6Li": _NI.AME2020_NUCLEAR_MASS_Li6_MEV_6DP,
 }
