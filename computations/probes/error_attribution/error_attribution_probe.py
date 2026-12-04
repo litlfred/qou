@@ -322,4 +322,4 @@ if __name__ == "__main__":
     W["precision_rows"] = precision_rows(q0, F("9.213e-13"))
     W["seconds"] = int(time.time() - T0)
     atomic_write_json(os.path.join(HERE, "error-attribution.witness.json"), W, indent=1)
-    print(json.dumps({k: v for k, v in W.items() if k != "description"}, indent=1))
+    print("wrote error-attribution.witness.json; keys:", ", ".join(k for k in W if k != "description"))
