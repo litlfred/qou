@@ -2987,6 +2987,34 @@ def check_witness_staleness(witness_path: str) -> dict:
 
 # ── CLI ──────────────────────────────────────────────────────────
 
+
+# The public API of this module: what `from qou_substrate.witness import *`
+# exports and what the API pages document. Names that start with an
+# underscore are private. tests/test_public_api.py checks this list.
+__all__ = [
+    "q0_comparison",
+    "apply_q0_comparison",
+    "resolve_q0_anchor",
+    "q0_anchor_is_declared",
+    "resolve_q0_anchor_payload_first",
+    "file_content_hash",
+    "CVXPY_ABSENT",
+    "capture_environment",
+    "load_and_hash_upstream",
+    "record_upstream",
+    "declared_tolerance",
+    "Assertion",
+    "LP_DUAL_F64_FIELDS",
+    "F64_INTEGRATOR_TIER",
+    "F64_DEPRECATED_TIER",
+    "Q0_ANCHOR_VOCABULARY",
+    "Q0_MANIFEST_ANCHOR_ALIASES",
+    "WitnessBuilder",
+    "atomic_write_json",
+    "check_witness_staleness",
+]
+
+
 if __name__ == "__main__":
     import argparse
 

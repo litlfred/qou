@@ -5,7 +5,7 @@
 //!   inter-nucleon $\gamma\gamma$ bond per colour channel (maximum vertex degree $\le 3$ and a
 //!   proper 3-edge-colouring of the simple inter-nucleon bond graph).
 //! - Maximum bond count on $A$ nucleons:
-//!   $$M_{\mathrm{T3}}(A) = \begin{cases} 0 & (A \le 1), \\ 1 & (A = 2), \\ \min\!\bigl(\binom{A}{2},\, 3\lfloor A/2 \rfloor\bigr) & (A \ge 3), \end{cases}$$
+//!   $$M_{\mathrm{T3}}(A) = \begin{cases} 0 & (A \le 1), \\\\ 1 & (A = 2), \\\\ \min\\!\bigl(\binom{A}{2},\\, 3\lfloor A/2 \rfloor\bigr) & (A \ge 3), \end{cases}$$
 //!   reproducing the complete graphs $K_2, K_3, K_4$ with $1, 3, 6$ bonds at $A = 2, 3, 4$, and
 //!   connected Class-1 proper 3-edge-coloured graphs with $3\lfloor A/2 \rfloor$ bonds for all $A \ge 5$.
 
@@ -429,7 +429,7 @@ pub struct ElectronShellPlacement {
 /// Complete serializable $(Z, N)$ nuclear + electronic $\gamma\gamma$ atomic datum.
 #[derive(Clone, PartialEq, Eq, Debug, Serialize, Deserialize)]
 pub struct AtomicDatum {
-    /// Atomic (proton) number $Z \in \{0, \dots, 118\}$.
+    /// Atomic (proton) number $Z \in \\{0, \dots, 118\\}$.
     pub z_protons: usize,
     /// Neutron count $N \ge 0$.
     pub n_neutrons: usize,

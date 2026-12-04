@@ -48,9 +48,54 @@ RUSTDOC_CHROME_CSS = (
     "\n" + RUSTDOC_CHROME_MARK + "\n"
     "body.rustdoc{flex-wrap:wrap}\n"
     "body.rustdoc>.fa-page-bar{flex:0 0 100%;max-width:100%}\n"
+    # With wrapping on, <main> must not keep its content width as flex basis,
+    # or it wraps onto a row below the sidebar and the page looks empty.
+    "body.rustdoc>main{flex:1 1 0;min-width:0}\n"
     "@media (min-width:701px){body.rustdoc>.sidebar{"
     "top:calc(var(--fa-staging-offset,0px) + var(--fa-page-bar-h,0px));"
     "height:calc(100vh - var(--fa-staging-offset,0px) - var(--fa-page-bar-h,0px))}}\n"
+)
+
+# Doc comments write maths as $...$ and $$...$$, as the paper does, but
+# rustdoc prints it as raw text (owner, 2026-12-04: "latex render issues").
+# Appended to rustdoc's main script, which every page loads, this pulls in the
+# KaTeX the rest of the site uses and renders the doc text. Code spans are
+# skipped by auto-render, so `$` in code stays as written.
+RUSTDOC_KATEX_MARK = "/* qou: KaTeX in rustdoc */"
+KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/"
+RUSTDOC_KATEX_JS = (
+    "\n" + RUSTDOC_KATEX_MARK + "\n"
+    "(function(){if(window.__qouKatex)return;window.__qouKatex=1;"
+    "var B=" + json.dumps(KATEX) + ";"
+    "function s(u,f){var e=document.createElement('script');e.src=u;e.defer=true;e.onload=f;document.head.appendChild(e);}"
+    "var l=document.createElement('link');l.rel='stylesheet';l.href=B+'katex.min.css';document.head.appendChild(l);"
+    "function go(){var m=document.querySelector('main')||document.body;"
+    "renderMathInElement(m,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],"
+    "ignoredClasses:['code-header','src-line-numbers'],throwOnError:false});}"
+    "s(B+'katex.min.js',function(){s(B+'contrib/auto-render.min.js',function(){"
+    "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();});});"
+    "})();\n"
+)
+
+# rustdoc keeps its own theme (light/dark by system setting), so crate pages
+# ignored the site's light/dark switch (owner, 2026-12-04: "crate not
+# folowing lihgt dark"). The site's inline head script sets data-fa-scheme on
+# <html> before rustdoc's storage.js runs. Prepended to storage.js, this
+# copies that choice into rustdoc's own settings before it picks a theme;
+# appended, it follows later toggles of the site switch.
+RUSTDOC_SCHEME_MARK = "/* qou: rustdoc follows the site scheme */"
+RUSTDOC_SCHEME_PRE = (
+    RUSTDOC_SCHEME_MARK + "\n"
+    "(function(){try{var s=document.documentElement.getAttribute('data-fa-scheme');"
+    "if(s==='light'||s==='dark'){localStorage.setItem('rustdoc-use-system-theme','false');"
+    "localStorage.setItem('rustdoc-theme',s);}}catch(e){}})();\n"
+)
+RUSTDOC_SCHEME_POST = (
+    "\n(function(){var d=document.documentElement;if(!window.MutationObserver)return;"
+    "new MutationObserver(function(){var s=d.getAttribute('data-fa-scheme');"
+    "if((s==='light'||s==='dark')&&typeof switchTheme==='function'){"
+    "try{localStorage.setItem('rustdoc-use-system-theme','false');}catch(e){}switchTheme(s,true);}})"
+    ".observe(d,{attributes:true,attributeFilter:['data-fa-scheme']});})();\n"
 )
 
 
@@ -127,6 +172,8 @@ def main() -> int:
     ap.add_argument("--lean-refs", help="scripts/lean-ref-check.py's report (lean-ref-check/v1); "
                     "its tag and schema references become the hub's 'Tied to Lean' table")
     ap.add_argument("--lean-site", help="the site's Lean render root (SITE/en/lean), to link each declaration")
+    ap.add_argument("--python-packages", help="build-python-api-site.py's --hub-json rows; they become the hub's "
+                    "'Python packages' table, so Rust and Python share one API hub (issue #11252)")
     a = ap.parse_args()
 
     if not CRATES.is_file():
@@ -156,6 +203,14 @@ def main() -> int:
         text = css.read_text(encoding="utf-8")
         if RUSTDOC_CHROME_MARK not in text:
             css.write_text(text + RUSTDOC_CHROME_CSS, encoding="utf-8")
+    for js in out.glob("static.files/storage-*.js"):
+        text = js.read_text(encoding="utf-8")
+        if RUSTDOC_SCHEME_MARK not in text:
+            js.write_text(RUSTDOC_SCHEME_PRE + text + RUSTDOC_SCHEME_POST, encoding="utf-8")
+    for js in out.glob("static.files/main-*.js"):
+        text = js.read_text(encoding="utf-8")
+        if RUSTDOC_KATEX_MARK not in text:
+            js.write_text(text + RUSTDOC_KATEX_JS, encoding="utf-8")
 
     repo = json.loads((ROOT / "qou.json").read_text(encoding="utf-8")).get("repository", "")
     rows, documented = [], 0
@@ -194,12 +249,38 @@ def main() -> int:
 <code>lean-ref:</code> tag next to it or an <code>x-leanRef</code> keyword. Read from the
 <code>lean-ref-check/v1</code> report (<code>scripts/lean-ref-check.py</code>), which resolves every
 name against the Lean sources; <em>resolves</em> is that check's verdict. {len(lrows)} reference(s).</p>
-<table>
+<div class="fa-hub-table"><table>
 <thead><tr><th>Where</th><th>Role</th><th>Lean declaration</th><th>Resolves</th></tr></thead>
 <tbody>
 {chr(10).join(lrows)}
 </tbody>
-</table>"""
+</table></div>"""
+
+    py_html = ""
+    if a.python_packages and Path(a.python_packages).is_file():
+        prows = []
+        for p in json.loads(Path(a.python_packages).read_text(encoding="utf-8")).get("packages", []):
+            src = f"https://github.com/{repo}/tree/main/{p['path']}" if repo else ""
+            if p.get("pages"):
+                first = p["pages"][0]
+                name = f'<a href="../python-api/{esc(first)}"><code>{esc(p["name"])}</code></a>'
+                status = ", ".join(f'<a href="../python-api/{esc(pg)}">{esc(pg[:-5])}</a>' for pg in p["pages"])
+            else:
+                name, status = f"<code>{esc(p['name'])}</code>", esc(p.get("reason", ""))
+            prows.append("<tr>"
+                         f"<td>{name}</td><td>{esc(p.get('version', ''))}</td><td>{esc(p.get('description', ''))}</td>"
+                         f"<td>{status}</td><td>{f'<a href={chr(34)}{esc(src)}{chr(34)}>source</a>' if src else ''}</td>"
+                         "</tr>")
+        py_html = f"""<h2 id="python">Python packages</h2>
+<p>The Python packages of this repository, as the <code>tools</code> knowledge graph registers them
+(<code>tool-defs/python-packages.json</code>, generated from every <code>pyproject.toml</code>). Each links to
+its pages, built by <code>pdoc</code> at publish; a package without pages is listed with the reason.</p>
+<div class="fa-hub-table"><table>
+<thead><tr><th>Package</th><th>Version</th><th>Description</th><th>Pages</th><th>Source</th></tr></thead>
+<tbody>
+{chr(10).join(prows)}
+</tbody>
+</table></div>"""
 
     page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -208,26 +289,32 @@ name against the Lean sources; <em>resolves</em> is that check's verdict. {len(l
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rust API</title>
 <style>
-body {{ font-family: system-ui, sans-serif; max-width: 72rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }}
-table {{ border-collapse: collapse; width: 100%; }}
-th, td {{ border-bottom: 1px solid #ccc; padding: .4rem .6rem; text-align: left; vertical-align: top; }}
-th {{ font-weight: 600; }}
+/* The page sits in the platform's own .fa-page-main, which gives it the
+   gutter beside the rail and the light/dark colours (--fa-pl-* tokens). */
+.fa-page-main {{ max-width: 76rem; }}
+.fa-hub-table {{ overflow-x: auto; }}
+.fa-hub-table table {{ border-collapse: collapse; width: 100%; }}
+.fa-hub-table th, .fa-hub-table td {{ border-bottom: 1px solid var(--fa-pl-line, #ccc); padding: .4rem .6rem; text-align: left; vertical-align: top; }}
+.fa-hub-table th {{ font-weight: 600; }}
 </style>
 </head>
 <body>
+<main class="fa-page-main">
 <h1>Rust API</h1>
 <p>The Rust crates of this repository, as the <code>tools</code> knowledge graph registers them
 (<code>tool-defs/crates.json</code>). Every crate links to its API pages, built by
 <code>cargo doc</code> at publish, libraries and binaries alike, including the bindings the workspace builds for their own targets. {documented} of {len(crates)} crates have pages;
 a crate without pages is listed with the reason.</p>
 <p>Search across every documented crate from any crate's page.</p>
-<table>
+<div class="fa-hub-table"><table>
 <thead><tr><th>Crate</th><th>Version</th><th>Description</th><th>Default features</th><th>Pages</th><th>Source</th></tr></thead>
 <tbody>
 {chr(10).join(rows)}
 </tbody>
-</table>
+</table></div>
+{py_html}
 {lean_html}
+</main>
 </body>
 </html>
 """
