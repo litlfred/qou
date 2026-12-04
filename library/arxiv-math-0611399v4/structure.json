@@ -1,0 +1,491 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-math-0611399v4",
+ "source": {
+  "file": "arxiv-math-0611399v4.pdf",
+  "sha256": "591ec433e81b4746db0e55801ee2cfc2ac892c74365c9b3bc8264dc241809f97",
+  "bytes": 322057,
+  "pages": 17,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-04T16:44:21Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "math/0611399",
+   "version": "4",
+   "primary_class": null,
+   "stamp_date": "30 Oct 2007"
+  },
+  "doi": null,
+  "title": "6j-SYMBOLS, HYPERBOLIC STRUCTURES AND THE VOLUME CONJECTURE",
+  "authors_raw": "FRANCESCO COSTANTINO",
+  "title_lines": [
+   "6j-SYMBOLS, HYPERBOLIC STRUCTURES AND THE VOLUME",
+   "CONJECTURE"
+  ],
+  "abstract": "W e compute the asymptotical growth rate of a large family of Uq(sl2) 6j-symbols and we interpret our results in geometric terms by relating them to volumes of hyperbolic truncated tetrahedra. W e address a question which is strictly related with S.Gukov\u2019s generalized volume conjecture and deals with the case of hyperbolic links in con nected sums of S2 \u00d7 S1. W e answer this question for the in\ufb01nite family of fundamental shadow l inks.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20190511063520-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "6j-SYMBOLS, HYPERBOLIC STRUCTURES AND THE VOLUME CONJECTURE",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "6j-SYMBOLS, HYPERBOLIC STRUCTURES AND THE VOLUME CONJECTURE",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Truncated tetrahedra and fundamental shadow links",
+   "page": 3,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Truncated tetrahedra and D-blocks",
+   "page": 3,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Murakamy-Yano's formula",
+   "page": 5,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Fundamental shadow links",
+   "page": 5,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "The asymptotics of 6j-symbols",
+   "page": 7,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Quantum objects",
+   "page": 7,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "The asymptotic behavior in the hyperbolic case",
+   "page": 8,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "An application to the Volume Conjecture",
+   "page": 13,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Recalls on Jones invariants of fundamental shadow links",
+   "page": 13,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "The Generalized Volume Conjecture",
+   "page": 14,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 16,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "",
+   "page": 4,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "",
+   "page": 5,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "",
+   "page": 12,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 17,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 584,
+   "n_words": 91,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 3,
+   "n_chars": 7678,
+   "n_words": 1420,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-2-truncated-tetrahedra-and-fundamental-shadow-li",
+   "number": "2",
+   "title": "Truncated tetrahedra and fundamental shadow links",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 228,
+   "n_words": 38,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-21-truncated-tetrahedra-and-d-blocks",
+   "number": "2.1",
+   "title": "Truncated tetrahedra and D-blocks",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 6,
+   "n_chars": 4393,
+   "n_words": 925,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-003-23-fundamental-shadow-links",
+   "number": "2.3",
+   "title": "Fundamental shadow links",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 3288,
+   "n_words": 629,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-004-3-the-asymptotics-of-6j-symbols",
+   "number": "3",
+   "title": "The asymptotics of 6j-symbols",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 7,
+   "n_chars": 352,
+   "n_words": 56,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-005-31-quantum-objects",
+   "number": "3.1",
+   "title": "Quantum objects",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 4458,
+   "n_words": 922,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-006-32-the-asymptotic-behavior-in-the-hyperbolic-cas",
+   "number": "3.2",
+   "title": "The asymptotic behavior in the hyperbolic case",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 13,
+   "n_chars": 13026,
+   "n_words": 2939,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-007-4-an-application-to-the-volume-conjecture",
+   "number": "4",
+   "title": "An application to the Volume Conjecture",
+   "level": 1,
+   "page_start": 13,
+   "page_end": 13,
+   "n_chars": 309,
+   "n_words": 53,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-008-41-recalls-on-jones-invariants-of-fundamental-sh",
+   "number": "4.1",
+   "title": "Recalls on Jones invariants of fundamental shadow links",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 14,
+   "n_chars": 3935,
+   "n_words": 741,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-009-42-the-generalized-volume-conjecture",
+   "number": "4.2",
+   "title": "The Generalized Volume Conjecture",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 16,
+   "n_chars": 6952,
+   "n_words": 1428,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-010-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 16,
+   "page_end": 17,
+   "n_chars": 3981,
+   "n_words": 617,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 12,
+  "toc_inferred_entries": 0,
+  "figure_entries": 3,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 12,
+  "chars_total": 49184,
+  "furniture_lines_stripped": 0
+ }
+}

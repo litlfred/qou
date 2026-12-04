@@ -36,19 +36,21 @@ def ratioNeg (q : R) : R :=
 theorem ratio_pos (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     ratioPos q = qInt4 q / q ^ 3 := by
   unfold ratioPos qInt4
+  simp only [Ring.inverse_eq_inv]
   field_simp
   ring
 
 theorem ratio_neg (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     ratioNeg q = qInt4 q * q ^ 3 := by
   unfold ratioNeg qInt4
+  simp only [Ring.inverse_eq_inv]
   field_simp
   ring
 
 /-- The positive-move ratio is the electron's ring mass `[4]/q³`. -/
 theorem ratio_pos_eq_massE (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     ratioPos q = massE q := by
-  rw [ratio_pos q hq h2, massE_eq q hq h2]
+  rw [ratio_pos q hq h2, massE_eq_div q hq]
 
 theorem ratio_mul (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     ratioPos q * ratioNeg q = qInt4 q ^ 2 := by
