@@ -78,6 +78,7 @@ that must hold for the bridge:
 -/
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 
 /-- **Jet-order independence (weak, QOU-attackable conjecture).**
 

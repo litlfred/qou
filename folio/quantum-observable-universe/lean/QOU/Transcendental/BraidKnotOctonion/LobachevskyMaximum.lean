@@ -59,9 +59,9 @@
 import QOU.Transcendental.BraidKnotOctonion.IdealTetrahedronVolumeConcavity
 import QOU.Transcendental.BraidKnotOctonion.Clausen
 
-namespace QOU.Archimedean.IdealTetrahedronConcavity
+namespace IdealTetrahedronConcavity
 
-open QOU.Archimedean Set
+open QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller Set
 
 /-! ### Mathlib-gap fills for `Λ` -/
 
@@ -275,4 +275,4 @@ theorem volChart_max_value :
     ring_nf
   rw [hval, three_Lob_pi_div_three]
 
-end QOU.Archimedean.IdealTetrahedronConcavity
+end IdealTetrahedronConcavity

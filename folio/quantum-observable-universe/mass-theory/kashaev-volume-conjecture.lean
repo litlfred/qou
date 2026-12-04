@@ -102,7 +102,7 @@ class VolumeConjecture (q : ℝ) where
   hypVolume_fourOne : hypVolume fourOneBraid = QOU.Knot.FigureEightVolume.VOL_4_1
   /-- **Anchor (𝓑₃).** The hyperbolic volume of the Borromean complement is
       `Vol_Borromean = 8·Cl₂(π/2)` (corpus definition). -/
-  hypVolume_borromean : hypVolume borromeanBraid = QOU.Archimedean.Vol_Borromean
+  hypVolume_borromean : hypVolume borromeanBraid = ClausenFunctionMathlibFiller.Vol_Borromean
 
 /-- **CONJECTURE.** A combinatorial constructor for subLink and its hyperbolic volume. -/
 class PieceVolumeConjecture (q : ℝ) [VolumeConjecture q] where
@@ -163,7 +163,7 @@ theorem kashaevLimit_fourOne (q : ℝ) [inst : VolumeConjecture q] :
   exact tendsto_nhds_unique h QOU.Knot.FigureEightVolume.tendsto_log_kashaev_vol
 
 theorem kashaevLimit_borromean (q : ℝ) [inst : VolumeConjecture q] :
-    inst.kashaevLimit borromeanBraid = QOU.Archimedean.Vol_Borromean := by
+    inst.kashaevLimit borromeanBraid = ClausenFunctionMathlibFiller.Vol_Borromean := by
   have h := inst.kashaevLimit_spec borromeanBraid
   rw [inst.kashaevInvariant_borromean] at h
   exact tendsto_nhds_unique h QOU.Knot.FigureEightVolume.tendsto_log_borromeanKashaev_vol

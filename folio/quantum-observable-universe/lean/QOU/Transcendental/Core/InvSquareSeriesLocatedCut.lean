@@ -27,7 +27,7 @@ A `tsum` is a limit whose existence is not witnessed. For a series dominated by
 
 Applied to three transcendental quantities of the corpus:
 
-* the Clausen function `Cl₂ θ` (`QOU.Archimedean.Cl_2`), for every `θ`; Catalan's
+* the Clausen function `Cl₂ θ` (`ClausenFunctionMathlibFiller.Cl_2`), for every `θ`; Catalan's
   `G = Cl₂(π/2)` and `Cl₂(π/3)` inherit the rate;
 * the dilogarithm `Li₂ x` (`QOU.QPochhammer.LiTwo`) on its closed disc `|x| ≤ 1`;
 * Catalan's constant `G = ∑ (−1)ⁿ/(2n+1)²` (`QOU.Knot.WhiteheadVC.catalanG`,
@@ -129,7 +129,7 @@ theorem abs_cl2Term_le (θ : ℝ) (k : ℕ) :
 /-- **`Cl₂ θ` is a located cut, by the rate `2/(n+1)`, for every `θ`.** -/
 theorem Cl_2_convergesTo (θ : ℝ) :
     ConvergesTo (fun n => ∑ k ∈ Finset.range n, Real.sin ((k + 1) * θ) / ((k : ℝ) + 1) ^ 2)
-      (QOU.Archimedean.Cl_2 θ) :=
+      (ClausenFunctionMathlibFiller.Cl_2 θ) :=
   convergesTo_tsum_of_abs_le_inv_sq (abs_cl2Term_le θ)
 
 /-! ### The dilogarithm `Li₂` on its closed disc -/

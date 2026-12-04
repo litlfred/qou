@@ -87,7 +87,8 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
 namespace QOU.Knot.Kummer
 
-open Real Complex QOU.Archimedean
+open Real Complex _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
+open _root_.BlochWignerLobachevsky
 
 /-! ### The unit-circle geometry -/
 
