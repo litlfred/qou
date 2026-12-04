@@ -25,9 +25,13 @@ coefficients**: it is `⟦z+1⟧` times a `q`-multinomial coefficient. The key f
 seven factorial arguments sum to `z` (`racahParts_sum`), because every edge lies in exactly
 two faces and in exactly two opposite pairs.
 
-The balanced integer `[n]_q = (q^n - q^-n)/(q - q^-1)` equals `q^(-(n-1)) ⟦n⟧` at `X = q²`, a unit
-in `ℤ[q, q⁻¹]`, so the Racah sum lies in `ℤ[q, q⁻¹]`. Only the triangle coefficients carry
-denominators (and, in the unitary normalisation, square roots).
+The balanced integer `[n]_q = (q^n - q^-n)/(q - q^-1)` equals `q^(-(n-1)) ⟦n⟧` at `X = q²`, so each
+balanced term is a unit of `ℤ[q, q⁻¹]` times the matching unbalanced term, and hence the balanced
+Racah sum lies in `ℤ[q, q⁻¹]`. The unit differs from term to term (at labels `(3,2,3,2,3,2)` it is
+`q^-32`, `q^-42`, `q^-46`), so `racahSum` below is **not** a unit multiple of the balanced q-6j Racah
+sum; it is the unbalanced analogue only. The balanced sum itself is `racahSumB` (PR #11379, with the
+bridge `racahSumB_eq_quotients`). Only the triangle coefficients carry denominators (and, in the
+unitary normalisation, square roots).
 
 No `sorry`, no axiom, no `ℝ`.
 -/
