@@ -3,6 +3,13 @@
  "packages":
  [{"type": "path",
    "scope": "",
+   "name": "fothleitner2003",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "folio/fothleitner2003-quaternionic-flags/lean",
+   "configFile": "lakefile.toml"},
+  {"type": "path",
+   "scope": "",
    "name": "leitner2005",
    "manifestFile": "lake-manifest.json",
    "inherited": false,

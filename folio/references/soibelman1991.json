@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "soibelman1991",
+  "type": "article-journal",
+  "title": "The algebra of functions on a compact quantum group and its representations",
+  "author": [
+    {
+      "family": "Soibelman",
+      "given": "Ya. S."
+    }
+  ],
+  "container-title": "Leningrad Mathematical Journal",
+  "volume": "2",
+  "page": "161-178",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
+}

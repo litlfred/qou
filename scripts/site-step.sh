@@ -118,7 +118,20 @@ PLAT=$(qou_platform_root "$ROOT") || { echo "site-step: no platform (mount the l
 TOOLS="$PLAT/cat-harness-tools/scripts"
 mkdir -p "$DIR"
 DIR=$(cd "$DIR" && pwd)
-LEAN_PACKAGES="qou:quantum-observable-universe ugb:unital-groebner-bases leitner2005:leitner2005-formal-groups"
+# One Lean sub-KG per Lake package. With folio-assistant-sci's lean-subkgs on the
+# pinned platform, the list is READ (root lakefile requires joined to qou.json's
+# `lean` directories), so a paper that gains Lean gains its viewer and a package
+# with no declared viewer fails here (owner, 2026-12-04: "make sure each paper in
+# a repo/folio gets its lean visualiser"; litlfred/folio-assistant-sci#268). On an
+# older pin it falls back to the hand list below.
+SUBKGS="$PLAT/folio-assistant-sci/adapters/paper/lean/lean-subkgs.ts"
+if [ -f "$SUBKGS" ]; then
+  bun run "$SUBKGS" --instance qou.json --lakefile lakefile.toml --check >/dev/null \
+    || { echo "site-step: a Lean package has no sub-KG viewer declared in qou.json (lean-subkgs --check)" >&2; exit 1; }
+  LEAN_PACKAGES=$(bun run "$SUBKGS" --instance qou.json --lakefile lakefile.toml --list | sed -E 's#^([^\t]+)\tfolio/([^/]+)/lean/\t.*#\1:\2#' | paste -sd' ')
+else
+  LEAN_PACKAGES="qou:quantum-observable-universe ugb:unital-groebner-bases leitner2005:leitner2005-formal-groups"
+fi
 
 # Stage the Lean sub-KGs under $1/en/lean/<package>/ from the mounted Lean store.
 # Returns 1 (and says so) when the store is not mounted.
@@ -137,6 +150,14 @@ lean_subkgs() {
   local repo ref pkg paper o roots sib
   repo=$(python3 -I -c 'import json;print(json.load(open("qou.json"))["repository"])')
   ref=${SITE_COMMIT:-$(git rev-parse HEAD)}
+  if [ -f "$SUBKGS" ]; then
+    bun run "$SUBKGS" --instance qou.json --lakefile lakefile.toml --store lean --site "$dest" -- \
+      --repo "$repo" --ref "$ref" --content-prefix folio/ --content-root folio --paper-base ../../ "${lib[@]}" --no-rail | grep -v 'NOT railed' || true
+    for pair in $LEAN_PACKAGES; do
+      [ -f "$dest/en/lean/${pair%%:*}/index.html" ] || { echo "site-step: the ${pair%%:*} sub-KG was not written" >&2; exit 1; }
+    done
+    return 0
+  fi
   for pair in $LEAN_PACKAGES; do
     pkg=${pair%%:*}; paper=${pair#*:}
     roots=$(python3 -I scripts/site-extras.py --lean-roots "folio/$paper/lean/lakefile.toml")
@@ -268,7 +289,11 @@ lean)
     for pair in $LEAN_PACKAGES; do
       pkg=${pair%%:*}; paper=${pair#*:}
       rm -rf "$DIR/en/lean/$pkg"; mv "$STAGE/en/lean/$pkg" "$DIR/en/lean/$pkg"
-      n=$(python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["totals"];print("{:,} modules, {:,} declarations".format(t["modules"],t["decls"]))' "$DIR/en/lean/$pkg/data/index.json")
+      if [ -f "$DIR/en/lean/$pkg/data/index.json" ]; then
+        n=$(python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["totals"];print("{:,} modules, {:,} declarations".format(t["modules"],t["decls"]))' "$DIR/en/lean/$pkg/data/index.json")
+      else
+        n="not yet in the Lean store"
+      fi
       title=$(python3 -I -c 'import json,sys;d=json.load(open("qou.json"));print(next((x["coverage"]["visualiser"][0]["title"] for x in d["directories"] if x["path"]==f"folio/{sys.argv[1]}/lean/"),sys.argv[1]))' "$paper")
       LIST="$LIST<li><a href=\"$pkg/\">$title</a> — Lake package <code>$pkg</code>, <a href=\"../$paper/\">its paper</a>; $n</li>"
       echo "== site-step lean: sub-KG $pkg -> /en/lean/$pkg/ ($n)"

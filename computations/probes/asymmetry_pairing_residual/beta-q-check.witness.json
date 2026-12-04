@@ -1,0 +1,21 @@
+{
+  "n_transitions": 1009,
+  "a_kin_MeV": "8.02505340083",
+  "V0_median_rel_err": "1.75867",
+  "V0_median_A1-19": "0.76170",
+  "V0_median_A20-59": "0.87577",
+  "V0_median_A60-149": "1.6407",
+  "V0_median_A150-399": "4.5369",
+  "V1_median_rel_err": "0.704948",
+  "V1_median_A1-19": "0.31968",
+  "V1_median_A20-59": "0.43212",
+  "V1_median_A60-149": "0.57713",
+  "V1_median_A150-399": "1.8250",
+  "V2_median_rel_err": "0.682454",
+  "V2_median_A1-19": "0.29039",
+  "V2_median_A20-59": "0.41830",
+  "V2_median_A60-149": "0.55524",
+  "V2_median_A150-399": "1.8280",
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads the proton-pinned production mass table; no q0 evaluation of its own"
+}

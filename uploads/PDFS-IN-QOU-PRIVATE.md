@@ -20,7 +20,6 @@ Owner ruling 2026-11-25: third-party PDFs stay in the private repository `litlfr
 Library entries whose PDF is held there (their derived KG, sections and structure.json stay in qou). These pointers lived in each entry's `structure.json` as `source.private_location` until 2026-11-27; that key is not in the `pdf-structure/v1` schema, which is strict, so `check:l1-complete` refused the site build on it.
 
 - `library/arxiv-2202.03067v4/2202.03067v4.pdf`
-- `library/arxiv-math-0104104v3/0104104v3.pdf`
 - `library/arxiv-math-0409565v2/0409565v2.pdf`
 - `library/arxiv-math-0602138v1/0602138v1.pdf`
 - `library/arxiv-0704.1313v1/0704.1313v1.pdf`
@@ -40,3 +39,7 @@ Library entries whose PDF is held there (their derived KG, sections and structur
 - `library/arxiv-cond-mat-0404617v2/cond-mat-0404617v2.pdf`
 - `library/arxiv-math-0103228v2/0103228v2.pdf`
 - `uploads/leitner2005-thesis/leitner2005-thesis.pdf` (the author's dissertation, ingested 2026-11-28 as `library/leitner2005-thesis/`; gitignored here, sha256 `26365162cfb7f939648e38ce1e3d7d33e0e11f3f10718355e42afb891d34eb12`; not yet copied to qou-private)
+
+Restored to public qou on 2026-12-04 (author's permission, see `library/arxiv-math-0104104v3/AUTHOR-PERMISSION.md`):
+
+- `library/arxiv-math-0104104v3/0104104v3.pdf`
