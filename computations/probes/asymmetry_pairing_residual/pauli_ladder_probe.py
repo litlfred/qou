@@ -4,10 +4,17 @@ Inputs: m_pi (CAL-3 proxy), the model nucleon mass from the production summary, 
 radius law R = lambda_bar_pi * A^(1/3) (an underived step in the corpus). hbar*c cancels.
 Comparison (AME2020 via residual_split_probe) is read after the predictions are computed.
 """
-import json, os, statistics
+import json, os, sys, statistics
 from collections import defaultdict
 from mpmath import mp, mpf, pi, nstr, sqrt
 mp.dps = 50
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "tools", "qou-substrate", "python"))
+from qou_substrate.precision import fmt  # noqa: E402
+
+def mmed(v):
+    v = sorted(v); n = len(v)
+    return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 W = json.load(open(os.path.join(ROOT, "computations", "mass-table-comprehensive.witness.json")))
@@ -16,9 +23,9 @@ m_pi = mpf("139.57039")
 m_N = (mpf(s["m_p_pred_MeV"]) + mpf(s["m_n_pred_MeV"])) / 2
 eps_F = (9 * pi / 8) ** (mpf(2) / 3) * m_pi ** 2 / (2 * m_N)
 a_kin = eps_F / 3
-out = {"inputs": {"m_pi_MeV": str(m_pi), "m_N_model_MeV": nstr(m_N, 15)},
-       "eps_F_MeV": nstr(eps_F, 15), "P1_a_kin_MeV": nstr(a_kin, 15),
-       "P2_A_times_meanfield_Delta3_even_MeV": nstr(4 * eps_F / 3, 15)}
+out = {"inputs": {"m_pi_MeV": str(m_pi), "m_N_model_MeV": fmt(m_N, 15)},
+       "eps_F_MeV": fmt(eps_F, 15), "P1_a_kin_MeV": fmt(a_kin, 15),
+       "P2_A_times_meanfield_Delta3_even_MeV": fmt(4 * eps_F / 3, 15)}
 
 # --- comparison (after the predictions) ---
 AME = json.load(open(os.path.join(ROOT, "computations", "data", "ame2020.json")), parse_float=str)["entries"]
@@ -51,9 +58,9 @@ for lo, hi in bands:
     mb = lambda f: sum((r[f] - r["BA"]) / r["BA"] for r in sel) / len(sel) * 100
     ma = lambda f: sum(abs(r[f] - r["BA"]) / r["BA"] for r in sel) / len(sel) * 100
     cmp[f"A{lo}-{hi}"] = {"n": len(sel),
-        "missing_asym_before": nstr(-iso("BP", sel), 6), "missing_asym_after_kin": nstr(-iso("BK", sel), 6),
-        "mean_signed_pct_before": nstr(mb("BP"), 6), "mean_signed_pct_after": nstr(mb("BK"), 6),
-        "mean_abs_pct_before": nstr(ma("BP"), 6), "mean_abs_pct_after": nstr(ma("BK"), 6)}
+        "missing_asym_before": fmt(-iso("BP", sel), 6), "missing_asym_after_kin": fmt(-iso("BK", sel), 6),
+        "mean_signed_pct_before": fmt(mb("BP"), 6), "mean_signed_pct_after": fmt(mb("BK"), 6),
+        "mean_abs_pct_before": fmt(ma("BP"), 6), "mean_abs_pct_after": fmt(ma("BK"), 6)}
 out["P1_comparison"] = cmp
 
 # P2/P3: A*Delta3 and sqrt(A)*Delta3 of the residual R = B_AME - B_pred
@@ -69,10 +76,12 @@ for r in rows:
         d = d3(get, n)
         if d is None: continue
         par = "odd" if n % 2 else "even"
-        acc[(lab, par, "A")].append(float(A * d)); acc[(lab, par, "sqrtA")].append(float(sqrt(A) * d))
-med = {f"{a}_{b}_{c}": round(statistics.median(v), 3) for (a, b, c), v in acc.items()}
+        acc[(lab, par, "A")].append(A * d); acc[(lab, par, "sqrtA")].append(sqrt(A) * d)
+medv = {f"{a}_{b}_{c}": mmed(v) for (a, b, c), v in acc.items()}
+med = {k: fmt(v, 15) for k, v in medv.items()}
 out["P2_P3_residual_Delta3_medians"] = med
 for lab in "NZ":
-    out[f"P2_{lab}_A*(even-odd)_median_diff"] = round(med[f"{lab}_even_A"] - med[f"{lab}_odd_A"], 3)
+    out[f"P2_{lab}_A*(even-odd)_median_diff"] = fmt(medv[f"{lab}_even_A"] - medv[f"{lab}_odd_A"], 15)
 print(json.dumps(out, indent=1))
+out.update(q0Anchor="proton", q0AnchorReason="reads the proton-pinned production mass table; no q0 evaluation of its own")
 json.dump(out, open(os.path.join(HERE, "pauli-ladder.witness.json"), "w"), indent=1)

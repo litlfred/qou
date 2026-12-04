@@ -6,9 +6,16 @@ Variants (binding column B_pred_MeV = production strong - corpus Coulomb):
   V0 production;  V1 minus a_kin (N-Z)^2/A;  V2 minus the full two-species ladder energy
   E(N)+E(Z) with spacing d = 8 eps_F/(3A) (asymmetry + mean-field odd-even; A-only parts cancel in Q).
 """
-import json, os
+import json, os, sys
 from mpmath import mp, mpf, pi, nstr
 mp.dps = 50
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "tools", "qou-substrate", "python"))
+from qou_substrate.precision import fmt  # noqa: E402
+
+def mmed(v):
+    v = sorted(v); n = len(v)
+    return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
+
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 w = json.load(open(os.path.join(ROOT, "computations/mass-table-comprehensive.witness.json")))
 s = w["data"]["summary"]
@@ -37,12 +44,13 @@ def B(v, A, Z):
 def med(x):
     x = sorted(x); n = len(x); return x[n // 2] if n % 2 else (x[n // 2 - 1] + x[n // 2]) / 2
 T = [(A, Z) for (A, Z) in rows if (A, Z + 1) in rows and (A, Z) in meas and (A, Z) in has and (A, Z + 1) in has]
-out = {"n_transitions": len(T), "a_kin_MeV": nstr(a_kin, 12)}
+out = {"n_transitions": len(T), "a_kin_MeV": fmt(a_kin, 12)}
 for v in (0, 1, 2):
     errs = [abs(qn + B(v, A, Z + 1) - B(v, A, Z) - meas[(A, Z)]) / meas[(A, Z)] for A, Z in T]
-    out[f"V{v}_median_rel_err"] = nstr(med(errs), 6)
+    out[f"V{v}_median_rel_err"] = fmt(med(errs), 6)
     for lo, hi in [(1, 20), (20, 60), (60, 150), (150, 400)]:
         S = [e for (A, Z), e in zip(T, errs) if lo <= A < hi]
-        out[f"V{v}_median_A{lo}-{hi-1}"] = nstr(med(S), 5)
+        out[f"V{v}_median_A{lo}-{hi-1}"] = fmt(med(S), 5)
 print(json.dumps(out, indent=1))
+out.update(q0Anchor="proton", q0AnchorReason="reads the proton-pinned production mass table; no q0 evaluation of its own")
 json.dump(out, open(os.path.join(HERE, "beta-q-check.witness.json"), "w"), indent=1)

@@ -11,7 +11,7 @@
    "n": 2540,
    "missing_asym_before": "8.30069",
    "missing_asym_after_kin": "0.275633",
-   "mean_signed_pct_before": "-29.178",
+   "mean_signed_pct_before": "-29.1780",
    "mean_signed_pct_after": "-32.5503",
    "mean_abs_pct_before": "29.7483",
    "mean_abs_pct_after": "32.5765"
@@ -36,7 +36,7 @@
   },
   "A57-150": {
    "n": 1083,
-   "missing_asym_before": "7.9515",
+   "missing_asym_before": "7.95150",
    "missing_asym_after_kin": "-0.0735557",
    "mean_signed_pct_before": "-28.9234",
    "mean_signed_pct_after": "-31.3556",
@@ -54,15 +54,17 @@
   }
  },
  "P2_P3_residual_Delta3_medians": {
-  "N_even_A": 130.037,
-  "N_even_sqrtA": 12.845,
-  "N_odd_A": 98.43,
-  "N_odd_sqrtA": 9.553,
-  "Z_odd_A": 101.495,
-  "Z_odd_sqrtA": 10.21,
-  "Z_even_A": 137.028,
-  "Z_even_sqrtA": 14.225
+  "N_even_A": "130.037009700013",
+  "N_even_sqrtA": "12.8453419425767",
+  "N_odd_A": "98.4296866000000",
+  "N_odd_sqrtA": "9.55346539153947",
+  "Z_odd_A": "101.494895999997",
+  "Z_odd_sqrtA": "10.2103838989769",
+  "Z_even_A": "137.027822499998",
+  "Z_even_sqrtA": "14.2250959253799"
  },
- "P2_N_A*(even-odd)_median_diff": 31.607,
- "P2_Z_A*(even-odd)_median_diff": 35.533
+ "P2_N_A*(even-odd)_median_diff": "31.6073231000127",
+ "P2_Z_A*(even-odd)_median_diff": "35.5329265000011",
+ "q0Anchor": "proton",
+ "q0AnchorReason": "reads the proton-pinned production mass table; no q0 evaluation of its own"
 }
