@@ -1,0 +1,162 @@
+# Mass tower unknowns ledger (2026-12-04)
+
+Thread "Narrow the mass tower's unknowns". This ledger lists every open input,
+choice or hypothesis that the mass tower depends on, with a ratchet count. The
+count may only go down: a row leaves the ledger when it is derived, proved or
+ruled by the owner, and the row's closing reference is kept below.
+
+Scope split with the thread "Close and group the N1–N29 items": this ledger owns
+the mass-tower rows of the named-choice register (N13, N16–N25). That thread owns
+N1–N12, N15, N26–N29 and the layout of `intro-named-choices.md`.
+
+No empirical value enters any argument below. Where a row is a calibration, it is
+labelled as one.
+
+## Ratchet
+
+| Date | Open unknowns | Change |
+|---|---|---|
+| 2026-12-04 (start) | 21 | baseline: 10 rows of table A + 11 rows of table B (the q₀ calibration is not counted) |
+| 2026-12-04 (proposed) | 18 | N16 derived, N19 derived, N21 merged into U-1 (pending the owner's card); N17 reworded, no count change |
+
+## A. Named choices of the mass tower
+
+Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
+`mass-theory/mtower-assumed-principles.md` (items 1–11),
+`mass-theory/mass-tower-colour-fidelity.md`.
+
+| Row | Content | Status now | Proposal | Rests on |
+|---|---|---|---|---|
+| N13 | Mass channel read on the closed-diagram layer (categorical trace) | choice | keep | — |
+| N16 | One-row colour tower: level k weighted by w_k = τ(P_k), levels summed | choice | **derive** (§1) | N13, rank two, def:mass-tower-su-q2-valued |
+| N17 | Extensivity (source of the log in f) | choice | keep, **reword** as slot-level additivity (§2) | — |
+| N18 | Piece-locality | choice | keep; it is mass extensivity on # (§2) | — |
+| N19 | Cluster decomposition | choice | **derive** from N18 (§2) | N18 |
+| N20 | Positivity of the slot product (exclusion) | choice | keep | — |
+| N21 | Binding unit Q_β(n) | choice, and a calibration (measured value) | **merge** into U-1 (§3) | U-1 |
+| N23 | Fixed presentations | choice | keep; research path: conjugation-invariant chart (§4) | — |
+| N24 | Vacuum form (sign of the subtraction) | choice, one bit | keep; group with N25 (§4) | N18 |
+| N25 | Orientation x_k = 1/R̂_k | choice | keep; group with N24 (§4) | — |
+
+## B. Other open inputs the mass tower depends on
+
+| Id | Unknown | State | Owner thread |
+|---|---|---|---|
+| U-1 | Energy unit | **ruled** m_e/f (Carl's tap, 2026-12-04 15:44Z); open: whether u = q(q+1)/(q⁴+1) is kept or truncated to 1 | Explore where electron mass comes from |
+| C-q0 | q₀ (proton pin) | calibration, separate class | — |
+| U-ud | μ_u, μ_d in the convention-D pair mass | open inputs | Close the n–p splitting and beta-decay gaps |
+| U-mes | Meson/electron mass coincidence (bean qou-wp3y) | open, core-definition class (§5) | this thread |
+| U-H | Higgs knot 4₁ vs T(2,8) | ruled open (owner, 2026-12-04) | Derive electroweak hypercharge and Higgs |
+| U-gen | Generation count via `EquivariantGenerationBridge` (no instance) | named hypothesis | Derive generations, chirality and mixing |
+| U-chi | Chirality bit; hypercharge sign bit (qou-h0zz) | open bits | generations / electroweak |
+| U-mb | Many-body coupler (binding-ratio no-go, #10573) | open | this thread |
+| U-Pf | Bar covariance P_f and the log-det radial form (conj:mtower-verma-origin) | conjecture | this thread |
+| U-rb | Ribbon bond lemma at colour k ≥ 2 | open | this thread |
+| U-qJ | Nucleon colour recurrences: little q-Jacobi or q-Bessel | open | this thread |
+| U-bond | γγ bond selection (N11) | choice, owned by the register thread | Close and group the N1–N29 items |
+
+Closed today and kept here for the record: lepton words e = Hopf, μ = T(2,4),
+τ = T(2,6) (owner tap); Coulomb cell radius c = q₀² (owner tap).
+
+## 1. N16 is derived given N13
+
+`mass-tower-colour-fidelity.md`, ingredient 3, already shows that w_k is the
+Markov state of N13 applied to the Jones–Wenzl projector P_k, and that the only
+freedom left is the level at which V_k is realised: at level k + 2j the same
+summand would get w_k/[2]^{2j}. That freedom is not real.
+
+- The colour-k slot is computed on the colour-k cable: ω̂_k = J_k/[k+1]^n, and
+  J_k replaces each strand by k parallel strands carrying P_k. The idempotent the
+  slot is evaluated on is P_k on k strands. Weighting the slot at level k + 2j
+  would weigh a different idempotent (the two-row (k+j, j) minimal idempotent of
+  TL_{k+2j}) from the one the slot is computed on. So "read the weight where the
+  slot is computed" fixes the level to k, which is the one-row sector.
+- In rank two (derived, prop:transcription-fibre-rank-two) every simple module is
+  V_k, and its first appearance in V^{⊗n} is the one-row channel (k) at n = k.
+  So "one-row" is not a selection among channels.
+- Per-level additivity is the additivity of a state on K_0
+  (def:mass-tower-su-q2-valued: a state is an additive map). It is part of the
+  definition of the K_0-valued mass, not an extra principle.
+
+What remains is N13 itself (which state) and the definition. Proposal: retire N16
+as derived, as N14 and N22 were. This changes the register, so it goes on a card.
+
+## 2. N17, N18, N19: one principle on two decompositions
+
+The register thread noted that on the mass, piece-locality (N18) and extensivity
+under connected sum are equivalent: piece-locality gives M(A # B) = M(A) + M(B)
+with the unknot as unit (mass 0), and extensivity on every connected sum plus
+Schubert's unique prime decomposition gives the sum over prime pieces.
+
+But N17 as worded in the assumed-principles remark ("the source of the logarithm
+in f") is a different statement. The tower formula applied to a whole word is
+not extensive under #: ω̂_k is multiplicative under connected sum, so R̂_k is
+multiplicative, while f(xy) ≠ f(x) + f(y) − f(1). The logarithm comes from the
+slot gas: f(x) = h Σ_m ln(1 + x q^{−(2m+1)}) is the log of the slot product, so
+N17 is additivity of the slot free energy over slot sites. Proposal: reword N17 as
+"slot-level additivity (the slot functional is the log of the slot product)", and
+let N18 carry mass extensivity under #.
+
+N19 (cluster decomposition, M(A ⊔ B) = M(A) + M(B)) is N18 applied to the split
+decomposition. A link decomposes uniquely into split components, and each
+non-split link into prime pieces (Hashizume 1958; Schubert 1949 for knots). If
+"prime piece" in N18 means a piece of this canonical decomposition (split, then
+prime), N19 follows from N18. Proposal: state N18 on the canonical decomposition
+and retire N19 as derived. Caveat: N23 evaluates on fixed presentations, so the
+pieces are taken as presented sub-words; this does not change the argument.
+
+## 3. N21 merges into U-1
+
+N21 sets the binding unit to Q_β(n) = 0.78233 MeV, a measured value. That makes
+N21 a fourth calibration, not a named choice. Today's ruling fixes the energy
+unit as U-1 = m_e/f with f = q²(q²−1)/(q⁴+1). The n–p thread found that the n–p
+strong unit, E0/U-1 and the C9-Λ unit are one unknown. Proposal: the binding unit
+of the mass tower is the ruled unit U-1, and Q_β(n) leaves the tower (it stays a
+comparison value only). This is a master-parameter-class change, so it needs the
+owner's own tap. It moves every binding in MeV by one common factor; ratios of
+bindings do not move (assumed principles, item 6).
+
+## 4. N23, N24, N25
+
+- N24 is one bit (the unsubtracted form is already excluded by N18). Former N22
+  showed the sign of binding is the product of the N24 and N25 signs. N25 is more
+  than a sign (it decides boundedness, item 10), so the pair is grouped, not
+  merged.
+- N23: stabilisation is already normalised by c_±; conjugation is the only
+  obstruction. A research path that would close N23 without a choice: evaluate on
+  a canonical representative of the conjugacy class (Garside super summit set,
+  averaged), which is an invariant of the braid class.
+
+## 5. Meson/electron coincidence (bean qou-wp3y)
+
+Fact (PR #11313, `MesonElectronMassCoincidence.lean`): the mass of
+def:mass-identity is a Markov invariant, so it reads only the oriented link class.
+σ₁² (meson) and σ₁σ₂σ₁ (electron) both close to the positive Hopf link, so both
+masses are [4]/q³.
+
+What separates the two words (computed by hand, to be put in Lean):
+
+| Word | strands | components (strands) | winding around the braid axis | writhe | lk |
+|---|---|---|---|---|---|
+| σ₁σ₂σ₁ (electron) | 3 | {1,3}, {2} | 2, 1 | 3 | 1 |
+| σ₁² (meson) | 2 | {1}, {2} | 1, 1 | 2 | 1 |
+
+So the two differ in exactly three places, each a possible reading for the mass:
+(a) the framing (writhe 3 vs 2; the q^{−2w} correction erases it);
+(b) the braid axis (closure ∪ axis, the Morton link: the electron's first
+component winds twice); (c) the strand count. Any of (a)–(c) changes
+def:mass-identity, a core definition, so it needs the owner's own tap. The
+electroweak thread already has a keep-open card with the owner; this ledger does
+not add a second card. Note: (b) was tested on 2026-11-27 (#9847, #9879) for the
+lepton ladder and then ruled out in favour of the braid class; that ruling is the
+reason the coincidence exists.
+
+## Literature
+
+- H. Schubert, *Die eindeutige Zerlegbarkeit eines Knotens in Primknoten*, S.-B. Heidelberger Akad. Wiss. (1949): unique prime decomposition of knots.
+- Y. Hashizume, *On the uniqueness of the decomposition of a link*, Osaka Math. J. 10 (1958): unique decomposition of non-split links.
+- V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*, Ann. of Math. 126 (1987): Markov trace on the Hecke/TL tower.
+- H. Wenzl, *On sequences of projections*, C. R. Math. Rep. Acad. Sci. Canada 9 (1987): Jones–Wenzl idempotents and their traces [k+1]/[2]^k.
+- R. Kirby, P. Melvin, *The 3-manifold invariants of Witten and Reshetikhin–Turaev for sl(2,C)*, Invent. Math. 105 (1991): cabling by P_k gives the coloured Jones polynomial.
+- H. R. Morton, *Threading knot diagrams*, Math. Proc. Cambridge Philos. Soc. 99 (1986): closed braid together with its axis.
+- E. A. Elrifai, H. R. Morton, *Algorithms for positive braids*, Quart. J. Math. 45 (1994): super summit set, a finite conjugation-invariant set of representatives.
