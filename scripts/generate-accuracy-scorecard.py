@@ -2263,6 +2263,11 @@ def dashboard_manifest() -> str:
 
 _HEADLINES: dict[str, Any] = {}
 
+# qou_substrate is an in-repo package (tools/qou-substrate), not on PyPI: put it on
+# the path so the scorecard runs from a bare checkout, as the QA writer does in CI.
+_SUBSTRATE = REPO_ROOT / "tools" / "qou-substrate" / "python"
+if _SUBSTRATE.is_dir() and str(_SUBSTRATE) not in sys.path:
+    sys.path.insert(0, str(_SUBSTRATE))
 from qou_substrate.constants import Q_50_DIGIT_STR as _PROTON_Q0_50  # noqa: E402
 
 
