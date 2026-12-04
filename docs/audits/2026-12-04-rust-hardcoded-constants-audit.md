@@ -120,7 +120,30 @@ scan; the integer `−12` in the proton identity (`2·Vol/ħ_q²·F_Bor − 12`,
 (Integers were out of scope of the decimal scan; a follow-up should list integer constants by
 name.)
 
-## 4. Proposed fix (design only, not implemented)
+## 4. What PR #11248 implements
+
+The first design (kept in §4b below) proposed reading `allascii.txt` directly. On the
+owner's instruction ("the data is in the KG, load from there", "no float64", "allow
+switching data sets like 2022 vs 2018") the implementation goes through the KG instead.
+
+| Step | File | What it does |
+|---|---|---|
+| KG entries | [`library/codata-2018`](../../library/codata-2018/), [`library/codata-2022`](../../library/codata-2022/), [`library/ame-2020`](../../library/ame-2020/) | Reference-dataset entries (`values.json` keyed by slug, exact digit strings, licence, JSON-LD). CODATA from the SciPy-shipped NIST tables (the 2022 one byte-identical to the qou-private entry); AME2020 parsed from [`library/mass_1.mas20.txt`](../../library/mass_1.mas20.txt), with B = Z·Δ(¹H) + N·Δ(n) − Δ computed exactly. Prose reads them as `{{ qou.library.<entry>.<slug>.value }}`. Written by [`scripts/ingest-reference-datasets.py`](../../scripts/ingest-reference-datasets.py) (`--check` for staleness). |
+| Generator | [`scripts/gen-qou-constants.py`](../../scripts/gen-qou-constants.py) | Reads those `values.json` and writes `crates/qou-constants/src/generated.rs`: every row as a static table sorted by slug, plus named constants with linked docs and `data-ref:` / `cite:` tags. `--check` fails on a stale file. |
+| Crate | [`crates/qou-constants`](../../crates/qou-constants/) | No dependencies, no floats. `CodataValue { value, sigma, unit, edition, role }`, `Role::{Calibration, ComparisonOnly}`, `codata_lookup(edition, slug)`, `ame2020_lookup(slug)`, `ame2020_by_zn(z, n)`. `qou_constants::codata` is CODATA 2022; feature `codata-2018` switches it. |
+| Wiring | `qou-gg-eval/src/scalars.rs`, `qou-values/src/solvers.rs` | The CODATA and AME literals there now read the crate. PDG values stay literals: there is no PDG dataset in the KG yet. |
+| Value fixes | `hecke-engine` bins and `main.rs` | The wrong ⁴He, the CODATA-2018 values labelled 2022, and the 6-digit `m_e` / `Q_β` / B(²H) literals corrected in place, each with a `(was …)` comment. |
+| QA check | [`scripts/rust-constant-provenance-check.py`](../../scripts/rust-constant-provenance-check.py) | Warn-only (`--strict` to fail). Flags a literal that equals, truncates or rounds a CODATA (either edition) or AME value, a typed `q₀`, and a doc comment naming a data file without a link. Each message names the file, line, the dataset row and slug, and the call to use instead. |
+
+**Remaining check findings after this PR (45):** 26 measured literals and 19 `q₀` literals,
+almost all in the `hecke-engine` f64 bins (`v14`–`v19`, `h9_beta`, `main.rs`) and one in
+`qou-gg-eval/src/scalars.rs:183`. Those bins compute in f64, so moving them onto exact
+strings is a separate change. Follow-ups: migrate the f64 bins; replace the typed `q₀`
+with the solver; ingest PDG 2024 as a KG dataset; fold the check into
+`scripts/precision-gates.sh`.
+
+## 4b. Original proposal (superseded by §4)
+
 
 1. **One generated module, `crates/qou-constants`**, written by a generator from the data the
    corpus already holds: `allascii.txt` (CODATA 2022), `library/mass_1.mas20.txt` (AME2020),
