@@ -1,41 +1,18 @@
 {
  "boundary": "QOU/Transcendental/",
- "declarations": {
+ "quantities": {
   "BirthdayAxiomAudit.lean": {
    "flatScalarGrading": [
-    "limit-existence"
-   ]
-  },
-  "BraidKnotOctonion/CatalanValueBounds.lean": {
-   "cat_tail_le": [
-    "limit-existence"
-   ],
-   "catalan_eq_tsum": [
     "limit-existence"
    ]
   },
   "BraidKnotOctonion/CechDominantCover.lean": {
    "IsOpenCover": [
     "limit-existence"
-   ],
-   "exists_top_of_isOpenCover": [
-    "limit-existence"
    ]
   },
   "BraidKnotOctonion/CechNerveValues.lean": {
-   "ConnFamily": [
-    "classical-choice"
-   ],
-   "class_eq_one_iff_nval": [
-    "classical-choice"
-   ],
    "nconstOneCochain": [
-    "classical-choice"
-   ],
-   "nev1_apply": [
-    "classical-choice"
-   ],
-   "nev_apply": [
     "classical-choice"
    ],
    "nval": [
@@ -44,19 +21,7 @@
    "nval1": [
     "classical-choice"
    ],
-   "nval_cocycle": [
-    "classical-choice"
-   ],
-   "nval_ofNval": [
-    "classical-choice"
-   ],
-   "nval_pull": [
-    "classical-choice"
-   ],
    "ofNval": [
-    "classical-choice"
-   ],
-   "rel_iff_nval": [
     "classical-choice"
    ]
   },
@@ -64,73 +29,19 @@
    "Covers": [
     "classical-choice"
    ],
-   "H2.pull_pull'": [
-    "classical-choice"
-   ],
    "Reach": [
-    "classical-choice"
-   ],
-   "box_cover0": [
-    "classical-choice"
-   ],
-   "box_cover1": [
-    "classical-choice"
-   ],
-   "box_mono": [
-    "classical-choice"
-   ],
-   "connFamily": [
     "classical-choice"
    ],
    "coreData": [
     "classical-choice"
    ],
-   "covers_core": [
-    "classical-choice"
-   ],
-   "covers_split": [
-    "classical-choice"
-   ],
-   "exists_fine": [
-    "classical-choice"
-   ],
-   "exists_round": [
-    "classical-choice"
-   ],
    "fam": [
-    "classical-choice"
-   ],
-   "halve0": [
-    "classical-choice"
-   ],
-   "halve1": [
-    "classical-choice"
-   ],
-   "reach_core": [
-    "classical-choice"
-   ],
-   "reach_split": [
-    "classical-choice"
-   ],
-   "reach_split0": [
-    "classical-choice"
-   ],
-   "reach_split1": [
     "classical-choice"
    ],
    "split0": [
     "classical-choice"
    ],
-   "split0_fam": [
-    "classical-choice"
-   ],
    "split1": [
-    "classical-choice"
-   ],
-   "split1_fam": [
-    "classical-choice"
-   ],
-   "tfun_pos_of_mem_box": [
     "classical-choice"
    ]
   },
@@ -141,55 +52,10 @@
    "N4": [
     "classical-choice"
    ],
-   "mem_A_or_B": [
-    "classical-choice"
-   ],
-   "mem_splitFam_of": [
-    "classical-choice"
-   ],
-   "mem_splitFam_some_of": [
-    "classical-choice"
-   ],
-   "n3_iff": [
-    "classical-choice"
-   ],
-   "n4_iff": [
-    "classical-choice"
-   ],
    "splitFam": [
     "classical-choice"
    ],
-   "splitFam_le": [
-    "classical-choice"
-   ],
-   "splitFam_none": [
-    "classical-choice"
-   ],
-   "splitFam_some_ne": [
-    "classical-choice"
-   ],
-   "splitFam_some_v": [
-    "classical-choice"
-   ],
    "splitR": [
-    "classical-choice"
-   ],
-   "splitR_none": [
-    "classical-choice"
-   ],
-   "splitR_some": [
-    "classical-choice"
-   ],
-   "split_inj_core": [
-    "classical-choice"
-   ],
-   "split_link": [
-    "classical-choice"
-   ],
-   "split_pull_bijective": [
-    "classical-choice"
-   ],
-   "split_surj_core": [
     "classical-choice"
    ]
   },
@@ -197,110 +63,17 @@
    "Bounded": [
     "classical-choice"
    ],
-   "abs_le_of_e2_le": [
-    "classical-choice"
-   ],
-   "abs_sub_le_of_mem_fam": [
-    "classical-choice"
-   ],
-   "apollonius": [
-    "classical-choice"
-   ],
-   "bounded_subdiv": [
-    "classical-choice"
-   ],
    "compactSpace_pspace": [
-    "classical-choice"
-   ],
-   "dist_lt_of_mem_fam": [
     "classical-choice"
    ],
    "e2": [
     "classical-choice"
    ],
-   "e2_half": [
-    "classical-choice"
-   ],
-   "e2_mid": [
-    "classical-choice"
-   ],
-   "e2_nonneg": [
-    "classical-choice"
-   ],
-   "e2_self": [
-    "classical-choice"
-   ],
-   "e2_sub_comm": [
-    "classical-choice"
-   ],
-   "exists_fine": [
-    "classical-choice"
-   ],
-   "exists_round": [
-    "classical-choice"
-   ],
    "longs": [
-    "classical-choice"
-   ],
-   "mem_longs": [
-    "classical-choice"
-   ],
-   "real4_isCompact": [
-    "classical-choice"
-   ],
-   "round": [
-    "classical-choice"
-   ],
-   "sq_le_e2": [
     "classical-choice"
    ],
    "subdiv": [
     "classical-choice"
-   ],
-   "subdiv_P_none": [
-    "classical-choice"
-   ],
-   "subdiv_P_some": [
-    "classical-choice"
-   ],
-   "sum_hw_mul": [
-    "classical-choice"
-   ]
-  },
-  "BraidKnotOctonion/Clausen.lean": {
-   "continuous_Cl_2": [
-    "limit-existence"
-   ],
-   "hasDerivAt_Cl_2_series": [
-    "limit-existence"
-   ],
-   "hasDerivAt_g_r": [
-    "limit-existence"
-   ],
-   "tendstoLocallyUniformlyOn_tsum_rpow_cos": [
-    "limit-existence"
-   ],
-   "tendsto_Cl_2_reg": [
-    "limit-existence"
-   ],
-   "tsum_rpow_cos_div": [
-    "limit-existence"
-   ]
-  },
-  "BraidKnotOctonion/ClausenValueBounds.lean": {
-   "cl2_pi3_eq_tsum": [
-    "limit-existence"
-   ],
-   "tail_le": [
-    "limit-existence"
-   ]
-  },
-  "BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean": {
-   "cl3_orbit_sum_real": [
-    "limit-existence"
-   ],
-   "tsum_multiples": [
-    "limit-existence"
    ]
   },
   "BraidKnotOctonion/FiveTwoVolumeConstant.lean": {
@@ -320,73 +93,10 @@
    "Polygon.withV": [
     "classical-choice"
    ],
-   "Polygon.withV_next": [
-    "classical-choice"
-   ],
-   "Polygon.withV_prev": [
-    "classical-choice"
-   ],
-   "Polygon.withV_v": [
-    "classical-choice"
-   ],
-   "disjoint_hulls_of_near": [
-    "classical-choice"
-   ],
-   "exists_edge_thickenings": [
-    "classical-choice"
-   ],
-   "exists_generic_near": [
-    "classical-choice"
-   ],
-   "exists_lkConeV_wd": [
-    "classical-choice"
-   ],
-   "isCompact_segment'": [
-    "classical-choice"
-   ],
-   "isOpen_near": [
-    "classical-choice"
-   ],
    "lk": [
     "classical-choice"
    ],
    "lkConeV": [
-    "classical-choice"
-   ],
-   "lkConeV_eq": [
-    "classical-choice"
-   ],
-   "lkConeV_eq_of_joint": [
-    "classical-choice"
-   ],
-   "lkConeV_eventually": [
-    "classical-choice"
-   ],
-   "lkConeV_update_inl": [
-    "classical-choice"
-   ],
-   "lkConeV_update_inr": [
-    "classical-choice"
-   ],
-   "lk_spec": [
-    "classical-choice"
-   ],
-   "near_pt": [
-    "classical-choice"
-   ],
-   "pair_sub": [
-    "classical-choice"
-   ],
-   "switch_inl": [
-    "classical-choice"
-   ],
-   "switch_inr": [
-    "classical-choice"
-   ],
-   "switch_none": [
-    "classical-choice"
-   ],
-   "triple_sub": [
     "classical-choice"
    ]
   },
@@ -402,74 +112,11 @@
    "braidBadSet": [
     "classical-choice"
    ],
-   "braidBadSet_finite": [
-    "classical-choice"
-   ],
-   "braidGeneric_of_not_mem": [
-    "classical-choice"
-   ],
    "braidJonesRT": [
-    "classical-choice"
-   ],
-   "braidJonesRT_eq_vdv": [
-    "classical-choice"
-   ],
-   "eventually_braidGeneric": [
-    "classical-choice"
-   ],
-   "eventually_not_mem_of_finite": [
     "classical-choice"
    ],
    "kashaevSigma": [
     "classical-choice"
-   ],
-   "kashaevSigma_sq": [
-    "classical-choice"
-   ],
-   "kashaev_pow_ne_one": [
-    "classical-choice"
-   ],
-   "tendsto_braidJonesRT_whitehead": [
-    "classical-choice"
-   ],
-   "tendsto_vdvWhiteheadLinkJones": [
-    "classical-choice"
-   ],
-   "tendsto_zpow_at": [
-    "classical-choice"
-   ],
-   "whiteheadBraid_volume_conjecture": [
-    "classical-choice"
-   ]
-  },
-  "BraidKnotOctonion/WhiteheadLemma4Reduction.lean": {
-   "half_sqrt_le_norm_tsum_whiteheadGauss": [
-    "limit-existence"
-   ],
-   "norm_tsum_sub_window_whiteheadGauss_le": [
-    "limit-existence"
-   ],
-   "vdVWhiteheadLemma4_of_gaussianModel": [
-    "limit-existence"
-   ]
-  },
-  "BraidKnotOctonion/WhiteheadOuterGaussianWindow.lean": {
-   "abs_tsum_gaussian_sub_sqrt_le_three": [
-    "limit-existence"
-   ],
-   "abs_whiteheadInnerSum_sub_le": [
-    "limit-existence"
-   ],
-   "tsum_gaussian_le_two": [
-    "limit-existence"
-   ],
-   "tsum_gaussian_sub_range_le": [
-    "limit-existence"
-   ]
-  },
-  "BraidKnotOctonion/WhiteheadSaddleClausen.lean": {
-   "catalanG_eq_clausen_pi_div_two": [
-    "limit-existence"
    ]
   },
   "BraidKnotOctonion/WhiteheadVolumeConjecture.lean": {
@@ -477,86 +124,18 @@
     "limit-existence"
    ]
   },
-  "BraidsAndKnots/BindingScaleCandidates.lean": {
-   "E0full_eq_E0_mul_tsum": [
-    "limit-existence"
-   ]
-  },
   "BraidsAndKnots/Cl3Zeta5PslqIndependence.lean": {
-   "cl3_diff_eq_sqrt5_L3_chi5": [
-    "limit-existence"
-   ],
    "clausenCos3": [
     "limit-existence"
    ]
   },
   "BraidsAndKnots/FuchsianAnalytic.lean": {
-   "gauge_series": [
-    "limit-existence"
-   ],
-   "hasDerivAt_series": [
-    "limit-existence"
-   ],
    "series": [
-    "limit-existence"
-   ],
-   "series_kzM0": [
-    "limit-existence"
-   ],
-   "smul_deriv_series": [
-    "limit-existence"
-   ]
-  },
-  "BraidsAndKnots/FuchsianParam.lean": {
-   "hpar_sub_one_le": [
     "limit-existence"
    ]
   },
   "BraidsAndKnots/KZComplex.lean": {
    "cseries": [
-    "limit-existence"
-   ],
-   "cseries_kzM0": [
-    "limit-existence"
-   ],
-   "gauge_cseries": [
-    "limit-existence"
-   ],
-   "hasDerivAt_cseries": [
-    "limit-existence"
-   ],
-   "smul_deriv_cseries": [
-    "limit-existence"
-   ]
-  },
-  "BraidsAndKnots/KZHalfMonodromy.lean": {
-   "half_monodromy": [
-    "limit-existence"
-   ]
-  },
-  "BraidsAndKnots/KZIntertwine.lean": {
-   "exp_intertwine": [
-    "limit-existence"
-   ]
-  },
-  "BraidsAndKnots/SmallHbar.lean": {
-   "norm_exp_sub_one_le": [
-    "limit-existence"
-   ],
-   "norm_inverse_sub_one_le": [
-    "limit-existence"
-   ],
-   "norm_series_half_sub_one": [
-    "limit-existence"
-   ]
-  },
-  "BringsSurface/QRHReebPeriodicityAndExplicitTail.lean": {
-   "summable_uniform_trivialZero_qTail": [
-    "limit-existence"
-   ]
-  },
-  "CompactQuantumMetrics/SDPStrongDuality.lean": {
-   "strong_duality_of_primal_slater'": [
     "limit-existence"
    ]
   },
@@ -582,58 +161,7 @@
    "flatBirthday": [
     "classical-choice"
    ],
-   "flatBirthday_add_le": [
-    "classical-choice"
-   ],
-   "flatBirthday_avg_le": [
-    "classical-choice"
-   ],
-   "flatBirthday_le_one": [
-    "classical-choice"
-   ],
-   "flatBirthday_neg": [
-    "classical-choice"
-   ],
-   "flatBirthday_ofReal_le_omega": [
-    "classical-choice"
-   ],
-   "flatBirthday_omega": [
-    "classical-choice"
-   ],
-   "flatBirthday_omega_lt_omega0": [
-    "classical-choice"
-   ],
-   "flatBirthday_one": [
-    "classical-choice"
-   ],
-   "flatBirthday_two": [
-    "classical-choice"
-   ],
-   "flatBirthday_zero": [
-    "classical-choice"
-   ],
    "hyperrealOfReal": [
-    "classical-choice"
-   ],
-   "hyperrealOfReal_strictMono": [
-    "classical-choice"
-   ],
-   "isClose_iff_isSt": [
-    "classical-choice"
-   ],
-   "isSt_ofSeq_of_tendstoReal": [
-    "classical-choice"
-   ],
-   "ofSeq_le_ofSeq_of_eventuallyLE": [
-    "classical-choice"
-   ],
-   "omega_gt_natCast": [
-    "classical-choice"
-   ],
-   "one_le_nadd_flatBirthday": [
-    "classical-choice"
-   ],
-   "st_ofSeq_of_tendstoReal": [
     "classical-choice"
    ],
    "surrealBaseHyperreal": [
@@ -644,99 +172,10 @@
    ],
    "surrealLimitTransferHyperreal": [
     "classical-choice"
-   ],
-   "tendstoReal_le_of_eventuallyLE'": [
-    "classical-choice"
-   ],
-   "tendsto_atTop_of_tendstoReal": [
-    "classical-choice"
-   ]
-  },
-  "LiftingDescent/MultiplicativeIntegralCurvature.lean": {
-   "tsum_neg_two_zeta_two_eq_surfaceOrderingShift": [
-    "limit-existence"
    ]
   },
   "MassTheory/AlphaEmFormCConditionalContent.lean": {
    "deltaB3": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/ArchimedeanLimitEndpoints.lean": {
-   "rescaled_log_shiftedOne_eq_tsum": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/BalancedKernelTightness.lean": {
-   "isTightMeasureSet_of_integral_sq_le": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/BondLengthSumTail.lean": {
-   "norm_tail_le": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/CatalanClausenBridge.lean": {
-   "catalan_G_eq_Cl_2_pi_div_two": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/ClausenDoubleAngleSeries.lean": {
-   "Cl_2_double_angle": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/DeltaB3DilogIntegral.lean": {
-   "LiTwo_div_eq_tsum": [
-    "limit-existence"
-   ],
-   "deltaB3_eq_integral_LiTwo": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/DilogNaStokesOrdering.lean": {
-   "NaStokesPartBOrdering": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/DilogPartBAECapstone.lean": {
-   "ae_partB_total_succ_tendsto": [
-    "limit-existence"
-   ],
-   "ae_partB_total_tendsto": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/DilogPartBAEFinal.lean": {
-   "tsum_volume_resWindow_ne_top": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/DilogPartBEulerTail.lean": {
-   "euler_tail_asymptotic": [
-    "limit-existence"
-   ],
-   "euler_tail_jseries_tendsto": [
-    "limit-existence"
-   ],
-   "euler_tail_lambert_rearrange": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/DilogPartBJointAssembly.lean": {
-   "tendsto_partB_total_joint_of_no_resonance": [
-    "limit-existence"
-   ],
-   "tendsto_wp2_tail_of_q": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/DilogPartBWindowMeasure.lean": {
-   "volume_window_le": [
-    "limit-existence"
-   ],
-   "volume_window_le_geom": [
     "limit-existence"
    ]
   },
@@ -748,42 +187,10 @@
   "MassTheory/HyperbolicVolumeTranscendence.lean": {
    "catalan_G": [
     "limit-existence"
-   ],
-   "catalan_G_numerical_bounds": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/KZHolonomy/LocalMonodromy.lean": {
-   "hasDerivWithinAt_Fsol": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/KohnoAssembly.lean": {
-   "kzHeckeRep_conj_of_interval": [
-    "classical-choice"
-   ],
-   "kz_conj_jimbo": [
-    "classical-choice"
-   ],
-   "kz_conj_jimbo_complex": [
-    "classical-choice"
-   ]
-  },
-  "MassTheory/KohnoAssemblyGL.lean": {
-   "kz_conj_jimboN_complex": [
-    "classical-choice"
-   ]
-  },
-  "MassTheory/KohnoWeighted.lean": {
-   "conj_of_eq_at_zero": [
-    "classical-choice"
    ]
   },
   "MassTheory/MTower/ColourFidelityReal.lean": {
    "slotF": [
-    "limit-existence"
-   ],
-   "slotF_le_self": [
     "limit-existence"
    ],
    "towerMass": [
@@ -792,18 +199,7 @@
    "towerMassD": [
     "limit-existence"
    ],
-   "towerMassD_bounds": [
-    "limit-existence"
-   ],
    "towerMassS": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/MTower/ContactSpectralFunctionalReal.lean": {
-   "tsum_tetra_sub_pairwise": [
-    "limit-existence"
-   ],
-   "tsum_triangle_sub_pairwise": [
     "limit-existence"
    ]
   },
@@ -817,11 +213,6 @@
   },
   "MassTheory/MTower/SuqStatesReal.lean": {
    "stateApply": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/MTower/SymmetricRunTailReal.lean": {
-   "tail_sum_limit": [
     "limit-existence"
    ]
   },
@@ -844,11 +235,6 @@
     "limit-existence"
    ]
   },
-  "MathlibExt/AlternatingZetaTwoReal.lean": {
-   "hgeven_sum": [
-    "limit-existence"
-   ]
-  },
   "MathlibExt/BesselAiryReal.lean": {
    "airyF": [
     "limit-existence"
@@ -860,34 +246,12 @@
     "limit-existence"
    ]
   },
-  "MathlibExt/BlochWignerLobachevsky.lean": {
-   "Cl_2_duplication": [
-    "limit-existence"
-   ]
-  },
   "MathlibExt/BorelLaplace.lean": {
    "borelSum": [
-    "limit-existence"
-   ],
-   "borelSum_eq_tsum": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/BorelResummation.lean": {
-   "abs_borelTransformValue_le_of_gevrey1": [
-    "limit-existence"
-   ],
-   "borelTransformValue_eq_tsum": [
-    "limit-existence"
-   ],
-   "borelTransform_tendsto_tsum_of_gevrey1": [
     "limit-existence"
    ]
   },
   "MathlibExt/CechChernGoodCoverLift.lean": {
-   "isRealLift_nullHomotopicRealLift": [
-    "classical-choice"
-   ],
    "nullHomotopicRealLift": [
     "classical-choice"
    ]
@@ -902,103 +266,8 @@
     "limit-existence"
    ]
   },
-  "MathlibExt/ComplexGaussianSumNonCancellation.lean": {
-   "norm_tsum_cgaussTerm_ge": [
-    "limit-existence"
-   ],
-   "norm_tsum_sub_finset_sum_le": [
-    "limit-existence"
-   ],
-   "tsum_cgaussTerm_eq": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/DilogReflection.lean": {
-   "LiTwo_eq_powerSeries": [
-    "limit-existence"
-   ],
-   "dilogDerivSeries_tsum": [
-    "limit-existence"
-   ],
-   "hasDerivAt_LiTwo": [
-    "limit-existence"
-   ],
-   "tendsto_LiTwo_nhds_zero": [
-    "limit-existence"
-   ]
-  },
   "MathlibExt/DilogarithmArchimedeanLimit.lean": {
    "LiTwo": [
-    "limit-existence"
-   ],
-   "LiTwo_one_eq_tsum": [
-    "limit-existence"
-   ],
-   "partialProduct_log_eq_mseries": [
-    "limit-existence"
-   ],
-   "partialProduct_log_eq_tsum": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/ExponentOfConvergence.lean": {
-   "summable_divisor_mul_rpow_neg": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/GaussianTailBound.lean": {
-   "tsum_gaussian_sub_sum_Icc_le": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/GaussianThetaBound.lean": {
-   "abs_tsum_gaussian_sub_sqrt_le": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/GaussianThetaSum.lean": {
-   "tsum_gaussian_theta": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/GaussianTiltedSum.lean": {
-   "abs_tsum_tilted_gaussian_sub_le": [
-    "limit-existence"
-   ],
-   "sum_le_tsum_tilted_gaussian": [
-    "limit-existence"
-   ],
-   "tsum_tilted_gaussian_pos": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/GaussianWindowSumReal.lean": {
-   "abs_sum_Icc_tilted_sub_le": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/JensenZeroCounting.lean": {
-   "divisor_eq_zero_of_ne_zero": [
-    "classical-choice"
-   ],
-   "jensen_entire": [
-    "classical-choice"
-   ],
-   "jensen_entire_le": [
-    "classical-choice"
-   ],
-   "logCounting_zero_eq": [
-    "classical-choice"
-   ],
-   "zero_count_le": [
-    "classical-choice"
-   ]
-  },
-  "MathlibExt/MultipleZetaEuler.lean": {
-   "mzv_two_one": [
-    "limit-existence"
-   ],
-   "tsum_prod_eq_tsum_antidiagonal": [
     "limit-existence"
    ]
   },
@@ -1008,33 +277,13 @@
    ],
    "mzv": [
     "limit-existence"
-   ],
-   "zetaTrunc_bddAbove": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/MultipleZetaSum.lean": {
-   "mzv_depth_two_sum": [
-    "limit-existence"
-   ],
-   "mzv_pair_eq_tsum": [
-    "limit-existence"
    ]
   },
   "Nuclear/C1ConnectionAnalyticDischarge.lean": {
    "infSideSeries": [
     "limit-existence"
    ],
-   "infSideSeries_bracket_eq_zero": [
-    "limit-existence"
-   ],
-   "tsum_eq_zero_one_add": [
-    "limit-existence"
-   ],
    "zeroSideSeries": [
-    "limit-existence"
-   ],
-   "zeroSideSeries_bracket_eq_zero": [
     "limit-existence"
    ]
   },
@@ -1044,71 +293,6 @@
    ],
    "qThetaC": [
     "limit-existence"
-   ],
-   "qThetaC_eq_tsum": [
-    "limit-existence"
-   ],
-   "qThetaC_functional_equation": [
-    "limit-existence"
-   ],
-   "qTheta_functional_equation": [
-    "limit-existence"
-   ],
-   "qTheta_inversion": [
-    "limit-existence"
-   ],
-   "qTheta_neg_zpow_eq_zero": [
-    "limit-existence"
-   ]
-  },
-  "Nuclear/C1SeriesConvergence.lean": {
-   "geom_partial_le": [
-    "limit-existence"
-   ]
-  },
-  "Nuclear/MeromorphicSameOrder.lean": {
-   "meromorphicAt_comp_add": [
-    "classical-choice"
-   ],
-   "meromorphicAt_comp_add_iff": [
-    "classical-choice"
-   ],
-   "meromorphicOrderAt_comp_add": [
-    "classical-choice"
-   ],
-   "meromorphicOrderAt_orderDiff_periodic": [
-    "classical-choice"
-   ],
-   "meromorphicOrderAt_sharedPrefactor_balance": [
-    "classical-choice"
-   ],
-   "tendsto_add_right_nhdsWithin_ne": [
-    "classical-choice"
-   ]
-  },
-  "Nuclear/PhiBProdStripBound.lean": {
-   "norm_phiBProd_le_of_den_lower": [
-    "limit-existence"
-   ],
-   "norm_tprod_denFactor_le": [
-    "limit-existence"
-   ],
-   "norm_tprod_numFactor_le": [
-    "limit-existence"
-   ],
-   "norm_tprod_one_add_le": [
-    "limit-existence"
-   ]
-  },
-  "Nuclear/PhiBProdStripLowerBound.lean": {
-   "norm_phiBProd_le": [
-    "limit-existence"
-   ],
-   "norm_tprod_denFactor_ge": [
-    "limit-existence"
-   ],
-   "norm_tprod_one_add_ge": [
-    "limit-existence"
    ]
   },
   "Nuclear/PressureRadiusGrowth.lean": {
@@ -1117,75 +301,13 @@
    ]
   },
   "Nuclear/QHankelOrthogonalityAndInversionReal.lean": {
-   "abs_hahnExtonPhi_sub_zero_left_le": [
-    "limit-existence"
-   ],
-   "abs_hahnExtonPhi_sub_zero_right_le": [
-    "limit-existence"
-   ],
-   "abs_qExpEuler_sub_one_le": [
-    "limit-existence"
-   ],
-   "casoratian_top_tendsto_zero": [
-    "limit-existence"
-   ],
    "hahnExtonPhi": [
-    "limit-existence"
-   ],
-   "hahnExtonPhi_symm": [
-    "limit-existence"
-   ],
-   "hahnExtonPhi_zero_left": [
     "limit-existence"
    ],
    "hahnExtonSeries": [
     "limit-existence"
    ],
-   "hahnExtonSeries_qdifference": [
-    "limit-existence"
-   ],
-   "norm_qExpEuler_le_majorant": [
-    "limit-existence"
-   ],
-   "qBesselLattice_uniform_bounds": [
-    "limit-existence"
-   ],
    "qExpEuler": [
-    "limit-existence"
-   ],
-   "qExpEuler_qdiff": [
-    "limit-existence"
-   ],
-   "qExpEuler_self_pos_and_qPoch_lower_bound": [
-    "limit-existence"
-   ],
-   "qhankel_inversion_and_plancherel": [
-    "limit-existence"
-   ],
-   "qhankel_kernel_orthonormal": [
-    "limit-existence"
-   ],
-   "qhankel_normSq_darboux_step": [
-    "limit-existence"
-   ],
-   "qhankel_orthogonality_int": [
-    "limit-existence"
-   ],
-   "qhankel_unit_normalization": [
-    "limit-existence"
-   ],
-   "summable_hahnExtonPhiTerm": [
-    "limit-existence"
-   ],
-   "tendsto_symmetric_window_tsum": [
-    "limit-existence"
-   ]
-  },
-  "Nuclear/WindingGFTransform.lean": {
-   "A_omega_eq_tsum": [
-    "limit-existence"
-   ],
-   "gf_three_term_of_sq_dominated": [
     "limit-existence"
    ]
   },
@@ -1199,21 +321,6 @@
    "classicalLimit": [
     "classical-choice"
    ],
-   "classicalLimit_const": [
-    "classical-choice"
-   ],
-   "classicalLimit_id": [
-    "classical-choice"
-   ],
-   "classicalLimit_of_tendsto": [
-    "classical-choice"
-   ],
-   "kashaev_subleading_remainder_divergence_real": [
-    "classical-choice"
-   ],
-   "polySurrealEval_standardPart_eq_classicalLimit": [
-    "classical-choice"
-   ],
    "surrealExp": [
     "classical-choice"
    ],
@@ -1221,51 +328,8 @@
     "classical-choice"
    ]
   },
-  "Observations/QCltEsseenCharFun.lean": {
-   "complexMGF_eq_exp_quad": [
-    "limit-existence"
-   ],
-   "ser_sum_eq": [
-    "limit-existence"
-   ]
-  },
-  "Observations/QCltEsseenSharp.lean": {
-   "abs_le_of_smooth": [
-    "limit-existence"
-   ]
-  },
-  "Observations/QCltFreeEnergyDensity.lean": {
-   "tendsto_cgf_div_lawS": [
-    "limit-existence"
-   ],
-   "tendsto_density_series": [
-    "limit-existence"
-   ]
-  },
-  "Observations/collatz_three_forms.lean": {
-   "classical_limit_is_critical": [
-    "limit-existence"
-   ],
-   "expected_halvings_eq_two": [
-    "limit-existence"
-   ]
-  },
-  "QCalculus/CanonicalProductGrowth.lean": {
-   "isEntireOfOrderLE_canonicalProduct": [
-    "limit-existence"
-   ],
-   "norm_canonicalProduct_le": [
-    "limit-existence"
-   ]
-  },
   "QCalculus/ComplexDilogarithm.lean": {
    "cLiTwo": [
-    "limit-existence"
-   ],
-   "cLiTwo_eq_tsum_coeff": [
-    "limit-existence"
-   ],
-   "cLiTwo_hasFPowerSeriesOnBall": [
     "limit-existence"
    ]
   },
@@ -1297,33 +361,6 @@
   },
   "QCalculus/GaroufalidisWheelerHypergeometric.lean": {
    "phi": [
-    "limit-existence"
-   ]
-  },
-  "QCalculus/HadamardAssembly.lean": {
-   "exists_separated_radius": [
-    "limit-existence"
-   ],
-   "exp_neg_le_norm_canonicalProduct": [
-    "limit-existence"
-   ],
-   "norm_exp_le_of_eq_exp_mul_canonicalProduct": [
-    "limit-existence"
-   ]
-  },
-  "QCalculus/HadamardMinimumModulus.lean": {
-   "exists_separated_radius": [
-    "limit-existence"
-   ],
-   "exp_neg_le_norm_canonicalProduct": [
-    "limit-existence"
-   ],
-   "norm_exp_le_of_eq_exp_mul_canonicalProduct": [
-    "limit-existence"
-   ]
-  },
-  "QCalculus/HadamardQuotient.lean": {
-   "summable_zeroSeq_rpow": [
     "limit-existence"
    ]
   }

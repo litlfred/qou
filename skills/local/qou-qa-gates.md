@@ -70,11 +70,14 @@ runs every source-level Lean audit and writes one record per gate to
 - **Coev routing (owner, 2026-11-27 and 2026-11-30).** One non-constructive
   axiom, Lawvere `coev = 0` (`Coev` in `QOU/Core/LawvereCut.lean`), and no
   theorem takes `[Coev E]`. [`scripts/coev-routing-audit.py`](../../scripts/coev-routing-audit.py)
-  counts the declarations in `QOU/Transcendental/` that use classical choice
-  (`Classical.choose`, `open Classical`, …) or take a limit or supremum
-  (`tsum`, `limUnder`, `sSup`, `iSup`, …) without naming the cut layer
-  (`Located`, `WithinResolution`, `AdicCut`, `Coev`). Drain one by (a) an
-  explicit rate, so locatedness is a theorem, (b) a `WithinResolution ε`
+  counts the transcendental quantities (`def`s) in `QOU/Transcendental/` built
+  by classical choice (`Classical.choose`, `open Classical`, …) or as a limit or
+  supremum (`tsum`, `limUnder`, `sSup`, …) that no cut statement routes: a
+  declaration naming the quantity with `Located`, `WithinResolution`,
+  `ConvergesTo`, `seqCut`, `AdicCut` or `Coev`, in its module or a direct
+  importer (`Cut.ofPoint` does not count). Drain one by (a) an explicit rate,
+  so locatedness is a theorem (`convergesTo_of_rate`; example
+  `QOU/Transcendental/Core/ClausenLocatedCut.lean`), (b) a `WithinResolution ε`
   statement, or (c) `[Coev E]` on a named conjecture; then `--shrink`. A
   module the transcendental-boundary strangler moves in brings its entries
   with `--admit-moved <module>` (refused unless git shows the rename). Any

@@ -10,19 +10,26 @@ Owner rulings (docs/coordination/owner-rulings.md):
               (b) a finite-resolution statement (`Cut.WithinResolution ε`), or
               (c) `[Coev E]` kept only as the hypothesis of a named conjecture.
 
-This script counts the declarations inside QOU/Transcendental/ whose
-non-constructive content does not route through one of (a)-(c):
+This script counts the transcendental QUANTITIES defined inside
+QOU/Transcendental/ (a `def` / `abbrev` / `instance` whose body is
+non-constructive) that no cut statement routes through (a)-(c):
 
   classical-choice   Classical.choose / choice / some / epsilon /
-                     indefiniteDescription, Exists.choose, `open Classical`
-  limit-existence    a value obtained as a limit or supremum whose existence is
-                     not witnessed by a rate: limUnder, lim, tsum / ∑',
-                     sSup / iSup / sInf / iInf, exists_isLUB,
+                     indefiniteDescription, Exists.choose, or a def under
+                     `open Classical`
+  limit-existence    a value obtained as a limit or supremum: limUnder, lim,
+                     tsum / ∑', sSup / iSup / sInf / iInf / ⨆ / ⨅, exists_isLUB,
                      cauchySeq_tendsto_of_complete, CauchySeq.tendsto_limUnder
 
-A declaration counts as routed when its own text names the cut layer
-(`Coev`, `Located`, `LocatedAt`, `WithinResolution`, `AdicCut`, `CutEvaluation`).
-Comments, docstrings and strings are stripped before matching.
+A quantity is ROUTED when a declaration names it together with the cut layer
+(`Located`, `LocatedAt`, `WithinResolution`, `AdicCut`, `CutEvaluation`,
+`ConvergesTo`, `seqCut`, `Coev`), in its own module or in a module that imports that module directly:
+a located cut from an explicit tail bound, a finite-resolution statement, or a
+named [Coev] conjecture about it. A statement through `Cut.ofPoint` routes
+nothing (the point cut of any real is located with no rate). Example drain:
+QOU/Transcendental/Core/ClausenLocatedCut.lean (`Cl_2` by the rate 2/(n+1)). Theorems are not counted one by one: a tsum
+identity or a tail bound is about a quantity, and it is routed when the
+quantity is. Comments, docstrings and strings are stripped before matching.
 
 Separately, every `[Coev …]` binder anywhere in the package must sit on a named
 conjecture (a declaration whose name contains `conjecture`/`Conjecture`, or a
@@ -31,7 +38,7 @@ That count has no baseline: it must stay zero.
 
 Modes
   (default)    print counts by class and by directory
-  --check      exit 1 on a NEW unrouted declaration, on a GONE baseline entry
+  --check      exit 1 on a NEW unrouted quantity, on a GONE baseline entry
                (shrink the baseline), or on any non-conjecture `[Coev]` binder
   --shrink     drop GONE entries from the baseline (never adds anything)
   --admit-moved MODULE
@@ -45,7 +52,7 @@ Modes
                never use it to absorb growth.
 
 The baseline only shrinks. Never add an entry by hand to pass --check: route the
-result through a rate, a resolution, or a named Coev conjecture instead.
+quantity through a rate, a resolution, or a named Coev conjecture instead.
 """
 import json, re, sys
 from pathlib import Path
@@ -63,7 +70,9 @@ CLASSES = {
         r"|\bcauchySeq_tendsto_of_complete\b|\bCauchySeq\.tendsto_limUnder\b",
 }
 RX = {k: re.compile(v) for k, v in CLASSES.items()}
-ROUTED = re.compile(r"\b(Coev|Located|LocatedAt|WithinResolution|AdicCut|CutEvaluation)\b")
+ROUTED = re.compile(r"\b(Coev|Located|LocatedAt|WithinResolution|AdicCut|CutEvaluation|ConvergesTo|seqCut)\b")
+# `Cut.ofPoint x` is located for any `x` with no rate: naming it routes nothing.
+TRIVIAL = re.compile(r"\bofPoint\w*")
 COEV_BINDER = re.compile(r"\[\s*(?:[\w.]+\.)?Coev\b")
 DECL = re.compile(
     r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|partial|unsafe|nonrec|scoped|local)\s+)*"
@@ -111,35 +120,70 @@ def is_named_conjecture(kind: str, name: str, text: str) -> bool:
     return False
 
 
+QUANTITY_KINDS = ("def", "abbrev", "instance")
+IMPORT_RX = re.compile(r"^import\s+([\w.]+)", re.M)
+
+
+def short(name):
+    return name.rsplit(".", 1)[-1]
+
+
 def scan_source(code: str, inside: bool):
-    """Return ({decl: [classes]}, [coev-use decl names]) for one stripped source."""
+    """One stripped source -> (candidates {name: [classes]}, cut-statement texts,
+    coev-use names). A candidate whose own text names the cut layer is routed."""
     file_classical = bool(OPEN_LINE.search(code))
-    unrouted, coev_use = {}, []
+    cand, cut_texts, coev_use = {}, [], []
     for kind, name, text in declarations(code):
         if COEV_BINDER.search(text) and not is_named_conjecture(kind, name, text):
             coev_use.append(name)
-        if not inside:
+        if ROUTED.search(text) and not TRIVIAL.search(text):
+            cut_texts.append(text)
+        if not inside or kind not in QUANTITY_KINDS:
             continue
         cls = {c for c, rx in RX.items() if rx.search(text)}
-        if file_classical and kind in ("theorem", "lemma", "def", "abbrev", "instance"):
+        if file_classical:
             cls.add("classical-choice")
         if cls and not ROUTED.search(text):
-            unrouted[name] = sorted(cls)
-    return unrouted, coev_use
+            cand[name] = sorted(cls)
+    return cand, cut_texts, coev_use
+
+
+def route(cand, cut_texts):
+    """Drop the candidates some cut statement names."""
+    out = {}
+    for name, cls in cand.items():
+        tok = re.compile(r"(?<![\w.'])(?:[\w.]*\.)?" + re.escape(short(name)) + r"(?![\w'])")
+        if not any(tok.search(t) for t in cut_texts):
+            out[name] = cls
+    return out
 
 
 def scan():
-    unrouted, coev_use = {}, []
+    mods, cands, cuts, imps, coev_use = {}, {}, {}, {}, []
     for p in sorted(LEAN.rglob("*.lean")):
         rel = p.relative_to(LEAN).as_posix()
         if rel.startswith(".lake/"):
             continue
-        code = strip_comments(p.read_text(encoding="utf-8", errors="replace"))
-        inside = rel.startswith(BOUNDARY)
-        u, c = scan_source(code, inside)
+        raw = p.read_text(encoding="utf-8", errors="replace")
+        code = strip_comments(raw)
+        mod = rel[:-5].replace("/", ".")
+        mods[mod] = rel
+        imps[mod] = IMPORT_RX.findall(code)
+        c, t, u = scan_source(code, rel.startswith(BOUNDARY))
+        cands[mod], cuts[mod] = c, t
+        coev_use += [f"{rel}::{n}" for n in u]
+    importers = {}
+    for m, ims in imps.items():
+        for i in ims:
+            importers.setdefault(i, []).append(m)
+    unrouted = {}
+    for mod, c in cands.items():
+        if not c:
+            continue
+        texts = cuts[mod] + [t for m in importers.get(mod, []) for t in cuts[m]]
+        u = route(c, texts)
         if u:
-            unrouted[rel[len(BOUNDARY):]] = u
-        coev_use += [f"{rel}::{n}" for n in c]
+            unrouted[mods[mod][len(BOUNDARY):]] = u
     return unrouted, coev_use
 
 
@@ -159,39 +203,50 @@ def admit_moved(module, unrouted):
               f"(git diff -M origin/main: {' '.join(out) or 'no change'})")
         return 1
     data = json.loads(BASELINE.read_text())
-    if mod in data["declarations"]:
+    if mod in data["quantities"]:
         print(f"refused: {mod} is already in the baseline")
         return 1
     ds = unrouted.get(mod, {})
     if ds:
-        data["declarations"][mod] = ds
+        data["quantities"][mod] = ds
         BASELINE.write_text(json.dumps(data, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
-    print(f"admitted {len(ds)} declarations of {mod} (moved in from {out[1]})")
+    print(f"admitted {len(ds)} quantities of {mod} (moved in from {out[1]})")
     return 0
 
 
 def selftest():
+    def run(src, inside=True):
+        c, t, u = scan_source(strip_comments(src), inside)
+        return route(c, t), u
     cases = [
-        ("theorem a : x = Classical.choose h := rfl", True, {"a": ["classical-choice"]}, []),
-        ("theorem a (s : Set ℝ) : sSup s ≤ 1 := sorry", True, {"a": ["limit-existence"]}, []),
-        ("theorem a : (∑' n, f n) = 1 := sorry", True, {"a": ["limit-existence"]}, []),
-        ("theorem a : lim f = 0 := sorry", True, {"a": ["limit-existence"]}, []),
-        ("theorem a (h : c.WithinResolution ε) : sSup s ≤ 1 := sorry", True, {}, []),
-        ("theorem a : (E.cut r).Located := by exact limUnder_spec", True, {}, []),
-        ("-- Classical.choose in a comment\ntheorem a : True := trivial", True, {}, []),
-        ("/- tsum in a docstring -/\ntheorem a : True := trivial", True, {}, []),
-        ("theorem a : x = Classical.choose h := rfl", False, {}, []),
+        ("def g : ℝ := Classical.choose h", True, {"g": ["classical-choice"]}, []),
+        ("noncomputable def G : ℝ := ∑' k, t k", True, {"G": ["limit-existence"]}, []),
+        ("def m (s : Set ℝ) : ℝ := sSup s", True, {"m": ["limit-existence"]}, []),
+        ("def L (f : ℕ → ℝ) : ℝ := lim f", True, {"L": ["limit-existence"]}, []),
+        ("theorem a : x = Classical.choose h := rfl", True, {}, []),
+        ("def g : ℝ := Classical.choose h", False, {}, []),
+        ("noncomputable def G : ℝ := ∑' k, t k\n"
+         "theorem G_located : (Cut.ofTail G).Located := sorry", True, {}, []),
+        ("noncomputable def G : ℝ := ∑' k, t k\n"
+         "theorem Gx_located : (Cut.ofTail Gx).Located := sorry", True, {"G": ["limit-existence"]}, []),
+        ("noncomputable def G : ℝ := ∑' k, t k\n"
+         "theorem G_located : (Cut.ofPoint G).Located := ofPoint_located G", True,
+         {"G": ["limit-existence"]}, []),
+        ("noncomputable def G : ℝ := ∑' k, t k\n"
+         "theorem G_conv : ConvergesTo (partial) G := convergesTo_of_rate h", True, {}, []),
+        ("-- Classical.choose in a comment\ndef a : ℕ := 0", True, {}, []),
+        ("/- tsum in a docstring -/\ndef a : ℕ := 0", True, {}, []),
         ("open Classical\ntheorem a : True := trivial\ndef b : ℕ := 0", True,
-         {"a": ["classical-choice"], "b": ["classical-choice"]}, []),
+         {"b": ["classical-choice"]}, []),
         ("theorem a [Coev E] : (E.cut r).Located := Coev.located r", False, {}, ["a"]),
         ("def volumeConjecture [Coev E] : Prop := True", False, {}, []),
         ("def someStatement [Coev E] (r : R) : Prop :=\n  (E.cut r).Located", False, {}, []),
-        ("theorem limitIsLimit : liminf f = 0 := sorry", True, {}, []),
-        ("theorem a : isLUB s := sorry\ntheorem b : x ∈ iSupSet := sorry", True, {}, []),
+        ("def l : ℝ := liminf f", True, {}, []),
+        ("def a : Prop := isLUB s\ndef b : Prop := x ∈ iSupSet", True, {}, []),
     ]
     bad = 0
     for k, (src, inside, want_u, want_c) in enumerate(cases):
-        u, c = scan_source(strip_comments(src), inside)
+        u, c = run(src, inside)
         if u != want_u or c != want_c:
             bad += 1
             print(f"FAIL case {k}: {src!r}\n  got   {u} {c}\n  want  {want_u} {want_c}")
@@ -207,14 +262,14 @@ def main():
     if "--write" in sys.argv:
         BASELINE.parent.mkdir(parents=True, exist_ok=True)
         BASELINE.write_text(json.dumps({"schema": "coev-routing/v1", "boundary": BOUNDARY,
-                                        "declarations": unrouted}, indent=1,
+                                        "quantities": unrouted}, indent=1,
                                        ensure_ascii=False, sort_keys=True) + "\n")
-        print(f"wrote {len(hits)} declarations in {len(unrouted)} modules to {BASELINE.relative_to(ROOT)}")
+        print(f"wrote {len(hits)} quantities in {len(unrouted)} modules to {BASELINE.relative_to(ROOT)}")
         return 0
     if "--admit-moved" in sys.argv:
         return admit_moved(sys.argv[sys.argv.index("--admit-moved") + 1], unrouted)
     if "--check" in sys.argv or "--shrink" in sys.argv:
-        base_mods = json.loads(BASELINE.read_text())["declarations"]
+        base_mods = json.loads(BASELINE.read_text())["quantities"]
         base = flat(base_mods)
         new = sorted(set(hits) - set(base))
         gone = sorted(set(base) - set(hits))
@@ -222,18 +277,18 @@ def main():
             kept = {m: {d: c for d, c in ds.items() if f"{m}::{d}" in hits} for m, ds in base_mods.items()}
             kept = {m: ds for m, ds in kept.items() if ds}
             BASELINE.write_text(json.dumps({"schema": "coev-routing/v1", "boundary": BOUNDARY,
-                                            "declarations": kept}, indent=1,
+                                            "quantities": kept}, indent=1,
                                            ensure_ascii=False, sort_keys=True) + "\n")
             print(f"shrank baseline by {len(gone)} to {len(base) - len(gone)}; {len(new)} NEW not absorbed")
             return 1 if new else 0
         for f in new: print(f"NEW       {f}  {hits[f]}")
         for f in gone: print(f"GONE      {f}  (run --shrink: it is routed or removed)")
         for f in coev_use: print(f"COEV-USE  {f}  ([Coev] outside a named conjecture, ruling 2026-11-30)")
-        print(f"unrouted non-constructive declarations in {BOUNDARY}: {len(hits)} (baseline {len(base)}), "
+        print(f"unrouted transcendental quantities in {BOUNDARY}: {len(hits)} (baseline {len(base)}), "
               f"new {len(new)}, gone {len(gone)}; [Coev] binders outside a named conjecture: {len(coev_use)}")
         return 1 if (new or gone or coev_use) else 0
     by_cls = {k: sum(1 for v in hits.values() if k in v) for k in CLASSES}
-    print(f"unrouted non-constructive declarations in {BOUNDARY}: {len(hits)} in {len(unrouted)} modules")
+    print(f"unrouted transcendental quantities in {BOUNDARY}: {len(hits)} in {len(unrouted)} modules")
     for k, v in by_cls.items(): print(f"  {k}: {v}")
     print(f"[Coev] binders outside a named conjecture: {len(coev_use)}")
     for f in coev_use: print(f"  {f}")
