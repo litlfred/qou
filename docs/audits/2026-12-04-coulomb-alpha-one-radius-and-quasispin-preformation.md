@@ -9,7 +9,7 @@
 
 * Nuclear charge radii run as `r₀A^{1/3}` with `r₀` falling from about 1.5–1.7 fm (A ≤ 4, loosely bound) to 1.2 fm (heavy); Angeli–Marinova 2013 tables. Coulomb displacement energies: Nolen–Schiffer 1969.
 * α touching radii `r₀(A_d^{1/3} + 4^{1/3})` with `r₀ ≈ 1.2` fm are standard in Gamow–Condon–Gurney fits (e.g. Buck–Merchant–Perez 1990).
-* Preformation from pairing: Mang 1960; Lovas, Liotta, Insolia, Varga, Delion, Phys. Rep. 294 (1998) 265; Qi, Xu, Liotta, Wyss, PRL 103 (2009) 072501 (formation amplitude tracks pair-transfer strength). Quasi-spin: Kerman 1961; Racah 1943 (seniority). These are comparisons for the counting rule below, not inputs.
+* Preformation from pairing: Mang 1960; Lovas, Liotta, Insolia, Varga, Delion, Phys. Rep. 294 (1998) 265. Quasi-spin: Kerman 1961; Racah 1943 (seniority). These are comparisons for the counting rule below, not inputs.
 
 ## Part R — the corpus has two nuclear lengths, and the coefficient runs with A
 
