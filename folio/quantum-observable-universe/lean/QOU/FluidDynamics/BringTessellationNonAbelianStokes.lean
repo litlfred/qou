@@ -66,7 +66,7 @@ set_option autoImplicit false
 namespace QOU.FluidDynamics.BringTessellationNonAbelianStokes
 
 open QOU.BringRegularMap
-open QOU.MathlibExt.YekutieliIntegration
+open YekutieliIntegration
 open QOU.FluidDynamics.DECYekutieli
 
 /-! ## 1. Explicit 120-Dart Bring Cayley Map and `Perm (Fin 5)` Isomorphism -/

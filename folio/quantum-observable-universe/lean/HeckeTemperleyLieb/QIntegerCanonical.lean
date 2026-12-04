@@ -107,7 +107,7 @@ namespace QOU.QInteger
 
 Bar-even, the `U_q(sl₂)` quantum dimension, and the form matching AGENTS.md §7a's
 Hecke normalisation.  Use this unless your variable means `q²` — see `qIntGeo`. -/
-noncomputable abbrev qIntBal {R : Type*} [Field R] (q : R) (n : ℕ) : R :=
+noncomputable abbrev qIntBal {R : Type*} [CommRing R] (q : R) (n : ℕ) : R :=
   QOU.Mass.QHookDimensionBalanced.qIntBal q n
 
 /-- **The geometric quantum integer** `∑_{i<n} qⁱ = (qⁿ − 1)/(q − 1)`.
@@ -124,7 +124,8 @@ proof that did `unfold <local>` — the unfold now stops at the alias.  With thi
 lemma `simp [<local>]` reaches the formula again, so a migration needs no edits
 to existing proofs. -/
 @[simp] theorem qIntBal_def {R : Type*} [Field R] (q : R) (n : ℕ) :
-    qIntBal q n = (q ^ n - q⁻¹ ^ n) / (q - q⁻¹) := rfl
+    qIntBal q n = (q ^ n - q⁻¹ ^ n) / (q - q⁻¹) :=
+  QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div q n
 
 /-- Defining equation for the geometric form, same purpose. -/
 @[simp] theorem qIntGeo_def {R : Type*} [CommRing R] (q : R) (n : ℕ) :
@@ -207,7 +208,7 @@ definition, and it is the lemma a migration needs when a ℤ-indexed site meets 
 ℕ-indexed lemma. -/
 @[simp] theorem qIntBalZ_natCast (q : R) (n : ℕ) :
     qIntBalZ q (n : ℤ) = qIntBal q n := by
-  simp [qIntBalZ_def, qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, zpow_neg, inv_pow]
+  rw [qIntBalZ_def, qIntBal_def, zpow_neg, zpow_natCast, inv_pow]
 
 /-- **The ℤ form is bar-even too** — the defining property survives the
 extension, so a signed index does not break the bar-parity bookkeeping. -/
@@ -299,7 +300,7 @@ theorem qIntGeoCl_of_ne_one {q : R} (h : q ≠ 1) (n : ℕ) :
 to `0` (Lean's `x / 0 = 0`), not to `n`.  This is the lemma that makes
 "guarded → unguarded is a behaviour change" checkable rather than asserted. -/
 theorem qIntBal_one_eq_zero (n : ℕ) : qIntBal (1 : R) n = 0 := by
-  simp [qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal]
+  simp [qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div]
 
 open scoped Classical in
 /-- **Singular-locus-guarded balanced q-integer**: `qIntBal` away from the whole
@@ -362,7 +363,7 @@ collapsed to one point.  `(-1 : R) ≠ 1` says exactly "the characteristic is no
 theorem qIntBalCl_neg_one_eq_zero (h : (-1 : R) ≠ 1) (n : ℕ) :
     qIntBalCl (-1 : R) n = 0 := by
   rw [qIntBalCl_of_ne_one h]
-  simp [qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal]
+  simp [qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div]
 
 @[simp] theorem qIntBalClSing_neg_one (n : ℕ) :
     qIntBalClSing (-1 : R) n = (n : R) := by

@@ -45,7 +45,7 @@ strangler-boundary audit (`scripts/transcendental-boundary-audit.py`) classes
 
 -- Ref: [manuscript] lifting-and-descent, thm:qu-to-qou item 2 (circle bundles ↔ cocycles)
 
-open CategoryTheory Opposite TopologicalSpace QOU.MathlibExt.StackGerbe
+open CategoryTheory Opposite TopologicalSpace StackGerbe
 
 namespace QOU.CentralExtension
 

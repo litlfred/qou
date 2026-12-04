@@ -30,7 +30,7 @@ Everything downstream can then be done with these identities and algebra.
 
 open Complex
 
-namespace QOU.MathlibExt.Dolbeault
+namespace Dolbeault
 
 /-- `∂f(z) = (∂ₓf − i ∂ᵧf)/2`. -/
 noncomputable def dz (f : ℂ → ℂ) (z : ℂ) : ℂ := (fderiv ℝ f z 1 - I * fderiv ℝ f z I) / 2
@@ -254,4 +254,4 @@ theorem dzbar_dz_ofReal_im {φ : ℂ → ℝ} {z : ℂ} (hφ : ContDiffAt ℝ 2 
     fderiv_fderiv_ofReal hφ, fderiv_fderiv_ofReal hφ, hs I 1]
   simp
 
-end QOU.MathlibExt.Dolbeault
+end Dolbeault

@@ -11,7 +11,7 @@ finite-`N` homomorphism `zetaTruncField_mul` over arbitrary fields `[Field K]` l
 `MathlibExt/MultipleZeta.lean`.
 -/
 
-namespace QOU.MathlibExt.MZV
+namespace MZV
 
 open Finset Filter Topology Real
 
@@ -222,4 +222,4 @@ theorem mzv_two_two : mzv [2, 2] = π ^ 4 / 120 := by
   rw [mzv_singleton_two, show (2 : ℕ) + 2 = 4 from rfl, mzv_singleton_four] at h
   linarith
 
-end QOU.MathlibExt.MZV
+end MZV

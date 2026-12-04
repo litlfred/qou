@@ -19,7 +19,7 @@ open scoped Matrix
 open MathlibExt.Electrical
 open QOU.Core.ElectricalFoldingRebound
 open QOU.Core.QStep
-open QOU.MathlibExt.YekutieliIntegration
+open YekutieliIntegration
 
 /-- **High-energy impact $q$-tetrahedron folding, Non-Abelian Yekutieli Stokes folding cost,
 network-pleating stiffening, and two-stage rebound (`prop:high-energy-impact-folding-rebound`).** -/

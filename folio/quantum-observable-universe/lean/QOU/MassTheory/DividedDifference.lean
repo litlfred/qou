@@ -70,7 +70,7 @@ lemma dd_insert (S : Finset ℚ) (hS : S.Nonempty) {a : ℚ} (ha : a ∉ S) (g :
     have hsa : s - a ≠ 0 := sub_ne_zero.mpr (fun h => ha (h ▸ hs))
     have has : a - s ≠ 0 := sub_ne_zero.mpr (fun h => ha (h.symm ▸ hs))
     have : (a - s)⁻¹ = -(s - a)⁻¹ := by rw [← neg_sub, inv_neg]
-    rw [this]; field_simp; ring
+    rw [this, div_eq_mul_inv]; ring
   rw [sum_congr rfl hsub, sum_add_distrib, ← mul_sum, pf]
   ring
 
@@ -230,8 +230,10 @@ lemma wUp_eq (S : Finset ℚ) (h0 : (0 : ℚ) ∈ S) (hpos : ∀ s ∈ S, 0 ≤ 
       (insert_erase (mem_erase.mpr ⟨hb0, hb⟩)).symm
     rw [e1, e2, prod_insert (notMem_erase _ _), prod_insert (notMem_erase _ _),
       erase_right_comm]
-    field_simp
-    ring_nf
+    have hp : ∏ x ∈ (S.erase 0).erase b, (b - (x - 1)) = ∏ x ∈ (S.erase 0).erase b, (b + 1 - x) :=
+      prod_congr rfl (fun x _ => by ring)
+    rw [hp, sub_zero, ← mul_assoc, inv_mul_cancel₀ hb1]
+    ring
 
 lemma wDown_eq (S : Finset ℚ) {b : ℚ} (hb : b ∈ S) :
     wDown S b = -(b * ∏ r ∈ downNodes S, (b - r)) * (∏ c ∈ S.erase b, (b - c))⁻¹ := by

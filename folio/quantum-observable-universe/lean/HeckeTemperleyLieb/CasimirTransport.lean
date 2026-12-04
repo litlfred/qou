@@ -29,6 +29,7 @@ Generic over `[Field K]`, `[Ring A]`, `[Algebra K A]` per §7c.
 -/
 
 namespace QOU.MathlibExt
+open _root_.MathlibExt
 
 open Matrix
 
