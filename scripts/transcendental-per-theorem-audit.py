@@ -275,7 +275,8 @@ def write_triage(path: str, inv: dict) -> None:
 
 # Tiny-Transcendental layout (owner card 2026-12-04, "Build it with a swarm"; folders and sub-KG
 # isolation, owner 20:35Z): the real place once in Realisation/, one naming bridge per
-# Mathlib function in Bridges/ (its own sub-KG). A Bridges module is imported only by another
+# Mathlib function in Bridges/ (its own sub-KG), split by family (owner 20:47Z):
+# Bridges/Periods/, Bridges/Exponential/, Bridges/Gamma/, Bridges/Liouville/. A Bridges module is imported only by another
 # Bridges module or by the root; everything else states results on cuts.
 REALISATION = "QOU/Transcendental/Realisation/"
 BRIDGES = "QOU/Transcendental/Bridges/"

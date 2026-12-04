@@ -58,6 +58,8 @@ import QOU.Core.QPochhammerThetaTerm
 import QOU.Core.BalancedThetaRecentring
 import QOU.Core.CrossingDiscriminant
 import QOU.Transcendental.Realisation.CutRealisation
+import QOU.Core.CuspExcursion
+import QOU.Transcendental.Bridges.Liouville.CuspExcursion
 import QOU.Core.PhotonConeSpeed
 import QOU.Core.QStep
 import QOU.Core.TarskiSign
