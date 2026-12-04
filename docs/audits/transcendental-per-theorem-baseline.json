@@ -396,7 +396,7 @@
   "QOU/Transcendental/MassTheory/FreeEnergyReadingIsSigned.lean": 12,
   "QOU/Transcendental/MassTheory/GammaGammaEscapesSingleCrossing.lean": 9,
   "QOU/Transcendental/MassTheory/GammaGammaIsospinChannel.lean": 9,
-  "QOU/Transcendental/MassTheory/GammaGammaStageLadder.lean": 24,
+  "QOU/Transcendental/MassTheory/GammaGammaStageLadder.lean": 8,
   "QOU/Transcendental/MassTheory/GammaGammaVertexEigenvalues.lean": 9,
   "QOU/Transcendental/MassTheory/GeodesicFaceH3.lean": 3,
   "QOU/Transcendental/MassTheory/GrothendieckPeriodDischarge.lean": 17,
