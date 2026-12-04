@@ -20,16 +20,27 @@ log = even-zeta series times power sums `Σ j^{2k}` (cited). Checked to 110 digi
 
 ## Lean (sorry-free, axioms propext / Classical.choice / Quot.sound)
 
-`QOU/Core/QPochhammerHornSplit.lean`, any ordered field, no ℝ:
+`QOU/Core/QPochhammerHornSplit.lean`, any ordered commutative ring, no division, no ℝ:
 
 | Theorem | Statement |
 |---|---|
 | `qPochSelf_eq` | `(t;t)_n = (1 − t)ⁿ [n]_t!` |
 | `nat_mul_pow_le_qint_sq` | `j p^{j−1} ≤ [j]_{p²}` (AM–GM on the palindrome; algebraic `sinh y ≥ y`) |
 | `qint_sq_le_nat` | `[j]_{p²} ≤ j` for `0 ≤ p ≤ 1` |
+| `qPochSelf_sq_sandwich` | `(1−p²)ⁿ n! p^{Σ i} ≤ (p²;p²)_n ≤ (1−p²)ⁿ n!` |
+
+`QOU/Transcendental/MassTheory/SlotCoeffBounds.lean`, the quotient forms (ordered field; moved out of
+Core on Dec 4 to clear the base-ring and divided-power ratchets):
+
+| Theorem | Statement |
+|---|---|
 | `slotCoeff_sandwich` | `p^{n²}/((1−p²)ⁿ n!) ≤ e_n ≤ p^{n(n+1)/2}/((1−p²)ⁿ n!)` |
 | `slotCoeff_succ`, `slotRatio_succ_le` | `e_{n+1} = e_n r_n`, `r_n = p^{2n+1}/(1 − p^{2n+2})` antitone |
 | `slot_tail_le` | certified truncation: tail after `N` ≤ `e_{N+1} x^{N+1}/(1 − ρ)`, `ρ = x r_{N+1} < 1` |
+
+`slotE_convergesTo` (SlotRealEvaluation) routes `E(x)` as a located cut (`ConvergesTo`), clearing
+the coev-routing limit-existence entry. `prod_sub_inv_pow_eq_area_mul_volume` and
+`slotCoeff_eq_area_volume` (they divide) moved from Core/HornAlgebraicRepack to HornRepackReal.
 
 `QOU/Transcendental/MassTheory/SlotSinhHornSplit.lean`: `one_sub_exp_pow_eq`, `qPochSelf_exp_eq`,
 `one_le_sinhc`, `area_le_qPochSelf_exp`.

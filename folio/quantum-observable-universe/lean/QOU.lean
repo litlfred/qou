@@ -2438,6 +2438,7 @@ import QOU.Transcendental.MassTheory.SegmentCollisionDatum
 import QOU.Transcendental.MassTheory.SlotSinhHornSplit
 import QOU.Transcendental.MassTheory.HornRepackReal
 import QOU.Transcendental.MassTheory.SlotRealEvaluation
+import QOU.Transcendental.MassTheory.SlotCoeffBounds
 import QOU.Transcendental.BringsSurface.BringUTContactChirality
 import QOU.StandardModel.Su3Su2U1Z6GroupAndCommutant
 import QOU.Transcendental.StandardModel.Su3Su2U1Z6ComplexGroupIso
