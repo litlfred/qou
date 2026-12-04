@@ -97,21 +97,31 @@ def main():
     print(f"A={A} L={L} merges={MERGES} comps={NCOMP}: {len(reps)} commutation classes, "
           f"{len(done)} done, {len(todo)} to run", flush=True)
     t0 = time.time()
-    # The nucleon prefix x is the same for every bond word: build its matrix once per two-row
-    # block and apply only the bond letters per word (diag_of's prefix path). Same numbers as
-    # diag_of(x + K) (checked to 1e-40 at A = 4), about 40x faster at A = 4.
+    # The nucleon prefix x is the same for every bond word. Confinement keeps its matrix sparse
+    # in the seminormal basis (at most 2*3^(A-1) nonzeros per column: each nucleon's word only
+    # mixes tableaux that differ inside that nucleon), so it is built once, column-sparse, and
+    # only the bond letters are applied per word: diag(xK)_T = sum_j x[T][j] K[j][T].
+    # Same numbers as diag_of(x + K); about 40x faster per word at A = 4, and the A = 5 prefix
+    # builds in about 80 s instead of about 830 s dense.
     prefix = {}
     if todo:
         xs = b.corpus_letters(x)
         for lam in b.base.two_row(N):
-            dim = b.base.kct.cols(list(lam))[1]
-            eye = [[b.ONE if i == j else b.ZERO for j in range(dim)] for i in range(dim)]
-            prefix[lam] = b.base.kct.right_apply(eye, xs, list(lam))
+            prefix[lam] = b.base.kct.sparse_word(xs, list(lam))
         print(f"  nucleon prefix built in {time.time() - t0:.0f}s", flush=True)
+
+    def diag_with_prefix(K):
+        out = {}
+        for lam, P in prefix.items():
+            Kc = b.base.kct.sparse_word(b.corpus_letters(K), list(lam))
+            out[lam] = [mp.fsum(P[j].get(T, b.ZERO) * v for j, v in Kc[T].items())
+                        for T in range(len(P))]
+        return out
+
     with CKPT.open("a") as fh:
         for k, w in enumerate(todo, 1):
             K = [lt for s in w for lt in b.V(s)]
-            d = b.base.diag_of(b.corpus_letters(K), N, prefix)
+            d = diag_with_prefix(K)
             lc = b.gga.level_chars(d, N, 1)
             fails = {f"{m}:{','.join(map(str, mu))}": mp.nstr(v, 12)
                      for (m, mu), v in lc.items() if v < -b.TOL}
