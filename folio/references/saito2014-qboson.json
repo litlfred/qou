@@ -4,11 +4,7 @@
   "library": {
     "docId": "arxiv-1411.7824v1",
     "dir": "library/arxiv-1411.7824v1",
-    "pdf": "library/arxiv-1411.7824v1/arxiv-1411.7824v1.pdf",
-    "stage": "candidates",
-    "pages": 25,
-    "sections": 30,
-    "arxiv": "1411.7824v1"
+    "stage": "candidates"
   },
   "type": "article",
   "title": "Quantized coordinate rings, PBW-type bases and $q$-boson algebras",

@@ -4,11 +4,7 @@
   "library": {
     "docId": "arxiv-1302.6298v3",
     "dir": "library/arxiv-1302.6298v3",
-    "pdf": "library/arxiv-1302.6298v3/arxiv-1302.6298v3.pdf",
-    "stage": "candidates",
-    "pages": 23,
-    "sections": 25,
-    "arxiv": "1302.6298v3"
+    "stage": "candidates"
   },
   "type": "article-journal",
   "title": "A common structure in PBW bases of the nilpotent subalgebra of $U_q(\\mathfrak{g})$ and quantized algebra of functions",

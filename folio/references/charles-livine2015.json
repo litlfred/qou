@@ -4,11 +4,7 @@
   "library": {
     "docId": "arxiv-1501.00855v1",
     "dir": "library/arxiv-1501.00855v1",
-    "pdf": "library/arxiv-1501.00855v1/arxiv-1501.00855v1.pdf",
-    "stage": "candidates",
-    "pages": 24,
-    "sections": 19,
-    "arxiv": "1501.00855v1"
+    "stage": "candidates"
   },
   "type": "article",
   "title": "Closure constraints for hyperbolic tetrahedra",

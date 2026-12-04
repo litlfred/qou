@@ -19,8 +19,8 @@ Gram matrix of an arbitrary spanning family to triviality of the radical.
 
 This is the last link of the chain that closes `specht_form_nondegenerate`:
 
-* `MathlibExt.RankMinor` turns linear independence into a nonzero minor;
-* `MathlibExt.CauchyBinet` turns a nonzero minor into `det (M Mᵀ) ≠ 0` over any
+* `RankMinor` turns linear independence into a nonzero minor;
+* `CauchyBinet` turns a nonzero minor into `det (M Mᵀ) ≠ 0` over any
   characteristic-zero field;
 * this file turns `det Gram ≠ 0` into `W ⊓ Wᗮ = ⊥`.
 
@@ -37,7 +37,7 @@ symmetric form the distinction is invisible, but the theorem does not assume
 symmetry and this is the side that works without it.
 -/
 
-namespace QOU.MathlibExt.GramNondegenerate
+namespace GramNondegenerate
 
 open Matrix
 
@@ -115,4 +115,4 @@ theorem linearIndependent_of_gram_diagonal {ι : Type*} [Fintype ι]
     (fun hj => absurd (Finset.mem_univ j) hj)] at h0
   exact (mul_eq_zero.mp h0).resolve_right (hdiag j)
 
-end QOU.MathlibExt.GramNondegenerate
+end GramNondegenerate

@@ -84,7 +84,7 @@ in this tranche.
 
 `IsSemisimpleRing (Matrix ι ι K)` is a **`proof_wanted`** in the pinned Mathlib
 (`RingTheory/SimpleModule/Basic.lean`) — not proved there.  It is supplied by this corpus as
-`QOU.MathlibExt.MatrixSemisimple.instIsSemisimpleRing_matrix`, which is why the import above
+`MatrixSemisimple.instIsSemisimpleRing_matrix`, which is why the import above
 is to the corpus file.  Mathlib's own contributions are the finite-product instance,
 `RingEquiv.isSemisimpleRing`, `Module.finrank_pi_fintype` and `Module.finrank_matrix`.
 
