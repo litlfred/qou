@@ -61,8 +61,14 @@ TOWER_FACTOR_DOC = (
 def _inputs(q=None, m_e=None):
     """mpf-only, no float64 path — AGENTS.md NO-FLOAT64."""
     import qou_substrate.constants as C
-    q = mpf(C.Q_50_DIGIT_STR) if q is None else mpf(str(q))
-    m_e = mpf(str(C.M_E_MEV)) if m_e is None else mpf(str(m_e))
+    # 2026-12-04 (red-team E item 1): the default m_e is read from the
+    # CODATA table string `M_E_MEV_STR`, not via the float64 `C.M_E_MEV`.
+    # An mpf argument is taken as-is (no str round-trip at ambient dps);
+    # anything else (str / int / legacy float) still goes through str().
+    q = mpf(C.Q_50_DIGIT_STR) if q is None else (
+        +q if isinstance(q, mpf) else mpf(str(q)))
+    m_e = mpf(C.M_E_MEV_STR) if m_e is None else (
+        +m_e if isinstance(m_e, mpf) else mpf(str(m_e)))
     return q, m_e
 
 
