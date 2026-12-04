@@ -124,7 +124,7 @@ def main() -> int:
     scale = mp.mpf(10) ** SCALE_EXP
     rows = []
     sanity_done = False
-    t_all = time.time()
+    t_all = time.perf_counter_ns()
     for case in cases:
         sites, z = case["sites"], case["z"]
         n = len(sites)
@@ -149,13 +149,13 @@ def main() -> int:
             bad = certify(wf, wc, z, list(range(z)))
             sanity_done = True
             sanity_ok = not bad["proved"]
-        t0 = time.time()
+        t0 = time.perf_counter_ns()
         res = certify(wf, wc, z, case["chosen"])
         row.update({
             "status": "proved global minimum" if res["proved"] else "COUNTEREXAMPLE FOUND",
             "bnb_nodes": res["nodes"],
             "energy_tolerance_MeV": mp.nstr(mp.mpf(2 * res["P"]) / scale, 3),
-            "wall_s": round(time.time() - t0, 1),
+            "wall_ms": (time.perf_counter_ns() - t0) // 1_000_000,
         })
         rows.append(row)
         print(f"A={n} Z={z} {case['fn']}: {row['status']} ({res['nodes']} nodes)", flush=True)
@@ -180,7 +180,7 @@ def main() -> int:
         "cases_proved": sum(r["status"] == "proved global minimum" for r in attempted),
         "cases_not_attempted": len(rows) - len(attempted),
         "rows": rows,
-        "wall_s_total": round(time.time() - t_all, 1),
+        "wall_ms_total": (time.perf_counter_ns() - t_all) // 1_000_000,
     }
     atomic_write_json(Path(__file__).with_name("thomson-minimum-bnb-certificate.witness.json"), out)
     print(f"proved {out['cases_proved']}/{out['cases_attempted']}, sanity {sanity_ok}")
