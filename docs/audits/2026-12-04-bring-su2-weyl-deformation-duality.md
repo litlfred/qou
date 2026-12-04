@@ -207,3 +207,49 @@ can be tracked through it.
    with the `E₈` module category at level 28. No prediction is registered yet: the twisted
    left/right action is not the diagonal one that the `E₈` Molien series
    `(1 + t³⁰)/((1 − t¹²)(1 − t²⁰))` counts, so that series cannot be quoted as the answer.
+
+## Addendum 2 (2026-12-04): the scan, the Dirac match (B), parity as antipode (C)
+
+### A. Scan for icosahedral-at-`q₀` claims
+
+I searched `folio/quantum-observable-universe` (`.md`, `.lean`) and `docs/audits` for 2I or A₅
+appearing near `q₀`, `SU_q`, `U_q`, a quantum group or a Hecke algebra. Then I read each hit.
+**No hit asserts a quantum subgroup `2I ⊂ SU_q(2)` at `q₀`.** The keystone audits
+(2026-06-16 infinite-dimensional realization, 2026-06-24 Step-1 gate) and
+`WLambdaMTCLocalizationObligation.lean` all take the classical quotient `S³/2I` first and bring
+`q` in afterwards, through Chern–Simons / Witten–Reshetikhin–Turaev data and the
+Lawrence–Zagier / Habiro continuation to `q₀`. The `q₀` in
+`BringThetaCharacteristicsSymplectic.lean` is a quadratic refinement, not the aether parameter.
+Rule recorded in the keystone ledger: **quotient first, then quantize.**
+Scope: this is a co-occurrence search, so a claim written without those words would not be found.
+
+### B. Matching the categorical Dirac operator to Dąbrowski–Landi–Sitarz–van Suijlekom–Várilly
+
+Literature (read: arXiv math/0411609 v2, §§3–5). The DLSSV operator acts on
+`H = L²(SU_q(2), h) ⊗ ℂ²`. It commutes with a left **and** a right `U_q(su(2))` action
+(Def. 3.2, §5). It is diagonal on `|j μ n ↑↓⟩` with eigenvalues linear in `j` (eq. 5.3).
+Under (5.7) its spectrum is that of the round `S³`, `2j + 3/2` with multiplicity `(2j+1)(2j+2)`
+and `−(2j + 1/2)` with multiplicity `2j(2j+1)`. §5 notes that the `q`-integer candidate
+`d_j = 2[2j+1]/(q + q⁻¹)` gives unbounded commutators `[D, π(a)]`.
+
+| # | Statement | Label |
+|---|---|---|
+| B1 | The corpus operator `𝒟 = q⁻¹∇ + (1 − q⁻¹)ι_ξ∇` acts on `A`, and DLSSV acts on `A ⊗ ℂ²`. The corpus definition has no spinor module, so the two cannot be equal as defined. | **Derived** (type mismatch); scope (a) |
+| B2 | The Reeb direction survives deformation. The Reeb field of `SU(2)` generates the Hopf `U(1)`, and `U(1)` is a quantum subgroup of `SU_q(2)` for every `q` (Podleś Thm 2.1(b)). Its coaction grades `𝒪(SU_q(2))`, and the grading derivation `∂` (weight `n` ↦ `n`) is defined at `q₀`. It commutes with DLSSV's `D`, because `D` commutes with the right `U_q` action. | **Derived** |
+| B3 | Candidate bridge: `∇ ↦ D_DLSSV`, `ι_ξ∇ ↦ ∂`. This gives `𝒟_q = q⁻¹ D + ℏ_q ∂` with `ℏ_q = 1 − q⁻¹`, eigenvalues `q⁻¹ d_j^{↑↓} + ℏ_q n`, and a Zeeman-type splitting of each `j`-level by the Reeb weight. `[∂, π(a)]` is bounded (the generators have weight `±1`), so the commutators stay bounded. The eigenvalues grow linearly in `j` when `2q⁻¹ > ℏ_q` (taking `|n| ≲ j`), i.e. `q < 3`, which holds at `q₀`. | **Conditional** on the identification; the range of `n` per level is not checked against DLSSV eq. (4.3); no Lean class, not wired |
+| B4 | Bring side. Bring has a unique `S₅`-invariant spin structure (even, Arf 0; `unique_S5_invariant_quadRefinement`, Lean, on `main`). Bring's canonical quadric `Σ xᵢ² = 0` restricted to `Σ xᵢ = 0` is non-degenerate (rank 4). A genus-4 curve has an even theta characteristic with a section iff its canonical quadric is a cone (classical; Arbarello–Cornalba–Griffiths–Harris). So the `S₅`-invariant Dirac operator on Bring has **zero kernel**. | **Derived** (the classical criterion is cited, not formalized) |
+
+Classical recovery (remark): B3 at `q = 1` is the round-sphere Dirac spectrum, and the `ℏ_q ∂`
+term is the form of a Zeeman shift along the Hopf fibre.
+
+### C. Parity as the unitary antipode (for `qou-mdod`)
+
+With Woronowicz's generators (`u = [[α, −qγ*], [γ, α*]]`, \cite{woronowicz1987-twisted-su2}), the
+antipode gives `S(α) = α*`, `S(γ) = −qγ`, `S(γ*) = −q⁻¹γ*`. So `S²(α) = α`, `S²(γ) = q²γ` and
+`S²(γ*) = q⁻²γ*`.
+
+| # | Statement | Label |
+|---|---|---|
+| C1 | On the `U(1)` quotient (`γ ↦ 0`, `α ↦ z`) the antipode is `z ↦ z⁻¹` and `S² = id`. So the parity of R10 is **exact** on the Reeb/torus direction at every `q`. The `q^{±2}` failure (the modular twist of R12) lives only in the horizontal `γ` directions. | **Derived** |
+| C2 | `z ↦ z⁻¹` is `−1` on the Cartan. In `W(G₂) = S₃ × ℤ/2` the central `−1` is the element that sends `3 ↔ 3̄`, i.e. colour conjugation `κ`. So parity-as-antipode realises "`−1` on a Cartan" exactly at `q₀`. It does not by itself give `κ`: on the rank-1 torus of `SU(2)`, `−1` is already the Weyl reflection. Telling `κ` apart needs a rank-2 torus, the `SU(3) ⊂ G₂` of `qou-mdod`. | **Reading**; `qou-mdod` stays open |
+| C3 | Combined with R4: the one `S₅` parity acts as the `√5` Galois swap on the pentad, as `T₁ ↔ T₂` on the two icosahedral `SO(3)`s, and as the antipode on `SU_q(2)`, exact on the torus and twisted off it. | **Derived** for each piece; the identification of the three as "one parity" is R10 |
