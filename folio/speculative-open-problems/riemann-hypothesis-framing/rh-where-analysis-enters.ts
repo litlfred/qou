@@ -13,7 +13,8 @@ export default remark({
   },
   authorNotes: [
     { kind: "status", date: "2026-12-04", body: "Owner question (thread \"Map algebraic routes into RH\", 2026-12-04): do we need analysis for analytic continuation, and exactly where? Owner picked all three follow-ups; this is the analysis-boundary one. The analytic inputs are the fields of ContinuationInputs; standardInputs fills them from Mathlib. Sorry-free." },
+    { kind: "status", date: "2026-12-04", body: "Owner picked both archimedean reductions (Carlson and Tate local factors). Carlson paragraph added: CarlsonReduction.lean, with CarlsonTheorem cited and ZetaCarlsonType named. The naive form (zeta(-s) of exponential type) is false: not_exp_type_zeta_neg." },
   ],
-  cites: ["hasse1930", "sondow1994"],
+  cites: ["hasse1930", "sondow1994", "carlson1914", "boas1954"],
   tags: ["riemann-hypothesis", "analytic-continuation", "hasse-series", "non-analytic"],
 });
