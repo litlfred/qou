@@ -231,6 +231,9 @@ a child namespace sees every parent name, so `Hypermap.restr` shadowed
 `Sys.restr` when the voltage files were first renamed to `Hypermap.Voltage`
 (MathlibExt namespace drain, 2026-12-04). After a rename, grep for relative references
 such as `MathlibExt.Foo.bar` that only resolved inside the old `QOU.` prefix.
+Inside any `QOU.*` namespace write `open _root_.MathlibExt`, never bare
+`open MathlibExt`: once `QOU.MathlibExt` is in the import closure the bare form
+opens that one instead, and a later import silently changes what it means.
 The full table (`--all`) runs on publish; see `qou-qa-gates`.
 
 ### Pre-commit base-ring GATE (STRICT — "it compiles" is NOT the gate)
