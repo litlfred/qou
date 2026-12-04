@@ -20,7 +20,14 @@ So the Dirac operator **derives** the weights. It does not say which axis of the
 plane is horizontal. Any direction other than `ξ` gets `q⁻¹`, including the radial direction
 `r∂_r` of the cone, even though the complex structure pairs `r∂_r` with `ξ`
 (`J(r∂_r) = ξ`). `D_∇` treats `ξ` and `Jξ` differently, so it is not `J`-invariant on the
-fibre line, and the gap is exactly `ħ_q` (`dirac_breaks_J`). No `ℝ`, no measured value.
+fibre line, and the gap is exactly `ħ_q` (`dirac_breaks_J`).
+
+**But the corpus `D_∇` has no radial direction.** It is defined on `A` with one Reeb
+derivation. So the radial weight is set by how `D` is extended to the cone, not by `D`
+itself. The two extensions `coneDiracH` (radial weight `q⁻¹`) and `coneDiracJ` (radial weight
+`1`, `J`-symmetric) both restrict to the corpus `D_∇` (`cone_extensions_restrict`), and they
+differ by `ħ_q ∇_R` (`cone_extensions_diff`). Choosing `coneDiracJ` is a new definition on the
+cone. It is not a change to `def:categorical-dirac-operator`. No `ℝ`, no measured value.
 -/
 
 set_option autoImplicit false
@@ -47,5 +54,38 @@ theorem squared_weights (qi : R) : (qi + hbarQ qi) ^ 2 = 1 := by
 /-- **`D` breaks `J` on the fibre line by exactly `ħ_q`.** The weight of `ξ` minus the weight
 of its `J`-partner `r∂_r` (a non-Reeb direction, so weight `q⁻¹`) is `ħ_q`. -/
 theorem dirac_breaks_J (qi : R) : (qi + hbarQ qi) - qi = hbarQ qi := by ring
+
+/-! ## Two extensions of `D_∇` to the cone
+
+`def:categorical-dirac-operator` is defined on `A` with one Reeb derivation `ξ`. It has no
+radial direction, so it does not say how `D` acts on `r∂_r` of the cone `C(Bring)`. Write
+`∇ = ∇_H + ∇_V + ∇_R` on the cone, with `∇_R` the radial component. Two extensions: -/
+
+/-- Radial grouped with the horizontal directions (weight `q⁻¹`). -/
+def coneDiracH (qi : R) (gH gV gR : M) : M := qi • (gH + gV + gR) + hbarQ qi • gV
+
+/-- **`J`-symmetric:** radial grouped with its `J`-partner `ξ` (weight `1`). -/
+def coneDiracJ (qi : R) (gH gV gR : M) : M := qi • (gH + gV + gR) + hbarQ qi • (gV + gR)
+
+/-- **Both extensions restrict to the corpus `D_∇` on the link** (radial component `0`). -/
+theorem cone_extensions_restrict (qi : R) (gH gV : M) :
+    coneDiracH qi gH gV 0 = qi • (gH + gV) + hbarQ qi • gV ∧
+      coneDiracJ qi gH gV 0 = qi • (gH + gV) + hbarQ qi • gV := by
+  unfold coneDiracH coneDiracJ; constructor <;> simp
+
+/-- The `J`-symmetric extension gives the radial direction weight exactly `1`. -/
+theorem coneDiracJ_split (qi : R) (gH gV gR : M) :
+    coneDiracJ qi gH gV gR = qi • gH + gV + gR := by
+  unfold coneDiracJ hbarQ; module
+
+/-- The horizontal-grouped extension gives it weight `q⁻¹`. -/
+theorem coneDiracH_split (qi : R) (gH gV gR : M) :
+    coneDiracH qi gH gV gR = qi • gH + gV + qi • gR := by
+  unfold coneDiracH hbarQ; module
+
+/-- The two extensions differ by exactly `ħ_q ∇_R`. -/
+theorem cone_extensions_diff (qi : R) (gH gV gR : M) :
+    coneDiracJ qi gH gV gR - coneDiracH qi gH gV gR = hbarQ qi • gR := by
+  unfold coneDiracJ coneDiracH; module
 
 end QOU.Core.DiracHorizontalVerticalWeights
