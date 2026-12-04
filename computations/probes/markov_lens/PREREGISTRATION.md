@@ -46,3 +46,18 @@ Tested on V³ and on a generic photon pair Γ = γ(φ)γ(ψ) with all six weight
 - **Negative** otherwise; classified (a) unless a proved invariant forbids it.
 
 Nothing is fitted. No gauge, measure, sector set or normalisation is changed after seeing a number.
+
+## Round 2 (2026-12-04, before running `markov_lens_symmetry_probe.py`)
+
+Owner asked to try all follow-ups. Probe D: is the `[E,F]` insertion of C1 the exclusion
+process's own `U_q(sl₂)` symmetry (Sandow–Schütz 1994; Schütz 1997 self-duality)?
+
+On three sites the coproduct gives `Δ³[E,F] = (K^{⊗3} − K^{−⊗3})/(q − q⁻¹)`, diagonal with
+eigenvalue `[2N−3]_q` on `N` particles. Define the full-space functional
+`F(M) = Tr(K^{⊗3}·Δ³[E,F]·M)/[2]³ = Σ_η μ_{ρ_D}(η)[2N(η)−3]_q M_ηη` (no sector restriction).
+
+Checks, exact, on `V³` and the 16 photon-pair words:
+- D1: `tr_{N=1} = tr_{N=2} = χ_(3) + χ_(2,1)` and `tr_{N=0} = tr_{N=3} = χ_(3)` (Schur–Weyl).
+- D2 (prereg verdict): `F = k·ε_flavour` with constant `k`. Positive iff true.
+- D3 (expected identity, reported either way):
+  `F = −ε_flavour + (q³ − q⁻³)[3]_q·χ_(3)/[2]³`.
