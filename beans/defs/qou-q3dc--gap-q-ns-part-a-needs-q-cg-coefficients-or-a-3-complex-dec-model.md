@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-27T18:40:00Z
-updated_at: 2026-12-04T14:34:39Z
+updated_at: 2026-12-04T16:03:22Z
 parent: qou-a3n3
 ---
 
@@ -136,3 +136,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Parent `qou-pa7n` -> `qou-a3n3`. The old parent `qou-pa7n` is a task; walking up (`qou-innq`, task) reaches the epic `qou-a3n3`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.
 
 2026-12-04: one-link transfer vs dissipation (PR #11301, q_ns_qlegendre_link_flux.lean, sorry-free). rho=Rc/(nu*lam_{s+2})^2 with two-sided bounds; rho infinitesimal iff u infinite (viscous), infinite iff u infinitesimal (inertial). Reading: viscous cut-off s~1/delta precedes coupling edge s~log(1/delta)/delta. Model on one link; Part A stays OPEN (no lower bound on inertial-range enstrophy).
+
+2026-12-04: dissipation window (PR #11338, q_ns_qlegendre_dissipation_window.lean, sorry-free). nu*lambda <= 4u(u+delta)/delta and >= u(u+delta)/(12 delta(1+u)). Finite energy on modes with u(u+delta)/delta uniformly infinitesimal carries infinitesimal dissipation; so saturation (alpha=1, D non-infinitesimal) needs energy at deep modes. Reading: window delta^{-1/2} <~ m <~ delta^{-1}. Part A OPEN: moving energy into the window needs chain dynamics.
