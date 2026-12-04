@@ -208,3 +208,28 @@ function decays like q^{−|n|} = e^{−ħ|n|}, so the screening length is 1/ħ 
 λ + λ⁻¹ = [2]_q are λ = q^{±1}). The corpus already uses the unit-resistor side (the
 Kirchhoff index of the Bring sunset, `bring-heat-trace-remark`). The q-deformation adds the
 ground leak.
+
+### Corpus q-heat vs q-walk: same three-term shape (Carl 2:32 PM)
+
+The corpus q-Laplacian (`q-laplacian-expansion`) is
+Δ_q = q⁻²Δ + q⁻¹(1 − q⁻¹)·[spatial × Reeb cross terms] + (1 − q⁻¹)²Δ_ξ.
+The exact q-walk generator, after `doob_transform`, is
+(flat diffusion) + (drift q − q⁻¹, removed by the ground state q^{−n}) − (mass q(1 − q⁻¹)²).
+
+So the two have the same shape: diffusion + a first-order cross/drift term + a
+(1 − q⁻¹)²-type mass. "∂ₜ = q⁻²Δ" (`prop:q-gaussian-solves-q-heat`) is the corpus Δ_q
+restricted to **Reeb-invariant** data, where the cross and spin terms vanish. Only the overall
+q⁻² on the diffusion survives, and that is why its a₀ is q²/(4π). The q-walk keeps the
+diffusion at weight 1 and puts q into drift and mass. The a₀ difference is exactly this
+overall factor q⁻² on the diffusion term. Matching the two needs the walk's clock
+rescaled by q⁻², or the Reeb sector kept. That is a modelling choice, not yet derived.
+
+Downstream of the corpus q-heat equation (grep of `uses`): `q-heat-equation-unique`, the
+Peter–Weyl q-heat kernel, `brane-tower-q-laplacian-decay`, `bring-heat-trace-remark`,
+`sdp-regime-switch-interpretation`. None of them feeds the α_EM compute, and the
+Reeb-invariant q-Gaussian is used only in information-theory.
+
+Pressure reading of the drift: π(n) = q^{2n} = e^{2ħn} is the Boltzmann weight of a linear
+potential. The drift is a uniform force (a constant pressure gradient, 2ħ per site in units of
+temperature). The Doob transform removes it, leaving the ground leak. Exact kernel (Feller,
+*An Introduction to Probability Theory*, Vol. II, §II.7): P_t(n) = e^{−[2]_q t} q^n I_n(2t).
