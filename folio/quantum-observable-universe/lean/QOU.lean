@@ -2716,3 +2716,4 @@ import QOU.Transcendental.MassTheory.BlochDefectJetAssembly
 import QOU.Transcendental.MassTheory.GaussMassLatticeTheta
 import QOU.Transcendental.MassTheory.GaussMassPolarSplit
 import QOU.Core.QWalkHeatFactor
+import QOU.StandardModel.QWalkNeutrinoStabilisation

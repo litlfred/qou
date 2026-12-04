@@ -132,5 +132,15 @@ quantum trace of K = diag(q, q⁻¹) on the two-dimensional representation, i.e.
   the conjecture (owner card). χ's **value** stays open: q > 1 fixes sign(ħ), but whether
   that sign is "left" is a convention the corpus has not fixed.
 
-Not adopted into compute or core. A Lean statement of the stabilisation and framing
-correspondence would need the corpus Markov trace and is left as the next step.
+**Bridge to the corpus Markov trace (Lean, `QOU/StandardModel/QWalkNeutrinoStabilisation.lean`).**
+With z_D = q³/(q²+1) (`NeutrinoUnknotSweedlerLift.stab_markov_diff_and_ratio`):
+
+- `firstMoment_eq_stab_diff`: τ_M(σ₁) − τ_M(σ₁⁻¹) = q − q⁻¹. The walk's preference **is** the
+  framed-stabilisation difference of the neutrino unknot.
+- `stab_sum_eq`: the sum τ_M(σ₁) + τ_M(σ₁⁻¹) = (q⁴+1)/(q(q²+1)), **not** [2]_q. Correction to
+  the paragraph above: [2]_q is the sum under the *unnormalised* weights q, q⁻¹ (the quantum
+  trace of K). The corpus Markov trace is normalised so that the writhe-corrected value is
+  1/[2]_q (`jones_writhe_normalised_eq`). So the sign/preference matches the corpus exactly,
+  and the magnitude [2]_q matches only before Markov normalisation.
+
+Not adopted into compute or core.
