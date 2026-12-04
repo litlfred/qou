@@ -1,7 +1,7 @@
 /-
 # The 5₂ reflection reduction with `Li := cLiTwoExt` — `hrefl` discharged
 
-`FiveTwo.sum_reflection_of_branch` takes the reflection identity
+`QOU.QBeta.FiveTwo.sum_reflection_of_branch` takes the reflection identity
 `Li z + Li (1 − z) = π²/6 − log z · log(1 − z)` as a hypothesis for **every**
 `z : ℂ`. That global form cannot be supplied for the genuine dilogarithm: the
 principal-branch identity holds only off both real cuts, i.e. on
@@ -27,8 +27,7 @@ Nothing is assumed: no `sorry`, no axiom, no hypothesis left on `Li`.
 import QOU.Transcendental.MassTheory.ComplexDilogReflectionExt
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon
 
-namespace FiveTwo
-open _root_.QOU.QBeta
+namespace QOU.QBeta.FiveTwo
 
 open Complex QOU.MathlibExt QOU.Archimedean _root_.DilogReflection _root_.ConstantOffOnePoint
 
@@ -78,13 +77,13 @@ theorem sum_reflection_cLiTwoExt (y ε : Fin 3 → ℂ)
         + (2 * (Real.pi : ℂ) * I / 3) * ∑ j, ε j * Complex.log (y j) :=
   sum_reflection_of_branch_at cLiTwoExt y ε (fun j => cLiTwoExt_reflection (hy j)) hbranch
 
-end FiveTwo
+end QOU.QBeta.FiveTwo
 
 /-! ### The 5₂ saddle roots lie in `reflDomain` -/
 
 namespace QOU.QBeta.FiveTwoComplexPentagon
 
-open Complex QOU.MathlibExt QOU.Archimedean _root_.DilogReflection _root_.ConstantOffOnePoint _root_.FiveTwo
+open Complex QOU.MathlibExt QOU.Archimedean _root_.DilogReflection _root_.ConstantOffOnePoint QOU.QBeta.FiveTwo
 
 namespace SaddleRoots
 
