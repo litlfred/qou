@@ -14,6 +14,7 @@ export default remark({
   },
   authorNotes: [
     { kind: "status", date: "2026-12-04", body: "Owner request (thread \"Restate RH inside QOU in Lean\", 2026-12-04): restate analytic continuation categorically, as a functional equation that vanishes on an ideal of the tower, with the possible functional equations bounded by cohomology. Lean-direct exit 0 with `-DautoImplicit=false -s 65536`; sorry-free." },
+    { kind: "status", date: "2026-12-04", body: "Owner question (2026-12-04): does s ↦ 1−s come through the q-involution? Answer added: q ↦ q⁻¹ gives the trivial zeros (MathlibExt.ZetaInvolutionParity); the cusp swap S gives ζ(1−2m) ↔ ζ(2m) with a formal period (QOU.Transcendental.Zeta.IntegerFunctionalEquation). Sorry-free, standard axioms only." },
   ],
   cites: [
     "zagier2010",
