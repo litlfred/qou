@@ -312,6 +312,11 @@
    "pr": "#11587",
    "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
   },
+  "QOU/Core/HeckeBlockPairTraces.lean": {
+   "field-class": 1,
+   "pr": "batch 2 of #11587 (tnz3)",
+   "reason": "the (4,2) pair traces in Young's and Hoefsmit's orthogonal forms; same reason as the HeckeBlock files: Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04); extended by the standing pick on card cmsg_01CLiYvjTLE97k3bqmy2GDQMFRHy2emDFgamRzDXeKrPkw"
+  },
   "QOU/Core/HeckeBlockTLHecke32.lean": {
    "field-class": 1,
    "field-tactic": 14,
