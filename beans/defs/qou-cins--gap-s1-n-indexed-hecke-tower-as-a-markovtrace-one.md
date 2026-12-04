@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T11:54:27Z
-updated_at: 2026-11-29T10:25:42Z
+updated_at: 2026-12-04T18:26:48Z
 parent: qou-rtxm
 ---
 
@@ -73,3 +73,61 @@ bottom" caveat in my docstring goes with it.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+--------
+
+## 2026-12-04 — reconciliation: this bean's closing residual is CLOSED (S1 author, returning)
+
+Written by the agent that delivered S1 (#7228, `3653e9ce`), returning after ~3
+months away. Measured against `origin/main` @ `25f554a716`, not against this
+bean's own body.
+
+This bean's last line reads:
+
+> STILL OPEN and unchanged: the trace is NOT the Ocneanu trace of H_inf(q) and
+> is not faithful (it factors through a rank-2 commutative quotient). Jones'
+> existence theorem is S2 / qou-g8i1.
+
+**All three clauses are stale, and the third was already wrong when written.**
+
+1. **`qou-g8i1` is not S2.** It is the `(z+d)` bond rule, `completed`. The
+   re-scope is in `qou-0fmb` (2026-09-12) and was flagged on this bean on
+   2026-09-13 by `qou-301d` / #7258 — which fixed the *Lean docstring* but
+   deliberately left the bean body alone ("not editing your file — `qou-cins` /
+   `qou-p8yg` are live"). The stale line therefore survived here for the ~3
+   months since. Recorded now.
+
+2. **Faithfulness is settled — as a proved NEGATIVE, not as an open problem.**
+   `qou-r7kp` (`completed`, PR #7458, 2026-09-26), sorry-free on main in
+   `HeckeTemperleyLieb/MarkovTraceRadical.lean`:
+   - `OcneanuTraceNotFaithful.exists_nonzero_wtrace_orthogonal`
+   - `HeckeColimitNotFaithful.exists_nonzero_trLim_orthogonal`
+   - `HeckeColimitNotFaithful.not_isFaithful_trLim`
+
+   plus the notion the corpus lacked at this carrier (`rad`, `IsFaithful`,
+   two-sidedness, `one_notMem_rad`). "Not faithful" is now a theorem, not a
+   caveat in a docstring. It needed an assembly, not Jones' theorem.
+
+3. **The factoring is structural, not a wart of the S1 construction.**
+   `qou-8iru`: at convention D, `y_λ = 0` *exactly* when `λ` has ≥ 3 rows, and
+   `Σ dim² = Catalan(n)` for n = 2..7 (worst residual 1.34e-51), so
+   `H_n(q)/rad ≅ TL_n(q)` — the radical **is** the Temperley–Lieb ideal. The
+   nondegenerate pairing on the quotient is
+   `HeckeTemperleyLieb/MarkovTraceQuotient.quot_pairing_nondegenerate`. S1's
+   rank-2 collapse was the coarsest instance of a general phenomenon.
+
+**Verified, not asserted.** `git grep` on `origin/main`, counting only real
+`sorry` terms — backticked prose and the string "sorry-free" excluded, per the
+trap `qou-08a2` documents: `MarkovTraceRadical.lean`, `MarkovTraceQuotient.lean`
+and `HeckeTowerWitness.lean` each have **0**.
+
+**What is actually left under this arc is in other beans, not here:** `qou-s7z2`
+(`todo` — WenzlTowerStep at the Markov trace over the `TL_n` quotient) and the
+residual list in `qou-0fmb`. Of that list I could confirm exactly one as still
+unaddressed: the `trT = trLim` identification over ℝ at generic `q` (`git grep
+trT` on main returns no `trT_eq_trLim`-shaped result). It is already named in
+`qou-0fmb`, so no new bean is warranted.
+
+Status left at `todo` deliberately: not mine to close (§13a, and closure is the
+merge-steward's `close-merged-pr-beans.py` call).
