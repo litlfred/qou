@@ -1,9 +1,7 @@
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Field.Defs
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # Algebraic Modular-Double Index-Shift Cocycle (`qou-dk7p` Batch S2d)
@@ -20,7 +18,7 @@ Pure algebraic and monoid-level `tprod` backbone extracted from `PhiBProd`
      and the division-free truncated-product cocycle (`finProd_evenShiftFactor_succ`):
      `∏_{k < N + 1} (1 + q^{2k} w) = (1 + w) * ∏_{k < N} (1 + q^{2k+1} (q w))`
      at every formal / `q`-adic truncation cut `N : ℕ`.
-   - Over `[Field K]` (`q ≠ 0`), proves `oddShiftFactor_inv_mul`:
+   - Over `[CommRing R]` with `q : Rˣ`, proves `oddShiftFactor_inv_mul`:
      `1 + q^{2k+1} (q⁻¹ w) = 1 + q^{2k} w`, giving the finite multiplicative shift equation
      `finProd_oddShiftFactor_shift`.
 
@@ -73,26 +71,26 @@ theorem finProd_evenShiftFactor_succ (q w : R) (N : ℕ) :
 
 end CommRingCocycle
 
-section FieldCocycle
+section UnitCocycle
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
-theorem oddShiftFactor_inv_mul {q : K} (hq : q ≠ 0) (w : K) (k : ℕ) :
-    oddShiftFactor q (q⁻¹ * w) k = evenShiftFactor q w k := by
+theorem oddShiftFactor_inv_mul (q : Rˣ) (w : R) (k : ℕ) :
+    oddShiftFactor (q : R) ((↑q⁻¹ : R) * w) k = evenShiftFactor (q : R) w k := by
   unfold oddShiftFactor evenShiftFactor
-  rw [pow_succ, mul_assoc, mul_inv_cancel_left₀ hq]
+  rw [pow_succ, mul_assoc, Units.mul_inv_cancel_left]
 
-/-- **Multiplicative Finite Shift Cocycle (`[Field K]`, `q ≠ 0`):**
+/-- **Multiplicative Finite Shift Cocycle (`[CommRing R]`, `q : Rˣ`):**
 `∏_{k < N + 1} (1 + q^{2k+1} (q⁻¹ w)) = (1 + w) * ∏_{k < N} (1 + q^{2k+1} (q w))`. -/
-theorem finProd_oddShiftFactor_shift {q : K} (hq : q ≠ 0) (w : K) (N : ℕ) :
-    (∏ k ∈ Finset.range (N + 1), oddShiftFactor q (q⁻¹ * w) k) =
-      (1 + w) * ∏ k ∈ Finset.range N, oddShiftFactor q (q * w) k := by
+theorem finProd_oddShiftFactor_shift (q : Rˣ) (w : R) (N : ℕ) :
+    (∏ k ∈ Finset.range (N + 1), oddShiftFactor (q : R) ((↑q⁻¹ : R) * w) k) =
+      (1 + w) * ∏ k ∈ Finset.range N, oddShiftFactor (q : R) ((q : R) * w) k := by
   have hcongr : ∀ k ∈ Finset.range (N + 1),
-      oddShiftFactor q (q⁻¹ * w) k = evenShiftFactor q w k :=
-    fun k _ => oddShiftFactor_inv_mul hq w k
+      oddShiftFactor (q : R) ((↑q⁻¹ : R) * w) k = evenShiftFactor (q : R) w k :=
+    fun k _ => oddShiftFactor_inv_mul q w k
   rw [Finset.prod_congr rfl hcongr, finProd_evenShiftFactor_succ]
 
-end FieldCocycle
+end UnitCocycle
 
 section MonoidInfiniteShift
 
@@ -127,24 +125,24 @@ theorem tprod_eq_zero_mul_succ {M : Type*} [CommMonoid M] [TopologicalSpace M]
   exact key.symm
 
 /-- **Multiplicative Infinite-Product Shift Cocycle:**
-For `q ≠ 0` in any Hausdorff topological field `K`, if `k ↦ 1 + q^{2k+1}(q w)` is multipliable,
+For a unit `q : Kˣ` in any Hausdorff topological commutative ring `K`, if `k ↦ 1 + q^{2k+1}(q w)` is multipliable,
 `(∏' k, (1 + q^{2k+1}(q⁻¹ w))) = (1 + w) * ∏' k, (1 + q^{2k+1}(q w))`. -/
-theorem tprod_oddShiftFactor_shift {K : Type*} [Field K] [TopologicalSpace K]
+theorem tprod_oddShiftFactor_shift {K : Type*} [CommRing K] [TopologicalSpace K]
     [T2Space K] [ContinuousMul K]
-    {q : K} (hq : q ≠ 0) (w : K)
-    (hmul : Multipliable (oddShiftFactor q (q * w))) :
-    (∏' k, oddShiftFactor q (q⁻¹ * w) k) =
-      (1 + w) * ∏' k, oddShiftFactor q (q * w) k := by
-  have hdown : oddShiftFactor q (q⁻¹ * w) = evenShiftFactor q w :=
-    funext (oddShiftFactor_inv_mul hq w)
-  have hup : oddShiftFactor q (q * w) = fun k => evenShiftFactor q w (k + 1) :=
-    funext fun k => (evenShiftFactor_succ q w k).symm
-  have hmul' : Multipliable fun k => evenShiftFactor q w (k + 1) := hup ▸ hmul
-  calc (∏' k, oddShiftFactor q (q⁻¹ * w) k)
-      = ∏' k, evenShiftFactor q w k := by rw [hdown]
-    _ = evenShiftFactor q w 0 * ∏' k, evenShiftFactor q w (k + 1) :=
+    (q : Kˣ) (w : K)
+    (hmul : Multipliable (oddShiftFactor (q : K) ((q : K) * w))) :
+    (∏' k, oddShiftFactor (q : K) ((↑q⁻¹ : K) * w) k) =
+      (1 + w) * ∏' k, oddShiftFactor (q : K) ((q : K) * w) k := by
+  have hdown : oddShiftFactor (q : K) ((↑q⁻¹ : K) * w) = evenShiftFactor (q : K) w :=
+    funext (oddShiftFactor_inv_mul q w)
+  have hup : oddShiftFactor (q : K) ((q : K) * w) = fun k => evenShiftFactor (q : K) w (k + 1) :=
+    funext fun k => (evenShiftFactor_succ (q : K) w k).symm
+  have hmul' : Multipliable fun k => evenShiftFactor (q : K) w (k + 1) := hup ▸ hmul
+  calc (∏' k, oddShiftFactor (q : K) ((↑q⁻¹ : K) * w) k)
+      = ∏' k, evenShiftFactor (q : K) w k := by rw [hdown]
+    _ = evenShiftFactor (q : K) w 0 * ∏' k, evenShiftFactor (q : K) w (k + 1) :=
         tprod_eq_zero_mul_succ hmul'
-    _ = (1 + w) * ∏' k, oddShiftFactor q (q * w) k := by
+    _ = (1 + w) * ∏' k, oddShiftFactor (q : K) ((q : K) * w) k := by
         rw [evenShiftFactor_zero, hup]
 
 /-- Generic modular-double quotient `(∏' k, numF z k) / (∏' k, denF z k)`. -/

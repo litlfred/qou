@@ -3,14 +3,17 @@
   "identity": {
     "title": "Periods of parabolic forms and p-adic Hecke series",
     "date": "1973",
-    "publisher": "Matematicheskii Sbornik"
+    "publisher": "Matematicheskii Sbornik",
+    "version": "uploaded copy (see source.file)",
+    "document_number": "Matematicheskii Sbornik, volume 92(134), issue 3(11), page 378-401"
   },
   "source": {
     "file": "litlfred/qou-private@80a37ade34bf:uploads/sm_3354_refs_eng.pdf",
     "sha256": "0e9db1f92433763756edd4416082913cc395619216073a7c53c44f592fa02f58",
     "bytes": 146191,
     "mimetype_sniffed": "application/pdf",
-    "mimetype_source": "magic-bytes"
+    "mimetype_source": "magic-bytes",
+    "mtime": "2026-12-04T17:32:07Z"
   },
   "outline": [],
   "outline_source": "none",

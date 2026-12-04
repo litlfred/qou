@@ -4,11 +4,7 @@
   "library": {
     "docId": "arxiv-1606.01978v2",
     "dir": "library/arxiv-1606.01978v2",
-    "pdf": "library/arxiv-1606.01978v2/arxiv-1606.01978v2.pdf",
-    "stage": "candidates",
-    "pages": 24,
-    "sections": 17,
-    "arxiv": "1606.01978v2"
+    "stage": "candidates"
   },
   "type": "article",
   "title": "Combinatorial descriptions of the crystal structure on certain PBW bases",

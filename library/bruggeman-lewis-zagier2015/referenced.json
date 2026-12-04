@@ -3,14 +3,17 @@
   "identity": {
     "title": "Period functions for Maass wave forms and cohomology",
     "date": "2015",
-    "publisher": "Memoirs of the American Mathematical Society"
+    "publisher": "Memoirs of the American Mathematical Society",
+    "version": "uploaded copy (see source.file)",
+    "document_number": "Memoirs of the American Mathematical Society, volume 237, number 1118"
   },
   "source": {
     "file": "litlfred/qou-private@80a37ade34bf:uploads/pfmw-coh130826.pdf",
     "sha256": "721531b9c7915f009dad8cbd62d4067ca09818d52d615ddec8e2a2c2b6553c56",
     "bytes": 1212596,
     "mimetype_sniffed": "application/pdf",
-    "mimetype_source": "magic-bytes"
+    "mimetype_source": "magic-bytes",
+    "mtime": "2026-12-04T17:32:07Z"
   },
   "outline": [],
   "outline_source": "none",

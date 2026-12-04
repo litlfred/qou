@@ -2,14 +2,18 @@
   "$schema": "folio-referenced-source/v1",
   "identity": {
     "title": "Modular forms of one variable (notes based on a course given in Utrecht, Spring 1991)",
-    "date": "1991"
+    "date": "1991",
+    "version": "uploaded copy (see source.file)",
+    "document_number": "none on the uploaded copy",
+    "publisher": "author"
   },
   "source": {
     "file": "litlfred/qou-private@80a37ade34bf:uploads/UtBook.pdf",
     "sha256": "52567cf010dd141e65946a150df47647d8e0f1c936a6ca0d64ce91dd77b5e735",
     "bytes": 552578,
     "mimetype_sniffed": "application/pdf",
-    "mimetype_source": "magic-bytes"
+    "mimetype_source": "magic-bytes",
+    "mtime": "2026-12-04T17:32:07Z"
   },
   "outline": [],
   "outline_source": "none",

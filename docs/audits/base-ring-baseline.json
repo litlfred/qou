@@ -1789,9 +1789,6 @@
   "MathlibExt/PosSemidefDiagZero.lean": {
    "field-tactic": 1
   },
-  "MathlibExt/QBesselContiguityRecurrence.lean": {
-   "field-class": 1
-  },
   "MathlibExt/QCharacter.lean": {
    "field-class": 1
   },

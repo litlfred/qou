@@ -4,11 +4,7 @@
   "library": {
     "docId": "arxiv-1301.1844v2",
     "dir": "library/arxiv-1301.1844v2",
-    "pdf": "library/arxiv-1301.1844v2/arxiv-1301.1844v2.pdf",
-    "stage": "candidates",
-    "pages": 18,
-    "sections": 20,
-    "arxiv": "1301.1844v2"
+    "stage": "candidates"
   },
   "type": "article-journal",
   "title": "$q$-analogues of Ehrhart polynomials",
