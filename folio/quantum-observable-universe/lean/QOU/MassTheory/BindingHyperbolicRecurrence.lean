@@ -1,4 +1,5 @@
 import QOU.Nuclear.ReebTowerJacobiAnger
+import Mathlib.Tactic.FieldSimp
 
 /-
 Copyright (c) 2026 QOU Contributors. All rights reserved.
@@ -47,7 +48,9 @@ theorem cosh_satisfies_binding_recurrence (u : K) (hu : u ≠ 0) (n : ℕ) :
     qCosh (u ^ (n + 2))
       = 2 * qCosh u * qCosh (u ^ (n + 1)) - qCosh (u ^ n) := by
   have hun1 : u ^ (n + 1) ≠ 0 := pow_ne_zero (n + 1) hu
-  have h := reeb_tower_cosh_step (u ^ (n + 1)) u hun1 hu
+  have h := reeb_tower_cosh_step (u ^ (n + 1)) u (isUnit_iff_ne_zero.mpr hun1)
+    (isUnit_iff_ne_zero.mpr hu) (isUnit_iff_ne_zero.mpr (by norm_num : (2 : K) ≠ 0))
+  rw [Ring.inverse_eq_inv'] at h
   have h1 : u ^ (n + 1) * u = u ^ (n + 2) := by ring
   have h2 : u ^ (n + 1) * u⁻¹ = u ^ n := by
     rw [pow_succ, mul_assoc, mul_inv_cancel₀ hu, mul_one]
@@ -59,7 +62,9 @@ theorem sinh_satisfies_binding_recurrence (u : K) (hu : u ≠ 0) (n : ℕ) :
     qSinh (u ^ (n + 2))
       = 2 * qCosh u * qSinh (u ^ (n + 1)) - qSinh (u ^ n) := by
   have hun1 : u ^ (n + 1) ≠ 0 := pow_ne_zero (n + 1) hu
-  have h := reeb_tower_sinh_step (u ^ (n + 1)) u hun1 hu
+  have h := reeb_tower_sinh_step (u ^ (n + 1)) u (isUnit_iff_ne_zero.mpr hun1)
+    (isUnit_iff_ne_zero.mpr hu) (isUnit_iff_ne_zero.mpr (by norm_num : (2 : K) ≠ 0))
+  rw [Ring.inverse_eq_inv'] at h
   have h1 : u ^ (n + 1) * u = u ^ (n + 2) := by ring
   have h2 : u ^ (n + 1) * u⁻¹ = u ^ n := by
     rw [pow_succ, mul_assoc, mul_inv_cancel₀ hu, mul_one]
@@ -68,7 +73,7 @@ theorem sinh_satisfies_binding_recurrence (u : K) (hu : u ≠ 0) (n : ℕ) :
 /-- **The binding trace is `2 · qCosh u` for any reciprocal eigenvalue pair `(u, u⁻¹)`.** -/
 theorem binding_trace_two_cosh (u : K) :
     u + u⁻¹ = 2 * qCosh u := by
-  unfold qCosh
+  simp only [qCosh, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   exact (mul_div_cancel₀ (u + u⁻¹) (by norm_num : (2 : K) ≠ 0)).symm
 
 /-- **Eigenvalue root identity of the binding transfer kernel (`qou-4mrb`).**

@@ -136,4 +136,24 @@ theorem z_tau_separated :
     writhe zBoson = 6 ∧ writhe tau = 5 ∧
     windings 2 zBoson = [1, 1] ∧ windings 3 tau = [1, 2] := by decide +kernel
 
+/-! ## Length parity (sign front, PR #11357)
+
+The `ℤ/2` grading `(−1)^{length}` separates all three pairs. It is the sign of the closure
+permutation, so `length ≡ n − c (mod 2)` with `c` the number of components: given the link
+(hence `c`), it is the parity of the strand count. A Markov stabilisation changes `n` and the
+length by one, so it is not a Markov invariant; it is option (c) read mod 2. -/
+
+/-- `length + n + c` is even: the length parity is `n − c` mod 2. -/
+def parityLaw (n : Nat) (w : List Letter) : Bool :=
+  (w.length + n + (components n w).length) % 2 == 0
+
+theorem parity_law_all :
+    parityLaw 2 meson ∧ parityLaw 3 electron ∧ parityLaw 2 wBoson ∧ parityLaw 3 muon ∧
+    parityLaw 2 zBoson ∧ parityLaw 3 tau := by decide +kernel
+
+theorem length_parity_separates :
+    meson.length % 2 = 0 ∧ electron.length % 2 = 1 ∧
+    wBoson.length % 2 = 0 ∧ muon.length % 2 = 1 ∧
+    zBoson.length % 2 = 0 ∧ tau.length % 2 = 1 := by decide +kernel
+
 end QOU.Observations.MesonElectronSeparating
