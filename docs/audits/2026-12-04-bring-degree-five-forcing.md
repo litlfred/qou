@@ -117,6 +117,7 @@ with `(G₂)₁` Fibonacci (cited).
 1. The degree-5 branch proper: Lean model of the `A₅`-cover `ℙ¹/A₄ → ℙ¹/A₅` (degree 5, monodromy
    `A₅` on 5 cosets) next to the `d = 2, 3` covers; compute its Galois closure and compare with
    Bring.
-2. `(2,3,5)` versus Bring's `(2,4,5)`: the index-2 relation between the `A₅` and `S₅` orbifolds.
+2. ~~`(2,3,5)` versus Bring's `(2,4,5)`: the index-2 relation between the `A₅` and `S₅` orbifolds.~~
+   Done: [`2026-12-04-icosahedral-bring-index-two.md`](2026-12-04-icosahedral-bring-index-two.md).
 3. Whether QOU's associator tower (`RationalAssociator`, degree `d` steps) at a root of unity
    contains the Fibonacci solution (needs owner input: it would be a core-definition question).
