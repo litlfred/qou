@@ -1,3 +1,4 @@
+import Leitner2005.Algebra.Lie.OrderedSymbol
 import Leitner2005.Algebra.Lie.SkewedPoisson
 import Leitner2005.RingTheory.FormalGroup.DistPowCoeff
 import Leitner2005.RingTheory.FormalGroup.DualNumberLaws
@@ -37,6 +38,8 @@ General results:
   one-dimensional laws over `𝔽_p[ε]/ε²` of Ch. 7;
 * `Leitner2005.Algebra.Lie.SkewedPoisson` (`PoissonAlgebra`): the skewed bracket `π_<` on `S𝔤`,
   a bi-derivation cohomologous to `½{ , }` (Prop. 2.2.3, Lemma 2.2.4);
+* `Leitner2005.Algebra.Lie.OrderedSymbol` (`PoissonAlgebra`): the ordered symbol turns the product
+  into the commutative product plus `ε π_<` (Prop. 3.2.3);
 * `Leitner2005.RingTheory.GroebnerShirshov.LiePBW` (`GroebnerShirshov`, imports `UGB`): Jacobi
   implies Gröbner–Shirshov, and PBW for a finite basis (Prop. 3.2.1, Cor. 3.2.2);
 * `Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms` (`GroebnerShirshov`, imports `UGB`):
