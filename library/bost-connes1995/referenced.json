@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory",
+    "date": "1995",
+    "publisher": "Selecta Mathematica (New Series)"
+  },
+  "source": {
+    "file": "owner upload in the project thread (M_95_38.pdf, IHES preprint); published scan bostconnesscan.pdf",
+    "sha256": "18e88d71d310b1676ce839334efb42124f469481aa5aedaa13d364f6cc3e59c5",
+    "bytes": 26066529,
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "project thread upload (not in qou-private)"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  }
+}
