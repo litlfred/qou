@@ -66,7 +66,7 @@ section Reading
 variable {M : Type*} [CommMonoid M] {K : Type*} [Field K]
 
 /-- A reading: a map from the multiplicative ring mass to an additive energy scale. -/
-structure Reading (M K : Type*) [CommMonoid M] [Field K] where
+structure Reading (M K : Type*) [CommMonoid M] [CommRing K] where
   /-- The reading map. -/
   toFun : M → K
   /-- The empty product reads `0`. -/
