@@ -3257,10 +3257,6 @@
   "QOU/MassTheory/NaStokesKeystone.lean": {
    "field-tactic": 4
   },
-  "QOU/MassTheory/NahmBlochBridge.lean": {
-   "field-class": 2,
-   "field-tactic": 1
-  },
   "QOU/MassTheory/NeutronCartanConstant.lean": {
    "field-class": 2,
    "field-tactic": 1
@@ -3365,10 +3361,6 @@
   },
   "QOU/MassTheory/PoincareCenteringOfQ3.lean": {
    "field-class": 1,
-   "field-tactic": 6
-  },
-  "QOU/MassTheory/PreArchimedeanBloch.lean": {
-   "field-class": 5,
    "field-tactic": 6
   },
   "QOU/MassTheory/ProtonQ3OcneanuSlopes.lean": {
