@@ -98,3 +98,9 @@ microscopically (`planck-reynolds.md`, `qns-unit-layers.md`), and the intro says
 Markov trace "induces a discrete quantum diffusion process" (`intro-key-results.md`). So the
 corpus is already consistent with the theorem. No content change proposed; the citation is
 recorded here and on bean `qou-wtgy` for whoever next writes about the chain's hydrodynamics.
+
+### R4: already on main
+
+The `(r−1)!` removal the survey proposed is done: `QCltMarkovTreeGraph.abs_kap_mom_le_fmn`
+(`970d06ba8`), re-verified here with `lean-direct-cone.sh` + `lean-verify.sh`, sorry-free. The
+survey read only `QCltMarkovCumulantBound.lean` and missed it; corrected there. No new work.
