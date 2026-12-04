@@ -75,8 +75,31 @@ triads, and the q-NS triple products `h(P_k P_m P_n)` are q-3j squares. Positivi
 of the 6j sum at real `q` (Bonzom–Dupuis–Girelli–Livine, arXiv:1402.2323) is the
 natural place for the q-NS positivity route to bite.
 
+## Sharp-order band (follow-up, same PR)
+
+`QOU/Transcendental/BraidKnotOctonion/KashaevSharpBand.lean` (sorry-free) uses the
+peak and its Gaussian tails instead of `N · max`. For every `N ≥ 36`:
+
+    c_N − e_N + log m_N − 1 ≤ log⟨4₁⟩_N − N·Vol(4₁)/2π ≤ c_N + e_N + log C_N,
+
+with `c_N = log(2N sin θ*) + (π/6N) cot θ*`, `e_N = O(1/N)` explicit,
+`m_N = ⌊√⌊N/6⌋⌋`, `C_N = kashaevUpperConst N ⌊(2N+5)/3⌋`. Width `O(1)` in log, so
+`O(1/N)` on the volume scale (`vol41_mem_sharp_level_cut`). Also
+`vol41_eq_two_regular_tetrahedra` (`Vol = 2·3Λ(π/3)`) and `peak_main_eq_vol`.
+
+Probe `sharp_band_table.py`: scaled width 0.0046 at `N = 3072`, against 0.52 for
+the level cut (about 115× tighter); the band holds at every probed `N`.
+
+## Transcendence (owner question, 17:44Z)
+
+The cuts give nothing toward irrationality or transcendence of Vol(4₁). An
+Apéry-type argument needs integer linear forms `q_N·Vol − p_N` with error decaying
+exponentially faster than `q_N` grows; these cuts are in `(2π/N) log J_N` with
+`1/N` error. Status stays as in the vol41 thread: open; √3·Vol irrational by
+Calegari–Dimitrov–Tang (arXiv:2408.15403).
+
 ## Not done
 
-- The sharp `O(1/N²)` band for `(2π/N)(log⟨4₁⟩_N − (3/2) log N + (1/4) log 3)`
-  needs `KashaevFullSum` + `KashaevCSigma` packaged per level.
+- The exact constant `3^{−1/4}` inside the band needs
+  `KashaevFullSum.abs_kashaev_sub_model_le` instantiated at a concrete window.
 - No change to q₀ or any pin; no Kashaev→q₀ swap.
