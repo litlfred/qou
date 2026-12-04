@@ -583,34 +583,38 @@ def vertexChain : ℕ → BraidWord3
   | 0 => []
   | k + 1 => vtxWord ++ vertexChain k
 
-theorem stdMat_vtxWord {K : Type*} [Field K] (q : K) :
+theorem stdMat_vtxWord {K : Type*} [CommRing K] (q : K) :
     stdMat q vtxWord = V q := by
   simp [stdMat, vtxWord, crossingMat, V]
 
-theorem stdMat_vertexChain {K : Type*} [Field K] (q : K) (k : ℕ) :
+theorem stdMat_vertexChain {K : Type*} [CommRing K] (q : K) (k : ℕ) :
     stdMat q (vertexChain k) = V q ^ k := by
   induction k with
   | zero => simp [vertexChain, stdMat]
   | succ k ih => rw [vertexChain, stdMat_append, stdMat_vtxWord, ih, pow_succ']
 
-theorem trivVal_vertexChain {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) (k : ℕ) :
+theorem trivVal_vertexChain {K : Type*} [CommRing K] {q : K} (hq0 : IsUnit q) (k : ℕ) :
     trivVal q (vertexChain k) = 1 := by
   induction k with
   | zero => rfl
   | succ k ih =>
     rw [vertexChain, trivVal_append, ih, mul_one]
-    simp [vtxWord, trivVal, hq0]
+    simp only [vtxWord, trivVal, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil,
+      mul_one, if_true, Bool.false_eq_true, if_false]
+    exact Ring.mul_inverse_cancel _ hq0
 
-theorem sgnVal_vertexChain {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) (k : ℕ) :
+theorem sgnVal_vertexChain {K : Type*} [CommRing K] {q : K} (hq0 : IsUnit q) (k : ℕ) :
     sgnVal q (vertexChain k) = 1 := by
   induction k with
   | zero => rfl
   | succ k ih =>
     rw [vertexChain, sgnVal_append, ih, mul_one]
-    simp [vtxWord, sgnVal, hq0]
+    simp only [vtxWord, sgnVal, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil,
+      mul_one, if_true, Bool.false_eq_true, if_false, neg_mul_neg]
+    rw [mul_comm]; exact Ring.mul_inverse_cancel _ hq0
 
 /-- Closed-form polynomials for `χ_{(2,1)}(V^k)` (`k = 0 … 7`) in `x = h² = (q - q⁻¹)²`. -/
-theorem vtx_traces_zero_to_seven {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
+theorem vtx_traces_zero_to_seven {K : Type*} [CommRing K] {q : K} (hq0 : IsUnit q) :
     let x := hq q ^ 2
     (V q ^ 0).trace = 2 ∧
       (V q ^ 1).trace = -(1 + x) ∧
@@ -624,13 +628,13 @@ theorem vtx_traces_zero_to_seven {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
   have t0 : (V q ^ 0).trace = 2 := by
     simp [Matrix.trace_one, Fintype.card_fin]
   have t1 : (V q ^ 1).trace = -(1 + hq q ^ 2) := by
-    rw [pow_one, V_trace (isUnit_iff_ne_zero.mpr hq0)]
-  have r2 := V_trace_rec (isUnit_iff_ne_zero.mpr hq0) 0
-  have r3 := V_trace_rec (isUnit_iff_ne_zero.mpr hq0) 1
-  have r4 := V_trace_rec (isUnit_iff_ne_zero.mpr hq0) 2
-  have r5 := V_trace_rec (isUnit_iff_ne_zero.mpr hq0) 3
-  have r6 := V_trace_rec (isUnit_iff_ne_zero.mpr hq0) 4
-  have r7 := V_trace_rec (isUnit_iff_ne_zero.mpr hq0) 5
+    rw [pow_one, V_trace hq0]
+  have r2 := V_trace_rec hq0 0
+  have r3 := V_trace_rec hq0 1
+  have r4 := V_trace_rec hq0 2
+  have r5 := V_trace_rec hq0 3
+  have r6 := V_trace_rec hq0 4
+  have r7 := V_trace_rec hq0 5
   simp only [Nat.reduceAdd] at r2 r3 r4 r5 r6 r7
   have t2 : (V q ^ 2).trace = (hq q ^ 2) ^ 2 + 2 * hq q ^ 2 - 1 := by
     rw [r2, t1, t0]; ring
@@ -654,8 +658,8 @@ theorem vtx_traces_zero_to_seven {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
   exact ⟨t0, t1, t2, t3, t4, t5, t6, t7⟩
 
 theorem vertexChain_reading3Confined_iff
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq0 : q ≠ 0) (y : H3Block → K) (k : ℕ) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) (y : H3Block → K) (k : ℕ) :
     Reading3Confined (h3Chars q) y (vertexChain k) ↔
       (0 < y .std → 0 ≤ (V q ^ k).trace) := by
   constructor
@@ -671,8 +675,8 @@ theorem vertexChain_reading3Confined_iff
 /-- **Exact Borromean deconfinement criterion**: for any `q ≠ 0` and any weight `y` with
 `y_{(2,1)} > 0`, `β_Bor = V³` is confined if and only if `(1 + h²)² ≤ 3`. -/
 theorem borromean_reading3Confined_iff_sq_le_three
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq0 : q ≠ 0) {y : H3Block → K} (hy : 0 < y .std) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) {y : H3Block → K} (hy : 0 < y .std) :
     Reading3Confined (h3Chars q) y (vertexChain 3) ↔ (1 + hq q ^ 2) ^ 2 ≤ 3 := by
   rw [vertexChain_reading3Confined_iff hq0 y 3]
   obtain ⟨_, _, _, t3, _, _, _, _⟩ := vtx_traces_zero_to_seven hq0
@@ -752,7 +756,7 @@ theorem vertexChain_table {K : Type*} [Field K] [LinearOrder K] [IsStrictOrdered
       ¬ Reading3Confined (h3Chars q) y (vertexChain 5) ∧
       Reading3Confined (h3Chars q) y (vertexChain 6) ∧
       ¬ Reading3Confined (h3Chars q) y (vertexChain 7) := by
-  have hq0 : q ≠ 0 := by linarith
+  have hq0 : IsUnit q := isUnit_iff_ne_zero.mpr (by linarith)
   obtain ⟨hx0, hx1⟩ := hq_sq_bounds hq1 hq2
   obtain ⟨s1, s2, s3, s4, s5, s6, s7⟩ := vtx_poly_signs hx0 hx1
   obtain ⟨t0, t1, t2, t3, t4, t5, t6, t7⟩ := vtx_traces_zero_to_seven hq0
