@@ -15,6 +15,8 @@ Closes a cited step of the complex-volume split (`Fig8MotivicPeriodMap.li2Zeta6R
 
 The real part is a rational multiple of `π²` (the area/Chern–Simons sector, `D₂ = 0`); the
 imaginary part is the volume. Both are now proved, not cited.
+
+Archimedean step: T2 hasSum_li2_zeta6
 -/
 
 namespace QOU.Archimedean.Fig8Motive

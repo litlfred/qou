@@ -23,6 +23,8 @@ squared tower term and one consequence.
   convergent series of even zeta values (Euler's sine product; cited, not formalised here).
 
 `log_kashaevProd_le_area`: every tower term is bounded **in closed form** by its area part.
+
+Archimedean step: T2 log_kashaevProd_le_area
 -/
 
 namespace QOU.Knot.FigureEightVolume

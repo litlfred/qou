@@ -25,6 +25,8 @@ Sorry-free, standard axioms only. The exponent `5/8` is any choice in `(1/2, 2/3
 `W²/N → ∞` (here `≥ N^{1/4}/2`), the window cubic error needs `W³/N² → 0` (here `≤ N^{−1/8}`).
 
 -- Ref: [andersen-hansen2006] https://doi.org/10.1142/S0218216506004555
+
+Archimedean step: T2 tendsto_kashaev_constant
 -/
 
 namespace QOU.Knot.FigureEightVolume

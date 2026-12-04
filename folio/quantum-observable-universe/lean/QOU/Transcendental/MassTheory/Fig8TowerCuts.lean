@@ -29,6 +29,8 @@ and `Vol(4₁) ∈ I_N` at **every** level. The width `hi N − lo N` is explici
 So each small rung is a statement about the tower level by level: a rung holds iff every
 candidate relation is refuted at a finite stage. No candidate is refuted or confirmed here;
 the levels needed are not bounded (that bound would be an irrationality measure).
+
+Archimedean step: T2 eq_vol_iff_mem_all_levels
 -/
 
 namespace QOU.Archimedean.Fig8Motive
