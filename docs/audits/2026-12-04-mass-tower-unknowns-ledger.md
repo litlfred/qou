@@ -290,3 +290,10 @@ B. Bakalov, A. Kirillov Jr., *Lectures on tensor categories and modular functors
 §1–3 (ribbon categories, RT invariant, multiplicativity); V. G. Turaev, *Quantum Invariants
 of Knots and 3-Manifolds* (1994), Ch. I–II; M. Jimbo, *A q-analogue of U(gl(N+1)), Hecke
 algebra, and the Yang–Baxter equation*, Lett. Math. Phys. 11 (1986).
+
+Addendum to option (e): reading the boson strand as the adjoint V₂ only (Jones–Wenzl P₂
+on each cable) instead of V ⊗ V* = V₂ ⊕ V₀ also separates both pairs:
+W ↦ (q²−q+1)(q²+q+1)(q²⁴+q¹⁸−q¹⁴+q¹²−q⁸+2q⁶−q²+1)/q⁴⁰ (9 = (dim V₂)² at q = 1),
+Z ↦ (q²−q+1)(q²+q+1)(q³⁶+q³⁰−q²⁶+q²⁴−q²⁰+q¹⁸−q¹⁴+q¹²+q¹⁰−q⁸+q⁶−q²+1)/q⁶⁰;
+Z with V ⊗ V*: (q²+1)²(q³⁶−q³⁴+2q³²−2q³⁰+3q²⁸−4q²⁶+5q²⁴−4q²²+6q²⁰−6q¹⁸+6q¹⁶−6q¹⁴+6q¹²−5q¹⁰+5q⁸−4q⁶+3q⁴−2q²+1)/q⁶⁰.
+V ⊗ V* versus V₂ alone is a further choice inside the boson label.
