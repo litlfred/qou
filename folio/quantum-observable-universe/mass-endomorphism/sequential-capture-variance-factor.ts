@@ -18,7 +18,7 @@ export default proposition({
   uses: ["prop:markov-trace-hecke-functional", "prop:light-nuclei-a2-bond-tail"],
   cites: ["jones1987"],
   computation: {
-    engine: "python-flint",
+    engine: "python",
     script: "computations/probes/light_nuclei_a2_a3/sequential_capture_variance_probe.py",
     witness: ["computations/probes/light_nuclei_a2_a3/sequential-capture-variance.witness.json"],
     status: "verified",
