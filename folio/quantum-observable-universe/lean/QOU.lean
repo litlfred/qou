@@ -2678,6 +2678,7 @@ import QOU.MassTheory.RacahSchultenGordon
 import QOU.MassTheory.RacahSchultenGordonProof
 import QOU.MassTheory.RacahSchultenGordonHalf
 import QOU.MassTheory.RacahSchultenGordonBoundary
+import QOU.MassTheory.RacahSchultenGordonRing
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.Nuclear.QBetaConventionDBarParity
 import QOU.Core.KinematicInertiaDispersion
