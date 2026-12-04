@@ -293,16 +293,33 @@ def slot_e_minus_one_mpf(x: mpf, q_inv: mpf, eps: mpf | None = None) -> mpf:
         eps = mpf(10) ** -(mp.dps + 5)
     total = mpf(0)
     x_pow = mpf(1)
+    ax = mp.fabs(x)
     e = _slot_euler_divided_power_ladder(q_inv, 64)
     for n in range(1, 100_000):
-        if n >= len(e):
+        if n + 1 >= len(e):
             e = _slot_euler_divided_power_ladder(q_inv, len(e) * 2)
         x_pow = x_pow * x
-        term = e[n] * x_pow
-        total = total + term
-        if total != 0 and mp.fabs(term) < eps * mp.fabs(total):
-            return total
+        total = total + e[n] * x_pow
+        if total != 0:
+            tail = slot_e_tail_bound(e[n + 1], ax, q_inv, n)
+            if tail is not None and tail < eps * mp.fabs(total):
+                return total
     raise RuntimeError(f"slot divided-power series did not converge at x={mp.nstr(x, 8)}")
+
+
+def slot_e_tail_bound(e_next: mpf, ax: mpf, q_inv: mpf, n_done: int) -> mpf | None:
+    """Certified bound on `sum_{m>n} |e_m x^m|` after summing through `n = n_done`.
+
+    The ratio `r_k = e_{k+1}/e_k = p^{2k+1}/(1 - p^{2k+2})` decreases in `k`, so with
+    `rho = |x| r_{n+1}` the tail is at most `e_{n+1}|x|^{n+1}/(1 - rho)` when `rho < 1`
+    (`None` otherwise). Lean: `QOU.Core.QPochhammerHornSplit.slot_tail_le`
+    (and `slotRatio_succ_le`); horn sandwich of `e_n` in `slotCoeff_sandwich`.
+    """
+    k = n_done + 1
+    rho = ax * q_inv ** (2 * k + 1) / (1 - q_inv ** (2 * k + 2))
+    if rho >= 1:
+        return None
+    return e_next * ax ** k / (1 - rho)
 
 
 def slot_f_commring_mpf(

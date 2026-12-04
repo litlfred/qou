@@ -52,3 +52,35 @@ def test_zero_of_E_rejected():
         q = mp.mpf(2)
         with pytest.raises(ValueError):
             slot_f_commring_mpf(-q, q)
+
+
+@pytest.mark.parametrize("x", ["0.5", "1", "10", "1000", "-0.9"])
+def test_certified_tail_bound_dominates_true_tail(x):
+    # Lean: QOU.Core.QPochhammerHornSplit.slot_tail_le.
+    from qou_substrate.divided_power import _slot_euler_divided_power_ladder, slot_e_tail_bound
+
+    with mp.workdps(80):
+        q = mp.mpf("1.1099785827513808076")  # any q > 1; this is only a test point
+        p = 1 / q
+        x = mp.mpf(x)
+        e = _slot_euler_divided_power_ladder(p, 400)
+        for n in (5, 20, 60, 120):
+            b = slot_e_tail_bound(e[n + 1], abs(x), p, n)
+            if b is None:
+                continue
+            true_tail = mp.fsum(abs(e[m] * x**m) for m in range(n + 1, 400))
+            assert true_tail <= b
+
+
+def test_horn_sandwich_of_coefficients():
+    # Lean: QOU.Core.QPochhammerHornSplit.slotCoeff_sandwich:
+    # p^{n^2}/((1-p^2)^n n!) <= e_n <= p^{n(n+1)/2}/((1-p^2)^n n!).
+    from qou_substrate.divided_power import _slot_euler_divided_power_ladder
+
+    with mp.workdps(60):
+        p = 1 / mp.mpf("1.1099785827513808076")
+        e = _slot_euler_divided_power_ladder(p, 60)
+        for n in range(0, 60):
+            area = 1 / ((1 - p * p) ** n * mp.factorial(n))
+            assert p ** (n * n) * area <= e[n] * (1 + mp.mpf(10) ** -50)
+            assert e[n] <= p ** (n * (n + 1) // 2) * area * (1 + mp.mpf(10) ** -50)
