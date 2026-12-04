@@ -216,3 +216,16 @@ operators that depend on topology; see the knot convolution operator and the q-I
 `KnotConvolutionOperator.act_comp` a connected sum multiplies block scalars, so P is the tower of a
 connected sum of bond pieces. Step 1 (preregistered, `computations/probes/mtower_closed_web/`): the tower on
 the whole cluster word. Step 2: the link topology chosen by the q-ILP (PR #11348).
+
+**Step 1 result** (`computations/probes/mtower_closed_web/closed-web.witness.json`, truncation K = 6; a K = 8 run
+finished A = 3 but ran out of memory at A = 4, about 5.3 GB already at K = 6):
+
+| | P (piece-local) | whole chain word, K = 6 | K = 8 | AME |
+|---|---|---|---|---|
+| B₃/B₂ | 2 | 2.586 | 2.480 | 3.81 |
+| B₄/B₂ | 3 | 4.258 | — | 12.72 |
+
+Dropping the factorisation moves both ratios up, as predicted. B₄/B₂ falls inside the preregistered window
+[2, 4.5]. B₃/B₂ lands on the edge of [1.5, 2.5]: inside at K = 8, just outside at K = 6, so it is not
+converged in K. The chain stays far from ⁴He (4.3 against 12.7). As preregistered, reaching it needs closed
+loops (step 2: q-ILP topology). Nothing is wired.
