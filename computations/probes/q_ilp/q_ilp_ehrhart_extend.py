@@ -6,7 +6,7 @@ import json, sys, time
 from itertools import product
 from pathlib import Path
 _HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(_HERE.parent))
+sys.path.insert(0, str(_HERE.parent)); sys.path.insert(0, str(_HERE))
 import photon_pair_chain_hadic_probe as B  # noqa: E402
 from flint import fmpz_poly  # noqa: E402
 
@@ -31,7 +31,9 @@ def main():
     def cheb2(k):
         A, Bc, C = CO[k]; return 2 * A + Bc * (-(ONE + X)) + C * ((ONE + X) * (ONE + X) - 2)
     sg = lambda v: (v > 0) - (v < 0)
-    chebok = {k: sg(cheb2(k).ev(B.Q0)) >= 0 for k in KS}
+    from reading3_closed_form import single_strand_pass  # Lean: probeCheb_eq_cheb
+    chebok = {k: single_strand_pass(k, B.Q0) for k in KS}
+    assert all(chebok[k] == (sg(cheb2(k).ev(B.Q0)) >= 0) for k in KS)
     feas = []
     for k0, k1, k2 in product(KS, repeat=3):
         if not (chebok[k0] and chebok[k1] and chebok[k2]): continue
