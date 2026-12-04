@@ -16,6 +16,7 @@ import pathlib
 import sys
 
 import mpmath as mp
+from qou_substrate.witness import atomic_write_json
 
 mp.mp.dps = 60
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -96,8 +97,9 @@ out["P6"] = {"hbar_q_c_q": mp.nstr(hb * cq, 15), "W_e_U1": mp.nstr(We, 15),
 
 out["q0"] = mp.nstr(q, 20)
 out["allHeld"] = bool(ok)
-print(json.dumps(out, indent=2))
-(ROOT / "computations/probes/electron-mass-origin-probe.witness.json").write_text(
-    json.dumps({"description": "electron mass origin probe; see docs/audits/2026-12-04-electron-mass-origin.md",
-                "q0Anchor": "proton", "q0Value": W["q0Value"], "dps": 60, "data": out}, indent=2) + "\n")
+for key, val in out.items():
+    print(key, val)
+atomic_write_json(ROOT / "computations/probes/electron-mass-origin-probe.witness.json",
+                  {"description": "electron mass origin probe; see docs/audits/2026-12-04-electron-mass-origin.md",
+                   "q0Anchor": "proton", "q0Value": W["q0Value"], "dps": 60, "data": out})
 sys.exit(0 if ok else 1)
