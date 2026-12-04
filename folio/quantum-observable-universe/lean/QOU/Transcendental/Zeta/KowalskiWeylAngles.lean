@@ -148,25 +148,26 @@ def SupersingularType (t : F.Param) : Prop := ∀ i, IsOfFinOrder (beta (F.q t) 
 def HasRelation (t : F.Param) : Prop :=
   ∃ n : Fin g → ℤ, n ≠ 0 ∧ IsOfFinOrder (∏ j, beta (F.q t) (F.α t) j ^ n j)
 
-open Classical in
-/-- The proportion of `sample m` satisfying `P`. -/
-noncomputable def proportion (P : F.Param → Prop) (m : ℕ) : ℝ :=
+/-- The proportion of `sample m` satisfying `P`. The predicate comes with a decision
+procedure (`DecidablePred P`), so the proportion is a ratio of two counts computed from
+finite data; no choice is used. -/
+noncomputable def proportion (P : F.Param → Prop) [DecidablePred P] (m : ℕ) : ℝ :=
   (((F.sample m).filter P).card : ℝ) / (F.sample m).card
 
 /-- **Cited (Kowalski 2008, from Katz–Sarnak 1999, Chavdarov 1997 and the large sieve).**
 For the `L`-polynomials of a family of curves of genus `g` with symplectic monodromy, the
 proportion of members whose Galois group is not all of `W(C_g)` tends to `0`. No instance is
 given here: the inputs need étale cohomology. -/
-class KowalskiGenericWeyl : Prop where
+class KowalskiGenericWeyl [DecidablePred (fun t => ¬ FullWeyl F t)] : Prop where
   not_fullWeyl : Tendsto (proportion F (fun t => ¬ FullWeyl F t)) atTop (𝓝 0)
 
-open Classical in
 /-- **Kowalski's theorem, as an implication.** If the proportion of members without full
 Weyl action tends to `0` (`KowalskiGenericWeyl`), the proportion of supersingular-type members
 tends to `0`, and no `q t` is a root of unity, then the proportion of members with a
 nontrivial multiplicative relation among their `βⱼ` (equivalently, a `ℚ`-linear relation
 among `1, θ₁/π, …, θ_g/π`) tends to `0`. -/
-theorem proportion_dependent_tendsto_zero [KowalskiGenericWeyl F]
+theorem proportion_dependent_tendsto_zero [DecidableEq F.Param] [DecidablePred (fun t => ¬ FullWeyl F t)]
+    [DecidablePred (SupersingularType F)] [DecidablePred (HasRelation F)] [KowalskiGenericWeyl F]
     (hss : Tendsto (proportion F (SupersingularType F)) atTop (𝓝 0))
     (hq : ∀ t, ¬ IsOfFinOrder (F.q t)) :
     Tendsto (proportion F (HasRelation F)) atTop (𝓝 0) := by
@@ -194,7 +195,6 @@ theorem proportion_dependent_tendsto_zero [KowalskiGenericWeyl F]
   have hle := (Nat.cast_le (α := ℝ)).mpr
     ((Finset.card_le_card hsub).trans (Finset.card_union_le _ _))
   push_cast at hle
-  convert hle using 3
-  exact Finset.card_bij (fun a _ => a) (by simp) (by simp) (by simp)
+  exact hle
 
 end QOU.Transcendental.Zeta.KowalskiWeylAngles
