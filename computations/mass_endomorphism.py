@@ -66,6 +66,9 @@ agreement the corpus forbids.
 Usage:
     python3 computations/mass_endomorphism.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import math
 import sys
@@ -487,7 +490,7 @@ if __name__ == "__main__":
     print(f"  Cross:     {n_cross:.4f}")
     print(f"  Total:     {n_total:.4f}")
     print()
-    print(f"m_p/m_e = {p_total / e_total:.4f}  (CODATA: 1836.152, error {abs(p_total/e_total - 1836.152)/1836.152*100:.2f}%)")
+    print(f"m_p/m_e = {p_total / e_total:.4f}  (CODATA: 1836.152, error {abs(p_total/e_total - _NI.M_P_OVER_M_E_CODATA2022)/_NI.M_P_OVER_M_E_CODATA2022*100:.2f}%)")
     print(f"m_n/m_e = {n_total / e_total:.4f}  (CODATA: 1838.684, error {abs(n_total/e_total - 1838.684)/1838.684*100:.2f}%)")
     from qou_substrate.codata import codata as _codata
     _np = float(_codata("neutron-proton mass ratio").value_str)  # float64-ok: display-only % error in a report line
@@ -520,7 +523,7 @@ if __name__ == "__main__":
     w.set_description(
         "Mass endomorphism via Φ_q tower with z²-weighted cross-term. "
         f"m_p/m_e = {p_total / e_total:.4f} (CODATA: 1836.152, "
-        f"error {abs(p_total / e_total - 1836.152) / 1836.152 * 100:.2f}%). "
+        f"error {abs(p_total / e_total - _NI.M_P_OVER_M_E_CODATA2022) / _NI.M_P_OVER_M_E_CODATA2022 * 100:.2f}%). "
         "Cross-term weight z² = tr_M(σ₀σ₁) derived from Hecke algebra."
     )
     w.add_parameter("q0", fmt(q0_mp))

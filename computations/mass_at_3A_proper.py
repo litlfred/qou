@@ -45,6 +45,9 @@ Key design decisions:
    never the default.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from codata_constants import (
@@ -1748,7 +1751,7 @@ if __name__ == "__main__":
         ("6Li",  3, 3, 32.0),
         ("7Li",  3, 4, 39.244529),
         ("9Be",  4, 5, 58.1650),
-        ("10B",  5, 5, 64.750),
+        ("10B",  5, 5, _NI.AME2020_B_B10_MEV_3DP),
         ("12C",  6, 6, 92.161728),
     ]
 
