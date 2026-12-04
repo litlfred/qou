@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-04T07:53:54Z
-updated_at: 2026-12-04T16:05:00Z
+updated_at: 2026-12-04T16:30:00Z
 ---
 
 E0 = m_e/(q(q-1)) and tower 1/(1-hbar_q^2) posited (owner 2026-11-22: candidate scale). Called derived in rem:energy-scale-planck, qbeta_e0_is_derived_probe.py, dashboard role (role fixed 3e607223c). Content blocks need owner consent. Related qou-y3bm. Report E.
@@ -23,3 +23,5 @@ Source: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12
 2026-12-04T15:50Z (PR #11275, thread "Explore where electron mass comes from"; prereg 870c1bbd1): T7-T9 all held. T7: Markov traces respect θ (σ↦−σ, q↦−q); weights h z² and τ_e are odd, E0's q(q−1) is neither. Q_β/m_e at q→±1: E0 −3/4/0, closure unit ∓3/2. T8: the one rewrite in the electron closure acts on the two inter-loop crossings; its h-channel MERGES the two loops (2→1), not a self-reconnection; third crossing is the only kink. T9 (Lean QOU/Observations/E0ParityNoGo.lean): θ-homogeneous w=(q−1)g forces g(−1)=0, so U-1's g=q has no Hecke reason; q(q−1) = even sector + q⁻¹·odd sector of the resolvent. Closure unit not scored: Λ_cl/E0 = (q²+1)²/(q⁴(q+1)) uniform, r(q0)=1.5555. OPEN: owner call on adopting a θ-respecting unit.
 
 2026-12-04T16:05Z (PR #11275, prereg 61c40a247): owner chose "Keep U-1, derive the braid first". T12: def:mass-identity reads mass on braid classes, so the unit comes from the class (strand count drops out). Class mass m_e=[4]/q^3 = rewrite part (q^4-1)/q^4 + free part (q^2+1)^2/q^6; rewrite share f=q^2(q^2-1)/(q^4+1) (even, class invariant) = q(q-1)u, u=q(q+1)/(q^4+1), u(1)=1. E0 = m_e/f with u->1. Lean QOU/Observations/E0BraidClassUnit.lean. OPEN: owner card on adopting Lambda_f=m_e/f (1/u=1.0751 at q0).
+
+2026-12-04T16:30Z: owner tapped "Adopt m_e/f as U-1" (15:44Z). PR #11327: canonical scale = m_e/f/(1-hbar^2) (qbeta_e0.canonical, derived_masses.e_0_full_mev, binding_log_free_energy, mtower_colour_fidelity, Rust e0_class_unit_mev_at); E0 kept as backup; witnesses master-atlas/100x/q-beta-predicted regenerated; Q_beta base 0.3254 -> 0.3499 MeV. U-1 wording updated in #11276 (631c7805c). Probe witnesses through canonical (~130) stale until post-merge QA.
