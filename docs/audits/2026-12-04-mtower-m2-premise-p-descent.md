@@ -148,3 +148,14 @@ Status: argument in prose (standard: RT invariants are additive in colours of a 
 Quantum invariants of knots and 3-manifolds, ch. I). Lean has the one-strand case
 (`vacuum_transient_trace`); the sector decomposition of A^{⊗k} under β is not formalised. Not
 established for the QOU A itself (noncommutative, not finite; Markov normalisation).
+
+## 7. Noncommutative lead: the universal jet complement
+
+For noncommutative A the two-sided jet A ⋉ Ω¹_u(A), Ω¹_u = ker(m: A⊗A → A), still splits over A
+(a ↦ a ⊗ 1 is a section of m). So dim Ω¹_u = (dim A)² − dim A, and for the quantum dimension
+d = dim_q A (multiplicative on ⊗, additive on ⊕): dim_q Ω¹_u = d(d − 1). Over a domain this vanishes
+iff d = 0 or d = 1. So for the QOU algebra the unknot test of conj:descended-level-zero becomes:
+is dim_q A ∈ {0, 1}? Not computed yet (needs the categorical dimension of A in C, not the
+normalised Markov trace). Whether the comultiplication restricts along r (lem:descent step 2) for
+noncommutative A remains open. Lean attempt blocked: Mathlib.LinearAlgebra.TensorProduct.Finite is
+missing from the olean cache here.

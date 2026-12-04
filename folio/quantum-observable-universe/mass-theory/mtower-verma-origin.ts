@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:mtower-verma-origin",
   lean: { ref: "qou:QOU.MTower.SlotBarCovariance.slot_coeff_bar_invariant_any_statistic", validation: "validated" },
-  title: "Premise $P_f$ and the Verma log-determinant form of the radial factor, from slot additivity and positivity",
+  title: "Premise $P_f$ and the Verma log-determinant form of the radial factor, from slot additivity and totality on the base ring",
   uses: ["prop:mtower-radial-trace-log","def:mass-identity","rem:mtower-assumed-principles"],
   tags: ["mass-tower","verma-module","conditional"],
   authorNotes: [

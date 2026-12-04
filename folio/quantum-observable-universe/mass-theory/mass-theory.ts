@@ -699,6 +699,7 @@ export default chapter({
         "wedderburn-trace-identity-context",
         "descended-counted-once",
         "descended-level-zero",
+        "descended-level-zero-commutative-model",
         "jet-tower-convergence",
         "jet-tower-convergence-proof",
         "vhat-pair-commutation-trace",
