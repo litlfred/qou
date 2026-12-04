@@ -24,7 +24,7 @@ octahedral decomposition, which is cited, not formalised.
 
 namespace QOU.Archimedean.WhiteheadRegulator
 
-open Complex QOU.Archimedean QOU.Archimedean.NahmRegulator QOU.Archimedean.WhiteheadBloch
+open Complex QOU.Archimedean _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.BlochWignerLobachevsky QOU.Archimedean.NahmRegulator QOU.Archimedean.WhiteheadBloch
 open QOU.Archimedean.FiveTermProof QOU.MathlibExt
 
 noncomputable section

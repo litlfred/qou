@@ -16,6 +16,7 @@ attaches a real number `k(φ)`, linear in `φ`. A solution with `k = 0` has `γ 
 open Complex
 
 namespace QOU.Archimedean.BlochRigidity
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 variable {φ D : ℂ → ℝ}
 

@@ -183,9 +183,6 @@
   "MathlibExt/ZBarParity.lean": [
    "QOU.QBeta"
   ],
-  "QOU/Transcendental/MathlibExt/BlochWignerLobachevsky.lean": [
-   "QOU.Archimedean"
-  ],
   "QOU/Transcendental/MathlibExt/CechChernClassH2.lean": [
    "QOU.CentralExtension"
   ],
@@ -208,44 +205,17 @@
   "QOU/Transcendental/MathlibExt/CircleIntegralFinsetSum.lean": [
    "QOU.Mathlib"
   ],
-  "QOU/Transcendental/MathlibExt/ClausenFunctionMathlibFiller.lean": [
-   "QOU.Archimedean"
-  ],
-  "QOU/Transcendental/MathlibExt/ConstantOffOnePoint.lean": [
-   "QOU.Archimedean"
-  ],
   "QOU/Transcendental/MathlibExt/ContSheafTorsor.lean": [
    "QOU.CentralExtension"
   ],
-  "QOU/Transcendental/MathlibExt/DilogPartAConvergence.lean": [
-   "QOU.Archimedean"
-  ],
   "QOU/Transcendental/MathlibExt/DilogPartARiemannSum.lean": [
    "QOU.QPochhammer"
-  ],
-  "QOU/Transcendental/MathlibExt/DilogPartBBoundarySeed.lean": [
-   "QOU.Archimedean"
-  ],
-  "QOU/Transcendental/MathlibExt/DilogPartBBranchPointSum.lean": [
-   "QOU.Archimedean"
-  ],
-  "QOU/Transcendental/MathlibExt/DilogPartBIteratedLimit.lean": [
-   "QOU.Archimedean"
-  ],
-  "QOU/Transcendental/MathlibExt/DilogPartBWP1Capstone.lean": [
-   "QOU.Archimedean"
-  ],
-  "QOU/Transcendental/MathlibExt/DilogReflection.lean": [
-   "QOU.Archimedean"
   ],
   "QOU/Transcendental/MathlibExt/DilogarithmArchimedeanLimit.lean": [
    "QOU.QPochhammer"
   ],
   "QOU/Transcendental/MathlibExt/FiveTwoSaddleSumRule.lean": [
    "QOU.QBeta.FiveTwo"
-  ],
-  "QOU/Transcendental/MathlibExt/IdealTetrahedronConcavity.lean": [
-   "QOU.Archimedean.IdealTetrahedronConcavity"
   ],
   "QOU/Transcendental/MathlibExt/KZHolonomy/BraidGeometry.lean": [
    "QOU.Mass.KZHolonomy"

@@ -318,7 +318,7 @@ dihedral angle, `tetAngle₃ y₁ = arg (1 − 1/y₁)`. -/
 /-- `arg z` is the third dihedral angle. -/
 theorem zz_arg_eq_angle₃ : zz.arg = fiveTwoTet.angle₃ := by
   simp [zz, fiveTwoTet, QOU.MathlibExt.IdealTetrahedron.angle₃,
-    QOU.Archimedean.tetAngle₃, one_div]
+    BlochWignerLobachevsky.tetAngle₃, one_div]
 
 /-- **The 5₂ tetrahedron's third dihedral angle exceeds `2π/9`.**
 
@@ -365,7 +365,7 @@ theorem pi_div_four_lt_angle₁ : π / 4 < fiveTwoTet.angle₁ := by
   have : π / 4 < fiveTwoShape.arg := by
     rw [harg, ← Real.arctan_one]; exact Real.arctan_lt_arctan hgt
   simpa [fiveTwoTet, QOU.MathlibExt.IdealTetrahedron.angle₁,
-    QOU.Archimedean.tetAngle₁] using this
+    BlochWignerLobachevsky.tetAngle₁] using this
 
 open Real Complex in
 theorem angle₁_lt_pi_div_two : fiveTwoTet.angle₁ < π / 2 := by
@@ -374,7 +374,7 @@ theorem angle₁_lt_pi_div_two : fiveTwoTet.angle₁ < π / 2 := by
     Complex.abs_arg_lt_pi_div_two_iff.mpr (Or.inl hre)
   rw [abs_lt] at h
   simpa [fiveTwoTet, QOU.MathlibExt.IdealTetrahedron.angle₁,
-    QOU.Archimedean.tetAngle₁] using h.2
+    BlochWignerLobachevsky.tetAngle₁] using h.2
 
 open Real Complex in
 /-- **`π/4 < angle₂`** — from the angle sum, `angle₁ < π/2` and `angle₃ < π/4`. -/

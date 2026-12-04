@@ -30,6 +30,7 @@ Declaration names and namespace are unchanged by the split.
 -/
 
 namespace QOU.Archimedean.SubstantiveFillers
+open _root_.ClausenFunctionMathlibFiller
 
 /-! ## (2) Pentagon identity for `Cl_2` -/
 

@@ -48,7 +48,7 @@ import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
 
 namespace QOU.Knot.FigureEightTri
 
-open Real Complex QOU.Archimedean QOU.MathlibExt
+open Real Complex QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.MathlibExt
 
 /-- The regular ideal tetrahedron's shape, `e^{iπ/3}`. -/
 noncomputable def w : ℂ := Complex.exp (((π / 3 : ℝ) : ℂ) * Complex.I)

@@ -52,8 +52,8 @@ def Positive (x : Pt) : Prop := ∀ i < 24, 0 < x i
 
 /-- The Lobachevsky sum of tetrahedron `t` (angles `3t, 3t+1, 3t+2`, π-units). -/
 noncomputable def tetTerm (x : Pt) (t : Fin 8) : ℝ :=
-  QOU.Archimedean.Lob (π * x (3 * t.val)) + QOU.Archimedean.Lob (π * x (3 * t.val + 1))
-    + QOU.Archimedean.Lob (π * x (3 * t.val + 2))
+  BlochWignerLobachevsky.Lob (π * x (3 * t.val)) + BlochWignerLobachevsky.Lob (π * x (3 * t.val + 1))
+    + BlochWignerLobachevsky.Lob (π * x (3 * t.val + 2))
 
 /-- The L6a4 volume functional: the sum over the eight tetrahedra. -/
 noncomputable def vol (x : Pt) : ℝ := ∑ t, tetTerm x t

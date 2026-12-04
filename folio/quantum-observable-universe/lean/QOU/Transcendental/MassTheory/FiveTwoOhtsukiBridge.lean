@@ -166,8 +166,10 @@ Archimedean (ℝ, ℂ).
 -/
 
 namespace QOU.Archimedean.FiveTwoOhtsukiBridge
+open _root_.BlochWignerLobachevsky
 
-open Complex QOU.Archimedean
+open Complex QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint
+open _root_.BlochWignerLobachevsky
 
 /-! ## The shape, and the three non-vanishing facts the cubic already gives
 

@@ -28,6 +28,7 @@ Archimedean throughout (`ℝ`): `Real.exp`, `Real.log`, `Nat.floor`, ordering `1
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed
 
 open Filter Topology
 
