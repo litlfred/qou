@@ -43,6 +43,7 @@ export default chapter({
             "pairing-gauge-fluctuation-massless",
             "pairing-gauge-fluctuation-massless-interpretation",
             "mass-identity",
+            "labelled-mass-trace",
             "mass-identity-exists",
             "mass-identity-unique",
             "mass-identity-unique-proof",

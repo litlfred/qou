@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import BraidKnotOctonion.PLGenericSlide
+import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 set_option autoImplicit false

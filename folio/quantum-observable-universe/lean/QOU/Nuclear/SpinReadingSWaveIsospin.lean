@@ -80,7 +80,7 @@ end Ring
 
 section Order
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- With channel energies `−E₀·w`, `E₀ > 0`, the `T = 0` channel (weight `a`) lies below the
 `T = 1` channel (weight `b`) iff `b < a`. -/
@@ -92,7 +92,7 @@ theorem isospinZero_lower_iff (E0 a b : R) (hE : 0 < E0) : -E0 * a < -E0 * b ↔
 /-- **Conjecture class (no instance in the corpus).**  The underived premise of G5 under the spin
 reading in a 0p shell: the edge weight on `S = 1` (`wS1`) exceeds the one on `S = 0` (`wS0`).
 `E0 > 0` is the energy unit of the bond letter. -/
-class SpinReadingPShellPair (R : Type*) [Field R] [LinearOrder R] [IsStrictOrderedRing R] where
+class SpinReadingPShellPair (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] where
   E0 : R
   wS1 : R
   wS0 : R

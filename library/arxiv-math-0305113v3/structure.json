@@ -1,0 +1,854 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-math-0305113v3",
+ "source": {
+  "file": "arxiv-math-0305113v3.pdf",
+  "sha256": "7b42bc025aa8212ee2880bb0771cc3486ccafab5a798485a8a3b8501eaf86edf",
+  "bytes": 463032,
+  "pages": 34,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-04T16:44:21Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "math/0305113",
+   "version": "3",
+   "primary_class": null,
+   "stamp_date": "13 May 2005"
+  },
+  "doi": null,
+  "title": "6j SYMBOLS FOR Uq(sl2) AND NON-EUCLIDEAN TETRAHEDRA",
+  "authors_raw": "YUKA U. TAYLOR AND CHRISTOPHER T. WOODW ARD",
+  "title_lines": [
+   "6j SYMBOLS FOR Uq(sl2) AND NON-EUCLIDEAN",
+   "TETRAHEDRA"
+  ],
+  "abstract": "W e relate the semiclassical asymptotics of the 6 j symbols for the quantized enveloping algebra Uq(sl2) at q a root of unity (resp. q real positive) to the geometry of spherical (resp. hyperbolic) tetrahedra .",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20181106160851-05'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "6j SYMBOLS FOR Uq(sl2) AND NON-EUCLIDEAN TETRAHEDRA",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "6j SYMBOLS FOR Uq(sl2) AND NON-EUCLIDEAN TETRAHEDRA",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Background",
+   "page": 6,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "The quantum group Uq(sl2)",
+   "page": 6,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "The 6j symbols",
+   "page": 7,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Asymptotics for q = 1",
+   "page": 10,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Non-Euclidean tetrahedra",
+   "page": 11,
+   "source": "outline",
+   "number": "2.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Geometry of conformal blocks",
+   "page": 14,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "A non-degenerate tetrahedron",
+   "page": 18,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "The Schulten-Gordon recursion",
+   "page": 18,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Second-order recursion for the asymptotic formula",
+   "page": 20,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Euclidean limit of the 6j symbol",
+   "page": 21,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Euclidean limit of the asymptotic formula",
+   "page": 22,
+   "source": "outline",
+   "number": "4.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "All edge lengths equal",
+   "page": 22,
+   "source": "outline",
+   "number": "4.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "A degenerate tetrahedron with non-degenerate faces",
+   "page": 24,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "One face degenerate",
+   "page": 28,
+   "source": "outline",
+   "number": "6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Colinear vertices or degenerate edges",
+   "page": 29,
+   "source": "outline",
+   "number": "7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "The classically forbidden case",
+   "page": 29,
+   "source": "outline",
+   "number": "8",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "The hyperbolic case",
+   "page": 29,
+   "source": "outline",
+   "number": "9",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Questions",
+   "page": 30,
+   "source": "outline",
+   "number": "10",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Appendix A. Maple code",
+   "page": 31,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 33,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "The spherical tetrahedon \u03c4",
+   "page": 3,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Seven types of tetrahedra and the corresponding Lagrangians",
+   "page": 4,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Quantum 6j symbols versus the asymptotic formulas",
+   "page": 6,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "The pentagon identity Racah gave a hypergeometric formula whose generalization to arbitrary q is",
+   "page": 9,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "Two degenerations of (P1; p1, p2, p3, p4) in",
+   "page": 16,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "Let l0",
+   "page": 24,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 17,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 18,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 19,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 20,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 21,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 22,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 23,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 24,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 25,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 26,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 27,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 28,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 29,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 30,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 31,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 32,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 33,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 34,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 361,
+   "n_words": 57,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 6,
+   "n_chars": 11051,
+   "n_words": 1989,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-2-background",
+   "number": "2",
+   "title": "Background",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-21-the-quantum-group-uqsl2",
+   "number": "2.1",
+   "title": "The quantum group Uq(sl2)",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 1772,
+   "n_words": 415,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-003-22-the-6j-symbols",
+   "number": "2.2",
+   "title": "The 6j symbols",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 10,
+   "n_chars": 4036,
+   "n_words": 870,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-004-23-asymptotics-for-q-1",
+   "number": "2.3",
+   "title": "Asymptotics for q = 1",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 11,
+   "n_chars": 1591,
+   "n_words": 288,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-005-24-non-euclidean-tetrahedra",
+   "number": "2.4",
+   "title": "Non-Euclidean tetrahedra",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 14,
+   "n_chars": 7655,
+   "n_words": 1583,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-006-3-geometry-of-conformal-blocks",
+   "number": "3",
+   "title": "Geometry of conformal blocks",
+   "level": 1,
+   "page_start": 14,
+   "page_end": 18,
+   "n_chars": 8359,
+   "n_words": 1647,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-007-4-a-non-degenerate-tetrahedron",
+   "number": "4",
+   "title": "A non-degenerate tetrahedron",
+   "level": 1,
+   "page_start": 18,
+   "page_end": 18,
+   "n_chars": 495,
+   "n_words": 88,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-008-41-the-schulten-gordon-recursion",
+   "number": "4.1",
+   "title": "The Schulten-Gordon recursion",
+   "level": 2,
+   "page_start": 18,
+   "page_end": 20,
+   "n_chars": 3413,
+   "n_words": 747,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-009-42-second-order-recursion-for-the-asymptotic-for",
+   "number": "4.2",
+   "title": "Second-order recursion for the asymptotic formula",
+   "level": 2,
+   "page_start": 20,
+   "page_end": 21,
+   "n_chars": 1531,
+   "n_words": 333,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-010-43-euclidean-limit-of-the-6j-symbol",
+   "number": "4.3",
+   "title": "Euclidean limit of the 6j symbol",
+   "level": 2,
+   "page_start": 21,
+   "page_end": 22,
+   "n_chars": 1026,
+   "n_words": 248,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-011-44-euclidean-limit-of-the-asymptotic-formula",
+   "number": "4.4",
+   "title": "Euclidean limit of the asymptotic formula",
+   "level": 2,
+   "page_start": 22,
+   "page_end": 22,
+   "n_chars": 1058,
+   "n_words": 227,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-012-45-all-edge-lengths-equal",
+   "number": "4.5",
+   "title": "All edge lengths equal",
+   "level": 2,
+   "page_start": 22,
+   "page_end": 24,
+   "n_chars": 5607,
+   "n_words": 1130,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-013-5-a-degenerate-tetrahedron-with-non-degenerate-f",
+   "number": "5",
+   "title": "A degenerate tetrahedron with non-degenerate faces",
+   "level": 1,
+   "page_start": 24,
+   "page_end": 28,
+   "n_chars": 5076,
+   "n_words": 1015,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-014-6-one-face-degenerate",
+   "number": "6",
+   "title": "One face degenerate",
+   "level": 1,
+   "page_start": 28,
+   "page_end": 29,
+   "n_chars": 2085,
+   "n_words": 434,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-015-7-colinear-vertices-or-degenerate-edges",
+   "number": "7",
+   "title": "Colinear vertices or degenerate edges",
+   "level": 1,
+   "page_start": 29,
+   "page_end": 29,
+   "n_chars": 660,
+   "n_words": 131,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-016-8-the-classically-forbidden-case",
+   "number": "8",
+   "title": "The classically forbidden case",
+   "level": 1,
+   "page_start": 29,
+   "page_end": 29,
+   "n_chars": 504,
+   "n_words": 90,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-017-9-the-hyperbolic-case",
+   "number": "9",
+   "title": "The hyperbolic case",
+   "level": 1,
+   "page_start": 29,
+   "page_end": 30,
+   "n_chars": 1788,
+   "n_words": 339,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-018-10-questions",
+   "number": "10",
+   "title": "Questions",
+   "level": 1,
+   "page_start": 30,
+   "page_end": 31,
+   "n_chars": 1451,
+   "n_words": 253,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-019-appendix-a-maple-code",
+   "number": null,
+   "title": "Appendix A. Maple code",
+   "level": 1,
+   "page_start": 31,
+   "page_end": 33,
+   "n_chars": 4269,
+   "n_words": 266,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-020-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 33,
+   "page_end": 34,
+   "n_chars": 6654,
+   "n_words": 1044,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 21,
+  "toc_inferred_entries": 0,
+  "figure_entries": 6,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 22,
+  "chars_total": 70442,
+  "furniture_lines_stripped": 0
+ }
+}

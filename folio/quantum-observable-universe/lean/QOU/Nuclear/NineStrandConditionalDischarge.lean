@@ -1464,8 +1464,14 @@ theorem weyl_balanced_gq_sinh_bar_even_commRing
     mul_pos hsq1 (by linarith)
   linarith
 
-/-- Conditional hypothesis class (`§3b-cond`) selecting the Weyl-balanced `2 sinh(τ/2)`-normalized
-finite-`q₀` quantum-dilogarithm scale `Λ = 8 * G_q^sinh * me` (pending `M_tower` normalization pin). -/
+/-- **Self-assuming placeholder, not a conditional hypothesis.** Its only field is the scale
+`Λ = 8 * G_q^sinh * me` itself, and `Gq_sinh` is a free variable with no Lean definition, so the class
+constrains nothing and fails `§3b-cond` item 5 (red team, issue #11257; owner card 2026-12-04). No
+theorem takes it as a hypothesis. The restated carrier, with the bar-invariance premise and the
+monomial normaliser form as fields and the scale as a theorem, is
+`QOU.Nuclear.WeylBalancedReleaseParity.WeylBalancedHermitianScale` (`scale_eq_of_hermitian`).
+The scale `8G·m_e` itself was selected among corpus scales, so the scorecard row that uses it is
+labelled Selected. Kept, not deleted, so existing references resolve. -/
 class WeylBalancedFiniteQDilogScale {K : Type*} [CommRing K] (Λ Gq_sinh me : K) : Prop where
   scale_eq : Λ = 8 * Gq_sinh * me
 
@@ -1579,29 +1585,18 @@ theorem fifteen_strand_tritium_qbeta_reduction {R K : Type*} [CommRing R] [CommR
     linear_combination hstrong
   exact ⟨hred, hred.trans (by rw [hq9])⟩
 
-/-- **Certified Rational Check on the Fifteen-Strand Tritium Endpoint (`ℚ`, in `keV`):**
-At the nine-strand classical Borromean release `Q₉ ∈ [78139/100, 78140/100]` (`781.39–781.40 keV`)
-and mirror Coulomb displacement `ΔE_Coul ∈ [76375/100, 76376/100]` (`763.75–763.76 keV`),
-`Q_{β⁻}(³H) = Q₉ − ΔE_Coul ∈ [1763/100, 1765/100]` (`17.63–17.65 keV > 0`, with exact nominal
-difference `78140/100 − 76376/100 = 1764/100` = `17.64 keV`). -/
-theorem tritium_qbeta_classical_coulomb_rat (Q9_keV dE_coul_keV : ℚ)
-    (hQ_lo : 78139 / 100 ≤ Q9_keV) (hQ_hi : Q9_keV ≤ 78140 / 100)
-    (hC_lo : 76375 / 100 ≤ dE_coul_keV) (hC_hi : dE_coul_keV ≤ 76376 / 100) :
-    (78140 / 100 : ℚ) - 76376 / 100 = 1764 / 100 ∧
-    1763 / 100 ≤ Q9_keV - dE_coul_keV ∧
-    Q9_keV - dE_coul_keV ≤ 1765 / 100 ∧
-    (0 : ℚ) < Q9_keV - dE_coul_keV := by
-  exact ⟨by norm_num, by linarith, by linarith, by linarith⟩
-
-/-- **Certified Rational Brackets for `G_q^sinh` (`0.78156 MeV`) Paired with `0.76375 MeV` & `0.75783 MeV` Coulomb (`ℚ`):**
-Certifies in `ℚ` (`MeV`) both `0.78156 − 0.76375 = 0.01781 MeV` (`17.81 keV`, `−4.2%` vs `18.59 keV`)
-and `0.78156 − 0.75783 = 0.02373 MeV` (`23.73 keV`), cutting `Table 3.4a`'s `+97.50%` TM-proxy error. -/
-theorem tritium_qbeta_sinh_coulomb_brackets_rat :
-    (78156 / 100000 : ℚ) - 76375 / 100000 = 1781 / 100000 ∧
-    (78156 / 100000 : ℚ) - 75783 / 100000 = 2373 / 100000 ∧
-    |(1781 / 100000 : ℚ) - 1859 / 100000| < |(3675 / 100000 : ℚ) - 1859 / 100000| := by
-  refine ⟨by norm_num, by norm_num, ?_⟩
-  norm_num
+/-- **Interval arithmetic for the fifteen-strand tritium endpoint.** If the nine-strand release
+lies in `[a, b]` and the mirror Coulomb displacement in `[c, d]`, then
+`Q_{β⁻}(³H) = Q₉ − ΔE_Coul ∈ [a − d, b − c]`, and it is positive when `d < a`. The bounds are free:
+no measured value enters the statement (the AME mirror split and the measured `Q_{β⁻}(³H)` are
+comparison columns in the scorecard, not inputs here; red team, issue #11257). The earlier
+statement with the AME literals and the `norm_num` bracket theorem on `0.78156 / 0.76375 / 0.01859`
+are kept in the Recycle Bin: branch `cat/cat-harness/fsh-guts`, folder
+`retired-decls/2026-12-04-np-qbeta-redteam/`. -/
+theorem tritium_qbeta_classical_coulomb_rat (Q9 dE a b c d : ℚ)
+    (hQ_lo : a ≤ Q9) (hQ_hi : Q9 ≤ b) (hC_lo : c ≤ dE) (hC_hi : dE ≤ d) :
+    a - d ≤ Q9 - dE ∧ Q9 - dE ≤ b - c ∧ (d < a → (0 : ℚ) < Q9 - dE) := by
+  exact ⟨by linarith, by linarith, fun h => by linarith⟩
 
 /-- **Conjecture: strong charge symmetry on the `K₃` triangle** (`§3b-cond`, no instance). The
 strong bond conductances of the three-nucleon triangle are charge symmetric, `χpp = χnn`.

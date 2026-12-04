@@ -407,10 +407,10 @@
     "k3_mirror_doublet_strong_tellegen_det_cancels_80dps": true
   },
   "scriptHash": "513b60946ce7",
-  "scriptCommitSha": "7488e4720c5847a3ed511fe2c072846613450e8e",
-  "commitSha": "da61abcf05268725a5f7d72ac46211cea37cfe39",
+  "scriptCommitSha": "05443146cfd862d58b91055f2c16ba94a47b8844",
+  "commitSha": "05443146cfd862d58b91055f2c16ba94a47b8844",
   "engine": "mpmath",
-  "computedAt": "2026-12-04T17:00:18.764741+00:00",
+  "computedAt": "2026-12-04T17:30:44.719003+00:00",
   "durationMs": 0,
   "engineVersion": "mpmath 1.4.1",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

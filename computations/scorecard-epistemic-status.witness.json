@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T16:55:23.480441+00:00",
-  "commitSha": "3f581a23e31bcbe1093ced1ee49c09a49cf64ca6",
+  "computedAt": "2026-12-04T17:30:53.272629+00:00",
+  "commitSha": "05443146cfd862d58b91055f2c16ba94a47b8844",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 2,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "70b7d8b0501e",
-  "scriptCommitSha": "0acd80ea2351fe16f79e6650bfc724f9d37c9cd4",
+  "scriptHash": "7c813055df9f",
+  "scriptCommitSha": "7488e4720c5847a3ed511fe2c072846613450e8e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -206,8 +206,14 @@
         "basis": "computations/binding-log-free-energy.witness.json",
         "basis_excerpt": "tower factor ruled, not derived",
         "gloss": "gamma-gamma bond V(2)^3 picked by the cheapest-passing rule, not by the binding; the tower E_0 factor is ruled, not derived; p = n in this cell, so flavour is not resolved",
-        "conjectures": [],
-        "conjecture_missing": "the ruled tower factor E_0 and the cheapest-passing choice of the bond V(2)^3"
+        "conjectures": [
+          {
+            "label": "conj:ruled-trace-deuteron-bond",
+            "md": "folio/quantum-observable-universe/observations/ruled-trace-deuteron-bond.md",
+            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.RuledTraceBond",
+            "title": "Ruled trace of the deuteron γγ bond"
+          }
+        ]
       },
       "colour_fidelity_tower": {
         "status": "Conditional",
@@ -216,8 +222,14 @@
         "basis": "docs/audits/2026-11-30-mtower-colour-fidelity-production.md",
         "basis_excerpt": "adopted provisionally",
         "gloss": "derived colour-fidelity tower, adopted provisionally; conditional on the bond premise P and on the provisional measure and vacuum choices; MeV unit is a measured anchor (Q_beta(n), the CAL-2 modulus; owner B-prime 2026-12-01), so only the chart-free ratios test the tower",
-        "conjectures": [],
-        "conjecture_missing": "the bond premise P and the provisional measure, vacuum and Markov-state choices"
+        "conjectures": [
+          {
+            "label": "conj:colour-fidelity-bond-premise",
+            "md": "folio/quantum-observable-universe/observations/colour-fidelity-bond-premise.md",
+            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.ColourFidelityBondPremise",
+            "title": "Colour-fidelity binding under the bond premise"
+          }
+        ]
       },
       "hecke_1d_chain": {
         "status": "Unclassified",
@@ -396,8 +408,14 @@
         "basis": "computations/alpha/alpha-em-seifert-kappa-pairing.witness.json",
         "basis_excerpt": "Conditional/unproved",
         "gloss": "Seifert determinant ratio exact; its derivation as the CS Gram Jacobian is open",
-        "conjectures": [],
-        "conjecture_missing": "the Seifert determinant ratio as the Chern-Simons Gram Jacobian"
+        "conjectures": [
+          {
+            "label": "conj:seifert-gram-jacobian",
+            "md": "folio/quantum-observable-universe/observations/seifert-gram-jacobian.md",
+            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.SeifertIsGramJacobian",
+            "title": "Seifert pairing as the Chern–Simons Gram Jacobian"
+          }
+        ]
       },
       "alpha_legacy_cs": {
         "status": "Unclassified",
@@ -573,32 +591,12 @@
         ]
       },
       "q_beta_nine_strand_weyl_sinh": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
-        "basis_excerpt": "class WeylBalancedFiniteQDilogScale",
-        "gloss": "9-strand KMS release 2 (8 G_q^sinh m_e) ln q0 with Weyl-balanced 2 sinh(tau/2)-normalized quantum dilogarithm (bar-even u <-> u^-1, 0 circular I_9); conditional on C9-F, C9-H and WeylBalancedFiniteQDilogScale",
-        "conjectures": [
-          {
-            "label": "conj:nine-strand-saddle-factorises",
-            "md": "folio/quantum-observable-universe/observations/nine-strand-saddle-factorises.md",
-            "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandSaddleFactorises",
-            "title": "C9-F: the nine-strand saddle factorises"
-          },
-          {
-            "label": "conj:nine-strand-hopf-quantum",
-            "md": "folio/quantum-observable-universe/observations/nine-strand-hopf-quantum.md",
-            "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandHopfQuantum",
-            "title": "C9-H: the electron's Hopf quantum is carried through"
-          },
-          {
-            "label": "conj:weyl-balanced-finite-qdilog-scale",
-            "md": "folio/quantum-observable-universe/observations/weyl-balanced-finite-qdilog-scale.md",
-            "lean_ref": "qou:QOU.Nuclear.NineStrandConditionalDischarge.WeylBalancedFiniteQDilogScale",
-            "title": "C9-Λ (Weyl-balanced): the nine-strand release scale"
-          }
-        ]
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "computations/probes/np_qbeta_strangle/near_hit_redteam/findings.md",
+        "basis_excerpt": "Selected, not Conditional",
+        "gloss": "9-strand KMS release 2 (8 G_q^sinh m_e) ln q0; the scale Lambda = 8G m_e was chosen among corpus scales (this row = the 8G backup x 1.000206) and the sinh normaliser among four bar-parity-allowed ones (red team 2026-12-04, look-elsewhere 1.0-2.3 %; owner card 2026-12-04 'Yes, all four fixes'); also conditional on C9-F, C9-H and the restated carrier WeylBalancedHermitianScale"
       },
       "q_beta_tritium_15_strand": {
         "status": "Conditional",
@@ -606,7 +604,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
         "basis_excerpt": "class StrongChargeSymmetryK3",
-        "gloss": "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) (Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on WeylBalancedFiniteQDilogScale and StrongChargeSymmetryK3 (chi_pp = chi_nn); scored on the production derived Coulomb, owner card 2026-12-04",
+        "gloss": "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) (Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on the selected Weyl-balanced scale and StrongChargeSymmetryK3 (chi_pp = chi_nn); scored on the production derived Coulomb, owner card 2026-12-04",
         "conjectures": [
           {
             "label": "conj:weyl-balanced-finite-qdilog-scale",
@@ -758,6 +756,40 @@
           }
         ]
       },
+      "tau_n_outer": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean",
+        "basis_excerpt": "class OuterRadiativeDressingClass",
+        "gloss": "free-neutron lifetime tau_n^{f_C} divided by (1 + delta_out), delta_out = (alpha/2pi) gbar the spectrum average of Sirlin's outer function with the model alpha and recoil endpoint (owner card 2026-12-04); the inner correction Delta_R^V and delta_RC^lambda are not included; conditional on OuterRadiativeDressingClass (no instance) and the tau_n^{f_C} classes",
+        "conjectures": [
+          {
+            "label": "conj:electroweak-vev-fixed-point",
+            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
+            "title": "The electroweak scale is the Bring–Schwinger fixed point"
+          },
+          {
+            "label": "conj:weak-axial-cabibbo-cayley",
+            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
+            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
+          },
+          {
+            "label": "conj:neutron-lifetime-weak-bridge",
+            "md": "folio/quantum-observable-universe/observations/neutron-lifetime-weak-bridge.md",
+            "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
+            "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
+          },
+          {
+            "label": "conj:neutron-outer-radiative-dressing",
+            "md": "folio/quantum-observable-universe/observations/neutron-outer-radiative-dressing.md",
+            "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
+            "title": "Outer radiative dressing of the neutron-decay electron"
+          }
+        ]
+      },
       "bbn_mass5_gap": {
         "status": "Derived",
         "derivation_status": "derived",
@@ -797,8 +829,14 @@
         "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
         "basis_excerpt": "dq_dd_qou_fcc_mev",
         "gloss": "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio with 3He+3He vs t+t derived; MeV magnitude evaluated conditionally on uniform-sphere r_0^{FCC} geometry",
-        "conjectures": [],
-        "conjecture_missing": "the uniform-sphere r_0^FCC charge geometry"
+        "conjectures": [
+          {
+            "label": "conj:uniform-sphere-fcc-charge",
+            "md": "folio/quantum-observable-universe/observations/uniform-sphere-fcc-charge.md",
+            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.UniformSphereFccCharge",
+            "title": "Uniform-sphere nuclear charge at the FCC site volume"
+          }
+        ]
       },
       "dd_mirror_split_watson_fcc": {
         "status": "Conditional",
@@ -855,8 +893,20 @@
         "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
         "basis_excerpt": "be8_quasibound_resonance_width",
         "gloss": "zero-parameter Gamow-Gurney-Condon WKB width from Form-B alpha_EM(q_0) and r_0^{FCC} conditional on measured Q_alpha^{AME} input and S_{alpha alpha} = 1",
-        "conjectures": [],
-        "conjecture_missing": "the uniform-sphere r_0^FCC charge geometry and the preformation factor S_aa = 1"
+        "conjectures": [
+          {
+            "label": "conj:uniform-sphere-fcc-charge",
+            "md": "folio/quantum-observable-universe/observations/uniform-sphere-fcc-charge.md",
+            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.UniformSphereFccCharge",
+            "title": "Uniform-sphere nuclear charge at the FCC site volume"
+          },
+          {
+            "label": "conj:alpha-preformation-unity",
+            "md": "folio/quantum-observable-universe/observations/alpha-preformation-unity.md",
+            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.AlphaPreformationUnity",
+            "title": "Full α preformation in ⁸Be"
+          }
+        ]
       },
       "network_cycle_rank_jump": {
         "status": "Derived",
@@ -886,17 +936,11 @@
     "counts": {
       "Calibration": 3,
       "Derived": 13,
-      "Selected": 4,
+      "Selected": 5,
       "Conditional": 32,
       "Unclassified": 6
     },
-    "conditional_without_paper_conjecture": [
-      "ruled_trace_2h",
-      "colour_fidelity_tower",
-      "alpha_seifert",
-      "dd_mirror_split_fcc",
-      "be8_wkb_width"
-    ]
+    "conditional_without_paper_conjecture": []
   },
   "q0Anchor": "independent",
   "q0AnchorReason": "labels only: reads no q0 and computes no number"

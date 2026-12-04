@@ -25,7 +25,7 @@ Everything is stated over a generic linearly ordered field `F`; no `ℝ`.
 
 namespace QOU.Nuclear.QCentrifugalSign
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- Balanced q-integers via the Chebyshev recurrence with s = q + q⁻¹. -/
 def qn (s : F) : ℕ → F
@@ -79,13 +79,14 @@ theorem casimir_le_qcasimir {s : F} (hs : 2 ≤ s) (l : ℕ) :
   push_cast at h2
   exact mul_le_mul h1 h2 (by positivity) (qn_nonneg hs l)
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 /-- Link to the usual balanced q-integer: with `s = q + q⁻¹`,
 `[n]·(q − q⁻¹) = qⁿ − q⁻ⁿ`. -/
-theorem qn_eq_balanced {q s : F} (hq : 0 < q) (hs : s = q + q⁻¹) (n : ℕ) :
-    qn s n * (q - q⁻¹) = q ^ n - q⁻¹ ^ n := by
-  have h : q * q⁻¹ = 1 := mul_inv_cancel₀ hq.ne'
-  have key : ∀ n : ℕ, qn s n * (q - q⁻¹) = q ^ n - q⁻¹ ^ n ∧
-      qn s (n + 1) * (q - q⁻¹) = q ^ (n + 1) - q⁻¹ ^ (n + 1) := by
+theorem qn_eq_balanced {q : Fˣ} {s : F} (hs : s = q + ↑q⁻¹) (n : ℕ) :
+    qn s n * ((q : F) - ↑q⁻¹) = (q : F) ^ n - (↑q⁻¹ : F) ^ n := by
+  have h : (q : F) * ↑q⁻¹ = 1 := q.mul_inv
+  have key : ∀ n : ℕ, qn s n * ((q : F) - ↑q⁻¹) = (q : F) ^ n - (↑q⁻¹ : F) ^ n ∧
+      qn s (n + 1) * ((q : F) - ↑q⁻¹) = (q : F) ^ (n + 1) - (↑q⁻¹ : F) ^ (n + 1) := by
     intro n
     induction n with
     | zero => simp
@@ -93,8 +94,8 @@ theorem qn_eq_balanced {q s : F} (hq : 0 < q) (hs : s = q + q⁻¹) (n : ℕ) :
       obtain ⟨h0, h1⟩ := ih
       refine ⟨h1, ?_⟩
       rw [qn_succ_succ]
-      linear_combination (qn s (n + 1) * (q - q⁻¹)) * hs + (q + q⁻¹) * h1 - h0 +
-        (q ^ n - q⁻¹ ^ n) * h
+      linear_combination (qn s (n + 1) * ((q : F) - ↑q⁻¹)) * hs + ((q : F) + ↑q⁻¹) * h1 - h0 +
+        ((q : F) ^ n - (↑q⁻¹ : F) ^ n) * h
   exact (key n).1
 
 end QOU.Nuclear.QCentrifugalSign

@@ -3101,6 +3101,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "jerison-lee1987" },
   { id: "buchberger2006" },
   { id: "pdg2024" },
+  // 2026-12-04: QCD-only lattice g_A target for the g_A^(0) row (bean qou-j0m5).
+  { id: "flag2024" },
   // 2026-11-23: consolidated prior-art package (bean qou-cvu9).
   { id: "abramsky-coecke2004" },
   { id: "selinger2007" },
@@ -3553,6 +3555,20 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "baxter1972" },
   { id: "zamolodchikov-zamolodchikov1979" },
   { id: "francis-graham2006" },
+
+  // ── q-Ehrhart, PBW/crystal, 3D R, q-deformed tetrahedra (owner upload 2026-12-04) ──
+  { id: "chapoton2016" },
+  { id: "kim-song2018" },
+  { id: "beck-kunze2025" },
+  { id: "costantino2007" },
+  { id: "chen-engel-glotzer2010" },
+  { id: "kuniba-okado2012" },
+  { id: "kuniba-okado-yamada2013" },
+  { id: "saito2014-qboson" },
+  { id: "salisbury-schultze-tingley2017" },
+  { id: "bonzom-dupuis-girelli-livine2014" },
+  { id: "dupuis-girelli-livine2014" },
+  { id: "charles-livine2015" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

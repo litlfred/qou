@@ -21,7 +21,7 @@ set_option autoImplicit false
 
 namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift Function
+open Equiv VoltageLift Function
 open Hypermap (numCycles numComp compRel)
 
 instance : Fintype Tag where
