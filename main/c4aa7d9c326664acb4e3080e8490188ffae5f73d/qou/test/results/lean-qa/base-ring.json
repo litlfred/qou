@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "base-ring",
+  "title": "Generic base ring, not ℝ, on the algebraic side (AGENTS.md §7c)",
+  "mode": "strict",
+  "because": "",
+  "command": "python3 scripts/base-ring-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 14.4,
+  "output_sha256": "f4d20f11153736bf5ba0816504c95aef531bbfd22c3159b9c707751cabf93cc4",
+  "output_head": "NEW  ToricConicOpt/BovierKramersResistanceAndCanonicalPenalty.lean  field-tactic: 0 -> 3\nNEW  ToricConicOpt/ElectricalCollisionSaddle.lean  field-class: 0 -> 9\nNEW  ToricConicOpt/ElectricalCollisionSaddle.lean  field-tactic: 0 -> 5\nSTALE HeckeTemperleyLieb/QBorelResummation.lean  field-tactic: 2 -> 0  (run --shrink)\nSTALE QOU/BraidsAndKnots/FuchsianConvergence.lean  field-tactic: 1 -> 0  (run --shrink)\nSTALE QOU/InformationTheory/PhysicalIntractability.lean  field-tactic: 1 -> 0  (run --shrink)\nSTALE QOU/MassTheory/BlochRigidity/Rigidity.lean  field-tactic: 1 -> 0  (run --shrink)\nSTALE QOU/MassTheory/LevelSelectionLogarithmic.lean  field-tactic: 2 -> 0  (run --shrink)\nSTALE QOU/MassTheory/PhiQConvergence.lean  field-tactic: 1 -> 0  (run --shrink)\nSTALE QOU/Nuclear/E0ReductionWordCount.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/Nuclear/E0ReductionWordCount.lean  field-tactic: 8 -> 0  (run --shrink)\nSTALE QOU/Nuclear/E0TowerWordWeights.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/Nuclear/E0TowerWordWeights.lean  field-tactic: 7 -> 0  (run --shrink)\nalgebraic side: 1764 files (baseline 1319); totals {'field-class': 3896, 'field-tactic': 4002}; grew 707, stale 10",
+  "counts": {
+    "fail": 1
+  }
+}

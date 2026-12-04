@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "transcendental-boundary",
+  "title": "Transcendental boundary (analysis only inside QOU/Transcendental/)",
+  "mode": "strict",
+  "because": "owner ruling 2026-11-27, epic qou-dk7p",
+  "command": "python3 scripts/transcendental-boundary-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 28.5,
+  "output_sha256": "bc3353d829b1e18e32730a7be534da2a742961759a16a9e79efafc38d23340e6",
+  "output_head": "NEW  QOU/StandardModel/NeutronOuterRadiativeCorrection.lean  ['analysis', 'real-completion', 'transcendental-function']\noutside boundary: 1 (baseline 0), new 1, gone 0",
+  "counts": {
+    "fail": 1
+  }
+}

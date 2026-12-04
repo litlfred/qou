@@ -1,0 +1,5492 @@
+{
+ "$schema": "qou-glossary-coverage/v1",
+ "criterion": "glossary-term-coverage",
+ "commit": "75c84af34ed3464d9bdef58eb9e06f37ce24cd24",
+ "advisory": true,
+ "counts": {
+  "pass": 2483,
+  "warn": 1498,
+  "fail": 0,
+  "unknown": 0
+ },
+ "papers": [
+  {
+   "paper": "fothleitner2003-quaternionic-flags",
+   "terms_found": 8,
+   "glossary_hits": 0,
+   "lean_linked": 0,
+   "missing_from_glossary": 8,
+   "glossary_entries": 0,
+   "glossary_entries_lean_linked": 0,
+   "glossary_entries_without_lean": [],
+   "blocks_scanned": 10,
+   "counts": {
+    "pass": 0,
+    "warn": 6,
+    "fail": 0,
+    "unknown": 0
+   },
+   "n/a": 4,
+   "model_terms": {},
+   "drift": [],
+   "terms": {
+    "matrix": {
+     "status": "missing",
+     "blocks": 4,
+     "occurrences": 8,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Matrix",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Matrix#doc"
+     },
+     "term": "matrix"
+    },
+    "determinant": {
+     "status": "missing",
+     "blocks": 3,
+     "occurrences": 8,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Matrix.det",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Matrix.det#doc"
+     },
+     "term": "determinant"
+    },
+    "lie-algebra": {
+     "status": "missing",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "mathlib",
+      "decl": "LieAlgebra",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=LieAlgebra#doc"
+     },
+     "term": "Lie algebra"
+    },
+    "group": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Group",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Group#doc"
+     },
+     "term": "group"
+    },
+    "commutative-ring": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 2,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CommRing",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CommRing#doc"
+     },
+     "term": "commutative ring"
+    },
+    "lie-group": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "LieGroup",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=LieGroup#doc"
+     },
+     "term": "Lie group"
+    },
+    "manifold": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "IsManifold",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsManifold#doc"
+     },
+     "term": "manifold"
+    },
+    "quaternion": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Quaternion",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Quaternion#doc"
+     },
+     "term": "quaternion"
+    }
+   }
+  },
+  {
+   "paper": "leitner2005-formal-groups",
+   "terms_found": 25,
+   "glossary_hits": 0,
+   "lean_linked": 0,
+   "missing_from_glossary": 25,
+   "glossary_entries": 0,
+   "glossary_entries_lean_linked": 0,
+   "glossary_entries_without_lean": [],
+   "blocks_scanned": 118,
+   "counts": {
+    "pass": 0,
+    "warn": 87,
+    "fail": 0,
+    "unknown": 0
+   },
+   "n/a": 31,
+   "model_terms": {},
+   "drift": [],
+   "terms": {
+    "group": {
+     "status": "missing",
+     "blocks": 52,
+     "occurrences": 193,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Group",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Group#doc"
+     },
+     "term": "group"
+    },
+    "ideal": {
+     "status": "missing",
+     "blocks": 24,
+     "occurrences": 27,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Ideal",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Ideal#doc"
+     },
+     "term": "ideal"
+    },
+    "subgroup": {
+     "status": "missing",
+     "blocks": 16,
+     "occurrences": 28,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Subgroup",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Subgroup#doc"
+     },
+     "term": "subgroup"
+    },
+    "bialgebra": {
+     "status": "missing",
+     "blocks": 15,
+     "occurrences": 32,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Bialgebra",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Bialgebra#doc"
+     },
+     "term": "bialgebra"
+    },
+    "category": {
+     "status": "missing",
+     "blocks": 14,
+     "occurrences": 41,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Category",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Category#doc"
+     },
+     "term": "category"
+    },
+    "lie-algebra": {
+     "status": "missing",
+     "blocks": 14,
+     "occurrences": 19,
+     "lean": {
+      "source": "mathlib",
+      "decl": "LieAlgebra",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=LieAlgebra#doc"
+     },
+     "term": "Lie algebra"
+    },
+    "ring": {
+     "status": "missing",
+     "blocks": 13,
+     "occurrences": 24,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Ring",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Ring#doc"
+     },
+     "term": "ring"
+    },
+    "commutative-ring": {
+     "status": "missing",
+     "blocks": 9,
+     "occurrences": 12,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CommRing",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CommRing#doc"
+     },
+     "term": "commutative ring"
+    },
+    "power-series": {
+     "status": "missing",
+     "blocks": 9,
+     "occurrences": 21,
+     "lean": {
+      "source": "mathlib",
+      "decl": "PowerSeries",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=PowerSeries#doc"
+     },
+     "term": "power series"
+    },
+    "matrix": {
+     "status": "missing",
+     "blocks": 4,
+     "occurrences": 10,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Matrix",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Matrix#doc"
+     },
+     "term": "matrix"
+    },
+    "polynomial": {
+     "status": "missing",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Polynomial",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Polynomial#doc"
+     },
+     "term": "polynomial"
+    },
+    "tensor-product": {
+     "status": "missing",
+     "blocks": 4,
+     "occurrences": 6,
+     "lean": {
+      "source": "mathlib",
+      "decl": "TensorProduct",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=TensorProduct#doc"
+     },
+     "term": "tensor product"
+    },
+    "determinant": {
+     "status": "missing",
+     "blocks": 3,
+     "occurrences": 5,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Matrix.det",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Matrix.det#doc"
+     },
+     "term": "determinant"
+    },
+    "lie-group": {
+     "status": "missing",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "mathlib",
+      "decl": "LieGroup",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=LieGroup#doc"
+     },
+     "term": "Lie group"
+    },
+    "binomial-coefficient": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Nat.choose",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Nat.choose#doc"
+     },
+     "term": "binomial coefficient"
+    },
+    "functor": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 3,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Functor",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Functor#doc"
+     },
+     "term": "functor"
+    },
+    "hopf-algebra": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "mathlib",
+      "decl": "HopfAlgebra",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=HopfAlgebra#doc"
+     },
+     "term": "Hopf algebra"
+    },
+    "natural-isomorphism": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Iso",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Iso#doc"
+     },
+     "term": "natural isomorphism"
+    },
+    "scheme": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 3,
+     "lean": {
+      "source": "mathlib",
+      "decl": "AlgebraicGeometry.Scheme",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=AlgebraicGeometry.Scheme#doc"
+     },
+     "term": "scheme"
+    },
+    "symmetric-group": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Equiv.Perm",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Equiv.Perm#doc"
+     },
+     "term": "symmetric group"
+    },
+    "valuation": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Valuation",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Valuation#doc"
+     },
+     "term": "valuation"
+    },
+    "vector-space": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Module",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Module#doc"
+     },
+     "term": "vector space"
+    },
+    "group-homomorphism": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "MonoidHom",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=MonoidHom#doc"
+     },
+     "term": "group homomorphism"
+    },
+    "local-ring": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "IsLocalRing",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsLocalRing#doc"
+     },
+     "term": "local ring"
+    },
+    "representation": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Representation",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Representation#doc"
+     },
+     "term": "representation"
+    }
+   }
+  },
+  {
+   "paper": "quantum-observable-universe",
+   "terms_found": 444,
+   "glossary_hits": 443,
+   "lean_linked": 421,
+   "missing_from_glossary": 0,
+   "glossary_entries": 435,
+   "glossary_entries_lean_linked": 413,
+   "glossary_entries_without_lean": [
+    "aether",
+    "borromean-step",
+    "brane",
+    "compact-closed-category",
+    "coxeter-step",
+    "estimate-status-by-construction",
+    "estimate-status-calibration",
+    "estimate-status-conditional",
+    "estimate-status-derived",
+    "estimate-status-discrepant",
+    "estimate-status-not-compared",
+    "estimate-status-open",
+    "estimate-status-selected",
+    "estimate-status-unclassified",
+    "estimate-status-within-1-sigma",
+    "estimate-status-within-3-sigma",
+    "gluon-octet",
+    "knot",
+    "no-quasi-zeros",
+    "pivotal-category",
+    "q-bit",
+    "q-bit-skein"
+   ],
+   "blocks_scanned": 4328,
+   "counts": {
+    "pass": 2480,
+    "warn": 1288,
+    "fail": 0,
+    "unknown": 0
+   },
+   "n/a": 560,
+   "model_terms": {
+    "alpha-particle": {
+     "term": "alpha particle",
+     "definedBy": "def:alpha-particle",
+     "status": "linked",
+     "blocks": 7,
+     "lean": "qou:QOU.StandardModel.Particles.alphaParticle"
+    },
+    "antiparticle": {
+     "term": "antiparticle",
+     "definedBy": "def:antiparticle",
+     "status": "linked",
+     "blocks": 50,
+     "lean": "qou:QOU.StandardModel.Particles.antiparticle"
+    },
+    "atom": {
+     "term": "atom",
+     "definedBy": "def:atom-knot",
+     "status": "linked",
+     "blocks": 201,
+     "lean": "qou:QOU.BraidKnot.AtomKnot"
+    },
+    "baryon": {
+     "term": "baryon",
+     "definedBy": "def:borromean-baryon",
+     "status": "unregistered",
+     "blocks": 104,
+     "lean": "qou:QOU.Archimedean.BorromeanBaryon"
+    },
+    "boson": {
+     "term": "boson",
+     "definedBy": "def:fermion-boson-decomposition",
+     "status": "linked",
+     "blocks": 61,
+     "lean": "qou:QOU.Fermion"
+    },
+    "deuteron": {
+     "term": "deuteron",
+     "definedBy": "def:deuteron",
+     "status": "linked",
+     "blocks": 88,
+     "lean": "qou:QOU.StandardModel.Particles.deuteron"
+    },
+    "down-quark": {
+     "term": "down quark",
+     "definedBy": "def:down-quark",
+     "status": "linked",
+     "blocks": 35,
+     "lean": "qou:QOU.Archimedean.DownQuark"
+    },
+    "electron": {
+     "term": "electron",
+     "definedBy": "def:electron-knot",
+     "status": "linked",
+     "blocks": 215,
+     "lean": "qou:QOU.Archimedean.Electron"
+    },
+    "fermion": {
+     "term": "fermion",
+     "definedBy": "def:fermion-boson-decomposition",
+     "status": "linked",
+     "blocks": 57,
+     "lean": "qou:QOU.Fermion"
+    },
+    "gluon": {
+     "term": "gluon",
+     "definedBy": "def:gluon",
+     "status": "linked",
+     "blocks": 53,
+     "lean": "qou:QOU.StandardModel.Particles.IsGluon"
+    },
+    "graviton": {
+     "term": "graviton",
+     "definedBy": "def:graviton",
+     "status": "linked",
+     "blocks": 6,
+     "lean": "qou:QOU.StandardModel.Particles.IsGraviton"
+    },
+    "hadron": {
+     "term": "hadron",
+     "definedBy": "def:hadron",
+     "status": "linked",
+     "blocks": 109,
+     "lean": "qou:QOU.Hadron"
+    },
+    "helion": {
+     "term": "helion",
+     "definedBy": "def:helion",
+     "status": "linked",
+     "blocks": 3,
+     "lean": "qou:QOU.StandardModel.Particles.helion"
+    },
+    "higgs-boson": {
+     "term": "Higgs boson",
+     "definedBy": "def:higgs-boson",
+     "status": "linked",
+     "blocks": 14,
+     "lean": "qou:QOU.StandardModel.Particles.higgsBosonWord"
+    },
+    "isotope": {
+     "term": "isotope",
+     "definedBy": "def:isotope-knot",
+     "status": "linked",
+     "blocks": 51,
+     "lean": "qou:QOU.BraidsAndKnots.IsotopeKnot"
+    },
+    "kaon": {
+     "term": "kaon",
+     "definedBy": "def:kaon",
+     "status": "linked",
+     "blocks": 7,
+     "lean": "qou:QOU.StandardModel.Particles.kaonPlus"
+    },
+    "lepton": {
+     "term": "lepton",
+     "definedBy": "def:lepton",
+     "status": "linked",
+     "blocks": 147,
+     "lean": "qou:QOU.StandardModel.Particles.Lepton"
+    },
+    "meson": {
+     "term": "meson",
+     "definedBy": "def:categorical-meson",
+     "status": "linked",
+     "blocks": 71,
+     "lean": "qou:QOU.Torsion.CategoricalMeson"
+    },
+    "muon": {
+     "term": "muon",
+     "definedBy": "def:muon",
+     "status": "linked",
+     "blocks": 103,
+     "lean": "qou:QOU.StandardModel.Particles.muonWord"
+    },
+    "neutrino": {
+     "term": "neutrino",
+     "definedBy": "def:neutrino-knot",
+     "status": "linked",
+     "blocks": 39,
+     "lean": "qou:QOU.Archimedean.Neutrino"
+    },
+    "neutron": {
+     "term": "neutron",
+     "definedBy": "def:categorical-neutron",
+     "status": "linked",
+     "blocks": 168,
+     "lean": "qou:QOU.LiftingDescent.Torsion.CategoricalNeutron"
+    },
+    "nucleon": {
+     "term": "nucleon",
+     "definedBy": "def:nucleon-hecke-element",
+     "status": "linked",
+     "blocks": 313,
+     "lean": "qou:NucleonHeckeElement"
+    },
+    "nucleus": {
+     "term": "nucleus",
+     "definedBy": "def:stable-nucleus",
+     "status": "linked",
+     "blocks": 141,
+     "lean": "qou:QOU.Torsion.StableNucleus"
+    },
+    "photon": {
+     "term": "photon",
+     "definedBy": "def:photon",
+     "status": "linked",
+     "blocks": 173,
+     "lean": "qou:QOU.Photon.photon"
+    },
+    "pion": {
+     "term": "pion",
+     "definedBy": "def:pion",
+     "status": "linked",
+     "blocks": 24,
+     "lean": "qou:QOU.StandardModel.Particles.pionPlus"
+    },
+    "positron": {
+     "term": "positron",
+     "definedBy": "def:positron-knot",
+     "status": "linked",
+     "blocks": 19,
+     "lean": "qou:QOU.Archimedean.Positron"
+    },
+    "proton": {
+     "term": "proton",
+     "definedBy": "def:categorical-proton",
+     "status": "linked",
+     "blocks": 219,
+     "lean": "qou:QOU.LiftingDescent.Torsion.CategoricalProton"
+    },
+    "quark": {
+     "term": "quark",
+     "definedBy": "def:quark",
+     "status": "linked",
+     "blocks": 218,
+     "lean": "qou:QOU.StandardModel.Particles.Quark"
+    },
+    "strange-quark": {
+     "term": "strange quark",
+     "definedBy": "def:strange-quark",
+     "status": "linked",
+     "blocks": 12,
+     "lean": "qou:QOU.StandardModel.Particles.strangeQuark"
+    },
+    "tau-lepton": {
+     "term": "tau lepton",
+     "definedBy": "def:tau-lepton",
+     "status": "linked",
+     "blocks": 7,
+     "lean": "qou:QOU.StandardModel.Particles.tauWord"
+    },
+    "triton": {
+     "term": "triton",
+     "definedBy": "def:triton",
+     "status": "linked",
+     "blocks": 9,
+     "lean": "qou:QOU.StandardModel.Particles.triton"
+    },
+    "up-quark": {
+     "term": "up quark",
+     "definedBy": "def:up-quark",
+     "status": "linked",
+     "blocks": 34,
+     "lean": "qou:QOU.Archimedean.UpQuark"
+    },
+    "w-boson": {
+     "term": "W boson",
+     "definedBy": "def:w-boson",
+     "status": "linked",
+     "blocks": 5,
+     "lean": "qou:QOU.StandardModel.Particles.wBosonWord"
+    },
+    "z-boson": {
+     "term": "Z boson",
+     "definedBy": "def:z-boson",
+     "status": "linked",
+     "blocks": 3,
+     "lean": "qou:QOU.StandardModel.Particles.zBosonWord"
+    }
+   },
+   "drift": [],
+   "terms": {
+    "knot": {
+     "status": "no-lean",
+     "blocks": 690,
+     "occurrences": 1793,
+     "term": "knot"
+    },
+    "polynomial": {
+     "status": "linked",
+     "blocks": 497,
+     "occurrences": 838,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Polynomial",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Polynomial#doc"
+     },
+     "term": "polynomial"
+    },
+    "ring": {
+     "status": "linked",
+     "blocks": 493,
+     "occurrences": 714,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Ring",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Ring#doc"
+     },
+     "term": "ring"
+    },
+    "aether": {
+     "status": "no-lean",
+     "blocks": 492,
+     "occurrences": 862
+    },
+    "representation": {
+     "status": "linked",
+     "blocks": 471,
+     "occurrences": 727,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Representation",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Representation#doc"
+     },
+     "term": "representation"
+    },
+    "matrix": {
+     "status": "linked",
+     "blocks": 462,
+     "occurrences": 936,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Matrix",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Matrix#doc"
+     },
+     "term": "matrix"
+    },
+    "aether-parameter": {
+     "status": "linked",
+     "blocks": 435,
+     "occurrences": 537,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.AetherParameter"
+     }
+    },
+    "eigenvalue": {
+     "status": "linked",
+     "blocks": 375,
+     "occurrences": 673,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Module.End.HasEigenvalue",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Module.End.HasEigenvalue#doc"
+     },
+     "term": "eigenvalue"
+    },
+    "partition": {
+     "status": "linked",
+     "blocks": 343,
+     "occurrences": 636,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Nat.Partition",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Nat.Partition#doc"
+     },
+     "term": "partition"
+    },
+    "group": {
+     "status": "linked",
+     "blocks": 342,
+     "occurrences": 594,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Group",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Group#doc"
+     },
+     "term": "group"
+    },
+    "nucleon": {
+     "status": "linked",
+     "blocks": 313,
+     "occurrences": 640,
+     "lean": {
+      "source": "qou",
+      "decl": "NucleonHeckeElement"
+     }
+    },
+    "hecke-algebra": {
+     "status": "linked",
+     "blocks": 259,
+     "occurrences": 318,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.GoldmanIwahori.Hecke"
+     },
+     "term": "Hecke algebra"
+    },
+    "categorical-proton": {
+     "status": "linked",
+     "blocks": 226,
+     "occurrences": 232,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LiftingDescent.Torsion.CategoricalProton"
+     }
+    },
+    "commutative-ring": {
+     "status": "linked",
+     "blocks": 224,
+     "occurrences": 307,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CommRing",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CommRing#doc"
+     },
+     "term": "commutative ring"
+    },
+    "quantum-observable-universe": {
+     "status": "linked",
+     "blocks": 223,
+     "occurrences": 320,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.QuantumObservableUniverse"
+     }
+    },
+    "brane": {
+     "status": "no-lean",
+     "blocks": 221,
+     "occurrences": 327
+    },
+    "proton": {
+     "status": "linked",
+     "blocks": 219,
+     "occurrences": 409,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LiftingDescent.Torsion.CategoricalProton"
+     }
+    },
+    "quark": {
+     "status": "linked",
+     "blocks": 218,
+     "occurrences": 468,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.Quark"
+     }
+    },
+    "electron": {
+     "status": "linked",
+     "blocks": 215,
+     "occurrences": 534,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Archimedean.Electron"
+     }
+    },
+    "functor": {
+     "status": "linked",
+     "blocks": 210,
+     "occurrences": 355,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Functor",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Functor#doc"
+     },
+     "term": "functor"
+    },
+    "root-of-unity": {
+     "status": "linked",
+     "blocks": 204,
+     "occurrences": 311,
+     "lean": {
+      "source": "mathlib",
+      "decl": "IsPrimitiveRoot",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsPrimitiveRoot#doc"
+     },
+     "term": "root of unity"
+    },
+    "atom": {
+     "status": "linked",
+     "blocks": 201,
+     "occurrences": 496,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidKnot.AtomKnot"
+     }
+    },
+    "ideal": {
+     "status": "linked",
+     "blocks": 201,
+     "occurrences": 315,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Ideal",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Ideal#doc"
+     },
+     "term": "ideal"
+    },
+    "electron-knot": {
+     "status": "linked",
+     "blocks": 195,
+     "occurrences": 197,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.Archimedean.Electron"
+     }
+    },
+    "categorical-neutron": {
+     "status": "linked",
+     "blocks": 180,
+     "occurrences": 184,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LiftingDescent.Torsion.CategoricalNeutron"
+     }
+    },
+    "photon": {
+     "status": "linked",
+     "blocks": 173,
+     "occurrences": 413,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Photon.photon"
+     }
+    },
+    "brings-surface": {
+     "status": "linked",
+     "blocks": 171,
+     "occurrences": 172,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BringsSurface.BringsSurfaceRoot"
+     }
+    },
+    "neutron": {
+     "status": "linked",
+     "blocks": 168,
+     "occurrences": 337,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LiftingDescent.Torsion.CategoricalNeutron"
+     }
+    },
+    "category": {
+     "status": "linked",
+     "blocks": 162,
+     "occurrences": 249,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Category",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Category#doc"
+     },
+     "term": "category"
+    },
+    "exceptional-divisor": {
+     "status": "linked",
+     "blocks": 150,
+     "occurrences": 230,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.ExceptionalDivisor"
+     }
+    },
+    "lepton": {
+     "status": "linked",
+     "blocks": 147,
+     "occurrences": 303,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.Lepton"
+     }
+    },
+    "descent": {
+     "status": "linked",
+     "blocks": 144,
+     "occurrences": 292,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.descentHom_surjective"
+     }
+    },
+    "observation": {
+     "status": "linked",
+     "blocks": 144,
+     "occurrences": 229,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.Intent"
+     }
+    },
+    "nucleus": {
+     "status": "linked",
+     "blocks": 141,
+     "occurrences": 223,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Torsion.StableNucleus"
+     }
+    },
+    "bar-involution": {
+     "status": "linked",
+     "blocks": 136,
+     "occurrences": 239,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.BraidKnot.BarInvolution"
+     }
+    },
+    "classical-limit-functor": {
+     "status": "linked",
+     "blocks": 124,
+     "occurrences": 134,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.AlgebraicSubstrate.ClassicalLimitFunctor"
+     }
+    },
+    "crossing-energy": {
+     "status": "linked",
+     "blocks": 123,
+     "occurrences": 228,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Braiding.CrossingEnergy"
+     }
+    },
+    "braid-group": {
+     "status": "linked",
+     "blocks": 120,
+     "occurrences": 150,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidGroupData"
+     },
+     "term": "braid group"
+    },
+    "determinant": {
+     "status": "linked",
+     "blocks": 114,
+     "occurrences": 161,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Matrix.det",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Matrix.det#doc"
+     },
+     "term": "determinant"
+    },
+    "hadron": {
+     "status": "linked",
+     "blocks": 109,
+     "occurrences": 178,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Hadron"
+     }
+    },
+    "frobenius-pairing": {
+     "status": "linked",
+     "blocks": 108,
+     "occurrences": 172,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.FrobeniusPairing"
+     }
+    },
+    "baryon": {
+     "status": "unregistered",
+     "blocks": 104,
+     "occurrences": 165,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Archimedean.BorromeanBaryon"
+     }
+    },
+    "muon": {
+     "status": "linked",
+     "blocks": 103,
+     "occurrences": 174,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.muonWord"
+     }
+    },
+    "stable-nucleus": {
+     "status": "linked",
+     "blocks": 98,
+     "occurrences": 101,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LiftingDescent.Torsion.StableNucleus"
+     }
+    },
+    "manifold": {
+     "status": "linked",
+     "blocks": 97,
+     "occurrences": 122,
+     "lean": {
+      "source": "mathlib",
+      "decl": "IsManifold",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsManifold#doc"
+     },
+     "term": "manifold"
+    },
+    "deuteron": {
+     "status": "linked",
+     "blocks": 88,
+     "occurrences": 140,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.deuteron"
+     }
+    },
+    "categorical-action": {
+     "status": "linked",
+     "blocks": 85,
+     "occurrences": 122,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CategoricalAction"
+     }
+    },
+    "mass-identity": {
+     "status": "linked",
+     "blocks": 84,
+     "occurrences": 108,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LiftingDescent.MassTraceIdentity.massIntegrand"
+     }
+    },
+    "orbit": {
+     "status": "linked",
+     "blocks": 84,
+     "occurrences": 145,
+     "lean": {
+      "source": "mathlib",
+      "decl": "MulAction.orbit",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=MulAction.orbit#doc"
+     },
+     "term": "orbit"
+    },
+    "subgroup": {
+     "status": "linked",
+     "blocks": 81,
+     "occurrences": 121,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Subgroup",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Subgroup#doc"
+     },
+     "term": "subgroup"
+    },
+    "hopf-algebra": {
+     "status": "linked",
+     "blocks": 73,
+     "occurrences": 93,
+     "lean": {
+      "source": "mathlib",
+      "decl": "HopfAlgebra",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=HopfAlgebra#doc"
+     },
+     "term": "Hopf algebra"
+    },
+    "quantum-universe": {
+     "status": "linked",
+     "blocks": 73,
+     "occurrences": 134,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QuantumUniverse"
+     }
+    },
+    "transfer-matrix-operator": {
+     "status": "linked",
+     "blocks": 73,
+     "occurrences": 75,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.TransferMatrixOperator"
+     }
+    },
+    "meson": {
+     "status": "linked",
+     "blocks": 71,
+     "occurrences": 161,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Torsion.CategoricalMeson"
+     }
+    },
+    "atomic-braid": {
+     "status": "linked",
+     "blocks": 68,
+     "occurrences": 94,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.AtomicBraid.NeutralAtom"
+     }
+    },
+    "tensor-product": {
+     "status": "linked",
+     "blocks": 63,
+     "occurrences": 78,
+     "lean": {
+      "source": "mathlib",
+      "decl": "TensorProduct",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=TensorProduct#doc"
+     },
+     "term": "tensor product"
+    },
+    "boson": {
+     "status": "linked",
+     "blocks": 61,
+     "occurrences": 104,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Fermion"
+     }
+    },
+    "reeb-bundle": {
+     "status": "linked",
+     "blocks": 58,
+     "occurrences": 82,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.ReebBundle"
+     }
+    },
+    "fermion": {
+     "status": "linked",
+     "blocks": 57,
+     "occurrences": 77,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Fermion"
+     }
+    },
+    "categorical-meson": {
+     "status": "linked",
+     "blocks": 56,
+     "occurrences": 57,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LiftingDescent.Torsion.CategoricalMeson"
+     }
+    },
+    "gluon": {
+     "status": "linked",
+     "blocks": 53,
+     "occurrences": 90,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.IsGluon"
+     }
+    },
+    "hecke-normal-form": {
+     "status": "linked",
+     "blocks": 51,
+     "occurrences": 63,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Braiding.HeckeNormalForm"
+     }
+    },
+    "isotope": {
+     "status": "linked",
+     "blocks": 51,
+     "occurrences": 203,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.IsotopeKnot"
+     }
+    },
+    "antiparticle": {
+     "status": "linked",
+     "blocks": 50,
+     "occurrences": 66,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.antiparticle"
+     }
+    },
+    "categorical-instanton": {
+     "status": "linked",
+     "blocks": 49,
+     "occurrences": 55,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CategoricalInstanton"
+     }
+    },
+    "young-diagram": {
+     "status": "linked",
+     "blocks": 48,
+     "occurrences": 57,
+     "lean": {
+      "source": "mathlib",
+      "decl": "YoungDiagram",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=YoungDiagram#doc"
+     },
+     "term": "Young diagram"
+    },
+    "borromean-baryon": {
+     "status": "linked",
+     "blocks": 47,
+     "occurrences": 64,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Braiding.BorromeanBaryon"
+     }
+    },
+    "power-series": {
+     "status": "linked",
+     "blocks": 47,
+     "occurrences": 57,
+     "lean": {
+      "source": "mathlib",
+      "decl": "PowerSeries",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=PowerSeries#doc"
+     },
+     "term": "power series"
+    },
+    "recursive-brane-tower": {
+     "status": "linked",
+     "blocks": 47,
+     "occurrences": 57,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.RecursiveBraneTower"
+     }
+    },
+    "quantum-planck-constant": {
+     "status": "linked",
+     "blocks": 46,
+     "occurrences": 58,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.quantumPlanckConstant"
+     }
+    },
+    "laurent-polynomial": {
+     "status": "linked",
+     "blocks": 45,
+     "occurrences": 59,
+     "lean": {
+      "source": "mathlib",
+      "decl": "LaurentPolynomial",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=LaurentPolynomial#doc"
+     },
+     "term": "Laurent polynomial"
+    },
+    "neutrino-knot": {
+     "status": "linked",
+     "blocks": 44,
+     "occurrences": 45,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.Archimedean.Neutrino"
+     }
+    },
+    "symmetric-group": {
+     "status": "linked",
+     "blocks": 44,
+     "occurrences": 55,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Equiv.Perm",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Equiv.Perm#doc"
+     },
+     "term": "symmetric group"
+    },
+    "elliptic-curve": {
+     "status": "linked",
+     "blocks": 43,
+     "occurrences": 65,
+     "lean": {
+      "source": "mathlib",
+      "decl": "WeierstrassCurve.IsElliptic",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=WeierstrassCurve.IsElliptic#doc"
+     },
+     "term": "elliptic curve"
+    },
+    "confinement-level": {
+     "status": "linked",
+     "blocks": 42,
+     "occurrences": 64,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.ConfinementLevel"
+     }
+    },
+    "sheaf": {
+     "status": "linked",
+     "blocks": 42,
+     "occurrences": 65,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Sheaf",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Sheaf#doc"
+     },
+     "term": "sheaf"
+    },
+    "habiro-ring": {
+     "status": "linked",
+     "blocks": 40,
+     "occurrences": 60,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.HabiroRing.HabiroElement"
+     }
+    },
+    "planck-time": {
+     "status": "linked",
+     "blocks": 40,
+     "occurrences": 59,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.planckTime"
+     }
+    },
+    "coulomb-charge": {
+     "status": "linked",
+     "blocks": 39,
+     "occurrences": 54,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Braiding.CoulombCharge"
+     }
+    },
+    "neutrino": {
+     "status": "linked",
+     "blocks": 39,
+     "occurrences": 70,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Archimedean.Neutrino"
+     }
+    },
+    "stabilizer": {
+     "status": "linked",
+     "blocks": 38,
+     "occurrences": 67,
+     "lean": {
+      "source": "mathlib",
+      "decl": "MulAction.stabilizer",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=MulAction.stabilizer#doc"
+     },
+     "term": "stabilizer"
+    },
+    "curvature-rank": {
+     "status": "linked",
+     "blocks": 37,
+     "occurrences": 80,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.WedderburnMass.curvatureRank"
+     }
+    },
+    "fundamental-object": {
+     "status": "linked",
+     "blocks": 37,
+     "occurrences": 40,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.FundamentalObject"
+     }
+    },
+    "scheme": {
+     "status": "linked",
+     "blocks": 37,
+     "occurrences": 50,
+     "lean": {
+      "source": "mathlib",
+      "decl": "AlgebraicGeometry.Scheme",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=AlgebraicGeometry.Scheme#doc"
+     },
+     "term": "scheme"
+    },
+    "young-tableau": {
+     "status": "linked",
+     "blocks": 36,
+     "occurrences": 38,
+     "lean": {
+      "source": "mathlib",
+      "decl": "SemistandardYoungTableau",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=SemistandardYoungTableau#doc"
+     },
+     "term": "Young tableau"
+    },
+    "beta-decay-skein": {
+     "status": "linked",
+     "blocks": 35,
+     "occurrences": 35,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.Archimedean.BetaDecaySkein"
+     }
+    },
+    "down-quark": {
+     "status": "linked",
+     "blocks": 35,
+     "occurrences": 53,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Archimedean.DownQuark"
+     }
+    },
+    "braided-monoidal-category": {
+     "status": "linked",
+     "blocks": 34,
+     "occurrences": 38,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.BraidedCategory",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.BraidedCategory#doc"
+     }
+    },
+    "maximal-torus": {
+     "status": "linked",
+     "blocks": 34,
+     "occurrences": 42,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MaximalTorus"
+     }
+    },
+    "monoidal-category": {
+     "status": "linked",
+     "blocks": 34,
+     "occurrences": 41,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.MonoidalCategory",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.MonoidalCategory#doc"
+     }
+    },
+    "up-quark": {
+     "status": "linked",
+     "blocks": 34,
+     "occurrences": 48,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Archimedean.UpQuark"
+     }
+    },
+    "groupoid": {
+     "status": "linked",
+     "blocks": 33,
+     "occurrences": 51,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Groupoid",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Groupoid#doc"
+     },
+     "term": "groupoid"
+    },
+    "lie-algebra": {
+     "status": "linked",
+     "blocks": 33,
+     "occurrences": 56,
+     "lean": {
+      "source": "mathlib",
+      "decl": "LieAlgebra",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=LieAlgebra#doc"
+     },
+     "term": "Lie algebra"
+    },
+    "monoid": {
+     "status": "linked",
+     "blocks": 31,
+     "occurrences": 40,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Monoid",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Monoid#doc"
+     },
+     "term": "monoid"
+    },
+    "categorical-dirac-operator": {
+     "status": "linked",
+     "blocks": 30,
+     "occurrences": 34,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CategoricalDiracOperator"
+     }
+    },
+    "ring-homomorphism": {
+     "status": "linked",
+     "blocks": 29,
+     "occurrences": 37,
+     "lean": {
+      "source": "mathlib",
+      "decl": "RingHom",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=RingHom#doc"
+     },
+     "term": "ring homomorphism"
+    },
+    "categorical-lagrangian": {
+     "status": "linked",
+     "blocks": 28,
+     "occurrences": 35,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CategoricalLagrangian"
+     }
+    },
+    "jet-horizon": {
+     "status": "linked",
+     "blocks": 28,
+     "occurrences": 49,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.InformationTheory.JetHorizon"
+     }
+    },
+    "q-value": {
+     "status": "linked",
+     "blocks": 28,
+     "occurrences": 59,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.Archimedean.QqValue.value"
+     }
+    },
+    "aeon": {
+     "status": "linked",
+     "blocks": 27,
+     "occurrences": 78,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Aeon"
+     }
+    },
+    "confined-particle": {
+     "status": "linked",
+     "blocks": 27,
+     "occurrences": 33,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.ConfinedParticle"
+     }
+    },
+    "weight-decomposition": {
+     "status": "linked",
+     "blocks": 27,
+     "occurrences": 31,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.WeightDecomposition"
+     }
+    },
+    "archimedean-realization-functor": {
+     "status": "linked",
+     "blocks": 26,
+     "occurrences": 36,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsKnots.ArchimedeanRealizationFunctor"
+     }
+    },
+    "atom-knot": {
+     "status": "linked",
+     "blocks": 26,
+     "occurrences": 32,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.BraidKnot.AtomKnot"
+     }
+    },
+    "algebraic-quantum-volume": {
+     "status": "linked",
+     "blocks": 25,
+     "occurrences": 38,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.BraidKnot.AlgebraicQuantumVolume"
+     }
+    },
+    "three-calibration-discipline": {
+     "status": "linked",
+     "blocks": 25,
+     "occurrences": 29,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Observations.CalibrationTriple"
+     }
+    },
+    "abelian-group": {
+     "status": "linked",
+     "blocks": 24,
+     "occurrences": 26,
+     "lean": {
+      "source": "mathlib",
+      "decl": "AddCommGroup",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=AddCommGroup#doc"
+     },
+     "term": "abelian group"
+    },
+    "categorical-connection": {
+     "status": "linked",
+     "blocks": 24,
+     "occurrences": 34,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CategoricalConnection"
+     }
+    },
+    "hilbert-space": {
+     "status": "linked",
+     "blocks": 24,
+     "occurrences": 28,
+     "lean": {
+      "source": "mathlib",
+      "decl": "HilbertSpace",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=HilbertSpace#doc"
+     },
+     "term": "Hilbert space"
+    },
+    "isotope-knot": {
+     "status": "linked",
+     "blocks": 24,
+     "occurrences": 24,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.IsotopeKnot"
+     }
+    },
+    "pion": {
+     "status": "linked",
+     "blocks": 24,
+     "occurrences": 38,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.pionPlus"
+     }
+    },
+    "color-tube-fibers": {
+     "status": "linked",
+     "blocks": 23,
+     "occurrences": 26,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Confinement.ColorTubeFibers"
+     }
+    },
+    "link-type": {
+     "status": "linked",
+     "blocks": 23,
+     "occurrences": 33,
+     "lean": {
+      "source": "qou",
+      "decl": "MathlibExt.Core.PL.PolygonalLinkType"
+     }
+    },
+    "quantum-characteristic-classes": {
+     "status": "linked",
+     "blocks": 23,
+     "occurrences": 29,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QuantumCharacteristicClass"
+     }
+    },
+    "rigid-monoidal-category": {
+     "status": "linked",
+     "blocks": 23,
+     "occurrences": 25,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.RigidMonoidalCategory"
+     }
+    },
+    "valuation": {
+     "status": "linked",
+     "blocks": 23,
+     "occurrences": 38,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Valuation",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Valuation#doc"
+     },
+     "term": "valuation"
+    },
+    "direct-limit-algebra": {
+     "status": "linked",
+     "blocks": 22,
+     "occurrences": 28,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.DirectLimitAlgebra"
+     }
+    },
+    "hyperelliptic-quintic": {
+     "status": "linked",
+     "blocks": 22,
+     "occurrences": 30,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BringsSurface.zeta5_residue_monodromy.HyperellipticQuintic"
+     }
+    },
+    "threading-link": {
+     "status": "linked",
+     "blocks": 22,
+     "occurrences": 57,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Organic.ThreadingLink"
+     }
+    },
+    "linear-map": {
+     "status": "linked",
+     "blocks": 21,
+     "occurrences": 24,
+     "lean": {
+      "source": "mathlib",
+      "decl": "LinearMap",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=LinearMap#doc"
+     },
+     "term": "linear map"
+    },
+    "quantum-pressure": {
+     "status": "linked",
+     "blocks": 21,
+     "occurrences": 30,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Information.boundaryPressure"
+     }
+    },
+    "quantum-su2": {
+     "status": "linked",
+     "blocks": 21,
+     "occurrences": 21,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QuantumSu2"
+     }
+    },
+    "vector-space": {
+     "status": "linked",
+     "blocks": 21,
+     "occurrences": 22,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Module",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Module#doc"
+     },
+     "term": "vector space"
+    },
+    "categorical-reeb-derivation": {
+     "status": "linked",
+     "blocks": 20,
+     "occurrences": 28,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.AlgebraicSubstrate.CategoricalReebDerivation"
+     }
+    },
+    "fundamental-group": {
+     "status": "linked",
+     "blocks": 20,
+     "occurrences": 24,
+     "lean": {
+      "source": "mathlib",
+      "decl": "FundamentalGroup",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=FundamentalGroup#doc"
+     },
+     "term": "fundamental group"
+    },
+    "operational-entropy": {
+     "status": "linked",
+     "blocks": 20,
+     "occurrences": 30,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Information.operationalEntropy"
+     }
+    },
+    "positron-knot": {
+     "status": "linked",
+     "blocks": 20,
+     "occurrences": 20,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.Archimedean.Positron"
+     }
+    },
+    "descent-involution": {
+     "status": "linked",
+     "blocks": 19,
+     "occurrences": 27,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.DescentInvolution"
+     }
+    },
+    "frobenius-hopf-aether": {
+     "status": "linked",
+     "blocks": 19,
+     "occurrences": 23,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.AlgebraicSubstrate.FrobeniusHopfAether"
+     }
+    },
+    "hochschild-homology": {
+     "status": "linked",
+     "blocks": 19,
+     "occurrences": 32,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QuantumUniverses.HochschildZero"
+     }
+    },
+    "positron": {
+     "status": "linked",
+     "blocks": 19,
+     "occurrences": 30,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Archimedean.Positron"
+     }
+    },
+    "benzene-molecular-braid": {
+     "status": "linked",
+     "blocks": 18,
+     "occurrences": 18,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Molecular.BenzeneBraid"
+     }
+    },
+    "exact-sequence": {
+     "status": "linked",
+     "blocks": 18,
+     "occurrences": 22,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.ShortComplex.Exact",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.ShortComplex.Exact#doc"
+     },
+     "term": "exact sequence"
+    },
+    "gravitational-constant": {
+     "status": "linked",
+     "blocks": 18,
+     "occurrences": 26,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Information.gravitationalConstant"
+     }
+    },
+    "hecke-mass-element": {
+     "status": "linked",
+     "blocks": 18,
+     "occurrences": 31,
+     "lean": {
+      "source": "qou",
+      "decl": "HeckeTemperleyLieb.HeckeMassElement.HeckeMassElement"
+     }
+    },
+    "information-speed-of-light": {
+     "status": "linked",
+     "blocks": 18,
+     "occurrences": 20,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Information.speedOfLight"
+     }
+    },
+    "su2-basis": {
+     "status": "linked",
+     "blocks": 18,
+     "occurrences": 18,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.PathIntegrals.SU2Basis"
+     }
+    },
+    "vertex-operator": {
+     "status": "linked",
+     "blocks": 18,
+     "occurrences": 34,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.VertexOperator"
+     }
+    },
+    "archimedean-condition": {
+     "status": "linked",
+     "blocks": 17,
+     "occurrences": 17,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.ArchimedeanCondition"
+     }
+    },
+    "categorical-laplace": {
+     "status": "linked",
+     "blocks": 17,
+     "occurrences": 27,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CategoricalLaplace"
+     }
+    },
+    "contact-affine-chart": {
+     "status": "linked",
+     "blocks": 17,
+     "occurrences": 23,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.ContactAffineChart"
+     }
+    },
+    "ns-obstruction": {
+     "status": "linked",
+     "blocks": 17,
+     "occurrences": 27,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.FluidDynamics.NSObstruction"
+     }
+    },
+    "subring": {
+     "status": "linked",
+     "blocks": 17,
+     "occurrences": 21,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Subring",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Subring#doc"
+     },
+     "term": "subring"
+    },
+    "surreal-number": {
+     "status": "linked",
+     "blocks": 17,
+     "occurrences": 20,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.AppendixSurreals.SurrealField"
+     },
+     "term": "surreal number"
+    },
+    "torus-knot-generators": {
+     "status": "linked",
+     "blocks": 17,
+     "occurrences": 21,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LiftingDescent.KnotParticleGeneration"
+     }
+    },
+    "categorical-hamiltonian": {
+     "status": "linked",
+     "blocks": 16,
+     "occurrences": 23,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.CategoricalHamiltonianLegendre.canonicalHamiltonian"
+     }
+    },
+    "chebyshev-torus-coefficients": {
+     "status": "linked",
+     "blocks": 16,
+     "occurrences": 16,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.Archimedean.chebyshevTorusCoefficients"
+     }
+    },
+    "localized-knot": {
+     "status": "linked",
+     "blocks": 16,
+     "occurrences": 22,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LocalizedKnot"
+     }
+    },
+    "motivic-base-ring": {
+     "status": "linked",
+     "blocks": 16,
+     "occurrences": 19,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BringsSurface.MotivicBaseRing"
+     }
+    },
+    "standard-part-functor": {
+     "status": "linked",
+     "blocks": 16,
+     "occurrences": 17,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Observations.AppendixSurreals.standardPart"
+     }
+    },
+    "brane-boundary": {
+     "status": "linked",
+     "blocks": 15,
+     "occurrences": 21,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LiftingDescent.Descent.BraneBoundary"
+     }
+    },
+    "computational-horizon": {
+     "status": "linked",
+     "blocks": 15,
+     "occurrences": 32,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.InformationTheory.ComputationalHorizon"
+     }
+    },
+    "derived-atom": {
+     "status": "linked",
+     "blocks": 15,
+     "occurrences": 24,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Confinement.DerivedAtom"
+     }
+    },
+    "skein-binding-lagrangian": {
+     "status": "linked",
+     "blocks": 15,
+     "occurrences": 24,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Braiding.SkeinBindingLagrangian"
+     }
+    },
+    "color-tube-coordinates": {
+     "status": "linked",
+     "blocks": 14,
+     "occurrences": 20,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.ColorTubeCoordinates"
+     }
+    },
+    "higgs-boson": {
+     "status": "linked",
+     "blocks": 14,
+     "occurrences": 17,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.higgsBosonWord"
+     }
+    },
+    "monoidal-functor": {
+     "status": "linked",
+     "blocks": 14,
+     "occurrences": 18,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Functor.Monoidal",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Functor.Monoidal#doc"
+     }
+    },
+    "motivic-galois-character": {
+     "status": "linked",
+     "blocks": 14,
+     "occurrences": 23,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LiftingDescent.MotivicGaloisCharacter"
+     }
+    },
+    "ns-regular-qou": {
+     "status": "linked",
+     "blocks": 14,
+     "occurrences": 15,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.FluidDynamics.GaugeFieldFluidDynamics.BoundaryObservability"
+     }
+    },
+    "ordinal": {
+     "status": "linked",
+     "blocks": 14,
+     "occurrences": 20,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Ordinal",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Ordinal#doc"
+     },
+     "term": "ordinal"
+    },
+    "positive-semidefinite": {
+     "status": "linked",
+     "blocks": 14,
+     "occurrences": 15,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Matrix.PosSemidef",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Matrix.PosSemidef#doc"
+     },
+     "term": "positive semidefinite"
+    },
+    "typed-crossing-operator": {
+     "status": "linked",
+     "blocks": 14,
+     "occurrences": 21,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Braiding.TypedCrossingOperator"
+     }
+    },
+    "big-bang-state": {
+     "status": "linked",
+     "blocks": 13,
+     "occurrences": 26,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BigBangState"
+     }
+    },
+    "covalent-bond-types": {
+     "status": "linked",
+     "blocks": 13,
+     "occurrences": 13,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Organic.CovalentBond"
+     }
+    },
+    "fermion-boson-decomposition": {
+     "status": "linked",
+     "blocks": 13,
+     "occurrences": 15,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Fermion"
+     }
+    },
+    "molecular-braid": {
+     "status": "linked",
+     "blocks": 13,
+     "occurrences": 27,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Molecular.MolecularBraid"
+     }
+    },
+    "probability-measure": {
+     "status": "linked",
+     "blocks": 13,
+     "occurrences": 15,
+     "lean": {
+      "source": "mathlib",
+      "decl": "MeasureTheory.ProbabilityMeasure",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=MeasureTheory.ProbabilityMeasure#doc"
+     },
+     "term": "probability measure"
+    },
+    "two-row-stratum": {
+     "status": "linked",
+     "blocks": 13,
+     "occurrences": 22,
+     "lean": {
+      "source": "qou",
+      "decl": "BraidKnotOctonion.TwoRowStratum.TwoRowStratum"
+     }
+    },
+    "aeon-boundary": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 16,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.aeonBoundary"
+     }
+    },
+    "birthday-grading": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 14,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Observations.BirthdayGrading"
+     }
+    },
+    "briggs-klein-chart": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 14,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BriggsKleinChart"
+     }
+    },
+    "bundle-initial-conditions": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 17,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BundleInitialConditions"
+     }
+    },
+    "categorical-point": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 15,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CategoricalPoint"
+     }
+    },
+    "confinement-category": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 16,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.ConfinementCategory"
+     }
+    },
+    "cyclotomic-polynomial": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 15,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Polynomial.cyclotomic",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Polynomial.cyclotomic#doc"
+     },
+     "term": "cyclotomic polynomial"
+    },
+    "demand-profile": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 16,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.ParticleInteractions.demandProfile"
+     }
+    },
+    "information-bandwidth": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 15,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Information.informationBandwidth"
+     }
+    },
+    "information-theoretic-time": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 18,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.informationTheoreticTime"
+     }
+    },
+    "projective-line-object": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 15,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.ProjectiveLineObject"
+     }
+    },
+    "quantum-bloch-group": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 20,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QuantumBlochGroup"
+     }
+    },
+    "quantum-gauge-group": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 16,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QuantumGaugeGroup"
+     }
+    },
+    "quaternion": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 26,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Quaternion",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Quaternion#doc"
+     },
+     "term": "quaternion"
+    },
+    "stable-atom": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 14,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.BraidKnot.StableAtom"
+     }
+    },
+    "strange-quark": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 26,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.strangeQuark"
+     }
+    },
+    "yekutieli-lifting-condition": {
+     "status": "linked",
+     "blocks": 12,
+     "occurrences": 12,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.YekutieliLiftingCondition"
+     }
+    },
+    "bialgebra": {
+     "status": "linked",
+     "blocks": 11,
+     "occurrences": 14,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Bialgebra",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Bialgebra#doc"
+     },
+     "term": "bialgebra"
+    },
+    "categorical-fourier": {
+     "status": "linked",
+     "blocks": 11,
+     "occurrences": 16,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CategoricalFourier"
+     }
+    },
+    "categorical-jet": {
+     "status": "linked",
+     "blocks": 11,
+     "occurrences": 15,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.Instanton.CategoricalJet"
+     }
+    },
+    "frobenius-self-pairing-chirality": {
+     "status": "linked",
+     "blocks": 11,
+     "occurrences": 13,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.BraidKnot.chiralityFactor"
+     }
+    },
+    "gluon-octet": {
+     "status": "no-lean",
+     "blocks": 11,
+     "occurrences": 12
+    },
+    "homotopy": {
+     "status": "linked",
+     "blocks": 11,
+     "occurrences": 13,
+     "lean": {
+      "source": "mathlib",
+      "decl": "ContinuousMap.Homotopy",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=ContinuousMap.Homotopy#doc"
+     },
+     "term": "homotopy"
+    },
+    "hopf-diquark": {
+     "status": "linked",
+     "blocks": 11,
+     "occurrences": 21,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.Archimedean.HopfDiquark"
+     }
+    },
+    "hq-bi-filtration": {
+     "status": "linked",
+     "blocks": 11,
+     "occurrences": 11,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BringsSurface.HqBiFiltration.BiFiltration"
+     }
+    },
+    "natural-isomorphism": {
+     "status": "linked",
+     "blocks": 11,
+     "occurrences": 15,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Iso",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Iso#doc"
+     },
+     "term": "natural isomorphism"
+    },
+    "natural-transformation": {
+     "status": "linked",
+     "blocks": 11,
+     "occurrences": 13,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.NatTrans",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.NatTrans#doc"
+     },
+     "term": "natural transformation"
+    },
+    "observed-value": {
+     "status": "linked",
+     "blocks": 11,
+     "occurrences": 11,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BringsSurface.BringsSurfaceRoot.observedValue"
+     }
+    },
+    "q-dilogarithm": {
+     "status": "linked",
+     "blocks": 11,
+     "occurrences": 14,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QDilogarithm"
+     }
+    },
+    "spin-involution": {
+     "status": "linked",
+     "blocks": 11,
+     "occurrences": 24,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.BraidKnot.SpinInvolution"
+     }
+    },
+    "temperley-lieb-algebra": {
+     "status": "linked",
+     "blocks": 11,
+     "occurrences": 12,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MathlibExt.TemperleyLieb.TemperleyLiebAlgebra"
+     },
+     "term": "Temperley-Lieb algebra"
+    },
+    "arc-space": {
+     "status": "linked",
+     "blocks": 10,
+     "occurrences": 16,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LiftingDescent.LiftingDescentRoot.ArcSpace"
+     }
+    },
+    "chern-character": {
+     "status": "linked",
+     "blocks": 10,
+     "occurrences": 17,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.GrothendieckChern.chernCharacter"
+     }
+    },
+    "classical-limit-obstruction": {
+     "status": "linked",
+     "blocks": 10,
+     "occurrences": 15,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.AlgebraicSubstrate.ClassicalLimitObstruction"
+     }
+    },
+    "cochain-complex": {
+     "status": "linked",
+     "blocks": 10,
+     "occurrences": 12,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CochainComplex",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CochainComplex#doc"
+     },
+     "term": "cochain complex"
+    },
+    "continued-fraction": {
+     "status": "linked",
+     "blocks": 10,
+     "occurrences": 24,
+     "lean": {
+      "source": "mathlib",
+      "decl": "GenContFract",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=GenContFract#doc"
+     },
+     "term": "continued fraction"
+    },
+    "effective-resistance": {
+     "status": "linked",
+     "blocks": 10,
+     "occurrences": 12,
+     "lean": {
+      "source": "qou",
+      "decl": "MathlibExt.Electrical.Network.effRes"
+     }
+    },
+    "lepton-number-categorical": {
+     "status": "linked",
+     "blocks": 10,
+     "occurrences": 10,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.Archimedean.LeptonNumber"
+     }
+    },
+    "reeb-epsilon": {
+     "status": "linked",
+     "blocks": 10,
+     "occurrences": 10,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BringsSurface.ReebEpsilon"
+     }
+    },
+    "right-dual": {
+     "status": "linked",
+     "blocks": 10,
+     "occurrences": 11,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.HasRightDual",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.HasRightDual#doc"
+     }
+    },
+    "rigid-dualizing-complex": {
+     "status": "linked",
+     "blocks": 10,
+     "occurrences": 22,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.AlgebraicSubstrate.RigidDualizingComplex"
+     }
+    },
+    "typed-garside-element": {
+     "status": "linked",
+     "blocks": 10,
+     "occurrences": 13,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.TypedGarsideElement"
+     }
+    },
+    "vector-bundle": {
+     "status": "linked",
+     "blocks": 10,
+     "occurrences": 13,
+     "lean": {
+      "source": "mathlib",
+      "decl": "VectorBundle",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=VectorBundle#doc"
+     },
+     "term": "vector bundle"
+    },
+    "categorical-transfer-matrix": {
+     "status": "linked",
+     "blocks": 9,
+     "occurrences": 15,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CategoricalTransferMatrix"
+     }
+    },
+    "cemetery-group": {
+     "status": "linked",
+     "blocks": 9,
+     "occurrences": 14,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.BraidKnot.CemeteryGroup"
+     }
+    },
+    "collision-transition": {
+     "status": "linked",
+     "blocks": 9,
+     "occurrences": 12,
+     "lean": {
+      "source": "qou",
+      "decl": "ToricConicOpt.CollisionBarrier.Allowed"
+     }
+    },
+    "discretely-self-similar": {
+     "status": "linked",
+     "blocks": 9,
+     "occurrences": 23,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.FluidDynamics.LerayProfile.DSSLerayProfile"
+     }
+    },
+    "electron-shell-braid-capacity": {
+     "status": "linked",
+     "blocks": 9,
+     "occurrences": 9,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Molecular.ElectronShell"
+     }
+    },
+    "frobenius-dual-h3": {
+     "status": "linked",
+     "blocks": 9,
+     "occurrences": 9,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.Archimedean.frobeniusDual"
+     }
+    },
+    "grothendieck-group": {
+     "status": "linked",
+     "blocks": 9,
+     "occurrences": 10,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.GrothendieckChern.K0"
+     }
+    },
+    "group-homomorphism": {
+     "status": "linked",
+     "blocks": 9,
+     "occurrences": 10,
+     "lean": {
+      "source": "mathlib",
+      "decl": "MonoidHom",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=MonoidHom#doc"
+     },
+     "term": "group homomorphism"
+    },
+    "involutive-structure": {
+     "status": "linked",
+     "blocks": 9,
+     "occurrences": 16,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.InvolutiveStructure"
+     }
+    },
+    "lie-group": {
+     "status": "linked",
+     "blocks": 9,
+     "occurrences": 13,
+     "lean": {
+      "source": "mathlib",
+      "decl": "LieGroup",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=LieGroup#doc"
+     },
+     "term": "Lie group"
+    },
+    "molecular-assembly-projector": {
+     "status": "linked",
+     "blocks": 9,
+     "occurrences": 11,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Molecular.AssemblyProjector"
+     }
+    },
+    "observable-subcategory": {
+     "status": "linked",
+     "blocks": 9,
+     "occurrences": 12,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.ObservableSubcategory"
+     }
+    },
+    "quantum-flatness": {
+     "status": "linked",
+     "blocks": 9,
+     "occurrences": 19,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.QuantumObservableUniverse.IsQuantumFlat"
+     }
+    },
+    "quantum-temperature": {
+     "status": "linked",
+     "blocks": 9,
+     "occurrences": 12,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Information.quantumTemperature"
+     }
+    },
+    "triton": {
+     "status": "linked",
+     "blocks": 9,
+     "occurrences": 11,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.triton"
+     }
+    },
+    "yekutieli-triple": {
+     "status": "linked",
+     "blocks": 9,
+     "occurrences": 11,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LiftingDescent.CosimplicialCrossedGroupoid.YekutieliTriple"
+     }
+    },
+    "adelic-base-ring": {
+     "status": "linked",
+     "blocks": 8,
+     "occurrences": 10,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BringsSurface.AdelicBaseRing"
+     }
+    },
+    "aether-line-bundle": {
+     "status": "linked",
+     "blocks": 8,
+     "occurrences": 13,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.FluidDynamics.SubstrateLineBundle"
+     }
+    },
+    "bare-photon": {
+     "status": "linked",
+     "blocks": 8,
+     "occurrences": 13,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Photon.photon"
+     }
+    },
+    "categorical-hodge-star": {
+     "status": "linked",
+     "blocks": 8,
+     "occurrences": 13,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CatHodgeInvolution"
+     }
+    },
+    "electrical-network": {
+     "status": "linked",
+     "blocks": 8,
+     "occurrences": 10,
+     "lean": {
+      "source": "qou",
+      "decl": "MathlibExt.Electrical.Network.effRes"
+     }
+    },
+    "higher-forms": {
+     "status": "linked",
+     "blocks": 8,
+     "occurrences": 9,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.HigherForms"
+     }
+    },
+    "integral-domain": {
+     "status": "linked",
+     "blocks": 8,
+     "occurrences": 9,
+     "lean": {
+      "source": "mathlib",
+      "decl": "IsDomain",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsDomain#doc"
+     },
+     "term": "integral domain"
+    },
+    "knot-operator-energy": {
+     "status": "linked",
+     "blocks": 8,
+     "occurrences": 14,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.BraidKnot.KnotOperatorEnergy"
+     }
+    },
+    "lp-stable": {
+     "status": "linked",
+     "blocks": 8,
+     "occurrences": 12,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.ParticleInteractions.LPStable"
+     }
+    },
+    "one-dim-qou-channel": {
+     "status": "linked",
+     "blocks": 8,
+     "occurrences": 8,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Information.OneDimChannel"
+     }
+    },
+    "quantum-volume": {
+     "status": "linked",
+     "blocks": 8,
+     "occurrences": 11,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Information.quantumVolume"
+     }
+    },
+    "staircase-partition": {
+     "status": "linked",
+     "blocks": 8,
+     "occurrences": 12,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.Hecke.staircasePartition"
+     }
+    },
+    "unstable-atom": {
+     "status": "linked",
+     "blocks": 8,
+     "occurrences": 10,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.BraidKnot.UnstableAtom"
+     }
+    },
+    "witt-vector-lift": {
+     "status": "linked",
+     "blocks": 8,
+     "occurrences": 11,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.WittVectorLift"
+     }
+    },
+    "alpha-particle": {
+     "status": "linked",
+     "blocks": 7,
+     "occurrences": 11,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.alphaParticle"
+     }
+    },
+    "antineutrino-knot": {
+     "status": "linked",
+     "blocks": 7,
+     "occurrences": 7,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.Archimedean.Antineutrino"
+     }
+    },
+    "cmb-boundary-datum": {
+     "status": "linked",
+     "blocks": 7,
+     "occurrences": 7,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CMBBoundaryDatum"
+     }
+    },
+    "commutative-qou": {
+     "status": "linked",
+     "blocks": 7,
+     "occurrences": 10,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CommutativeQOU"
+     }
+    },
+    "gauge-action-groupoid": {
+     "status": "linked",
+     "blocks": 7,
+     "occurrences": 10,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.GaugeActionGroupoid"
+     }
+    },
+    "kaon": {
+     "status": "linked",
+     "blocks": 7,
+     "occurrences": 11,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.kaonPlus"
+     }
+    },
+    "linking-operations": {
+     "status": "linked",
+     "blocks": 7,
+     "occurrences": 9,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LiftingDescent.Torsion.LinkingOperation"
+     }
+    },
+    "localized-hadron": {
+     "status": "linked",
+     "blocks": 7,
+     "occurrences": 11,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LocalizedHadron"
+     }
+    },
+    "molecular-hopf-chain": {
+     "status": "linked",
+     "blocks": 7,
+     "occurrences": 10,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Organic.MolecularHopfChain"
+     }
+    },
+    "poisson-object": {
+     "status": "linked",
+     "blocks": 7,
+     "occurrences": 10,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.PoissonObject"
+     }
+    },
+    "polynomial-observable-subcategory": {
+     "status": "linked",
+     "blocks": 7,
+     "occurrences": 11,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.PvsNPBoundary.polynomialObservableSubcategory"
+     }
+    },
+    "quaternionic-spectral-resolvents": {
+     "status": "linked",
+     "blocks": 7,
+     "occurrences": 9,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.QuaternionicSpectralResolvents"
+     }
+    },
+    "tau-lepton": {
+     "status": "linked",
+     "blocks": 7,
+     "occurrences": 9,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.tauWord"
+     }
+    },
+    "torsion-knot-flow": {
+     "status": "linked",
+     "blocks": 7,
+     "occurrences": 7,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.ParticleState"
+     }
+    },
+    "algebraic-primality": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 8,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Confinement.AlgebraicPrimality.IsAlgebraicallyPrime"
+     }
+    },
+    "boltzmann-constant": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 8,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Information.thermalEnergy"
+     }
+    },
+    "borromean-step": {
+     "status": "no-lean",
+     "blocks": 6,
+     "occurrences": 8
+    },
+    "categorical-reeb": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 6,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CategoricalReeb"
+     }
+    },
+    "co-molecular-braid": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 6,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Molecular.COBraid"
+     }
+    },
+    "coalgebra": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 9,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Coalgebra",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Coalgebra#doc"
+     },
+     "term": "coalgebra"
+    },
+    "derived-category": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 10,
+     "lean": {
+      "source": "mathlib",
+      "decl": "DerivedCategory",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=DerivedCategory#doc"
+     }
+    },
+    "exact-pairing": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 9,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.snake_identity_left"
+     }
+    },
+    "graviton": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 16,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.IsGraviton"
+     }
+    },
+    "horizon-functor": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 8,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.InformationTheory.HorizonFunctor"
+     }
+    },
+    "local-cohomology-group": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 6,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.AlgebraicSubstrate.LocalCohomologyGroup"
+     }
+    },
+    "motivic-mass-measure": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 8,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsKnots.MotivicMassMeasure"
+     }
+    },
+    "octonion-algebra": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 8,
+     "lean": {
+      "source": "qou",
+      "decl": "BraidKnotOctonion.OctonionDerivations.octMul"
+     }
+    },
+    "q-angular-momentum": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 6,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.Archimedean.QAngularMomentum"
+     }
+    },
+    "q-navier-stokes": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 8,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.FluidDynamics.QNavierStokes"
+     }
+    },
+    "spectator-normalization": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 8,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Confinement.SpectatorNormalization"
+     }
+    },
+    "tannaka-dual": {
+     "status": "linked",
+     "blocks": 6,
+     "occurrences": 8,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.TannakaDual"
+     }
+    },
+    "binomial-coefficient": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 8,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Nat.choose",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Nat.choose#doc"
+     },
+     "term": "binomial coefficient"
+    },
+    "bring-cone-tetraplectic-structure": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Tetraplectic.BringCone"
+     }
+    },
+    "canonical-braid-interface-composition": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 7,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.InterfaceComposition"
+     }
+    },
+    "chebyshev-polynomial": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 6,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Polynomial.Chebyshev.T",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Polynomial.Chebyshev.T#doc"
+     },
+     "term": "Chebyshev polynomial"
+    },
+    "cmb-functor": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 10,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.InformationTheory.CMBFunctor"
+     }
+    },
+    "collision-gap": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "ToricConicOpt.CollisionBarrier.Allowed"
+     }
+    },
+    "colour-weights": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 6,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Photon.photon"
+     }
+    },
+    "computational-boundary": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 7,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.PvsNPBoundary.computationalBoundary"
+     }
+    },
+    "coxeter-step": {
+     "status": "no-lean",
+     "blocks": 5,
+     "occurrences": 7
+    },
+    "cs-gram-determinant-ratio": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.Archimedean.csGramDetRatio"
+     }
+    },
+    "cyclic-group": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 6,
+     "lean": {
+      "source": "mathlib",
+      "decl": "IsCyclic",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsCyclic#doc"
+     },
+     "term": "cyclic group"
+    },
+    "dressed-particle": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 7,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.DressedParticle"
+     }
+    },
+    "embeddable-knot-operator": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 7,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Molecular.embeddableBinding"
+     }
+    },
+    "estimate-status-calibration": {
+     "status": "no-lean",
+     "blocks": 5,
+     "occurrences": 12
+    },
+    "estimate-status-conditional": {
+     "status": "no-lean",
+     "blocks": 5,
+     "occurrences": 29
+    },
+    "exterior-algebra": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 6,
+     "lean": {
+      "source": "mathlib",
+      "decl": "ExteriorAlgebra",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=ExteriorAlgebra#doc"
+     },
+     "term": "exterior algebra"
+    },
+    "flavor-dressing-functor": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 8,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.EightfoldWay.FlavorDressingFunctor"
+     }
+    },
+    "hecke-curvature-2-cocycle": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 7,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.WedderburnMass.heckeResidue"
+     }
+    },
+    "inter-shell-operator": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 6,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.Archimedean.InterShellOperator"
+     }
+    },
+    "iterated-confinement-layer": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "ToricConicOpt.ConfinementLayerTower.ConfinementLayer"
+     }
+    },
+    "maximal-ideal-defect": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.AlgebraicSubstrate.MaximalIdealDefect"
+     }
+    },
+    "modular-form": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 6,
+     "lean": {
+      "source": "mathlib",
+      "decl": "ModularForm",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=ModularForm#doc"
+     },
+     "term": "modular form"
+    },
+    "observable-mtc": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.ObservableMTC"
+     }
+    },
+    "polygonal-link": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 8,
+     "lean": {
+      "source": "qou",
+      "decl": "MathlibExt.Core.PL.PolygonalLinkType"
+     }
+    },
+    "presheaf": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 6,
+     "lean": {
+      "source": "mathlib",
+      "decl": "TopCat.Presheaf",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=TopCat.Presheaf#doc"
+     },
+     "term": "presheaf"
+    },
+    "q-momentum": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.QMomentum"
+     }
+    },
+    "q-pochhammer-partial-product": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QPochhammer.partialProduct"
+     }
+    },
+    "quark-antiquark-production": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 7,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.QuarkAntiquarkProduction"
+     }
+    },
+    "semiring": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 7,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Semiring",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Semiring#doc"
+     },
+     "term": "semiring"
+    },
+    "strand-twist-datum": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 7,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.TwistDatum"
+     }
+    },
+    "symmetric-monoidal-category": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 5,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.SymmetricCategory",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.SymmetricCategory#doc"
+     }
+    },
+    "topological-space": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 6,
+     "lean": {
+      "source": "mathlib",
+      "decl": "TopologicalSpace",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=TopologicalSpace#doc"
+     },
+     "term": "topological space"
+    },
+    "unit-particle-state": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 7,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.AlgebraicSubstrate.UnitParticleState"
+     }
+    },
+    "virtual-subword": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 7,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.VirtualSubword.IsVirtual"
+     }
+    },
+    "w-boson": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 6,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.wBosonWord"
+     }
+    },
+    "witness-4he": {
+     "status": "linked",
+     "blocks": 5,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.PauliWitness.witness_4He"
+     }
+    },
+    "abelian-category": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 6,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Abelian",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Abelian#doc"
+     },
+     "term": "abelian category"
+    },
+    "aeon-adjacency": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 6,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.aeonAdjacent"
+     }
+    },
+    "bernoulli-number": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 6,
+     "lean": {
+      "source": "mathlib",
+      "decl": "bernoulli",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=bernoulli#doc"
+     },
+     "term": "Bernoulli number"
+    },
+    "braid-twist-flip": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.BraidTwistFlip"
+     }
+    },
+    "breit-wheeler-pair-production": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 7,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.BreitWheelerPairProduction"
+     }
+    },
+    "categorical-transport": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CategoricalTransport"
+     }
+    },
+    "ccg-cosimplicial-identities": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.LiftingDescent.ccg_cosimplicial_identities"
+     }
+    },
+    "co2-molecular-braid": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Molecular.CO2Braid"
+     }
+    },
+    "color-sector-coords": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.ColorSectorCoords"
+     }
+    },
+    "equivariant-polarised-hodge-datum": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "MathlibExt.HodgeTheory.EquivariantPolarisedPlane.PolarisedHodgeDatum"
+     }
+    },
+    "estimate-status-derived": {
+     "status": "no-lean",
+     "blocks": 4,
+     "occurrences": 8
+    },
+    "estimate-status-open": {
+     "status": "no-lean",
+     "blocks": 4,
+     "occurrences": 12
+    },
+    "estimate-status-selected": {
+     "status": "no-lean",
+     "blocks": 4,
+     "occurrences": 7
+    },
+    "fiber-bundle": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 5,
+     "lean": {
+      "source": "mathlib",
+      "decl": "FiberBundle",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=FiberBundle#doc"
+     },
+     "term": "fiber bundle"
+    },
+    "flavour-fundamental": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.FlavouredQuantumObservableUniverse"
+     }
+    },
+    "fusion-process": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 10,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Confinement.Interactions.FusionProcessBlock.Process.isRearrangement"
+     }
+    },
+    "group-action": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 5,
+     "lean": {
+      "source": "mathlib",
+      "decl": "MulAction",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=MulAction#doc"
+     },
+     "term": "group action"
+    },
+    "h2-molecular-braid": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Molecular.H2Braid"
+     }
+    },
+    "hom-set": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 7,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Quiver.Hom",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Quiver.Hom#doc"
+     }
+    },
+    "inner-product-space": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 5,
+     "lean": {
+      "source": "mathlib",
+      "decl": "InnerProductSpace",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=InnerProductSpace#doc"
+     },
+     "term": "inner product space"
+    },
+    "interaction-sector-taxonomy": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 6,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Confinement.Interactions.SectorTaxonomy.Sector"
+     }
+    },
+    "kz-connection-sl2": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Mass.KZConnectionSl2.kzResidue"
+     }
+    },
+    "left-dual": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 5,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.HasLeftDual",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.HasLeftDual#doc"
+     }
+    },
+    "local-ring": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 5,
+     "lean": {
+      "source": "mathlib",
+      "decl": "IsLocalRing",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsLocalRing#doc"
+     },
+     "term": "local ring"
+    },
+    "local-shadow-ordering": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.BraidKnot.LocalShadowOrdering"
+     }
+    },
+    "lp-confined": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 6,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.ParticleInteractions.LPConfined"
+     }
+    },
+    "metric-space": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 5,
+     "lean": {
+      "source": "mathlib",
+      "decl": "MetricSpace",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=MetricSpace#doc"
+     },
+     "term": "metric space"
+    },
+    "molecular-hopf-ring": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 7,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Organic.MolecularHopfRing"
+     }
+    },
+    "nucleon-hecke-element": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 6,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Braiding.NucleonHeckeElement"
+     }
+    },
+    "nucleon-pair-isospin-channel": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.ColorFlavorIsospinSelection.select"
+     }
+    },
+    "per-nucleon-channel-decomposition": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 7,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Confinement.PerNucleonChannelDecomposition"
+     }
+    },
+    "q-dimension-layer": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.BraidKnot.qDimensionLayer"
+     }
+    },
+    "q-energy": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.Archimedean.QEnergy"
+     }
+    },
+    "q-heat-equation": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QHeatEquation"
+     }
+    },
+    "quantum-entropy": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 6,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Information.quantumEntropy"
+     }
+    },
+    "quiver": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 7,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Quiver",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Quiver#doc"
+     },
+     "term": "quiver"
+    },
+    "spatial-realization-functor": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 6,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.SpatialRealizationFunctor"
+     }
+    },
+    "two-row-projection": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 6,
+     "lean": {
+      "source": "qou",
+      "decl": "BraidKnotOctonion.TwoRowStratum.HasTwoRowProjection"
+     }
+    },
+    "adjunction": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 4,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Adjunction",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Adjunction#doc"
+     },
+     "term": "adjunction"
+    },
+    "aether-parameter-planck": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.AlgebraicSubstrate.AetherParameterPlanck"
+     }
+    },
+    "atomic-valence-open-sites": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Molecular.atomicValence"
+     }
+    },
+    "brings-coordinate-ring": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.AlgebraicSubstrate.BringsCoordinateRing"
+     }
+    },
+    "bundle-isotopy-equivalence": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BundleIsotopyEquiv"
+     }
+    },
+    "categorical-mordell-weil": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Observations.AppendixSurreals.CategoricalMordellWeil"
+     }
+    },
+    "categorical-q-connection": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CategoricalQConnection"
+     }
+    },
+    "categorical-q-ext-deriv": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CategoricalQExtDeriv"
+     }
+    },
+    "categorical-q-lie-bracket": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CategoricalQLieBracket"
+     }
+    },
+    "categorical-q-reeb-flow": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CategoricalQReebFlow"
+     }
+    },
+    "ch4-molecular-braid": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Molecular.CH4Braid"
+     }
+    },
+    "classical-riemann-zeta": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.AlgebraicSubstrate.ClassicalRiemannZeta"
+     }
+    },
+    "covalent-bond-shared-trefoil": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Molecular.CovalentBond"
+     }
+    },
+    "covering-map": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 4,
+     "lean": {
+      "source": "mathlib",
+      "decl": "IsCoveringMap",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsCoveringMap#doc"
+     },
+     "term": "covering map"
+    },
+    "delta-q-decoration": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.BraidKnot.delta_q"
+     }
+    },
+    "depth-one-transseries": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Observations.TransseriesDepthOne.Trans"
+     }
+    },
+    "double-slit-q-phase": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Experimental.double_slit_q_phase"
+     }
+    },
+    "ecalle-borel-resummation": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Observations.AppendixSurreals.EcalleBorelResummation.borelCoeff"
+     }
+    },
+    "estimate-status-discrepant": {
+     "status": "no-lean",
+     "blocks": 3,
+     "occurrences": 21
+    },
+    "f-bor-borromean-observable": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.F_Bor"
+     }
+    },
+    "flavoured-quantum-observable-universe": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.FlavouredQuantumObservableUniverse"
+     }
+    },
+    "gs-quotient-ideals-i8-i9": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.OptimalNF.GSQuotientIdealsI8I9"
+     }
+    },
+    "h2o-molecular-braid": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Molecular.waterParts"
+     }
+    },
+    "hadron-fibre-embedding": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.HadronFibreEmbedding"
+     }
+    },
+    "helion": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.helion"
+     }
+    },
+    "levi-form-defect": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.AlgebraicSubstrate.LeviFormDefect"
+     }
+    },
+    "lp-duality-hypothesis-class": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.BraidKnot.HasFiniteLPDuality"
+     }
+    },
+    "magic-shell-coupling-kappa": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.MagicShellCouplingKappa"
+     }
+    },
+    "markov-axiom-recursive-ascent": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Confinement.Interactions.markov_peel"
+     }
+    },
+    "molecular-strand-partition": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Molecular.StrandPartition"
+     }
+    },
+    "normal-subgroup": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 4,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Subgroup.Normal",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Subgroup.Normal#doc"
+     },
+     "term": "normal subgroup"
+    },
+    "parabolic-hecke-subalgebra": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Molecular.ParabolicHecke"
+     }
+    },
+    "phi-q-piece": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "MathlibExt.PhiQPiece.subLink"
+     }
+    },
+    "photon-pair-coefficient-triple": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Confinement.PhotonPairPolygon.photonTransfer"
+     }
+    },
+    "pivotal-category": {
+     "status": "no-lean",
+     "blocks": 3,
+     "occurrences": 5
+    },
+    "q-bit": {
+     "status": "no-lean",
+     "blocks": 3,
+     "occurrences": 3
+    },
+    "q-casimir": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QCasimir"
+     }
+    },
+    "q-deformed-commutator": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.ArchimedeanUniverse.qDeformedCommutator"
+     }
+    },
+    "q-exponential": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QExponential"
+     }
+    },
+    "q-from-epsilon": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BringsSurface.QFromEpsilon"
+     }
+    },
+    "q-harmonic-form": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QHarmonicForm"
+     }
+    },
+    "q-hodge-star": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QHodgeStar"
+     }
+    },
+    "q-logarithm": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QLogarithm"
+     }
+    },
+    "q-normal": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Confinement.PhotonPairPolygon.qNormal"
+     }
+    },
+    "q-reeb-flow-on-color-coords": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.QReebFlowOnColorCoords"
+     }
+    },
+    "q-resolvent": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QResolvent"
+     }
+    },
+    "q-yang-mills-levi": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QYangMillsLevi"
+     }
+    },
+    "qns-unit-layers": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.FluidDynamics.qns_unit_layers"
+     }
+    },
+    "quantum-dilogarithm-disambiguation": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QCalculus.BraidKnot.QuantumDilogarithm"
+     }
+    },
+    "qz-bicompletion": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.HabiroRing.QZBicompletionElement"
+     }
+    },
+    "rigid-category": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.RigidCategory",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.RigidCategory#doc"
+     }
+    },
+    "schwinger-measure-unit": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.Archimedean.SchwingerMeasureUnit.density"
+     }
+    },
+    "sign-sequence-of-braid": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Observations.AppendixSurreals.signSequenceOfBraid"
+     }
+    },
+    "skein-resolution-obstruction": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 6,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.SkeinResolutionObstruction"
+     }
+    },
+    "so3-generators": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.PathIntegrals.SO3Generators"
+     }
+    },
+    "standard-representation-of-s5": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "MathlibExt.HodgeTheory.EquivariantPolarisedPlane.PolarisedHodgeDatum"
+     }
+    },
+    "su2-generators": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Su2Generators"
+     }
+    },
+    "surreal-blowup-calculus": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Observations.BlowupCalculus"
+     }
+    },
+    "symmetric-q-integer": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.QStep.stepTwo"
+     }
+    },
+    "torus-knot-top-channel-decoration": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.TorusKnotTopChannel.topChannelDecoration"
+     }
+    },
+    "two-q-adic-valuation": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.AlgebraicSubstrate.TwoQAdicValuation"
+     }
+    },
+    "van-der-waals-hopf-channel": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.VanDerWaals.vdwSymmetricBlock"
+     }
+    },
+    "wenzl-a-operator": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 5,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BraidsAndKnots.BraidKnot.WenzlAOperator"
+     }
+    },
+    "witness-12c": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.PauliWitness.witness_12C"
+     }
+    },
+    "witness-8be": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.PauliWitness.witness_8Be"
+     }
+    },
+    "z-boson": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.zBosonWord"
+     }
+    },
+    "z-habiro-ring": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.HabiroRing.ZHabiroElement"
+     }
+    },
+    "clifford-algebra": {
+     "status": "linked",
+     "blocks": 2,
+     "occurrences": 3,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CliffordAlgebra",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CliffordAlgebra#doc"
+     },
+     "term": "Clifford algebra"
+    },
+    "constituent-magnetic-moment": {
+     "status": "linked",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.NucleonMagneticMoment.muP"
+     }
+    },
+    "convex-set": {
+     "status": "linked",
+     "blocks": 2,
+     "occurrences": 3,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Convex",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Convex#doc"
+     },
+     "term": "convex set"
+    },
+    "distinguished-triangle": {
+     "status": "linked",
+     "blocks": 2,
+     "occurrences": 4,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Pretriangulated.Triangle",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Pretriangulated.Triangle#doc"
+     }
+    },
+    "estimate-status-by-construction": {
+     "status": "no-lean",
+     "blocks": 2,
+     "occurrences": 2
+    },
+    "estimate-status-not-compared": {
+     "status": "no-lean",
+     "blocks": 2,
+     "occurrences": 3
+    },
+    "estimate-status-unclassified": {
+     "status": "no-lean",
+     "blocks": 2,
+     "occurrences": 3
+    },
+    "estimate-status-within-1-sigma": {
+     "status": "no-lean",
+     "blocks": 2,
+     "occurrences": 5
+    },
+    "estimate-status-within-3-sigma": {
+     "status": "no-lean",
+     "blocks": 2,
+     "occurrences": 5
+    },
+    "fourier-mukai-transform": {
+     "status": "linked",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "mathlib",
+      "decl": "DerivedCategory",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=DerivedCategory#doc"
+     }
+    },
+    "metastable-confined-state": {
+     "status": "linked",
+     "blocks": 2,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "ToricConicOpt.CollisionBarrier.Allowed"
+     }
+    },
+    "monad": {
+     "status": "linked",
+     "blocks": 2,
+     "occurrences": 3,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Monad",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Monad#doc"
+     },
+     "term": "monad"
+    },
+    "preadditive-category": {
+     "status": "linked",
+     "blocks": 2,
+     "occurrences": 3,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Preadditive",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Preadditive#doc"
+     },
+     "term": "preadditive category"
+    },
+    "prime-number": {
+     "status": "linked",
+     "blocks": 2,
+     "occurrences": 3,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Nat.Prime",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Nat.Prime#doc"
+     },
+     "term": "prime number"
+    },
+    "q-step": {
+     "status": "linked",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.QStep.stepTwo"
+     }
+    },
+    "reeb-charge-circle": {
+     "status": "linked",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.ReebStepReadings.chargeStep"
+     }
+    },
+    "reeb-gauge-group": {
+     "status": "linked",
+     "blocks": 2,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.ReebGaugeGroup"
+     }
+    },
+    "riemann-zeta-function": {
+     "status": "linked",
+     "blocks": 2,
+     "occurrences": 3,
+     "lean": {
+      "source": "mathlib",
+      "decl": "riemannZeta",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=riemannZeta#doc"
+     },
+     "term": "Riemann zeta function"
+    },
+    "antiquark": {
+     "status": "linked",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.StandardModel.Particles.Quark"
+     }
+    },
+    "categorical-q-torsion-leaf": {
+     "status": "linked",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.CategoricalQTorsionLeaf"
+     }
+    },
+    "colour-tensor-representation": {
+     "status": "linked",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Nuclear.ColourTensorNucleonBlind.tauNc_eq"
+     }
+    },
+    "compact-closed-category": {
+     "status": "no-lean",
+     "blocks": 1,
+     "occurrences": 1
+    },
+    "dg-category": {
+     "status": "linked",
+     "blocks": 1,
+     "occurrences": 3,
+     "lean": {
+      "source": "mathlib",
+      "decl": "HomologicalComplex",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=HomologicalComplex#doc"
+     }
+    },
+    "no-quasi-zeros": {
+     "status": "no-lean",
+     "blocks": 1,
+     "occurrences": 2
+    },
+    "photon-pair-transfer-matrix": {
+     "status": "linked",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Confinement.PhotonPairPolygon.photonTransfer"
+     }
+    },
+    "q-bit-skein": {
+     "status": "no-lean",
+     "blocks": 1,
+     "occurrences": 1
+    },
+    "r-linear-category": {
+     "status": "linked",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Linear",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Linear#doc"
+     }
+    },
+    "reeb-thermal-circle": {
+     "status": "linked",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.Core.ReebStepReadings.thermalStep"
+     }
+    },
+    "s3-group": {
+     "status": "linked",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.S3Group"
+     }
+    },
+    "tau-decay-q-value": {
+     "status": "linked",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.TauDecay.qValue"
+     }
+    },
+    "weierstrass-projection": {
+     "status": "linked",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.MassTheory.WeierstrassProjection.weierstrassProjection"
+     }
+    }
+   }
+  },
+  {
+   "paper": "speculative-open-problems",
+   "terms_found": 49,
+   "glossary_hits": 9,
+   "lean_linked": 9,
+   "missing_from_glossary": 40,
+   "glossary_entries": 9,
+   "glossary_entries_lean_linked": 9,
+   "glossary_entries_without_lean": [],
+   "blocks_scanned": 107,
+   "counts": {
+    "pass": 3,
+    "warn": 90,
+    "fail": 0,
+    "unknown": 0
+   },
+   "n/a": 14,
+   "model_terms": {},
+   "drift": [],
+   "terms": {
+    "eigenvalue": {
+     "status": "missing",
+     "blocks": 28,
+     "occurrences": 63,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Module.End.HasEigenvalue",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Module.End.HasEigenvalue#doc"
+     },
+     "term": "eigenvalue"
+    },
+    "group": {
+     "status": "missing",
+     "blocks": 27,
+     "occurrences": 43,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Group",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Group#doc"
+     },
+     "term": "group"
+    },
+    "polynomial": {
+     "status": "missing",
+     "blocks": 21,
+     "occurrences": 32,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Polynomial",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Polynomial#doc"
+     },
+     "term": "polynomial"
+    },
+    "functor": {
+     "status": "missing",
+     "blocks": 17,
+     "occurrences": 32,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Functor",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Functor#doc"
+     },
+     "term": "functor"
+    },
+    "representation": {
+     "status": "missing",
+     "blocks": 15,
+     "occurrences": 24,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Representation",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Representation#doc"
+     },
+     "term": "representation"
+    },
+    "root-of-unity": {
+     "status": "missing",
+     "blocks": 13,
+     "occurrences": 19,
+     "lean": {
+      "source": "mathlib",
+      "decl": "IsPrimitiveRoot",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsPrimitiveRoot#doc"
+     },
+     "term": "root of unity"
+    },
+    "matrix": {
+     "status": "missing",
+     "blocks": 12,
+     "occurrences": 23,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Matrix",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Matrix#doc"
+     },
+     "term": "matrix"
+    },
+    "orbit": {
+     "status": "missing",
+     "blocks": 12,
+     "occurrences": 30,
+     "lean": {
+      "source": "mathlib",
+      "decl": "MulAction.orbit",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=MulAction.orbit#doc"
+     },
+     "term": "orbit"
+    },
+    "ring": {
+     "status": "missing",
+     "blocks": 11,
+     "occurrences": 17,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Ring",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Ring#doc"
+     },
+     "term": "ring"
+    },
+    "elliptic-curve": {
+     "status": "missing",
+     "blocks": 10,
+     "occurrences": 15,
+     "lean": {
+      "source": "mathlib",
+      "decl": "WeierstrassCurve.IsElliptic",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=WeierstrassCurve.IsElliptic#doc"
+     },
+     "term": "elliptic curve"
+    },
+    "category": {
+     "status": "missing",
+     "blocks": 9,
+     "occurrences": 16,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Category",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Category#doc"
+     },
+     "term": "category"
+    },
+    "ideal": {
+     "status": "missing",
+     "blocks": 8,
+     "occurrences": 16,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Ideal",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Ideal#doc"
+     },
+     "term": "ideal"
+    },
+    "knot": {
+     "status": "missing",
+     "blocks": 7,
+     "occurrences": 9,
+     "term": "knot"
+    },
+    "laurent-polynomial": {
+     "status": "missing",
+     "blocks": 6,
+     "occurrences": 7,
+     "lean": {
+      "source": "mathlib",
+      "decl": "LaurentPolynomial",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=LaurentPolynomial#doc"
+     },
+     "term": "Laurent polynomial"
+    },
+    "subgroup": {
+     "status": "missing",
+     "blocks": 6,
+     "occurrences": 6,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Subgroup",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Subgroup#doc"
+     },
+     "term": "subgroup"
+    },
+    "hecke-algebra": {
+     "status": "missing",
+     "blocks": 5,
+     "occurrences": 9,
+     "term": "Hecke algebra"
+    },
+    "sheaf": {
+     "status": "missing",
+     "blocks": 5,
+     "occurrences": 6,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Sheaf",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Sheaf#doc"
+     },
+     "term": "sheaf"
+    },
+    "commutative-ring": {
+     "status": "missing",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CommRing",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CommRing#doc"
+     },
+     "term": "commutative ring"
+    },
+    "determinant": {
+     "status": "missing",
+     "blocks": 4,
+     "occurrences": 5,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Matrix.det",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Matrix.det#doc"
+     },
+     "term": "determinant"
+    },
+    "q-flat-connection": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QLanglands.flat_gauge"
+     }
+    },
+    "q-langlands-dual": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QLanglandsDual"
+     }
+    },
+    "q-local-system": {
+     "status": "linked",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QLanglands.gaugeAction"
+     }
+    },
+    "riemann-zeta-function": {
+     "status": "missing",
+     "blocks": 4,
+     "occurrences": 4,
+     "lean": {
+      "source": "mathlib",
+      "decl": "riemannZeta",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=riemannZeta#doc"
+     },
+     "term": "Riemann zeta function"
+    },
+    "hopf-algebra": {
+     "status": "missing",
+     "blocks": 3,
+     "occurrences": 4,
+     "lean": {
+      "source": "mathlib",
+      "decl": "HopfAlgebra",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=HopfAlgebra#doc"
+     },
+     "term": "Hopf algebra"
+    },
+    "q-hecke-eigensheaf": {
+     "status": "linked",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QHeckeEigensheaf"
+     }
+    },
+    "valuation": {
+     "status": "missing",
+     "blocks": 3,
+     "occurrences": 3,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Valuation",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Valuation#doc"
+     },
+     "term": "valuation"
+    },
+    "abelian-group": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "mathlib",
+      "decl": "AddCommGroup",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=AddCommGroup#doc"
+     },
+     "term": "abelian group"
+    },
+    "continued-fraction": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 6,
+     "lean": {
+      "source": "mathlib",
+      "decl": "GenContFract",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=GenContFract#doc"
+     },
+     "term": "continued fraction"
+    },
+    "equivalence-of-categories": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 3,
+     "suggest_mathlib": "CategoryTheory.Equivalence",
+     "term": "equivalence of categories"
+    },
+    "natural-isomorphism": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 3,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Iso",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Iso#doc"
+     },
+     "term": "natural isomorphism"
+    },
+    "partition": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 11,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Nat.Partition",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Nat.Partition#doc"
+     },
+     "term": "partition"
+    },
+    "power-series": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "mathlib",
+      "decl": "PowerSeries",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=PowerSeries#doc"
+     },
+     "term": "power series"
+    },
+    "prime-number": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Nat.Prime",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Nat.Prime#doc"
+     },
+     "term": "prime number"
+    },
+    "q-hecke-operator": {
+     "status": "linked",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QHeckeOperator"
+     }
+    },
+    "q-oper": {
+     "status": "linked",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.QOper"
+     }
+    },
+    "surreal-number": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 2,
+     "term": "surreal number"
+    },
+    "tensor-product": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "mathlib",
+      "decl": "TensorProduct",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=TensorProduct#doc"
+     },
+     "term": "tensor product"
+    },
+    "vector-bundle": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 4,
+     "lean": {
+      "source": "mathlib",
+      "decl": "VectorBundle",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=VectorBundle#doc"
+     },
+     "term": "vector bundle"
+    },
+    "braid-group": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "term": "braid group"
+    },
+    "coalgebra": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Coalgebra",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Coalgebra#doc"
+     },
+     "term": "coalgebra"
+    },
+    "fundamental-group": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "FundamentalGroup",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=FundamentalGroup#doc"
+     },
+     "term": "fundamental group"
+    },
+    "hilbert-space": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "HilbertSpace",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=HilbertSpace#doc"
+     },
+     "term": "Hilbert space"
+    },
+    "homotopy": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "ContinuousMap.Homotopy",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=ContinuousMap.Homotopy#doc"
+     },
+     "term": "homotopy"
+    },
+    "lie-group": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "LieGroup",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=LieGroup#doc"
+     },
+     "term": "Lie group"
+    },
+    "local-q-zeta-function": {
+     "status": "linked",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BringsSurface.LocalQZetaFunction"
+     }
+    },
+    "manifold": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 2,
+     "lean": {
+      "source": "mathlib",
+      "decl": "IsManifold",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsManifold#doc"
+     },
+     "term": "manifold"
+    },
+    "q-chebyshev-function": {
+     "status": "linked",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BringsSurface.QChebyshevFunction"
+     }
+    },
+    "q-von-mangoldt-function": {
+     "status": "linked",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "qou",
+      "decl": "QOU.BringsSurface.QVonMangoldtFunction"
+     }
+    },
+    "symmetric-group": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Equiv.Perm",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Equiv.Perm#doc"
+     },
+     "term": "symmetric group"
+    }
+   }
+  },
+  {
+   "paper": "unital-groebner-bases",
+   "terms_found": 8,
+   "glossary_hits": 0,
+   "lean_linked": 0,
+   "missing_from_glossary": 8,
+   "glossary_entries": 0,
+   "glossary_entries_lean_linked": 0,
+   "glossary_entries_without_lean": [],
+   "blocks_scanned": 32,
+   "counts": {
+    "pass": 0,
+    "warn": 21,
+    "fail": 0,
+    "unknown": 0
+   },
+   "n/a": 11,
+   "model_terms": {},
+   "drift": [],
+   "terms": {
+    "commutative-ring": {
+     "status": "missing",
+     "blocks": 11,
+     "occurrences": 13,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CommRing",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CommRing#doc"
+     },
+     "term": "commutative ring"
+    },
+    "ideal": {
+     "status": "missing",
+     "blocks": 11,
+     "occurrences": 13,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Ideal",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Ideal#doc"
+     },
+     "term": "ideal"
+    },
+    "representation": {
+     "status": "missing",
+     "blocks": 4,
+     "occurrences": 12,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Representation",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Representation#doc"
+     },
+     "term": "representation"
+    },
+    "lie-algebra": {
+     "status": "missing",
+     "blocks": 3,
+     "occurrences": 7,
+     "lean": {
+      "source": "mathlib",
+      "decl": "LieAlgebra",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=LieAlgebra#doc"
+     },
+     "term": "Lie algebra"
+    },
+    "ring": {
+     "status": "missing",
+     "blocks": 3,
+     "occurrences": 4,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Ring",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Ring#doc"
+     },
+     "term": "ring"
+    },
+    "category": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "CategoryTheory.Category",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Category#doc"
+     },
+     "term": "category"
+    },
+    "group": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Group",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Group#doc"
+     },
+     "term": "group"
+    },
+    "polynomial": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Polynomial",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Polynomial#doc"
+     },
+     "term": "polynomial"
+    }
+   }
+  },
+  {
+   "paper": "visualizer",
+   "terms_found": 5,
+   "glossary_hits": 0,
+   "lean_linked": 0,
+   "missing_from_glossary": 5,
+   "glossary_entries": 0,
+   "glossary_entries_lean_linked": 0,
+   "glossary_entries_without_lean": [],
+   "blocks_scanned": 7,
+   "counts": {
+    "pass": 0,
+    "warn": 6,
+    "fail": 0,
+    "unknown": 0
+   },
+   "n/a": 1,
+   "model_terms": {},
+   "drift": [],
+   "terms": {
+    "ring": {
+     "status": "missing",
+     "blocks": 5,
+     "occurrences": 9,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Ring",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Ring#doc"
+     },
+     "term": "ring"
+    },
+    "fundamental-group": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 2,
+     "lean": {
+      "source": "mathlib",
+      "decl": "FundamentalGroup",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=FundamentalGroup#doc"
+     },
+     "term": "fundamental group"
+    },
+    "knot": {
+     "status": "missing",
+     "blocks": 2,
+     "occurrences": 5,
+     "term": "knot"
+    },
+    "ideal": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "Ideal",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Ideal#doc"
+     },
+     "term": "ideal"
+    },
+    "orbit": {
+     "status": "missing",
+     "blocks": 1,
+     "occurrences": 1,
+     "lean": {
+      "source": "mathlib",
+      "decl": "MulAction.orbit",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=MulAction.orbit#doc"
+     },
+     "term": "orbit"
+    }
+   }
+  }
+ ]
+}

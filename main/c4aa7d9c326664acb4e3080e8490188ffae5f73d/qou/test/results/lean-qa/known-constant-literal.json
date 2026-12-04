@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "known-constant-literal",
+  "title": "Decimal literals against the constants they claim to be",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/known-constant-literal-audit.py",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 21.8,
+  "output_sha256": "5d10a7f05e089fea4e2b150565175f0b826fc53eb0da624d20c477d4333de024",
+  "output_head": "      first wrong significant figure: 21   abs err 3.081e-20\n  folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence.lean:189\n      2.82812208833410   claims Vol(5_2)\n      first wrong significant figure: 13   abs err 3.317e-12\n  folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence.lean:192\n      2.82812208832975   claims Vol(5_2)\n      first wrong significant figure: 12   abs err 1.033e-12\n  folio/quantum-observable-universe/mass-theory/nuclear-knot-classification.lean:27\n      7.327724753846269   claims Vol(Borromean)=8G\n      first wrong significant figure: 11   abs err 4.285e-10\n  folio/quantum-observable-universe/observations/knot-volumes-verification-table1-data.md:7\n      2.82812208832975   claims Vol(5_2)\n      first wrong significant figure: 12   abs err 1.033e-12\nsummary: 176 candidates, 505 correctly truncated/rounded",
+  "counts": {
+    "warn": 1
+  }
+}
