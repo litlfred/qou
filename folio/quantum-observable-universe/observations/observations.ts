@@ -145,6 +145,11 @@ export default chapter({
         "em-coupling-form-b-additive",
         "proton-borromean-assembly",
         "baryon-number-superselection",
+        "ruled-trace-deuteron-bond",
+        "colour-fidelity-bond-premise",
+        "seifert-gram-jacobian",
+        "uniform-sphere-fcc-charge",
+        "alpha-preformation-unity",
       ],
     }),
     section({
