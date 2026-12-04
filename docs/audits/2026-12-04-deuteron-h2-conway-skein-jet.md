@@ -74,3 +74,4 @@ miss of the skein reading, not a truncation error, because the jet has no tail.
 * **A ≥ 3 untouched.** T, ³He, ⁴He keep their 40–70 % per-representation deficit; no channel word
   for them is fixed here.
 * **Not wired.** Production binding is unchanged.
+* **Owner ruling (2026-12-04, 18:40Z card tap):** keep both readings open, wire neither.
