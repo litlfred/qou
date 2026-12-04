@@ -2699,4 +2699,5 @@ import QOU.MassTheory.ReceiverUnitClusterBound
 import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
 import QOU.Transcendental.MassTheory.FigureEightVolumeCDT
 import QOU.Transcendental.MassTheory.DirichletLChiMinus3DoubleIntegral
+import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation
 import QOU.Audit.ConjectureAuditChunkC
