@@ -17,27 +17,29 @@ recorded here as `carlsonTheorem : CarlsonTheorem`.
 * `zetaCarlson s = ζ(−s)/Γ(1+s)` is holomorphic on `Re s > −1` (`differentiableAt_zetaCarlson`),
   and its values at `n ∈ ℕ` are the rational numbers `(−1)ⁿ B_{n+1}/((n+1)·n!)`
   (`zetaCarlson_nat`), with no analysis.
-* `zeta_neg_eq_of_interpolation`: given one growth hypothesis,
-  `ZetaCarlsonType` (`ζ(−s)/Γ(1+s)` has type `< π` on `Re s ≥ 0`), `ζ` on `Re s ≤ 0` is
-  `Γ(1+s)` times the unique type-`< π` interpolation of those rational values.
+* `zeta_neg_eq_of_interpolation`: given the growth bound `ZetaCarlsonType`
+  (`ζ(−s)/Γ(1+s)` has type `< π` on `Re s ≥ 0`; proved in `ZetaGrowth.lean`), `ζ` on
+  `Re s ≤ 0` is `Γ(1+s)` times the unique type-`< π` interpolation of those rational values.
 * `not_exp_type_zeta_neg`: the normalisation by `Γ(1+s)` is needed. `ζ(−n)` grows like a
   factorial, `‖ζ(−(2j+1))‖ ≥ (2j+1)!/(π (2π)^{2j+1})` (`norm_zeta_neg_odd_ge`), so no bound
   `‖ζ(−n)‖ ≤ C e^{τ n}` holds and Carlson cannot be applied to `ζ(−s)` itself.
 
-`ZetaCarlsonType` is true for every `τ > π/2`, by the functional equation
-`ζ(−s)/Γ(1+s) = −2 (2π)^{−1−s} sin(πs/2) ζ(1+s)` and the logarithmic growth of `ζ` on
-`Re = 1`; it is left as a named hypothesis. Discharging it needs a growth bound for `ζ` on
-`Re s ≥ 1` away from `s = 1` (any bound `‖ζ(σ + it)‖ ≤ C e^{ε|t|}` with `ε < π/2` would do);
-Mathlib has no vertical-line growth estimate for `riemannZeta`.
+`ZetaCarlsonType` is stated here as a named hypothesis and **proved** in
+`QOU.Transcendental.Zeta.ZetaGrowth` (`zetaCarlsonType`, with type `π/2 + 1`), from the functional
+equation `ζ(−s)/Γ(1+s) = 2 (2π)^{−(1+s)} cos(π(1+s)/2) ζ(1+s)` and the Abel-summation bound
+`‖ζ(w) − w/(w−1)‖ ≤ ‖w‖/Re w` on `Re w ≥ 1`, `w ≠ 1`. The unconditional form of
+`zeta_neg_eq_of_interpolation` is `ZetaGrowth.zeta_neg_eq_of_interpolation'`. (The growth proof
+lives in its own file because it needs Mathlib's Abel summation for `L`-series.)
 
 The analytic inputs are therefore one theorem of complex analysis (Carlson, proved in
-`CarlsonTheorem.lean` from Phragmén–Lindelöf) and one named growth bound. The data being
-interpolated are rational.
+`CarlsonTheorem.lean` from Phragmén–Lindelöf) and one growth bound (proved in `ZetaGrowth.lean`).
+The data being interpolated are rational.
 
-Archimedean step: T1 QOU.Transcendental.Zeta.CarlsonReduction.ZetaCarlsonType
-(the only remaining hypothesis; Carlson's theorem itself is proved).
+Archimedean step: T0 QOU.Transcendental.Zeta.ZetaGrowth.zetaCarlson_hasType
+(proved; `ZetaCarlsonType` is no longer an open hypothesis of the route).
 
-Sorry-free; `ZetaCarlsonType` is a hypothesis, not an axiom.
+Sorry-free, no axioms. In this file `ZetaCarlsonType` appears as a hypothesis of
+`zeta_neg_eq_of_interpolation`; it is discharged in `ZetaGrowth.lean`.
 -/
 
 namespace QOU.Transcendental.Zeta.CarlsonReduction
@@ -121,16 +123,18 @@ theorem zetaCarlson_nat (n : ℕ) :
   field_simp
 
 /-- The single analytic input: `ζ(−s)/Γ(1+s)` has exponential type `< π` on `Re s ≥ 0`.
-True with any `τ > π/2` (functional equation: `ζ(−s)/Γ(1+s) = −2(2π)^{−1−s} sin(πs/2) ζ(1+s)`,
-and `ζ(1+s)` grows at most logarithmically on `Re s ≥ 0` away from `s = 0`;
-Titchmarsh, *The theory of the Riemann zeta-function*, §3.5). Named, not proved here: Mathlib
-has no vertical-line growth bound for `riemannZeta`. -/
+Proved in `QOU.Transcendental.Zeta.ZetaGrowth.zetaCarlsonType` (type `π/2 + 1`) from the
+functional equation `ζ(−s)/Γ(1+s) = 2(2π)^{−(1+s)} cos(π(1+s)/2) ζ(1+s)` and the bound
+`‖ζ(1+s)‖ ≤ 2(1+‖s‖)` on `Re s ≥ 0`, `‖s‖ ≥ 1` (Titchmarsh, *The theory of the Riemann
+zeta-function*, §3.5, for the sharper logarithmic bound). -/
 def ZetaCarlsonType : Prop := ∃ τ : ℝ, τ < Real.pi ∧ HasTypeOnRight zetaCarlson τ
 
 /-- **The continuation of `ζ` to the left half-plane is determined by its rational values at
-the negative integers, given one growth bound.** By Carlson's theorem and the type bound,
+the negative integers, given the growth bound.** By Carlson's theorem and the type bound,
 any `G` holomorphic on `Re s > 0`, continuous on `Re s ≥ 0`, of type `< π`, with
-`G(n) = (−1)ⁿ B_{n+1}/((n+1)·n!)`, gives `ζ(−s) = Γ(1+s)·G(s)` for every `Re s ≥ 0`. -/
+`G(n) = (−1)ⁿ B_{n+1}/((n+1)·n!)`, gives `ζ(−s) = Γ(1+s)·G(s)` for every `Re s ≥ 0`.
+The growth bound is proved; the unconditional form is
+`ZetaGrowth.zeta_neg_eq_of_interpolation'`. -/
 theorem zeta_neg_eq_of_interpolation (hζ : ZetaCarlsonType) {G : ℂ → ℂ}
     {σ : ℝ} (hσ : σ < Real.pi) (hGd : DifferentiableOn ℂ G {z | 0 < z.re})
     (hGc : ContinuousOn G {z | 0 ≤ z.re}) (hG : HasTypeOnRight G σ)
