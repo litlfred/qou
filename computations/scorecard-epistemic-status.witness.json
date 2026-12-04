@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T14:00:27.588149+00:00",
-  "commitSha": "7a5633caf9d798bc2796ad0690a63233663bde3b",
+  "computedAt": "2026-12-04T16:21:31.885506+00:00",
+  "commitSha": "e07e55bf5891249846bea42f698b290d3a1e107c",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "f37ef211847e",
-  "scriptCommitSha": "80c372037aa0959d395515ba9bebbf794a804c8e",
+  "scriptHash": "82a938378410",
+  "scriptCommitSha": "8aab8ad7574c59ea16be60b0b5a3a11b1c6d3bff",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,13 +28,8 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "1.18.1",
-    "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "ec613d8db16cfd3d"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -196,6 +191,14 @@
         "basis": "computations/mass-table-comprehensive.witness.json",
         "basis_excerpt": "Comprehensive mass/binding table",
         "gloss": "diagnostic 1D sorted-chain Q-CLT baseline; no corpus artefact classifies this row"
+      },
+      "binding_w6_fundamental_port": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
+        "basis_excerpt": "class BondUsesOneFundamentalPort",
+        "gloss": "conditional on BondUsesOneFundamentalPort (one fundamental port per bond, cap min(1, 6/deg); no instance); cells keep the strand-pair cap; light band overbinds (+49%), not derived"
       },
       "tetrahedral_3d_simplicial": {
         "status": "Conditional",
@@ -546,7 +549,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 4,
-      "Conditional": 30,
+      "Conditional": 31,
       "Unclassified": 6
     }
   },

@@ -1,5 +1,5 @@
 import QCalculus.GaroufalidisWheelerPochhammerModule
-import MathlibExt.QPochhammerTheta
+import QOU.Transcendental.MathlibExt.QPochhammerTheta
 import Mathlib.Analysis.Meromorphic.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.Exp

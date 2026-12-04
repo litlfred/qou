@@ -1,5 +1,5 @@
 import QOU.Transcendental.MassTheory.KohnoAssemblyGL
-import HeckeTemperleyLieb.KZTwoStrandHecke
+import QOU.Transcendental.HeckeTemperleyLieb.KZTwoStrandHecke
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Algebra.Lie.Subalgebra

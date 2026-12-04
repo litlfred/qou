@@ -65,7 +65,7 @@ are tabulated by the formal derivation.  Each table records:*
 - *Jones–Markov weight $y_\lambda$: at $z = q^{3}/(q^{2}+1)$ it vanishes on
   every shape with three or more rows and equals
   $[a-b+1]_q/[2]_q^{a+b}$ on the two-row shape $(a, b)$, exactly and for
-  generic $q$ ([Wedderburn–Bratteli recursion](#conj:wedderburn-bratteli-recursion));
+  generic $q$ ([Wedderburn–Bratteli recursion](#prop:wedderburn-bratteli-recursion));
   it is evaluated at
   $60$ digits at the proton-anchored $q_0 \approx 1.1099785827513808$;*
 - *linear-system condition number and residual.*

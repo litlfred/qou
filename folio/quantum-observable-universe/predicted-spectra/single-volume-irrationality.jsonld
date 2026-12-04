@@ -24,7 +24,7 @@
     "clausen-function",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.MassTheory.SingleVolumeIrrationality",
+  "leanRef": "qou:QOU.Transcendental.Volumes.QOUVolumesIrrational",
   "text": "single-volume-irrationality.md",
   "provenance": "authored"
 }

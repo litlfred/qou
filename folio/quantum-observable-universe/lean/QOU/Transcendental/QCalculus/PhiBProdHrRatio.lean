@@ -1,5 +1,5 @@
 import QOU.Transcendental.QCalculus.PhiBProdProductConvergence
-import QCalculus.FaddeevPhiStripGrowth
+import QOU.Transcendental.QCalculus.FaddeevPhiStripGrowth
 import QOU.Transcendental.MathlibExt.MeromorphicPuncturedBoundedReal
 import Mathlib.Analysis.Meromorphic.NormalForm
 import Mathlib.Analysis.Analytic.Constructions
