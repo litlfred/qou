@@ -2,6 +2,8 @@
 name: qou-work-plan
 description: "Beans are the tracker and GitHub issues are intake only: the branch-mounted beans store, priorities, claiming, and closing rules for qou."
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # QOU work-plan policy (beans)
@@ -9,6 +11,12 @@ roles: [collaborator]
 > Moved verbatim from qou `AGENTS.md` (issue #10342, 2026-11-29). Relative links are rebased to this file location.
 
 ## Agent work-plan policy (STRICT)
+
+> **🟥 NEVER DELETE A BEAN (owner ruling 2026-12-03).** The beans branch is a KG store:
+> no agent deletes anything from it without the owner's explicit consent. Do not run
+> `beans delete`; set the bean to `scrapped` with a body note naming what superseded it.
+> Retired files go to fsh-guts, the Recycle Bin. Skill:
+> [`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md).
 
 > **🟥 BEANS ARE THE TRACKER; GITHUB ISSUES ARE INTAKE ONLY (owner ruling 2026-11-27).**
 > Every work item an agent plans, claims, works or closes is a **bean** on the beans

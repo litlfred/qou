@@ -1988,8 +1988,11 @@ import QOU.MassTheory.YangMillsVacuumFlat
 import QOU.MassTheory.InfinitesimalPureBraid
 import QOU.MassTheory.LagrangianKZIdentification
 import QOU.MassTheory.KZPullbackHypothesis
+import QOU.Transcendental.MassTheory.KZPullbackGeneratorsKZ
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands
 import QOU.MassTheory.LagrangianKZInputs
+import QOU.MassTheory.TripleCollisionResidueConstant
+import QOU.MassTheory.LogPoleAtInfinityPolynomialForm
 import QOU.MassTheory.BridgeADeligneGauge
 import QOU.Transcendental.MassTheory.BridgeADeligneKZ
 import QOU.Transcendental.MassTheory.BridgeAMultiplicativeIntegral
@@ -2685,3 +2688,7 @@ import QOU.DiscussionReview.FormalGroupTraceAdditive
 import QOU.DiscussionReview.H3SchurElementsBalanced
 import QOU.DiscussionReview.EnergyChartRatio
 import QOU.Transcendental.FluidDynamics.LogMeanChainRule
+-- Receiver-unit counting for the sequential-capture defect (issue #11186): same-receiver pairs
+-- and triangles number C(A,3) on the complete graph, at most A*C(d,2) at in-degree <= d.
+import QOU.MassTheory.ReceiverUnitCount
+import QOU.MassTheory.ReceiverUnitClusterBound

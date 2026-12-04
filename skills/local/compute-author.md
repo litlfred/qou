@@ -11,6 +11,8 @@ description: >
   the canonical references for every load-bearing convention. Sibling
   to `compute-audit` (which is post-hoc); this skill is pre-work.
 allowed-tools: Read Bash Grep Glob Edit Write Skill
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Compute-author skill — read before writing compute code
@@ -629,6 +631,16 @@ Every compute script ships with a `*.witness.json` (per
 For LP/SDP witnesses specifically: also emit `y0_star`, `y_star`,
 `active_set`, `primal_obj`, `dual_obj`, `duality_gap` per AGENTS.md
 §LP/SDP duals.
+
+### §5.0 STRICT — never a bare `json.dump` in a script that imports mpmath
+
+Write every JSON file through `qou_substrate.witness.atomic_write_json(path, payload)`
+(or `WitnessBuilder.save`). A bare `json.dump` / `json.dumps` with no `default=` / `cls=`
+either crashes on an `mpmath.mpf` after truncating the file, or (with `default=str`)
+serializes at the wrong precision. `computations/audits/mpf_json_encoder_audit.py`
+is a ratchet in `scripts/precision-gates.sh`: its baseline may only shrink, so a new
+bare call fails the gate and holds the PR (three PRs were held on it on 2026-12-03).
+This applies to probes and scratch producers committed under `computations/` alike.
 
 ### §5.1 STRICT — an audit witness must not be written by two different scopes
 

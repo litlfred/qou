@@ -98,7 +98,8 @@ mirror_r5 = {"c": mp.nstr(C5, 30), "pairs": r5_rows, "ratio_mean": mp.nstr(r5_me
              "ratio_rms_scatter": mp.nstr(r5_rms, 30), "mean_abs_rel_err": mp.nstr(r5_mad, 30),
              "status": "Conditional on CellFibreSteps (two meridian steps in the divisor; no instance)"}
 checks.append(("R5 3H ratio equals c=1 ratio times q0^2", abs(mp.mpf(r5_rows[0]["ratio_split_over_model"]) - mp.mpf(mir[0]["ratio"]) * C5) < mp.mpf("1e-12")))
-checks.append(("kappa reproduces the witness value", abs(KAPPA - mp.mpf("0.781399236251")) < mp.mpf("1e-11")))
+KAPPA_WIT = mp.mpf(json.loads((COMP / "probes" / "ring-mass-alpha-beta.witness.json").read_text(), parse_float=str)["data"]["kappa_MeV"])
+checks.append(("kappa reproduces ring-mass-alpha-beta witness kappa_MeV", abs(KAPPA - KAPPA_WIT) < mp.mpf("1e-11")))
 checks.append(("R1 c matches pre-registered 1.780 to 3 digits", abs(routes["R1 lattice unit = lambda_bar_pi"] - mp.mpf("1.780")) < mp.mpf("0.002")))
 checks.append(("c = 1 row reproduces 14C Q = -0.981", abs(mp.mpf(rows["main c = 1 (placeholder)"]["Q_14C_MeV"]) + mp.mpf("0.9808")) < mp.mpf("0.001")))
 ok = all(v for _, v in checks)

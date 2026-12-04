@@ -8,6 +8,8 @@ description: >
   ladder for `qIntReal`, `qFactReal`, and Hecke-eigenvalue bounds
   on the substrate interval `q ∈ (1, 3/2)`.
 allowed-tools: Read Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # QOU `q + q⁻¹` Substitution Skill

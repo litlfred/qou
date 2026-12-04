@@ -2,6 +2,8 @@
 name: qou-merge-workflow
 description: "How work moves to main in qou: fast merges with one pre-merge gate, rebuilding the site after every merge, sibling-intent coordination, branch naming, combining related work, and the branch + PR rules."
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # QOU branch, PR and merge workflow
@@ -20,6 +22,13 @@ workflow WAY TOO SLOW"*). Recorded in
   merging agent, `bun run cat merge:guard <pr>` (never `--full-tier`; CI is
   advisory on a non-release merge), and the JSON-LD KG publication check
   (`gen-block-jsonld --check` on the PR head). Nothing else is a red gate.
+- **The merging agent also runs the Recycle Bin deletion guard, as a WARNING,
+  not a merge block** (owner card 2026-12-03, "Warn only").
+  `python3 scripts/fsh-guts-deletion-guard.py --base origin/main` on the PR
+  head takes seconds. A finding means the PR deletes content with no fsh-guts
+  copy and no recorded owner consent: name it in the merge report so the owner
+  sees it, and retire the files to the bin in a follow-up. See
+  [`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md).
 - **Everything else runs after the merge, on `main`:** the Lean sweep,
   `scripts/precision-gates.sh`, `scripts/check-sidecars.sh`,
   `scripts/lint-gates.sh` (every language's linter, see below), producer re-runs,

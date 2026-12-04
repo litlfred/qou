@@ -2,6 +2,8 @@
 name: author-decision-card
 description: "Put one decision to the paper's author or editor as a structured card: what is decided, blast radius as links, default if unanswered, a recommendation marked as judgement, and per option what it means, gains, costs, risks and commits to, with every claim labelled Derived / Conditional / Open / Reading / Negative / Measured comparison. A JSON schema (schemas/decision-card/) and a checker (scripts/check-decision-card.py) are part of the skill. Use before every request_decision card, AskUserQuestion, or any ask that hands the owner a choice about the paper."
 roles: [reader, collaborator, owner]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Author decision card

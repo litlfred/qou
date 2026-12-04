@@ -573,8 +573,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ("Very Low-$A$ ($2\\text{--}16$)", lambda a: 2 <= a <= 16, "Light cluster regime; magic-shell & halo effects dominate"),
         ("Low/Mid-$A$ ($17\\text{--}56$)", lambda a: 17 <= a <= 56, "Approach to iron peak ($B_{\\mathrm{AME}}/A \\to 8.79\\;\\mathrm{MeV}$)"),
         ("High-$A$ Med ($57\\text{--}150$)", lambda a: 57 <= a <= 150, "3D $\\Lambda_{\\mathrm{FCC}}$ simplicial saturation plateau ($B/A \\approx 8.2\\;\\mathrm{MeV}$)"),
-        ("Very High-$A$ ($\\ge 151$)", lambda a: a >= 151, "3D inverse-distance Coulomb-softened heavy regime ($B_{\\mathrm{AME}}/A \\approx 7.8\\;\\mathrm{MeV}$)"),
-        ("**All Measured ($A \\ge 2$)**", lambda a: a >= 2, "Conditional 3D $q$-tetrahedral table (`~0.049%` mean / `0.047%` med; `~0.042%` binding share)"),
+        ("Very High-$A$ ($\\ge 151$)", lambda a: a >= 151, "Heavy regime, corpus Coulomb ($B_{\\mathrm{AME}}/A \\approx 7.8\\;\\mathrm{MeV}$)"),
+        ("**All Measured ($A \\ge 2$)**", lambda a: a >= 2, "Conditional 3D $q$-tetrahedral strong part minus corpus Coulomb (owner card 2026-12-04)"),
     ]
 
     mass_band_rows: list[str] = []
@@ -1024,7 +1024,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Mirror-nuclei Coulomb, cell $c = q_0^2$ ($N={len(r5['pairs'])}$, $A=3\\text{{--}}39$) | "
             f"Ratio `{_fmt_fixed(_m(r5['ratio_mean']), 4)}` | `1.0000` (AME2020 splits) | "
             f"`{_fmt_fixed((_m(r5['ratio_mean']) - 1) * HUNDRED, 2, signed=True)}%` mean | `{_fmt_ppq(_m(r5['ratio_mean']) - 1)}` | "
-            f"`±{_fmt_fixed(_m(r5['ratio_rms_scatter']) * HUNDRED, 2)}%` RMS | {_st('mirror_coulomb_cell_q0sq')}: same shapes, $R = q_0^2(\\hbar c/m_\\pi)A^{{1/3}}$, the unknot as two meridian steps in the exceptional divisor (holonomy $q$ per step proved; two steps assumed, `CellFibreSteps`, not blind); "
+            f"`±{_fmt_fixed(_m(r5['ratio_rms_scatter']) * HUNDRED, 2)}%` RMS | {_st('mirror_coulomb_cell_q0sq')}: same shapes, $R = q_0^2(\\hbar c/m_\\pi)A^{{1/3}}$, the unknot as two meridian steps in the exceptional divisor (holonomy $q$ per step proved; two steps assumed, `CellFibreSteps`, not blind; the count 2 is forced by one γγ vertex, PR #11013, and $c = q_0^2$ rather than $1$ rests on the owner's 2026-12-03 ruling that lengths use unsigned holonomy, which is a ruling, not a derivation); "
             f"${{}}^3\\mathrm{{H}}$ `{_fmt_fixed((1 / _m(r5['pairs'][0]['ratio_split_over_model']) - 1) * HUNDRED, 2, signed=True)}%`, ${{}}^7\\mathrm{{Li}}$ `{_fmt_fixed((1 / _m(r5['pairs'][1]['ratio_split_over_model']) - 1) * HUNDRED, 2, signed=True)}%`, ${{}}^{{39}}\\mathrm{{K}}$ `{_fmt_fixed((1 / _m(r5['pairs'][-1]['ratio_split_over_model']) - 1) * HUNDRED, 2, signed=True)}%` on $\\Delta E_C$; ratio still rises with $A$, so $A^{{1/3}}$ is the open part |"
         ),
         (
@@ -1090,7 +1090,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         )
     # 9-strand n -> p e nubar KMS amplitude (issue #10846): scored beside the
     # T^3-split free-neutron cell, which stays scored (owner, 2026-12-02). Conditional on conjectures C9-F, C9-H,
-    # C9-Lambda; the scale Lambda = m_e Vol(B3) is one of several corpus scales,
+    # C9-Lambda-e; scored on the ruled electron unit (owner card 2026-12-03, option B), with
+    # Lambda = 8 G m_e kept as a labelled backup reading,
     # and the (1 + alpha/2pi) arm is an unscored comparison and is not read here.
     n9w = loaded["computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json"]
     n9 = n9w["scored"]
@@ -1102,13 +1103,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     n9_dm_rel = _m(n9["Delta_m_np_rel_err_pct"]) / HUNDRED
     beta_bench_rows.insert(1,
         f"| Free neutron, 9-strand amplitude | Release $2\\Lambda \\ln q_0$ on the connected 9-strand saddle, "
-        f"$\\Lambda = m_e \\operatorname{{Vol}}(B_3) = 8G\\,m_e$ | "
+        f"$\\Lambda = m_e/(-\\ln \\tau_e)$, the ruled electron unit, $\\tau_e = \\mathrm{{tr}}_D(\\sigma_1\\sigma_2\\sigma_1)$ | "
         f"`{_fmt_fixed(n9_pred, 5)} MeV` | `{_fmt_fixed(n9_exp, 5)} MeV` | "
         f"`{_fmt_rel_human(n9_rel)}` | `{_fmt_ppq(n9_rel)}` | `{_fmt_fixed(n9_pull, 1, signed=True)}σ` | "
-        f"{_st('q_beta_nine_strand')}: conditional on `C9-F`, `C9-H` and `C9-Λ`; `QOU.Nuclear.NineStrandConditionalDischarge` reduces them and does not discharge them "
+        f"{_st('q_beta_nine_strand')}: conditional on `C9-F`, `C9-H` and `C9-Λe` (`NineStrandElectronAnchor`, the ruled unit of `cal1_unique`; owner card 2026-12-03, option B); `QOU.Nuclear.NineStrandConditionalDischarge` reduces them and does not discharge them "
         f"(`C9-H` follows only from the balance postulate with $\\Omega = \\mathbf{{1}}_6$, `C9-F` only from grading leptons by lepton number and quarks by up-strand count); uniform $K$-weighting would give "
         f"`{_fmt_rel_human(_m(n9w['C9F_uniform_K_weight_check']['arms']['alpha_bind_8G_me']['rel_err_pct']) / HUNDRED)}`; "
-        f"`C9-Λ` ($8G\\,m_e$) is selected among corpus scales, and the ruled tower $E_0$ gives `+12.8%`; "
+        f"labelled backup reading `C9-Λ` ($\\Lambda = 8G\\,m_e$, selected among corpus scales, not scored) gives `{_fmt_fixed(_m(n9w['backup_8G']['Q_beta_MeV']), 5)} MeV` (`{_fmt_rel_human(_m(n9w['backup_8G']['Q_beta_rel_err_pct']) / HUNDRED)}`), and the ruled tower $E_0$ gives `+12.8%`; "
         f"gives $\\Delta m_{{np}} = {_fmt_fixed(n9_dm, 6)}\\;\\mathrm{{MeV}}$ (`{_fmt_rel_human(n9_dm_rel)}`); "
         f"scored beside the $T^3$ split, which stays scored (owner, 2026-12-02); agreement [discrepant]({gl_rel}) |"
     )
@@ -1771,6 +1772,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     nuc_b_1s = sum(1 for x in nuclide_records if x["b_pull"] <= mpf(1))
     nuc_b_3s = sum(1 for x in nuclide_records if x["b_pull"] <= mpf(3))
     nuc_b_w10 = sum(1 for x in nuclide_records if x["b_rel"] <= mpf("0.10"))
+    _bsigned_examples = ", ".join(
+        f"`{tag} {_fmt_fixed((x['b_pred'] - x['b_exp']) / x['b_exp'] * HUNDRED, 2, signed=True)}%`"
+        for tag, (zz, aa) in (("2H", (1, 2)), ("208Pb", (82, 208)), ("238U", (92, 238)))
+        for x in nuclide_records if x["Z"] == zz and x["A"] == aa
+    )
 
     exec_rows = [
         (
@@ -1784,16 +1790,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| **1. Mass** (Nuclear Rest Mass $A \\ge 2$) | 3D $q$-tetrahedral `m_symbolic_MeV` vs AME2020 | `{len(nuclide_records)}` | "
             f"`{_fmt_fixed(_mean(all_m_rels) * HUNDRED, 3)}%` | `{_fmt_fixed(_median(all_m_rels) * HUNDRED, 3)}%` | "
             f"`{_fmt_ppq(_median(all_m_rels))}` | `{nuc_m_1s} / {len(nuclide_records)}` | `{nuc_m_3s} / {len(nuclide_records)}` | "
-            f"**`~99.95%` rest-mass accuracy** (`~0.042%` binding share + `-486 ppm` constituent $m_n$) | "
+            f"**`~{_fmt_fixed((1 - _mean(all_m_rels)) * HUNDRED, 2)}%` rest-mass accuracy** (binding error dominates since the corpus-Coulomb switch, 2026-12-04; `-486 ppm` constituent $m_n$) | "
             f"**Not at `1 ppQ`** (`~{_fmt_ppq(_median(all_m_rels))} ppQ`) | {_status('nuclear_rest_mass_3d')} (no fitted parameter, conditional on 3-strand port cap & linear spectral measure) |"
         ),
         (
             f"| **2. Binding Energy** ($A \\ge 2$, 3D $q$-Tetrahedral) | Production 3D FCC $q$-tetrahedral + TV hinge simplicial network (Table 3.2b–c) | "
             f"`{len(nuclide_records)}` (`{cnt_2548}` w/ ${{}}^3\\mathrm{{He}}, {{}}^4\\mathrm{{He}}$) | "
-            f"**`{_fmt_fixed(_mean(all_b_rels) * HUNDRED, 2)}%`** (Casimir; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['mean_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` $\\beta$-gap) | "
-            f"**`{_fmt_fixed(_median(all_b_rels) * HUNDRED, 2)}%`** (Casimir; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['median_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` $\\beta$-gap) | `{_fmt_ppq(_median(all_b_rels))}` | "
+            f"**`{_fmt_fixed(_mean(all_b_rels) * HUNDRED, 2)}%`** (mass table `B_pred_MeV`; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['mean_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` 3D $\\beta$-gap, Table 3.2c) | "
+            f"**`{_fmt_fixed(_median(all_b_rels) * HUNDRED, 2)}%`** (mass table `B_pred_MeV`; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['median_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` 3D $\\beta$-gap, Table 3.2c) | `{_fmt_ppq(_median(all_b_rels))}` | "
             f"`{nuc_b_1s} / {len(nuclide_records)}` | `{nuc_b_3s} / {len(nuclide_records)}` | "
-            f"**`{nuc_b_w10}/{len(nuclide_records)}` (`90.9%`) $\\le 10\\%$** (`2H +2.4%`, `4He -4.0%`, `208Pb -0.6%`, `238U +3.3%`); $A \\le 4$ variants in Table 3.2a | "
+            f"**`{nuc_b_w10}/{len(nuclide_records)}` (`{_fmt_fixed(mpf(nuc_b_w10) / len(nuclide_records) * HUNDRED, 1)}%`) $\\le 10\\%$** ({_bsigned_examples}); $A \\le 4$ variants in Table 3.2a | "
             f"**Not at `1 ppQ`** | {_status('tetrahedral_3d_simplicial')} (no fitted parameter, conditional on 3-strand port cap & linear spectral measure); shell closures open |"
         ),
         (
@@ -1955,6 +1961,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "BETA_BENCHMARK_ROWS": "\n".join(beta_bench_rows),
         "QBETA9_MEV": _fmt_fixed(n9_pred, 6),
         "QBETA9_REL": _fmt_rel_human(n9_rel),
+        "QBETA9_BACKUP_REL": _fmt_rel_human(_m(n9w["backup_8G"]["Q_beta_rel_err_pct"]) / HUNDRED),
         "QBETA9_UNIFORM_REL": _fmt_rel_human(_m(n9w["C9F_uniform_K_weight_check"]["arms"]["alpha_bind_8G_me"]["rel_err_pct"]) / HUNDRED),
         "N_BETA_TOTAL": f"{len(beta_records):,}",
         "N_BETA_COMPOSITE": f"{len(beta_records) - 1:,}",
@@ -2224,7 +2231,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "m_n_rel_ppm": _hv(_m(obs["m_n_MeV"]["rel_ppb"]) / TEN_3),
         "ruled_trace_2h_binding_keV": _hv(b2_gg * TEN_3),
         "ruled_trace_2h_rel_pct": _hv((b2_gg - b2_ame) / b2_ame * HUNDRED),
-        # 9-strand free-neutron row: Conditional on C9-F, C9-H, C9-Lambda, scale selected.
+        # 9-strand free-neutron row: Conditional on C9-F, C9-H, C9-Lambda-e (ruled electron unit; 8G is backup).
         "q_beta_nine_strand_pred_MeV": _hv(n9_pred),
         "q_beta_nine_strand_exp_MeV": _hv(n9_exp),
         "q_beta_nine_strand_err_pct": _hv(abs(n9_rel) * HUNDRED),
@@ -2256,6 +2263,11 @@ def dashboard_manifest() -> str:
 
 _HEADLINES: dict[str, Any] = {}
 
+# qou_substrate is an in-repo package (tools/qou-substrate), not on PyPI: put it on
+# the path so the scorecard runs from a bare checkout, as the QA writer does in CI.
+_SUBSTRATE = REPO_ROOT / "tools" / "qou-substrate" / "python"
+if _SUBSTRATE.is_dir() and str(_SUBSTRATE) not in sys.path:
+    sys.path.insert(0, str(_SUBSTRATE))
 from qou_substrate.constants import Q_50_DIGIT_STR as _PROTON_Q0_50  # noqa: E402
 
 
@@ -2352,6 +2364,86 @@ def _inline_md_to_html(s: str) -> str:
     for idx, frag in enumerate(tokens):
         s = s.replace(f"\x00TOK{idx}\x00", frag)
     return s
+
+
+# Math everywhere on the page, the site rail's "On this page" included. The
+# rail is drawn by the site's navbar.js from this page's own headings, so its
+# labels (and their hover titles) carry the headings' raw TeX. It can be drawn
+# before or after KaTeX loads, so render once KaTeX is ready and again whenever
+# the rail (re)draws. Plain string, not an f-string: no brace doubling.
+_SCORECARD_MATH_JS = r"""
+  (function () {
+    var opts = {delimiters: [{left: "\\[", right: "\\]", display: true},
+                             {left: "\\(", right: "\\)", display: false}],
+                throwOnError: false};
+    var sup = {"0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴",
+               "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹",
+               "-": "⁻", "+": "⁺"};
+    function plain(t) {
+      return t.replace(/\\[()]/g, "")
+        .replace(/\^\{([-+0-9]+)\}/g, function (_, d) {
+          return d.split("").map(function (c) { return sup[c] || c; }).join("");
+        })
+        .replace(/\\mathrm\{([^}]*)\}/g, "$1")
+        .replace(/[{}]/g, "");
+    }
+    var busy = false;
+    function run() {
+      if (busy || typeof window.renderMathInElement !== "function") return;
+      busy = true;
+      try {
+        var main = document.querySelector("main.qou-scorecard");
+        if (main && !main.hasAttribute("data-math-rendered")) {
+          window.renderMathInElement(main, opts);
+          main.setAttribute("data-math-rendered", "");
+        }
+        var labels = document.querySelectorAll(".fa-nav-label");
+        for (var i = 0; i < labels.length; i++) {
+          if (labels[i].textContent.indexOf("\\(") >= 0) window.renderMathInElement(labels[i], opts);
+        }
+        var titled = document.querySelectorAll("[title]");
+        for (var j = 0; j < titled.length; j++) {
+          if (titled[j].title.indexOf("\\(") >= 0) titled[j].title = plain(titled[j].title);
+        }
+      } finally { busy = false; }
+    }
+    window.qouRenderMath = run;
+    function watch() {
+      run();
+      new MutationObserver(run).observe(document.body, {childList: true, subtree: true});
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch);
+    else watch();
+  })();
+"""
+
+# The SITE's colour scheme, not the OS's. The site chrome's first-paint
+# snippet sets html[data-fa-scheme] from the reader's light/dark toggle, and
+# the platform's page-layout.css publishes the --fa-pl-* tokens for it. The
+# page reads those tokens, falling back to the same values keyed the same way
+# when page-layout.css is absent (a local --html-out preview).
+_SCORECARD_THEME_CSS = r"""
+    :root {
+      --qou-bg: #ffffff; --qou-fg: #1f2328; --qou-muted: #59636e; --qou-border: #d1d9e0;
+      --qou-surface: #f6f8fa; --qou-accent: #0b5cad; color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-fa-scheme="light"]) {
+        --qou-bg: #0d1117; --qou-fg: #e6edf3; --qou-muted: #9198a1; --qou-border: #3d444d;
+        --qou-surface: #151b23; --qou-accent: #6cb6ff; color-scheme: dark;
+      }
+    }
+    :root[data-fa-scheme="dark"] {
+      --qou-bg: #0d1117; --qou-fg: #e6edf3; --qou-muted: #9198a1; --qou-border: #3d444d;
+      --qou-surface: #151b23; --qou-accent: #6cb6ff; color-scheme: dark;
+    }
+    :root {
+      --bg: var(--fa-pl-bg, var(--qou-bg)); --fg: var(--fa-pl-fg, var(--qou-fg));
+      --muted: var(--fa-pl-muted, var(--qou-muted)); --border: var(--fa-pl-line, var(--qou-border));
+      --surface: var(--fa-pl-soft, var(--qou-surface)); --accent: var(--fa-pl-link, var(--qou-accent));
+    }
+    .katex { color: inherit; }
+"""
 
 
 def markdown_to_standalone_html(md_text: str) -> str:
@@ -2454,18 +2546,9 @@ def markdown_to_standalone_html(md_text: str) -> str:
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
-    onload="renderMathInElement(document.body,{{delimiters:[{{left:'\\\\[',right:'\\\\]',display:true}},{{left:'\\\\(',right:'\\\\)',display:false}}]}});"></script>
-  <style>
-    :root {{
-      --bg: #ffffff; --fg: #1b1f24; --muted: #57606a; --border: #d0d7de;
-      --surface: #f6f8fa; --accent: #0969da;
-    }}
-    @media (prefers-color-scheme: dark) {{
-      :root {{
-        --bg: #0d1117; --fg: #e6edf3; --muted: #8b949e; --border: #30363d;
-        --surface: #161b22; --accent: #58a6ff;
-      }}
-    }}
+    onload="window.qouRenderMath &amp;&amp; window.qouRenderMath();"></script>
+  <script>{_SCORECARD_MATH_JS}</script>
+  <style>{_SCORECARD_THEME_CSS}
     body {{
       margin: 0; background: var(--bg); color: var(--fg);
       font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;

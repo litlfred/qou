@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kirillov-ostrik2002",
+  "type": "article-journal",
+  "title": "On a $q$-analogue of the McKay correspondence and the ADE classification of $\\widehat{\\mathfrak{sl}}_2$ conformal field theories",
+  "author": [
+    {
+      "family": "Kirillov",
+      "given": "Alexander"
+    },
+    {
+      "family": "Ostrik",
+      "given": "Viktor"
+    }
+  ],
+  "container-title": "Advances in Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "volume": "171",
+  "issue": "2",
+  "page": "183-227",
+  "URL": "https://arxiv.org/abs/math/0101219"
+}

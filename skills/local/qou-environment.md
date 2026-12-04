@@ -2,6 +2,8 @@
 name: qou-environment
 description: "Starting MCP servers on demand, Lean setup, the local Mathlib cache and the lake-cache restore recipe with its measurements, the retired remote MCP server, and the session-start hook."
 roles: [collaborator]
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # QOU environment: MCP, Lean setup and caches

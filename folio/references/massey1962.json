@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "massey1962",
+  "type": "article-journal",
+  "title": "Non-existence of almost-complex structures on quaternionic projective spaces",
+  "author": [
+    {
+      "family": "Massey",
+      "given": "W. S."
+    }
+  ],
+  "container-title": "Pacific Journal of Mathematics",
+  "volume": "12",
+  "page": "1379-1384",
+  "issued": {
+    "date-parts": [
+      [
+        1962
+      ]
+    ]
+  },
+  "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
+}

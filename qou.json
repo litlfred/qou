@@ -87,6 +87,14 @@
       }
     },
     {
+      "id": "figures",
+      "path": "figures/",
+      "graphTypologies": [
+        "figure-provenance"
+      ],
+      "description": "Paper figures and their provenance records. A figure made by a simulator or a script has `<slug>.provenance.json` (qou-figure-provenance/v1) beside its image, naming the tool, its commit and file hashes, the parameters and seed, the Lean declarations it depends on and the hash of the output; the figure's caption cites it as a Generated-with line (folio/schema/figure-provenance.ts). Older figures here predate the record and carry their generator in the block's `meta` instead. Written by scripts/figure-from-simulator.mjs, checked by scripts/check-figure-provenance.ts. Issue #11131."
+    },
+    {
       "id": "crates",
       "path": "crates/",
       "graphTypologies": [
@@ -354,6 +362,26 @@
       }
     },
     {
+      "id": "lean-fothleitner2003",
+      "path": "folio/fothleitner2003-quaternionic-flags/lean/",
+      "graphTypologies": [
+        "lean"
+      ],
+      "description": "Lean sub-KG of the fothleitner2003 Lake package (library FothLeitner2003): the formalisation of Foth and Leitner, Geometry of four-vector fields on quaternionic flag manifolds, CMP 238 (2003), arXiv math/0104104v3, issue #11246. It requires only Mathlib. Follows the owner ruling 2026-11-24 of one Lean sub-KG per Lake package; its viewer is at en/lean/fothleitner2003/.",
+      "coverage": {
+        "visualiser": [
+          {
+            "ref": "en/lean/fothleitner2003/index.html",
+            "title": "Lean: FothLeitner2003",
+            "writer": [
+              "scripts/site-step.sh"
+            ]
+          }
+        ],
+        "_visualiser_comment": "Built at publish by `scripts/site-step.sh` through folio-assistant-sci lean-subkgs (litlfred/folio-assistant-sci#268), which reads the package list from the root lakefile and the route from this entry, so a paper package with no such entry fails the site build instead of shipping without a viewer (owner, 2026-12-04: \"make sure each paper in a repo/folio gets its lean visualiser\"). Until the Lean store (lean-docs) is re-rendered with this package, the route holds a placeholder page that says so and links the source."
+      }
+    },
+    {
       "id": "translation-sources",
       "path": "translations/",
       "description": "The site's gettext catalogues: translations/<locale>/navbar.po for the navbar's labels in the six UN languages (ar, en source, es, fr, ru, zh), turned into assets/navbar/strings-<locale>.js at build (cat-harness-tools navbar-strings.ts). Owner, 2026-11-28: \"turn on qou chrome translation too\". Agent-translated and not yet reviewed by a person; each .po says so in its header.",
@@ -405,13 +433,8 @@
       "role": "simulator"
     },
     {
-      "id": "sim-qou-double-slit-visualizer",
-      "src": "simulators/qou_double_slit_visualizer.html",
-      "role": "simulator"
-    },
-    {
-      "id": "sim-qou-particle-network-visualizer",
-      "src": "simulators/qou_particle_network_visualizer.html",
+      "id": "sim-qou-ring-mesh",
+      "src": "simulators/qou_ring_mesh.html",
       "role": "simulator"
     },
     {
@@ -427,6 +450,16 @@
     {
       "id": "sim-bach2013-double-slit-sim",
       "src": "simulators/bach2013-double-slit-sim/index.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-facet-split-net",
+      "src": "simulators/facet_split_net.html",
+      "role": "simulator"
+    },
+    {
+      "id": "sim-ring-mesh-stepper",
+      "src": "simulators/qou_ring_mesh.html",
       "role": "simulator"
     }
   ],

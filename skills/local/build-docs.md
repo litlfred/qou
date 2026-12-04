@@ -5,6 +5,8 @@ user_invocable: true
 description: >
   Builds the Lean HTML documentation (doc-gen4) locally in the workspace.
 allowed-tools: Bash AskUserQuestion run_command
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # /build-docs

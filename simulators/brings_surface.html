@@ -235,7 +235,7 @@ input[type=range]::-webkit-slider-thumb {
   <span class="fm">ω₁ = i · (w₁ + i) / lnq(1+r)</span>   [space-like]<br>
   <span class="fd">ω₂ = j · (w₂ + i) · (expq(r)−1)</span>  [time-like]<br>
   <span class="ft">ω₃ = k · (w₃ + i) · (expq(r)−1)</span>  [time-like]<br>
-  <span class="fdm">xⱼ via cosq(α−2πj/5)+cosq(β−4πj/5)</span><br>
+  <span class="fdm">xⱼ via cos(α−2πj/5)+cos(β−4πj/5)</span><br>
   <span class="fdm">Sp(1): cosq(2θ), sinq(2θ),  θ=π/2·e⁻ʳ</span><br>
   <span style="color:var(--dim)">q = e⁻ʳ,  ℏ_q = 1−q</span><br>
   <span style="color:var(--dim)">[n]_q = (1−qⁿ)/(1−q)</span><br>
@@ -249,7 +249,7 @@ input[type=range]::-webkit-slider-thumb {
 <div class="axl" id="ax2" style="color:#5588ff">Re(ω₂)</div>
 <div id="tip"></div>
 
-<script src="./three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // ════════════════════════════════════════════════════════════════════
 //   BRING'S SURFACE  —  Quaternionic Spectral Resolvent Coordinates
@@ -265,7 +265,7 @@ input[type=range]::-webkit-slider-thumb {
 //   (Euler: expq(ix) = cosq(x) + i·sinq(x))
 //
 //   DFT resolvents:  w_k = (1/√5) Σ_j ζ^{kj} x_j,  ζ = e^{2πi/5}
-//   x_j = (2r/√5)[cosq(α − 2πj/5) + cosq(β − 4πj/5)]   ← q-deformed
+//   x_j = (2r/√5)[cos(α − 2πj/5) + cos(β − 4πj/5)]   (classical; q enters via g1, g2)
 //
 //   Growth factors (Def 3.21):
 //     g₁(r) = 1 / lnq(1+r)        → ∞ as r→0  (space-like)
@@ -403,13 +403,18 @@ function wk(xs, k) {
   return { re: re / SQRT5, im: im / SQRT5 };
 }
 
-// ── x_j from (r, α, β) via DFT inversion — q-deformed cosines ────
+// ── x_j from (r, α, β) via DFT inversion ─────────────────────────
+// Classical cosines: x_j is a point of the surface and carries no q
+// (def:quaternionic-spectral-resolvents puts q only in ln_q and exp_q, i.e.
+// the growth factors g1, g2). With these cosines Σx_j = 0 and, on each
+// β-branch, Σx_j³ = 0. The q-cosine series used before diverges once
+// |angle|·(1−q) > 1 (q = e^{−r}), which overflowed the vertex buffer.
 function bringXj(r, alpha, beta, q, N) {
   const xs = new Array(5);
   for (let j = 0; j < 5; j++)
     xs[j] = (2 * r / SQRT5) * (
-      cosQ(alpha - TAU * j / 5,     q, N) +
-      cosQ(beta  - TAU * 2 * j / 5, q, N)
+      Math.cos(alpha - TAU * j / 5) +
+      Math.cos(beta  - TAU * 2 * j / 5)
     );
   return xs;
 }

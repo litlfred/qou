@@ -9,6 +9,8 @@ description: >
   mutating claimed child executor beans) paired with the 5-step non-destructive
   takeover and returning-agent re-entry reconciliation via
   `scripts/swarm-handover-snapshot.py`.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Epic Continuity & Bidirectional Stall / Re-Entry Handover

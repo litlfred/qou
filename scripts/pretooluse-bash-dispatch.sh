@@ -76,7 +76,8 @@ if [ "$is_commit" = 1 ]; then
            precommit-ledger-shrink-warn.sh
            precommit-bootstrap-order-warn.sh
            precommit-tolerance-floor-warn.sh
-           precommit-tolerance-tautology-warn.sh)
+           precommit-tolerance-tautology-warn.sh
+           fsh-guts-deletion-guard.py)
 fi
 case "$cmd" in
   *"git commit"*|*"git add"*|*"branch-store"*"push"*) checks+=(precommit-bean-id-warn.sh) ;;
@@ -95,6 +96,10 @@ for c in "${checks[@]}"; do
     precommit-bean-id-warn.sh|prebranch-bean-loss-warn.sh)
       # These two read the command from their arguments.
       ( "$here/$c" "$cmd" </dev/null >"$tmp/$c.out" 2>&1 ) & ;;
+    fsh-guts-deletion-guard.py)
+      # Recycle Bin rule (owner 2026-12-03): warn when a commit deletes a file
+      # that is neither in fsh-guts nor covered by recorded owner consent.
+      ( "$here/$c" --hook </dev/null >"$tmp/$c.out" 2>&1 ) & ;;
     precommit-ledger-shrink-warn.sh)
       # Hook mode is its default (no argument); it reads no stdin.
       ( "$here/$c" </dev/null >"$tmp/$c.out" 2>&1 ) & ;;
@@ -108,7 +113,7 @@ msg=""
 for c in "${checks[@]}"; do
   f="$tmp/$c.out"
   [ -s "$f" ] || continue
-  msg="${msg}${msg:+$'\n\n'}[${c%.sh}]"$'\n'"$(cat "$f")"
+  msg="${msg}${msg:+$'\n\n'}[${c%.*}]"$'\n'"$(cat "$f")"
 done
 [ -z "$msg" ] && exit 0
 

@@ -2,6 +2,8 @@
 name: qou-qa-gates
 description: "QA in qou is agent-owned and CI is a backup: the preflight scripts (check-sidecars, precision-gates, lint ratchet), the no-float64 rules for probes, the render-QA gate, recognising CI billing failures, and the LP/SDP dual witness fields."
 roles: [collaborator]
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # QOU QA gates
@@ -33,6 +35,17 @@ authoring gate is [`local/formalizer.md` §Pre-commit base-ring
 GATE](formalizer.md). History: added 2026-06-25 after
 a gratuitous `(q : ℝ)` / `SL₂(ℝ)` landed on a purely-algebraic τ-kernel
 lemma in a library file (no sidecar ⇒ unswept); the owner caught it by eye.
+
+**Recycle Bin, literature-first and intro-highlight checks (owner, 2026-12-03).**
+`scripts/check-sidecars.sh` also runs
+[`fsh-guts-deletion-guard.py`](../../scripts/fsh-guts-deletion-guard.py)
+(⚠ warn only, on a deletion with no fsh-guts copy and no recorded owner consent;
+[`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md)),
+[`chapter-intro-highlight-check.py`](../../scripts/chapter-intro-highlight-check.py)
+(🛑 on a `key-result` / `classical-recovery` block its chapter intro does not
+link) and
+[`literature-first-check.py`](../../scripts/literature-first-check.py)
+(⚠ on a new audit doc with no literature section). Each has `--selftest`.
 
 **Lean audits — the fast ratchets before every commit, the full table on publish
 (owner, 2026-12-03).** Verbatim: *"three should be LOTS of lean audits...
