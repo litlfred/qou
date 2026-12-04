@@ -1,7 +1,7 @@
 ---
 # qou-3oi0
 title: Formalize the FULL flavour-SU(3) baryon decuplet (dim Sym^3 = 10, needs N = 3) -- blocked by qou-j3w6 (split from nmib)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -9,10 +9,9 @@ tags:
     - reorg-2026-10-04
     - split-from-nmib
 created_at: 2026-10-10T08:27:45Z
-updated_at: 2026-11-29T10:26:10Z
+updated_at: 2026-12-04T15:30:00Z
 parent: qou-8lxd
-blocked_by:
-    - qou-j3w6
+
 ---
 
 Split out of `qou-nmib` on 2026-10-10. **Blocked by `qou-j3w6`, and the block is
@@ -96,3 +95,6 @@ In-progress only through an untouched batch PR / no live branch (applicability r
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-04 — unblocked and formalised on [#11307](https://github.com/litlfred/qou/pull/11307), branch `claude/eightfold-flavour-su3-gmo-2026-12-04` (S1)
+`qou-j3w6` was answered on 2026-11-27 (option A: `W` is an axiom datum), so the block is lifted. `QOU/EightfoldWay/FlavourFundamentalMultiplets.lean`: `symCube_card_of_flavour_volume` (`Λ³W ≅ 𝟙` at a fibre ⟹ `|Sym (Fin n) 3| = 10`), `symCube_weights_perm_decuplet`, `omega_minus_is_sss`, `tensorCube_weights_perm` (10 + 8 + 8 + 1), `isospin_symCube_weights_perm_delta` (N = 2 gives only Δ). Tier standard, a consequence of the extended axioms, not of the substrate. Completes when the PR merges. `prop:borromean-decuplet` still points at `RowCapObstruction`; repointing it is a content change left for the owner.

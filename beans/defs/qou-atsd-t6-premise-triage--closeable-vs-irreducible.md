@@ -8,7 +8,7 @@ tags:
     - 8f-atomicity
     - reorg-2026-10-04
 created_at: 2026-07-26T20:55:00Z
-updated_at: 2026-11-29T10:23:23Z
+updated_at: 2026-12-04T15:30:00Z
 parent: qou-8lxd
 ---
 
@@ -65,3 +65,6 @@ Was in-progress with no bean update since 2026-07-26 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-04 — measured (S1)
+The closeable core `sp₂ = sl₂` is on main: `QOU/Confinement/AtomicitySelfDualToSymplectic.lean` `sp_fin_one_eq_sl` (sorry-free). The remaining inputs, `RankGroupEqRankLie` and the Tannakian `G ↪ Sp(V)` (`hEmbed`), are the irreducible premises, now threaded into the chain by `AtomicitySelfDualChain` ([#11307](https://github.com/litlfred/qou/pull/11307), branch `claude/eightfold-flavour-su3-gmo-2026-12-04`). Stays open on those.

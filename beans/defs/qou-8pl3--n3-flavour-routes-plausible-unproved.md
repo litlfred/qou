@@ -8,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - 8f-flavour
 created_at: 2026-08-06T00:00:00Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-04T15:30:00Z
 parent: qou-8lxd
 ---
 
@@ -500,3 +500,6 @@ docs/audits/2026-09-03-fibre-functors-do-not-change-the-category.md §4.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8155, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-04 — status (S1)
+The owner's 2026-11-27 answer to `qou-j3w6` (option A) postulates `W`, so the eightfold multiplets no longer wait on this bean: they are proved from the datum in [#11307](https://github.com/litlfred/qou/pull/11307), branch `claude/eightfold-flavour-su3-gmo-2026-12-04`. This bean now tracks only the framework-native construction of `W`; the live carrier is `qou-y7vg`.

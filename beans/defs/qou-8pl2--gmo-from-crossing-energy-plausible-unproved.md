@@ -8,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - 8f-flavour
 created_at: 2026-08-06T00:00:00Z
-updated_at: 2026-11-22T21:54:34Z
+updated_at: 2026-12-04T15:30:00Z
 parent: qou-8lxd
 ---
 
@@ -99,3 +99,6 @@ difference, which IS derived — that sub-case is the honest place to start.
 
 ## Claim reset 2026-11-22
 In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.
+
+## 2026-12-04 — operator-level first-order GMO proved (S1, [#11307](https://github.com/litlfred/qou/pull/11307), branch `claude/eightfold-flavour-su3-gmo-2026-12-04`)
+`FlavourFundamentalMultiplets.firstOrder_gmo_adjoint`: for the general spurion operator `αA + β{T,A} + γ[T,A]` on `End W` (with `T = diag(t,t,t_s)`), `4m_K = 3m_η + m_π` holds for every coupling, so the `(I,Y)` ansatz is what the operator gives. `secondOrder_gmo_defect`: the term `εTAT` moves the GMO combination by `−2ε(t − t_s)²`, a shape whose sign is the sign of an unfixed `ε`. The ≈6 % deviation stays open and needs a derived `ε`.

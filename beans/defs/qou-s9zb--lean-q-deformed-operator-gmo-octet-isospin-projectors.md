@@ -1,0 +1,21 @@
+---
+# qou-s9zb
+title: 'Lean the q-deformed operator GMO: octet and isospin projectors of the weighted Murphy operator on the uud / uds weight blocks'
+status: todo
+type: task
+priority: normal
+tags:
+    - 8f-flavour
+    - 8f-lean
+created_at: 2026-12-04T15:30:00Z
+updated_at: 2026-12-04T15:30:00Z
+parent: qou-8lxd
+---
+
+Opened by S1 of the stability epic (`qou-5vkl`), gap map `docs/audits/2026-12-04-eightfold-flavour-s1-gap-map.md` (PR #11307).
+
+**Gap.** `docs/audits/2026-11-21-octet-gmo-operator-level.md` §4: the q-dependent GMO of the weighted Jucys–Murphy operator (`GMO/(Ξ − N) = q²h²(2q²+3)/((q²+3)(q⁴+q²+1))` for order u<d<s) and the wrong-way Λ–Σ ordering are exact **probe** output (`computations/flavour_strange_strand/octet_gmo_operator_probe.py`), not theorems. The Lean bridge `IsospinMurphyOctetThreeStrand.weightSpaceTrace_eq` covers the weight-space traces but not the octet and isospin projectors.
+
+**Plan.** The Hecke action and the u–d U_q(sl₂) preserve weight spaces, so everything restricts to the 3-dim `uud`, `uus`, `uss` blocks and the 6-dim `uds` block. Define `P_oct = 1 − P_sym − P_anti` from the Hecke sums on each block, the isospin Casimir projector on the `uds` block, and prove `tr(Q M_w)/tr(Q)` closed forms over a `[Field K]` with the needed nonvanishing hypotheses on q. Then GMO(q) and `m_Λ − m_{Σ⁰}` are theorems.
+
+**Tier.** Standard algebra on a fixed operator; the flavour order is an input (not derived). No measured value enters.
