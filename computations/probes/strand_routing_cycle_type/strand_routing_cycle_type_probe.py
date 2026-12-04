@@ -148,4 +148,4 @@ _w.setdefault("scriptFile", os.path.basename(__file__))
 _WB.stamp_staleness_metadata(_w, script_path=__file__, q0_anchor="proton",
                              q0_anchor_reason="pass set read from the front-A witness at the proton pin")
 atomic_write_json(os.path.join(HERE, "strand-routing-cycle-type.witness.json"), _w)
-print(json.dumps(res, indent=1))
+print(json.dumps(res, indent=1, default=str))

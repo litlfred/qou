@@ -52,6 +52,7 @@ So the datum forces genuinely new structure, which is the content of the `N = 3`
 -/
 
 namespace QOU
+open _root_.MathlibExt
 
 open CategoryTheory MonoidalCategory
 open QOU.QuantumObservableUniverse.VolumeFormDegree
@@ -80,7 +81,7 @@ structure FlavouredQuantumObservableUniverse (R : Type*) [CommRing R]
   flavour_not_selfDual : Subsingleton ((𝟙_ C) ⟶ (flavourObj ⊗ flavourObj))
   /-- **Twist scalar on `W`**: `θ_W = t • 𝟙_W`. -/
   flavourTwistScalar : R
-  twist_flavour : _root_.QOU.MathlibExt.BalancedCategory.twist flavourObj
+  twist_flavour : _root_.MathlibExt.BalancedCategory.twist flavourObj
     = flavourTwistScalar • 𝟙 flavourObj
   /-- The scalar `c` by which each adjacent crossing acts on `Λ³W`. -/
   flavourBraidScalar : R

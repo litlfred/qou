@@ -46,7 +46,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 Cubic lower and upper Taylor bounds for `sin` near `0`.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Real
 
@@ -135,4 +135,4 @@ theorem mul_cube_cos_lt_sin_cube {x : ℝ} (hx : 0 < x) (hxpi : x < π) :
       pow_lt_pow_left₀ h1 hpos.le (by norm_num)
     linarith
 
-end QOU.MathlibExt
+end MathlibExt

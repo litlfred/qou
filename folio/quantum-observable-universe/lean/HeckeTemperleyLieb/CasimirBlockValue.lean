@@ -45,6 +45,7 @@ by `computations/hecke/tau_weights_vs_wenzl_schur_probe.py` only for `n ≤ 3`.
 namespace QOU.Hecke.TwBasis
 
 open QOU.MathlibExt
+open _root_.MathlibExt
 
 variable {K : Type*} [Field K] {q : K} {n : ℕ}
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]

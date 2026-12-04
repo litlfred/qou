@@ -18,7 +18,8 @@
   "folio/quantum-observable-universe/lean/QOU/MassTheory/WStdSuperExponential.lean": "growth or Stirling bound (analytic estimate, not a formal series)",
   "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/QBetaDeltaTauSurrogateOrder2.lean": "numeric finite identity (5/3/2! = 5/6), not a series",
   "folio/quantum-observable-universe/lean/MathlibExt/DividedPowerHurwitzRing.lean": "Q-comparison bridge: the denominator-free statement is in the same file; the Q form is kept on purpose",
-  "folio/quantum-observable-universe/lean/MathlibExt/RingTheory/DividedPowers/ExpLog.lean": "Q-comparison bridge: the denominator-free statement is in the same file; the Q form is kept on purpose"
+  "folio/quantum-observable-universe/lean/MathlibExt/RingTheory/DividedPowers/ExpLog.lean": "Q-comparison bridge: the denominator-free statement is in the same file; the Q form is kept on purpose",
+  "folio/quantum-observable-universe/lean/MathlibExt/ZetaInvolutionParity.lean": "Q-comparison bridge: the denominator-free statement (bernoulli'Hurwitz, bar_bernoulli'Hurwitz in the Hurwitz ring) is in the same file; the Q form is kept on purpose"
  },
  "prefixes": {
   "folio/quantum-observable-universe/lean/QOU/Transcendental/": "archimedean, already inside QOU/Transcendental (strangler boundary)"
