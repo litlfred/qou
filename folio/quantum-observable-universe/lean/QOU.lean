@@ -2718,3 +2718,4 @@ import QOU.Transcendental.MassTheory.BlochDefectCalculusInstance
 import QOU.Transcendental.MathlibExt.Polylog.Basic
 import QOU.Transcendental.MathlibExt.Polylog.DilogBridge
 import QOU.Transcendental.MathlibExt.Polylog.BernoulliJet
+import QOU.Transcendental.MassTheory.GaussMassLatticeTheta
