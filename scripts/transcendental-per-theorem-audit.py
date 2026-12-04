@@ -59,6 +59,11 @@ Each module names its one archimedean statement in its docstring:
   Archimedean step: T3 <decl>   geometric or measure step
 The count of modules that name it is reported; it should only grow.
 
+Layout target (owner card 2026-12-04): QOU/Transcendental/Realisation/ holds the real place
+(located cuts over ℚ have one real point); QOU/Transcendental/Bridges/ holds one naming
+bridge per Mathlib function (exp, log, π, Γ, ζ, Li_s, θ, Φ_b, …) and is its own sub-KG:
+`--check` also flags any import of a Bridges module from outside Bridges (the root excepted).
+
   --check          compare debt per module against the baseline (exit 1 on growth)
 """
 from __future__ import annotations
@@ -268,6 +273,27 @@ def write_triage(path: str, inv: dict) -> None:
     print(f"wrote {path}: convenience {len(con)}, genuine {len(gen)}")
 
 
+# Tiny-Transcendental layout (owner card 2026-12-04, "Build it with a swarm"; folders and sub-KG
+# isolation, owner 20:35Z): the real place once in Realisation/, one naming bridge per
+# Mathlib function in Bridges/ (its own sub-KG). A Bridges module is imported only by another
+# Bridges module or by the root; everything else states results on cuts.
+REALISATION = "QOU/Transcendental/Realisation/"
+BRIDGES = "QOU/Transcendental/Bridges/"
+
+
+def bridge_leaks() -> list[tuple[str, str]]:
+    """(importer, bridge module) pairs that cross into the Bridges sub-KG from outside."""
+    leaks = []
+    rx = re.compile(r"^import\s+(QOU\.Transcendental\.Bridges\.[\w.']+)", re.M)
+    for p in sorted(LEAN.rglob("*.lean")):
+        rel = p.relative_to(LEAN).as_posix()
+        if rel.startswith(".lake/") or rel.startswith(BRIDGES) or rel == "QOU.lean":
+            continue
+        for m in rx.findall(p.read_text(encoding="utf-8", errors="replace")):
+            leaks.append((rel, m))
+    return leaks
+
+
 def write_table(path: str, inv: dict) -> None:
     rows = {f: tally(m) for f, m in inv.items()}
     tot = {k: sum(r[k] for r in rows.values()) for k in next(iter(rows.values()))}
@@ -312,7 +338,8 @@ def main() -> int:
         write_triage(sys.argv[sys.argv.index("--triage") + 1], inv)
     if "--table" in sys.argv:
         write_table(sys.argv[sys.argv.index("--table") + 1], inv)
-    debt = {f: tally(m)["debt"] for f, m in inv.items()}
+    # Realisation/ and Bridges/ are the designed transcendental surface: listed, not counted as debt.
+    debt = {f: (0 if f.startswith((REALISATION, BRIDGES)) else tally(m)["debt"]) for f, m in inv.items()}
     if "--write" in sys.argv:
         BASELINE.parent.mkdir(parents=True, exist_ok=True)
         BASELINE.write_text(json.dumps({"schema": "transcendental-per-theorem/v1",
@@ -326,8 +353,10 @@ def main() -> int:
         shrank = [(f, b, debt.get(f, 0)) for f, b in base.items() if debt.get(f, 0) < b]
         for f, b, v in grew: print(f"GREW   {f}  {b} -> {v}")
         for f, b, v in shrank: print(f"DRAINED {f}  {b} -> {v}  (lower the baseline)")
-        print(f"per-theorem debt: {sum(debt.values())} (baseline {sum(base.values())}), grew {len(grew)}, drained {len(shrank)}")
-        return 1 if (grew or shrank) else 0
+        leaks = bridge_leaks()
+        for a, b in leaks: print(f"NEW  {a}  bridge-leak: imports {b} (Bridges/ is imported only by Bridges/ or the root)")
+        print(f"per-theorem debt: {sum(debt.values())} (baseline {sum(base.values())}), grew {len(grew)}, drained {len(shrank)}, bridge leaks {len(leaks)}")
+        return 1 if (grew or shrank or leaks) else 0
     t = {k: sum(tally(m)[k] for m in inv.values()) for k in tally(next(iter(inv.values())))}
     print(f"modules {len(inv)}: " + ", ".join(f"{k} {v}" for k, v in t.items()))
     return 0

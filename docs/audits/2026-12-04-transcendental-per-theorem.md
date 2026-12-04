@@ -8,11 +8,11 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 
 ## Totals
 
-- modules: 955; already at target (debt 0, ≤ 1 archimedean): 85
-- theorems: algebraic 4303 (of which naming ℝ/ℂ 2315), analytic-proof 429, archimedean 4878
-- definitions: analytic 940, algebraic 1848
-- total debt: 8754
-- modules naming their archimedean step (`Archimedean step: T1|T2|T3 <decl>`): 1
+- modules: 956; already at target (debt 0, ≤ 1 archimedean): 85
+- theorems: algebraic 4306 (of which naming ℝ/ℂ 2316), analytic-proof 430, archimedean 4879
+- definitions: analytic 940, algebraic 1851
+- total debt: 8758
+- modules naming their archimedean step (`Archimedean step: T1|T2|T3 <decl>`): 2
 
 ## By directory
 
@@ -39,6 +39,7 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `InformationTheory` | 3 | 14 | 0 | 4 | 15 |
 | `Information` | 2 | 1 | 0 | 8 | 7 |
 | `EightfoldWay` | 2 | 2 | 0 | 6 | 6 |
+| `Realisation` | 1 | 3 | 1 | 1 | 4 |
 | `Zeta` | 1 | 0 | 0 | 5 | 4 |
 | `FormalGroups` | 1 | 0 | 0 | 4 | 3 |
 | `StochasticMechanics` | 1 | 3 | 0 | 0 | 3 |
@@ -655,6 +656,7 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `QCalculus/ComplexDilogarithmSlit.lean` | 1 (1) | 0 | 4 | 4 |
 | `QCalculus/HadamardApplicability.lean` | 0 (0) | 0 | 5 | 4 |
 | `QCalculus/PhiBProdDivisor.lean` | 0 (0) | 0 | 5 | 4 |
+| `Realisation/CutRealisation.lean` | 3 (1) | 1 | 1 | 4 |
 | `StandardModel/AlphaEmBlochSuslinRealBridge.lean` | 0 (0) | 1 | 4 | 4 |
 | `Zeta/ZeroSymmetry.lean` | 0 (0) | 0 | 5 | 4 |
 | `BraidKnotOctonion/CechDominantCover.lean` | 3 (0) | 0 | 1 | 3 |

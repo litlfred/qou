@@ -589,6 +589,44 @@ without ever mentioning `ℝ`.
 See `notation/notation-collisions.md §Base ring convention` for the
 notation-table entry and the §7c row in this rule's table.
 
+### 7e. One archimedean step per transcendental file (STRICT, owner 2026-12-04)
+
+Owner (Carl, 2026-12-04): "i want transcendal results leaned up and their lean proofs
+strangled individually"; "each thing in transcendal should reduce to one single
+transcendal statement ... restated in surreal/qou/q-tower algebraically/formally until
+archimedan functor"; card "Build the tiny-Transcendental layout: one ℝ realisation, named
+bridges, everything else on cuts" (chosen 2026-12-04 20:34Z). Keep this in mind **while
+drafting**, not as a cleanup:
+
+1. **State on cuts first.** A transcendental quantity is a q-tower (an `AdicCut` over a
+   commutative ring: the finite places, located for free) realised in an ordered field with
+   one explicit tail rate: `QOU.Core.ArchimedeanStep.AdelicStep`. Its cut is located by a
+   theorem (`AdelicStep.located`), not by `[Coev]`. Write the result as "for every located
+   cut satisfying the tower relations, P", in Core.
+2. **The real place is used once.** `QOU/Transcendental/Realisation/CutRealisation.lean`
+   gives every located cut over `ℚ` its unique real point (`realise`, `value`,
+   `tendsto_realise`). Do not re-prove completeness elsewhere.
+3. **Naming bridges are isolated.** Identifying a Mathlib function with a cut
+   (`Real.exp x = value (expStep x)`, likewise log, π, Γ, ζ, Li_s, θ, Φ_b) goes in
+   `QOU/Transcendental/Bridges/<Function>.lean`, one file per function. Bridges are their
+   own sub-KG: only another bridge or the root imports them.
+4. **Everything else in `QOU/Transcendental/` names its one archimedean statement** in the
+   module docstring, `Archimedean step: T1|T2|T3 <decl>`, and keeps nothing algebraic:
+   - T1: continuing a divided-power index from ℕ to ℂ (Bohr–Mollerup). At a rational index
+     it is a T2 tower (Gauss product), so T1 is only holomorphy in a complex variable;
+   - T2: an integer-index divided-power tower summed at a point, with a rate;
+   - T3: a cited geometric or measure identification (volume as an integral, Čech ≅
+     singular, moment determinacy).
+5. **Algebraic lemmas go to Core over a commutative ring** (ordered ring for signs), and the
+   old name is kept with `export` (example: `QOU/Core/MatrixPolynomialConj.lean`).
+   Do not prove an algebraic statement through ℝ for convenience (`positivity` on a
+   polynomial, `Real.sqrt` for a square root of an algebraic number, exp/log inverse
+   identities): that is "algebraic statement, analytic proof" debt.
+
+Gate: `scripts/transcendental-per-theorem-audit.py --check` (lean-qa `transcendental-per-theorem`,
+strict ratchet, merge-time warning like every strangler; diff-scoped by
+`strangler-ratchet-diff.py`). `--triage` lists convenience vs genuine analytic proofs.
+
 ### 7d. Universe conventions (STRICT) — pinning universe-carrying structures
 
 A structure/class with a `Type*`-valued **field** (e.g. `fibreAt : M →
