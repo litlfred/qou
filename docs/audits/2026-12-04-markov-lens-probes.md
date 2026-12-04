@@ -104,3 +104,13 @@ recorded here and on bean `qou-wtgy` for whoever next writes about the chain's h
 The `(r−1)!` removal the survey proposed is done: `QCltMarkovTreeGraph.abs_kap_mom_le_fmn`
 (`970d06ba8`), re-verified here with `lean-direct-cone.sh` + `lean-verify.sh`, sorry-free. The
 survey read only `QCltMarkovCumulantBound.lean` and missed it; corrected there. No new work.
+
+## Round 3: transfer matrix → Markov chain (lead from ofri)
+
+Preregistered (PREREGISTRATION.md Round 3); probe `transfer_matrix_doob_probe.py`, 6 pass, 2
+preregistered verdicts negative. The p-p crossing matrix `[[h,1],[1,0]]` has Perron data `(q; (q,1))`;
+its Doob transform `[[1−q⁻², q⁻²],[1, 0]]` is stochastic with stationary law `(ρ_D, 1−ρ_D)`
+(Lean `tpp_doob_stationary`). n-n and mixed have a negative diagonal entry, invariant under every
+diagonal similarity, so no Doob transform of them is stochastic (`tnn_diag_neg`, scope (b) for this
+route). Gap `1 − q⁻²`: not `k·q(q−1)` (E₀, `tpp_gap_not_multiple`) and not `k·ν_q`; scope (a).
+Literature and the gap map: survey §6. New bean: qou-m1js (binding, Conditional).

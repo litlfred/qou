@@ -43,6 +43,14 @@ insertion is the sign `2T₃`.
    is exactly the isospin sign `±1`, so it carries no `q`-dependence there; the open part of C1
    is the restriction to `|T₃| = ½`, not the commutator.
 
+## Round 3: transfer matrix to Markov chain (`mass-theory/transfer-matrix-operator.md`)
+
+7. `tpp_doob_stationary`: the Doob transform of the p-p crossing transfer matrix is a
+   two-state chain whose stationary law is Bernoulli(`ρ_D`), the convention-D density again.
+8. `tnn_diag_neg`: the n-n (and mixed) matrices cannot be Doob-transformed to a stochastic
+   matrix (negative diagonal, invariant under diagonal similarity). Scope (b) for the Doob route.
+9. `tpp_gap_not_multiple`: the chain's gap `1 − q⁻²` is not `k·q(q−1)`; scope (a) for E₀.
+
 ## What is NOT claimed
 
 * Item 5 takes `J_e` as a closed form. That it is the flux of `σ₀σ₁σ₀` is an exact sympy
@@ -125,6 +133,28 @@ theorem qint3_eq (q : R) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) :
   field_simp
   ring
 
+
+/-! ### Round 3: the p-p crossing transfer matrix as a Markov chain
+
+`T_pp = [[h, 1], [1, 0]]`, `h = q − q⁻¹` (`mass-theory/transfer-matrix-operator.md`). Its Perron
+vector is `(q, 1)` with eigenvalue `q`; the Doob transform `P = D⁻¹ T D / q`, `D = diag(q, 1)`,
+has entries `P₁₁ = 1 − q⁻²`, `P₁₂ = q⁻²`, `P₂₁ = 1`, `P₂₂ = 0`. -/
+
+theorem tpp_perron (q : R) (hq : q ≠ 0) :
+    (q - q⁻¹) * q + 1 * 1 = q * q ∧ 1 * q + 0 * 1 = q * 1 := by
+  refine ⟨?_, by ring⟩
+  field_simp
+  ring
+
+/-- The Doob-transformed p-p chain is stochastic and its stationary law is Bernoulli(`ρ_D`):
+`π P = π` for `π = (ρ_D, 1 − ρ_D)`. -/
+theorem tpp_doob_stationary (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+    (1 - q⁻¹ ^ 2) + q⁻¹ ^ 2 = 1 ∧
+    rhoD q * (1 - q⁻¹ ^ 2) + (1 - rhoD q) * 1 = rhoD q ∧
+    rhoD q * q⁻¹ ^ 2 + (1 - rhoD q) * 0 = 1 - rhoD q := by
+  have h1 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
+  refine ⟨by ring, ?_, ?_⟩ <;> · unfold rhoD; field_simp; ring
+
 /-- ASEP per-bond stationary current at density `ρ`, right rate `1`, left rate `q⁻²`. -/
 def perBondCurrent (q : R) : R := rhoD q * (1 - rhoD q) * (1 - q⁻¹ ^ 2)
 
@@ -139,6 +169,25 @@ theorem perBondCurrent_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
 def fluxElectron (q : R) : R := (q ^ 2 - 1) * (3 * q ^ 2 + 1) / (q ^ 2 * (q ^ 2 + 1) ^ 2)
 
 end Generic
+
+/-- The n-n crossing matrix `[[0, 1], [1, −h]]` has diagonal entry `−h < 0` for `q > 1`.
+A diagonal similarity `D⁻¹ T D` fixes every diagonal entry, so no Doob transform of it is a
+stochastic matrix (the mixed crossing, diagonal `−h/2`, likewise). -/
+theorem tnn_diag_neg {q : ℝ} (hq : 1 < q) : -(q - q⁻¹) < 0 := by
+  have : q⁻¹ < q := by
+    have h0 : 0 < q := by linarith
+    calc q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+      _ < q := hq
+  linarith
+
+/-- The spectral gap `1 − q⁻²` of the p-p chain is not a constant multiple of `q(q−1)`. -/
+theorem tpp_gap_not_multiple :
+    ¬ ∃ k : ℝ, ∀ q : ℝ, 1 < q → 1 - q⁻¹ ^ 2 = k * (q * (q - 1)) := by
+  rintro ⟨k, hk⟩
+  have h2 := hk 2 (by norm_num)
+  have h3 := hk 3 (by norm_num)
+  norm_num at h2 h3
+  linarith
 
 /-- `J_e` is not a constant multiple of the CAL-1 target weight `q(q−1)` on `q > 1`. -/
 theorem fluxElectron_not_multiple :
