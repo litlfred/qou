@@ -1,0 +1,43 @@
+---
+# qou-gydc
+title: 'Issue #2472: Campaign: drain the 199 self-assuming-projection vacuity defects (/integration-backlog proof)'
+status: todo
+type: task
+priority: normal
+tags:
+    - github-issue
+    - issue-mirror-2026-12-04
+created_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-04T15:51:31Z
+parent: qou-5vkl
+---
+
+Mirror of GitHub issue https://github.com/litlfred/qou/issues/2472 (no bean was named in it).
+Merged PRs that reference it: #4846, #4882.
+
+Next step: read the merged PRs against the issue. If they settle it, mark this bean
+completed and close the issue. Otherwise record what is still open here.
+
+## Issue text (copied 2026-12-04)
+
+## Campaign tracker — `/integration-backlog proof` (Phase 1: self-assuming projections)
+
+Durable resume target for the vacuity-drain campaign (the skill's `todos/integration-backlog-ledger.md` is gitignored / ephemeral in the cloud container, so this issue is the persistent ledger). Kicked off 2026-06-18.
+
+### Lineage
+- #2428 — vacuity scanner (initial 22 self-assuming).
+- #2462 — recall-fix (22→201) + precision-fix (exempt 2 iff-from-directions) + drain queue. **Merged.**
+- #2468 — read-only triage of all 201 → **199 degenerate / 2 legitimate**, per-candidate ledger. **Merged.**
+- #2306 — sibling: wires 3 follow-up vacuity criteria + drains a couple by hand + catalogues sign-off items. File-disjoint from this campaign.
+
+### Scope of Phase 1 (this issue)
+The **199 degenerate** `proof-no-self-assuming-projection` defects, fully triaged in
+[`docs/audits/2026-06-18-self-assuming-projection-triage.json`](https://github.com/litlfred/qou/blob/main/docs/audits/2026-06-18-self-assuming-projection-triage.json) (per-candidate `file · line · decl · pattern · verdict`).
+
+- **114 field-projections** — `theorem : P := ctx.claim_foo`; the class carries the conclusion verbatim (degenerate by a typing argument).
+- **85 tuple-splits** — `⟨ctx.p, ctx.q⟩` for a `∧`/`∃` conclusion whose conjuncts are carried as fields.
+
+### Disposition per block (NOT mechanical — per-block judgement)
+1. **Preferred — restate to derive** (`§3b-cond` item 5): rewrite the class so its fields are the *sub-hypotheses 
+
+[... truncated; see the issue]

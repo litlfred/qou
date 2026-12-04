@@ -1,0 +1,36 @@
+---
+# qou-2tcm
+title: 'Issue #9104: Precision gates red on main: six blocking reds (q0 flip/drift, q0 refill, dps, reference-literal, value-copy)'
+status: todo
+type: task
+priority: normal
+tags:
+    - github-issue
+    - issue-mirror-2026-12-04
+created_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-04T15:51:31Z
+parent: qou-5vkl
+---
+
+Mirror of GitHub issue https://github.com/litlfred/qou/issues/9104 (no bean was named in it).
+Merged PRs that reference it: #9237, #9293, #9302.
+
+Next step: read the merged PRs against the issue. If they settle it, mark this bean
+completed and close the issue. Otherwise record what is still open here.
+
+## Issue text (copied 2026-12-04)
+
+`scripts/precision-gates.sh` exits 1 on `main` at `1d70f8f89e` (2026-11-22). Reproduced locally; the same set was already red at the #8930 merge (`a28890cc0b`) and the q0 flip back to at least `f28b8067c4` (2026-11-20).
+
+| gate | what is new | root cause |
+|---|---|---|
+| q0-anchor flip | `hadron-knot-table.witness.json` anchor=muon, q0Value=1.10997859555733… (live muon 1.109978595642…) | witness computed at the retired pre-2026-08-22 muon pin; producer never re-run (repin sweep: TypeError; #8983: non-convergent, ne20/si28 fail Frobenius) |
+| q0-value drift | same witness, −0.0769 ppb | same |
+| q0-anchor refill | 56 newly unstamped witnesses (28 leray-dss probes, qbeta/probes cluster, others) | producers landed without a q0Anchor declaration |
+| never-raises-dps | `probes/he4_multi_gap_bond/he4_multi_gap_bond_probe.py` computes at dps 15 | no `set_compute_dps()` |
+| reference-literal | 7 typed q0 literals in `probes/mn_own_identity/*` and `probes/qbeta_energy_map/*` | typed copies of `Q_MP` / `q_muon_at()` |
+| witness-value copy | 8 typed witness values (qbeta_colour_gl6 / framed_gluon / gluon_strand_words, two others) | values typed instead of read from the witness |
+
+Plan: fix each at the producer (no baseline widening, no hand-edited JSON). The hadron-knot-table witness needs an owner decision because its producer cannot currently be re-run.
+
+Work: project thread "Fix red precision gates on main", session https://claude.ai/code/session_01Qmmkt7BsFU1kJyGSrrwHB7
