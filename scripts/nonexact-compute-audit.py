@@ -127,12 +127,18 @@ def scan_python(text: str) -> dict[str, int]:
                     # counted in its own cluster, flagged by a `# measured-inverse:`
                     # comment on the line (qou-sdx8, owner card 2026-12-04).
                     if c == "rootfind" and "measured-inverse:" in lines[tok.start[0] - 1]:
-                        c = "measured_inverse"
+                        continue  # counted once per marked line below
                     out[c] = out.get(c, 0) + 1
             if "trunc" in tok.string.lower():
                 out["truncation"] = out.get("truncation", 0) + 1
         elif tok.type == tokenize.NUMBER and is_float(tok.string) and sig_digits(tok.string) >= 4:
             out["literal"] = out.get("literal", 0) + 1
+    # One per marked line, whether it calls a root finder or solves in closed form
+    # (e.g. a linear solve for a coefficient that makes a prediction equal a
+    # measured value): the target is measured either way.
+    mi = sum(1 for t in toks if t.type == tokenize.COMMENT and "measured-inverse:" in t.string)
+    if mi:
+        out["measured_inverse"] = out.get("measured_inverse", 0) + mi
     n = len(PREC.findall(text))
     if n:
         out["precision"] = n
