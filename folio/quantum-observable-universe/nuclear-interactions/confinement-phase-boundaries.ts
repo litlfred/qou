@@ -19,6 +19,7 @@ export default conjecture({
     "strict-complementarity",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: REASONABLE, UNFORMALIZABLE-NOW. On q ∈ ℝ_{>1} the zero locus of a non-zero Laurent minor is finite, so boundaries are isolated points, consistent with (1). σ_F, Ω(P) depend on the SDP, which has no Lean definition.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "status",
       date: "2026-11-21",
