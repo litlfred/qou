@@ -59,3 +59,23 @@ Prediction P5: at the class point the shell correction is negative at 28, 50, 82
 added at coefficient 1 it lowers the heavy-band (A > 40) detrended RMS below 10.31 MeV.
 Prediction P6: the bare-Dirac point does not lower it.
 If P5 holds, the result is Conditional on that class, never Derived.
+
+## Addendum 2026-12-04 (written before the run of `square_well_probe.py`)
+
+D7. The l² term may come from the radial shape rather than from a fitted D. A sharp-surface
+nucleus is the infinite spherical square well of radius R = λ̄_π A^{1/3} (the same production
+radius, no new constant). Levels e_{nl} = ħ² x_{nl}² / (2 m R²), x_{nl} the n-th zero of the
+spherical Bessel function j_l (zero of J_{l+1/2}), degeneracy 2(2l+1). Strutinsky as in D3,
+γ = 1.2 ħω(A), M = 2, with the level list recomputed per A. No D, no fitted constant.
+
+Prediction P7: the square well alone (no l·s) closes at 2, 8, 18, 20, 34, 40, 58, 68, 90, 92,
+106, 132, 138, not at 28, 50, 82, 126, so added at coefficient 1 it does not lower the heavy-band
+(A > 40) detrended RMS of 10.31 MeV. Scope (a) if it holds.
+
+D8. Square well plus the corpus spin-orbit strength C = −(q₀ − 1) on l·s, in units of ħω(A),
+i.e. e_{nlj} + C ħω(A) (l·s). C is the class premise of RadialSpinOrbitReductionHypothesis
+(Conditional); the D premise of that class is replaced by the square-well shape.
+
+Prediction P8: D8 makes 28, 50, 82, 126 shell-correction minima (δE < 0 at each) and lowers the
+heavy-band detrended RMS below 10.31 MeV. If it holds, the result is Conditional on the class's
+C premise, never Derived.
