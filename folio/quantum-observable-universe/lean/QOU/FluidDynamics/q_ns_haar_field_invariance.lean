@@ -124,7 +124,7 @@ theorem haarState_fieldPlus_zeta_pow_betaDelta (hq : ∀ n, qSqNum q n ≠ 0) (k
   have hc : jk ((((q⁻¹ : Kˣ) : K)) * ((q⁻¹ : Kˣ) : K)) (k + 1) ≠ 0 := by
     rw [jk_inv_eq, ← qSqNum_eq_jk]
     exact mul_ne_zero (pow_ne_zero _ (by simp [q.ne_zero])) (hq k)
-  have h := haarState_lap_const q hq (k + 1)
+  have h := haarState_lap_const q (fun n => (hq n).isUnit) (k + 1)
   rw [lap_apply, fieldMinus_zeta_pow, map_smul, map_smul, smul_eq_mul] at h
   exact (mul_eq_zero.1 h).resolve_left hc
 

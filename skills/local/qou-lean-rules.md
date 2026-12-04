@@ -608,7 +608,11 @@ drafting**, not as a cleanup:
    `tendsto_realise`). Do not re-prove completeness elsewhere.
 3. **Naming bridges are isolated.** Identifying a Mathlib function with a cut
    (`Real.exp x = value (expStep x)`, likewise log, π, Γ, ζ, Li_s, θ, Φ_b) goes in
-   `QOU/Transcendental/Bridges/<Function>.lean`, one file per function. Bridges are their
+   `QOU/Transcendental/Bridges/<Family>/<Function>.lean`, one file per function. The family
+   folders are `Periods/` (π, log, ζ(n), MZVs, Li_s, Catalan, volumes, KZ coefficients),
+   `Exponential/` (exp at algebraic points, e^π, θ, Bessel, γ), `Gamma/` (Γ at rationals)
+   and `Liouville/` (encoding numbers). Factorial (divided-power) denominators in a T2 tower
+   give exponential periods; harmonic denominators Σ zⁿ/nᵏ give periods. Bridges are their
    own sub-KG: only another bridge or the root imports them.
 4. **Everything else in `QOU/Transcendental/` names its one archimedean statement** in the
    module docstring, `Archimedean step: T1|T2|T3 <decl>`, and keeps nothing algebraic:
