@@ -34,10 +34,15 @@ Feasible states: 40 (same set at q0 and under the (q-1)-adic germ). By cost c:
 - P4: the ILP optimum reaches half of Z only for q >= q_dom = 1.34323759061080847..., above q0 = 1.10998.
 - P5 pass: the feasible set is the same at q0 and under the germ reading.
 
+## P6: Markov-trace weight (addendum, preregistered 4de9b75fa)
+
+Weight w_s = tr_D(word_s) (convention D, SU(2) hook-content y_λ, Σ y_λ f^λ = 1), exact at q0.
+All 40 weights are positive (0.183 to 1.062). The ILP optimum's share falls to 10.3 % (prediction < 1/2 held);
+the largest level is now cost 40 (22.7 %), then 36 (16.5 %) and 34 (14.2 %).
+
 ## Reading
 
 The ILP is exactly the crystal (q -> infinity) leading term of the q-partition function, so it
 is not wrong; but at q0 it is not the dominant term. Any claim that the ILP state is "the" state
-at q0 therefore rests on the crystal limit, not on q0. Weight 1 is the only choice made here; a
-ring weight (Markov trace ratio, quantum dimension) could change the shares and is the next probe.
+at q0 therefore rests on the crystal limit, not on q0. With the production Markov-trace weight the ILP optimum is even less dominant (10.3 %).
 No production number changes. No empirical value enters.

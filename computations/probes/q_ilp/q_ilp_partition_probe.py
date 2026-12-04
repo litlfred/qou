@@ -117,6 +117,31 @@ def main() -> int:
     # P5: same feasible set under the germ reading
     P5 = sorted(feas) == sorted(feas_germ)
 
+    # P6: Markov-trace (convention D, SU(2) hook-content) weight, exact at q0
+    from math import comb
+    def qi(m, q):
+        return (q ** m - q ** (-m)) / (q - 1 / q)
+    def ylam(lam, q):
+        v = fmpq(1)
+        for i, row in enumerate(lam):
+            for j in range(row):
+                arm = row - j - 1
+                leg = sum(1 for r in lam[i + 1:] if r > j)
+                v *= qi(2 + j - i, q) / qi(arm + leg + 1, q)
+        return v
+    fl = {lam: comb(9, len(lam) > 1 and lam[1] or 0) - (comb(9, lam[1] - 1) if len(lam) > 1 else 0)
+          for lam in B.BLOCKS}
+    raw = {lam: ylam(lam, Q0) for lam in B.BLOCKS}
+    norm = sum(raw[l] * fl[l] for l in B.BLOCKS)
+    y = {l: raw[l] / norm for l in B.BLOCKS}
+    w = {s: sum(y[l] * polys[s][i].ev(Q0) for i, l in enumerate(B.BLOCKS)) for s in feas}
+    w_pos = all(w[s] > 0 for s in feas)
+    Zw = sum((w[s] * Q0 ** (-cost[s]) for s in feas), fmpq(0))
+    share_w = sum((w[s] * Q0 ** (-cost[s]) for s in feas if cost[s] == cmin), fmpq(0)) / Zw
+    lev_w = {}
+    for s in feas:
+        lev_w[cost[s]] = lev_w.get(cost[s], fmpq(0)) + w[s] * Q0 ** (-cost[s])
+
     def f(x, d=6):
         return arb(x.p) / arb(x.q) if isinstance(x, fmpq) else x
     out = {
@@ -130,6 +155,11 @@ def main() -> int:
         "P4_q_dom": q_dom.mid().str(20) if q_dom is not None else None,
         "P4_q_dom_below_q0": P4_qdom_below_q0,
         "P5_feasible_set_same_under_germ": P5,
+        "P6_all_weights_positive": w_pos,
+        "P6_share_of_ilp_optimum_weighted": f(share_w).mid().str(12),
+        "P6_prediction_share_lt_half": share_w < fmpq(1, 2),
+        "P6_level_shares_weighted": {str(c): f(lev_w[c] / Zw).mid().str(6) for c in sorted(lev_w)},
+        "P6_weights_min_max": [f(min(w.values())).mid().str(8), f(max(w.values())).mid().str(8)],
         "Z_times_q^cmax_coeffs_desc_cost": coeffs,
         "seconds": round(time.time() - t0, 1),
     }
