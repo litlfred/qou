@@ -295,7 +295,7 @@
 
 \title{Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic}
 \author{Frederick Carl Leitner}
-\date{2026-12-04 (commit \href{https://github.com/litlfred/qou/commit/889981391fd2b3128dd3786bd6b2dfea81dc4627}{\texttt{889981391}})}
+\date{2026-12-04 (commit \href{https://github.com/litlfred/qou/commit/2be1bff2ffa3c06438ae59ee7645c0a965b81e37}{\texttt{2be1bff2f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -318,7 +318,7 @@
 \else
   {\large Frederick Carl Leitner}\\[0.4em]
 \fi
-{\large 2026-12-04 (commit \href{https://github.com/litlfred/qou/commit/889981391fd2b3128dd3786bd6b2dfea81dc4627}{\texttt{889981391}})}
+{\large 2026-12-04 (commit \href{https://github.com/litlfred/qou/commit/2be1bff2ffa3c06438ae59ee7645c0a965b81e37}{\texttt{2be1bff2f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -566,6 +566,19 @@ the \emph{first order} or \emph{weak deformation data} of $B$. We may also say t
 \begin{quote}
 \textbf{Erratum E2.6 (settled).} Since a weak deformation need not be flat, $B$ may have $\lambda$-torsion, and then $\frac1\lambda(\dots)$ is determined only up to elements $c$ with $\lambda c = 0$, whose image $q(c)$ need not vanish. For example, $B = k[[\lambda]]\oplus k$ with $\lambda$ acting by $0$ on the second summand, $A = k\times k$, $a_1 = (1,0)$, $a_2 = (0,1)$, $\iota(a_1) = (1,0)$, $\iota(a_2) = (0,1)$ satisfies the three conditions of 2.1.4, is commutative, and $0 =\allowbreak{} \lambda\cdot 0 =\allowbreak{} \lambda\cdot(0,1)$ gives the two values $0$ and $a_2$ for $\pi_\iota(a_1, a_1)$. So $\pi_\iota$ is well defined when $B$ has no $\lambda$-torsion (or, more weakly, when $\lambda c = 0$ implies $c \in \lambda B$). The weak deformations used later (\hyperref[prop:weak-deformation-family]{Proposition 6.2.9}) should be checked against this. \textbf{Settled 2026-11-29 (delegated by the author):} Definition 2.1.5 is read with the hypothesis that $B$ has no $\lambda$-torsion (or, more weakly, that $\lambda c = 0$ implies $c\in\lambda B$), so that $\pi_\iota$ is well defined. Later uses are read under the same hypothesis.
 \end{quote}
+
+\textbf{Corrected definition (this edition, errata E2.5, E2.6).} Let $B$ be a weak formal deformation of $A$ with respect to $\mathcal{A}$ (\hyperref[def:weak-deformation]{Definition 2.1.4}) such that
+
+\[
+\lambda c = 0 \implies c \in \lambda B \qquad (c\in B),
+\]
+which holds in particular when $B$ has no $\lambda$-torsion. For $a_1, a_2\in A$ the commutator $\iota(a_1)\star\iota(a_2) -\allowbreak{} \iota(a_2)\star\iota(a_1)$ lies in $\ker q = \lambda B$, since $q$ is multiplicative, $q\circ\iota = \mathrm{id}_A$ and $A$ is commutative; write it as $\lambda c$ and put
+
+\[
+\pi_\iota(a_1,a_2) := q(c).
+\]
+
+By the displayed hypothesis $q(c)$ does not depend on the choice of $c$, and $\pi_\iota$ is $k$-bilinear. The hypothesis is also necessary: first order data exists if and only if $q(c) = 0$ whenever $\lambda c = 0$. The example of erratum E2.6 has no first order data. (Lean: \texttt{Leitner2005.\allowbreak{}Thesis.\allowbreak{}exists\_\allowbreak{}is\allowbreak{}Weak\allowbreak{}Deformation\allowbreak{}Data\_\allowbreak{}iff}, \texttt{Leitner2005.\allowbreak{}Thesis.\allowbreak{}E26.\allowbreak{}not\_\allowbreak{}exists\_\allowbreak{}is\allowbreak{}Weak\allowbreak{}Deformation\allowbreak{}Data}.)
 \end{definition}
 
 \section{Deformation of $S\mathfrak{g}$}
@@ -651,6 +664,8 @@ We will obtain the integration of $\pi_<$ in the following chapter using Gröbne
 \begin{quote}
 \textbf{Erratum E2.9.} Gap: no proof is given. The standard argument: by \hyperref[lem:skewed-cohomologous]{Lemma 2.2.4}, $\pi_<\allowbreak{} = \frac{12}{\{}\ ,\ \} -\allowbreak{} \delta_\cdot\varphi$, so $f = \mathrm{id} + \lambda\varphi$ is an equivalence between the infinitesimal deformations $\cdot + \lambda\pi_<$ and $\cdot + \lambda\frac12\{\ ,\ \}$ (2.1.3.4), and transporting a deformation $\star_\lambda$ along $f$, $a\,\hat\star_\lambda\, b :=\allowbreak{} f(f^{-1}(a)\star_\lambda f^{-1}(b))$, turns an integration of either into an integration of the other. Here $f$ is invertible over $k[[\lambda]]$ because $f_0 = \mathrm{id}$.
 \end{quote}
+
+\textbf{Proof (this edition, erratum E2.9).} By \hyperref[lem:skewed-cohomologous]{Lemma 2.2.4} there is a $k$-linear $\varphi\colon S\mathfrak{g}\to\allowbreak{} S\mathfrak{g}$ with $\pi_<\allowbreak{} = \frac{12}{\{}\ ,\ \} -\allowbreak{} \delta_\cdot\varphi$. Put $f := \mathrm{id} - \lambda\varphi$; it is invertible over $k[[\lambda]]$ because $f_0 = \mathrm{id}$. If $\star_\lambda$ is a deformation (of order $n$) with $\star_1 = \pi_<$, then $a\,\hat\star_\lambda\,b :=\allowbreak{} f(f^{-1}(a)\star_\lambda f^{-1}(b))$ is associative modulo $\lambda^{n+1}$ with unit $1$, and, with $f^{-1}\equiv\allowbreak{}\mathrm{id} +\allowbreak{} \lambda\varphi$, its $\lambda$-coefficient is $\pi_<\allowbreak{}(a,b) +\allowbreak{} a\varphi(b) -\allowbreak{} \varphi(ab) +\allowbreak{} \varphi(a)b =\allowbreak{} \pi_<\allowbreak{} + \delta_\cdot\varphi =\allowbreak{} \frac{12}{\{}\ ,\ \}$ (2.1.3.4). With the sign convention of \hyperref[rem:hochschild]{Remark 2.1.3} the map is $\mathrm{id} - \lambda\varphi$; erratum E2.9 writes $\mathrm{id} + \lambda\varphi$, which is the inverse to first order and gives the same argument read in the other direction. Transporting along $f^{-1}$ gives the converse. $\square$ (Lean: \texttt{Leitner2005.\allowbreak{}Thesis.\allowbreak{}prop\_\allowbreak{}2\_\allowbreak{}2\_\allowbreak{}5} states the proposition; its proof is not yet written in Lean.)
 \end{proposition}
  \clearpage
 \chapter{Gröbner–Shirshov Bases}
@@ -708,7 +723,7 @@ for $J$ an index set, $\gamma_j\in\Gamma$, $\lambda_j\in k_0$ and $u_j, v_j\in\m
 
 \begin{theorem}[{Theorem 3.1.2}]
   \label{thm:division}
-  \blockannot[drafted]{thm:division}{}{leitner2005-formal-groups/groebner-shirshov-bases/division-theorem.md}
+  \blockannot[compiled]{thm:division}{UGB.UnitalGroebner.MainTheorem.theorem2_free}{leitner2005-formal-groups/groebner-shirshov-bases/division-theorem.md}
   \uses{def:admissible-system}
 We remark that there is a "division algorithm" \cite{leitnerpawloski2004} that holds in this setting from which we obtain the following two results.
 
@@ -728,7 +743,7 @@ The thesis gives no proof; it is the main theorem of \cite{leitnerpawloski2004}.
 
 \begin{theorem}[{Theorem 3.1.3 (Buchberger)}]
   \label{thm:buchberger-criterion}
-  \blockannot[drafted]{thm:buchberger-criterion}{}{leitner2005-formal-groups/groebner-shirshov-bases/buchberger.md}
+  \blockannot[compiled]{thm:buchberger-criterion}{Leitner2005.DistPresentation.compositionDiamond_of_unit_lc}{leitner2005-formal-groups/groebner-shirshov-bases/buchberger.md}
   \uses{def:admissible-system, thm:division}
 \textbf{Theorem 3.1.3} [Buchberger]. Assume that $A$ is free as a $k$-module and $(\mathcal{B}, <)$ an admissible system on $A$. Let $I \le A$ be a (two-sided) ideal generated by a unital set $G :=\allowbreak{} \{g_\gamma \mid \gamma\in\Gamma\}$ for some index set $\Gamma$. Then $G$ is a Gröbner–Shirshov basis for $I$ if and only if all S-polynomials for $G$ have zero remainder under the division algorithm.
 
@@ -953,6 +968,8 @@ We remark that \cite{hazewinkel1978} deals extensively with such notions, especi
 \begin{quote}
 \textbf{Erratum E4.2.} 4.1.1.5: $\mathrm{ev}\circ F(x, \mathrm{inv}(x)) =\allowbreak{} 0$ only says that $F(0,\mathrm{inv}(0)) =\allowbreak{} \mathrm{inv}(0) =\allowbreak{} 0$, which every power series without constant term satisfies. The intended condition is $F(x, \mathrm{inv}(x)) = 0$ as power series (equivalently $F(\mathrm{inv}(x), x) = 0$), which is what makes $\mathrm{inv}$ exist and be unique as stated next.
 \end{quote}
+
+\textbf{4.1.1.5 (this edition).} A formal group law $F$ has an \emph{inverse} $\mathrm{inv} =\allowbreak{} \{\mathrm{inv}_i\}_{i=1}^n$, $\mathrm{inv}_i \in k[[x]]$ without constant term, if $F(x, \mathrm{inv}(x)) = 0$ in $k[[x]]^n$. Lean: \texttt{Leitner2005.\allowbreak{}Thesis.\allowbreak{}Is\allowbreak{}Inverse}; that the printed condition holds for every $\mathrm{inv}$ without constant term is \texttt{Leitner2005.\allowbreak{}Thesis.\allowbreak{}printed\allowbreak{}Inverse\allowbreak{}Condition\_\allowbreak{}vacuous}.
 \end{definition}
 
 \begin{definition}[{Definition 4.1.2 (Formal group)}]
@@ -1466,6 +1483,25 @@ Then:
 \end{enumerate}
 
 so that $B_\lambda$ gives a weak deformation of $C_x$.
+
+\textbf{Corrected statement (this edition, errata E6.18, E2.6).} Adopt the assumptions and notations of \hyperref[prop:skew-poisson-from-group]{Proposition 6.2.5}, and let $B_\lambda := B_{\lambda,<}$ be the quotient of the free associative $k[[\lambda]]$-algebra $T_\lambda X$ (completed in $\lambda$) by the closed ideal generated by
+
+\[
+F_\eta := \eta^p - R_<(\eta),\qquad G_{\eta,\zeta,\lambda} := \eta\zeta - \zeta\eta - \lambda\,\iota_<\pi_<(\eta,\zeta) \qquad (\eta > \zeta\in X).
+\]
+
+Then:
+
+\begin{enumerate}
+  \item $B_\lambda$ is spanned over $k[[\lambda]]$ by $\{\delta^I_<\}$.
+  \item $B_\lambda/\lambda B_\lambda \cong\allowbreak{} C_x$, and $B_\lambda$ is a weak formal deformation of $C_x$ (\hyperref[def:weak-deformation]{Definition 2.1.4}) with respect to the basis $\{\delta^I_<\}$ and $\iota = \iota_<$.
+  \item If $\lambda c = 0$ implies $c\in\lambda B_\lambda$ (in particular if $B_\lambda$ has no $\lambda$-torsion), then the first order data of $B_\lambda$ is defined and equals $\pi_<$: $B_\lambda$ weakly integrates $\pi_<$.
+  \item Evaluation at $\lambda = 1$ of the uncompleted algebra $B_{\lambda}\cap k[\lambda]\langle X\rangle$ gives $\mathrm{Dist}(G)$.
+\end{enumerate}
+
+\textbf{Corrected proof (this edition).} (1) Since $\pi_<$ is filtered (\hyperref[prop:skew-poisson-from-group]{Proposition 6.2.5}), $\iota_<\pi_<(\eta,\zeta)$ has lower degree than $\eta\zeta$. Reducing a word by $G_{\eta,\zeta,\lambda}$ wherever two adjacent letters are out of order and by $F_\eta$ wherever $\eta^p$ occurs lowers it in the deg-lex order, so every word is congruent to a $k[[\lambda]]$-combination of non-decreasing words with all exponents below $p$, that is of the $\delta^I_<$. (2) Setting $\lambda = 0$ gives the relations $\eta\zeta = \zeta\eta$ and $\eta^p = R_<(\eta)$, which present $C_x$ (\hyperref[prop:commutative-model]{Proposition 6.2.2}); with (1) this gives the three conditions of Definition 2.1.4, with $q$ the reduction modulo $\lambda$ and $q\circ\iota_< = \mathrm{id}$. (3) By the corrected \hyperref[def:weak-deformation-data]{Definition 2.1.5} the hypothesis makes the first order data well defined. For generators $\eta > \zeta$ the relation $G_{\eta,\zeta,\lambda}$ gives $\eta\zeta -\allowbreak{} \zeta\eta =\allowbreak{} \lambda\,\iota_<\allowbreak{}\pi_<\allowbreak{}(\eta,\zeta)$, so the data at $(\eta,\zeta)$ is $q\iota_<\allowbreak{}\pi_<\allowbreak{}(\eta,\zeta) =\allowbreak{} \pi_<\allowbreak{}(\eta,\zeta)$. On general basis elements one argues as in \hyperref[prop:ug-first-order]{Proposition 3.2.3}, with the case $\mathrm{len}(J) = 1$ of the settlement of E3.8: moving a letter past a word produces, modulo $\lambda^2$, one term $\lambda[\ ,\ ]$ for each letter passed, and these assemble to $\pi_<$ by the bi-derivation law of Proposition 6.2.5. (4) At $\lambda = 1$ the relations are those of \hyperref[prop:dist-presentation]{Proposition 5.2.2}. $\square$
+
+\emph{Status.} The proposition is used under the hypothesis of (3); whether $B_\lambda$ has $\lambda$-torsion is not decided by the thesis. Lean formalises the definition-level statement (Lean: \texttt{Leitner2005.\allowbreak{}Thesis.\allowbreak{}exists\_\allowbreak{}is\allowbreak{}Weak\allowbreak{}Deformation\allowbreak{}Data\_\allowbreak{}iff}): first order data exists exactly under the hypothesis of (3). Proposition 6.2.9 itself is not formalised.
 \end{proposition}
 
 \begin{proof}[{Proof of Proposition 6.2.9}]
@@ -1874,7 +1910,8 @@ E7.2. \hyperref[ex:non-commutative-one-dimensional]{Examples over $\mathbb{F}_p[
 E7.3. \hyperref[p-adic-lift]{Lifting to $\mathbb{Z}_p$}: The reference "(c.f. [5, III.6.2]," has an unbalanced parenthesis; it is closed here. "if we formally adjoin … if we can now consider … such our" is garbled; the editor's reading is given above.
 
 E7.4 \emph{(settled)}. \hyperref[p-adic-lift]{Lifting to $\mathbb{Z}_p$}: The coefficient $p!$ in $F'_\eta$. Over $\mathbb{Z}_p$ the product $\delta_{x^{p^r}}^{\,p}$ in the additive basis has leading coefficient $(p^{r+1})!/((p^r)!)^p$ (compare the erratum to \hyperref[rem:multiplicative-basis-setup]{Remark 5.1.1}). By Legendre's formula this has $p$-adic valuation exactly $1$, as $p!$ has, so the two differ by a unit of $\mathbb{Z}_p$; the relation is right "of the form" stated only after that unit is absorbed into $R_\eta$. The height formula is quoted without proof and depends on the normalisation of the coordinate $x_i$; the editor has not checked it against Dieudonné III.6.2. \textbf{Settled 2026-11-29 (delegated by the author):} The unit is absorbed into $R_\eta$, so the relation holds in the form stated. The height formula is kept as a citation of Dieudonné III.6.2 and is not checked here.
- 
+
+\phantomsection\label{sec:errata-formalised}\phantomsection\label{rem:erratum-e2-6-lean}\phantomsection\label{rem:erratum-e2-7-lean}\phantomsection\label{rem:erratum-e4-2-lean}\phantomsection\label{rem:erratum-e5-9-lean}\phantomsection\label{rem:erratum-e6-8-lean}\phantomsection\label{rem:erratum-e6-28-lean}\phantomsection\label{rem:erratum-e6-29-lean}\phantomsection\label{rem:erratum-e6-30-lean} 
 \clearpage
 \chapter*{References}
 \addcontentsline{toc}{chapter}{References}

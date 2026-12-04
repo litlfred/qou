@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 45,
+  "total_pages": 47,
   "outputs": [
     {
       "slug": "introduction",
@@ -16,7 +16,7 @@
       "title": "Deformation Theory",
       "pages": [
         8,
-        10
+        11
       ],
       "path": "deformation-theory.pdf"
     },
@@ -24,8 +24,8 @@
       "slug": "groebner-shirshov-bases",
       "title": "Gr\u00f6bner\u2013Shirshov Bases",
       "pages": [
-        11,
-        15
+        12,
+        16
       ],
       "path": "groebner-shirshov-bases.pdf"
     },
@@ -33,8 +33,8 @@
       "slug": "formal-groups",
       "title": "Formal Groups",
       "pages": [
-        16,
-        21
+        17,
+        22
       ],
       "path": "formal-groups.pdf"
     },
@@ -42,8 +42,8 @@
       "slug": "commutative-approximation",
       "title": "Commutative Approximation",
       "pages": [
-        22,
-        31
+        23,
+        33
       ],
       "path": "commutative-approximation.pdf"
     },
@@ -51,8 +51,8 @@
       "slug": "concluding-remarks",
       "title": "Concluding Remarks",
       "pages": [
-        32,
-        33
+        34,
+        35
       ],
       "path": "concluding-remarks.pdf"
     },
@@ -60,8 +60,8 @@
       "slug": "errata",
       "title": "Errata",
       "pages": [
-        34,
-        33
+        36,
+        43
       ],
       "path": "errata.pdf"
     },
@@ -69,8 +69,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        34,
-        45
+        44,
+        47
       ],
       "path": "glossary.pdf"
     },

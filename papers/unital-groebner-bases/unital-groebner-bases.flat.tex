@@ -297,7 +297,7 @@
 
 \title{Unital Gröbner Bases over Arbitrary Commutative Ground Rings}
 \author{Frederick Leitner}
-\date{2026-12-04 (commit \href{https://github.com/litlfred/qou/commit/889981391fd2b3128dd3786bd6b2dfea81dc4627}{\texttt{889981391}})}
+\date{2026-12-04 (commit \href{https://github.com/litlfred/qou/commit/2be1bff2ffa3c06438ae59ee7645c0a965b81e37}{\texttt{2be1bff2f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -320,7 +320,7 @@
 \else
   {\large Frederick Leitner}\\[0.4em]
 \fi
-{\large 2026-12-04 (commit \href{https://github.com/litlfred/qou/commit/889981391fd2b3128dd3786bd6b2dfea81dc4627}{\texttt{889981391}})}
+{\large 2026-12-04 (commit \href{https://github.com/litlfred/qou/commit/2be1bff2ffa3c06438ae59ee7645c0a965b81e37}{\texttt{2be1bff2f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -377,7 +377,7 @@ will prove the following:
 
 \begin{theorem}[{Theorem 2}]
   \label{thm:ugb-main}
-  \blockannot[drafted]{thm:ugb-main}{}{unital-groebner-bases/introduction/ugb-main-theorem-statement.md}
+  \blockannot[compiled]{thm:ugb-main}{UGB.UnitalGroebner.MainTheorem.theorem2_free}{unital-groebner-bases/introduction/ugb-main-theorem-statement.md}
   \uses{def:admissible-system, def:groebner-basis, def:unital}
 Let $R$ be a commutative algebra with unity. Let $A$ be an $R$-algebra which is
 free as an $R$-module and without quasi-zeros. Let $(\mathcal{B},<)$ be an
@@ -397,9 +397,11 @@ free $R$-modules.
 is in scope and the isomorphism is one of free $R$-modules, so $R$ is written.
 (b) "Let $R$ be a commutative algebra with unity" is kept as printed; the
 standing hypothesis of §2 reads "$R$ is a commutative ring with unity". \textbf{Settled 2026-11-29 (delegated by the author):} Read as "commutative ring with unity", the standing hypothesis of §2.
+
+(c) \emph{Proposed erratum (2026-12-04, not yet settled by the author).} Read literally, "the monomials which do not occur as leading monomials of members of $\mathcal{G}$" makes (2) false: in $A = R[x]$ with $\mathcal{G} = \{x\}$ (a unital Gröbner basis of $I = (x)$), the monomial $x^2$ is not the leading monomial of any member of $\mathcal{G}$, yet $x^2 \in I$, so $I \cap \tilde{O}(\mathcal{G}) \ne 0$. The proof (\hyperref[prf:ugb-main]{Theorem 2, proof}) works with the module $\tilde{O}(I)$ of the \hyperref[def:remainder-module]{remainder module}, spanned by $\mathcal{B} \setminus \{\LM(h) \mid h \in I\}$; for a Gröbner basis with unit leading coefficients these are exactly the monomials $\beta$ with $\beta \ne \LM(u\,g\,v)$ for all $g \in \mathcal{G}$ and $u, v \in \mathcal{B}$ with $u g v \ne 0$. Read $\tilde{O}(\mathcal{G})$ as that module. Lean: \texttt{UGB.\allowbreak{}Unital\allowbreak{}Groebner.\allowbreak{}Errata.\allowbreak{}theorem2\_\allowbreak{}literal\_\allowbreak{}reading\_\allowbreak{}not\_\allowbreak{}direct} records the counterexample.
 \end{theorem}
 
-\phantomsection\label{rem:ugb-left-ideals-and-pbw}%
+\phantomsection\label{rem:erratum-ugb-theorem2-lean}\phantomsection\label{rem:ugb-left-ideals-and-pbw}%
  \clearpage
 \chapter{Unital Gröbner Bases}
 \label{chap:ugb}
@@ -456,7 +458,7 @@ We identify $\beta$ with $x^{\beta}$ to simplify notation.
 
 \begin{definition}[{Definition 3.3 (leading monomial, coefficient and term)}]
   \label{def:leading-term-data}
-  \blockannot[compiled]{def:leading-term-data}{QOU.GrobnerShirshov.ContentBlock.LeadingTermData}{unital-groebner-bases/unital-groebner-bases-chapter/leading-term-data.md}
+  \blockannot[compiled]{def:leading-term-data}{UGB.UnitalGroebner.Defs.LM}{unital-groebner-bases/unital-groebner-bases-chapter/leading-term-data.md}
   \uses{def:monomial-basis}
 Assume that $\mathcal{B}$ is well ordered by $<$. Let $f \in A$, then we may
 write $f$ uniquely as the finite sum:
@@ -489,7 +491,7 @@ is defined as:
 
 \begin{definition}[{Definition 3.4 (monomial ordering)}]
   \label{def:monomial-ordering}
-  \blockannot[compiled]{def:monomial-ordering}{UGB.GrobnerShirshov.AdmissibleOrder}{unital-groebner-bases/unital-groebner-bases-chapter/monomial-ordering.md}
+  \blockannot[compiled]{def:monomial-ordering}{UGB.UnitalGroebner.Defs.IsMonomialOrdering}{unital-groebner-bases/unital-groebner-bases-chapter/monomial-ordering.md}
   \uses{def:monomial-basis, def:leading-term-data}
 A \emph{monomial ordering} for a basis $\mathcal{B}$ of an algebra $A$ is a well
 ordering $<$ on $\mathcal{B}$ such that for $b, b', r, s \in \mathcal{B}$ we
@@ -508,7 +510,7 @@ the algebra is $A$.
 
 \begin{definition}[{Definition 3.5 (admissible system)}]
   \label{def:admissible-system}
-  \blockannot[compiled]{def:admissible-system}{UGB.GrobnerShirshov.AdmissibleOrder}{unital-groebner-bases/unital-groebner-bases-chapter/admissible-system.md}
+  \blockannot[compiled]{def:admissible-system}{UGB.UnitalGroebner.Defs.IsMonomialOrdering}{unital-groebner-bases/unital-groebner-bases-chapter/admissible-system.md}
   \uses{def:monomial-ordering}
 If $\mathcal{B}$ admits a \hyperref[def:monomial-ordering]{monomial ordering} $<$, then
 the pair $(\mathcal{B},<)$ is an \emph{admissible system}.
@@ -516,7 +518,7 @@ the pair $(\mathcal{B},<)$ is an \emph{admissible system}.
 
 \begin{definition}[{Definition 3.6 (divisibility)}]
   \label{def:divisibility}
-  \blockannot[compiled]{def:divisibility}{QOU.UnitalGroebner.Divides}{unital-groebner-bases/unital-groebner-bases-chapter/divisibility.md}
+  \blockannot[compiled]{def:divisibility}{UGB.UnitalGroebner.Defs.Divides}{unital-groebner-bases/unital-groebner-bases-chapter/divisibility.md}
   \uses{def:admissible-system, def:leading-term-data}
 If $(\mathcal{B},<)$ is an \hyperref[def:admissible-system]{admissible system}, and
 $0 \ne f \in A$, then we say that $\beta \in \mathcal{B}$ divides $f$ (and
@@ -532,7 +534,7 @@ $\lambda \in R^{\ast}$ such that:
 
 \phantomsection\label{rem:ugb-division-algorithm-meaning}\begin{definition}[{Definition 4}]
   \label{def:remainder-module}
-  \blockannot[compiled]{def:remainder-module}{UGB.GrobnerShirshov.isNormalForm}{unital-groebner-bases/unital-groebner-bases-chapter/remainder-module.md}
+  \blockannot[compiled]{def:remainder-module}{UGB.UnitalGroebner.Defs.remainderModuleTilde}{unital-groebner-bases/unital-groebner-bases-chapter/remainder-module.md}
   \uses{def:admissible-system, def:leading-term-data}
 Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which is free as
 an $R$-module and without quasi-zeros, $(\mathcal{B},<)$ an admissible system
@@ -599,7 +601,7 @@ being divided is $f_{i-1}$, as in the \textbf{else} branch, so $f_{i-1}$ is writ
 
 \begin{definition}[{Definition 5.1 (Gröbner basis)}]
   \label{def:groebner-basis}
-  \blockannot[compiled]{def:groebner-basis}{UGB.GrobnerShirshov.IsGrobnerShirshovBasis}{unital-groebner-bases/unital-groebner-bases-chapter/groebner-basis.md}
+  \blockannot[compiled]{def:groebner-basis}{UGB.UnitalGroebner.Defs.IsGroebnerBasis}{unital-groebner-bases/unital-groebner-bases-chapter/groebner-basis.md}
   \uses{def:admissible-system, def:leading-term-data}
 Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which is free as a
 $R$-module and without quasi-zeros, and let $(\mathcal{B},<)$ be an
@@ -630,7 +632,7 @@ element represented is $h$, so $\LM(h)$ is written.
 
 \begin{definition}[{Definition 5.2 (unital)}]
   \label{def:unital}
-  \blockannot[compiled]{def:unital}{QOU.UnitalGroebner.IsUnital}{unital-groebner-bases/unital-groebner-bases-chapter/unital.md}
+  \blockannot[compiled]{def:unital}{UGB.UnitalGroebner.Defs.IsUnital}{unital-groebner-bases/unital-groebner-bases-chapter/unital.md}
   \uses{def:groebner-basis, def:leading-term-data}
 We call a subset $\mathcal{G} \subseteq A$ \emph{unital} if:
 
@@ -645,7 +647,7 @@ $\alpha \cdot g_{\gamma} \cdot \beta \ne 0$
 
 \begin{definition}[{Definition 5.3 (S-polynomial)}]
   \label{def:s-polynomial}
-  \blockannot[compiled]{def:s-polynomial}{UGB.UnitalGroebner.sPolynomial}{unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial.md}
+  \blockannot[compiled]{def:s-polynomial}{UGB.UnitalGroebner.Defs.SPolyConstructible}{unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial.md}
   \uses{def:admissible-system, def:leading-term-data}
 For $f, f' \in A$ we say that an \emph{S-polynomial is constructible about $f$ and
 $f'$} if there is some $u, u', v, v' \in \mathcal{B}$,
@@ -759,7 +761,7 @@ $\lambda_{k_1} +\allowbreak{} \lambda_{k_2} c_{k_2}/c_{k_1}$; the argument that 
 not depend on this coefficient. \textbf{Settled 2026-11-29 (delegated by the author):} The coefficient is corrected to $\lambda_{k_1} +\allowbreak{} \lambda_{k_2} c_{k_2}/c_{k_1}$.
 \end{proof}
 
-\begin{proof}[{Proof of Theorem 2}]
+\phantomsection\label{rem:erratum-ugb-lemma6-lean}\begin{proof}[{Proof of Theorem 2}]
   \label{prf:ugb-main}
   \blockannot[drafted]{prf:ugb-main}{}{unital-groebner-bases/unital-groebner-bases-chapter/ugb-main-theorem-proof.md}
   \uses{thm:ugb-main, def:division-algorithm, def:remainder-module, lem:generator-choice}
@@ -849,9 +851,9 @@ the computation uses $c_1 a_1 + \cdots + c_n a_n = 0$, the coefficient of
 $\alpha$ in $f$. \textbf{Settled 2026-11-29 (delegated by the author):} The hypothesis is read as $c_1 a_1 + \cdots + c_n a_n = 0$, as the proof uses.
 \end{proof}
 
-\begin{theorem}[{Theorem 8 (Buchberger)}]
+\phantomsection\label{rem:erratum-ugb-prop7-lean}\begin{theorem}[{Theorem 8 (Buchberger)}]
   \label{thm:buchberger}
-  \blockannot[drafted]{thm:buchberger}{}{unital-groebner-bases/unital-groebner-bases-chapter/buchberger.md}
+  \blockannot[compiled]{thm:buchberger}{Leitner2005.DistPresentation.compositionDiamond_of_unit_lc}{unital-groebner-bases/unital-groebner-bases-chapter/buchberger.md}
   \uses{def:admissible-system, def:unital, def:groebner-basis, def:s-polynomial, def:division-algorithm}
 Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which is free as
 an $R$-module, $(\mathcal{B},<)$ an admissible system on $A$. Let $I \le A$ be
@@ -941,7 +943,7 @@ one is written. (d) As in the source, $g_i$ abbreviates $g_{\gamma_i}$.
 
 \begin{corollary}[{Corollary 9 (PBW)}]
   \label{cor:pbw}
-  \blockannot[drafted]{cor:pbw}{}{unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary.md}
+  \blockannot[compiled]{cor:pbw}{Leitner2005.Thesis.cor_3_2_2_pbw}{unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary.md}
   \uses{thm:ugb-main, thm:buchberger}
 Let $\mathfrak{g}$ be a Lie algebra over $R$, a commutative ring with unity,
 with Lie bracket $[\ ,\ ]_{\mathfrak{g}}$. Then:
@@ -952,8 +954,16 @@ with Lie bracket $[\ ,\ ]_{\mathfrak{g}}$. Then:
 is isomorphic as an $R$-module to $S\mathfrak{g}$, the symmetric algebra on
 $\mathfrak{g}$.
 
-\emph{Editorial note.} The source writes "lie algebra" and "lie bracket";
+\emph{Editorial notes.} (a) The source writes "lie algebra" and "lie bracket";
 capitalised.
+
+(b) \emph{Proposed erratum (2026-12-04, not yet settled by the author).} As printed
+the corollary has no hypothesis on the $R$-module $\mathfrak{g}$, and the proof
+begins by choosing a well-ordered basis of $\mathfrak{g}$. Without a basis the
+statement is false: Cohn (1963) gives a Lie algebra over a commutative ring of
+characteristic $p$ for which $\mathfrak{U}\mathfrak{g} \not\cong\allowbreak{} S\mathfrak{g}$
+\cite{cohn1963}. The proposed reading adds "which is free as an $R$-module",
+the hypothesis of [leitner2005] Corollary 3.2.2.
 \end{corollary}
 
 \begin{proof}[{Proof of Corollary 9}]
@@ -987,6 +997,12 @@ $\mathcal{G}$ is a unital Gröbner basis. The corollary follows.
 W.~Adams and P.~Loustaunau.
 \newblock {\em {An Introduction to Gr{\"o}bner Bases}}.
 \newblock American Mathematical Society, 1994.
+
+\bibitem{cohn1963}
+P.~M. Cohn.
+\newblock {A remark on the Birkhoff-Witt theorem}.
+\newblock {\em Journal of the London Mathematical Society}, s1-38(1):197--203,
+  1963.
 
 \bibitem{degraaf2000}
 Willem~A. de~Graaf.
@@ -1028,14 +1044,14 @@ Every definition in the text, alphabetically (11 entries). Each term links to it
 \par\medskip{\bfseries D}\par\nopagebreak
 \hangindent=1em\hyperref[def:monomial]{Definition 3.1 (monomial)}\dotfill\ref{def:monomial}, p.\,\pageref{def:monomial}\,\folioleanhref{UGB.GrobnerShirshov.Monomial}{$\forall$}\par
 \hangindent=1em\hyperref[def:monomial-basis]{Definition 3.2 (monomial basis)}\dotfill\ref{def:monomial-basis}, p.\,\pageref{def:monomial-basis}\,\folioleanhref{UGB.GrobnerShirshov.AlgElement}{$\forall$}\par
-\hangindent=1em\hyperref[def:leading-term-data]{Definition 3.3 (leading monomial, coefficient and term)}\dotfill\ref{def:leading-term-data}, p.\,\pageref{def:leading-term-data}\,\folioleanhref{QOU.GrobnerShirshov.ContentBlock.LeadingTermData}{$\forall$}\par
-\hangindent=1em\hyperref[def:monomial-ordering]{Definition 3.4 (monomial ordering)}\dotfill\ref{def:monomial-ordering}, p.\,\pageref{def:monomial-ordering}\,\folioleanhref{UGB.GrobnerShirshov.AdmissibleOrder}{$\forall$}\par
-\hangindent=1em\hyperref[def:admissible-system]{Definition 3.5 (admissible system)}\dotfill\ref{def:admissible-system}, p.\,\pageref{def:admissible-system}\,\folioleanhref{UGB.GrobnerShirshov.AdmissibleOrder}{$\forall$}\par
-\hangindent=1em\hyperref[def:divisibility]{Definition 3.6 (divisibility)}\dotfill\ref{def:divisibility}, p.\,\pageref{def:divisibility}\,\folioleanhref{QOU.UnitalGroebner.Divides}{$\forall$}\par
-\hangindent=1em\hyperref[def:remainder-module]{Definition 4}\dotfill\ref{def:remainder-module}, p.\,\pageref{def:remainder-module}\,\folioleanhref{UGB.GrobnerShirshov.isNormalForm}{$\forall$}\par
-\hangindent=1em\hyperref[def:groebner-basis]{Definition 5.1 (Gröbner basis)}\dotfill\ref{def:groebner-basis}, p.\,\pageref{def:groebner-basis}\,\folioleanhref{UGB.GrobnerShirshov.IsGrobnerShirshovBasis}{$\forall$}\par
-\hangindent=1em\hyperref[def:unital]{Definition 5.2 (unital)}\dotfill\ref{def:unital}, p.\,\pageref{def:unital}\,\folioleanhref{QOU.UnitalGroebner.IsUnital}{$\forall$}\par
-\hangindent=1em\hyperref[def:s-polynomial]{Definition 5.3 (S-polynomial)}\dotfill\ref{def:s-polynomial}, p.\,\pageref{def:s-polynomial}\,\folioleanhref{UGB.UnitalGroebner.sPolynomial}{$\forall$}\par
+\hangindent=1em\hyperref[def:leading-term-data]{Definition 3.3 (leading monomial, coefficient and term)}\dotfill\ref{def:leading-term-data}, p.\,\pageref{def:leading-term-data}\,\folioleanhref{UGB.UnitalGroebner.Defs.LM}{$\forall$}\par
+\hangindent=1em\hyperref[def:monomial-ordering]{Definition 3.4 (monomial ordering)}\dotfill\ref{def:monomial-ordering}, p.\,\pageref{def:monomial-ordering}\,\folioleanhref{UGB.UnitalGroebner.Defs.IsMonomialOrdering}{$\forall$}\par
+\hangindent=1em\hyperref[def:admissible-system]{Definition 3.5 (admissible system)}\dotfill\ref{def:admissible-system}, p.\,\pageref{def:admissible-system}\,\folioleanhref{UGB.UnitalGroebner.Defs.IsMonomialOrdering}{$\forall$}\par
+\hangindent=1em\hyperref[def:divisibility]{Definition 3.6 (divisibility)}\dotfill\ref{def:divisibility}, p.\,\pageref{def:divisibility}\,\folioleanhref{UGB.UnitalGroebner.Defs.Divides}{$\forall$}\par
+\hangindent=1em\hyperref[def:remainder-module]{Definition 4}\dotfill\ref{def:remainder-module}, p.\,\pageref{def:remainder-module}\,\folioleanhref{UGB.UnitalGroebner.Defs.remainderModuleTilde}{$\forall$}\par
+\hangindent=1em\hyperref[def:groebner-basis]{Definition 5.1 (Gröbner basis)}\dotfill\ref{def:groebner-basis}, p.\,\pageref{def:groebner-basis}\,\folioleanhref{UGB.UnitalGroebner.Defs.IsGroebnerBasis}{$\forall$}\par
+\hangindent=1em\hyperref[def:unital]{Definition 5.2 (unital)}\dotfill\ref{def:unital}, p.\,\pageref{def:unital}\,\folioleanhref{UGB.UnitalGroebner.Defs.IsUnital}{$\forall$}\par
+\hangindent=1em\hyperref[def:s-polynomial]{Definition 5.3 (S-polynomial)}\dotfill\ref{def:s-polynomial}, p.\,\pageref{def:s-polynomial}\,\folioleanhref{UGB.UnitalGroebner.Defs.SPolyConstructible}{$\forall$}\par
 \hangindent=1em\hyperref[def:division-algorithm]{Division algorithm}\dotfill\ref{def:division-algorithm}, p.\,\pageref{def:division-algorithm}\,\folioleanhref{UGB.GrobnerShirshov.reduce}{$\forall$}\par
 \end{multicols}
  
