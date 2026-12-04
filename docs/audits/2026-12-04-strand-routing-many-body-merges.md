@@ -81,6 +81,16 @@ Plain statements of the added theorems, with the Mathlib definitions (`sign`, `c
    at most k strands reach at most (k − 1)/k · 3A merges. k = 2 is the strand-pair budget 3A/2;
    k = 3 gives 2A; the W6 budget 3A − 1 needs cycles whose length grows with A.
 
+## Each vertex merges at most two (Lean, `QOU/Nuclear/StrandRoutingVertexBound.lean`)
+
+6. `cycleCount_le_swap_mul_add_one`: for any permutation σ and strands a, b, the number of
+   orbits of σ is at most the number of orbits of (a b)·σ plus one.
+   `card_le_cycleCount_word_add`: for a list of L vertices (aᵢ bᵢ)(bᵢ cᵢ), the number of
+   orbits of their product is at least n − 2L. So a bond word of length L merges at most 2L
+   times. Here merges is counted as n − (number of orbits), the same quantity as item 1. The
+   formal link between that orbit count and the `cycleType` count of the first file is not yet
+   in Lean.
+
 ## A = 3 check: which q0-passing words route through long cycles
 
 Probe `computations/probes/strand_routing_cycle_type/` reads the 116 words that pass reading 3
