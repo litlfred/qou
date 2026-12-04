@@ -82,7 +82,18 @@ PRs: 11303. Waiting on user: Madelung remark yes/no. _(thread to update)_
 PRs: 11271. Beans: qou-jn4w. Next: finite-thickness surface by folding layered positions with pion range. _(thread to update)_
 
 ### Close neutron–proton splitting and Q_β gap — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBBtVdcPqGYZhjoS3j4Nyuz
-PRs: 11270. Blocked on user input. _(thread to update)_
+- **Purpose:** find where the free-neutron n–p mass splitting (m_n −486 ppm) and Q_β(n) error comes from. These are one unknown, since Q_β = (m_n − m_p) − m_e.
+- **Status:**
+  - Done: the literature survey, the red team of the near hits, error isolation, and the octet-unit test (negative).
+  - Ranked unknowns: (1) the strong-cell count that survives at q=1, which needs 1.803 while the corpus gives 3/2 or 2; (2) Λ; (3) the E₀ convention; (4) the EM length; (5) self-energy ×3/2; (6) y₃, which is negligible.
+  - The 8G and G_q^sinh near hits are Selected; the chance of a look-elsewhere hit is 1–2.3 %.
+  - All four red-team honesty fixes are applied (owner card 2026-12-04).
+- **Open PRs:** qou #11270 (issue #11257). It is merged with main at head 819ef1edb. Lean passes lean-direct exit 0 with no sorry. It has been handed to the merge thread, which holds the user's word to merge.
+- **Branch:** claude/project-thread-5cx23g.
+- **Beans:** qou-10v9 (accuracy milestone; the ledger was sent to the campaign lead). Never close qou-99qc.
+- **Waiting on user:** nothing; the merge is delegated.
+- **Next step:** after the merge, attack unknown (1): derive the q=1 count of the strong n–p cell.
+- **Updated:** 2026-12-04 15:20 UTC.
 
 ### Settle g_A and V_ud comparison — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4KiuhaFnPXKhV5dggwE8wg
 PRs: 11279. Beans: qou-serz, qou-jbnv. _(thread to update)_
