@@ -2736,6 +2736,8 @@ import QOU.MassTheory.BringMaximalDegeneration
 import QOU.Transcendental.MassTheory.BringDegenerationVanishingPeriods
 import QOU.MassTheory.BringTwoAdicReduction
 import QOU.Transcendental.MassTheory.BringTwoAdicVanishingPeriods
+import QOU.MassTheory.BringS4LegendreFamily
+import QOU.Transcendental.MassTheory.BringS4FamilyVanishingPeriods
 import QOU.Transcendental.MassTheory.FormBMeasureBettiBridge
 import QOU.Transcendental.MassTheory.FormCThermalCharge
 import QOU.Transcendental.MassTheory.FormCTwoLoopStructure
