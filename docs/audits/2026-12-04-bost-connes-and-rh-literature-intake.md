@@ -81,3 +81,42 @@ each prime is a Gibbs factor whose moments are the O_q(SU(2)) Haar moments at v 
 `0101270v1.pdf` (Lewis–Zagier). `caf-with-corr.pdf` is `1404.6718v1.pdf` with corrections.
 `10.2977-prims-1145475444.pdf` is the published form of `0209324v1.pdf` (Habiro).
 `Download (2).pdf` was modified, not added, in the upload commit.
+
+## Usefulness report
+
+**Useful now (changed something).**
+- `bost-connes1995`: useful now. Relation (f) of Prop. 18 read through a character gave the
+  orthogonality that proves the polylog distribution relation for every k (#11417). That
+  discharges the named Prop `DistributionRelation` left open by #11397 (RH map step 3) and gives
+  (N^{k+1} − 1)ζ(−k) as a root-of-unity sum. It also gave `BostConnesHecke.lean` (#11424): relation
+  (f) multiplicative, Galois equivariance, and one-prime KMS moments = O_q(SU(2)) Haar moments at
+  v = q². Impact: closes one named gap and supplies RH map step 7. It gives no information on the
+  zeros, because ζ(β) enters only as the normaliser Tr(e^{−βH}).
+
+**Useful next (a concrete Lean target, not yet done).**
+- `kaneko-kurokawa-wakayama2002`: RH map step 5. The q-Bernoulli route to ζ(−k) in Q(q) is the
+  natural q-deformation of #11397's tower. Narrows a gap once formalised; sent to the RH thread.
+- `lewis-zagier2001`, `bruggeman-lewis-zagier2015`, `bruggeman-choie-diamantis2018`: RH map steps 2
+  and 6. The period-polynomial relations r|(1+S) = r|(1+U+U²) = 0 and the three-term equation at
+  integer s are algebraic and fit `QuantumModularCocycle` (#11394). Literature support now, a
+  Lean target next.
+- `garoufalidis-zagier2018-nahm`: source for the Nahm-sum side of `NahmBlochBridge.lean`.
+  Literature support for the Vol(4₁) and 5₂ work; no gap closed.
+- `manin2009-cyclotomy-f1`: reads the Habiro ring as F₁ analytic functions, matching
+  `FieldWithOneElement.ProjectiveCount`. Literature support only.
+
+**Literature support only, analytic (cannot enter a formal proof as written).**
+- `connes1999-trace-formula`, `connes-consani2020-weil-archimedean`,
+  `connes-consani-moscovici2023`, `suzuki2026-screw`: Weil positivity, which is RH map step 8 (the
+  wall). They are recorded only, and no gap moves.
+- `lax-phillips1974-scattering`, `pavlov-faddeev1972`, `mayer1991-selberg`: these make precise
+  the RH map's stated gap that ζ's zeros are scattering resonances, not eigenvalues. Recorded only.
+- `cherednik1998-qzeta`, `wakayama-yamasaki2005`: q-zeta with analytic continuation, which sits
+  behind the transcendental boundary. Recorded only.
+
+**Not useful for any open gap now.** `bettin-conrey2013` (cotangent sums, covered by Lewis–Zagier
+for our purposes), `bijaoui-et-al2020-fishburn` (torus-knot q-series congruences; no open gap
+uses them), `zagier1991-utrecht-modular-forms` (textbook notes), `manin1973-periods` (only the
+reference list was uploaded). The 9 works already in the library were not re-ingested. Nuclear
+binding, Coulomb c(A), the N-table, the mass tower, Racah, q-ILP/3D R and degree five get nothing
+from this batch.
