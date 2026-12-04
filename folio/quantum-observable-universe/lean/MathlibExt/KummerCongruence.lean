@@ -27,7 +27,9 @@ Contents (sorry-free, axiom-free; every value is computed from Mathlib's `bernou
 * `kummerCongruence_level_one`: **the first level (`e = 1`) proved for every prime `p`**, under
   the extra hypothesis `p ∤ k, k'` (from `MathlibExt.VonStaudtClausen`). The case `p ∣ k` needs
   Adams' theorem (`p^v ∣ k ⇒ p^v ∣` numerator of `B_k/k`'s Euler-corrected value) and stays
-  inside the named Prop, as do the levels `e ≥ 2`.
+  inside the named Prop. Every level `e ≥ 2` with `p ∤ k, k'` is proved in
+  `MathlibExt.KummerLevels` (`kummerCongruence_coprime`, Voronoi's congruence over the units
+  mod `p^e`).
 * Explicit instances at `p = 5` and `p = 7`, the second `5`-adic level
   (`kummer_5_2_22_mod25`), and the excluded pole class at `p = 7`, `k = 6`.
 
@@ -281,7 +283,8 @@ theorem kummer_mod_p {p : ℕ} [hp : Fact p.Prime] {k k' : ℕ} (hk2 : 2 ≤ k) 
     exact padicNorm_zetaReg_sub_le hp5 k' t hk'2 hk'e hk'd hpk' hpk
 
 /-- **`KummerCongruence p` at level `e = 1`, for every prime `p`, when `p ∤ k, k'`.** The
-remaining content of the named Prop is the levels `e ≥ 2` and the classes `p ∣ k`. -/
+levels `e ≥ 2` (with `p ∤ k, k'`) are `MathlibExt.KummerLevels.kummerCongruence_coprime`; the
+remaining content of the named Prop is the classes `p ∣ k`. -/
 theorem kummerCongruence_level_one (p : ℕ) [Fact p.Prime] :
     ∀ k k' : ℕ, 2 ≤ k → 2 ≤ k' → Even k → Even k' → ¬ (p - 1) ∣ k → ¬ p ∣ k → ¬ p ∣ k' →
       k ≡ k' [MOD (p - 1) * p ^ (1 - 1)] → CongrModPow p 1 (zetaReg p k) (zetaReg p k') := by
