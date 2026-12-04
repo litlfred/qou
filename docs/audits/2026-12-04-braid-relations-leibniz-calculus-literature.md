@@ -1,0 +1,37 @@
+# Braid relations, Leibniz calculus and Hopf–Frobenius: literature map (Dec 4 2026)
+
+Owner question (Dec 4 2026, 6:47 PM ET): *is there literature that looks at braid relations and
+Leibniz calculus, applicable to QOU, or that helps tease apart the Hopf–Frobenius aether
+structure?*
+
+Corpus check (main at 2fb517f2e): Woronowicz calculus has Lean (`QOU/Core/WoronowiczHeckeWedge`,
+`CalculusDimensionObstruction`); Larson–Sweedler is cited in `TwistedFrobeniusHopf/SweedlerFrobenius`.
+**Absent from Lean:** self-distributive/Leibniz braidings (0 files), Nichols algebras (0),
+weak Hopf algebras (0, but 322 library hits), Collins–Duncan and Duncan–Dunne (0 anywhere).
+No empirical value enters any statement below.
+
+## Proved in this PR
+
+`QOU/Core/BraidLeibniz.lean`, over any commutative ring, no `sorry`:
+
+* `shelfBraid_braid_iff`: `σ(a,b) = (b, a◁b)` satisfies the braid relation iff `◁` is right
+  self-distributive.
+* `leibnizBraid_braid_iff`: on `V = 𝟙 ⊕ L`, `σ(u⊗v) = v⊗u + 𝟙⊗[u,v]` satisfies
+  `σ₁σ₂σ₁ = σ₂σ₁σ₂` iff `[[x,y],z] = [[x,z],y] + [x,[y,z]]`, i.e. **iff `[·,z]` obeys the Leibniz
+  rule**. No antisymmetry is assumed.
+* `lie_leibnizBraided`: every Lie algebra gives such a braiding.
+
+Human statement: *the braid relation and the Leibniz rule are the same equation.*
+
+## Ranked reading list
+
+| # | Source | What it gives | QOU use | Label |
+|---|---|---|---|---|
+| 1 | Böhm–Nill–Szlachányi, *Weak Hopf algebras I*, J. Algebra 221 (1999), arXiv:math/9805116; Nill–Szlachányi, depth-2 Jones inclusions, arXiv:math/9806130; Ostrik, Transform. Groups 8 (2003), arXiv:math/0111139 | Every fusion category is Rep of a weak Hopf algebra; the counit is not multiplicative and Δ(1) ≠ 1⊗1; weak Hopf algebras are Frobenius; depth-2 steps of a Jones tower are weak Hopf | Explains why `H_n/rad` is Frobenius but not Hopf and why the trace is not a bialgebra counit (PRs 11610, 11630): the semisimple quotient at a root of unity is weak Hopf, not Hopf. The jet/Jones tower depth-2 steps are the natural place to look | Candidate |
+| 2 | Lebed, J. Algebra 391 (2013), arXiv:1204.3312; Carter–Crans–Elhamdadi–Saito, arXiv:math/0607417 | Associativity, Leibniz, self-distributivity and bialgebra compatibility each become a braid relation of one explicit σ ("braided systems") | Leibniz case proved here. Next: associativity ⟺ braid for `σ(x⊗y) = 1⊗xy`, then bialgebra vs Frobenius compatibility as two different mixed braid relations: a test that separates Hopf from Frobenius on the same algebra | Candidate (partly proved) |
+| 3 | Collins–Duncan, *Hopf–Frobenius algebras and a simpler Drinfeld double*, QPL 2019, arXiv:1905.00797 | A Hopf algebra carries Frobenius structures from its integrals; the antipode is the composite of the two Frobenius dualities; a simpler double | Direct vocabulary for "Hopf–Frobenius aether"; compare with `frobenius_antipode_unifies` and `MirrorFrobeniusFromAntipode` | Candidate |
+| 4 | Duncan–Dunne, *Interacting Frobenius algebras are Hopf*, LICS 2016, arXiv:1601.04964 | Two special commutative Frobenius algebras that form a bialgebra are automatically Hopf, antipode built from the Frobenius forms | Converse direction to #3: when does a Frobenius pair force Hopf | Candidate |
+| 5 | Majid, *Free braided differential calculus, braided binomial theorem and the braided exponential map*, J. Math. Phys. 34 (1993), arXiv:hep-th/9302076 | Braided derivations ∂ⁱ with a braided Leibniz rule; braided binomial theorem; braided factorials `[n;R]!`; braided exponential | Divided powers in braided form (matches the divided-power rule); exp only as a formal label | Candidate |
+| 6 | Bazlov, *Nichols–Woronowicz algebra model for Schubert calculus*, Adv. Math. (2006), arXiv:math/0409206; Rosso, Invent. Math. 133 (1998); Heckenberger–Schneider, *Hopf algebras and root systems* (AMS 2020) | Woronowicz's exterior algebra is the Nichols algebra; Nichols ideal = kernel of braided symmetrisers = what all braided skew-derivations kill | Extends `WoronowiczHeckeWedge` (degree 2) to all degrees algebraically | Candidate |
+
+Recommended order: 2 (finish the braided-systems test), 1, 3, 4, 6, 5.
