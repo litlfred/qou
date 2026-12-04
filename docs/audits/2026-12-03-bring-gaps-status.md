@@ -175,3 +175,19 @@ the Lefschetz formula and the fixed-point count of a branched cover with this mo
 Mathlib), `H¹ ⊗ ℂ = 2(W ⊗ sgn)` with `W ⊗ sgn` irreducible. G3 is therefore **Conditional** on the S5
 choice (G2), the existence step (`qou-gu23`) and the Lefschetz/Chevalley–Weil formula, and no longer
 reads Bring off. Bean `qou-w8es` stays open.
+
+## 2026-12-04: torus input and several-orbit case proved
+
+- `MathlibExt/VoltageTorus.lean`, `isComm_hol_of_genusLe_one`: an unbranched voltage hypermap
+  of genus ≤ 1 has commutative holonomy (peel induction; merge, handle and join cases).
+  `QOU/BringsSurface/S5TorusUnconditional.lean` gives the `TorusHolonomyAbelian` instance and
+  `s5_voltage_least_genus_four_unconditional`.
+- `QOU/BringsSurface/S5MapLeastGenus.lean`, `s5_free_hypermap_least_genus_four`: a connected
+  hypermap with a free commuting `S₅`-action, any number of dart orbits, has genus ≥ 4.
+  Proof: the voltage converse plus transport of cycle and component counts along
+  `toLiftEquiv`.
+
+All sorry-free, axioms `[propext, Classical.choice, Quot.sound]`. What stays open in bean
+`qou-gu23` is the topological step: a compact Riemann surface with a holomorphic `G`-action is
+homeomorphic to a voltage lift of a triangulation of its quotient (Mathlib has no monodromy of
+coverings). The map-first route does not need it.
