@@ -21,24 +21,6 @@ $$
 
 Here $R_{\int} \in \mathrm{End}_{\mathbf{C}}(A)$ is the curvature of the Frobenius form $\int_A \colon A \to \mathbf{1}$, $\hbar_q = 1 - q^{-1}$, and the third term pairs the state $\psi \colon \mathbf{1} \to A$ with $\mathcal{D}_\nabla\psi$ under $\int_A$. Read physically, the first is the gravity term, and its gravity reading is named choice N28 ([named choices](#sec:introduction-named-choices)); the third is the matter term. The second is of Chern--Weil type: $\mathrm{tr}(X^2)$ is a trace of curvature once the representative respects composition, and it is linear in it. A Yang--Mills term quadratic in the curvature, $F_\nabla \wedge_q \star_q F_\nabla$, does not occur in $\mathrm{tr}(\mathcal{D}_\nabla^{2})$; the first such term is $q^{-4}\,\mathrm{tr}(X^4)$ in $\mathrm{tr}(\mathcal{D}_\nabla^{4})$ ([powers of the Dirac operator](#prop:dirac-power-expansion), item 3).
 
-**Where each object lives.** Every symbol in the action is a morphism or an object of the rigid braided monoidal category $\mathbf{C}$, or a scalar in its ground ring.
-
-| Symbol | What it is | Where it lives |
-|---|---|---|
-| $\mathbf{1}$ | the monoidal unit | an object of $\mathbf{C}$ |
-| $R = \mathrm{End}_{\mathbf{C}}(\mathbf{1})$ | the ground ring (commutative) | scalars |
-| $A$ | the [Frobenius--Hopf aether](#def:frobenius-hopf-aether): an algebra with product $\mu$, unit $\eta$ and antipode $S$ | an object of $\mathbf{C}$ |
-| $q$ | the [aether parameter](#def:aether-parameter) | $R$ |
-| $\int_A$ | the Frobenius form | a morphism $A \to \mathbf{1}$ |
-| $\psi$ | the state | a morphism $\mathbf{1} \to A$ |
-| $S$ | the antipode, so $S(\psi) = S \circ \psi$ | a morphism $A \to A$ |
-| $\nabla$ | the connection | a morphism $A \to A \otimes \Omega^1(A)$, read through its representative in $\mathrm{End}_{\mathbf{C}}(A)$ |
-| $\xi$ | the [Reeb derivation](#def:categorical-reeb-derivation) $\varphi - \mathrm{id}_A$ | $\mathrm{End}_{\mathbf{C}}(A)$ |
-| $\iota_\xi\nabla$ | $\nabla$ contracted with $\xi$ | $\mathrm{End}_{\mathbf{C}}(A)$ |
-| $\mathcal{D}_\nabla$ | the [Dirac operator](#def:categorical-dirac-operator) $q^{-1}\nabla + (1-q^{-1})\,\iota_\xi\nabla$ | $\mathrm{End}_{\mathbf{C}}(A)$ |
-| $\mathcal{L}_q$ | the [Lagrangian](#def:categorical-lagrangian) $\mathcal{D}_\nabla^2 + \psi^* \otimes \mathcal{D}_\nabla\psi$, with $\psi^* = \int_A \circ \mu \circ (S(\psi) \otimes \mathrm{id}_A) \colon A \to \mathbf{1}$ | $\mathrm{End}_{\mathbf{C}}(A)$ |
-| $R_{\int}$ | the Frobenius--Ricci endomorphism, the curvature of $\int_A$ | $\mathrm{End}_{\mathbf{C}}(A)$ |
-| $\mathrm{tr}$ | the categorical trace $\mathrm{ev}_A \circ \mathrm{swap} \circ (- \otimes \mathrm{id}_{A^\vee}) \circ \mathrm{coev}_A$ | a map $\mathrm{End}_{\mathbf{C}}(A) \to R$ |
-| $\mathfrak{S}_q$ | the action | $R$ |
+Everything here lives in the rigid braided monoidal category $\mathbf{C}$. The algebra $A$ is an object of $\mathbf{C}$, and the three terms are scalars in its ground ring $R = \mathrm{End}_{\mathbf{C}}(\mathbf{1})$, where the aether parameter $q$ also lies. The Frobenius form $\int_A \colon A \to \mathbf{1}$ and the state $\psi \colon \mathbf{1} \to A$ are morphisms. The antipode $S$, the Reeb derivation $\xi$, and $\mathcal{D}_\nabla$, $\mathcal{L}_q$ and $R_{\int}$ are endomorphisms of $A$; $R_{\int}$ is the Frobenius–Ricci endomorphism, the curvature of $\int_A$. The connection $\nabla \colon A \to A \otimes \Omega^1(A)$ enters through its representative in $\mathrm{End}_{\mathbf{C}}(A)$. The categorical trace is a map $\mathrm{tr} \colon \mathrm{End}_{\mathbf{C}}(A) \to R$, so $\mathfrak{S}_q \in R$.
 
 The categorical trace factors as $\mathrm{tr} = \int_A \circ \mathrm{tr}_A$, so all three summands share the same integration. The action $\mathfrak{S}_q$ is the analogue of Hamilton's classical $S = \int L\,\mathrm{d}t$, with $\int_A$ replacing integration over spacetime and $\mathcal{L}_q$ replacing the Lagrangian density. The single scalar $\lambda$ tracks the normalization of the Frobenius form $\int_A$, corresponding to the freedom in choosing physical units.
