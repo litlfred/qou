@@ -115,3 +115,39 @@ it is a lead for a `KashaevSharpBand`-style follow-up.
   Borromean state integrals (needed to sum the per-tetrahedron jets into a link jet).
 - Optimal truncation of the divergent ħ-series (open for 4₁ too).
 - No change to q₀, any pin or any axiom.
+
+## Follow-up (Carl 18:45–18:50Z): the Whitehead closed form, h-adically and through U_q(su₂)
+
+**Exact identity? No.** `P_M` is an algebraic number in `ℚ(ζ_N)⁺` (`P_1 = 2√3`,
+`P_2 = (5 + 7√5)/2`), while `½·exp(2NG/π + π/(6N))` is not; the ratio is `1.0118` at
+`N = 3` and `1.000098` at `N = 17`. PSLQ finds no product formula in the `log 2 sin(jπ/N)`.
+So the closed form is an asymptotic expansion, not an identity.
+
+**Exact pieces (Lean, `WhiteheadSharpConstant.lean`, sorry-free).**
+- `whiteheadDen_eq_sqrt`: for `N = 2M + 1`, `∏_{j=1}^{M} 2 sin(jπ/N) = √N` (half of
+  `∏_{j=1}^{N−1} 2 sin(jπ/N) = N`, folded by `j ↦ N − j`).
+- `whiteheadTerm_eq_sqrt_mul_qbinom_sq`: `S_{M,k} = √N · [k+M choose M]_q²` at `q = e^{iπ/N}`
+  (balanced quantum integers of `U_q(su₂)`), so `P_M = √N · Σ_{k=0}^{M} [k+M choose M]_q²`.
+  At `q = 1` this is `Σ_k C(M+k, k)²`, the Apéry-type sum with no closed form.
+
+**Formal h-adic expansion** (`h = π/N`; Euler–Maclaurin on `log 2 sin` with Bernoulli
+corrections, then Laplace; sympy script in the probe folder). With `[k+M choose M]_q` the
+term-log is exactly `(2/h)[L((k+½)h + π/2 − h/2) − L((k+½)h)]` plus Bernoulli terms
+`B_{2r} h^{2r−1}/(2r)! · f^{(2r−1)}`, `f = log 2 sin`, `L′ = f`, and `−½ log N` from the exact
+half-product. The Gaussian width gives `+½ log N`, so they cancel, and
+
+    log P_M = 2NG/π − log 2 + π/(6N) + 17π³/(1440 N³) + O(N⁻⁴).
+
+The `−log 2` is `½ log 2` from the Gaussian (`Φ″(π/4) = −2`) plus `½ log 2` from the
+half-cell shift `h/2` at `3π/4` (`log 2 sin(3π/4) = ½ log 2`). Numerics agree: the residual
+after the `N⁻³` term times `N³` is `0.367` at `N = 1537` against `17π³/1440 = 0.366`.
+This is a formal derivation, not a Lean proof; the rigorous version needs the
+`KashaevCSigma`/`KashaevFullSum` machinery ported to this sum.
+
+**Link to the per-tetrahedron jets.** The `1/N` coefficient equals four times the real part
+of the per-tetrahedron `ħ¹` jet at shape `i`: with `ħ = 2πi/N`,
+`Re(4 · (−1/24) · ħ · Li₀(i)) = π/(6N)`. For 4₁ the same recipe (two tetrahedra at `ζ₆`)
+gives `9π/(36√3 N)` against the true Garoufalidis–Zagier `11π/(36√3 N)`, so there the
+interaction (vertex) terms add `2π/(36√3 N)`; at the octahedral shape they add nothing at
+this order. At `N⁻³` the bare jets give `−28π³/(1440 N³)` against `+17π³/(1440 N³)`, so the
+interaction terms enter there. Observation, not a theorem.

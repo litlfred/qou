@@ -395,6 +395,7 @@ import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeLiterature
 import QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut
 import QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLevelCut
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
 import QOU.Transcendental.MassTheory.Fig8WeightTwoPrimitive
 import QOU.Transcendental.MassTheory.Fig8PeriodConjecture
