@@ -482,3 +482,10 @@ instead of the textbook. Remaining cited steps: Chevalley–Weil, Hodge, Hopf tr
 
 ## 2026-11-28 — CS placement + quaternion conjugation (PR #9811)
 ComplexVolumeSignPlacement.lean: CS on UT blind; mirror flips readout; amphichiral CS=0. QuaternionConjugationOrientation.lean: star det -1, swaps L/R, keeps Gamma_i; L_w star flips both. Open: how S5xC2 acts on the cone (star vs L_w star) — that decides whether cone chirality = hypercharge sign.
+
+## 2026-12-04 — S5 x C2 action on the cone via 2I (PR #11335)
+Owner card "Build the action via 2I". On the H^0(B,K) cone the reflection c acts as -1
+(det +1), so it is neither conjugation nor L_w o conjugation; it commutes with every Gamma_u.
+Odd permutations reverse the cone orientation instead (det = sgn, all 120 checked).
+Scope-(a) negative: the cone chirality cannot see c. Open: the value of the sign bit; a
+cone with non-central c is not excluded. Keep this bean open.
