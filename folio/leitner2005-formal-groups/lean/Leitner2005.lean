@@ -2,6 +2,7 @@ import Leitner2005.Algebra.Lie.SkewedPoisson
 import Leitner2005.RingTheory.FormalGroup.DistPowCoeff
 import Leitner2005.RingTheory.FormalGroup.DualNumberLaws
 import Leitner2005.RingTheory.FormalGroup.StrongMultiplicativity
+import Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms
 import Leitner2005.RingTheory.GroebnerShirshov.LiePBW
 import Leitner2005.Thesis.Basic
 import Leitner2005.Thesis.DistCommutativeModel
@@ -37,7 +38,10 @@ General results:
 * `Leitner2005.Algebra.Lie.SkewedPoisson` (`PoissonAlgebra`): the skewed bracket `π_<` on `S𝔤`,
   a bi-derivation cohomologous to `½{ , }` (Prop. 2.2.3, Lemma 2.2.4);
 * `Leitner2005.RingTheory.GroebnerShirshov.LiePBW` (`GroebnerShirshov`, imports `UGB`): Jacobi
-  implies Gröbner–Shirshov, and PBW for a finite basis (Prop. 3.2.1, Cor. 3.2.2).
+  implies Gröbner–Shirshov, and PBW for a finite basis (Prop. 3.2.1, Cor. 3.2.2);
+* `Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms` (`GroebnerShirshov`, imports `UGB`):
+  over a field, `A = I ⊕ O(I)` and the leading-monomial criterion for a Gröbner basis
+  (Props. 3.1.5, 3.1.6).
 
 Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the preprint's
 `Leitner2005`, `Leitner2005.DistPresentation`):
