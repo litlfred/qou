@@ -1,5 +1,5 @@
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
-import MathlibExt.AlternatingZetaTwo
+import QOU.Transcendental.MathlibExt.AlternatingZetaTwo
 
 /-!
 # Boundary values: `cLiTwoExt = cLiTwo` on the **closed** disc
