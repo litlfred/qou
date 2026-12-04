@@ -114,3 +114,26 @@ T7 is the structural test, and Λ_cl passes it where E₀ fails.
 
 Open, not decided here: whether to adopt a θ-respecting unit (Λ_cl or another (q²−1)-pole unit)
 in place of U-1. That changes a calibration-adjacent convention, so it is the owner's call.
+
+## T10 (post-hoc Reading, unscored): the rewrite channel depends on the strand count
+
+Formed during the T7–T9 analysis, after its numbers were known, so it is a Reading and is not
+scored. Probe: `computations/qbeta/e0_hopf_strand_count_probe.py` (exact sympy, two-variable
+Ocneanu trace with h and z independent).
+
+| representative of the Hopf link | trace | h-part (rewrite channel) | h-part / trace |
+|---|---|---|---|
+| 2-braid σ₁² (minimal braid index) | h z + 1 | h z | h z/(h z + 1) |
+| ruled 3-braid σ₁σ₂σ₁ ~ σ₁²σ₂ | h z² + z | h z² | h z/(h z + 1) |
+| 4-braid, one negative stabilisation | z² + h z³ − h z − h² z² | h z³ − h z − h² z² | differs |
+
+1. The rewrite channel is not a link invariant. A positive stabilisation multiplies it by z; a
+   negative one mixes the channels. Only the fraction h z/(h z + 1) survives positive moves.
+   So h z² is forced only relative to the ruled B₃ word.
+2. With the minimal braid σ₁², the unit is m_e/(h z), and h z = q(q−1) · q(q+1)/(q²+1). The factor
+   q(q+1)/(q²+1) equals 1 at q = 1 (1.0493 at q₀, comparison only). So **m_e/(h z) agrees with E₀
+   to first order at q = 1, respects θ, and gives Q_β/m_e → −3/4 at both q = +1 and q = −1.**
+   In this reading E₀ is the θ-breaking first-order truncation of m_e/(h z): q(q+1)/(q²+1) → 1.
+
+Which representative fixes the unit (minimal braid index 2, or the ruled B₃ word) is a definition
+choice for the owner, not derived here.
