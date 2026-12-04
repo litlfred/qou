@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-27T18:40:00Z
-updated_at: 2026-12-03T14:00:00Z
+updated_at: 2026-12-04T14:34:39Z
 parent: qou-a3n3
 ---
 
@@ -134,3 +134,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Parent `qou-pa7n` -> `qou-a3n3`. The old parent `qou-pa7n` is a task; walking up (`qou-innq`, task) reaches the epic `qou-a3n3`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.
+
+2026-12-04: one-link transfer vs dissipation (PR #11301, q_ns_qlegendre_link_flux.lean, sorry-free). rho=Rc/(nu*lam_{s+2})^2 with two-sided bounds; rho infinitesimal iff u infinite (viscous), infinite iff u infinitesimal (inertial). Reading: viscous cut-off s~1/delta precedes coupling edge s~log(1/delta)/delta. Model on one link; Part A stays OPEN (no lower bound on inertial-range enstrophy).
