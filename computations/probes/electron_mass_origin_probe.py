@@ -76,6 +76,8 @@ ok &= p4
 
 # P5 reverse calibration (alpha^-1 values from ACCURACY.md section 3.3, CODATA 2022)
 AINV_MEAS = mp.mpf("137.035999177")
+# reference-literal-intentional: FormB / FormC are the model's own alpha^-1 predictions quoted from
+# ACCURACY.md section 3.3 (the subject of this reverse calibration), not CODATA reference values.
 AINV = {"FormB": mp.mpf("137.035999127"), "FormC": mp.mpf("137.035999174")}
 expect = {"FormB": mp.mpf("-0.730"), "FormC": mp.mpf("-0.044")}
 p5 = True
