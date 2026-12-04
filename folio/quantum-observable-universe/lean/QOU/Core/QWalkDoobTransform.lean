@@ -1,6 +1,7 @@
 import QOU.Core.QWalkHeatFactor
-import Mathlib.Algebra.GroupWithZero.Units.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Group
 
 /-!
 # The q-walk heat kernel is the flat walk, Doob-transformed, with mass `[2]_q − 2`
@@ -12,13 +13,16 @@ The q-walk on `ℤ` (rate `q` to the right, `q⁻¹` to the left) has generator
 
   `(L_q f)(n) = q f(n+1) + q⁻¹ f(n−1) − [2]_q f(n)`.
 
-**Doob transform (`doob_transform`).** For every `g : ℤ → F`,
+Everything is stated over a commutative ring `R` with `q` a unit (`q : Rˣ`), so `q⁻¹` and
+`q^{−n}` are the unit inverse and powers (base-ring rule §7c): no field is needed.
+
+**Doob transform (`doob_transform`).** For every `g : ℤ → R`,
 
   `L_q (q^{−n} g)(n) = q^{−n} · ( (Δg)(n) − ([2]_q − 2) g(n) )`,
 
 where `Δg(n) = g(n+1) + g(n−1) − 2g(n)` is the **flat** lattice Laplacian, with step weights
 `1, 1` and variance rate `2`. So the q-walk is the flat walk conjugated by the ground state
-`q^{−n}`, plus a constant **mass term** `[2]_q − 2 = (q − 1)²/q` (`massTerm_eq`). That mass is
+`q^{−n}`, plus a constant **mass term** `[2]_q − 2 = (q − 1)²·q⁻¹` (`massTerm_eq`). That mass is
 bar-invariant and `0` at `q = 1`. The semigroups follow: `e^{tL_q} = q^{−n} ∘ e^{−([2]_q−2)t} e^{tΔ} ∘ q^{n}`.
 
 **Consequence for the heat coefficients (prose; heat kernel asymptotics are not
@@ -46,45 +50,49 @@ set_option autoImplicit false
 
 namespace QOU.Core.QWalkDoobTransform
 
-variable {F : Type*} [Field F]
+variable {R : Type*} [CommRing R]
 
 /-- `[2]_q = q + q⁻¹`. -/
-def qTwo (q : F) : F := q + q⁻¹
+def qTwo (q : Rˣ) : R := (q : R) + ((q⁻¹ : Rˣ) : R)
 
 /-- The q-walk generator on `ℤ`. -/
-def qWalkGen (q : F) (f : ℤ → F) (n : ℤ) : F :=
-  q * f (n + 1) + q⁻¹ * f (n - 1) - qTwo q * f n
+def qWalkGen (q : Rˣ) (f : ℤ → R) (n : ℤ) : R :=
+  (q : R) * f (n + 1) + ((q⁻¹ : Rˣ) : R) * f (n - 1) - qTwo q * f n
 
 /-- The flat lattice Laplacian (weights `1, 1`). -/
-def flatLap (g : ℤ → F) (n : ℤ) : F := g (n + 1) + g (n - 1) - 2 * g n
+def flatLap (g : ℤ → R) (n : ℤ) : R := g (n + 1) + g (n - 1) - 2 * g n
 
 /-- The mass term `[2]_q − 2`. -/
-def massTerm (q : F) : F := qTwo q - 2
+def massTerm (q : Rˣ) : R := qTwo q - 2
+
+/-- `q · q⁻¹ = 1` in `R`. -/
+theorem val_mul_val_inv (q : Rˣ) : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
 
 /-- **Doob transform.** `L_q (q^{−n} g) = q^{−n} (Δg − ([2]_q − 2) g)`. -/
-theorem doob_transform (q : F) (hq : q ≠ 0) (g : ℤ → F) (n : ℤ) :
-    qWalkGen q (fun m => q ^ (-m) * g m) n =
-      q ^ (-n) * (flatLap g n - massTerm q * g n) := by
+theorem doob_transform (q : Rˣ) (g : ℤ → R) (n : ℤ) :
+    qWalkGen q (fun m => ((q ^ (-m) : Rˣ) : R) * g m) n =
+      ((q ^ (-n) : Rˣ) : R) * (flatLap g n - massTerm q * g n) := by
   unfold qWalkGen flatLap massTerm qTwo
-  simp only []
+  dsimp only
   have h1 : q ^ (-(n + 1)) = q ^ (-n) * q⁻¹ := by
-    rw [neg_add, zpow_add₀ hq, zpow_neg_one]
+    rw [neg_add, zpow_add, zpow_neg_one]
   have h2 : q ^ (-(n - 1)) = q ^ (-n) * q := by
-    rw [neg_sub, sub_eq_add_neg, add_comm, zpow_add₀ hq, zpow_one]
-  rw [h1, h2]
-  field_simp
-  ring
+    rw [neg_sub, sub_eq_add_neg, add_comm, zpow_add, zpow_one]
+  rw [h1, h2, Units.val_mul, Units.val_mul]
+  linear_combination
+    (((q ^ (-n) : Rˣ) : R) * g (n + 1) + ((q ^ (-n) : Rˣ) : R) * g (n - 1)) * val_mul_val_inv q
 
-/-- `[2]_q − 2 = (q − 1)²/q`. -/
-theorem massTerm_eq (q : F) (hq : q ≠ 0) : massTerm q = (q - 1) ^ 2 / q := by
-  unfold massTerm qTwo; field_simp; ring
+/-- `[2]_q − 2 = (q − 1)²·q⁻¹`. -/
+theorem massTerm_eq (q : Rˣ) : massTerm q = ((q : R) - 1) ^ 2 * ((q⁻¹ : Rˣ) : R) := by
+  unfold massTerm qTwo
+  linear_combination (2 - (q : R)) * val_mul_val_inv q
 
 /-- The mass vanishes at `q = 1`: there the q-walk is the flat walk. -/
-theorem massTerm_one : massTerm (1 : F) = 0 := by
+theorem massTerm_one : massTerm (1 : Rˣ) = 0 := by
   unfold massTerm qTwo; norm_num
 
 /-- The mass is bar-invariant. -/
-theorem massTerm_inv (q : F) : massTerm q⁻¹ = massTerm q := by
+theorem massTerm_inv (q : Rˣ) : massTerm q⁻¹ = massTerm q := by
   unfold massTerm qTwo; rw [inv_inv, add_comm]
 
 /-! ## Electrical-network reading
@@ -93,24 +101,26 @@ A reversible walk is an electrical network: the edge `{n, n+1}` has conductance
 `c = π(n)·(rate n → n+1)`, where `π` is the reversing measure. -/
 
 /-- The reversing measure `π(n) = q^{2n}`. -/
-def revMeasure (q : F) (n : ℤ) : F := q ^ (2 * n)
+def revMeasure (q : Rˣ) (n : ℤ) : R := ((q ^ (2 * n) : Rˣ) : R)
 
 /-- **Detailed balance.** `π(n)·q = π(n+1)·q⁻¹`: the q-walk is reversible. -/
-theorem detailed_balance (q : F) (hq : q ≠ 0) (n : ℤ) :
-    revMeasure q n * q = revMeasure q (n + 1) * q⁻¹ := by
+theorem detailed_balance (q : Rˣ) (n : ℤ) :
+    revMeasure q n * q = revMeasure q (n + 1) * ((q⁻¹ : Rˣ) : R) := by
   unfold revMeasure
-  rw [show 2 * (n + 1) = 2 * n + 2 by ring, zpow_add₀ hq]
-  field_simp
+  rw [← Units.val_mul, ← Units.val_mul]
+  congr 1
+  rw [show 2 * (n + 1) = 2 * n + 1 + 1 by ring, zpow_add_one, zpow_add_one]
+  group
 
 /-- The conductance of the edge `{n, n+1}`: `c(n) = q^{2n+1}`, a geometric ladder. -/
-def conductance (q : F) (n : ℤ) : F := revMeasure q n * q
+def conductance (q : Rˣ) (n : ℤ) : R := revMeasure q n * q
 
-theorem conductance_eq (q : F) (hq : q ≠ 0) (n : ℤ) : conductance q n = q ^ (2 * n + 1) := by
-  unfold conductance revMeasure; rw [zpow_add₀ hq, zpow_one]
+theorem conductance_eq (q : Rˣ) (n : ℤ) : conductance q n = ((q ^ (2 * n + 1) : Rˣ) : R) := by
+  unfold conductance revMeasure; rw [← Units.val_mul, zpow_add_one]
 
 /-- The ground state of the Doob transform is `√π`: `(q^n)² = π(n)`. -/
-theorem groundState_sq (q : F) (n : ℤ) : (q ^ n) ^ 2 = revMeasure q n := by
-  unfold revMeasure; rw [← zpow_natCast, ← zpow_mul]; ring_nf
+theorem groundState_sq (q : Rˣ) (n : ℤ) : ((q ^ n : Rˣ) : R) ^ 2 = revMeasure q n := by
+  unfold revMeasure; rw [← Units.val_pow_eq_pow_val, ← zpow_natCast, ← zpow_mul]; ring_nf
 
 /-! ## Comparison with the corpus q-Laplacian's three coefficients
 
@@ -118,14 +128,18 @@ The corpus `Δ_q = q⁻²Δ + q⁻¹(1−q⁻¹)·[cross] + (1−q⁻¹)²Δ_ξ`
 `q⁻² t` so that its diffusion term is `q⁻²Δ`. Its drift and mass coefficients are then: -/
 
 /-- Drift on the `q⁻²` clock: `q⁻²(q − q⁻¹) = q⁻¹(1 − q⁻¹)·(1 + q⁻¹)`. -/
-theorem drift_on_corpus_clock (q : F) (hq : q ≠ 0) :
-    q⁻¹ ^ 2 * (q - q⁻¹) = q⁻¹ * (1 - q⁻¹) * (1 + q⁻¹) := by
-  field_simp; ring
+theorem drift_on_corpus_clock (q : Rˣ) :
+    ((q⁻¹ : Rˣ) : R) ^ 2 * ((q : R) - ((q⁻¹ : Rˣ) : R)) =
+      ((q⁻¹ : Rˣ) : R) * (1 - ((q⁻¹ : Rˣ) : R)) * (1 + ((q⁻¹ : Rˣ) : R)) := by
+  linear_combination ((q⁻¹ : Rˣ) : R) * val_mul_val_inv q
 
 /-- Mass on the `q⁻²` clock: `q⁻²·massTerm = q⁻¹(1 − q⁻¹)²`. -/
-theorem mass_on_corpus_clock (q : F) (hq : q ≠ 0) :
-    q⁻¹ ^ 2 * massTerm q = q⁻¹ * (1 - q⁻¹) ^ 2 := by
-  rw [massTerm_eq q hq]; field_simp
+theorem mass_on_corpus_clock (q : Rˣ) :
+    ((q⁻¹ : Rˣ) : R) ^ 2 * massTerm q = ((q⁻¹ : Rˣ) : R) * (1 - ((q⁻¹ : Rˣ) : R)) ^ 2 := by
+  rw [massTerm_eq]
+  linear_combination
+    (((q⁻¹ : Rˣ) : R) + (q : R) * ((q⁻¹ : Rˣ) : R) ^ 2 - 2 * ((q⁻¹ : Rˣ) : R) ^ 2) *
+      val_mul_val_inv q
 
 /-! ## The corpus Reeb-holonomy Laplacian is the q-walk symbol
 
@@ -136,29 +150,35 @@ On a JM weight vector `H_k` acts by `z = q^{2c}`, and the walk symbol there is t
 content factor. -/
 
 /-- The symbol of the q-walk generator: `q z + q⁻¹ z⁻¹ − [2]_q`. -/
-def walkSymbol (q z : F) : F := q * z + q⁻¹ * z⁻¹ - qTwo q
+def walkSymbol (q z : Rˣ) : R :=
+  (q : R) * z + ((q⁻¹ : Rˣ) : R) * ((z⁻¹ : Rˣ) : R) - qTwo q
 
 /-- The symbol is the generator on the character `n ↦ zⁿ`. -/
-theorem qWalkGen_character (q z : F) (hz : z ≠ 0) (n : ℤ) :
-    qWalkGen q (fun m => z ^ m) n = walkSymbol q z * z ^ n := by
+theorem qWalkGen_character (q z : Rˣ) (n : ℤ) :
+    qWalkGen q (fun m => ((z ^ m : Rˣ) : R)) n = walkSymbol q z * ((z ^ n : Rˣ) : R) := by
   unfold qWalkGen walkSymbol
-  simp only []
-  rw [zpow_add₀ hz, zpow_sub₀ hz, zpow_one]
-  field_simp
+  dsimp only
+  rw [zpow_add_one, zpow_sub_one, Units.val_mul, Units.val_mul]
+  ring
 
 /-- **Walk symbol at a JM eigenvalue = corpus content factor.**
 `walkSymbol q (q^{2c}) = (q^c − q^{−c})(q^{c+1} − q^{−c−1})`. -/
-theorem walkSymbol_jm (q : F) (hq : q ≠ 0) (c : ℤ) :
-    walkSymbol q (q ^ (2 * c)) = (q ^ c - q ^ (-c)) * (q ^ (c + 1) - q ^ (-(c + 1))) := by
+theorem walkSymbol_jm (q : Rˣ) (c : ℤ) :
+    walkSymbol q (q ^ (2 * c)) =
+      (((q ^ c : Rˣ) : R) - ((q ^ (-c) : Rˣ) : R)) *
+        (((q ^ (c + 1) : Rˣ) : R) - ((q ^ (-(c + 1)) : Rˣ) : R)) := by
   unfold walkSymbol qTwo
-  have e1 : q ^ (2 * c) = q ^ c * q ^ c := by rw [two_mul, zpow_add₀ hq]
-  have e2 : q ^ (c + 1) = q ^ c * q := by rw [zpow_add₀ hq, zpow_one]
-  have e3 : q ^ (-c) = (q ^ c)⁻¹ := zpow_neg q c
-  have e4 : q ^ (-(c + 1)) = (q ^ c)⁻¹ * q⁻¹ := by
-    rw [zpow_neg, e2, mul_inv]
-  have hc : q ^ c ≠ 0 := zpow_ne_zero c hq
-  rw [e1, e2, e3, e4]
-  field_simp
+  have e : ∀ a b : Rˣ, (a : R) * (b : R) = ((a * b : Rˣ) : R) := fun a b => (Units.val_mul a b).symm
+  simp only [sub_mul, mul_sub, e]
+  have k1 : q * q ^ (2 * c) = q ^ c * q ^ (c + 1) := by
+    rw [← zpow_one_add, ← zpow_add]; congr 1; ring
+  have k2 : q⁻¹ * (q ^ (2 * c))⁻¹ = q ^ (-c) * q ^ (-(c + 1)) := by
+    rw [← zpow_neg, ← zpow_neg_one, ← zpow_add, ← zpow_add]; congr 1; ring
+  have k3 : q ^ c * q ^ (-(c + 1)) = q⁻¹ := by
+    rw [← zpow_add, ← zpow_neg_one]; congr 1; ring
+  have k4 : q ^ (-c) * q ^ (c + 1) = q := by
+    rw [← zpow_add]; rw [show -c + (c + 1) = 1 by ring, zpow_one]
+  rw [k1, k2, k3, k4]
   ring
 
 end QOU.Core.QWalkDoobTransform

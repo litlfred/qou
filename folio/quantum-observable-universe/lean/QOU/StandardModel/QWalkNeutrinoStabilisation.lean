@@ -22,6 +22,10 @@ that is the drift of the `q`-weighted walk (`QWalkHeatFactor.firstMoment`):
 
 The mirror `σ₁ ↔ σ₁⁻¹` (`stabMirror`) exchanges the two, and `q ↦ q⁻¹` flips the drift
 (`QWalkHeatFactor.firstMoment_inv`). No measured value enters.
+
+Stated over a commutative ring with `q` a unit and `q² + 1 = u` a unit (base-ring rule §7c),
+so `z_D = q³·u⁻¹`; over a field this is `q ≠ 0`, `q² + 1 ≠ 0`. The difference holds for every
+`z`, not only `z_D`: `τ_M(σ₁) = z` and `τ_M(σ₁⁻¹) = z − (q − q⁻¹)`.
 -/
 
 set_option autoImplicit false
@@ -29,29 +33,34 @@ set_option autoImplicit false
 namespace QOU.StandardModel.QWalkNeutrinoStabilisation
 
 open QOU.Core.QWalkHeatFactor
+open QOU.StandardModel.NeutrinoUnknotSweedlerLift (stabMarkovTrace stabPos stabNeg)
 
-variable {F : Type*} [Field F]
+variable {R : Type*} [CommRing R]
 
-/-- **Preference = framed-stabilisation difference.** -/
-theorem firstMoment_eq_stab_diff {q : F} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    firstMoment (Units.mk0 q hq) =
-      QOU.StandardModel.NeutrinoUnknotSweedlerLift.stabMarkovTrace (q - q⁻¹)
-          (q ^ 3 / (q ^ 2 + 1)) QOU.StandardModel.NeutrinoUnknotSweedlerLift.stabPos -
-        QOU.StandardModel.NeutrinoUnknotSweedlerLift.stabMarkovTrace (q - q⁻¹)
-          (q ^ 3 / (q ^ 2 + 1)) QOU.StandardModel.NeutrinoUnknotSweedlerLift.stabNeg := by
-  rw [(QOU.StandardModel.NeutrinoUnknotSweedlerLift.stab_markov_diff_and_ratio hq hq2).2.2.1,
-    firstMoment_eq]
-  simp
+/-- **Preference = framed-stabilisation difference**, at every Markov parameter `z` (in
+particular the corpus `z_D = q³/(q² + 1)`). -/
+theorem firstMoment_eq_stab_diff (q : Rˣ) (z : R) :
+    firstMoment q =
+      stabMarkovTrace ((q : R) - ((q⁻¹ : Rˣ) : R)) z stabPos -
+        stabMarkovTrace ((q : R) - ((q⁻¹ : Rˣ) : R)) z stabNeg := by
+  rw [firstMoment_eq]
+  simp only [stabMarkovTrace, QOU.StandardModel.NeutrinoUnknotSweedlerLift.stabToHecke2, stabPos,
+    stabNeg]
+  ring
 
-/-- The sum of the two framed stabilisations under the corpus Markov trace. -/
-theorem stab_sum_eq {q : F} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    QOU.StandardModel.NeutrinoUnknotSweedlerLift.stabMarkovTrace (q - q⁻¹)
-          (q ^ 3 / (q ^ 2 + 1)) QOU.StandardModel.NeutrinoUnknotSweedlerLift.stabPos +
-        QOU.StandardModel.NeutrinoUnknotSweedlerLift.stabMarkovTrace (q - q⁻¹)
-          (q ^ 3 / (q ^ 2 + 1)) QOU.StandardModel.NeutrinoUnknotSweedlerLift.stabNeg =
-      (q ^ 4 + 1) / (q * (q ^ 2 + 1)) := by
-  rw [(QOU.StandardModel.NeutrinoUnknotSweedlerLift.stab_markov_diff_and_ratio hq hq2).1,
-    (QOU.StandardModel.NeutrinoUnknotSweedlerLift.stab_markov_diff_and_ratio hq hq2).2.1]
-  field_simp
+/-- The sum of the two framed stabilisations under the corpus Markov trace,
+`z_D = q³·(q² + 1)⁻¹`: it is `(q⁴ + 1)·q⁻¹·(q² + 1)⁻¹`. -/
+theorem stab_sum_eq (q u : Rˣ) (hu : (u : R) = (q : R) ^ 2 + 1) :
+    stabMarkovTrace ((q : R) - ((q⁻¹ : Rˣ) : R)) ((q : R) ^ 3 * ((u⁻¹ : Rˣ) : R)) stabPos +
+        stabMarkovTrace ((q : R) - ((q⁻¹ : Rˣ) : R)) ((q : R) ^ 3 * ((u⁻¹ : Rˣ) : R)) stabNeg =
+      ((q : R) ^ 4 + 1) * ((q⁻¹ : Rˣ) : R) * ((u⁻¹ : Rˣ) : R) := by
+  simp only [stabMarkovTrace, QOU.StandardModel.NeutrinoUnknotSweedlerLift.stabToHecke2, stabPos,
+    stabNeg]
+  have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  have hu' : (u : R) * ((u⁻¹ : Rˣ) : R) = 1 := u.mul_inv
+  linear_combination
+    ((q : R) - 2 * (q : R) ^ 3 * ((u⁻¹ : Rˣ) : R)) * hq +
+      ((q⁻¹ : Rˣ) : R) * ((q : R) ^ 2 - 1) * hu' -
+      ((u⁻¹ : Rˣ) : R) * ((q⁻¹ : Rˣ) : R) * ((q : R) ^ 2 - 1) * hu
 
 end QOU.StandardModel.QWalkNeutrinoStabilisation

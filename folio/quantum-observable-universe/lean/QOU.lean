@@ -2720,6 +2720,7 @@ import QOU.Transcendental.MassTheory.BlochDefectExactJet
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
 import QOU.Core.HeatKernelDividedPower
 import QOU.Transcendental.Core.GeometricSeriesLocatedCut
+import QOU.Transcendental.Core.InvSquareRateLocatedCut
 import QOU.Transcendental.MassTheory.BernoulliInvExpSeries
 import QOU.Transcendental.MassTheory.BlochDefectJetAssembly
 import QOU.Transcendental.MassTheory.GaussMassLatticeTheta
@@ -2742,4 +2743,5 @@ import QOU.Transcendental.MassTheory.FormBMeasureBettiBridge
 import QOU.Transcendental.MassTheory.FormCThermalCharge
 import QOU.Transcendental.MassTheory.FormCTwoLoopStructure
 import QOU.Transcendental.MassTheory.FormCMellinOrder
+import QOU.Transcendental.MassTheory.FormCQWalkLocatedCuts
 import QOU.Transcendental.MassTheory.FormCTwoLoopNormalisation

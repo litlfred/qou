@@ -33,12 +33,13 @@ open QOU.MassTheory.PerLoopMeasureBettiRoute
 /-- **The measure fields force the Betti value.** -/
 theorem measureFields_force_betti (μ₁ a₀ : ℝ) [GermPeriodShare μ₁ a₀]
     [HeatKernelLeadingCoeff a₀] : μ₁ = bettiMeasure π := by
-  rw [perLoop_eq_inv_eight_pi μ₁ a₀, bettiMeasure_eq]
+  rw [perLoop_eq_inv_eight_pi μ₁ a₀, bettiMeasure_eq, Ring.inverse_eq_inv, one_div]
 
 /-- **The share equation holds for (Betti, flat Clause A)**, as arithmetic. -/
 theorem betti_share_equation :
     (channelCount : ℝ) * bettiMeasure π = HeatKernelLeadingCoeffGaussian.flatLeadingCoeff := by
-  rw [channelCount_eq_two, bettiMeasure_eq, HeatKernelLeadingCoeffGaussian.flatLeadingCoeff,
+  rw [channelCount_eq_two, bettiMeasure_eq, Ring.inverse_eq_inv,
+    HeatKernelLeadingCoeffGaussian.flatLeadingCoeff,
     HeatKernelLeadingCoeffGaussian.leadingCoeff_eq 1 one_pos]
   have : π ≠ 0 := pi_ne_zero
   field_simp

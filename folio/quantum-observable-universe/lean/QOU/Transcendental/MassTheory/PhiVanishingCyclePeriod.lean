@@ -121,7 +121,8 @@ theorem norm_vanishingPeriodSum (g : ℕ) :
 /-- **The Betti `μ₁` is the inverse total vanishing period** (`g = 4`, Bring). -/
 theorem bettiMeasure_eq_inv_vanishingPeriod :
     bettiMeasure (π : ℝ) = 1 / ‖vanishingPeriodSum 4‖ := by
-  rw [bettiMeasure_eq, norm_vanishingPeriodSum, QOU.Archimedean.firstBettiP]
+  rw [bettiMeasure_eq, Ring.inverse_eq_inv, ← one_div, norm_vanishingPeriodSum,
+    QOU.Archimedean.firstBettiP]
   push_cast; ring_nf
 
 /-- Algebraic core: for a nonzero period `P`, `2/(g P) = t/(P R)` iff `g = 2R/t`. -/
