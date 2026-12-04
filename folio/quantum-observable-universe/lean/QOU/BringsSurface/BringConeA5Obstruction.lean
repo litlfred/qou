@@ -161,7 +161,10 @@ Take the basepoint of the unit fibre at a vertex of the 4-simplex, the direction
 `{x₅ = 0, x₁ + x₂ + x₃ + x₄ = 0}` (the pure quaternions, once the basepoint is the identity) by
 permuting `x₁, …, x₄`: the tetrahedral group `T_d`. The vertex direction `(3, −1, −1, −1)` and its
 negative `(−3, 1, 1, 1)` are not related by any element of `S₄`, odd ones included. So the two
-chirality choices `u` and `−u` are **not** equivalent under Bring's basepoint stabilizer. -/
+chirality choices `u` and `−u` are **not** equivalent under Bring's basepoint stabilizer. This is a
+labelling, not a prediction: the scalar `−1` commutes with `S₅`, moves the basepoint to the
+antivertex `−v`, and swaps the vertex and face orbits. The chirality bit therefore equals the choice
+of basepoint orbit, simplex or dual simplex (audit 2026-12-04, Addendum 3). -/
 
 /-- The tetrahedral vertex direction in the tangent space. -/
 def vtx : Fin 4 → ℤ := ![3, -1, -1, -1]
