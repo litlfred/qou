@@ -145,9 +145,20 @@ This is a formal derivation, not a Lean proof; the rigorous version needs the
 `KashaevCSigma`/`KashaevFullSum` machinery ported to this sum.
 
 **Link to the per-tetrahedron jets.** The `1/N` coefficient equals four times the real part
-of the per-tetrahedron `ħ¹` jet at shape `i`: with `ħ = 2πi/N`,
-`Re(4 · (−1/24) · ħ · Li₀(i)) = π/(6N)`. For 4₁ the same recipe (two tetrahedra at `ζ₆`)
-gives `9π/(36√3 N)` against the true Garoufalidis–Zagier `11π/(36√3 N)`, so there the
-interaction (vertex) terms add `2π/(36√3 N)`; at the octahedral shape they add nothing at
-this order. At `N⁻³` the bare jets give `−28π³/(1440 N³)` against `+17π³/(1440 N³)`, so the
-interaction terms enter there. Observation, not a theorem.
+of the per-tetrahedron Faddeev `ħ¹` jet at shape `i`: with `ħ = 2πi/N`,
+`Re(4 · (−1/24) · ħ · Li₀(i)) = π/(6N)`. For 4₁ the same count (two tetrahedra at `ζ₆`)
+gives `9π/(36√3 N)` against the true Garoufalidis–Zagier `11π/(36√3 N)`. At `N⁻³` the bare
+octahedral count gives `−28π³/(1440 N³)` against `+17π³/(1440 N³)`. So the `1/N` match is
+an observation, not a decomposition: inside the q-binomial sum the same `h/6` arises as
+`−h/12` from the peak term (the Bernoulli `B₂` jets of the dilogarithm factors at
+`z = e^{2ix}`, `x = π/4, 3π/4`, i.e. `z = ±i`, plus the half-cell shift) and `+h/4` from the
+Gaussian (Wick) sum around it (`decomp.py`).
+
+**Glued jets in the q-binomial picture.** `log S_{M,k} = 2 log|(q;q)_{k+M}| − 2 log|(q;q)_k|
+− log|(q;q)_M|` at `q = e^{2πi/N}`. At the saddle the three Pochhammer endpoints sit at
+`q^{k+M} = −i`, `q^k = i` and `q^M = −1`. The `−1` factor is exact (`√N`, no volume), and the
+`±i` factors carry the octahedral dilogarithm, each with its Bernoulli jet
+`−Re[B_{2r}/(2r)! · ħ^{2r−1} · Li_{2−2r}(z)]` (Euler–Maclaurin at integer points; `f = log 2 sin`,
+`f^{(2r−1)}(x) = −Re[(2i)^{2r−1} Li_{2−2r}(e^{2ix})]`). So the link jet is: these endpoint
+jets at `z = ±i` (closed forms in `ℚ(i)` from `OctahedralShapeDilogJet`), plus the
+Gaussian moments of the Laplace sum. Both are exact rationals times powers of `π/N`.
