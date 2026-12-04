@@ -30,7 +30,7 @@ Nothing here is transcendental. The two instances live in
 `QOU.Transcendental.Zeta.GammaGaussSpectralDual` (Euler's `Γ` and `B`).
 -/
 
-namespace QOU.Infra.BetaSystem
+namespace BetaSystem
 
 open Finset
 
@@ -82,7 +82,7 @@ theorem fract_mul_ne_zero {N : ℕ} (hN : 0 < N) {r t : ℤ} (hr : ¬ (N : ℤ) 
   have hNq : (N : ℚ) ≠ 0 := by exact_mod_cast hN.ne'
   have : (t * r : ℤ) = (N : ℤ) * z := by
     have h1 : (t : ℚ) * ((r : ℚ) / N) = z := by simpa using hz
-    field_simp at h1
+    rw [mul_div_assoc', div_eq_iff hNq] at h1
     exact_mod_cast (by linarith : ((t : ℚ) * r) = N * z)
   have hdvd : (N : ℤ) ∣ t * r := ⟨z, this⟩
   exact hr (ht.symm.dvd_of_dvd_mul_left hdvd)
@@ -106,4 +106,4 @@ theorem isBalanced_reflection {N : ℕ} (hN : 0 < N) {r : ℤ} (hr : ¬ (N : ℤ
   intro t ht
   rw [weight_reflection hN hr ht, weight_reflection hN hr isCoprime_one_left]
 
-end QOU.Infra.BetaSystem
+end BetaSystem

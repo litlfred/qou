@@ -16,7 +16,7 @@ T2 `QOU.Transcendental.Zeta.GammaGaussSpectralDual.deligneKoblitzOgusAt_reflecti
 For a level `N`, the Fermat curve `x^N + y^N = 1` carries, for each exponent vector, a motive
 whose period over `ℂ` is a Beta / `Γ` monomial at rationals with denominator `N`, and whose
 Frobenius eigenvalue at a prime `p ≡ 1 (mod N)` is the matching Jacobi / Gauss monomial
-(Weil 1952). A monomial is recorded by `m : ℚ →₀ ℤ` (`MathlibExt.BetaSystem.Monomial`); its
+(Weil 1952). A monomial is recorded by `m : ℚ →₀ ℤ` (`BetaSystem.Monomial`); its
 *weight* `w_m(t) = Σ_a m(a) ⟨t a⟩` is the Hodge type on the period side and the Stickelberger
 exponent on the spectral side.
 
@@ -32,7 +32,7 @@ exponent on the spectral side.
   power of `π`, then `m` is balanced. This follows from Rohrlich's conjecture (every
   multiplicative relation among `Γ` values at rationals, `π` and algebraic numbers comes from the
   standard relations) because the standard relations are balanced (Koblitz–Ogus); the
-  reflection case is `MathlibExt.BetaSystem.isBalanced_reflection`. Here it is the named
+  reflection case is `BetaSystem.isBalanced_reflection`. Here it is the named
   conjecture `RohrlichBalancedForm`, with no instance.
 
 So in dual form Rohrlich–Lang reads: *a `Γ` monomial is a period of Tate type exactly when the
@@ -40,8 +40,8 @@ matching Gauss monomial is a Frobenius eigenvalue of Tate type.* The spectral ha
 theorem; the period half is the conjecture.
 
 The shared algebra is proved on both sides: `gamma_pow_eq_prod_beta` here and
-`MathlibExt.GaussSumSpectralDual.gauss_pow_eq_prod_jacobi` are both instances of
-`MathlibExt.BetaSystem.pow_eq_prod_mul`.
+`GaussSumSpectralDual.gauss_pow_eq_prod_jacobi` are both instances of
+`BetaSystem.pow_eq_prod_mul`.
 
 The multiplication relations are the named `HasseDavenportProduct` (spectral side, a theorem of
 Hasse–Davenport 1934, not yet in Mathlib); the `Γ` side is Gauss's multiplication formula.
@@ -49,7 +49,7 @@ Hasse–Davenport 1934, not yet in Mathlib); the `Γ` side is Gauss's multiplica
 
 namespace QOU.Transcendental.Zeta.GammaGaussSpectralDual
 
-open QOU.Infra.BetaSystem Complex
+open BetaSystem Complex
 
 /-! ## The Beta law and its telescoping on the period side -/
 

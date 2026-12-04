@@ -31,9 +31,9 @@ distribution). The Hasse–Davenport product formula is not proved here; it is t
 Sorry-free; finite fields and commutative domains only.
 -/
 
-namespace QOU.Infra.GaussSumSpectralDual
+namespace GaussSumSpectralDual
 
-open QOU.Infra.BetaSystem
+open BetaSystem
 
 section Beta
 
@@ -78,4 +78,4 @@ theorem jacobi_reflection {χ : MulChar F R} (hχ : χ ≠ 1) : jacobiSum χ χ�
 
 end Reflection
 
-end QOU.Infra.GaussSumSpectralDual
+end GaussSumSpectralDual
