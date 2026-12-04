@@ -1,7 +1,9 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Ring.Units
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -15,12 +17,12 @@ weights of the blocks that occur are nonnegative (Jones 1983; Goodman–de la Ha
 §2.8; Wenzl 1987). This is the finite-level positivity that the RH remark
 `rem:rh-fibre-functor-polarisation` compares with Weil positivity.
 
-This file proves, over an ordered field and with no analysis:
+This file proves, over an ordered commutative ring and with no analysis:
 
 * `tlWeight_ge`: for `δ ≥ 2` every weight satisfies `d_k ≥ k + 1`, so all are positive (the
   generic regime, `q > 0` real);
 * `TL₂`, the algebra spanned by `1` and `e` with `e² = δ e`, its Markov trace
-  `tr(1) = 1`, `tr(e) = 1/δ`, and `tl2_trace_pos_iff`: for `δ > 0` the trace is positive,
+  `tr(1) = 1`, `tr(e) = δ⁻¹` (for `δ` a unit), and `tl2_trace_pos_iff`: for `δ > 0` a unit, the trace is positive,
   `tr(x x) ≥ 0` for all real `x` (here `e* = e`), **iff** `δ ≥ 1`, that is iff `d₂ = δ² - 1 ≥ 0`;
 * `tl2_trace_degenerate`: at `δ = 1` (`q = e^{iπ/3}`, `d₂ = 0`) the element `1 - e` has
   `tr((1 - e)²) = 0`: the first negligible element of the tower appears exactly when the
@@ -33,15 +35,16 @@ The values at roots of unity, `δ = 2 cos(π/m)`, are archimedean and live in
 The general block decomposition of the Markov trace on `TL_n` is cited (Jones 1983,
 Goodman–de la Harpe–Jones 1989), not reproved here.
 
-Base ring (§7c): `[Field R] [LinearOrder R] [IsStrictOrderedRing R]` (positivity needs an
-order). No `ℝ`.
+Base ring (§7c): `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (positivity needs an
+order); `δ⁻¹` is `Ring.inverse δ` with `δ` a unit where the trace needs it. Over an ordered
+field every `δ > 0` is a unit, so the statements are the field ones. No `ℝ`.
 -/
 
-namespace QOU.Infra.JonesPositivity
+namespace TemperleyLieb.JonesPositivity
 
 set_option linter.unusedSectionVars false
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- The Jones–Wenzl weights `d_k(δ)`: `d₀ = 1`, `d₁ = δ`, `d_{k+2} = δ d_{k+1} - d_k`. -/
 def tlWeight (δ : R) : ℕ → R
@@ -102,52 +105,57 @@ namespace TL2
 /-- Multiplication in `TL₂`: `e² = δ e`. -/
 def mul (δ : R) (x y : TL2 R) : TL2 R := ⟨x.a * y.a, x.a * y.b + x.b * y.a + δ * x.b * y.b⟩
 
-/-- The Markov trace: `tr(1) = 1`, `tr(e) = 1/δ`. -/
-def tr (δ : R) (x : TL2 R) : R := x.a + x.b / δ
+/-- The Markov trace: `tr(1) = 1`, `tr(e) = δ⁻¹` (`Ring.inverse δ`; for `δ` a unit this is
+the inverse). -/
+noncomputable def tr (δ : R) (x : TL2 R) : R := x.a + x.b * Ring.inverse δ
 
 /-- The trace satisfies the Markov property `tr(e) = tr(1)/δ` and is a trace on `TL₂`
 (which is commutative). -/
 lemma tr_mul_comm (δ : R) (x y : TL2 R) : tr δ (mul δ x y) = tr δ (mul δ y x) := by
   simp only [tr, mul]; ring
 
-/-- `tr(x x) = a² + 2ab/δ + b²` (using `tr(e²) = δ tr(e) = 1`). -/
-lemma tr_mul_self (δ : R) (hδ : δ ≠ 0) (x : TL2 R) :
-    tr δ (mul δ x x) = x.a ^ 2 + 2 * x.a * x.b / δ + x.b ^ 2 := by
-  simp only [tr, mul]; field_simp; ring
+/-- `tr(x x) = a² + 2ab δ⁻¹ + b²` (using `tr(e²) = δ tr(e) = 1`). -/
+lemma tr_mul_self (δ : R) (hδ : IsUnit δ) (x : TL2 R) :
+    tr δ (mul δ x x) = x.a ^ 2 + 2 * x.a * x.b * Ring.inverse δ + x.b ^ 2 := by
+  have h : δ * Ring.inverse δ = 1 := Ring.mul_inverse_cancel δ hδ
+  simp only [tr, mul]
+  linear_combination x.b ^ 2 * h
 
-/-- **Jones positivity on `TL₂`.** For `δ > 0` the Markov trace is positive,
-`tr(x x) ≥ 0` for every `x = a + b e` with real coefficients (`e* = e`), iff `δ ≥ 1`, that is
-iff the weight `d₂ = δ² - 1` is nonnegative. -/
-theorem tl2_trace_pos_iff (δ : R) (hδ : 0 < δ) :
+/-- **Jones positivity on `TL₂`.** For `δ > 0` a unit, the Markov trace is positive,
+`tr(x x) ≥ 0` for every `x = a + b e` with coefficients in `R` (`e* = e`), iff `δ ≥ 1`, that
+is iff the weight `d₂ = δ² - 1` is nonnegative. -/
+theorem tl2_trace_pos_iff (δ : R) (hδ : 0 < δ) (hu : IsUnit δ) :
     (∀ x : TL2 R, 0 ≤ tr δ (mul δ x x)) ↔ 0 ≤ tlWeight δ 2 := by
   rw [tlWeight_two]
+  have h : δ * Ring.inverse δ = 1 := Ring.mul_inverse_cancel δ hu
+  have hinv0 : 0 < Ring.inverse δ := by
+    rcases lt_trichotomy (Ring.inverse δ) 0 with hn | hz | hp
+    · have := mul_neg_of_pos_of_neg hδ hn; rw [h] at this; exact absurd this (by norm_num)
+    · rw [hz, mul_zero] at h; exact absurd h (by norm_num)
+    · exact hp
   constructor
-  · intro h
-    have h1 := h ⟨1, -1⟩
-    rw [tr_mul_self δ hδ.ne'] at h1
+  · intro hx
+    have h1 := hx ⟨1, -1⟩
+    rw [tr_mul_self δ hu] at h1
     simp only at h1
-    have e : (1 : R) ^ 2 + 2 * 1 * -1 / δ + (-1) ^ 2 = 2 - 2 / δ := by ring
-    rw [e, sub_nonneg, div_le_iff₀ hδ] at h1
     nlinarith
-  · intro h x
-    rw [tr_mul_self δ hδ.ne']
+  · intro hd x
+    rw [tr_mul_self δ hu]
     have h1 : 1 ≤ δ := by nlinarith
-    have hinv : 1 / δ ≤ 1 := by rw [div_le_one hδ]; exact h1
-    have hinv0 : 0 ≤ 1 / δ := by positivity
-    have e : x.a ^ 2 + 2 * x.a * x.b / δ + x.b ^ 2 =
-        (x.a + x.b / δ) ^ 2 + x.b ^ 2 * (1 - (1 / δ) ^ 2) := by
-      field_simp; ring
+    have hinv : Ring.inverse δ ≤ 1 := by nlinarith
+    have e : x.a ^ 2 + 2 * x.a * x.b * Ring.inverse δ + x.b ^ 2 =
+        (x.a + x.b * Ring.inverse δ) ^ 2 + x.b ^ 2 * (1 - Ring.inverse δ ^ 2) := by ring
     rw [e]
-    have : 0 ≤ 1 - (1 / δ) ^ 2 := by nlinarith
+    have : 0 ≤ 1 - Ring.inverse δ ^ 2 := by nlinarith
     positivity
 
 /-- **The negligible element at `d₂ = 0`.** At `δ = 1` the element `1 - e` has
 `tr((1 - e)²) = 0`, so the trace form on `TL₂(1)` is degenerate. -/
 theorem tl2_trace_degenerate : tr (1 : R) (mul 1 ⟨1, -1⟩ ⟨1, -1⟩) = 0 ∧ tlWeight (1 : R) 2 = 0 := by
   constructor
-  · simp [tr, mul]
+  · simp [tr, mul, Ring.inverse_one]
   · rw [tlWeight_two]; ring
 
 end TL2
 
-end QOU.Infra.JonesPositivity
+end TemperleyLieb.JonesPositivity

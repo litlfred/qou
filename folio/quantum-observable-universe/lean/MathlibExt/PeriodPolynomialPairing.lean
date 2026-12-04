@@ -1,26 +1,29 @@
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Algebra.Polynomial.Eval.Coeff
 import Mathlib.Algebra.CharZero.Infinite
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
 # The invariant pairing on period polynomials
 
-Let `V_w` be the polynomials of degree at most `w` over a field `K` of characteristic `0`.
+Let `V_w` be the polynomials of degree at most `w` over a commutative `ℚ`-algebra `K` that is
+a domain of characteristic `0` (e.g. `ℚ`, `ℂ`, or `ℚ[t]`).
 The group `SL₂(ℤ)` acts on `V_w` on the right by the weight `-w` slash action
 `(P | γ)(X) = (cX + d)^w P((aX + b)/(cX + d))`. For the generators
 `T = [[1, 1], [0, 1]]` and `S = [[0, -1], [1, 0]]` this is
 
 * `P | T = P(X + 1)` (`slashT`), and `P | T⁻¹ = P(X - 1)` (`slashTinv`);
-* `P | S = X^w P(-1/X)` (`slashS`, written on coefficients, `eval_slashS`).
+* `P | S = X^w P(-1/X)` (`slashS`, written on coefficients, `eval_slashS` at every unit).
 
 The pairing (Kohnen–Zagier 1984, §1.4; Paşol–Popa 2013, §2)
 
   `⟨P, Q⟩ = Σ_{n + m = w} (-1)^n binom(w, n)⁻¹ a_n b_m`
 
-is the `w`-th symmetric power of the determinant pairing on `K²`. This file proves, with no
+is the `w`-th symmetric power of the determinant pairing on `K²` (the binomial coefficients
+are units of a `ℚ`-algebra; `binom(w, n)⁻¹` is `Ring.inverse`). This file proves, with no
 analysis:
 
 * `pairing_X_sub_C_pow`: pairing with `(X - b)^w` is evaluation at `b`;
@@ -42,21 +45,23 @@ Haberland's formula itself, which identifies the Petersson product of two cusp f
 `H` applied to their period polynomials, is an integral identity. It is stated as a cited
 class in `QOU.Transcendental.Zeta.HaberlandPairing`.
 
-Base ring (§7c): `[Field K] [CharZero K]`, because the pairing divides by binomial
-coefficients and the spanning argument needs infinitely many points.
+Base ring (§7c): `[CommRing K] [IsDomain K] [CharZero K] [Algebra ℚ K]`. The pairing inverts
+binomial coefficients (units of a `ℚ`-algebra) and the spanning argument needs a domain with
+infinitely many points (characteristic `0`). Every field of characteristic `0` is such a
+ring, so the statements include the field ones.
 -/
 
-namespace QOU.Infra.PeriodPairing
+namespace PeriodPolynomial
 
 open Polynomial Finset
 
 set_option linter.unusedSectionVars false
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [IsDomain K] [CharZero K] [Algebra ℚ K]
 
 /-- The invariant pairing on `V_w`: `⟨P, Q⟩ = Σ_{n ≤ w} (-1)^n binom(w, n)⁻¹ a_n b_{w-n}`. -/
 noncomputable def pairing (w : ℕ) (P Q : K[X]) : K :=
-  ∑ n ∈ range (w + 1), (-1) ^ n / (w.choose n : K) * P.coeff n * Q.coeff (w - n)
+  ∑ n ∈ range (w + 1), (-1) ^ n * Ring.inverse (w.choose n : K) * P.coeff n * Q.coeff (w - n)
 
 /-- `P | T = P(X + 1)`, for `T = [[1, 1], [0, 1]]`. -/
 noncomputable def slashT (P : K[X]) : K[X] := P.comp (X + 1)
@@ -80,6 +85,15 @@ noncomputable def haberlandForm (w : ℕ) (P Q : K[X]) : K :=
 
 lemma choose_ne_zero' {w n : ℕ} (hn : n < w + 1) : (w.choose n : K) ≠ 0 :=
   Nat.cast_ne_zero.mpr (Nat.choose_pos (Nat.lt_succ_iff.mp hn)).ne'
+
+/-- A nonzero natural number is a unit of a `ℚ`-algebra. -/
+lemma isUnit_natCast {m : ℕ} (hm : m ≠ 0) : IsUnit (m : K) := by
+  have h : IsUnit (algebraMap ℚ K m) :=
+    (isUnit_iff_ne_zero.mpr (Nat.cast_ne_zero.mpr hm)).map (algebraMap ℚ K)
+  simpa using h
+
+lemma isUnit_choose {w n : ℕ} (hn : n < w + 1) : IsUnit (w.choose n : K) :=
+  isUnit_natCast (Nat.choose_pos (Nat.lt_succ_iff.mp hn)).ne'
 
 lemma natDegree_slashT_le {w : ℕ} {P : K[X]} (hP : P.natDegree ≤ w) :
     (slashT P).natDegree ≤ w := by
@@ -147,14 +161,16 @@ theorem pairing_X_sub_C_pow {w : ℕ} {P : K[X]} (hP : P.natDegree ≤ w) (b : K
   unfold pairing
   refine sum_congr rfl fun n hn => ?_
   have hn' : n ≤ w := Nat.lt_succ_iff.mp (mem_range.mp hn)
-  have hc := choose_ne_zero' (K := K) (mem_range.mp hn)
+  have hc : (w.choose n : K) * Ring.inverse (w.choose n : K) = 1 :=
+    Ring.mul_inverse_cancel _ (isUnit_choose (mem_range.mp hn))
   rw [sub_eq_add_neg, ← C_neg, coeff_X_add_C_pow, Nat.sub_sub_self hn', Nat.choose_symm hn']
   have h1 : ((-1 : K) ^ n) * (-1) ^ n = 1 := by rw [← pow_add, ← two_mul, pow_mul]; simp
-  rw [neg_pow b n, div_eq_mul_inv]
-  calc (-1) ^ n * (↑(w.choose n))⁻¹ * P.coeff n * ((-1) ^ n * b ^ n * ↑(w.choose n))
-      = P.coeff n * b ^ n * ((-1) ^ n * (-1) ^ n) * (↑(w.choose n) * (↑(w.choose n))⁻¹) := by
+  rw [neg_pow b n]
+  calc (-1) ^ n * Ring.inverse (↑(w.choose n) : K) * P.coeff n * ((-1) ^ n * b ^ n * ↑(w.choose n))
+      = P.coeff n * b ^ n * ((-1) ^ n * (-1) ^ n) *
+          (↑(w.choose n) * Ring.inverse (↑(w.choose n) : K)) := by
         ring
-    _ = P.coeff n * b ^ n := by rw [h1, mul_inv_cancel₀ hc]; ring
+    _ = P.coeff n * b ^ n := by rw [h1, hc]; ring
 
 /-- **The powers `(X - b)^w` span `V_w`.** A linear functional that vanishes on every
 `(X - b)^w` vanishes on every polynomial of degree at most `w`. -/
@@ -239,15 +255,18 @@ lemma coeff_slashS (w : ℕ) (P : K[X]) (i : ℕ) :
   · refine sum_eq_zero fun m hm => ?_
     rw [if_neg]; omega
 
-/-- **`P | S = X^w P(-1/X)`** on `V_w`, at every nonzero point. -/
-theorem eval_slashS {w : ℕ} {P : K[X]} (hP : P.natDegree ≤ w) {x : K} (hx : x ≠ 0) :
-    (slashS w P).eval x = x ^ w * P.eval (-1 / x) := by
+/-- **`P | S = X^w P(-1/X)`** on `V_w`, at every unit `x` (`x⁻¹` is `Ring.inverse x`). -/
+theorem eval_slashS {w : ℕ} {P : K[X]} (hP : P.natDegree ≤ w) {x : K} (hx : IsUnit x) :
+    (slashS w P).eval x = x ^ w * P.eval (-Ring.inverse x) := by
+  have hxu : x * Ring.inverse x = 1 := Ring.mul_inverse_cancel x hx
   rw [eval_eq_sum_range' (Nat.lt_succ_of_le hP), mul_sum, slashS, eval_finset_sum]
   refine sum_congr rfl fun n hn => ?_
   have hn' : n ≤ w := Nat.lt_succ_iff.mp (mem_range.mp hn)
   simp only [eval_mul, eval_C, eval_pow, eval_X]
-  rw [div_pow, neg_pow, one_pow, pow_sub₀ x hx hn']
-  field_simp
+  conv_rhs => rw [← Nat.sub_add_cancel hn', pow_add, neg_pow]
+  rw [show x ^ (w - n) * x ^ n * (P.coeff n * ((-1) ^ n * Ring.inverse x ^ n)) =
+      (-1) ^ n * P.coeff n * x ^ (w - n) * (x * Ring.inverse x) ^ n by ring, hxu, one_pow,
+    mul_one]
 
 /-- **`S`-invariance:** `⟨P | S, Q | S⟩ = ⟨P, Q⟩`, with no degree hypothesis. -/
 theorem pairing_slashS (w : ℕ) (P Q : K[X]) :
@@ -260,9 +279,10 @@ theorem pairing_slashS (w : ℕ) (P Q : K[X]) :
   rw [if_pos (Nat.sub_le w n), if_pos (by omega), Nat.sub_sub_self hn', Nat.choose_symm hn']
   have h2 : ((-1 : K) ^ (w - n)) * (-1) ^ (w - n) = 1 := by
     rw [← pow_add, ← two_mul, pow_mul]; simp
-  calc (-1) ^ (w - n) / ↑(w.choose n) * ((-1) ^ n * P.coeff n) * ((-1) ^ (w - n) * Q.coeff (w - n))
-      = ((-1) ^ (w - n) * (-1) ^ (w - n)) * ((-1) ^ n / ↑(w.choose n) * P.coeff n *
-          Q.coeff (w - n)) := by ring
+  calc (-1) ^ (w - n) * Ring.inverse (↑(w.choose n) : K) * ((-1) ^ n * P.coeff n) *
+        ((-1) ^ (w - n) * Q.coeff (w - n))
+      = ((-1) ^ (w - n) * (-1) ^ (w - n)) * ((-1) ^ n * Ring.inverse (↑(w.choose n) : K) *
+          P.coeff n * Q.coeff (w - n)) := by ring
     _ = _ := by rw [h2, one_mul]
 
 /-- **`S² = -1` acts by `(-1)^w`** on `V_w`. -/
@@ -326,12 +346,25 @@ theorem haberlandForm_swap {w : ℕ} {P Q : K[X]} (hP : P.natDegree ≤ w)
     ← pairing_sub_right, pairing_symm, pairing_sub_left, pairing_sub_left]
   ring
 
-/-! ### Compatibility with a field automorphism (complex conjugation) -/
+/-! ### Compatibility with a ring automorphism (complex conjugation) -/
+
+/-- A ring endomorphism fixes the inverse of a nonzero natural number. -/
+lemma map_inverse_natCast (σ : K →+* K) {m : ℕ} (hm : m ≠ 0) :
+    σ (Ring.inverse (m : K)) = Ring.inverse (m : K) := by
+  have hu := isUnit_natCast (K := K) hm
+  have h1 : (m : K) * Ring.inverse (m : K) = 1 := Ring.mul_inverse_cancel _ hu
+  have h2 : (m : K) * σ (Ring.inverse (m : K)) = 1 := by
+    have := congrArg σ h1
+    rwa [map_mul, map_natCast, map_one] at this
+  calc σ (Ring.inverse (m : K)) = Ring.inverse (m : K) * ((m : K) * σ (Ring.inverse (m : K))) := by
+        rw [← mul_assoc, mul_comm (Ring.inverse (m : K)), h1, one_mul]
+    _ = Ring.inverse (m : K) := by rw [h2, mul_one]
 
 lemma pairing_map (σ : K →+* K) (w : ℕ) (P Q : K[X]) :
     pairing w (P.map σ) (Q.map σ) = σ (pairing w P Q) := by
-  simp only [pairing, coeff_map, map_sum, map_mul, map_div₀, map_pow, map_neg, map_one,
-    map_natCast]
+  simp only [pairing, coeff_map, map_sum, map_mul, map_pow, map_neg, map_one]
+  refine sum_congr rfl fun n hn => ?_
+  rw [map_inverse_natCast σ (Nat.choose_pos (Nat.lt_succ_iff.mp (mem_range.mp hn))).ne']
 
 lemma slashT_map (σ : K →+* K) (P : K[X]) : slashT (P.map σ) = (slashT P).map σ := by
   simp [slashT, Polynomial.map_comp]
@@ -339,10 +372,10 @@ lemma slashT_map (σ : K →+* K) (P : K[X]) : slashT (P.map σ) = (slashT P).ma
 lemma slashTinv_map (σ : K →+* K) (P : K[X]) : slashTinv (P.map σ) = (slashTinv P).map σ := by
   simp [slashTinv, Polynomial.map_comp]
 
-/-- `σ(H(P, Q)) = H(σP, σQ)` for a field automorphism `σ`, e.g. complex conjugation. -/
+/-- `σ(H(P, Q)) = H(σP, σQ)` for a ring endomorphism `σ`, e.g. complex conjugation. -/
 theorem haberlandForm_map (σ : K →+* K) (w : ℕ) (P Q : K[X]) :
     haberlandForm w (P.map σ) (Q.map σ) = σ (haberlandForm w P Q) := by
   rw [haberlandForm, haberlandForm, slashT_map, slashTinv_map, ← Polynomial.map_sub,
     pairing_map]
 
-end QOU.Infra.PeriodPairing
+end PeriodPolynomial

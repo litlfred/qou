@@ -24,9 +24,10 @@ This file states the criterion concretely and proves its easy half:
   `½ (s(s-1) Λ₀(s) + 1)` with Mathlib's entire `completedRiemannZeta₀`, so entire;
   `riemannXi_eq` checks the identification with `Λ = completedRiemannZeta` off `0, 1`;
 * `zeroMult ρ`: the order of vanishing of `ξ` at `ρ` (zero when `ξ(ρ) ≠ 0`);
-* `weilQuadratic g`: the zero side of Weil's functional at `g ⋆ g^♯`;
+* `WeilSum g W`: the zero side of Weil's functional at `g ⋆ g^♯` sums to `W` (`HasSum` of the
+  terms over the zeros, with multiplicity);
 * `WeilPositivity`: `0 ≤ W(g ⋆ g^♯)` in `ℂ` (real and nonnegative) for every smooth `g` with
-  compact support in `(0, ∞)`;
+  compact support in `(0, ∞)`, that is, every value `W` of the sum is nonnegative;
 * `re_half_of_xi_eq_zero`: under Mathlib's `RiemannHypothesis`, every zero of `ξ` lies on
   `Re s = 1/2` (the zeros of `ξ` are exactly the nontrivial zeros of `ζ`);
 * `weilPositivity_of_RH`: **RH ⇒ Weil positivity**, proved. On the line `1 - conj ρ = ρ`, so
@@ -36,9 +37,10 @@ This file states the criterion concretely and proves its easy half:
   `rh_iff_weilPositivity` gives the equivalence under it. Neither side is claimed: RH is
   open.
 
-Junk values: `∑'` of a non-summable family is `0`, which is also `≥ 0`, so the proved
-direction does not depend on summability. For smooth compactly supported `g`, `ĝ` decays
-faster than any power on vertical lines and the sum converges absolutely; that is not used.
+The functional is stated as a relation, `HasSum (weilTerm g) W`, not as a `tsum` value, so no
+junk value enters and no limit is assumed to exist. For smooth compactly supported `g`, `ĝ`
+decays faster than any power on vertical lines and the sum converges absolutely (then `W` is
+unique); that is not used.
 
 This sits beside `QOU.Transcendental.Zeta.MertensForm.LittlewoodMertens`: both are cited
 equivalences turning RH into a positivity or growth statement. Archimedean step: T2 (the
@@ -84,15 +86,16 @@ theorem zeroMult_eq_zero {ρ : ℂ} (h : riemannXi ρ ≠ 0) : zeroMult ρ = 0 :
 noncomputable def weilTerm (g : ℝ → ℂ) (ρ : ℂ) : ℂ :=
   (zeroMult ρ : ℂ) * (mellin g ρ * conj (mellin g (1 - conj ρ)))
 
-/-- The zero side of Weil's quadratic functional, `W(g ⋆ g^♯) = Σ_ρ ĝ(ρ) conj(ĝ(1 - conj ρ))`. -/
-noncomputable def weilQuadratic (g : ℝ → ℂ) : ℂ := ∑' ρ : ℂ, weilTerm g ρ
+/-- The zero side of Weil's quadratic functional has value `W`:
+`W(g ⋆ g^♯) = Σ_ρ ĝ(ρ) conj(ĝ(1 - conj ρ)) = W`, as an unconditional sum over the zeros. -/
+def WeilSum (g : ℝ → ℂ) (W : ℂ) : Prop := HasSum (weilTerm g) W
 
 /-- Weil's test functions: smooth, compactly supported in `(0, ∞)`. -/
 def IsWeilTest (g : ℝ → ℂ) : Prop :=
   ContDiff ℝ (⊤ : ℕ∞) g ∧ HasCompactSupport g ∧ tsupport g ⊆ Set.Ioi 0
 
 /-- **Weil positivity:** `W(g ⋆ g^♯)` is real and nonnegative for every test function. -/
-def WeilPositivity : Prop := ∀ g : ℝ → ℂ, IsWeilTest g → 0 ≤ weilQuadratic g
+def WeilPositivity : Prop := ∀ g : ℝ → ℂ, IsWeilTest g → ∀ W : ℂ, WeilSum g W → 0 ≤ W
 
 /-- `ζ(k) ≠ 0` for an integer `k ≥ 2`: its real Dirichlet series is at least its first
 term `1`. -/
@@ -137,10 +140,8 @@ lemma one_sub_conj_of_re_half {ρ : ℂ} (h : ρ.re = 1 / 2) : 1 - conj ρ = ρ 
 
 /-- **RH ⇒ Weil positivity.** Every term is `mult(ρ) |ĝ(ρ)|² ≥ 0`. -/
 theorem weilPositivity_of_RH (hRH : RiemannHypothesis) : WeilPositivity := by
-  intro g _
-  unfold weilQuadratic
-  apply tsum_nonneg
-  intro ρ
+  intro g _ W hW
+  refine HasSum.nonneg (fun ρ => ?_) hW
   by_cases hρ : riemannXi ρ = 0
   · rw [weilTerm, one_sub_conj_of_re_half (re_half_of_xi_eq_zero hRH hρ), mul_conj]
     have : ((zeroMult ρ : ℂ) * ((normSq (mellin g ρ) : ℝ) : ℂ)) =
