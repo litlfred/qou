@@ -152,7 +152,14 @@ _(thread to update)_
 _(thread to update)_
 
 ### Find a forcing principle for C9-Λ — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu9yybf7WfeSDWLdHP72s5wQ
-Blocked on user. _(thread to update)_
+- **Purpose:** derive the KMS scale Λ in the nine-strand Q_β release (C9-Λ, issue #10846); readings only, nothing wired.
+- **Status:** rounds 2–11 all on main (last PRs #11155, #11157, #11165, #11166, #11167, all merged). Proved: the core 2 ln q is forced (pivot K, Lean `kWeight_unique`); the lepton release is forced to R1 (Wenzl Markov) or R2 (charge-resolved), and R2 is the same on all three ruled lepton words. No scored number moved. Every derived Λ misses by 24 % or more (best: R2 with spin-3/2 entropy, −24.3 %; R2 with the [2]_q² index, −26.4 %; charge-sector anchor, +31 %).
+- **Gap, one number:** Λ ≈ 0.972 m_e (D ≈ 2.80) under R2, or Λ ≈ 7.34 m_e (D ≈ 1.146) under R1. The round-10 figure of 3.75 m_e was a slip, corrected in #11167.
+- **Backup:** 8G·m_e (R1, −0.12 %) stays labelled, not derived.
+- **Open PRs:** none. **Branch:** claude/project-thread-cy5yaz (= main content). **Beans:** none of its own; the issue is #10846.
+- **Waiting on user:** only optionally, a choice between (a) another derivation route for D and (b) a Lean conjecture class plus a Conditional row for 8G·m_e. Nothing is blocked.
+- **Next step:** idle until asked. Docs: docs/audits/2026-12-0{3,4}-c9-lambda-round*-*.md. Probe: computations/qbeta/qbeta_c9_lambda_release_rule_probe.py.
+- **Updated:** 2026-12-04T15:14Z
 
 ### Update business-process docs for fsh-guts — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu3jfKQHi22kGhnWnyw8zDYP
 - **Purpose:** make "fsh-guts is the Recycle Bin, never delete, no KG deletion without the user's explicit consent" functional across qou's skills, scripts and processes, and make deletion a reusable auditable KG event.
