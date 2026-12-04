@@ -633,3 +633,11 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 - STABLE: `scripts/lean-direct-cone.sh QOU.Transcendental.MassTheory.KohnoAssembly HeckeTemperleyLieb.OcneanuWeight -k -j3`: 195-module cone, 104 built / 91 up-to-date, 201 s, 0 errors. The tool accepts non-QOU lib modules (HeckeTemperleyLieb.*).
 - STABLE: `kz_conj_jimbo`, `kz_conj_jimbo_σ` (+ `_hecke`, `_σ'`, `_pin`, `kzQuad_holds`) are kernel-clean: std-3 axioms only.
 - TRAP (v4.24 Mathlib): no `Matrix.rank_add_le`; bound a block-diagonal rank by factoring `fromBlocks A 0 0 B = fromBlocks A 0 0 1 * fromBlocks 1 0 0 B` + `rank_mul_le_right` + `rank_le_card_height`. `fromColumns` is now `fromCols`, in `Mathlib.Data.Matrix.ColumnRowPartitioned`.
+
+## 2026-12-04 — partial-file retirements to fsh-guts (owner card "All 7 fixes")
+
+TRAP: `scripts/retire-to-fsh-guts.sh` REFUSES paths with uncommitted changes and bins the HEAD bytes,
+so for a *declaration-level* retirement run it with `--no-remove` on the whole file BEFORE editing
+(bin gets the pre-edit file), then edit. It pushes only to `cat/cat-harness/fsh-guts` via a private
+GIT_INDEX_FILE — the shared working tree/index is untouched. Bin commit this run: `e9772f65b`.
+Negative control for "class is uninstantiated": append `#synth C Unit` to a copy; expect `failed to synthesize`.
