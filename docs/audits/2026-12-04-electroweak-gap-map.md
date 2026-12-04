@@ -267,6 +267,17 @@ Read literally (the fibre embeds in `Σ₄` and its monodromy extends to `g ∈ 
 The test excludes both readings, so it does not discriminate. With S2's result (only the electron
 survives) it says the literal `S₅` reading does not apply to bosons. Both readings stay open.
 
+### 6b. The `s ↦ −s` grading (S7, PR #11357) is the component-count parity once strands are counted
+
+S7's `word_neg` acts on a word by `(−1)^length`, so it separates the meson `σ₀²` (2 strands, even)
+from the electron `σ₀σ₁σ₀` (3 strands, odd). Length parity is the sign of the braid's permutation,
+`(−1)^length = (−1)^(n − c)` with `n` strands and `c` closure components. A Markov stabilisation adds
+one letter and one strand, so `(−1)^(length + n) = (−1)^c` is the Markov-invariant version, and it
+is the same (`c = 2`) on both. The stabilised meson `σ₀²σ₁` has length `3`, as the electron does
+(`LeptonNumberBraidLevel.electron_conj_eq_meson_stab`). So the grading separates the two only when
+they are read on different strand counts. As a closure invariant it does not separate them, and an
+energy term on it would carry that strand-count dependence.
+
 ### 6a. Does the colour factor separate the lepton–boson pairs? (ask from "Narrow the mass tower's unknowns")
 
 No. `W` (`σ₀⁴`) and `μ` (`σ₀⁴σ₁⁻¹`), `Z` (`σ₀⁶`) and `τ` (`σ₀⁶σ₁⁻¹`) have no quark strands: leptons
