@@ -144,6 +144,19 @@ for the degree −2 coefficient, meaning a kinetic or stiffness functional on th
 word, which the corpus does not have today. This is the same gap as bean `qou-2k68`
 (inertial mass has no independent definition).
 
+## 5c. Kinetic functional try: Temperley–Lieb magnon (exact)
+
+Probe: [`electron_kinetic_magnon_probe.py`](../../computations/probes/electron_kinetic_magnon_probe.py).
+The standard lattice reading of `ħ²/(2m)` is the `k²` coefficient of one excitation's dispersion.
+For `H = Σ e_i` (the TL generator, `e² = [2] e`), one magnon has
+`E(k) = q + q⁻¹ − 2 cos k`, with gap `(q−1)²/q` and `k²` coefficient `L_lat = 1`.
+
+- `L_lat = 1` is independent of `q`. The requirement then needs `W = 1/(2q²)`, which is none of
+  U-1, U-2 or T5.
+- The magnon's own gap `W = (q−1)²/q` gives `2q²·L·W = 2q(q−1)²`, not 1.
+- Matching would also need two extra choices: the lattice energy unit and the spacing in
+  corpus units. Scope (a): the TL one-magnon functional alone does not meet the requirement.
+
 ## 6. Proposed next steps (not started; owner's call)
 
 1. Formalize-first: state $\tau_e W_e = 1/(2q^2)$ as a Lean conjecture class on the scale
