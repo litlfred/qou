@@ -68,7 +68,7 @@ set_option autoImplicit false
 
 namespace QOU.MathlibExt.CellularHodge
 
-open QOU.RiemannSurface.CombinatorialMapEuler
+open CombinatorialMapEuler
 
 /-! ## 1. Cellular Cochain Complex & Orthogonal Hodge Decomposition over `[LinearOrderedField K]` -/
 
