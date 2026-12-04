@@ -539,6 +539,7 @@ import QOU.Transcendental.MassTheory.Fig8SmallStatements
 import QOU.Transcendental.MassTheory.Fig8FailureRestatements
 import QOU.Transcendental.MassTheory.Fig8RamakrishnanRigidity
 import QOU.Transcendental.MassTheory.KnotRateRelations
+import QOU.Transcendental.MassTheory.Fig8TowerCuts
 import BraidKnotOctonion.NeumannZagierParity
 import BraidKnotOctonion.MortonFranksWilliams
 import BraidKnotOctonion.HomflySkeinReference
