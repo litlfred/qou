@@ -10,6 +10,8 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 /-!
 # Convergence of the Hasse–Sondow series, and its value
 
+Archimedean step: T2 QOU.Transcendental.Zeta.HasseConvergence.hasseConvergesEverywhere
+
 The Hasse–Sondow series is `Σ_{n ≥ 0} 2^{−n−1} Δ_n(s)`, where
 `Δ_n(s) = Σ_{k ≤ n} (−1)^k C(n,k) (k+1)^{−s}` is the `n`-th forward difference of
 `k ↦ (k+1)^{−s}` (Hasse, Math. Z. 32 (1930) 458–464; Sondow, Proc. AMS 120 (1994) 421–424).
