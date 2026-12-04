@@ -4,37 +4,7 @@
   "field-class": "\\[\\s*(?:Field|DivisionRing|LinearOrderedField|IsROrC|RCLike)\\s",
   "field-tactic": "\\bfield_simp\\b"
  },
- "excluded_analytic": [
-  "BraidKnotOctonion/PLGenericSlide.lean",
-  "BraidKnotOctonion/Topology/PL/ThinTriangle.lean",
-  "HeckeTemperleyLieb/QBorelResummation.lean",
-  "MathlibExt/AlternatingZetaTwo.lean",
-  "MathlibExt/QPochhammerTheta.lean",
-  "MathlibExt/VanDerPutReversatPureModules.lean",
-  "QCalculus/ComplexDilogarithmBoundary.lean",
-  "QCalculus/ComplexDilogarithmUnique.lean",
-  "QCalculus/ModularDoubleShiftCocycle.lean",
-  "QCalculus/PhiBProdMeromorphic.lean",
-  "QCalculus/PhiBProdOrderNeTop.lean",
-  "QOU/BraidsAndKnots/FuchsianConvergence.lean",
-  "QOU/Confinement/BondRuleGeneralN.lean",
-  "QOU/Confinement/WedderburnCatalanBridge.lean",
-  "QOU/InformationTheory/PhysicalIntractability.lean",
-  "QOU/MassTheory/BlochRigidity/Rigidity.lean",
-  "QOU/MassTheory/BlochRigidity/Smooth.lean",
-  "QOU/MassTheory/FactorialSuperExponential.lean",
-  "QOU/MassTheory/LevelSelectionLogarithmic.lean",
-  "QOU/MassTheory/MTower/InversionDual.lean",
-  "QOU/MassTheory/MTower/WholeWordRatioBound.lean",
-  "QOU/MassTheory/MassComputationChainRoadmap.lean",
-  "QOU/MassTheory/PhiQConvergence.lean",
-  "QOU/MassTheory/QuantumSl2LaurentResidue.lean",
-  "QOU/Nuclear/E0ReductionWordCount.lean",
-  "QOU/Nuclear/E0TowerWordWeights.lean",
-  "QOU/Nuclear/LaurentBoundedness.lean",
-  "QOU/Nuclear/TowerGeometricSum.lean",
-  "QOU/Observations/brane_tower_q_laplacian_decay.lean"
- ],
+ "excluded_analytic": [],
  "files": {
   "BraidKnotOctonion/AJFigureEight.lean": {
    "field-class": 3,
@@ -4181,10 +4151,6 @@
   "QOU/Nuclear/RationalCoeffRecurrence.lean": {
    "field-class": 3,
    "field-tactic": 1
-  },
-  "QOU/Nuclear/ReebTowerJacobiAnger.lean": {
-   "field-class": 4,
-   "field-tactic": 5
   },
   "QOU/Nuclear/SLeakMagnitudeTaylorRatio.lean": {
    "field-tactic": 3
