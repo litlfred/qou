@@ -142,3 +142,21 @@ seen while debugging the energy cut, none at this radius): the corpus α-WKB FCC
 r₀ = (3/(4π√2))^{1/3} · (3/2) λ̄_π = 1.172 fm (Table 3.5a; density 0.148 fm⁻³), from the
 Coulomb-radius thread. It is a corpus length, not a fit, but it is not yet the production
 radius law. Prediction P17: same criterion as P16.
+
+## Addendum 2026-12-04 16:30Z: D12, surface range from the production bond rule (before any run)
+
+Disclosure: this addendum was written after D11 and after noting that the fitted folded-Yukawa
+range is 0.8 fm. The number of strands is not chosen here: it is production's existing bond
+rule. `BondFundamentalPortConjecture.portCap_two_eq_cap3Strand`: production bonds use p = 2
+ports, one conjugate strand pair. Under `CrossingStrandBondRangeHypothesis` (owner ruling
+2026-12-04, PR #11342), `strands_compose` gives a k-strand bond the amplitude amp(r)^k = amp(k·r),
+i.e. range λ̄_π/k. With k = p = 2 the bond range is λ̄_π/2 = 0.707 fm. (Reading W6, p = 1, would
+give k = 1, which is D9/D11.) Everything else as D11 (Kruppa smoothing, corpus C, depth rule).
+
+- D12a: radius λ̄_π (production). D12b: radius 1.172 fm (corpus FCC packing, not production).
+
+Predictions: P18: D12a heavy RMS below 12.68 MeV. P19: D12b has 28, 50, 82, 126 all shell
+minima at A = 208. (My honest expectation is that P18 fails, because the depth stays shallow
+at the production radius, and that P19 holds at most partly.) Conditional on
+CrossingStrandBondRangeHypothesis and the C premise of RadialSpinOrbitReductionHypothesis if
+anything holds; nothing is wired without an owner card.
