@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Polynomial.HasseDeriv
-import Mathlib.Algebra.Algebra.Rat
 import Mathlib.Data.Nat.Factorial.DoubleFactorial
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
@@ -17,13 +16,17 @@ divided-power arithmetic over `ℤ`. There is no `ℝ`, no `π`, no integral and
 ## Results
 
 * **Heat flow is the divided-power exponential.** On polynomials in one variable the heat
-  semigroup is `e^{tΔ} P = Σ_j (t^j / j!) · D^{2j} P` with `Δ = D²` (`heatFlow`). The sum is
-  finite: every truncation past `deg P / 2` gives the same polynomial (`heatFlowTrunc_eq`).
+  semigroup is `e^{tΔ} P = Σ_j γ_j(tΔ) P` with `Δ = D²` and the divided powers
+  `γ_j(tΔ) = t^j m_j · H_{2j}` (`heatFlow`), over any commutative ring. Over a `ℚ`-algebra this
+  is `Σ_j (t^j / j!) · D^{2j} P`; the file states it in the `j!`-multiplied form
+  `j! · γ_j(tΔ) = (tΔ)^j` (`factorial_smul_heatTerm`), so no factorial is inverted (owner,
+  2026-12-03). The sum is finite: every truncation past `deg P / 2` gives the same polynomial
+  (`heatFlowTrunc_eq`).
 * **Integrality.** `D^{n} P = n! • H_n P` with the Hasse derivative `H_n`, so for `P ∈ ℤ[X]`
   every coefficient of `D^{n} P` is divisible by `n!` (`factorial_dvd_coeff_iterate_derivative`),
   and `D^{2j} P = j! • (m_j • H_{2j} P)` with the integer `m_j = (2j)!/j!`
-  (`iterate_derivative_two_mul`). Hence `(tΔ)^j / j! = t^j · m_j · H_{2j}`: the divided power
-  `γ_j(tΔ)` is defined over `ℤ` (`heatTerm_eq`, `heatFlow_eq_intHeatFlow`), and the heat flow
+  (`iterate_derivative_two_mul`). Hence `(tΔ)^j = j! · t^j · m_j · H_{2j}`: the divided power
+  `γ_j(tΔ)` is defined over `ℤ` (`factorial_smul_heatTerm`, `heatFlow_eq_intHeatFlow`), and the heat flow
   of an integer polynomial lies in `ℤ[t][X]` (`heatFlow_map_int`).
 * **Gaussian moments.** `momentRatio` is the solution of the moment recursion
   `m₀ = 1`, `m_{j+1} = 2(2j+1)·m_j`, and `m_j · j! = (2j)!` (`momentRatio_mul_factorial`),
@@ -150,13 +153,15 @@ theorem factorial_dvd_coeff_iterate_derivative_two_mul' (P : ℤ[X]) (j m : ℕ)
 
 section Heat
 
-variable {R : Type*} [CommRing R] [Algebra ℚ R]
+variable {R : Type*} [CommRing R]
 
-/-- The truncated heat flow `Σ_{j < N} (t^j/j!) · D^{2j} P` (`Δ = D²` in one variable). -/
+/-- The truncated heat flow `Σ_{j < N} γ_j(tΔ) P = Σ_{j < N} t^j m_j · H_{2j} P`
+(`Δ = D²` in one variable): the divided-power exponential of `tΔ`, with no division. Over a
+`ℚ`-algebra, `γ_j(tΔ) = (tΔ)^j / j!` (`factorial_smul_heatTerm`). -/
 noncomputable def heatFlowTrunc (N : ℕ) (t : R) (P : R[X]) : R[X] :=
-  ∑ j ∈ range N, C (t ^ j * algebraMap ℚ R (j ! : ℚ)⁻¹) * derivative^[2 * j] P
+  ∑ j ∈ range N, C (t ^ j * (momentRatio j : R)) * hasseDeriv (2 * j) P
 
-/-- The heat flow `e^{tΔ} P = Σ_j (t^j/j!) · D^{2j} P`, summed up to `j = deg P`. -/
+/-- The heat flow `e^{tΔ} P = Σ_j γ_j(tΔ) P`, summed up to `j = deg P`. -/
 noncomputable def heatFlow (t : R) (P : R[X]) : R[X] :=
   heatFlowTrunc (P.natDegree + 1) t P
 
@@ -165,7 +170,7 @@ theorem heatFlowTrunc_mono (t : R) (P : R[X]) {N M : ℕ} (hNM : N ≤ M)
   unfold heatFlowTrunc
   refine sum_subset (range_subset_range.mpr hNM) fun j _ hj => ?_
   have hj' : N ≤ j := by simpa using hj
-  rw [iterate_derivative_eq_zero (by omega), mul_zero]
+  rw [hasseDeriv_eq_zero_of_lt_natDegree P (2 * j) (by omega), mul_zero]
 
 /-- **Termination.** Every truncation past `deg P / 2` is the heat flow. -/
 theorem heatFlowTrunc_eq (t : R) (P : R[X]) (N : ℕ) (hN : P.natDegree < 2 * N) :
@@ -174,29 +179,27 @@ theorem heatFlowTrunc_eq (t : R) (P : R[X]) (N : ℕ) (hN : P.natDegree < 2 * N)
   rw [heatFlowTrunc_mono t P (le_max_left N (P.natDegree + 1)) hN,
     ← heatFlowTrunc_mono t P (le_max_right N (P.natDegree + 1)) (by omega)]
 
-/-- **The divided-power term.** `(t^j/j!) · D^{2j} P = t^j m_j · H_{2j} P`. -/
-theorem heatTerm_eq (t : R) (P : R[X]) (j : ℕ) :
-    C (t ^ j * algebraMap ℚ R (j ! : ℚ)⁻¹) * derivative^[2 * j] P =
-      C (t ^ j * (momentRatio j : R)) * hasseDeriv (2 * j) P := by
-  have hj : (j ! : ℚ) ≠ 0 := by exact_mod_cast (factorial_pos j).ne'
-  have key : algebraMap ℚ R (j ! : ℚ)⁻¹ * (j ! : R) = 1 := by
-    rw [← map_natCast (algebraMap ℚ R), ← map_mul, inv_mul_cancel₀ hj, map_one]
-  rw [iterate_derivative_two_mul, nsmul_eq_mul, nsmul_eq_mul, ← map_natCast (C : R →+* R[X]),
-    ← map_natCast (C : R →+* R[X])]
+/-- **The divided-power term.** `j! · γ_j(tΔ) P = (tΔ)^j P`, i.e.
+`j! • (t^j m_j · H_{2j} P) = t^j · D^{2j} P`: the `j!`-multiplied form of
+`(t^j/j!) · D^{2j} = t^j m_j · H_{2j}`, over any commutative ring. -/
+theorem factorial_smul_heatTerm (t : R) (P : R[X]) (j : ℕ) :
+    j ! • (C (t ^ j * (momentRatio j : R)) * hasseDeriv (2 * j) P) =
+      C (t ^ j) * derivative^[2 * j] P := by
+  rw [iterate_derivative_two_mul, nsmul_eq_mul, nsmul_eq_mul, nsmul_eq_mul,
+    ← map_natCast (C : R →+* R[X]), ← map_natCast (C : R →+* R[X])]
   simp only [← mul_assoc, ← C_mul]
   congr 2
-  linear_combination (t ^ j * (momentRatio j : R)) * key
+  ring
 
 /-- The heat flow written over `ℤ`: `Σ_j C(t^j m_j) · H_{2j} P`. Defined over any
 commutative semiring, with no division. -/
 noncomputable def intHeatFlow {S : Type*} [CommSemiring S] (t : S) (P : S[X]) : S[X] :=
   ∑ j ∈ range (P.natDegree + 1), C (t ^ j * (momentRatio j : S)) * hasseDeriv (2 * j) P
 
-/-- **Heat flow is the divided-power exponential.** Over a `ℚ`-algebra, `e^{tΔ}` equals the
-division-free `Σ_j t^j γ_j(Δ)` with `γ_j(Δ) = m_j · H_{2j} = Δ^j / j!`. -/
-theorem heatFlow_eq_intHeatFlow (t : R) (P : R[X]) : heatFlow t P = intHeatFlow t P := by
-  unfold heatFlow heatFlowTrunc intHeatFlow
-  exact sum_congr rfl fun j _ => heatTerm_eq t P j
+/-- **Heat flow is the divided-power exponential.** `e^{tΔ}` is the division-free
+`Σ_j t^j γ_j(Δ)` with `γ_j(Δ) = m_j · H_{2j}` (and `j! · γ_j(tΔ) = (tΔ)^j`,
+`factorial_smul_heatTerm`). -/
+theorem heatFlow_eq_intHeatFlow (t : R) (P : R[X]) : heatFlow t P = intHeatFlow t P := rfl
 
 /-- **Integrality.** The heat flow of an integer polynomial is `Σ_j t^j · Q_j` with
 `Q_j = m_j · H_{2j} P ∈ ℤ[X]`: `e^{tΔ}` maps `ℤ[X]` into `ℤ[t][X]`. -/
@@ -208,7 +211,7 @@ theorem heatFlow_map_int (t : R) (P : ℤ[X]) :
     (by have := natDegree_map_le (f := Int.castRingHom R) (p := P); omega)]
   unfold heatFlowTrunc
   refine sum_congr rfl fun j _ => ?_
-  rw [heatTerm_eq, Polynomial.map_mul, map_C, map_hasseDeriv, C_mul, mul_assoc]
+  rw [Polynomial.map_mul, map_C, map_hasseDeriv, C_mul, mul_assoc]
   simp
 
 /-- **Even moments.** `(e^{tΔ} x^{2j})(0) = m_j · t^j = ((2j)!/j!) · t^j`. -/
@@ -217,7 +220,6 @@ theorem heatFlow_X_pow_even_eval_zero (t : R) (j : ℕ) :
   rw [← heatFlowTrunc_eq t _ (j + 1)
     (by have := natDegree_X_pow_le (R := R) (2 * j); omega)]
   unfold heatFlowTrunc
-  simp_rw [heatTerm_eq]
   rw [← coeff_zero_eq_eval_zero, finset_sum_coeff, sum_eq_single j]
   · rw [coeff_C_mul, hasseDeriv_coeff, coeff_X_pow, if_pos (by ring)]
     simp [mul_comm]

@@ -1,4 +1,5 @@
 import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
+import QOU.Transcendental.Core.GeometricSeriesLocatedCut
 
 /-!
 # Where the Gaussian mass `4πt` comes from: a `q → 1` limit of the lattice theta sum
@@ -16,6 +17,9 @@ This file writes that number as a limit of a `q`-series, with an exact error.
   `ε = 2e^{−4π²t/h²}/(1 − e^{−4π²t/h²})`. The heat nome is `q = e^{−h²/4t}`.
 * `gaussMass2_lattice_cut`: `|h²(Σ_n …)² − 4πt| ≤ 4πt·ε(2 + ε)`. The two-dimensional mass is the
   square-lattice sum `h²Σ_{a,b} q^{a²+b²}`, i.e. the Gauss-circle count `Σ r₂(n) qⁿ`.
+* `thetaR_convergesTo`: `θ(s)` itself is a located cut for `s > 0`: the symmetric partial sums
+  `Σ_{n<N} (e^{−πsn²} + e^{−πs(n+1)²})` converge with the geometric rate `e^{−πsN}`
+  (coev routing, route (a), owner ruling 2026-11-30).
 
 So the `π` of `4πt` is the `q → 1` cusp value of the theta function: it is what the modular
 `S`-move `−log q ↦ π²/(−log q)` leaves behind. The `4t` is the heat-equation normalisation
@@ -144,6 +148,63 @@ theorem gaussMass2_lattice_cut (t h : ℝ) (ht : 0 < t) (hh : 0 < h) :
   calc |A - r| * |A + r| ≤ (r * ε) * (r * (2 + ε)) :=
         mul_le_mul hc hsum (abs_nonneg _) (by positivity)
     _ = r ^ 2 * (ε * (2 + ε)) := by ring
+
+/-! ### `θ(s)` as a located cut -/
+
+/-- The term `e^{−πsn²}` of `θ(s)`. -/
+noncomputable def thetaRTerm (s : ℝ) (n : ℤ) : ℝ := Real.exp (-π * s * (n : ℝ) ^ 2)
+
+/-- The symmetric partial sum `Σ_{n<N} (e^{−πsn²} + e^{−πs(n+1)²})` of `θ(s)`. -/
+noncomputable def thetaRPartial (s : ℝ) (N : ℕ) : ℝ :=
+  ∑ n ∈ Finset.range N, (thetaRTerm s n + thetaRTerm s (-((n : ℤ) + 1)))
+
+theorem thetaRTerm_nat_le (s : ℝ) (hs : 0 < s) (n : ℕ) :
+    thetaRTerm s n ≤ Real.exp (-π * s) ^ n := by
+  have hpi : 0 < π := pi_pos
+  have hn : (n : ℝ) ≤ (n : ℝ) ^ 2 := by
+    rcases Nat.eq_zero_or_pos n with h | h
+    · simp [h]
+    · have : (1 : ℝ) ≤ n := by exact_mod_cast h
+      nlinarith
+  rw [thetaRTerm, ← Real.exp_nat_mul]
+  refine Real.exp_le_exp.mpr ?_
+  push_cast
+  nlinarith [mul_pos hpi hs]
+
+theorem thetaRTerm_neg_le (s : ℝ) (hs : 0 < s) (n : ℕ) :
+    thetaRTerm s (-((n : ℤ) + 1)) ≤ Real.exp (-π * s) ^ n := by
+  have hpi : 0 < π := pi_pos
+  have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+  have h : (n : ℝ) ≤ (-((n : ℝ) + 1)) ^ 2 := by nlinarith
+  rw [thetaRTerm, ← Real.exp_nat_mul]
+  refine Real.exp_le_exp.mpr ?_
+  push_cast
+  nlinarith [mul_le_mul_of_nonneg_left h (mul_pos hpi hs).le]
+
+/-- **`θ(s)` is a located cut, by the geometric rate `e^{−πs}`** (coev routing, route (a)).
+For `s > 0` the symmetric partial sums converge to `thetaR s`, each term pair being at most
+`2e^{−πsn}`. -/
+theorem thetaR_convergesTo (s : ℝ) (hs : 0 < s) :
+    QOU.Core.CutLimit.ConvergesTo (thetaRPartial s) (thetaR s) := by
+  have hpi : 0 < π := pi_pos
+  set r := Real.exp (-π * s) with hr
+  have hr0 : 0 ≤ r := (Real.exp_pos _).le
+  have hr1 : r < 1 := Real.exp_lt_one_iff.mpr (by nlinarith [mul_pos hpi hs])
+  have hpos : ∀ n : ℤ, 0 ≤ thetaRTerm s n := fun n => (Real.exp_pos _).le
+  have h1 : Summable (fun n : ℕ => thetaRTerm s n) :=
+    Summable.of_nonneg_of_le (fun n => hpos _) (thetaRTerm_nat_le s hs)
+      (summable_geometric_of_lt_one hr0 hr1)
+  have h2 : Summable (fun n : ℕ => thetaRTerm s (-((n : ℤ) + 1))) :=
+    Summable.of_nonneg_of_le (fun n => hpos _) (thetaRTerm_neg_le s hs)
+      (summable_geometric_of_lt_one hr0 hr1)
+  have hsum : Summable (thetaRTerm s) := Summable.of_nat_of_neg_add_one h1 h2
+  have heq : thetaR s = ∑' n : ℕ, (thetaRTerm s n + thetaRTerm s (-((n : ℤ) + 1))) :=
+    (tsum_nat_add_neg_add_one hsum).symm
+  rw [heq]
+  refine QOU.Transcendental.GeometricSeriesLocatedCut.convergesTo_tsum_of_abs_le_geometric
+    (C := 2) hr0 hr1 fun m => ?_
+  rw [abs_of_nonneg (add_nonneg (hpos _) (hpos _))]
+  linarith [thetaRTerm_nat_le s hs m, thetaRTerm_neg_le s hs m]
 
 end GaussMassLatticeTheta
 end QOU.Archimedean

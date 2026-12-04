@@ -2,6 +2,7 @@ import QOU.Transcendental.MassTheory.BernoulliInvExpSeries
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.Calculus.SmoothSeries
 import QOU.Transcendental.MassTheory.BlochDefectExactJet
+import QOU.Transcendental.Core.GeometricSeriesLocatedCut
 
 /-!
 # The Li₃ expansion near 1: the jet side, and the assembly
@@ -25,6 +26,10 @@ With `x = 2ħ`, put `G₀ = mainPart + P₀`, `P₀(x) = Σ_m e_{2m+4} x^{2m+4}`
   the expansion holds **exactly** for every `0 < ħ < π`: an instance of
   `BlochDefectJetExpansion`. No estimate enters; the cut `deltaB3_jet_cut` is then a statement
   about truncation only.
+
+* `P_convergesTo`: each level series `P i x` (`i ≤ 3`, `|x| < 2π`) is a located cut, by the
+  geometric rate `r = (x/2π)²` from the same `ζ(2k)` coefficient bound (coev routing,
+  route (a), owner ruling 2026-11-30).
 
 `DefectCalculus` is supplied by the polylogarithm library (thread "Build polylogarithm
 infrastructure in Lean").
@@ -326,6 +331,32 @@ theorem blochDefectJetExpansion_of {F1 F2 : ℝ → ℝ} (hF : DefectCalculus F1
   convert hev using 1
   funext m
   simp [jetTerm, evenTerm, Function.comp]
+
+/-! ### `P i x` as a located cut -/
+
+/-- **`P i x` is a located cut, by the geometric rate `(x/2π)²`** (coev routing, route (a)):
+for `i ≤ 3` and `|x| < 2π` the partial sums of `Σ_m lc i m · x^{2m+4−i}` converge to `P i x`
+with `|term m| ≤ (π²/3)(1/2π)²|x|^{4−i} · ((x/2π)²)^m`. -/
+theorem P_convergesTo (i : ℕ) (hi : i ≤ 3) {x : ℝ} (hx : |x| < 2 * π) :
+    QOU.Core.CutLimit.ConvergesTo
+      (fun n => ∑ m ∈ Finset.range n, lc i m * x ^ (2 * m + (4 - i))) (P i x) := by
+  have hpi : 0 < π := pi_pos
+  have hr0 : (0 : ℝ) ≤ (x / (2 * π)) ^ 2 := sq_nonneg _
+  have hr1 : (x / (2 * π)) ^ 2 < 1 := by
+    rw [← sq_abs, abs_div, abs_of_pos (by positivity : (0 : ℝ) < 2 * π)]
+    have h1 : |x| / (2 * π) < 1 := by rw [div_lt_one (by positivity)]; exact hx
+    have h0 : 0 ≤ |x| / (2 * π) := by positivity
+    nlinarith
+  refine QOU.Transcendental.GeometricSeriesLocatedCut.convergesTo_tsum_of_abs_le_geometric
+    (C := π ^ 2 / 3 * (1 / (2 * π)) ^ 2 * |x| ^ (4 - i)) hr0 hr1 fun m => ?_
+  calc |lc i m * x ^ (2 * m + (4 - i))| = |lc i m| * |x| ^ (2 * m + (4 - i)) := by
+        rw [abs_mul, abs_pow]
+    _ ≤ (π ^ 2 / 3 * ((1 / (2 * π)) ^ 2) ^ (m + 1)) * |x| ^ (2 * m + (4 - i)) := by
+        gcongr; exact (abs_lc_le i m hi).trans (abs_lc_three_le m)
+    _ = π ^ 2 / 3 * (1 / (2 * π)) ^ 2 * |x| ^ (4 - i) * ((x / (2 * π)) ^ 2) ^ m := by
+        rw [show (x / (2 * π)) ^ 2 = (1 / (2 * π)) ^ 2 * |x| ^ 2 by rw [sq_abs]; ring,
+          mul_pow, pow_succ ((1 / (2 * π)) ^ 2) m, pow_add |x| (2 * m) (4 - i), pow_mul |x| 2 m]
+        ring
 
 end BlochDefectJetAssembly
 end QOU.Archimedean
