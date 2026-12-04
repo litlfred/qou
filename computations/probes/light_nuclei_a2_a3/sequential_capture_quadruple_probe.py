@@ -28,6 +28,7 @@ F, q0_exact = _v["F"], _v["q0_exact"]
 from hecke_numeric_mp import FixedPointTrace, PointTrace  # noqa: E402
 ENGINE = os.environ.get("QUAD_ENGINE", "mpf")
 from mpmath import mp, mpf, nstr  # noqa: E402
+mp.dps = 80  # before any mpf is built (import-time dps ratchet)
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "tools", "qou-substrate", "python"))
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 T0 = time.time()
