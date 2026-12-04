@@ -6,6 +6,7 @@ import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadVolumeConjecture
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge
 import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
+import QOU.Transcendental.MassTheory.FigureEightVolumeCDT
 
 /-!
 # Inverse-square series as located cuts, with an explicit rate
@@ -205,5 +206,46 @@ theorem clausenPiThird_convergesTo :
   refine convergesTo_tsum_of_abs_le_inv_sq fun k => ?_
   rw [mul_div_assoc]
   exact abs_cl2Term_le (Real.pi / 3) k
+
+/-! ### The figure-8 volume constants (`FigureEightVolumeCDT`) -/
+
+theorem abs_lChiMinus3Term_le (k : ℕ) :
+    |1 / ((3 * (k : ℝ) + 1) ^ 2) - 1 / ((3 * (k : ℝ) + 2) ^ 2)| ≤ 1 / ((k : ℝ) + 1) ^ 2 := by
+  have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  have h1 : 1 / ((3 * (k : ℝ) + 2) ^ 2) ≤ 1 / ((3 * (k : ℝ) + 1) ^ 2) := by
+    gcongr; linarith
+  have h2 : 1 / ((3 * (k : ℝ) + 1) ^ 2) ≤ 1 / ((k : ℝ) + 1) ^ 2 := by
+    gcongr; linarith
+  have h3 : 0 ≤ 1 / ((3 * (k : ℝ) + 2) ^ 2) := by positivity
+  rw [abs_of_nonneg (by linarith)]
+  linarith
+
+/-- **`L(χ₋₃, 2)` (`dirichletLChiMinus3Two`) is a located cut, by the rate `2/(n+1)`.** -/
+theorem dirichletLChiMinus3Two_convergesTo :
+    ConvergesTo (fun n => ∑ k ∈ Finset.range n,
+        (1 / ((3 * (k : ℝ) + 1) ^ 2) - 1 / ((3 * (k : ℝ) + 2) ^ 2)))
+      QOU.Transcendental.Volumes.dirichletLChiMinus3Two :=
+  convergesTo_tsum_of_abs_le_inv_sq abs_lChiMinus3Term_le
+
+theorem abs_sixTailTerm_le (b k : ℕ) :
+    |1 / ((6 * (k : ℝ) + b) ^ 2)| ≤ 1 / ((k : ℝ) + 1) ^ 2 := by
+  rw [abs_of_nonneg (by positivity)]
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · rcases Nat.eq_zero_or_pos b with rfl | hb
+    · simp
+    · have hb1 : (1 : ℝ) ≤ b := by exact_mod_cast hb
+      simp only [Nat.cast_zero, mul_zero, zero_add]
+      gcongr
+  · have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
+    have hb0 : (0 : ℝ) ≤ b := Nat.cast_nonneg b
+    apply one_div_le_one_div_of_le (by positivity)
+    exact pow_le_pow_left₀ (by positivity) (by linarith) 2
+
+/-- **Every six-tail sum `∑ 1/(6m+b)²` (`sixTail b`) is a located cut, by the rate
+`2/(n+1)`.** -/
+theorem sixTail_convergesTo (b : ℕ) :
+    ConvergesTo (fun n => ∑ k ∈ Finset.range n, 1 / ((6 * (k : ℝ) + b) ^ 2))
+      (QOU.Transcendental.Volumes.sixTail b) :=
+  convergesTo_tsum_of_abs_le_inv_sq (abs_sixTailTerm_le b)
 
 end QOU.Transcendental.InvSquareSeriesLocatedCut
