@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-toqt",
+  "dcterms:title": "PI-2: elliptic divisor-degree theorem — for a nonconstant elliptic function, Σ ord_p (over a fundamental domain) = 0 (#zeros = #poles counted with multiplicity). Classical, absent from Mathlib. Needed to kill the elliptic-freedom obstruction.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-20T05:12:52Z",
+  "dcterms:modified": "2026-07-20T05:48:10Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-toqt--pi-2-elliptic-divisor-degree-theorem-for-a-noncons.md"
+  },
+  "dcterms:description": ""
+}

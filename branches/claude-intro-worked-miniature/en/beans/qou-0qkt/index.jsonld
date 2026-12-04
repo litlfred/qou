@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0qkt",
+  "dcterms:title": "Session: qou-brng R2 archimedean-boundary lift (free-energy/log bridge)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T10:46:51Z",
+  "dcterms:modified": "2026-09-03T20:26:33Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0qkt--session-qou-brng-r2-archimedean-boundary-lift-free.md"
+  },
+  "dcterms:description": "2026-09-03 CLOSED (subsumed by qou-ge9f/qou-gwr9). The free-energy/log bridge IS taxonomy channel 3 (E0·log(tr_f/tr_a), a -log Z form) = the archimedean-boundary lift. It lifts intensive->extensive (exactly affine on the forced chain, Lean) but does NOT close the magnitude (forced-chain 0.79-3.26x AME). Nothing to attack that is not the qou-brng coefficient gap. Audit: docs/audits/2026-09-03-brng-substubs-closeout-and-coefficient-options.md §1."
+}

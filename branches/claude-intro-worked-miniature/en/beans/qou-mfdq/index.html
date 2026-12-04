@@ -1,0 +1,1559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The pole-to-cusp bijection: the .md clause is a cardinality mismatch, and the Lean named for it proves no bijection and no cusp (qou-mfdq)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mfdq",
+  "dcterms:title": "The pole-to-cusp bijection: the .md clause is a cardinality mismatch, and the Lean named for it proves no bijection and no cusp",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-14T15:56:47Z",
+  "dcterms:modified": "2026-11-29T10:26:45Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mfdq--the-pole-to-cusp-bijection-the-md-clause-is-a-card.md"
+  },
+  "dcterms:description": "Measured 2026-09-14 while running the one cheap check that could open or close\nthe ideal-triangulation ↔ q-NS link (the arc question). **Nothing here is acted\non** — per AGENTS.md §\"ASK THE OWNER BEFORE CHANGING THINGS\", both items below\nare owner calls in a mathematics file.\n\n## First: I under-described the link, and that correction comes before the finding\n\nI reported earlier this session that the ideal-triangulation ↔ q-NS connection\nis carried by **two `prose` blocks with no dependency edge** — `.ts` manifests\nthat are literally one line, no `uses`, no `lean`, no `computation`, no\n`cites`, no `interprets` — and is therefore at \"the lowest epistemic tier the\ncorpus has\".\n\n**The `.ts` claim is true. The framing was wrong.** The `.md` body of\n`brings-surface/thurston-relaxation.md` carries a markdown cross-reference:\n\n> ([pole-to-cusp bijection](#conj:algebraic-geometric-dilog-equivalence)(1))\n\nThat names a real conjecture block with a sibling `.lean` and a `lean.ref`\n(`qou:QOU.QPochhammer.algebraic_geometric_equivalence`), **and it names a\nclause number**. So the link is carried at the *conjecture* tier, not as\nunmoored prose. What is missing is the `uses[]` edge in the manifest — a\nmanifest defect, not an absence of connection. A `uses[]`-only search (mine,\nand the corpus-grepper's) cannot see a `.md`-body cross-reference.\n\nThat is the reusable lesson: **`uses[]` is not the corpus's only edge type**,\nand an agent measuring dependency structure from manifests alone will\nunder-report connections that exist in prose with an explicit `#label`.\n\n## Finding 1 — clause (1) is a bijection between an n-set and a 4-set\n\n`mass-theory/algebraic-geometric-dilog-equivalence.md`, clause (1), verbatim:\n\n> *(**Pole-to-cusp bijection.**) The roots $\\{x = q^{-k} : k = 0, \\dots, n-1\\}$\n> of the denominator $(x; q)_n$ are in bijection with the ideal vertices of a\n> hyperbolic tetrahedron triangulating the $\\Phi_q$-piece $K_S$.*\n\nCount both sides:\n\n- **poles:** $\\{q^{-k} : k = 0,\\dots,n-1\\}$ — exactly **$n$**.\n- **vertices:** the ideal vertices of **a** hyperbolic tetrahedron — exactly **4**.\n\nA bijection between them forces **$n = 4$**. And $n$ is not pinned to 4: it is\nthe partial-product order, and clause (2) of the *same conjecture* takes\n$n \\to \\infty$.\n\n**Scope (b), structural exclusion, invariant = cardinality.** This is a\ncounting argument, not a numerical probe, so it is a (b) under the\n\"refuted\"-discipline and the invariant is cited. It excludes the claim **as\nliterally written**; it does **not** exclude the intent. Two repairs are\nvisible from the corpus itself and neither is mine to choose:\n\n- the sibling statement in `thurston-relaxation.md` says *\"the ideal vertices\n  of the tetrahedral **triangulation**\"* (plural) — $T$ tetrahedra give $4T$\n  vertices, so the bijection would need $n = 4T$. Better, still not general $n$.\n  **The two statements of the same claim already disagree** about whether it is\n  one tetrahedron or a triangulation.\n- clause (3) sums one $D(z)$ per subset $S \\subseteq \\{0,\\dots,n-2\\}$, i.e.\n  $2^{n-1}$ tetrahedra — $2^{n+1}$ vertices. Also not $n$.\n- the *sane* reading is the one the second bullet of `thurston-relaxation.md`\n  already states: the poles **seed the Newton iteration** on the gluing\n  equations. Seeding is not a bijection, and needs no cardinality match.\n\n## Finding 2 — `pole_cusp_bijection_proved` proves no bijection and mentions no cusp\n\n`mass-theory/algebraic-geometric-dilog-equivalence.lean:250`:\n\n```lean\ntheorem pole_cusp_bijection_proved (q : ℝ) (hq : q ≠ 0) (n : ℕ) :\n    ∃ z : Fin n → ℝ, (∀ k : Fin n, z k = q ^ (-(k : ℤ)))\n      ∧ (∀ k : Fin n, denomPolyLocal q (z k) n = 0)\n```\n\nThe type says: *there exists a function whose values are $q^{-k}$ and which are\nroots of the denominator.* That is pole-vanishing — correct, unconditional,\nsorry-free, good algebra. It is **not** a bijection (no `Equiv`, no\ninjectivity, no `Fintype.card`), and the words **cusp**, **ideal vertex** and\n**tetrahedron** appear **nowhere in the statement**. They are in the name and\nthe docstring only.\n\n**The file's prose is honest about this** — *\"the pole side of the matching is\nthe unconditional theorem `pole_cusp_bijection_proved`\"*, and *\"Only the cusp\ncorrespondence … remain[s] the open volume conjecture\"*. So the defect is\n**the name**, which asserts three things the file itself says are not\nestablished: *cusp*, *bijection*, and — worst — *`_proved`*.\n\nWhy the name matters more than usual here: an agent running the corpus-grep\nchecklist to ask *\"is the pole-to-cusp bijection proved?\"* finds a sorry-free\ntheorem named `pole_cusp_bijection_proved` and stops. The name is a trap laid\nfor exactly the discipline AGENTS.md mandates.\n\n**Prior art, checked — this is NOT a re-report.**\n`docs/audits/2026-07-11-algebraic-geometric-dilog-provability.md` already\nrecords that the pole half is provable and the cusp half is open (its lines\n38/41/46). It refers to the then-current *class field* `pole_cusp_bijection`.\nThat field has since been removed; the **theorem** now carries the name with\n`_proved` appended, which is strictly stronger than what the audit reviewed.\n\n## Finding 3 — the borrowed-name detector is blind to this BY CONSTRUCTION\n\n`scripts/lean-borrowed-name-audit.py` **runs on this very file and flags a\ndifferent declaration** (`asymptotic_volume_of_vc:286`, `major`, ledgered\n`proof-borrowed-name`). It does not flag `pole_cusp_bijection_proved`, and that\nis not a tuning miss — it is structural:\n\n```python\ndef borrowed_hits(name, doc):\n    for nm in EXTERNAL_NAMES: ...      # people / external theorems\n    for ab in EXTERNAL_ABBREV: ...\n```\n\nand the audit loop does `hits = borrowed_hits(name, doc); if not hits: continue`.\n\nThe detector is scoped to **eponymous** borrowing — a declaration named after\nan external body (Seifert, Euler, Kashaev) whose result it does not use. Its\nown module docstring says so. `pole_cusp_bijection_proved` borrows **no\nexternal name**; it borrows **mathematical content words** — *cusp*,\n*bijection*, *proved* — absent from its own type. `borrowed_hits` returns\nempty and the declaration never reaches the gate.\n\n**This is a new class for the detector-blindness taxonomy** (currently 45\nrows), and it is not any of the seven existing groups: not a spelling, not a\nwrite path, not a data shape, not a naming-heuristic false positive. It is\n**the vocabulary the detector borrows from**: it can ask *\"is this named after\nsomeone whose theorem it does not use?\"* and cannot ask *\"is this named after\na mathematical claim it does not make?\"*\n\n**Not added to `docs/audits/2026-08-15-detector-blindness-taxonomy.md`** — the\nrow-count line is contended (PR #7342 was adding a row concurrently, and I\nasked them to renumber). Whoever adds it should re-count the table first; that\nline has been stale six times.\n\n## The decision for the owner\n\nThree options; the default is the last.\n\n1. **Rename the Lean declaration** to what it proves — e.g.\n   `qPochDenom_poles_explicit` or `pole_side_roots_proved`. *Costs:* one\n   declaration, and **measured zero external consumers** (`grep` over all\n   `.lean` outside the file: 0 references to it). *Risks:* nothing\n   mathematical; the proof is unchanged. *Commits to:* nothing — it removes a\n   claim the file already disclaims.\n2. **Also repair `.md` clause (1)** to the seeding statement the corpus's own\n   `thurston-relaxation.md` second bullet already makes, or to an explicit\n   $n = 4T$ form. *Costs:* a content-block edit plus its render-QA gate and\n   sidecar refresh. *Risks:* it is a conjecture statement — changing what it\n   asserts is a mathematical decision, not an editorial one. *Commits to:* a\n   particular repair of the bijection, which forecloses the others.\n3. **Do nothing.** The conjecture stays as written, the theorem keeps its\n   name, and the audit keeps not seeing it. Nothing downstream moves: the\n   cusp half is already recorded as open in the 2026-07-11 audit and in the\n   file's own prose.\n\n**Agent recommendation (judgement, not a finding): option 1 only.** The rename\nis zero-consumer, mathematically inert, and removes a trap aimed squarely at\nthe corpus-grep discipline. Option 2 asks an agent to pick which of three\ninequivalent repairs the conjecture *meant*, and that is the author's call, not\na tidy-up.\n\n## What this settles about the arc question\n\nThe ideal-triangulation ↔ q-NS link **is** carried at the conjecture tier, not\nmerely in prose — that is better than I reported. But the single clause that\nconnects the algebraic side to the geometric side cannot be literally right,\nand the Lean named for it establishes only the algebraic half. So the arc's\njoint is **stated, cited, half-proved, and mis-stated at the join** — which is\na more useful answer than either \"it's real\" or \"it's decorative\".\n\n\n---\n\n## 🛑 CORRECTION (2026-09-14, same day): Finding 2 is a RE-REPORT, and this bean said it was not\n\nFinding 2 above asserts, in bold, **\"Not a re-report.\"** That is **false**, and\nit merged to `main` in PR #7364 before I caught it.\n\n**`docs/audits/2026-09-04-how-the-hyperbolic-volume-could-arise-from-qou.md`\nalready contains the finding, ten days earlier, with the same reasoning and a\nproposed name.** Its §\"Claim-shape defect\" box, verbatim:\n\n> **🛑 Claim-shape defect — the theorem is named for something it does not\n> contain.** The wrapper is called **`pole_cusp_bijection_proved`** … **There is\n> no cusp in it, and no bijection** — it exhibits `n` roots of a polynomial. The\n> *file* is honest about this in prose …, so the defect is the **name**, which\n> is what a downstream reader greps. Anyone citing `pole_cusp_bijection_proved`\n> as evidence for L2 is citing a polynomial root-finding lemma.\n\nand its §\"Two moves, in order, neither of which is research\" item 1:\n\n> Also **rename `pole_cusp_bijection_proved`** to say what it proves\n> (`qPochDenom_roots_explicit` or similar) — the current name is the sort of\n> thing that gets cited as evidence for L2.\n\nSo the finding, the argument, the emphasis on *the name being what a reader\ngreps*, and the remedy were all already on record.\n\n### How I missed it, which is the part worth keeping\n\n**The corpus-grep did not fail. I did.** My path-1 grep\n(`pole.*cusp.*bijection\\|pole-to-cusp` over `docs/`) **returned this exact file\nin its hit list**. I opened `2026-07-11-algebraic-geometric-dilog-provability.md`\nfrom the same list, found it discussed the pole/cusp split, satisfied myself that\nit covered a *different* (older, class-field) version, and declared novelty —\n**without opening the other hit**.\n\nThat is a distinct failure from the ones this repo catalogues. The documented\nclasses are *the grep missed it* (wrong words, wrong tier, wrong tree). This was\n**the grep found it and I did not read it**: a hit list treated as a checklist\nitem rather than a list of things to open. The discipline says the six paths must\nreturn empty before declaring an item open — mine returned **five hits** on path\n1 and I read one.\n\n**Rule for next time, stated so it is checkable:** when a path returns multiple\nhits, novelty may be declared only after every hit is opened, or after each\nskipped one is named with the reason it was skipped. \"I read the most relevant-\nlooking one\" is not a reason.\n\n### What survives, and what does not\n\n- **Finding 2 — WITHDRAWN as novel.** It is a confirmation of the 2026-09-04\n  audit, independently reached. Independent confirmation has some value; it is\n  not a finding, and this bean claimed it was.\n- **Finding 1 (the `n`-set ↔ 4-set cardinality mismatch in `.md` clause (1))** —\n  the 2026-09-04 audit discusses *scope* nearby (\"L2/L3 are stated for the\n  `Φ_q`-piece `K_S`, not for general knots … a reader who takes it as a general\n  pole↔cusp statement is over-reading it\") but makes **no counting argument**.\n  Believed to survive. Flagged as believed rather than established, because this\n  correction is precisely about over-claiming novelty.\n- **Finding 3 (the borrowed-name detector blind by construction)** — the\n  2026-09-04 audit does not mention `lean-borrowed-name-audit.py` at all.\n  Believed to survive, same caveat.\n\n### The rename LANDED, and it is now a documented-recommendation execution\n\nRenamed `pole_cusp_bijection_proved` → **`denomPolyLocal_roots_explicit`** (5\noccurrences in the `.lean` + 1 in the `.md`). The name follows this file's own\nconvention — its siblings are `denomPolyLocal_succ` and\n`denomPolyLocal_eq_zero_at_pole` — which is within the audit's\n\"`qPochDenom_roots_explicit` **or similar**\" (`qPochDenom` is the generic twin in\n`lean/QOU/QBeta/QPochhammerPoles.lean`, not this file's local object).\n\nThis also **changes the authorisation basis and strengthens it**: it is no longer\nan agent-proposed change awaiting a call, it is the execution of a recommendation\nthe corpus already recorded — AGENTS.md §\"ASK THE OWNER\" exemption 2\n(*derived from the corpus*, checkable by opening the artifact it cites) — with\nthe owner's explicit \"rename\" on top.\n\n**Dated docs deliberately left carrying the old name** (3 files, 4 lines):\n`2026-07-13-phib-proof-status-and-monodromy-datum-gap-audit.md`,\n`2026-09-04-how-the-hyperbolic-volume-could-arise-from-qou.md` (×3),\n`docs/coordination/2026-07-24-delta-lambda-binding-front-convergence.md`. Same\ndecision as the `4.66e6` drain (`qou-3nva`): dated audits are records of their\nown analysis. Whether to mark the 2026-09-04 recommendation as landed is a\nseparate, cheap call and is **not** taken here.\n\n---\n\n## EXPLORED 2026-09-14 (PR #7401, issue #7400) — Finding 1's framing was wrong, and Finding 3 has a sharper second half\n\nThe owner asked for both open findings to be explored. Both survive; both were\nmis-framed here, and in opposite directions.\n\n### Finding 1 — I framed a settled question as an open one\n\nThis bean says the repair \"means choosing among three inequivalent statements\"\nand recommends **not** touching it. That treats as a mathematical choice\nsomething **the corpus had already decided in the sibling block this bean never\nopened.**\n\n`shared-denominator-cusp-holonomy.md` is named by clause (1) itself as the\ncarrier of the bijection, and it says **tetrahedra**, twice:\n\n- statement (`:28-32`): `Hol_μk(z_k) = Hol_λk(z_k) = 1` \"for some cusp k\", `z_k`\n  the shape of the ideal tetrahedron at cusp k;\n- table row 4 (`:49`): \"GB-depth k_star = n | thimble dimension n |\n  **n ideal tetrahedra in JSJ piece**\".\n\nAnd the compute agrees: `snappy_cusp_seeding.py:66` sets\n`n = M.num_tetrahedra()` and emits **one algebraic seed per tetrahedron** —\n**8** for `L6a4`'s 8 tetrahedra, not 3 for its 3 cusps.\n\nSo the corpus carries **six** statements with **five** counts (4 vertices / 1\ntetrahedron / c cusps / T tetrahedra / 4T vertices), and clause (1) is the sole\noutlier. This bean found three of the six and missed the two that decide it.\n\n**For 4_1, measured from the corpus's own witness** (`m004`): vertices of one\ntetrahedron **4**, tetrahedra **2**, `4T` **8**, cusps **1** — and the braid\nwhose closure it is, `(σ₁σ₂⁻¹)²`, lives in `H_3`. Four candidate targets and the\nalgebraic side matches none, because **`n` is not pinned**: it is the Hecke\nindex / GB-depth in the carrier's hypothesis, `num_tetrahedra()` in the compute,\na free sweep `MAX_DEPTH = 4` in `q_pochhammer_seed.py`, and `n → ∞` in clause\n(2). So this bean's counting argument is sound but **unposable** — you cannot\ncompare `n` to 4 until someone says what `n` is.\n\n**The part that is not a judgement call at all, and this bean missed it\nentirely.** `algebraic-geometric-dilog-equivalence.md` §Witness asserted four\nthings its own cited witness denies — \"the trefoil\" (0 occurrences in producer\nor witness), \"n = 3\" (the producer sweeps 1-4), \"the SnapPy-solved cusp shape\nparameters\" (the producer **never imported snappy in any commit**;\n`git log -S \"import snappy\"` is empty — it pairs against the 6 Picard-Lefschetz\ndiscriminant roots of the colour-tube cubic), and \"the residual after one Newton\nstep\" (9 of 10 runs, up to 11 iterations). The witness refutes it in its own\n`caveats`. The sibling block describes the **same** witness correctly.\n\n**Landed in #7401:** the §Witness rewrite, clause (1) and the Kashaev table row\nretargeted to tetrahedra, a scoping note recording that `n` is still unpinned,\nand the sixth \"depth\" sense registered in `notation-collisions.md`. I\nrecommended deferring the clause (1) repair until `n` is pinned; **the owner\ndirected it**, and that is recorded in the commit.\n\n**Split out:** the two dead `conj:` labels both producers declare, and the dead\n`prop:jet-gb-pl-correspondence` behind `thurston-relaxation`'s \"GB-PL\nbijection\", are `qou-3kni` — including why the producer docstrings were NOT\nedited (neither producer can be re-run here: no `snappy`, and local `mpmath`\n1.3.0 against the witness's 1.4.1).\n\n### Finding 3 — mechanism confirmed, one claim downgraded, one half added\n\n**Confirmed against the live code**, not asserted:\n`borrowed_hits(\"pole_cusp_bijection_proved\", doc)` returns `[]`, so\n`if not hits: continue` (line 316) discards it before any other signal runs.\n\n**Added, and it is the sharper half:** `borrowed_hits` reads\n`split_camel(name) + \" \" + doc`, while `overclaim = bool(OVERCLAIM.search(doc))`\n(line 338) reads the docstring **alone** — and `OVERCLAIM` matches `'proved'`.\nThe detector **held the token and never looked where it was written**. Verified\nby importing the module: `OVERCLAIM.search(doc)` False,\n`OVERCLAIM.search(split_camel(name))` True.\n\n**Downgraded:** measured corpus-wide, that asymmetry costs **10 of 25,810**\nprovable declarations (7 also eponym-free, so never scored at all), and the 3\nthat do reach classification look legitimate. So the asymmetry is real but\nnearly benign — weaker than this bean implied.\n\n**The class is not benign, and is now measurable.** Guard\n`scripts/lean-structure-word-audit.py` (taxonomy **row 46**, added #7401) finds\n`pole_cusp_bijection_proved` as the **sole** `bijection` member at `926f2c71ec^`\nand zero after the rename, and **13 live members under `iff`** — `qou-bybn`.\n\n🛑 **My first calibration of that probe reported 173 `unique` hits and every one\nwas Mathlib's uniqueness idiom** (`(a b : T) … : a = b`, no `∃!`). 173 false\npositives from one convention I did not know, in the probe written to extend\ntaxonomy row 45 — whose lesson is that an audit self-certifying its calibration\ncannot discover its own blind spot. The `--selftest` now pins the limit as well\nas the catch.\n\n### Prior-art, run properly this time\n\nThe §CORRECTION above records that I declared novelty after a path returned five\nhits and I opened one. This time all six paths were run and every hit opened\n(path 0 `corpus_search` was **UNAVAILABLE** — the `paper-assistant` MCP failed\nto connect — so both negatives are scope-(a), not scope-(b)).\n\nResult, and it lands on this bean: **Question 1 was ALREADY RECORDED — by\nFinding 1 of this bean**, for the vertices-vs-tetrahedra half. The\ncusps-vs-tetrahedra half, the `shared-denominator-cusp-holonomy` internal\ndisagreement, and the producer's 8-seeds-against-3-cusps are on **no** path.\n**Question 2 — that `n` carries both the Hecke-index and tetrahedron-count\nmeanings — is NOT FOUND on all six paths**; the register's own \"depth\" collision\nentry had five senses and none was the tetrahedron count, which is why the sixth\nwas added.\n\nOne more thing worth flagging separately: the corpus-grepper reported that\nAGENTS.md's agent-memory figures are stale — it states \"195-419 lines for\nMEMORY.md and 412-657 for the directory\"; measured, `lean-verifier` is **721**\nand its directory **2484**, and three of five directories exceed the stated\nrange. Not fixed here.\n\n## Progress Update (Round 59 — PR #8316)\n- **Status:** `in-progress` (opened `litlfred/qou#8316`, branch `claude/round59-devacuify-6qbv-b9cj`, HEAD `53b4a670e74a8018b8da97a71f572d818338e732`, C1 `76d4ce5f89f2c26a87c0da074bf6c76b37e0ea03`).\n- **Target:** `folio/quantum-observable-universe/lean/QOU/QBeta/QPochhammerPoles.lean` + 80-dps witness `computations/probes/round59-devacuify-6qbv-b9cj.witness.json` (`scriptHash = 80c9bce8d43a`, `allPassed = true`, `0` `float64`).\n- **Updated at:** `2026-11-17T10:55:34Z`.\n\n## 2026-11-20 — w16 note: Finding 1 appears already addressed on main\n\n`mass-theory/algebraic-geometric-dilog-equivalence.md` clause (1) now reads \"in bijection\nwith the **n ideal tetrahedra** of a hyperbolic triangulation of … K_S, the root of index\nk labelling the tetrahedron whose shape parameter it seeds\", and `thurston-relaxation.md`\nmatches. The n-set ↔ 4-set mismatch is gone (cardinalities agree). Whether such an\nn-tetrahedron triangulation exists for every n is the open conjecture itself. Not edited.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-mfdq/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-mfdq</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>The pole-to-cusp bijection: the .md clause is a cardinality mismatch, and the Lean named for it proves no bijection and no cusp</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-14T15:56:47Z">2026-09-14 15:56 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:26:45Z">2026-11-29 10:26 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mfdq--the-pole-to-cusp-bijection-the-md-clause-is-a-card.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-mfdq--the-pole-to-cusp-bijection-the-md-clause-is-a-card.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-mfdq</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-14T15:56:47Z">2026-09-14 15:56 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:45Z">2026-11-29 10:26 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Measured 2026-09-14 while running the one cheap check that could open or close
+the ideal-triangulation ↔ q-NS link (the arc question). <strong>Nothing here is acted
+on</strong> — per AGENTS.md §"ASK THE OWNER BEFORE CHANGING THINGS", both items below
+are owner calls in a mathematics file.</p>
+<h2>First: I under-described the link, and that correction comes before the finding</h2>
+<p>I reported earlier this session that the ideal-triangulation ↔ q-NS connection
+is carried by <strong>two <code>prose</code> blocks with no dependency edge</strong> — <code>.ts</code> manifests
+that are literally one line, no <code>uses</code>, no <code>lean</code>, no <code>computation</code>, no
+<code>cites</code>, no <code>interprets</code> — and is therefore at "the lowest epistemic tier the
+corpus has".</p>
+<p><strong>The <code>.ts</code> claim is true. The framing was wrong.</strong> The <code>.md</code> body of
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/thurston-relaxation.md"><code>brings-surface/thurston-relaxation.md</code></a> carries a markdown cross-reference:</p>
+<blockquote>
+<p>(<a href="#conj:algebraic-geometric-dilog-equivalence">pole-to-cusp bijection</a>(1))</p>
+</blockquote>
+<p>That names a real conjecture block with a sibling <code>.lean</code> and a <code>lean.ref</code>
+(<code>qou:QOU.QPochhammer.algebraic_geometric_equivalence</code>), <strong>and it names a
+clause number</strong>. So the link is carried at the <em>conjecture</em> tier, not as
+unmoored prose. What is missing is the <code>uses[]</code> edge in the manifest — a
+manifest defect, not an absence of connection. A <code>uses[]</code>-only search (mine,
+and the corpus-grepper's) cannot see a <code>.md</code>-body cross-reference.</p>
+<p>That is the reusable lesson: <strong><code>uses[]</code> is not the corpus's only edge type</strong>,
+and an agent measuring dependency structure from manifests alone will
+under-report connections that exist in prose with an explicit <code>#label</code>.</p>
+<h2>Finding 1 — clause (1) is a bijection between an n-set and a 4-set</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/algebraic-geometric-dilog-equivalence.md"><code>mass-theory/algebraic-geometric-dilog-equivalence.md</code></a>, clause (1), verbatim:</p>
+<blockquote>
+<p><em>(<strong>Pole-to-cusp bijection.</strong>) The roots ${x = q^{-k} : k = 0, \dots, n-1}$
+of the denominator $(x; q)_n$ are in bijection with the ideal vertices of a
+hyperbolic tetrahedron triangulating the $\Phi_q$-piece $K_S$.</em></p>
+</blockquote>
+<p>Count both sides:</p>
+<ul>
+<li><strong>poles:</strong> ${q^{-k} : k = 0,\dots,n-1}$ — exactly <strong>$n$</strong>.</li>
+<li><strong>vertices:</strong> the ideal vertices of <strong>a</strong> hyperbolic tetrahedron — exactly <strong>4</strong>.</li>
+</ul>
+<p>A bijection between them forces <strong>$n = 4$</strong>. And $n$ is not pinned to 4: it is
+the partial-product order, and clause (2) of the <em>same conjecture</em> takes
+$n \to \infty$.</p>
+<p><strong>Scope (b), structural exclusion, invariant = cardinality.</strong> This is a
+counting argument, not a numerical probe, so it is a (b) under the
+"refuted"-discipline and the invariant is cited. It excludes the claim <strong>as
+literally written</strong>; it does <strong>not</strong> exclude the intent. Two repairs are
+visible from the corpus itself and neither is mine to choose:</p>
+<ul>
+<li>the sibling statement in <code>thurston-relaxation.md</code> says <em>"the ideal vertices
+of the tetrahedral <strong>triangulation</strong>"</em> (plural) — $T$ tetrahedra give $4T$
+vertices, so the bijection would need $n = 4T$. Better, still not general $n$.
+<strong>The two statements of the same claim already disagree</strong> about whether it is
+one tetrahedron or a triangulation.</li>
+<li>clause (3) sums one $D(z)$ per subset $S \subseteq {0,\dots,n-2}$, i.e.
+$2^{n-1}$ tetrahedra — $2^{n+1}$ vertices. Also not $n$.</li>
+<li>the <em>sane</em> reading is the one the second bullet of <code>thurston-relaxation.md</code>
+already states: the poles <strong>seed the Newton iteration</strong> on the gluing
+equations. Seeding is not a bijection, and needs no cardinality match.</li>
+</ul>
+<h2>Finding 2 — <code>pole_cusp_bijection_proved</code> proves no bijection and mentions no cusp</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/algebraic-geometric-dilog-equivalence.lean#L250"><code>mass-theory/algebraic-geometric-dilog-equivalence.lean:250</code></a>:</p>
+<pre><code class="language-lean">theorem pole_cusp_bijection_proved (q : ℝ) (hq : q ≠ 0) (n : ℕ) :
+    ∃ z : Fin n → ℝ, (∀ k : Fin n, z k = q ^ (-(k : ℤ)))
+      ∧ (∀ k : Fin n, denomPolyLocal q (z k) n = 0)
+</code></pre>
+<p>The type says: <em>there exists a function whose values are $q^{-k}$ and which are
+roots of the denominator.</em> That is pole-vanishing — correct, unconditional,
+sorry-free, good algebra. It is <strong>not</strong> a bijection (no <code>Equiv</code>, no
+injectivity, no <code>Fintype.card</code>), and the words <strong>cusp</strong>, <strong>ideal vertex</strong> and
+<strong>tetrahedron</strong> appear <strong>nowhere in the statement</strong>. They are in the name and
+the docstring only.</p>
+<p><strong>The file's prose is honest about this</strong> — <em>"the pole side of the matching is
+the unconditional theorem <code>pole_cusp_bijection_proved</code>"</em>, and <em>"Only the cusp
+correspondence … remain[s] the open volume conjecture"</em>. So the defect is
+<strong>the name</strong>, which asserts three things the file itself says are not
+established: <em>cusp</em>, <em>bijection</em>, and — worst — <em><code>_proved</code></em>.</p>
+<p>Why the name matters more than usual here: an agent running the corpus-grep
+checklist to ask <em>"is the pole-to-cusp bijection proved?"</em> finds a sorry-free
+theorem named <code>pole_cusp_bijection_proved</code> and stops. The name is a trap laid
+for exactly the discipline AGENTS.md mandates.</p>
+<p><strong>Prior art, checked — this is NOT a re-report.</strong>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-11-algebraic-geometric-dilog-provability.md"><code>docs/audits/2026-07-11-algebraic-geometric-dilog-provability.md</code></a> already
+records that the pole half is provable and the cusp half is open (its lines
+38/41/46). It refers to the then-current <em>class field</em> <code>pole_cusp_bijection</code>.
+That field has since been removed; the <strong>theorem</strong> now carries the name with
+<code>_proved</code> appended, which is strictly stronger than what the audit reviewed.</p>
+<h2>Finding 3 — the borrowed-name detector is blind to this BY CONSTRUCTION</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-borrowed-name-audit.py"><code>scripts/lean-borrowed-name-audit.py</code></a> <strong>runs on this very file and flags a
+different declaration</strong> (<code>asymptotic_volume_of_vc:286</code>, <code>major</code>, ledgered
+<code>proof-borrowed-name</code>). It does not flag <code>pole_cusp_bijection_proved</code>, and that
+is not a tuning miss — it is structural:</p>
+<pre><code class="language-python">def borrowed_hits(name, doc):
+    for nm in EXTERNAL_NAMES: ...      # people / external theorems
+    for ab in EXTERNAL_ABBREV: ...
+</code></pre>
+<p>and the audit loop does <code>hits = borrowed_hits(name, doc); if not hits: continue</code>.</p>
+<p>The detector is scoped to <strong>eponymous</strong> borrowing — a declaration named after
+an external body (Seifert, Euler, Kashaev) whose result it does not use. Its
+own module docstring says so. <code>pole_cusp_bijection_proved</code> borrows <strong>no
+external name</strong>; it borrows <strong>mathematical content words</strong> — <em>cusp</em>,
+<em>bijection</em>, <em>proved</em> — absent from its own type. <code>borrowed_hits</code> returns
+empty and the declaration never reaches the gate.</p>
+<p><strong>This is a new class for the detector-blindness taxonomy</strong> (currently 45
+rows), and it is not any of the seven existing groups: not a spelling, not a
+write path, not a data shape, not a naming-heuristic false positive. It is
+<strong>the vocabulary the detector borrows from</strong>: it can ask <em>"is this named after
+someone whose theorem it does not use?"</em> and cannot ask <em>"is this named after
+a mathematical claim it does not make?"</em></p>
+<p><strong>Not added to <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a></strong> — the
+row-count line is contended (<a href="https://github.com/litlfred/qou/pull/7342">PR #7342</a> was adding a row concurrently, and I
+asked them to renumber). Whoever adds it should re-count the table first; that
+line has been stale six times.</p>
+<h2>The decision for the owner</h2>
+<p>Three options; the default is the last.</p>
+<ol>
+<li><strong>Rename the Lean declaration</strong> to what it proves — e.g.
+<code>qPochDenom_poles_explicit</code> or <code>pole_side_roots_proved</code>. <em>Costs:</em> one
+declaration, and <strong>measured zero external consumers</strong> (<code>grep</code> over all
+<code>.lean</code> outside the file: 0 references to it). <em>Risks:</em> nothing
+mathematical; the proof is unchanged. <em>Commits to:</em> nothing — it removes a
+claim the file already disclaims.</li>
+<li><strong>Also repair <code>.md</code> clause (1)</strong> to the seeding statement the corpus's own
+<code>thurston-relaxation.md</code> second bullet already makes, or to an explicit
+$n = 4T$ form. <em>Costs:</em> a content-block edit plus its render-QA gate and
+sidecar refresh. <em>Risks:</em> it is a conjecture statement — changing what it
+asserts is a mathematical decision, not an editorial one. <em>Commits to:</em> a
+particular repair of the bijection, which forecloses the others.</li>
+<li><strong>Do nothing.</strong> The conjecture stays as written, the theorem keeps its
+name, and the audit keeps not seeing it. Nothing downstream moves: the
+cusp half is already recorded as open in the 2026-07-11 audit and in the
+file's own prose.</li>
+</ol>
+<p><strong>Agent recommendation (judgement, not a finding): option 1 only.</strong> The rename
+is zero-consumer, mathematically inert, and removes a trap aimed squarely at
+the corpus-grep discipline. Option 2 asks an agent to pick which of three
+inequivalent repairs the conjecture <em>meant</em>, and that is the author's call, not
+a tidy-up.</p>
+<h2>What this settles about the arc question</h2>
+<p>The ideal-triangulation ↔ q-NS link <strong>is</strong> carried at the conjecture tier, not
+merely in prose — that is better than I reported. But the single clause that
+connects the algebraic side to the geometric side cannot be literally right,
+and the Lean named for it establishes only the algebraic half. So the arc's
+joint is <strong>stated, cited, half-proved, and mis-stated at the join</strong> — which is
+a more useful answer than either "it's real" or "it's decorative".</p>
+<hr>
+<h2>🛑 CORRECTION (2026-09-14, same day): Finding 2 is a RE-REPORT, and this bean said it was not</h2>
+<p>Finding 2 above asserts, in bold, <strong>"Not a re-report."</strong> That is <strong>false</strong>, and
+it merged to <code>main</code> in <a href="https://github.com/litlfred/qou/pull/7364">PR #7364</a> before I caught it.</p>
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-how-the-hyperbolic-volume-could-arise-from-qou.md"><code>docs/audits/2026-09-04-how-the-hyperbolic-volume-could-arise-from-qou.md</code></a>
+already contains the finding, ten days earlier, with the same reasoning and a
+proposed name.</strong> Its §"Claim-shape defect" box, verbatim:</p>
+<blockquote>
+<p><strong>🛑 Claim-shape defect — the theorem is named for something it does not
+contain.</strong> The wrapper is called <strong><code>pole_cusp_bijection_proved</code></strong> … <strong>There is
+no cusp in it, and no bijection</strong> — it exhibits <code>n</code> roots of a polynomial. The
+<em>file</em> is honest about this in prose …, so the defect is the <strong>name</strong>, which
+is what a downstream reader greps. Anyone citing <code>pole_cusp_bijection_proved</code>
+as evidence for L2 is citing a polynomial root-finding lemma.</p>
+</blockquote>
+<p>and its §"Two moves, in order, neither of which is research" item 1:</p>
+<blockquote>
+<p>Also <strong>rename <code>pole_cusp_bijection_proved</code></strong> to say what it proves
+(<code>qPochDenom_roots_explicit</code> or similar) — the current name is the sort of
+thing that gets cited as evidence for L2.</p>
+</blockquote>
+<p>So the finding, the argument, the emphasis on <em>the name being what a reader
+greps</em>, and the remedy were all already on record.</p>
+<h3>How I missed it, which is the part worth keeping</h3>
+<p><strong>The corpus-grep did not fail. I did.</strong> My path-1 grep
+(<code>pole.*cusp.*bijection\|pole-to-cusp</code> over <code>docs/</code>) <strong>returned this exact file
+in its hit list</strong>. I opened <code>2026-07-11-algebraic-geometric-dilog-provability.md</code>
+from the same list, found it discussed the pole/cusp split, satisfied myself that
+it covered a <em>different</em> (older, class-field) version, and declared novelty —
+<strong>without opening the other hit</strong>.</p>
+<p>That is a distinct failure from the ones this repo catalogues. The documented
+classes are <em>the grep missed it</em> (wrong words, wrong tier, wrong tree). This was
+<strong>the grep found it and I did not read it</strong>: a hit list treated as a checklist
+item rather than a list of things to open. The discipline says the six paths must
+return empty before declaring an item open — mine returned <strong>five hits</strong> on path
+1 and I read one.</p>
+<p><strong>Rule for next time, stated so it is checkable:</strong> when a path returns multiple
+hits, novelty may be declared only after every hit is opened, or after each
+skipped one is named with the reason it was skipped. "I read the most relevant-
+looking one" is not a reason.</p>
+<h3>What survives, and what does not</h3>
+<ul>
+<li><strong>Finding 2 — WITHDRAWN as novel.</strong> It is a confirmation of the 2026-09-04
+audit, independently reached. Independent confirmation has some value; it is
+not a finding, and this bean claimed it was.</li>
+<li><strong>Finding 1 (the <code>n</code>-set ↔ 4-set cardinality mismatch in <code>.md</code> clause (1))</strong> —
+the 2026-09-04 audit discusses <em>scope</em> nearby ("L2/L3 are stated for the
+<code>Φ_q</code>-piece <code>K_S</code>, not for general knots … a reader who takes it as a general
+pole↔cusp statement is over-reading it") but makes <strong>no counting argument</strong>.
+Believed to survive. Flagged as believed rather than established, because this
+correction is precisely about over-claiming novelty.</li>
+<li><strong>Finding 3 (the borrowed-name detector blind by construction)</strong> — the
+2026-09-04 audit does not mention <code>lean-borrowed-name-audit.py</code> at all.
+Believed to survive, same caveat.</li>
+</ul>
+<h3>The rename LANDED, and it is now a documented-recommendation execution</h3>
+<p>Renamed <code>pole_cusp_bijection_proved</code> → <strong><code>denomPolyLocal_roots_explicit</code></strong> (5
+occurrences in the <code>.lean</code> + 1 in the <code>.md</code>). The name follows this file's own
+convention — its siblings are <code>denomPolyLocal_succ</code> and
+<code>denomPolyLocal_eq_zero_at_pole</code> — which is within the audit's
+"<code>qPochDenom_roots_explicit</code> <strong>or similar</strong>" (<code>qPochDenom</code> is the generic twin in
+<code>lean/QOU/QBeta/QPochhammerPoles.lean</code>, not this file's local object).</p>
+<p>This also <strong>changes the authorisation basis and strengthens it</strong>: it is no longer
+an agent-proposed change awaiting a call, it is the execution of a recommendation
+the corpus already recorded — AGENTS.md §"ASK THE OWNER" exemption 2
+(<em>derived from the corpus</em>, checkable by opening the artifact it cites) — with
+the owner's explicit "rename" on top.</p>
+<p><strong>Dated docs deliberately left carrying the old name</strong> (3 files, 4 lines):
+<code>2026-07-13-phib-proof-status-and-monodromy-datum-gap-audit.md</code>,
+<code>2026-09-04-how-the-hyperbolic-volume-could-arise-from-qou.md</code> (×3),
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-07-24-delta-lambda-binding-front-convergence.md"><code>docs/coordination/2026-07-24-delta-lambda-binding-front-convergence.md</code></a>. Same
+decision as the <code>4.66e6</code> drain (<a href="../qou-3nva/"><code>qou-3nva</code></a>): dated audits are records of their
+own analysis. Whether to mark the 2026-09-04 recommendation as landed is a
+separate, cheap call and is <strong>not</strong> taken here.</p>
+<hr>
+<h2>EXPLORED 2026-09-14 (<a href="https://github.com/litlfred/qou/pull/7401">PR #7401</a>, <a href="https://github.com/litlfred/qou/issues/7400">issue #7400</a>) — Finding 1's framing was wrong, and Finding 3 has a sharper second half</h2>
+<p>The owner asked for both open findings to be explored. Both survive; both were
+mis-framed here, and in opposite directions.</p>
+<h3>Finding 1 — I framed a settled question as an open one</h3>
+<p>This bean says the repair "means choosing among three inequivalent statements"
+and recommends <strong>not</strong> touching it. That treats as a mathematical choice
+something <strong>the corpus had already decided in the sibling block this bean never
+opened.</strong></p>
+<p><code>shared-denominator-cusp-holonomy.md</code> is named by clause (1) itself as the
+carrier of the bijection, and it says <strong>tetrahedra</strong>, twice:</p>
+<ul>
+<li>statement (<code>:28-32</code>): <code>Hol_μk(z_k) = Hol_λk(z_k) = 1</code> "for some cusp k", <code>z_k</code>
+the shape of the ideal tetrahedron at cusp k;</li>
+<li>table row 4 (<code>:49</code>): "GB-depth k_star = n | thimble dimension n |
+<strong>n ideal tetrahedra in JSJ piece</strong>".</li>
+</ul>
+<p>And the compute agrees: <code>snappy_cusp_seeding.py:66</code> sets
+<code>n = M.num_tetrahedra()</code> and emits <strong>one algebraic seed per tetrahedron</strong> —
+<strong>8</strong> for <code>L6a4</code>'s 8 tetrahedra, not 3 for its 3 cusps.</p>
+<p>So the corpus carries <strong>six</strong> statements with <strong>five</strong> counts (4 vertices / 1
+tetrahedron / c cusps / T tetrahedra / 4T vertices), and clause (1) is the sole
+outlier. This bean found three of the six and missed the two that decide it.</p>
+<p><strong>For 4_1, measured from the corpus's own witness</strong> (<code>m004</code>): vertices of one
+tetrahedron <strong>4</strong>, tetrahedra <strong>2</strong>, <code>4T</code> <strong>8</strong>, cusps <strong>1</strong> — and the braid
+whose closure it is, <code>(σ₁σ₂⁻¹)²</code>, lives in <code>H_3</code>. Four candidate targets and the
+algebraic side matches none, because <strong><code>n</code> is not pinned</strong>: it is the Hecke
+index / GB-depth in the carrier's hypothesis, <code>num_tetrahedra()</code> in the compute,
+a free sweep <code>MAX_DEPTH = 4</code> in <code>q_pochhammer_seed.py</code>, and <code>n → ∞</code> in clause
+(2). So this bean's counting argument is sound but <strong>unposable</strong> — you cannot
+compare <code>n</code> to 4 until someone says what <code>n</code> is.</p>
+<p><strong>The part that is not a judgement call at all, and this bean missed it
+entirely.</strong> <code>algebraic-geometric-dilog-equivalence.md</code> §Witness asserted four
+things its own cited witness denies — "the trefoil" (0 occurrences in producer
+or witness), "n = 3" (the producer sweeps 1-4), "the SnapPy-solved cusp shape
+parameters" (the producer <strong>never imported snappy in any commit</strong>;
+<code>git log -S "import snappy"</code> is empty — it pairs against the 6 Picard-Lefschetz
+discriminant roots of the colour-tube cubic), and "the residual after one Newton
+step" (9 of 10 runs, up to 11 iterations). The witness refutes it in its own
+<code>caveats</code>. The sibling block describes the <strong>same</strong> witness correctly.</p>
+<p><strong>Landed in <a href="https://github.com/litlfred/qou/issues/7401">#7401</a>:</strong> the §Witness rewrite, clause (1) and the Kashaev table row
+retargeted to tetrahedra, a scoping note recording that <code>n</code> is still unpinned,
+and the sixth "depth" sense registered in <code>notation-collisions.md</code>. I
+recommended deferring the clause (1) repair until <code>n</code> is pinned; <strong>the owner
+directed it</strong>, and that is recorded in the commit.</p>
+<p><strong>Split out:</strong> the two dead <code>conj:</code> labels both producers declare, and the dead
+<code>prop:jet-gb-pl-correspondence</code> behind <code>thurston-relaxation</code>'s "GB-PL
+bijection", are <a href="../qou-3kni/"><code>qou-3kni</code></a> — including why the producer docstrings were NOT
+edited (neither producer can be re-run here: no <code>snappy</code>, and local <code>mpmath</code>
+1.3.0 against the witness's 1.4.1).</p>
+<h3>Finding 3 — mechanism confirmed, one claim downgraded, one half added</h3>
+<p><strong>Confirmed against the live code</strong>, not asserted:
+<code>borrowed_hits("pole_cusp_bijection_proved", doc)</code> returns <code>[]</code>, so
+<code>if not hits: continue</code> (line 316) discards it before any other signal runs.</p>
+<p><strong>Added, and it is the sharper half:</strong> <code>borrowed_hits</code> reads
+<code>split_camel(name) + " " + doc</code>, while <code>overclaim = bool(OVERCLAIM.search(doc))</code>
+(line 338) reads the docstring <strong>alone</strong> — and <code>OVERCLAIM</code> matches <code>'proved'</code>.
+The detector <strong>held the token and never looked where it was written</strong>. Verified
+by importing the module: <code>OVERCLAIM.search(doc)</code> False,
+<code>OVERCLAIM.search(split_camel(name))</code> True.</p>
+<p><strong>Downgraded:</strong> measured corpus-wide, that asymmetry costs <strong>10 of 25,810</strong>
+provable declarations (7 also eponym-free, so never scored at all), and the 3
+that do reach classification look legitimate. So the asymmetry is real but
+nearly benign — weaker than this bean implied.</p>
+<p><strong>The class is not benign, and is now measurable.</strong> Guard
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-structure-word-audit.py"><code>scripts/lean-structure-word-audit.py</code></a> (taxonomy <strong>row 46</strong>, added <a href="https://github.com/litlfred/qou/issues/7401">#7401</a>) finds
+<code>pole_cusp_bijection_proved</code> as the <strong>sole</strong> <code>bijection</code> member at <code>926f2c71ec^</code>
+and zero after the rename, and <strong>13 live members under <code>iff</code></strong> — <a href="../qou-bybn/"><code>qou-bybn</code></a>.</p>
+<p>🛑 <strong>My first calibration of that probe reported 173 <code>unique</code> hits and every one
+was Mathlib's uniqueness idiom</strong> (<code>(a b : T) … : a = b</code>, no <code>∃!</code>). 173 false
+positives from one convention I did not know, in the probe written to extend
+taxonomy row 45 — whose lesson is that an audit self-certifying its calibration
+cannot discover its own blind spot. The <code>--selftest</code> now pins the limit as well
+as the catch.</p>
+<h3>Prior-art, run properly this time</h3>
+<p>The §CORRECTION above records that I declared novelty after a path returned five
+hits and I opened one. This time all six paths were run and every hit opened
+(path 0 <code>corpus_search</code> was <strong>UNAVAILABLE</strong> — the <code>paper-assistant</code> MCP failed
+to connect — so both negatives are scope-(a), not scope-(b)).</p>
+<p>Result, and it lands on this bean: <strong>Question 1 was ALREADY RECORDED — by
+Finding 1 of this bean</strong>, for the vertices-vs-tetrahedra half. The
+cusps-vs-tetrahedra half, the <code>shared-denominator-cusp-holonomy</code> internal
+disagreement, and the producer's 8-seeds-against-3-cusps are on <strong>no</strong> path.
+<strong>Question 2 — that <code>n</code> carries both the Hecke-index and tetrahedron-count
+meanings — is NOT FOUND on all six paths</strong>; the register's own "depth" collision
+entry had five senses and none was the tetrahedron count, which is why the sixth
+was added.</p>
+<p>One more thing worth flagging separately: the corpus-grepper reported that
+AGENTS.md's agent-memory figures are stale — it states "195-419 lines for
+MEMORY.md and 412-657 for the directory"; measured, <code>lean-verifier</code> is <strong>721</strong>
+and its directory <strong>2484</strong>, and three of five directories exceed the stated
+range. Not fixed here.</p>
+<h2>Progress Update (Round 59 — <a href="https://github.com/litlfred/qou/pull/8316">PR #8316</a>)</h2>
+<ul>
+<li><strong>Status:</strong> <code>in-progress</code> (opened <a href="https://github.com/litlfred/qou/issues/8316"><code>litlfred/qou#8316</code></a>, branch <code>claude/round59-devacuify-6qbv-b9cj</code>, HEAD <a href="https://github.com/litlfred/qou/commit/53b4a670e74a8018b8da97a71f572d818338e732"><code>53b4a670e74a8018b8da97a71f572d818338e732</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/76d4ce5f89f2c26a87c0da074bf6c76b37e0ea03"><code>76d4ce5f89f2c26a87c0da074bf6c76b37e0ea03</code></a>).</li>
+<li><strong>Target:</strong> <code>folio/quantum-observable-universe/lean/QOU/QBeta/QPochhammerPoles.lean</code> + 80-dps witness <code>computations/probes/round59-devacuify-6qbv-b9cj.witness.json</code> (<code>scriptHash = 80c9bce8d43a</code>, <code>allPassed = true</code>, <code>0</code> <code>float64</code>).</li>
+<li><strong>Updated at:</strong> <code>2026-11-17T10:55:34Z</code>.</li>
+</ul>
+<h2>2026-11-20 — w16 note: Finding 1 appears already addressed on main</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/algebraic-geometric-dilog-equivalence.md"><code>mass-theory/algebraic-geometric-dilog-equivalence.md</code></a> clause (1) now reads "in bijection
+with the <strong>n ideal tetrahedra</strong> of a hyperbolic triangulation of … K_S, the root of index
+k labelling the tetrahedron whose shape parameter it seeds", and <code>thurston-relaxation.md</code>
+matches. The n-set ↔ 4-set mismatch is gone (cardinalities agree). Whether such an
+n-tetrahedron triangulation exists for every n is the open conjecture itself. Not edited.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

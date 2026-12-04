@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Q0_STR"],"enum":["Slot"],"fn":["alpha","apply","contents","factor_coeffs","main","qint","self_check","tableaux","trace_of_word","v9_factors","weight"],"struct":["Checkpoint","FactorCoeffs","Irrep"]};

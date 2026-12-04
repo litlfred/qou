@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2swo",
+  "dcterms:title": "EPIC: compute libraries for the GPU engine (skeletons, issue #11112)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-03T21:55:52Z",
+  "dcterms:modified": "2026-12-03T22:09:56Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2swo--epic-compute-libraries-for-the-gpu-engine-skeleton.md"
+  },
+  "dcterms:description": "Owner 2026-12-03: sketch the compute libraries the GPU design (#11098, PR #11101, option B) implies. Issue #11112. Crates: qou-modular, qou-tower, qou-scene, qou-shaders (this thread). Owned elsewhere: qou-mesh (PR #11108: q-barycentric subdivision, star-triangle, dual graph, conductances), qou-visualizer-wasm Stage 0 (design thread), mtower MPFR kernel in hecke-engine (PR #10969). Later: a wasm binding crate for the new core (excluded from the workspace like the other wasm crates), a native wgpu runner crate. Rule: the exact CPU path is the default and checker; mod-p and float results are candidates until CRT is stable under one extra prime and matches the exact gate at q = 3/2.\n\n2026-12-03: skeleton in PR #11114 (branch claude/project-thread-nw8u73). Stays open for the remaining items listed above.\n\n2026-12-03 22:09Z: skeleton merged to main (PR #11114). Remaining items above still open."
+}

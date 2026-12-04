@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-c637",
+  "dcterms:title": "Wire GP3 into hboot: hboot_of_quadratic_step (shifted local_bootstrap) + energy_small_global full composition — last named hypothesis in the chain discharged [epic qou-a3n3]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T00:28:42Z",
+  "dcterms:modified": "2026-08-15T00:31:50Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c637--wire-gp3-into-hboot-hboot-of-quadratic-step-shifte.md"
+  },
+  "dcterms:description": ""
+}

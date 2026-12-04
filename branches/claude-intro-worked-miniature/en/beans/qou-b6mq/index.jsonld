@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b6mq",
+  "dcterms:title": "Gravity E: Jacobson thermodynamics via the entropy pole — candidate only",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-11-29T16:44:45Z",
+  "dcterms:modified": "2026-11-29T16:44:45Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-e5dy/",
+    "dcterms:identifier": "qou-e5dy",
+    "dcterms:title": "EPIC: where Newton's constant enters QOU, and the gravitational-coupling routes A–E (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b6mq--gravity-e-jacobson-thermodynamics-via-the-entropy.md"
+  },
+  "dcterms:description": "G = 1/(4s⋆) in Casimir-weight units, s⋆(q₀) ≈ 1.3108, so G ≈ 0.191 (order one, no hierarchy). Clausius/Unruh are semiclassical postulates and Bekenstein–Hawking is an input, so this is not a derivation as it stands.\n\nSource: /mnt/project-files/gravity-newton-g-2026-11-29/report.md (filed 2026-11-29 by the thread \"File today's explorations under milestones\")."
+}

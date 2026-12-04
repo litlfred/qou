@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "fczr",
+  "dcterms:title": "Session: post-merge tranche — convention decision package + L-2 groundwork + backlog",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T18:54:04Z",
+  "dcterms:modified": "2026-07-03T19:07:52Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/fczr--session-post-merge-tranche-convention-decision-pac.md"
+  },
+  "dcterms:description": ""
+}

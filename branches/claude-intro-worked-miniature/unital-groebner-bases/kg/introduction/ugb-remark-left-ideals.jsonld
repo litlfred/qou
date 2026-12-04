@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/unital-groebner-bases/blocks/rem-ugb-left-ideals-and-pbw",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:ugb-left-ideals-and-pbw",
+  "kind": "remark",
+  "title": "Remark (left ideals, quasi-zeros, and the PBW corollary)",
+  "uses": [
+    "papers/unital-groebner-bases/blocks/thm-ugb-main",
+    "papers/unital-groebner-bases/blocks/cor-pbw"
+  ],
+  "interprets": "papers/unital-groebner-bases/blocks/thm-ugb-main",
+  "cites": [
+    "references/li2002"
+  ],
+  "tags": [
+    "groebner-basis",
+    "left-ideal",
+    "pbw",
+    "formal-groups"
+  ],
+  "text": "ugb-remark-left-ideals.md",
+  "meta": {
+    "paperLocation": "§1, p. 2"
+  },
+  "provenance": "authored"
+}

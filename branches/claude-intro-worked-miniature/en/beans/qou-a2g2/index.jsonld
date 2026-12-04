@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-a2g2",
+  "dcterms:title": "A5/S5 branching of SO(3) irreps: exact character probe of orbital-degeneracy splitting (l=3 -> 3'+4, l=4 -> 4+5, cap at dim 5); ties to shell-filling swarm 1c24; Lean statement follow-up",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T10:10:53Z",
+  "dcterms:modified": "2026-08-01T10:35:58Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a2g2--a5s5-branching-of-so3-irreps-exact-character-probe.md"
+  },
+  "dcterms:description": ""
+}

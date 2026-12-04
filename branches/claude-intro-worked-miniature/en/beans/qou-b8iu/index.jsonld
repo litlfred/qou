@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b8iu",
+  "dcterms:title": "L1 [indep]: Lean cyclotomic collapse ∏(1-xζ^k)=1-x^N over CommRing (Mathlib cyclotomic; fully closeable now)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T15:27:13Z",
+  "dcterms:modified": "2026-07-13T15:42:23Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b8iu--l1-indep-lean-cyclotomic-collapse-1-x%CE%B6k1-xn-over.md"
+  },
+  "dcterms:description": ""
+}

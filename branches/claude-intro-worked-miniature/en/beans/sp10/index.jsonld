@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "sp10",
+  "dcterms:title": "D [independent]: burnside Sum(f^lam)^2=n! (DeltaLambdaSignRule.lean:292)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-07-05T16:30:00Z",
+  "dcterms:modified": "2026-09-26T11:03:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../sp00/",
+    "dcterms:identifier": "sp00",
+    "dcterms:title": "EPIC: Specht/S_n Lean formalization program (workplan, phase-ordered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/sp10--d-independent-burnside-sum-f-lam-2-n-deltalambdasi.md"
+  },
+  "dcterms:description": "RSK bijection S_n ~ Sum_lam SYT(lam)^2, or {Wedderburn split sp07 + HLF sp09}. Mathlib has no RSK. Famous.\n\nParent: sp00.\n\n## MEASURED COMPLETE 2026-09-06 (audit under `qou-1knw` follow-up)\n\nRe-measured with `#print axioms` against freshly-rebuilt oleans. This bean was\n`todo`; the declaration it tracks is proved.\n\n`BurnsideDischarge.burnside_proved` —\n`[propext, Classical.choice, Quot.sound]`, and `BurnsideDischarge.lean:110`\nsupplies the `BurnsideContext` instance from it, so\n`DeltaLambdaSignRule`'s `ctx.burnside_claim` is discharged rather than assumed.\n\nThe bean said \"Mathlib has no RSK. Famous.\" Both true and beside the point: the\ncorpus built RSK \\*\\*in-repo\\*\\*, ~48 `QOU/Mathlib/Schensted*` modules, and\n`QOU.Mathlib.rskBurnsideHolds` proves `∑(f^λ)² = n!` unconditionally.\n`burnside_proved` carries `[SnIsotypicSpechtSplit ℚ]`, which is inhabited — see sp07."
+}

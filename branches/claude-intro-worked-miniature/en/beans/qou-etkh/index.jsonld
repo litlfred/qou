@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-etkh",
+  "dcterms:title": "Lean: align knot_factor_shell_closed docstring and drop unused weight_normalised",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-29T16:33:46Z",
+  "dcterms:modified": "2026-11-29T16:33:46Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-etkh--lean-align-knot-factor-shell-closed-docstring-and.md"
+  },
+  "dcterms:description": "cor:knot-factor-shell-closed now states a_K = w_(n), which is what QOU.BraidKnot.knot_factor_shell_closed proves. The Lean module docstring and theorem docstring still say 'a_K = 1 exactly', and MarkovEquilibrium carries an unused field weight_normalised : β.weight trivialPartition = 1 that would contradict Σ w = 1 with nonzero two-row weights. Update docstrings, remove the field, verify lean-direct.\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+}

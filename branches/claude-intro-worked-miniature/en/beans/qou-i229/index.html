@@ -1,0 +1,2222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUDIT: 35 published figures have no computational provenance anywhere in the repo (qou-i229)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i229",
+  "dcterms:title": "AUDIT: 35 published figures have no computational provenance anywhere in the repo",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T12:58:18Z",
+  "dcterms:modified": "2026-10-04T15:16:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i229--audit-35-published-figures-have-no-computational-p.md"
+  },
+  "dcterms:description": "Opened 2026-09-05 from `qou-qnqf`. Tool:\n`scripts/unsourced-published-figures.py` (selftested, wired into nothing).\n\n## Where this came from\n\n`thm:markov-trace-factorization` published a transfer-matrix readout copied from\n**deprecated** code — wrong on every bond — while a merged probe had already\nrecorded that exact readout as a trap. A defect can sit in a content block while\nthe correction sits in a probe. That prompted two mechanical questions.\n\n## Question 1: deprecated provenance — answered NO, and the zero is real\n\n**653 decimals live only in `computations/_deprecated/` and never in live code.\nNone of them reaches `content/`.** So no published figure has deprecated-only\nnumeric provenance. The readout defect was a *formula*, not a number, which is\nwhy this test does not catch it — worth stating so nobody reads the zero as\ncovering the class it came from.\n\nThe detector selftests against an injected known positive and a fabricated\nnegative, per `qou-5pgl`: a detector without a known positive can report a whole\nclass clean, and this one would otherwise have reported exactly that.\n\n## Question 2: no provenance at all — 35 of 333\n\n**ROUNDING IS THE WHOLE DIFFICULTY, and getting it wrong inflates this 4x.**\nExact string matching reports 132; most are false, because a figure published at\none precision and computed at another does not string-match —\n`0.00155060213`, `0.00155060`, `0.0015506` are three roundings of one quantity.\nAllowing a source value to round to the published figure at its own decimal count\ntakes 132 → 35.\n\n## THIS IS A CANDIDATE LIST, NOT A DEFECT LIST\n\nThe first candidate spot-checked is a **false positive, and correctly so**:\n`0.00137748` in `flavor-split-habiro-derivation` is\n`Δ_target = (m_n − m_p)/((m_p+m_n)/2)`, the experimental mass split from CODATA\nmasses. It is not computed anywhere because it should not be. Expect the same of\nother AME/CODATA inputs and of values quoted from cited work. **Deciding any\nentry needs a human reading its block; do not sweep off this list.**\n\nHeaviest concentrations, as a starting point rather than a verdict:\n\n    q-beta-spectral-bridge-table-data.md        4\n    witness-substitution-audit.ts               2\n    substrate-consistency-window-table1-data    2   (1.11023043771 / …782 — q-like\n                                                     but NOT q0 = 1.10997858…)\n\nThe `substrate-consistency-window` pair is the one I would look at first: two\nvalues differing in the 11th digit, both close to but distinct from `q0`, in a\ntable whose name says it is about the substrate window.\n\n## One entry was mine, and fixing it is the worked example\n\n`1.064088425325` was flagged — my own figure, published in the\n`markov-trace-factorization` correction table earlier the same day, printed by a\nprobe but never recorded in its witness. Adding it and its two siblings to\n`no_within_generator_noncommutativity_probe`'s witness took the count 36 → 35.\nThat is the shape of the fix where the fix is warranted: **witness the figure, do\nnot delete it.**\n\n- [ ] Triage the 35. Per candidate: read the block, decide input vs computed vs\n      stale, and either cite the source, witness the producer, or correct.\n- [ ] Consider whether the tool should become a gate once the list is drained.\n      It should NOT while the list stands — a gate red at 35 on arrival, with a\n      known false-positive class in it, is one nobody can adopt.\n\n## TRIAGE ROUND 1 (2026-09-05): 35 -> 32, and category (b) EXISTS after all\n\nTwo entries closed and a real defect found. Probes:\n`substrate_consistency_window_q_from_alpha_em_probe.py` (3/3),\n`published_figures_carry_a_retired_q0_probe.py` (4/4).\n\n### (c) correct but unwitnessed — CLOSED, worked example\n\n`1.11023043771` / `1.11023043782` in `substrate-consistency-window-table1-data`.\nEvery `alpha_EM`-inversion module in the tree is deprecated and the block's `.ts`\ncites nothing computational, so this looked like the stale case. It is not:\ninverting the bare form `alpha^-1 = q[9]_q[10]_q` at 40 dps gives\n`1.11023043770666` (CODATA 2018) and `1.11023043781657` (2022) — the published\nfigures are the correct roundings, and the quoted `1.1e-10` shift is right too.\n**Correct, derived, merely unwitnessed.** Producer now recorded.\n\nOne overstatement corrected en route: the block called that shift \"six orders of\nmagnitude below the ±0.00002\"; it is `1.82e5`, i.e. **five**.\n\n### (b) STALE — FOUND, and it is four figures across two blocks\n\nI wrote \"of which none has yet been found\". Wrong within the hour.\n\n    q0_retired = 1.1099785955541805752815940796095093779932822799587\n\nlives in eight `computations/_deprecated/` witnesses and one deprecated script,\n**nowhere live**, and is neither anchor — proton `1.10997858275…`, muon\n`1.10997859564…` — sitting *between* them, which is why nothing looked wrong.\n\n    block                                figure           published        retired q0 gives\n    hecke-log-decomposition-table-data   1 + q_0          2.10997859556    2.10997859555418\n    hecke-log-decomposition-table-data   log(1 + q_0)     0.74667780313    0.746677803149403\n    hecke-log-decomposition-table-data   log(1/hbar_q)    2.31181024982    2.31181024984889\n    em-coupling-bring-zero-mode          q[9]_q[10]_q     136.823219654    136.823219654561\n\n`q[9]_q[10]_q` is decisive — the quantum integers amplify, so the retired value\nmatches 11 significant figures against muon's 9 and proton's 7. On all four the\nretired value is closest **by relative error**.\n\n**Not recomputed.** The proton/muon choice is owner-gated (`q_parameter.py`:\n\"genuinely MIXED\", \"a blanket flip is WRONG\", \"do NOT change this default\").\nBoth live values are tabulated in the block caveats; the substitution waits for a\nruling.\n\n### 🛑 THIS CORRECTS THE SWEEP'S OWN HEADLINE\n\nThe bean above reports \"Question 1: deprecated provenance — answered **NO**\".\nThat answer tested for the literal decimal **string**, and is true at that level.\nIt is **misleading as read**: a figure that is a *function* of a retired constant\ninherits its provenance without ever carrying its digits. Four such figures were\nsitting in the corpus while the sweep reported the class clean.\n\nSo the string-level test is much weaker than its phrasing suggested, and the\nderived-level question is **open, not answered**. The method that works is the\none used here: take a published figure, guess the closed form from its own\ncaption, and solve for the `q0` that reproduces it.\n\n- [ ] Run the derived-provenance test on the remaining 28. Cheap per figure where\n      the caption gives the closed form (`1 + q_0`, `log(1/hbar_q)`, …), and most\n      of them do.\n- [ ] Owner ruling: which anchor do `hecke-log-decomposition-table-data` and\n      `em-coupling-bring-zero-mode` take? Then substitute.\n\n## TRIAGE ROUND 2 (same day): six figures, FOUR blocks — and a discrimination floor\n\nMethod: read each caption's own closed form and solve for the `q0` that\nreproduces it. Two more confirmed, two more blocks.\n\n    block                                  figure          published              retired matches\n    q-beta-form-a-n1-symbolic-table-data   1 + hbar_q^2    1.009817188513479      15 sig figs\n    q-beta-spectral-bridge-table-data      h^2             0.04370621823290131    10 sig figs\n\n`1 + hbar_q^2` is the sharpest figure in the whole sweep — 15 significant figures\nto the retired value, against muon's 10 and proton's 8. Running total: **six\nfigures, four blocks, one retired constant.**\n\n### THE METHOD HAS A FLOOR, AND IT MUST BE QUOTED WITH THE RESULT\n\nThe muon and retired values differ by a relative `7.98e-11`, so a figure needs\nabout **12 significant digits** to separate them. Two flagged figures fall under\nit:\n\n    q^10 - q^-10              2.48662110   (9 digits)   INDETERMINATE\n    h^2/[q dq(9) dq(10)]      7.30870098   (9 digits)   INDETERMINATE\n\nThese are **not clean** — the test has no resolving power there and says nothing.\nWorth stating loudly because in a results table \"no hit\" and \"no resolving power\"\nlook identical, and reading the second as the first is how a sweep reports a\nclass clean.\n\n### TWO CAPTIONS I READ WRONG, RECORDED SO THEY ARE NOT RE-GUESSED\n\nTaking the captions literally, `ln(1 + z h)` and `1/z + (z-1)h/(2z)` reproduce\n`0.09929139859972778` and `1.897907634269324` at **no anchor at all** — 0\nsignificant figures everywhere, not a near miss. So either the caption is not the\nwhole computation or another input enters. That is a statement about my reading,\nnot about those figures' provenance, and it is deliberately not dressed up as\n\"indeterminate\".\n\n- [x] Run the derived-provenance test on the remaining figures — **done for\n      every caption carrying an explicit `q0` closed form.**\n- [ ] The rest need their producers identified rather than their captions read:\n      `tr_M(deuteron, q_0) = 0.17743692421`, the Frobenius Gram eigenvalues, the\n      `q-beta` bridge quantities above, `E_{0,N=1} = 4.22707538`.\n- [ ] Owner ruling: which anchor do the **four** affected blocks take? Then\n      substitute all six figures at once.\n\n## ANCHOR ANALYSIS (2026-09-05): the question was mis-framed, and correcting it collapses most of it\n\nFull write-up:\n[`docs/audits/2026-09-05-anchor-choice-for-the-four-retired-q0-blocks.md`](../docs/audits/2026-09-05-anchor-choice-for-the-four-retired-q0-blocks.md).\n\n**I called this an owner-gated proton-vs-muon decision. It is not.** The six\nfigures carry the **CODATA-2018 vintage of the MUON anchor** — the anchor the\ntwo-layer convention already says canonical blocks should use. Verified by\ninverting the CAL-2 pin `m_μ/m_e = Vol(4₁)/ℏ_q²`:\n\n    m_mu/m_e = 206.7682830  (CODATA 2018)  ->  q0 = 1.1099785955541805753   <- published\n    m_mu/m_e = 206.7682827  (CODATA 2022)  ->  q0 = 1.1099785956427390467   <- live muon\n\nThe first matches the published constant **to twenty digits**. So the choice is\nwhich *vintage*, not which anchor.\n\n### It is collateral of a known, already-fixed defect\n\n`qou_substrate/codata.py`: `206.7682830` was carried under a \"CODATA 2022\"\ncomment **across 138 sites**, fixed 2026-08-15 by reading the NIST table instead\nof transcribing it. **That fix reached `computations/` and `tools/` and not\n`content/`.** Same shape as today's transfer-matrix readout: correction lands in\ncompute, block keeps the old value, nothing walks between them. The discrepancy\nis `1.451 ppb` = `0.065σ` — physically nothing, which is why it survived.\n\n### The corpus already rules on three of the four\n\n`q0_anchor_manifest.json` tags **six of its nineteen `ideal_muon` producers as\n`qbeta_*`**, and two of the four blocks are Q_β blocks. Sharper still: **Q_β *is*\nthe CAL-2 proxy**, and CAL-2 is what the muon pin pins — anchoring a Q_β table on\nproton makes it a prediction from a prediction and folds in the μ–p tension.\n\n### Magnitudes\n\n`q0` moves `7.98e-11` refreshing the vintage, `1.15e-8` switching to proton —\n**145× larger**. About 11 published digits survive the refresh; ~8 survive the\nswitch. Nothing physical moves either way.\n\n### The one I would not decide alone\n\n`em-coupling-bring-zero-mode` sits under `predicted-spectra/`, which the\ntwo-layer rule reads as Physical-Observations → proton; but its quantity is\n`q[9]_q[10]_q`, the *bare* coupling, a derivation input. Placement and content\npoint opposite ways and no manifest entry covers it. **Genuinely ambiguous — a\nquestion about what that block is for.**\n\n### Recommendation\n\nRefresh the three canonical blocks to the current muon anchor; ask on\n`em-coupling-bring-zero-mode`. Treating a data refresh as an occasion to\nre-decide a convention is how conventions drift.\n\n- [ ] Owner: confirm the refresh, and rule on `em-coupling-bring-zero-mode`.\n- [ ] **Stale comment found en route**, not changed: `q_parameter.py` says the\n      corpus is \"genuinely MIXED (279 proton + 455 muon)\"; the manifest now reads\n      **906 proton / 19 muon / 15 ambiguous**. Misleading to anyone reasoning\n      about balance from it. Left alone because that file is anchor-selection\n      machinery under an explicit \"do NOT change this default\".\n- [ ] **The real gap neither gate covers:** both defects found today are a\n      correction landing in code while a block keeps the old value. Nothing walks\n      that boundary. The unsourced-figure sweep found this one only because the\n      figures had no provenance at all — a stale figure that still matches *some*\n      producer stays invisible.\n\n## COMMIT ARCHAEOLOGY (2026-09-05): the open question is closed, and I was wrong twice\n\nAddendum in the same audit doc.\n\n**1. `em-coupling-bring-zero-mode` was never ambiguous — the block says muon.**\nLine 26: *\"Evaluation at `q_0 = 1.109978595554181…` **(muon pin, 16 dps)**\"*. I\ncalled it \"the one genuine ambiguity\" by reasoning from its directory\n(`predicted-spectra/` → physical → proton) without reading its own label.\nPlacement is a weaker signal than a declaration and I invoked the first without\nchecking the second.\n\n`df13e845cee` (2026-08-21) put that label there and states the identification\nindependently: *\"solving CAL-2 for CODATA-2018 `m_μ/m_e` gives\n`1.1099785955541805753…` … **The defect was the label.**\"* Digit-for-digit what I\nre-derived — so the provenance finding is confirmed, not merely mine.\n\n**2. \"Refresh to the current muon anchor\" presupposed an open ruling.**\n`qou-po7i` catalogues **three** muon values:\n\n    A canonical q-pinning  1.1099785955573347...  FROZEN\n    B in the witnesses     1.1099785955541805...  the REVERTED derivation's value\n    C q_muon_at() live     1.1099785956427390...  drifts with CODATA\n\nThe published figures carry **B**, and that bean closes with *\"needs a ruling on\nwhich of A and C a 'muon-anchored' quantity uses\"*. My Option A quietly assumed\nthat ruling.\n\n**It is now moot: A and C have converged.** Re-running\n`muon_pin_three_values_probe.py` today gives `A == C == 1.1099785956427390466…`,\nwhich is also what the canonical witness `q-pinning-50-digit.witness.json`\ncarries; B is `<not found>`. One live muon value, and B is the lone outlier at\n`0.0798 ppb`. So Option A is unambiguous after all — refresh target\n`1.1099785956427390466817951293`.\n\n**Side effect, not fixed here:** that probe now FAILS (`allPassed: False`)\nbecause it asserts a three-way split that no longer exists. The failure is how\nthe convergence surfaced, but a permanently-red probe decays into noise. It\nbelongs to `qou-po7i`.\n\n**3. A figure in the record is mis-attributed.** `df13e845cee`, `qou-q0lp` and\n`docs/audits/2026-06-24-q0-layer-migration-scope.md` all say the published value\n\"sits **0.0028 ppb** from the current muon pin and 11.53 ppb from the proton\npin\". The proton figure is exactly right (I measure 11.53 independently). The\nmuon one is `B−A` — the gap to the **frozen** pin — while the gap to the current\npin is `C−B = 0.0798 ppb`, **28× larger**. The number is real; its attribution is\nnot. It matters mildly: that sentence is the stated justification for *labelling\nrather than refreshing*, and it understates the gap it justifies by 28×.\n\n### Revised recommendation\n\n**Option A for all four blocks**, target `1.1099785956427390466817951293`.\nNothing physical moves; this is the 2026-08-15 CODATA fix reaching content.\n\n- [ ] Owner: confirm. No ambiguity remains to rule on.\n- [ ] `qou-po7i` owns re-pointing `muon_pin_three_values_probe.py` to the\n      converged state.\n- [ ] The `0.0028 ppb` attribution should be corrected where it is durable\n      (`qou-q0lp`, the 2026-06-24 audit).\n\n## REFRESH ATTEMPTED AND REVERTED (2026-09-05) — the unit is the block, not the figure\n\nActing on my own recommendation, I substituted the six figures at the converged\nmuon pin, then **reverted**. Addendum 2 in the audit doc.\n\n**Why: each table carries `q₀`-derived SIBLINGS the sweep never flagged**, because\nthe sweep only looks for figures with *no provenance* and these have some:\n\n    block                      flagged figure        un-flagged sibling      sibling pin\n    hecke-log-decomposition    1+q0, log(1+q0), …    hbar_q, h               B\n    q-beta-form-a-n1           1 + hbar_q^2          hbar_q 0.099081726435699 B\n    q-beta-spectral-bridge     h^2                   h 0.2090603219955937    A\n\nRefreshing only the flagged ones leaves `1 + ℏ_q²` at the new pin beside an `ℏ_q`\nat the old one **in the same table** — worse than the stale value, because the\nreader can no longer recompute one column from another.\n\n### NEW DEFECT: `q-beta-spectral-bridge` was already internally inconsistent\n\n    prose q_0   1.109978595557335   = pin A exactly\n    h           0.2090603219955937  = pin A\n    h^2         0.04370621823290131 = pin B\n\n**Its `h` and `h²` are at different `q₀`.** `h² ≠ (h)²` as published; the table\ndoes not close on itself, and that predates today. Refreshing `h²` alone would\nhave made it three-way mixed, which is how I found it.\n\nThis also revises \"all six figures carry B\": five do, but this block's prose pin\nand `h` carry **A** while its `h²` carries **B** — it straddles two muon vintages\ninternally.\n\n### And the pin string is stale in six MORE blocks\n\n`1.109978595554181` also appears in `delta-skein-substrate-identity`,\n`knot-particle-dictionary`, `g-q-closed-form`, `flavor-split-substrate-proof`,\n`physics-names-knot-operations`, `particle-nf-table` — residue of\n`df13e845cee`'s labelling pass, which labelled 22 sites and refreshed none.\n**Not touched**: their siblings are at the old pin, so changing the quoted pin\nalone would make them say something false.\n\n- [ ] Refresh **per block, all `q₀`-derived quantities together**. Needs each\n      block's derived set identified by reading, not grepping.\n- [ ] Resolve `q-beta-spectral-bridge`'s A/B straddle FIRST — refreshing a table\n      that does not close on itself buries the inconsistency.\n- [ ] The six pin-string blocks are the same job, one level out.\n\n## 🛑 RETRACTION + a much bigger finding: the bridge table and its witness compute DIFFERENT z\n\nProbe: `the_qbeta_bridge_table_and_its_witness_compute_different_z_probe.py`, 6/6.\n\n### First, I was wrong\n\nI recorded `q-beta-spectral-bridge` as \"already internally inconsistent: `h` at\npin A, `h²` at pin B, so `h² ≠ (h)²`\". **Withdrawn.**\n\n    h published        0.2090603219955937\n    (h published)^2    0.043706218232901319\n    h^2 published      0.04370621823290131     differ by 9.0e-18\n\nThe table closes on itself exactly, and every value reproduces from its own\nquoted `q₀` with the proposition's own `z`. I got there by matching `h²` against\nclosed forms at three candidate pins and reading the bucket; at `h²` the pin-A\nand pin-B values differ near the tenth digit and the bucketing could not separate\nthem. **Second instance today of the same lossy-metric error** — the first should\nhave taught me to try the simple explanation (`h²` is `h` squared) before\nreaching for a cross-pin story.\n\n### The real defect is larger, and it runs the OTHER WAY\n\nThe block's closing sentence claimed its values were \"the displayed digits of the\n50-dps witness … regenerated from the canonical CAL-2 pinning\". **Every clause is\nfalse.** The witness contains none of them and declares `q0Anchor: proton`.\n\n                       block                 witness\n    q0                 1.109978595557335     1.1099785827513808…  proton\n    z                  0.4993203340335613    0.6126880371464652…\n    ln(1 + z h)        0.09929139859972778   0.1205248238414840…\n    predicted bridge   1.897907634269324     1.5660730493910099…\n\nEach side reproduces its own numbers exactly. **Two different computations,\ndiverging by 21.2 %** — not a vintage, not drift.\n\n**And the block is the side that matches its proposition.**\n`prop:q-beta-spectral-bridge` *defines* `z := 1/(√q + 1/√q)`, which the table\nuses; `q_beta_spectral_bridge_witness.py` computes `q³/(q²+1)`. For once the\n**compute** has drifted from the stated definition, not content lagging compute.\n\n**What hid it: a name collision.** The proposition calls its `z` \"the\nMarkov–Jones parameter\"; the producer's field holding the *other* formula is\nnamed `z_markov_jones`. Anything grepping the name sees agreement.\n\n**And CI is green.** Both witness assertions PASS — a producer checking itself\nagainst itself cannot see that it has drifted from the block it names in\n`contentBlock`. That is the structural gap: nothing compares a witness to the\nblock it declares.\n\n### Not decided\n\nWhich `z` is correct. The proposition defines one and the producer computes the\nother; the `Q_β` MeV figures differ by ~0.05 MeV between them. Producer,\nproposition and table values all left untouched — only the false provenance\nsentence corrected.\n\n- [x] `q-beta-spectral-bridge` straddle — **there was none.** Retracted, and a\n      21 % publication/producer divergence found instead.\n- [ ] Author: which `z` does `prop:q-beta-spectral-bridge` intend?\n- [ ] **The general gap this exposes:** a witness declares `contentBlock`, and\n      nothing checks that the block's numbers are the witness's. That is\n      mechanically checkable and would have caught this, the transfer-matrix\n      readout, and the retired-`q₀` figures.\n\n## WHICH z? — ANSWERED BY RULING, and it retracts my last turn\n\nAnalysis: [`docs/audits/2026-09-05-which-z-does-the-qbeta-spectral-bridge-intend.md`](../docs/audits/2026-09-05-which-z-does-the-qbeta-spectral-bridge-intend.md).\n\n**Answer: D, `q³/(q²+1)`.** The two values are not rival readings of one\ndefinition — they are the corpus's two registered trace conventions, and one is\nexcised:\n\n    C   1/(q^1/2 + q^-1/2)   0.49932033418…   EXCISED 2026-08-09\n    D   q^3/(q^2+1)          0.61268803714…   PRODUCTION\n\n`rem:markov-z-reconciliation` names `1/(√q+1/√q)` as convention C explicitly, and\nthe trace-convention registry's channel table records `qbeta-decay` definitional\n= **D** per the owner ruling of 2026-08-15 (\"convention D is convention. excise\nconvention C\"), with C **structurally excluded**. Status:\n**agreed-migration-pending**, bean **`qou-cds1`**.\n\n### 🛑 Retraction\n\nI wrote that \"for once the compute has drifted from the stated definition rather\nthan content lagging compute\". **Backwards.** The compute migrated to the ruled\nconvention; the proposition was left behind. Ordinary C→D content lag — the\n`qou-5pgl` class. I treated the proposition as the definition of record without\nchecking whether its convention was current, which is the one question the\nregistry exists to answer.\n\nThe producer is in fact *ahead* of the registry's own row, which still lists\nproduction as C for this channel (naming `qbeta_utils.markov_parameter`,\n`qbeta_ck_sseries_exact_rational`, `ZBarParity.lean` — not the spectral-bridge\nwitness).\n\n### There is a structural argument as well as the ruling\n\nIn D: `z₋ = 1/(q(q²+1))`, `z·z₋ = 1/[2]_q²`, framing ratio `a² = q⁴` — a\nmonomial, which is what makes D the `sl₂` point. C's `z₋` mixes half-integer and\ninteger powers in one unfactorable numerator. The reconciliation block's own\nphrase: *\"not convention C being invalid; it is convention C being\nstructureless.\"*\n\n### Recommendation\n\n**Migrate to D — but inside `qou-cds1`, not as a one-off.** This block is one\nmember of a scoped multi-block migration; moving it alone leaves the channel\nhalf-migrated, the registry row wrong, and three named production files still on\nC. The `𝔔_β` MeV figures shift ~0.05 MeV, which wants checking rather than\nassuming.\n\n**Done now, the safe half:** the proposition is *labelled* — it states that its\n`z` is convention C, that D is ruled, and that migration is tracked. Precedent:\n`df13e845cee` labelled the `q₀` pins rather than recomputing them, and that is\nwhat let this sweep identify them at all. Labelling an out-of-date convention is\ncheap and reversible; migrating one block of a tracked migration is neither.\n\n- [x] Which `z` does the proposition intend — **D, by ruling.**\n- [ ] `qou-cds1` owns the migration; this block is a member.\n- [ ] The **pin** rides along and is a separate axis: producer on proton, table\n      on muon pin A. A pass that fixes `z` and leaves the pin straddling gives a\n      table right in convention and wrong in anchor.\n\n## THE STRUCTURAL GAP IS NOW CHECKABLE — `scripts/witness-block-agreement.py`\n\nEvery defect this bean has found is one shape: **a correction lands in compute\nwhile a block keeps the old value, and nothing walks that boundary.** The\ntransfer-matrix readout, the six retired-`q₀` figures, the 21 % `z` divergence.\nThe unsourced-figure sweep only caught them because those figures had *no*\nprovenance at all; a stale figure that still matches *some* producer stays\ninvisible to it.\n\nThe sharper question is available and nobody was asking it: a witness already\ndeclares `contentBlock`, naming the block it is evidence for, and **nothing\nchecks that the block's numbers are that witness's numbers.** A producer's\nassertions compare it against itself, so they stay green while publication and\nproducer drift apart — which is exactly why CI was green on a 21 % divergence.\n\nNew diagnostic, selftested against the known positive (`prop:q-beta-spectral-\nbridge` must flag on `0.4993203340335613`, the figure measured to diverge; a\ndetector that cannot see that can see nothing). Scope: 3274 live witnesses, 799\ndeclaring `contentBlock`, 231 distinct blocks.\n\n**Result: 15 blocks publish 79 figures their declared witness does not carry.**\n\n**Wired into nothing**, same as the companion and for the same reason — a gate\nred on arrival with known false positives in it is one nobody adopts. Two such\nclasses are documented in the script and must be read before any row is acted on:\ndecimals are not significant figures (a `0.000001` residual column is admitted at\none sig fig and the test has no resolving power — `rem:atom-mass-full-hecke` is\nentirely this, the same floor that made two 9-digit figures indeterminate in\nround 2); and a block's producer need not be the witness naming it.\n\n### 🛑 TRIAGE 1 RETRACTS MY OWN FRAMING, AND FIXES THE CHECKER\n\nI wrote above that `prop:markov-pair-z2` \"publishes **both** `z` values … the\nsame C/D question as the bridge\". **Wrong.** That block's line 5 states\n`z = q³/(q²+1)` (**convention D**) outright — it is already migrated. Its two\nflagged figures are not its `z` at all: they sit inside a retraction blockquote\n*as the conflated pair being warned about* (`1/δ = [2]_q⁻¹ = 0.4972905456`\nagainst the excised `z_C = 0.4993203342`, a 0.4 % confusion, bean `qou-98g5`).\nI should have noticed the arithmetic before writing it down — 0.4 % is not the\n21 % that separates C from D, and that alone rules out the reading.\n\n**The error was the checker's, and it generalises.** A block that quotes a wrong\nvalue *in order to retract it* is indistinguishable from one that publishes it.\nThis corpus retracts in Markdown blockquotes, so that class is measurable:\n**21 of the 79 unmatched figures occur only on `>` lines**, and three blocks are\nentirely that —\n\n    thm:markov-trace-factorization    7/7   the deprecated transfer-matrix readout\n    prop:wedderburn-weight-canonical  8/8   y_λ values printed to show a premise FAILS\n    prop:markov-pair-z2               5/5   the 1/δ vs z_C conflation it warns about\n\nUnpartitioned, the checker was loudest on exactly the blocks where someone did\nthe right thing and documented a correction — including **my own** retraction\ntable from earlier today. A diagnostic that penalises the discipline the corpus\nruns on gets ignored, deservedly.\n\n**Partitioned, not dropped.** Blockquote is a proxy for retraction, not a\nsynonym: `calibration-inputs` publishes the live CODATA `206.7682827` inside a\ncallout, so a blanket exclusion would blind the checker to any stale figure\nliving in a note — the same failure as reading \"no resolving power\" as \"clean\".\nThe selftest now also requires the known positive to land in the **asserted**\npartition, so a partition that swallows real findings fails loudly.\n\n**Report is now 12 blocks / 58 asserted figures**, with 21 quoted-only listed\nseparately.\n\n## TRIAGE 2: `prop:em-coupling-projection` — the BLOCK is right, the POINTER is wrong\n\nProbe: `the_em_coupling_projection_block_cites_a_producer_that_leaves_no_witness_probe.py`\n(14/14). The checker's hardest row — 6 of 7 figures unmatched — and a near-total\nmiss turned out to be the signature of a misdirected pointer, not a stale table.\nThat reading is now in the checker's docstring so the next near-total miss is\nread the same way.\n\n**The block is correct.** Every figure reproduces at the proton pin from\n`alpha_em_form_comparison_probe.py`, the producer the table names *in its own\nprose*, and the table's claim that all rows use the proton pin is accurate.\n\n    em_coupling_projection_probe.py     declared contentBlock, computed 1 of 7 rows\n    alpha_em_form_comparison_probe.py   computed the other 6, emitted NO witness\n\nMachine-readable provenance covering **14 %** of the block. **Fixed**: the real\nproducer now emits a witness declaring the block, carrying both pins, all four\nregistered `α_EM` forms, the residual-ownership analysis, and the three\nintermediates the table publishes but nothing exposed (`δ_CS = 0.00155060213`,\nthe superseded order-2 truncation, the CODATA-2022 input). **Row closed, 6/7 →\n0/7**; report now **11 blocks / 52 asserted**.\n\n### Two label defects in the claiming witness — fixed, no number touched\n\n1. `q0Value` and `q0Anchor` correctly said **proton**; four prose sites in the\n   producer and three in its witness said \"**muon-anchored**\".\n2. `CODATA_ALPHA_INV = 137.035999206` is the **Morel et al. (2020) Rb-87 recoil**\n   measurement — cited under that name in `sec:fine-structure-data` — not a\n   CODATA adjustment. Four sites called it CODATA. The block's table compares\n   against CODATA 2022 = `137.035999177(21)`, a different quantity.\n\nBoth **numerically inert**: Rb-87 vs CODATA 2022 is `2.1e-10` relative against a\n`5e-3` tolerance and a `1.55e-3` measured error. Nothing about the verdict moves,\nwhich is exactly why they survived. Same shape as `df13e845cee`'s *\"the defect\nwas the label\"*. Two further warnings the regeneration surfaced and did not get\ncommitted as-is: a raw `float64` entering the witness (now carried as `mpf`), and\na downgraded `mpmath` record (1.4.1 restored rather than committing the weaker\nprovenance).\n\n**The probe asserts the fixed invariant, not the defect.** A probe that asserts a\ndefect goes red the moment the fix lands — the `muon_pin_three_values_probe.py`\nfailure this bean already records. Recorded here because I nearly repeated it.\n\n### Cross-block: one quantity, two pins, one retired\n\n    prop:em-coupling-projection       136.823209      proton  (136.823208853583)\n    prop:em-coupling-bring-zero-mode  136.823219654   RETIRED (136.823219654561)\n                                                      live muon: 136.823219729273\n\nNew: this bean already had the retired pin in `bring-zero-mode`, but not that a\n**sibling block publishes the same quantity at the production pin**. The two\ndisagree on one number in the 11th digit — so it is not only stale against the\nsubstrate, it is internally inconsistent across the corpus. Strengthens the\nrefresh case.\n\n### A hazard found by accident, measured, and deliberately not patched\n\n`136.823219654` is a **truncation** of `136.823219654561`, which *rounds* to\n`…655` — it misses my own checker's half-ulp window by 1.12 half-ulps. So a\ntruncated publication is rejected even against its own producer. Measured across\nthe whole report, **truncation explains 0 of the asserted unmatched figures**, so\nthe window is left alone: widening an acceptance test that rescues nothing while\nadmitting new false negatives is a net loss. Documented in the script so it is\nnot rediscovered.\n\n## TRIAGE 3: same pattern again — and then measured instead of guessed\n\n`prop:markov-trace-recursive-reducer` is the identical shape. Its two figures —\nproton `tr_M(σ₁⁷σ₂⁴) = 1.884319…`, neutron `tr_M(σ₁⁶σ₂⁴σ₁⁻¹) = 1.464034…` — are\nrichly produced by `markov_trace_recursive.py`, whose witness carries **both**\nand declared **no** `contentBlock` at all. The block's pointer sat instead on\n`probe_markov_trace_recursive_reducer.py`, which *verifies* that the reducer\nagrees with the canonical seminormal engine and carries no trace value. **Fixed**\n(one declaration); row closed. Report now **10 blocks / 50 asserted**, from 15/79.\n\n### THE PATTERN IS THE FINDING: the pointer is on the VERIFIER, not the producer\n\nTwo for two is an anecdote, so it was worth measuring rather than extrapolating.\nIndexing every number in all **3277 live witnesses** and asking, for each asserted\n-unmatched figure, whether *any other* witness carries it:\n\n    40 of 50 asserted-unmatched figures (80 %) ARE produced somewhere in the\n    repo — by a witness other than the one declaring their block.\n\nSo the dominant defect this checker surfaces is not stale content and not missing\ncomputation. It is that **`contentBlock` tends to be attached to verification\nprobes rather than to producers.** A verifier shows two engines agree; a producer\ncomputes the numbers a block prints. When the pointer lands on the verifier, the\nblock's actual figures have no declared provenance — and nothing notices, because\nthe verifier's own assertions pass.\n\n### THE NEGATIVE CONTROL, WITHOUT WHICH THAT NUMBER IS WORTHLESS\n\nMatching 50 figures against a pool of **271 665** distinct witness values will\nfind coincidences. This bean has recorded two lossy-metric errors already today,\nso the floor was measured rather than assumed: perturb each published figure's\nlast digit — same magnitude, same decimal count, fabricated — and re-run.\n\n    REAL published figures matched somewhere : 80.0 %\n    FABRICATED (last digit changed)          : 10.8 %   (40 draws, range 4–18 %)\n\n**7.4× the coincidence floor**, so the aggregate finding holds. But ~5 of the 50\nmatches are expected to be spurious, and they will concentrate in the\nlow-precision figures — `rem:atom-mass-full-hecke`'s `0.000001` and `0.000002`\ncarry one significant figure and are almost certainly among them. **The aggregate\nis sound; individual carrier attributions are not**, and no row should be closed\non this evidence alone.\n\n### 🛑 THE CHECKER ITSELF PARSED FLOAT64 — in a repo that forbids it by gate\n\nChasing an anomaly in the floor measurement found a defect in my own tool.\n`rounds_to` parsed both the published figure and the witness values with\n`float()`. At 15+ significant digits, float64 spacing (~1.1e-16 near 0.5) is\ncomparable to the ±0.5-ulp acceptance window, so **the window stops\ndiscriminating at exactly the precision this corpus cares most about**:\n`0.508229789376739` matched **31 of 60** fabricated perturbations. Switched to\nexact `Decimal` (prec 80). Measured effect: the 12+ floor drops 11.4 % → 8.8 %,\nand two spurious matches disappear from the report.\n\nEmbarrassing, but the interesting part is that the *rest* of the elevation is\nreal, and it is a property of the corpus rather than of the tool.\n\n### THE FLOOR IS NOT A NUMBER, IT IS A CURVE — and it inverts at the top\n\n    sig figs     floor       reading\n    0-2         100.0 %      ZERO information. Every fabricated value matches.\n    6-8           5.4 %      a match is real evidence\n    9-11          2.7 %      strongest discrimination available\n    12+           8.8 %      RISES AGAIN\n\nThe rise is not an artifact. The fabricated hits concentrate on the corpus's\n**load-bearing constants** — `w₋ = 0.247297886748035` (14/60), the `q₀` pins\n`1.109978595554181` and `…557335` (10 and 9), `z_C = 0.4993203340335613` (9),\n`0.508229789376739` (30) — which the repo carries at many precisions and in many\nregistered variants. A perturbed digit lands on a *real neighbouring variant of\nthe same constant*.\n\n**So for exactly the figures that matter most, \"it matches something in the repo\"\nis the weakest evidence available.** Attribution there has to come from reading\nthe producer. This also retro-justifies the 0-2 prediction: `rem:atom-mass-full-\nhecke`'s `0.000001`/`0.000002` sit in the 100 % bucket and should never have been\ncounted.\n\n### WORKLIST: candidate producers, ranked by COVERAGE not by figure count\n\nOne witness carrying k of a block's n figures is much stronger than k scattered\nper-figure hits. Ranked that way, with declared witnesses excluded:\n\n    block                                     coverage  candidate\n    prop:sl2-prolongation-recurrence            8/8     binding-recurrence-spectral-bridge\n                                                8/8     sw-period-lw-sl2-qbessel-probe\n    prop:q-hecke-seminormal-character-closure   5/5     laurentq-a5-ceiling-measure\n                                                5/5     rho-k-leading-order-verification\n                                                5/5     witness-float64-padding-audit\n    prop:q-beta-spectral-bridge                6/12     the_qbeta_bridge_..._different_z_probe\n    prop:confined-knot-binding                  3/6     deuteron-fpn-wlambda-wiring / a-K-via-lp-dual\n    prop:frobenius-gram-matrix                  3/5     qbeta-c3-barodd-knot-operator-gram\n    conj:im-q-physical-role                     3/4     qbeta-imq-reality-locus\n    prop:em-coupling-bring-zero-mode            2/3     published_figures_carry_a_retired_q0_probe\n    prop:alpha-em-categorical-trace-ratio       1/4     -- nothing covers it --\n    rem:atom-mass-full-hecke                    2/2     (0-2 sig figs: MEANINGLESS)\n    rem:beta-decay-energy-scale                 1/1     weak\n\n**Do not auto-declare from this table.** Two reasons, both measured. First, the\nthree-way 5/5 tie on `q-hecke-seminormal-character-closure` falsifies the\nindependence assumption behind any p-value here — and one of those three is\n`witness-float64-padding-audit`, an **aggregator** that carries numbers without\nproducing them, which is a distinct false-positive class the coverage score\ncannot see. Second, several blocks' figures are the load-bearing constants above,\nwhere the floor is worst.\n\n## TRIAGE 4: `prop:alpha-em-categorical-trace-ratio` — TWO BLOCKS PUBLISH THE TWO SIDES OF ONE IDENTITY AT DIFFERENT PINS\n\nProbe: `two_blocks_publish_the_two_sides_of_one_identity_at_different_pins_probe.py`\n(6/6). Taken first *because* nothing in 3277 witnesses covered more than 1 of its\n4 figures — the signature of an unproduced figure rather than a misplaced\npointer. It was, and the reason is worse than either.\n\n**The block proves an exact identity and then disagrees with itself across\nblocks.** It states\n\n    α_EM = h²/(q·δ_q(T_2,9)·δ_q(T_3,5)) = 1/(q [9]_q [10]_q)\n\nwhich holds at **any** `q` — `δ_q(T_2,9) = h[9]_q` and `δ_q(T_3,5) = h[10]_q`\ncancel the `h²` — verified to `1e-53` at every registered pin. It is algebra, not\nagreement. It then cites `prop:em-coupling-projection` for the right-hand side:\n\n    side                        block                 pin      α_EM × 10³\n    h²/(q δ₉ δ₁₀)               this block            MUON     7.30870098\n    1/(q[9]_q[10]_q)            em-coupling-projection PROTON   7.30870156\n\n**A `7.94e-8` disagreement between two quantities the corpus has proved equal.**\nSharper than the `em-coupling-bring-zero-mode` cross-block finding: there two\nblocks merely published the same quantity, here one *derives from and cites* the\nother. They cannot both be right.\n\n### The pin determination is unambiguous; the vintage is not, and is not guessed\n\nRounding test against every registered `q₀`, on all four table figures:\n\n    proton      0/4   DECISIVELY EXCLUDED (residuals 1.0e-7 to 1.5e-7)\n    muon live   4/4\n    retired     4/4\n    frozen A    4/4\n\nThe muon family is certain. **The vintage cannot be determined**: the three\nvariants differ by `7.98e-11` relative, the sharpest published figure carries 9\nsignificant digits, and separating them needs ~12. Stated explicitly in probe,\nwitness caveat and block, because this bean has twice recorded that \"no resolving\npower\" and \"clean\" look identical in a results table.\n\n### Why the sweep found no carrier — and a false provenance sentence\n\nThe block cited `delta-q-decoration.witness.json` with *\"The witness assertion\nvalidates this match.\"* That witness declares a **different** block\n(`def:delta-q-decoration`), carries Markov-trace machinery rather than any of\nthese four quantities, and is anchored `q0Anchor: proton`. It validates nothing\nhere and disagrees on the pin. So the live compute for this quantity follows the\nsibling onto proton, and no carrier exists anywhere — exactly what the\ncoverage sweep saw. Sentence corrected; **labelled, not recomputed**, since\nchoosing between the two blocks is the anchor ruling, not a substitution.\n\nReport now **9 blocks / 46 asserted**, from 15/79.\n\n- [ ] **Owner: this one needs a ruling more than the others.** Elsewhere a stale\n      pin is a data-refresh question; here two blocks publish the two sides of a\n      proven identity and one of them must move.\n## TRIAGE 5: `prop:sl2-prolongation-recurrence` — the pattern a third time\n\nThe coverage worklist was right. Both 8/8 candidates carry **all nine** of the\nblock's figures — both columns of its table — which at the 9–10 sig-fig floor\n(2.7 % per figure) is ~1e-14, not coincidence.\n\nDistinguishing producer from sibling took reading, not scoring:\n`sw_period_lw_sl2_qbessel_probe.py` carries `period_table_n2_to_n8` — literally\nthe block's table — and its two assertions are the block's two claims\n(`sl2_depth2_diverges_from_lw_by_n6`, `lw_growth_ratio_exceeds_sl2_lambda_plus`).\n`binding_recurrence_spectral_bridge_probe.py` shares the sequence but is about\nthe spectral bridge (λ₊, det). **Both declared no `contentBlock`**; the block's\npointer sat on `unified_tau_odd_partner_solve.py`, which solves for τ and carries\nnone of the sequence. Declared the producer, and filled in its **null\ndescription** while there. Row closed.\n\nWorth noting the block itself is sound: its table exists to show the depth-2\nrecurrence *fails* (−52.21 % by n=8), and the n=4 row is true by construction\nbecause τ is that row rearranged — which the block already says.\n\nReport now **8 blocks / 38 asserted**, from 15/79.\n\n## TRIAGE 6: `prop:confined-knot-binding` — MY OWN witnesses were writing numbers without decimal points\n\nThe checker turned on my own work from earlier today and found something worse\nthan a missing declaration.\n\n`the_nuclear_jet_level_is_the_retired_all_pairs_object_probe.py` is the producer\nthe block names in its own text. It declared **no `contentBlock`**, and its\nwitness recorded only two of the six figures the block publishes — the `H₃`\nweight table was computed, printed, and then dropped. Ordinary, and the fix is\nthe one this bean established with `1.064088425325`: *witness the figure, do not\ndelete it.*\n\n**But adding the table did not close the row**, which is how the real defect\nsurfaced.\n\n### `gmpy2.digits()` returns a BARE MANTISSA, and I fed it straight into witnesses\n\n    published            0.5054042265039308...\n    witness recorded     5054042265039308031875587      <- no decimal point\n\nEvery numeric field in those witnesses was **numerically unusable** — not wrong\ndigits, but wrong magnitude by an unknown power of ten, invisible to a reader and\nto every downstream tool. **21 sites across 4 probes**, all mine, all from today:\n\n    the_intra_ordering_moves_absolute_traces_not_the_bond_model_probe.py   12\n    the_nuclear_jet_level_is_the_retired_all_pairs_object_probe.py          6\n    the_free_energy_reading_has_no_energy_spectrum_probe.py                 3\n    the_character_ratio_derivation_path_is_the_bond_model_probe.py          1\n\nTwo of those probes **already had** the `s()` formatter I wrote earlier the same\nday for precisely this trap (the one that briefly made `[3]_q! = 6.12` read as\n`0.612`) — and the witness-emission path bypassed it. I fixed the display and\nleft the serialisation. The other two never got `s()` at all, so my note that I\nhad \"added it to every affected probe\" was wrong.\n\nAll 21 sites now route through `s()`; all four probes re-run green (3/3, 8/8,\n8/8, 13/13). Row closed. Report **7 blocks / 32 asserted**, from 15/79.\n\n### Scanned for it corpus-wide — and it is only mine\n\nSignature: a pure-digit string of length ≥ 15 in a witness `data` field. Across\n**3282 live witnesses**: 6 files, 73 fields, and **every one is a legitimate\nlarge integer** — rational numerators, LCM denominators, `n!` costs, state-pair\ncounts, Taylor coefficients scaled by `2^(3A)`. No other mangled `mpfr` exists.\nSo no gate is warranted; the defect was mine and is gone.\n\n### The reason this matters beyond the fix\n\nThe two figures that *appeared* to be witnessed before — `0.508229789376739` and\n`0.000071511999729` — matched only because they appear in the witness's\n**description prose**. The structured data carried neither. A checker reading\n`data` alone would have called the block unwitnessed; one reading the whole file,\nas this one does, called it witnessed on the strength of a sentence. Both\nreadings are defensible and they disagree, which is worth knowing before anyone\npromotes this checker to a gate.\n\n## TRIAGE 7: `prop:frobenius-gram-matrix` — four false positives and one real digit error, in one block\n\nProbe: `the_gram_block_publishes_a_D_eigenvalue_no_pin_produces_probe.py` (7/7).\nThe clearest argument yet for reading every row rather than sweeping.\n\n**Four of five flags are a false-positive class the checker had not named.** The\nblock publishes its Gram spectrum under the production convention **D** *and*\nunder the excised **C**, side by side and explicitly labelled (\"under the excised\nconvention C\"). A producer computing D correctly carries none of the C column.\nThat is a block doing the right thing, counted as a defect. Named as class 3\nnow — and unlike the retraction class it sits in ordinary prose, so it is **not\nmechanically separable**: the label is a sentence, not a syntax.\n\n### The fifth was real, and it took a computation to tell from a pin difference\n\nThe largest **D** eigenvalue read `+4.23033920`. The block's own declared witness\n(`q0Anchor: proton`) computes `4.230339225030225` → `4.23033923`, five half-ulps\naway. Tempting to call a pin difference: proton→muon moves this eigenvalue by\n~`4e-8` against a `2.5e-8` discrepancy, the same order. So it had to be computed.\nRebuilding the whole 6×6 from the block's own symbolic entries:\n\n    proton      4.230339225030226   ->  4.23033923\n    muon live   4.230339401101782   ->  4.23033940\n    retired     4.230339399892241   ->  4.23033940\n    published                           4.23033920   <- NO REGISTERED PIN\n\n**A transcription error.** Corrected; the other five D entries are right at the\nproton pin and unchanged.\n\n### 🛑 THE WEAKNESS THAT MATTERS MOST — and I walked into it\n\nClosing this row, I pasted the block's convention-C figures into my new witness\nas part of an internal-consistency check. **The row closed.** The C column still\nhas no producer — convention C is excised, none exists — and the checker had\nsimply stopped saying so.\n\nReverted; the row now honestly reads 4/11. But the lesson generalises and is now\nin the script's docstring as its most important limitation: **this checker asks\nwhether a declaring witness *carries* a block's numbers, and a witness that\ntranscribes them answers yes without adding evidence.** Nothing in it can tell a\ncomputed value from a copied one. That is exactly why\n`witness-float64-padding-audit` — an aggregator that scrapes other witnesses —\nscored as a top candidate producer for a block it has never computed.\n\n**So the count is a floor on the work remaining, never a measure of it**, and\nclosing a row means finding or writing the producer, never recording the number\nsomewhere the checker will look. Anyone promoting this to a gate needs to read\nthat paragraph first.\n\nReport **7 blocks / 31 asserted**, from 15/79.\n\n- [ ] The four C-column figures stay open deliberately. Closing them would mean\n      computing an excised convention, which is the wrong direction; the honest\n      resolution is that the checker cannot distinguish \"unproduced\" from\n      \"unproducible by policy\".\n## TRIAGE 8: `prop:q-hecke-seminormal-character-closure` — the largest divergence in this bean, and it feeds `qou-46ab`\n\nProbe: `the_character_closure_block_and_a_lean_file_publish_convention_c_probe.py`\n(5/5). Written up in `qou-46ab`, which owns the migration.\n\n**All three top-scoring candidates were wrong, in three different ways** — the\ncase the checker's docstring says scoring cannot settle:\n\n    laurentq-a5-ceiling-measure        5/5   a WALLTIME BENCHMARK\n    rho-k-leading-order-verification   5/5   scriptFile literally reads\n                                             \"(deferred — producer not in\n                                             computations/ tree)\"\n    witness-float64-padding-audit      5/5   the AGGREGATOR\n\nReading beat scoring, and found something larger than a pointer problem.\n\n**The table is the excised convention C**, by 7 % to 120 %. The canonical\nHoefsmit + Wenzl bridge computes these same five atoms by the block's *own stated\nmethod* and agrees with none of them; the proton ratio is `qou-46ab`'s own\n`0.0755215` C→D signature. **The block's \"relative error ~1e-15\" column is\nagreement between two C-frame paths** — which says nothing about which convention\nboth are in, and reads as a verification. Largest divergence this bean has found;\nprevious record was the 21 % `z` gap.\n\nThe same C value is live in **Lean** (`MarkovPeelH3.lean`), claiming 4e-16\nagreement with a witness it is 7e-2 from — word-for-word the claim `qou-46ab`\nalready disproved in `computations/`.\n\n**`qou-46ab`'s literal scan could not see either site**: it scanned\n`1.06530622861316`; the block renders `…859` and Lean `…592389333`. Zero matches\nin a sweep whose whole purpose was to find them. Both sites labelled, nothing\nrecomputed — the migration is `qou-46ab`'s.\n\n### 🛑 I HIT THE TRANSCRIPTION TRAP THREE TIMES, ONE COMMIT AFTER DOCUMENTING IT\n\nClosing this row, my own probe closed it three separate ways without producing\nanything: the block's figures in a `data` field, then in the witness\n**description prose**, then as a **prefix** of the Lean value I was quoting as\nevidence. Each time the row closed and the figures still had no producer.\n\nFixed by recording renderings as **suffixes after a shared prefix**, which\ncarries the finding (three renderings of one quantity) without creating a\nmatchable literal. Effect: the report went **26 → 31** asserted once the\ntranscription came out — my own closures had been hiding five figures.\n\nThat the author of the warning walked into it three times in twenty minutes is\nthe strongest evidence that the weakness is structural, not a lapse. It should\nbe read as a design limit of any checker of this shape: **matching a block's\nnumbers against text that mentions them cannot distinguish evidence from echo.**\nA version reading only computed `data` fields, and only from producers, would be\nstricter — and would also have called `prop:confined-knot-binding` unwitnessed\nwhen its two figures sat in prose.\n\nReport **7 blocks / 31 asserted** (honest), from 15/79.\n\n## TRIAGE 9: `conj:im-q-physical-role` — category (c), and it closes a pending vintage item as a NON-DEFECT\n\nProbe: `the_apollonius_circle_from_cal2_reproduces_exactly_probe.py` (4/4). The\nfirst row in this whole triage with **no defect at all**.\n\nOdd shape going in: 4 unmatched against **68** declaring witnesses. Those 68 are\nthe `Im(q)` reality-locus computations that close candidates (i) and (iii);\ncandidate (ii)'s Apollonius geometry is a two-line derivation nobody ran\nseparately. **A large witness count says nothing about coverage of any one\nfigure.**\n\nCAL-2 is `m_μ/m_e = Vol(4₁)/ℏ_q²` with `ℏ_q = 1 − 1/q`. Over complex `q` the\nmodulus condition is the Apollonius locus `|q−1| = k|q|`, giving\n\n    k² = Vol(4₁)/(m_μ/m_e)\n    centre = 1/(1−k²)   radius = k/(1−k²)   leftmost = 1/(1+k)\n\nAll three published figures are the correct roundings, and the table closes on\nitself — `centre − radius = leftmost` exactly as printed.\n\n### The vintage does not reach them, which settles a pending item\n\n**No `q₀` enters.** The circle is fixed by `Vol(4₁)` and the mass ratio alone,\nbecause CAL-2 is the equation that *defines* `q₀`. And both CODATA vintages\nreproduce all three figures, diverging only at `7.4e-10` relative against 7\npublished significant digits.\n\nSo the `206.7682830` here — one of the three sites this bean left open as \"needs\nreading rather than relabelling\" — **resolves as a non-defect**: the block quotes\nCAL-2's own input value rather than asserting a CODATA vintage, and nothing it\nderives from that value moves. Two of those three sites remain\n(`knot-volumes-verification-table2-data`, and the `witness-substitution-audit.ts`\nfixture).\n\n### A note on why closing this row is legitimate\n\nThe witness records `206.7682830` as `mass_ratio_input` — a **declared input the\nprobe consumes**, not a figure copied to satisfy the checker. That is the\ndistinction the transcription weakness turns on: provenance for a calibration\ninput *is* recording that the computation took it. The three circle figures are\ncomputed from `mp.clsin` and that input, so recording them is what a producer\ndoes.\n\nReport **6 blocks / 27 asserted**, from 15/79.\n\n## TRIAGE 10: `prop:em-coupling-bring-zero-mode` — a row that MUST STAY OPEN\n\nAll three flagged figures are the **retired** `q₀`, consistently:\n\n    figure              retired pin gives      other pins\n    1.109978595554181   the pin itself         —\n    136.823219654       136.823219654561       muon 136.823219729, proton 136.823208854\n    137.035426245       137.03542624535        muon 137.035426320, frozen A 137.035426248\n\n`137.035426245` (`bare + 2/(3π)`, the zero-mode form) separates all four\nregistered pins and lands on retired exactly. `136.823219654` is the truncation\ncase documented in the checker — the retired value rounds to `…655`, so it fails\na half-ulp test against its own producer.\n\n**This is the tracked retired-`q₀` refresh, not a new defect.** The block already\ndeclares \"(muon pin, 16 dps)\" and the refresh is owner-gated.\n\n### The right action is to do nothing, and that is the finding\n\nNothing live carries retired-pin values, and **nothing should**. So the checker\nflagging this block is *correct signal*: these published figures genuinely have\nno live producer, which is exactly the problem awaiting the refresh.\n\nI could close the row by declaring\n`published_figures_carry_a_retired_q0_probe.py` (it already covers 2 of the 3).\n**That would be a defect.** It would make a retired vintage look witnessed and\nsilence the one automatic signal that this block is stale. Some rows should stay\nopen, and closing them is worse than the flag — a distinction the count cannot\nexpress, which is another reason this checker must not become a gate on its\ncount.\n\nReport stays **6 blocks / 27 asserted**.\n\n## ✅ THE REFRESH IS DONE (2026-09-05, owner-approved: \"refresh and migrate\")\n\nProducer: `retired_q0_refresh_to_live_muon_pin_probe.py` (5/5). Target\n`q0 = 1.109978595642739046681795129380001752700065561029011556974045769999095`,\nfrom the canonical `q-pinning-50-digit.witness.json`. Shift `7.98e-11` relative;\n**nothing physical moves.**\n\n### Per block, all `q₀`-derived rows together — the rule the first attempt broke\n\n    tbl:hecke-log-decomposition-table-data     ALL SEVEN rows\n    prop:em-coupling-bring-zero-mode           pin, q[9][10], sum\n    tbl:q-beta-form-a-n1-symbolic-table-data   pin, ℏ_q, 1+ℏ_q²  (partial, see below)\n    30 pin-string sites across 29 files        prose declarations only\n\n`hecke-log-decomposition` is the case in point: the sweep flagged **3** rows, and\n**7** move. The unflagged four were `q₀`-derived too — they merely had *some*\nprovenance, so a no-provenance sweep never saw them.\n\n**Deliberately not refreshed**: `2/(3π)`, CODATA `1/α = 137.035999177(21)`,\n`𝔔_β^CODATA`. Constants and experimental inputs; moving them would be a\ndifferent and wrong change.\n\n### Three pre-existing slips, and one truncation that is not an error\n\nReproducing the old tables at the retired pin does not recover three figures —\n`1+q₀` (`…556` vs `…555`), `log(1/ℏ_q)` (`…982` vs `…985`), `log(1+q₀)` (`…313`\nvs `…315`), all `1–3e-11`. **Wrong at their own anchor**, independent of the pin.\nCorrected by construction.\n\nA fourth discrepancy is *not* an error: `q[9]_q[10]_q = 136.823219654` against\n`136.823219654561` is a **truncation** — the rendering that defeats a half-ulp\nmatcher, and the reason the checker flagged that row against its own producer.\nTelling the two apart requires comparing against the *unrounded* value.\n\n### 🛑 I BLANKET-REPLACED AND CAUGHT IT\n\nThe pin-string pass replaced 30 sites across `content/` when I had measured\nsibling precision for only **six** blocks — the sweep the per-block rule and\nAGENTS.md both forbid. Two consequences, both found and fixed:\n\n- It **overwrote the \"was\" column** in the two provenance notes I had just\n  written, making them say a value changed to itself.\n- 23 files went unchecked. Retro-measuring all 30: an `8e-11` shift reaches a\n  figure only at ~11+ significant figures, and 26 files publish nothing above 10.\n  Two flagged — `137.035999177` (the CODATA input, safe) and\n  `notation-register-table3-data`'s `z(q₀) = 0.61268803714646525160` at **20**\n  figures, which turns out to be **proton**-anchored (agrees to `4e-21`) and sits\n  in a different row from the muon pin string I changed. So all 30 were in fact\n  safe — but I established that *after* acting, not before.\n\n- [ ] Minor, found en route: `notation-register-table3-data` documents `z(q₀)` at\n      the proton pin in row 17 and `w_λ(q)` at the muon pin in row 22. Row 22\n      says which; row 17 does not, relying on the production default. Worth\n      labelling.\n\nReport **5 blocks / 24 asserted**, from 15/79.\n\n## ✅ THE MIGRATIONS ARE DONE (2026-09-05, owner-approved: \"refresh and migrate\")\n\nTwo channels, both C → D, both executing rulings already on the books.\n\n### `qou-cds1` — the `qbeta-decay` channel\n\n`prop:q-beta-spectral-bridge` *defined* `z := 1/(√q + 1/√q)` — convention C,\nexcised 2026-08-09. Now `z = q³/(q²+1)`. **The table was migrated from its\nproducer, not by hand**: every value now comes from\n`q-beta-spectral-bridge.witness.json`, which has computed D all along. That is\nthe 21 % divergence this bean measured, closed.\n\n**Both axes were already ruled.** The table was on muon pin A; the producer is on\nthe **proton** pin, migrated 2026-08-29 under `qou-cds3` with the authorisation\nrecorded there (AGENTS.md §\"q₀ anchor convention\": *\"we want proton unless for an\nexplicit reason … fix all, even if not visible\"*). So the block had simply not\nfollowed either ruling.\n\nWhat moved: `𝔔_β^A` essentially unchanged at `0.7836` MeV; `𝔔_β^B` `0.8324 →\n0.8234`; the A/B disagreement **improves** `0.0487 → 0.0398` MeV against the same\n`h²E₀ = 0.183` bound; the bridge ratio `1.898 → 1.566`, the `1/z` term following\nthe convention.\n\n### `qou-46ab` — the `tr_M` class. Written up in that bean.\n\nFive nuclei migrated from the canonical bridge witness at the block's **own**\nmuon anchor (established from the per-atom `D/C` ratios), plus **five**\nconvention-C residues in `MarkovPeelH3.lean` — including the `z` field docstring,\nwhich stated the excised convention as the *definition* in a formal artifact.\n\n### 🛑 THE SELFTEST WENT RED BECAUSE I FIXED ITS KNOWN POSITIVE\n\n`witness-block-agreement`'s selftest asserted `prop:q-beta-spectral-bridge` is\nflagged on the convention-C `z`. Migrating the channel removed that figure, and\nthe selftest failed — **the third time today** that \"assert the defect\" produced\na check that fails on success.\n\nRe-pointed rather than deleted, because a detector with no known positive can\nreport a whole class clean and mean nothing. The replacement is chosen to be\n**stable by design** rather than merely unfixed: `prop:frobenius-gram-matrix`'s\nconvention-C determinant `0.18920521914403668`, published deliberately as a\nlabelled comparison, 17 significant figures, and a row this bean has decided\n*must stay open* because closing it would mean computing an excised convention.\n\n### THE REMAINING C SURFACE — MEASURED, AND DELIBERATELY NOT SWEPT\n\nScanning `content/` for the C spelling finds **65 unlabelled hits**, and that\nnumber is **wrong as a migration target**. Most are legitimate uses of\n`q^{1/2}+q^{-1/2}` that have nothing to do with the trace convention: the\nfactorisation `h = (q^{1/2}-q^{-1/2})(q^{1/2}+q^{-1/2})`, Wenzl's positivity\ncondition `q^{1/2}+q^{-1/2} > 2`, the `e_-` idempotent normalisation, Kauffman's\n`δ = -(q^{1/2}+q^{-1/2})`. Sweeping on that string would corrupt a dozen correct\nderivations — exactly what `qou-46ab`'s \"DO NOT SWEEP\" and AGENTS.md warn about.\n\nNarrowing to actual **definitions of `z`** in the C form: **22 live, 8 already\nlabelled.** And the 22 still needs reading, because several *name* C in order to\ncontrast it — `convention-d-kills-antisymmetriser`,\n`markov-trace-frobenius-selection-proof`, `markov-z-reconciliation`,\n`rem-qstar-decay-sector-q0`, `h3-markov-wenzl-weights-context` — which is correct\ncontent, not a defect. Two more are the labelling boxes written in this very\npass, which the \"historical\" heuristic missed on phrasing.\n\n**So the honest remaining surface is well under 22 and needs per-site reading.**\nIt is a third scope neither `qou-cds1` (the qbeta channel) nor `qou-46ab` (the\n`tr_M` class) covers, and it is left open rather than swept.\n\n- [ ] Scope a third migration bean for the residual `z`-definition sites, with\n      the discriminator stated up front: *does this site define `z`, or name C to\n      contrast it?* The string alone cannot tell them apart, and a count that\n      does not make the distinction (65) is 3× the real one.\n\n- [ ] Five blocks left, and at least two should NOT be closed here:\n      `prop:em-coupling-bring-zero-mode` (3, awaiting the refresh) and\n      `rem:atom-mass-full-hecke` (2, the 0–2-sig-fig class where the method has\n      no resolving power — close as *unresolvable*, do not investigate).\n      `prop:q-beta-spectral-bridge` (12) belongs to `qou-cds1`.\n      So the genuinely-actionable remainder is smaller than 27 suggests.\n- [ ] **Worth considering before any gate**: a `data`-only, producer-only variant\n      of the checker. Stricter and immune to the echo problem, at the cost of\n      flagging blocks whose provenance genuinely lives in prose.\n- [ ] Consider whether `contentBlock`-on-a-verifier deserves its own check. The\n      signature is mechanical: a witness declaring a block whose assertions are\n      all engine-agreement comparisons and whose data carries none of the block's\n      figures.\n\n## VINTAGE LABELS: `206.7682830` is CODATA **2018** and two blocks call it 2022\n\nFound by the checker above. The literal survives in six content files. The\ncompute side is **governed** — all three hits under `computations/` are annotated\nhistorical comments under an existing gate — and content is not.\n`epistemic-status-of-calibrations.ts` already records *\"The prose said\n`206.7682830`, which is CODATA 2018\"*; two other blocks published it **labelled\nCODATA 2022**. Live value `206.7682827 ± 0.0000046`; discrepancy `1.451 ppb` =\n`0.065σ`.\n\nCorrected the labels, **not the values**:\n\n    figure-8-muon-mass-cross-check            (CODATA 2022) -> (CODATA 2018)\n    substrate-consistency-window-table1-data  | CODATA 2022 | -> | CODATA 2018 |\n    calibration-inputs                        noted; value deliberately unchanged\n\n`calibration-inputs` is the one that must not be substituted: that row **is**\nCAL-2, so replacing it moves `q₀` and everything derived from it — the tracked\nrefresh above, not a labelling fix.\n\n- [ ] The remaining three (`knot-volumes-verification-table2-data`,\n      `conj-im-q-physical-role`, and the `witness-substitution-audit.ts` fixture)\n      need reading rather than relabelling — check whether each is asserting a\n      vintage or merely quoting one.\n\n## 2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-i229/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-i229</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>AUDIT: 35 published figures have no computational provenance anywhere in the repo</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-05T12:58:18Z">2026-09-05 12:58 UTC</time></span>
+      <span>Updated <time datetime="2026-10-04T15:16:28Z">2026-10-04 15:16 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i229--audit-35-published-figures-have-no-computational-p.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-i229--audit-35-published-figures-have-no-computational-p.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-i229</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-05T12:58:18Z">2026-09-05 12:58 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:16:28Z">2026-10-04 15:16 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Opened 2026-09-05 from <a href="../qou-qnqf/"><code>qou-qnqf</code></a>. Tool:
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/unsourced-published-figures.py"><code>scripts/unsourced-published-figures.py</code></a> (selftested, wired into nothing).</p>
+<h2>Where this came from</h2>
+<p><code>thm:markov-trace-factorization</code> published a transfer-matrix readout copied from
+<strong>deprecated</strong> code — wrong on every bond — while a merged probe had already
+recorded that exact readout as a trap. A defect can sit in a content block while
+the correction sits in a probe. That prompted two mechanical questions.</p>
+<h2>Question 1: deprecated provenance — answered NO, and the zero is real</h2>
+<p><strong>653 decimals live only in <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a> and never in live code.
+None of them reaches <code>content/</code>.</strong> So no published figure has deprecated-only
+numeric provenance. The readout defect was a <em>formula</em>, not a number, which is
+why this test does not catch it — worth stating so nobody reads the zero as
+covering the class it came from.</p>
+<p>The detector selftests against an injected known positive and a fabricated
+negative, per <a href="../qou-5pgl/"><code>qou-5pgl</code></a>: a detector without a known positive can report a whole
+class clean, and this one would otherwise have reported exactly that.</p>
+<h2>Question 2: no provenance at all — 35 of 333</h2>
+<p><strong>ROUNDING IS THE WHOLE DIFFICULTY, and getting it wrong inflates this 4x.</strong>
+Exact string matching reports 132; most are false, because a figure published at
+one precision and computed at another does not string-match —
+<code>0.00155060213</code>, <code>0.00155060</code>, <code>0.0015506</code> are three roundings of one quantity.
+Allowing a source value to round to the published figure at its own decimal count
+takes 132 → 35.</p>
+<h2>THIS IS A CANDIDATE LIST, NOT A DEFECT LIST</h2>
+<p>The first candidate spot-checked is a <strong>false positive, and correctly so</strong>:
+<code>0.00137748</code> in <code>flavor-split-habiro-derivation</code> is
+<code>Δ_target = (m_n − m_p)/((m_p+m_n)/2)</code>, the experimental mass split from CODATA
+masses. It is not computed anywhere because it should not be. Expect the same of
+other AME/CODATA inputs and of values quoted from cited work. <strong>Deciding any
+entry needs a human reading its block; do not sweep off this list.</strong></p>
+<p>Heaviest concentrations, as a starting point rather than a verdict:</p>
+<pre><code>q-beta-spectral-bridge-table-data.md        4
+witness-substitution-audit.ts               2
+substrate-consistency-window-table1-data    2   (1.11023043771 / …782 — q-like
+                                                 but NOT q0 = 1.10997858…)
+</code></pre>
+<p>The <code>substrate-consistency-window</code> pair is the one I would look at first: two
+values differing in the 11th digit, both close to but distinct from <code>q0</code>, in a
+table whose name says it is about the substrate window.</p>
+<h2>One entry was mine, and fixing it is the worked example</h2>
+<p><code>1.064088425325</code> was flagged — my own figure, published in the
+<code>markov-trace-factorization</code> correction table earlier the same day, printed by a
+probe but never recorded in its witness. Adding it and its two siblings to
+<code>no_within_generator_noncommutativity_probe</code>'s witness took the count 36 → 35.
+That is the shape of the fix where the fix is warranted: <strong>witness the figure, do
+not delete it.</strong></p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Triage the 35. Per candidate: read the block, decide input vs computed vs
+stale, and either cite the source, witness the producer, or correct.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Consider whether the tool should become a gate once the list is drained.
+It should NOT while the list stands — a gate red at 35 on arrival, with a
+known false-positive class in it, is one nobody can adopt.</li>
+</ul>
+<h2>TRIAGE ROUND 1 (2026-09-05): 35 -> 32, and category (b) EXISTS after all</h2>
+<p>Two entries closed and a real defect found. Probes:
+<code>substrate_consistency_window_q_from_alpha_em_probe.py</code> (3/3),
+<code>published_figures_carry_a_retired_q0_probe.py</code> (4/4).</p>
+<h3>(c) correct but unwitnessed — CLOSED, worked example</h3>
+<p><code>1.11023043771</code> / <code>1.11023043782</code> in <code>substrate-consistency-window-table1-data</code>.
+Every <code>alpha_EM</code>-inversion module in the tree is deprecated and the block's <code>.ts</code>
+cites nothing computational, so this looked like the stale case. It is not:
+inverting the bare form <code>alpha^-1 = q[9]_q[10]_q</code> at 40 dps gives
+<code>1.11023043770666</code> (CODATA 2018) and <code>1.11023043781657</code> (2022) — the published
+figures are the correct roundings, and the quoted <code>1.1e-10</code> shift is right too.
+<strong>Correct, derived, merely unwitnessed.</strong> Producer now recorded.</p>
+<p>One overstatement corrected en route: the block called that shift "six orders of
+magnitude below the ±0.00002"; it is <code>1.82e5</code>, i.e. <strong>five</strong>.</p>
+<h3>(b) STALE — FOUND, and it is four figures across two blocks</h3>
+<p>I wrote "of which none has yet been found". Wrong within the hour.</p>
+<pre><code>q0_retired = 1.1099785955541805752815940796095093779932822799587
+</code></pre>
+<p>lives in eight <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a> witnesses and one deprecated script,
+<strong>nowhere live</strong>, and is neither anchor — proton <code>1.10997858275…</code>, muon
+<code>1.10997859564…</code> — sitting <em>between</em> them, which is why nothing looked wrong.</p>
+<pre><code>block                                figure           published        retired q0 gives
+hecke-log-decomposition-table-data   1 + q_0          2.10997859556    2.10997859555418
+hecke-log-decomposition-table-data   log(1 + q_0)     0.74667780313    0.746677803149403
+hecke-log-decomposition-table-data   log(1/hbar_q)    2.31181024982    2.31181024984889
+em-coupling-bring-zero-mode          q[9]_q[10]_q     136.823219654    136.823219654561
+</code></pre>
+<p><code>q[9]_q[10]_q</code> is decisive — the quantum integers amplify, so the retired value
+matches 11 significant figures against muon's 9 and proton's 7. On all four the
+retired value is closest <strong>by relative error</strong>.</p>
+<p><strong>Not recomputed.</strong> The proton/muon choice is owner-gated (<code>q_parameter.py</code>:
+"genuinely MIXED", "a blanket flip is WRONG", "do NOT change this default").
+Both live values are tabulated in the block caveats; the substitution waits for a
+ruling.</p>
+<h3>🛑 THIS CORRECTS THE SWEEP'S OWN HEADLINE</h3>
+<p>The bean above reports "Question 1: deprecated provenance — answered <strong>NO</strong>".
+That answer tested for the literal decimal <strong>string</strong>, and is true at that level.
+It is <strong>misleading as read</strong>: a figure that is a <em>function</em> of a retired constant
+inherits its provenance without ever carrying its digits. Four such figures were
+sitting in the corpus while the sweep reported the class clean.</p>
+<p>So the string-level test is much weaker than its phrasing suggested, and the
+derived-level question is <strong>open, not answered</strong>. The method that works is the
+one used here: take a published figure, guess the closed form from its own
+caption, and solve for the <code>q0</code> that reproduces it.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Run the derived-provenance test on the remaining 28. Cheap per figure where
+the caption gives the closed form (<code>1 + q_0</code>, <code>log(1/hbar_q)</code>, …), and most
+of them do.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Owner ruling: which anchor do <code>hecke-log-decomposition-table-data</code> and
+<code>em-coupling-bring-zero-mode</code> take? Then substitute.</li>
+</ul>
+<h2>TRIAGE ROUND 2 (same day): six figures, FOUR blocks — and a discrimination floor</h2>
+<p>Method: read each caption's own closed form and solve for the <code>q0</code> that
+reproduces it. Two more confirmed, two more blocks.</p>
+<pre><code>block                                  figure          published              retired matches
+q-beta-form-a-n1-symbolic-table-data   1 + hbar_q^2    1.009817188513479      15 sig figs
+q-beta-spectral-bridge-table-data      h^2             0.04370621823290131    10 sig figs
+</code></pre>
+<p><code>1 + hbar_q^2</code> is the sharpest figure in the whole sweep — 15 significant figures
+to the retired value, against muon's 10 and proton's 8. Running total: <strong>six
+figures, four blocks, one retired constant.</strong></p>
+<h3>THE METHOD HAS A FLOOR, AND IT MUST BE QUOTED WITH THE RESULT</h3>
+<p>The muon and retired values differ by a relative <code>7.98e-11</code>, so a figure needs
+about <strong>12 significant digits</strong> to separate them. Two flagged figures fall under
+it:</p>
+<pre><code>q^10 - q^-10              2.48662110   (9 digits)   INDETERMINATE
+h^2/[q dq(9) dq(10)]      7.30870098   (9 digits)   INDETERMINATE
+</code></pre>
+<p>These are <strong>not clean</strong> — the test has no resolving power there and says nothing.
+Worth stating loudly because in a results table "no hit" and "no resolving power"
+look identical, and reading the second as the first is how a sweep reports a
+class clean.</p>
+<h3>TWO CAPTIONS I READ WRONG, RECORDED SO THEY ARE NOT RE-GUESSED</h3>
+<p>Taking the captions literally, <code>ln(1 + z h)</code> and <code>1/z + (z-1)h/(2z)</code> reproduce
+<code>0.09929139859972778</code> and <code>1.897907634269324</code> at <strong>no anchor at all</strong> — 0
+significant figures everywhere, not a near miss. So either the caption is not the
+whole computation or another input enters. That is a statement about my reading,
+not about those figures' provenance, and it is deliberately not dressed up as
+"indeterminate".</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Run the derived-provenance test on the remaining figures — <strong>done for
+every caption carrying an explicit <code>q0</code> closed form.</strong></li>
+<li class="task-list-item"><input type="checkbox" disabled> The rest need their producers identified rather than their captions read:
+<code>tr_M(deuteron, q_0) = 0.17743692421</code>, the Frobenius Gram eigenvalues, the
+<code>q-beta</code> bridge quantities above, <code>E_{0,N=1} = 4.22707538</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Owner ruling: which anchor do the <strong>four</strong> affected blocks take? Then
+substitute all six figures at once.</li>
+</ul>
+<h2>ANCHOR ANALYSIS (2026-09-05): the question was mis-framed, and correcting it collapses most of it</h2>
+<p>Full write-up:
+<a href="../docs/audits/2026-09-05-anchor-choice-for-the-four-retired-q0-blocks.md"><code>docs/audits/2026-09-05-anchor-choice-for-the-four-retired-q0-blocks.md</code></a>.</p>
+<p><strong>I called this an owner-gated proton-vs-muon decision. It is not.</strong> The six
+figures carry the <strong>CODATA-2018 vintage of the MUON anchor</strong> — the anchor the
+two-layer convention already says canonical blocks should use. Verified by
+inverting the CAL-2 pin <code>m_μ/m_e = Vol(4₁)/ℏ_q²</code>:</p>
+<pre><code>m_mu/m_e = 206.7682830  (CODATA 2018)  ->  q0 = 1.1099785955541805753   &#x3C;- published
+m_mu/m_e = 206.7682827  (CODATA 2022)  ->  q0 = 1.1099785956427390467   &#x3C;- live muon
+</code></pre>
+<p>The first matches the published constant <strong>to twenty digits</strong>. So the choice is
+which <em>vintage</em>, not which anchor.</p>
+<h3>It is collateral of a known, already-fixed defect</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/codata.py"><code>qou_substrate/codata.py</code></a>: <code>206.7682830</code> was carried under a "CODATA 2022"
+comment <strong>across 138 sites</strong>, fixed 2026-08-15 by reading the NIST table instead
+of transcribing it. <strong>That fix reached <code>computations/</code> and <code>tools/</code> and not
+<code>content/</code>.</strong> Same shape as today's transfer-matrix readout: correction lands in
+compute, block keeps the old value, nothing walks between them. The discrepancy
+is <code>1.451 ppb</code> = <code>0.065σ</code> — physically nothing, which is why it survived.</p>
+<h3>The corpus already rules on three of the four</h3>
+<p><code>q0_anchor_manifest.json</code> tags <strong>six of its nineteen <code>ideal_muon</code> producers as
+<code>qbeta_*</code></strong>, and two of the four blocks are Q_β blocks. Sharper still: <strong>Q_β <em>is</em>
+the CAL-2 proxy</strong>, and CAL-2 is what the muon pin pins — anchoring a Q_β table on
+proton makes it a prediction from a prediction and folds in the μ–p tension.</p>
+<h3>Magnitudes</h3>
+<p><code>q0</code> moves <code>7.98e-11</code> refreshing the vintage, <code>1.15e-8</code> switching to proton —
+<strong>145× larger</strong>. About 11 published digits survive the refresh; ~8 survive the
+switch. Nothing physical moves either way.</p>
+<h3>The one I would not decide alone</h3>
+<p><code>em-coupling-bring-zero-mode</code> sits under <code>predicted-spectra/</code>, which the
+two-layer rule reads as Physical-Observations → proton; but its quantity is
+<code>q[9]_q[10]_q</code>, the <em>bare</em> coupling, a derivation input. Placement and content
+point opposite ways and no manifest entry covers it. <strong>Genuinely ambiguous — a
+question about what that block is for.</strong></p>
+<h3>Recommendation</h3>
+<p>Refresh the three canonical blocks to the current muon anchor; ask on
+<code>em-coupling-bring-zero-mode</code>. Treating a data refresh as an occasion to
+re-decide a convention is how conventions drift.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Owner: confirm the refresh, and rule on <code>em-coupling-bring-zero-mode</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Stale comment found en route</strong>, not changed: <code>q_parameter.py</code> says the
+corpus is "genuinely MIXED (279 proton + 455 muon)"; the manifest now reads
+<strong>906 proton / 19 muon / 15 ambiguous</strong>. Misleading to anyone reasoning
+about balance from it. Left alone because that file is anchor-selection
+machinery under an explicit "do NOT change this default".</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>The real gap neither gate covers:</strong> both defects found today are a
+correction landing in code while a block keeps the old value. Nothing walks
+that boundary. The unsourced-figure sweep found this one only because the
+figures had no provenance at all — a stale figure that still matches <em>some</em>
+producer stays invisible.</li>
+</ul>
+<h2>COMMIT ARCHAEOLOGY (2026-09-05): the open question is closed, and I was wrong twice</h2>
+<p>Addendum in the same audit doc.</p>
+<p><strong>1. <code>em-coupling-bring-zero-mode</code> was never ambiguous — the block says muon.</strong>
+Line 26: <em>"Evaluation at <code>q_0 = 1.109978595554181…</code> <strong>(muon pin, 16 dps)</strong>"</em>. I
+called it "the one genuine ambiguity" by reasoning from its directory
+(<code>predicted-spectra/</code> → physical → proton) without reading its own label.
+Placement is a weaker signal than a declaration and I invoked the first without
+checking the second.</p>
+<p><a href="https://github.com/litlfred/qou/commit/df13e845cee"><code>df13e845cee</code></a> (2026-08-21) put that label there and states the identification
+independently: <em>"solving CAL-2 for CODATA-2018 <code>m_μ/m_e</code> gives
+<code>1.1099785955541805753…</code> … <strong>The defect was the label.</strong>"</em> Digit-for-digit what I
+re-derived — so the provenance finding is confirmed, not merely mine.</p>
+<p><strong>2. "Refresh to the current muon anchor" presupposed an open ruling.</strong>
+<a href="../qou-po7i/"><code>qou-po7i</code></a> catalogues <strong>three</strong> muon values:</p>
+<pre><code>A canonical q-pinning  1.1099785955573347...  FROZEN
+B in the witnesses     1.1099785955541805...  the REVERTED derivation's value
+C q_muon_at() live     1.1099785956427390...  drifts with CODATA
+</code></pre>
+<p>The published figures carry <strong>B</strong>, and that bean closes with <em>"needs a ruling on
+which of A and C a 'muon-anchored' quantity uses"</em>. My Option A quietly assumed
+that ruling.</p>
+<p><strong>It is now moot: A and C have converged.</strong> Re-running
+<code>muon_pin_three_values_probe.py</code> today gives <code>A == C == 1.1099785956427390466…</code>,
+which is also what the canonical witness <code>q-pinning-50-digit.witness.json</code>
+carries; B is <code>&#x3C;not found></code>. One live muon value, and B is the lone outlier at
+<code>0.0798 ppb</code>. So Option A is unambiguous after all — refresh target
+<code>1.1099785956427390466817951293</code>.</p>
+<p><strong>Side effect, not fixed here:</strong> that probe now FAILS (<code>allPassed: False</code>)
+because it asserts a three-way split that no longer exists. The failure is how
+the convergence surfaced, but a permanently-red probe decays into noise. It
+belongs to <a href="../qou-po7i/"><code>qou-po7i</code></a>.</p>
+<p><strong>3. A figure in the record is mis-attributed.</strong> <a href="https://github.com/litlfred/qou/commit/df13e845cee"><code>df13e845cee</code></a>, <a href="../qou-q0lp/"><code>qou-q0lp</code></a> and
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-24-q0-layer-migration-scope.md"><code>docs/audits/2026-06-24-q0-layer-migration-scope.md</code></a> all say the published value
+"sits <strong>0.0028 ppb</strong> from the current muon pin and 11.53 ppb from the proton
+pin". The proton figure is exactly right (I measure 11.53 independently). The
+muon one is <code>B−A</code> — the gap to the <strong>frozen</strong> pin — while the gap to the current
+pin is <code>C−B = 0.0798 ppb</code>, <strong>28× larger</strong>. The number is real; its attribution is
+not. It matters mildly: that sentence is the stated justification for <em>labelling
+rather than refreshing</em>, and it understates the gap it justifies by 28×.</p>
+<h3>Revised recommendation</h3>
+<p><strong>Option A for all four blocks</strong>, target <code>1.1099785956427390466817951293</code>.
+Nothing physical moves; this is the 2026-08-15 CODATA fix reaching content.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Owner: confirm. No ambiguity remains to rule on.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <a href="../qou-po7i/"><code>qou-po7i</code></a> owns re-pointing <code>muon_pin_three_values_probe.py</code> to the
+converged state.</li>
+<li class="task-list-item"><input type="checkbox" disabled> The <code>0.0028 ppb</code> attribution should be corrected where it is durable
+(<a href="../qou-q0lp/"><code>qou-q0lp</code></a>, the 2026-06-24 audit).</li>
+</ul>
+<h2>REFRESH ATTEMPTED AND REVERTED (2026-09-05) — the unit is the block, not the figure</h2>
+<p>Acting on my own recommendation, I substituted the six figures at the converged
+muon pin, then <strong>reverted</strong>. Addendum 2 in the audit doc.</p>
+<p><strong>Why: each table carries <code>q₀</code>-derived SIBLINGS the sweep never flagged</strong>, because
+the sweep only looks for figures with <em>no provenance</em> and these have some:</p>
+<pre><code>block                      flagged figure        un-flagged sibling      sibling pin
+hecke-log-decomposition    1+q0, log(1+q0), …    hbar_q, h               B
+q-beta-form-a-n1           1 + hbar_q^2          hbar_q 0.099081726435699 B
+q-beta-spectral-bridge     h^2                   h 0.2090603219955937    A
+</code></pre>
+<p>Refreshing only the flagged ones leaves <code>1 + ℏ_q²</code> at the new pin beside an <code>ℏ_q</code>
+at the old one <strong>in the same table</strong> — worse than the stale value, because the
+reader can no longer recompute one column from another.</p>
+<h3>NEW DEFECT: <code>q-beta-spectral-bridge</code> was already internally inconsistent</h3>
+<pre><code>prose q_0   1.109978595557335   = pin A exactly
+h           0.2090603219955937  = pin A
+h^2         0.04370621823290131 = pin B
+</code></pre>
+<p><strong>Its <code>h</code> and <code>h²</code> are at different <code>q₀</code>.</strong> <code>h² ≠ (h)²</code> as published; the table
+does not close on itself, and that predates today. Refreshing <code>h²</code> alone would
+have made it three-way mixed, which is how I found it.</p>
+<p>This also revises "all six figures carry B": five do, but this block's prose pin
+and <code>h</code> carry <strong>A</strong> while its <code>h²</code> carries <strong>B</strong> — it straddles two muon vintages
+internally.</p>
+<h3>And the pin string is stale in six MORE blocks</h3>
+<p><code>1.109978595554181</code> also appears in <code>delta-skein-substrate-identity</code>,
+<code>knot-particle-dictionary</code>, <code>g-q-closed-form</code>, <code>flavor-split-substrate-proof</code>,
+<code>physics-names-knot-operations</code>, <code>particle-nf-table</code> — residue of
+<a href="https://github.com/litlfred/qou/commit/df13e845cee"><code>df13e845cee</code></a>'s labelling pass, which labelled 22 sites and refreshed none.
+<strong>Not touched</strong>: their siblings are at the old pin, so changing the quoted pin
+alone would make them say something false.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Refresh <strong>per block, all <code>q₀</code>-derived quantities together</strong>. Needs each
+block's derived set identified by reading, not grepping.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Resolve <code>q-beta-spectral-bridge</code>'s A/B straddle FIRST — refreshing a table
+that does not close on itself buries the inconsistency.</li>
+<li class="task-list-item"><input type="checkbox" disabled> The six pin-string blocks are the same job, one level out.</li>
+</ul>
+<h2>🛑 RETRACTION + a much bigger finding: the bridge table and its witness compute DIFFERENT z</h2>
+<p>Probe: <code>the_qbeta_bridge_table_and_its_witness_compute_different_z_probe.py</code>, 6/6.</p>
+<h3>First, I was wrong</h3>
+<p>I recorded <code>q-beta-spectral-bridge</code> as "already internally inconsistent: <code>h</code> at
+pin A, <code>h²</code> at pin B, so <code>h² ≠ (h)²</code>". <strong>Withdrawn.</strong></p>
+<pre><code>h published        0.2090603219955937
+(h published)^2    0.043706218232901319
+h^2 published      0.04370621823290131     differ by 9.0e-18
+</code></pre>
+<p>The table closes on itself exactly, and every value reproduces from its own
+quoted <code>q₀</code> with the proposition's own <code>z</code>. I got there by matching <code>h²</code> against
+closed forms at three candidate pins and reading the bucket; at <code>h²</code> the pin-A
+and pin-B values differ near the tenth digit and the bucketing could not separate
+them. <strong>Second instance today of the same lossy-metric error</strong> — the first should
+have taught me to try the simple explanation (<code>h²</code> is <code>h</code> squared) before
+reaching for a cross-pin story.</p>
+<h3>The real defect is larger, and it runs the OTHER WAY</h3>
+<p>The block's closing sentence claimed its values were "the displayed digits of the
+50-dps witness … regenerated from the canonical CAL-2 pinning". <strong>Every clause is
+false.</strong> The witness contains none of them and declares <code>q0Anchor: proton</code>.</p>
+<pre><code>                   block                 witness
+q0                 1.109978595557335     1.1099785827513808…  proton
+z                  0.4993203340335613    0.6126880371464652…
+ln(1 + z h)        0.09929139859972778   0.1205248238414840…
+predicted bridge   1.897907634269324     1.5660730493910099…
+</code></pre>
+<p>Each side reproduces its own numbers exactly. <strong>Two different computations,
+diverging by 21.2 %</strong> — not a vintage, not drift.</p>
+<p><strong>And the block is the side that matches its proposition.</strong>
+<code>prop:q-beta-spectral-bridge</code> <em>defines</em> <code>z := 1/(√q + 1/√q)</code>, which the table
+uses; <code>q_beta_spectral_bridge_witness.py</code> computes <code>q³/(q²+1)</code>. For once the
+<strong>compute</strong> has drifted from the stated definition, not content lagging compute.</p>
+<p><strong>What hid it: a name collision.</strong> The proposition calls its <code>z</code> "the
+Markov–Jones parameter"; the producer's field holding the <em>other</em> formula is
+named <code>z_markov_jones</code>. Anything grepping the name sees agreement.</p>
+<p><strong>And CI is green.</strong> Both witness assertions PASS — a producer checking itself
+against itself cannot see that it has drifted from the block it names in
+<code>contentBlock</code>. That is the structural gap: nothing compares a witness to the
+block it declares.</p>
+<h3>Not decided</h3>
+<p>Which <code>z</code> is correct. The proposition defines one and the producer computes the
+other; the <code>Q_β</code> MeV figures differ by ~0.05 MeV between them. Producer,
+proposition and table values all left untouched — only the false provenance
+sentence corrected.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> <code>q-beta-spectral-bridge</code> straddle — <strong>there was none.</strong> Retracted, and a
+21 % publication/producer divergence found instead.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Author: which <code>z</code> does <code>prop:q-beta-spectral-bridge</code> intend?</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>The general gap this exposes:</strong> a witness declares <code>contentBlock</code>, and
+nothing checks that the block's numbers are the witness's. That is
+mechanically checkable and would have caught this, the transfer-matrix
+readout, and the retired-<code>q₀</code> figures.</li>
+</ul>
+<h2>WHICH z? — ANSWERED BY RULING, and it retracts my last turn</h2>
+<p>Analysis: <a href="../docs/audits/2026-09-05-which-z-does-the-qbeta-spectral-bridge-intend.md"><code>docs/audits/2026-09-05-which-z-does-the-qbeta-spectral-bridge-intend.md</code></a>.</p>
+<p><strong>Answer: D, <code>q³/(q²+1)</code>.</strong> The two values are not rival readings of one
+definition — they are the corpus's two registered trace conventions, and one is
+excised:</p>
+<pre><code>C   1/(q^1/2 + q^-1/2)   0.49932033418…   EXCISED 2026-08-09
+D   q^3/(q^2+1)          0.61268803714…   PRODUCTION
+</code></pre>
+<p><code>rem:markov-z-reconciliation</code> names <code>1/(√q+1/√q)</code> as convention C explicitly, and
+the trace-convention registry's channel table records <code>qbeta-decay</code> definitional
+= <strong>D</strong> per the owner ruling of 2026-08-15 ("convention D is convention. excise
+convention C"), with C <strong>structurally excluded</strong>. Status:
+<strong>agreed-migration-pending</strong>, bean <strong><a href="../qou-cds1/"><code>qou-cds1</code></a></strong>.</p>
+<h3>🛑 Retraction</h3>
+<p>I wrote that "for once the compute has drifted from the stated definition rather
+than content lagging compute". <strong>Backwards.</strong> The compute migrated to the ruled
+convention; the proposition was left behind. Ordinary C→D content lag — the
+<a href="../qou-5pgl/"><code>qou-5pgl</code></a> class. I treated the proposition as the definition of record without
+checking whether its convention was current, which is the one question the
+registry exists to answer.</p>
+<p>The producer is in fact <em>ahead</em> of the registry's own row, which still lists
+production as C for this channel (naming <code>qbeta_utils.markov_parameter</code>,
+<code>qbeta_ck_sseries_exact_rational</code>, <code>ZBarParity.lean</code> — not the spectral-bridge
+witness).</p>
+<h3>There is a structural argument as well as the ruling</h3>
+<p>In D: <code>z₋ = 1/(q(q²+1))</code>, <code>z·z₋ = 1/[2]_q²</code>, framing ratio <code>a² = q⁴</code> — a
+monomial, which is what makes D the <code>sl₂</code> point. C's <code>z₋</code> mixes half-integer and
+integer powers in one unfactorable numerator. The reconciliation block's own
+phrase: <em>"not convention C being invalid; it is convention C being
+structureless."</em></p>
+<h3>Recommendation</h3>
+<p><strong>Migrate to D — but inside <a href="../qou-cds1/"><code>qou-cds1</code></a>, not as a one-off.</strong> This block is one
+member of a scoped multi-block migration; moving it alone leaves the channel
+half-migrated, the registry row wrong, and three named production files still on
+C. The <code>𝔔_β</code> MeV figures shift ~0.05 MeV, which wants checking rather than
+assuming.</p>
+<p><strong>Done now, the safe half:</strong> the proposition is <em>labelled</em> — it states that its
+<code>z</code> is convention C, that D is ruled, and that migration is tracked. Precedent:
+<a href="https://github.com/litlfred/qou/commit/df13e845cee"><code>df13e845cee</code></a> labelled the <code>q₀</code> pins rather than recomputing them, and that is
+what let this sweep identify them at all. Labelling an out-of-date convention is
+cheap and reversible; migrating one block of a tracked migration is neither.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Which <code>z</code> does the proposition intend — <strong>D, by ruling.</strong></li>
+<li class="task-list-item"><input type="checkbox" disabled> <a href="../qou-cds1/"><code>qou-cds1</code></a> owns the migration; this block is a member.</li>
+<li class="task-list-item"><input type="checkbox" disabled> The <strong>pin</strong> rides along and is a separate axis: producer on proton, table
+on muon pin A. A pass that fixes <code>z</code> and leaves the pin straddling gives a
+table right in convention and wrong in anchor.</li>
+</ul>
+<h2>THE STRUCTURAL GAP IS NOW CHECKABLE — <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/witness-block-agreement.py"><code>scripts/witness-block-agreement.py</code></a></h2>
+<p>Every defect this bean has found is one shape: <strong>a correction lands in compute
+while a block keeps the old value, and nothing walks that boundary.</strong> The
+transfer-matrix readout, the six retired-<code>q₀</code> figures, the 21 % <code>z</code> divergence.
+The unsourced-figure sweep only caught them because those figures had <em>no</em>
+provenance at all; a stale figure that still matches <em>some</em> producer stays
+invisible to it.</p>
+<p>The sharper question is available and nobody was asking it: a witness already
+declares <code>contentBlock</code>, naming the block it is evidence for, and <strong>nothing
+checks that the block's numbers are that witness's numbers.</strong> A producer's
+assertions compare it against itself, so they stay green while publication and
+producer drift apart — which is exactly why CI was green on a 21 % divergence.</p>
+<p>New diagnostic, selftested against the known positive (<code>prop:q-beta-spectral- bridge</code> must flag on <code>0.4993203340335613</code>, the figure measured to diverge; a
+detector that cannot see that can see nothing). Scope: 3274 live witnesses, 799
+declaring <code>contentBlock</code>, 231 distinct blocks.</p>
+<p><strong>Result: 15 blocks publish 79 figures their declared witness does not carry.</strong></p>
+<p><strong>Wired into nothing</strong>, same as the companion and for the same reason — a gate
+red on arrival with known false positives in it is one nobody adopts. Two such
+classes are documented in the script and must be read before any row is acted on:
+decimals are not significant figures (a <code>0.000001</code> residual column is admitted at
+one sig fig and the test has no resolving power — <code>rem:atom-mass-full-hecke</code> is
+entirely this, the same floor that made two 9-digit figures indeterminate in
+round 2); and a block's producer need not be the witness naming it.</p>
+<h3>🛑 TRIAGE 1 RETRACTS MY OWN FRAMING, AND FIXES THE CHECKER</h3>
+<p>I wrote above that <code>prop:markov-pair-z2</code> "publishes <strong>both</strong> <code>z</code> values … the
+same C/D question as the bridge". <strong>Wrong.</strong> That block's line 5 states
+<code>z = q³/(q²+1)</code> (<strong>convention D</strong>) outright — it is already migrated. Its two
+flagged figures are not its <code>z</code> at all: they sit inside a retraction blockquote
+<em>as the conflated pair being warned about</em> (<code>1/δ = [2]_q⁻¹ = 0.4972905456</code>
+against the excised <code>z_C = 0.4993203342</code>, a 0.4 % confusion, bean <a href="../qou-98g5/"><code>qou-98g5</code></a>).
+I should have noticed the arithmetic before writing it down — 0.4 % is not the
+21 % that separates C from D, and that alone rules out the reading.</p>
+<p><strong>The error was the checker's, and it generalises.</strong> A block that quotes a wrong
+value <em>in order to retract it</em> is indistinguishable from one that publishes it.
+This corpus retracts in Markdown blockquotes, so that class is measurable:
+<strong>21 of the 79 unmatched figures occur only on <code>></code> lines</strong>, and three blocks are
+entirely that —</p>
+<pre><code>thm:markov-trace-factorization    7/7   the deprecated transfer-matrix readout
+prop:wedderburn-weight-canonical  8/8   y_λ values printed to show a premise FAILS
+prop:markov-pair-z2               5/5   the 1/δ vs z_C conflation it warns about
+</code></pre>
+<p>Unpartitioned, the checker was loudest on exactly the blocks where someone did
+the right thing and documented a correction — including <strong>my own</strong> retraction
+table from earlier today. A diagnostic that penalises the discipline the corpus
+runs on gets ignored, deservedly.</p>
+<p><strong>Partitioned, not dropped.</strong> Blockquote is a proxy for retraction, not a
+synonym: <code>calibration-inputs</code> publishes the live CODATA <code>206.7682827</code> inside a
+callout, so a blanket exclusion would blind the checker to any stale figure
+living in a note — the same failure as reading "no resolving power" as "clean".
+The selftest now also requires the known positive to land in the <strong>asserted</strong>
+partition, so a partition that swallows real findings fails loudly.</p>
+<p><strong>Report is now 12 blocks / 58 asserted figures</strong>, with 21 quoted-only listed
+separately.</p>
+<h2>TRIAGE 2: <code>prop:em-coupling-projection</code> — the BLOCK is right, the POINTER is wrong</h2>
+<p>Probe: <code>the_em_coupling_projection_block_cites_a_producer_that_leaves_no_witness_probe.py</code>
+(14/14). The checker's hardest row — 6 of 7 figures unmatched — and a near-total
+miss turned out to be the signature of a misdirected pointer, not a stale table.
+That reading is now in the checker's docstring so the next near-total miss is
+read the same way.</p>
+<p><strong>The block is correct.</strong> Every figure reproduces at the proton pin from
+<code>alpha_em_form_comparison_probe.py</code>, the producer the table names <em>in its own
+prose</em>, and the table's claim that all rows use the proton pin is accurate.</p>
+<pre><code>em_coupling_projection_probe.py     declared contentBlock, computed 1 of 7 rows
+alpha_em_form_comparison_probe.py   computed the other 6, emitted NO witness
+</code></pre>
+<p>Machine-readable provenance covering <strong>14 %</strong> of the block. <strong>Fixed</strong>: the real
+producer now emits a witness declaring the block, carrying both pins, all four
+registered <code>α_EM</code> forms, the residual-ownership analysis, and the three
+intermediates the table publishes but nothing exposed (<code>δ_CS = 0.00155060213</code>,
+the superseded order-2 truncation, the CODATA-2022 input). <strong>Row closed, 6/7 →
+0/7</strong>; report now <strong>11 blocks / 52 asserted</strong>.</p>
+<h3>Two label defects in the claiming witness — fixed, no number touched</h3>
+<ol>
+<li><code>q0Value</code> and <code>q0Anchor</code> correctly said <strong>proton</strong>; four prose sites in the
+producer and three in its witness said "<strong>muon-anchored</strong>".</li>
+<li><code>CODATA_ALPHA_INV = 137.035999206</code> is the <strong>Morel et al. (2020) Rb-87 recoil</strong>
+measurement — cited under that name in <code>sec:fine-structure-data</code> — not a
+CODATA adjustment. Four sites called it CODATA. The block's table compares
+against CODATA 2022 = <code>137.035999177(21)</code>, a different quantity.</li>
+</ol>
+<p>Both <strong>numerically inert</strong>: Rb-87 vs CODATA 2022 is <code>2.1e-10</code> relative against a
+<code>5e-3</code> tolerance and a <code>1.55e-3</code> measured error. Nothing about the verdict moves,
+which is exactly why they survived. Same shape as <a href="https://github.com/litlfred/qou/commit/df13e845cee"><code>df13e845cee</code></a>'s <em>"the defect
+was the label"</em>. Two further warnings the regeneration surfaced and did not get
+committed as-is: a raw <code>float64</code> entering the witness (now carried as <code>mpf</code>), and
+a downgraded <code>mpmath</code> record (1.4.1 restored rather than committing the weaker
+provenance).</p>
+<p><strong>The probe asserts the fixed invariant, not the defect.</strong> A probe that asserts a
+defect goes red the moment the fix lands — the <code>muon_pin_three_values_probe.py</code>
+failure this bean already records. Recorded here because I nearly repeated it.</p>
+<h3>Cross-block: one quantity, two pins, one retired</h3>
+<pre><code>prop:em-coupling-projection       136.823209      proton  (136.823208853583)
+prop:em-coupling-bring-zero-mode  136.823219654   RETIRED (136.823219654561)
+                                                  live muon: 136.823219729273
+</code></pre>
+<p>New: this bean already had the retired pin in <code>bring-zero-mode</code>, but not that a
+<strong>sibling block publishes the same quantity at the production pin</strong>. The two
+disagree on one number in the 11th digit — so it is not only stale against the
+substrate, it is internally inconsistent across the corpus. Strengthens the
+refresh case.</p>
+<h3>A hazard found by accident, measured, and deliberately not patched</h3>
+<p><code>136.823219654</code> is a <strong>truncation</strong> of <code>136.823219654561</code>, which <em>rounds</em> to
+<code>…655</code> — it misses my own checker's half-ulp window by 1.12 half-ulps. So a
+truncated publication is rejected even against its own producer. Measured across
+the whole report, <strong>truncation explains 0 of the asserted unmatched figures</strong>, so
+the window is left alone: widening an acceptance test that rescues nothing while
+admitting new false negatives is a net loss. Documented in the script so it is
+not rediscovered.</p>
+<h2>TRIAGE 3: same pattern again — and then measured instead of guessed</h2>
+<p><code>prop:markov-trace-recursive-reducer</code> is the identical shape. Its two figures —
+proton <code>tr_M(σ₁⁷σ₂⁴) = 1.884319…</code>, neutron <code>tr_M(σ₁⁶σ₂⁴σ₁⁻¹) = 1.464034…</code> — are
+richly produced by <code>markov_trace_recursive.py</code>, whose witness carries <strong>both</strong>
+and declared <strong>no</strong> <code>contentBlock</code> at all. The block's pointer sat instead on
+<code>probe_markov_trace_recursive_reducer.py</code>, which <em>verifies</em> that the reducer
+agrees with the canonical seminormal engine and carries no trace value. <strong>Fixed</strong>
+(one declaration); row closed. Report now <strong>10 blocks / 50 asserted</strong>, from 15/79.</p>
+<h3>THE PATTERN IS THE FINDING: the pointer is on the VERIFIER, not the producer</h3>
+<p>Two for two is an anecdote, so it was worth measuring rather than extrapolating.
+Indexing every number in all <strong>3277 live witnesses</strong> and asking, for each asserted
+-unmatched figure, whether <em>any other</em> witness carries it:</p>
+<pre><code>40 of 50 asserted-unmatched figures (80 %) ARE produced somewhere in the
+repo — by a witness other than the one declaring their block.
+</code></pre>
+<p>So the dominant defect this checker surfaces is not stale content and not missing
+computation. It is that <strong><code>contentBlock</code> tends to be attached to verification
+probes rather than to producers.</strong> A verifier shows two engines agree; a producer
+computes the numbers a block prints. When the pointer lands on the verifier, the
+block's actual figures have no declared provenance — and nothing notices, because
+the verifier's own assertions pass.</p>
+<h3>THE NEGATIVE CONTROL, WITHOUT WHICH THAT NUMBER IS WORTHLESS</h3>
+<p>Matching 50 figures against a pool of <strong>271 665</strong> distinct witness values will
+find coincidences. This bean has recorded two lossy-metric errors already today,
+so the floor was measured rather than assumed: perturb each published figure's
+last digit — same magnitude, same decimal count, fabricated — and re-run.</p>
+<pre><code>REAL published figures matched somewhere : 80.0 %
+FABRICATED (last digit changed)          : 10.8 %   (40 draws, range 4–18 %)
+</code></pre>
+<p><strong>7.4× the coincidence floor</strong>, so the aggregate finding holds. But ~5 of the 50
+matches are expected to be spurious, and they will concentrate in the
+low-precision figures — <code>rem:atom-mass-full-hecke</code>'s <code>0.000001</code> and <code>0.000002</code>
+carry one significant figure and are almost certainly among them. <strong>The aggregate
+is sound; individual carrier attributions are not</strong>, and no row should be closed
+on this evidence alone.</p>
+<h3>🛑 THE CHECKER ITSELF PARSED FLOAT64 — in a repo that forbids it by gate</h3>
+<p>Chasing an anomaly in the floor measurement found a defect in my own tool.
+<code>rounds_to</code> parsed both the published figure and the witness values with
+<code>float()</code>. At 15+ significant digits, float64 spacing (~1.1e-16 near 0.5) is
+comparable to the ±0.5-ulp acceptance window, so <strong>the window stops
+discriminating at exactly the precision this corpus cares most about</strong>:
+<code>0.508229789376739</code> matched <strong>31 of 60</strong> fabricated perturbations. Switched to
+exact <code>Decimal</code> (prec 80). Measured effect: the 12+ floor drops 11.4 % → 8.8 %,
+and two spurious matches disappear from the report.</p>
+<p>Embarrassing, but the interesting part is that the <em>rest</em> of the elevation is
+real, and it is a property of the corpus rather than of the tool.</p>
+<h3>THE FLOOR IS NOT A NUMBER, IT IS A CURVE — and it inverts at the top</h3>
+<pre><code>sig figs     floor       reading
+0-2         100.0 %      ZERO information. Every fabricated value matches.
+6-8           5.4 %      a match is real evidence
+9-11          2.7 %      strongest discrimination available
+12+           8.8 %      RISES AGAIN
+</code></pre>
+<p>The rise is not an artifact. The fabricated hits concentrate on the corpus's
+<strong>load-bearing constants</strong> — <code>w₋ = 0.247297886748035</code> (14/60), the <code>q₀</code> pins
+<code>1.109978595554181</code> and <code>…557335</code> (10 and 9), <code>z_C = 0.4993203340335613</code> (9),
+<code>0.508229789376739</code> (30) — which the repo carries at many precisions and in many
+registered variants. A perturbed digit lands on a <em>real neighbouring variant of
+the same constant</em>.</p>
+<p><strong>So for exactly the figures that matter most, "it matches something in the repo"
+is the weakest evidence available.</strong> Attribution there has to come from reading
+the producer. This also retro-justifies the 0-2 prediction: <code>rem:atom-mass-full- hecke</code>'s <code>0.000001</code>/<code>0.000002</code> sit in the 100 % bucket and should never have been
+counted.</p>
+<h3>WORKLIST: candidate producers, ranked by COVERAGE not by figure count</h3>
+<p>One witness carrying k of a block's n figures is much stronger than k scattered
+per-figure hits. Ranked that way, with declared witnesses excluded:</p>
+<pre><code>block                                     coverage  candidate
+prop:sl2-prolongation-recurrence            8/8     binding-recurrence-spectral-bridge
+                                            8/8     sw-period-lw-sl2-qbessel-probe
+prop:q-hecke-seminormal-character-closure   5/5     laurentq-a5-ceiling-measure
+                                            5/5     rho-k-leading-order-verification
+                                            5/5     witness-float64-padding-audit
+prop:q-beta-spectral-bridge                6/12     the_qbeta_bridge_..._different_z_probe
+prop:confined-knot-binding                  3/6     deuteron-fpn-wlambda-wiring / a-K-via-lp-dual
+prop:frobenius-gram-matrix                  3/5     qbeta-c3-barodd-knot-operator-gram
+conj:im-q-physical-role                     3/4     qbeta-imq-reality-locus
+prop:em-coupling-bring-zero-mode            2/3     published_figures_carry_a_retired_q0_probe
+prop:alpha-em-categorical-trace-ratio       1/4     -- nothing covers it --
+rem:atom-mass-full-hecke                    2/2     (0-2 sig figs: MEANINGLESS)
+rem:beta-decay-energy-scale                 1/1     weak
+</code></pre>
+<p><strong>Do not auto-declare from this table.</strong> Two reasons, both measured. First, the
+three-way 5/5 tie on <code>q-hecke-seminormal-character-closure</code> falsifies the
+independence assumption behind any p-value here — and one of those three is
+<code>witness-float64-padding-audit</code>, an <strong>aggregator</strong> that carries numbers without
+producing them, which is a distinct false-positive class the coverage score
+cannot see. Second, several blocks' figures are the load-bearing constants above,
+where the floor is worst.</p>
+<h2>TRIAGE 4: <code>prop:alpha-em-categorical-trace-ratio</code> — TWO BLOCKS PUBLISH THE TWO SIDES OF ONE IDENTITY AT DIFFERENT PINS</h2>
+<p>Probe: <code>two_blocks_publish_the_two_sides_of_one_identity_at_different_pins_probe.py</code>
+(6/6). Taken first <em>because</em> nothing in 3277 witnesses covered more than 1 of its
+4 figures — the signature of an unproduced figure rather than a misplaced
+pointer. It was, and the reason is worse than either.</p>
+<p><strong>The block proves an exact identity and then disagrees with itself across
+blocks.</strong> It states</p>
+<pre><code>α_EM = h²/(q·δ_q(T_2,9)·δ_q(T_3,5)) = 1/(q [9]_q [10]_q)
+</code></pre>
+<p>which holds at <strong>any</strong> <code>q</code> — <code>δ_q(T_2,9) = h[9]_q</code> and <code>δ_q(T_3,5) = h[10]_q</code>
+cancel the <code>h²</code> — verified to <code>1e-53</code> at every registered pin. It is algebra, not
+agreement. It then cites <code>prop:em-coupling-projection</code> for the right-hand side:</p>
+<pre><code>side                        block                 pin      α_EM × 10³
+h²/(q δ₉ δ₁₀)               this block            MUON     7.30870098
+1/(q[9]_q[10]_q)            em-coupling-projection PROTON   7.30870156
+</code></pre>
+<p><strong>A <code>7.94e-8</code> disagreement between two quantities the corpus has proved equal.</strong>
+Sharper than the <code>em-coupling-bring-zero-mode</code> cross-block finding: there two
+blocks merely published the same quantity, here one <em>derives from and cites</em> the
+other. They cannot both be right.</p>
+<h3>The pin determination is unambiguous; the vintage is not, and is not guessed</h3>
+<p>Rounding test against every registered <code>q₀</code>, on all four table figures:</p>
+<pre><code>proton      0/4   DECISIVELY EXCLUDED (residuals 1.0e-7 to 1.5e-7)
+muon live   4/4
+retired     4/4
+frozen A    4/4
+</code></pre>
+<p>The muon family is certain. <strong>The vintage cannot be determined</strong>: the three
+variants differ by <code>7.98e-11</code> relative, the sharpest published figure carries 9
+significant digits, and separating them needs ~12. Stated explicitly in probe,
+witness caveat and block, because this bean has twice recorded that "no resolving
+power" and "clean" look identical in a results table.</p>
+<h3>Why the sweep found no carrier — and a false provenance sentence</h3>
+<p>The block cited <code>delta-q-decoration.witness.json</code> with <em>"The witness assertion
+validates this match."</em> That witness declares a <strong>different</strong> block
+(<code>def:delta-q-decoration</code>), carries Markov-trace machinery rather than any of
+these four quantities, and is anchored <code>q0Anchor: proton</code>. It validates nothing
+here and disagrees on the pin. So the live compute for this quantity follows the
+sibling onto proton, and no carrier exists anywhere — exactly what the
+coverage sweep saw. Sentence corrected; <strong>labelled, not recomputed</strong>, since
+choosing between the two blocks is the anchor ruling, not a substitution.</p>
+<p>Report now <strong>9 blocks / 46 asserted</strong>, from 15/79.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Owner: this one needs a ruling more than the others.</strong> Elsewhere a stale
+pin is a data-refresh question; here two blocks publish the two sides of a
+proven identity and one of them must move.</li>
+</ul>
+<h2>TRIAGE 5: <code>prop:sl2-prolongation-recurrence</code> — the pattern a third time</h2>
+<p>The coverage worklist was right. Both 8/8 candidates carry <strong>all nine</strong> of the
+block's figures — both columns of its table — which at the 9–10 sig-fig floor
+(2.7 % per figure) is ~1e-14, not coincidence.</p>
+<p>Distinguishing producer from sibling took reading, not scoring:
+<code>sw_period_lw_sl2_qbessel_probe.py</code> carries <code>period_table_n2_to_n8</code> — literally
+the block's table — and its two assertions are the block's two claims
+(<code>sl2_depth2_diverges_from_lw_by_n6</code>, <code>lw_growth_ratio_exceeds_sl2_lambda_plus</code>).
+<code>binding_recurrence_spectral_bridge_probe.py</code> shares the sequence but is about
+the spectral bridge (λ₊, det). <strong>Both declared no <code>contentBlock</code></strong>; the block's
+pointer sat on <code>unified_tau_odd_partner_solve.py</code>, which solves for τ and carries
+none of the sequence. Declared the producer, and filled in its <strong>null
+description</strong> while there. Row closed.</p>
+<p>Worth noting the block itself is sound: its table exists to show the depth-2
+recurrence <em>fails</em> (−52.21 % by n=8), and the n=4 row is true by construction
+because τ is that row rearranged — which the block already says.</p>
+<p>Report now <strong>8 blocks / 38 asserted</strong>, from 15/79.</p>
+<h2>TRIAGE 6: <code>prop:confined-knot-binding</code> — MY OWN witnesses were writing numbers without decimal points</h2>
+<p>The checker turned on my own work from earlier today and found something worse
+than a missing declaration.</p>
+<p><code>the_nuclear_jet_level_is_the_retired_all_pairs_object_probe.py</code> is the producer
+the block names in its own text. It declared <strong>no <code>contentBlock</code></strong>, and its
+witness recorded only two of the six figures the block publishes — the <code>H₃</code>
+weight table was computed, printed, and then dropped. Ordinary, and the fix is
+the one this bean established with <code>1.064088425325</code>: <em>witness the figure, do not
+delete it.</em></p>
+<p><strong>But adding the table did not close the row</strong>, which is how the real defect
+surfaced.</p>
+<h3><code>gmpy2.digits()</code> returns a BARE MANTISSA, and I fed it straight into witnesses</h3>
+<pre><code>published            0.5054042265039308...
+witness recorded     5054042265039308031875587      &#x3C;- no decimal point
+</code></pre>
+<p>Every numeric field in those witnesses was <strong>numerically unusable</strong> — not wrong
+digits, but wrong magnitude by an unknown power of ten, invisible to a reader and
+to every downstream tool. <strong>21 sites across 4 probes</strong>, all mine, all from today:</p>
+<pre><code>the_intra_ordering_moves_absolute_traces_not_the_bond_model_probe.py   12
+the_nuclear_jet_level_is_the_retired_all_pairs_object_probe.py          6
+the_free_energy_reading_has_no_energy_spectrum_probe.py                 3
+the_character_ratio_derivation_path_is_the_bond_model_probe.py          1
+</code></pre>
+<p>Two of those probes <strong>already had</strong> the <code>s()</code> formatter I wrote earlier the same
+day for precisely this trap (the one that briefly made <code>[3]_q! = 6.12</code> read as
+<code>0.612</code>) — and the witness-emission path bypassed it. I fixed the display and
+left the serialisation. The other two never got <code>s()</code> at all, so my note that I
+had "added it to every affected probe" was wrong.</p>
+<p>All 21 sites now route through <code>s()</code>; all four probes re-run green (3/3, 8/8,
+8/8, 13/13). Row closed. Report <strong>7 blocks / 32 asserted</strong>, from 15/79.</p>
+<h3>Scanned for it corpus-wide — and it is only mine</h3>
+<p>Signature: a pure-digit string of length ≥ 15 in a witness <code>data</code> field. Across
+<strong>3282 live witnesses</strong>: 6 files, 73 fields, and <strong>every one is a legitimate
+large integer</strong> — rational numerators, LCM denominators, <code>n!</code> costs, state-pair
+counts, Taylor coefficients scaled by <code>2^(3A)</code>. No other mangled <code>mpfr</code> exists.
+So no gate is warranted; the defect was mine and is gone.</p>
+<h3>The reason this matters beyond the fix</h3>
+<p>The two figures that <em>appeared</em> to be witnessed before — <code>0.508229789376739</code> and
+<code>0.000071511999729</code> — matched only because they appear in the witness's
+<strong>description prose</strong>. The structured data carried neither. A checker reading
+<code>data</code> alone would have called the block unwitnessed; one reading the whole file,
+as this one does, called it witnessed on the strength of a sentence. Both
+readings are defensible and they disagree, which is worth knowing before anyone
+promotes this checker to a gate.</p>
+<h2>TRIAGE 7: <code>prop:frobenius-gram-matrix</code> — four false positives and one real digit error, in one block</h2>
+<p>Probe: <code>the_gram_block_publishes_a_D_eigenvalue_no_pin_produces_probe.py</code> (7/7).
+The clearest argument yet for reading every row rather than sweeping.</p>
+<p><strong>Four of five flags are a false-positive class the checker had not named.</strong> The
+block publishes its Gram spectrum under the production convention <strong>D</strong> <em>and</em>
+under the excised <strong>C</strong>, side by side and explicitly labelled ("under the excised
+convention C"). A producer computing D correctly carries none of the C column.
+That is a block doing the right thing, counted as a defect. Named as class 3
+now — and unlike the retraction class it sits in ordinary prose, so it is <strong>not
+mechanically separable</strong>: the label is a sentence, not a syntax.</p>
+<h3>The fifth was real, and it took a computation to tell from a pin difference</h3>
+<p>The largest <strong>D</strong> eigenvalue read <code>+4.23033920</code>. The block's own declared witness
+(<code>q0Anchor: proton</code>) computes <code>4.230339225030225</code> → <code>4.23033923</code>, five half-ulps
+away. Tempting to call a pin difference: proton→muon moves this eigenvalue by
+~<code>4e-8</code> against a <code>2.5e-8</code> discrepancy, the same order. So it had to be computed.
+Rebuilding the whole 6×6 from the block's own symbolic entries:</p>
+<pre><code>proton      4.230339225030226   ->  4.23033923
+muon live   4.230339401101782   ->  4.23033940
+retired     4.230339399892241   ->  4.23033940
+published                           4.23033920   &#x3C;- NO REGISTERED PIN
+</code></pre>
+<p><strong>A transcription error.</strong> Corrected; the other five D entries are right at the
+proton pin and unchanged.</p>
+<h3>🛑 THE WEAKNESS THAT MATTERS MOST — and I walked into it</h3>
+<p>Closing this row, I pasted the block's convention-C figures into my new witness
+as part of an internal-consistency check. <strong>The row closed.</strong> The C column still
+has no producer — convention C is excised, none exists — and the checker had
+simply stopped saying so.</p>
+<p>Reverted; the row now honestly reads 4/11. But the lesson generalises and is now
+in the script's docstring as its most important limitation: <strong>this checker asks
+whether a declaring witness <em>carries</em> a block's numbers, and a witness that
+transcribes them answers yes without adding evidence.</strong> Nothing in it can tell a
+computed value from a copied one. That is exactly why
+<code>witness-float64-padding-audit</code> — an aggregator that scrapes other witnesses —
+scored as a top candidate producer for a block it has never computed.</p>
+<p><strong>So the count is a floor on the work remaining, never a measure of it</strong>, and
+closing a row means finding or writing the producer, never recording the number
+somewhere the checker will look. Anyone promoting this to a gate needs to read
+that paragraph first.</p>
+<p>Report <strong>7 blocks / 31 asserted</strong>, from 15/79.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> The four C-column figures stay open deliberately. Closing them would mean
+computing an excised convention, which is the wrong direction; the honest
+resolution is that the checker cannot distinguish "unproduced" from
+"unproducible by policy".</li>
+</ul>
+<h2>TRIAGE 8: <code>prop:q-hecke-seminormal-character-closure</code> — the largest divergence in this bean, and it feeds <a href="../qou-46ab/"><code>qou-46ab</code></a></h2>
+<p>Probe: <code>the_character_closure_block_and_a_lean_file_publish_convention_c_probe.py</code>
+(5/5). Written up in <a href="../qou-46ab/"><code>qou-46ab</code></a>, which owns the migration.</p>
+<p><strong>All three top-scoring candidates were wrong, in three different ways</strong> — the
+case the checker's docstring says scoring cannot settle:</p>
+<pre><code>laurentq-a5-ceiling-measure        5/5   a WALLTIME BENCHMARK
+rho-k-leading-order-verification   5/5   scriptFile literally reads
+                                         "(deferred — producer not in
+                                         computations/ tree)"
+witness-float64-padding-audit      5/5   the AGGREGATOR
+</code></pre>
+<p>Reading beat scoring, and found something larger than a pointer problem.</p>
+<p><strong>The table is the excised convention C</strong>, by 7 % to 120 %. The canonical
+Hoefsmit + Wenzl bridge computes these same five atoms by the block's <em>own stated
+method</em> and agrees with none of them; the proton ratio is <a href="../qou-46ab/"><code>qou-46ab</code></a>'s own
+<code>0.0755215</code> C→D signature. <strong>The block's "relative error ~1e-15" column is
+agreement between two C-frame paths</strong> — which says nothing about which convention
+both are in, and reads as a verification. Largest divergence this bean has found;
+previous record was the 21 % <code>z</code> gap.</p>
+<p>The same C value is live in <strong>Lean</strong> (<code>MarkovPeelH3.lean</code>), claiming 4e-16
+agreement with a witness it is 7e-2 from — word-for-word the claim <a href="../qou-46ab/"><code>qou-46ab</code></a>
+already disproved in <code>computations/</code>.</p>
+<p><strong><a href="../qou-46ab/"><code>qou-46ab</code></a>'s literal scan could not see either site</strong>: it scanned
+<code>1.06530622861316</code>; the block renders <code>…859</code> and Lean <code>…592389333</code>. Zero matches
+in a sweep whose whole purpose was to find them. Both sites labelled, nothing
+recomputed — the migration is <a href="../qou-46ab/"><code>qou-46ab</code></a>'s.</p>
+<h3>🛑 I HIT THE TRANSCRIPTION TRAP THREE TIMES, ONE COMMIT AFTER DOCUMENTING IT</h3>
+<p>Closing this row, my own probe closed it three separate ways without producing
+anything: the block's figures in a <code>data</code> field, then in the witness
+<strong>description prose</strong>, then as a <strong>prefix</strong> of the Lean value I was quoting as
+evidence. Each time the row closed and the figures still had no producer.</p>
+<p>Fixed by recording renderings as <strong>suffixes after a shared prefix</strong>, which
+carries the finding (three renderings of one quantity) without creating a
+matchable literal. Effect: the report went <strong>26 → 31</strong> asserted once the
+transcription came out — my own closures had been hiding five figures.</p>
+<p>That the author of the warning walked into it three times in twenty minutes is
+the strongest evidence that the weakness is structural, not a lapse. It should
+be read as a design limit of any checker of this shape: <strong>matching a block's
+numbers against text that mentions them cannot distinguish evidence from echo.</strong>
+A version reading only computed <code>data</code> fields, and only from producers, would be
+stricter — and would also have called <code>prop:confined-knot-binding</code> unwitnessed
+when its two figures sat in prose.</p>
+<p>Report <strong>7 blocks / 31 asserted</strong> (honest), from 15/79.</p>
+<h2>TRIAGE 9: <code>conj:im-q-physical-role</code> — category (c), and it closes a pending vintage item as a NON-DEFECT</h2>
+<p>Probe: <code>the_apollonius_circle_from_cal2_reproduces_exactly_probe.py</code> (4/4). The
+first row in this whole triage with <strong>no defect at all</strong>.</p>
+<p>Odd shape going in: 4 unmatched against <strong>68</strong> declaring witnesses. Those 68 are
+the <code>Im(q)</code> reality-locus computations that close candidates (i) and (iii);
+candidate (ii)'s Apollonius geometry is a two-line derivation nobody ran
+separately. <strong>A large witness count says nothing about coverage of any one
+figure.</strong></p>
+<p>CAL-2 is <code>m_μ/m_e = Vol(4₁)/ℏ_q²</code> with <code>ℏ_q = 1 − 1/q</code>. Over complex <code>q</code> the
+modulus condition is the Apollonius locus <code>|q−1| = k|q|</code>, giving</p>
+<pre><code>k² = Vol(4₁)/(m_μ/m_e)
+centre = 1/(1−k²)   radius = k/(1−k²)   leftmost = 1/(1+k)
+</code></pre>
+<p>All three published figures are the correct roundings, and the table closes on
+itself — <code>centre − radius = leftmost</code> exactly as printed.</p>
+<h3>The vintage does not reach them, which settles a pending item</h3>
+<p><strong>No <code>q₀</code> enters.</strong> The circle is fixed by <code>Vol(4₁)</code> and the mass ratio alone,
+because CAL-2 is the equation that <em>defines</em> <code>q₀</code>. And both CODATA vintages
+reproduce all three figures, diverging only at <code>7.4e-10</code> relative against 7
+published significant digits.</p>
+<p>So the <code>206.7682830</code> here — one of the three sites this bean left open as "needs
+reading rather than relabelling" — <strong>resolves as a non-defect</strong>: the block quotes
+CAL-2's own input value rather than asserting a CODATA vintage, and nothing it
+derives from that value moves. Two of those three sites remain
+(<code>knot-volumes-verification-table2-data</code>, and the <code>witness-substitution-audit.ts</code>
+fixture).</p>
+<h3>A note on why closing this row is legitimate</h3>
+<p>The witness records <code>206.7682830</code> as <code>mass_ratio_input</code> — a <strong>declared input the
+probe consumes</strong>, not a figure copied to satisfy the checker. That is the
+distinction the transcription weakness turns on: provenance for a calibration
+input <em>is</em> recording that the computation took it. The three circle figures are
+computed from <code>mp.clsin</code> and that input, so recording them is what a producer
+does.</p>
+<p>Report <strong>6 blocks / 27 asserted</strong>, from 15/79.</p>
+<h2>TRIAGE 10: <code>prop:em-coupling-bring-zero-mode</code> — a row that MUST STAY OPEN</h2>
+<p>All three flagged figures are the <strong>retired</strong> <code>q₀</code>, consistently:</p>
+<pre><code>figure              retired pin gives      other pins
+1.109978595554181   the pin itself         —
+136.823219654       136.823219654561       muon 136.823219729, proton 136.823208854
+137.035426245       137.03542624535        muon 137.035426320, frozen A 137.035426248
+</code></pre>
+<p><code>137.035426245</code> (<code>bare + 2/(3π)</code>, the zero-mode form) separates all four
+registered pins and lands on retired exactly. <code>136.823219654</code> is the truncation
+case documented in the checker — the retired value rounds to <code>…655</code>, so it fails
+a half-ulp test against its own producer.</p>
+<p><strong>This is the tracked retired-<code>q₀</code> refresh, not a new defect.</strong> The block already
+declares "(muon pin, 16 dps)" and the refresh is owner-gated.</p>
+<h3>The right action is to do nothing, and that is the finding</h3>
+<p>Nothing live carries retired-pin values, and <strong>nothing should</strong>. So the checker
+flagging this block is <em>correct signal</em>: these published figures genuinely have
+no live producer, which is exactly the problem awaiting the refresh.</p>
+<p>I could close the row by declaring
+<code>published_figures_carry_a_retired_q0_probe.py</code> (it already covers 2 of the 3).
+<strong>That would be a defect.</strong> It would make a retired vintage look witnessed and
+silence the one automatic signal that this block is stale. Some rows should stay
+open, and closing them is worse than the flag — a distinction the count cannot
+express, which is another reason this checker must not become a gate on its
+count.</p>
+<p>Report stays <strong>6 blocks / 27 asserted</strong>.</p>
+<h2>✅ THE REFRESH IS DONE (2026-09-05, owner-approved: "refresh and migrate")</h2>
+<p>Producer: <code>retired_q0_refresh_to_live_muon_pin_probe.py</code> (5/5). Target
+<code>q0 = 1.109978595642739046681795129380001752700065561029011556974045769999095</code>,
+from the canonical <code>q-pinning-50-digit.witness.json</code>. Shift <code>7.98e-11</code> relative;
+<strong>nothing physical moves.</strong></p>
+<h3>Per block, all <code>q₀</code>-derived rows together — the rule the first attempt broke</h3>
+<pre><code>tbl:hecke-log-decomposition-table-data     ALL SEVEN rows
+prop:em-coupling-bring-zero-mode           pin, q[9][10], sum
+tbl:q-beta-form-a-n1-symbolic-table-data   pin, ℏ_q, 1+ℏ_q²  (partial, see below)
+30 pin-string sites across 29 files        prose declarations only
+</code></pre>
+<p><code>hecke-log-decomposition</code> is the case in point: the sweep flagged <strong>3</strong> rows, and
+<strong>7</strong> move. The unflagged four were <code>q₀</code>-derived too — they merely had <em>some</em>
+provenance, so a no-provenance sweep never saw them.</p>
+<p><strong>Deliberately not refreshed</strong>: <code>2/(3π)</code>, CODATA <code>1/α = 137.035999177(21)</code>,
+<code>𝔔_β^CODATA</code>. Constants and experimental inputs; moving them would be a
+different and wrong change.</p>
+<h3>Three pre-existing slips, and one truncation that is not an error</h3>
+<p>Reproducing the old tables at the retired pin does not recover three figures —
+<code>1+q₀</code> (<code>…556</code> vs <code>…555</code>), <code>log(1/ℏ_q)</code> (<code>…982</code> vs <code>…985</code>), <code>log(1+q₀)</code> (<code>…313</code>
+vs <code>…315</code>), all <code>1–3e-11</code>. <strong>Wrong at their own anchor</strong>, independent of the pin.
+Corrected by construction.</p>
+<p>A fourth discrepancy is <em>not</em> an error: <code>q[9]_q[10]_q = 136.823219654</code> against
+<code>136.823219654561</code> is a <strong>truncation</strong> — the rendering that defeats a half-ulp
+matcher, and the reason the checker flagged that row against its own producer.
+Telling the two apart requires comparing against the <em>unrounded</em> value.</p>
+<h3>🛑 I BLANKET-REPLACED AND CAUGHT IT</h3>
+<p>The pin-string pass replaced 30 sites across <code>content/</code> when I had measured
+sibling precision for only <strong>six</strong> blocks — the sweep the per-block rule and
+AGENTS.md both forbid. Two consequences, both found and fixed:</p>
+<ul class="contains-task-list">
+<li>
+<p>It <strong>overwrote the "was" column</strong> in the two provenance notes I had just
+written, making them say a value changed to itself.</p>
+</li>
+<li>
+<p>23 files went unchecked. Retro-measuring all 30: an <code>8e-11</code> shift reaches a
+figure only at ~11+ significant figures, and 26 files publish nothing above 10.
+Two flagged — <code>137.035999177</code> (the CODATA input, safe) and
+<code>notation-register-table3-data</code>'s <code>z(q₀) = 0.61268803714646525160</code> at <strong>20</strong>
+figures, which turns out to be <strong>proton</strong>-anchored (agrees to <code>4e-21</code>) and sits
+in a different row from the muon pin string I changed. So all 30 were in fact
+safe — but I established that <em>after</em> acting, not before.</p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" disabled> Minor, found en route: <code>notation-register-table3-data</code> documents <code>z(q₀)</code> at
+the proton pin in row 17 and <code>w_λ(q)</code> at the muon pin in row 22. Row 22
+says which; row 17 does not, relying on the production default. Worth
+labelling.</p>
+</li>
+</ul>
+<p>Report <strong>5 blocks / 24 asserted</strong>, from 15/79.</p>
+<h2>✅ THE MIGRATIONS ARE DONE (2026-09-05, owner-approved: "refresh and migrate")</h2>
+<p>Two channels, both C → D, both executing rulings already on the books.</p>
+<h3><a href="../qou-cds1/"><code>qou-cds1</code></a> — the <code>qbeta-decay</code> channel</h3>
+<p><code>prop:q-beta-spectral-bridge</code> <em>defined</em> <code>z := 1/(√q + 1/√q)</code> — convention C,
+excised 2026-08-09. Now <code>z = q³/(q²+1)</code>. <strong>The table was migrated from its
+producer, not by hand</strong>: every value now comes from
+<code>q-beta-spectral-bridge.witness.json</code>, which has computed D all along. That is
+the 21 % divergence this bean measured, closed.</p>
+<p><strong>Both axes were already ruled.</strong> The table was on muon pin A; the producer is on
+the <strong>proton</strong> pin, migrated 2026-08-29 under <a href="../qou-cds3/"><code>qou-cds3</code></a> with the authorisation
+recorded there (AGENTS.md §"q₀ anchor convention": <em>"we want proton unless for an
+explicit reason … fix all, even if not visible"</em>). So the block had simply not
+followed either ruling.</p>
+<p>What moved: <code>𝔔_β^A</code> essentially unchanged at <code>0.7836</code> MeV; <code>𝔔_β^B</code> <code>0.8324 → 0.8234</code>; the A/B disagreement <strong>improves</strong> <code>0.0487 → 0.0398</code> MeV against the same
+<code>h²E₀ = 0.183</code> bound; the bridge ratio <code>1.898 → 1.566</code>, the <code>1/z</code> term following
+the convention.</p>
+<h3><a href="../qou-46ab/"><code>qou-46ab</code></a> — the <code>tr_M</code> class. Written up in that bean.</h3>
+<p>Five nuclei migrated from the canonical bridge witness at the block's <strong>own</strong>
+muon anchor (established from the per-atom <code>D/C</code> ratios), plus <strong>five</strong>
+convention-C residues in <code>MarkovPeelH3.lean</code> — including the <code>z</code> field docstring,
+which stated the excised convention as the <em>definition</em> in a formal artifact.</p>
+<h3>🛑 THE SELFTEST WENT RED BECAUSE I FIXED ITS KNOWN POSITIVE</h3>
+<p><code>witness-block-agreement</code>'s selftest asserted <code>prop:q-beta-spectral-bridge</code> is
+flagged on the convention-C <code>z</code>. Migrating the channel removed that figure, and
+the selftest failed — <strong>the third time today</strong> that "assert the defect" produced
+a check that fails on success.</p>
+<p>Re-pointed rather than deleted, because a detector with no known positive can
+report a whole class clean and mean nothing. The replacement is chosen to be
+<strong>stable by design</strong> rather than merely unfixed: <code>prop:frobenius-gram-matrix</code>'s
+convention-C determinant <code>0.18920521914403668</code>, published deliberately as a
+labelled comparison, 17 significant figures, and a row this bean has decided
+<em>must stay open</em> because closing it would mean computing an excised convention.</p>
+<h3>THE REMAINING C SURFACE — MEASURED, AND DELIBERATELY NOT SWEPT</h3>
+<p>Scanning <code>content/</code> for the C spelling finds <strong>65 unlabelled hits</strong>, and that
+number is <strong>wrong as a migration target</strong>. Most are legitimate uses of
+<code>q^{1/2}+q^{-1/2}</code> that have nothing to do with the trace convention: the
+factorisation <code>h = (q^{1/2}-q^{-1/2})(q^{1/2}+q^{-1/2})</code>, Wenzl's positivity
+condition <code>q^{1/2}+q^{-1/2} > 2</code>, the <code>e_-</code> idempotent normalisation, Kauffman's
+<code>δ = -(q^{1/2}+q^{-1/2})</code>. Sweeping on that string would corrupt a dozen correct
+derivations — exactly what <a href="../qou-46ab/"><code>qou-46ab</code></a>'s "DO NOT SWEEP" and AGENTS.md warn about.</p>
+<p>Narrowing to actual <strong>definitions of <code>z</code></strong> in the C form: <strong>22 live, 8 already
+labelled.</strong> And the 22 still needs reading, because several <em>name</em> C in order to
+contrast it — <code>convention-d-kills-antisymmetriser</code>,
+<code>markov-trace-frobenius-selection-proof</code>, <code>markov-z-reconciliation</code>,
+<code>rem-qstar-decay-sector-q0</code>, <code>h3-markov-wenzl-weights-context</code> — which is correct
+content, not a defect. Two more are the labelling boxes written in this very
+pass, which the "historical" heuristic missed on phrasing.</p>
+<p><strong>So the honest remaining surface is well under 22 and needs per-site reading.</strong>
+It is a third scope neither <a href="../qou-cds1/"><code>qou-cds1</code></a> (the qbeta channel) nor <a href="../qou-46ab/"><code>qou-46ab</code></a> (the
+<code>tr_M</code> class) covers, and it is left open rather than swept.</p>
+<ul class="contains-task-list">
+<li class="task-list-item">
+<p><input type="checkbox" disabled> Scope a third migration bean for the residual <code>z</code>-definition sites, with
+the discriminator stated up front: <em>does this site define <code>z</code>, or name C to
+contrast it?</em> The string alone cannot tell them apart, and a count that
+does not make the distinction (65) is 3× the real one.</p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" disabled> Five blocks left, and at least two should NOT be closed here:
+<code>prop:em-coupling-bring-zero-mode</code> (3, awaiting the refresh) and
+<code>rem:atom-mass-full-hecke</code> (2, the 0–2-sig-fig class where the method has
+no resolving power — close as <em>unresolvable</em>, do not investigate).
+<code>prop:q-beta-spectral-bridge</code> (12) belongs to <a href="../qou-cds1/"><code>qou-cds1</code></a>.
+So the genuinely-actionable remainder is smaller than 27 suggests.</p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" disabled> <strong>Worth considering before any gate</strong>: a <code>data</code>-only, producer-only variant
+of the checker. Stricter and immune to the echo problem, at the cost of
+flagging blocks whose provenance genuinely lives in prose.</p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" disabled> Consider whether <code>contentBlock</code>-on-a-verifier deserves its own check. The
+signature is mechanical: a witness declaring a block whose assertions are
+all engine-agreement comparisons and whose data carries none of the block's
+figures.</p>
+</li>
+</ul>
+<h2>VINTAGE LABELS: <code>206.7682830</code> is CODATA <strong>2018</strong> and two blocks call it 2022</h2>
+<p>Found by the checker above. The literal survives in six content files. The
+compute side is <strong>governed</strong> — all three hits under <code>computations/</code> are annotated
+historical comments under an existing gate — and content is not.
+<code>epistemic-status-of-calibrations.ts</code> already records <em>"The prose said
+<code>206.7682830</code>, which is CODATA 2018"</em>; two other blocks published it <strong>labelled
+CODATA 2022</strong>. Live value <code>206.7682827 ± 0.0000046</code>; discrepancy <code>1.451 ppb</code> =
+<code>0.065σ</code>.</p>
+<p>Corrected the labels, <strong>not the values</strong>:</p>
+<pre><code>figure-8-muon-mass-cross-check            (CODATA 2022) -> (CODATA 2018)
+substrate-consistency-window-table1-data  | CODATA 2022 | -> | CODATA 2018 |
+calibration-inputs                        noted; value deliberately unchanged
+</code></pre>
+<p><code>calibration-inputs</code> is the one that must not be substituted: that row <strong>is</strong>
+CAL-2, so replacing it moves <code>q₀</code> and everything derived from it — the tracked
+refresh above, not a labelling fix.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> The remaining three (<code>knot-volumes-verification-table2-data</code>,
+<code>conj-im-q-physical-role</code>, and the <code>witness-substitution-audit.ts</code> fixture)
+need reading rather than relabelling — check whether each is asserting a
+vintage or merely quoting one.</li>
+</ul>
+<h2>2026-09-08: canonical ledger for the q₀-gate family is <a href="../qou-1c4y/">qou-1c4y</a> (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

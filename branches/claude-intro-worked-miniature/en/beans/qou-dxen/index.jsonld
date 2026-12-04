@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dxen",
+  "dcterms:title": "D7: finish the JucysMurphy sorry measurement — blocked on the SytEntryMono olean chain (SytAdjacentSwap now built)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T00:45:23Z",
+  "dcterms:modified": "2026-08-07T00:52:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dxen--d7-finish-the-jucysmurphy-sorry-measurement-blocke.md"
+  },
+  "dcterms:description": ""
+}

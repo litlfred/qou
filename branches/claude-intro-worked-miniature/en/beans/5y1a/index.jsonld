@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "5y1a",
+  "dcterms:title": "P1: symbolic Hoefsmit eigencolumn -> toroidal-Legendre degeneration probe",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T22:07:40Z",
+  "dcterms:modified": "2026-07-06T22:30:34Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/5y1a--p1-symbolic-hoefsmit-eigencolumn-toroidal-legendre.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-f50c",
+  "dcterms:title": "Nothing at the pinned platform reads config.simulators",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-26T10:39:57Z",
+  "dcterms:modified": "2026-11-29T10:09:37Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4r9/",
+    "dcterms:identifier": "qou-n4r9",
+    "dcterms:title": "EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f50c--nothing-at-the-pinned-platform-reads-configsimulat.md"
+  },
+  "dcterms:description": "**Measured 2026-09-26.** `folio.config.json` and `harness.config.json` both carry\na `simulators` block (`dir`, `pyodideCache`). At the pinned platform `df28d02`,\ngrepping `src/` and `schemas/` for `simulators` returns exactly **one** hit, and\nit is a **comment** in `src/tools/readme-sync.ts:4`. Nothing reads\n`config.simulators`.\n\n## What DOES consume the simulators directory\n\n`content/pipeline/readme-sections.ts` — the `folio:simulators` README section,\ndescribed by the platform's own `--list` as *\"Interactive simulators, from the\nfolio's configured simulators directory.\"* That section is live and renders qou's\n11 pages (re-synced 2026-09-26).\n\nSo the directory is consumed; the **config key** is not, at this pin.\n\n## Why this bean exists\n\nThe owner's hypothesis this session was that simulator pages are why the harness\ndeclaration matters. That is the right instinct and the measurement refines it:\nat the pin the simulators are reached by a pipeline that walks the directory, not\nby anything resolving the declared path. `pyodideCache: true` in particular is\ndeclared and unread here.\n\nWhether platform **main** reads these keys is **not measured** — only the pin\nwas. That is the thing to check before the pin bump (`qou-ty42` step 5), because\nif main does read them, the values move from decorative to load-bearing in the\nsame commit that bumps.\n\n## Not claimed\n\nNo config change is proposed. The keys are harmless where they are, and removing\na key that main may read would be the wrong direction.\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): Platform now reads the key: cat-harness-tools/pipeline/readme-sections.ts:365 `if (parsed.simulators?.dir) dir = parsed.simulators.dir` via readEffectiveConfig; qou.config.json:29-31 declares simulators.dir. (pyodideCache still unread, which the bean called harmless.)\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}

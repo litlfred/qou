@@ -1,0 +1,1205 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-math-0108152v4",
+  "blocks": [
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 1",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/page-001.md",
+      "narrative": null,
+      "content": "arXiv:math/0108152v4  [math.DG]  28 Jan 2002\nG-BUNDLES, ISOMONODROMY AND\nQUANTUM WEYL GROUPS\nP. P. BOALCH\n1. Introduction\nIt is now twenty years since Jimbo, Miwa and Ueno [23] generalised Schlesinger’s equa-\ntions (governing isomonodromic deformations of logarithmic connections on vector bun-\ndles over the Riemann sphere) to the case of connections with arbitrary order poles. An\ninteresting feature was that new deformation parameters arose: one may vary the ‘irreg-\nular type’ of the connections at each pole of order two or more (irregular pole), as well as\nthe pole positions. Indeed, for each",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 2",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/page-002.md",
+      "narrative": null,
+      "content": "2\nP. P. BOALCH\nIn more detail, in this ‘simplest case’ the fundamental group of the space of deformation\nparameters is the generalised pure braid group associated to g = Lie(G):\nPg = π1(treg)\nwhere treg is the regular subset of a Cartan subalgebra t ⊂g. By considering isomon-\nodromic deformations one obtains a nonlinear (Poisson) action of Pg as follows (this is\npurely geometrical—as explained in [9] the author likes to think of isomonodromy as a\nnatural analogue of the Gauss–Manin connection in non-Abelian cohomology): There is a\nmoduli space M of generic (compatibly framed) meromorphic conne",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/thm-page-002-01",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "thm-page-002-01.md",
+      "narrative": null,
+      "content": "The holonomy action of the full braid group Bg = π1(treg/W) on G∗(obtained",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 3",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/page-003.md",
+      "narrative": null,
+      "content": "G-BUNDLES, ISOMONODROMY AND QUANTUM WEYL GROUPS\n3\nToledano Laredo rediscovered the conjecture and found how to prove it for sln(C) by\ntranslating it into the usual Kohno–Drinfeld theorem.\nOur derivation of this connection of De Concini–Millson–Toledano Laredo (DMT) sug-\ngests that the theorem of Section 3 here should be interpreted as the classical analogue\n(for any g) of the aforementioned conjectural Kohno–Drinfeld theorem for quantum Weyl\ngroups. The background for this interpretation comes from the paper [29] of Reshetikhin\n(and also [18, 4]). In [29] Reshetikhin explained how Knizhnik–Zam",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/lem-page-004-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "lem-page-004-01.md",
+      "narrative": null,
+      "content": "Let (P, A, s0) be a generic compatibly framed connection with leading coef-",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 4",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/page-004.md",
+      "narrative": null,
+      "content": "4\nP. P. BOALCH\nBy a framing of P at 0 we mean a point s0 ∈P0 of the ﬁbre of P at 0. This determines\nthe leading coeﬃcient A0 := Ah(0) ∈g of A independently of the choice of a section\ns through s0. The framed connection (P, A, s0) will be said to be compatibly framed if\nA0 ∈t. A compatibly framed connection is generic if A0 ∈treg, i.e. if α(A0)̸ = 0 for all\nα ∈R. Let G denote the group of holomorphic maps g : ∆→G and let G[[z]] be the\ncompletion at 0 of G.\nLemma 1. Let (P, A, s0) be a generic compatibly framed connection with leading coef-\nﬁcient A0.\nChoose a trivialisation s of P with s(0) = s",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/lem-page-005-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "lem-page-005-01.md",
+      "narrative": null,
+      "content": "If d ⊂A is a half-period then S",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 5",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/page-005.md",
+      "narrative": null,
+      "content": "G-BUNDLES, ISOMONODROMY AND QUANTUM WEYL GROUPS\n5\nDeﬁnition 3. Let d ∈A be an anti-Stokes direction.\n• The roots R(d) of d are the roots α ∈R ‘supporting’ d:\nR(d) := {α ∈R\n\f\f (α ◦q)(z) ∈R<0 for z along d}.\n• The multiplicity of d is the number #R(d) of roots supporting d.\n• The group of Stokes factors associated to d is the group\nStod(A0) :=\nY\nα∈R(d)\nUα ⊂G\nwhere Uα = exp(gα) ⊂G is the one dimensional unipotent group associated to gα, and\nthe product is taken in any order.\n• If d ⊂A is a half-period then the group of Stokes multipliers associated to d is\nStod(A0) :=\nY\nd∈d\nStod(A0) ⊂G.\nTo unders",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/thm-page-005-02",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "thm-page-005-02.md",
+      "narrative": null,
+      "content": "Suppose bF ∈G[[z]] is a formal transformation as produced by Lemma 1.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/lem-page-006-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "lem-page-006-01.md",
+      "narrative": null,
+      "content": "Ki ∈Stodi(A0) and Sj ∈Stod(A0) where d = (d(j−1)l+1, . . . , djl).",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 6",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/page-006.md",
+      "narrative": null,
+      "content": "6\nP. P. BOALCH\nFor this we need to choose a branch of log(z) along d1 which we then extend in a positive\nsense across Sect1, d2, Sect2, d3, . . . , Sect0 in turn. It will be convenient later (when A0\nvaries) to encode the (discrete) choice of initial sector Sect0 and branch of log(z) in terms\nof the choice of a single point ep ∈f\n∆∗of the universal cover of the punctured disc, lying\nover Sect0.\nDeﬁnition 5. Fix data (A0, z, ep) as above and suppose (P, A, s0) is a compatibly framed\nconnection with formal type A0.\n• The canonical fundamental solution of A on the ith sector is the holomorphic ma",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/thm-page-006-02",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "thm-page-006-02.md",
+      "narrative": null,
+      "content": "Fix the data (A0, z, ep) as above. Let U+ = Stod(A0) where d = (d1, . . . , dl)",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/cor-page-007-02",
+      "types": [
+        "folio-assistant-sci:Corollary",
+        "doco:Section"
+      ],
+      "kind": "corollary",
+      "title": "",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "cor-page-007-02.md",
+      "narrative": null,
+      "content": "In the situation above, taking Stokes multipliers deﬁnes a holomorphic map",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/lem-page-007-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "lem-page-007-01.md",
+      "narrative": null,
+      "content": "In the situation above the holomorphic maps Σ0( bFx) : ˇS →G (deﬁned for each",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/lem-page-007-03",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "lem-page-007-03.md",
+      "narrative": null,
+      "content": "implies each of the sums Σil( bFx) varies holomorphically with x ∈U",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 7",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/page-007.md",
+      "narrative": null,
+      "content": "G-BUNDLES, ISOMONODROMY AND QUANTUM WEYL GROUPS\n7\nactually convergent with the function g as sum. This gives an isomorphism between the\nconnections we began with: they represent the same point in H(A0). Surjectivity follows\nfrom the G-valued analogue of a theorem of Sibuya, which we will prove in the appendix.\n□\nTo end this section we will show that the Stokes multipliers of a holomorphic family of\nconnections vary holomorphically with the parameters of the family. Suppose we have a\nfamily of compatibly framed meromorphic connections on principal G-bundles over the\ndisc ∆, parameterised by som",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 8",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/page-008.md",
+      "narrative": null,
+      "content": "8\nP. P. BOALCH\n3. Isomonodromic Deformations\nIn this section we will deﬁne and study isomonodromic deformations of generic compat-\nibly framed meromorphic connections on principal G-bundles over the unit disc, having\nan order two pole at the origin. Due to the results of the previous section the deﬁnition\nis now a straightforward matter. (The GLn(C) case over P1, with arbitrary many poles\nof arbitrary order was deﬁned in [23] and studied further in [9].)\nThe main aim here is to describe a relationship between isomonodromic deformations\nand certain braid group actions arising in the theory of q",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prop-page-009-01",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "prop-page-009-01.md",
+      "narrative": null,
+      "content": "M has the structure of complex analytic ﬁbre bundle over treg with",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 9",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "../sections/page-009.md",
+      "narrative": null,
+      "content": "G-BUNDLES, ISOMONODROMY AND QUANTUM WEYL GROUPS\n9\nDenote by π : M →treg the surjective map taking the leading coeﬃcient of the con-\nnections in M. Let M(A0) ⊂M be the ﬁbre of π over the point A0 ∈treg. (A0 will\nbe called the ‘irregular type’; it determines the irregular part of the formal type A0 of a\nconnection in M.)\nProposition 10. M has the structure of complex analytic ﬁbre bundle over treg with\nstandard ﬁbre U+ × U−× t, where U± are the unipotent parts of a pair of opposite Borel\nsubgroups B± ⊂G containing T.\nMoreover there is a canonically deﬁned ﬂat (Ehresmann) connection on M →treg; t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/rem-page-009-02",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "rem-page-009-02.md",
+      "narrative": null,
+      "content": "The isomonodromy connection may be viewed proﬁtably as an analogue of",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 10",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/page-010.md",
+      "narrative": null,
+      "content": "10\nP. P. BOALCH\nThe next step is to convert M into a ﬁbre bundle M′ →treg/W with ﬂat connection\n(where W := N(T)/T is the Weyl group), so that one obtains a holonomy action of the\nfull braid group Bg := π1(treg/W) on the ﬁbres, rather than just an action of the pure\nbraid group Pg := π1(treg). (This step is closely related to a similar step taken by Toledano\nLaredo in [36].) One would like simply to quotient M by an action of W covering the\nstandard free action on treg. Indeed if there was a homomorphic section W →N(T) ⊂G\nof the canonical projection πN : N(T) →W, then we could simply act on M",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/rem-page-010-01",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "rem-page-010-01.md",
+      "narrative": null,
+      "content": "A construction of Γ is as follows. Choose a positive Weyl chamber, label the",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 11",
+      "pageStart": 11,
+      "pageEnd": 11,
+      "target": "../sections/page-011.md",
+      "narrative": null,
+      "content": "G-BUNDLES, ISOMONODROMY AND QUANTUM WEYL GROUPS\n11\nProof.\nChoose g ∈Γ ⊂N(T) and bA0 ∈btreg. It is suﬃcient to show that, under the\naction of g, local horizontal sections of c\nM over a neighbourhood of bA0 become horizontal\nsections over a neighbourhood of g( bA0). To this end, choose open U ⊂treg containing\nA0 := pr( bA0) as in the proof of Proposition 10 and so small that pr−1(U) consists of #Γ1\nconnected components. Let bU be the component containing bA0.\nNow choose ep ∈f\n∆∗as in Proposition 10 and thereby obtain a (horizontal) trivialisation\nof M over U and also of c\nM over bU:\nc\nM\n\f\fbU∼= U",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 12",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/page-012.md",
+      "narrative": null,
+      "content": "12\nP. P. BOALCH\nt →G) so descends to give a ﬂat connection on the quotient bundle (still denoted M′),\nand 2) The Bg action of [13] lifts to an action on our G∗simply by acting on Λ via the\nstandard Weyl group action.\nThe main result is then:\nTheorem 3. The holonomy action of the full braid group Bg = π1(treg/W) on G∗(ob-\ntained by integrating the ﬂat connection on M′) is the same as the Bg action on G∗of\nDe Concini–Kac–Procesi [13].\nProof.\nChoose a real basepoint A∗\n0 ∈tR,reg ⊂treg in the Weyl chamber chosen in\nRemark 12 above (cf. also (14)). Then the corresponding set A of anti-Stokes direct",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/rem-page-012-02",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "rem-page-012-02.md",
+      "narrative": null,
+      "content": "above (cf. also (14)). Then the corresponding set A of anti-Stokes directions",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/thm-page-012-01",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "thm-page-012-01.md",
+      "narrative": null,
+      "content": "The holonomy action of the full braid group Bg = π1(treg/W) on G∗(ob-",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prop-page-013-01",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 13,
+      "pageEnd": 13,
+      "target": "prop-page-013-01.md",
+      "narrative": null,
+      "content": "The holonomy isomorphism M(A∗",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 13",
+      "pageStart": 13,
+      "pageEnd": 13,
+      "target": "../sections/page-013.md",
+      "narrative": null,
+      "content": "G-BUNDLES, ISOMONODROMY AND QUANTUM WEYL GROUPS\n13\nroot group corresponding to the simple root α = αi. Then there is a homomorphism\nξi : U+−→Ui\nwith the property that if any S ∈U+ is factorised (in any order) as a product of elements\nuβ ∈Uβ for β ∈R+ (with each β appearing just once) then uα = ξi(S). (The existence of\nξi may be seen as follows: The set Ψ := R+\\{α} is a closed set of roots so UΨ := Q\nβ∈Ψ Uβ\nis a subgroup of U+. By [10] Proposition 14.5(3) UΨ is a normal subgroup. (It is suﬃcient\nto prove Ui normalises UΨ.) Then ξi is taken to be the projection U+ →U+/UΨ where\nUi ∼= U+/UΨ via th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 14",
+      "pageStart": 14,
+      "pageEnd": 14,
+      "target": "../sections/page-014.md",
+      "narrative": null,
+      "content": "14\nP. P. BOALCH\nthe other sectors in a negative sense, we immediately deduce Φ3 = Ψ3, Φ2 = Ψ2, Φ1 = Ψ1\nand Φ0 = Ψ0M0.\nNow let K± denote the Stokes factors of A across d±α in the left diagram in Figure 1\n(and similarly K′\n± for the right diagram). Clearly K+ = K′\n+ since across dα we have\nK+ := Φ−1\n2 Φ1 = Ψ−1\n2 Ψ1 =: K′\n+.\nAcross d−α, K−:= Φ−1\n0 Φ3 and K′\n−:= Ψ−1\n0 Ψ3 so that K′\n−= M0K−M−1\n0 .\nIn turn the Stokes multipliers are deﬁned by the equations\nΦ2 = Φ0S−\nΦ0 = Φ2S+\nΨ1 = Ψ3S′\n−\nΨ3 = Φ1S′\n+\nwhere in the left/right column the fundamental solutions are continued into the left/right\nhalf-plane",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 15",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/page-015.md",
+      "narrative": null,
+      "content": "G-BUNDLES, ISOMONODROMY AND QUANTUM WEYL GROUPS\n15\nand relations, rather than as a fundamental group. Namely one has generators Ti (one\nfor each simple root αi) and relations\nTiTjTi · · · = TjTiTj · · ·\nfor i̸ = j, where the number of factors on each side equals the order of the element sisj\nof the Weyl group. The action of Bg on G∗is given in Section 7.5 of [13] by the following\nformula:\nTi(t−1u−1\n−, tu+) =\n\u0000tit−1(u(i)\n−)−1(exp ˜xiei)t−1\ni , tit−1(exp ˜yifi)t2u(i)\n+ t−1\ni\n\u0001\nwhere, in our notation, exp ˜xiei = ξi(u+)−1, exp ˜yifi = ξ−i(u−), u(i)\n+ = u+ exp ˜xiei, and\nu(i)\n−= u−(exp ˜yifi)−1. O",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/rem-page-015-01",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "rem-page-015-01.md",
+      "narrative": null,
+      "content": "In the later paper [14] a slightly diﬀerent formula appears and here we wish",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/rem-page-015-02",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "rem-page-015-02.md",
+      "narrative": null,
+      "content": "4. Deformation of the Isomonodromy Hamiltonians",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/lem-page-016-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 16,
+      "pageEnd": 16,
+      "target": "lem-page-016-01.md",
+      "narrative": null,
+      "content": "The pull-back along ν of the isomonodromy connection on M is given by",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/lem-page-016-02",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 16,
+      "pageEnd": 16,
+      "target": "lem-page-016-02.md",
+      "narrative": null,
+      "content": "Hv is a time-dependent Hamiltonian for the ﬂow of the equation (13) along",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 16",
+      "pageStart": 16,
+      "pageEnd": 16,
+      "target": "../sections/page-016.md",
+      "narrative": null,
+      "content": "16\nP. P. BOALCH\non P1. Restricting A to the unit disc ∆(and using the compatible framing coming from\nthe given trivialisation) speciﬁes a point of the moduli space M(A0). Thus there is a\nbundle map,\nν : M∗→M;\n(B, A0) 7→A|∆.\nThis map is holomorphic (by Corollary 8) and it is easy to prove it is generically a\nlocal analytic isomorphism. (It is studied ﬁbrewise in Appendix B and in [8].) Thus the\nisomonodromy problem for the connections (12) is essentially equivalent to that considered\nin the previous section.\nThe proofs of the following two lemmas are not signiﬁcantly diﬀerent from the GLn(C)\nca",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/rem-page-016-03",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 16,
+      "pageEnd": 16,
+      "target": "rem-page-016-03.md",
+      "narrative": null,
+      "content": "Usually one chooses a basis {vi} of t and writes̟",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/ex-page-017-01",
+      "types": [
+        "folio-assistant-core:Example",
+        "doco:Section"
+      ],
+      "kind": "example",
+      "title": "",
+      "pageStart": 17,
+      "pageEnd": 17,
+      "target": "ex-page-017-01.md",
+      "narrative": null,
+      "content": "The standard representation of g = so4(C) is equivalent to writing",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/lem-page-017-02",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 17,
+      "pageEnd": 17,
+      "target": "lem-page-017-02.md",
+      "narrative": null,
+      "content": "There are reductive groups G with the following property: If A0 ∈treg is",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 17",
+      "pageStart": 17,
+      "pageEnd": 17,
+      "target": "../sections/page-017.md",
+      "narrative": null,
+      "content": "G-BUNDLES, ISOMONODROMY AND QUANTUM WEYL GROUPS\n17\nThe proof is a straightforward calculation. This is precisely the Ug valued one-form\nappearing in [36]; Given a representation V of g and thus an algebra homomorphism\nρ : Ug →End(V ), the ﬂat connection of De Concini–Millson–Toledano Laredo (whose\nholonomy is conjectured to give the quantum Weyl group actions) is\nd −hρ(φ(̟\n))\non the trivial vector bundle over treg with ﬁbre V , where h ∈C is constant.\nAppendix A. Proofs for Section 2\nIn the GLn(C) case these results appear in the paper [7] of Balser, Jurkat and Lutz,\nwhich in turn uses a theor",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/lem-page-018-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 18,
+      "pageEnd": 18,
+      "target": "lem-page-018-01.md",
+      "narrative": null,
+      "content": "Suppose θ ∈S1 is not a Stokes direction. Then the following hold",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 18",
+      "pageStart": 18,
+      "pageEnd": 18,
+      "target": "../sections/page-018.md",
+      "narrative": null,
+      "content": "18\nP. P. BOALCH\nan anti-Stokes direction. (These are the directions along which the asymptotic behaviour\nof exp(α ◦q) changes for some root α, and they arise as bounding directions of the\nsupersectors.) A crucial step enabling us to generalise [7] is the following lemma.\nLemma 22. Suppose θ ∈S1 is not a Stokes direction. Then the following hold\n• The element\nλ := Re\n\u0000A0 exp(−i(k −1)θ)\n\u0001\n∈tR\nis in the interior of a Weyl chamber, and so determines an ordering of the roots R.\n• The positive roots R+(λ) (in this ordering) are precisely those roots supporting some\nanti-Stokes direction within π/(2k",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 19",
+      "pageStart": 19,
+      "pageEnd": 19,
+      "target": "../sections/page-019.md",
+      "narrative": null,
+      "content": "G-BUNDLES, ISOMONODROMY AND QUANTUM WEYL GROUPS\n19\nNow observe that each coset in the Bruhat decomposition is stable under conjugation\nby T, and that U+ (and in particular the identity element of G) is in the big cell. Thus\nwe can reduce to the case where C is in the big cell; otherwise 3) is clearly not true and\nalso neither of 1) or 2) hold, since zΛeQCe−Qz−Λ will remain outside of the big cell.\nTherefore if we label R+(λ) = {α1, . . . αn} and let α−i = −αi, then C has a unique\ndecomposition\nC = u−1 · · · u−ntu1 · · · un\nwith ui ∈Uαi and t ∈T ([10] 14.5).\nEach of these components is independ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 20",
+      "pageStart": 20,
+      "pageEnd": 20,
+      "target": "../sections/page-020.md",
+      "narrative": null,
+      "content": "20\nP. P. BOALCH\nbF is actually convergent (since on using a faithful representation we see bF solves the\ndiagonal system d bF = A0 bF −bFA1).\nLet F : ∆→G denote the sum of bF.\nAlso,\nif we write Ai = dQi + Λidz/z for i = 0, 1, then d(e−Q1z−Λ1FzΛ0eQ0) = 0, so that\nF = zΛ1eQ1Ce−Q0z−Λ0 for some constant C ∈G.\nNow F →1 on any sector and\nso (since Q0 and Q1 have the same leading term) as in Lemma 22 we may deduce\nC ∈U−∩U+ = {1}, and therefore F = zΛ1−Λ0eQ1−Q0. The only way this can have\na Taylor expansion with constant term 1 at 0 is if Λ1 = Λ0, Q1 = Q0 and so bF = F = 1.\n□\nProof (of Lemma 4). Given",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/lem-page-021-03",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 21,
+      "pageEnd": 21,
+      "target": "lem-page-021-03.md",
+      "narrative": null,
+      "content": "Σi( bF) takes values in G.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/lem-page-021-04",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "cf. [7] Lemma 1 p.73",
+      "pageStart": 21,
+      "pageEnd": 21,
+      "target": "lem-page-021-04.md",
+      "narrative": null,
+      "content": "Suppose S, eS are two sectors with non-empty inter-",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 21",
+      "pageStart": 21,
+      "pageEnd": 21,
+      "target": "../sections/page-021.md",
+      "narrative": null,
+      "content": "G-BUNDLES, ISOMONODROMY AND QUANTUM WEYL GROUPS\n21\nwhich the leading term of αij ◦Q is real and negative and let Aij\ngl be empty otherwise.\nThen deﬁne Agl to be the union of all these sets Aij\ngl as i and j vary. (One may check that\nA ⊂Agl.) Then the main theorem in multisummation theory implies:\nTheorem 4 (See [6] Theorem 4.1). If d ∈S1 is not a singular direction then (each ma-\ntrix entry of) bF is k-summable in the direction d. The k-sum of bF along d is holomorphic\nand asymptotic to bF at zero in the sector Sect(d −\nπ\n2k−2 −ǫ, d +\nπ\n2k−2 + ǫ) for some ǫ > 0.\nSince they are unneeded here we",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/thm-page-021-01",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "See [6] Theorem 4.1",
+      "pageStart": 21,
+      "pageEnd": 21,
+      "target": "thm-page-021-01.md",
+      "narrative": null,
+      "content": "If d ∈S1 is not a singular direction then (each ma-",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/thm-page-021-02",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 21,
+      "pageEnd": 21,
+      "target": "thm-page-021-02.md",
+      "narrative": null,
+      "content": ") that the set C{z}k,d of formal power series which are k-summable in the",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 22",
+      "pageStart": 22,
+      "pageEnd": 22,
+      "target": "../sections/page-022.md",
+      "narrative": null,
+      "content": "22\nP. P. BOALCH\nProof.\nChoose any holomorphic map eF : eS →G asymptotic to bF at 0 and such that\nF[A0] = A (using multisummation for example—the hypotheses imply eS has opening\n< π/(k −1)). Then (as in the uniqueness part above) there exists a constant C ∈G\nsuch that F = eFzΛeQCe−Qz−Λ in S ∩eS. Thus eFzΛeQCe−Qz−Λ is the analytic continu-\nation of F to eS. Now since eF −1F is asymptotic to 1 at 0 in S ∩eS, Lemma 22 implies\nC ∈U+, where the root ordering is determined by any θ in S ∩eS. But since eS contains\nno Stokes directions, Lemma 22 implies zΛeQCe−Qz−Λ is asymptotic to 1 at 0 in all of\neS.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/thm-page-022-01",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 22,
+      "pageEnd": 22,
+      "target": "thm-page-022-01.md",
+      "narrative": null,
+      "content": "There exists a meromorphic connection A on the trivial principal G-bundle",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/lem-page-023-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 23,
+      "pageEnd": 23,
+      "target": "lem-page-023-01.md",
+      "narrative": null,
+      "content": "and using the exponential map for G) extend χ to a C∞map f : S′ →G",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 23",
+      "pageStart": 23,
+      "pageEnd": 23,
+      "target": "../sections/page-023.md",
+      "narrative": null,
+      "content": "G-BUNDLES, ISOMONODROMY AND QUANTUM WEYL GROUPS\n23\nBs = −s∗(B) as usual. (Here s is the identity section of the trivial G-bundle G ×∆.) Let\nχj(z) be the canonical fundamental solution of B on Sectj from Deﬁnition 5 and deﬁne\nχ(z) := χjKχ−1\nj . Let edj be the lift of the direction dj to the universal cover e∆∗of the\npunctured disk determined by the chosen branch of log(z) and let g\nSectj be the lift of\nSectj. Let S∗denote the sector in e∆∗(of opening more than 2π) from edj −\nπ\n2k−2 + δ to\nedj +2π+\nπ\n2k−2 −δ, and let S = Sect(edj −\nπ\n2k−2 +δ, edj +\nπ\n2k−2 −δ). Here δ > 0 is ﬁxed so that\nno Stoke",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/thm-page-023-02",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 23,
+      "pageEnd": 23,
+      "target": "thm-page-023-02.md",
+      "narrative": null,
+      "content": ", we deduce that for z ∈Secti:",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/lem-page-024-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 24,
+      "pageEnd": 24,
+      "target": "lem-page-024-01.md",
+      "narrative": null,
+      "content": "(1) bF admits a unique factorisation",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 24",
+      "pageStart": 24,
+      "pageEnd": 24,
+      "target": "../sections/page-024.md",
+      "narrative": null,
+      "content": "24\nP. P. BOALCH\nΦ−1\nj Φj−1 = χ−1\nj χχj = K as required. (Similarly if j = #A.)\n□\nProof (of Lemma 7).\nHere an alternative construction of the ‘sums’ of Theorem 1\nwill be given, closer to the usual approach in the GLn(C) case.\nThis is more direct\nthan the multisummation approach above and enables us to prove that the sums vary\nholomorphically with parameters.\nThe usual construction of Σ0( bF) (cf. e.g. [37]) consists of two steps. Roughly speaking\none converts the equation satisﬁed by bF into two independent nonlinear equations for\n‘parts’ of bF. Then an asymptotic existence theorem is used to ﬁ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/lem-page-025-02",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 25,
+      "pageEnd": 25,
+      "target": "lem-page-025-02.md",
+      "narrative": null,
+      "content": "There is an algebraic isomorphism",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 25",
+      "pageStart": 25,
+      "pageEnd": 25,
+      "target": "../sections/page-025.md",
+      "narrative": null,
+      "content": "G-BUNDLES, ISOMONODROMY AND QUANTUM WEYL GROUPS\n25\nTheorem 6. Let S be an open sector in the complex z plane with vertex 0 and opening\nnot exceeding\nπ\nk−1. Let f(z, L, x) : ∆× CN × U →CN be a holomorphic map such that\n(i) The Jacobian matrix\n\u0010\n∂fi\n∂(L)j\n\u0011 \f\f\f\nL=0,z=0 is invertible for all x ∈U, and\n(ii) The diﬀerential equation\ndL\ndz = f(z, L, x)\nzk\n(22)\nadmits a formal power series solution bL = P∞\n1 Lr(x)zr ∈CN[[z]] ⊗O(U).\nThen there exists, for suﬃciently small z ∈S, a holomorphic solution L(z, x) of (22)\nhaving asymptotic expansion bL in S uniformly in some neighbourhood of x0 ∈U.\nProof.\nW",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/thm-page-025-01",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 25,
+      "pageEnd": 25,
+      "target": "thm-page-025-01.md",
+      "narrative": null,
+      "content": "Let S be an open sector in the complex z plane with vertex 0 and opening",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 26",
+      "pageStart": 26,
+      "pageEnd": 26,
+      "target": "../sections/page-026.md",
+      "narrative": null,
+      "content": "26\nP. P. BOALCH\nψ. Clearly L = 0 iff u−= 1 and h(1) = π−(A0) = 0 since A0 ∈t. (Here we omit the\narguments z = 0 and x of h for notational simplicity.) Thus ψ(0, f(0)) = (1, 0) and we\nmust check that the two vector spaces ψ∗(u−×{0}) and T(1,0)Γ(h) are transverse subspaces\nof the tangent space T(1,0)(U−× u−) = u−× u−. The tangent space to the graph of h at\n(1, 0) is\n{(X, π−[X, A0])\n\f\f X ∈u−}\nand one may calculate that the derivative of ψ maps the horizontal subspace u−× {0} to\n{(X, 0)\n\f\f X ∈u−}.\nSince A0(x) ∈treg it follows immediately that these two subspaces are indeed transverse.\nThus we may",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 27",
+      "pageStart": 27,
+      "pageEnd": 27,
+      "target": "../sections/page-027.md",
+      "narrative": null,
+      "content": "G-BUNDLES, ISOMONODROMY AND QUANTUM WEYL GROUPS\n27\ngroup G arises in this way (see [20]). We have g = k⊗C with Cartan subalgebra t = tK⊗C\nand G has maximal torus T = exp(t). Extend K C-bilinearly to K : g ⊗g →C. The\ngroup G comes equipped with an involution (with ﬁxed point set canonically isomorphic\nto K), which we will denote by g 7→g−†. (It is denoted ι in [12].) This induces an\nanti-holomorphic involution of g (to be denoted X 7→−X†) ﬁxing k pointwise.\nNote that t comes with two real structures: one (A 7→−A†) from the identiﬁcation\nt = tK ⊗C and another (to be denoted A 7→A) deﬁned via the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 28",
+      "pageStart": 28,
+      "pageEnd": 28,
+      "target": "../sections/page-028.md",
+      "narrative": null,
+      "content": "28\nP. P. BOALCH\nTheorem 7. The monodromy map ν is a Poisson map for each choice of A0, Sect0, log(z),\nwhere g∗has its standard complex Poisson structure and G∗has its canonical complex\nPoisson Lie group structure, but scaled by a factor of 2πi.\nProof.\nAs in [8]; Just replace any expression of the form Tr(AB) by K(A, B) and any\nreference to the diﬀerence of eigenvalues of any element A ∈g (which now makes no\nsense), by the eigenvalues of adA ∈End(g). (The left and right-invariant Maurer–Cartan\nforms on G make sense of expressions of the form H−1H′ and H′H−1 for maps H into G.)\nThe only minor su",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/rem-page-028-02",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 28,
+      "pageEnd": 28,
+      "target": "rem-page-028-02.md",
+      "narrative": null,
+      "content": "Thus locally the monodromy maps give appropriate ‘canonical’ coordinate",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/rem-page-028-04",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 28,
+      "pageEnd": 28,
+      "target": "rem-page-028-04.md",
+      "narrative": null,
+      "content": "1) The permutation matrices used in [8] have now been banished; Conse-",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/thm-page-028-01",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 28,
+      "pageEnd": 28,
+      "target": "thm-page-028-01.md",
+      "narrative": null,
+      "content": "The monodromy map ν is a Poisson map for each choice of A0, Sect0, log(z),",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/thm-page-028-03",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 28,
+      "pageEnd": 28,
+      "target": "thm-page-028-03.md",
+      "narrative": null,
+      "content": "If A0 is purely imaginary then the corresponding monodromy map restricts",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 29",
+      "pageStart": 29,
+      "pageEnd": 29,
+      "target": "../sections/page-029.md",
+      "narrative": null,
+      "content": "G-BUNDLES, ISOMONODROMY AND QUANTUM WEYL GROUPS\n29\nchoice of positive roots). The pleasant eﬀect is that ν is now always T-equivariant, with\nT acting on g∗via the coadjoint action and on G∗via the left or right dressing action.\n(The left and right dressing actions agree when restricted to T.) In turn the Ginzburg–\nWeinstein isomorphisms constructed above are all TK-equivariant.\n2) The new proof of the theorem of Duistermaat given in Section 6 of [8] for GLn(C)\nalso extends immediately to connected complex reductive G.\nReferences\n1. M.F. Atiyah and R. Bott, The Yang-Mills equations over Riemann",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0108152v4/blocks/prose-page-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 30",
+      "pageStart": 30,
+      "pageEnd": 30,
+      "target": "../sections/page-030.md",
+      "narrative": null,
+      "content": "30\nP. P. BOALCH\n24. A. N. Kirillov and N. Reshetikhin, q-Weyl group and a multiplicative formula for universal R-matrices,\nComm. Math. Phys. 134 (1990), no. 2, 421–431.\n25. S. Kobayashi and K. Nomizu, Foundations of diﬀerential geometry. Vol. I, John Wiley & Sons Inc.,\nNew York, 1963.\n26. G. Lusztig, Quantum groups at roots of 1, Geom. Dedicata 35 (1990), no. 1-3, 89–113.\n27. B. Malgrange, Remarques sur les ´equations diﬀ´erentielles `a points singuliers irr´eguliers, Equations\nDiﬀ´erentielles et Syst`emes de Pfaﬀdans le Champ Complexe (R.G´erard and J.P.Ramis, eds.), Lecture\nNotes in Mathemat",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

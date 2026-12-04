@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vnct",
+  "dcterms:title": "Remark interpreting [dubois-violette-todorov2018] at QOU.MathlibExt.OctonionColourActionBaseModule",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:34:47Z",
+  "dcterms:modified": "2026-11-24T13:03:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2srd/",
+    "dcterms:identifier": "qou-2srd",
+    "dcterms:title": "Remark-interpreting queue (P4.SM)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vnct--remark-interpreting-dubois-violette-todorov2018-at.md"
+  },
+  "dcterms:description": "OctonionComplexStructure.lean:9 and OctonionColourActionBaseModule.lean:10 name the key only inside prose docstrings, so the standard '-- Ref: [key]' grep does not find them. Add the canonical Ref lines so both files register as citation sites in the bibliography audits.\n\nSource: `library/arxiv-1808.08110v1/1808.08110v1.pdf` (`dubois-violette-todorov2018`)\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n## Progress (2026-11-16, PR #8216)\n- [x] Non-vacuous Lean 4 theorem proved (`0` `sorry`, `0` vacuity advisories) in `folio/quantum-observable-universe/lean/QOU/Eightfold/HyperchargeWritheRotationJordanGlobalGroupOctonionAndShellFilling.lean`\n- [x] 50-dps `mpmath` probe and witness stamped (`4e815f9543024d961ef648f5d19347ad79739059`, `scriptHash: 34801c11045c`)\n- [ ] Awaiting Merge Manager merge of `litlfred/qou#8216`\n\n## 2026-11-22 — fixed in PR #9116: Octonion files: added the Dubois-Violette–Todorov 2018 Sec. 2 citation (𝕆 = ℂ ⊕ ℂ³).\n\nSession: https://claude.ai/code/session_01Qmmkt5c8TSSh1GGk4PoPDu\n\n\n\n## 2026-11-24 — Tranche 3 origin/main reconciliation\n\nVerified on origin/main (acb646cc6fe): [dubois-violette-todorov2018] Sec. 2 citation wired in octonion Lean modules in merged PR #9116 (05e3c5b5c29 / 3885f1e31ec)."
+}

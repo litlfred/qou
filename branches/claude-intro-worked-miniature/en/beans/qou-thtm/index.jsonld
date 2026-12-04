@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-thtm",
+  "dcterms:title": "Faddeev-Niemi |Q_H|^{3/4}: pre-registered test of the non-additive energy class",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T03:01:15Z",
+  "dcterms:modified": "2026-08-26T03:18:59Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-thtm--faddeev-niemi-q-h34-pre-registered-test-of-the-non.md"
+  },
+  "dcterms:description": "## Verdict (2026-08-26): DEAD, scope (b), two invariants\n\nPrereg committed+pushed BEFORE any numbers: `d3819883225e` (docs/audits/2026-08-26-faddeev-niemi-prereg.md).\nProbe: computations/probes/faddeev_niemi_qh34_binding_prereg_probe.py\nAudit: docs/audits/2026-08-26-faddeev-niemi-qh34-verdict.md\n\nEvery pre-registered refutation criterion fired on every target; the one\npost-hoc check that could have rescued the class also refuted.\n\n**S1 (shape), scope (b)** — B = c*A^p gives B/A = c*A^{p-1}, strictly monotone\nfor p != 1, constant for p = 1; B_AME/A is non-monotone with an interior max at\n56Fe (8.7904 MeV/nucleon). The exponent 3/4 was never the issue: the entire\none-parameter power-law family is excluded for every exponent at once.\n\n**S2 (sign), scope (b)** — the Faddeev Hamiltonian is a sum of squares so\nc|Q_H|^{3/4} >= 0 identically, but the residual it must supply is mixed-sign\n(R(2H) = -0.607 MeV vs R(4He) = +19.616). Same shape as the KL-positivity prune.\nNOT anticipated by the prereg; surfaced as the log fit going complex.\n\nNumbers: F1 max rel 8.42; F2 1.967; F3 (2 free params, more freedom than the\nhypothesis allows) p = 1.262 — outside the [0.70,0.80] window — and still 210 %\noff. On the positive-residual subset F3 gives p = 0.9918, i.e. a volume term,\nwhich is what B_sym already is at too small a coefficient.\n\nNOT claimed: 'no functional of a single global charge can work' is false as\nstated (arity conflation). With Q_H free the form is a reparametrisation and\nunfalsifiable. Verdict is a disjunction: pinned Q_H excluded, free Q_H not a claim.\n\nNon-additive knot-energy functionals as a CLASS are untouched — one functional\nform retired, not an ingredient. GAP-1/GAP-2 unchanged; nothing newly opened."
+}

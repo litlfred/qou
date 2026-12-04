@@ -1,0 +1,272 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "jensen-nenciu2006b",
+  "blocks": [
+    {
+      "id": "library/jensen-nenciu2006b/blocks/prose-page-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 1",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/page-001.md",
+      "narrative": null,
+      "content": "ON THE FERMI GOLDEN RULE: DEGENERATE\nEIGENVALUES\nARNE JENSEN AND GHEORGHE NENCIU\nAbstract. We review and further develop the framework in [10] of the sta-\ntionary theory of resonances, arising by perturbation of either threshold, or\nembedded in the continuum, eigenvalues. While in [10] only non-degenerate\neigenvalues were considered, here we add some results for the degenerate case.\n1. Introduction\nIn this paper we consider the following question. Given a Schr¨odinger operator\nH on a Hilbert space H with an eigenvalue either at a threshold or embedded in\nthe continuum. We add a perturbation an",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/jensen-nenciu2006b/blocks/prose-page-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 2",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/page-002.md",
+      "narrative": null,
+      "content": "2\nARNE JENSEN AND GHEORGHE NENCIU\ncharacteristic function instead. With such a choice one can obtain a reﬁnement of\n(1.1) in the form\nP0e−itH(ε)P0 = (I + A(ε))e−ith(ε)(I + A(ε)) + δ(ε, t),\nwhere A(ε) = O(εp) for some p > 0, and δ(ε, t) now exhibits decay in t for t large.\nHowever, our concern in this paper is with error estimates uniform in time, so we\ntake just the characteristic function as our cut-oﬀfunction.\nA central point in our approach is to ﬁnd the “right” location e0(ε), and the\n“right” size function d(ε), such that energies in Iε give the resonance behavior,\nand energies outside Iε",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/jensen-nenciu2006b/blocks/prose-page-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 3",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/page-003.md",
+      "narrative": null,
+      "content": "THE FERMI GOLDEN RULE\n3\nThen, using the factored version of the second resolvent equation, one can rewrite\nF(z, ε) as follows:\nF(z, ε) = P0H(ε)P0 −ε2P0WQ0R0,ε(z)Q0WP0 −zP0\n= E0P0 + εP0WP0 −ε2P0A∗DG(z)DAP0\n−ε3P0A∗DG(z)\n\u0002\nD + εG(z)\n\u0003−1G(z)DAP0 −zP0\n≡E0P0 + εP0WP0 −ε2S(z, ε) −zP0.\n(1.11)\nThe localized part of Stone’s formula then takes the form\nP0e−itH(ε)gε(H(ε))P0 = lim\nη→0\n1\nπ\nZ\nIε\ndx e−itx Im P0F(x + iη, ε)−1P0.\n(1.12)\nAt this point the hard work starts. We need to rewrite F(z, ε), show invertibility,\nseparate the resonance term, and estimate the remainder. All that depends cru-\ncially on the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/jensen-nenciu2006b/blocks/prose-page-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 4",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/page-004.md",
+      "narrative": null,
+      "content": "4\nARNE JENSEN AND GHEORGHE NENCIU\nof e−itH(ε) is not studied in [14], whereas here it is our main concern. See also\nRemark 6.\n2. The results\nFirst we recall the main results in [10]. We start with a non-degenerate eigen-\nvalue E0 embedded in the continuum. For a > 0 we deﬁne\nDa(E0) = {z ∈C | |z −E0| < a, Im z > 0}.\n(2.1)\nWe denote by Cn,θ(Da(E0)) the functions in Da(E0) that are n times continuously\nnorm-diﬀerentiable, with the nth derivative satisfying a uniform H¨older condition\nin Da(E0), of order θ, 0 ≤θ ≤1.\nWe assume that the derivatives also are\nuniformly bounded in Da(E0). We need to as",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/jensen-nenciu2006b/blocks/prose-page-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 5",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/page-005.md",
+      "narrative": null,
+      "content": "THE FERMI GOLDEN RULE\n5\nthresholds are not universal; e.g. in the Schr¨odinger case the type of expansion\ndepends on dimension and on the threshold spectral properties of the Hamiltonian.\nThe asymptotic expansion in the assumption below (see [10, Section 3]) is modeled\nafter Schr¨odinger and Dirac operators in odd dimensions.\nAssumption 2.\n(A1) There exists a > 0, such that (−a, 0) ⊂ρ(H) and [0, a] ⊂\nσess(H).\n(A2) Assume that zero is a non-degenerate eigenvalue of H: HΨ0 = 0, with\n∥Ψ0∥= 1, and there are no other eigenvalues in [0, a]. Let P0 = |Ψ0⟩⟨Ψ0|\nbe the orthogonal projection onto the one",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/jensen-nenciu2006b/blocks/prose-page-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 6",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/page-006.md",
+      "narrative": null,
+      "content": "6\nARNE JENSEN AND GHEORGHE NENCIU\nTheorem 3 ([10, Theorem 3.7]). Suppose (A1)–(A5) in Assumption 2 hold true.\nThen for suﬃciently small ε > 0 we have\n|⟨Ψ0, e−itH(ε)Ψ0⟩−e−it(x0(ε)−iΓ(ε))| ≤Cεp(ν).\n(2.18)\nHere p(ν) = min{2, (2 + ν)/2}, and\nΓ(ε) = −iν−1gνbν/2ε2+ν/2(1 + O(ε)),\n(2.19)\nx0(ε) = bε(1 + O(ε)).\n(2.20)\nWe send the reader to [10] for application of the above theorem to odd dimen-\nsional Schr¨odinger operators.\nNext we present two new results for degenerate embedded eigenvalues. The\nﬁrst one concerns eigenvalues embedded in the continuum. The error estimate in\nthe following result is optim",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/jensen-nenciu2006b/blocks/prose-page-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 7",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/page-007.md",
+      "narrative": null,
+      "content": "THE FERMI GOLDEN RULE\n7\ncase at threshold. However even in this case one can obtain partial results under\nadditional conditions on the spectrum of P0WP0. Suppose that P0WP0 (as an\noperator in P0H) has a non-degenerate eigenvalue b1 with eigenfunction Ψ1,\nσ(P0WP0) = {b1} ∪σ2,\ndist(b1, σ2) = d > 0\n(2.26)\nand consider ⟨Ψ1, e−itH(ε)Ψ1⟩.\nThe idea is to reduce the problem to the non-\ndegenerate case already studied. For, write F(z, ε) (see (1.11)) as\nF(z, ε) = E0P0 + εP0WP0 −ε2S(z, ε) −zP0,\n(2.27)\nand apply once again the SLFG formula to obtain\n⟨Ψ1, (H(ε) −z)−1Ψ1⟩=\n1\nF1(z, ε)\n=\n\u0002\nE0 −z + ε⟨Ψ1, WΨ1⟩−",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/jensen-nenciu2006b/blocks/prose-page-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 8",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/page-008.md",
+      "narrative": null,
+      "content": "8\nARNE JENSEN AND GHEORGHE NENCIU\nWe use the following factorization of W. To simplify the notation below we\nintroduce the weight function\nργ = ⟨·⟩−γ/2.\n(2.33)\nLet\nB =\n\u0014ρ−γ\n0\n0\n1\n\u0015\n,\n(2.34)\nand\nC = BWB = |C|1/2D|C|1/2,\n(2.35)\nwhere D is deﬁned to be the identity on Ker C, such that D is self-adjoint with\nD2 = I. The operator C is bounded and self-adjoint, and we take\nA = |C|1/2B−1,\n(2.36)\ni.e.\nW = B−1|C|1/2D|C|1/2B−1.\n(2.37)\nAbout −∆+ V we suppose that it has a non-degenerate threshold eigenvalue\n(−∆+ V )Ψ0 = 0,\n∥Ψ0∥= 1.\n(2.38)\nas well as a threshold resonance with canonical resonance function",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/jensen-nenciu2006b/blocks/prose-page-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 9",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "../sections/page-009.md",
+      "narrative": null,
+      "content": "THE FERMI GOLDEN RULE\n9\nUnder the above conditions the following holds true. Note that we do not need\nany condition on b except that it is real. This is in contrast to the case considered\nin [10], see also (2.7).\nTheorem 5. For suﬃciently small ε > 0 we have the following results:\n(i) For t > 0 we have\n|⟨Ψ+, e−itH(ε)Ψ+⟩−e−it(x+(ε)−iΓ(ε))| ≤Cε1/2.\n(2.45)\nHere\nΓ(ε) = g−1\nλ1/2\n+\nε3/2,\n(2.46)\nx+(ε) = ελ+,\n(2.47)\nwith\ng−1 = |⟨Ψ+, W ˜Ψ0⟩|2\n12π\n|X|2 + |⟨Ψ+, W ˜Ψc⟩|2,\n(2.48)\nwhere\nXj =\nZ\nR3 Ψ0(x)V (x)xjdx,\nj = 1, 2, 3.\n(2.49)\n(ii) We have\n|⟨Ψ−, e−itH(ε)Ψ−⟩−e−itx−(ε)| ≤Cε1/2,\n(2.50)\nwhere\nx−(ε) = x−(ε)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/jensen-nenciu2006b/blocks/prose-page-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 10",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/page-010.md",
+      "narrative": null,
+      "content": "10\nARNE JENSEN AND GHEORGHE NENCIU\n3.1. Proof of Theorem 4. From (1.11) and the smoothness assumption on G(z)\nit follows that S(z, ε) has an extension as a C2 function to the closure Da(E0).\nWith a slight abuse of notation we write S(x, ε) instead of S(x + i0, ε) for x ∈\n(E0 −a, E0 + a). We write out the Taylor expansion with remainder as follows\nS(x, ε) = S(E0, ε) + S′(E0, ε)(x −E0) + 1\n2S′′(˜x, ε)(x −E0)2.\n(3.1)\nCondition (2.21) implies, perhaps with a smaller a, that we have\nIm S(x, ε) ≥γ\n2P0,\nx ∈(E0 −a, E0 + a).\n(3.2)\nThis estimate implies that\n−Im F(x, ε) ≥γ\n2ε2P0.\n(3.3)\nWe also note that",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/jensen-nenciu2006b/blocks/prose-page-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 11",
+      "pageStart": 11,
+      "pageEnd": 11,
+      "target": "../sections/page-011.md",
+      "narrative": null,
+      "content": "THE FERMI GOLDEN RULE\n11\nProof. Note that F ′′(x, ε) = −ε2S′′(x, ε) = O(ε2). This result, and the deﬁnition\nof ˜L(x, ε), yield\n∥F(x, ε) −˜L(x, ε)∥≤Cε2|x −E0|2.\n(3.12)\nand thus\n∥˜L(x, ε)∥≥1\n2∥F(x, ε)∥.\n(3.13)\nUsing the estimate (3.5) we then get\nZ E0+a\nE0−a\n∥F(x, ε)−1 −˜L(x, ε)−1∥dx ≤C\nZ E0+a\nE0−a\nε2|x −E0|2\n[max{d(x, ε), ε2}]2 dx\n≤Cε2\nZ E0+a\nE0−a\n|x −E0|2\nd(x, ε)2 + ε4 dx.\n(3.14)\nIt remains to estimate the integral (3.14). Let ε be ﬁxed. We then introduce the\nnotation\nσ(E0P0 + εP0WP0) =\nn\n[\nj=1\n{xj},\nIj = {x ∈(E0 −a, E0 + a) | d(x, ε) = |x −xj|},\nwhere the xj are the n ≤N distinct eigenvalues.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/jensen-nenciu2006b/blocks/prose-page-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 12",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/page-012.md",
+      "narrative": null,
+      "content": "12\nARNE JENSEN AND GHEORGHE NENCIU\nIt follows that (˜L(x, ε)∗)−1 has an analytic continuation across the real axis into\nthe lower half plane, denoted by ˜L−(x, ε)−1. The meromorphic continuation of\n˜L(x, ε)−1 into the lower half plane is denoted by ˜L+(x, ε)−1. Due to (3.17) the\npoles of this continuation lie in an ε-neighborhood of E0.\nWe now connect the points −a and a by a semi-circle in the lower half plane,\ndenoted by C. The positively oriented closed contour consisting of this semi-circle\nand the interval [−a, a] is denoted by Γ. This allows us to deform the integration\ncontour in (3.15)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/jensen-nenciu2006b/blocks/prose-page-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 13",
+      "pageStart": 13,
+      "pageEnd": 13,
+      "target": "../sections/page-013.md",
+      "narrative": null,
+      "content": "THE FERMI GOLDEN RULE\n13\n3.2. Proof of Theorem 5. We choose I+,ε = [ε λ+\n2 , 3ε λ+\n2 ] and I−,ε = [3ε λ−\n2 , ε λ−\n2 ],\nrespectively. Applying twice the SLFG formula (see the argument leading to (2.28)\nabove) one obtains\n⟨Ψ±, e−itH(ε)g±,ε(H(ε))Ψ±⟩= lim\nη→0\n1\nπ\nZ\nI±,ε\ndx e−itx Im F±(x + iη, ε)−1.\n(3.21)\nwhere (see (2.28), (1.11) and take into account that Q0WQ0 = 0 giving S(z, ε) =\nP0A∗DG(z)DAP0):\nF±(z, ε) = −z + ε⟨Ψ±, WΨ±⟩−ε2⟨Ψ±, A∗DG(z)DAΨ±⟩\n−ε4⟨Ψ±, A∗DG(z)DAΨ∓⟩\n×\n\u0000−z + ε⟨Ψ∓, WΨ∓⟩−ε2⟨Ψ∓, A∗DG(z)DAΨ∓⟩\n\u0001−1\n× ⟨Ψ∓, A∗DG(z)DAΨ±⟩.\n(3.22)\nConsider ﬁrst ⟨Ψ+, e−itH(ε)g+,ε(H(ε))Ψ+⟩. Notice that on the s",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/jensen-nenciu2006b/blocks/prose-page-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 14",
+      "pageStart": 14,
+      "pageEnd": 14,
+      "target": "../sections/page-014.md",
+      "narrative": null,
+      "content": "14\nARNE JENSEN AND GHEORGHE NENCIU\nAcknowledgments\nSome of the results in this paper were presented by AJ at the 6th Operator\nAlgebras International Conference, Operator Algebras and Mathematical Physics,\nheld in Bucharest, Romania, in August 2005. G. Nenciu was partially supported\nby Aalborg University. Both this support, and the hospitality of the Department\nof Mathematical Sciences, Aalborg University, are gratefully acknowledged. G.\nNenciu was supported in part by CNCSIS under Grant 905-13A/2005. A. Jensen\nwas partially supported by the grant Mathematical Physics and Partial Diﬀerential\nEq",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

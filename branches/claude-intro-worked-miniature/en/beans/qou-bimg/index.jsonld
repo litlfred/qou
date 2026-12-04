@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bimg",
+  "dcterms:title": "Dense triton Magnus probe is 87x slower than the sparse route that already reproduces it",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-13T09:03:15Z",
+  "dcterms:modified": "2026-12-03T13:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bimg--dense-triton-magnus-probe-is-87x-slower-than-the-s.md"
+  },
+  "dcterms:description": "## Measured 2026-09-13, both on H₉, same word, same q₀\n\n    triton_magnus_omega2_sign_probe.py            30/30 partitions   ~40 min\n    he4_magnus_omega2_sign_sparse_probe.py --gate 30/30 partitions   27.5 s\n\n**~87×.** And they agree to **rel diff 9.08e-60** — the gate exists precisely to\ncheck the sparse route against the committed dense datum, so this is not a\nproposal to trust new code: the sparse path is already the corpus's own\ncorrectness reference for this number, and it is the faster one.\n\n## Why it matters more than a wall-clock figure\n\nThe dense probe's resume cache **stamps on a hash of the whole source file**\n(deliberately — `qou-z3q9`, after a patched run served 14/30 rows computed by\nthe unpatched code). Correct, but it means **any** edit to that probe, a\ncomment included, costs a full 30/30 recompute. During `qou-q2q7` that turned\ntwo rounds of docstring corrections into ~80 minutes of pure recompute. The\ncost is not the run, it is the tax on every future edit.\n\n`qou-4383` independently found `atomic_tr_m_helium4.py` and\n`binding_combiner_markov_peel_fallback.py` over 1200 s, and `qou-za3q` recorded\nthat \"the sparse probe was already ahead of the dense ones\". This is the same\npattern with the replacement already written and gated.\n\n## What the work is\n\nNot a rewrite. `he4_magnus_omega2_sign_sparse_probe.pairing_for_word(gens, n)`\nis already n-generic — the gate calls it with `n = 9`. The task is to have the\ndense probes' aggregation call it, keep every existing witness field\n(`P_total`, `P_total_wenzl`, `per_partition[]`, both sign-vs-A arms), and prove\nbyte-equality of the results against the committed witnesses before swapping.\n\n## Cheap first, if the swap looks risky\n\nThe germ/Ω₂ build could keep its own stamp while the **per-partition rows** key\non `(λ, q, word)` only — then a docstring edit stops invalidating 30 partitions\nof arithmetic that did not change. Narrower than the file hash and still\nimmune to the `qou-z3q9` failure, since the row key names everything the row\ndepends on.\n\n## Do not\n\nWiden the cache stamp back to `(q, n)`. That is the exact PRESENT-vs-CURRENT\ndefect `qou-z3q9` closed, and it made an \"is the output identical?\" check\ncircular.\n\nParents / siblings: `qou-4383` (slow producers), `qou-za3q` (which recorded the\nsparse advantage), `qou-q2q7` (where the tax was paid), `qou-z3q9` (the stamp).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8396, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-09-13: \"docs(qou-q2q7,qou-za3q,qou-bimg): close the naming half, tick three sibling-done items, open the perf bean\"). The work may be partly or fully done. Read the bean before you close it.\n\n\n## 2026-12-03 — checked whether the \"closing word\" commit finished it (session_0151ZZJy1AVkFZ7kVUxgipSw)\n\nIt did not. On main `7d3442341`, `computations/deltalambda/triton_magnus_omega2_sign_probe.py` never calls `pairing_for_word`; it carries a far-commutativity shortcut ported from the sparse probe (line 278) but still aggregates densely. The 2026-09-13 commit closed the naming half only. Not done here: verifying the swap needs one ~40 min dense run plus a field-by-field witness comparison. Stays `todo`."
+}

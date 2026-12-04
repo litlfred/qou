@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7fi2",
+  "dcterms:title": "U3: Crow-instability dispersion relation — content block + probe [qou-ohaz]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-14T19:29:47Z",
+  "dcterms:modified": "2026-11-28T21:10:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7fi2--u3-crow-instability-dispersion-relation-content-bl.md"
+  },
+  "dcterms:description": "## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10103 (`5c8a37a40e6d87b505cc42a5d7ea3c1b3d94431d`)."
+}

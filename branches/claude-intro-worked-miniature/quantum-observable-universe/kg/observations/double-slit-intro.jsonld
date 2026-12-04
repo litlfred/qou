@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sec-double-slit-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:double-slit-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-knot-basis-color-content"
+  ],
+  "cites": [
+    "references/bach2013"
+  ],
+  "text": "double-slit-intro.md",
+  "meta": {
+    "position": "opening"
+  },
+  "provenance": "authored"
+}

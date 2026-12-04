@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0ueg",
+  "dcterms:title": "NS attack vectors: topological/geometric obstructions for unforced NS, mapped to QOU",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-12T20:50:47Z",
+  "dcterms:modified": "2026-11-21T12:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vo9t/",
+    "dcterms:identifier": "qou-vo9t",
+    "dcterms:title": "Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0ueg--ns-attack-vectors-topologicalgeometric-obstruction.md"
+  },
+  "dcterms:description": "Owner (2026-10-12): for UNFORCED 3D NS, can the QOU framework be reformulated to give a topological or geometric obstruction to regularity, or support for it? What are the open attack vectors, and what hints are in the literature?\n\nResearch survey only; no content edits. Mapping literature criteria (Constantin–Fefferman vorticity-direction, BKM, helicity/linking, reconnection, Tao averaged-NS barrier, Hou/Chen–Hou Euler blowup, Elgindi, Enciso–Peralta-Salas knotted structures, Etnyre–Ghrist contact/Beltrami) onto corpus objects.\n\n## 2026-10-12 — survey landed (`docs/audits/2026-10-12-ns-attack-vectors-unforced.md`)\n\nThe survey covers 25 literature handles. Thirteen of them were verified this session against bibliographic or abstract records. The library holds no NS-regularity source.\n\n**Verdict.** No topological obstruction is available from the domain: $\\mathbb R^3$ is contractible and $T\\mathbb T^3$ is trivial, so this is a scope-(b) exclusion. Vortex-line topology change does not obstruct NS either. Enciso–Lucà–Peralta-Salas (Adv. Math. 2017) construct smooth NS reconnection, so \"topology change ⇒ singularity\" holds for Euler only. The sharpest geometric theorem is Constantin–Fefferman 1993 with Beirão da Veiga–Berselli 2002 (½-Hölder vorticity direction ⇒ regular), and it runs **against** branch (A) of `levi-degeneracy-conjecture`. Tao's 2016 averaged-NS barrier makes the three obstructions in `regularity-breakdown` uninformative in both directions.\n\n**Ranked vectors.**\n- **V1:** recast the Levi chain on the vorticity plane field $\\omega^\\perp$. This gives a correctly signed necessary condition for blow-up.\n- **V2:** a Hecke/Jones invariant of KAM vortex tubes. It is frozen by smooth Euler and broken smoothly by NS, so it yields an Euler/inviscid-limit criterion.\n- **V3:** helicity/Beltrami depletion. It is heuristic and points toward regularity.\n- **V4:** Tao/CMPP universality. It is heuristic, and no construction exists.\n\nV1 and V2 both need a framework change: flow-dependent fields on $\\mathbb R^3$ or $\\mathbb T^3$ instead of a fixed $\\ker\\varTheta$.\n\nTwo owner decisions are framed in audit §4: Q1, re-scope the Levi chain; Q2, scope the vortex-topology claims to Euler. In both the default is that nothing changes.\n\n**Still open:**\n- whether Tao's averaged nonlinearity preserves Kelvin circulation or helicity;\n- whether a Lamb-vector regularity criterion exists;\n- `corpus_search` was down, so the corpus negatives above are lexical only.\n\n\n**2026-11-20T08:32:31Z — owner-approved status change (coordinator session_01VQDpPdnjTBLBcPi6D5gj61, PR #8542 batch B):** in-progress → todo. Stale claim (session ended); work not finished — see docs/coordination/2026-11-20-dangling-claims-proposal.md.\n\n## 2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)\n\nSuperseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.\nSurvey complete (2026-10-12). Of its two open sub-questions, the vortex-topology one advanced: Markov I invariance of component linking is now proved (see qou-p6tm, branch claude/vortex-markov-i-2026-11-21). Tao-averaged circulation/helicity and a Lamb-vector criterion remain open."
+}

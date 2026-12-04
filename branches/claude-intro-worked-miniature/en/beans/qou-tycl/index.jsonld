@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tycl",
+  "dcterms:title": "Inspect electron arc content against external PDF and current QOU claims",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T21:37:40Z",
+  "dcterms:modified": "2026-08-04T22:13:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nsyh/",
+    "dcterms:identifier": "qou-nsyh",
+    "dcterms:title": "Session: electron arc drain on copilot/eight-fold"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tycl--inspect-electron-arc-content-against-external-pdf.md"
+  },
+  "dcterms:description": ""
+}

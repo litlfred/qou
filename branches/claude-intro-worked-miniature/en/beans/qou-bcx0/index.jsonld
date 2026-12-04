@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bcx0",
+  "dcterms:title": "Vol(4_1) Lambda-vs-Cl2 slip: drain 14 sites + AGENTS.md guard",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T02:19:48Z",
+  "dcterms:modified": "2026-08-10T02:20:07Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-koce/",
+    "dcterms:identifier": "qou-koce",
+    "dcterms:title": "Session: agent-4886 completion — Vol(4_1)/Lambda-Cl2 slip, Langlands wiring, base-ring swarm round 2, #4886 merge prep"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bcx0--vol4-1-lambda-vs-cl2-slip-drain-14-sites-agentsmd.md"
+  },
+  "dcterms:description": ""
+}

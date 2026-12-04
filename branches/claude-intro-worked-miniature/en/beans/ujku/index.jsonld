@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "ujku",
+  "dcterms:title": "Formalize-first: derive-or-refute 10A-5 exponent from W_free vs W_atom crossing/jet bookkeeping",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-02T14:03:55Z",
+  "dcterms:modified": "2026-07-02T14:17:42Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ujku--formalize-first-derive-or-refute-10a-5-exponent-fr.md"
+  },
+  "dcterms:description": ""
+}

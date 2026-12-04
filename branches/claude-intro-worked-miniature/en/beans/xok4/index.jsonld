@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "xok4",
+  "dcterms:title": "Post-#3193 merge: build ChSn WedderburnDecomp exemplar instance from Artin-Wedderburn (L-1/L-2 shadow)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-02T12:20:55Z",
+  "dcterms:modified": "2026-07-02T12:20:55Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/xok4--post-3193-merge-build-chsn-wedderburndecomp-exempl.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-89f9",
+  "dcterms:title": "Session: alien-calculus ↔ Habiro connection deep-dives + overclaim cleanup",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T17:07:44Z",
+  "dcterms:modified": "2026-08-03T15:15:46Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-89f9--session-alien-calculus-habiro-connection-deep-dive.md"
+  },
+  "dcterms:description": "Scrapped: stale session milestone from dead session (bean-hygiene-drain 2026-08-03)"
+}

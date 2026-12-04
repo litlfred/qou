@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o2n6",
+  "dcterms:title": "Is the Door-v residual full (-1)^n alternation? Scope of twoOp_residual_kills_residue against conj:c1-ggm-bar-parity-faces",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-09-03T11:48:16Z",
+  "dcterms:modified": "2026-09-04T03:34:18Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o2n6--is-the-door-v-residual-full-1n-alternation-scope-o.md"
+  },
+  "dcterms:description": "RESULT (2026-09-03, PR #6523). Answer: NO. Measured + proved:\n- The corpus residual (conj:c1-ggm-bar-parity-faces) is the asymptotic sign\n  alternation of the GGM growing solution, module-level. The #6498 hypothesis\n  (alternation at EVERY level) is UNSATISFIABLE for the GGM recurrence at any\n  q < 2: `ggm_full_alternation_impossible_of_lt_two` (fails at m = 0).\n- The block's own reason (\"no sign change occurs while 2 - q^{m+1} > 0\") is\n  FALSE as written: the recurrence is oscillatory there (2-3 sign changes in\n  m <= 5 at q0, six initial data). Corrected in place with the sharp statement:\n  no two consecutive flips while c > 0 (`ggm_solution_no_double_flip`).\n- Exclusivity survives level by level: alternation from n0 kills residues from\n  n0+2 on, no seed hypothesis (`twoOp_residual_from_level_kills_residue_beyond`).\n  At q0: window m <= 5, persistent alternation from m = 11..14 (initial-data\n  dependent). Residue and residual COEXIST at jet levels 2..7 at least.\n- Consequence: #6498's 'non-derivative component needed for sums' holds only\n  above the window; at low body orders a derivative-only mixed-shift D_q is not\n  excluded. Odd shift still required everywhere.\nOpen: jet level n = GGM index m is the conjecture's identification (not\nchecked); scalar-sign residual vs eigenfunction hypothesis is a modelling gap.\n\nCLOSED 2026-09-04: merged in #6523 (ed4bf7a4ff). Follow-up: qou-33hb (derivative-only D_q vs the C1 kernel)."
+}

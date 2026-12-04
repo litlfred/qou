@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5mrn",
+  "dcterms:title": "Infra: prove Mathlib proof_wanted IsSemisimpleRing (Matrix n n K) over a DivisionRing — column-module simplicity route; unlocks Prop-level H2/H3 semisimplicity",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T12:56:22Z",
+  "dcterms:modified": "2026-10-04T15:13:07Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5mrn--infra-prove-mathlib-proof-wanted-issemisimplering.md"
+  },
+  "dcterms:description": "## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] MathlibExt.MatrixSemisimple.instIsSemisimpleRing_matrix used by HeckeSemisimpleGeneral (header) | previously stalled; last update 2026-07-19"
+}
