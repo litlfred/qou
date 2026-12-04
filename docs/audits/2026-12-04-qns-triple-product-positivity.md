@@ -42,9 +42,12 @@ that hypothesis.
 
    Even so, only the sign of `T·a_k a_m a_n` has meaning for the dynamics. Flipping the
    sign of a basis vector flips both `T` and the amplitude.
-2. **Askey's criterion does not apply.** In the `ζ`-monic recurrence the diagonal
-   coefficients are `α_n < 0` (for example `α_0 ≈ −0.46` at `q = 3/2`). In `x = −ζ` they
-   are positive but decreasing. So the cheap recurrence route is closed.
+2. **Askey's criterion does not apply.** *(Corrected 2026-12-04.)* Shifting the variable
+   leaves the linearisation coefficients unchanged, so the sign of the diagonal
+   coefficients `α_n` is irrelevant. In the `ζ`-monic recurrence the `α_n` do increase.
+   The criterion fails because the off-diagonal coefficients `β_n` decrease
+   (`≈ 0.058, 0.020, 0.006, …` at `q = 3/2`). The earlier text blamed `α_n < 0`, which
+   was wrong.
 3. **The blocking lemma** is non-negative linearisation of the `ζ`-monic little
    q-Legendre polynomials under the Haar state:
    `p_m p_n = Σ_k c_{mn}^k p_k` with `c_{mn}^k ≥ 0`, equivalently `h(p_k p_m p_n) ≥ 0`.
@@ -55,5 +58,8 @@ that hypothesis.
 
 ## Not established
 
-* `h(p_k p_m p_n) ≥ 0`. The check above is evidence, not a proof, and it enters no proof.
+* ~~`h(p_k p_m p_n) ≥ 0`~~. **Now proved:** `haar_triple_nonneg` (PR #11418, stacked on
+  #11393), by a Lagrange square on the weight-zero chain `F^i p_m · E^i p_n`. That route
+  avoids the full q-Clebsch–Gordan decomposition. The check above remains only as
+  evidence.
 * Any route to Part A that avoids this lemma.
