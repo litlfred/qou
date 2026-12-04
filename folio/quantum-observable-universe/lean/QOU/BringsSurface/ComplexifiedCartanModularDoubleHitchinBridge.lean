@@ -219,9 +219,9 @@ section BringUnitTangentAndTriangleNoGo
 
 /-- Combinatorial Euler characteristic `(V : ℤ) - E + F` of the Bring regular map `(σ, α)`. -/
 def bringMapEulerChar : ℤ :=
-  (QOU.RiemannSurface.CombinatorialMapEuler.numCycles QOU.BringsSurface.BringMapChain.σ : ℤ) -
-    QOU.RiemannSurface.CombinatorialMapEuler.numCycles QOU.BringsSurface.BringMapChain.α +
-    QOU.RiemannSurface.CombinatorialMapEuler.numCycles
+  (CombinatorialMapEuler.numCycles QOU.BringsSurface.BringMapChain.σ : ℤ) -
+    CombinatorialMapEuler.numCycles QOU.BringsSurface.BringMapChain.α +
+    CombinatorialMapEuler.numCycles
       (QOU.BringsSurface.BringMapChain.σ * QOU.BringsSurface.BringMapChain.α)
 
 /-- Abelianized first homology model `H₁(T¹B; ℤ) ≅ ℤ⁸ ⊕ ℤ/6ℤ` of the unit tangent bundle of

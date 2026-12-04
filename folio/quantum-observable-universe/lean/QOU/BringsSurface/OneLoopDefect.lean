@@ -20,7 +20,7 @@ strand once in increasing order factors exactly, by the Markov rule alone.
 
 namespace QOU.Brings.OneLoop
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
 theorem loop_trace (τ : A →ₗ[K] K) (s₀ s₁ : A) (h z : K)
     (hcyc : ∀ x y : A, τ (x * y) = τ (y * x))
@@ -38,10 +38,10 @@ theorem loop_defect (τ : A →ₗ[K] K) (s₀ s₁ : A) (h z : K)
     τ (s₀ * s₁ * s₀) - τ s₀ * τ s₁ * τ s₀ = z * (1 + h * z - z ^ 2) := by
   rw [loop_trace τ s₀ s₁ h z hcyc hone h0 hrel hmark, h0, h1]; ring
 
-theorem defect_zero_iff (q z : K) (hq : q ≠ 0) :
-    1 + (q - q⁻¹) * z - z ^ 2 = 0 ↔ z = q ∨ z = -q⁻¹ := by
-  have e : 1 + (q - q⁻¹) * z - z ^ 2 = -((z - q) * (z + q⁻¹)) := by
-    field_simp; ring
+theorem defect_zero_iff [IsDomain K] (q : Kˣ) (z : K) :
+    1 + ((q : K) - ↑q⁻¹) * z - z ^ 2 = 0 ↔ z = q ∨ z = -↑q⁻¹ := by
+  have e : 1 + ((q : K) - ↑q⁻¹) * z - z ^ 2 = -((z - q) * (z + ↑q⁻¹)) := by
+    linear_combination (-1 : K) * Units.mul_inv q
   rw [e, neg_eq_zero, mul_eq_zero, sub_eq_zero, add_eq_zero_iff_eq_neg]
 
 end QOU.Brings.OneLoop

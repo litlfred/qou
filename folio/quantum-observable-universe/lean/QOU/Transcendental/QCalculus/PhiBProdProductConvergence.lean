@@ -1,5 +1,5 @@
 import QOU.Transcendental.QCalculus.LocalUniformLimitEntire
-import QCalculus.PhiBProdMeromorphic
+import QOU.Transcendental.QCalculus.PhiBProdMeromorphic
 import QOU.Transcendental.QCalculus.PhiBProd
 import Mathlib.Analysis.NormedSpace.MultipliableUniformlyOn
 

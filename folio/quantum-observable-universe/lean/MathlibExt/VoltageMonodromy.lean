@@ -34,7 +34,7 @@ set_option autoImplicit false
 
 namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
+open Equiv VoltageLift CombinatorialMapQuotient
 
 variable {G E : Type*} [Group G]
 

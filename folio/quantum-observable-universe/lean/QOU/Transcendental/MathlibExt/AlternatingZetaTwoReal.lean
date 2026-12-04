@@ -1,5 +1,5 @@
 import Mathlib.NumberTheory.ZetaValues
-import MathlibExt.AlternatingZetaTwo
+import QOU.Transcendental.MathlibExt.AlternatingZetaTwo
 
 /-!
 # The alternating `ζ(2)` — a Mathlib gap, and the Landen base value

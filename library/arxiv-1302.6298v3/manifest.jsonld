@@ -1,0 +1,83 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1302.6298v3",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-1302.6298v3",
+  "contains": [
+    "library/arxiv-1302.6298v3/sections/sec-front-matter",
+    "library/arxiv-1302.6298v3/sections/sec-000",
+    "library/arxiv-1302.6298v3/sections/sec-001",
+    "library/arxiv-1302.6298v3/sections/sec-002",
+    "library/arxiv-1302.6298v3/sections/sec-003",
+    "library/arxiv-1302.6298v3/sections/sec-004",
+    "library/arxiv-1302.6298v3/sections/sec-005",
+    "library/arxiv-1302.6298v3/sections/sec-006",
+    "library/arxiv-1302.6298v3/sections/sec-007",
+    "library/arxiv-1302.6298v3/sections/sec-008",
+    "library/arxiv-1302.6298v3/sections/sec-009",
+    "library/arxiv-1302.6298v3/sections/sec-010",
+    "library/arxiv-1302.6298v3/sections/sec-011",
+    "library/arxiv-1302.6298v3/sections/sec-012",
+    "library/arxiv-1302.6298v3/sections/sec-013",
+    "library/arxiv-1302.6298v3/sections/sec-014",
+    "library/arxiv-1302.6298v3/sections/sec-015",
+    "library/arxiv-1302.6298v3/sections/sec-016",
+    "library/arxiv-1302.6298v3/sections/sec-017",
+    "library/arxiv-1302.6298v3/sections/sec-018",
+    "library/arxiv-1302.6298v3/sections/sec-019",
+    "library/arxiv-1302.6298v3/sections/sec-020",
+    "library/arxiv-1302.6298v3/sections/sec-021",
+    "library/arxiv-1302.6298v3/sections/sec-022",
+    "library/arxiv-1302.6298v3/sections/sec-023"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "A Common Structure in PBW Bases of the Nilpotent Subalgebra of Uq(g) and Quantized Algebra of Functions ⋆ — For a finite-dimensional simple Lie algebra g, let U + q (g) be the positive part of the\n\n**A Common Structure in PBW Bases of the Nilpotent Subalgebra of Uq(g) and Quantized Algebra of Functions ⋆**\n\n*Atsuo KUNIBA †, Masato OKADO ‡ and Yasuhiko YAMADA §*\n\n23 pp, 25 sections.\n\n**Abstract.** For a finite-dimensional simple Lie algebra g, let U + q (g) be the positive part of the quantized universal enveloping algebra, andAq(g) be the quantized algebra of functions. We show that the transition matrix of the PBW bases ofU + q (g) coincides with the intertwiner between the irreducible Aq(g)-modules labeled by two different reduced expressions of the longest element of the Weyl group of g. This generalizes the earlier result by Sergeev on A2 related to the tetrahedron equation and endows a new representation theoretical interpretation with the recent solution to the 3D reflection equation for C2. Our proof is based on a realization of U + q (g) in a quotient ring of Aq(g).\n\n**Outline.** Front matter; 1 Introduction; 2.1 Definition; 2 Quantized enveloping algebra Uq(g); 2.2 PBW basis; 3 Quantized algebra of functions Aq(g); 3.1 Definition; 3.2 Right quotient ring Aq(g)S; 3.3 Realization by generators and relations; 3.3.2 Cn case; 3.3.3 G2 case; 4 Representations of Aq(g); 4.1 General remarks; 4.2 A2 case; 4.3 C2 case; 4.4 G2 case; 5 Main theorem; 5.1 Definitions of AB and AB\n\n**Extracted claims (proposals, not verified).**\n- Theorem 1: As a Uq(g)-bimoduleAq(g) is isomorphic to ⨁\n- Theorem 2: The right quotient ring RS exists, if and only if (Ore)\n- Theorem 3: The right quotient ring Aq(g)S exists.\n- Theorem 4: (1) For each vertex i of the Dynkin diagram of g, Aq(g) has an irreducible representation πi\n- Theorem 6: In Aq(g)S the following relation holds for any i, j (i⁄=j):\n- Proposition 1: Let ϕλµ be an element of Aq(g) such that kiϕλµ =",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-12-04"
+    }
+  ],
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "searched": [
+      {
+        "where": "https://export.arxiv.org (abs page / OAI record)",
+        "result": "not reachable from the agent container (proxy refused export.arxiv.org, HTTP 403, 2026-12-04)",
+        "on": "2026-12-04"
+      }
+    ],
+    "note": "Licence not established. PDF not committed: it stays in litlfred/qou-private uploads/ (commit d98adc5f6db9, owner upload 2026-12-04; owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\").",
+    "written_by": "library intake thread 'Ingest the 13 uploaded papers into qou' (2026-12-04)"
+  },
+  "meta": {
+    "doc_id": "arxiv-1302.6298v3",
+    "title_source": "slug",
+    "source_file": "arxiv-1302.6298v3.pdf",
+    "source_sha256": "ea50f3161eece08cfa27656697cc1bd0e576b9da9ff85b4f189469bdb399d347",
+    "pages": 23,
+    "arxiv": {
+      "id": "1302.6298",
+      "version": "3",
+      "primary_class": "math.QA",
+      "stamp_date": "19 Jul 2013"
+    },
+    "doi": "10.3842/SIGMA.2013.049",
+    "document_class": "math",
+    "extractor_validated": true,
+    "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean"
+  }
+}

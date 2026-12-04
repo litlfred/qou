@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-1411.7824v1/blocks/prop-sec-022-04",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "kind": "proposition",
+  "title": "[T1]",
+  "pageStart": 16,
+  "pageEnd": 18,
+  "text": "prop-sec-022-04.md",
+  "derivedFrom": "library/arxiv-1411.7824v1/sections/sec-022",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1411.7824v1",
+  "provenance": "ingested",
+  "meta": {
+    "source_number": "5.1.5",
+    "source_kind": "proposition"
+  }
+}

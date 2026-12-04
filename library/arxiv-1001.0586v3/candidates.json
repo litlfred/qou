@@ -1,0 +1,146 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-1001.0586v3",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "d04fd8d4f8c696aecc3a6e608c4f91bab6fc1cff48c36ff03a5ce843b1af4f02",
+  "file": "arxiv-1001.0586v3.pdf"
+ },
+ "provenance": {
+  "title": "Dense Crystalline Dimer Packings of Regular Tetrahedra Elizabeth R. Chen \u2217",
+  "authors": "Department of Mathematics, University of Michigan, Ann Arbor Michigan 48109, USA",
+  "arxiv": {
+   "id": "1001.0586",
+   "version": "3",
+   "primary_class": "cond-mat.stat-mech",
+   "stamp_date": "25 Jul 2010"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 7,
+  "by_kind": {
+   "lemma": 4,
+   "remark": 2,
+   "theorem": 1
+  },
+  "formalization_candidates": 5
+ },
+ "candidates": [
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "1",
+   "name": null,
+   "statement": "The space group of a double dimer con\ufb01guration acts transitively on the dimers.",
+   "section_file": "sections/sec-003-b-three-parameter-family.md",
+   "section_title": "B Three-parameter family",
+   "pages": "3-5",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof. The inversion x\u21a6\u2192d +a\u2212x maps positive dimers to negative dimers. Intersections can occur between three types of simplices forming the surface of a dimer: triangular faces, edges, and vertices. Given two simplices, we say the incidenc",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "2",
+   "name": null,
+   "statement": "Given the nine linear incidence conditions",
+   "section_file": "sections/sec-003-b-three-parameter-family.md",
+   "section_title": "B Three-parameter family",
+   "pages": "3-5",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof. The nine linear incidence conditions are su\ufb03cient for the statement that the dimer at the origin is not overlapping with the neighbors at d\u00b1a,d\u00b1b,d\u00b1c,d\u00b1 (a +b +c), and \u00b1(a +b). Note that L+ is invariant under inversion at the origin,",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "1",
+   "name": null,
+   "statement": "(i) The eight face-to-face incidence conditions are important for dense packings,",
+   "section_file": "sections/sec-003-b-three-parameter-family.md",
+   "section_title": "B Three-parameter family",
+   "pages": "3-5",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "3",
+   "name": null,
+   "statement": "Consider the restricted parameter space",
+   "section_file": "sections/sec-004-c-restricted-parameter-space.md",
+   "section_title": "C Restricted parameter space",
+   "pages": "5-7",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof. Since double dimer packings are transitive, it is su\ufb03cient to look for overlaps of +F2 only. We write a positive dimer as + F2 +naa +nbb +ncc and a negative dimer as d\u2212 F2 +naa +nbb +ncc. The \ufb01rst part of the proof shows that we only",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "4",
+   "name": null,
+   "statement": "The collectionP\u2032\u2032 contains exactly two maximal density packings with density",
+   "section_file": "sections/sec-004-c-restricted-parameter-space.md",
+   "section_title": "C Restricted parameter space",
+   "pages": "5-7",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof. The unit cell volume as a function of the parameters \u27e8u,v,w\u27e9, V =|det[a +b,b +c,c +a]| = 9 25(117 + 60u2\u2212 80uv\u2212 80v2), (11) is a hyperbolic paraboloid with saddle point at u =v = 0. The parameters \u27e8u,v,w\u27e9 can be chosen such that V do",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1",
+   "name": null,
+   "statement": "There exists a double dimer packing of tetrahedra with packing density 4000",
+   "section_file": "sections/sec-005-d-a-dense-double-dimer-packing.md",
+   "section_title": "D A dense double dimer packing",
+   "pages": "7-7",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Proof. The double dimer packing at the optimal point \u27e8u+,v +,w +\u27e9 has density 4000 4671. It is speci\ufb01ed by the lattice vectors a = 3 320\u27e8290, 107,\u22127\u27e9, b = 3 320\u27e8\u221234, 277, 135\u27e9, c = 3 320\u27e894,\u221283, 247\u27e9, (15) and the o\ufb00set vector d = 1 320\u27e838,",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "2",
+   "name": null,
+   "statement": "(i) The lattice spanned by the vectors a,b, and c in Theorem 1 can be obtained",
+   "section_file": "sections/sec-005-d-a-dense-double-dimer-packing.md",
+   "section_title": "D A dense double dimer packing",
+   "pages": "7-7",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  }
+ ]
+}

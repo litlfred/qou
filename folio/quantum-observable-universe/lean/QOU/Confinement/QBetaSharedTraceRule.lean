@@ -104,7 +104,7 @@ end Ring
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 theorem qi_cube_le_q_cube (q qi : K) (hqi : q * qi = 1) (hq : 1 ≤ q) :
     qi ^ 3 ≤ q ^ 3 := by
