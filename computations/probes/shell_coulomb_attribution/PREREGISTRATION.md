@@ -388,3 +388,19 @@ Predictions:
 If P20 holds, the D12 shell energy improves the binding table once its smooth part is absorbed,
 Conditional on CrossingStrandBondRangeHypothesis and the C premise; wiring would still need an
 owner card, since production has no refitted liquid-drop part to absorb it.
+
+## Addendum 2026-12-04 19:35Z: D14, remove the double count (owner, verbatim: "fix")
+
+D13 showed the tetrahedral-layer fold already carries most of the shell binding, so the D12
+shell term on top counts it twice. The fix to test: the radial placement (the pre-2026-12-04
+production ordering, `build_fcc_shell_ordering(layers=False)`, which D1 found smooth with magic
+nuclei underbound) plus the D12a shell energy (range λ̄_π/2, production radius, corpus C, Kruppa).
+Everything else in B_pred is production (strong part from TetrahedralSimplicialEvaluator minus
+corpus Coulomb), as in `tetra_fold_magic/layer_vs_radial_compare.py`. Nothing is wired: the
+layer fold is an owner ruling, so any switch goes to an owner card.
+
+Predictions (before any run):
+- P22: detrended heavy-band (A > 40) RMS of radial + shell is below production's 12.68 MeV.
+- P23: mean |B_pred − B_AME|/B_AME over the measured set is no worse than production's.
+- P24: the magic-distance dip of radial + shell is smaller in size than production's
+  (Z: +3.9 MeV overbound; N: 2.0 MeV underbound).
