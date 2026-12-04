@@ -5,9 +5,11 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-04T08:55:31Z
-updated_at: 2026-12-04T09:11:08Z
+updated_at: 2026-12-04T09:14:42Z
 ---
 
 Survey /mnt/project-files/markov-integrability-lens/survey.md §R3. Gap qou-1j51: C1 needs [E,F] together with K^{⊗3} twist. Two-species exclusion with Markov-forced weights diag(1,q^2,q^4) carries both. Test: exact 3-site stationary u-minus-d current functional on V^3 vs eps_flavour(V^3) = -h tr V^3/[2]^3. Check Borodin-Bufetov color-position symmetry (arXiv:1905.04692) first; it may force zero. Tier: Conditional.
 
 2026-12-04 result (PR #11253): identity, Lean-proved: eps_n − eps_p = 2T3-weighted Bernoulli(rho_D) return amplitude (rho_D(1−rho_D)² = q⁻¹/[2]³, rho_D²(1−rho_D) = q/[2]³). The K-twist is the exclusion stationary law; C1 not closed ([E,F] still unexplained). Susceptibility and 2T3 flux are not multiples of eps: scope (a) negatives.
+
+2026-12-04 round 2 (PR #11253, probe D): full U_q functional Tr(K^3 Δ[E,F] M)/[2]^3 = −ε + (q³−q⁻³)[3]χ_(3)/[2]³ (Lean fullEF_eq_neg_eps_add_extreme). On nucleon weights [E,F] = isospin sign ±1, no q-dependence. Open C1 sentence sharpens to: why restrict to |T3| = 1/2.
