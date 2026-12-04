@@ -240,3 +240,16 @@ Observations.
 - Under (i) the electron/meson exclusion of §3 is answered too: the electron's strands sit on the
   graded lepton slot `[1]`, the meson's on quark slots `[0]`, so `L` separates them without reading
   the strand count.
+
+### 7a. Third-candidate search (standing pick "Search a third candidate"; 4₁ and T(2,8) stay open)
+
+`computations/probes/higgs_lk0_two_component_search.py` (exact `sympy`) enumerates every reduced
+three-strand word of length ≤ 7 whose closure has two components and `lk = 0`, and tests the Jones
+polynomial for the symmetry `A ↔ A⁻¹`, which every amphichiral link has. Controls: `4₁` symmetric
+(`A⁸ − A⁴ + 1 − A⁻⁴ + A⁻⁸`), Hopf `−A⁻² − A⁻¹⁰` (standard).
+
+Result: 13 distinct Jones classes. The only symmetric one is the **two-component unlink**
+(`σ₀σ₁σ₀⁻¹`). Every non-split class, including the Whitehead link `σ₀²σ₁⁻¹σ₀σ₁⁻¹`, is chiral. So
+**no non-trivial three-strand boson word with at most 7 crossings passes both tests**. A candidate
+needs four or more strands or eight or more crossings, or one of the two tests has to give.
+Neither `4₁` nor `T(2,8)` is dropped.
