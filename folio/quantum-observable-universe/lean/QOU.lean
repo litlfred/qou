@@ -731,6 +731,7 @@ import QOU.Confinement.AtomicityGroupRank
 import QOU.Confinement.AtomicityRankOneToSingleObject
 import QOU.Confinement.AtomicitySelfDualToSymplectic
 import QOU.Confinement.AtomicitySelfDualChain
+import QOU.Confinement.AtomicityLieChain
 import QOU.BraidsAndKnots.WignerSU4FromSpinIsospin
 import QOU.Confinement.WeakIsospinT3Grading
 import QOU.Core.Elaboration

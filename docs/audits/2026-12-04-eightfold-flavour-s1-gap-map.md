@@ -63,6 +63,8 @@ Tiers as in `docs/sm-eightfold-derivation-cheat-sheet.md` §2.
 | Gluon (3,1) octet from rank 2 + R-TL | #10814 | derived |
 | `dim V = 2` from `C(n,2) = 1` (T0) | `AtomicityFromSelfDuality.dim_two_of_choose_two_eq_one` | proved |
 | `sp₂ = sl₂` (T6 closeable core) | `AtomicitySelfDualToSymplectic.sp_fin_one_eq_sl` | proved |
+| Lie rank is a Lie-equivalence invariant (infinite field) | `AtomicityLieChain.rank_eq_of_lieEquiv` (new) | proved |
+| Every Lie subalgebra of `𝔰𝔭(2)` has rank ≤ 1 (T3 at the Lie level, no `rank Sp(2m) = m` hypothesis) | `AtomicityLieChain.rank_le_one_of_le_sl` (new) | proved |
 
 ### Conditional (named open premise)
 
@@ -71,6 +73,7 @@ Tiers as in `docs/sm-eightfold-derivation-cheat-sheet.md` §2.
 | Self-duality ⟹ jet-tower chain (T2) | `hEmbed`, `hRankSp` (hypotheses, no instance) | `AtomicitySelfDualChain.self_dual_gives_jetTowerChain` (new) |
 | Rank-1 ⟹ jet-tower chain | `RankOneImpliesSingleGenerator` (open class) | `AtomicityRankOneToSingleObject` |
 | Group rank = Lie rank | `RankGroupEqRankLie` (open class) | `AtomicityGroupRank` |
+| Self-duality ⟹ jet-tower chain, T3 removed | `SelfDualToSymplectic` (T6) and `RankGroupEqRankLie` (T4) only | `AtomicityLieChain.jetTowerChain_of_selfDual` (new) |
 | Every flavour-SU(3) result above | the axiom datum `W` | `FlavouredQuantumObservableUniverse` |
 
 ### Open
@@ -82,7 +85,7 @@ Tiers as in `docs/sm-eightfold-derivation-cheat-sheet.md` §2.
 | Time orientation `χ` of the Murphy mass operator (one bit; decides both signs, §5) | `qou-s9zb` | owner 2026-12-04: record both, adopt neither; derive `χ` |
 | GMO deviation ≈ 6 % | `qou-8pl2` | needs a derived second-order coefficient `ε`; currently none |
 | Strangeness / charm as knot charges | `qou-yw3v`, `qou-n6ls`, `qou-10zv`, `qou-wyy9` | blocked on a framework-native `W` |
-| `rank Sp(2m) = m`, connected reductive (T3, T4) | `qou-atsd-t3`, `qou-atsd-t4` | Mathlib maximal-torus theory (multi-session) |
+| Group rank = Lie rank, connected reductive (T4); Tannakian `𝔤 ≤ 𝔰𝔭(V)` (T6) | `qou-atsd-t4`, `qou-atsd-t6` | Mathlib maximal-torus theory (multi-session). T3 is no longer needed on the Lie route (`AtomicityLieChain`). |
 | Bring-surface flavour routes | `qou-8pl1`, `qou-9l0d`, `qou-ak28`, `qou-ys29`, `qou-vhv6`, `qou-uq5x` | research leads, no Lean target |
 | T-series: freeze-out, mass-chain certificate | `qou-db6w`, `qou-qhrw`, `qou-s16e` | outside S1's flavour scope; untouched |
 
