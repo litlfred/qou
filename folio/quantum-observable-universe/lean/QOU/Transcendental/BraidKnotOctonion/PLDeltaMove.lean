@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaIsotopy
+import QOU.Core.PL.PolygonIndex
 import Mathlib.Topology.Algebra.Order.Floor
 
 set_option autoImplicit false
@@ -37,6 +38,12 @@ of stage 2's first half, over any real normed space `E`:
 
 * The converse (ambient isotopy implies Δ-equivalence). The PL version of this file's result is
   `PLDeltaPoly.lean`.
+
+The polygon index facts (`next_ne_self`, `last_ne_zero`, `exists_prev_last`) now live in
+`QOU.Core.PL.PolygonIndex` over any ordered commutative ring (strangler bean `qou-tnz4`).
+
+Archimedean step: T3 exists_ambientIsotopy_of_delta (a Δ-move is realised by an ambient isotopy
+of the real space: the comparison of combinatorial Δ-equivalence with topological isotopy).
 -/
 
 namespace QOU.MathlibExt.PL
@@ -229,26 +236,6 @@ lemma apex_seg_ne_zero {a b c : E} (hab : a ≠ b) (hac : a ≠ c)
 namespace Polygon
 
 variable (P : Polygon ℝ E)
-
-lemma next_ne_self (i : Fin (P.n + 1)) : P.next i ≠ i := by
-  intro h
-  have h1 : (1 : Fin (P.n + 1)) = 0 := by
-    have : i + 1 = i := by simpa [next, finRotate_succ_apply] using h
-    simpa using this
-  rw [Fin.one_eq_zero_iff] at h1
-  have := P.two_le
-  omega
-
-lemma last_ne_zero : Fin.last P.n ≠ 0 := by
-  intro h
-  have := congrArg Fin.val h
-  simp only [Fin.val_last, Fin.val_zero] at this
-  have := P.two_le
-  omega
-
-/-- The vertex before `a = v n`. -/
-lemma exists_prev_last : ∃ ia : Fin (P.n + 1), P.next ia = Fin.last P.n :=
-  (finRotate (P.n + 1)).surjective _
 
 /-- **The edge arriving at `a = v n` leaves any set meeting the polygon only in `[a, b]`.** -/
 lemma apex_ray_not_mem (hP : P.IsSimple) {K : Set E}
