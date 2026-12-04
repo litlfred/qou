@@ -119,7 +119,7 @@ c_alpha_alpha_MEV = M_E_MEV * VOL_7_2_1   # ≈ 2.4269 MeV — derived, not fit 
 AME: list[tuple[str, int, int, float]] = [
     # (symbol, Z, N, B_MeV)
     ("1H",   1, 0,   0.000),   # proton, no binding
-    ("2H",   1, 1,   _NI.AME2020_B_H2_MEV_5DP_ALT2),
+    ("2H",   1, 1,   _NI.AME2020_B_H2_MEV_5DP_ALT3),
     ("3H",   1, 2,   _NI.AME2020_B_H3_MEV_4DP),
     ("3He",  2, 1,   _NI.AME2020_B_He3_MEV_4DP),
     ("4He",  2, 2,  AME_B_HE4_MEV_VALIDATION),

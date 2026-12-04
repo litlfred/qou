@@ -13,5 +13,10 @@
   "computations/witness_raw_float64_audit.py": {
    "*": "QA tool auditing raw float64 witnesses; names the pattern"
   }
+ },
+ "rust": {
+  "crates/qou-named-inputs/build.rs": {
+   "*": "code generator for computations/named_inputs.json; emits the table digit strings, computes nothing"
+  }
  }
 }

@@ -7807,8 +7807,7 @@
 "literal": 1
 },
 "crates/hecke-engine/src/bin/h9_beta.rs": {
-"float": 25,
-"literal": 5
+"float": 25
 },
 "crates/hecke-engine/src/bin/hecke.rs": {
 "float": 1
@@ -7819,7 +7818,7 @@
 },
 "crates/hecke-engine/src/bin/joint_tower_sdp.rs": {
 "float": 8,
-"literal": 15,
+"literal": 12,
 "rootfind": 1,
 "truncation": 4
 },
@@ -7867,27 +7866,27 @@
 },
 "crates/hecke-engine/src/bin/v14_irrep.rs": {
 "float": 50,
-"literal": 3
+"literal": 2
 },
 "crates/hecke-engine/src/bin/v15_molecular.rs": {
 "float": 20,
-"literal": 3
+"literal": 2
 },
 "crates/hecke-engine/src/bin/v16_tensor.rs": {
 "float": 19,
-"literal": 3
+"literal": 1
 },
 "crates/hecke-engine/src/bin/v17_allparts.rs": {
 "float": 18,
-"literal": 3
+"literal": 1
 },
 "crates/hecke-engine/src/bin/v18_pergen.rs": {
 "float": 21,
-"literal": 3
+"literal": 1
 },
 "crates/hecke-engine/src/bin/v19_nuclear_mass.rs": {
 "float": 14,
-"literal": 57
+"literal": 29
 },
 "crates/hecke-engine/src/bin/v6.rs": {
 "float": 44,
@@ -7918,7 +7917,7 @@
 },
 "crates/hecke-engine/src/gram.rs": {
 "float": 107,
-"literal": 34
+"literal": 32
 },
 "crates/hecke-engine/src/joint_tower_sdp_certificate.rs": {
 "float": 8,
@@ -7933,7 +7932,7 @@
 },
 "crates/hecke-engine/src/main.rs": {
 "float": 90,
-"literal": 22
+"literal": 2
 },
 "crates/hecke-engine/src/operator_selection_lp.rs": {
 "float": 15,
@@ -7948,7 +7947,7 @@
 },
 "crates/hecke-engine/src/provenance.rs": {
 "float": 7,
-"literal": 6
+"literal": 4
 },
 "crates/hecke-engine/src/rational_round.rs": {
 "float": 9,
