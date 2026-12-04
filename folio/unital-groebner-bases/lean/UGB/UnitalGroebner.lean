@@ -1,3 +1,4 @@
 import UGB.UnitalGroebner.s_polynomial_decomposition
+import UGB.UnitalGroebner.Definitions
 import UGB.UnitalGroebner.Errata
 import UGB.UnitalGroebner.MainTheorem
