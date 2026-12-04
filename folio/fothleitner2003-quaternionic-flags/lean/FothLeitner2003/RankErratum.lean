@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
-# §3 The rank of a 4-vector — a counterexample to Lemma 3.4 of [fothleitner2003]
+# §3 The rank of a 4-vector — a counterexample to Lemma 3.6 of [fothleitner2003]
 
 [fothleitner2003, §3] defines, for a 4-vector `ξ` at a point `x` of a manifold `M`, the
 **rank** of `ξ` at `x` as the dimension of the image of contraction
@@ -14,15 +14,17 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 The proof given is pointwise multilinear algebra, so it would show that every 4-vector on a
 finite-dimensional space has contraction rank divisible by 4. That is false:
-`ξ = e₀∧e₁∧e₂∧e₃ + e₂∧e₃∧e₄∧e₅` on `K⁶` has rank 6 (`rank_xi`). Its constant extension
-to `ℝ⁶` has vanishing Schouten bracket (constant coefficients), so it is also a
+`ξ = e₀∧e₁∧e₂∧e₃ + e₂∧e₃∧e₄∧e₅` on `K⁸` has rank 6 (`rank_xi`). The space is taken
+`8 = 4m`-dimensional, so the example also meets Definition 3.5's standing assumption
+`dim M = 4m` if "as above" is read to include it. Its constant extension
+to `ℝ⁸` has vanishing Schouten bracket (constant coefficients), so it is also a
 counterexample among quatrisson structures; that last step uses the coordinate formula
 for the Schouten bracket [vaisman1994] and is not formalised here.
 
 The multivector `ξ` lives in Mathlib's exterior algebra, contraction is Mathlib's
 `CliffordAlgebra.contractLeft` at the zero quadratic form, and every field `K` works.
 
-Status: **erratum, adjudicated by the author** on 2026-12-04 (issue #11246): Lemma 3.4 is false as stated.
+Status: **erratum, adjudicated by the author** on 2026-12-04 (issue #11246): Lemma 3.6 is false as stated.
 -/
 
 namespace FothLeitner2003.RankErratum
@@ -31,18 +33,18 @@ open CliffordAlgebra
 
 variable (K : Type*) [Field K]
 
-/-- The model tangent space `K⁶`. -/
-abbrev V := Fin 6 → K
+/-- The model tangent space `K⁸` (`8 = 4·2`). -/
+abbrev V := Fin 8 → K
 
 /-- The standard basis vector `eᵢ`. -/
-def e (i : Fin 6) : V K := Pi.single i 1
+def e (i : Fin 8) : V K := Pi.single i 1
 
 /-- The coordinate covector `eⁱ`. -/
-def ec (i : Fin 6) : Module.Dual K (V K) := LinearMap.proj i
+def ec (i : Fin 8) : Module.Dual K (V K) := LinearMap.proj i
 
 local notation "ιE" => ExteriorAlgebra.ι K
 
-/-- `ξ = e₀∧e₁∧e₂∧e₃ + e₂∧e₃∧e₄∧e₅ ∈ ⋀⁴ K⁶`. -/
+/-- `ξ = e₀∧e₁∧e₂∧e₃ + e₂∧e₃∧e₄∧e₅ ∈ ⋀⁴ K⁸`. -/
 def xi : ExteriorAlgebra K (V K) :=
   ιE (e K 0) * (ιE (e K 1) * (ιE (e K 2) * ιE (e K 3))) +
     ιE (e K 2) * (ιE (e K 3) * (ιE (e K 4) * ιE (e K 5)))
@@ -76,37 +78,73 @@ lemma contr_234 : contr K (ec K 2) (ec K 3) (ec K 4) = ιE (e K 5) := by contr_s
 
 end compute
 
-/-- **Counterexample.** The 4-vector `ξ = e₀∧e₁∧e₂∧e₃ + e₂∧e₃∧e₄∧e₅` has rank 6. -/
+/-- The span `⟨e₀, …, e₅⟩ ⊆ K⁸`. -/
+def W : Submodule K (V K) :=
+  Submodule.span K (Set.range fun i : Fin 6 => e K (Fin.castLE (by norm_num) i))
+
+lemma e_mem_W (i : Fin 8) (hi : i.val < 6) : e K i ∈ W K :=
+  Submodule.subset_span ⟨⟨i.val, hi⟩, by simp [Fin.castLE]⟩
+
+lemma finrank_W : Module.finrank K (W K) = 6 := by
+  have hli : LinearIndependent K (fun i : Fin 6 => e K (Fin.castLE (by norm_num) i)) := by
+    have := (Pi.basisFun K (Fin 8)).linearIndependent.comp _ (Fin.castLE_injective (show 6 ≤ 8 by norm_num))
+    simpa [e, Function.comp_def, Pi.basisFun_apply] using this
+  rw [W, finrank_span_eq_card hli, Fintype.card_fin]
+
+set_option maxHeartbeats 1000000 in
+/-- Every contraction of `ξ` lies in `ι(⟨e₀, …, e₅⟩)`. -/
+lemma contr_mem (α β γ : Module.Dual K (V K)) :
+    contr K α β γ ∈ (W K).map (ExteriorAlgebra.ι K) := by
+  have hι : ∀ i : Fin 8, i.val < 6 → ιE (e K i) ∈ (W K).map (ExteriorAlgebra.ι K) :=
+    fun i hi => Submodule.mem_map_of_mem (e_mem_W K i hi)
+  have hι' : ∀ i : Fin 8, i.val < 6 →
+      (CliffordAlgebra.ι (0 : QuadraticForm K (V K))) (e K i) ∈
+        (W K).map (ExteriorAlgebra.ι K) := hι
+  simp only [contr, xi, map_add, contractLeft_ι_mul, map_sub, map_smul, contractLeft_ι]
+  simp only [Algebra.algebraMap_eq_smul_one, mul_smul_comm, mul_one, smul_sub, mul_sub, map_smul]
+  simp only [CliffordAlgebra.contractLeft_one, map_zero, mul_zero, smul_zero, sub_zero]
+  repeat' (first
+    | apply Submodule.add_mem
+    | apply Submodule.sub_mem
+    | apply Submodule.smul_mem
+    | exact hι _ (by decide))
+
+/-- **Counterexample.** The 4-vector `ξ = e₀∧e₁∧e₂∧e₃ + e₂∧e₃∧e₄∧e₅` on `K⁸` has rank 6. -/
 theorem rank_xi : rank K = 6 := by
-  set W := Submodule.span K (Set.range fun t : Module.Dual K (V K) ×
-    Module.Dual K (V K) × Module.Dual K (V K) => contrVec K t.1 t.2.1 t.2.2) with hW
-  have hmem : ∀ (α β γ : Module.Dual K (V K)), contrVec K α β γ ∈ W :=
+  set S := Submodule.span K (Set.range fun t : Module.Dual K (V K) ×
+    Module.Dual K (V K) × Module.Dual K (V K) => contrVec K t.1 t.2.1 t.2.2) with hS
+  have hmem : ∀ (α β γ : Module.Dual K (V K)), contrVec K α β γ ∈ S :=
     fun α β γ => Submodule.subset_span ⟨(α, β, γ), rfl⟩
   have hinv : ∀ v : V K, ExteriorAlgebra.ιInv (ιE v) = v :=
     fun v => ExteriorAlgebra.ι_leftInverse v
-  have he : ∀ i, e K i ∈ W := by
+  have he : ∀ i : Fin 6, e K (Fin.castLE (by norm_num) i) ∈ S := by
     intro i
     fin_cases i
     · have := hmem (ec K 1) (ec K 2) (ec K 3)
       rw [contrVec, contr_123, map_neg, hinv] at this
-      simpa using W.neg_mem this
+      simpa using S.neg_mem this
     · simpa [contrVec, contr_023, hinv] using hmem (ec K 0) (ec K 2) (ec K 3)
     · have := hmem (ec K 0) (ec K 1) (ec K 3)
       rw [contrVec, contr_013, map_neg, hinv] at this
-      simpa using W.neg_mem this
+      simpa using S.neg_mem this
     · simpa [contrVec, contr_012, hinv] using hmem (ec K 0) (ec K 1) (ec K 2)
     · have := hmem (ec K 2) (ec K 3) (ec K 5)
       rw [contrVec, contr_235, map_neg, hinv] at this
-      simpa using W.neg_mem this
+      simpa using S.neg_mem this
     · simpa [contrVec, contr_234, hinv] using hmem (ec K 2) (ec K 3) (ec K 4)
-  have htop : W = ⊤ := by
-    rw [eq_top_iff, ← (Pi.basisFun K (Fin 6)).span_eq, Submodule.span_le]
+  have hle : S ≤ W K := by
+    rw [hS, Submodule.span_le]
+    rintro _ ⟨⟨α, β, γ⟩, rfl⟩
+    obtain ⟨v, hv, h⟩ := contr_mem K α β γ
+    simpa [contrVec, ← h, hinv] using hv
+  have hge : W K ≤ S := by
+    rw [W, Submodule.span_le]
     rintro _ ⟨i, rfl⟩
-    simpa [e, Pi.basisFun_apply] using he i
-  show Module.finrank K W = 6
-  rw [htop, finrank_top, Module.finrank_fin_fun]
+    exact he i
+  show Module.finrank K S = 6
+  rw [le_antisymm hle hge, finrank_W]
 
-/-- The printed Lemma 3.4, read as the multilinear-algebra statement its proof appeals to,
+/-- The printed Lemma 3.6, read as the multilinear-algebra statement its proof appeals to,
 fails: the rank of `ξ` is not divisible by 4. -/
 theorem rank_xi_not_dvd_four : ¬ 4 ∣ rank K := by
   rw [rank_xi]; decide

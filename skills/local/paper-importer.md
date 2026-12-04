@@ -412,7 +412,7 @@ of proposed errata for the author.
 
 1. **Check mechanically before formalising.** Recompute every table, sign and
    small example numerically (a short script is enough). On this paper that found
-   two sign errors in the 𝔰𝔭(2) commutator table and a counterexample to Lemma 3.4
+   two sign errors in the 𝔰𝔭(2) commutator table and a counterexample to Lemma 3.6
    before any Lean was written.
 2. **State errata as theorems.** Prove the corrected statement, and prove the
    printed one false under an explicit hypothesis (`(4 : R) ≠ 0`), e.g.
