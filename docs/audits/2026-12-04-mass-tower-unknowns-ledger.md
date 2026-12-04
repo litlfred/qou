@@ -401,3 +401,23 @@ owner's stretch ruling (2026-12-01 ~00:24Z, `owner-rulings.md` row 492; Lean
 measured sign of the deuteron binding would be a fit. **Result: no narrowing.** The pair stays
 grouped; its content is one sign bit (the stretch ruling) plus one Θ bit (whether the Gaussian
 term enters, which decides boundedness). Merging the rows would relabel, not remove, a choice.
+
+### Three forms of the SSS average (owner: "probe the averaging... with divided powers?")
+
+`computations/probes/meson_electron/n23_sss_average_forms_probe.py`, K = 6, output `n23_sss_average_forms_probe.K6.out.txt`.
+f has the divided-power expansion f(x) = Σ (−1)^{n−1} xⁿ/(n[n]_q), so the mean of the mass, E f(x),
+uses all moments of the fidelity, and f(E x) uses only the first. The gap between them is the
+cumulant correction (κ₂, κ₃, … through the moment–cumulant relation in divided powers).
+
+| form | b(G) |
+|---|---|
+| production (fixed words) | 0.16088 |
+| (a) mean of the mass over SSS (recorded backup) | 0.21847 |
+| (b) mean of the fidelity x_k over SSS, then f | 0.21835 |
+| (c) Hecke class sum W̄ = (1/N)Σ y; J_k(W̄) = J_k(W) since J_k is a trace | 0.15886 |
+
+(a) − (b) = 1.2·10⁻⁴: the higher cumulants hardly matter, so the weighting question collapses
+to the first moment. (c) is a different object: it averages the words coherently, so the cross terms
+J_k(y†z), y ≠ z, enter. It moves even the G piece, where all four SSS words give the same chart,
+and it lands within 1.3% of production. (c) also extends to the P-cell words, which are already Hecke
+combinations. Shadow only; N23 stays (owner card 18:02Z).
