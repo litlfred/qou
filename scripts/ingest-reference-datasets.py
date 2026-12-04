@@ -278,6 +278,42 @@ def entries() -> dict[str, dict[str, str]]:
     return {"codata-2018": codata_entry(2018), "codata-2022": codata_entry(2022), "ame-2020": ame_entry()}
 
 
+#: Other copies of CODATA 2022 in the tree. `library/codata-2022` is canonical for qou; these
+#: must agree with it row for row or `--check` fails.
+SUBSTRATE_ALLASCII = ROOT / "tools/qou-substrate/python/qou_substrate/data/allascii.txt"
+SCI_REL = Path("folio-assistant-sci/library/codata-2022/values.json")
+
+
+def sci_copy() -> Path | None:
+    import os  # noqa: PLC0415
+
+    cands = []
+    if os.environ.get("FOLIO_ASSISTANT_ROOT"):
+        cands.append(Path(os.environ["FOLIO_ASSISTANT_ROOT"]).expanduser() / SCI_REL)
+    cands += [ROOT / SCI_REL, ROOT / "folio-assistant" / SCI_REL, ROOT.parent / "folio-assistant" / SCI_REL]
+    return next((p for p in cands if p.is_file()), None)
+
+
+def copy_disagreements() -> list[str]:
+    """Rows where another CODATA 2022 copy differs from library/codata-2022 (canonical)."""
+    canon = json.loads((LIB / "codata-2022/values.json").read_text())
+    out = []
+    nist = SUBSTRATE_ALLASCII.read_text()
+    body = nist.split("-" * 20, 1)[1].split("\n", 1)[1]  # drop NIST's header block
+    copies = [("tools/qou-substrate/.../allascii.txt", codata_rows(body))]
+    sci = sci_copy()
+    if sci is None:
+        print("note: folio-assistant-sci/library/codata-2022 not mounted; that copy was not compared")
+    else:
+        copies.append((str(SCI_REL), json.loads(sci.read_text())))
+    for name, rows in copies:
+        for slug in sorted(set(canon) | set(rows)):
+            a, b = canon.get(slug), rows.get(slug)
+            if a is None or b is None or (a["value"], a["uncertainty"]) != (b["value"], b["uncertainty"]):
+                out.append(f"{name}: `{slug}` canonical {a and (a['value'], a['uncertainty'])} vs copy {b and (b['value'], b['uncertainty'])}")
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true")
@@ -295,7 +331,12 @@ def main() -> int:
     if args.check:
         for s in stale:
             print(f"stale: {s} (run python3 scripts/ingest-reference-datasets.py)")
-        return 1 if stale else 0
+        bad = copy_disagreements()
+        for b in bad:
+            print(f"copy drift: {b}. library/codata-2022 is canonical; fix the copy.")
+        if not stale and not bad:
+            print("library entries current; CODATA 2022 copies agree with library/codata-2022")
+        return 1 if (stale or bad) else 0
     print("wrote library/codata-2018, library/codata-2022, library/ame-2020")
     return 0
 
