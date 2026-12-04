@@ -288,3 +288,22 @@ Probe option `QOU_MTOWER_CHART=centre`; states `states/state-centre-K*.json`.
   crossings (which picks the path).
 - A = 4 at K = 8 runs out of memory (15 GB) even alone under E_Z; the channel-trace route stores d_J² entries per
   channel, which at n = 6 is no smaller than the doubled word.
+
+### K = 8 at A = 4 under E_Z (out-of-memory fixed)
+
+The K = 8 out-of-memory came from the engine's `_ops`, which builds dense d×d letter matrices for every channel
+and both signs (about 7×10⁸ arb balls at n = 6, k = 8) before sparsifying them. The probe now builds the sparse
+letters straight from the path labels (`_sparse_direct`, checked equal to the engine at k = 3, n = 5) and updates the
+running product in place. A = 4 at K = 8 then runs in 10 min (path) and 30 min (K₄) at 128-bit arb; the K₄ run
+repeated at 192 bits agrees to 12 digits, and both agree with the 360-bit K = 6 run to 10 digits.
+
+| K | B₂ | B₃/B₂ path | B₃/B₂ K₃ | B₄/B₂ path | B₄/B₂ K₄ |
+|---|---|---|---|---|---|
+| 6 | −0.073 | 5.95 | 9.31 | 12.21 | 15.73 |
+| 7 | −0.129 | 4.23 | 6.13 | 8.21 | 10.28 |
+| 8 | −0.161 | 3.77 | 5.28 | 7.14 | 8.79 |
+
+AME 3.81, 12.72. Every B is negative (anti-bound), and the ratios are still falling with K because B₂ has not
+converged (B₂ = −0.200 at K = 12). The momentary closeness of B₃/B₂(path) = 3.77 at K = 8 to 3.81 is not a
+result. Under E_Z the closed web K₄ binds less than the path at every K (more negative B): loops cost, they do
+not saturate. Nothing wired.
