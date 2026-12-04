@@ -136,7 +136,14 @@ term-log is exactly `(2/h)[L((k+½)h + π/2 − h/2) − L((k+½)h)]` plus Berno
 `B_{2r} h^{2r−1}/(2r)! · f^{(2r−1)}`, `f = log 2 sin`, `L′ = f`, and `−½ log N` from the exact
 half-product. The Gaussian width gives `+½ log N`, so they cancel, and
 
-    log P_M = 2NG/π − log 2 + π/(6N) + 17π³/(1440 N³) + O(N⁻⁴).
+    log P_M = 2NG/π − log 2 + h/6 + 17h³/1440 + h⁴/64 + 437h⁵/24192 + O(h⁶),   h = π/N.
+
+(exact rational coefficients from `whitehead_laplace_series_exact.py`, which works in exact
+rational arithmetic; `whitehead_series_check_h5.py` confirms the `h⁵` coefficient numerically:
+`r/h⁵ = 0.01817` at `N = 769` against `437/24192 = 0.018064`.) Split by origin: the peak term
+(the dilogarithm factors' Bernoulli jets) gives only **odd** powers, `−h/12 + h³/720 − h⁵/6048`;
+the Gaussian (Wick) sum gives `h/4 + h³/96 + h⁴/64 + 441h⁵/24192`. So the even orders come
+from the Gaussian alone, as the 4₁ note found for `ω₂`.
 
 The `−log 2` is `½ log 2` from the Gaussian (`Φ″(π/4) = −2`) plus `½ log 2` from the
 half-cell shift `h/2` at `3π/4` (`log 2 sin(3π/4) = ½ log 2`). Numerics agree: what is left after the `π/(6N)` term, times `N³`, is `0.367` at
@@ -153,6 +160,7 @@ an observation, not a decomposition: inside the q-binomial sum the same `h/6` ar
 `−h/12` from the peak term (the Bernoulli `B₂` jets of the dilogarithm factors at
 `z = e^{2ix}`, `x = π/4, 3π/4`, i.e. `z = ±i`, plus the half-cell shift) and `+h/4` from the
 Gaussian (Wick) sum around it (`decomp.py`).
+
 
 **Glued jets in the q-binomial picture.** `log S_{M,k} = 2 log|(q;q)_{k+M}| − 2 log|(q;q)_k|
 − log|(q;q)_M|` at `q = e^{2πi/N}`. At the saddle the three Pochhammer endpoints sit at
