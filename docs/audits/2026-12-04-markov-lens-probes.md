@@ -114,3 +114,10 @@ its Doob transform `[[1−q⁻², q⁻²],[1, 0]]` is stochastic with stationary
 diagonal similarity, so no Doob transform of them is stochastic (`tnn_diag_neg`, scope (b) for this
 route). Gap `1 − q⁻²`: not `k·q(q−1)` (E₀, `tpp_gap_not_multiple`) and not `k·ν_q`; scope (a).
 Literature and the gap map: survey §6. New bean: qou-m1js (binding, Conditional).
+
+**Scope note (owner OK, 2026-12-04 09:22Z).** The p-p / n-n / mixed labels in Round 3 come from
+`def:transfer-matrix-operator`, a single-crossing letter assignment. The 2026-11-15 γγ ruling
+(`docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md`) makes nuclear bond letters
+γγ-selected. So what Round 3 establishes is the chirality fact: `σ` Doob-transforms to a chain with
+stationary law Bernoulli(`ρ_D`) and `σ⁻¹` does not (`q > 1`). Its flavour reading waits on the
+γγ bond word (bean `qou-brng`).
