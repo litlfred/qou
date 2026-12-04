@@ -64,9 +64,9 @@ thing recorded in `qou-d0qq` on 2026-10-11: the framework side has no connection
 framework connection object first. C (common conjugator) would supply the `braid` field, and by
 P4 is equivalent to the braid relation in `B₃`, so it is a reformulation, not new content.
 
-**Classical recovery.** `iff_quad` is the standard remark that a conjugacy class is determined by
-the minimal polynomial only up to similarity: being *some* conjugate of a Hecke element is the
-same as satisfying the Hecke relation. No new formula is recovered.
+**Classical recovery.** `iff_quad` is the standard remark that a polynomial relation is invariant
+under conjugation: being conjugate to *some* solution of `x² = hx + 1` is the same as being one.
+No new formula is recovered.
 
 ## 4. Decision for the owner
 
