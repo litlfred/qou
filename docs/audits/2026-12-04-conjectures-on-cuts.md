@@ -1,0 +1,66 @@
+# Conjectures on cuts (bean qou-tnz2), 2026-12-04
+
+Carl (20:37Z): conjectures are restated on cuts too. Carl (20:47Z): group the
+transcendentals by family. This note lists the cut vocabulary (merged-ready,
+proved) and the **draft** restatements, one governing conjecture per family.
+The drafts are not adopted: restating a conjecture needs Carl's own tap.
+
+## 1. Vocabulary (this PR, proved, no sorry, no axiom)
+
+`QOU/Core/ConjectureCutForms.lean` (no ℝ): statements about rational probes only.
+
+| Shape | Meaning |
+|---|---|
+| `IsIrrationalCut c` | `c` contains no rational |
+| `PolyApart P c` | `P` is bounded away from 0 by a rational `δ` on a probe box of `c` |
+| `AlgIndepCuts c` | every nonzero `P ∈ ℚ[X₁..Xₙ]` is apart at `c` |
+| `LinIndepCuts c` | every nonzero integer linear form is apart at `c` |
+| `IsAlgebraicCut c` | some nonzero `P ∈ ℚ[X]` is not apart at `c` |
+| `CutsConverge k v` / `CutsConvergeRate k v r` | cut sequence approaches a cut, with or without a rate over ℚ |
+
+`QOU/Transcendental/Realisation/ConjectureCutRealisation.lean` proves each shape
+is equivalent to the usual statement about the real points: `isIrrationalCut_iff`,
+`polyApart_iff`, `algIndepCuts_iff`, `isAlgebraicCut_iff`, `linIndepCuts_iff`,
+`cutsConverge_iff`. So a restatement on cuts changes no content; it only moves
+the statement off ℝ. Archimedean step: T2 `exists_unique_real` (reused).
+
+`QOU/Core/MertensEpsForm.lean` (separate PR on main): `mertensEpsBound_iff`, the ε = p/q form of
+Littlewood's RH bound equals `MertensSqrtBound` (main, #11394). Agreed with the
+RH thread: one RH statement, not two.
+
+## 2. Draft restatements by family (need Carl's tap)
+
+Coev: none of these needs `[Coev]`. Where no rate is known the statement is a
+plain `Prop` (that *is* the conjecture); where a rate is known it is a theorem.
+
+### Periods: Grothendieck–Kontsevich–Zagier
+- **P1.** `GrothendieckPeriodConjecture` for the four knot periods becomes
+  `AlgIndepCuts ![πCut, vol41Cut, catalanCut, vol52Cut]`; equivalent to the
+  current class at the real points by `algIndepCuts_iff`.
+- **P2.** `FigureEightVolumeIrrational`, `BorromeanVolumeIrrational`,
+  `FiveTwoVolumeIrrational` become `IsIrrationalCut`; `QOUVolumesLinIndep`
+  becomes `LinIndepCuts`. CDT (proved literature) is `LinIndepCuts ![1, π², L(2,χ₋₃)]`.
+- **P3.** Volume conjecture: `CutsConverge (kashaevLevelCut K) (volCut K)`.
+  4₁, Whitehead chain, Borromean: `CutsConvergeRate` theorems from the level
+  cuts (#11408, #11452, #11492). General hyperbolic knot: rate-free `Prop`.
+
+### Exponential: Schanuel
+- **E1.** `SchanuelConjecture` (real form): if `LinIndepCuts z` then some
+  n-subtuple of `(z, expCut ∘ z)` is `AlgIndepCuts`. Complex Schanuel needs
+  complex cuts (pairs of real cuts); drafted after the Exp bridge (tnz1).
+
+### Gamma: Rohrlich–Lang
+- **G1.** `RohrlichLangConjecture` (#11515) becomes: admissible `v` with
+  `IsAlgebraicCut (gammaMonomialCut v)` lies in the saturation. Needs the
+  Γ-at-rationals bridge (Gauss product, tnz1).
+
+### Liouville: no governing conjecture
+- **L1.** Only `IsIrrationalCut` plus an approximation-speed shape (irrationality
+  measure from probe widths). No conjecture to restate.
+
+### RH (no cut needed)
+- **R1.** Keep `MertensSqrtBound` as the primary RH statement (pure integer
+  arithmetic, no archimedean step); Littlewood's equivalence stays cited
+  (`LittlewoodMertens`); RH stays open.
+
+No empirical value enters any of these.
