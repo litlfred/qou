@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-04T14:28:38.670335+00:00",
-  "commitSha": "1c418b307ff3f046bce6c557e90f0ea340ebbca0",
+  "computedAt": "2026-12-04T18:40:12.721339+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "assertions": [
     {
       "name": "all_A_leq_4_masses_computed",
@@ -30,7 +30,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 40257,
+  "durationMs": 27830,
   "computation": "mass-table-comprehensive",
   "scriptFile": "mass_table_comprehensive.py",
   "scriptHash": "a31a6e15025f",
@@ -44,7 +44,10 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {

@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T15:49:34.904711+00:00",
-  "commitSha": "09273972229e7cf9b8135486f235f3b586bfbe5d",
+  "computedAt": "2026-12-04T18:44:59.645153+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "assertions": [
     {
       "name": "summary_total_observables",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "per-observable-100x-status",
   "scriptFile": "per_observable_100x_status.py",
   "scriptHash": "bf6a5bd4cc55",
-  "scriptCommitSha": "9b26334add4ceb7790599457028db8a4c95af779",
+  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,8 +28,10 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -741,11 +743,11 @@
       },
       {
         "path": "alpha-em-schwinger-ladder.witness.json",
-        "sha256": "ea2dde2dea79436a409297d04f4abb40fbc0e9c94d321e5d0ec685bc54fd03bc",
-        "size_bytes": 7198,
-        "commitSha": "001fdd153ad88f8cb4adf519dd029ccceef4c035",
-        "scriptCommitSha": "001fdd153ad88f8cb4adf519dd029ccceef4c035",
-        "computedAt": "2026-11-24T16:16:04.491940+00:00"
+        "sha256": "e80e079b1431a107b16689e497e61347303461b5b87def0630537f7e86b4cab0",
+        "size_bytes": 7145,
+        "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+        "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
+        "computedAt": "2026-12-04T18:38:32.652948+00:00"
       }
     ]
   },
