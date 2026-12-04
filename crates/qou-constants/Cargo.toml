@@ -8,7 +8,8 @@ repository = "https://github.com/litlfred/qou"
 
 [features]
 default = []
-# Select CODATA 2018 instead of 2022 as `qou_constants::codata`.
+# Override the KG default edition (library/reference-dataset-defaults.json).
 codata-2018 = []
+codata-2022 = []
 
 [dependencies]
