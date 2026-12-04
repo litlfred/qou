@@ -4,6 +4,9 @@ import QOU.BringsSurface.BringReflectionParity
 /-!
 # The typed spectral sunset on Bring's surface
 
+**Moved out of `QOU.Transcendental.BringsSurface.BringSpectralSunset`** (per-theorem strangler, `skills/local/qou-lean-rules.md` §7e):
+every statement here is algebraic. Declaration names and namespace are unchanged.
+
 Bean `qou-u81q`. This is the hyperbolic counterpart of the flat-torus sunset from the two-loop
 measure thread (PR #9860). For the Green function `G = Σ_{λ ≠ 0} φ_λ ⊗ φ_λ / λ` of the Laplacian
 on `B`, with a real orthonormal eigenbasis, the two-loop sunset is
