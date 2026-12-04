@@ -1,0 +1,54 @@
+{
+ "n_rows": 2540,
+ "D1_band_mean_signed_pct": {
+  "1": "-23.797",
+  "2-4": "-24.1591",
+  "5-10": "-22.7091",
+  "0": "-22.7154",
+  "11-20": "-29.4868",
+  ">20": "-32.1732"
+ },
+ "D1_band_n": {
+  "1": 84,
+  "2-4": 227,
+  "5-10": 329,
+  "0": 40,
+  "11-20": 593,
+  ">20": 1267
+ },
+ "D1_parity_mean_signed_pct": {
+  "oA": "-29.188",
+  "ee": "-29.402",
+  "oo": "-28.9123"
+ },
+ "D2_missing_asym_coeff_MeV_per_(N-Z)^2/A": "-8.3006868",
+ "D3_model_strong_asym_coeff": "-10.96311",
+ "D3_needed_strong_asym_coeff(B_AME+C)": "-19.263797",
+ "D2_isobars_used": 254,
+ "D2_missing_asym_A4-16": "-9.41624",
+ "D3_model_asym_A4-16": "-4.80908",
+ "D2_missing_asym_A17-56": "-12.1332",
+ "D3_model_asym_A17-56": "-6.44255",
+ "D2_missing_asym_A57-150": "-7.9515",
+ "D3_model_asym_A57-150": "-11.6762",
+ "D2_missing_asym_A151-300": "-7.40759",
+ "D3_model_asym_A151-300": "-11.9871",
+ "D4_sqrtA_Delta3_residual_median": {
+  "N_odd": 9.553,
+  "N_even": 12.845,
+  "Z_odd": 10.21,
+  "Z_even": 14.225
+ },
+ "D4_sqrtA_Delta3_AME_median": {
+  "N_odd": 9.768,
+  "N_even": 12.559,
+  "Z_odd": 9.153,
+  "Z_even": 16.396
+ },
+ "D4_n": {
+  "N_odd": 1149,
+  "N_even": 1108,
+  "Z_odd": 1096,
+  "Z_even": 1070
+ }
+}
