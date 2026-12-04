@@ -152,6 +152,11 @@
    "pr": "#11513",
    "reason": "the real place: K is the ordered field the q-tower is realised in, and its Cut K / seqCut (QOU.Core.LawvereCut, CutLimit) are defined over an ordered field; the finite places stay over the commutative ring R"
   },
+  "QOU/Core/BracketCut.lean": {
+   "field-class": 1,
+   "pr": "#11510",
+   "reason": "Located cuts over a strictly ordered field: the cut structure Cut K of QOU.Core.LawvereCut (main) is stated over [Field K], and the located modulus divides ε by the arbitrary positive bracket width 2T₀ + 1; a strictly ordered comm ring in which every positive element is a unit is already a field. The divided powers go through Mathlib DividedPowers (dpK); no field tactic."
+  },
   "QOU/Nuclear/CKMWebPortCapAndModeSum.lean": {
    "field-class": 3,
    "pr": "#11426",
