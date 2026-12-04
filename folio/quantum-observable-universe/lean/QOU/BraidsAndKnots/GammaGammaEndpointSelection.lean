@@ -45,9 +45,9 @@ imports.
    * Central full-twist invariance `reading3Confined_fullTwist_append_iff` and proof that the
      superseded one-component `T(2,5)` word `(σ₀σ₁)²σ₁σ₀ = Δ₃²·V` is unconfined at every `q > 0`
      (`oldT25MesonWord_not_reading3Confined`, `oldT25MesonWord_not_endpoint`).
-   * Electron / time-reversed electron zero-character boundary `electron_onZeroBoundary_markov` and
-     `electronTimeReversed_onZeroBoundary_markov` (`χ_{(2,1)}(Δ₃^{±1}) = 0` for all `q ≠ 0`), neutral-pair
-     two-photon identity `electron_electronTimeReversed_eq_two_photon_all_blocks`, and Markov-stabilised
+   * Electron/positron zero-character boundary `electron_onZeroBoundary_markov` and
+     `positron_onZeroBoundary_markov` (`χ_{(2,1)}(Δ₃^{±1}) = 0` for all `q ≠ 0`), neutral-pair
+     two-photon identity `electron_positron_eq_two_photon_all_blocks`, and Markov-stabilised
      Hopf meson confinement `hopfStabilisedPos_onZeroBoundary_markov` and
      `hopfStabilisedNeg_strictlyInterior_markov`.
 
@@ -444,26 +444,34 @@ inductive H3Block
 
 section H3Definitions
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "inv" => Ring.inverse
 
 /-- Inverse `σ₀⁻¹ = σ₀ - h·1` on the `(2,1)` block of `PhotonPairPolygon`. -/
 noncomputable def s0inv (q : K) : Matrix (Fin 2) (Fin 2) K :=
   s0 q - hq q • 1
 
-theorem s0inv_eq (q : K) : s0inv q = !![q⁻¹, 1; 0, -q] := by
-  ext i j; fin_cases i <;> fin_cases j <;> (simp [s0inv, s0, hq]; try ring)
+theorem s0inv_eq (q : K) : s0inv q = !![inv q, 1; 0, -q] := by
+  ext i j; fin_cases i <;> fin_cases j <;> (simp [s0inv, s0, hq, stepTwo]; try ring)
 
-theorem s0_mul_s0inv {q : K} (hq0 : q ≠ 0) : s0 q * s0inv q = 1 := by
+theorem s0_mul_s0inv {q : K} (hq0 : IsUnit q) : s0 q * s0inv q = 1 := by
   rw [s0, s0inv_eq, Matrix.mul_fin_two, Matrix.one_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [hq0]
+  have e := Ring.mul_inverse_cancel _ hq0
+  have e' : Ring.inverse q * q = 1 := by rw [mul_comm]; exact e
+  ext i j; fin_cases i <;> fin_cases j <;> simp [e, e']
 
-theorem s0inv_mul_s0 {q : K} (hq0 : q ≠ 0) : s0inv q * s0 q = 1 := by
+theorem s0inv_mul_s0 {q : K} (hq0 : IsUnit q) : s0inv q * s0 q = 1 := by
   rw [s0, s0inv_eq, Matrix.mul_fin_two, Matrix.one_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [hq0]
+  have e := Ring.mul_inverse_cancel _ hq0
+  have e' : Ring.inverse q * q = 1 := by rw [mul_comm]; exact e
+  ext i j; fin_cases i <;> fin_cases j <;> simp [e, e']
 
-theorem s1inv_mul_s1 {q : K} (hq0 : q ≠ 0) : s1inv q * s1 q = 1 := by
+theorem s1inv_mul_s1 {q : K} (hq0 : IsUnit q) : s1inv q * s1 q = 1 := by
   rw [s1, s1inv_eq, Matrix.mul_fin_two, Matrix.one_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [hq0]
+  have e := Ring.mul_inverse_cancel _ hq0
+  have e' : Ring.inverse q * q = 1 := by rw [mul_comm]; exact e
+  ext i j; fin_cases i <;> fin_cases j <;> simp [e, e']
 
 /-- Matrix image of one three-strand crossing on `(2,1)`. -/
 noncomputable def crossingMat (q : K) (c : Crossing3) : Matrix (Fin 2) (Fin 2) K :=
@@ -481,13 +489,13 @@ theorem stdMat_append (q : K) (u v : BraidWord3) :
     stdMat q (u ++ v) = stdMat q u * stdMat q v := by
   simp [stdMat, List.map_append, List.prod_append]
 
-/-- Trivial character `(3)` (`σᵢ ↦ q`, `σᵢ⁻¹ ↦ q⁻¹`). -/
-def trivVal (q : K) (w : BraidWord3) : K :=
-  (w.map fun c => if c.pos then q else q⁻¹).prod
+/-- Trivial character `(3)` (`σᵢ ↦ q`, `σᵢ⁻¹ ↦ q⁻¹`, with `q⁻¹ = Ring.inverse q`). -/
+noncomputable def trivVal (q : K) (w : BraidWord3) : K :=
+  (w.map fun c => if c.pos then q else inv q).prod
 
 /-- Alternating character `(1,1,1)` (`σᵢ ↦ -q⁻¹`, `σᵢ⁻¹ ↦ -q`). -/
-def sgnVal (q : K) (w : BraidWord3) : K :=
-  (w.map fun c => if c.pos then -q⁻¹ else -q).prod
+noncomputable def sgnVal (q : K) (w : BraidWord3) : K :=
+  (w.map fun c => if c.pos then -inv q else -q).prod
 
 theorem trivVal_append (q : K) (u v : BraidWord3) :
     trivVal q (u ++ v) = trivVal q u * trivVal q v := by
@@ -506,17 +514,18 @@ noncomputable def h3Chars (q : K) : BlockCharData K BraidWord3 H3Block where
     | .sgn => sgnVal q w
 
 /-- Rational two-row (`z = q³/(q² + 1)`) Schur weights on `H₃(q)`:
-`y_{(3)} = (q⁴ + 1)/(q² + 1)²`, `y_{(2,1)} = q²/(q² + 1)²`, and `y_{(1,1,1)} = 0`. -/
-def h3MarkovWeight (q : K) : H3Block → K
-  | .triv => (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2
-  | .std => q ^ 2 / (q ^ 2 + 1) ^ 2
+`y_{(3)} = (q⁴ + 1)/(q² + 1)²`, `y_{(2,1)} = q²/(q² + 1)²`, and `y_{(1,1,1)} = 0`
+(division is `Ring.inverse`, a genuine inverse under `IsUnit (q² + 1)`). -/
+noncomputable def h3MarkovWeight (q : K) : H3Block → K
+  | .triv => (q ^ 4 + 1) * inv ((q ^ 2 + 1) ^ 2)
+  | .std => q ^ 2 * inv ((q ^ 2 + 1) ^ 2)
   | .sgn => 0
 
 /-- Exact character expansion of the two-row Markov trace on `1`, `σ₀`, and `σ₀σ₁` with
 `y_{(1,1,1)} = 0`. -/
-theorem h3MarkovWeight_decomp (q : K) (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem h3MarkovWeight_decomp (q : K) (hq0 : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     let y := h3MarkovWeight q
-    let z := q ^ 3 / (q ^ 2 + 1)
+    let z := q ^ 3 * inv (q ^ 2 + 1)
     y .triv * (h3Chars q).char [] .triv + y .std * (h3Chars q).char [] .std +
         y .sgn * (h3Chars q).char [] .sgn = 1 ∧
       y .triv * (h3Chars q).char [⟨false, true⟩] .triv +
@@ -526,27 +535,39 @@ theorem h3MarkovWeight_decomp (q : K) (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
           y .std * (h3Chars q).char [⟨false, true⟩, ⟨true, true⟩] .std +
           y .sgn * (h3Chars q).char [⟨false, true⟩, ⟨true, true⟩] .sgn = z ^ 2 := by
   dsimp only
+  have e := Ring.mul_inverse_cancel _ hq0
+  have eI := Ring.mul_inverse_cancel _ hq2
+  have hI2 : Ring.inverse ((q ^ 2 + 1) ^ 2) = Ring.inverse (q ^ 2 + 1) ^ 2 :=
+    (Ring.inverse_pow _ 2).symm
   have hs00 : (stdMat q []).trace = 2 := by
     simp [stdMat, Matrix.trace_one, Fintype.card_fin]
-  have hs0 : (stdMat q [⟨false, true⟩]).trace = q - q⁻¹ := by
+  have hs0 : (stdMat q [⟨false, true⟩]).trace = q - inv q := by
     simp [stdMat, crossingMat, s0, Matrix.trace_fin_two_of]
     ring
   have hs01 : (stdMat q [⟨false, true⟩, ⟨true, true⟩]).trace = -1 := by
-    simp [stdMat, crossingMat, s0, s1, Matrix.trace_fin_two_of, hq0]
+    simp [stdMat, crossingMat, s0, s1, Matrix.trace_fin_two_of]
+    linear_combination (-2 : K) * e
   have ht0 : trivVal q [] = 1 := rfl
   have ht1 : trivVal q [⟨false, true⟩] = q := by simp [trivVal]
   have ht2 : trivVal q [⟨false, true⟩, ⟨true, true⟩] = q * q := by simp [trivVal]
-  simp only [h3Chars, h3MarkovWeight, hs00, hs0, hs01, ht0, ht1, ht2,
+  simp only [h3Chars, h3MarkovWeight, hs00, hs0, hs01, ht0, ht1, ht2, hI2,
     zero_mul, add_zero, mul_one]
-  refine ⟨by field_simp [hq2]; ring, by field_simp [hq0, hq2]; ring, by field_simp [hq2]; ring⟩
+  set I := Ring.inverse (q ^ 2 + 1)
+  set r := Ring.inverse q
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination ((q ^ 2 + 1) * I + 1) * eI
+  · linear_combination q ^ 3 * I * eI - I ^ 2 * q * e
+  · ring
 
-theorem h3MarkovWeight_active {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L]
-    {q : L} (hq0 : q ≠ 0) :
+theorem h3MarkovWeight_active {L : Type*} [CommRing L] [LinearOrder L] [IsStrictOrderedRing L]
+    {q : L} (hq0 : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     0 < h3MarkovWeight q .triv ∧ 0 < h3MarkovWeight q .std ∧ h3MarkovWeight q .sgn = 0 := by
-  have hq2_pos : 0 < q ^ 2 := sq_pos_of_ne_zero hq0
-  have hden_pos : 0 < (q ^ 2 + 1) ^ 2 := by nlinarith
+  have hq2_pos : 0 < q ^ 2 := sq_pos_of_ne_zero hq0.ne_zero
+  have hI : 0 < Ring.inverse (q ^ 2 + 1) := inverse_pos_of_isUnit' hq2 (by linarith)
+  have hden_pos : 0 < Ring.inverse ((q ^ 2 + 1) ^ 2) := by
+    rw [← Ring.inverse_pow]; exact pow_pos hI 2
   have hnum_pos : 0 < q ^ 4 + 1 := by nlinarith [sq_nonneg (q ^ 2)]
-  exact ⟨div_pos hnum_pos hden_pos, div_pos hq2_pos hden_pos, rfl⟩
+  exact ⟨mul_pos hnum_pos hden_pos, mul_pos hq2_pos hden_pos, rfl⟩
 
 end H3Definitions
 
@@ -810,10 +831,8 @@ section TwistLeptonHopf
 /-- Electron half-twist `Δ₃ = σ₀σ₁σ₀ ∈ B₃`. -/
 def electronWord : BraidWord3 := [⟨false, true⟩, ⟨true, true⟩, ⟨false, true⟩]
 
-/-- Time-reversed electron, the inverse half-twist `Δ₃⁻¹ = σ₀⁻¹σ₁⁻¹σ₀⁻¹ ∈ B₃`. Until 2026-12-05
-this was called the positron word; under Route A (owner card 2026-12-05) the positron is `Δ₃`
-with dual strand weights, and crossing reversal is time reversal. -/
-def electronTimeReversedWord : BraidWord3 := [⟨false, false⟩, ⟨true, false⟩, ⟨false, false⟩]
+/-- Positron inverse half-twist `Δ₃⁻¹ = σ₀⁻¹σ₁⁻¹σ₀⁻¹ ∈ B₃`. -/
+def positronWord : BraidWord3 := [⟨false, false⟩, ⟨true, false⟩, ⟨false, false⟩]
 
 /-- Central full twist `Δ₃² = (σ₀σ₁)³ ∈ B₃`. -/
 def fullTwistWord : BraidWord3 :=
@@ -835,9 +854,9 @@ theorem stdMat_electronWord {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
     List.prod_nil, mul_one, s0, s1, Matrix.mul_fin_two]
   ext i j; fin_cases i <;> fin_cases j <;> simp [hq0]
 
-theorem stdMat_electronTimeReversedWord {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
-    stdMat q electronTimeReversedWord = !![0, -1; -1, 0] := by
-  simp only [stdMat, electronTimeReversedWord, crossingMat, List.map_cons, List.map_nil, List.prod_cons,
+theorem stdMat_positronWord {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
+    stdMat q positronWord = !![0, -1; -1, 0] := by
+  simp only [stdMat, positronWord, crossingMat, List.map_cons, List.map_nil, List.prod_cons,
     List.prod_nil, mul_one, s0inv_eq, s1inv_eq, Matrix.mul_fin_two]
   ext i j; fin_cases i <;> fin_cases j <;> simp [hq0]
 
@@ -919,23 +938,24 @@ theorem oldT25MesonWord_not_endpoint
   intro hb
   exact oldT25MesonWord_not_reading3Confined hq_pos hy ((reading3Confined_congr y hb).mp hx.2)
 
-/-- **Universal `q`-invariant zero-character boundary for the electron and its time reversal**:
+/-- **Universal `q`-invariant zero-character boundary for electron and positron**:
 `χ_{(2,1)}(Δ₃) = 0 = χ_{(2,1)}(Δ₃⁻¹)` over every field `K` (`q ≠ 0`). -/
 theorem electron_hook_char_zero {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
     (h3Chars q).char electronWord .std = 0 := by
   simp [h3Chars, stdMat_electronWord hq0, Matrix.trace_fin_two_of]
 
-theorem electronTimeReversed_hook_char_zero {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
-    (h3Chars q).char electronTimeReversedWord .std = 0 := by
-  simp [h3Chars, stdMat_electronTimeReversedWord hq0, Matrix.trace_fin_two_of]
+theorem positron_hook_char_zero {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
+    (h3Chars q).char positronWord .std = 0 := by
+  simp [h3Chars, stdMat_positronWord hq0, Matrix.trace_fin_two_of]
 
-/-- At the two-row Markov weight (`y_{(1,1,1)} = 0`), both `Δ₃` (`e⁻`) and `Δ₃⁻¹` (`e⁻ᵀ`) sit
+/-- At the two-row Markov weight (`y_{(1,1,1)} = 0`), both `Δ₃` (`e⁻`) and `Δ₃⁻¹` (`e⁺`) sit
 on the zero-character boundary for **every** `q > 0` — they never deconfine at high `q`. -/
 theorem electron_onZeroBoundary_markov
     {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {q : K} (hq_pos : 0 < q) :
     OnZeroBoundary (h3Chars q) (h3MarkovWeight q) electronWord := by
-  obtain ⟨_, hstd, hsgn⟩ := h3MarkovWeight_active hq_pos.ne'
+  obtain ⟨_, hstd, hsgn⟩ := h3MarkovWeight_active (isUnit_iff_ne_zero.mpr hq_pos.ne')
+    (isUnit_iff_ne_zero.mpr (by positivity))
   refine ⟨?_, ⟨.std, hstd, electron_hook_char_zero hq_pos.ne'⟩⟩
   intro b hb
   cases b with
@@ -947,48 +967,49 @@ theorem electron_onZeroBoundary_markov
   | std => rw [electron_hook_char_zero hq_pos.ne']
   | sgn => rw [hsgn] at hb; exact absurd hb (lt_irrefl 0)
 
-theorem electronTimeReversed_onZeroBoundary_markov
+theorem positron_onZeroBoundary_markov
     {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {q : K} (hq_pos : 0 < q) :
-    OnZeroBoundary (h3Chars q) (h3MarkovWeight q) electronTimeReversedWord := by
-  obtain ⟨_, hstd, hsgn⟩ := h3MarkovWeight_active hq_pos.ne'
-  refine ⟨?_, ⟨.std, hstd, electronTimeReversed_hook_char_zero hq_pos.ne'⟩⟩
+    OnZeroBoundary (h3Chars q) (h3MarkovWeight q) positronWord := by
+  obtain ⟨_, hstd, hsgn⟩ := h3MarkovWeight_active (isUnit_iff_ne_zero.mpr hq_pos.ne')
+    (isUnit_iff_ne_zero.mpr (by positivity))
+  refine ⟨?_, ⟨.std, hstd, positron_hook_char_zero hq_pos.ne'⟩⟩
   intro b hb
   cases b with
   | triv =>
     have hp : 0 < (q⁻¹) ^ 3 := pow_pos (inv_pos.mpr hq_pos) 3
-    have heq : (h3Chars q).char electronTimeReversedWord .triv = (q⁻¹) ^ 3 := by
-      simp [h3Chars, electronTimeReversedWord, trivVal]; ring
+    have heq : (h3Chars q).char positronWord .triv = (q⁻¹) ^ 3 := by
+      simp [h3Chars, positronWord, trivVal]; ring
     rw [heq]; exact hp.le
-  | std => rw [electronTimeReversed_hook_char_zero hq_pos.ne']
+  | std => rw [positron_hook_char_zero hq_pos.ne']
   | sgn => rw [hsgn] at hb; exact absurd hb (lt_irrefl 0)
 
-/-- The electron times its time reversal, `Δ₃ · Δ₃⁻¹ = 1`, maps to `1` on all three blocks and equals
+/-- Neutral electron–positron pair `Δ₃ · Δ₃⁻¹ = 1` maps to `1` on all three blocks and equals
 the scaled two-photon product `(1 + h²)·γ(h,0,0)·γ(-h/(1+h²),0,0)` across all three blocks of
 `H₃(q)` (contrasting single-electron non-factorisation in `ElectronNotTwoPhoton` and TL-quotient
 factorisation in `ElectronTwoPhotonTL`). -/
-theorem electron_electronTimeReversed_eq_two_photon_all_blocks
+theorem electron_positron_eq_two_photon_all_blocks
     {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) (h1 : 1 + stepTwo q q⁻¹ ^ 2 ≠ 0) :
     let h := stepTwo q q⁻¹
     let b := -h / (1 + h ^ 2)
-    stdMat q (electronWord ++ electronTimeReversedWord) = 1 ∧
+    stdMat q (electronWord ++ positronWord) = 1 ∧
       (1 + h ^ 2) • (QOU.MassTheory.ElectronNotTwoPhoton.photonMat q h 0 0 *
           QOU.MassTheory.ElectronNotTwoPhoton.photonMat q b 0 0) = 1 ∧
       (1 + h ^ 2) * (QOU.MassTheory.ElectronNotTwoPhoton.trivPhoton q h 0 0 *
           QOU.MassTheory.ElectronNotTwoPhoton.trivPhoton q b 0 0) =
-        trivVal q (electronWord ++ electronTimeReversedWord) ∧
+        trivVal q (electronWord ++ positronWord) ∧
       (1 + h ^ 2) * (QOU.MassTheory.ElectronNotTwoPhoton.signPhoton q h 0 0 *
           QOU.MassTheory.ElectronNotTwoPhoton.signPhoton q b 0 0) =
-        sgnVal q (electronWord ++ electronTimeReversedWord) := by
+        sgnVal q (electronWord ++ positronWord) := by
   dsimp only
-  have hstd_ep : stdMat q (electronWord ++ electronTimeReversedWord) = 1 := by
-    rw [stdMat_append, stdMat_electronWord hq0, stdMat_electronTimeReversedWord hq0,
+  have hstd_ep : stdMat q (electronWord ++ positronWord) = 1 := by
+    rw [stdMat_append, stdMat_electronWord hq0, stdMat_positronWord hq0,
       Matrix.mul_fin_two, Matrix.one_fin_two]
     ext i j; fin_cases i <;> fin_cases j <;> simp
-  have htriv_ep : trivVal q (electronWord ++ electronTimeReversedWord) = 1 := by
-    simp [electronWord, electronTimeReversedWord, trivVal, hq0]
-  have hsgn_ep : sgnVal q (electronWord ++ electronTimeReversedWord) = 1 := by
-    simp [electronWord, electronTimeReversedWord, sgnVal, hq0]
+  have htriv_ep : trivVal q (electronWord ++ positronWord) = 1 := by
+    simp [electronWord, positronWord, trivVal, hq0]
+  have hsgn_ep : sgnVal q (electronWord ++ positronWord) = 1 := by
+    simp [electronWord, positronWord, sgnVal, hq0]
   let uS1 : (Matrix (Fin 2) (Fin 2) K)ˣ :=
     ⟨QOU.MassTheory.ElectronNotTwoPhoton.S1 q,
       QOU.MassTheory.ElectronNotTwoPhoton.S1inv q,
@@ -1039,7 +1060,7 @@ theorem hopfStabilisedPos_conj_electron {K : Type*} [Field K] {q : K} (hq0 : q �
     ext i j; fin_cases i <;> fin_cases j <;> (simp [hq0]; try field_simp [hq0]; try ring)
   have htr : (h3Chars q).char hopfStabilisedPos .std = 0 := by
     simp only [h3Chars]
-    rw [hm, trace_conj_inv (s0 q) (s0inv q) (stdMat q electronWord) (s0inv_mul_s0 hq0)]
+    rw [hm, trace_conj_inv (s0 q) (s0inv q) (stdMat q electronWord) (s0inv_mul_s0 (isUnit_iff_ne_zero.mpr hq0))]
     exact electron_hook_char_zero hq0
   exact ⟨hm, htr⟩
 
@@ -1047,7 +1068,8 @@ theorem hopfStabilisedPos_onZeroBoundary_markov
     {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {q : K} (hq_pos : 0 < q) :
     OnZeroBoundary (h3Chars q) (h3MarkovWeight q) hopfStabilisedPos := by
-  obtain ⟨_, hstd, hsgn⟩ := h3MarkovWeight_active hq_pos.ne'
+  obtain ⟨_, hstd, hsgn⟩ := h3MarkovWeight_active (isUnit_iff_ne_zero.mpr hq_pos.ne')
+    (isUnit_iff_ne_zero.mpr (by positivity))
   have htr := (hopfStabilisedPos_conj_electron hq_pos.ne').2
   refine ⟨?_, ⟨.std, hstd, htr⟩⟩
   intro b hb
@@ -1074,7 +1096,8 @@ theorem hopfStabilisedNeg_strictlyInterior_markov
     {q : K} (hq1 : 1 < q) :
     StrictlyInterior (h3Chars q) (h3MarkovWeight q) hopfStabilisedNeg := by
   have hq_pos : 0 < q := by linarith
-  obtain ⟨_, _, hsgn⟩ := h3MarkovWeight_active hq_pos.ne'
+  obtain ⟨_, _, hsgn⟩ := h3MarkovWeight_active (isUnit_iff_ne_zero.mpr hq_pos.ne')
+    (isUnit_iff_ne_zero.mpr (by positivity))
   have hqi : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq1
   have hh_pos : 0 < hq q := by simp only [hq, stepTwo, Ring.inverse_eq_inv']; linarith
   intro b hb
@@ -1107,17 +1130,18 @@ theorem gamma_gamma_endpoint_selection
       EndpointConfined (h2Chars (Units.mk0 q (by linarith)))
         (h2MarkovWeight (Units.mk0 q (by linarith))) (fun j : ℕ => (j : ℤ)) 2) ∧
     (OnZeroBoundary (h3Chars q) (h3MarkovWeight q) electronWord ∧
-      OnZeroBoundary (h3Chars q) (h3MarkovWeight q) electronTimeReversedWord ∧
+      OnZeroBoundary (h3Chars q) (h3MarkovWeight q) positronWord ∧
       OnZeroBoundary (h3Chars q) (h3MarkovWeight q) hopfStabilisedPos ∧
       StrictlyInterior (h3Chars q) (h3MarkovWeight q) hopfStabilisedNeg) ∧
     (((2 + stepTwo q q⁻¹ ^ 2) * (1 + stepTwo q q⁻¹ ^ 2)) •
         (twoStrandPhoton (s0 q) ⟨s1 q, s1inv q, s1_mul_s1inv (isUnit_iff_ne_zero.mpr (by linarith)),
-            s1inv_mul_s1 (by linarith)⟩ (stepTwo q q⁻¹) *
+            s1inv_mul_s1 (isUnit_iff_ne_zero.mpr (by linarith))⟩ (stepTwo q q⁻¹) *
           twoStrandPhoton (s0 q) ⟨s1 q, s1inv q, s1_mul_s1inv (isUnit_iff_ne_zero.mpr (by linarith)),
-            s1inv_mul_s1 (by linarith)⟩ (-stepTwo q q⁻¹ / (1 + stepTwo q q⁻¹ ^ 2))) =
+            s1inv_mul_s1 (isUnit_iff_ne_zero.mpr (by linarith))⟩ (-stepTwo q q⁻¹ / (1 + stepTwo q q⁻¹ ^ 2))) =
       hopfMesonPos q q⁻¹ (s0 q) + hopfMesonNeg q q⁻¹ (s0 q)) := by
   have hq_pos : 0 < q := by linarith
-  obtain ⟨_, hstd, _⟩ := h3MarkovWeight_active hq_pos.ne'
+  obtain ⟨_, hstd, _⟩ := h3MarkovWeight_active (isUnit_iff_ne_zero.mpr hq_pos.ne')
+    (isUnit_iff_ne_zero.mpr (by positivity))
   have h1_ne : 1 + stepTwo q q⁻¹ ^ 2 ≠ 0 := by
     have : 0 < 1 + stepTwo q q⁻¹ ^ 2 := by nlinarith [sq_nonneg (stepTwo q q⁻¹)]
     exact this.ne'
@@ -1128,12 +1152,12 @@ theorem gamma_gamma_endpoint_selection
       (h2_hopf_endpoint_tunnel (q := Units.mk0 q hq_pos.ne') hq_pos
         (isUnit_iff_ne_zero.mpr (by positivity))).1⟩,
     ⟨electron_onZeroBoundary_markov hq_pos,
-      electronTimeReversed_onZeroBoundary_markov hq_pos,
+      positron_onZeroBoundary_markov hq_pos,
       hopfStabilisedPos_onZeroBoundary_markov hq_pos,
       hopfStabilisedNeg_strictlyInterior_markov hq1⟩,
     by
       have k := hopfMeson_neutral_eq_two_photon q q⁻¹ (s0 q)
-        ⟨s1 q, s1inv q, s1_mul_s1inv (isUnit_iff_ne_zero.mpr hq_pos.ne'), s1inv_mul_s1 hq_pos.ne'⟩
+        ⟨s1 q, s1inv q, s1_mul_s1inv (isUnit_iff_ne_zero.mpr hq_pos.ne'), s1inv_mul_s1 (isUnit_iff_ne_zero.mpr hq_pos.ne')⟩
         (by simpa only [hq, Ring.inverse_eq_inv'] using s0_quad (isUnit_iff_ne_zero.mpr hq_pos.ne'))
         (isUnit_iff_ne_zero.mpr h1_ne)
       simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using k⟩
