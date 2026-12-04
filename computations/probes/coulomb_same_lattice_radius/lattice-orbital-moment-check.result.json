@@ -1,0 +1,46 @@
+{
+  "q=1.109978,nu=0.5": {
+    "norm_err": "2.2778e-18",
+    "m2_minus_closed_form": "3.0885e-31",
+    "recurrence_max_residual": "8.6096e-41"
+  },
+  "q=1.109978,nu=1.5": {
+    "norm_err": "4.2756e-30",
+    "m2_minus_closed_form": "2.7551e-40",
+    "recurrence_max_residual": "9.1835e-41"
+  },
+  "q=1.5,nu=0.5": {
+    "norm_err": "1.1479e-41",
+    "m2_minus_closed_form": "4.5918e-41",
+    "recurrence_max_residual": "3.4438e-41"
+  },
+  "q=1.5,nu=1.5": {
+    "norm_err": "0.0",
+    "m2_minus_closed_form": "2.2959e-41",
+    "recurrence_max_residual": "1.7219e-41"
+  },
+  "q=2,nu=0.5": {
+    "norm_err": "0.0",
+    "m2_minus_closed_form": "0.0",
+    "recurrence_max_residual": "2.2959e-41"
+  },
+  "q=2,nu=1.5": {
+    "norm_err": "0.0",
+    "m2_minus_closed_form": "0.0",
+    "recurrence_max_residual": "2.8699e-42"
+  },
+  "q=3,nu=0.5": {
+    "norm_err": "0.0",
+    "m2_minus_closed_form": "2.2959e-41",
+    "recurrence_max_residual": "2.2959e-41"
+  },
+  "q=3,nu=1.5": {
+    "norm_err": "0.0",
+    "m2_minus_closed_form": "0.0",
+    "recurrence_max_residual": "4.0739e-37"
+  },
+  "pass": true,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "mp_dps": 40
+}
