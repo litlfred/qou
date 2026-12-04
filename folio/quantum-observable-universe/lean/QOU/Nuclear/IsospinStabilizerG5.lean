@@ -22,7 +22,7 @@ cannot say about G5 (which isospin state a nucleus sits in).
 3. `invariantH_singlet`, `invariantH_triplet`: the singlet and the triplet vector `|pp⟩` are
    eigenvectors of every `H(a, b)`, with eigenvalues `a − b` and `a + b`.  This is the criticality
    Michel and Palais give.
-4. `singlet_lower_iff`, `both_orders_occur`: the singlet lies below the triplet iff `0 < b`, and
+4. `singlet_lower_iff`, `invariantH_singlet_below_iff` (operator form), `both_orders_occur`: the singlet lies below the triplet iff `0 < b`, and
    both signs of `b` give invariant operators.  So maximal stabilizer gives criticality, never the
    ground state: the order is the sign of the exchange coupling (gap A), not a symmetry fact.
 
@@ -123,6 +123,21 @@ it highest.  Maximal stabilizer gives criticality, not the ground state. -/
 theorem both_orders_occur (a : F) :
     (a - 1 < a + 1) ∧ (a + -1 < a - -1) := by
   constructor <;> linarith
+
+/-- **Operator form.**  For the invariant operator `H(a, b)`, the singlet and `|pp⟩` are
+eigenvectors with eigenvalues `eS`, `eT` (forced to be `a − b`, `a + b` by evaluating at one
+nonzero amplitude), and the singlet eigenvalue is the lower one iff `0 < b`. -/
+theorem invariantH_singlet_below_iff (a b : F) :
+    (∃ eS eT : F, invariantH a b singlet = (fun i j => eS * singlet i j) ∧
+      invariantH a b tripletPP = (fun i j => eT * tripletPP i j) ∧ eS < eT) ↔ 0 < b := by
+  constructor
+  · rintro ⟨eS, eT, hS, hT, hlt⟩
+    have h1 := congrFun (congrFun hS 0) 1
+    have h2 := congrFun (congrFun hT 0) 0
+    simp [invariantH, swap, singlet, tripletPP] at h1 h2
+    linarith
+  · intro hb
+    exact ⟨a - b, a + b, invariantH_singlet a b, invariantH_triplet a b, by linarith⟩
 
 end Order
 

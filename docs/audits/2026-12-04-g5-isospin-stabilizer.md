@@ -42,7 +42,7 @@ is wrong:
 * `invariantH_comm`: `H(a,b) = a + bP` commutes with every `g ⊗ g`.
 * `invariantH_singlet`, `invariantH_triplet`: singlet and `|pp⟩` are eigenvectors of every
   `H(a,b)`, eigenvalues `a − b`, `a + b` (the criticality).
-* `singlet_lower_iff`: singlet below triplet iff `0 < b`; `both_orders_occur`. The order is the sign
+* `singlet_lower_iff`, and its operator form `invariantH_singlet_below_iff`: singlet below triplet iff `0 < b`; `both_orders_occur`. The order is the sign
   of the exchange coupling, not a symmetry fact.
 
 No conjecture class is added and no ACCURACY row becomes Conditional: nothing here is wired.
