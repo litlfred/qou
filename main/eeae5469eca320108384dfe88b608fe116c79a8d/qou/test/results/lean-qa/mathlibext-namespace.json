@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "mathlibext-namespace",
+  "title": "MathlibExt files carry no QOU namespace",
+  "mode": "strict",
+  "because": "owner ruling 2026-11-29, issue #10383",
+  "command": "python3 scripts/mathlibext-namespace-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 0.9,
+  "output_sha256": "1a20fc743be573760d72ee94cf721be8d15ea797fc4c41a5f7646e916e46fae8",
+  "output_head": "NEW  MathlibExt/VoltageMerge.lean  ['QOU.RiemannSurface.VoltageMonodromy']  (use the namespace Mathlib would use, not QOU.*)\nNEW  MathlibExt/VoltageMonodromy.lean  ['QOU.RiemannSurface.VoltageMonodromy']  (use the namespace Mathlib would use, not QOU.*)\nNEW  MathlibExt/VoltagePeel.lean  ['QOU.RiemannSurface.VoltageMonodromy']  (use the namespace Mathlib would use, not QOU.*)\nNEW  MathlibExt/VoltagePeelHit.lean  ['QOU.RiemannSurface.VoltageMonodromy']  (use the namespace Mathlib would use, not QOU.*)\nNEW  MathlibExt/VoltageRH.lean  ['QOU.RiemannSurface.VoltageMonodromy']  (use the namespace Mathlib would use, not QOU.*)\nNEW  MathlibExt/VoltageReach.lean  ['QOU.RiemannSurface.VoltageMonodromy']  (use the namespace Mathlib would use, not QOU.*)\nNEW  MathlibExt/VoltageRebase.lean  ['QOU.RiemannSurface.VoltageMonodromy']  (use the namespace Mathlib would use, not QOU.*)\nNEW  MathlibExt/VoltageRecover.lean  ['QOU.RiemannSurface.VoltageRecover']  (use the namespace Mathlib would use, not QOU.*)\nNEW  MathlibExt/VoltageRestrict.lean  ['QOU.RiemannSurface.VoltageMonodromy']  (use the namespace Mathlib would use, not QOU.*)\nNEW  MathlibExt/VoltageSplit.lean  ['QOU.RiemannSurface.VoltageMonodromy']  (use the namespace Mathlib would use, not QOU.*)\nNEW  MathlibExt/VoltageStep.lean  ['QOU.RiemannSurface.VoltageMonodromy']  (use the namespace Mathlib would use, not QOU.*)\nNEW  MathlibExt/VoltageTorus.lean  ['QOU.RiemannSurface.VoltageMonodromy']  (use the namespace Mathlib would use, not QOU.*)\nNEW  MathlibExt/VoltageTorusPeel.lean  ['QOU.RiemannSurface.VoltageMonodromy']  (use the namespace Mathlib would use, not QOU.*)\nMathlibExt files with a QOU namespace: 321 (baseline 300), new 21, gone 0",
+  "counts": {
+    "fail": 1
+  }
+}

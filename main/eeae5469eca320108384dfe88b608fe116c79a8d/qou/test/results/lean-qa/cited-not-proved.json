@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "cited-not-proved",
+  "title": "Cited results stated as hypotheses, not proved",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-cited-not-proved-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 0.0,
+  "output_sha256": "146e7fde24e0cd483b6cde0f6aa4a727b238ac3ca7c524081dabf4135aa58a9a",
+  "output_head": "scanned 0 .lean files at <working tree>\nREAL `sorry` TERMS: 0   (0 cited, 0 uncited)\n  (a raw grep also matches 0 occurrences in comments/strings)\nREAL `axiom` DECLARATIONS: 0   (0 cited)\nCLASSES: 0 declared, 0 with an inhabitant, 0 with NO instance or def anywhere\n  A class with no inhabitant is the cited-not-proved category whose\n  `#print axioms` comes back CLEAN — the gap is in the signature.\nPROP-VALUED FIELDS: 0 total — and they are TWO shapes, not one\n  self_nominating   0  the DEFECT: a companion field proves it\n                            directly, so the instance picks the claim AND\n                            proves it. `:= True; := trivial` discharges it.\n  parameterised     0  NOT a defect: an abstract predicate used as a\n                            COMPONENT of another field's statement. The content\n                            is the relation; the predicate is its parameter.",
+  "counts": {
+    "warn": 1
+  }
+}
