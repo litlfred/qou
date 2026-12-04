@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-12-04T17:52:20Z
-updated_at: 2026-12-04T17:57:17Z
+updated_at: 2026-12-04T18:45:00Z
 ---
 
 ## What is live on main
@@ -133,3 +133,5 @@ content arrived while the Python fix (`99b305e60`) and the beans did not, and
 nobody reviewed the loss, because no merge of #7218 ever happened to notice it
 in. Same commit `8530ca74206` is also the last to touch
 `he4_magnus_mpfr_probe.py`, leaving the hardcode in place.
+
+2026-12-04 (thread "Fix repo hygiene beans from watch batch 1"): Producer fixed in PR #11435: A2/A3 signs read from the sibling witnesses; the mpfr probe now writes he4-magnus-omega2-sign-mpfr.witness.json (the September recommendation), so it can no longer clobber the sparse probe's Wenzl column. Pre-existing on main: its --gate fails (sign disagree) because atom_braid_word_3A(1,2) no longer matches the committed triton witness, see qou-za3q. Close when #11435 merges.

@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-04T17:45:49Z
-updated_at: 2026-12-04T17:45:49Z
+updated_at: 2026-12-04T18:45:00Z
 ---
 
 Written at session close. Both fixes were **made, committed and re-verified as still
@@ -181,3 +181,5 @@ session. That is why they were made without asking.
 Apply both on one fresh branch, `git apply` from this bean, in one PR. Fix 1 is a one-line
 hygiene rule with a comment; fix 2 is comment-only. Neither moves a number, so the whole
 PR is reviewable by reading it.
+
+2026-12-04 (thread "Fix repo hygiene beans from watch batch 1"): Both patches applied verbatim on a fresh branch: PR #11434. Close when it merges.
