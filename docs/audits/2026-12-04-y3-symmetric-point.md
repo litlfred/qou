@@ -45,5 +45,5 @@ The vanishing `τ(J)(z*) = 0` does not use positivity at all, so it holds on eit
 `#` is defined.
 
 ## Files
-- Lean: `folio/quantum-observable-universe/lean/QOU/Confinement/QBetaChiralitySymmetricPoint.lean`
+- Lean: `folio/quantum-observable-universe/lean/QOU/Confinement/QBetaChiralitySymmetricPoint.lean` — lean-direct (`-DautoImplicit=false -s 65536`) exit 0, no warnings; `#print axioms` on all five theorems: propext, Classical.choice, Quot.sound only (no sorryAx)
 - Probe: `computations/qbeta/qbeta_y3_symmetric_point_probe.py` (11/11; writes no witness)
