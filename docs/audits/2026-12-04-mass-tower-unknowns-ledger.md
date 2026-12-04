@@ -421,3 +421,45 @@ to the first moment. (c) is a different object: it averages the words coherently
 J_k(y†z), y ≠ z, enter. It moves even the G piece, where all four SSS words give the same chart,
 and it lands within 1.3% of production. (c) also extends to the P-cell words, which are already Hecke
 combinations. Shadow only; N23 stays (owner card 18:02Z).
+
+## N23 route 3: the observable as the conjugation average (centre projection)
+
+Owner idea (18:06Z): the observable is potentially many states, and what we see is the average
+over the Hecke class. Made exact: at colour k the word acts on V_k^{⊗n} = ⊕_J V_J ⊗ M_J, and
+averaging over conjugation projects onto the centre of the centraliser algebra. The projection is
+the trace-preserving conditional expectation (unique given the Markov trace; Jones, *Index for
+subfactors*, Invent. Math. 72, 1983; Goodman–de la Harpe–Jones, *Coxeter graphs and towers of
+algebras*, 1989, Ch. 2):
+
+E_Z(W) = ⊕_J (t_J/d_J)·1_{M_J}, t_J = tr_{M_J} ρ(W), d_J = dim M_J,
+
+so E_Z(yWy⁻¹) = E_Z(W) for every braid y. The chart becomes
+
+x_k^Z = J_k(W)² / ([k+1]ⁿ Σ_J [J+1] t_J²/d_J),
+
+a conjugacy invariant with no presentation and no weight choice. Cross terms inside each M_J
+(interference between paths) are averaged out, and only the channel-resolved traces t_J remain.
+Cauchy–Schwarz over channels (Σ_J [J+1] d_J = [k+1]ⁿ) gives x^Z ≤ 1, and x^Z ≥ x^herm(W) because
+‖W_J‖²_F ≥ t_J²/d_J. Both inequalities are asserted in the probe at every (piece, k). The finite SSS
+class sum (route 2(c), 0.1589) lies between production and this limit.
+
+Probe `computations/probes/meson_electron/n23_centre_projection_probe.py` (fusion engine, q₀,
+per-channel traces cross-checked against J_hecke). Output `n23_centre_projection_probe.K8.out.txt`.
+
+| bond term | production (herm, fixed words) | centre projection |
+|---|---|---|
+| b(G), K = 6 / 8 | 0.16088 / 0.16088 | 0.11513 / 0.11509 |
+| b(p), K = 8 | +0.0201 | −0.1995 |
+| b(n), K = 8 | −0.0025 | −0.1257 |
+
+On the scored G cell every binding is (A−1)·b(G), so the centre chart rescales all G-cell bindings
+by 0.7154 and leaves every ratio unchanged (the deuteron in U-1 goes 0.731 → 0.523 MeV). The P cell
+(typed p/n words, not scored) unbinds in the centre chart. Compute: the numerator needs only the
+channel traces of W, not the doubled word W†W.
+
+Conditional-promotion check (owner rule, 2026-12-04 11:45/11:46): compute improves (half the word,
+no doubled trace); more faithful (a conjugacy invariant of the braid class, realising the
+class-average reading of the observable); errors on the same scale for the scored row (a common
+factor 0.715). It qualifies as a candidate. Adopting it replaces the production chart (core
+definition), so it is the owner's own tap. If adopted, N23 is retired as derived and the ratchet
+goes 18 → 17.
