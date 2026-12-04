@@ -227,6 +227,16 @@ theorem shift_surjective_of_finite {A : ℕ → Type*} [∀ n, AddCommGroup (A n
     ∃ a, c = shift p a :=
   shift_surjective_of_isArtinian p c
 
+/-- A map of towers sends shifts to shifts. Contrapositive: if the image of `c` is not a
+shift, `c` is not a shift, so `lim¹` of the source surjects onto that of the target on such
+classes. -/
+theorem shift_map {A : ℕ → Type*} [∀ n, AddCommGroup (A n)] [∀ n, Module R (A n)]
+    (qA : ∀ n, A (n + 1) →ₗ[R] A n) (f : ∀ n, A n →ₗ[R] N n)
+    (hf : ∀ n x, f n (qA n x) = q n (f (n + 1) x)) (a : ∀ n, A n) :
+    (fun n => f n (shift qA a n)) = shift q (fun n => f n (a n)) := by
+  funext n
+  simp [shift, map_sub, hf]
+
 end General
 
 section TwoAdic
@@ -352,6 +362,46 @@ theorem isShift_pTower_iff (p : ℤ) (hp : p ≠ 0) (c : ℕ → ℤ) :
     have e : p ^ n * (a n - p * a (n + 1)) = p ^ n * a n - p ^ n * p * a (n + 1) := by ring
     rw [e, ha n, h1, padicPartial]
     ring
+
+/-! ### The Bost–Connes orbit-sum tower
+
+Let `ℤ/p^{n}` carry the action of `(ℤ/p^{n})ˣ`, and push group-ring elements forward along
+`ℤ/p^{n+1} → ℤ/p^{n}` (the Bost–Connes / Iwasawa-algebra direction, `ℤ[[ℤ_p]] = lim ℤ[ℤ/p^n]`).
+The invariants of `ℤ[ℤ/p^{n}]` have the orbit sums `O_0, …, O_n` as a basis (`O_j` = sum of the
+elements of order `p^j`). The pushforward sends `O_0 ↦ O_0`, `O_1 ↦ (p−1)·O_0` and
+`O_j ↦ p·O_{j−1}` for `j ≥ 2` (each element of order `p^{j−1}` has `p` preimages of order
+`p^j` when `j ≥ 2`). That is `bcPush` below, from level 1 on. Reading off the top orbit sum is a
+map of towers onto `ℤ ←×p ℤ` (`bcTop_comm`), so the Bost–Connes invariant tower has
+`lim¹ ≠ 0` (`bc_not_shift`): the `ℤ_p/ℤ` room is present in the Bost–Connes tower. -/
+
+/-- Orbit-sum coordinates at level `n + 1`: `Fin (n + 2) → ℤ`. The pushforward to level `n`. -/
+def bcPush (p : ℤ) (n : ℕ) : (Fin (n + 3) → ℤ) →ₗ[ℤ] (Fin (n + 2) → ℤ) where
+  toFun w i := if i = 0 then w 0 + (p - 1) * w 1 else p * w i.succ
+  map_add' w w' := by
+    funext i; by_cases h : i = 0 <;> simp [h] <;> ring
+  map_smul' c w := by
+    funext i; by_cases h : i = 0 <;> simp [h] <;> ring
+
+/-- The top orbit-sum coordinate. -/
+def bcTop (n : ℕ) : (Fin (n + 2) → ℤ) →ₗ[ℤ] ℤ := LinearMap.proj (Fin.last (n + 1))
+
+theorem bcTop_comm (p : ℤ) (n : ℕ) (w : Fin (n + 3) → ℤ) :
+    bcTop n (bcPush p n w) = (pTower p) n (bcTop (n + 1) w) := by
+  have h : (Fin.last (n + 1) : Fin (n + 2)) ≠ 0 := Fin.last_pos.ne'
+  simp [bcTop, bcPush, pTower, h, Fin.succ_last]
+
+/-- **The Bost–Connes invariant tower carries `lim¹`.** For `p ≥ 3`, the sequence that puts
+`1` on the top orbit sum at every level is not a shift. -/
+theorem bc_not_shift (p : ℤ) (hp : 3 ≤ p) :
+    ¬ ∃ a : ∀ n, Fin (n + 2) → ℤ,
+      (fun n => (Pi.single (Fin.last (n + 1)) (1 : ℤ) : Fin (n + 2) → ℤ)) = shift (bcPush p) a := by
+  rintro ⟨a, ha⟩
+  apply p_adic_not_shift p hp
+  refine ⟨fun n => bcTop n (a n), ?_⟩
+  have := shift_map (N := fun _ : ℕ => ℤ) (pTower p) (bcPush p) bcTop (bcTop_comm p) a
+  rw [← this, ← ha]
+  funext n
+  simp [bcTop]
 
 end TwoAdic
 

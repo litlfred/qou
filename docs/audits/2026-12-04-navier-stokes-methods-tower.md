@@ -100,6 +100,22 @@ functional equation carrying `L`-values on the QOU side would need either trace-
 transitions or `SL₂(ℤ)` acting on `ℙ¹(ℚ)` directly. RH stays open: this locates where the
 structure can sit, it proves nothing about zeros.
 
+## The Bost–Connes tower carries the room
+
+The Bost–Connes / Iwasawa-algebra tower `ℤ[ℤ/p^n]` with pushforward along `ℤ/p^{n+1} → ℤ/p^n`
+is a trace-direction tower. In orbit-sum coordinates (`O_j` = sum of the elements of order
+`p^j`) the pushforward on invariants is `O_0 ↦ O_0`, `O_1 ↦ (p−1)O_0`, `O_j ↦ p·O_{j−1}` for
+`j ≥ 2`. Reading off the top orbit sum is a map of towers onto `ℤ ←×p ℤ` (`bcTop_comm`), and
+maps of towers send shifts to shifts (`shift_map`). So the sequence with `1` on the top orbit
+sum at every level is not a shift (`bc_not_shift`, `p ≥ 3`): the Bost–Connes invariant tower
+has `lim¹ ≠ 0`, with the `ℤ_p/ℤ` room. The orbit-sum formulas are the hand computation above
+(fibre sizes `φ(p^j)/φ(p^{j−1}) = p` for `j ≥ 2`); the group-ring model itself is not built in
+Lean.
+
+So of the towers in play, the room for a non-torsion functional equation sits in the
+Bost–Connes direction (pushforward/trace), not the Habiro direction (projection). This links
+the lim¹ question to the Bost–Connes intake (`/mnt/project-files/bost-connes-intake-2026-12-04/gap-map.md`).
+
 ## Not done
 
 * Gray's dichotomy in Lean.
