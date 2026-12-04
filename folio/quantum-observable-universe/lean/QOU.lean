@@ -487,6 +487,7 @@ import QOU.Transcendental.BraidKnotOctonion.LobNearZero
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.KashaevFactorSigns
+import QOU.Transcendental.BraidKnotOctonion.KashaevRotationReading
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle
 import QOU.Transcendental.BraidKnotOctonion.KashaevTailBound
 import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue

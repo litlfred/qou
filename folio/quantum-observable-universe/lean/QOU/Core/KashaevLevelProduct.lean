@@ -40,6 +40,16 @@ commutative ring, ordered where signs are needed. Nothing here knows about `sin`
   ring. At `c = 2cos h`, `s = 2 sin h` this is `sin²a − sin(a−h) sin(a+h) = sin² h`;
   `sineSeq_log_concave` is the ordered consequence `x_j x_{j+2} ≤ x_{j+1}²`. It is the
   algebraic form of the concavity of `log(2 sin θ)` that the Gaussian tails use.
+* The algebraic Gaussian tail. `rot C S` is the orbit of `(0, 1)` under
+  `(x, w) ↦ (C x + S w, C w − S x)`; at `C = cos h`, `S = sin h` it is `(sin jh, cos jh)`
+  (identified once, in `Transcendental/BraidKnotOctonion/KashaevRotationReading`).
+  `rot_pyth` (`x² + w² = 1`), `rot_wronskian` (`w_j x_{j+1} − x_j w_{j+1} = S`),
+  `rot_cot_step` (`w ≤ −α x` propagates to `w ≤ −(α + S) x`: the cotangent drifts down
+  by at least `S` per step), `rot_ratio_step` (`x_{j+1} ≤ (1 − β S) x_j`), and
+  `rot_tail_le`: past the saddle, `x_{m+i} ≤ x_m ∏_{l<i} (1 − (α + l S) S)`. This
+  q-Gaussian is the algebraic form of the Gaussian decay of the Kashaev terms; it needs
+  only `0 ≤ C ≤ 1`, `0 ≤ S` and positivity of the `x`. `levelProd_add_le` turns
+  factor bounds into bounds on the level products.
 * Small helper lemmas moved out of `QOU/Transcendental/` (re-exported there under their
   old names): `mul_pred_le_of_le`, `sum_Ico_one_telescope`, `cell_defect_width_nonneg`,
   `leading_match_forces_hbar_sq` (the last two restated over a commutative ring:
@@ -247,5 +257,130 @@ theorem leading_match_forces_hbar_sq {R : Type*} [CommRing R] {V hK hq : R}
   calc hK = hK * (hq ^ 2 * Ring.inverse (hq ^ 2)) := by rw [hq2, mul_one]
     _ = hq ^ 2 * (hK * Ring.inverse hK) := by rw [h1]; ring
     _ = hq ^ 2 := by rw [hk, mul_one]
+
+/-! ### Rotation sequence and the algebraic Gaussian tail
+
+`rot C S j = (x_j, w_j)` with `(x₀, w₀) = (0, 1)` and the rotation step
+`x_{j+1} = C x_j + S w_j`, `w_{j+1} = C w_j − S x_j`. At `C = cos h`, `S = sin h` this is
+`(sin jh, cos jh)`, by the angle-addition formulas. The tail of the Kashaev terms past the
+saddle is controlled by `w_j ≤ −α x_j` (`cot θ_j ≤ −α`): each step adds `S` to `α`
+(`rot_cot_step`, the algebraic shadow of `cot` decreasing), and the term ratio is at most
+`1 − α S` (`rot_ratio_step`). Chained, `x_{m+i} ≤ x_m ∏_{l<i} (1 − (α + l S) S)`
+(`rot_tail_le`): a q-Gaussian in `i`, with no `exp`. -/
+
+section Rotation
+
+variable {R : Type*} [CommRing R]
+
+/-- The rotation sequence `(x_j, w_j)`. -/
+def rot (C S : R) : ℕ → R × R
+  | 0 => (0, 1)
+  | j + 1 => (C * (rot C S j).1 + S * (rot C S j).2, C * (rot C S j).2 - S * (rot C S j).1)
+
+@[simp] theorem rot_zero (C S : R) : rot C S 0 = (0, 1) := rfl
+
+theorem rot_succ_fst (C S : R) (j : ℕ) :
+    (rot C S (j + 1)).1 = C * (rot C S j).1 + S * (rot C S j).2 := rfl
+
+theorem rot_succ_snd (C S : R) (j : ℕ) :
+    (rot C S (j + 1)).2 = C * (rot C S j).2 - S * (rot C S j).1 := rfl
+
+/-- `x_j² + w_j² = 1` when `C² + S² = 1`. -/
+theorem rot_pyth {C S : R} (h : C ^ 2 + S ^ 2 = 1) (j : ℕ) :
+    (rot C S j).1 ^ 2 + (rot C S j).2 ^ 2 = 1 := by
+  induction j with
+  | zero => simp
+  | succ j ih =>
+    rw [rot_succ_fst, rot_succ_snd]
+    linear_combination ((rot C S j).1 ^ 2 + (rot C S j).2 ^ 2) * h + ih
+
+/-- The Wronskian `w_j x_{j+1} − x_j w_{j+1} = S` (the trigonometric reading is
+`sin((j+1)h − jh) = sin h`). -/
+theorem rot_wronskian {C S : R} (h : C ^ 2 + S ^ 2 = 1) (j : ℕ) :
+    (rot C S j).2 * (rot C S (j + 1)).1 - (rot C S j).1 * (rot C S (j + 1)).2 = S := by
+  rw [rot_succ_fst, rot_succ_snd]
+  linear_combination S * rot_pyth h j
+
+end Rotation
+
+section RotationOrdered
+
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **One step of the cotangent drift.** If `0 ≤ C ≤ 1`, `0 ≤ S`, `0 ≤ α`, `0 ≤ x_j` and
+`w_j ≤ −α x_j`, then `w_{j+1} ≤ −(α + S) x_{j+1}`. -/
+theorem rot_cot_step {C S α : K} (hC0 : 0 ≤ C) (hC1 : C ≤ 1) (hS : 0 ≤ S) (hα : 0 ≤ α)
+    {j : ℕ} (hx : 0 ≤ (rot C S j).1) (hw : (rot C S j).2 ≤ -α * (rot C S j).1) :
+    (rot C S (j + 1)).2 ≤ -(α + S) * (rot C S (j + 1)).1 := by
+  rw [rot_succ_fst, rot_succ_snd]
+  set x := (rot C S j).1
+  set w := (rot C S j).2
+  have hcoef : 0 ≤ C + (α + S) * S := by positivity
+  have h1 : (C + (α + S) * S) * w ≤ (C + (α + S) * S) * (-α * x) :=
+    mul_le_mul_of_nonneg_left hw hcoef
+  have h2 : 0 ≤ x * S * (1 - C + α ^ 2 + α * S) := by
+    have : 0 ≤ 1 - C + α ^ 2 + α * S := by nlinarith [sq_nonneg α, mul_nonneg hα hS]
+    exact mul_nonneg (mul_nonneg hx hS) this
+  nlinarith [h1, h2]
+
+/-- **The term ratio past the saddle.** If `0 ≤ C ≤ 1`, `0 ≤ S`, `0 ≤ x_j` and
+`w_j ≤ −β x_j`, then `x_{j+1} ≤ (1 − β S) x_j`. -/
+theorem rot_ratio_step {C S β : K} (hC1 : C ≤ 1) (hS : 0 ≤ S)
+    {j : ℕ} (hx : 0 ≤ (rot C S j).1) (hw : (rot C S j).2 ≤ -β * (rot C S j).1) :
+    (rot C S (j + 1)).1 ≤ (1 - β * S) * (rot C S j).1 := by
+  rw [rot_succ_fst]
+  have h1 : S * (rot C S j).2 ≤ S * (-β * (rot C S j).1) := mul_le_mul_of_nonneg_left hw hS
+  have h2 : C * (rot C S j).1 ≤ 1 * (rot C S j).1 := mul_le_mul_of_nonneg_right hC1 hx
+  nlinarith [h1, h2]
+
+/-- **The algebraic Gaussian tail.** Start at `m` with `w_m ≤ −α x_m`. If the `x` stay
+non-negative on `[m, m+i]` and the factors `1 − (α + l S) S`, `l < i`, are non-negative,
+then `x_{m+i} ≤ x_m · ∏_{l<i} (1 − (α + l S) S)` and `w_{m+i} ≤ −(α + i S) x_{m+i}`. -/
+theorem rot_tail_le {C S α : K} (hC0 : 0 ≤ C) (hC1 : C ≤ 1) (hS : 0 ≤ S) (hα : 0 ≤ α)
+    {m : ℕ} (hw : (rot C S m).2 ≤ -α * (rot C S m).1) (i : ℕ)
+    (hx : ∀ l, l ≤ i → 0 ≤ (rot C S (m + l)).1)
+    (hf : ∀ l, l < i → 0 ≤ 1 - (α + l * S) * S) :
+    (rot C S (m + i)).1 ≤ (rot C S m).1 * ∏ l ∈ range i, (1 - (α + l * S) * S) ∧
+      (rot C S (m + i)).2 ≤ -(α + i * S) * (rot C S (m + i)).1 := by
+  induction i with
+  | zero => simpa using hw
+  | succ i ih =>
+    obtain ⟨ih1, ih2⟩ := ih (fun l hl => hx l (by omega)) (fun l hl => hf l (by omega))
+    have hxi : 0 ≤ (rot C S (m + i)).1 := hx i (by omega)
+    have hαi : 0 ≤ α + i * S := by positivity
+    have hstep := rot_ratio_step hC1 hS hxi ih2
+    have hcot := rot_cot_step hC0 hC1 hS hαi hxi ih2
+    have hfi : 0 ≤ 1 - (α + i * S) * S := hf i (by omega)
+    refine ⟨?_, ?_⟩
+    · rw [Finset.prod_range_succ, ← Nat.add_assoc]
+      calc (rot C S (m + i + 1)).1 ≤ (1 - (α + i * S) * S) * (rot C S (m + i)).1 := hstep
+        _ ≤ (1 - (α + i * S) * S) * ((rot C S m).1 * ∏ l ∈ range i, (1 - (α + l * S) * S)) :=
+            mul_le_mul_of_nonneg_left ih1 hfi
+        _ = _ := by ring
+    · rw [← Nat.add_assoc]
+      have : (α + ((i + 1 : ℕ) : K) * S) = α + i * S + S := by push_cast; ring
+      rw [this]
+      exact hcot
+
+/-- Products of bounded non-negative factors: if `0 ≤ y_{m+i} ≤ b_i` for `1 ≤ i ≤ d` and
+`y ≥ 0`, then `g_{m+d} ≤ g_m · ∏_{i=1}^{d} b_i`. -/
+theorem levelProd_add_le {y b : ℕ → K} (hy : ∀ j, 0 ≤ y j) {m : ℕ} (d : ℕ)
+    (hb : ∀ i, 1 ≤ i → i ≤ d → y (m + i) ≤ b i) :
+    levelProd y (m + d) ≤ levelProd y m * ∏ i ∈ Icc 1 d, b i := by
+  induction d with
+  | zero => simp
+  | succ d ih =>
+    have ih' := ih fun i h1 h2 => hb i h1 (by omega)
+    have hbd : y (m + (d + 1)) ≤ b (d + 1) := hb (d + 1) (by omega) le_rfl
+    have hg : 0 ≤ levelProd y (m + d) := levelProd_nonneg hy _
+    have hyd : 0 ≤ y (m + (d + 1)) := hy _
+    rw [← Nat.add_assoc, levelProd_succ, Finset.prod_Icc_succ_top (by omega), ← mul_assoc]
+    have hb0 : 0 ≤ b (d + 1) := le_trans hyd hbd
+    calc levelProd y (m + d) * y (m + d + 1)
+        ≤ levelProd y (m + d) * b (d + 1) := mul_le_mul_of_nonneg_left hbd hg
+      _ ≤ (levelProd y m * ∏ i ∈ Icc 1 d, b i) * b (d + 1) :=
+          mul_le_mul_of_nonneg_right ih' hb0
+
+end RotationOrdered
 
 end QOU.Core.KashaevLevelProduct
