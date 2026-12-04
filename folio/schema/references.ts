@@ -2540,6 +2540,13 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "pavlov-faddeev1972" },
   { id: "manin1973-periods" },
 
+  // ── SL₂(Ẑ) divided-power tower and the Eisenstein cocycle (2026-12-04) ──
+  { id: "zagier1991-periods" },
+  { id: "kohnen-zagier1984" },
+  { id: "ash-stevens1986" },
+  { id: "pollack-stevens2011" },
+  { id: "bellaiche-dasgupta2015" },
+
   { id: "ormeno-martin-ryom-hansen" },
 
   { id: "hammer2019" },

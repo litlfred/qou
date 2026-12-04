@@ -17,7 +17,7 @@ export default chapter({
         "rh-quantum-modular-continuation",
         "rh-mertens-convolution-form",
         "rh-cech-patching",
-        "rh-fibre-functor-polarisation",
+        "rh-sl2-hat-divided-powers",
       ],
     }),
   ],
