@@ -12,6 +12,7 @@ export default chapter({
         "vol41-weight-two-requirements",
         "vol41-linear-form-gap",
         "vol41-function-field-analogue",
+        "vol41-circle-tetrahedron-ladder",
       ],
     }),
   ],
