@@ -124,7 +124,14 @@ Blocked on user (Pages / default branch). _(thread to update)_
 - **Updated:** 2026-12-04T15:20Z
 
 ### Mock up single per-block menu icon — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuM6N4NTsfhCgQBkKes6APsS
-Blocked on user. _(thread to update)_
+- **Purpose:** issue qou#11022. Replace the per-block icons with one icon that opens a right-side panel (variant D: a third of the window, expandable to full screen), with a tray of action icons and panes for References (with the fair-use snapshot), Translations, QA and Lean.
+- **Status:** the panel is built and MERGED. Source: cat-harness-tools#2606 and its lint fix #2625. Generated runtime site-chrome/assets/js/edit-links.js: cat-harness#1459, merged 2026-12-04 12:55Z.
+- **Open PRs:** none.
+- **Branches:** claude/project-thread-2cyldw in cat-harness-tools and cat-harness (both merged).
+- **Beans:** none claimed. Issue qou#11022 tracks the work.
+- **Waiting on the user:** whether "referencing a textbook exercise is not ideal" means the qou block prop:electrical-network-constructive-strata should cite a primary source instead of the Doyle–Snell textbook. The thread offered to find one; no answer yet.
+- **Next step:** a folio-assistant-core PR so the bibliography page lists, under each reference, the blocks that cite it ("Cited in"). QOU emitting `<meta name="fa-block-qa">` for the QA pane is owned by the QA thread (qou PR #11016).
+- **Updated:** 2026-12-04T15:14Z
 
 ### Link standard repo pages from landing page — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuFeXDpvu3gozadLspzcUNmr
 Blocked on user. _(thread to update)_
