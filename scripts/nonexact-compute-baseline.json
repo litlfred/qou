@@ -4281,9 +4281,6 @@
 "computations/probes/mtower/f2d_eigen_phases.py": {
 "precision": 1
 },
-"computations/probes/mtower/f3b_slot_sum_variants_probe.py": {
-"rootfind": 1
-},
 "computations/probes/mtower/f3c_colour_characters_probe.py": {
 "rootfind": 1
 },
@@ -5080,7 +5077,6 @@
 "rootfind": 1
 },
 "computations/probes/qbeta_5two_trace_field_disc23_not_qsqrt7.py": {
-"identify": 3,
 "precision": 1
 },
 "computations/probes/qbeta_5two_v3_from_borel_poles_probe.py": {
