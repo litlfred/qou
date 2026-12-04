@@ -18,6 +18,11 @@ export default conjecture({
   cites: ["borel1986", "borel1974"],
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **KNOWN-CONJECTURE (misattributed); VACUOUS-LEAN → formalized (two volumes).** The quoted general statement (\"pairwise non-commensurable ⇒ ℚ-independent volumes\") is not a known conjecture in that form. The specific claim is open and at least as hard as the irrationality of Catalan's constant G (Vol(𝓑₃) = 8G). The stated reason for non-commensurability (cusp geometry) is wrong; the correct reason is distinct invariant trace fields ℚ(√−3), cubic, ℚ(i) (𝓑₃ is arithmetic). Old Lean took free reals. New: `FigureEightBorromeanLinIndep`. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
+    {
       kind: "note",
       date: "2026-08-08",
       body:

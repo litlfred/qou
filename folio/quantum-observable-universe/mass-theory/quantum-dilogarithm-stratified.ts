@@ -15,6 +15,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict FALSE. As a truncation consequence: with Phi_q(z) the scalar product, Phi_q(z) tr(T_w) != Phi_q^{[<=k*]}(z) tr(T_w) (same as prop:cell-depth-truncation item 5); the rest is definitional.",
+    },
+    {
       kind: "refined-framing",
       date: "2026-11-16",
       body: "Filed as a conjecture by owner ruling (2026-11-16) after the sidecar review failed its proof: Step 3 (cyclotomic poles = depth strata) is unestablished, and $F_n(z)$ as written is a single power of $z$, so its product expansion cannot hold. Proved and kept: the depth strata are mutually orthogonal under the Frobenius pairing (Step 1 of [rem:quantum-dilogarithm-stratified-partial-argument](#rem:quantum-dilogarithm-stratified-partial-argument)). The Lean ref `phi_q_frobenius_truncation` is the conditional truncation, not a proof of this statement.",

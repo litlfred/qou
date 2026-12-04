@@ -36,6 +36,11 @@ export default conjecture({
     "codata2022",
   ],
   authorNotes: [
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **FALSE; VACUOUS-LEAN.** The statement gives full mass |tr_M| + Σ Φ_q(z_i) = Vol(K_β)/ℏ_q² (`fullMass_eq_volume`). For any braid whose closure is not hyperbolic, Vol = 0, so the mass would be 0; under the ruled electron word σ₀σ₁σ₀ (closure: Hopf link) this contradicts m_e = [4]/q³ ≠ 0 from def:mass-identity. The Lean class has free tr_transient and vol_identity, so it is satisfiable by vol := tr_desc + tr_trans. The tower table also still uses the superseded m_e = Li₂(q⁻²)/ℏ_q². Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
     { kind: "note", date: "2026-11-24", body: "Relocated from the block prose by the reading-order drain (qou-d4kh): This follows from [Unified mass formula: tower + Frobenius co-Casimir correction](#conj:knot-mass-formula-unified) and [Proton--electron mass endomorphism tower (convention D, $\\mathrm{Li}_2^q$)](#conj:mass-endomorphism-tower)." },
     { kind: "caveat", date: "2026-11-21", body: "The descended-vs-transient table row read \"e⁻ (trefoil)\". Under the owner ruling the electron is σ₀σ₁σ₀ ∈ B₃ with Hopf-link closure, and the trefoil σ₀³ ∈ B₂ is only a backup. The producer of this table is not in the tree (no witness carries 0.551 / 111.86), so it is not known which word was used. The values are kept as recorded and the row now says the word is not recorded; re-measure on σ₀σ₁σ₀ before quoting. Candidate (a) previously said 4₁ \"acts as the identity on the trefoil\"; it now states only what its equation shows, tr_M(e⁻·4₁) = tr_M(e⁻) with e⁻ = σ₀σ₁σ₀." },
     { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: break each loop): This limit object is the motive of the mass: it carries the combinatorial data mapping to $\\mathrm{Vol}(K)/\\hbar_q^2$ only when the archimedean realization [$\\rho_\\infty$](#def:archimedean-realization-functor) of the [motivic substrate](#def:motivic-base-ring) is applied at $q_0 \\in \\mathbb{R}$." },
