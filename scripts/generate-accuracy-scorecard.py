@@ -2366,6 +2366,86 @@ def _inline_md_to_html(s: str) -> str:
     return s
 
 
+# Math everywhere on the page, the site rail's "On this page" included. The
+# rail is drawn by the site's navbar.js from this page's own headings, so its
+# labels (and their hover titles) carry the headings' raw TeX. It can be drawn
+# before or after KaTeX loads, so render once KaTeX is ready and again whenever
+# the rail (re)draws. Plain string, not an f-string: no brace doubling.
+_SCORECARD_MATH_JS = r"""
+  (function () {
+    var opts = {delimiters: [{left: "\\[", right: "\\]", display: true},
+                             {left: "\\(", right: "\\)", display: false}],
+                throwOnError: false};
+    var sup = {"0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴",
+               "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹",
+               "-": "⁻", "+": "⁺"};
+    function plain(t) {
+      return t.replace(/\\[()]/g, "")
+        .replace(/\^\{([-+0-9]+)\}/g, function (_, d) {
+          return d.split("").map(function (c) { return sup[c] || c; }).join("");
+        })
+        .replace(/\\mathrm\{([^}]*)\}/g, "$1")
+        .replace(/[{}]/g, "");
+    }
+    var busy = false;
+    function run() {
+      if (busy || typeof window.renderMathInElement !== "function") return;
+      busy = true;
+      try {
+        var main = document.querySelector("main.qou-scorecard");
+        if (main && !main.hasAttribute("data-math-rendered")) {
+          window.renderMathInElement(main, opts);
+          main.setAttribute("data-math-rendered", "");
+        }
+        var labels = document.querySelectorAll(".fa-nav-label");
+        for (var i = 0; i < labels.length; i++) {
+          if (labels[i].textContent.indexOf("\\(") >= 0) window.renderMathInElement(labels[i], opts);
+        }
+        var titled = document.querySelectorAll("[title]");
+        for (var j = 0; j < titled.length; j++) {
+          if (titled[j].title.indexOf("\\(") >= 0) titled[j].title = plain(titled[j].title);
+        }
+      } finally { busy = false; }
+    }
+    window.qouRenderMath = run;
+    function watch() {
+      run();
+      new MutationObserver(run).observe(document.body, {childList: true, subtree: true});
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch);
+    else watch();
+  })();
+"""
+
+# The SITE's colour scheme, not the OS's. The site chrome's first-paint
+# snippet sets html[data-fa-scheme] from the reader's light/dark toggle, and
+# the platform's page-layout.css publishes the --fa-pl-* tokens for it. The
+# page reads those tokens, falling back to the same values keyed the same way
+# when page-layout.css is absent (a local --html-out preview).
+_SCORECARD_THEME_CSS = r"""
+    :root {
+      --qou-bg: #ffffff; --qou-fg: #1f2328; --qou-muted: #59636e; --qou-border: #d1d9e0;
+      --qou-surface: #f6f8fa; --qou-accent: #0b5cad; color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-fa-scheme="light"]) {
+        --qou-bg: #0d1117; --qou-fg: #e6edf3; --qou-muted: #9198a1; --qou-border: #3d444d;
+        --qou-surface: #151b23; --qou-accent: #6cb6ff; color-scheme: dark;
+      }
+    }
+    :root[data-fa-scheme="dark"] {
+      --qou-bg: #0d1117; --qou-fg: #e6edf3; --qou-muted: #9198a1; --qou-border: #3d444d;
+      --qou-surface: #151b23; --qou-accent: #6cb6ff; color-scheme: dark;
+    }
+    :root {
+      --bg: var(--fa-pl-bg, var(--qou-bg)); --fg: var(--fa-pl-fg, var(--qou-fg));
+      --muted: var(--fa-pl-muted, var(--qou-muted)); --border: var(--fa-pl-line, var(--qou-border));
+      --surface: var(--fa-pl-soft, var(--qou-surface)); --accent: var(--fa-pl-link, var(--qou-accent));
+    }
+    .katex { color: inherit; }
+"""
+
+
 def markdown_to_standalone_html(md_text: str) -> str:
     """Render ACCURACY.md to a clean standalone HTML document without a <nav> element
     so `rail-standalone-pages.ts --foreign-site` injects the QOU navigation rail."""
@@ -2466,18 +2546,9 @@ def markdown_to_standalone_html(md_text: str) -> str:
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
-    onload="renderMathInElement(document.body,{{delimiters:[{{left:'\\\\[',right:'\\\\]',display:true}},{{left:'\\\\(',right:'\\\\)',display:false}}]}});"></script>
-  <style>
-    :root {{
-      --bg: #ffffff; --fg: #1b1f24; --muted: #57606a; --border: #d0d7de;
-      --surface: #f6f8fa; --accent: #0969da;
-    }}
-    @media (prefers-color-scheme: dark) {{
-      :root {{
-        --bg: #0d1117; --fg: #e6edf3; --muted: #8b949e; --border: #30363d;
-        --surface: #161b22; --accent: #58a6ff;
-      }}
-    }}
+    onload="window.qouRenderMath &amp;&amp; window.qouRenderMath();"></script>
+  <script>{_SCORECARD_MATH_JS}</script>
+  <style>{_SCORECARD_THEME_CSS}
     body {{
       margin: 0; background: var(--bg); color: var(--fg);
       font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
