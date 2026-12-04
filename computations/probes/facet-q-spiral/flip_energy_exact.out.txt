@@ -1,0 +1,26 @@
+rank of D (generic q): 1
+kink functional ell: [-1, 1, 1, -1]
+check D = lam * ell ell^T: True True
+lambda(q) = r * 2*q**(5/2)/(sqrt(q**2 + q + 1)*(q**4 + 2*q**3 + q**2 + 2*q + 1))    i.e. lambda = 2*q**2/(q**4 + 2*q**3 + q**2 + 2*q + 1)
+lambda(1) = 2/7
+bar-invariant: True
+q=1: lambda = 0.285714285714285714285714285714
+q=1.1: lambda = 0.283501833389955600332704630920
+q=2: lambda = 0.195121951219512195121951219512
+lambda == 2/(s^2 - 2), s = q+1+1/q: True
+coarse (Kron) matrix: Matrix([[(q**2 + 1)/q, -1/q, -q, 0], [-1/q, (q + 1)**2/q, -2, -q], [-q, -2, (q + 1)**2/q, -1/q], [0, -q, -1/q, (q**2 + 1)/q]])
+flipped (Kron) matrix: Matrix([[(q + 1)**2*(q**2 - q + 1)*(q**2 + q + 1)/(q*(q**4 + 2*q**3 + q**2 + 2*q + 1)), -(q**4 + q**2 + 2*q + 1)/(q*(q**4 + 2*q**3 + q**2 + 2*q + 1)), -q*(q**4 + 2*q**3 + q**2 + 1)/(q**4 + 2*q**3 + q**2 + 2*q + 1), -2*q**2/(q**4 + 2*q**3 + q**2 + 2*q + 1)], [-(q**4 + q**2 + 2*q + 1)/(q*(q**4 + 2*q**3 + q**2 + 2*q + 1)), (q**6 + 4*q**5 + 6*q**4 + 4*q**3 + 6*q**2 + 4*q + 1)/(q*(q**4 + 2*q**3 + q**2 + 2*q + 1)), -2*(q + 1)**2*(q**2 + 1)/(q**4 + 2*q**3 + q**2 + 2*q + 1), -q*(q**4 + 2*q**3 + q**2 + 1)/(q**4 + 2*q**3 + q**2 + 2*q + 1)], [-q*(q**4 + 2*q**3 + q**2 + 1)/(q**4 + 2*q**3 + q**2 + 2*q + 1), -2*(q + 1)**2*(q**2 + 1)/(q**4 + 2*q**3 + q**2 + 2*q + 1), (q**6 + 4*q**5 + 6*q**4 + 4*q**3 + 6*q**2 + 4*q + 1)/(q*(q**4 + 2*q**3 + q**2 + 2*q + 1)), -(q**4 + q**2 + 2*q + 1)/(q*(q**4 + 2*q**3 + q**2 + 2*q + 1))], [-2*q**2/(q**4 + 2*q**3 + q**2 + 2*q + 1), -q*(q**4 + 2*q**3 + q**2 + 1)/(q**4 + 2*q**3 + q**2 + 2*q + 1), -(q**4 + q**2 + 2*q + 1)/(q*(q**4 + 2*q**3 + q**2 + 2*q + 1)), (q + 1)**2*(q**2 - q + 1)*(q**2 + q + 1)/(q*(q**4 + 2*q**3 + q**2 + 2*q + 1))]])
+flip-mesh weights (before Kron):
+  (0,1) -1/q
+  (0,2) -q
+  (0,4) 2*(q**2 + q + 1)/q
+  (1,3) -q
+  (1,4) 2*(q + 1)/q**2
+  (1,5) 2*q*(q + 1)
+  (2,3) -1/q
+  (2,4) 2*q*(q + 1)
+  (2,5) 2*(q + 1)/q**2
+  (3,5) 2*(q**2 + q + 1)/q
+  (4,5) 2
+OUTCOME: E1 holds (rank one, kink = phi1+phi2-phi0-phi3: the unfolded pair is a parallelogram); E2 holds;
+E3: lambda(1) = 2/7 and bar-invariance hold, but lambda is RATIONAL, 2/(s^2-2), not r^-1 times a rational (that part fails).

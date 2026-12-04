@@ -1,0 +1,131 @@
+{
+ "q0Anchor": "proton",
+ "description": "receiver_unit_bound_probe.py: signs of the connected cumulants, the k = 3 receiver unit, the\nbounded-degree Kotecky-Preiss window, and the complete-graph superextensive count (exploratory;\npreregistered in /mnt/project-files/receiver-unit-bound/preregistration.md, 2026-12-04, U1-U5).\n\nCumulants as in sequential_capture_smallness_probe.py: A = 4, ppnn, over and under, exact rational\nvalues at the proton-pin q0 with z = z_D. Every numerical input is a measured cumulant at A = 4;\nthe A-dependence is pure counting (Lean: QOU.MassTheory.ReceiverUnitCount).",
+ "engine": "python-flint exact rational, logs in mpmath 60 dps",
+ "exploratory": true,
+ "checks": {
+  "U1_pair_triangle_positive": false,
+  "U2_unit_k3_ratio": "0.9950914407",
+  "U2": true,
+  "U4_d_max": 471,
+  "U4": true,
+  "U5_WITHDRAWN_assumed_coherent_signs_A": 43,
+  "c2": "5.42422e-5",
+  "ctri": "1.91304e-5",
+  "c3": "7.98731e-7",
+  "per_nucleon_complete_A56": "0.0415581",
+  "per_nucleon_bounded_d12": "0.00501831"
+ },
+ "rows": [
+  {
+   "T": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "kind": "pair",
+   "K_minus_1": "5.42421904452e-5"
+  },
+  {
+   "T": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "kind": "pair",
+   "K_minus_1": "5.42421904452e-5"
+  },
+  {
+   "T": [
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "kind": "pair",
+   "K_minus_1": "5.42421904452e-5"
+  },
+  {
+   "T": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "kind": "pair",
+   "K_minus_1": "5.42421904452e-5"
+  },
+  {
+   "T": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "kind": "triangle",
+   "K_minus_1": "-1.91303893466e-5"
+  },
+  {
+   "T": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "kind": "triangle",
+   "K_minus_1": "-1.91303893466e-5"
+  },
+  {
+   "T": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "kind": "triple",
+   "K_minus_1": "-7.98731047637e-7"
+  }
+ ]
+}
