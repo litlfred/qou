@@ -52,9 +52,13 @@ now has a bean under qou-sdx0.
 3. **Nine-strand β connected saddle** (qou-sdx3). No location at all: the content is the
    named hypothesis class `NineStrandSaddleFactorises` (C9-F weights pinned by the owner's
    tap). Target: the critical equations of the 9-strand potential and their solution.
-4. **Lepton-bundle Nahm saddles** (qou-sdx4). `LeptonBundleNahm` cites the saddle
-   equations 1 − z = z^{−B⁻¹A} without solving them for the lepton words (Hopf, T(2,4),
-   σ₀⁶σ₁⁻¹). Target: the solutions as named roots of explicit polynomials.
+4. **Lepton-bundle Nahm saddles** (qou-sdx4) — **now exact for the ruled words**.
+   `LeptonBundleNahm` already solved RL, R²L, R⁴L exactly (its μ/τ labels predate the
+   2026-11-29 ruling μ = σ₀⁴σ₁⁻¹ ↦ R⁴L, τ = σ₀⁶σ₁⁻¹ ↦ R⁶L). The missing R⁶L datum is in
+   `LeptonBundleNahmTauR6L.lean`: symmetric integral 7×7 N, shapes in ℚ(s) with
+   3s⁴ − 13s³ + 25s² − 22s + 8 = 0 (disc 2²·2917), all seven Nahm equations exact with
+   sign +1, class in B(F). Open: the root selector (Im > 0) is still the probe's numerical
+   identification.
 5. **Exposition and compute** (qou-sdx5). 42 Lean files carry saddle docstrings that say
    "numerically", "≈", "measured" or "truncated" (88 lines), 8 paper files state a saddle
    with a decimal, and 82 compute scripts find saddles with a root finder (214 calls).

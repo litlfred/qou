@@ -1,4 +1,5 @@
 -- Quantum Observable Universe — Lean 4 Formalization
+import QOU.MassTheory.LeptonBundleNahmTauR6L
 --
 import QOU.BringsSurface.QGenericBase
 import QOU.BringsSurface.QGenericBaseReal
@@ -344,6 +345,7 @@ import QOU.MassTheory.NucleusBondValence
 import QOU.MassTheory.StrandEndMergeCeiling
 -- Weierstrass primary-factor estimate ‖1 - E_p(z)‖ ≤ ‖z‖^{p+1}: the Mathlib-gap
 -- infrastructure that closes PI-2 of HadamardFactorization.
+-- infrastructure that closes PI-2 of QOU.Mathlib.HadamardFactorization.
 -- Sorry-free, so it is wired here for CI type-checking (unlike
 -- HadamardFactorization itself, which still carries PI-3 / the full theorem).
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate
@@ -356,6 +358,7 @@ import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance
 -- Borel-Carathéodory inequality: a one-sided bound on Re f gives a two-sided
 -- bound on ‖f‖. A genuine Mathlib v4.24.0 gap and a PI-5 prerequisite for
 -- HadamardFactorization. Sorry-free, so wired here for CI.
+-- QOU.Mathlib.HadamardFactorization. Sorry-free, so wired here for CI.
 import QOU.Transcendental.MathlibExt.BorelCaratheodory
 -- Scoping check for the Hadamard chain: phiBProd is a RATIO whose denominator
 -- factor vanishes at an explicit point for every b /= 0, so it is not entire and
@@ -554,6 +557,8 @@ import QOU.BraidsAndKnots.Drinfeld.Kron
 import QOU.BraidsAndKnots.Drinfeld.Legs
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Monoidal
 import QOU.BraidsAndKnots.Drinfeld.Casimir
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.Legs
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.Casimir
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Natural
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Pentagon
 import QOU.BraidsAndKnots.Drinfeld.Reindex
@@ -561,6 +566,7 @@ import QOU.BraidsAndKnots.Drinfeld.LegBlocks
 import QOU.BraidsAndKnots.Drinfeld.TwistAlgebra
 import QOU.BraidsAndKnots.Drinfeld.LegCombinatorics
 import QOU.BraidsAndKnots.Drinfeld.DualsAlgebra
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.Reindex
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
 import QOU.Transcendental.BraidsAndKnots.Flat2D
@@ -588,6 +594,7 @@ import QOU.Transcendental.BraidsAndKnots.KZShift
 import QOU.Transcendental.BraidsAndKnots.KZShiftPhi
 import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
 import QOU.BraidsAndKnots.RationalAssociator.KZTowerLowLevels
+import QOU.Transcendental.BraidsAndKnots.KZTowerTarget
 import QOU.BraidsAndKnots.NonResonantInt
 import QOU.Transcendental.BraidsAndKnots.SmallHbar
 import QOU.BraidsAndKnots.ZigZagAlgebra
@@ -2547,6 +2554,7 @@ import HeckeTemperleyLieb.BeasleyWittenHeckeModularCorroboration
 import QOU.Confinement.lp_dual_stability
 import QOU.Confinement.AtomicAndHadronicLpStabilityCommRing
 import QOU.Core.AtomicLpStabilityRealBridge
+import QOU.Transcendental.Confinement.AtomicLpStabilityRealBridge
 import QOU.BraidsAndKnots.SkeinResolutionObstruction
 import QOU.BraidsAndKnots.FrobeniusSelfDualityForcesLPDualExtraction
 import QOU.BraidsAndKnots.SpinInvolutionLPDualInvariance
@@ -2920,11 +2928,19 @@ import QOU.Transcendental.MassTheory.BaseilhacBenedettiSurgeryReal
 import QOU.Transcendental.MassTheory.BondRecurrenceReal
 import QOU.Transcendental.MassTheory.CategoricalMassAtOneReal
 import QOU.Transcendental.MassTheory.HeckePairTracesReal
+import QOU.Transcendental.MassTheory.HoefsmitOrth42Real
 import QOU.Transcendental.MassTheory.PairOddBoundReal
 import QOU.Transcendental.MassTheory.PairOddWindowReal
 import QOU.Transcendental.MassTheory.AndersenMistegardBorel
+import QOU.Transcendental.MassTheory.BondCubicY2111
+import QOU.Transcendental.MassTheory.BondCubicY221
+import QOU.Transcendental.MassTheory.BondCubicY311
 import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods
 import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence
+import QOU.Transcendental.MassTheory.TLHecke32
+import QOU.Transcendental.MassTheory.TLHecke33
+import QOU.Transcendental.MassTheory.TLHecke41
+import QOU.Transcendental.MassTheory.TLHecke51
 import QOU.Nuclear.TetrahedronPlaquetteAndSpectralBindingBridge
 -- Unified milestone qou-ifwe Wave 4c (QOU/Nuclear 5->0 & BraidKnotOctonion/Topology/PL 4->0) + DP-4/DP-5:
 import BraidKnotOctonion.Topology.PL.GeneralPosition
