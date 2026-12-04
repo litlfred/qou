@@ -34,8 +34,10 @@ the 5₂ shape field is cubic, so `1 − z` might not be a unit.
 2. **Folding cancels a whole slot pair at every order.** `(t, t⁻¹)` and `(t³, t⁻³)` are inversion
    pairs, `Li_{−m}(1/z) = (−1)^{m+1} Li_{−m}(z)`. Ohtsuki's potential takes them with signs
    `(+,+)` and `(+,−)`. At even `m ≥ 2` (the Faddeev orders `ħ^{2n−1}`, `n ≥ 2`) the `(t, t⁻¹)` pair
-   cancels exactly and the jet is `2·Li_{−m}(t³) − Li_{−m}(t²)` (`ohtsukiJet_even_*`); at odd `m`
-   the `(t³, t⁻³)` pair cancels (`ohtsukiJet_odd_*`). So the `xy`-pair is a folded pair in the
+   cancels exactly and the jet is `2·Li_{−m}(t³) − Li_{−m}(t²)` (`ohtsukiJet_even`); at odd `m`
+   the `(t³, t⁻³)` pair cancels (`ohtsukiJet_odd`). **Proved for every `m`**: the Eulerian
+   numerators are palindromic, `X^{m+1}P_m(1/X) = P_m(X)` for `m ≥ 1` (`coeff_symm`, `reflect_eq`),
+   which gives `negPolylogUnit_inv` in any commutative ring. So the `xy`-pair is a folded pair in the
    4₁ sense: it feeds only the quadratic (Gaussian) term, never a higher order.
 3. **Hessian prime.** `2y₀ + 1 = 2t + 3` has norm 23: `(2t + 3)(4t² − 6t + 5) = 23`
    (`hessian_norm`). This is the ramified prime over the discriminant, and it is the `23²` in
@@ -64,9 +66,6 @@ m=6: `7923t² + 11581t + 6478`; m=8: `1619355t² + 2093365t + 1175830`.
   jet is not claimed to equal `κ_i` (which also carry Gaussian/Feynman terms with the 23-prime).
 * The 4₁ level cut used positivity of `|(q)_n|²`; 5₂ Masbaum terms are complex, so no positivity
   cut transfers (recorded already in the tetrahedra-level-cut thread).
-* General-`m` parity is proved abstractly in the 4₁ file (`inversion_parity`); here it is
-  instantiated by explicit values for `m ≤ 8`. A general-`m` palindromy of the Eulerian numerators
-  in Lean is a clean follow-up.
 
 ## Next steps (to actually shrink (A))
 
