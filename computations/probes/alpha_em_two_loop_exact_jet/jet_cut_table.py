@@ -3,7 +3,8 @@
 certified cut it gives on α_EM's two-loop term.  NUMERICAL PROBE, NOT A PROOF.
 
 Lean companions:
-  QOU/Core/BlochDefectJet.lean                         exact coefficients, inversion parity
+  QOU/Core/BlochDefectJet.lean                         exact coefficients (divided powers), parity
+  QOU/Transcendental/Core/BlochDefectJet.lean          Taylor coefficients e_k = a_k / k!
   QOU/Transcendental/MassTheory/BlochDefectExactJet.lean  the cut (on the cited expansion)
 
 x = 2ħ = 2 log q.  Δ(x) = ζ(2)x + (x²/2)(log x − 3/2) + Σ_{k≥3} e_k x^k,
