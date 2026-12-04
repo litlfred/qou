@@ -77,6 +77,27 @@ RUSTDOC_KATEX_JS = (
     "})();\n"
 )
 
+# rustdoc keeps its own theme (light/dark by system setting), so crate pages
+# ignored the site's light/dark switch (owner, 2026-12-04: "crate not
+# folowing lihgt dark"). The site's inline head script sets data-fa-scheme on
+# <html> before rustdoc's storage.js runs. Prepended to storage.js, this
+# copies that choice into rustdoc's own settings before it picks a theme;
+# appended, it follows later toggles of the site switch.
+RUSTDOC_SCHEME_MARK = "/* qou: rustdoc follows the site scheme */"
+RUSTDOC_SCHEME_PRE = (
+    RUSTDOC_SCHEME_MARK + "\n"
+    "(function(){try{var s=document.documentElement.getAttribute('data-fa-scheme');"
+    "if(s==='light'||s==='dark'){localStorage.setItem('rustdoc-use-system-theme','false');"
+    "localStorage.setItem('rustdoc-theme',s);}}catch(e){}})();\n"
+)
+RUSTDOC_SCHEME_POST = (
+    "\n(function(){var d=document.documentElement;if(!window.MutationObserver)return;"
+    "new MutationObserver(function(){var s=d.getAttribute('data-fa-scheme');"
+    "if((s==='light'||s==='dark')&&typeof switchTheme==='function'){"
+    "try{localStorage.setItem('rustdoc-use-system-theme','false');}catch(e){}switchTheme(s,true);}})"
+    ".observe(d,{attributes:true,attributeFilter:['data-fa-scheme']});})();\n"
+)
+
 
 def lean_linker(lean_site: Path | None, out: Path):
     """name -> href into the site's Lean render, from its own index (names.json
@@ -180,6 +201,10 @@ def main() -> int:
         text = css.read_text(encoding="utf-8")
         if RUSTDOC_CHROME_MARK not in text:
             css.write_text(text + RUSTDOC_CHROME_CSS, encoding="utf-8")
+    for js in out.glob("static.files/storage-*.js"):
+        text = js.read_text(encoding="utf-8")
+        if RUSTDOC_SCHEME_MARK not in text:
+            js.write_text(RUSTDOC_SCHEME_PRE + text + RUSTDOC_SCHEME_POST, encoding="utf-8")
     for js in out.glob("static.files/main-*.js"):
         text = js.read_text(encoding="utf-8")
         if RUSTDOC_KATEX_MARK not in text:
