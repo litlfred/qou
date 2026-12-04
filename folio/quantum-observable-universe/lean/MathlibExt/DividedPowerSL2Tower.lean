@@ -275,7 +275,7 @@ end DividedPowerSL2
 
 namespace DividedPowerSL2
 
-open MvPolynomial Finset QOU.Infra.QuantumModular
+open MvPolynomial Finset QuantumModular
 
 /-- `SL₂(ℤ)`. -/
 abbrev SL2Z := Matrix.SpecialLinearGroup (Fin 2) ℤ
@@ -374,7 +374,7 @@ end DividedPowerSL2
 
 namespace DividedPowerSL2
 
-open Finset QOU.Infra.QuantumModular
+open Finset QuantumModular
 
 /-! ## The quotient by line-supported functions -/
 
@@ -583,7 +583,7 @@ end DividedPowerSL2
 
 namespace DividedPowerSL2
 
-open Finset QOU.Infra.QuantumModular
+open Finset QuantumModular
 
 /-! ## Bernoulli values -/
 
@@ -775,7 +775,7 @@ end DividedPowerSL2
 
 namespace DividedPowerSL2
 
-open Finset QOU.Infra.QuantumModular
+open Finset QuantumModular
 
 set_option linter.unusedSimpArgs false
 
