@@ -34,14 +34,24 @@ no ℝ):
 - `beta_independent`: the `βⱼ` are multiplicatively independent modulo `μ_∞` unless all are
   torsion.
 
-`QOU/Transcendental/Zeta/KowalskiWeylAngles.lean`:
+Also in the core: `isOfFinOrder_of_unitsMap` (an injective ring hom reflects roots of unity),
+the family data `FrobeniusFamily` / `FullWeyl` / `SupersingularType` / `HasRelation`, and
+`card_hasRelation_le`, the stage-by-stage count behind the family theorem.
 
-- `angles_rational_independent` (Archimedean step T2): with `βⱼ = e^{2iθⱼ}`, independence
-  modulo `μ_∞` is `ℚ`-independence of `1, θⱼ/π`.
-- `angles_independent_of_weyl`: composition with the core through an injective `R →+* ℂ`.
-- `proportion_dependent_tendsto_zero`: `KowalskiGenericWeyl` (cited) plus a vanishing
-  proportion of supersingular-type members gives a vanishing proportion of members with a
-  relation.
+The transcendental side is split one archimedean statement per module (per-theorem
+strangler, 2026-12-04):
+
+- `QOU/Transcendental/Zeta/KowalskiWeylAngles.lean`: `angles_rational_independent`
+  (Archimedean step T2): with `βⱼ = e^{2iθⱼ}`, independence modulo `μ_∞` is
+  `ℚ`-independence of `1, θⱼ/π`.
+- `QOU/Transcendental/Zeta/KowalskiWeylBeta.lean`: `beta_eq_exp`, `αⱼ = √q e^{iθⱼ}` gives
+  `βⱼ = e^{2iθⱼ}`.
+- `QOU/Transcendental/Zeta/KowalskiWeylAnglesOfWeyl.lean`: `angles_independent_of_weyl`,
+  composition with the core through an injective `R →+* ℂ`.
+- `QOU/Transcendental/Zeta/KowalskiFamilyLimit.lean`: `proportion_dependent_tendsto_zero`,
+  `KowalskiGenericWeyl` (cited) plus a vanishing proportion of supersingular-type members
+  gives a vanishing proportion of members with a relation. The predicates carry decision
+  procedures, so no choice enters.
 
 ## What is cited, not proved
 
