@@ -112,4 +112,19 @@ theorem conductance_eq (q : F) (hq : q ≠ 0) (n : ℤ) : conductance q n = q ^ 
 theorem groundState_sq (q : F) (n : ℤ) : (q ^ n) ^ 2 = revMeasure q n := by
   unfold revMeasure; rw [← zpow_natCast, ← zpow_mul]; ring_nf
 
+/-! ## Comparison with the corpus q-Laplacian's three coefficients
+
+The corpus `Δ_q = q⁻²Δ + q⁻¹(1−q⁻¹)·[cross] + (1−q⁻¹)²Δ_ξ`. Run the q-walk on the clock
+`q⁻² t` so that its diffusion term is `q⁻²Δ`. Its drift and mass coefficients are then: -/
+
+/-- Drift on the `q⁻²` clock: `q⁻²(q − q⁻¹) = q⁻¹(1 − q⁻¹)·(1 + q⁻¹)`. -/
+theorem drift_on_corpus_clock (q : F) (hq : q ≠ 0) :
+    q⁻¹ ^ 2 * (q - q⁻¹) = q⁻¹ * (1 - q⁻¹) * (1 + q⁻¹) := by
+  field_simp; ring
+
+/-- Mass on the `q⁻²` clock: `q⁻²·massTerm = q⁻¹(1 − q⁻¹)²`. -/
+theorem mass_on_corpus_clock (q : F) (hq : q ≠ 0) :
+    q⁻¹ ^ 2 * massTerm q = q⁻¹ * (1 - q⁻¹) ^ 2 := by
+  rw [massTerm_eq q hq]; field_simp
+
 end QOU.Core.QWalkDoobTransform

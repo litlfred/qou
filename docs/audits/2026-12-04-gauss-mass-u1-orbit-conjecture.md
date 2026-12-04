@@ -233,3 +233,14 @@ Pressure reading of the drift: π(n) = q^{2n} = e^{2ħn} is the Boltzmann weight
 potential. The drift is a uniform force (a constant pressure gradient, 2ħ per site in units of
 temperature). The Doob transform removes it, leaving the ground leak. Exact kernel (Feller,
 *An Introduction to Probability Theory*, Vol. II, §II.7): P_t(n) = e^{−[2]_q t} q^n I_n(2t).
+
+**Coefficient check (Lean, `drift_on_corpus_clock`, `mass_on_corpus_clock`).** Run the q-walk on
+the corpus clock q⁻²t, so that its diffusion term is q⁻²Δ. Then its drift is
+q⁻¹(1 − q⁻¹)·(1 + q⁻¹) and its mass is q⁻¹(1 − q⁻¹)². Against the corpus Δ_q:
+
+- The prefactor of the corpus cross term, q⁻¹(1 − q⁻¹), appears exactly, times (1 + q⁻¹).
+- The spin factor (1 − q⁻¹)² appears exactly, times q⁻¹.
+
+So the walk matches the corpus Δ_q **iff** the cross operator acts as (1 + q⁻¹) and Δ_ξ acts
+as q⁻¹ on the sector the walk sees. Checking that needs the corpus eigenvalues of
+L_ξ / Δ_ξ on the lowest Reeb charge, which is the next step. Not derived yet, nothing wired.
