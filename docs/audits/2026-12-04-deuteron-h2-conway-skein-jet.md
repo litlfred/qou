@@ -83,7 +83,11 @@ two-strand word (`markov_pow`, `even_part_markov_knot`, `even_part_markov_link`)
 the owner ruled for the decay channel on 2026-09-08, is not bar-invariant. Which trace the
 deuteron channel uses is a convention question for the owner. **Tension (owner asked 23:56Z):** the wired row is trace-free
 (the σ-coefficient), so convention D is untouched, but it coincides with the convention-C bar-even part; under D the
-row would be −8.50 %. A D-side derivation is open.
+row would be −8.50 %. **Resolved inside D (00:00Z, Dec 5 UTC):** `connected_part_cube` shows `tr_D(σ³)/tr_D(σ) − h·δ_D = ∇₃(h)`
+with `δ_D = tr 1/tr σ` the unlink value: the row is the connected part of the D trace, with the split
+(unlink, unbound-nucleon) channel removed. The conjecture is now "binding counts the connected channel".
+The full framed D invariant is the trefoil Jones polynomial `q⁻² + q⁻⁶ − q⁻⁸` (`zD_trefoil_jones`).
+Consistent with PR 11624 (KZ forces D or the trivial trace).
 
 ## 3. Forward numbers (proton pin, no fit)
 

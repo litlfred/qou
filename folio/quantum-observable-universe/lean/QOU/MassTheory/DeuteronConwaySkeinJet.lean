@@ -304,6 +304,63 @@ theorem markov_pow {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {z : R}
 end CentreAverage
 
 
+/-! ## Under convention D: the row is the connected part of the D trace
+
+Convention D is the Markov trace with `tr 1 = 1`, `tr σ = z_D = q³/(q² + 1)`. The skein gives
+`σ³ = h·1 + ∇₃·σ`. The term `h·1` closes to the **split** two-component unlink (two free nucleons,
+no bond); the term `∇₃·σ` closes to the **connected** one-crossing unknot. The D trace weighs the
+split channel with the unlink value `δ_D = tr 1/tr σ = 1/z_D`. Removing it leaves `∇₃(h)` for
+**every** Markov parameter, D included. So the row reads the connected part of the D trace of the
+deuteron word: the convention is D throughout, and only the unbound split channel is dropped.
+
+As a check that `z_D` is the Jones point: with the Markov-II framing factor `λ = (z − h)/z`
+(`λ_D = q⁻⁴`), the D invariant of the closure of `σ³` is the Jones polynomial of the trefoil
+at `t = q²`, `q⁻² + q⁻⁶ − q⁻⁸`. The Conway value `∇₃` is the same HOMFLY polynomial at `a = 1`. -/
+
+section ConventionD
+
+/-- **Connected part, any Markov parameter.** With `tr 1 = 1` and `tr σ = w`, the normalised trace
+of `σ^(n+1)` minus its split-channel term `∇ₙ · (tr 1/tr σ)` is `∇ₙ₊₁(h)`. -/
+theorem connected_part_markov_pow {R A : Type*} [Field R] [CommRing A] [Algebra R A] {z : R}
+    {s : A} (hs : s ^ 2 = algebraMap R A z * s + 1) (tr : A →ₗ[R] R) (h1 : tr 1 = 1) {w : R}
+    (hw0 : w ≠ 0) (hw : tr s = w) (n : ℕ) :
+    tr (s ^ (n + 1)) / tr s - conwayT2 z n * (tr 1 / tr s) = conwayT2 z (n + 1) := by
+  rw [markov_pow hs tr h1 hw n, hw, h1]; field_simp; ring
+
+/-- The deuteron word under any Markov trace, in particular convention D:
+`tr(σ³)/tr(σ) − h·δ = ∇₃(h) = 1 + h²`, with `δ = tr 1/tr σ` the unlink value. -/
+theorem connected_part_cube {R A : Type*} [Field R] [CommRing A] [Algebra R A] {z : R}
+    {s : A} (hs : s ^ 2 = algebraMap R A z * s + 1) (tr : A →ₗ[R] R) (h1 : tr 1 = 1) {w : R}
+    (hw0 : w ≠ 0) (hw : tr s = w) :
+    tr (s ^ 3) / tr s - z * (tr 1 / tr s) = 1 + z ^ 2 := by
+  have := connected_part_markov_pow hs tr h1 hw0 hw 2
+  rwa [conwayT2_two, conwayT2_three] at this
+
+variable {K : Type*} [Field K]
+
+/-- The convention-D Markov parameter. -/
+noncomputable def zD (q : K) : K := q ^ 3 / (q ^ 2 + 1)
+
+/-- `z_D − h = 1/(q(q² + 1))`, so the Markov-II framing factor is `λ_D = (z_D − h)/z_D = q⁻⁴`. -/
+theorem zD_framing (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+    (zD q - (q - q⁻¹)) / zD q = q⁻¹ ^ 4 := by
+  unfold zD; field_simp; ring
+
+/-- **Convention D is the Jones point.** The framed D invariant of the closure of `σ³`,
+`λ_D · (h/z_D + ∇₃(h))`, is the Jones polynomial of the trefoil at `t = q²`:
+`q⁻² + q⁻⁶ − q⁻⁸`. -/
+theorem zD_trefoil_jones (q : K) (hq : q ≠ 0) :
+    q⁻¹ ^ 4 * ((q - q⁻¹) / zD q + conwayT2 (q - q⁻¹) 3)
+      = q⁻¹ ^ 2 + q⁻¹ ^ 6 - q⁻¹ ^ 8 := by
+  rw [conwayT2_three]; unfold zD; field_simp; ring
+
+/-- The split-channel term under D is `h/z_D = 1 − q⁻⁴` (the `1 − a²` of HOMFLY at `a = q⁻²`). -/
+theorem zD_split_term (q : K) (hq : q ≠ 0) :
+    (q - q⁻¹) / zD q = 1 - q⁻¹ ^ 4 := by
+  unfold zD; field_simp; ring
+
+end ConventionD
+
 /-! ## The conditional row: deuteron binding on the counit skein
 
 Owner, 2026-12-04 (23:50Z): *"Lean proven wire up"*. The scorecard row `deuteron_counit_skein`
@@ -318,8 +375,9 @@ variable {K : Type*} [Field K]
 /-- Balanced quantum integer `[n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`. -/
 noncomputable def qBal (q : K) (n : ℕ) : K := (q ^ n - q⁻¹ ^ n) / (q - q⁻¹)
 
-/-- **Conjecture (no instance).** The deuteron binding is the bar-even part of the rotational
-tier with the counit skein carried through the whole channel word `σ³`:
+/-- **Conjecture (no instance).** The deuteron binding is the bar-even rotational tier times the
+connected part of the convention-D trace of the channel word `σ³` (the split unlink channel,
+two unbound nucleons, removed; `connected_part_cube`), which is `∇_{3₁}(h)`:
 `B_d = (m_e/3)·[3]_q[4]_q·∇_{3₁}(q − q⁻¹)`. `mE` is the CAL-1 electron mass, a symbol here. -/
 class DeuteronCounitSkeinBinding (q mE binding : K) : Prop where
   binding_eq : binding = mE * qBal q 3 * qBal q 4 / 3 * conwayT2 (q - q⁻¹) 3
