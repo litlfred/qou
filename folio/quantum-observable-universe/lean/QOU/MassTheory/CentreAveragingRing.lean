@@ -16,13 +16,12 @@ commutative ring `R`, the setting of divided powers, where `d` need not be inver
 * `isUnit_card_of_tracial_state`: if such a `φ` also has `φ 1 = 1`, then `d = card n` is a unit
   of `R`. So a normalised conjugation average (an expectation onto the scalars) exists on a block
   **exactly when** `d` is invertible in `R`; `avgR` below is that average.
-* `avgR_conj`, `avgR_one`, `trace_avgR`: the average over `R` with `d` a unit is conjugation
-  invariant, unital and trace preserving.
-* `avgR_central_smul`: a central element `z • 1` passes through, hence so does every divided
-  power `γₘ(z)` that exists in `R` (`R`-linearity); no further condition.
-* `chart_cleared`: the chart `x = (Σ w t)² / (Σ w d · Σ w t²/d)` equals a quotient of two
-  elements built from `w, t, d` by ring operations only (no division by any `d_J`). So the chart
-  is defined over `R[1/D]` for one element `D`, without inverting the block dimensions.
+* The average itself, over `R` with `d` a unit, is `CentreAveraging.avg`: conjugation invariant,
+  unital, trace preserving; central elements, hence divided powers of the twist, pass through.
+* `chart_cleared`: multiplying by `Π d` turns the chart's only division, `Σ w t² d⁻¹`, into a ring
+  expression, so the chart is `N / D` over `R[1/D]` for one element `D`, without inverting the
+  block dimensions one by one.
+* `boson_slot_factor_pos`: in `p = q⁻¹ ∈ [0,1)`, the bosonic slot factor is positive for `x ≤ 1`.
 
 Human statement (lean-semantic-equivalent ruling): *a block average that is invariant under
 conjugation and fixes the identity exists on a block of dimension d over R if and only if d is a
@@ -81,52 +80,26 @@ theorem isUnit_card_of_tracial_state [Nonempty n] (φ : Matrix n n R →ₗ[R] R
   rw [h1, trace_one] at h
   exact isUnit_of_mul_eq_one_right _ _ h.symm
 
-/-- The block average over `R`, given an inverse `dinv` of the block dimension. -/
-def avgR (dinv : R) (A : Matrix n n R) : Matrix n n R :=
-  (A.trace * dinv) • (1 : Matrix n n R)
+/-! The average itself, over `R` with an inverse of `d` supplied, is
+`QOU.MassTheory.CentreAveraging.avg` (conjugation invariant, unital, trace preserving, and central
+elements, hence divided powers of the twist, pass through). -/
 
-/-- Conjugate words have the same average, over any commutative ring. -/
-theorem avgR_conj (dinv : R) (A P : Matrix n n R) (hP : IsUnit P.det) :
-    avgR dinv (P * A * P⁻¹) = avgR dinv A := by
-  unfold avgR
-  rw [Matrix.trace_mul_cycle, Matrix.nonsing_inv_mul _ hP, Matrix.one_mul]
-
-/-- With `dinv` an inverse of the block dimension, the average fixes the identity. -/
-theorem avgR_one (dinv : R) (hd : (Fintype.card n : R) * dinv = 1) :
-    avgR dinv (1 : Matrix n n R) = 1 := by
-  simp [avgR, trace_one, hd]
-
-/-- With `dinv` an inverse of the block dimension, the average preserves the trace. -/
-theorem trace_avgR (dinv : R) (hd : (Fintype.card n : R) * dinv = 1) (A : Matrix n n R) :
-    (avgR dinv A).trace = A.trace := by
-  simp only [avgR, trace_smul, trace_one, smul_eq_mul]
-  rw [mul_assoc, mul_comm dinv, hd, mul_one]
-
-/-- Central elements pass through the average; by `R`-linearity so does every divided power
-`γₘ(z) • 1` of the twist that exists in `R`. -/
-theorem avgR_central_smul (dinv c : R) (A : Matrix n n R) :
-    avgR dinv ((c • (1 : Matrix n n R)) * A) = c • avgR dinv A := by
-  simp only [avgR, Matrix.smul_mul, Matrix.one_mul, trace_smul, smul_eq_mul, smul_smul]
-  ring_nf
-
-/-- **The chart needs no division by the block dimensions.** For channel data `w, t, d` over a
-finite index set, with every `d i` invertible in a field `K`,
-`(Σ w t)² / ((Σ w d) · Σ w t²/d)` equals `N / D` with
-`N = (Σ w t)² · Π d` and `D = (Σ w d) · Σᵢ wᵢ tᵢ² Π_{j ≠ i} dⱼ`, both ring expressions. -/
-theorem chart_cleared {K : Type*} [Field K] {ι : Type*} [DecidableEq ι] (s : Finset ι)
-    (w d t : ι → K) (hd : ∀ i ∈ s, d i ≠ 0) :
-    (∑ i ∈ s, w i * t i) ^ 2 / ((∑ i ∈ s, w i * d i) * ∑ i ∈ s, w i * t i ^ 2 / d i) =
-      ((∑ i ∈ s, w i * t i) ^ 2 * ∏ j ∈ s, d j) /
-        ((∑ i ∈ s, w i * d i) * ∑ i ∈ s, w i * t i ^ 2 * ∏ j ∈ s.erase i, d j) := by
-  have hP : (∏ j ∈ s, d j) ≠ 0 := Finset.prod_ne_zero_iff.mpr hd
-  have key : (∑ i ∈ s, w i * t i ^ 2 / d i) * ∏ j ∈ s, d j =
+/-- **The chart needs no division by the block dimensions.** Over a commutative ring, with
+`dinv i` an inverse of `d i` for each channel, the only place `1/d` enters the chart,
+`Σ w t² d⁻¹`, becomes a ring expression after multiplying by `Π d`:
+`(Σᵢ wᵢ tᵢ² dinvᵢ) · Π d = Σᵢ wᵢ tᵢ² Π_{j ≠ i} dⱼ`. So the chart
+`x = (Σ w t)² / (Σ w d · Σ w t² d⁻¹)` is `N / D` with `N = (Σ w t)² Π d` and
+`D = (Σ w d) · Σᵢ wᵢ tᵢ² Π_{j ≠ i} dⱼ`. -/
+theorem chart_cleared {ι : Type*} [DecidableEq ι] (s : Finset ι) (w d t dinv : ι → R)
+    (hd : ∀ i ∈ s, d i * dinv i = 1) :
+    (∑ i ∈ s, w i * t i ^ 2 * dinv i) * ∏ j ∈ s, d j =
       ∑ i ∈ s, w i * t i ^ 2 * ∏ j ∈ s.erase i, d j := by
-    rw [Finset.sum_mul]
-    refine Finset.sum_congr rfl fun i hi => ?_
-    rw [← Finset.mul_prod_erase s d hi]
-    field_simp [hd i hi]
-  rw [← key, ← mul_div_mul_right _ _ hP]
-  ring_nf
+  rw [Finset.sum_mul]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  rw [← Finset.mul_prod_erase s d hi]
+  calc w i * t i ^ 2 * dinv i * (d i * ∏ j ∈ s.erase i, d j)
+      = w i * t i ^ 2 * (d i * dinv i) * ∏ j ∈ s.erase i, d j := by ring
+    _ = w i * t i ^ 2 * ∏ j ∈ s.erase i, d j := by rw [hd i hi, mul_one]
 
 /-! ### What the bound `x ≤ 1` does to N20 and N25
 
@@ -136,25 +109,21 @@ and `(1 - x q^{-(2m+1)})⁻¹` (boson), with `q > 1`. The lemma below shows that
 bosonic factor is positive too, so positivity of the slot product on the fugacities the chart
 actually produces does not single out exclusion: N20 bites only for fugacities `x ≥ q`. -/
 
-/-- For `q > 1`, `x ≤ 1` and every `m`, the bosonic slot factor `1 - x q^{-(2m+1)}` is
-positive. -/
-theorem boson_slot_factor_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (q x : K) (hq : 1 < q) (hx1 : x ≤ 1) (m : ℕ) :
-    0 < 1 - x * (q ^ (2 * m + 1))⁻¹ := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq
-  have hpow : 1 < q ^ (2 * m + 1) := one_lt_pow₀ hq (by omega)
-  have hinv : (q ^ (2 * m + 1))⁻¹ < 1 := inv_lt_one_of_one_lt₀ hpow
-  have hinv0 : 0 ≤ (q ^ (2 * m + 1))⁻¹ := inv_nonneg.mpr (pow_pos hq0 _).le
-  have : x * (q ^ (2 * m + 1))⁻¹ < 1 :=
-    lt_of_le_of_lt (mul_le_of_le_one_left hinv0 hx1) hinv
+/-- With `p = q⁻¹ ∈ [0, 1)` (so `q > 1`), `x ≤ 1` and every `m`, the bosonic slot factor
+`1 - x p^{2m+1}` is positive. Stated in `p`, so no inverse is needed. -/
+theorem boson_slot_factor_pos {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+    (p x : S) (hp0 : 0 ≤ p) (hp1 : p < 1) (hx1 : x ≤ 1) (m : ℕ) :
+    0 < 1 - x * p ^ (2 * m + 1) := by
+  have hpow0 : 0 ≤ p ^ (2 * m + 1) := pow_nonneg hp0 _
+  have hpow1 : p ^ (2 * m + 1) < 1 := pow_lt_one₀ hp0 hp1 (by omega)
+  have : x * p ^ (2 * m + 1) ≤ p ^ (2 * m + 1) := mul_le_of_le_one_left hpow0 hx1
   linarith
 
-/-- The exclusion slot factor `1 + x q^{-(2m+1)}` is positive on the same range. -/
-theorem exclusion_slot_factor_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (q x : K) (hq : 1 < q) (hx0 : 0 ≤ x) (m : ℕ) :
-    0 < 1 + x * (q ^ (2 * m + 1))⁻¹ := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq
-  have : 0 ≤ x * (q ^ (2 * m + 1))⁻¹ := mul_nonneg hx0 (inv_nonneg.mpr (pow_pos hq0 _).le)
+/-- The exclusion slot factor `1 + x p^{2m+1}` is positive for `x ≥ 0`, `p ≥ 0`. -/
+theorem exclusion_slot_factor_pos {S : Type*} [CommRing S] [LinearOrder S]
+    [IsStrictOrderedRing S] (p x : S) (hp0 : 0 ≤ p) (hx0 : 0 ≤ x) (m : ℕ) :
+    0 < 1 + x * p ^ (2 * m + 1) := by
+  have : 0 ≤ x * p ^ (2 * m + 1) := mul_nonneg hx0 (pow_nonneg hp0 _)
   linarith
 
 end QOU.MassTheory.CentreAveragingRing

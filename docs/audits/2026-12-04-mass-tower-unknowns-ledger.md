@@ -504,13 +504,14 @@ channel block M_J of dimension d_J the answer is exact:
 - `isUnit_card_of_tracial_state`: if moreover φ(1) = 1, then d_J is a unit of R. So the
   normalised average E_Z exists on a block **iff** d_J is invertible in R. On the production
   ring (char 0) it is; over ℤ[q^±1] it is not, for any block with d_J > 1.
-- `avgR_conj`, `avgR_one`, `trace_avgR`: with d_J invertible, E_Z over R is conjugation
-  invariant, unital and trace preserving (the field file's lemmas, now over R).
-- `avgR_central_smul`: central elements pass through E_Z, so every divided power γₘ(z) of the
+- `CentreAveraging.lean` is now stated over R with an inverse of d_J supplied (`avg_conj`,
+  `avg_one`, `trace_avg`, `avg_idem`), and `channel_cauchy_schwarz` is the division-free weighted
+  form (Σ a u)² ≤ (Σ a)(Σ a u²) over an ordered commutative ring (strangler-clean).
+- `avg_central`: central elements pass through E_Z, so every divided power γₘ(z) of the
   twist that exists in R does too. This is the divided-power compatibility the ruling asks for;
   it needs no extra condition.
-- `chart_cleared`: the chart x^Z = (Σ w t)² / (Σ w d · Σ w t²/d) equals N/D with N, D ring
-  expressions in w, t, d. So the chart (the only place E_Z enters compute) is defined over
+- `chart_cleared`: multiplying by Π d turns Σ w t²/d into Σᵢ wᵢ tᵢ² Π_{j≠i} d_j, so the chart
+  x^Z = (Σ w t)² / (Σ w d · Σ w t²/d) is N/D with N, D ring expressions in w, t, d. So the chart (the only place E_Z enters compute) is defined over
   R[1/D] for one element D, without inverting the block dimensions one by one.
 
 Result: E_Z is divided-power friendly in the sense that matters (it commutes with every divided
@@ -547,7 +548,7 @@ fugacity is the channel fidelity x_k = cos²θ_k ∈ (0,1]". Narrowing, not reti
 
 N20 selects the exclusion statistic because its slot product is positive for every positive
 fugacity, while the bosonic product Π(1 − x q^{−(2m+1)})⁻¹ has poles at x = q^{2m+1}. Since
-x_k ≤ 1 < q on the centre chart, `boson_slot_factor_pos` shows the bosonic factors are positive
+x_k ≤ 1 and p = q⁻¹ < 1 on the centre chart, `boson_slot_factor_pos` shows the bosonic factors are positive
 on every fugacity the chart produces. So positivity on the realised range does not select
 exclusion; N20 only bites for fugacities x ≥ q, which never occur. Item 11 (Molien measure,
 derived given N20) inherits this. No proposal yet: N20 needs another reason (or a no-go). Next
