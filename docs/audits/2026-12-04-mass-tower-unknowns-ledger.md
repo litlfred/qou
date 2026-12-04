@@ -180,3 +180,21 @@ is exactly 1, so q₀ does not move. Colour content separates the meson from the
 electron without changing the link-class reading of def:mass-identity, so unlike
 (a)–(c) it is not a core-definition change. It cannot be the binding scale.
 Status: lead, owned by S4; this ledger tracks it as option (d) for qou-wp3y.
+
+## Addendum: the pattern W/μ and Z/τ (PR #11313)
+
+`mass_W_eq_mu` and `mass_Z_eq_tau` (PR #11313) give m(σ₁⁴) = m(μ) and m(σ₁⁶) = m(τ): the
+2-strand boson words and the 3-strand lepton words close to the same torus links
+T(2,4), T(2,6). The coincidence is one pattern: each 3-strand lepton word is the
+2-strand word with one negative stabilisation σ₂⁻¹ added.
+
+Framing and winding separate these pairs as well (Lean, same file, sorry-free):
+
+| Pair | writhe | axis winding | lk |
+|---|---|---|---|
+| W σ₁⁴ / μ σ₁⁴σ₂⁻¹ | 4 / 3 | [1,1] / [1,2] | 2 / 2 |
+| Z σ₁⁶ / τ σ₁⁶σ₂⁻¹ | 6 / 5 | [1,1] / [1,2] | 3 / 3 |
+
+So options (a), (b), (c) all separate every pair. Whether option (d), colour
+content, separates W/μ and Z/τ is open: it needs the colour factor of #11308 on
+σ₁⁴, σ₁⁶ and the two lepton words (asked of S4).

@@ -109,4 +109,31 @@ theorem electron_windings : windings 3 electron = [2, 1] := by decide +kernel
 theorem meson_electron_separated :
     writhe meson ≠ writhe electron ∧ windings 2 meson ≠ windings 3 electron := by decide +kernel
 
+/-! ## The same pattern: W/μ and Z/τ (PR #11313 `mass_W_eq_mu`, `mass_Z_eq_tau`).
+
+`W = σ₁⁴` and `μ = σ₁⁴σ₂⁻¹` both close to `T(2,4)`; `Z = σ₁⁶` and `τ = σ₁⁶σ₂⁻¹` both close
+to `T(2,6)`. The 3-strand lepton words add one negative stabilisation, so writhe drops by
+one and the second component winds twice around the axis. Framing and winding separate
+these pairs exactly as they separate the meson and the electron. -/
+
+/-- The `W` word `σ₁⁴` (2 strands). -/
+def wBoson : List Letter := [(0, 1), (0, 1), (0, 1), (0, 1)]
+/-- The muon word `σ₁⁴σ₂⁻¹` (3 strands). -/
+def muon : List Letter := [(0, 1), (0, 1), (0, 1), (0, 1), (1, -1)]
+/-- The `Z` word `σ₁⁶` (2 strands). -/
+def zBoson : List Letter := [(0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1)]
+/-- The tau word `σ₁⁶σ₂⁻¹` (3 strands). -/
+def tau : List Letter := [(0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (1, -1)]
+
+theorem w_mu_same_lk : twiceLk01 2 wBoson = 4 ∧ twiceLk01 3 muon = 4 := by decide +kernel
+theorem z_tau_same_lk : twiceLk01 2 zBoson = 6 ∧ twiceLk01 3 tau = 6 := by decide +kernel
+
+theorem w_mu_separated :
+    writhe wBoson = 4 ∧ writhe muon = 3 ∧
+    windings 2 wBoson = [1, 1] ∧ windings 3 muon = [1, 2] := by decide +kernel
+
+theorem z_tau_separated :
+    writhe zBoson = 6 ∧ writhe tau = 5 ∧
+    windings 2 zBoson = [1, 1] ∧ windings 3 tau = [1, 2] := by decide +kernel
+
 end QOU.Observations.MesonElectronSeparating
