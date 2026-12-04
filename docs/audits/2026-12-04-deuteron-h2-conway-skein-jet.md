@@ -81,7 +81,9 @@ two-strand word (`markov_pow`, `even_part_markov_knot`, `even_part_markov_link`)
 `tr(σⁿ⁺¹) = ∇ₙ + ∇ₙ₊₁ w`, and with `w` bar-invariant the bar-even part of `tr(σⁿ⁺¹)/tr(σ)` is
 `∇ₙ₊₁(h)` for knots `T(2, 2k+1)` and `∇ₙ(h)/w` for links `T(2, 2k+2)`. Convention D, which
 the owner ruled for the decay channel on 2026-09-08, is not bar-invariant. Which trace the
-deuteron channel uses is a convention question for the owner; nothing is wired.
+deuteron channel uses is a convention question for the owner. **Tension (owner asked 23:56Z):** the wired row is trace-free
+(the σ-coefficient), so convention D is untouched, but it coincides with the convention-C bar-even part; under D the
+row would be −8.50 %. A D-side derivation is open.
 
 ## 3. Forward numbers (proton pin, no fit)
 
