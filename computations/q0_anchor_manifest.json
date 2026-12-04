@@ -12,6 +12,8 @@
   ],
   "physical_proton": [
     "dirac_point_probe",
+    "folded_yukawa_probe",
+    "coulomb_nodeless_shape_probe",
     "shell_coulomb_attribution_probe",
     "square_well_probe",
     "A_operator_extract_reduced",
