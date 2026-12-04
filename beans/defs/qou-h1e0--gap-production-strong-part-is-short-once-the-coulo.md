@@ -1,13 +1,16 @@
 ---
 # qou-h1e0
 title: 'GAP: production strong part is short once the Coulomb is right (Pb208 needs ~2504 MeV, has 1769)'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-04T06:50:21Z
+updated_at: 2026-12-04T09:50:00Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
 
 ## 2026-12-04 light-band finding (PR #11229)
 Light band (A<=16) +17.3% is the asymmetry defect: |N-Z|<=1 rows are -8.2% (underbound), |N-Z|>=2 rows +28.8%. Model isobar slope ~1/3 of needed; like-nucleon edges (0.788 x pn) carry the surplus (post hoc: like=0 gives -4.6%, diagnostic only). Pairing part: odd-odd far rows +62%. Audit docs/audits/2026-12-04-light-band-overbinding.md.
+
+## 2026-12-04 — bulk deficit is per-contact (PR #11260, issue #11259)
+Above A=40 the residual is 0.567–0.573 MeV per uncapped FCC contact (2484 rows, preregistered). Volume-like with surface (m_V 3.86, m_S 6.82). Port-capped edges saturate, so production lacks edge surface energy. w/b_pair 0.2486 ≈ 1/4 flagged, not adopted. Open: derive a per-contact weight not consumed by the strand-pair cap (sl_3 web). qou-m1js spectral gap gives no size (scope a).

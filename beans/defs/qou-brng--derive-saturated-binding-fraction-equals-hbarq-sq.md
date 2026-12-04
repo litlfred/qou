@@ -1,14 +1,14 @@
 ---
 # qou-brng
 title: 'OPEN KERNEL: derive that the saturated nuclear binding fraction = ℏ_q² (mass/binding rung)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - compute-accuracy
     - reorg-2026-10-04
 created_at: 2026-08-21T15:05:00Z
-updated_at: 2026-11-29T10:24:16Z
+updated_at: 2026-12-04T09:50:00Z
 parent: qou-v2om
 ---
 
@@ -3621,3 +3621,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-03 — residual (ii): the block WEIGHTS decide integrality (PR #11058, issue #11057)
 
 Binding and mass are two weightings of one Wedderburn sum on Sₙ. Probe (exact, n = 2..7, Frobenius formula cited): only the Schur–Weyl weights s_λ(1^t) make the sum ∝ t^{c(π)}, so the log law gives (c_free − c_atom)·log t; convention D at q = 1 is t = 2 (ln 2 per merge), and at t = 2 the weights vanish exactly on ≥3-row λ. Lean `QOU/Transcendental/MassTheory/BindingIntegerWeights.lean` (7 theorems, lean-direct exit 0, no sorryAx): `lw`'s unit weights are the Gelfand character (square-root count); no permutation squares to a transposition (sign), so it vanishes on one bond and is not A·t^{c} for ANY invariant c (`sqrtCount_not_exponential`). On K = diag(1,q²) the merge factor is 1/2 for all orbit sizes at q² = 1 and size-dependent otherwise (`mergeFactor_11_eq_12_iff'`). Still open: why the mass channel uses unit weights (definition of m = m_e Vol lw/ħ_q²); Hecke braiding deformation; ħ_q² saturation value. Audit docs/audits/2026-12-03-brng-integer-binding-weights.md. Bean stays open.
+
+## 2026-12-04 — bulk deficit is per-contact (PR #11260, issue #11259)
+Above A=40 the residual is 0.567–0.573 MeV per uncapped FCC contact (2484 rows, preregistered). Volume-like with surface (m_V 3.86, m_S 6.82). Port-capped edges saturate, so production lacks edge surface energy. w/b_pair 0.2486 ≈ 1/4 flagged, not adopted. Open: derive a per-contact weight not consumed by the strand-pair cap (sl_3 web). qou-m1js spectral gap gives no size (scope a).
