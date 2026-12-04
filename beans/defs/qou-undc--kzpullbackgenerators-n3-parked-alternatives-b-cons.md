@@ -11,3 +11,6 @@ Owner chose A on 2026-12-03 (~22:40Z): KZPullbackGenerators stays the single com
 - B: construct the connection. Build the substrate connection as the KZ pull-back in a research thread; may not close.
 - C: seek a common conjugator. Probe for one conjugator for all lassos, which would give the braid relation; current data says the lassos' conjugators differ.
 Context: PR #11127, docs/audits/2026-12-03-triple-collision-residue-eigenvalue-route.md, docs/coordination/owner-rulings.md (2026-12-03 rows). Not a blocker on the mass path (Deligne FF and global KZ are off-path, PR #10934).
+
+## 2026-12-04 — the class is equivalent to the Hecke quadratic (PR #11174, issue #11169)
+Lean (sorry-free): `KZPullbackGenerators.iff_quad` (class ↔ ∀ i, T.g i² = h•T.g i + 1, via k := T.g i, u := 1), `of_heckeMonodromy`, `laurentModel` (rank-one Laurent tower inhabits it; theorem, not instance). So the named open content (substrate connection = pulled-back sl2 KZ) is not encoded in the type; B stays blocked on a framework connection object (qou-d0qq 2026-10-11); C is equivalent to the braid relation. Owner card pending: strengthen / keep / retire. Bean stays OPEN. Audit docs/audits/2026-12-04-kz-pullback-generators-equivalent-to-quad.md.
