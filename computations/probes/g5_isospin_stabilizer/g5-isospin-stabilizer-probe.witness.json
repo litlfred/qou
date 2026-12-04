@@ -1,6 +1,8 @@
 {
  "schema": "probe/v1",
  "issue": 11207,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "pure representation theory (SU(4) > SU(2)xSU(2) branching, stabilizers); q never enters",
  "preregistration": "docs/audits/2026-12-04-g5-isospin-stabilizer-preregistration.md",
  "arithmetic": "sympy exact (Schur bialternant, integer multiplicities)",
  "summary": {
