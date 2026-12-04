@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1815,
+      "count": 1816,
       "unit": "open beans"
     }
   },
@@ -27398,12 +27398,12 @@
       "title": "Probe: E0 from the stationary current of the electron word (Markov lens R1)",
       "status": "todo",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T08:55:31Z",
-      "updatedAt": "2026-12-04T08:55:31Z",
+      "updatedAt": "2026-12-04T09:19:03Z",
       "preview": "Survey /mnt/project-files/markov-integrability-lens/survey.md §R1. Gap qou-b7w0: E0 needs an electron weight vanishing to first order at q=1; static traces cannot. Dynamical observables (currents, drift) of the Hecke/ASEP chain vanish at q=1. Exact check (e0_current.out.txt): no natural current equals q(q-1). Next: exact stationary current of sigma0 sigma1 sigma0 on 3 sites under Bernoulli(rho_D),",
       "file": "beans/defs/qou-8pt8--probe-e0-from-the-stationary-current-of-the-electr.md",
       "page": "qou-8pt8/"
@@ -35502,14 +35502,14 @@
     {
       "id": "qou-brng",
       "title": "OPEN KERNEL: derive that the saturated nuclear binding fraction = ℏ_q² (mass/binding rung)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-v2om",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-21T15:05:00Z",
-      "updatedAt": "2026-11-29T10:24:16Z",
+      "updatedAt": "2026-12-04T09:50:00Z",
       "preview": "Arc bk-crossing-coordination, item 3b→1 crux (PR #5346). The mass/binding ℏ_q-rung split was\nattacked in `computations/binding_mass_rung_derivation_probe.py` /\n`docs/audits/2026-08-21-binding-mass-rung-derivation.md`. What CLOSED:\n\n- **Traced** — the mass multiplier's `1/ℏ_q²` is the CAL-2 muon-anchor cusp factor\n  (`m_μ/m_e = Vol(4₁)/ℏ_q²`), not a free choice; the binding ansatz `B = m_e·Vol·M` d",
       "file": "beans/defs/qou-brng--derive-saturated-binding-fraction-equals-hbarq-sq.md",
       "page": "qou-brng/"
@@ -47716,14 +47716,14 @@
     {
       "id": "qou-h1e0",
       "title": "GAP: production strong part is short once the Coulomb is right (Pb208 needs ~2504 MeV, has 1769)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T06:50:21Z",
-      "updatedAt": "2026-12-04T06:50:21Z",
+      "updatedAt": "2026-12-04T09:50:00Z",
       "preview": "Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda ch",
       "file": "beans/defs/qou-h1e0--gap-production-strong-part-is-short-once-the-coulo.md",
       "page": "qou-h1e0/"
@@ -53810,12 +53810,12 @@
       "title": "Probe: flavour C1 as two-species exclusion current (Markov lens R3)",
       "status": "todo",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T08:55:31Z",
-      "updatedAt": "2026-12-04T08:55:31Z",
+      "updatedAt": "2026-12-04T09:19:03Z",
       "preview": "Survey /mnt/project-files/markov-integrability-lens/survey.md §R3. Gap qou-1j51: C1 needs [E,F] together with K^{⊗3} twist. Two-species exclusion with Markov-forced weights diag(1,q^2,q^4) carries both. Test: exact 3-site stationary u-minus-d current functional on V^3 vs eps_flavour(V^3) = -h tr V^3/[2]^3. Check Borodin-Bufetov color-position symmetry (arXiv:1905.04692) first; it may force zero. T",
       "file": "beans/defs/qou-jm0v--probe-flavour-c1-as-two-species-exclusion-current.md",
       "page": "qou-jm0v/"
@@ -59347,6 +59347,21 @@
       "preview": "Read GGM 2012.00062v3 (library/, pymupdf). The convention gap of qou-m1nz is PINNED:\n\n  eq (18):  Ind^rot_K(m, zeta; q) = sum_{e in Z} I_K(m,e)(q) * zeta^e     [fugacity basis, DGG13/BDP14]\n  eq (21):  S+_{sigma1 sigma1}(x; q) = Ind^rot_K(0, x; q)                 [exact; holds for 4_1 and 5_2]\n  eq (200): S+(x;q)_{1,1} = 1 - (2x^-2 + x^-1 + 2 + x + 2x^2) q\n                              - (x^-2 + 2",
       "file": "beans/defs/qou-m1fx--m1-unblocked-rotated-index-is-fugacity-basis.md",
       "page": "qou-m1fx/"
+    },
+    {
+      "id": "qou-m1js",
+      "title": "Doob transform of the W_lambda bond transfer matrix: spectral gap as correlation length for the binding connected part",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T09:19:02Z",
+      "updatedAt": "2026-12-04T09:19:02Z",
+      "preview": "From the Markov-lens survey §6 (PR #11253). The W_lambda bond transfer matrix of docs/audits/2026-07-11-wlambda-transfer-matrix-connected-part.md is positive; its Doob transform is the TL-Bratteli walk. Conditional lead: does the chain's spectral gap bound the connected (extensive) part of tr(prod T_b)? Preregister before any compute; no anchor input. Tier: Conditional.\n\n## 2026-12-04 — bulk defic",
+      "file": "beans/defs/qou-m1js--doob-transform-of-the-w-lambda-bond-transfer-matri.md",
+      "page": "qou-m1js/"
     },
     {
       "id": "qou-m1nz",
@@ -73344,15 +73359,15 @@
     {
       "id": "qou-rd4t",
       "title": "Lean: weighted dependency graphs to remove (r-1)! from QClt cumulant bound (Markov lens R4)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T08:55:31Z",
-      "updatedAt": "2026-12-04T08:55:31Z",
-      "preview": "Survey /mnt/project-files/markov-integrability-lens/survey.md §R4. Gap qou-alds. QCltMarkovCumulantBound.lean has an extra (r-1)! so FMN Cor. 30 stays cited. Feray, Weighted dependency graphs, EJP 23 (2018), arXiv:1605.03836: spanning-tree sum gives the FMN shape. Formalise it to make the QClt Berry-Esseen chain unconditional. Does not by itself bound the Q_beta c_k ladder. Tier: Derived-tool.",
+      "updatedAt": "2026-12-04T09:16:55Z",
+      "preview": "Survey /mnt/project-files/markov-integrability-lens/survey.md §R4. Gap qou-alds. QCltMarkovCumulantBound.lean has an extra (r-1)! so FMN Cor. 30 stays cited. Feray, Weighted dependency graphs, EJP 23 (2018), arXiv:1605.03836: spanning-tree sum gives the FMN shape. Formalise it to make the QClt Berry-Esseen chain unconditional. Does not by itself bound the Q_beta c_k ladder. Tier: Derived-tool.\n\n20",
       "file": "beans/defs/qou-rd4t--lean-weighted-dependency-graphs-to-remove-r-1-from.md",
       "page": "qou-rd4t/"
     },
@@ -86871,12 +86886,12 @@
       "title": "Cite Balazs-Seppalainen superdiffusivity for nu_q bare-only (Markov lens R2)",
       "status": "todo",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T08:55:32Z",
-      "updatedAt": "2026-12-04T08:55:32Z",
+      "updatedAt": "2026-12-04T09:14:42Z",
       "preview": "Survey /mnt/project-files/markov-integrability-lens/survey.md §R2. Balazs, Seppalainen, Ann. Math. 171 (2010) 1237, arXiv:math/0608400: 1-D ASEP at fixed asymmetry has current variance t^{2/3}; Green-Kubo viscosity diverges. So finite nu_q at q0 is bare, not transport (1-D lattice only). Add reference entry, ingest, check no block calls nu_q a chain transport coefficient. Owner sign-off for any co",
       "file": "beans/defs/qou-wtgy--cite-balazs-seppalainen-superdiffusivity-for-nu-q.md",
       "page": "qou-wtgy/"
@@ -88381,6 +88396,21 @@
       "preview": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-11 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## 2026-11-17 — Figure-Eight kappa–Bar Involution Commutation (`QOU.Foundations.CalibrationJMGibbsBarPoincare`, PR #8223)\n- Formalized `kappaLaurentEval` and `kappa_commutes_bar_on_laurent_decomp` i",
       "file": "beans/defs/qou-xgt8--jointgaloisbraidfigure8-kappa-commutes-bar.md",
       "page": "qou-xgt8/"
+    },
+    {
+      "id": "qou-xgtd",
+      "title": "Speedup: restrict all-partitions chi to <=2-row shapes under convention D (exact)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T09:24:24Z",
+      "updatedAt": "2026-12-04T09:38:28Z",
+      "preview": "Literature: Jones 1987 (Ann. Math. 126) - the Markov trace at z_D factors through the Temperley-Lieb quotient; Reshetikhin-Turaev quantum trace. Corpus: QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows (sorry-free). Measured 2026-12-04: Tr(K^{x3} rho(w))/[2]^3 on (C^2)^{x3} (ASEP gauge) gives tr(1)=1, tr(s1)=z_D, tr(s1 s2)=z_D^2, tr(s1^2)=h z_D+1, exactly the convention-D trace. Curre",
+      "file": "beans/defs/qou-xgtd--speedup-restrict-all-partitions-chi-to-2-row-shape.md",
+      "page": "qou-xgtd/"
     },
     {
       "id": "qou-xhb0",
@@ -99898,8 +99928,8 @@
         "total": 896,
         "closed": 319,
         "open": 577,
-        "inProgress": 19,
-        "todo": 558,
+        "inProgress": 20,
+        "todo": 557,
         "draft": 0,
         "unclassified": 0,
         "share": 0.3560267857142857,
@@ -100034,8 +100064,8 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 45,
-    "openTotal": 1815,
+    "orphanOpen": 46,
+    "openTotal": 1816,
     "coveredOpen": 1762,
     "duplicateIds": 0
   }

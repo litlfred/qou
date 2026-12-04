@@ -9,10 +9,11 @@
   "dcterms:title": "Probe: E0 from the stationary current of the electron word (Markov lens R1)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-04T08:55:31Z",
-  "dcterms:modified": "2026-12-04T08:55:31Z",
+  "dcterms:modified": "2026-12-04T09:19:03Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8pt8--probe-e0-from-the-stationary-current-of-the-electr.md"
   },
-  "dcterms:description": "Survey /mnt/project-files/markov-integrability-lens/survey.md §R1. Gap qou-b7w0: E0 needs an electron weight vanishing to first order at q=1; static traces cannot. Dynamical observables (currents, drift) of the Hecke/ASEP chain vanish at q=1. Exact check (e0_current.out.txt): no natural current equals q(q-1). Next: exact stationary current of sigma0 sigma1 sigma0 on 3 sites under Bernoulli(rho_D), stochastic gauge sigma/q only (unique per ASEP audit R1). Tier: Conditional. Expected: sharper negative. No fitting of gauge."
+  "dcterms:description": "Survey /mnt/project-files/markov-integrability-lens/survey.md §R1. Gap qou-b7w0: E0 needs an electron weight vanishing to first order at q=1; static traces cannot. Dynamical observables (currents, drift) of the Hecke/ASEP chain vanish at q=1. Exact check (e0_current.out.txt): no natural current equals q(q-1). Next: exact stationary current of sigma0 sigma1 sigma0 on 3 sites under Bernoulli(rho_D), stochastic gauge sigma/q only (unique per ASEP audit R1). Tier: Conditional. Expected: sharper negative. No fitting of gauge.\n\n2026-12-04 result (PR #11253): J_e = (q²−1)(3q²+1)/(q²(q²+1)²), order-1 vanishing at q=1, but J_e/(q(q−1)) = (q+1)(3q²+1)/(q³(q²+1)²) is not constant: scope (a) negative for this current in the unique stochastic gauge. Lean fluxElectron_not_multiple. Audit docs/audits/2026-12-04-markov-lens-probes.md.\n\n2026-12-04 round 3: transfer-matrix Doob route (p-p crossing chain) gap 1−q⁻² also fails: ratio (q+1)/q³ (Lean tpp_gap_not_multiple)."
 }

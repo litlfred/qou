@@ -25594,18 +25594,18 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-key-results.jsonld",
-          "bytes": 873,
-          "size": "873 B"
+          "bytes": 928,
+          "size": "928 B"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-key-results.md",
-          "bytes": 8095,
-          "size": "7.9 KB"
+          "bytes": 10056,
+          "size": "9.8 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-key-results.ts",
-          "bytes": 1044,
-          "size": "1.0 KB"
+          "bytes": 1179,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-math-highlights.jsonld",

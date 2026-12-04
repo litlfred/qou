@@ -367,14 +367,14 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/1e2a7cada08247547108749f66ad4171967ee3dd",
-  "sourceCommitSha": "1e2a7cada08247547108749f66ad4171967ee3dd",
-  "sourceTree": "204a2eb8ce7cef13ca8ef5b747e11d6af5385bbb",
-  "sourceCommitAt": "2026-12-04T03:19:07-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/d98fc55d516c910824f45460f6e9db377b83c7db",
+  "sourceCommitSha": "d98fc55d516c910824f45460f6e9db377b83c7db",
+  "sourceTree": "4722e7c7c9dc3fcd09917fce908629a6d74a3552",
+  "sourceCommitAt": "2026-12-04T04:32:01-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
-    "Skill": 124,
+    "Skill": 125,
     "Process": 6,
     "SequenceFlow": 63,
     "Lane": 11,
@@ -519,6 +519,20 @@
       "description": "Dispatcher for the `/integration-watch` slash command. Routes to one or more of the six concrete integration watchers / audits (proof-integration-watcher, canonical-watcher, compute-integration-watcher, detangler-integration-watcher, one-voice-integration-watcher, proposition-consolidation-audit). With no argument, lists the available watchers and asks the user which to invoke. With arguments, dispatches the named watchers in parallel (each gets its own Monitor, queue, ledger, and PR-subscription set).",
       "instructionsPath": "skills/local/integration-watch.md",
       "instructionLines": 228,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/skill/plain-voice",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "plain-voice",
+      "title": "Plain voice",
+      "description": "Plain, intuition-first explainer voice for reader-facing summaries (chapter intros, key-results lists, abstracts): picture first, short sentences, every technical term explained in words the first time it appears, and every caveat kept exactly as strong as in the formal text. Use when asked to make text \"less jargony\", \"plainer\", \"PBS Spacetime voice\", \"explainer voice\", or to check jargon density. Pairs with one-voice-style-guide (the scholarly voice of the body), which still governs everything not tagged plain-voice.",
+      "instructionsPath": "skills/local/plain-voice.md",
+      "instructionLines": 94,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
@@ -15912,7 +15926,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/translation-sources"
       ],
       "description": "The site's gettext catalogues: translations/<locale>/navbar.po for the navbar's labels in the six UN languages (ar, en source, es, fr, ru, zh), turned into assets/navbar/strings-<locale>.js at build (cat-harness-tools navbar-strings.ts). Owner, 2026-11-28: \"turn on qou chrome translation too\". Agent-translated and not yet reviewed by a person; each .po says so in its header.",
-      "fileCount": 213,
+      "fileCount": 218,
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {

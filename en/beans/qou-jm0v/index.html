@@ -19,12 +19,13 @@
   "dcterms:title": "Probe: flavour C1 as two-species exclusion current (Markov lens R3)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-04T08:55:31Z",
-  "dcterms:modified": "2026-12-04T08:55:31Z",
+  "dcterms:modified": "2026-12-04T09:19:03Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jm0v--probe-flavour-c1-as-two-species-exclusion-current.md"
   },
-  "dcterms:description": "Survey /mnt/project-files/markov-integrability-lens/survey.md §R3. Gap qou-1j51: C1 needs [E,F] together with K^{⊗3} twist. Two-species exclusion with Markov-forced weights diag(1,q^2,q^4) carries both. Test: exact 3-site stationary u-minus-d current functional on V^3 vs eps_flavour(V^3) = -h tr V^3/[2]^3. Check Borodin-Bufetov color-position symmetry (arXiv:1905.04692) first; it may force zero. Tier: Conditional."
+  "dcterms:description": "Survey /mnt/project-files/markov-integrability-lens/survey.md §R3. Gap qou-1j51: C1 needs [E,F] together with K^{⊗3} twist. Two-species exclusion with Markov-forced weights diag(1,q^2,q^4) carries both. Test: exact 3-site stationary u-minus-d current functional on V^3 vs eps_flavour(V^3) = -h tr V^3/[2]^3. Check Borodin-Bufetov color-position symmetry (arXiv:1905.04692) first; it may force zero. Tier: Conditional.\n\n2026-12-04 result (PR #11253): identity, Lean-proved: eps_n − eps_p = 2T3-weighted Bernoulli(rho_D) return amplitude (rho_D(1−rho_D)² = q⁻¹/[2]³, rho_D²(1−rho_D) = q/[2]³). The K-twist is the exclusion stationary law; C1 not closed ([E,F] still unexplained). Susceptibility and 2T3 flux are not multiples of eps: scope (a) negatives.\n\n2026-12-04 round 2 (PR #11253, probe D): full U_q functional Tr(K^3 Δ[E,F] M)/[2]^3 = −ε + (q³−q⁻³)[3]χ_(3)/[2]³ (Lean fullEF_eq_neg_eps_add_extreme). On nucleon weights [E,F] = isospin sign ±1, no q-dependence. Open C1 sentence sharpens to: why restrict to |T3| = 1/2.\n\n2026-12-04 round 3: p-p crossing transfer matrix Doob-transforms to a chain with stationary Bernoulli(ρ_D); n-n and mixed cannot (negative diagonal invariant under diagonal similarity; Lean tnn_diag_neg). Flavour as a positivity obstruction: Reading."
 }
 </script>
 <style>
@@ -1179,13 +1180,13 @@ details.bb-more > .bb-log-list {
     <span class="bb-pill is-id">qou-jm0v</span>
     <span class="bb-pill is-type is-task">story</span>
     <span class="bb-pill is-status is-todo">todo</span>
-    
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>Probe: flavour C1 as two-species exclusion current (Markov lens R3)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-04T08:55:31Z">2026-12-04 08:55 UTC</time></span>
-      <span>Updated <time datetime="2026-12-04T08:55:31Z">2026-12-04 08:55 UTC</time></span>
+      <span>Updated <time datetime="2026-12-04T09:19:03Z">2026-12-04 09:19 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jm0v--probe-flavour-c1-as-two-species-exclusion-current.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-jm0v--probe-flavour-c1-as-two-species-exclusion-current.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1197,10 +1198,10 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Id</th><td><code>qou-jm0v</code></td></tr>
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
-      <tr><th scope="row">Priority</th><td>—</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td>—</td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-04T08:55:31Z">2026-12-04 08:55 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-04T08:55:31Z">2026-12-04 08:55 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-04T09:19:03Z">2026-12-04 09:19 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1215,6 +1216,9 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Survey /mnt/project-files/markov-integrability-lens/survey.md §R3. Gap qou-1j51: C1 needs [E,F] together with K^{⊗3} twist. Two-species exclusion with Markov-forced weights diag(1,q^2,q^4) carries both. Test: exact 3-site stationary u-minus-d current functional on V^3 vs eps_flavour(V^3) = -h tr V^3/[2]^3. Check Borodin-Bufetov color-position symmetry (arXiv:1905.04692) first; it may force zero. Tier: Conditional.</p>
+<p>2026-12-04 result (PR #11253): identity, Lean-proved: eps_n − eps_p = 2T3-weighted Bernoulli(rho_D) return amplitude (rho_D(1−rho_D)² = q⁻¹/[2]³, rho_D²(1−rho_D) = q/[2]³). The K-twist is the exclusion stationary law; C1 not closed ([E,F] still unexplained). Susceptibility and 2T3 flux are not multiples of eps: scope (a) negatives.</p>
+<p>2026-12-04 round 2 (PR #11253, probe D): full U_q functional Tr(K^3 Δ[E,F] M)/[2]^3 = −ε + (q³−q⁻³)[3]χ_(3)/[2]³ (Lean fullEF_eq_neg_eps_add_extreme). On nucleon weights [E,F] = isospin sign ±1, no q-dependence. Open C1 sentence sharpens to: why restrict to |T3| = 1/2.</p>
+<p>2026-12-04 round 3: p-p crossing transfer matrix Doob-transforms to a chain with stationary Bernoulli(ρ_D); n-n and mixed cannot (negative diagonal invariant under diagonal similarity; Lean tnn_diag_neg). Flavour as a positivity obstruction: Reading.</p>
 
 
 </section>

@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "introduction",
  "hashes": {
-  "ar": "97e320d3def69709",
-  "es": "3a956d06c8b1cd44",
-  "fr": "e6db1d3c8b2be4ed",
-  "ru": "5ec7cbaf36633260",
-  "zh": "debe3e188db5bc7b"
+  "ar": "7a7f8eb002b8fae5",
+  "es": "62e1358415a61fec",
+  "fr": "577b04c2ddf05441",
+  "ru": "75ed2cc9f9658922",
+  "zh": "e5d0dca60be7a562"
  },
  "strings": [
   {
@@ -2509,45 +2509,6 @@
    }
   },
   {
-   "msgid": "Atomic nuclei, network loops, and fusion bottlenecks. In few-body networks ($A \\le 4$), passive resistor concavity proves that classical pairwise networks cannot reach helium-4 binding, whereas non-abelian loop rerouting lifts four-body cycle weights above $8$. Together with the cubic $(1 - q^{-1})^{-3}$ factor from <a0>holonomy loop currents</a0>, three-dimensional tetrahedral plaquettes match helium-4 binding within $3.7\\%$ from a deuteron scale selected in a finite channel scan. Across $2{,}542$ measured nuclides, the parameter-free three-dimensional $q$-tetrahedral network gives nuclear binding energies to $4.8\\%$ median ($5.5\\%$ mean) error, reproduces the unbound mass-$5$ (${}^5\\mathrm{He}, {}^5\\mathrm{Li}$) and mass-$8$ (${}^8\\mathrm{Be}$) nucleosynthesis gaps, and predicts $11$ of $12$ light-ion fusion fuels exothermic. Equatorial belt closure at magic numbers $(82, 126)$ yields the ${}^{212}\\mathrm{Po}$ $\\alpha$-decay energy within $6.9\\%$, while composite $\\beta^-$-decay energies ($60\\%$ median error across $1{,}009$ transitions) and full $\\alpha$-emitter systematics across $1{,}051$ heavy nuclides remain open.",
-   "hash": "98c886e8f2f988f2",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro-key-results.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "النوى الذرية وحلقات الشبكات واختناقات الاندماج. في الشبكات قليلة الأجسام ($A \\le 4$)، يبرهن تقعّر المقاومات السلبية أن الشبكات الزوجية الكلاسيكية لا تستطيع بلوغ طاقة ربط الهيليوم-4، في حين ترفع إعادةُ توجيه الحلقات غير الإبدالية أوزانَ الدورات رباعية الأجسام إلى ما فوق $8$. ومع العامل التكعيبي $(1 - q^{-1})^{-3}$ الناتج عن <a0>تيارات حلقات الهولونومي</a0>، تطابق اللويحات رباعية الوجوه ثلاثية الأبعاد ربطَ الهيليوم-4 في حدود $3.7\\%$ انطلاقًا من مقياس للديوترون مُنتقى عبر مسح منتهٍ للقنوات. وعبر $2{,}542$ نويدة مقيسة، تعطي الشبكة رباعية الوجوه-$q$ ثلاثية الأبعاد الخالية من الوسائط طاقاتِ الربط النووية بخطأ وسيط قدره $4.8\\%$ (ومتوسط $5.5\\%$)، وتعيد إنتاج فجوتَي التخليق النووي غير المرتبطتين عند الكتلة $5$ (${}^5\\mathrm{He}, {}^5\\mathrm{Li}$) والكتلة $8$ (${}^8\\mathrm{Be}$)، وتتنبأ بكون $11$ من أصل $12$ وقود اندماج للأيونات الخفيفة ناشرةً للحرارة. ويعطي انغلاق الحزام الاستوائي عند العددين السحريين $(82, 126)$ طاقةَ اضمحلال $\\alpha$ للنويدة ${}^{212}\\mathrm{Po}$ في حدود $6.9\\%$، بينما تبقى طاقات اضمحلال $\\beta^-$ المركّبة (بخطأ وسيط قدره $60\\%$ عبر $1{,}009$ انتقالًا) والمنظومة الكاملة لبواعث $\\alpha$ عبر $1{,}051$ نويدة ثقيلة مسائلَ مفتوحة.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Núcleos atómicos, lazos de red y cuellos de botella de la fusión. En redes de pocos cuerpos ($A \\le 4$), la concavidad de las redes pasivas de resistencias demuestra que las redes clásicas por pares no pueden alcanzar la energía de enlace del helio-4, mientras que la reconducción no abeliana de lazos eleva los pesos de los ciclos de cuatro cuerpos por encima de $8$. Junto con el factor cúbico $(1 - q^{-1})^{-3}$ procedente de las <a0>corrientes de lazo de holonomía</a0>, las plaquetas tetraédricas tridimensionales reproducen la energía de enlace del helio-4 con una precisión del $3.7\\%$ a partir de una escala del deuterón seleccionada en un barrido finito de canales. A lo largo de $2{,}542$ nucleidos medidos, la red $q$-tetraédrica tridimensional libre de parámetros proporciona las energías de enlace nuclear con un error mediano del $4.8\\%$ (medio del $5.5\\%$), reproduce los vacíos de nucleosíntesis no ligados de masa $5$ (${}^5\\mathrm{He}, {}^5\\mathrm{Li}$) y de masa $8$ (${}^8\\mathrm{Be}$), y predice como exotérmicos $11$ de $12$ combustibles de fusión de iones ligeros. El cierre del cinturón ecuatorial en los números mágicos $(82, 126)$ arroja la energía de desintegración $\\alpha$ del ${}^{212}\\mathrm{Po}$ dentro del $6.9\\%$, mientras que las energías compuestas de desintegración $\\beta^-$ (error mediano del $60\\%$ en $1{,}009$ transiciones) y la sistemática completa de emisores $\\alpha$ en $1{,}051$ nucleidos pesados permanecen abiertas.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Noyaux atomiques, boucles de réseau et goulets d'étranglement de la fusion. Dans les réseaux à petit nombre de corps ($A \\le 4$), la concavité des réseaux passifs de résistances démontre que des réseaux classiques par paires ne peuvent pas atteindre la liaison de l'hélium-4, tandis que le réacheminement non abélien de boucles élève les poids des cycles à quatre corps au-dessus de $8$. Jointes au facteur cubique $(1 - q^{-1})^{-3}$ issu des <a0>courants de boucle d'holonomie</a0>, les plaquettes tétraédriques tridimensionnelles reproduisent l'énergie de liaison de l'hélium-4 à $3.7\\%$ près à partir d'une échelle du deutéron sélectionnée par un balayage fini de canaux. Sur $2{,}542$ nucléides mesurés, le réseau $q$-tétraédrique tridimensionnel sans paramètre libre donne les énergies de liaison nucléaires avec une erreur médiane de $4.8\\%$ (moyenne de $5.5\\%$), reproduit les lacunes non liées de la nucléosynthèse aux masses $5$ (${}^5\\mathrm{He}, {}^5\\mathrm{Li}$) et $8$ (${}^8\\mathrm{Be}$), et prédit le caractère exothermique de $11$ combustibles de fusion d'ions légers sur $12$. La fermeture de la ceinture équatoriale aux nombres magiques $(82, 126)$ fournit l'énergie de désintégration $\\alpha$ de ${}^{212}\\mathrm{Po}$ à $6.9\\%$ près, tandis que les énergies composites de désintégration $\\beta^-$ (erreur médiane de $60\\%$ sur $1{,}009$ transitions) et la systématique complète des émetteurs $\\alpha$ sur $1{,}051$ nucléides lourds restent ouvertes.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Атомные ядра, сетевые петли и узкие места синтеза. В малочастичных сетях ($A \\le 4$) вогнутость сопротивления пассивных резисторных цепей доказывает, что классические парные сети не могут достичь энергии связи гелия-4, тогда как неабелево перенаправление петель поднимает веса четырёхчастичных циклов выше $8$. Вместе с кубическим множителем $(1 - q^{-1})^{-3}$ от <a0>петлевых токов голономии</a0> трёхмерные тетраэдральные плакеты воспроизводят энергию связи гелия-4 с точностью до $3.7\\%$ исходя из дейтронного масштаба, выбранного конечным перебором каналов. По $2{,}542$ измеренным нуклидам беспараметрическая трёхмерная $q$-тетраэдральная сеть даёт энергии связи ядер с медианной погрешностью $4.8\\%$ (средней $5.5\\%$), воспроизводит несвязанные провалы нуклеосинтеза при массе $5$ (${}^5\\mathrm{He}, {}^5\\mathrm{Li}$) и массе $8$ (${}^8\\mathrm{Be}$) и предсказывает экзотермичность $11$ из $12$ лёгкоионных термоядерных топлив. Замыкание экваториального пояса при магических числах $(82, 126)$ даёт энергию $\\alpha$-распада ${}^{212}\\mathrm{Po}$ с точностью до $6.9\\%$, тогда как энергии составного $\\beta^-$-распада (медианная погрешность $60\\%$ по $1{,}009$ переходам) и полная систематика $\\alpha$-излучателей по $1{,}051$ тяжёлым нуклидам остаются открытыми.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "原子核、网络回路与聚变瓶颈。在少体网络（$A \\le 4$）中，无源电阻凹性证明经典的成对网络无法达到氦-4 的结合能，而非阿贝尔回路重路由将四体环权重提升至 $8$ 以上。结合来自<a0>和乐回路电流</a0>的三次因子 $(1 - q^{-1})^{-3}$，三维四面体格面从有限通道扫描所选定的氘核标度出发，在 $3.7\\%$ 误差内重现氦-4 结合能。在全部 $2{,}542$ 种已测核素上，无参数的三维 $q$-四面体网络给出核结合能的中位误差为 $4.8\\%$（平均误差 $5.5\\%$），重现了非束缚的质量数 $5$（${}^5\\mathrm{He}, {}^5\\mathrm{Li}$）与质量数 $8$（${}^8\\mathrm{Be}$）核合成缺口，并预言 $12$ 种轻离子聚变燃料中有 $11$ 种为放热反应。幻数 $(82, 126)$ 处的赤道带闭合在 $6.9\\%$ 误差内给出 ${}^{212}\\mathrm{Po}$ 的 $\\alpha$ 衰变能，而复合核 $\\beta^-$ 衰变能（跨 $1{,}009$ 个跃迁的中位误差为 $60\\%$）以及跨 $1{,}051$ 种重核素的完整 $\\alpha$ 发射体系统学仍属未决。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
    "msgid": "Braid or Hecke datum",
    "hash": "4fae5e9ff6693131",
    "sources": [
@@ -2938,45 +2899,6 @@
    }
   },
   {
-   "msgid": "Collisions, fluids, and stochastic dynamics. Below bond-rewriting thresholds, strand-network resistance convexity produces grazing attraction followed by hard-core elastic rebound stiffening, matching the opposite signs of triplet and singlet nucleon–nucleon scattering lengths while leaving their femtometre conversion scale open. In the continuum limit, braided vortex transport yields a $q$-deformed Navier–Stokes equation whose kinematic viscosity value is still open, and the <a0>Markov trace</a0> induces a discrete quantum diffusion process.",
-   "hash": "57abb740093de37c",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro-key-results.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "التصادمات والموائع والديناميكا العشوائية. دون عتبات إعادة كتابة الروابط، يُنتج تحدّب مقاومة شبكة الخيوط تجاذبًا كاشطًا يعقبه تصلّب ارتداد مرن ذو قلب صلب، مطابقًا إشارتَي طولَي تشتت نوية–نوية المتعاكستين في حالتَي الثلاثي والمفرد مع ترك مقياس تحويلهما إلى الفيمتومتر مفتوحًا. وفي نهاية المتّصل، يُفضي نقل الدوامات المضفورة إلى معادلة نافييه–ستوكس مشوَّهة-$q$ لا تزال قيمة لزوجتها الحركية مفتوحة، ويستحث <a0>أثر ماركوف</a0> عمليةَ انتشار كمومي متقطّعة.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Colisiones, fluidos y dinámica estocástica. Por debajo de los umbrales de reescritura de enlaces, la convexidad de la resistencia de la red de hebras produce una atracción rasante seguida de un endurecimiento elástico de rebote de carozo duro, lo que reproduce los signos opuestos de las longitudes de dispersión nucleón–nucleón en los canales triplete y singlete, dejando abierta su escala de conversión a femtómetros. En el límite continuo, el transporte de vórtices trenzados da lugar a una ecuación de Navier–Stokes $q$-deformada cuyo valor de viscosidad cinemática sigue abierto, y la <a0>traza de Markov</a0> induce un proceso discreto de difusión cuántica.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Collisions, fluides et dynamique stochastique. Sous les seuils de réécriture des liaisons, la convexité de résistance des réseaux de brins engendre une attraction rasante suivie d'un raidissement de rebond élastique à cœur dur, reproduisant les signes opposés des longueurs de diffusion nucléon–nucléon singulet et triplet tout en laissant ouverte leur échelle de conversion en femtomètres. À la limite continue, le transport de tourbillons tressés conduit à une équation de Navier–Stokes $q$-déformée dont la valeur de la viscosité cinématique reste ouverte, et la <a0>trace de Markov</a0> induit un processus discret de diffusion quantique.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Столкновения, жидкости и стохастическая динамика. Ниже порогов переписывания связей выпуклость сопротивления сети нитей порождает скользящее притяжение с последующим упругим ужесточением отскока на жёстком ядре, воспроизводя противоположные знаки триплетной и синглетной длин нуклон-нуклонного рассеяния при остающемся открытым масштабе перевода в фемтометры. В непрерывном пределе перенос сплетённых вихрей даёт $q$-деформированное уравнение Навье–Стокса, численное значение кинематической вязкости в котором остаётся открытым, а <a0>след Маркова</a0> индуцирует дискретный процесс квантовой диффузии.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "碰撞、流体与随机动力学。在键重写阈值以下，股线网络电阻凸性产生擦边吸引继以硬核弹性回弹刚化，与三重态和单态核子–核子散射长度的相反符号相符，而其飞米转换标度仍属未决。在连续统极限下，辫化涡旋输运给出一个运动黏度数值仍属未决的 $q$-形变纳维–斯托克斯方程，而<a0>马尔可夫迹</a0>诱导出一个离散量子扩散过程。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
    "msgid": "Colour slot",
    "hash": "590c9e4f0a2765a0",
    "sources": [
@@ -3328,45 +3250,6 @@
    }
   },
   {
-   "msgid": "Each outcome below distinguishes what is proved from the axioms, what rests on a named hypothesis or modelling choice, and what is still open; the <a0>accuracy dashboard</a0> records the complete numerical comparison with experiment.",
-   "hash": "a036e1b54537989b",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro-key-results.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "تميّز كل نتيجة أدناه ما هو مبرهَن من المسلّمات، وما يستند إلى فرضية مسمّاة أو خيار نمذجة، وما لا يزال مفتوحًا؛ وتسجّل <a0>لوحة الدقة</a0> المقارنةَ العددية الكاملة مع التجربة.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Cada resultado que sigue distingue lo que se demuestra a partir de los axiomas, lo que descansa en una hipótesis explícita o elección nominal de modelización y lo que sigue abierto; el <a0>panel de precisión</a0> recoge la comparación numérica completa con el experimento.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Chaque résultat ci-dessous distingue ce qui est démontré à partir des axiomes, ce qui repose sur une hypothèse nommée ou un choix de modélisation, et ce qui reste ouvert ; le <a0>tableau de bord de précision</a0> consigne la comparaison numérique complète avec l'expérience.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "В каждом приведённом ниже результате разграничивается то, что доказано из аксиом, то, что опирается на именованную гипотезу или модельный выбор, и то, что остаётся открытым; полное численное сопоставление с экспериментом собрано в <a0>сводке точности</a0>.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "下述每一项结果都区分了哪些是由公理证明的、哪些依赖于具名假设或建模选择、哪些仍属未决；<a0>精度总览表</a0>记录了与实验的完整数值比较。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
    "msgid": "Each row separates algebraic identities established unconditionally over a generic commutative ring from structural definitions or hypotheses that are assumed as inputs or open (<a0>The Eightfold Way and Flavor Structure</a0>; <a1>Standard Model Realisation</a1>).",
    "hash": "2bc38412018645c9",
    "sources": [
@@ -3484,45 +3367,6 @@
    }
   },
   {
-   "msgid": "Electromagnetic and electroweak couplings. At $q_0$, one-loop and two-loop expansions on the genus-four surface yield fine-structure values $1/\\alpha \\approx 137.03599913$ and $137.035999174$ against the measured $137.035999177$ (within $0.37$ and $0.024$ parts per billion, or $2.4$ and $0.16$ standard deviations), and a companion fixed-point equation gives the electroweak scale to $29$ parts per billion ($0.11$ standard deviations). Both evaluations remain conditional on named loop-assembly or fixed-point premises whose proofs are open, and neither yet reaches the monograph's target of one hundredth of experimental uncertainty.",
-   "hash": "2fce6e9bf67f51d4",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro-key-results.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "ثوابت الاقتران الكهرمغناطيسية والكهروضعيفة. عند $q_0$، يعطي المنشوران ذو الحلقة الواحدة وذو الحلقتين على السطح ذي الجنس أربعة قيمتَي البنية الدقيقة $1/\\alpha \\approx 137.03599913$ و$137.035999174$ مقابل القيمة المقيسة $137.035999177$ (في حدود $0.37$ و$0.024$ جزء في المليار، أي $2.4$ و$0.16$ انحراف معياري)، وتعطي معادلة نقطة ثابتة مرافقة المقياسَ الكهروضعيف بدقة $29$ جزءًا في المليار ($0.11$ انحراف معياري). ويبقى كلا التقييمين مشروطًا بمقدمات مسمّاة لتجميع الحلقات أو للنقطة الثابتة لا تزال براهينها مفتوحة، ولا يبلغ أيٌّ منهما بعد هدفَ هذه الدراسة المتمثّل في جزء من مئة من اللايقين التجريبي.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Acoplamientos electromagnético y electrodébil. En $q_0$, los desarrollos a uno y dos lazos sobre la superficie de género cuatro arrojan valores de estructura fina $1/\\alpha \\approx 137.03599913$ y $137.035999174$ frente al valor medido $137.035999177$ (dentro de $0.37$ y $0.024$ partes por mil millones, o $2.4$ y $0.16$ desviaciones típicas), y una ecuación de punto fijo asociada proporciona la escala electrodébil con una precisión de $29$ partes por mil millones ($0.11$ desviaciones típicas). Ambas evaluaciones siguen siendo condicionales a premisas explícitas de ensamblaje de lazos o de punto fijo cuyas demostraciones están abiertas, y ninguna alcanza todavía el objetivo de la monografía de una centésima de la incertidumbre experimental.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Couplages électromagnétique et électrofaible. En $q_0$, les développements à une boucle et à deux boucles sur la surface de genre quatre donnent pour la constante de structure fine les valeurs $1/\\alpha \\approx 137.03599913$ et $137.035999174$, face à la valeur mesurée $137.035999177$ (à $0.37$ et $0.024$ parties par milliard près, soit $2.4$ et $0.16$ écarts-types), et une équation de point fixe associée donne l'échelle électrofaible à $29$ parties par milliard près ($0.11$ écart-type). Ces deux évaluations restent conditionnelles à des prémisses nommées d'assemblage des boucles ou de point fixe dont les démonstrations sont ouvertes, et aucune n'atteint encore l'objectif fixé par la monographie d'un centième de l'incertitude expérimentale.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Электромагнитная и электрослабая константы связи. При $q_0$ однопетлевое и двухпетлевое разложения на поверхности рода четыре дают значения постоянной тонкой структуры $1/\\alpha \\approx 137.03599913$ и $137.035999174$ при измеренном $137.035999177$ (в пределах $0.37$ и $0.024$ миллиардной доли, или $2.4$ и $0.16$ стандартного отклонения), а сопутствующее уравнение неподвижной точки даёт электрослабый масштаб с точностью до $29$ миллиардных долей ($0.11$ стандартного отклонения). Оба вычисления остаются условными относительно именованных посылок о сборке петель или о неподвижной точке, доказательства которых открыты, и ни одно из них пока не достигает целевого порога монографии — одной сотой экспериментальной погрешности.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "电磁与电弱耦合。在 $q_0$ 处，亏格四曲面上的单圈与双圈展开给出精细结构常数倒数值 $1/\\alpha \\approx 137.03599913$ 与 $137.035999174$，对照测量值 $137.035999177$（偏差分别在十亿分之 $0.37$ 与十亿分之 $0.024$ 以内，即 $2.4$ 与 $0.16$ 个标准差），而一个伴随不动点方程将电弱能标给出至十亿分之 $29$（$0.11$ 个标准差）。这两项求值仍以证明未决的具名圈组装前提或不动点前提为条件，且二者目前均未达到本专著所设定的实验不确定度百分之一的目标。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
    "msgid": "Electron",
    "hash": "712c86b9a542933c",
    "sources": [
@@ -3633,84 +3477,6 @@
     },
     "zh": {
      "text": "电弱能标与希格斯质量（$v_{\\mathrm{weak}}, m_H$）",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "Elementary particle mass ratios from three calibrations and zero fits. With $q_0 \\approx 1.10998$ fixed by the proton-to-electron mass ratio, the unique cyclic trace on the two-dimensional three-generation module (<a0>post-transcription generation weight</a0>) predicts a derived tau-to-electron mass ratio of $\\approx 3477.44$ against the measured $3477.23 \\pm 0.23$ — within $0.006\\%$ ($61$ parts per million), inside one standard deviation of measurement. Evaluating the figure-eight connector relation at $q_0$ reproduces the muon mass to $0.000021\\%$ ($211$ parts per billion, conditional on two structural integers in the proton relation), and the charged kaon-to-pion mass ratio agrees to $0.000005\\%$ ($51$ parts per billion) in a fusion channel selected from a finite scan rather than uniquely derived. By contrast, the single-nucleon neutron–proton mass splitting is $35\\%$ too small ($486$ parts per million on the neutron rest mass) and is still open.",
-   "hash": "1ec488ba0008be1c",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro-key-results.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "نسب كتل الجسيمات الأولية من ثلاث معايرات وصفر من الملاءمات. مع تثبيت $q_0 \\approx 1.10998$ بنسبة كتلة البروتون إلى كتلة الإلكترون، يتنبأ الأثر الدوري الوحيد على وحدة الأجيال الثلاثة ثنائية الأبعاد (<a0>وزن الأجيال بعد الانتساخ</a0>) بنسبة مشتقة لكتلة التاو إلى الإلكترون قدرها $\\approx 3477.44$ مقابل القيمة المقيسة $3477.23 \\pm 0.23$ — أي في حدود $0.006\\%$ ($61$ جزءًا في المليون)، وضمن انحراف معياري واحد للقياس. ويعيد تقييمُ علاقة موصِّل عقدة الرقم ثمانية عند $q_0$ إنتاجَ كتلة الميون في حدود $0.000021\\%$ ($211$ جزءًا في المليار، مشروطًا بعددين صحيحين بنيويين في علاقة البروتون)، وتتفق نسبة كتلة الكاوون المشحون إلى البيون في حدود $0.000005\\%$ ($51$ جزءًا في المليار) في قناة اندماج منتقاة من مسح منتهٍ لا مشتقةٍ على نحو وحيد. وفي المقابل، يأتي انشطار كتلة النيوترون–البروتون للنوية المفردة أصغر بـ $35\\%$ ($486$ جزءًا في المليون من كتلة سكون النيوترون) ولا يزال مفتوحًا.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Cocientes de masas de partículas elementales a partir de tres calibraciones y cero ajustes. Con $q_0 \\approx 1.10998$ fijado por el cociente de masas protón-electrón, la única traza cíclica sobre el módulo bidimensional de tres generaciones (<a0>peso de generación postranscripción</a0>) predice un cociente de masas derivado tau-electrón de $\\approx 3477.44$ frente al valor medido $3477.23 \\pm 0.23$ —dentro del $0.006\\%$ ($61$ partes por millón), a menos de una desviación típica de la medición—. Evaluar la relación del conector del nudo en forma de ocho en $q_0$ reproduce la masa del muon al $0.000021\\%$ ($211$ partes por mil millones, condicional a dos enteros estructurales en la relación del protón), y el cociente de masas kaón cargado-pion concuerda al $0.000005\\%$ ($51$ partes por mil millones) en un canal de fusión seleccionado mediante un barrido finito en lugar de derivado de manera única. En cambio, la separación de masas neutrón–protón de un solo nucleón resulta un $35\\%$ demasiado pequeña ($486$ partes por millón sobre la masa en reposo del neutrón) y sigue abierta.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Rapports de masses des particules élémentaires à partir de trois étalonnages et sans aucun ajustement. Une fois $q_0 \\approx 1.10998$ fixé par le rapport des masses du proton et de l'électron, l'unique trace cyclique sur le module de dimension deux à trois générations (<a0>poids de génération post-transcription</a0>) prédit un rapport dérivé des masses du tau et de l'électron de $\\approx 3477.44$ face à la valeur mesurée $3477.23 \\pm 0.23$ — soit à $0.006\\%$ près ($61$ parties par million), à moins d'un écart-type de la mesure. L'évaluation en $q_0$ de la relation de connecteur du nœud de huit reproduit la masse du muon à $0.000021\\%$ près ($211$ parties par milliard, conditionnellement à deux entiers structurels dans la relation du proton), et le rapport des masses du kaon chargé et du pion chargé s'accorde à $0.000005\\%$ près ($51$ parties par milliard) dans un canal de fusion sélectionné au sein d'un balayage fini plutôt que dérivé de manière unique. En revanche, l'écart de masse neutron–proton à un nucléon est trop faible de $35\\%$ ($486$ parties par million sur la masse au repos du neutron) et reste ouvert.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Отношения масс элементарных частиц из трёх калибровок и нуля подгонок. При $q_0 \\approx 1.10998$, фиксированном отношением масс протона и электрона, единственный циклический след на двумерном трёхпоколенном модуле (<a0>посттранскрипционный вес поколений</a0>) предсказывает выведенное отношение масс тау-лептона и электрона $\\approx 3477.44$ при измеренном $3477.23 \\pm 0.23$ — в пределах $0.006\\%$ ($61$ миллионной доли), внутри одного стандартного отклонения измерения. Вычисление соотношения связки узла «восьмёрка» при $q_0$ воспроизводит массу мюона с точностью до $0.000021\\%$ ($211$ миллиардных долей, условно относительно двух структурных целых чисел в протонном соотношении), а отношение масс заряженных каона и пиона согласуется с точностью до $0.000005\\%$ ($51$ миллиардной доли) в канале слияния, выбранном конечным сканированием, а не однозначно выведенном. Напротив, однонуклонное расщепление масс нейтрона и протона оказывается на $35\\%$ меньше экспериментального ($486$ миллионных долей от массы покоя нейтрона) и остаётся открытым.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "由三个标定与零个拟合得到的基本粒子质量比。在由质子与电子质量之比确定 $q_0 \\approx 1.10998$ 后，二维三代模上的唯一循环迹（<a0>转录后代权重</a0>）预言导出的 τ 子与电子质量之比为 $\\approx 3477.44$，对照测量值 $3477.23 \\pm 0.23$——偏差在 $0.006\\%$（百万分之 $61$）以内，处于测量值的一个标准差之内。在 $q_0$ 处对八字结连接子关系求值，可在 $0.000021\\%$（十亿分之 $211$，以质子关系中的两个结构整数为条件）精度内重现 μ 子质量；而在由有限扫描选定而非唯一导出的融合通道中，带电 K 介子与 π 介子质量之比符合至 $0.000005\\%$（十亿分之 $51$）。相比之下，单核子中子–质子质量劈裂偏小 $35\\%$（相对于中子静止质量为百万分之 $486$），仍属未决。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "Emergent spin, charge, and circuit electrodynamics. From composable processes equipped with a non-degenerate trace and an observation map onto modules over a commutative ring, classical volume compatibility and emergent unitarity force the smallest non-trivial representation to be two-dimensional. That two-dimensional space yields quantum $\\mathrm{SU}_q(2)$ spin-$1/2$ symmetry, exact electric charge quantization from braid writhe, Kirchhoff circuit laws at strand junctions, three-dimensional cross products, and discrete Maxwell equations on cell complexes as proved consequences of the axioms.",
-   "hash": "69a2c3458a419626",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro-key-results.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "اللفّ المغزلي المنبثق والشحنة والكهروديناميكا الداراتية. انطلاقًا من عمليات قابلة للتركيب مزوَّدة بأثر غير متحلِّل وتطبيق رصد نحو وحدات على حلقة إبدالية، يفرض توافق الحجم الكلاسيكي والواحدية المنبثقة أن يكون أصغر تمثيل غير تافه ثنائيَ الأبعاد. ويُفضي ذلك الفضاء ثنائي الأبعاد إلى تناظر اللفّ المغزلي-$1/2$ الكمومي لـ $\\mathrm{SU}_q(2)$، وتكميمٍ دقيق للشحنة الكهربائية من الالتواء الذاتي للضفيرة، وقوانين كيرشهوف للدارات عند وصلات تلاقي الخيوط، والجداءات الاتجاهية ثلاثية الأبعاد، ومعادلات ماكسويل المتقطّعة على المجمّعات الخلوية بوصفها نتائج مبرهَنة للمسلّمات.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Espín, carga y electrodinámica de circuitos emergentes. A partir de procesos componibles dotados de una traza no degenerada y de una aplicación de observación hacia módulos sobre un anillo conmutativo, la compatibilidad con el volumen clásico y la unitariedad emergente fuerzan que la menor representación no trivial sea bidimensional. Ese espacio bidimensional produce la simetría cuántica $\\mathrm{SU}_q(2)$ de espín $1/2$, la cuantización exacta de la carga eléctrica a partir de la torsión de trenza, las leyes de circuitos de Kirchhoff en las uniones de hebras, los productos vectoriales tridimensionales y las ecuaciones discretas de Maxwell sobre complejos celulares como consecuencias demostradas de los axiomas.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Spin, charge et électrodynamique des circuits émergents. À partir de processus composables munis d'une trace non dégénérée et d'une application d'observation à valeurs dans les modules sur un anneau commutatif, la compatibilité avec le volume classique et l'unitarité émergente imposent que la plus petite représentation non triviale soit de dimension deux. Cet espace de dimension deux engendre la symétrie quantique $\\mathrm{SU}_q(2)$ de spin $1/2$, la quantification exacte de la charge électrique à partir du vrillage des tresses, les lois des circuits de Kirchhoff aux jonctions de brins, le produit vectoriel en dimension trois et les équations de Maxwell discrètes sur les complexes cellulaires comme conséquences démontrées des axiomes.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Возникающие спин, заряд и схемная электродинамика. Исходя из компонуемых процессов, снабжённых невырожденным следом и отображением наблюдения в модули над коммутативным кольцом, согласованность с классическим объёмом и возникающая унитарность вынуждают наименьшее нетривиальное представление быть двумерным. Это двумерное пространство даёт квантовую симметрию $\\mathrm{SU}_q(2)$ со спином $1/2$, точное квантование электрического заряда из скрученности косы, законы цепей Кирхгофа в узлах разветвления нитей, трёхмерное векторное произведение и дискретные уравнения Максвелла на клеточных комплексах как доказанные следствия аксиом.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "涌现的自旋、电荷与电路电动力学。从配备了非退化迹以及到交换环上模的观测映射的可复合过程出发，经典体积相容性与涌现的幺正性迫使最小非平凡表示为二维的。这一二维空间将量子 $\\mathrm{SU}_q(2)$ 自旋-$1/2$ 对称性、由辫扭率导出的精确电荷量子化、股线结点处的基尔霍夫电路定律、三维叉积，以及胞腔复形上的离散麦克斯韦方程组，作为公理的已证推论一并给出。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -7377,45 +7143,6 @@
     },
     "zh": {
      "text": "粒子辫字。每一个具名粒子辫字及其选择状态（已证选择、形式化证明待成，或具名选择）均列于<a0>双光子强子表</a0>中。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "Particles and confinement as braid topology. Elementary particles and hadrons are modelled as braids and links closed under local strand moves: three strands braided in a Borromean pattern form confined nucleons whose irreducible trace characters remain positive across an algebraic window around $q_0$, whereas the three-strand electron braid never deconfines at any $q > 0$, and two-photon products generate the elementary three-strand interaction basis. Minimality fixes the Borromean core in its neutral channel, while $27$ active assignments of specific braid words and states remain named modelling choices catalogued in <a0>For physicists</a0>.",
-   "hash": "e3ca6393135af0b6",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro-key-results.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "الجسيمات والحبس بوصفهما طوبولوجيا ضفائر. تُنمذَج الجسيمات الأولية والهادرونات بوصفها ضفائر ووصلات مغلقة تحت حركات الخيوط الموضعية: فثلاثة خيوط مضفورة بنمط بوروميّ تشكّل نويات محبوسة تبقى حروف أثرها غير القابلة للاختزال موجبةً عبر نافذة جبرية حول $q_0$، في حين لا ينفك حبس ضفيرة الإلكترون ثلاثية الخيوط عند أي $q > 0$، وتولِّد حواصل ضرب الفوتونين قاعدةَ التفاعل الأولية ثلاثية الخيوط. وتثبِّت الأصغريةُ النواةَ البوروميّة في قناتها المحايدة، بينما يبقى $27$ إسنادًا فعّالًا لكلمات ضفائر وحالات بعينها خياراتِ نمذجة مُسمّاة مفهرسةً في قسم <a0>للفيزيائيين</a0>.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Partículas y confinamiento como topología de trenzas. Las partículas elementales y los hadrones se modelan como trenzas y enlaces cerrados bajo movimientos locales de hebras: tres hebras trenzadas según un patrón borromeo forman nucleones confinados cuyos caracteres de traza irreducibles permanecen positivos en una ventana algebraica alrededor de $q_0$, mientras que la trenza de tres hebras del electrón nunca se desconfina para ningún $q > 0$, y los productos de dos fotones generan la base elemental de interacción de tres hebras. La minimalidad fija el núcleo borromeo en su canal neutro, mientras que $27$ asignaciones activas de palabras de trenza y estados concretos siguen siendo elecciones nominales de modelización catalogadas en <a0>Para físicos</a0>.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Particules et confinement comme topologie des tresses. Les particules élémentaires et les hadrons sont modélisés par des tresses et des entrelacs fermés à des mouvements locaux de brins près : trois brins tressés selon un motif borroméen forment des nucléons confinés dont les caractères de trace irréductibles restent positifs sur une fenêtre algébrique autour de $q_0$, tandis que la tresse à trois brins de l'électron ne se déconfine jamais pour aucun $q > 0$, et les produits de deux photons engendrent la base élémentaire des interactions à trois brins. La minimalité fixe le cœur borroméen dans son canal neutre, tandis que $27$ assignations actives de mots de tresses et d'états particuliers demeurent des choix nommés de modélisation répertoriés dans <a0>Pour les physiciens</a0>.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Частицы и конфайнмент как топология кос. Элементарные частицы и адроны моделируются косами и зацеплениями, замкнутыми относительно локальных движений нитей: три нити, сплетённые в борромеев узор, образуют связанные конфайнментом нуклоны, неприводимые характеры следа которых остаются положительными в алгебраическом окне вокруг $q_0$, тогда как трёхнитевая коса электрона не испытывает деконфайнмента ни при каком $q > 0$, а произведения двух фотонов порождают элементарный трёхнитевой базис взаимодействий. Минимальность фиксирует борромеево ядро в его нейтральном канале, в то время как $27$ действующих сопоставлений конкретных слов кос и состояний остаются именованными модельными выборами, сведёнными в разделе <a0>Для физиков</a0>.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "作为辫拓扑的粒子与禁闭。基本粒子与强子被建模为在局部股线移动下闭合的辫与链环：以博罗梅安方式编辫的三股线构成禁闭核子，其不可约迹特征标在围绕 $q_0$ 的一个代数窗口内保持为正；而三股电子辫在任何 $q > 0$ 处都不会退禁闭，双光子乘积则生成基本的三股相互作用基。极小性在其电中性通道中固定了博罗梅安核心，而特定辫字与态的 $27$ 项现行指派则作为具名建模选择编目于<a0>致物理学家</a0>中。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -12355,6 +12082,279 @@
     },
     "zh": {
      "text": "扭率 $0$；中性交叉对",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Each result below says plainly what is proved from the axioms, what rests on a named hypothesis or modelling choice, and what is still open. The <a0>accuracy dashboard</a0> records every numerical comparison with experiment.",
+   "hash": "70a53f8e1e4a4b57",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تقول كل نتيجة أدناه بوضوح ما الذي بُرهن انطلاقًا من المسلّمات، وما الذي يستند إلى فرضية مسمّاة أو اختيار نمذجة، وما الذي لا يزال مفتوحًا. وتسجّل <a0>لوحة الدقة</a0> كل مقارنة عددية مع التجربة.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cada resultado de abajo dice con claridad qué se demuestra a partir de los axiomas, qué descansa sobre una hipótesis con nombre o una elección de modelado, y qué sigue abierto. El <a0>panel de precisión</a0> registra cada comparación numérica con el experimento.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Chaque résultat ci-dessous dit clairement ce qui est démontré à partir des axiomes, ce qui repose sur une hypothèse nommée ou un choix de modélisation, et ce qui reste ouvert. Le <a0>tableau de bord de précision</a0> consigne chaque comparaison numérique avec l'expérience.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Для каждого результата ниже прямо сказано, что доказано из аксиом, что опирается на названную гипотезу или модельный выбор, а что остаётся открытым. <a0>Сводка точности</a0> фиксирует каждое численное сравнение с экспериментом.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "下面每项结果都直白地说明：哪些是由公理证明的，哪些依赖于一个具名假设或建模选择，哪些仍属未决。<a0>精度总览表</a0>记录了与实验的每一项数值比较。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Spin, charge, and circuits come out of the rules. Start with very little. There are processes that can be chained one after another. There is a non-degenerate trace (a way to close a process into a loop and read off a number). And there is a way to observe the result as vectors (modules over a commutative ring). Ask two more things: volumes behave the classical way, and probabilities add up (unitarity, which here emerges rather than being put in). Then the smallest interesting space of states is forced to be two-dimensional, like the two faces of a coin. That one fact gives spin-$1/2$ with its quantum symmetry $\\mathrm{SU}_q(2)$; electric charge in exact whole units, counted by how much a braid twists (its writhe); Kirchhoff's laws for currents meeting where strands join; the cross product of three-dimensional space; and a discrete form of Maxwell's equations on a mesh of cells. All of these are proved from the axioms.",
+   "hash": "0c41edef4d8aaddb",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "اللف المغزلي والشحنة والدارات تخرج من القواعد. نبدأ بالقليل جدًا. هناك عمليات يمكن وصلها واحدة تلو الأخرى. وهناك أثر غير منحلّ (طريقة لإغلاق عملية في حلقة وقراءة عدد منها). وهناك طريقة لرصد النتيجة على هيئة متجهات (وحدات على حلقة إبدالية). ونطلب أمرين آخرين: أن تسلك الأحجام السلوك الكلاسيكي، وأن تتجمع الاحتمالات (الواحدية، التي تنبثق هنا بدل أن تُفرض). عندئذ يُجبَر أصغر فضاء حالات مثير للاهتمام على أن يكون ثنائي البعد، مثل وجهَي العملة. وهذه الحقيقة وحدها تعطي اللف المغزلي $1/2$ مع تناظره الكمومي $\\mathrm{SU}_q(2)$؛ والشحنة الكهربائية بوحدات صحيحة تامة، تُعَدّ بمقدار التواء الضفيرة (التفافها)؛ وقوانين كيرشوف للتيارات التي تلتقي حيث تتصل الخيوط؛ والجداء الاتجاهي للفضاء ثلاثي الأبعاد؛ وصيغة متقطعة لمعادلات ماكسويل على شبكة من الخلايا. وكل ذلك مُبرهَن انطلاقًا من المسلّمات.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El espín, la carga y los circuitos salen de las reglas. Se parte de muy poco. Hay procesos que pueden encadenarse uno tras otro. Hay una traza no degenerada (una forma de cerrar un proceso en un lazo y leer un número). Y hay una forma de observar el resultado como vectores (módulos sobre un anillo conmutativo). Se piden dos cosas más: los volúmenes se comportan de la manera clásica, y las probabilidades suman (la unitariedad, que aquí emerge en lugar de imponerse). Entonces el menor espacio de estados interesante queda forzado a ser bidimensional, como las dos caras de una moneda. Ese solo hecho da el espín $1/2$ con su simetría cuántica $\\mathrm{SU}_q(2)$; la carga eléctrica en unidades enteras exactas, contada por cuánto se retuerce una trenza (su torsión); las leyes de Kirchhoff para las corrientes que se encuentran donde se unen las hebras; el producto vectorial del espacio tridimensional; y una forma discreta de las ecuaciones de Maxwell sobre una malla de celdas. Todo esto se demuestra a partir de los axiomas.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le spin, la charge et les circuits sortent des règles. On part de très peu. Il y a des processus que l'on peut enchaîner l'un après l'autre. Il y a une trace non dégénérée (une façon de refermer un processus en boucle et d'en lire un nombre). Et il y a une façon d'observer le résultat sous forme de vecteurs (des modules sur un anneau commutatif). On demande encore deux choses : les volumes se comportent de façon classique, et les probabilités s'additionnent (l'unitarité, qui ici émerge au lieu d'être posée). Alors le plus petit espace d'états intéressant est forcé d'être de dimension deux, comme les deux faces d'une pièce. Ce seul fait donne le spin $1/2$ avec sa symétrie quantique $\\mathrm{SU}_q(2)$ ; la charge électrique en unités entières exactes, comptée par la torsion d'une tresse (son vrillage) ; les lois de Kirchhoff pour les courants qui se rencontrent là où les brins se rejoignent ; le produit vectoriel de l'espace à trois dimensions ; et une forme discrète des équations de Maxwell sur un maillage de cellules. Tout cela est démontré à partir des axiomes.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Спин, заряд и цепи следуют из правил. Начнём с очень малого. Есть процессы, которые можно выстраивать один за другим. Есть невырожденный след (способ замкнуть процесс в петлю и считать число). И есть способ наблюдать результат как векторы (модули над коммутативным кольцом). Потребуем ещё двух вещей: объёмы ведут себя классически, а вероятности складываются (унитарность, которая здесь возникает сама, а не закладывается). Тогда наименьшее интересное пространство состояний вынуждено быть двумерным, как две стороны монеты. Один этот факт даёт спин $1/2$ с его квантовой симметрией $\\mathrm{SU}_q(2)$; электрический заряд в точных целых единицах, отсчитываемый по тому, насколько закручена коса (её закрутка); законы Кирхгофа для токов, сходящихся там, где соединяются нити; векторное произведение трёхмерного пространства; и дискретную форму уравнений Максвелла на сетке из ячеек. Всё это доказано из аксиом.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "自旋、电荷与电路都从规则中得出。从极少的东西出发。有一些过程，可以一个接一个地串联起来。有一个非退化的迹（把一个过程闭合成圈并读出一个数的方法）。还有一种把结果观测为向量的方法（交换环上的模）。再要求两件事：体积按经典方式表现，概率可以相加（即幺正性，它在这里是自然涌现的，而不是人为放入的）。于是，最小的有意义的状态空间被迫是二维的，就像硬币的两面。仅这一事实就给出：带有量子对称性 $\\mathrm{SU}_q(2)$ 的自旋 $1/2$；以精确整数单位出现的电荷，由辫的扭转程度（其拧数）计数；在股线交汇处相遇的电流所满足的基尔霍夫定律；三维空间的叉积；以及在单元网格上的离散形式的麦克斯韦方程。所有这些都由公理证明。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Particles are braids, and confinement is a knot that cannot come apart. In this model each particle is a braid, strands winding around each other, and it changes only by local moves of those strands. A proton or neutron is three strands woven in the Borromean pattern: three rings locked together although no two of them are linked. Its stability signature (the trace characters of its irreducible pieces stay positive) holds across a whole algebraic window of values around $q_0$. The electron is also a three-strand braid, and it never comes apart at any $q > 0$. Multiplying pairs of photons together produces every basic way three strands can interact. Asking for the simplest option fixes the Borromean core, in its electrically neutral channel. The rest is not derived: $27$ specific choices of braid words and states are modelling choices, each listed by name in <a0>Named choices</a0>.",
+   "hash": "fb35a26c70dfed46",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الجسيمات ضفائر، والحبس عقدة لا يمكن أن تنحل. في هذا النموذج كل جسيم ضفيرة، أي خيوط يلتف بعضها حول بعض، ولا يتغير إلا بحركات موضعية لتلك الخيوط. البروتون أو النيوترون ثلاثة خيوط منسوجة على النمط البوروميّ: ثلاث حلقات مقفلة معًا مع أنه لا توجد حلقتان منها متشابكتان. وعلامة استقراره (تبقى مشخِّصات الأثر لأجزائه غير القابلة للاختزال موجبة) تصح على نافذة جبرية كاملة من القيم حول $q_0$. والإلكترون أيضًا ضفيرة ثلاثية الخيوط، ولا ينحل أبدًا عند أي $q > 0$. وضرب أزواج من الفوتونات بعضها في بعض ينتج كل الطرق الأساسية التي يمكن أن تتفاعل بها ثلاثة خيوط. وطلب الخيار الأبسط يثبّت النواة البوروميّة، في قناتها المتعادلة كهربائيًا. أما الباقي فليس مشتقًا: $27$ اختيارًا محددًا لكلمات الضفائر وللحالات هي اختيارات نمذجة، وكل منها مدرج باسمه في <a0>خيارات مُسمّاة</a0>.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Las partículas son trenzas, y el confinamiento es un nudo que no puede deshacerse. En este modelo cada partícula es una trenza, hebras que se enrollan unas alrededor de otras, y solo cambia mediante movimientos locales de esas hebras. Un protón o un neutrón son tres hebras tejidas según el patrón borromeo: tres anillos trabados entre sí aunque ningún par está enlazado. Su firma de estabilidad (los caracteres de traza de sus piezas irreducibles se mantienen positivos) se cumple en toda una ventana algebraica de valores alrededor de $q_0$. El electrón también es una trenza de tres hebras, y nunca se deshace para ningún $q > 0$. Multiplicar pares de fotones entre sí produce todas las formas básicas en que tres hebras pueden interactuar. Pedir la opción más simple fija el núcleo borromeo, en su canal eléctricamente neutro. El resto no se deriva: $27$ elecciones concretas de palabras de trenza y de estados son elecciones de modelado, cada una listada por su nombre en <a0>Elecciones nominales</a0>.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Les particules sont des tresses, et le confinement est un nœud qui ne peut pas se défaire. Dans ce modèle, chaque particule est une tresse, des brins qui s'enroulent les uns autour des autres, et elle ne change que par des mouvements locaux de ces brins. Un proton ou un neutron est fait de trois brins tissés selon le motif borroméen : trois anneaux bloqués ensemble alors qu'aucun couple n'est enlacé. Sa signature de stabilité (les caractères de trace de ses morceaux irréductibles restent positifs) tient sur toute une fenêtre algébrique de valeurs autour de $q_0$. L'électron est aussi une tresse à trois brins, et il ne se défait jamais, pour aucun $q > 0$. En multipliant des paires de photons entre elles, on obtient toutes les façons élémentaires dont trois brins peuvent interagir. Demander l'option la plus simple fixe le cœur borroméen, dans son canal électriquement neutre. Le reste n'est pas dérivé : $27$ choix précis de mots de tresse et d'états sont des choix de modélisation, chacun listé par son nom dans <a0>Choix nommés</a0>.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Частицы — это косы, а конфайнмент — узел, который не может распасться. В этой модели каждая частица — коса, нити, обвивающие друг друга, и она меняется только локальными движениями этих нитей. Протон или нейтрон — три нити, сплетённые по борромееву узору: три кольца сцеплены вместе, хотя никакие два из них не зацеплены. Его признак устойчивости (характеры следа его неприводимых частей остаются положительными) выполняется на целом алгебраическом окне значений вокруг $q_0$. Электрон — тоже коса из трёх нитей, и он никогда не распадается ни при каком $q > 0$. Перемножение пар фотонов даёт все основные способы взаимодействия трёх нитей. Требование простейшего варианта фиксирует борромеево ядро в его электрически нейтральном канале. Остальное не выведено: $27$ конкретных выборов слов кос и состояний — это модельные выборы, каждый перечислен поимённо в разделе <a0>Именованные выборы</a0>.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "粒子是辫，禁闭是一个解不开的结。在这个模型中，每个粒子都是一条辫，即相互缠绕的股线，它只能通过这些股线的局部移动而改变。质子或中子是按博罗梅安图样编织的三股：三个环锁在一起，但其中任意两个都不相链接。它的稳定性标志（其不可约部分的迹特征标保持为正）在 $q_0$ 附近一整个代数窗口的取值上都成立。电子也是一条三股辫，并且在任何 $q > 0$ 下都不会解开。把光子两两相乘，可得到三股线相互作用的全部基本方式。要求最简单的选项，就确定了博罗梅安核心，处于其电中性通道。其余部分不是导出的：$27$ 个具体的辫字与状态选择是建模选择，每一个都在<a0>具名选择</a0>中按名称列出。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Mass ratios from three calibrations and zero fits. Three measured inputs calibrate the model, and nothing else is tuned. The key one is a single number, $q_0 \\approx 1.10998$, which says how far the algebra is bent away from the ordinary case $q = 1$; it is set by the proton-to-electron mass ratio. With that fixed, take the only cyclic trace (one that does not care where the loop starts) on the two-dimensional space carrying the three particle generations (<a0>post-transcription generation weight</a0>). It gives a derived tau-to-electron mass ratio of about $3477.44$. The measured value is $3477.23 \\pm 0.23$, so the two are $0.006\\%$ apart ($61$ parts per million), inside one standard deviation, the measurement's own error bar. Two more matches carry a caveat. The muon mass comes out right to $0.000021\\%$ ($211$ parts per billion) from the figure-eight connector relation evaluated at $q_0$, but this is conditional on two structural integers in the proton relation. The charged kaon-to-pion mass ratio agrees to $0.000005\\%$ ($51$ parts per billion), but its fusion channel was selected from a finite scan rather than derived as the only option. Not everything works: the single-nucleon neutron–proton mass difference comes out $35\\%$ too small ($486$ parts per million on the neutron rest mass), and why is still open. A separate nine-strand amplitude for neutron $\\beta^-$ decay (a neutron turning into a proton and giving off an electron) gives a released energy $Q_{\\beta^-}(n) \\approx 0.78140\\;\\mathrm{MeV}$ against the measured $0.782334\\;\\mathrm{MeV}$ (within $0.12\\%$). That value is Conditional: it rests on three named conjectures (C9-F, C9-H and C9-Λ) and on an energy scale selected among the corpus scales, so it is not a prediction.",
+   "hash": "f12de7e2179c321f",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نِسَب الكتل من ثلاث معايرات ومن دون أي ملاءمة. ثلاثة مدخلات مقيسة تعاير النموذج، ولا يُضبط شيء آخر. وأهمها عدد واحد، $q_0 \\approx 1.10998$، يقول إلى أي حد ينحني الجبر بعيدًا عن الحالة العادية $q = 1$؛ وتحدِّده نسبة كتلة البروتون إلى كتلة الإلكترون. وبعد تثبيته، نأخذ الأثر الدوري الوحيد (أثرًا لا يهمه من أين تبدأ الحلقة) على الفضاء ثنائي البعد الذي يحمل أجيال الجسيمات الثلاثة (<a0>وزن الأجيال بعد الانتساخ</a0>). فيعطي نسبة مشتقة لكتلة التاو إلى كتلة الإلكترون تقارب $3477.44$. والقيمة المقيسة $3477.23 \\pm 0.23$، فالفرق بينهما $0.006\\%$ ($61$ جزءًا في المليون)، ضمن انحراف معياري واحد، وهو شريط الخطأ الخاص بالقياس. وتطابقان آخران يحملان تحفظًا. تخرج كتلة الميون صحيحة في حدود $0.000021\\%$ ($211$ جزءًا في المليار) من علاقة الموصِّل على شكل الثمانية مقيَّمةً عند $q_0$، لكن هذا مشروط بعددين صحيحين بنيويين في علاقة البروتون. وتتفق نسبة كتلة الكاون المشحون إلى كتلة البيون في حدود $0.000005\\%$ ($51$ جزءًا في المليار)، لكن قناة اندماجها مُنتقاة من مسح منتهٍ بدل أن تكون مشتقة بوصفها الخيار الوحيد. وليس كل شيء ينجح: يخرج فرق الكتلة بين النيوترون والبروتون لنوكليون منفرد أصغر مما ينبغي بنسبة $35\\%$ ($486$ جزءًا في المليون من كتلة سكون النيوترون)، والسبب لا يزال مفتوحًا. وسعةٌ منفصلة تساعية الخيوط لاضمحلال $\\beta^-$ للنيوترون (نيوترون يتحول إلى بروتون ويطلق إلكترونًا) تعطي طاقة محرَّرة $Q_{\\beta^-}(n) \\approx 0.78140\\;\\mathrm{MeV}$ مقابل $0.782334\\;\\mathrm{MeV}$ المقيسة (في حدود $0.12\\%$). وهذه القيمة مشروطة: فهي تستند إلى ثلاث حدسيات مسمّاة (C9-F وC9-H وC9-Λ) وإلى مقياس طاقة مُنتقى من بين مقاييس المدوَّنة، فهي إذن ليست تنبؤًا.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cocientes de masas a partir de tres calibraciones y ningún ajuste. Tres entradas medidas calibran el modelo, y nada más se ajusta. La principal es un único número, $q_0 \\approx 1.10998$, que indica cuánto se aparta el álgebra del caso ordinario $q = 1$; lo fija el cociente de masas entre el protón y el electrón. Con eso fijado, se toma la única traza cíclica (una a la que no le importa dónde empieza el lazo) sobre el espacio bidimensional que lleva las tres generaciones de partículas (<a0>peso de generación postranscripción</a0>). Da un cociente de masas tau–electrón derivado de unos $3477.44$. El valor medido es $3477.23 \\pm 0.23$, así que los dos distan $0.006\\%$ ($61$ partes por millón), dentro de una desviación estándar, la barra de error propia de la medida. Otras dos coincidencias llevan una salvedad. La masa del muón sale bien con $0.000021\\%$ ($211$ partes por mil millones) a partir de la relación del conector en ocho evaluada en $q_0$, pero esto es condicional a dos enteros estructurales de la relación del protón. El cociente de masas kaón cargado–pion concuerda con $0.000005\\%$ ($51$ partes por mil millones), pero su canal de fusión se seleccionó en un barrido finito en lugar de derivarse como única opción. No todo funciona: la diferencia de masas neutrón–protón de un solo nucleón sale un $35\\%$ demasiado pequeña ($486$ partes por millón de la masa en reposo del neutrón), y el porqué sigue abierto. Una amplitud aparte de nueve hebras para la desintegración $\\beta^-$ del neutrón (un neutrón que se convierte en protón y emite un electrón) da una energía liberada $Q_{\\beta^-}(n) \\approx 0.78140\\;\\mathrm{MeV}$ frente a los $0.782334\\;\\mathrm{MeV}$ medidos (dentro del $0.12\\%$). Ese valor es Condicional: descansa sobre tres conjeturas con nombre (C9-F, C9-H y C9-Λ) y sobre una escala de energía seleccionada entre las escalas del corpus, así que no es una predicción.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Des rapports de masses à partir de trois étalonnages et d'aucun ajustement. Trois données mesurées étalonnent le modèle, et rien d'autre n'est réglé. La principale est un seul nombre, $q_0 \\approx 1.10998$, qui dit à quel point l'algèbre s'écarte du cas ordinaire $q = 1$ ; il est fixé par le rapport des masses du proton et de l'électron. Ce nombre fixé, on prend la seule trace cyclique (une trace à qui il est égal de savoir où la boucle commence) sur l'espace de dimension deux qui porte les trois générations de particules (<a0>poids de génération post-transcription</a0>). Elle donne un rapport des masses du tau et de l'électron dérivé d'environ $3477.44$. La valeur mesurée est $3477.23 \\pm 0.23$ : les deux sont à $0.006\\%$ l'un de l'autre ($61$ parties par million), à moins d'un écart-type, la barre d'erreur propre à la mesure. Deux autres accords portent une réserve. La masse du muon sort juste à $0.000021\\%$ près ($211$ parties par milliard) à partir de la relation du connecteur en huit évaluée en $q_0$, mais ce résultat est conditionnel à deux entiers structurels de la relation du proton. Le rapport des masses du kaon chargé et du pion concorde à $0.000005\\%$ près ($51$ parties par milliard), mais son canal de fusion a été sélectionné dans un balayage fini au lieu d'être dérivé comme seule option. Tout ne marche pas : la différence de masse neutron–proton d'un nucléon isolé sort $35\\%$ trop petite ($486$ parties par million de la masse au repos du neutron), et la raison reste ouverte. Une amplitude séparée à neuf brins pour la désintégration $\\beta^-$ du neutron (un neutron qui devient un proton en émettant un électron) donne une énergie libérée $Q_{\\beta^-}(n) \\approx 0.78140\\;\\mathrm{MeV}$ contre $0.782334\\;\\mathrm{MeV}$ mesurés (à $0.12\\%$ près). Cette valeur est Conditionnelle : elle repose sur trois conjectures nommées (C9-F, C9-H et C9-Λ) et sur une échelle d'énergie sélectionnée parmi les échelles du corpus ; ce n'est donc pas une prédiction.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Отношения масс из трёх калибровок и без единой подгонки. Модель калибруют три измеренных входных значения, и больше ничего не настраивается. Главное из них — одно число, $q_0 \\approx 1.10998$, которое говорит, насколько алгебра отклонена от обычного случая $q = 1$; его фиксирует отношение масс протона и электрона. Зафиксировав его, возьмём единственный циклический след (тот, которому безразлично, где начинается петля) на двумерном пространстве, несущем три поколения частиц (<a0>посттранскрипционный вес поколений</a0>). Он даёт выведенное отношение масс тау и электрона около $3477.44$. Измеренное значение — $3477.23 \\pm 0.23$, так что они расходятся на $0.006\\%$ ($61$ миллионная доля), в пределах одного стандартного отклонения, собственной погрешности измерения. Ещё два совпадения идут с оговоркой. Масса мюона получается верной с точностью до $0.000021\\%$ ($211$ миллиардных долей) из соотношения коннектора-восьмёрки при $q_0$, но это условно — при двух структурных целых числах в соотношении для протона. Отношение масс заряженного каона и пиона совпадает с точностью до $0.000005\\%$ ($51$ миллиардная доля), но его канал слияния был выбран в конечном переборе, а не выведен как единственный вариант. Не всё работает: разность масс нейтрона и протона для одиночного нуклона выходит на $35\\%$ меньше, чем нужно ($486$ миллионных долей массы покоя нейтрона), и почему — остаётся открытым. Отдельная девятинитевая амплитуда для $\\beta^-$-распада нейтрона (нейтрон превращается в протон и испускает электрон) даёт выделяемую энергию $Q_{\\beta^-}(n) \\approx 0.78140\\;\\mathrm{MeV}$ против измеренных $0.782334\\;\\mathrm{MeV}$ (в пределах $0.12\\%$). Это значение Условно: оно опирается на три названные гипотезы (C9-F, C9-H и C9-Λ) и на шкалу энергии, выбранную среди шкал корпуса, поэтому это не предсказание.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "来自三个标定、零拟合的质量比。三个测得的输入标定了模型，其余一概不作调节。其中关键的是一个数 $q_0 \\approx 1.10998$，它表示代数偏离普通情形 $q = 1$ 有多远；它由质子与电子的质量比确定。确定它之后，在承载三代粒子的二维空间上取唯一的循环迹（不在乎圈从哪里开始的迹）（<a0>转录后代权重</a0>）。它给出导出的 τ 子与电子质量比约为 $3477.44$。测量值为 $3477.23 \\pm 0.23$，两者相差 $0.006\\%$（百万分之 $61$），在一个标准差之内，即测量自身的误差棒以内。另有两处符合带有保留。由在 $q_0$ 处求值的八字结连接子关系，μ 子质量准确到 $0.000021\\%$（十亿分之 $211$），但这是有条件的：依赖于质子关系中的两个结构整数。带电 K 介子与 π 介子的质量比符合到 $0.000005\\%$（十亿分之 $51$），但其融合通道是从有限扫描中选定的，而不是作为唯一选项导出的。并非一切都成立：单个核子的中子–质子质量差算出来小了 $35\\%$（相对中子静止质量为百万分之 $486$），原因仍属未决。另有一个九股振幅用于中子 $\\beta^-$ 衰变（中子变成质子并放出一个电子），给出释放能量 $Q_{\\beta^-}(n) \\approx 0.78140\\;\\mathrm{MeV}$，而测量值为 $0.782334\\;\\mathrm{MeV}$（相差在 $0.12\\%$ 以内）。该值为有条件的：它依赖于三个具名猜想（C9-F、C9-H 和 C9-Λ），以及从语料库标度中选定的一个能量标度，因此它不是预言。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The strength of electromagnetism. The fine-structure constant $\\alpha$ measures how strongly light and electric charge interact, and $1/\\alpha$ is close to $137$. At $q_0$, adding up corrections loop by loop on the four-handled (genus-four) surface gives $1/\\alpha \\approx 137.03599913$ after one loop and $137.035999174$ after two, against the measured $137.035999177$. That is within $0.37$ and $0.024$ parts per billion, or $2.4$ and $0.16$ standard deviations. A companion fixed-point equation (an equation whose answer feeds back into itself) gives the electroweak scale to $29$ parts per billion ($0.11$ standard deviations). Both results are conditional: they rest on named premises about how the loops assemble, or about the fixed point, and those proofs are still open. Neither yet meets the monograph's own target, an error of one hundredth of the experimental uncertainty.",
+   "hash": "727e387668a866a7",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "شدة الكهرومغناطيسية. يقيس ثابت البنية الدقيقة $\\alpha$ مدى قوة تفاعل الضوء والشحنة الكهربائية، و$1/\\alpha$ قريب من $137$. عند $q_0$، يعطي جمع التصحيحات حلقةً بعد حلقة على السطح ذي المقابض الأربعة (من الجنس أربعة) $1/\\alpha \\approx 137.03599913$ بعد حلقة واحدة و$137.035999174$ بعد حلقتين، مقابل $137.035999177$ المقيسة. وهذا في حدود $0.37$ و$0.024$ جزءًا في المليار، أي $2.4$ و$0.16$ انحرافًا معياريًا. ومعادلة نقطة ثابتة مرافقة (معادلة يعود جوابها فيغذّيها نفسها) تعطي المقياس الكهروضعيف في حدود $29$ جزءًا في المليار ($0.11$ انحرافًا معياريًا). وكلتا النتيجتين مشروطة: فهما تستندان إلى مقدمات مسمّاة حول كيفية تجمّع الحلقات، أو حول النقطة الثابتة، وتلك البراهين لا تزال مفتوحة. ولا تبلغ أي منهما بعدُ الهدف الذي تضعه الدراسة لنفسها، وهو خطأ قدره جزء من مئة من الارتياب التجريبي.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La intensidad del electromagnetismo. La constante de estructura fina $\\alpha$ mide con qué fuerza interactúan la luz y la carga eléctrica, y $1/\\alpha$ está cerca de $137$. En $q_0$, sumar las correcciones lazo a lazo sobre la superficie de cuatro asas (de género cuatro) da $1/\\alpha \\approx 137.03599913$ tras un lazo y $137.035999174$ tras dos, frente a los $137.035999177$ medidos. Eso es dentro de $0.37$ y $0.024$ partes por mil millones, o $2.4$ y $0.16$ desviaciones estándar. Una ecuación de punto fijo compañera (una ecuación cuya respuesta se realimenta a sí misma) da la escala electrodébil con $29$ partes por mil millones ($0.11$ desviaciones estándar). Ambos resultados son condicionales: descansan sobre premisas con nombre acerca de cómo se ensamblan los lazos, o acerca del punto fijo, y esas demostraciones siguen abiertas. Ninguno alcanza aún el objetivo que se fija la monografía, un error de una centésima de la incertidumbre experimental.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "L'intensité de l'électromagnétisme. La constante de structure fine $\\alpha$ mesure la force avec laquelle la lumière et la charge électrique interagissent, et $1/\\alpha$ est proche de $137$. En $q_0$, en ajoutant les corrections boucle par boucle sur la surface à quatre anses (de genre quatre), on obtient $1/\\alpha \\approx 137.03599913$ après une boucle et $137.035999174$ après deux, contre $137.035999177$ mesurés. C'est à $0.37$ et $0.024$ parties par milliard près, soit $2.4$ et $0.16$ écarts-types. Une équation de point fixe compagne (une équation dont la réponse se réinjecte en elle-même) donne l'échelle électrofaible à $29$ parties par milliard près ($0.11$ écart-type). Les deux résultats sont conditionnels : ils reposent sur des prémisses nommées sur la façon dont les boucles s'assemblent, ou sur le point fixe, et ces preuves restent ouvertes. Aucun n'atteint encore la cible que se fixe la monographie, une erreur d'un centième de l'incertitude expérimentale.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Сила электромагнетизма. Постоянная тонкой структуры $\\alpha$ измеряет, насколько сильно взаимодействуют свет и электрический заряд, и $1/\\alpha$ близко к $137$. При $q_0$ суммирование поправок петля за петлёй на поверхности с четырьмя ручками (рода четыре) даёт $1/\\alpha \\approx 137.03599913$ после одной петли и $137.035999174$ после двух, против измеренного $137.035999177$. Это в пределах $0.37$ и $0.024$ миллиардных долей, или $2.4$ и $0.16$ стандартных отклонений. Сопутствующее уравнение неподвижной точки (уравнение, ответ которого подставляется обратно в него самого) даёт электрослабую шкалу с точностью до $29$ миллиардных долей ($0.11$ стандартного отклонения). Оба результата условны: они опираются на названные посылки о том, как собираются петли, или о неподвижной точке, и эти доказательства остаются открытыми. Ни один пока не достигает собственной цели монографии — погрешности в одну сотую экспериментальной неопределённости.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "电磁作用的强度。精细结构常数 $\\alpha$ 衡量光与电荷相互作用的强弱，$1/\\alpha$ 接近 $137$。在 $q_0$ 处，在四柄（亏格四）曲面上逐圈累加修正，一圈后得到 $1/\\alpha \\approx 137.03599913$，两圈后得到 $137.035999174$，而测量值为 $137.035999177$。这分别在十亿分之 $0.37$ 和 $0.024$ 以内，即 $2.4$ 和 $0.16$ 个标准差。一个配套的不动点方程（其答案会反馈回自身的方程）给出电弱标度，准确到十亿分之 $29$（$0.11$ 个标准差）。两项结果都是有条件的：它们依赖于关于圈如何组装、或关于不动点的具名前提，而这些证明仍属未决。两者都尚未达到本书自己设定的目标，即误差为实验不确定度的百分之一。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Nuclei, loops in the network, and where fusion stalls. Picture a nucleus as a network of strands, a little like a circuit of resistors. Take the smallest nuclei, with four nucleons or fewer ($A \\le 4$). There a classical network of pairwise links provably cannot bind helium-4 tightly enough: a passive resistor network is concave (adding links gives diminishing returns), and that forbids it. Loops whose order matters (non-abelian loops) can reroute current and lift four-body loop weights above $8$. Now add the cubic factor $(1 - q^{-1})^{-3}$ from <a0>holonomy loop currents</a0>, currents that circulate around closed loops. Then three-dimensional cells shaped like tetrahedra match helium-4 binding within $3.7\\%$, starting from a deuteron scale selected in a finite channel scan. Across $2{,}542$ measured nuclides, the three-dimensional $q$-tetrahedral network has no fitted parameter, but it is conditional on its three-strand port cap and its linear spectral measure. It gives nuclear binding energies with $5.7\\%$ median error ($7.6\\%$ mean). It reproduces the gaps at mass $5$ (${}^5\\mathrm{He}, {}^5\\mathrm{Li}$) and mass $8$ (${}^8\\mathrm{Be}$), where no bound nucleus exists: the gaps that nucleosynthesis (the building of heavier elements) has to jump. It predicts $11$ of $12$ light-ion fusion fuels release energy. Closing an equatorial belt of strands at the magic numbers $(82, 126)$, counts where nuclei are extra stable, gives the ${}^{212}\\mathrm{Po}$ $\\alpha$-decay energy within $9.3\\%$. Still open: composite $\\beta^-$-decay energies ($60\\%$ median error across $1{,}009$ transitions) and the full pattern of $\\alpha$ emitters across $1{,}051$ heavy nuclides.",
+   "hash": "0a03d4fedce13720",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "النوى، والحلقات في الشبكة، وأين يتعثر الاندماج. تخيّل النواة شبكة من الخيوط، تشبه قليلًا دارة من المقاومات. خذ أصغر النوى، ذات أربعة نوكليونات أو أقل ($A \\le 4$). هناك، لا تستطيع شبكة كلاسيكية من الروابط الزوجية، وهذا مُبرهَن، أن تربط الهيليوم-4 بقوة كافية: فشبكة المقاومات السلبية مقعّرة (إضافة الروابط تعطي عوائد متناقصة)، وهذا يمنع ذلك. والحلقات التي يهم فيها الترتيب (الحلقات غير الإبدالية) يمكنها إعادة توجيه التيار ورفع أوزان الحلقات رباعية الأجسام إلى ما فوق $8$. أضف الآن العامل التكعيبي $(1 - q^{-1})^{-3}$ الناتج عن <a0>تيارات حلقات الهولونومي</a0>، وهي تيارات تدور حول حلقات مغلقة. عندئذ تطابق خلايا ثلاثية الأبعاد على شكل رباعيات أوجه ربطَ الهيليوم-4 في حدود $3.7\\%$، انطلاقًا من مقياس للديوترون مُنتقى في مسح منتهٍ للقنوات. وعبر $2{,}542$ نويدة مقيسة، لا تحوي الشبكة رباعية الوجوه-$q$ ثلاثية الأبعاد أي وسيط مُلاءَم، لكنها مشروطة بسقف منافذها ثلاثي الخيوط وبقياسها الطيفي الخطي. وهي تعطي طاقات الربط النووية بخطأ وسيط قدره $5.7\\%$ (ومتوسط $7.6\\%$). وتعيد إنتاج الفجوتين عند الكتلة $5$ (${}^5\\mathrm{He}, {}^5\\mathrm{Li}$) والكتلة $8$ (${}^8\\mathrm{Be}$)، حيث لا توجد نواة مرتبطة: وهما الفجوتان اللتان على التخليق النووي (بناء العناصر الأثقل) أن يقفز فوقهما. وتتنبأ بأن $11$ من $12$ وقودًا لاندماج الأيونات الخفيفة تطلق طاقة. وإغلاق حزام استوائي من الخيوط عند الأعداد السحرية $(82, 126)$، وهي أعداد تكون عندها النوى مستقرة على نحو خاص، يعطي طاقة اضمحلال $\\alpha$ للنويدة ${}^{212}\\mathrm{Po}$ في حدود $9.3\\%$. ولا يزال مفتوحًا: طاقات اضمحلال $\\beta^-$ المركّبة (خطأ وسيط قدره $60\\%$ عبر $1{,}009$ انتقالًا) والنمط الكامل لباعثات $\\alpha$ عبر $1{,}051$ نويدة ثقيلة.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Núcleos, lazos en la red y dónde se atasca la fusión. Imagine un núcleo como una red de hebras, algo parecido a un circuito de resistencias. Tome los núcleos más pequeños, con cuatro nucleones o menos ($A \\le 4$). Ahí una red clásica de enlaces por pares no puede, y está demostrado, ligar el helio-4 con suficiente fuerza: una red pasiva de resistencias es cóncava (añadir enlaces rinde cada vez menos), y eso lo impide. Los lazos en los que importa el orden (lazos no abelianos) pueden redirigir la corriente y elevar los pesos de los lazos de cuatro cuerpos por encima de $8$. Añada ahora el factor cúbico $(1 - q^{-1})^{-3}$ de las <a0>corrientes de lazo de holonomía</a0>, corrientes que circulan por lazos cerrados. Entonces celdas tridimensionales con forma de tetraedro reproducen la ligadura del helio-4 dentro del $3.7\\%$, partiendo de una escala del deuterón seleccionada en un barrido finito de canales. Sobre $2{,}542$ núclidos medidos, la red $q$-tetraédrica tridimensional no tiene ningún parámetro ajustado, pero es condicional a su tope de puertos de tres hebras y a su medida espectral lineal. Da las energías de enlace nucleares con un error mediano del $5.7\\%$ (medio del $7.6\\%$). Reproduce los huecos en la masa $5$ (${}^5\\mathrm{He}, {}^5\\mathrm{Li}$) y la masa $8$ (${}^8\\mathrm{Be}$), donde no existe ningún núcleo ligado: los huecos que la nucleosíntesis (la fabricación de elementos más pesados) tiene que saltar. Predice que $11$ de $12$ combustibles de fusión de iones ligeros liberan energía. Cerrar un cinturón ecuatorial de hebras en los números mágicos $(82, 126)$, recuentos en los que los núcleos son especialmente estables, da la energía de desintegración $\\alpha$ de ${}^{212}\\mathrm{Po}$ dentro del $9.3\\%$. Siguen abiertos: las energías de desintegración $\\beta^-$ compuestas ($60\\%$ de error mediano en $1{,}009$ transiciones) y el patrón completo de emisores $\\alpha$ en $1{,}051$ núclidos pesados.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Les noyaux, les boucles du réseau, et là où la fusion cale. Imaginez un noyau comme un réseau de brins, un peu comme un circuit de résistances. Prenez les plus petits noyaux, à quatre nucléons ou moins ($A \\le 4$). Là, un réseau classique de liens par paires ne peut pas, c'est démontré, lier l'hélium-4 assez fort : un réseau passif de résistances est concave (ajouter des liens rapporte de moins en moins), et cela l'interdit. Des boucles où l'ordre compte (des boucles non abéliennes) peuvent réacheminer le courant et élever les poids des boucles à quatre corps au-dessus de $8$. Ajoutez maintenant le facteur cubique $(1 - q^{-1})^{-3}$ issu des <a0>courants de boucle d'holonomie</a0>, des courants qui circulent le long de boucles fermées. Alors des cellules tridimensionnelles en forme de tétraèdres reproduisent la liaison de l'hélium-4 à $3.7\\%$ près, en partant d'une échelle du deutéron sélectionnée par un balayage fini de canaux. Sur $2{,}542$ nucléides mesurés, le réseau $q$-tétraédrique tridimensionnel n'a aucun paramètre ajusté, mais il est conditionnel à son plafond de ports à trois brins et à sa mesure spectrale linéaire. Il donne les énergies de liaison nucléaires avec une erreur médiane de $5.7\\%$ (moyenne de $7.6\\%$). Il reproduit les lacunes à la masse $5$ (${}^5\\mathrm{He}, {}^5\\mathrm{Li}$) et à la masse $8$ (${}^8\\mathrm{Be}$), où aucun noyau lié n'existe : les lacunes que la nucléosynthèse (la fabrication des éléments plus lourds) doit franchir. Il prédit que $11$ des $12$ combustibles de fusion d'ions légers libèrent de l'énergie. Fermer une ceinture équatoriale de brins aux nombres magiques $(82, 126)$, des effectifs où les noyaux sont particulièrement stables, donne l'énergie de désintégration $\\alpha$ de ${}^{212}\\mathrm{Po}$ à $9.3\\%$ près. Restent ouverts : les énergies de désintégration $\\beta^-$ composites ($60\\%$ d'erreur médiane sur $1{,}009$ transitions) et le schéma complet des émetteurs $\\alpha$ sur $1{,}051$ nucléides lourds.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Ядра, петли в сети и где застревает синтез. Представьте ядро как сеть нитей, немного похожую на цепь из резисторов. Возьмём самые малые ядра, с четырьмя нуклонами или меньше ($A \\le 4$). Там классическая сеть попарных связей доказуемо не может связать гелий-4 достаточно сильно: пассивная резисторная сеть вогнута (добавление связей даёт всё меньшую отдачу), и это запрещает. Петли, в которых важен порядок (неабелевы петли), могут перенаправлять ток и поднимать веса четырёхчастичных петель выше $8$. Теперь добавим кубический множитель $(1 - q^{-1})^{-3}$ из <a0>петлевых токов голономии</a0> — токов, циркулирующих по замкнутым петлям. Тогда трёхмерные ячейки в форме тетраэдров воспроизводят связь гелия-4 в пределах $3.7\\%$, исходя из шкалы дейтрона, выбранной в конечном переборе каналов. На $2{,}542$ измеренных нуклидах трёхмерная $q$-тетраэдрическая сеть не имеет подогнанных параметров, но она условна — при её трёхнитевом ограничении портов и её линейной спектральной мере. Она даёт энергии связи ядер с медианной ошибкой $5.7\\%$ (средней $7.6\\%$). Она воспроизводит провалы при массе $5$ (${}^5\\mathrm{He}, {}^5\\mathrm{Li}$) и массе $8$ (${}^8\\mathrm{Be}$), где связанного ядра не существует: провалы, через которые должен перепрыгнуть нуклеосинтез (построение более тяжёлых элементов). Она предсказывает, что $11$ из $12$ видов термоядерного топлива из лёгких ионов выделяют энергию. Замыкание экваториального пояса нитей на магических числах $(82, 126)$, количествах, при которых ядра особенно устойчивы, даёт энергию $\\alpha$-распада ${}^{212}\\mathrm{Po}$ в пределах $9.3\\%$. Остаются открытыми: энергии составного $\\beta^-$-распада ($60\\%$ медианной ошибки на $1{,}009$ переходах) и полная картина $\\alpha$-излучателей на $1{,}051$ тяжёлых нуклидах.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "原子核、网络中的回路，以及聚变在哪里停滞。把原子核想象成一张股线网络，有点像由电阻组成的电路。取最小的原子核，即核子数不超过四个的（$A \\le 4$）。在那里，经典的成对链接网络可证明无法把氦-4 束缚得足够紧：无源电阻网络是凹的（增加链接的收益递减），这就排除了它。顺序有关的回路（非阿贝尔回路）可以重新引导电流，并把四体回路权重提升到 $8$ 以上。现在加入来自<a0>和乐回路电流</a0>的三次因子 $(1 - q^{-1})^{-3}$，这些电流沿闭合回路循环。于是，四面体形的三维单元在 $3.7\\%$ 以内重现氦-4 的结合能，其出发点是在有限通道扫描中选定的氘核标度。在 $2{,}542$ 种已测核素上，三维 $q$-四面体网络没有任何拟合参数，但它是有条件的：依赖于其三股端口上限和线性谱测度。它给出核结合能，中位误差为 $5.7\\%$（平均 $7.6\\%$）。它重现了质量数 $5$（${}^5\\mathrm{He}, {}^5\\mathrm{Li}$）和质量数 $8$（${}^8\\mathrm{Be}$）处的缺口，那里不存在束缚核：这正是核合成（构建更重元素的过程）必须跨越的缺口。它预言 $12$ 种轻离子聚变燃料中有 $11$ 种释放能量。在幻数 $(82, 126)$ 处闭合一条股线赤道带（幻数是原子核格外稳定的数目），给出 ${}^{212}\\mathrm{Po}$ 的 $\\alpha$ 衰变能，误差在 $9.3\\%$ 以内。仍属未决的有：复合 $\\beta^-$ 衰变能（在 $1{,}009$ 个跃迁上中位误差为 $60\\%$），以及 $1{,}051$ 种重核素上 $\\alpha$ 发射体的完整规律。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Collisions, fluids, and random motion. Two nucleons graze each other with too little energy to rewrite bonds. The resistance of the strand network (convex in shape) then gives a gentle pull, and then a hard core that bounces them back and stiffens. That matches the opposite signs of the triplet and singlet nucleon–nucleon scattering lengths (the low-energy measure of how two nucleons scatter), though converting them into femtometres is still open. Zoom out to a continuum, and braided vortices carried along together give a $q$-deformed Navier–Stokes equation, the equation of fluid flow; the value of its kinematic viscosity (how runny the fluid is) is still open. Finally, the <a0>Markov trace</a0> induces a discrete quantum diffusion process: a random walk at the quantum level.",
+   "hash": "8ea0f60366575a4b",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التصادمات والموائع والحركة العشوائية. نوكليونان يحتكّ أحدهما بالآخر بطاقة أقل من أن تعيد كتابة الروابط. عندئذ تعطي مقاومة شبكة الخيوط (المحدّبة الشكل) جذبًا لطيفًا، ثم لُبًّا صلبًا يردّهما ويزداد صلابة. وهذا يوافق الإشارتين المتعاكستين لطولَي التشتت نوكليون–نوكليون الثلاثي والأحادي (المقياس منخفض الطاقة لكيفية تشتت نوكليونين)، وإن كان تحويلهما إلى فيمتومترات لا يزال مفتوحًا. وبالابتعاد بالنظر إلى صورة متصلة، تعطي دوامات مضفورة محمولة معًا معادلة نافييه–ستوكس مشوَّهة-$q$، وهي معادلة جريان الموائع؛ أما قيمة لزوجتها الحركية (مدى سيولة المائع) فلا تزال مفتوحة. وأخيرًا، يستحث <a0>أثر ماركوف</a0> عملية انتشار كمومي متقطعة: مشيًا عشوائيًا على المستوى الكمومي.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Colisiones, fluidos y movimiento aleatorio. Dos nucleones se rozan con demasiada poca energía para reescribir enlaces. La resistencia de la red de hebras (de forma convexa) da entonces una atracción suave, y luego un núcleo duro que los rebota y se endurece. Eso concuerda con los signos opuestos de las longitudes de dispersión nucleón–nucleón de triplete y de singlete (la medida a baja energía de cómo se dispersan dos nucleones), aunque convertirlas en femtómetros sigue abierto. Al alejarse hasta un continuo, vórtices trenzados arrastrados juntos dan una ecuación de Navier–Stokes $q$-deformada, la ecuación del flujo de fluidos; el valor de su viscosidad cinemática (cuán fluido es el líquido) sigue abierto. Por último, la <a0>traza de Markov</a0> induce un proceso discreto de difusión cuántica: un paseo aleatorio a nivel cuántico.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Collisions, fluides et mouvement aléatoire. Deux nucléons se frôlent avec trop peu d'énergie pour réécrire des liens. La résistance du réseau de brins (de forme convexe) donne alors une légère attraction, puis un cœur dur qui les renvoie et se raidit. Cela correspond aux signes opposés des longueurs de diffusion nucléon–nucléon triplet et singulet (la mesure à basse énergie de la façon dont deux nucléons se diffusent), même si leur conversion en femtomètres reste ouverte. En passant à l'échelle d'un continuum, des tourbillons tressés emportés ensemble donnent une équation de Navier–Stokes $q$-déformée, l'équation de l'écoulement des fluides ; la valeur de sa viscosité cinématique (à quel point le fluide est coulant) reste ouverte. Enfin, la <a0>trace de Markov</a0> induit un processus discret de diffusion quantique : une marche aléatoire au niveau quantique.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Столкновения, жидкости и случайное движение. Два нуклона задевают друг друга, имея слишком мало энергии, чтобы переписать связи. Сопротивление сети нитей (выпуклой формы) тогда даёт мягкое притяжение, а затем жёсткую сердцевину, которая отталкивает их и становится жёстче. Это согласуется с противоположными знаками триплетной и синглетной длин нуклон-нуклонного рассеяния (низкоэнергетической меры того, как рассеиваются два нуклона), хотя перевод их в фемтометры остаётся открытым. Если перейти к континууму, сплетённые вихри, переносимые вместе, дают $q$-деформированное уравнение Навье–Стокса, уравнение течения жидкости; значение её кинематической вязкости (насколько жидкость текуча) остаётся открытым. Наконец, <a0>след Маркова</a0> порождает дискретный процесс квантовой диффузии: случайное блуждание на квантовом уровне.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "碰撞、流体与随机运动。两个核子相互擦过，能量太小，不足以改写键。此时股线网络的电阻（形状为凸）先给出轻微的吸引，然后是一个把它们弹回并变硬的硬核。这与三重态和单态核子–核子散射长度（衡量两个核子在低能下如何散射的量）符号相反相符，不过把它们换算成飞米仍属未决。把视角拉远到连续介质尺度，一同被携带的辫状涡旋给出一个 $q$-形变的纳维–斯托克斯方程，即流体流动的方程；其运动黏度（流体有多稀）的值仍属未决。最后，<a0>马尔可夫迹</a0>诱导出一个离散的量子扩散过程：量子层面上的随机游走。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
