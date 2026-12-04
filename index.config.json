@@ -53,6 +53,7 @@
             "site:beans",
             "site:qa",
             "site:lean",
+            "site:python-api",
             "site:rust-api",
             "site:realisations",
             "site:papers",
