@@ -26,7 +26,7 @@ set_option autoImplicit false
 
 namespace QOU.BringsSurface.S5HypermapGenus
 
-open Equiv VoltageGraph QOU.RiemannSurface.VoltageLift
+open Equiv VoltageGraph VoltageLift
 open Hypermap (numCycles numComp)
 open QOU.BringsSurface.S5EuclideanSignatures QOU.BringsSurface.S5EuclideanList
 open QOU.BringsSurface.IrreducibleH1ForcesGenusFour

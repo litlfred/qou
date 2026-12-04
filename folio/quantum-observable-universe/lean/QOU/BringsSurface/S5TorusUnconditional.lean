@@ -22,7 +22,7 @@ No `sorry`, no axiom, no `native_decide`.
 
 namespace QOU.BringsSurface.S5TorusUnconditional
 
-open Equiv VoltageGraph QOU.RiemannSurface.VoltageLift
+open Equiv VoltageGraph VoltageLift
 open Hypermap (numCycles numComp)
 open QOU.BringsSurface.S5TorusConditional
 

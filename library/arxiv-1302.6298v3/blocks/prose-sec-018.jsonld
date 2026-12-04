@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-1302.6298v3/blocks/prose-sec-018",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "Explicit formulae for rank 2 cases: Proof of Proposition 2",
+  "pageStart": 16,
+  "pageEnd": 16,
+  "text": "../sections/sec-018-53-explicit-formulae-for-rank-2-cases-proof-of-p.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1302.6298v3",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1302.6298v3",
+  "provenance": "ingested"
+}

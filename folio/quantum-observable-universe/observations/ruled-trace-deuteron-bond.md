@@ -3,3 +3,5 @@
 Two choices are hypotheses: the bond $V(2)^{\otimes3}$ was picked as the cheapest that passes, not by the binding, and the tower unit $E_0$ is ruled, not derived. Since 2026-12-04 the adopted energy unit is $m_e/f$ with $f = q^2(q^2-1)/(q^4+1)$ (U-1), with $E_0$ kept as a backup. The two units differ by the proved factor $q(q+1)/(q^4+1)$, so this row is stated here on its original unit and is stale until it is re-run on U-1. In this cell $p = n$, so flavour is not resolved.
 
 Lean: class `RuledTraceDeuteronBond` and theorem `tower_unit_over_U1` in [`NuclearBindingConjectures.lean`](../lean/QOU/Nuclear/NuclearBindingConjectures.lean).
+
+Also stated (main, 2026-12-04) as class `RuledTraceBond` in [`ConditionalRowConjectures.lean`](../lean/QOU/Observations/ConditionalRowConjectures.lean): the bare ruled-trace form. One formulation should be retired to the bin; the owner's call.

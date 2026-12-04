@@ -3,3 +3,5 @@
 Under the premise the binding is piece-local: in cell G every bond is the same piece, so $B(A) = (A-1)\,b$ and the chart-free ratios are forced to $B_3/B_2 = 2$ and $B_4/B_2 = 3$ at every truncation (proved). The measured ratios are about $3.8$ and $12.7$, and a separate no-go shows that no pairwise sum reaches light-nuclear binding (`QOU.MassTheory.AmeBindingNotPairwise`). The premise is therefore refuted as a model of light-nuclear binding; it stays stated because the row that uses it is still shown.
 
 Lean: class `ColourFidelityBondPremise` and theorem `ColourFidelityBondPremise.ratios` in [`NuclearBindingConjectures.lean`](../lean/QOU/Nuclear/NuclearBindingConjectures.lean).
+
+Also stated (main, 2026-12-04) as class `ColourFidelityBondPremise` in [`ConditionalRowConjectures.lean`](../lean/QOU/Observations/ConditionalRowConjectures.lean): the premise as stated, with `binding_zero_of_unit_ratios`; the premise is refuted above. One formulation should be retired to the bin; the owner's call.

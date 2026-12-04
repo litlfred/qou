@@ -141,7 +141,7 @@ theorem cupcap_and_Tz_algebra {A : Type*} [CommRing A] (Q Qi half s : A)
 /-! ## 2. The reduction `r₂ = tr₂(ℓ)` for an interface letter -/
 
 /-- **Named hypothesis: the one-strand law.** -/
-def OneStrandLaw {F A : Type*} [Field F] [Ring A] [Algebra F A] (τ : A →ₗ[F] F)
+def OneStrandLaw {F A : Type*} [CommRing F] [Ring A] [Algebra F A] (τ : A →ₗ[F] F)
     (a b σ : A) (z : F) : Prop :=
   τ (a * b * σ) = z * τ (a * b)
 

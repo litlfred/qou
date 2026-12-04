@@ -18,7 +18,7 @@ class `TorusHolonomyAbelian`, which has no instance here. Everything downstream 
 
 namespace QOU.BringsSurface.S5TorusConditional
 
-open Equiv VoltageGraph QOU.RiemannSurface.VoltageLift
+open Equiv VoltageGraph VoltageLift
 open Hypermap (numCycles numComp)
 open QOU.BringsSurface.S5EuclideanSignatures QOU.BringsSurface.S5HypermapGenus
 

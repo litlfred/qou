@@ -58,7 +58,7 @@ open Polynomial
 
 /-- A Hecke generator `s` with `s² = h•s + 1` and a `K`-linear trace with
 `tr 1 = 1`, `tr s = z`. -/
-structure HeckeGenTrace (K A : Type*) [Field K] [Ring A] [Algebra K A] where
+structure HeckeGenTrace (K A : Type*) [CommRing K] [Ring A] [Algebra K A] where
   s : A
   h : K
   z : K
@@ -69,7 +69,7 @@ structure HeckeGenTrace (K A : Type*) [Field K] [Ring A] [Algebra K A] where
 
 namespace HeckeGenTrace
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A] (H : HeckeGenTrace K A)
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A] (H : HeckeGenTrace K A)
 
 /-- The centred generator `s − z•1`. -/
 def centred : A := H.s - algebraMap K A H.z

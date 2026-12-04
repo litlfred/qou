@@ -1,0 +1,319 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1704.05621v2",
+ "source": {
+  "file": "arxiv-1704.05621v2.pdf",
+  "sha256": "22311cc263e08d5135f99dc22217959e336abbf68c617939755a944ea5975832",
+  "bytes": 182009,
+  "pages": 13,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-04T16:44:21Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1704.05621",
+   "version": "2",
+   "primary_class": "math.CO",
+   "stamp_date": "4 Jun 2018"
+  },
+  "doi": null,
+  "title": "PROOF OF CHAPOTON\u2019S CONJECTURE ON NEWTON POLYGONS OF q-EHRHART POLYNOMIALS",
+  "authors_raw": "JANG SOO KIM AND U-KEUN SONG",
+  "title_lines": [
+   "PROOF OF CHAPOTON\u2019S CONJECTURE ON NEWTON",
+   "POLYGONS OF q-EHRHART POLYNOMIALS"
+  ],
+  "abstract": "Recently, Chapoton found a q-analog of Ehrhart polynomials, which are polynomials in x whose coe\ufb03cients are rational functions in q. Chapoton conjectured the shape of the Newton polygon of the n umerator of the q-Ehrhart polynomial of an order polytope. In this paper, we p rove Chapoton\u2019s conjecture.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20181107125709-05'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "PROOF OF CHAPOTON\u2019S CONJECTURE ON NEWTON POLYGONS OF q-EHRHART POLYNOMIALS",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "PROOF OF CHAPOTON\u2019S CONJECTURE ON NEWTON POLYGONS OF q-EHRHART POLYNOMIALS",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "The main result",
+   "page": 4,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Some properties of linear extensions",
+   "page": 7,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Proof of Theorem ??",
+   "page": 9,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Acknowledgement",
+   "page": 12,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 12,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "The polygon C(1, 2, 2, 3; 10) in the (q, x)-coordinate system",
+   "page": 3,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 459,
+   "n_words": 72,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 4,
+   "n_chars": 7011,
+   "n_words": 1482,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-2-the-main-result",
+   "number": "2",
+   "title": "The main result",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 7,
+   "n_chars": 5412,
+   "n_words": 1297,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-3-some-properties-of-linear-extensions",
+   "number": "3",
+   "title": "Some properties of linear extensions",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 9,
+   "n_chars": 7315,
+   "n_words": 1864,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-003-4-proof-of-theorem",
+   "number": "4",
+   "title": "Proof of Theorem ??",
+   "level": 1,
+   "page_start": 9,
+   "page_end": 12,
+   "n_chars": 3928,
+   "n_words": 968,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-004-acknowledgement",
+   "number": null,
+   "title": "Acknowledgement",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 12,
+   "n_chars": 107,
+   "n_words": 19,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-005-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 1185,
+   "n_words": 169,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 6,
+  "toc_inferred_entries": 0,
+  "figure_entries": 1,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 7,
+  "chars_total": 25417,
+  "furniture_lines_stripped": 0
+ }
+}

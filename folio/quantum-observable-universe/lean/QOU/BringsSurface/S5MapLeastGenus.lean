@@ -24,8 +24,8 @@ set_option autoImplicit false
 
 namespace QOU.BringsSurface.S5MapLeastGenus
 
-open Equiv MulAction VoltageGraph QOU.RiemannSurface.VoltageLift
-  QOU.RiemannSurface.CombinatorialMapQuotient VoltageGraph.Recover
+open Equiv MulAction VoltageGraph VoltageLift
+  CombinatorialMapQuotient VoltageGraph.Recover
 open Hypermap (numCycles numComp compRel compRel_of_stab compRel_of_mem stab
   euler)
 
