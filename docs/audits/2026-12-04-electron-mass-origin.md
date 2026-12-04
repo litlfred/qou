@@ -122,6 +122,28 @@ What remains to derive:
    Markov trace at `z_D`; a ratio of traces, or a `q²`-integer `[2]_{q²} = q² + q⁻²`, is needed.
 3. Nothing here picks `W_e`. The choice of `W_e` stays the owner's decision (PR #11276).
 
+## 5b. Trying to derive L from the electron word (post hoc, exact)
+
+Owner asked to "try" after §5a. The corpus states the degree −2 coefficient as an input
+(`prop:rydberg-scale-balance`, "What is still an input"), so no existing block fixes `L`.
+Scan: [`electron_localisation_trace_scan.py`](../../computations/probes/electron_localisation_trace_scan.py),
+exact over `Q(q)`, not preregistered.
+
+- It rebuilds `tr_D(e) = q³(q⁴+1)/(q²+1)²` from the H₃ seminormal rep, as a check. Ocneanu weights at
+  `z_D`: `y₍₃₎ = (q⁴+1)/(q²+1)²`, `y₍₂,₁₎ = q²/(q²+1)²`, `y₍₁³₎ = 0`.
+- `χ₍₂,₁₎` vanishes on the half twist `e`, so `tr_D(e) = q³ y₍₃₎`. The electron's weight sits
+  entirely in the symmetric channel.
+- No single trace `tr_D(e^k)` with `k ∈ {±1, ±2, ±3}` equals the required `L` for U-1, U-2
+  or T5: **0 hits out of 18 cells**. Scope (a): this concerns single traces of powers only.
+- For U-2 the required `L` is `1/(2q⁵ y₍₃₎)`. That is the inverse of the symmetric-channel
+  weight (Lean `locU2_eq_inv_symWeight`). It names the `1/(q⁴+1)` factor, but it is
+  `L = 1/(2q²W)` restated, not an independent derivation.
+
+**Verdict.** The words give no independent route to `L`. Deriving it needs a new principle
+for the degree −2 coefficient, meaning a kinetic or stiffness functional on the electron
+word, which the corpus does not have today. This is the same gap as bean `qou-2k68`
+(inertial mass has no independent definition).
+
 ## 6. Proposed next steps (not started; owner's call)
 
 1. Formalize-first: state $\tau_e W_e = 1/(2q^2)$ as a Lean conjecture class on the scale
