@@ -1,4 +1,4 @@
-import QOU.MassTheory.BlochRigidity.Rigidity
+import QOU.Transcendental.MassTheory.BlochRigidity.Rigidity
 import QOU.Transcendental.MassTheory.BlochWignerFiveTermInstance
 import QOU.Transcendental.BraidKnotOctonion.BlochWignerPositive
 
