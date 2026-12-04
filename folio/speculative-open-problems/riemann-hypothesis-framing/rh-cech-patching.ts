@@ -1,0 +1,20 @@
+import { remark } from "../../schema/builders";
+
+export default remark({
+  label: "rem:rh-cech-patching",
+  title: "Functional equations as Čech patching across the tower, at Bring's curve and at SU_q(2)",
+  interprets: "rem:rh-quantum-modular-continuation",
+  uses: [
+    "rem:rh-quantum-modular-continuation",
+    "conj:classical-riemann-hypothesis",
+  ],
+  lean: {
+    ref: "qou:MathlibExt.QuantumModularCech.cechOfGroup_defect",
+    validation: "leanok",
+  },
+  authorNotes: [
+    { kind: "status", date: "2026-12-04", body: "Owner question (project chat, 2026-12-04 1:56 PM ET): relation of functional equations, Čech cocycles for patching neighbourhoods, and the QOU tower; cohomological limits at SU_q(2) and Bring's curve. Lean-direct exit 0, sorry-free." },
+  ],
+  cites: ["ginzburg-kumar1993", "zagier2010"],
+  tags: ["riemann-hypothesis", "cech-cohomology", "quantum-modular-forms", "brings-surface", "speculative"],
+});

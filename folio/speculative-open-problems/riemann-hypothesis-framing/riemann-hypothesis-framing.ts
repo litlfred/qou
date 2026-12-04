@@ -16,6 +16,7 @@ export default chapter({
         "rh-surreal-bound",
         "rh-quantum-modular-continuation",
         "rh-mertens-convolution-form",
+        "rh-cech-patching",
       ],
     }),
   ],
