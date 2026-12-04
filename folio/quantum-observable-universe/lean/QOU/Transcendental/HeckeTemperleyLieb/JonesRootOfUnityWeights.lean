@@ -30,7 +30,7 @@ weights, and it holds exactly at the Jones values.
 
 namespace QOU.Transcendental.HeckeTemperleyLieb.JonesRootOfUnityWeights
 
-open QOU.Infra.JonesPositivity Real
+open TemperleyLieb.JonesPositivity Real
 
 /-- **`d_k(2 cos θ) sin θ = sin((k + 1) θ)`.** -/
 theorem tlWeight_two_cos_mul_sin (θ : ℝ) (k : ℕ) :
@@ -119,7 +119,7 @@ theorem tl2_trace_pos_rootOfUnity {m : ℕ} (hm : 3 ≤ m) (x : TL2 ℝ) :
   have hδ : 0 < 2 * cos (π / m) := by
     have := tlWeight_rootOfUnity_pos hm2 (k := 1) (by omega)
     simpa using this
-  refine (TL2.tl2_trace_pos_iff _ hδ).2 ?_ x
+  refine (TL2.tl2_trace_pos_iff _ hδ (IsUnit.mk0 _ hδ.ne')).2 ?_ x
   rcases Nat.lt_or_ge 3 m with h | h
   · exact (tlWeight_rootOfUnity_pos hm2 (k := 2) h).le
   · have : m = 3 := by omega
