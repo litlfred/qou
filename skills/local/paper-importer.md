@@ -405,7 +405,7 @@ it, and what to repeat.
 
 **Input:** a `library/<doc-id>/` entry, its TeX source if held, and the author's
 permission to publish the PDF if the author is the requester (record it in
-`library/<doc-id>/AUTHOR-PERMISSION.md` and `docs/coordination/owner-rulings.md`;
+the `note` field of `library/<doc-id>/licence.json` and `docs/coordination/owner-rulings.md`;
 a permission note, never a licence change). **Output:** a Lake package
 `folio/<key>-<slug>/lean/`, bibliography entries for every cited work, and a list
 of proposed errata for the author.
