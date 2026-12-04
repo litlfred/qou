@@ -1,5 +1,4 @@
-import QOU.Transcendental.Nuclear.FiveTwoBranchPinned
-import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
+import QOU.Nuclear.FiveTwoUnitCubic
 
 /-!
 # The envelope, wired: `d/dφ V(x φ, y φ) = ∂V/∂x · x′` along the curve
@@ -87,8 +86,6 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 -/
 
 namespace QOU.QBeta.FiveTwoDeformedSaddle
-
-open Complex QOU.MathlibExt
 
 /-! ### 1. The potential and its two partials -/
 

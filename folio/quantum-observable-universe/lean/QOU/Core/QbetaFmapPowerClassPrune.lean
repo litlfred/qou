@@ -53,7 +53,6 @@ the proofs.
 -- Ref: [leitner2026] docs/scope/2026-07-06-qbeta-fmap-power-class-pincer-scope.md §4.2–4.3
 -/
 import Mathlib.Tactic
-import QOU.Transcendental.MassTheory.ComplexVolumeZeta4Partner
 
 /-!
 # QbetaFmapPowerClassPrune
@@ -123,7 +122,5 @@ The generic core specialises to the concrete ζ₄ fibre model. Over ℂ, `4 ≠
 `four_mul_eq_zero` upgrades to `Aᵐ ≡ 0`: **an even-degree monomial in a
 ζ₄-faithful carrier vanishes identically.** The carrier `exp` (the `+i`
 eigenvector, `exp_zeta4_eigen`) then gives the non-vacuous refutation. -/
-
-open QOU.Mass.ComplexVolumeZeta4Partner
 
 end QOU.Mass.QbetaFmapPowerClassPrune

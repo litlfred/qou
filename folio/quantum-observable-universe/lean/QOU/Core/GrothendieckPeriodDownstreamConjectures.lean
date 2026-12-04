@@ -1,5 +1,15 @@
-import QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge
-import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+import QOU.Core.GrothendieckPeriodConjecture
+import QOU.BraidsAndKnots.KnotTheory
+import QOU.BraidsAndKnots.KnotRegistry
+import QOU.LiftingDescent.YekutieliTriple
+import QOU.MassTheory.ArchimedeanMassFormula
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.RingTheory.Real.Irrational
 import QOU.MassTheory.SingleVolumeIrrationality
 import QOU.MassTheory.BorelZagierQouVolumes
 import BraidKnotOctonion.BringFigureEightDepth2Witness

@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.GammaGammaEscapesSingleCrossing
+import QOU.Core.GammaGammaEscapesSingleCrossing
 
 /-!
 # The γγ-selected diproton binding is second order in the deformation

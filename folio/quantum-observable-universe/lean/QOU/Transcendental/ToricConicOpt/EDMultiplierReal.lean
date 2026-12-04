@@ -1,19 +1,16 @@
+/- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import QOU.Transcendental.MathlibExt.EDCoherentLocalityReal
 import ToricConicOpt.EDMultiplier
 import QOU.Transcendental.ToricConicOpt.LagrangianCollisionFlowReal
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.FieldSimp
-import QOU.Core.EDMultiplierReal
 
 /-!
-# Spin-Coherent Overlap & Reproducing-Kernel Specialization of `EDMultiplier` (`ℝ` Companion): the archimedean step
+# Spin-Coherent Overlap & Reproducing-Kernel Specialization of `EDMultiplier` (`ℝ` Companion)
 
-The algebraic part of this module lives in `QOU.Core.EDMultiplierReal` (same namespace, same
-declaration names). This file keeps what needs the real place.
-
-The real place enters through `overlap_nonneg` (kept with it, because their statements or proofs are analytic or use it: `overlap_le_one`, `overlap_antitoneOn`, `overlap_lt_one`, `kernel`, `kernel_nonneg`, `kernel_zero`, `kernel_antitoneOn`, `kernel_le`, `kernel_tendsto_zero`, `kernel_lt_one_of_far`, `kernel_gt_one_of_near`, `edMultiplier`, …). Every declaration whose statement and proof are algebraic lives in Core.
-
-Archimedean step: T2 overlap_nonneg
+Trigonometric and asymptotic specialization of `ToricConicOpt.EDMultiplier` to the spin-`n/2`
+coherent-state overlap `p_n(γ) = cos^{2n}(γ/2)` (`MathlibExt.EDCoherentLocality`) and reproducing
+kernel `K_n(γ) = (n + 1) p_n(γ)` (`epic qou-dk7p`).
 -/
 
 set_option autoImplicit false
@@ -23,6 +20,8 @@ namespace QOU.Optimization.EDMultiplier
 
 open Real Filter Topology Matrix
 open EDCoherentLocality QOU.Optimization.LagrangianCollisionFlow
+
+/-! ### The overlap and the kernel on the divisor -/
 
 theorem overlap_nonneg (n : ℕ) (γ : ℝ) : 0 ≤ overlap n γ := by
   unfold overlap; rw [pow_mul]; positivity
@@ -112,7 +111,13 @@ theorem kernel_gt_one_of_near {n : ℕ} (hn : 1 ≤ n) {γ : ℝ}
     unfold overlap; rw [pow_mul]
   exact kernel_lower_gt_one_of_near hn hnear hc2 hp
 
+/-! ### The multiplier and the dual cells along the ray of `μ★` -/
+
 variable {ι : Type*} [Fintype ι] [Nonempty ι] {m : ℕ}
+
+/-- Peak-normalised multiplier: `μ(γ) = p_n(γ) • μ★`. -/
+noncomputable def peakMultiplier (μs : Fin m → ℝ) (n : ℕ) (γ : ℝ) : Fin m → ℝ :=
+  overlap n γ • μs
 
 /-- Kernel-normalised multiplier: `μ(γ) = K_n(γ) • μ★`. -/
 noncomputable def edMultiplier (μs : Fin m → ℝ) (n : ℕ) (γ : ℝ) : Fin m → ℝ :=
@@ -121,6 +126,9 @@ noncomputable def edMultiplier (μs : Fin m → ℝ) (n : ℕ) (γ : ℝ) : Fin 
 theorem edMultiplier_zero (μs : Fin m → ℝ) (n : ℕ) :
     edMultiplier μs n 0 = ((n : ℝ) + 1) • μs := by
   simp [edMultiplier, kernel_zero]
+
+theorem peakMultiplier_zero (μs : Fin m → ℝ) (n : ℕ) : peakMultiplier μs n 0 = μs := by
+  simp [peakMultiplier, overlap_zero]
 
 /-- **Near coincidence the ILP word is selected** (kernel normalisation):
 if `i` is active at `μ★` with dominant reading, `1 ≤ n` and `(n+1) γ² < 4`,

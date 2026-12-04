@@ -1,4 +1,11 @@
-import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.BraidsAndKnots.KnotTheory
+import QOU.BraidsAndKnots.KnotRegistry
+import QOU.LiftingDescent.YekutieliTriple
+import QOU.MassTheory.ArchimedeanMassFormula
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.RingTheory.Real.Irrational
 import QOU.Core.GradedVolumeTowerFiltration
 import Mathlib.Analysis.SpecificLimits.Basic
 
@@ -252,16 +259,5 @@ theorem gradewise_three_term_closure_propagates {c₁ c₂ c₃ : ℝ} (hc₁ : 
   exact (mul_eq_zero.mp hd).resolve_left hc₁
 
 /-! ## §5  Graded `PowerSeries ℝ` tower lift and Kummer cofinality (`qou-zynz`, `qou-lx8f`) -/
-
-/-- **Cofinal Kummer Non-Vanishing (`n ∤ m`, `m ≥ 2`) Excludes Finite-Height Closure (`qou-zynz`):**
-Even after the `qou-lx8f` restriction (`κ_n ≠ 0` only for `n ∤ χ`, e.g. `m = 6 = |χ(𝒳₅)|`),
-any `CSEvaluationFaithful` witness whose obstruction class is non-empty on `{n | ¬ (m ∣ n)}`
-cannot close above any finite height `H`. -/
-theorem csFaithful_nondividing_not_closedAbove
-    (csf : CSEvaluationFaithful) {m : ℕ} (hm : 2 ≤ m)
-    (hkummer : ∀ n : ℕ, ¬ (m ∣ n) → Nonempty (csf.ylc.obstructionClass n)) :
-    ¬ ∃ H : ℕ, QOU.Core.GradedVolumeTowerFiltration.ClosedAbove csf.vtd.levelContribution H :=
-  QOU.Core.GradedVolumeTowerFiltration.cofinal_obstruction_not_closedAbove hm
-    (fun n hnd => csf.faithful n (hkummer n hnd))
 
 end QOU.Archimedean.TowerHeight

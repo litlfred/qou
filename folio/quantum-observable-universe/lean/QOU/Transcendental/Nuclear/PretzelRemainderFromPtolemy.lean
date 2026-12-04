@@ -10,7 +10,7 @@ import QOU.Core.PretzelRemainderFromPtolemy
 The algebraic part of this module lives in `QOU.Core.PretzelRemainderFromPtolemy` (same namespace, same
 declaration names). This file keeps what needs the real place.
 
-The real place enters once, as continuity of the real Ptolemy cubic, which locates its real root by bisection (a tower with rate $2^{-n}$). The cubic, its values and the remainder bookkeeping are algebraic and live in Core.
+The real place enters through `realCubic_continuous` (kept with it, because their statements or proofs are analytic or use it: `geoCubic_existsUnique_root`, `realCubic_three_real_roots`, `pretzel_realEmbeddings_derived`). Every declaration whose statement and proof are algebraic lives in Core.
 
 Archimedean step: T2 realCubic_continuous
 -/
@@ -19,6 +19,18 @@ namespace QOU.QBeta.PretzelRemainderFromPtolemy
 
 open QOU.QBeta.AdjointIndexSetM3
 open QOU.QBeta.FloorRemainderFromDerivedShapeFields
+
+/-- **Exactly one real root**, inherited from `fiveTwoShapeCubic_existsUnique_root`. -/
+theorem geoCubic_existsUnique_root : ∃! c : ℝ, geoCubic c = 0 := by
+  obtain ⟨θ, hθ, huniq⟩ := fiveTwoShapeCubic_existsUnique_root
+  refine ⟨-θ, ?_, ?_⟩
+  · show geoCubic (-θ) = 0
+    rw [geoCubic_eq_neg_fiveTwo, neg_neg, hθ, neg_zero]
+  · intro c hc
+    have hc' : geoCubic c = 0 := hc
+    rw [geoCubic_eq_neg_fiveTwo, neg_eq_zero] at hc'
+    have := huniq (-c) hc'
+    linarith
 
 theorem realCubic_continuous : Continuous realCubic := by
   unfold realCubic; fun_prop

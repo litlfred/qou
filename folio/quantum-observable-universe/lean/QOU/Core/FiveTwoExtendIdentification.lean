@@ -1,9 +1,6 @@
 import MathlibExt.FiveTwoRogersExtend
-import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection
-import QOU.Transcendental.QCalculus.ComplexDilogBridge
-import QOU.Transcendental.QCalculus.ComplexDilogarithmLanden
-import QOU.Transcendental.QCalculus.ComplexDilogarithmBoundary
-import QOU.Transcendental.QCalculus.ComplexDilogarithmOnCut
+import Mathlib.NumberTheory.ZetaValues
+import Mathlib.Tactic
 
 /-!
 # `extend` **is** `Re` of the analytic Rogers `L` — **`qou-rstq` item 4, closed**
@@ -87,9 +84,6 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 -/
 
 namespace QOU.QBeta.FiveTwoExtendIdentification
-
-open QOU.MathlibExt QOU.Archimedean QOU.QBeta.FiveTwoRogersExtend
-open QOU.QBeta.FiveTwoRogersReflection
 
 /-- For `x < 0` the Landen argument lands strictly inside `(0,1)`. -/
 theorem landenArg_mem_Ioo {x : ℝ} (hx : x < 0) : 0 < x / (x - 1) ∧ x / (x - 1) < 1 := by

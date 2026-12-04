@@ -53,7 +53,10 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 
 -- Ref: [neumann2004] library/0307092v2/0307092v2.pdf, Prop 2.5 and §2 (`R(z;p,q)`, `ker ν`)
 -/
-import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.NumberTheory.ZetaValues
+import MathlibExt.FiveTwoFiveTermArguments
+import MathlibExt.FiveTwoRogersExtend
 
 /-!
 # FiveTwoFlattenedPentagon
@@ -62,8 +65,6 @@ import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon
 `skills/local/qou-lean-rules.md` §7e). Every declaration keeps its old name and namespace.
 -/
 namespace QOU.QBeta.FiveTwoFlattenedPentagon
-
-open QOU.MathlibExt QOU.QBeta.FiveTwo QOU.QBeta.FiveTwoComplexPentagon
 
 /-! ### The five flattened terms of the pentagon -/
 

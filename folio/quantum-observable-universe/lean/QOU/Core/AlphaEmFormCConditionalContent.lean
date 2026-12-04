@@ -1,4 +1,13 @@
-import QOU.Transcendental.MassTheory.AlphaEmTwoLoopBlochSchwinger
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import QOU.MassTheory.BringSchwingerNormalizationDerivation
+import Mathlib.Tactic
+import QOU.MassTheory.EmCouplingBringZeroMode
+import QOU.StandardModel.ElectroweakBringSchwingerBridge
+import QOU.MassTheory.EmFermionLoopFourTopology
 import Mathlib.Analysis.PSeries
 
 /-!
@@ -31,13 +40,6 @@ namespace QOU.Archimedean
 namespace AlphaEmFormCConditionalContent
 
 open QOU.QInteger (qIntBal)
-open QOU.Archimedean.BringSchwingerNormalizationDerivation (habiroNorm hHecke)
-open QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger
-
-/-- The part of the fixed-point equation that does not involve `δ`. -/
-noncomputable def restTerm (q α : ℝ) : ℝ :=
-  (q * qIntBal q 9 * qIntBal q 10 + (2 * 4) / bringSurfaceArea) +
-    α * habiroNorm q * (1 - (hHecke q) ^ 2 * α)
 
 theorem firstBetti_four_pos : 0 < firstBetti 4 := by
   unfold firstBetti; norm_num

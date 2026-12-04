@@ -51,7 +51,9 @@ strands, i.e. maximal shared history, while disjoint strands give the free produ
    rem:light-cone-affine; conj:reeb-linking-cwf-normalization
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import QOU.Transcendental.MassTheory.BlockMeasureBindingFormArchimedean
+import Mathlib.Tactic.FieldSimp
+import TwistedFrobeniusHopf.BlockMeasureFromFrobeniusPairing
+import HeckeTemperleyLieb.BranchingPushforwardMultiplicativity
 
 /-!
 # RelativeReebDatum

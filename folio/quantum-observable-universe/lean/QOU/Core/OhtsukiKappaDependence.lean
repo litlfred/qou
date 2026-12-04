@@ -1,5 +1,12 @@
 import QOU.BringsSurface.DominationTowers
-import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.BraidsAndKnots.KnotTheory
+import QOU.BraidsAndKnots.KnotRegistry
+import QOU.LiftingDescent.YekutieliTriple
+import QOU.MassTheory.ArchimedeanMassFormula
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.RingTheory.Real.Irrational
 import QOU.BringsSurface.OhtsukiKappaFormal
 
 /-!
@@ -86,19 +93,6 @@ ring symbols `s` (`s² = 3`) and `p`. This module only instantiates them at
 /-! ## §2  The 4₁ Ohtsuki coefficients -/
 
 /-! ## §3  The head sits at grade zero -/
-
-/-- **The 4₁ tower has grade `0`.** Its leading coefficient is `Vol(4₁) ≠ 0`, so
-by `grade_pos_iff_leading_vanishes` the grade cannot be positive — and grade `0`
-is exactly the "no relation" reading.
-
-This is the machinery of `DominationTowers` running on real data: the head is
-read by the grade, the (dependent, arithmetic) tail is not. -/
-theorem ohtsuki_4_1_grade_zero {κ : ℕ → ℝ} (h : κ 0 = vol_4_1) :
-    ohtsukiVal κ = 0 := by
-  have hne : κ 0 ≠ 0 := by rw [h]; exact vol_4_1_ne_zero
-  by_contra hcon
-  exact hne ((grade_pos_iff_leading_vanishes κ).mp
-    (lt_of_le_of_ne (by simp) (Ne.symm hcon)))
 
 /-- Contrapositive on real data: were a polynomial relation to hold among the
 leading parts, the combined tower would have to leave grade `0`. With only the
