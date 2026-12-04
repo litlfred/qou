@@ -138,6 +138,18 @@ character. So the feasibility predicate transports to `1 ≤ tr_{W_p}(V^k)` (equ
 docstring. What C2 still asserts is the reading itself, that the nucleon element is the selected
 word (reading 3, ruled). C3 (`E₀`) is untouched here.
 
+### C3 (`E₀`): what the refined reading says
+
+Input (ii) reads the decay functional as a difference of refined sector masses. With one mass
+unit `S` for both channels, the proton's refined mass would be `S·ε_p(V³)`, the `uud` piece of
+the Markov trace, while `def:mass-identity` and the `q₀` proton pin use the whole trace
+`S·tr_M(V³)` (the four sectors sum to it, §3). So (ii) cannot share the mass channel's unit
+without moving the proton pin. The n−p difference needs its own unit, and that is exactly C3.
+The refined reading therefore does not remove C3. It sharpens it: `E₀` is the unit of the
+sector-resolved channel, distinct from the whole-trace mass unit (the corpus records the
+latter as 945.76 MeV per unit trace, `DecayConjectures` docstring). No value is compared to
+data here.
+
 ## 7. Status for front G
 
 * Closed in the negative for the unrefined labelled trace (§1, Lean).
