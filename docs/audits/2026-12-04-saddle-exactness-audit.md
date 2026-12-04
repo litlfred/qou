@@ -1,4 +1,4 @@
-# Saddle-point locations: exact or not (2026-12-04)
+# Non-exact forms: saddle locations and all compute (2026-12-04)
 
 Owner, 2026-12-04 18:50Z: "do we have exact forms for location of saddle points? if
 not that's a bean.... need audit/strangulation milestone for non-exact forms", then
@@ -72,3 +72,20 @@ in `scripts/saddle-exactness-exclusions.json` (13 hits: IVT/choice/bracket for n
 cubic roots, compactness followed by an exact critical equation). Baseline at
 introduction: lean 42 files / 89 hits, paper 8 / 8, compute 82 / 214. It drains, never
 grows; `strangler-ratchet-diff.py` picks the strict row up automatically.
+
+## Widened to all compute (owner 18:59Z: "strangle on non0exact is not just saddles, all comptue")
+
+Second ratchet `scripts/nonexact-compute-audit.py --check` (strict lean-qa row
+`nonexact-compute`), per file and per cluster, comments and strings excluded. Baseline at
+introduction:
+
+| Scope | Files with hits | Hits | Largest clusters |
+|---|---|---|---|
+| python (computations/, qou-mass/, tools/, docs/audits/scripts/) | 2505 of 6064 | 5810 | precision (mp.dps) 2451, typed-in literals 1634, root finders 612, truncation 474, quadrature 316, fits 134, PSLQ identification 127, grids 62 |
+| rust (crates/) | 88 of 162 | 1534 | `f64`/`f32` 1239 (hecke-engine 1080), literals 243, truncation 45 |
+| lean (`Float`) | 2 | 12 | compound-beta-shell-calibration, sigma-shell-from-beta-chain-derivation |
+
+Target: compute exactly in ℚ(q) / ℤ[ζ] / named algebraic numbers, and leave a number
+only at the very end as a closed-form cut at the pinned q₀ (an empirical input stays a
+labelled entry in an input table, never an inline literal). Beans qou-sdx6–sdx11, one per
+cluster.

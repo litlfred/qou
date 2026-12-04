@@ -64,6 +64,13 @@ compares against an origin/main that is ahead of HEAD.
   a saddle docstring that says "numerically", "≈" or "truncated". If the point is
   pinned exactly later in the same declaration, list the marker with that reason
   in `scripts/saddle-exactness-exclusions.json`.
+- **nonexact-compute** (milestone qou-sdx0): compute the value exactly (ℚ(q), ℤ[ζ],
+  a named algebraic number, an exact rational) and only evaluate at the end as a
+  closed-form cut. A new root finder, fit, PSLQ identification, quadrature, series
+  truncation without a closed-form remainder, `mp.dps`, typed-in float with 4+
+  digits, or `f64`/`Float` is a hit. Empirical inputs go in a labelled input table.
+  A probe that only checks an already-proved exact value may be listed with that
+  reason in `scripts/nonexact-compute-exclusions.json`.
 - **baseline grew:** never absorb growth. The only legitimate growth is a
   designed admit (`base-ring-audit.py --shrink` admitting a module that left the
   transcendental baseline, `coev-routing-audit.py --admit-moved` on a git
