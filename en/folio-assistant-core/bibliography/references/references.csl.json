@@ -4436,6 +4436,85 @@
     "collection-title": "Cambridge Mathematical Library"
   },
   {
+    "id": "bijker-iachello2014",
+    "type": "article-journal",
+    "title": "Evidence for tetrahedral symmetry in 16O",
+    "author": [
+      {
+        "family": "Bijker",
+        "given": "R."
+      },
+      {
+        "family": "Iachello",
+        "given": "F."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "container-title": "Physical Review Letters",
+    "volume": "112",
+    "page": "152501",
+    "DOI": "10.1103/PhysRevLett.112.152501"
+  },
+  {
+    "id": "bijker-iachello2020",
+    "type": "article-journal",
+    "title": "Cluster structure of light nuclei",
+    "author": [
+      {
+        "family": "Bijker",
+        "given": "R."
+      },
+      {
+        "family": "Iachello",
+        "given": "F."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "Progress in Particle and Nuclear Physics",
+    "volume": "110",
+    "page": "103735",
+    "DOI": "10.1016/j.ppnp.2019.103735",
+    "URL": "https://arxiv.org/abs/1903.04076"
+  },
+  {
+    "id": "bijker-iachello2021ne20",
+    "type": "article-journal",
+    "title": "Cluster structure of 20Ne: Evidence for D3h symmetry",
+    "author": [
+      {
+        "family": "Bijker",
+        "given": "R."
+      },
+      {
+        "family": "Iachello",
+        "given": "F."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "Nuclear Physics A",
+    "volume": "1006",
+    "page": "122077",
+    "URL": "https://arxiv.org/abs/2011.01976"
+  },
+  {
     "id": "bijnens-2013",
     "type": "paper-conference",
     "title": "Chiral Perturbation Theory and Mesons",
@@ -6833,6 +6912,28 @@
     "note": "PDF library/arxiv-1611.03697v5/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record. Verified 2026-11-15 against page 1 of the held PDF (authors, arXiv v1 year)."
   },
   {
+    "id": "brieskorn1970",
+    "type": "paper-conference",
+    "title": "Singular elements of semi-simple algebraic groups",
+    "author": [
+      {
+        "family": "Brieskorn",
+        "given": "Egbert"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1971
+        ]
+      ]
+    },
+    "container-title": "Actes du Congrès International des Mathématiciens (Nice, 1970), Tome 2",
+    "publisher": "Gauthier-Villars",
+    "page": "279-284",
+    "publisher-place": "Paris"
+  },
+  {
     "id": "bring1786",
     "type": "article-journal",
     "title": "Meletemata quaedam mathematica circa transformationem aequationum algebraicarum",
@@ -7681,6 +7782,26 @@
     "volume": "42",
     "page": "876-905",
     "note": "Read in full 2026-08-01. Supplies the operator-theoretic skeleton for any per-pair construction: Theorem D proves the Biot--Savart operator is bounded, compact and SELF-ADJOINT (⟨V₁,BS(V₂)⟩ = ⟨BS(V₁),V₂⟩) by pure kernel antisymmetry, so the mechanism should port to H³; helicity is its quadratic form H(V) = ⟨V,BS(V)⟩; and ‖BS‖ ≤ OS(V)/4π via the 'optical size' domain functional. CRITICAL distinction recorded in the audit: the pairing it forms, $\\int J_1\\cdot B_2$, is mutual helicity (topological, zero for unlinked separated tubes) — NOT the electromagnetic interaction energy ∫A₁·J₂, which the paper never writes. R³ only. Uploaded library/candetgl/candetgl.pdf."
+  },
+  {
+    "id": "caradot2018",
+    "type": "article",
+    "title": "Root systems and quotients of deformations of simple singularities",
+    "author": [
+      {
+        "family": "Caradot",
+        "given": "Antoine"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1807.09640",
+    "number": "arXiv:1807.09640"
   },
   {
     "id": "cardona2021",
@@ -8632,6 +8753,28 @@
     "note": "Cut from the GDZ Göttingen scan of Invent. Math. vol. 106 (PDF pp. 418-438; PDF p. 439, journal p. 432, is blank and omitted); OCR text only. GDZ terms: reproductions may not be donated to other repositories. DOI not recorded (not verified here). PDF library/cherednik1991-kz-dunkl/."
   },
   {
+    "id": "cherednik1995",
+    "type": "article-journal",
+    "title": "Double affine Hecke algebras and Macdonald's conjectures",
+    "author": [
+      {
+        "family": "Cherednik",
+        "given": "Ivan"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    },
+    "container-title": "Annals of Mathematics",
+    "volume": "141",
+    "URL": "https://arxiv.org/abs/q-alg/9412016",
+    "note": "arXiv:q-alg/9412016. DAHA proof of Macdonald's conjectures; Macdonald polynomials as eigenfunctions of DAHA difference operators. DOI not recorded here (unverified). HUMAN-REVIEW: unreviewed."
+  },
+  {
     "id": "chester-arsiwalla-kauffman-2025",
     "type": "article",
     "title": "Preons, braid topology, and representations of fundamental particles",
@@ -9187,6 +9330,29 @@
     "page": "689-714",
     "DOI": "10.4007/annals.2003.157.689",
     "URL": "https://arxiv.org/abs/math/0110009"
+  },
+  {
+    "id": "cohn1963",
+    "type": "article-journal",
+    "title": "A remark on the Birkhoff-Witt theorem",
+    "author": [
+      {
+        "family": "Cohn",
+        "given": "P. M."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1963
+        ]
+      ]
+    },
+    "container-title": "Journal of the London Mathematical Society",
+    "volume": "s1-38",
+    "issue": "1",
+    "page": "197-203",
+    "DOI": "10.1112/jlms/s1-38.1.197"
   },
   {
     "id": "colaco-et-al2026",
@@ -15568,6 +15734,31 @@
     "note": "PDF library/angled-survey/ — Survey. No year printed on the held copy."
   },
   {
+    "id": "gaeta-morando2002",
+    "type": "article",
+    "title": "Michel theory of symmetry breaking and gauge theories",
+    "author": [
+      {
+        "family": "Gaeta",
+        "given": "Giuseppe"
+      },
+      {
+        "family": "Morando",
+        "given": "Paola"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "container-title": "arXiv",
+    "URL": "https://arxiv.org/abs/math-ph/0207002",
+    "number": "math-ph/0207002"
+  },
+  {
     "id": "arxiv-1204.4824v2",
     "type": "article-journal",
     "title": "Spectral networks",
@@ -19217,6 +19408,32 @@
     "note": "arXiv:math/0408078v2 [math.GT] (3 Apr 2009). Journal reference not on page 1 and not added. Ingested 2026-11-18 and held at library/arxiv-math-0408078v2/ from the owner upload (commit 521b87dca7, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
   },
   {
+    "id": "hafstad-teller1938",
+    "type": "article-journal",
+    "title": "The alpha-particle model of the nucleus",
+    "author": [
+      {
+        "family": "Hafstad",
+        "given": "L. R."
+      },
+      {
+        "family": "Teller",
+        "given": "E."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1938
+        ]
+      ]
+    },
+    "container-title": "Physical Review",
+    "volume": "54",
+    "page": "681-692",
+    "DOI": "10.1103/PhysRev.54.681"
+  },
+  {
     "id": "hahn-et-al2024",
     "type": "article-journal",
     "title": "Categorical Quantum Volume Operator",
@@ -19958,6 +20175,34 @@
     "DOI": "10.1016/S0079-8169(08)60856-6",
     "collection-title": "Pure and Applied Mathematics",
     "collection-number": 78
+  },
+  {
+    "id": "heckman-opdam1987",
+    "type": "article-journal",
+    "title": "Root systems and hypergeometric functions. I",
+    "author": [
+      {
+        "family": "Heckman",
+        "given": "G. J."
+      },
+      {
+        "family": "Opdam",
+        "given": "E. M."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    },
+    "container-title": "Compositio Mathematica",
+    "volume": "64",
+    "issue": "3",
+    "page": "329-352",
+    "URL": "https://www.numdam.org/item/CM_1987__64_3_329_0",
+    "note": "Hypergeometric functions attached to a root system with multiplicity function; for geometric multiplicities they are the spherical functions of a Riemannian symmetric space. Higher-rank home of the Jacobi family. Cited for the pair-determines-family rule (rem:pair-determines-dispersion-lit). HUMAN-REVIEW: unreviewed."
   },
   {
     "id": "heidenreich2018",
@@ -23840,6 +24085,33 @@
     "note": "Originally appeared in Infinite Dimensional Lie Algebras and Groups (Luminy-Marseille 1988), Adv. Ser. Math. Phys. 7, World Scientific (1989), pp. 285-339; reprinted with DOI 10.1142/9789812798329_0012 in New Developments in the Theory of Knots (1990), pp. 202-256."
   },
   {
+    "id": "kirillov-ostrik2002",
+    "type": "article-journal",
+    "title": "On a $q$-analogue of the McKay correspondence and the ADE classification of $\\widehat{\\mathfrak{sl}}_2$ conformal field theories",
+    "author": [
+      {
+        "family": "Kirillov",
+        "given": "Alexander"
+      },
+      {
+        "family": "Ostrik",
+        "given": "Viktor"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "container-title": "Advances in Mathematics",
+    "volume": "171",
+    "issue": "2",
+    "page": "183-227",
+    "URL": "https://arxiv.org/abs/math/0101219"
+  },
+  {
     "id": "kirillov1995",
     "type": "article-journal",
     "title": "Dilogarithm identities",
@@ -24438,6 +24710,28 @@
     "URL": "https://doi.org/10.1142/S0217732390002663"
   },
   {
+    "id": "kolb2014",
+    "type": "article-journal",
+    "title": "Quantum symmetric Kac-Moody pairs",
+    "author": [
+      {
+        "family": "Kolb",
+        "given": "Stefan"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "container-title": "Advances in Mathematics",
+    "volume": "267",
+    "URL": "https://arxiv.org/abs/1207.6036",
+    "note": "arXiv:1207.6036. General theory of coideal subalgebras (quantum symmetric pairs) of quantum Kac-Moody algebras. DOI not recorded here (unverified). HUMAN-REVIEW: unreviewed."
+  },
+  {
     "id": "komendarczyk2008",
     "type": "article-journal",
     "title": "The Third Order Helicity of Magnetic Fields via Link Maps",
@@ -24686,6 +24980,30 @@
     "DOI": "10.1090/S0002-9947-1992-1069750-0",
     "URL": "https://arxiv.org/abs/1208.2521",
     "note": "The self-reciprocal q-Hankel transform on E_q(2); third (Hahn–Exton) q-Bessel eq. (1.2) with Hansen–Lommel orthogonality at the roots of C_α(q;μ)=0. Source for the keystone value-map q-Bessel node screens (KeystoneSelfDualSpectralNarrowing.lean; docs/audits/2026-07-04-keystone-qhankel-eq2-vacuum-row-sourced-refutation.md)."
+  },
+  {
+    "id": "koornwinder1984jacobi",
+    "type": "chapter",
+    "title": "Jacobi functions and analysis on noncompact semisimple Lie groups",
+    "author": [
+      {
+        "family": "Koornwinder",
+        "given": "Tom H."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1984
+        ]
+      ]
+    },
+    "container-title": "Special Functions: Group Theoretical Aspects and Applications",
+    "publisher": "Reidel",
+    "page": "1-85",
+    "DOI": "10.1007/978-94-010-9787-1_1",
+    "URL": "https://doi.org/10.1007/978-94-010-9787-1_1",
+    "note": "Survey: Jacobi polynomials as spherical functions of compact rank-one symmetric spaces, Jacobi functions for the noncompact ones, Bessel functions in the flat (motion-group) limit. HUMAN-REVIEW: unreviewed."
   },
   {
     "id": "koornwinder1989",
@@ -30626,6 +30944,27 @@
     "note": "arXiv:2205.06874 [math.QA]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-2205.06874v2/. Rated supporting in the bean qou-jl8h library relevance triage (Turaev-Viro-Barrett-Westbury state sums with defects over spherical fusion categories)."
   },
   {
+    "id": "michel1971",
+    "type": "article-journal",
+    "title": "Points critiques des fonctions invariantes sur une G-variété",
+    "author": [
+      {
+        "family": "Michel",
+        "given": "Louis"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1971
+        ]
+      ]
+    },
+    "container-title": "Comptes Rendus de l'Académie des Sciences, Paris, Série A",
+    "volume": "272",
+    "page": "433-436"
+  },
+  {
     "id": "miki2007",
     "type": "article-journal",
     "title": "A $(q,\\gamma)$ analog of the $W_{1+\\infty}$ algebra",
@@ -34198,6 +34537,29 @@
     "URL": "https://doi.org/10.1007/BF00416848"
   },
   {
+    "id": "podles1995",
+    "type": "article-journal",
+    "title": "Symmetries of quantum spaces. Subgroups and quotient spaces of quantum $\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ groups",
+    "author": [
+      {
+        "family": "Podleś",
+        "given": "Piotr"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "170",
+    "issue": "1",
+    "page": "1-20",
+    "URL": "https://arxiv.org/abs/hep-th/9402069"
+  },
+  {
     "id": "polyak2010",
     "type": "article-journal",
     "title": "Minimal generating sets of Reidemeister moves",
@@ -36929,6 +37291,29 @@
     "note": "Title is quoted verbatim at all six citing sites, which cite it for two distinct facts: Schur's lemma (MatrixSchurCommutant, SchurInvariantFormProportional, GaugeGroupThreeScale, InvariantFormTransport) and the Tits deformation theorem (CanonicalTitsIso, TauS5EquivarianceReduction). Author from the key and the title; year 1977 from the key, consistent with the English GTM edition. UNVERIFIED: publisher, series/volume, edition, ISBN — no publisher record was reachable (egress closed, 2026-08-23). No DOI/URL claimed. Registered by the dangling-citation drain, bean qou-ghy5."
   },
   {
+    "id": "shcherbak1988",
+    "type": "article-journal",
+    "title": "Wavefronts and reflection groups",
+    "author": [
+      {
+        "family": "Shcherbak",
+        "given": "O. P."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1988
+        ]
+      ]
+    },
+    "container-title": "Russian Mathematical Surveys",
+    "volume": "43",
+    "issue": "3",
+    "page": "149-194",
+    "DOI": "10.1070/RM1988v043n03ABEH001741"
+  },
+  {
     "id": "shechtman1984",
     "type": "article-journal",
     "title": "Metallic Phase with Long-Range Orientational Order and No Translational Symmetry",
@@ -37274,6 +37659,28 @@
     "page": "971-981",
     "DOI": "10.1103/PhysRevD.22.971",
     "URL": "https://doi.org/10.1103/PhysRevD.22.971"
+  },
+  {
+    "id": "slodowy1980",
+    "type": "book",
+    "title": "Simple Singularities and Simple Algebraic Groups",
+    "author": [
+      {
+        "family": "Slodowy",
+        "given": "Peter"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1980
+        ]
+      ]
+    },
+    "publisher": "Springer",
+    "volume": "815",
+    "collection-title": "Lecture Notes in Mathematics",
+    "publisher-place": "Berlin"
   },
   {
     "id": "smith2010",
@@ -38329,6 +38736,31 @@
     "DOI": "10.1007/s10955-013-0831-8",
     "URL": "https://doi.org/10.1007/s10955-013-0831-8",
     "note": "arXiv:1303.6444 [math-ph]. Crossref-verified DOI 10.1007/s10955-013-0831-8. Held at library/arxiv-1303.6444v3/. Rated supporting in the bean qou-jl8h library relevance triage (virial-expansion bounds from cluster expansions (Mayer/Ursell b3 work))."
+  },
+  {
+    "id": "taylor-woodward2005",
+    "type": "article-journal",
+    "title": "6j symbols for U_q(sl_2) and non-Euclidean tetrahedra",
+    "author": [
+      {
+        "family": "Taylor",
+        "given": "Yuka U."
+      },
+      {
+        "family": "Woodward",
+        "given": "Christopher T."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "container-title": "Selecta Mathematica (N.S.)",
+    "URL": "https://arxiv.org/abs/math/0305113",
+    "note": "arXiv:math/0305113. Theorem 1.0.1 gives the asymptotics of U_q(sl_2) 6j symbols for spherical tetrahedra with edge lengths l_ab = 2 pi (k j_ab + 1/2)/r(k); Section 9 states the hyperbolic case at real q with Gram matrix G_-(l)_ab = -cosh(l_ab). Not ingested: arxiv.org is blocked from the agent container (2026-12-03); read through a web reader. Journal volume, pages and DOI not verified here and left out."
   },
   {
     "id": "tegmark2000",
@@ -41275,6 +41707,26 @@
     ],
     "URL": "https://arxiv.org/abs/1704.01735",
     "note": "PDF library/arxiv-1704.01735v4/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  },
+  {
+    "id": "yang2015icosahedron",
+    "type": "article",
+    "title": "Icosahedron, exceptional singularities and modular forms",
+    "author": [
+      {
+        "family": "Yang",
+        "given": "Lei"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1511.05278",
+    "number": "arXiv:1511.05278"
   },
   {
     "id": "yao-knuth1975",

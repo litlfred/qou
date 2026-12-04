@@ -2202,6 +2202,46 @@ PB  - Cambridge University Press
 DO  - 10.1017/CBO9780511608704
 ER  - 
 
+TY  - JOUR
+ID  - bijker-iachello2014
+AU  - Bijker, R.
+AU  - Iachello, F.
+TI  - Evidence for tetrahedral symmetry in 16O
+T2  - Physical Review Letters
+PY  - 2014
+DA  - 2014
+VL  - 112
+SP  - 152501
+DO  - 10.1103/PhysRevLett.112.152501
+ER  - 
+
+TY  - JOUR
+ID  - bijker-iachello2020
+AU  - Bijker, R.
+AU  - Iachello, F.
+TI  - Cluster structure of light nuclei
+T2  - Progress in Particle and Nuclear Physics
+PY  - 2020
+DA  - 2020
+VL  - 110
+SP  - 103735
+DO  - 10.1016/j.ppnp.2019.103735
+UR  - https://arxiv.org/abs/1903.04076
+ER  - 
+
+TY  - JOUR
+ID  - bijker-iachello2021ne20
+AU  - Bijker, R.
+AU  - Iachello, F.
+TI  - Cluster structure of 20Ne: Evidence for D3h symmetry
+T2  - Nuclear Physics A
+PY  - 2021
+DA  - 2021
+VL  - 1006
+SP  - 122077
+UR  - https://arxiv.org/abs/2011.01976
+ER  - 
+
 TY  - CPAPER
 ID  - bijnens-2013
 AU  - Bijnens, Johan
@@ -3369,6 +3409,18 @@ DA  - 2016
 UR  - https://arxiv.org/abs/1611.03697
 ER  - 
 
+TY  - CPAPER
+ID  - brieskorn1970
+AU  - Brieskorn, Egbert
+TI  - Singular elements of semi-simple algebraic groups
+T2  - Actes du Congrès International des Mathématiciens (Nice, 1970), Tome 2
+PY  - 1971
+DA  - 1971
+PB  - Gauthier-Villars
+SP  - 279
+EP  - 284
+ER  - 
+
 TY  - JOUR
 ID  - bring1786
 AU  - Bring, Erland Samuel
@@ -3787,6 +3839,15 @@ DA  - 2001
 VL  - 42
 SP  - 876
 EP  - 905
+ER  - 
+
+TY  - JOUR
+ID  - caradot2018
+AU  - Caradot, Antoine
+TI  - Root systems and quotients of deformations of simple singularities
+PY  - 2018
+DA  - 2018
+UR  - https://arxiv.org/abs/1807.09640
 ER  - 
 
 TY  - JOUR
@@ -4250,6 +4311,17 @@ EP  - 431
 ER  - 
 
 TY  - JOUR
+ID  - cherednik1995
+AU  - Cherednik, Ivan
+TI  - Double affine Hecke algebras and Macdonald's conjectures
+T2  - Annals of Mathematics
+PY  - 1995
+DA  - 1995
+VL  - 141
+UR  - https://arxiv.org/abs/q-alg/9412016
+ER  - 
+
+TY  - JOUR
 ID  - chester-arsiwalla-kauffman-2025
 AU  - Chester, David
 AU  - Arsiwalla, Xerxes D.
@@ -4519,6 +4591,20 @@ SP  - 689
 EP  - 714
 DO  - 10.4007/annals.2003.157.689
 UR  - https://arxiv.org/abs/math/0110009
+ER  - 
+
+TY  - JOUR
+ID  - cohn1963
+AU  - Cohn, P. M.
+TI  - A remark on the Birkhoff-Witt theorem
+T2  - Journal of the London Mathematical Society
+PY  - 1963
+DA  - 1963
+VL  - s1-38
+IS  - 1
+SP  - 197
+EP  - 203
+DO  - 10.1112/jlms/s1-38.1.197
 ER  - 
 
 TY  - JOUR
@@ -7656,6 +7742,17 @@ T2  - Contemporary Mathematics
 ER  - 
 
 TY  - JOUR
+ID  - gaeta-morando2002
+AU  - Gaeta, Giuseppe
+AU  - Morando, Paola
+TI  - Michel theory of symmetry breaking and gauge theories
+T2  - arXiv
+PY  - 2002
+DA  - 2002
+UR  - https://arxiv.org/abs/math-ph/0207002
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1204.4824v2
 AU  - Gaiotto, Davide
 AU  - Moore, Gregory W.
@@ -9399,6 +9496,20 @@ UR  - https://arxiv.org/abs/math/0408078
 ER  - 
 
 TY  - JOUR
+ID  - hafstad-teller1938
+AU  - Hafstad, L. R.
+AU  - Teller, E.
+TI  - The alpha-particle model of the nucleus
+T2  - Physical Review
+PY  - 1938
+DA  - 1938
+VL  - 54
+SP  - 681
+EP  - 692
+DO  - 10.1103/PhysRev.54.681
+ER  - 
+
+TY  - JOUR
 ID  - hahn-et-al2024
 AU  - Hahn, Alexander
 AU  - Murk, Sebastian
@@ -9751,6 +9862,21 @@ PY  - 1978
 DA  - 1978
 PB  - Academic Press
 DO  - 10.1016/S0079-8169(08)60856-6
+ER  - 
+
+TY  - JOUR
+ID  - heckman-opdam1987
+AU  - Heckman, G. J.
+AU  - Opdam, E. M.
+TI  - Root systems and hypergeometric functions. I
+T2  - Compositio Mathematica
+PY  - 1987
+DA  - 1987
+VL  - 64
+IS  - 3
+SP  - 329
+EP  - 352
+UR  - https://www.numdam.org/item/CM_1987__64_3_329_0
 ER  - 
 
 TY  - JOUR
@@ -11720,6 +11846,21 @@ UR  - https://doi.org/10.1142/9789812798329_0012
 ER  - 
 
 TY  - JOUR
+ID  - kirillov-ostrik2002
+AU  - Kirillov, Alexander
+AU  - Ostrik, Viktor
+TI  - On a $q$-analogue of the McKay correspondence and the ADE classification of $\widehat{\mathfrak{sl}}_2$ conformal field theories
+T2  - Advances in Mathematics
+PY  - 2002
+DA  - 2002
+VL  - 171
+IS  - 2
+SP  - 183
+EP  - 227
+UR  - https://arxiv.org/abs/math/0101219
+ER  - 
+
+TY  - JOUR
 ID  - kirillov1995
 AU  - Kirillov, Anatol N.
 TI  - Dilogarithm identities
@@ -12025,6 +12166,17 @@ UR  - https://doi.org/10.1142/S0217732390002663
 ER  - 
 
 TY  - JOUR
+ID  - kolb2014
+AU  - Kolb, Stefan
+TI  - Quantum symmetric Kac-Moody pairs
+T2  - Advances in Mathematics
+PY  - 2014
+DA  - 2014
+VL  - 267
+UR  - https://arxiv.org/abs/1207.6036
+ER  - 
+
+TY  - JOUR
 ID  - komendarczyk2008
 AU  - Komendarczyk, Rafal
 TI  - The Third Order Helicity of Magnetic Fields via Link Maps
@@ -12146,6 +12298,20 @@ SP  - 445
 EP  - 461
 DO  - 10.1090/S0002-9947-1992-1069750-0
 UR  - https://arxiv.org/abs/1208.2521
+ER  - 
+
+TY  - CHAP
+ID  - koornwinder1984jacobi
+AU  - Koornwinder, Tom H.
+TI  - Jacobi functions and analysis on noncompact semisimple Lie groups
+T2  - Special Functions: Group Theoretical Aspects and Applications
+PY  - 1984
+DA  - 1984
+PB  - Reidel
+SP  - 1
+EP  - 85
+DO  - 10.1007/978-94-010-9787-1_1
+UR  - https://doi.org/10.1007/978-94-010-9787-1_1
 ER  - 
 
 TY  - JOUR
@@ -14225,6 +14391,18 @@ UR  - https://arxiv.org/abs/2205.06874
 ER  - 
 
 TY  - JOUR
+ID  - michel1971
+AU  - Michel, Louis
+TI  - Points critiques des fonctions invariantes sur une G-variété
+T2  - Comptes Rendus de l'Académie des Sciences, Paris, Série A
+PY  - 1971
+DA  - 1971
+VL  - 272
+SP  - 433
+EP  - 436
+ER  - 
+
+TY  - JOUR
 ID  - miki2007
 AU  - Miki, Kei
 TI  - A $(q,\gamma)$ analog of the $W_{1+\infty}$ algebra
@@ -16074,6 +16252,20 @@ UR  - https://doi.org/10.1007/BF00416848
 ER  - 
 
 TY  - JOUR
+ID  - podles1995
+AU  - Podleś, Piotr
+TI  - Symmetries of quantum spaces. Subgroups and quotient spaces of quantum $\mathrm{SU}(2)$ and $\mathrm{SO}(3)$ groups
+T2  - Communications in Mathematical Physics
+PY  - 1995
+DA  - 1995
+VL  - 170
+IS  - 1
+SP  - 1
+EP  - 20
+UR  - https://arxiv.org/abs/hep-th/9402069
+ER  - 
+
+TY  - JOUR
 ID  - polyak2010
 AU  - Polyak, Michael
 TI  - Minimal generating sets of Reidemeister moves
@@ -17457,6 +17649,20 @@ PB  - Springer
 ER  - 
 
 TY  - JOUR
+ID  - shcherbak1988
+AU  - Shcherbak, O. P.
+TI  - Wavefronts and reflection groups
+T2  - Russian Mathematical Surveys
+PY  - 1988
+DA  - 1988
+VL  - 43
+IS  - 3
+SP  - 149
+EP  - 194
+DO  - 10.1070/RM1988v043n03ABEH001741
+ER  - 
+
+TY  - JOUR
 ID  - shechtman1984
 AU  - Shechtman, D.
 AU  - Blech, I.
@@ -17636,6 +17842,16 @@ SP  - 971
 EP  - 981
 DO  - 10.1103/PhysRevD.22.971
 UR  - https://doi.org/10.1103/PhysRevD.22.971
+ER  - 
+
+TY  - BOOK
+ID  - slodowy1980
+AU  - Slodowy, Peter
+TI  - Simple Singularities and Simple Algebraic Groups
+PY  - 1980
+DA  - 1980
+PB  - Springer
+VL  - 815
 ER  - 
 
 TY  - JOUR
@@ -18192,6 +18408,17 @@ SP  - 325
 EP  - 338
 DO  - 10.1007/s10955-013-0831-8
 UR  - https://doi.org/10.1007/s10955-013-0831-8
+ER  - 
+
+TY  - JOUR
+ID  - taylor-woodward2005
+AU  - Taylor, Yuka U.
+AU  - Woodward, Christopher T.
+TI  - 6j symbols for U_q(sl_2) and non-Euclidean tetrahedra
+T2  - Selecta Mathematica (N.S.)
+PY  - 2005
+DA  - 2005
+UR  - https://arxiv.org/abs/math/0305113
 ER  - 
 
 TY  - JOUR
@@ -19742,6 +19969,15 @@ ID  - yang2017
 AU  - Yang, Lei
 TI  - Modular curves, invariant theory and E8
 UR  - https://arxiv.org/abs/1704.01735
+ER  - 
+
+TY  - JOUR
+ID  - yang2015icosahedron
+AU  - Yang, Lei
+TI  - Icosahedron, exceptional singularities and modular forms
+PY  - 2015
+DA  - 2015
+UR  - https://arxiv.org/abs/1511.05278
 ER  - 
 
 TY  - JOUR

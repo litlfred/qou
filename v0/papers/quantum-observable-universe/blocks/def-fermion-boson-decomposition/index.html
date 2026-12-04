@@ -32,7 +32,9 @@
     "particle"
   ],
   "defines": [
-    "fermion-boson-decomposition"
+    "fermion-boson-decomposition",
+    "boson",
+    "fermion"
   ],
   "leanRef": "qou:QOU.Fermion",
   "text": "fermion-boson-decomposition.md",
@@ -71,9 +73,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-fermion-boson-decomposition</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:fermion-boson-decomposition">en/quantum-observable-universe/#def:fermion-boson-decomposition</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition I.2.133</span> <strong>Fermion--Boson decomposition.</strong> Let <code class="language-math math-inline">\mathcal{H}_q^k = \ker\Delta_q \subset \Omega^k(A)</code> denote the space of particles. The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-weight-decomposition">weight decomposition</a> restricts to a short exact sequence</p>
+<p><span class="fa-block-kind">Definition I.2.135</span> <strong>Fermion--Boson decomposition.</strong> Let <code class="language-math math-inline">\mathcal{H}_q^k = \ker\Delta_q \subset \Omega^k(A)</code> denote the space of particles. The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-weight-decomposition">weight decomposition</a> restricts to a short exact sequence</p>
 <pre><code class="language-math math-display">  0 \to \mathcal{H}_{q,H}^k \to \mathcal{H}_q^k \xrightarrow{\pi_V} \mathcal{H}_{q,V}^k \to 0,</code></pre>
-<p>where <code class="language-math math-inline">\mathcal{H}_{q,H}^k = \mathcal{H}_q^k \cap \Omega^k_H(A)</code> and <code class="language-math math-inline">\mathcal{H}_{q,V}^k = \pi_V(\mathcal{H}_q^k)</code>. A <strong>boson</strong> is a particle in the kernel <code class="language-math math-inline">\mathcal{H}_{q,H}^k</code> (purely horizontal: <code class="language-math math-inline">\alpha_V = 0</code>). A <strong>fermion</strong> is a particle with <code class="language-math math-inline">\alpha_V \neq 0</code>. The sequence splits via <code class="language-math math-inline">\pi_H</code>, giving the <strong><dfn class="defterm" id="term-fermion-boson-decomposition">fermion--boson decomposition</dfn></strong> <code class="language-math math-inline">\mathcal{H}_q^k \cong \mathcal{H}_{q,H}^k \oplus \mathcal{H}_{q,V}^k</code>.</p>
+<p>where <code class="language-math math-inline">\mathcal{H}_{q,H}^k = \mathcal{H}_q^k \cap \Omega^k_H(A)</code> and <code class="language-math math-inline">\mathcal{H}_{q,V}^k = \pi_V(\mathcal{H}_q^k)</code>. A <strong><dfn class="defterm" id="term-boson">boson</dfn></strong> is a particle in the kernel <code class="language-math math-inline">\mathcal{H}_{q,H}^k</code> (purely horizontal: <code class="language-math math-inline">\alpha_V = 0</code>). A <strong><dfn class="defterm" id="term-fermion">fermion</dfn></strong> is a particle with <code class="language-math math-inline">\alpha_V \neq 0</code>. The sequence splits via <code class="language-math math-inline">\pi_H</code>, giving the <strong><dfn class="defterm" id="term-fermion-boson-decomposition">fermion--boson decomposition</dfn></strong> <code class="language-math math-inline">\mathcal{H}_q^k \cong \mathcal{H}_{q,H}^k \oplus \mathcal{H}_{q,V}^k</code>.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 
@@ -86,7 +88,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Fermion--Boson decomposition</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-q-harmonic-form</dd>
 <dt>tags</dt><dd><ul><li>fermion</li><li>boson</li><li>particle</li></ul></dd>
-<dt>defines</dt><dd>fermion-boson-decomposition</dd>
+<dt>defines</dt><dd><ul><li>fermion-boson-decomposition</li><li>boson</li><li>fermion</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Fermion</dd>
 <dt>text</dt><dd>fermion-boson-decomposition.md</dd>
 <dt>leanSource</dt><dd>fermion-boson-decomposition.lean</dd>

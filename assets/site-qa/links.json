@@ -1,11 +1,7 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 87821,
+ "pages": 87114,
  "unresolved": [
-  {
-   "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/folio-assistant-core/bibliography/references/thurston/"
-  },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
@@ -2148,10 +2144,6 @@
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
-   "href": "../folio-assistant-core/bibliography/references/thurston/"
-  },
-  {
-   "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
   },
   {
@@ -2165,6 +2157,10 @@
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../q-geometric-langlands/quantum-langlands-dual.md"
+  },
+  {
+   "page": "en/rust-api/borromean_recurrence_crt/index.html",
+   "href": "q"
   },
   {
    "page": "en/rust-api/hecke_engine/gb_nf_reducer/index.html",
@@ -2215,8 +2211,12 @@
    "href": "../CLARABEL_PRECISION_PLAN.md"
   },
   {
-   "page": "en/rust-api/qou_visualizer_core/integrators/trait.ConservativeSystem.html",
-   "href": "../../trait.impl/qou_visualizer_core/integrators/trait.ConservativeSystem.js"
+   "page": "en/rust-api/joint_tower_sdp/index.html",
+   "href": "../../RUST_INTEGRATION.md"
+  },
+  {
+   "page": "en/simulations/photon-double-slit/index.html",
+   "href": "qou_ring_mesh.html"
   },
   {
    "page": "en/speculative-open-problems/index.html",
@@ -2236,10 +2236,6 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/folio-assistant-core/bibliography/references/thurston/"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
   },
   {
@@ -2269,10 +2265,6 @@
   {
    "page": "es/speculative-open-problems/index.html",
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/folio-assistant-core/bibliography/references/thurston/"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -2308,10 +2300,6 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/folio-assistant-core/bibliography/references/thurston/"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
   },
   {
@@ -2341,6 +2329,10 @@
   {
    "page": "ru/speculative-open-problems/index.html",
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
+  },
+  {
+   "page": "simulators/bach2013-double-slit-sim/index.html",
+   "href": "../photon-double-slit/"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-algebraic-geometric-dilog-equivalence/index.html",
@@ -2903,10 +2895,6 @@
    "href": "../../../../../en/quantum-observable-universe/crystal-r-matrix-sub-lemma.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-nine-strand-conditional-discharge/index.html",
-   "href": "../../../../../en/folio-assistant-core/bibliography/references/thurston/"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-odd-strands-force-chirality/index.html",
    "href": "../../../../../en/quantum-observable-universe/even-strand-generation.md"
   },
@@ -3168,6 +3156,10 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../en/quantum-observable-universes/reeb-charge-circle.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
    "href": "../../../../../en/quantum-universes/tau-notation.md"
   },
   {
@@ -3209,6 +3201,10 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-calibration-inputs/index.html",
    "href": "../../../../../en/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-categorical-reeb-derivation-remark/index.html",
+   "href": "../../../../../en/quantum-observable-universe/reeb-charge-circle.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-channel-rotation-askey-lit/index.html",
@@ -3547,6 +3543,10 @@
    "href": "../../../../../en/quantum-observable-universe/q-hecke-seminormal-character-closure.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-reeb-flow-bridge/index.html",
+   "href": "../../../../../en/quantum-observable-universe/reeb-charge-circle.md"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-three-calibration-discipline-discussion/index.html",
    "href": "../../../../../en/mass-theory/calibration-cohomology-alignment.md"
   },
@@ -3641,10 +3641,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/tbl-notation-register-table7-data/index.html",
    "href": "../../../../../en/quantum-observable-universe/notation-collisions.md"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/folio-assistant-core/bibliography/references/thurston/"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
@@ -10946,6 +10942,6 @@
   }
  ],
  "content": [],
- "diagrams": 110,
+ "diagrams": 34,
  "inDiagrams": []
 }

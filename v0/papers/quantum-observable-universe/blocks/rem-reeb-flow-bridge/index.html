@@ -25,6 +25,7 @@
   "title": "From classical arithmetic time to the $q$-deformed Reeb flow",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation",
+    "papers/quantum-observable-universe/blocks/def-reeb-charge-circle",
     "papers/quantum-observable-universe/blocks/def-brings-coordinate-ring"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation",
@@ -70,12 +71,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-reeb-flow-bridge</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:reeb-flow-bridge">en/quantum-observable-universe/#rem:reeb-flow-bridge</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark I.2.96</span> <strong>From classical arithmetic time to the <code class="language-math math-inline">q</code>-deformed Reeb flow.</strong> In classical analytic number theory, the time variable is the real number <code class="language-math math-inline">x</code>, and the fundamental counting function is the logarithmic integral <code class="language-math math-inline">\mathrm{Li}(x) = \int_2^x \frac{dt}{\ln t}</code>. Here <code class="language-math math-inline">\ln t</code> converts multiplicative structure into additive structure. Primes are discrete, isolated events scattered along the continuum.</p>
+<p><span class="fa-block-kind">Remark I.2.98</span> <strong>From classical arithmetic time to the <code class="language-math math-inline">q</code>-deformed Reeb flow.</strong> In classical analytic number theory, the time variable is the real number <code class="language-math math-inline">x</code>, and the fundamental counting function is the logarithmic integral <code class="language-math math-inline">\mathrm{Li}(x) = \int_2^x \frac{dt}{\ln t}</code>. Here <code class="language-math math-inline">\ln t</code> converts multiplicative structure into additive structure. Primes are discrete, isolated events scattered along the continuum.</p>
 <p>The <code class="language-math math-inline">q</code>-deformed Reeb flow modifies this dynamically. The derivation <code class="language-math math-inline">\xi_q \colon A \to A</code> acts on the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-hopf-aether">Frobenius--Hopf aether</a> <code class="language-math math-inline">A</code> as a continuous dynamical system, generating a flow on the state bundle <code class="language-math math-inline">\mathcal{S}</code> that replaces the classical logarithmic clock with a periodic orbit structure.</p>
 <p>Under this flow:</p>
 <ol>
 <li>Each prime ideal <code class="language-math math-inline">\mathfrak{m}</code> of the coordinate ring <code class="language-math math-inline">\mathcal{O}_q(\mathcal{B})</code> corresponds to a closed orbit of the Reeb flow.</li>
-<li>The classical sum <code class="language-math math-inline">\sum_{p \le x} 1</code> becomes the spectral trace over Reeb eigenvalues. The period <code class="language-math math-inline">\Omega_q</code> discretizes the spectrum, transforming the continuous real line into the iterated composition <code class="language-math math-inline">\xi_q, \xi_q^2, \ldots, \xi_q^{\Omega_q} = \mathrm{id}</code>.</li>
+<li>The classical sum <code class="language-math math-inline">\sum_{p \le x} 1</code> becomes the spectral trace over Reeb eigenvalues. On the charge circle (<a href="../../../../../en/quantum-observable-universe/reeb-charge-circle.md"><code>def:reeb-charge-circle</code></a>) the period <code class="language-math math-inline">\Omega_q</code>, the order of <code class="language-math math-inline">\zeta</code>, discretizes the spectrum, transforming the continuous real line into the iterated composition <code class="language-math math-inline">\varphi_\zeta, \varphi_\zeta^2, \ldots, \varphi_\zeta^{\Omega_q} = \mathrm{id}</code>.</li>
 <li>The classical logarithm <code class="language-math math-inline">\ln t</code> becomes the <code class="language-math math-inline">q</code>-deformed logarithm <code class="language-math math-inline">\ln_q(t)</code>, encoding the non-commutative correction to the clock rate.</li>
 </ol>
 <p>This transition from a static number line to a dynamic flow with periodic prime orbits powers the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a>. Defect counting, the spectral trace, and stability analysis all map to studying the closed orbits and eigenvalues under <code class="language-math math-inline">\xi_q</code>.</p>
@@ -89,7 +90,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:reeb-flow-bridge</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>From classical arithmetic time to the $q$-deformed Reeb flow</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation</li><li>papers/quantum-observable-universe/blocks/def-brings-coordinate-ring</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation</li><li>papers/quantum-observable-universe/blocks/def-reeb-charge-circle</li><li>papers/quantum-observable-universe/blocks/def-brings-coordinate-ring</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation</dd>
 <dt>tags</dt><dd><ul><li>exposition</li><li>reeb-flow</li><li>prime-orbits</li><li>vortex-filaments</li><li>classical-limit</li></ul></dd>
 <dt>text</dt><dd>reeb-flow-bridge.md</dd>

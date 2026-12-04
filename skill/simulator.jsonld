@@ -9,7 +9,7 @@
       "name": "simulator",
       "title": "Simulator Skill",
       "instructionsPath": "skills/local/simulator.md",
-      "instructionLines": 168,
+      "instructionLines": 220,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true

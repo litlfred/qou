@@ -10,7 +10,7 @@
       "title": "Corpus-grep checklist and claim status in QOU",
       "description": "\"QOU's instance of claim-status discipline: the seven corpus paths with qou's paths, counts and worked cases, the refuted (a)/(b) scope, defined residual and conditional-proved incidents, and the formalize-first precedent table.\"",
       "instructionsPath": "skills/local/corpus-grep-checklist.md",
-      "instructionLines": 575,
+      "instructionLines": 595,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["BondInteraction","NetworkPreset"],"fn":["filament_writhe","gauss_linking_number","hecke_encounter_probabilities"],"struct":["EncounterBranchProbabilities","FilamentTopologyReport","NetworkConfig","NetworkSnapshot","ParticleNetworkSimulator","ParticleNode","TriangleHolonomy","VortexFilamentLoop"],"type":["ParticleNetworkConfig"]};

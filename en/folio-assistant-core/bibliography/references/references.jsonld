@@ -2806,6 +2806,58 @@
       "bibo:doi": "10.1017/CBO9780511608704"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bijker-iachello2014",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Evidence for tetrahedral symmetry in 16O",
+      "dcterms:creator": [
+        "Bijker, R.",
+        "Iachello, F."
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "112",
+      "bibo:pages": "152501",
+      "bibo:doi": "10.1103/PhysRevLett.112.152501"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bijker-iachello2020",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Cluster structure of light nuclei",
+      "dcterms:creator": [
+        "Bijker, R.",
+        "Iachello, F."
+      ],
+      "dcterms:issued": "2020",
+      "dcterms:isPartOf": "Progress in Particle and Nuclear Physics",
+      "bibo:volume": "110",
+      "bibo:pages": "103735",
+      "bibo:doi": "10.1016/j.ppnp.2019.103735",
+      "dcterms:identifier": "https://arxiv.org/abs/1903.04076"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bijker-iachello2021ne20",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Cluster structure of 20Ne: Evidence for D3h symmetry",
+      "dcterms:creator": [
+        "Bijker, R.",
+        "Iachello, F."
+      ],
+      "dcterms:issued": "2021",
+      "dcterms:isPartOf": "Nuclear Physics A",
+      "bibo:volume": "1006",
+      "bibo:pages": "122077",
+      "dcterms:identifier": "https://arxiv.org/abs/2011.01976"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/bijnens-2013",
       "@type": [
         "fabio:Work",
@@ -4285,6 +4337,21 @@
       "dcterms:identifier": "https://arxiv.org/abs/1611.03697"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/brieskorn1970",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Singular elements of semi-simple algebraic groups",
+      "dcterms:creator": [
+        "Brieskorn, Egbert"
+      ],
+      "dcterms:issued": "1971",
+      "dcterms:publisher": "Gauthier-Villars",
+      "dcterms:isPartOf": "Actes du Congrès International des Mathématiciens (Nice, 1970), Tome 2",
+      "bibo:pages": "279-284"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/bring1786",
       "@type": [
         "fabio:Work",
@@ -4826,6 +4893,19 @@
       "dcterms:isPartOf": "Journal of Mathematical Physics",
       "bibo:volume": "42",
       "bibo:pages": "876-905"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/caradot2018",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Root systems and quotients of deformations of simple singularities",
+      "dcterms:creator": [
+        "Caradot, Antoine"
+      ],
+      "dcterms:issued": "2018",
+      "dcterms:identifier": "https://arxiv.org/abs/1807.09640"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/cardona2021",
@@ -5405,6 +5485,21 @@
       "bibo:pages": "411-431"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/cherednik1995",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Double affine Hecke algebras and Macdonald's conjectures",
+      "dcterms:creator": [
+        "Cherednik, Ivan"
+      ],
+      "dcterms:issued": "1995",
+      "dcterms:isPartOf": "Annals of Mathematics",
+      "bibo:volume": "141",
+      "dcterms:identifier": "https://arxiv.org/abs/q-alg/9412016"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/chester-arsiwalla-kauffman-2025",
       "@type": [
         "fabio:Work",
@@ -5751,6 +5846,23 @@
       "bibo:pages": "689-714",
       "bibo:doi": "10.4007/annals.2003.157.689",
       "dcterms:identifier": "https://arxiv.org/abs/math/0110009"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/cohn1963",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A remark on the Birkhoff-Witt theorem",
+      "dcterms:creator": [
+        "Cohn, P. M."
+      ],
+      "dcterms:issued": "1963",
+      "dcterms:isPartOf": "Journal of the London Mathematical Society",
+      "bibo:volume": "s1-38",
+      "bibo:issue": "1",
+      "bibo:pages": "197-203",
+      "bibo:doi": "10.1112/jlms/s1-38.1.197"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/colaco-et-al2026",
@@ -9758,6 +9870,21 @@
       "dcterms:isPartOf": "Contemporary Mathematics"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/gaeta-morando2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Michel theory of symmetry breaking and gauge theories",
+      "dcterms:creator": [
+        "Gaeta, Giuseppe",
+        "Morando, Paola"
+      ],
+      "dcterms:issued": "2002",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/math-ph/0207002"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1204.4824v2",
       "@type": [
         "fabio:Work",
@@ -11975,6 +12102,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0408078"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/hafstad-teller1938",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The alpha-particle model of the nucleus",
+      "dcterms:creator": [
+        "Hafstad, L. R.",
+        "Teller, E."
+      ],
+      "dcterms:issued": "1938",
+      "dcterms:isPartOf": "Physical Review",
+      "bibo:volume": "54",
+      "bibo:pages": "681-692",
+      "bibo:doi": "10.1103/PhysRev.54.681"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/hahn-et-al2024",
       "@type": [
         "fabio:Work",
@@ -12411,6 +12555,24 @@
       "dcterms:issued": "1978",
       "dcterms:publisher": "Academic Press",
       "bibo:doi": "10.1016/S0079-8169(08)60856-6"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/heckman-opdam1987",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Root systems and hypergeometric functions. I",
+      "dcterms:creator": [
+        "Heckman, G. J.",
+        "Opdam, E. M."
+      ],
+      "dcterms:issued": "1987",
+      "dcterms:isPartOf": "Compositio Mathematica",
+      "bibo:volume": "64",
+      "bibo:issue": "3",
+      "bibo:pages": "329-352",
+      "dcterms:identifier": "https://www.numdam.org/item/CM_1987__64_3_329_0"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/heidenreich2018",
@@ -14918,6 +15080,24 @@
       "dcterms:identifier": "https://doi.org/10.1142/9789812798329_0012"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/kirillov-ostrik2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On a $q$-analogue of the McKay correspondence and the ADE classification of $\\widehat{\\mathfrak{sl}}_2$ conformal field theories",
+      "dcterms:creator": [
+        "Kirillov, Alexander",
+        "Ostrik, Viktor"
+      ],
+      "dcterms:issued": "2002",
+      "dcterms:isPartOf": "Advances in Mathematics",
+      "bibo:volume": "171",
+      "bibo:issue": "2",
+      "bibo:pages": "183-227",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0101219"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kirillov1995",
       "@type": [
         "fabio:Work",
@@ -15305,6 +15485,21 @@
       "dcterms:identifier": "https://doi.org/10.1142/S0217732390002663"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/kolb2014",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Quantum symmetric Kac-Moody pairs",
+      "dcterms:creator": [
+        "Kolb, Stefan"
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:isPartOf": "Advances in Mathematics",
+      "bibo:volume": "267",
+      "dcterms:identifier": "https://arxiv.org/abs/1207.6036"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/komendarczyk2008",
       "@type": [
         "fabio:Work",
@@ -15460,6 +15655,23 @@
       "bibo:pages": "445-461",
       "bibo:doi": "10.1090/S0002-9947-1992-1069750-0",
       "dcterms:identifier": "https://arxiv.org/abs/1208.2521"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/koornwinder1984jacobi",
+      "@type": [
+        "fabio:Work",
+        "bibo:Chapter"
+      ],
+      "dcterms:title": "Jacobi functions and analysis on noncompact semisimple Lie groups",
+      "dcterms:creator": [
+        "Koornwinder, Tom H."
+      ],
+      "dcterms:issued": "1984",
+      "dcterms:publisher": "Reidel",
+      "dcterms:isPartOf": "Special Functions: Group Theoretical Aspects and Applications",
+      "bibo:pages": "1-85",
+      "bibo:doi": "10.1007/978-94-010-9787-1_1",
+      "dcterms:identifier": "https://doi.org/10.1007/978-94-010-9787-1_1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/koornwinder1989",
@@ -18177,6 +18389,21 @@
       "dcterms:identifier": "https://arxiv.org/abs/2205.06874"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/michel1971",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Points critiques des fonctions invariantes sur une G-variété",
+      "dcterms:creator": [
+        "Michel, Louis"
+      ],
+      "dcterms:issued": "1971",
+      "dcterms:isPartOf": "Comptes Rendus de l'Académie des Sciences, Paris, Série A",
+      "bibo:volume": "272",
+      "bibo:pages": "433-436"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/miki2007",
       "@type": [
         "fabio:Work",
@@ -20541,6 +20768,23 @@
       "dcterms:identifier": "https://doi.org/10.1007/BF00416848"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/podles1995",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Symmetries of quantum spaces. Subgroups and quotient spaces of quantum $\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ groups",
+      "dcterms:creator": [
+        "Podleś, Piotr"
+      ],
+      "dcterms:issued": "1995",
+      "dcterms:isPartOf": "Communications in Mathematical Physics",
+      "bibo:volume": "170",
+      "bibo:issue": "1",
+      "bibo:pages": "1-20",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/9402069"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/polyak2010",
       "@type": [
         "fabio:Work",
@@ -22350,6 +22594,23 @@
       "dcterms:publisher": "Springer"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/shcherbak1988",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Wavefronts and reflection groups",
+      "dcterms:creator": [
+        "Shcherbak, O. P."
+      ],
+      "dcterms:issued": "1988",
+      "dcterms:isPartOf": "Russian Mathematical Surveys",
+      "bibo:volume": "43",
+      "bibo:issue": "3",
+      "bibo:pages": "149-194",
+      "bibo:doi": "10.1070/RM1988v043n03ABEH001741"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/shechtman1984",
       "@type": [
         "fabio:Work",
@@ -22574,6 +22835,20 @@
       "bibo:pages": "971-981",
       "bibo:doi": "10.1103/PhysRevD.22.971",
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.22.971"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/slodowy1980",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Simple Singularities and Simple Algebraic Groups",
+      "dcterms:creator": [
+        "Slodowy, Peter"
+      ],
+      "dcterms:issued": "1980",
+      "dcterms:publisher": "Springer",
+      "bibo:volume": "815"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/smith2010",
@@ -23293,6 +23568,21 @@
       "bibo:pages": "325-338",
       "bibo:doi": "10.1007/s10955-013-0831-8",
       "dcterms:identifier": "https://doi.org/10.1007/s10955-013-0831-8"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/taylor-woodward2005",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "6j symbols for U_q(sl_2) and non-Euclidean tetrahedra",
+      "dcterms:creator": [
+        "Taylor, Yuka U.",
+        "Woodward, Christopher T."
+      ],
+      "dcterms:issued": "2005",
+      "dcterms:isPartOf": "Selecta Mathematica (N.S.)",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0305113"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/tegmark2000",
@@ -25266,6 +25556,19 @@
         "Yang, Lei"
       ],
       "dcterms:identifier": "https://arxiv.org/abs/1704.01735"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/yang2015icosahedron",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Icosahedron, exceptional singularities and modular forms",
+      "dcterms:creator": [
+        "Yang, Lei"
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:identifier": "https://arxiv.org/abs/1511.05278"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/yao-knuth1975",

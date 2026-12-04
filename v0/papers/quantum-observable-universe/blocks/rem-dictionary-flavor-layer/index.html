@@ -70,9 +70,10 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Remark</span> <strong>The knot--particle--force dictionary: flavor supplement.</strong> The knot--particle dictionary of <a href="../../../../../en/quantum-observable-universe/#chap:knots-particles-confinement">the knots-particles
 chapter</a>
-maps each particle to a specific braid configuration: leptons to torus
-knots <code class="language-math math-inline">T(2, 2k+1)</code>, bosons to torus links <code class="language-math math-inline">T(2, 2k)</code>, quarks to
-unknot strands in the Borromean braid, and composite hadrons to
+maps each particle to a specific braid configuration: the charged lepton
+of generation <code class="language-math math-inline">g</code> to a torus link <code class="language-math math-inline">T(2, 2g)</code> of linking number <code class="language-math math-inline">g</code>, the
+<code class="language-math math-inline">W</code>, <code class="language-math math-inline">Z</code> and Higgs bosons to the torus links <code class="language-math math-inline">T(2,4)</code>, <code class="language-math math-inline">T(2,6)</code>, <code class="language-math math-inline">T(2,8)</code>,
+quarks to unknot strands in the Borromean braid, and composite hadrons to
 products under <code class="language-math math-inline">\bowtie_K</code>.  This chapter adds the <em>flavor layer</em>:
 each dictionary entry now carries the <code class="language-math math-inline">A_2</code> quantum numbers <code class="language-math math-inline">(I_3, Y)</code>
 from the hexagonal weight lattice.</p>
@@ -82,9 +83,9 @@ from the hexagonal weight lattice.</p>
 Particle &amp; Braid &amp; $I_3$ &amp; $Y$ &amp; Status \\
 \hline
 \multicolumn{5}{c}{\textit{Quarks (unknot strands in Borromean braid)}} \\
-$u$ &amp; $\sigma_i^{+1}$ strand &amp; $+\tfrac{1}{2}$ &amp; $+\tfrac{1}{3}$ &amp; conditional on $N=3$ \\
-$d$ &amp; $\sigma_i^{-1}$ strand &amp; $-\tfrac{1}{2}$ &amp; $+\tfrac{1}{3}$ &amp; conditional on $N=3$ \\
-$s$ &amp; $\sigma_j^{-1}$ (2nd gen) &amp; $0$ &amp; $-\tfrac{2}{3}$ &amp; conditional on $N=3$ \\
+$u$ &amp; $\sigma_i$ strand, weight $+\tfrac12$ &amp; $+\tfrac{1}{2}$ &amp; $+\tfrac{1}{3}$ &amp; conditional on $N=3$ \\
+$d$ &amp; $\sigma_i$ strand, weight $-\tfrac12$ &amp; $-\tfrac{1}{2}$ &amp; $+\tfrac{1}{3}$ &amp; conditional on $N=3$ \\
+$s$ &amp; $\sigma_i$ strand, weight $-\tfrac12$ (2nd gen) &amp; $0$ &amp; $-\tfrac{2}{3}$ &amp; conditional on $N=3$ \\
 \hline
 \multicolumn{5}{c}{\textit{Mesons ($q\bar{q}$ via $\bowtie_K$)}} \\
 $\pi^+$ &amp; $u \bowtie_K \bar{d}$ &amp; $+1$ &amp; $0$ &amp; octet (\S<a href="../../../../../en/quantum-observable-universe/#sec:meson-octet">sec:meson-octet</a>) \\
@@ -104,33 +105,34 @@ $r, g, b$ &amp; $G_2$ stabilizer (\S<a href="../../../../../en/quantum-observabl
 \end{tabular}
 \end{center}</pre></details></div></div>
 <p><strong>Epistemic tiers.</strong>
-The isospin <code class="language-math math-inline">I_3</code> column is <em>derived</em> (writhe-to-isospin map,
-no fitted parameters).  The hypercharge <code class="language-math math-inline">Y</code> column is <em>open</em>
+The isospin <code class="language-math math-inline">I_3</code> column is <em>imported</em>: every matter quark strand
+carries positive crossings, and the up/down distinction is the strand
+weight, so no writhe difference produces it.  The hypercharge <code class="language-math math-inline">Y</code> column is <em>open</em>
 (candidate: ribbon twist; battery: Gell-Mann--Nishijima consistency).
 The quark flavor assignments are <em>conditional on <code class="language-math math-inline">N = 3</code></em>
 (the central open problem of this chapter).  The color assignments
 follow from the octonionic <code class="language-math math-inline">G_2</code> route but remain at the
 discrete-skeleton level pending the continuous <code class="language-math math-inline">G_2</code> completion.</p>
-<p><strong>What the <code class="language-math math-inline">(I_3, Y)</code> columns are.</strong>  With one exception they are
+<p><strong>What the <code class="language-math math-inline">(I_3, Y)</code> columns are.</strong>  They are
 the standard <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code> flavour assignments, imported from the
 eightfold-way classification and placed against the braid column to show
 that the dictionary is <em>consistent</em> with it.  They are not outputs
-of the braid construction.  The exception is <code class="language-math math-inline">I_3</code> on the nucleon
-doublet, where the writhe difference reproduces <code class="language-math math-inline">\Delta I_3 = 1</code>
-scale-free --- that entry is derived.  Every <code class="language-math math-inline">Y</code> entry, and every quark
+of the braid construction.  This includes <code class="language-math math-inline">I_3</code> on the nucleon doublet:
+the proton and the neutron have the same writhe, and <code class="language-math math-inline">\Delta I_3 = 1</code>
+comes from the strand weights.  Every <code class="language-math math-inline">Y</code> entry, and every quark
 row, is either open or conditional on <code class="language-math math-inline">N = 3</code>.</p>
 <p><strong>Ordered <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-meson">meson</a> content and 3-strand clasp injectivity.</strong>  While unordered
 multiset content collides on the neutral charmed and strange mesons
 <code class="language-math math-inline">\bar D^0</code> and <code class="language-math math-inline">K^0</code>, keeping the antiquark-first orientation maps
-<code class="language-math math-inline">\bar D^0 = (-5, +3)</code> to <code class="language-math math-inline">(5, 3)</code> and <code class="language-math math-inline">K^0 = (+3, -5)</code> to <code class="language-math math-inline">(3, 5)</code> inside
+<code class="language-math math-inline">\bar D^0 = (-4, +2)</code> to <code class="language-math math-inline">(4, 2)</code> and <code class="language-math math-inline">K^0 = (+2, -4)</code> to <code class="language-math math-inline">(2, 4)</code> inside
 the 3-strand gluon clasp <code class="language-math math-inline">\beta_{\mathrm{clasp}}(n_1, n_2) =
 \sigma_1^{n_1}\sigma_2^{-n_2}\sigma_1\sigma_2^{-1} \in B_3</code> (<a href="../../../../../en/quantum-observable-universe/#rem:meson-mass-splitting">the meson
 mass-splitting remark</a>).  Pairing <code class="language-math math-inline">(n_1, n_2)</code>
 with the <code class="language-math math-inline">(V_2, W_3^*)</code>-framed constituent strand charges
 (<a href="../../../../../en/quantum-observable-universe/#rem:flavor-charge-assignments">the flavour-charges remark</a>) separates
-<code class="language-math math-inline">\bar D^0</code> (<code class="language-math math-inline">((5,3), -\tfrac{2}{3}, +\tfrac{2}{3})</code>) from <code class="language-math math-inline">K^0</code>
-(<code class="language-math math-inline">((3,5), +\tfrac{1}{3}, -\tfrac{1}{3})</code>) and separates <code class="language-math math-inline">K^-</code>
-(<code class="language-math math-inline">((3,5), -\tfrac{2}{3}, -\tfrac{1}{3})</code>) from <code class="language-math math-inline">K^0</code>, making the framed
+<code class="language-math math-inline">\bar D^0</code> (<code class="language-math math-inline">((4,2), -\tfrac{2}{3}, +\tfrac{2}{3})</code>) from <code class="language-math math-inline">K^0</code>
+(<code class="language-math math-inline">((2,4), +\tfrac{1}{3}, -\tfrac{1}{3})</code>) and separates <code class="language-math math-inline">K^-</code>
+(<code class="language-math math-inline">((2,4), -\tfrac{2}{3}, -\tfrac{1}{3})</code>) from <code class="language-math math-inline">K^0</code>, making the framed
 clasp invariant injective across all five dictionary meson families
 without fitted parameters.</p>
 <p>No entry in this table is a <em>fit</em> --- nothing here was tuned to

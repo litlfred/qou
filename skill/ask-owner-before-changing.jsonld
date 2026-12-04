@@ -10,7 +10,7 @@
       "title": "Ask the owner before changing things",
       "description": "\"Owner directive 2026-09-07 that overrides every standing excise, sweep, drain or migrate authorisation: ask before changing content, except for the two narrow exemptions (precision increases and corpus-derived fixes).\"",
       "instructionsPath": "skills/local/ask-owner-before-changing.md",
-      "instructionLines": 74,
+      "instructionLines": 84,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true

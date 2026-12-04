@@ -119,6 +119,19 @@
     "text": "Given a spider move Γ→Γ′, there is a unique rational transformation of the face weights preserving the modified partition function P_α. It is the cluster Poisson transformation (39): W′ = W⁻¹, W′_i = W_i(1+W) for i = 1,3, W′_j = W_j(1+W⁻¹)⁻¹ for j = 2,4 (Figure 21). It preserves the product of the face weights.",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1107.5588v2/theorem-4-7.png",
+    "page": 42,
+    "width": 1003,
+    "height": 577,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
    }
   }
  ]

@@ -10,7 +10,7 @@
       "title": "QOU skill routing",
       "description": "\"Which qou skill handles which request, the three skill tiers, role assignments, and coding conventions.\"",
       "instructionsPath": "skills/local/qou-skill-routing.md",
-      "instructionLines": 170,
+      "instructionLines": 172,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
