@@ -139,8 +139,8 @@ half-product. The Gaussian width gives `+½ log N`, so they cancel, and
     log P_M = 2NG/π − log 2 + π/(6N) + 17π³/(1440 N³) + O(N⁻⁴).
 
 The `−log 2` is `½ log 2` from the Gaussian (`Φ″(π/4) = −2`) plus `½ log 2` from the
-half-cell shift `h/2` at `3π/4` (`log 2 sin(3π/4) = ½ log 2`). Numerics agree: the residual
-after the `N⁻³` term times `N³` is `0.367` at `N = 1537` against `17π³/1440 = 0.366`.
+half-cell shift `h/2` at `3π/4` (`log 2 sin(3π/4) = ½ log 2`). Numerics agree: what is left after the `π/(6N)` term, times `N³`, is `0.367` at
+`N = 1537` against `17π³/1440 = 0.366`.
 This is a formal derivation, not a Lean proof; the rigorous version needs the
 `KashaevCSigma`/`KashaevFullSum` machinery ported to this sum.
 
