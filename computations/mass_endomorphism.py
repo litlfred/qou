@@ -491,7 +491,7 @@ if __name__ == "__main__":
     print(f"  Total:     {n_total:.4f}")
     print()
     print(f"m_p/m_e = {p_total / e_total:.4f}  (CODATA: 1836.152, error {abs(p_total/e_total - _NI.M_P_OVER_M_E_CODATA2022)/_NI.M_P_OVER_M_E_CODATA2022*100:.2f}%)")
-    print(f"m_n/m_e = {n_total / e_total:.4f}  (CODATA: 1838.684, error {abs(n_total/e_total - 1838.684)/1838.684*100:.2f}%)")
+    print(f"m_n/m_e = {n_total / e_total:.4f}  (CODATA: 1838.684, error {abs(n_total/e_total - _NI.M_N_OVER_M_E_CODATA2022)/_NI.M_N_OVER_M_E_CODATA2022*100:.2f}%)")
     from qou_substrate.codata import codata as _codata
     _np = float(_codata("neutron-proton mass ratio").value_str)  # float64-ok: display-only % error in a report line
     print(f"m_n/m_p = {n_total / p_total:.6f}  (CODATA: {_np:.6f}, error {abs(n_total/p_total - _np)/_np*100:.4f}%)")

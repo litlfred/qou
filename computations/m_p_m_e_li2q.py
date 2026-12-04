@@ -105,7 +105,7 @@ def main() -> int:
         results[F_name]["m_n/m_e"] = mn_me
         results[F_name]["m_n/m_p"] = n_total / p_total
         codata_mp_me = _NI.M_P_OVER_M_E_CODATA2022
-        codata_mn_me = 1838.684
+        codata_mn_me = _NI.M_N_OVER_M_E_CODATA2022
         err_mp = abs(mp_me - codata_mp_me) / codata_mp_me * 100
         err_mn = abs(mn_me - codata_mn_me) / codata_mn_me * 100
         results[F_name]["err_pct_mp_me"] = err_mp

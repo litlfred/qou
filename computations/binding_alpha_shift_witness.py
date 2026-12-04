@@ -57,8 +57,8 @@ M_E_MEV = float(_M_E_MEV)
 B_EXP_MEV: dict[str, float] = {
     "D":   _NI.AME2020_B_H2_MEV_6DP,
     "T":   _NI.AME2020_B_H3_MEV_6DP,
-    "³He": 7.718058,
-    "⁴He": 28.295674,
+    "³He": _NI.AME2020_B_He3_MEV_6DP_ALT2,
+    "⁴He": _NI.AME2020_B_He4_MEV_6DP_ALT2,
 }
 
 # Map nucleus label -> (Z, N) for the magic_A dispatch. The Candidate

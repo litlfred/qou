@@ -86,11 +86,11 @@ B_AME = {
     "3He":   float(AME_B_HE3_MEV_VALIDATION),
     "4He":  float(AME_B_HE4_MEV_VALIDATION),
     "6Li":  float(AME_B_LI6_MEV_VALIDATION),
-    "7Li":  39.24453,
+    "7Li":  _NI.AME2020_B_Li7_MEV_5DP_ALT3,
     "8Be":  _NI.AME2020_B_Be8_MEV_5DP,
     "12C":  _NI.AME2020_B_C12_MEV_5DP_ALT2,
     "16O": _NI.AME2020_B_O16_MEV_5DP,
-    "20Ne": 160.64486,
+    "20Ne": _NI.AME2020_B_Ne20_MEV_5DP,
 }
 
 # Kashaev law B_pred via the production rule (per mass_table_ppb.py

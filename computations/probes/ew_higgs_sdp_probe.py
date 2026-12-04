@@ -84,7 +84,7 @@ REGISTRY_EW_HIGGS = [
         "braid_word": [1, 1, 1, 1, 1, 1, 1, 1],   # σ_1^8 in B_2
         "braid_strand_count": 2,
         "genus": 3,
-        "mass_GeV": 125.25,
+        "mass_GeV": _NI.M_H_GEV_PDG2022,
         "path": "α: non-Bring genus-3 torus link",
         "ref": "knot-particle-generation.md",
     },
@@ -95,7 +95,7 @@ REGISTRY_EW_HIGGS = [
         "braid_word": [1, 1, 1, 1],   # σ_1^4 in B_2
         "braid_strand_count": 2,
         "genus": 1,
-        "mass_GeV": 80.379,
+        "mass_GeV": _NI.M_W_GEV_PDG2020,
         "path": "α: non-Bring genus-1 torus link (lighter than Z)",
         "ref": "knot-particle-generation.md (analog)",
     },
@@ -121,7 +121,7 @@ REGISTRY_EW_HIGGS = [
         "braid_word": [1, -2, 1, -2],   # standard B_3 representation
         "braid_strand_count": 3,
         "genus": 1,
-        "mass_GeV": 125.25,
+        "mass_GeV": _NI.M_H_GEV_PDG2022,
         "path": "γ: non-torus hyperbolic knot",
         "ref": "topological-mass-trefoil.md",
     },
@@ -143,7 +143,7 @@ REGISTRY_EW_HIGGS = [
         "braid_word": [1, 1, 1],   # σ_1^3 in B_2 → T(2,3)
         "braid_strand_count": 2,
         "genus": 1,
-        "mass_GeV": 80.379,
+        "mass_GeV": _NI.M_W_GEV_PDG2020,
         "path": "γ: trefoil (already used for electron — speculative reuse)",
         "ref": "speculative",
     },

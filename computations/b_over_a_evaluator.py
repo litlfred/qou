@@ -218,9 +218,9 @@ def crossing_counts_free(Z: int, N: int) -> tuple[int, int, int]:
 # Source: AME2020 atomic mass evaluation (Wang et al. 2021).
 # Total binding / mass number A.
 AME_BA = {
-    "4He": 7.07391420,
-    "12C": 7.68014481,
-    "40Ca": 8.55130323,
+    "4He": _NI.AME2020_BA_He4_MEV_8DP,
+    "12C": _NI.AME2020_BA_C12_MEV_8DP,
+    "40Ca": _NI.AME2020_BA_Ca40_MEV_8DP,
 }
 
 

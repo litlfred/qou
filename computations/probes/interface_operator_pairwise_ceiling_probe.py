@@ -88,7 +88,7 @@ ISOTOPES = {
     "T":   (AME_B_TRITIUM_MEV_VALIDATION, 1, 2),
     "3He": (AME_B_HE3_MEV_VALIDATION, 2, 1),
     "4He": (AME_B_HE4_MEV_VALIDATION, 2, 2),
-    "6Li": (31.994564, 3, 3),  # A-scaling trend check (chain n=3A consistent)
+    "6Li": (_NI.AME2020_B_Li6_MEV_6DP, 3, 3),  # A-scaling trend check (chain n=3A consistent)
 }
 
 

@@ -85,6 +85,27 @@ EXTRA = {
  'RP_CHARGE_RADIUS_FM_CODATA2022': '0.84075', 'M_NEUTRON_MINUS_PROTON_MEV_CODATA2022': '1.29333251',
 }
 for k, v in EXTRA.items(): add(k, v, 'measured', 'CODATA 2022 / PDG 2024 (named here)')
+for k, v in {'M_N_OVER_M_E_CODATA2022': '1838.68366200', 'HALFLIFE_H3_YR_NNDC': '12.32',
+             'HALFLIFE_SR90_YR_NNDC': '28.79'}.items():
+    add(k, v, 'measured', 'CODATA 2022 / NNDC (named here)')
+for k, v in {'M_H_GEV_PDG2022': '125.25', 'M_W_GEV_PDG2020': '80.379'}.items():
+    add(k, v, 'measured', 'PDG 2020/2022 (older edition, named here)')
+OLDER = {  # older editions still typed in compute; named, not upgraded
+ 'M_DEUTERON_MEV_CODATA2018': '1875.61294257', 'M_TRITON_MEV_CODATA2018': '2808.92113298',
+ 'M_HELION_MEV_CODATA2018': '2808.39160743', 'M_ALPHA_MEV_CODATA2018': '3727.3794066',
+ 'M_P_MEV_CODATA2018': '938.27208816', 'M_N_MEV_CODATA2018': '939.56542052',
+ 'ALPHA_EM_INV_CODATA2018': '137.035999084',
+ 'M_TAU_MEV_PDG2018': '1776.86', 'M_N_MINUS_P_MEV_CODATA2018': '1.29333236',
+}
+for k, v in OLDER.items(): add(k, v, 'measured', 'CODATA 2018 / PDG 2018 (older edition, named here)')
+SI_EXACT = {  # exact by SI definition (2019 redefinition) or by definition of the scale
+ 'R_GAS_J_PER_MOL_K': (mp.mpf('6.02214076e23') * mp.mpf('1.380649e-23'), 'R = N_A k_B, exact in SI'),
+ 'FARADAY_C_PER_MOL': (mp.mpf('6.02214076e23') * mp.mpf('1.602176634e-19'), 'F = N_A e, exact in SI'),
+ 'FARADAY_KJ_PER_MOL_EV': (mp.mpf('6.02214076e23') * mp.mpf('1.602176634e-19') / 1000, 'F/1000: kJ/mol per eV, exact in SI'),
+ 'ZERO_CELSIUS_K': (mp.mpf('273.15'), '0 °C in kelvin, exact by definition'),
+ 'HC_EV_NM': (mp.mpf('6.62607015e-34') * mp.mpf('299792458') / mp.mpf('1.602176634e-19') * 10**9, 'hc in eV·nm, exact in SI'),
+}
+for k, (v, lab) in SI_EXACT.items(): add(k, v, 'derived', 'SI exact definition', lab)
 # 2. AME2020
 ame = json.load(open(ROOT/'qou-mass/src/qou_mass/data/ame2020.json'))
 SYM = {}
@@ -136,6 +157,7 @@ for k, (v, cf) in DER.items(): add(k, v, 'derived', 'closed form', cf)
 add('Q0_PROTON_PIN', '1.1099785827513808075916690956107688798744991218736', 'q0-snapshot',
     'q₀ proton pin (computations/substrate/q_parameter.py; witness q0Value)', 'q₀ (proton pin) as typed')
 add('Q0_MUON_PIN_LEGACY', '1.1099785955573347', 'q0-snapshot', 'legacy q₀ (muon CAL-2 pin)', 'legacy q₀ (muon pin) as typed')
+add('Q0_MUON_PIN_CODATA2018', '1.1099785955541805', 'q0-snapshot', 'legacy q₀ (CODATA-2018 muon pin, #2603 witness)', 'legacy q₀ (CODATA-2018 muon pin) as typed')
 
 import bisect
 CATS = sorted(CAT, key=lambda t: float(t[1]))
@@ -149,7 +171,7 @@ def lit_interval(tok):
     dec = len(mant.split('.')[1]) if '.' in mant else 0
     return mp.mpf(tok.replace('_', '')), mp.mpf(10)**(ex-dec)
 
-ISO_RE = re.compile(r'(?<![A-Za-z])(?:(\d{1,3})\s*-?\s*([A-Z][a-z]?)|([A-Z][a-z]?)\s*-?\s*(\d{1,3}))(?![a-z])')
+ISO_RE = re.compile(r'(?<![A-Za-z])(?:(\d{1,3})\s*-?\s*([A-Z][a-z]?)|([A-Z][a-z]?)\s*-?\s*(\d{1,3}))(?![A-Za-z])')
 NAMES2SYM = {'D': 'H2', 'T': 'H3', 'deuteron': 'H2', 'triton': 'H3', 'alpha': 'He4'}
 
 SUP = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹', '0123456789')
@@ -178,7 +200,31 @@ def near(rec, v, ulp):
         if m and m.group(1) in isos and not key.endswith('_U2018'):
             good.append((key, kind, src, lab, 'near: %s units of the last typed digit from AME2020' % mp.nstr(abs(v-c)/ulp, 2)))
     base = {g[0] for g in good}
-    return good[0] if len(base) == 1 else None
+    if len(base) == 1:
+        return good[0]
+    if good:
+        return None
+    return edition(rec, v, ulp, isos)
+
+
+EDITION_REL = mp.mpf("2e-4")       # B, B/A, mass excess
+EDITION_REL_MASS = mp.mpf("5e-6")  # atomic / nuclear masses (~0.15 MeV at A = 32)
+
+
+def edition(rec, v, ulp, isos):
+    """Isotope named on the line, value within 2e-4 relative of exactly one AME2020
+    quantity for that isotope: an older AME edition, another u, or a typo. Named and
+    flagged (match 'other edition'), never corrected."""
+    if rec['sig'] < 4: return None
+    fv = float(v)
+    lo = bisect.bisect_left(CATF, fv * (1 - 2.01e-4)); hi = bisect.bisect_right(CATF, fv * (1 + 2.01e-4))
+    good = []
+    for key, c, kind, src, lab in CATS[lo:hi]:
+        m = re.match(r'AME2020_[A-Z_]*?_([A-Z][a-z]?\d+)_', key + '_')
+        tol = EDITION_REL_MASS if ('_MASS_' in key and 'EXCESS' not in key) else EDITION_REL
+        if m and m.group(1) in isos and not key.endswith('_U2018') and abs(v - c) <= tol * c:
+            good.append((key, kind, src, lab, 'other edition: typed value differs from AME2020 by %s (%s units of its last digit); not corrected' % (mp.nstr(v - c, 3), mp.nstr(abs(v - c) / ulp, 3))))
+    return good[0] if len({g[0] for g in good}) == 1 else None
 
 def classify(rec):
     v, ulp = lit_interval(rec['lit'])
@@ -206,19 +252,28 @@ def classify(rec):
     other = [h for h in hits if not h[0].startswith('AME2020')]
     if isos:
         good = [h for h in ame_hits if iso_of(h[0]) in isos]
-        if good and not other:
+        if good:
             keys = sorted({h[0] for h in good}, key=lambda k: (k.endswith('_U2018'), k))
             # all remaining keys must be the same quantity up to u-vintage
             base = {k.replace('_MEV_U2018', '_MEV') for k in keys}
             if len(base) == 1:
                 return [h for h in good if h[0] == keys[0]][0]
             return None
-    if other and (nd >= 8 or (nd >= 5 and not isos)):  # an isotope line wants an AME value
+    if other:
+        if isos:  # an isotope line wants an AME value, or a key that names the isotope
+            names_iso = [h for h in other if any(i.upper() in h[0].upper() for i in isos)]
+            other = names_iso if names_iso else (other if nd >= 8 else [])
+        elif nd < 4 or (nd == 4 and any(h[1] != 'measured' for h in other)):
+            other = []
         keys = {h[0] for h in other}
-        if len(keys) == 1: return other[0]
-        # registry duplicates of same constant: prefer derived/closed-form, else first
-        vals = {str(mp.nstr([c for k2, c, *_ in CAT if k2 == k][0], 15)) for k in keys}
-        if len(vals) == 1: return sorted(other)[0]
+        if len(keys) > 1:  # several editions match: the newest wins
+            newer = {k for k in keys if '2018' not in k and '2020' not in k[-8:]}
+            if newer: keys = newer
+        if len(keys) == 1:
+            return [h for h in other if h[0] in keys][0]
+        if keys:
+            vals = {str(mp.nstr([c for k2, c, *_ in CAT if k2 == k][0], 15)) for k in keys}
+            if len(vals) == 1: return sorted(h for h in other if h[0] in keys)[0]
         return None
     if not isos and len({h[0] for h in ame_hits}) == 1 and nd >= 6 and not other:
         return ame_hits[0]
@@ -320,6 +375,37 @@ def rewrite(path, sites, names):
     path.write_text(new)
 
 
+REPORT = ROOT / "docs" / "audits" / "2026-12-04-named-inputs-flagged-values.md"
+
+
+def write_flag_report(inputs, hit, names):
+    """Every named input whose typed digits are NOT a correct rounding or truncation of
+    its reference: flagged for the owner, never corrected here (a value change changes
+    compute)."""
+    used = collections.defaultdict(set)
+    for s in hit:
+        used[names[(s["match"][0], s["lit"].replace("_", ""))]].add(s["f"])
+    rows = [(k, e) for k, e in inputs.items() if e["match"].startswith(("near", "other"))]
+    rel = lambda e: abs(mp.mpf(e["value"]) - mp.mpf(e["reference"])) / abs(mp.mpf(e["reference"]))
+    rows.sort(key=lambda kv: -rel(kv[1]))
+    out = ["# Named inputs whose typed digits disagree with the reference (flagged, not corrected)", "",
+           "Milestone qou-sdx0, beans qou-sdx7 / qou-sdx12. Written by "
+           "`scripts/drain-literals-to-named-inputs.py --apply`.", "",
+           "Each row is a decimal that compute used to type in and now reads from "
+           "`computations/named_inputs.json` **with its typed value unchanged**. The typed digits "
+           "are not a correct rounding or truncation of the AME2020 value they name: an older "
+           "AME edition, a different u, or a typo. Correcting one changes compute output, so each "
+           "is the owner's call (bean qou-sdx12).", "",
+           f"{len(rows)} names, sorted by relative difference.", "",
+           "| Name | Typed | AME2020 | Relative difference | How | Used in |", "|---|---|---|---|---|---|"]
+    for k, e in rows:
+        files = ", ".join(f"`{f}`" for f in sorted(used.get(k, ())))
+        how = "older edition or typo" if e["match"].startswith("other") else "last digit off"
+        out.append(f"| `{k}` | {e['value']} | {mp.nstr(mp.mpf(e['reference']), 12)} | "
+                   f"{mp.nstr(rel(e), 2)} | {how} | {files} |")
+    REPORT.write_text("\n".join(out) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
@@ -359,6 +445,7 @@ def main():
     for f, ss in by_file.items():
         rewrite(ROOT / f, ss, names)
     print(f"rewrote {len(hit)} sites in {len(by_file)} files; table {len(inputs)} names")
+    write_flag_report(inputs, hit, names)
     return 0
 
 

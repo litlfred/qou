@@ -218,7 +218,7 @@ print("  E_mol = {:.4f} eV".format(E_mol))
 print()
 
 isotopes = [
-    (1, 0, "H",   938.783),
+    (1, 0, "H",   _NI.AME2020_ATOMIC_MASS_H1_MEV),
     (2, 2, "He",  float(M_HE4_ATOMIC_MEV_VALIDATION)),
     (3, 4, "Li",  _NI.AME2020_ATOMIC_MASS_Li7_MEV_3DP_ALT2),
     (4, 5, "Be",  _NI.AME2020_ATOMIC_MASS_Be9_MEV),
@@ -226,18 +226,18 @@ isotopes = [
     (6, 6, "C",  _NI.AME2020_ATOMIC_MASS_C12_MEV_3DP_ALT2),
     (7, 7, "N",  _NI.AME2020_ATOMIC_MASS_N14_MEV),
     (8, 8, "O",  _NI.AME2020_ATOMIC_MASS_O16_MEV),
-    (9, 10,"F",  _NI.AME2020_ATOMIC_MASS_F19_MEV),
-    (10,10,"Ne", 18622.835),
-    (11,12,"Na", 21414.830),
-    (12,12,"Mg", 22341.908),
+    (9, 10,"F",  _NI.AME2020_ATOMIC_MASS_F19_MEV_3DP),
+    (10,10,"Ne", _NI.AME2020_ATOMIC_MASS_Ne20_MEV_3DP),
+    (11,12,"Na", _NI.AME2020_ATOMIC_MASS_Na23_MEV_3DP),
+    (12,12,"Mg", _NI.AME2020_ATOMIC_MASS_Mg24_MEV_3DP),
     (13,14,"Al", _NI.AME2020_ATOMIC_MASS_Al27_MEV),
-    (14,14,"Si", _NI.AME2020_ATOMIC_MASS_Si28_MEV),
-    (15,16,"P",  28851.873),
-    (16,16,"S",  29781.800),
+    (14,14,"Si", _NI.AME2020_ATOMIC_MASS_Si28_MEV_3DP),
+    (15,16,"P",  _NI.AME2020_ATOMIC_MASS_P31_MEV_3DP),
+    (16,16,"S",  _NI.AME2020_ATOMIC_MASS_S32_MEV),
     (17,18,"Cl", _NI.AME2020_ATOMIC_MASS_Cl35_MEV),
-    (18,22,"Ar", 37224.719),
+    (18,22,"Ar", _NI.AME2020_ATOMIC_MASS_Ar40_MEV_3DP),
     (19,20,"K",  _NI.AME2020_ATOMIC_MASS_K39_MEV),
-    (20,20,"Ca", _NI.AME2020_ATOMIC_MASS_Ca40_MEV),
+    (20,20,"Ca", _NI.AME2020_ATOMIC_MASS_Ca40_MEV_3DP),
 ]
 
 print("§1. ATOMIC MASSES")
@@ -296,7 +296,7 @@ def scan_bond(Z_A, N_A, Z_B, N_B, label, obs, max_k=8):
 
 
 bond_types = [
-    ("H-H",  1, 0, 1, 0, 4.478),
+    ("H-H",  1, 0, 1, 0, _NI.D0_H2_EV),
     ("C-H",  6, 6, 1, 0, 4.33),
     ("C-C",  6, 6, 6, 6, 3.60),
     ("C-O",  6, 6, 8, 8, 3.71),
@@ -329,13 +329,13 @@ def mol_E(*bonds):
     return sum(bond_results[b]['E'] * n for b, n in bonds)
 
 molecules = [
-    ("H₂",    [("H-H",1)],                         4.478),
+    ("H₂",    [("H-H",1)],                         _NI.D0_H2_EV),
     ("H₂O",   [("O-H",2)],                         9.51),
     ("NH₃",   [("N-H",3)],                        11.6),
     ("CH₄",   [("C-H",4)],                        17.4),
     ("C₂H₆",  [("C-C",1),("C-H",6)],              29.7),
     ("C₂H₄",  [("C-C",1),("C-H",4)],              23.1),
-    ("CO",     [("C-O",3)],                        11.09),
+    ("CO",     [("C-O",3)],                        _NI.D0_CO_EV),
     ("CO₂",   [("C-O",4)],                        16.56),
     ("C₆H₆",  [("C-C",3),("C-C",3),("C-H",6)],   57.4),
     ("C₃H₈",  [("C-C",2),("C-H",8)],              42.0),
