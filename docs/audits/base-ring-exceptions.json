@@ -144,7 +144,7 @@
   },
   "QOU/BraidsAndKnots/ChiralLabellingObstruction.lean": {
    "field-class": 1,
-   "pr": "#TBD",
+   "pr": "#11549",
    "reason": "chiral_odd_rank_two is a matrix-rank statement (Matrix.rank, rank_diagonal) over a field; rank as dimension count needs a division ring, so there is no ring core to split off."
   },
   "QOU/Confinement/KIndependenceNearOne.lean": {
@@ -154,12 +154,12 @@
   },
   "QOU/Core/YekutieliZhangReesDualizing.lean": {
    "field-class": 1,
-   "pr": "#TBD",
+   "pr": "#11549",
    "reason": "Formalizes the cited Yekutieli–Zhang rigid dualizing complex setting, stated over a base field k with FiniteDimensional k; the hypotheses are those of the cited result."
   },
   "QOU/GrobnerShirshov/Flatness.lean": {
    "field-class": 1,
-   "pr": "#TBD",
+   "pr": "#11549",
    "reason": "gs_implies_flat_false quantifies over fields under a negation (¬ ∀ k [Field k], ...); replacing Field by CommRing would change, and weaken, the refuted statement."
   },
   "QOU/Nuclear/CKMWebPortCapAndModeSum.lean": {
