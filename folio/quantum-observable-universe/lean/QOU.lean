@@ -108,6 +108,8 @@ import QOU.Transcendental.Bridges.Periods.Polylog
 import QOU.Transcendental.Bridges.Periods.Zeta
 import QOU.Core.CutAtlas
 import QOU.Core.ExpAtlas
+import QOU.Core.ArgAtlas
+import QOU.Transcendental.Bridges.Periods.ComplexLog
 import QOU.Core.TowerProfile
 import QOU.Core.QExpAtlas
 import QOU.Transcendental.Realisation.AgreeRealisation
