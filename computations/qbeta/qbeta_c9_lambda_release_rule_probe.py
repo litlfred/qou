@@ -230,6 +230,64 @@ def main():
         "anchors": r8,
         "note": "Principled: A1 and A2. t_Omega anchor was seen while drafting (post hoc). Reading only.",
     }
+    # ---- round 9: three derivations (preregistration round9-three-derivations) ----
+    c_e = te[1]
+
+    def score(z):
+        if z <= 0 or z >= 1:
+            return {"Z": fmt(z), "note": "not in (0,1): no positive temperature"}
+        lam_x = me / (-mp.log(z))
+        qb = lam_x * release_R2
+        return {"Z": fmt(z), "Lambda_over_me": fmt(lam_x / me), "Q_beta_MeV": fmt(qb, 20),
+                "rel_err_pct": fmt(100 * (qb / qb_exp - 1), 8)}
+
+    # D1: tower limit along the charge +1 sector 2u - (3+m) = 1
+    d1_direct = {}
+    for m in (0, 2, 4, 6):
+        n = 3 + m
+        u = (n + 1) // 2
+        tw = word_matrix_traces(q, e_word, n)
+        d1_direct[str(m)] = score(tw[u] / mp.binomial(n, u))
+    d1_closed = {}
+    for m in (0, 2, 4, 6, 20, 100, 1000, 10000):
+        n = 3 + m
+        u = (n + 1) // 2
+        z = c_e * mp.fsum(mp.binomial(m, u - a) for a in range(4) if 0 <= u - a <= m) / mp.binomial(n, u)
+        d1_closed[str(m)] = score(z)
+    d1_limit = score(c_e / 2)
+    # D2: quantum-dimension normalisation
+    d2_n3 = score(c_e / qbinom(3, 1, q))
+    d2_tower = {}
+    for m in (0, 2, 4, 6, 20, 100):
+        n = 3 + m
+        u = (n + 1) // 2
+        z = c_e * mp.fsum(mp.binomial(m, u - a) for a in range(4) if 0 <= u - a <= m) / qbinom(n, u, q)
+        d2_tower[str(m)] = score(z)
+    # D3: the other cost-minimal lepton words, sector by sector
+    words = {
+        "V0^2V1": WORD,
+        "V0V1V0": [(0, 1), (1, -1), (1, 1), (2, -1), (0, 1), (1, -1)],
+        "V1V0^2": [(1, 1), (2, -1), (0, 1), (1, -1), (0, 1), (1, -1)],
+    }
+    d3 = {}
+    for k, w in words.items():
+        tw = word_matrix_traces(q, w, N)
+        rr = mp.log(tw[2] / tw[3])
+        d3[k] = {"t_L_2ups": fmt(tw[2]), "t_Omega_3ups": fmt(tw[3]),
+                 "all_sectors": {str(u): fmt(tw[u], 20) for u in range(N + 1)},
+                 "R2_release_over_Lambda": fmt(rr), "R2_on_ruled_unit_rel_err_pct":
+                 fmt(100 * (lam * rr / qb_exp - 1), 8)}
+    res["round9"] = {
+        "preregistration": "docs/audits/2026-12-03-c9-lambda-round9-three-derivations-preregistration.md",
+        "electron_sector_trace_c": fmt(c_e),
+        "D1_tower_direct": d1_direct,
+        "D1_tower_closed_form": d1_closed,
+        "D1_limit_c_over_2": d1_limit,
+        "D2_qdim_n3": d2_n3,
+        "D2_qdim_tower": d2_tower,
+        "D3_words": d3,
+        "note": "Readings only. D1 limit arithmetic was done while drafting (disclosed).",
+    }
     out = _HERE.with_name("qbeta-c9-lambda-release-rule.witness.json")
     atomic_write_json(out, res, indent=1)
     print(out)
@@ -241,6 +299,7 @@ def main():
     print("R2 needs Lambda/me", res["round7"]["R2_needed_Lambda_over_me"])
     print("within3", res["round7"]["selection_check"]["cells_within_3pct"])
     print("round8", res["round8"])
+    print("round9", res["round9"])
     print("within10", res["round7"]["selection_check"]["cells_within_10pct"])
 
 
