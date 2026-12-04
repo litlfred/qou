@@ -771,6 +771,7 @@ import QOU.Confinement.WeakIsospinT3Grading
 import QOU.Core.Elaboration
 import QOU.StandardModel.PathIntegrals
 import QOU.MassTheory.MobiusEnergy
+import QOU.LiftingDescent.DescendedLevelZeroTelescope
 import QOU.LiftingDescent.Torsion
 import QOU.BringsSurface.BringsSurfaceRoot
 import BraidKnotOctonion.OctonionInvariantObstruction
@@ -2560,6 +2561,7 @@ import QOU.MassTheory.MTower.LogDetSubmodular
 import QOU.MassTheory.MTower.FaceTerms
 import QOU.MassTheory.MTower.FramingLevels
 import QOU.MassTheory.MTower.HalfRatioState
+import QOU.MassTheory.MTower.SlotBarCovariance
 import QOU.MassTheory.MTower.SlotOrigin
 import QOU.MassTheory.MTower.SplayDefect
 import QOU.MassTheory.MTower.SuqHaar

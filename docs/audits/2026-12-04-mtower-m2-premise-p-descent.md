@@ -1,0 +1,88 @@
+# M2 (Dec 4 2026): premise P_f, the Verma log-det form, and conj:descended-level-zero
+
+Sibling M2 of "Staff every open mass-tower derivation gap" (Carl, 2026-12-04 23:03Z: "make sure
+there's an active sibling on each"). Probe and Lean only; no statement, production or register
+change. Status changes go on Carl's card.
+
+Lean (lean-direct exit 0, no `sorry`, axioms ⊆ {propext, Classical.choice, Quot.sound}):
+- `QOU/MassTheory/MTower/SlotBarCovariance.lean` (any `CommRing`, `q : Rˣ`).
+- `QOU/LiftingDescent/DescendedLevelZeroTelescope.lean` (any `CommRing`, abstract jet tower).
+
+## Literature first
+
+Library grep (`quantum dilogarithm`, `Fock–Goncharov`, `Faddeev–Kashaev`): the slot product
+∏(1 + x q^{-(2m+1)}) is the inverse Fock–Goncharov Ψ_s, already cited in
+prop:mtower-radial-trace-log. Its coefficients 1/(n[n]_q) are classical (Euler's q-exponential
+identities). The descent result is an elementary telescoping over a split tower; no library item
+treats the QOU jet tower.
+
+## 1. Premise P_f is a consequence of the derived levels and slot additivity, for either statistic
+
+Since #10558 the levels K_m = q^{-(2m+1)} are derived (FramingLevels.lean, de-framing by θ = q²).
+With slot-level additivity (assumed principle 2) the slot is h Σ_m ℓ(x K_m), and the coefficient of
+xⁿ is s^{n+1}/n · c_n, with c_n = h Σ_m q^{-n(2m+1)} and s = −1 (exclusion) or s = +1 (bosonic).
+
+- `levels_partial_sum`: (1 − t^{2n}) Σ_{m<M} t^{n(2m+1)} = tⁿ(1 − t^{2nM}), any commutative ring.
+  The limit M → ∞ is the single archimedean (or t-adic, t = q⁻¹) step.
+- `slot_coeff_eq`: the level sum gives c_n (qⁿ − q⁻ⁿ) = q − q⁻¹, i.e. c_n = 1/[n]_q.
+- `slot_coeff_bar_invariant`, `..._any_statistic`: c_n and s^{n+1} c_n are invariant under q ↦ q⁻¹.
+
+**Consequence.** Premise P_f (bar covariance of the slot coefficients) holds for the slot built on the
+derived levels, whatever the statistic. It does not use P+ (assumed principle 5). The earlier
+status notes route P_f through P+ (via the Molien / R-vs-R₂₁⁻¹ chain, F18d); that route is not
+needed for P_f. P+ is needed only for the sign pattern (−1)^{n+1}, i.e. −Li₂^q(−x) rather than
+Li₂^q(x).
+
+**The Verma log-det form.** With levels derived, h Σ_m ln(1 + x K_m) is, by definition of the
+trace, Tr ln(1 + xK)/Tr K on any module whose K-spectrum is {q^{-(2m+1)}}_{m≥0} with multiplicity
+one, e.g. M(−ρ). So "the radial factor is a K-normalised log-det over a Verma module" is no longer an
+independent assumption: it is item 2 (log from additivity) plus item 5 (factor 1 + y, not
+(1 − y)^{-1}) on the derived levels.
+
+**What remains of conj:mtower-verma-origin.** Exactly two adopted principles, both already listed
+in rem:mtower-assumed-principles: item 2 (slot additivity) for P_f and the log-det form, and item 5
+(P+) for the exclusion sign. Proposed (Carl's card): restate the block as a proposition conditional
+on items 2 and 5, with P_f depending on item 2 only.
+
+## 2. P+ does not bite on production data
+
+From `computations/mtower-colour-fidelity.witness.json` (all six pieces p, n, G, bond.p, bond.n,
+bond.G, k = 1..20): every fugacity x_k = 1/R̂_k lies in (0, 1) (max 0.997, G at k = 1). The first
+bosonic pole is x = q₀ = 1.10998. So with the adopted orientation 1/R̂ (Cauchy–Schwarz range) the
+bosonic slot is finite and real on every production word; P+ selects the statistic only for the
+counterfactual orientation x = R̂ (where 21 of 24 F12e fugacities exceed q). Equivalently: of the
+four combinations {exclusion, bosonic} × {1/R̂, R̂}, finiteness excludes only bosonic × R̂.
+So P+ ⇔ "the slot is finite in both orientations", i.e. the statistic is chosen without presupposing
+the still-open orientation (item 10 / N24–N25). This is a reformulation, not a derivation.
+
+(The F12e note "only the 2 G-piece values cross q" was for an older chart; on the current witness
+none does.)
+
+## 3. conj:descended-level-zero (qou-3d49): counted-once reading PROVED; literal display is an extra condition
+
+Setting from def:descent-involution and lem:descent: ascent L_n, descent D_n with D_n ∘ L_n = id,
+trace compatible with ascent (proved for End algebras from cyclicity, `trace_ascent_end`), and the
+integrand tower descends, D_n(α^{(n+1)}) = α^{(n)} (lem:descent step 2; commutative case).
+
+- `descended_trace`: tr(τ̂_n α^{(n+1)}) = tr α^{(n)}.
+- `trace_telescope`: tr α^{(N)} = tr α^{(0)} + Σ_{n<N} tr((1 − τ̂_n) α^{(n+1)}). The descended part is
+  counted once, at level 0; each higher level adds only its transient part. This is the block's
+  "enters the tower sum exclusively at level 0" and its double-counting argument, now a theorem.
+- `literal_iff_transients_traceless`: the displayed identity "tr(τ̂_n α^{(n+1)}) = base trace for
+  every n" holds **iff every transient part is traceless**. The block also says higher levels carry
+  transient modes; if any transient has nonzero trace, the literal display fails at the next level.
+  So the display as written is not implied; it is equivalent to an extra condition.
+
+Proposed (Carl's card): restate 3d49 as the telescoping proposition (proved, conditional on
+lem:descent's connection restriction, which is proved only for commutative A), and either drop the
+literal display or keep it as a named conjecture "transients are traceless". The norm ‖·‖ in the
+display predates the MassInRing ruling (mass valued in R, no norm) and drops out.
+
+Users to recheck after a restatement: conj:pentagon-uv-commutation, conj:per-braid-mass-tower,
+mass-theory.ts.
+
+## Not established
+
+- The noncommutative case of lem:descent (connection restriction) is open; the telescoping uses it.
+- Whether the transient parts of the actual mass integrand are traceless (needs the jet integrands).
+- P+ itself, and the orientation, remain adopted.

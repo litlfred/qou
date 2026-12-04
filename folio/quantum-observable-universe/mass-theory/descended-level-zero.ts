@@ -16,6 +16,7 @@ export default conjecture({
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-04", body: "M2 (PR pending, audit docs/audits/2026-12-04-mtower-m2-premise-p-descent.md; Lean QOU/LiftingDescent/DescendedLevelZeroTelescope.lean): the counted-once reading is PROVED over any commutative ring: tr α_N = tr α_0 + Σ_{n<N} tr((1 − τ̂_n) α_{n+1}) (trace_telescope), given D∘L = id, trace compatibility (trace_ascent_end, cyclicity) and descent of the integrand (lem:descent step 2, commutative case). The literal display (descended component = base trace at every level) holds IFF every transient part is traceless (literal_iff_transients_traceless). Proposed restatement awaits Carl"s card. Statement unchanged." },
     { kind: "status", date: "2026-11-30", body: "Owner, 2026-11-30: \"be honest in paper. if needs to be a conj. make it so\"; the lead applied option 1 of the F9 card (demote conj:descended-level-zero, audit its users one level down). Was conj:descended-level-zero. CONJECTURE: no proof exists. The Lean ref names the claim as a Prop and does not prove it (bean qou-lo1t), and there is no narrative proof. It rests on conj:mass-endomorphism-tower and on prf:topological-mass, the proof of conj:topological-mass." },
     {
       kind: "note",
