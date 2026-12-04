@@ -76,3 +76,34 @@ is short and the shortfall grows with A.
 Option C: production `mass_table_comprehensive.B_pred_MeV` now uses this Coulomb; the lattice value
 stays as `B_3d_cas_MeV`. Option B: derivation beans `qou-h1e0` (strong deficit), `qou-o16c`
 (asymmetry), `qou-r6r0` (pairing; see `qou-nvoq`), `qou-jn4w` (shell).
+
+## Isolating the strong deficit (bean `qou-h1e0`)
+
+Probe `computations/probes/strong_deficit_port_cap/` (readings preregistered in its
+`PREREGISTRATION.md` before the run). Corpus Coulomb throughout; 2548 AME2020 rows (the
+probe's row filter keeps 6 more than the production table's 2542).
+
+**Where the deficit sits.** The edge term stays at about 3.1 MeV per nucleon from A = 4 up.
+The port cap `cap_v = min(1, 3/deg)` keeps about 1.47 edge-weights per nucleon while the FCC
+cluster has up to 4.7 edges per nucleon. Per nucleon, the discarded edges explain R² 0.65 of
+the deficit (about 0.85 MeV per discarded edge), and adding the asymmetry shape brings it to 0.92.
+
+**Port count P as a labelled family (none adopted):**
+
+| P | source | mean | median | A≤16 | 17–56 | 57–150 | >150 | Pb208 B (AME 1636) |
+|---|---|---|---|---|---|---|---|---|
+| 3 | production (nTait) | 30.1 % | 31.3 % | +17 % | −21 % | −29 % | −34 % | 1084 |
+| 4 | up-tetrahedra per site, **not blind** | 6.0 % | 3.8 % | +49 % | +9.6 % | +4.4 % | +3.2 % | 1672 |
+| 6 | "6 strand ports", blind | 71.9 % | 71.6 % | +84 % | +65 % | +69 % | +76 % | 2830 |
+
+The preregistered predictions held: P = 6 overshoots, P = 4 lands near the needed bulk ratio
+(need/strong at A ≥ 40: 1.30 at P = 3, 0.97 at P = 4). Because 4 was named after the ratio was
+seen, the P = 4 result is a measurement of what the cap would have to be, not evidence for it.
+
+**What remains at P = 4 (A ≥ 16):** mean residual −0.37 MeV per nucleon, rms 0.49; the
+asymmetry coefficient is −7.2 (still about a third of a_A missing), and the light band
+overbinds by 49 %, so the cap is not the whole story below A = 16.
+
+Next derivation question: whether a port count of 4 follows from the FCC tetrahedral
+structure (each site sits in 4 up-tetrahedra and 4 down-tetrahedra) rather than the 3-edge
+colouring. That is the open part of `qou-h1e0`; the choice of P is an owner call.
