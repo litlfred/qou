@@ -19,3 +19,5 @@ Electron is the only listed word with chi_(2,1) = 0. Write-up:
 Open:
 - physical reading of the lepton-vertex relation (none tested; no measured input used);
 - extend the table to nucleon/nucleus words on more strands (H6+).
+
+2026-12-04: Four-strand table done (144 cross-slot compositions, none zero; no new cross-slot relations, scope-(a)). All 112 3-strand rows and the relations proved in Lean (ParticleSPolyTable.lean, ParticleSPolyRelations.lean incl. torus_ladder, electron_torus_composition). Electron on the (2,1) block is an involution (ElectronTwoOneInvolution.lean); weight U-2 = q^3(q^4+1)/(q^2+1)^2 is a Reading only, a different function of q from the E0 thread's U-1. PR 11281.
