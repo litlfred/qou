@@ -10,8 +10,8 @@
   "B1_free_nonzero": "20/20",
   "B2_sup_le_2m": "52/68",
   "B3_R_q1_eq_m": "68/68",
-  "max_sup_over_m": 2.079344,
-  "min_inf_over_m": 0.192507
+  "max_sup_over_m": "2.079344",
+  "min_inf_over_m": "0.192507"
  },
  "rows": [
   {
