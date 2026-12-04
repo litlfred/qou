@@ -2693,6 +2693,7 @@ import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.Core.ConcaveHermiteHadamardStagedCut
 import QOU.Core.NivenDividedPowerCore
 import QOU.Core.FourOneShapeDilogJet
+import QOU.Core.FiveTwoShapeDilogJet
 import QOU.Transcendental.BraidKnotOctonion.SchwarzChristoffelVolumeSqueeze
 import QOU.Nuclear.NineStrandConditionalDischarge
 import QOU.MassTheory.TriangulationBlochClass
