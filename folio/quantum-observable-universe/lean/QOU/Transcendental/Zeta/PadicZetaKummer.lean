@@ -55,23 +55,30 @@ def natPts : Set ℤ_[p] := Set.range (Nat.cast : ℕ → ℤ_[p])
 
 lemma dense_natPts : Dense (natPts p) := PadicInt.denseRange_natCast
 
+/-- `ℕ` carrying the `p`-adic pseudometric pulled back along `ℕ → ℤ_p`: the points of
+`ℤ_p` that are named by a natural number, each carrying its name (no choice). -/
+def NatP (_p : ℕ) : Type := ℕ
+
+noncomputable instance : PseudoMetricSpace (NatP p) :=
+  PseudoMetricSpace.induced (fun n : ℕ => (n : ℤ_[p])) inferInstance
+
+/-- The inclusion `ℕ → ℤ_p`, on the named points. -/
+noncomputable def natEmb : NatP p → ℤ_[p] := fun n : ℕ => (n : ℤ_[p])
+
 /-- The Kummer values as a function on `ℕ ⊆ ℤ_p`. -/
-noncomputable def onNat (x : natPts p) : ℚ_[p] :=
-  (zetaReg p (weight p i (Classical.choose x.2)) : ℚ_[p])
+noncomputable def onNat (n : NatP p) : ℚ_[p] :=
+  (zetaReg p (weight p i (show ℕ from n)) : ℚ_[p])
 
 variable {p i}
 
-lemma onNat_eq (x : natPts p) (n : ℕ) (h : (n : ℤ_[p]) = x.1) :
-    onNat p i x = (zetaReg p (weight p i n) : ℚ_[p]) := by
-  have hc := Classical.choose_spec x.2
-  have : Classical.choose x.2 = n := Nat.cast_injective (R := ℤ_[p]) (hc.trans h.symm)
-  simp only [onNat, this]
+lemma onNat_eq (n : ℕ) : onNat p i (show NatP p from n) = (zetaReg p (weight p i n) : ℚ_[p]) :=
+  rfl
 
-lemma uniformInducing_val : IsUniformInducing (Subtype.val : natPts p → ℤ_[p]) :=
-  isUniformEmbedding_subtype_val.isUniformInducing
+lemma uniformInducing_val : IsUniformInducing (natEmb p) :=
+  isUniformInducing_iff_uniformSpace.2 rfl
 
-lemma denseRange_val : DenseRange (Subtype.val : natPts p → ℤ_[p]) :=
-  (dense_natPts p).denseRange_val
+lemma denseRange_val : DenseRange (natEmb p) :=
+  PadicInt.denseRange_natCast
 
 /-- **Kummer = uniform continuity.** -/
 theorem uniformContinuous_onNat (hi : Admissible p i) : UniformContinuous (onNat p i) := by
@@ -80,9 +87,14 @@ theorem uniformContinuous_onNat (hi : Admissible p i) : UniformContinuous (onNat
   have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.out.one_lt
   obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one hε (inv_lt_one_of_one_lt₀ hp1)
   refine ⟨(p : ℝ) ^ (-(m : ℤ)), zpow_pos (by linarith) _, ?_⟩
-  rintro ⟨a, n, rfl⟩ ⟨b, n', rfl⟩ hab
-  rw [onNat_eq _ n rfl, onNat_eq _ n' rfl, dist_eq_norm, ← Rat.cast_sub, Padic.eq_padicNorm]
-  rw [Subtype.dist_eq, dist_eq_norm] at hab
+  intro n n' hab
+  change dist ((show ℕ from n : ℕ) : ℤ_[p]) ((show ℕ from n' : ℕ) : ℤ_[p]) < _ at hab
+  change dist (zetaReg p (weight p i (show ℕ from n)) : ℚ_[p])
+    (zetaReg p (weight p i (show ℕ from n')) : ℚ_[p]) < ε
+  generalize (show ℕ from n) = n at hab ⊢
+  generalize (show ℕ from n') = n' at hab ⊢
+  rw [dist_eq_norm, ← Rat.cast_sub, Padic.eq_padicNorm]
+  rw [dist_eq_norm] at hab
   have hdiv : ((p : ℤ) ^ m) ∣ ((n : ℤ) - n') := by
     rw [← PadicInt.norm_int_le_pow_iff_dvd]
     push_cast; exact hab.le
@@ -116,8 +128,7 @@ theorem continuous_padicZeta (hi : Admissible p i) : Continuous (padicZeta p i) 
 theorem padicZeta_natCast (hi : Admissible p i) (n : ℕ) :
     padicZeta p i (n : ℤ_[p]) = (zetaReg p (i + (p - 1) * n) : ℚ_[p]) := by
   have := uniformly_extend_of_ind uniformInducing_val denseRange_val (uniformContinuous_onNat hi)
-    ⟨(n : ℤ_[p]), n, rfl⟩
-  rw [onNat_eq _ n rfl] at this
+    (show NatP p from n)
   exact this
 
 /-- **Uniqueness.** `ζ_{p,i}` is the only continuous function on `ℤ_p` with these values on `ℕ`. -/
