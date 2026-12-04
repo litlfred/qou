@@ -15,4 +15,4 @@ Owner, 2026-12-04 15:52Z (msg cmsg_01CLiYvjTLE97k3bqmy2GDQM9hnUueyp8VBtbJWs9miYp
 
 Count history: 27 (Dec 3) → 23 (Dec 4, owner card "All three": N27 from N28, N10 into N9, N6/N7 into N5; PR #11326).
 
-One epic per group: qou-nt01 Orientation (N29), qou-nt02 Neutral words (N1–N3), qou-nt03 Lepton words (N5, N8), qou-nt04 Quark and hadron words (N4, N9, N11, N26), qou-nt05 States and electroweak (N12, N13, N15), qou-nt06 Mass tower (N16–N21, N23–N25), qou-nt07 Gravity (N28).
+One epic per group: qou-nt01 Orientation (N29), qou-nt02 Neutral words (N1–N3), qou-nt03 Lepton words (N5, N8), qou-nt04 Quark and hadron words (N4, N9, N11, N26), qou-nt05 States and electroweak (N12, N13, N15), qou-nt06 Mass tower (N16–N21, N23–N25), qou-nt07 Gravity (N28; research child qou-nt09 Clifford route).
