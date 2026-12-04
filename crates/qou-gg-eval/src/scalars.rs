@@ -18,17 +18,45 @@ pub const MIN_PREC_BITS: u32 = 266;
 /// Default output decimal digits (`80` significant digits).
 pub const DEFAULT_OUT_DPS: usize = 80;
 
-/// CODATA 2022 proton-to-electron mass ratio (`qou_substrate/data/allascii.txt`).
-pub const CODATA_2022_MP_OVER_ME: &str = "1836.152673426";
+/// CODATA proton-to-electron mass ratio, default edition (CAL-2 proxy).
+///
+/// From [`qou_constants::codata::MP_OVER_ME`], generated from the KG entry
+/// [`library/codata-2022/values.json`](https://github.com/litlfred/qou/blob/main/library/codata-2022/values.json).
+///
+/// data-ref: qou.library.codata-2022.proton-electron-mass-ratio
+/// cite: codata2022
+pub const CODATA_2022_MP_OVER_ME: &str = qou_constants::codata::MP_OVER_ME.value;
 
-/// CODATA 2022 electron mass in MeV (`qou_substrate.constants.M_E_MEV`).
-pub const CODATA_2022_ME_MEV: &str = "0.51099895069";
+/// CODATA electron mass in MeV, default edition (CAL-1).
+///
+/// From [`qou_constants::codata::M_E_MEV`], generated from the KG entry
+/// [`library/codata-2022/values.json`](https://github.com/litlfred/qou/blob/main/library/codata-2022/values.json).
+///
+/// data-ref: qou.library.codata-2022.electron-mass-energy-equivalent-in-mev
+/// cite: codata2022
+pub const CODATA_2022_ME_MEV: &str = qou_constants::codata::M_E_MEV.value;
 
-/// AME2020 nuclear total binding energies `B(Z, N)` in MeV (comparison boundary ONLY).
-pub const AME2020_B_2H_MEV: &str = "2.224566";
-pub const AME2020_B_3H_MEV: &str = "8.481796";
-pub const AME2020_B_3HE_MEV: &str = "7.718041";
-pub const AME2020_B_4HE_MEV: &str = "28.295673";
+/// AME2020 total binding energy B(²H) in MeV (comparison boundary ONLY), with its
+/// uncertainty in [`qou_constants::ame2020::B_2H_MEV`].
+///
+/// data-ref: qou.library.ame-2020.h-2
+/// cite: ame2020
+pub const AME2020_B_2H_MEV: &str = qou_constants::ame2020::B_2H_MEV.value;
+/// AME2020 total binding energy B(³H) in MeV (comparison boundary ONLY).
+///
+/// data-ref: qou.library.ame-2020.h-3
+/// cite: ame2020
+pub const AME2020_B_3H_MEV: &str = qou_constants::ame2020::B_3H_MEV.value;
+/// AME2020 total binding energy B(³He) in MeV (comparison boundary ONLY).
+///
+/// data-ref: qou.library.ame-2020.he-3
+/// cite: ame2020
+pub const AME2020_B_3HE_MEV: &str = qou_constants::ame2020::B_3HE_MEV.value;
+/// AME2020 total binding energy B(⁴He) in MeV (comparison boundary ONLY).
+///
+/// data-ref: qou.library.ame-2020.he-4
+/// cite: ame2020
+pub const AME2020_B_4HE_MEV: &str = qou_constants::ame2020::B_4HE_MEV.value;
 
 /// Parse an exact decimal literal into a `rug::Float` of precision `prec`.
 pub fn parse_dec(prec: u32, s: &str) -> Float {
