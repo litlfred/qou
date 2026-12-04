@@ -426,8 +426,8 @@ theorem dyadicToddInt_eq_dyadicCayleyKummer_bernoulli' (n : ℕ) :
           dyadicCayleyKummerTodd, Algebra.algebraMap_self, RingHom.id_apply]
         have hpow : (4 : ℚ) ^ r = (2 : ℚ) ^ r * (2 : ℚ) ^ r := by rw [← mul_pow]; norm_num
         rw [hpow]
-        have hc : (r ! : ℚ) * (bernoulli' r / (r ! : ℚ)) = bernoulli' r := mul_div_cancel₀ _ hrf
-        linear_combination ((2 : ℚ) ^ r * (2 : ℚ) ^ r - (2 : ℚ) ^ r) * hc
+        linear_combination
+          ((2 : ℚ) ^ r * (2 : ℚ) ^ r - (2 : ℚ) ^ r) * mul_div_cancel₀ (bernoulli' r) hrf
       have hmul := congrArg (fun f : PowerSeries ℚ => ((m + 1)! : ℚ) * coeff (m + 1) f)
         dyadicToddDiff_mul_one_add_exp_neg_two
       dsimp only at hmul
