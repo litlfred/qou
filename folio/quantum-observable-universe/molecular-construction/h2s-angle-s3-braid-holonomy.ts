@@ -77,6 +77,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **EMPIRICAL-IN-STATEMENT; NOT-A-CONJECTURE (fit); VACUOUS-LEAN.** States an observed angle (+2.1°). The concrete law θ(n) = 90° + (1/√5)(arccos(−⅓) − 90°)/(n−1)² is a two-point fit (92.18°, 90.97°, 90.54°; the third misses). Lean equates two free reals. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
+    {
       kind: "note",
       date: "2026-11-24",
       body: "Formalisation audit (`qou-x60n`, `qou-z9ws`): `2026-08-31-h2s-and-the-inert-radius-gate.lean` verifies `H2SAngleS3HolonomyConjecture` is refutable (`h2s_refutable`) while noting `d : H2SChiralData` is supplied abstractly by the caller.",

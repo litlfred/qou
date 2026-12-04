@@ -34,6 +34,11 @@ export default conjecture({
     status: "experimental",
   },
   authorNotes: [
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **VACUOUS-LEAN; FALSE (premise).** `QBetaCKClosedForms` only says \"there are functions equal to these formulas\", inhabited by `defaultQBetaCKClosedForms`. The audit of 2026-06-16 (docs/audits/2026-06-16-hoefsmit-stage-b-attempt-verdict.md) found that exact operator-level c_4…c_8 as constants do not exist (u-reversion singular at q = 1), so the objects the closed forms are about are not defined. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): We formalize these coefficients as conjectures. This permits downstream claims to use the conditional-class exception, as implemented in [$\\mathfrak{Q}_\\beta$ categorical-derivation precision ladder](#prop:q-beta-categorical-precision-ladder) via the Lean class `QBetaPrecisionLadderCoefficients`." },
     {
       kind: "status",
