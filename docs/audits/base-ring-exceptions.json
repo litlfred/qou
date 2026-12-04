@@ -201,6 +201,17 @@
    "field-tactic": 1,
    "pr": "#11409",
    "reason": "the bar-parity family s^k·(s − s⁻¹) is quantified over every s > 1 with s⁻¹ and integer powers, so every element above 1 must be invertible"
+  },
+  "QOU/Observations/ConnectorStokesJacobian.lean": {
+   "field-class": 11,
+   "field-tactic": 3,
+   "pr": "#11556",
+   "reason": "The 1/12 Taylor squeeze (taylor4, key_identity_alg, stokesNumerator, stokesJacobian_sub_hbar_bounds_alg) is an ordered-field inequality with rational numerals down to 1/1152, instantiated only at ℝ in QOU/Transcendental; hbarQAlg, the cancellation and the Â² identity are already over a CommRing."
+  },
+  "QOU/Observations/RydbergContentLadder.lean": {
+   "field-class": 1,
+   "pr": "#11552",
+   "reason": "Upstream-bound on SeminormalRep: murphyProd_twoRow_pauli evaluates HeckeTemperleyLieb.SeminormalRep.seminormalRep, which is defined over a field; every other theorem in the file is over a (strictly ordered) CommRing."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
