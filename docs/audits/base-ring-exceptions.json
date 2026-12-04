@@ -37,18 +37,18 @@
   "QOU/MassTheory/RacahSchultenGordonProof.lean": {
    "field-class": 5,
    "field-tactic": 2,
-   "pr": "#TBD",
+   "pr": "#11537",
    "reason": "the unconditional ring statement is RacahSchultenGordonRing.qSchultenGordon_ring (every unit q of every commutative ring, no hypotheses), obtained by universal transfer from LaurentPolynomial Z through its fraction field; this file is the field engine that only checks the q-Zeilberger certificate (division by [n] and q-q^-1), used once at the generic point"
   },
   "QOU/MassTheory/RacahSchultenGordonHalf.lean": {
    "field-class": 2,
    "field-tactic": 30,
-   "pr": "#TBD",
+   "pr": "#11537",
    "reason": "the unconditional ring statement is RacahSchultenGordonRing.qSchultenGordon_ring (every unit q of every commutative ring, no hypotheses), obtained by universal transfer from LaurentPolynomial Z through its fraction field; this file is the half-step part of the field engine that only checks the q-Zeilberger certificate by field_simp, used once at the generic point"
   },
   "QOU/MassTheory/RacahSchultenGordonBoundary.lean": {
    "field-class": 2,
-   "pr": "#TBD",
+   "pr": "#11537",
    "reason": "the unconditional ring statement is RacahSchultenGordonRing.qSchultenGordon_ring (every unit q of every commutative ring, no hypotheses), obtained by universal transfer from LaurentPolynomial Z through its fraction field; this file closes the field engine at the boundary rows; the field statement qSchultenGordon_holds is the input the transfer evaluates at the generic point"
   }
  },
