@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:borel-zagier-qou-volumes",
   title:
     "Rational linear independence of QOU hyperbolic volumes (Borel--Zagier)",
-  lean: { ref: "qou:QOU.MassTheory.BorelZagierQouVolumes", validation: "stub" },
+  lean: { ref: "qou:QOU.Transcendental.Volumes.QOUVolumesLinIndep", validation: "stub" },
   tags: [
     "tier:famous",
     "borel-regulator",
@@ -17,6 +17,11 @@ export default conjecture({
   uses: ["conj:single-volume-irrationality"],
   cites: ["borel1986", "borel1974"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-04",
+      body: "Lean carrier re-pointed 2026-12-04 (conjecture audit chunk C follow-up): `lean.ref` was `QOU.MassTheory.BorelZagierQouVolumes`, a class over free real fields that √2-type numbers inhabit. The other carrier with this label, `QOU.Archimedean.SingleVolumeIrrational` / `BorelZagierQOU` in `HyperbolicVolumeTranscendence.lean`, uses decimal literals for Vol(4₁) and Vol(5₂); decimals are rational, so neither class can hold (`QOU.Audit.ChunkC.not_singleVolumeIrrational`, `not_borelZagierQOU`). It is now `QOU.Transcendental.Volumes.QOUVolumesLinIndep` in `QOU/Transcendental/MassTheory/VolumeIrrationalityStatements.lean`, stated for the explicit numbers 2·Cl₂(π/3), 3·D(z) with z the upper-half-plane root of z³ − z² + 1, and 8G (G Catalan's constant).",
+    },
     {
       kind: "caveat",
       date: "2026-11-28",
