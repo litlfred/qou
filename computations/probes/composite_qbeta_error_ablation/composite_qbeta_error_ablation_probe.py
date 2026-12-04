@@ -20,11 +20,15 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import sys
+
 import mpmath as mp
 
 mp.mp.dps = 50
 REPO = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).with_name("composite-qbeta-error-ablation.witness.json")
+sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 
 def M(x) -> mp.mpf:
@@ -274,8 +278,10 @@ def main() -> int:
     worst = sorted(trans, key=lambda t: -abs(qn_qou - qn_exp + t["dB_beta_gap"]) / t["Q"])[:10]
     out["worst_beta_gap"] = [{"Z": t["Z"], "N": t["N"], "A": t["A"], "Q_AME": nstr(t["Q"], 5),
                               "Q_pred": nstr(qn_qou + t["dB_beta_gap"] + t["Qb"] - qn_exp, 5)} for t in worst]
-    OUT.write_text(json.dumps(out, indent=1) + "\n")
-    print(json.dumps(out, indent=1))
+    out = {"description": (__doc__ or "").strip(), "exploratory": True, "q0Anchor": "proton",
+           "q0AnchorReason": "reads B_pred and Q_n from witnesses computed at the proton pin", **out}
+    atomic_write_json(str(OUT), out, indent=1)
+    print("wrote", OUT, "median beta_gap", out["beta_gap"]["median_rel_err_full"], "production", out["corpus_coulomb"]["median_rel_err_full"])
     return 0
 
 

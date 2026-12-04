@@ -1,4 +1,8 @@
 {
+ "description": "Exact ablation of the composite beta-minus Q-value error (diagnostic only).\n\nQ_pred(Z,N) = Q_n^QOU + B_pred(Z+1,N-1) - B_pred(Z,N)   (Table 3.4b form)\nQ_AME(Z,N)  = Q_n^exp + B_AME(Z+1,N-1)  - B_AME(Z,N)    (atomic masses, e-binding ignored)\n\nso the error splits EXACTLY, transition by transition, into\n    dQ = dQ_n + [dB(daughter) - dB(parent)],   dB = B_pred - B_AME,\nand dB itself splits into strong and Coulomb where the witness carries E_C.\n\nMeasured values (AME2020, CODATA Q_n) enter ONLY as the comparison boundary.\nNothing here is wired, fitted, or used in a proof. No float64 arithmetic:\nall values are parsed from strings into mpmath.mpf.\nInputs: computations/mass-table-comprehensive.witness.json (B_pred, B_3d_beta,\nB_3d_cas, E_C_corpus), computations/master-atlas-80dps.witness.json (Q_n^QOU),\ncomputations/data/ame2020.json.",
+ "exploratory": true,
+ "q0Anchor": "proton",
+ "q0AnchorReason": "reads B_pred and Q_n from witnesses computed at the proton pin",
  "n_transitions": 1009,
  "Qn_qou_MeV": "0.325433928735",
  "Qn_exp_MeV": "0.78233355931",
