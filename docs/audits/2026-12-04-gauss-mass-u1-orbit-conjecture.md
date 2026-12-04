@@ -155,9 +155,9 @@ proton pin q₀. With the variant μ₁ = 1/(4π[2]_q), H = 1/(4π) exactly and 
 | main, μ₁ = 1/(8π) | [2]_q/(8π) | 0 | −0.024 ppb |
 | variant, μ₁ = 1/(4π[2]_q) | 1/(4π) | −23.1 ppb | −23.1 ppb |
 
-The variant changes one-loop H by the factor 2/[2]_q (−0.54 %). That moves 1/α by
-−3.2·10⁻⁶, about 1000 times the present gap. Under Carl's conditional-promotion rule (it must
-improve compute, or lose only slightly with errors on the same scale), the variant does not
-qualify as a Conditional. It stays a recorded conjecture. It is not derived: a q-walk diffusive
-limit would give variance rate [2]_q, but that the corpus heat kernel *is* that walk is the
-open step.
+The variant changes one-loop H by the factor 2/[2]_q (−0.54 %), which moves 1/α by
+−3.2·10⁻⁶. That is the compute impact. It is **not** used to decide status: by the owner's
+standing rule, alternatives are never chosen by their miss. The status rests on derivation
+alone. The variant is unwired because one step is unproved: that the corpus heat kernel is
+the diffusive limit of the q-walk. The walk's variance rate [2]_q is proved
+(`QWalkHeatFactor.secondMoment_eq`).
