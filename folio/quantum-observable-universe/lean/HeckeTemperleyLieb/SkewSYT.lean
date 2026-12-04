@@ -1011,7 +1011,11 @@ noncomputable def branchingFraction
     coherent Kerov / Féray–Méliot weights the fraction is exactly
     constant in k, so |f_μ^{(k)} - f_μ^{(0)}| = 0 with no C_q
     (`QOU.Archimedean.CoherentBranching.fraction_exact`,
-    `kerovFraction4_eq`, HeckeTemperleyLieb/CoherentBranchingFraction.lean). -/
+    `kerovFraction4_eq`, HeckeTemperleyLieb/CoherentBranchingFraction.lean).
+    For the Markov-trace (Ocneanu) weights this holds at **every** level and
+    every `z`, on the whole Young graph: `QOU.MassTheory.OcneanuCoherentTower`
+    (`ocneanuFraction_exact`, `ocneanuConvergenceBound`, bean `qou-alds`), so
+    for the trace weights the sharp constant is `C_q = 0`. -/
 -- Ref: [vershik-kerov1977] https://doi.org/10.1007/BF01106153 — classical
 --       Plancherel concentration / limit-shape argument being q-adapted
 -- Mathlib gap: q-Plancherel analysis (Kerov-Vershik q-analogue).
