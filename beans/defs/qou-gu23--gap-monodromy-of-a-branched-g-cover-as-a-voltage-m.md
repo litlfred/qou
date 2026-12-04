@@ -8,7 +8,7 @@ tags:
     - mathlib-gap
     - bring-foundations
 created_at: 2026-11-27T22:05:07Z
-updated_at: 2026-12-04T01:02:27Z
+updated_at: 2026-12-04T01:25:48Z
 parent: qou-6qbv
 blocking:
     - qou-yslf
@@ -36,3 +36,6 @@ Regular-map case done: S5RegularMapTorus.no_S5_regular_map_on_torus (sorry-free,
 
 
 2026-12-04 01:10Z plan for TorusHolonomyAbelian (owner card: A, prove in Lean). Statement A(s): Unbr s (every cell trivial monodromy) and total genus <= 1 => hol(s,e) commutative. Induction on |E|-c(tau), peel at a tau-moved dart in comp(e0), after restricting s to that component (restriction s_C: sigma,tau identity off C; cycle counts and components add; genus additive; hol unchanged on C). Cases: G0 -> genus0_product_one, all values 1, hol trivial. Split (a,b same M1 cycle): s1 unbranched (reverse mon_merge, mon_skip), same genus; w1 c w2^-1 in hol(s1,a) because the M-cycles of s are trivial; hol(s,a) <= hol(s1,a). Handle (same comp, different M1 cycles): s1 is G0, unbranched except the two M1 cycles A,B with c B c^-1 A = 1; genus0 list gives hol(s1) cyclic = <x>, y = x^-1; hol(s,a) <= <x, w'> with w' x w'^-1 = x, abelian. Join: one restricted component has genus 0, forcing A = B = 1, so its hol is trivial; hol(s,a) <= <hol1(a), w hol1(b) w^-1>, abelian. Keep open.
+
+
+2026-12-04: torus input PROVED in Lean (PR #11159, d41d9d728). isComm_hol_of_genusLe_one (MathlibExt/VoltageTorus.lean), TorusHolonomyAbelian instance and s5_voltage_least_genus_four_unconditional (QOU/BringsSurface/S5TorusUnconditional.lean). Sorry-free, standard axioms. Bean stays open: other Bring gaps (several-orbit maps) remain.
