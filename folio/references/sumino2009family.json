@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sumino2009family",
+  "type": "article",
+  "title": "Family gauge symmetry as an origin of Koide's mass formula and charged lepton spectrum",
+  "author": [
+    {
+      "family": "Sumino",
+      "given": "Yukinari"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "number": "0903.3640",
+  "URL": "https://arxiv.org/abs/0903.3640"
+}

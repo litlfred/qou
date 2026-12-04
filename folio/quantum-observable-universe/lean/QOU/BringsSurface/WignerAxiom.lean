@@ -7,7 +7,8 @@ import Mathlib.Algebra.Module.Submodule.Range
 The content block `def:skein-resolution-obstruction` and the theorem
 `thm:qou-obstruction-reduction` need the classical-limit obstruction space of
 the substrate (the Hochschild cohomology `HH²(𝒰_q, Ad)` of
-`def:classical-limit-obstruction`) to be **one-dimensional**, and its generator
+`def:classical-limit-obstruction`, where `Ad` is the bimodule `𝒰_q` itself,
+so the group is `HH²(𝒰_q, 𝒰_q)`; owner ruling 2026-12-04) to be **one-dimensional**, and its generator
 to have an archimedean image that integrates to the Euler characteristic of the
 base curve.  Until 2026-09-15 the corpus presented the first clause as a
 *theorem* of the QOU axioms ("observability kills `HH⁰`, Frobenius–Poincaré

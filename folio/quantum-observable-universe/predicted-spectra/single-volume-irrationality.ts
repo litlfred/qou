@@ -17,6 +17,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **KNOWN-CONJECTURE (open); VACUOUS-LEAN → formalized; error in remark.** Open: Vol(𝓑₃) = 8G, so this includes the irrationality of Catalan's constant. Old Lean took free reals (√2 inhabits it). New: `BorromeanVolumeIrrational` (↔ Irrational G, proved), `FigureEightVolumeIrrational` (↔ Irrational Cl₂(π/3)), series shown summable. The remark's \"ζ(3) equals one quarter of the regular ideal tetrahedron volume\" is false (1.01494… vs 4ζ(3) = 4.808…). Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
+    {
       kind: "note",
       date: "2026-08-08",
       body:
