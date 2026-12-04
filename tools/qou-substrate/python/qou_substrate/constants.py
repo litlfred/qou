@@ -14,6 +14,14 @@ Derivation (2026-05-28: re-pinned from m_p/m_e — the most precise anchor):
     2026-12-04, "Label as fitted; derive later"; derivation bean
     qou-694w). The factor 2 and the q⁻³ normaliser are asserted
     readings (owner card 2026-12-04, "Label pin as asserted identity").
+    FACTOR 2 (owner tap 2026-12-04 23:25Z, "Yes, as a named reading"):
+    a = 2 is a theorem plus one named reading. Theorem: Vol(M_V) =
+    2·Vol(4_1) for the mapping torus M_V of the letter V = σ₁σ₂⁻¹
+    (closure(V) ∪ braid axis = m203); algebraic half in Lean,
+    QOU/MassTheory/MappingTorusLetterVolume.lean (PR #11608). Named
+    reading: the pin's volume factor is the per-letter mapping-torus
+    volume Vol(M_V). No number changes; the q⁻³ normaliser and the
+    fitted 12 are untouched.
     m_μ/m_e is now a PREDICTION (agrees to ~9.5σ). The muon-anchor
     closed form q = 1/(1 − √(Vol/(m_μ/m_e))) is kept as q_muon_at()
     for cross-check.
