@@ -1,6 +1,7 @@
 import QOU.Transcendental.MathlibExt.Polylog.Basic
 import QOU.Transcendental.MassTheory.BlochDefectJetAssembly
 import QOU.Transcendental.MassTheory.BlochDefectCalculus
+import QOU.Transcendental.Core.GeometricSeriesLocatedCut
 import Mathlib.NumberTheory.Harmonic.Defs
 import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 
@@ -28,6 +29,8 @@ estimate.
   (`abs_tailTerm_le`, Euler's bound on `B_{2k}`), with `T_{s+1}' = −T_s` termwise
   (`hasDerivAt_tail`), and `T_0(x) = 1/(eˣ − 1) − 1/x` on `(0, 2π)` (`hasSum_tailTerm_zero`,
   from `BernoulliInvExpSeries.hasSum_bernoulli_inv_exp_sub_one`).
+* The tail is a located cut on `|x| < 2π`, by the geometric rate `|x|/2π` of the same bound
+  (`tail_convergesTo`; coev routing, route (a), owner ruling 2026-11-30).
 * The full jet `J_s = logPart + zetaPart + tail` satisfies `J_{s+1}' = −J_s` for `s ≥ 1`
   (`hasDerivAt_jet_succ_succ`) and `J_1' = −1/(eˣ − 1)` (`hasDerivAt_jet_one`).
 * `d/dx Li_{s+1}(e^{−x}) = −Li_s(e^{−x})` (`hasDerivAt_polylog_exp_neg`), and
@@ -42,7 +45,7 @@ No real constant enters except `π`, `exp`, `log`, `ζ` and Bernoulli numbers; n
 
 set_option autoImplicit false
 
-namespace QOU.Transcendental.Polylog
+namespace Polylog
 namespace BernoulliJet
 
 open Real Filter Topology Set
@@ -156,6 +159,20 @@ theorem summable_majorant (s : ℕ) {R : ℝ} (hR0 : 0 ≤ R) (hR : R < 2 * π) 
   have hg := (summable_geometric_of_lt_one hq0 hq1).mul_left (6 * (1 / (2 * π)) * R ^ s)
   convert hg using 2 with m
   rw [pow_add, pow_succ, mul_pow]; ring
+
+/-- **The tail `T_s(x)` is a located cut on `|x| < 2π`, by the geometric rate `|x|/2π`**
+(coev routing, route (a)): `|tailTerm s x m| ≤ (6/2π)|x|^s · (|x|/2π)^m`
+(`abs_tailTerm_le` with `R = |x|`). -/
+theorem tail_convergesTo (s : ℕ) {x : ℝ} (hx : |x| < 2 * π) :
+    QOU.Core.CutLimit.ConvergesTo (fun n => ∑ m ∈ Finset.range n, tailTerm s x m) (tail s x) := by
+  have hpi : 0 < π := pi_pos
+  have hr0 : 0 ≤ |x| / (2 * π) := by positivity
+  have hr1 : |x| / (2 * π) < 1 := by rw [div_lt_one (by positivity)]; exact hx
+  refine QOU.Transcendental.GeometricSeriesLocatedCut.convergesTo_tsum_of_abs_le_geometric
+    (C := 6 * (1 / (2 * π)) * |x| ^ s) hr0 hr1 fun m => ?_
+  refine (abs_tailTerm_le s m (le_refl |x|)).trans (le_of_eq ?_)
+  rw [pow_succ, pow_add, div_eq_mul_one_div |x|, mul_pow]
+  ring
 
 /-! ## Derivatives of the pieces -/
 
@@ -498,4 +515,4 @@ theorem zetaNeg_even_eq_zero {m : ℕ} (hm : Even m) (h2 : 2 ≤ m) : zetaNeg m 
   simp
 
 end BernoulliJet
-end QOU.Transcendental.Polylog
+end Polylog
