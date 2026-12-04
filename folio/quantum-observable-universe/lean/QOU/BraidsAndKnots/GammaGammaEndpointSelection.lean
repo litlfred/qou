@@ -852,23 +852,29 @@ def hopfStabilisedPos : BraidWord3 := [⟨false, true⟩, ⟨false, true⟩, ⟨
 /-- Markov-stabilised negative Hopf meson `σ₀⁻²σ₁ ∈ B₃`. -/
 def hopfStabilisedNeg : BraidWord3 := [⟨false, false⟩, ⟨false, false⟩, ⟨true, true⟩]
 
-theorem stdMat_electronWord {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
+theorem stdMat_electronWord {K : Type*} [CommRing K] {q : K} (hq0 : IsUnit q) :
     stdMat q electronWord = !![0, -1; -1, 0] := by
   simp only [stdMat, electronWord, crossingMat, List.map_cons, List.map_nil, List.prod_cons,
     List.prod_nil, mul_one, s0, s1, Matrix.mul_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [hq0]
+  have e := Ring.mul_inverse_cancel _ hq0
+  ext i j; fin_cases i <;> fin_cases j <;> simp
+  all_goals first | ring1 | grind
 
-theorem stdMat_positronWord {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
+theorem stdMat_positronWord {K : Type*} [CommRing K] {q : K} (hq0 : IsUnit q) :
     stdMat q positronWord = !![0, -1; -1, 0] := by
   simp only [stdMat, positronWord, crossingMat, List.map_cons, List.map_nil, List.prod_cons,
     List.prod_nil, mul_one, s0inv_eq, s1inv_eq, Matrix.mul_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [hq0]
+  have e := Ring.mul_inverse_cancel _ hq0
+  ext i j; fin_cases i <;> fin_cases j <;> simp
+  all_goals first | ring1 | grind
 
-theorem stdMat_fullTwistWord {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
+theorem stdMat_fullTwistWord {K : Type*} [CommRing K] {q : K} (hq0 : IsUnit q) :
     stdMat q fullTwistWord = 1 := by
   simp only [stdMat, fullTwistWord, crossingMat, List.map_cons, List.map_nil, List.prod_cons,
     List.prod_nil, mul_one, s0, s1, Matrix.mul_fin_two, Matrix.one_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [hq0]
+  have e := Ring.mul_inverse_cancel _ hq0
+  ext i j; fin_cases i <;> fin_cases j <;> simp
+  all_goals first | ring1 | grind
 
 /-- **Twist invariance of confinement**: prepending `Δ₃²` leaves `Reading3Confined` unchanged
 for every `q > 0` and every weight `y`. -/
@@ -893,7 +899,7 @@ theorem reading3Confined_fullTwist_append_iff
     exact mul_nonneg_iff_of_pos_left p6
   | std =>
     have hst : (h3Chars q).char (fullTwistWord ++ w) .std = (h3Chars q).char w .std := by
-      simp [h3Chars, stdMat_append, stdMat_fullTwistWord hq_pos.ne']
+      simp [h3Chars, stdMat_append, stdMat_fullTwistWord (isUnit_iff_ne_zero.mpr hq_pos.ne')]
     rw [hst]
   | sgn =>
     have hsg : (h3Chars q).char (fullTwistWord ++ w) .sgn =
@@ -907,19 +913,25 @@ theorem reading3Confined_fullTwist_append_iff
     exact mul_nonneg_iff_of_pos_left pi6
 
 /-- The superseded `T(2,5)` word `(σ₀σ₁)²σ₁σ₀` has the exact block characters of `Δ₃²·V`. -/
-theorem oldT25MesonWord_chars_eq {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) (b : H3Block) :
+theorem oldT25MesonWord_chars_eq {K : Type*} [CommRing K] {q : K} (hq0 : IsUnit q) (b : H3Block) :
     (h3Chars q).char oldT25MesonWord b = (h3Chars q).char (fullTwistWord ++ vtxWord) b := by
   cases b with
   | triv =>
-    simp [h3Chars, oldT25MesonWord, fullTwistWord, vtxWord, trivVal, hq0]
+    have e := Ring.mul_inverse_cancel _ hq0
+    simp [h3Chars, oldT25MesonWord, fullTwistWord, vtxWord, trivVal]
+    grind
   | std =>
     have hm : stdMat q oldT25MesonWord = V q := by
       simp only [stdMat, oldT25MesonWord, crossingMat, List.map_cons, List.map_nil,
         List.prod_cons, List.prod_nil, mul_one, s0, s1, V_eq, Matrix.mul_fin_two]
-      ext i j; fin_cases i <;> fin_cases j <;> (simp; try field_simp [hq0]; try ring)
+      have e := Ring.mul_inverse_cancel _ hq0
+      ext i j; fin_cases i <;> fin_cases j <;> simp
+      all_goals first | ring1 | grind
     simp [h3Chars, stdMat_append, stdMat_fullTwistWord hq0, stdMat_vtxWord, hm]
   | sgn =>
-    simp [h3Chars, oldT25MesonWord, fullTwistWord, vtxWord, sgnVal, hq0]
+    have e := Ring.mul_inverse_cancel _ hq0
+    simp [h3Chars, oldT25MesonWord, fullTwistWord, vtxWord, sgnVal]
+    grind
 
 /-- The superseded `T(2,5)` word fails `Reading3Confined` at **every** `q > 0` with `y_{(2,1)} > 0`,
 and no endpoint-confined path ends at a word sharing its block characters. -/
@@ -927,7 +939,7 @@ theorem oldT25MesonWord_not_reading3Confined
     {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {q : K} (hq_pos : 0 < q) {y : H3Block → K} (hy : 0 < y .std) :
     ¬ Reading3Confined (h3Chars q) y oldT25MesonWord := by
-  rw [reading3Confined_congr y (oldT25MesonWord_chars_eq hq_pos.ne'),
+  rw [reading3Confined_congr y (oldT25MesonWord_chars_eq (isUnit_iff_ne_zero.mpr hq_pos.ne')),
     reading3Confined_fullTwist_append_iff hq_pos]
   intro hc
   have hge := hc .std hy
@@ -944,11 +956,11 @@ theorem oldT25MesonWord_not_endpoint
 
 /-- **Universal `q`-invariant zero-character boundary for electron and positron**:
 `χ_{(2,1)}(Δ₃) = 0 = χ_{(2,1)}(Δ₃⁻¹)` over every field `K` (`q ≠ 0`). -/
-theorem electron_hook_char_zero {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
+theorem electron_hook_char_zero {K : Type*} [CommRing K] {q : K} (hq0 : IsUnit q) :
     (h3Chars q).char electronWord .std = 0 := by
   simp [h3Chars, stdMat_electronWord hq0, Matrix.trace_fin_two_of]
 
-theorem positron_hook_char_zero {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
+theorem positron_hook_char_zero {K : Type*} [CommRing K] {q : K} (hq0 : IsUnit q) :
     (h3Chars q).char positronWord .std = 0 := by
   simp [h3Chars, stdMat_positronWord hq0, Matrix.trace_fin_two_of]
 
@@ -960,7 +972,7 @@ theorem electron_onZeroBoundary_markov
     OnZeroBoundary (h3Chars q) (h3MarkovWeight q) electronWord := by
   obtain ⟨_, hstd, hsgn⟩ := h3MarkovWeight_active (isUnit_iff_ne_zero.mpr hq_pos.ne')
     (isUnit_iff_ne_zero.mpr (by positivity))
-  refine ⟨?_, ⟨.std, hstd, electron_hook_char_zero hq_pos.ne'⟩⟩
+  refine ⟨?_, ⟨.std, hstd, electron_hook_char_zero (isUnit_iff_ne_zero.mpr hq_pos.ne')⟩⟩
   intro b hb
   cases b with
   | triv =>
@@ -968,7 +980,7 @@ theorem electron_onZeroBoundary_markov
     have heq : (h3Chars q).char electronWord .triv = q ^ 3 := by
       simp [h3Chars, electronWord, trivVal]; ring
     rw [heq]; exact hp.le
-  | std => rw [electron_hook_char_zero hq_pos.ne']
+  | std => rw [electron_hook_char_zero (isUnit_iff_ne_zero.mpr hq_pos.ne')]
   | sgn => rw [hsgn] at hb; exact absurd hb (lt_irrefl 0)
 
 theorem positron_onZeroBoundary_markov
@@ -977,7 +989,7 @@ theorem positron_onZeroBoundary_markov
     OnZeroBoundary (h3Chars q) (h3MarkovWeight q) positronWord := by
   obtain ⟨_, hstd, hsgn⟩ := h3MarkovWeight_active (isUnit_iff_ne_zero.mpr hq_pos.ne')
     (isUnit_iff_ne_zero.mpr (by positivity))
-  refine ⟨?_, ⟨.std, hstd, positron_hook_char_zero hq_pos.ne'⟩⟩
+  refine ⟨?_, ⟨.std, hstd, positron_hook_char_zero (isUnit_iff_ne_zero.mpr hq_pos.ne')⟩⟩
   intro b hb
   cases b with
   | triv =>
@@ -985,7 +997,7 @@ theorem positron_onZeroBoundary_markov
     have heq : (h3Chars q).char positronWord .triv = (q⁻¹) ^ 3 := by
       simp [h3Chars, positronWord, trivVal]; ring
     rw [heq]; exact hp.le
-  | std => rw [positron_hook_char_zero hq_pos.ne']
+  | std => rw [positron_hook_char_zero (isUnit_iff_ne_zero.mpr hq_pos.ne')]
   | sgn => rw [hsgn] at hb; exact absurd hb (lt_irrefl 0)
 
 /-- Neutral electron–positron pair `Δ₃ · Δ₃⁻¹ = 1` maps to `1` on all three blocks and equals
@@ -1007,7 +1019,7 @@ theorem electron_positron_eq_two_photon_all_blocks
         sgnVal q (electronWord ++ positronWord) := by
   dsimp only
   have hstd_ep : stdMat q (electronWord ++ positronWord) = 1 := by
-    rw [stdMat_append, stdMat_electronWord hq0, stdMat_positronWord hq0,
+    rw [stdMat_append, stdMat_electronWord (isUnit_iff_ne_zero.mpr hq0), stdMat_positronWord (isUnit_iff_ne_zero.mpr hq0),
       Matrix.mul_fin_two, Matrix.one_fin_two]
     ext i j; fin_cases i <;> fin_cases j <;> simp
   have htriv_ep : trivVal q (electronWord ++ positronWord) = 1 := by
@@ -1054,17 +1066,19 @@ theorem electron_positron_eq_two_photon_all_blocks
 
 /-- Markov-stabilised positive Hopf meson `σ₀²σ₁ = σ₀·Δ₃·σ₀⁻¹` is conjugate to `Δ₃` on `(2,1)`
 and sits on the zero-character boundary at `h3MarkovWeight q` for every `q > 0`. -/
-theorem hopfStabilisedPos_conj_electron {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
+theorem hopfStabilisedPos_conj_electron {K : Type*} [CommRing K] {q : K} (hq0 : IsUnit q) :
     stdMat q hopfStabilisedPos = s0 q * stdMat q electronWord * s0inv q ∧
       (h3Chars q).char hopfStabilisedPos .std = 0 := by
   have hm : stdMat q hopfStabilisedPos = s0 q * stdMat q electronWord * s0inv q := by
     rw [stdMat_electronWord hq0]
     simp only [stdMat, hopfStabilisedPos, crossingMat, List.map_cons, List.map_nil,
       List.prod_cons, List.prod_nil, mul_one, s0, s1, s0inv_eq, Matrix.mul_fin_two]
-    ext i j; fin_cases i <;> fin_cases j <;> (simp [hq0]; try field_simp [hq0]; try ring)
+    have e := Ring.mul_inverse_cancel _ hq0
+    ext i j; fin_cases i <;> fin_cases j <;> simp
+    all_goals first | ring1 | grind
   have htr : (h3Chars q).char hopfStabilisedPos .std = 0 := by
     simp only [h3Chars]
-    rw [hm, trace_conj_inv (s0 q) (s0inv q) (stdMat q electronWord) (s0inv_mul_s0 (isUnit_iff_ne_zero.mpr hq0))]
+    rw [hm, trace_conj_inv (s0 q) (s0inv q) (stdMat q electronWord) (s0inv_mul_s0 hq0)]
     exact electron_hook_char_zero hq0
   exact ⟨hm, htr⟩
 
@@ -1074,7 +1088,7 @@ theorem hopfStabilisedPos_onZeroBoundary_markov
     OnZeroBoundary (h3Chars q) (h3MarkovWeight q) hopfStabilisedPos := by
   obtain ⟨_, hstd, hsgn⟩ := h3MarkovWeight_active (isUnit_iff_ne_zero.mpr hq_pos.ne')
     (isUnit_iff_ne_zero.mpr (by positivity))
-  have htr := (hopfStabilisedPos_conj_electron hq_pos.ne').2
+  have htr := (hopfStabilisedPos_conj_electron (isUnit_iff_ne_zero.mpr hq_pos.ne')).2
   refine ⟨?_, ⟨.std, hstd, htr⟩⟩
   intro b hb
   cases b with
@@ -1088,12 +1102,13 @@ theorem hopfStabilisedPos_onZeroBoundary_markov
 
 /-- Markov-stabilised negative Hopf meson `σ₀⁻²σ₁` has `(2,1)` character `h·(2 + h²)`, so for
 every `q > 1` it is strictly interior at `h3MarkovWeight q`. -/
-theorem hopfStabilisedNeg_hook_char {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
+theorem hopfStabilisedNeg_hook_char {K : Type*} [CommRing K] {q : K} (hq0 : IsUnit q) :
     (h3Chars q).char hopfStabilisedNeg .std = hq q * (2 + hq q ^ 2) := by
   simp only [h3Chars, stdMat, hopfStabilisedNeg, crossingMat, List.map_cons, List.map_nil,
-    List.prod_cons, List.prod_nil, mul_one, s0inv_eq, s1, hq, stepTwo, Ring.inverse_eq_inv',
+    List.prod_cons, List.prod_nil, mul_one, s0inv_eq, s1, hq, stepTwo,
     Matrix.mul_fin_two, Matrix.trace_fin_two_of]
-  field_simp [hq0]; ring
+  have e := Ring.mul_inverse_cancel _ hq0
+  grind
 
 theorem hopfStabilisedNeg_strictlyInterior_markov
     {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -1111,7 +1126,7 @@ theorem hopfStabilisedNeg_strictlyInterior_markov
       simp [h3Chars, hopfStabilisedNeg, trivVal, hq_pos.ne']
     rw [heq]; exact inv_pos.mpr hq_pos
   | std =>
-    rw [hopfStabilisedNeg_hook_char hq_pos.ne']
+    rw [hopfStabilisedNeg_hook_char (isUnit_iff_ne_zero.mpr hq_pos.ne')]
     have h2 : 0 < 2 + hq q ^ 2 := by nlinarith [sq_nonneg (hq q)]
     exact mul_pos hh_pos h2
   | sgn => rw [hsgn] at hb; exact absurd hb (lt_irrefl 0)
