@@ -2691,3 +2691,4 @@ import QOU.Transcendental.FluidDynamics.LogMeanChainRule
 -- Receiver-unit counting for the sequential-capture defect (issue #11186): same-receiver pairs
 -- and triangles number C(A,3) on the complete graph, at most A*C(d,2) at in-degree <= d.
 import QOU.MassTheory.ReceiverUnitCount
+import QOU.MassTheory.ReceiverUnitClusterBound
