@@ -35,6 +35,12 @@ open QOU.Core.LawvereCut QOU.Core.BracketCut
 open Filter Topology
 open scoped Nat
 
+/-- Over `ℝ` the divided power is `x^j / j!`. -/
+lemma dpK_real (j : ℕ) (x : ℝ) : (dpK ℝ).dpow j x = x ^ j / (j ! : ℝ) := by
+  have hf : (j ! : ℝ) ≠ 0 := by positivity
+  rw [eq_div_iff hf, mul_comm]
+  exact dpK_fact j x
+
 /-- **T2: the archimedean value lies in the divided-power cut.** If `Σ c_j x^j / j!` sums to `v`
 in `ℝ`, then `v` is contained in the located cut `dpCut` of its partial sums. -/
 theorem dpCut_contains_of_hasSum (c : ℕ → ℝ) (C x : ℝ) (hc : ∀ j, |c j| ≤ C) (n₀ : ℕ)
@@ -46,6 +52,13 @@ theorem dpCut_contains_of_hasSum (c : ℕ → ℝ) (C x : ℝ) (hc : ∀ j, |c j
     have hmap : Tendsto (fun k : ℕ => k + n₀ + 1) atTop atTop := by
       apply tendsto_atTop_atTop.2
       intro b; exact ⟨b, fun a ha => by omega⟩
+    have e : (fun k => dpPartial c x n₀ k) =
+        fun k => ∑ j ∈ Finset.range (k + n₀ + 1), c j * x ^ j / (j ! : ℝ) := by
+      funext k
+      unfold dpPartial
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [dpK_real]; ring
+    rw [e]
     exact h.comp hmap
   unfold dpCut seriesCut
   rw [contains_bracketCut_iff]
