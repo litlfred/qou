@@ -50,7 +50,9 @@ traces are `1 ± ...` values in `ℚ(√5) ∖ ℚ`: 4.236, 0.618, −0.236, −
 Every character of `S₅` is rational. So any `S₅ → G₂` sends every 5-cycle to `1`, kills `A₅`, and has
 image of order ≤ 2. (For a rational 7-dimensional character the 5-cycle spectrum must be `a` ones
 plus `b` full orbits; `s5_spectrum_on_fivecycle` records the only candidate with trace 2,
-`6 ⊕ sgn`, and it is excluded.) The sibling thread's finding fits this: in `S₅` the odd elements act
+`6 ⊕ sgn`, and it is excluded.) The sibling thread's finding fits this (PR
+[#11197](https://github.com/litlfred/qou/pull/11197), `inversion_is_even` / `squaring_is_odd` in
+`QOU/BringsSurface/BringA4ChevalleySlice.lean`): in `S₅` the odd elements act
 on a 5-cycle by `ζ ↦ ζ²`, the `√5` Galois swap, and `G₂` has no order-5 element whose spectrum is
 stable under it.
 
