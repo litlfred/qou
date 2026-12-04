@@ -97,3 +97,5 @@ Heavy α WKB at S = 1 (dex): L1 −4.1 to −5.5; L2 −1.6 to −2.0 (²¹⁰Po
 * **C3 fails:** L2 makes heavy α 1.6–2.0 dex too fast. The touching radius R(A_d) + R(⁴He) carries two skins, and the α's own skin (0.40 λ̄_π against a 1.32 λ̄_π core) is the bulk of the excess.
 
 **Reading.** The skin law is the first data-free c(A) that tracks the A = 11–39 Coulomb rows. It breaks in two places: at A ≤ 7, where the nucleus is all skin, and in the α touching geometry. Neither is fixed here. Nothing is wired. Next: take the skin from the network tower (the q^k step count of the boundary layer), not from one cell, and preregister it.
+
+*Cross-check, seen after the run:* the packing thread's greedy max-contact FCC growth (`/mnt/project-files/ilp-polytope-qtet-2026-12-04/fcc_greedy_seq.json`) gives φ = 0.128 / 0.348 / 0.366 at A = 39 / 210 / 238. That is the same slow approach, so L1 fails on either sequence. That thread also reported that a mean-coordination variant z̄/12 gives c ≈ 0.95 / 0.89 at A = 39 / 210 but misses A = 3. It was seen after the data and is not adopted. Any use of it needs its own structural preregistration.
