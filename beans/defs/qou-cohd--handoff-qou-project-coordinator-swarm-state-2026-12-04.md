@@ -135,7 +135,20 @@ Blocked on user. _(thread to update)_
 Blocked on user. _(thread to update)_
 
 ### Add Python API docs and mirror Rust updates — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuN28Zv4KzmaL4h2kXxoLfiA
-_(thread to update)_
+- **Purpose:** Python API pages (pdoc, at /en/python-api/, in the site chrome beside the left nav rail and listed on the shared API hub), the same link tags as Rust, one constants source shared with Rust (the KG tables), and a cleanup of the core Python libraries (qou-substrate, pyhecke, qou-mass, witness-schema). Issue litlfred/qou#11252. Design: /mnt/project-files/python-api-docs/design.md.
+- **Status:** PR 11254 is MERGED: 41 pages, the hub's Python table, `__all__` in all six qou-substrate modules, `__version__` 0.1.2. A scan with the Rust check's matching found no CODATA/AME value typed into Python code. Findings:
+  - Three copies of CODATA 2022 existed. The constants thread made `library/codata-2022/values.json` canonical, and `ingest-reference-datasets.py --check` checks the other copies (PR 11248).
+  - `M_N_MEV_STR` (qou_substrate/constants.py) is AME2020's neutron mass × the CODATA-2022 u (mixed editions; 939.56542179 against 939.56542048 with the 2018 u).
+- **Open PRs:** none.
+- **Branch:** claude/project-thread-f1dcbm; its PR has merged, so restart it from main before new work.
+- **Beans:** none yet; tracked on issue 11252.
+- **Waiting on the user:** a decision on the neutron-mass edition, to be asked when the constants reader is built. No value changes without it.
+- **Next steps:**
+  - PR 4b: NumPy docstrings, type hints and an `Mpf` alias; split constants.py and witness.py; merge divided_power(s); drop the float exports; remove pyhecke's import-time dependency on computations/q_parameter. No value changes; run the tests and precision gates before and after.
+  - PR 2: link tags plus a "no link" warn-only report. Waits on the Rust thread's language-neutral lean-ref-check.py.
+  - PR 3: a Python reader of library/<edition>/values.json. Waits on PR 11248.
+  - KG: API skill and process step cover Python, with the schema thread.
+- **Updated:** 2026-12-04T15:14Z
 
 ### Tie API schemas to Lean definitions — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWywUoJGsUSgEjrzv22u9no
 - **Purpose:** issue #11069, tie APIs and JSON Schemas to Lean definitions; then the Rust API site (layout, KaTeX, light/dark) and per-item source links back to the corpus.
