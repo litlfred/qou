@@ -11,7 +11,7 @@ Gravity: N27 → N28. States/electroweak and mass tower take no input from other
 
 New edge recorded: N9, N10 rest on N8, because `def:up-quark` and `def:down-quark` write the quark as the neutrino unknot localised in a colour tube ($\mathfrak u = \nu|^{\uparrow}_{\mathcal B_3,+}$).
 
-## Closure candidates (each needs an owner card; none applied)
+## Closures (owner card "All three", 2026-12-04 15:51Z: all three applied)
 
 1. **Retire N27 as derived from N28.** `prop:qou-canonical-action` already contains the summand $\int_A \mathrm{tr}_A(q\cdot R_\int)$. N28 identifies that summand with the Palatini four-form. Then "the gravity term is the Palatini four-form" (N27) is a consequence, not a separate input, and the trace-reversal $-\tfrac12$ is derived given N28 alone. The arrow in the register should reverse: N27 derived from N28.
 2. **Merge N9 and N10 into one choice.** With rank two derived from unitarity (`prop:transcription-fibre-rank-two`), the fibre $V$ has exactly two weights $T_3 = \pm\tfrac12$. The single choice "a quark is an unknot strand carrying a weight of $V$, with positive crossings" gives both flavours; up and down are the names of the two weights.
