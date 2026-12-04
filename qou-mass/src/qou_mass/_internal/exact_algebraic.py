@@ -90,6 +90,9 @@ class AlgebraicNumber:
 
     def isolating_region(self):
         """The exact isolating interval (real) or rectangle (complex), rationals."""
+        if self.root.is_Rational:
+            v = Fraction(int(self.root.p), int(self.root.q))
+            return (v, v)
         iv = self.root._get_interval()
         f = lambda v: Fraction(int(v.numerator), int(v.denominator))
         if self.is_real:
@@ -108,7 +111,8 @@ class AlgebraicNumber:
         not by a convergence heuristic.
         """
         dps = mp.dps if dps is None else dps
-        q = self.root.eval_rational(n=dps + 5)
+        r = self.root
+        q = r if r.is_Rational else r.eval_rational(n=dps + 5)
         re_, im_ = sp.re(q), sp.im(q)
         with mp.workdps(dps + 10):
             v_re = mp.mpf(int(re_.p)) / int(re_.q)
@@ -121,16 +125,18 @@ class AlgebraicNumber:
         return f"CRootOf({p}, {self.index})"
 
 
-def roots(coeffs: Coeffs) -> list[AlgebraicNumber]:
-    """Every root of the polynomial, as exact algebraic numbers (with multiplicity
-    dropped), in CRootOf order within each irreducible factor; factors ordered by
-    degree then coefficients so the result is deterministic."""
+def roots(coeffs: Coeffs, multiplicity: bool = False) -> list[AlgebraicNumber]:
+    """Every root of the polynomial, as exact algebraic numbers, in CRootOf order
+    within each irreducible factor; factors ordered by degree then coefficients so
+    the result is deterministic. A repeated root is listed once unless
+    ``multiplicity`` is set (then as often as it occurs, e.g. for Mahler measure)."""
     p = _poly(coeffs)
     out: list[AlgebraicNumber] = []
-    facs = sorted((_primitive_int(f) for f, _ in p.factor_list()[1]),
-                  key=lambda t: (len(t), t))
-    for mp_ in facs:
-        out.extend(AlgebraicNumber(mp_, k) for k in range(len(mp_) - 1))
+    facs = sorted(((_primitive_int(f), m) for f, m in p.factor_list()[1]),
+                  key=lambda t: (len(t[0]), t[0]))
+    for mp_, m in facs:
+        for k in range(len(mp_) - 1):
+            out.extend([AlgebraicNumber(mp_, k)] * (m if multiplicity else 1))
     return out
 
 
@@ -160,13 +166,15 @@ def upper_half_root(coeffs: Coeffs, which: int = 0) -> AlgebraicNumber:
     return hit[which]
 
 
-def all_roots_mp(coeffs: Coeffs, dps: int | None = None) -> list:
-    """Every root (with multiplicity dropped) as mpmath values, from exact cuts:
-    real roots ascending, then the complex roots with Im > 0 by real part, then
-    their conjugates in the same order. Drop-in for ``mp.polyroots`` on a
-    polynomial over Q (whose order is not specified)."""
-    rs = roots(coeffs)
-    re_ = sorted((r for r in rs if r.is_real), key=lambda r: r.root)
+def all_roots_mp(coeffs: Coeffs, dps: int | None = None,
+                 multiplicity: bool = False) -> list:
+    """Every root as mpmath values, from exact cuts: real roots ascending, then
+    the complex roots with Im > 0 by real part, then their conjugates in the same
+    order. Drop-in for ``mp.polyroots`` on a polynomial over Q (whose order is not
+    specified); pass ``multiplicity=True`` to keep repeated roots, as polyroots
+    does."""
+    rs = roots(coeffs, multiplicity)
+    re_ = sorted((r for r in rs if r.is_real), key=lambda r: (r.root, r.minpoly))
     up = [r for r in rs if not r.is_real and r.isolating_region()[0][1] > 0]
     up_v = sorted((r.approx(dps) for r in up), key=lambda v: (v.real, v.imag))
     return [r.approx(dps) for r in re_] + up_v + [v.conjugate() for v in up_v]
@@ -195,6 +203,8 @@ def from_expr(expr: sp.Expr, sym: sp.Symbol | None = None) -> AlgebraicNumber:
 def _same(r: sp.CRootOf, expr: sp.Expr) -> bool:
     # r and expr share the minimal polynomial; r == expr iff expr lies in r's
     # isolating region (which holds exactly one root of that polynomial).
+    if r.is_Rational:
+        return bool(sp.simplify(expr - r) == 0)
     iv = r._get_interval()
     Q = lambda v: sp.Rational(int(v.numerator), int(v.denominator))
     if r.is_real:
@@ -293,7 +303,6 @@ def _self_test() -> int:
         fails += not ok
         print(("  ok   " if ok else "  FAIL ") + label)
 
-    mp.dps = 50
     # 5_2 shape cubic: one real root in (0, 1), a conjugate pair.
     y = roots([1, -2, 3, -1])
     chk("5_2 cubic is irreducible of degree 3", all(r.minpoly == (1, -2, 3, -1) for r in y))
@@ -335,5 +344,10 @@ def _self_test() -> int:
     return 1 if fails else 0
 
 
+def _self_test_at_50() -> int:
+    with mp.workdps(50):  # the checks below are stated to 45-50 digits
+        return _self_test()
+
+
 if __name__ == "__main__":
-    raise SystemExit(_self_test())
+    raise SystemExit(_self_test_at_50())

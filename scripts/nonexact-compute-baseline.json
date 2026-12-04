@@ -2007,8 +2007,7 @@
 "precision": 1
 },
 "computations/markov_z_fibre_rank_bar_covariance_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/mass-from-q-symbolic.py": {
 "literal": 1
@@ -2235,8 +2234,7 @@
 "rootfind": 2
 },
 "computations/mp_residual_exotic_basis_pslq.py": {
-"identify": 1,
-"rootfind": 1
+"identify": 1
 },
 "computations/mpf_float_source_audit.py": {
 "precision": 1
@@ -2611,8 +2609,7 @@
 "precision": 1
 },
 "computations/probes/aomega_m3_floor_remainder_from_derived_shape_fields_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/aomega_m3_pretzel_gaussian_theta_fusion_probe.py": {
 "precision": 1
@@ -3469,9 +3466,6 @@
 },
 "computations/probes/gamma_gamma_h3_psd_selector_probe.py": {
 "precision": 1
-},
-"computations/probes/gamma_gamma_h6_interface_branching_probe.py": {
-"rootfind": 1
 },
 "computations/probes/gamma_gamma_nn_pn_selection_probe.py": {
 "precision": 1
@@ -4359,8 +4353,7 @@
 "precision": 1
 },
 "computations/probes/mu_p_projector_insertion_w_order_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/probes/multiplicity_breaks_affineness_but_not_the_pattern_probe.py": {
 "precision": 1
@@ -5070,7 +5063,7 @@
 "rootfind": 3
 },
 "computations/probes/qbeta_5two_saddle_sum_rule_and_provenance_probe.py": {
-"rootfind": 2,
+"rootfind": 1,
 "truncation": 4
 },
 "computations/probes/qbeta_5two_stokes_barodd_index_probe.py": {
@@ -5983,9 +5976,6 @@
 "computations/probes/z_resolved_b3_mirror_split_probe.py": {
 "precision": 1
 },
-"computations/probes/zgeometric_ramification_parity_probe.py": {
-"rootfind": 2
-},
 "computations/probes/zhabiro_phiq_production_crosscheck.py": {
 "precision": 1
 },
@@ -6126,8 +6116,7 @@
 "rootfind": 1
 },
 "computations/qbeta/five_two_disc_neg23_cyclotomic_asymmetry_probe.py": {
-"precision": 1,
-"rootfind": 1
+"precision": 1
 },
 "computations/qbeta/flavour_split_bar_parity_probe.py": {
 "precision": 1
@@ -7441,7 +7430,7 @@
 "literal": 3
 },
 "computations/substrate/lever1_color_sigma_geometry_probe.py": {
-"rootfind": 3
+"rootfind": 1
 },
 "computations/substrate/lever1_descartes_eq_qfamily_geometry.py": {
 "literal": 1
@@ -7480,9 +7469,6 @@
 },
 "computations/sw_period_bessel_half_falling_factorial_probe.py": {
 "precision": 1
-},
-"computations/sw_period_growth_probe.py": {
-"rootfind": 2
 },
 "computations/sw_period_lw_sl2_qbessel_probe.py": {
 "precision": 1
