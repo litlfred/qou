@@ -3633,3 +3633,11 @@ Lean `QOU/Nuclear/StrandRoutingMergeCount.lean` (Mathlib only, sorry-free): a cl
 
 ## 2026-12-04 (later) — search above the pair bound, Lean, confinement blocks
 Lean (sorry-free, Mathlib only): bond words merge evenly; k-body routings reach (k−1)/k (#11353); each vertex merges ≤ 2, orbit count = cycle-type count (#11358); confinement → complete block idempotents, trace sees only diagonal bond blocks (`ConfinementBlockDecomposition`, #11474). Search at q0 above ⌊3A/2⌋ (scope a): A = 4 lengths 6–7 (454 classes, 10 merges classically excluded), A = 5 lengths ≤ 6 (450 classes, 8 and 10 merges): **none pass** (#11454, #11491, #11603). Probe speedup ~40× (nucleon prefix built once, sparse by confinement; #11467). Open: A = 6, longer words, nucleon-adapted (q-6j) basis. Bean stays open.
+
+## 2026-12-04 — M1 sibling (PR #11613): refuted at the pin for every derived form
+
+In the production bond-count form B(A) = (A−1)·b(G), so B/A saturates at b(G) by construction. At q₀, in unit U-1,
+b(G)/(ℏ_q² m_N) with ℏ_q = 1 − 1/q₀ is: herm 0.079, centre chart E_Z 0.057, E_Z read on a common strand space 0.121.
+An identity in q that fails at one q is false, so "saturated fraction = ℏ_q²" is refuted for every derived form on file.
+The Lean dichotomy (binding is O(ℏ_q²), QOU.Mass.BindingMassRung) stands. The exact rung still has no mechanism.
+Audit docs/audits/2026-12-04-m1-centre-chart-fusion-loss.md §Summary 4.
