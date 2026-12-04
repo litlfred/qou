@@ -171,3 +171,14 @@ more edges. It has to come from the weight per bond (`b_pair`, including how muc
 tower each bond carries), from the cell terms (faces, tetrahedra, hinges), or from the premise
 itself (a bond that shares a strand pair between two neighbours). These are the three places
 left to derive; none is adopted.
+
+## Above A = 16 the deficit is one constant factor (diagnostic)
+
+`uniform_scale_diagnostic.py` asks what single factor on the strong part AME would want (a
+measurement of the target, not a fit that enters anything). Per band: A ≤ 16 wants 0.955,
+17–56 wants 1.25, 57–150 wants 1.29, and A > 150 wants 1.305. Above A = 16 the shortfall is
+therefore close to one constant factor of about 1.29 on the whole strong part, which is what a
+missing factor in the bond weight `b_pair` would look like. The light band is a separate
+problem (it is overbound and wants less). Matching 1.29 to a nearby constant would be
+numerology and is not done here; the bond weight's open piece is the Peter–Weyl shell weight
+`q^{2−k}` in `q·M₁(q⁻¹)` (2026-12-02 review P3), which has no derivation on record.
