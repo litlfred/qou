@@ -314,3 +314,29 @@ weight is 1. So `radial_unrescaled` is exactly the open point: it holds iff the 
 **not** horizontal. Compute impact of q/(4π) (probe, information only): see the table.
 Nothing wired. The cross terms q⁻¹(1 − q⁻¹) of Δ_q, which would break the factorisation, are
 not analysed here.
+
+### Dirac / Lagrangian fix horizontal vs vertical (Carl 2:55 PM)
+
+`QOU/Core/DiracHorizontalVerticalWeights.lean` (Core, sorry-free). The corpus Dirac operator
+D_∇ = q⁻¹∇ + ħ_q ι_ξ∇. With ∇ = ∇_H + ∇_V:
+
+- `dirac_split`: D_∇ = q⁻¹∇_H + ∇_V. The Reeb direction has weight exactly 1 (`convex_pair`,
+  q⁻¹ + ħ_q = 1), and every other direction has weight q⁻¹.
+- `squared_weights`: in D² (Lagrangian / Laplacian) the weights are q⁻² and 1. This matches
+  the Peter–Weyl block and the three-term expansion. In the leading symbol on orthogonal axes
+  the H–V cross term vanishes. The expansion's cross terms come from splitting ∇ against
+  ι_ξ∇ instead, and they recombine into (q⁻¹ + ħ_q)² = 1 on the Reeb part.
+- `dirac_breaks_J`: the corpus cone (`bring-cone-reeb-quaternionic-twist`) is complex, and
+  J pairs the radial direction r∂_r with ξ. D_∇ gives ξ weight 1 and r∂_r weight q⁻¹, so it
+  breaks J on the fibre line by exactly ħ_q.
+
+**Consequence.** Take the per-loop plane to be the fibre line of O(−1) over Bring's curve,
+with the angle being the Reeb circle (C-orbit) and the radius being r. Then the Dirac weights
+give (1, q⁻²), and so a₀ = q/(4π) (`PerLoopPlane.aniso_mixed`). The owner's class
+`PerLoopPlaneReeb` (radial weight 1) would need D to be J-invariant on that line, and the corpus
+D is not. So, read literally, the corpus Dirac operator **contradicts** `radial_unrescaled`
+on the fibre line, by ħ_q. Two ways out remain open (owner's call, nothing changed):
+
+1. The per-loop plane is not the fibre line. For example, both axes are Reeb-like, or the
+   radius is the heat-time scale (on a cone, r ~ √t), not a spatial axis.
+2. The flat Clause A is kept as is, and the ħ_q gap is a correction at the next order.
