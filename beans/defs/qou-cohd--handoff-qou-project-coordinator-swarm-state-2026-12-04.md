@@ -180,7 +180,14 @@ Blocked on user. _(thread to update)_
 PRs: 11106 (draft). _(thread to update)_
 
 ### Mock up q-tetrahedra visuals — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuT7XbizojwT3LGGK7QtsaNL
-_(thread to update)_
+- **Purpose:** visual mockups of the chiral q-tetrahedron (conductances 1, q, q⁻¹) and its q-barycentric subdivision, put on the home page as a simulator.
+- **Status:** done. `simulators/q_tetrahedra.html` has the fold-chain stepper, a one-tetrahedron q^k subdivision with folding words in q-powers (share qⁿ/(1+q+q²)ᵏ), flat views (side by side / unfolded net, edge coded), and curved views (hyperbolic Poincaré ball with edge 2 ln q, Conditional; q-Reeb bent edges v + ħv_ξ with ħ = 1 − c⁻¹, a reading). Merged: PR #11096 (issue #11095, rebase) and PR #11100 (issue #11099, squash on owner tap). Mockup artifacts: https://claude.ai/artifact/4qL5PdhiUEM6VyipdKKoc3 and https://claude.ai/artifact/4DTbUsLbcppip6qDs5fmhC.
+- **Open PRs:** none.
+- **Branches:** `claude/project-thread-sg6zkt` (merged; holds a merge commit, so restart it from main before reuse).
+- **Beans:** none claimed.
+- **Waiting on the user:** nothing.
+- **Next step:** link the sibling's electrical page `simulators/facet_split_net.html` (PR #11107, now merged) from the subdivision panel of `q_tetrahedra.html`.
+- **Updated:** 2026-12-04T15:14Z.
 
 ### Maintain coordinator handoff bean (this bean's keeper) — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQZyw87dp6uNh9gVenAsaBr
 Purpose: keep this bean current. Branch: none (bean is on cat/cat-harness/beans). Status 15:30Z: bean created; all 26 listed threads asked (15:25Z) to fill their own sections. E₀ ruling folded in.
