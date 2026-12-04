@@ -75,6 +75,12 @@ bean `qou-mdod`) and the Bring gaps status doc; does not redo them. The sibling 
 - A search for a paper linking Bring's curve, `W(A₄)`-Chevalley slices and `SU(2)` together found
   none. Absence in a search is not proof.
 
+**Bibliography.** New entries `brieskorn1970`, `slodowy1980`, `shcherbak1988`,
+`yang2015icosahedron`, `caradot2018` in `folio/references/` (`references.bib` regenerated); existing
+`braden-disney-hogg-2022`, `edge1978`, `fulton-harris1991`, `mckay1980graphs`, `klein1888`,
+`yang2017`. The papers are not yet ingested into `library/`: `arxiv.org` is blocked by this
+container's network policy (proxy 403), and the two books and the ICM note have no open PDF.
+
 ## Corpus (what already exists)
 
 | Object | Where | Status |
@@ -94,7 +100,10 @@ parity-as-`√5`-Galois result.
 ## Results
 
 Lean: [`QOU/BringsSurface/BringA4ChevalleySlice.lean`](../../folio/quantum-observable-universe/lean/QOU/BringsSurface/BringA4ChevalleySlice.lean).
-Verification line is in the PR.
+`lean -DautoImplicit=false -s 65536` exit 0 against the restored Mathlib cache (Mathlib-only
+imports); `#print axioms` on the main declarations gives `[propext, Classical.choice, Quot.sound]`
+(`orderFive_e4`: `[propext, Quot.sound]`). No `sorry`, no axiom, no `native_decide`. The `decide`
+proofs of R4 run over all 120 permutations.
 
 | # | Statement | Label |
 |---|---|---|

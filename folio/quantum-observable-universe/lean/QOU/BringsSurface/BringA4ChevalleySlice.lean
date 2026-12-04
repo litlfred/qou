@@ -48,7 +48,7 @@ No `sorry`, no axiom, no `native_decide`.
 
 Ref: [brieskorn1970] Brieskorn, *Singular elements of semi-simple algebraic groups*, ICM 1970;
 [slodowy1980] Slodowy, *Simple singularities and simple algebraic groups*, LNM 815;
-[braden-disney-hogg2022] arXiv:2208.13692 §2.
+[braden-disney-hogg-2022] arXiv:2208.13692 §2; [shcherbak1988] (folding `I₂(5) ⊂ A₄`, `H₄ ⊂ E₈`).
 -/
 
 set_option autoImplicit false
@@ -103,13 +103,12 @@ theorem σ₄_pow_four : σ₄ ^ 4 = 1 ∧ σ₄ ^ 2 ≠ 1 := by decide
 def x4pt (ι : R) : Fin 5 → R := ![0, 1, ι, -1, -ι]
 
 theorem orderFour_onBring (ι : R) (hι : ι ^ 2 = -1) : OnBring (x4pt ι) := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp only [powerSum, Fin.sum_univ_five, x4pt] <;> simp
-  · ring
-  · linear_combination 2 * hι
-  · ring
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [powerSum, Fin.sum_univ_five, x4pt] <;> simp <;>
+    first | done | exact hι | ring1 | linear_combination 2 * hι
 
 theorem orderFour_e4 (ι : R) (hι : ι ^ 2 = -1) : e4 (x4pt ι) = -1 := by
-  simp only [e4, x4pt]; simp; linear_combination hι
+  simp only [e4, x4pt]; simp;
+    first | done | exact hι | ring1 | linear_combination hι
 
 theorem orderFour_e5 (ι : R) : e5 (x4pt ι) = 0 := by
   simp [e5, x4pt]
@@ -117,7 +116,8 @@ theorem orderFour_e5 (ι : R) : e5 (x4pt ι) = 0 := by
 /-- Multiplying the order-4 point by `ι` permutes its coordinates by the 4-cycle `σ₄`. -/
 theorem orderFour_scale (ι : R) (hι : ι ^ 2 = -1) (i : Fin 5) :
     ι * x4pt ι i = x4pt ι (σ₄ i) := by
-  fin_cases i <;> simp [x4pt, σ₄] <;> linear_combination hι
+  fin_cases i <;> simp [x4pt, σ₄] <;>
+    first | done | exact hι | ring1 | linear_combination hι | linear_combination (-1) * hι
 
 /-! ## 3. The order-5 point `(e₄ : e₅) = (0 : 1)`, the Milnor fibre `t⁵ = 1` -/
 
@@ -155,7 +155,7 @@ theorem orderFive_e5 (ζ : R) (hζ : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0) : e5
 theorem orderFive_scale (ζ : R) (hζ : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0) (i : Fin 5) :
     ζ * x5pt ζ i = x5pt ζ (σ₅ i) := by
   have h5 := zeta_pow_five ζ hζ
-  fin_cases i <;> simp [x5pt, σ₅] <;> first | ring | linear_combination h5
+  fin_cases i <;> simp [x5pt, σ₅] <;> first | done | exact h5 | ring1 | linear_combination h5
 
 /-! ## 4. Parity acts on the pentad by squaring, not by inversion
 
@@ -164,9 +164,11 @@ The normaliser of `⟨σ₅⟩` in `S₅` acts on it through `(ℤ/5)ˣ ≅ ℤ/
 and squaring `σ₅ ↦ σ₅²` (`ζ ↦ ζ²`, the generator of `Gal(ℚ(ζ₅)/ℚ)` that moves `√5`) only by
 **odd** ones. So on the pentad the `S₅` parity is the `√5`-Galois swap, not complex conjugation. -/
 
+set_option maxRecDepth 100000 in
 theorem inversion_is_even :
     ∀ τ : Equiv.Perm (Fin 5), τ * σ₅ * τ⁻¹ = σ₅⁻¹ → Equiv.Perm.sign τ = 1 := by decide
 
+set_option maxRecDepth 100000 in
 theorem squaring_is_odd :
     ∀ τ : Equiv.Perm (Fin 5), τ * σ₅ * τ⁻¹ = σ₅ ^ 2 → Equiv.Perm.sign τ = -1 := by decide
 
