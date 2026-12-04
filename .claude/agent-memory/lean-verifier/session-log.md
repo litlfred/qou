@@ -634,3 +634,7 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
   call `lean` by path. Cache head now `7c61a1ba876` (24 parts) on `cat/folio-assistant-sci/lake-cache/qou-v4-24-0`; streamed
   with `--exclude='content/*' --exclude='folio/*'` (Mathlib-only file needs no paper oleans): fetch 1m37s, 3975 package
   oleans, disk 16→22 G. LEAN_PATH = the 8 root `.lake/packages/*/.lake/build/lib/lean`. File: exit 0, 1.8 s.
+
+## 2026-12-04 — NineStrandConditionalDischarge verify (fresh container, no elan)
+- STABLE: no elan needed for lean-direct — `curl -sSL` the GitHub release `lean-4.24.0-linux.zip`, unzip to /tmp, prepend its `bin` to PATH (~1 min). `scripts/lean-direct-cone.sh` picks it up from PATH.
+- BASELINE (re-measure): streamed restore of `cat/folio-assistant-sci/lake-cache/qou-v4-24-0` head `7c61a1ba876` (24 parts): fetch 2m20s; mathlib 3697 / QOU 3466 / UGB 35 / Fred2005 2 oleans. 24 of the target's 25-module QOU cone (all of `QOU/Nuclear/*` used) were ABSENT from that seed — newer than 2026-11-21. `lean-direct-cone.sh -B -j3` on the two direct imports: 26 modules ok in 102 s; target 33 s wall.
