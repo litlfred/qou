@@ -3,7 +3,7 @@
 **Date:** 2026-12-04 · **Issue:** #11221 · **Builds on:** #11188 (p-shell exchange sign), #11212 (stabilizer, negative).
 **Pre-registration:** [`preregistration.md`](../../computations/probes/wigner_ordering/preregistration.md), committed alone first (`5e70563b7`).
 **Probe:** [`wigner_ordering_probe.py`](../../computations/probes/wigner_ordering/wigner_ordering_probe.py) → `.out.txt`, `wigner-ordering.result.json`. mpmath 40 dps, 11 s, **10/10** checks pass.
-**Lean:** [`QOU/Nuclear/WignerContentOrdering.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/WignerContentOrdering.lean).
+**Lean:** [`QOU/Nuclear/WignerContentOrdering.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/WignerContentOrdering.lean). lean-direct exit 0 (`-DautoImplicit=false -s 65536`, restored cache); `#print axioms` on all seven theorems: `propext, Classical.choice, Quot.sound`, no `sorryAx`.
 
 ## Result
 

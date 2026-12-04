@@ -1,4 +1,5 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Field.Power
 import Mathlib.Tactic.FieldSimp
@@ -70,6 +71,7 @@ def rowW (w : ℤ → R) (r len : ℕ) : R := ∑ col ∈ range len, w ((col : �
 /-- Weight of a diagram with row lengths `f 0, f 1, …, f (k−1)`. -/
 def energy (w : ℤ → R) (f : ℕ → ℕ) (k : ℕ) : R := ∑ r ∈ range k, rowW w r (f r)
 
+omit [LinearOrder R] [IsStrictOrderedRing R] in
 theorem rowW_succ (w : ℤ → R) (r len : ℕ) :
     rowW w r (len + 1) = rowW w r len + w ((len : ℤ) - r) := by
   simp [rowW, sum_range_succ]
@@ -78,6 +80,7 @@ theorem rowW_succ (w : ℤ → R) (r len : ℕ) :
 def boxMove (f : ℕ → ℕ) (i j : ℕ) : ℕ → ℕ :=
   fun r => if r = i then f i + 1 else if r = j then f j - 1 else f r
 
+omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- Exact change of the weight under a box move. -/
 theorem energy_boxMove (w : ℤ → R) (f : ℕ → ℕ) {i j k : ℕ} (hij : i < j) (hjk : j < k)
     (hj : 1 ≤ f j) :
