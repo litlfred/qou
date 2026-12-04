@@ -2,6 +2,7 @@ import Mathlib.NumberTheory.Bernoulli
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import MathlibExt.DividedPowerHurwitzRing
 
 /-!
 # The `q`-involution gives the trivial zeros, and only those
@@ -127,6 +128,34 @@ theorem bernoulli'_one_of_bar : bernoulli' 1 = 1 / 2 := by
     bernoulli'Series, map_sub, coeff_X, if_true, pow_one, factorial_one, cast_one,
     div_one] at e
   linarith
+
+/-! ## Denominator-free form: the divided-power (Hurwitz) series
+
+`B(h) = Σ B'_n γ_n(h)` in the Hurwitz ring of divided-power series, with no factorial
+inverted: the coefficient of `γ_n = hⁿ/n!` is `B'_n` itself. The involution `h ↦ −h` acts by
+`γ_n ↦ (−1)ⁿ γ_n`, and the identity `B(−h) = B(h) − h` (`bar_bernoulli'Series`) reads
+coefficientwise `(−1)ⁿ B'_n = B'_n − [n = 1]`, which is `B(−h) = B(h) − γ₁` there. The `ℚ⟦X⟧`
+form above is kept as the comparison bridge. -/
+
+open MathlibExt.DividedPowerHurwitzRing in
+/-- `B(h) = Σ B'_n γ_n(h)` as a divided-power series over `ℚ`. -/
+def bernoulli'Hurwitz : HurwitzSeries ℚ := ⟨fun n => bernoulli' n⟩
+
+open MathlibExt.DividedPowerHurwitzRing in
+/-- **The `q`-involution, denominator-free.** In the divided-power basis,
+`B(−h) = B(h) − γ₁(h)`: the coefficient of `γ_n` on the left is `(−1)ⁿ B'_n`. -/
+theorem bar_bernoulli'Hurwitz (n : ℕ) :
+    (-1 : ℚ) ^ n * bernoulli'Hurwitz.coeff n =
+      (bernoulli'Hurwitz - HurwitzSeries.dpGamma 1).coeff n := by
+  show (-1 : ℚ) ^ n * bernoulli' n = bernoulli' n - (HurwitzSeries.dpGamma 1 : HurwitzSeries ℚ).coeff n
+  rw [HurwitzSeries.coeff_dpGamma]
+  rcases Nat.even_or_odd n with he | ho
+  · have hn : n ≠ 1 := by rintro rfl; exact Nat.not_even_one he
+    rw [he.neg_one_pow, if_neg hn]; ring
+  · rw [ho.neg_one_pow]
+    by_cases hn : n = 1
+    · subst hn; rw [if_pos rfl, bernoulli'_one_of_bar]; norm_num
+    · rw [if_neg hn, bernoulli'_odd_eq_zero_of_bar ho (by obtain ⟨k, rfl⟩ := ho; omega)]; ring
 
 /-! ## The other half needs a period -/
 
