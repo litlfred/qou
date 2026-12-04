@@ -48,6 +48,9 @@ RUSTDOC_CHROME_CSS = (
     "\n" + RUSTDOC_CHROME_MARK + "\n"
     "body.rustdoc{flex-wrap:wrap}\n"
     "body.rustdoc>.fa-page-bar{flex:0 0 100%;max-width:100%}\n"
+    # With wrapping on, <main> must not keep its content width as flex basis,
+    # or it wraps onto a row below the sidebar and the page looks empty.
+    "body.rustdoc>main{flex:1 1 0;min-width:0}\n"
     "@media (min-width:701px){body.rustdoc>.sidebar{"
     "top:calc(var(--fa-staging-offset,0px) + var(--fa-page-bar-h,0px));"
     "height:calc(100vh - var(--fa-staging-offset,0px) - var(--fa-page-bar-h,0px))}}\n"
@@ -194,12 +197,12 @@ def main() -> int:
 <code>lean-ref:</code> tag next to it or an <code>x-leanRef</code> keyword. Read from the
 <code>lean-ref-check/v1</code> report (<code>scripts/lean-ref-check.py</code>), which resolves every
 name against the Lean sources; <em>resolves</em> is that check's verdict. {len(lrows)} reference(s).</p>
-<table>
+<div class="fa-hub-table"><table>
 <thead><tr><th>Where</th><th>Role</th><th>Lean declaration</th><th>Resolves</th></tr></thead>
 <tbody>
 {chr(10).join(lrows)}
 </tbody>
-</table>"""
+</table></div>"""
 
     page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -208,26 +211,31 @@ name against the Lean sources; <em>resolves</em> is that check's verdict. {len(l
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rust API</title>
 <style>
-body {{ font-family: system-ui, sans-serif; max-width: 72rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }}
-table {{ border-collapse: collapse; width: 100%; }}
-th, td {{ border-bottom: 1px solid #ccc; padding: .4rem .6rem; text-align: left; vertical-align: top; }}
-th {{ font-weight: 600; }}
+/* The page sits in the platform's own .fa-page-main, which gives it the
+   gutter beside the rail and the light/dark colours (--fa-pl-* tokens). */
+.fa-page-main {{ max-width: 76rem; }}
+.fa-hub-table {{ overflow-x: auto; }}
+.fa-hub-table table {{ border-collapse: collapse; width: 100%; }}
+.fa-hub-table th, .fa-hub-table td {{ border-bottom: 1px solid var(--fa-pl-line, #ccc); padding: .4rem .6rem; text-align: left; vertical-align: top; }}
+.fa-hub-table th {{ font-weight: 600; }}
 </style>
 </head>
 <body>
+<main class="fa-page-main">
 <h1>Rust API</h1>
 <p>The Rust crates of this repository, as the <code>tools</code> knowledge graph registers them
 (<code>tool-defs/crates.json</code>). Every crate links to its API pages, built by
 <code>cargo doc</code> at publish, libraries and binaries alike, including the bindings the workspace builds for their own targets. {documented} of {len(crates)} crates have pages;
 a crate without pages is listed with the reason.</p>
 <p>Search across every documented crate from any crate's page.</p>
-<table>
+<div class="fa-hub-table"><table>
 <thead><tr><th>Crate</th><th>Version</th><th>Description</th><th>Default features</th><th>Pages</th><th>Source</th></tr></thead>
 <tbody>
 {chr(10).join(rows)}
 </tbody>
-</table>
+</table></div>
 {lean_html}
+</main>
 </body>
 </html>
 """
