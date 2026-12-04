@@ -159,8 +159,12 @@ theorem np_cell_U (q e e' : R) (hq : IsUnit q) (he : IsUnit e) :
 
 /-! Over a field the ring statements read as the quotient forms. -/
 
+section FieldForms
+
+variable {K : Type*} [Field K]
+
 /-- Over a field, `massE q = [4]/q³` for `q ≠ 0`. -/
-theorem massE_eq_div {K : Type*} [Field K] (q : K) (hq : q ≠ 0) :
+theorem massE_eq_div (q : K) (hq : q ≠ 0) :
     massE q = qInt4 q / q ^ 3 := by
   rw [massE_eq q (isUnit_iff_ne_zero.mpr hq) (by
       by_cases h : q ^ 2 + 1 = 0
@@ -168,13 +172,15 @@ theorem massE_eq_div {K : Type*} [Field K] (q : K) (hq : q ≠ 0) :
       · exact Or.inl (isUnit_iff_ne_zero.mpr h)), Ring.inverse_eq_inv, div_eq_mul_inv]
 
 /-- Over a field, `q·m_e' = m_e·(D[4]/[4] − 3)` in quotient form. -/
-theorem q_mul_dMassE_div {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (h4 : qInt4 q ≠ 0) :
+theorem q_mul_dMassE_div (q : K) (hq : q ≠ 0) (h4 : qInt4 q ≠ 0) :
     q * dMassE q = qInt4 q / q ^ 3 * (dqInt4 q / qInt4 q - 3) := by
   rw [q_mul_dMassE q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr h4)]
   simp only [Ring.inverse_eq_inv, div_eq_mul_inv]
 
 /-- Over a field, `U_e = 3 − D[4]/[4]`. -/
-theorem uE_eq_div {K : Type*} [Field K] (q : K) : uE q = 3 - dqInt4 q / qInt4 q := by
+theorem uE_eq_div (q : K) : uE q = 3 - dqInt4 q / qInt4 q := by
   rw [uE, Ring.inverse_eq_inv, div_eq_mul_inv]
+
+end FieldForms
 
 end QOU.Observations.ElectronRingMassReading
