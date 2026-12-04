@@ -26,7 +26,7 @@ formula and Euler's theorem.
   right side depends on `k` only modulo `φ(p^e)`, by Euler's theorem. Choosing `c` with
   `c^k ≢ 1 (mod p)`, possible exactly when `(p − 1) ∤ k`, gives the congruence.
 
-What remains of `KummerCongruence p` is the class `p ∣ k`, which needs Adams' theorem.
+The classes `p ∣ k` (and Adams' theorem) are in `MathlibExt.KummerAdams`.
 
 Reference: L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., GTM 83, Cor. 5.14;
 the Voronoi congruence is in K. Ireland and M. Rosen, *A Classical Introduction to Modern Number
@@ -37,9 +37,9 @@ Sorry-free, axiom-free.
 
 open Finset
 
-namespace QOU.Infra.KummerLevels
+namespace KummerLevels
 
-open QOU.Infra.VonStaudt QOU.Infra.Kummer
+open VonStaudt Kummer
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
@@ -366,7 +366,9 @@ theorem padicNorm_zetaReg_sub_le_pow (hp5 : 5 ≤ p) (e : ℕ) (he : 1 ≤ e) (k
       -((A / k + -(A' / k')) + (((c : ℚ) ^ (k - 1) * (W p e c k : ℚ) -
         (c : ℚ) ^ (k' - 1) * (W p e c k' : ℚ)) +
         ((c : ℚ) ^ k' - (c : ℚ) ^ k) * ((1 - (p : ℚ) ^ (k' - 1)) * bernoulli k' / k'))) := by
-    rw [hA, hA']; unfold zetaReg; field_simp; ring
+    rw [hA, hA']; unfold zetaReg
+    linear_combination (-((c : ℚ) ^ (k - 1) * (W p e c k : ℚ))) * mul_inv_cancel₀ hk0 +
+      ((c : ℚ) ^ (k' - 1) * (W p e c k' : ℚ)) * mul_inv_cancel₀ hk'0
   have hfin : padicNorm p (((c : ℚ) ^ k - 1) * (zetaReg p k - zetaReg p k')) ≤
       ((p : ℚ)⁻¹) ^ e := by
     rw [hid, padicNorm.neg]
@@ -390,11 +392,12 @@ theorem congrModPow_of_padicNorm_le (e : ℕ) {a b : ℚ}
     rw [hy, padicNorm.div, padicNorm_p_pow, div_le_one₀ (pow_pos inv_pos' e)]
     exact h
   refine ⟨y.num, y.den, not_dvd_den_of_padicNorm_le_one hyle, ?_⟩
-  rw [mul_div_assoc, show ((y.den : ℤ) : ℚ) = (y.den : ℚ) by norm_cast, Rat.num_div_den, hy]
-  field_simp
+  rw [mul_div_assoc, show ((y.den : ℤ) : ℚ) = (y.den : ℚ) by norm_cast, Rat.num_div_den, hy,
+    mul_div_cancel₀ _ hp0]
 
 /-- **`KummerCongruence p` at every level, for every prime `p`, when `p ∤ k, k'`.** The named
-Prop `KummerCongruence p` differs only by also covering the classes `p ∣ k` (Adams). -/
+Prop `KummerCongruence p` also covers the classes `p ∣ k`; see
+`KummerAdams.kummerCongruence`. -/
 theorem kummerCongruence_coprime (p : ℕ) [hp : Fact p.Prime] :
     ∀ e k k' : ℕ, 1 ≤ e → 2 ≤ k → 2 ≤ k' → Even k → Even k' → ¬ (p - 1) ∣ k → ¬ p ∣ k →
       ¬ p ∣ k' → k ≡ k' [MOD (p - 1) * p ^ (e - 1)] →
@@ -429,4 +432,4 @@ theorem kummerCongruence_coprime (p : ℕ) [hp : Fact p.Prime] :
     subst hkeq
     exact padicNorm_zetaReg_sub_le_pow hp5 e he k' t hk'2 hk'e hk'd hpk' hpk
 
-end QOU.Infra.KummerLevels
+end KummerLevels
