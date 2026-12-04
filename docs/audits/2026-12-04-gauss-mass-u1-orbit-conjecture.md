@@ -144,3 +144,20 @@ With z_D = q³/(q²+1) (`NeutrinoUnknotSweedlerLift.stab_markov_diff_and_ratio`)
   and the magnitude [2]_q matches only before Markov normalisation.
 
 Not adopted into compute or core.
+
+### Compute impact of 2 ↦ [2]_q (probe, Carl 2:28 PM)
+
+`computations/probes/heat_factor_q2/heat_factor_q2_impact.py` (output `.txt`), Form C at the
+proton pin q₀. With the variant μ₁ = 1/(4π[2]_q), H = 1/(4π) exactly and c₂ = Δ/(16π²[2]_q).
+
+| reading | H | 1/α shift vs main | [comparison only] vs CODATA |
+|---|---|---|---|
+| main, μ₁ = 1/(8π) | [2]_q/(8π) | 0 | −0.024 ppb |
+| variant, μ₁ = 1/(4π[2]_q) | 1/(4π) | −23.1 ppb | −23.1 ppb |
+
+The variant changes one-loop H by the factor 2/[2]_q (−0.54 %). That moves 1/α by
+−3.2·10⁻⁶, about 1000 times the present gap. Under Carl's conditional-promotion rule (it must
+improve compute, or lose only slightly with errors on the same scale), the variant does not
+qualify as a Conditional. It stays a recorded conjecture. It is not derived: a q-walk diffusive
+limit would give variance rate [2]_q, but that the corpus heat kernel *is* that walk is the
+open step.
