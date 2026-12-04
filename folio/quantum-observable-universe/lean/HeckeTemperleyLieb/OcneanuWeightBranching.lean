@@ -262,13 +262,14 @@ theorem card_twoRow (h : k ≤ m) : (twoRow m k h).cells.card = m + k := by
     Finset.card_image_of_injective _ (by intro a b hab; simpa using hab),
     Finset.card_range, Finset.card_range]
 
-theorem schurPrincipal_twoRow_pieri {R : Type*} [Field R] (Q : R)
-    (hgen : ∀ i : ℕ, 0 < i → Q ^ i ≠ 1) (hk : k < m) :
+theorem schurPrincipal_twoRow_pieri_ring {R : Type*} [CommRing R] (Q : R)
+    (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - Q ^ i)) (hk : k < m) :
     (1 + Q) * schurPrincipal 2 Q (twoRow m k hk.le)
       = schurPrincipal 2 Q (twoRow (m + 1) k (by omega))
         + schurPrincipal 2 Q (twoRow m (k + 1) (by omega)) := by
-  rw [schurPrincipal_twoRow Q hgen hk.le, schurPrincipal_twoRow Q hgen (by omega : k ≤ m + 1),
-    schurPrincipal_twoRow Q hgen (by omega : k + 1 ≤ m),
+  rw [schurPrincipal_twoRow_ring Q hgen hk.le,
+    schurPrincipal_twoRow_ring Q hgen (by omega : k ≤ m + 1),
+    schurPrincipal_twoRow_ring Q hgen (by omega : k + 1 ≤ m),
     show m + 1 - k + 1 = (m - k) + 2 by omega,
     show m - (k + 1) + 1 = m - k by omega]
   set d := m - k with hd
@@ -278,30 +279,70 @@ theorem schurPrincipal_twoRow_pieri {R : Type*} [Field R] (Q : R)
           rw [qBracket_pieri Q d]
     _ = Q ^ k * ∑ i ∈ range (d + 2), Q ^ i + Q ^ (k + 1) * ∑ i ∈ range d, Q ^ i := by ring
 
-theorem schurPrincipal_twoRow_pieri_diag {R : Type*} [Field R] (Q : R)
-    (hgen : ∀ i : ℕ, 0 < i → Q ^ i ≠ 1) (m : ℕ) :
+theorem schurPrincipal_twoRow_pieri_diag_ring {R : Type*} [CommRing R] (Q : R)
+    (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - Q ^ i)) (m : ℕ) :
     (1 + Q) * schurPrincipal 2 Q (twoRow m m le_rfl)
       = schurPrincipal 2 Q (twoRow (m + 1) m (by omega)) := by
-  rw [schurPrincipal_twoRow Q hgen le_rfl, schurPrincipal_twoRow Q hgen (by omega : m ≤ m + 1),
+  rw [schurPrincipal_twoRow_ring Q hgen le_rfl,
+    schurPrincipal_twoRow_ring Q hgen (by omega : m ≤ m + 1),
     show m - m + 1 = 1 by omega, show m + 1 - m + 1 = 2 by omega]
   simp [Finset.sum_range_succ]
   ring
+
+theorem schurPrincipal_twoRow_pieri {R : Type*} [Field R] (Q : R)
+    (hgen : ∀ i : ℕ, 0 < i → Q ^ i ≠ 1) (hk : k < m) :
+    (1 + Q) * schurPrincipal 2 Q (twoRow m k hk.le)
+      = schurPrincipal 2 Q (twoRow (m + 1) k (by omega))
+        + schurPrincipal 2 Q (twoRow m (k + 1) (by omega)) :=
+  schurPrincipal_twoRow_pieri_ring Q
+    (fun i hi => Ne.isUnit fun hc => hgen i hi (by linear_combination -hc)) hk
+
+theorem schurPrincipal_twoRow_pieri_diag {R : Type*} [Field R] (Q : R)
+    (hgen : ∀ i : ℕ, 0 < i → Q ^ i ≠ 1) (m : ℕ) :
+    (1 + Q) * schurPrincipal 2 Q (twoRow m m le_rfl)
+      = schurPrincipal 2 Q (twoRow (m + 1) m (by omega)) :=
+  schurPrincipal_twoRow_pieri_diag_ring Q
+    (fun i hi => Ne.isUnit fun hc => hgen i hi (by linear_combination -hc)) m
+
+/-- **Two-row branching of the convention-D Ocneanu weight, over a commutative ring**
+(owner card 2026-12-04, "Yes, unit hypotheses"). -/
+theorem ocneanuWeight_twoRow_branching_ring {R : Type*} [CommRing R] (q : R) (hq : IsUnit q)
+    (hq21 : IsUnit (q ^ 2 + 1)) (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2) ^ i)) (hk : k < m) :
+    ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow m k hk.le)
+      = ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow (m + 1) k (by omega))
+        + ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow m (k + 1) (by omega)) := by
+  rw [ocneanuWeight_conventionD_eq_schurPrincipal_ring q hq hq21,
+    ocneanuWeight_conventionD_eq_schurPrincipal_ring q hq hq21,
+    ocneanuWeight_conventionD_eq_schurPrincipal_ring q hq hq21,
+    card_twoRow, card_twoRow, card_twoRow, QOU.QInteger.inverse_pow, QOU.QInteger.inverse_pow,
+    QOU.QInteger.inverse_pow, show m + 1 + k = (m + k) + 1 by omega,
+    show m + (k + 1) = (m + k) + 1 by omega]
+  have hpieri := schurPrincipal_twoRow_pieri_ring (R := R) (q ^ 2) hgen hk
+  have hv : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq21
+  linear_combination (norm := ring1) Ring.inverse (q ^ 2 + 1) ^ (m + k + 1) * hpieri
+    - schurPrincipal 2 (q ^ 2) (twoRow m k hk.le) * Ring.inverse (q ^ 2 + 1) ^ (m + k) * hv
+
+/-- **Branching at the diagonal, over a commutative ring.** -/
+theorem ocneanuWeight_twoRow_branching_diag_ring {R : Type*} [CommRing R] (q : R) (hq : IsUnit q)
+    (hq21 : IsUnit (q ^ 2 + 1)) (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2) ^ i)) (m : ℕ) :
+    ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow m m le_rfl)
+      = ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow (m + 1) m (by omega)) := by
+  rw [ocneanuWeight_conventionD_eq_schurPrincipal_ring q hq hq21,
+    ocneanuWeight_conventionD_eq_schurPrincipal_ring q hq hq21, card_twoRow, card_twoRow,
+    QOU.QInteger.inverse_pow, QOU.QInteger.inverse_pow, show m + 1 + m = (m + m) + 1 by omega]
+  have hpieri := schurPrincipal_twoRow_pieri_diag_ring (R := R) (q ^ 2) hgen m
+  have hv : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq21
+  linear_combination (norm := ring1) Ring.inverse (q ^ 2 + 1) ^ (m + m + 1) * hpieri
+    - schurPrincipal 2 (q ^ 2) (twoRow m m le_rfl) * Ring.inverse (q ^ 2 + 1) ^ (m + m) * hv
 
 theorem ocneanuWeight_twoRow_branching {R : Type*} [Field R] (q : R) (hq : q ≠ 0)
     (hq21 : q ^ 2 + 1 ≠ 0) (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : R) ^ i ≠ 1) (hk : k < m) :
     ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m k hk.le)
       = ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow (m + 1) k (by omega))
         + ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m (k + 1) (by omega)) := by
-  rw [ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21,
-    ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21,
-    ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21,
-    card_twoRow, card_twoRow, card_twoRow]
-  have hpow : ∀ n : ℕ, ((q ^ 2 + 1 : R)) ^ n ≠ 0 := fun n => pow_ne_zero _ hq21
-  have hpieri := schurPrincipal_twoRow_pieri (R := R) (q ^ 2) hgen hk
-  rw [show m + 1 + k = (m + k) + 1 by omega, show m + (k + 1) = (m + k) + 1 by omega,
-    pow_succ]
-  field_simp
-  linear_combination ((q ^ 2 + 1 : R) ^ (m + k)) * hpieri
+  have h := ocneanuWeight_twoRow_branching_ring q (Ne.isUnit hq) (Ne.isUnit hq21)
+    (fun i hi => Ne.isUnit fun hc => hgen i hi (by linear_combination -hc)) hk
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
 
 /-- **Branching at the diagonal `k = m`.**  `twoRow m (m+1)` is not a partition, so `(1,k)` is not
 an addable corner here and only one term survives.  The third addable corner `(2,0)` again
@@ -310,12 +351,8 @@ theorem ocneanuWeight_twoRow_branching_diag {R : Type*} [Field R] (q : R) (hq : 
     (hq21 : q ^ 2 + 1 ≠ 0) (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : R) ^ i ≠ 1) (m : ℕ) :
     ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m m le_rfl)
       = ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow (m + 1) m (by omega)) := by
-  rw [ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21,
-    ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21, card_twoRow, card_twoRow]
-  have hpieri := schurPrincipal_twoRow_pieri_diag (R := R) (q ^ 2) hgen m
-  have hpow : ((q ^ 2 + 1 : R)) ^ (m + m) ≠ 0 := pow_ne_zero _ hq21
-  rw [show m + 1 + m = (m + m) + 1 by omega, pow_succ]
-  field_simp
-  linear_combination ((q ^ 2 + 1 : R) ^ (m + m)) * hpieri
+  have h := ocneanuWeight_twoRow_branching_diag_ring q (Ne.isUnit hq) (Ne.isUnit hq21)
+    (fun i hi => Ne.isUnit fun hc => hgen i hi (by linear_combination -hc)) m
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
 
 end QOU.SchurWeyl
