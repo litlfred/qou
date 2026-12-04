@@ -1,0 +1,54 @@
+{
+ "description": "Composite beta-minus Q error split (diagnostic only; prereg PREREGISTRATION.md)",
+ "q0Anchor": "proton",
+ "data": {
+  "n_transitions": 14496,
+  "dQn_MeV": "-0.456896071265",
+  "M1_median_rel_total": "11.5065",
+  "M2_median_rel_binding_only": "10.9475",
+  "M3_median_rel_neutron_only": "0.58402",
+  "M4_share_qn": "0.000270101",
+  "M4_share_dB": "0.982365",
+  "M4_share_cross": "0.017365",
+  "rms_dDB_MeV": "27.554402",
+  "by_band": {
+   "1-19": {
+    "n": 86,
+    "median_rel_total": "9.0105",
+    "median_rel_binding_only": "9.0105",
+    "rms_dDB": "39.9033",
+    "mean_dDB": "-19.215"
+   },
+   "20-59": {
+    "n": 650,
+    "median_rel_total": "10.437",
+    "median_rel_binding_only": "11.021",
+    "rms_dDB": "94.2252",
+    "mean_dDB": "-33.1809"
+   },
+   "60-149": {
+    "n": 3793,
+    "median_rel_total": "11.518",
+    "median_rel_binding_only": "10.934",
+    "rms_dDB": "22.5076",
+    "mean_dDB": "-16.2176"
+   },
+   "150-399": {
+    "n": 9926,
+    "median_rel_total": "11.594",
+    "median_rel_binding_only": "11.01",
+    "rms_dDB": "17.886",
+    "mean_dDB": "-12.8906"
+   }
+  },
+  "M5_n_with_corpus_coulomb": 14496,
+  "M6_diag_coeffs": {
+   "asym": "-12.8959",
+   "pairing": "-13.0184",
+   "coulomb": "-0.192855",
+   "const": "-17.4508"
+  },
+  "M6_rms_after_shapes_MeV": "19.9928",
+  "M6_median_rel_after_shapes_with_Qn_exp": "4.8983"
+ }
+}

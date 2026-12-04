@@ -6,6 +6,8 @@ description: >
   flat-file issue tracker, data under `.beans/`). Operational usage lives in
   todo-manager.md / session-intent.md; the generic coordinator/orchestrator
   logic is owned upstream by the folio-assistant repository.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Bean Coordination

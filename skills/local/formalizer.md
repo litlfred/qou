@@ -8,6 +8,8 @@ description: >
   subgraph placement, single-threaded `lean-overlay-env.sh` verification, and
   `scripts/lean-best-practices-lint.py --diff` pre-commit hygiene.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Lean 4 Formalizer (Narrative to Proof)
@@ -223,6 +225,12 @@ It fails when the tree adds a module outside `QOU/Transcendental/` that uses
 analysis, a factorial division before the archimedean layer (restate with
 Mathlib `DividedPowers I`, `hI.dpow`), gratuitous `ℝ` on the algebraic side, or
 a `QOU` namespace inside `MathlibExt`. Fix the source; never widen a baseline.
+For a new MathlibExt family, pick one Mathlib-style top-level namespace per
+topic (e.g. `Hypermap`, `VoltageGraph`), not a child of a sibling family:
+a child namespace sees every parent name, so `Hypermap.restr` shadowed
+`Sys.restr` when the voltage files were first renamed to `Hypermap.Voltage`
+(MathlibExt namespace drain, 2026-12-04). After a rename, grep for relative references
+such as `MathlibExt.Foo.bar` that only resolved inside the old `QOU.` prefix.
 The full table (`--all`) runs on publish; see `qou-qa-gates`.
 
 ### Pre-commit base-ring GATE (STRICT — "it compiles" is NOT the gate)

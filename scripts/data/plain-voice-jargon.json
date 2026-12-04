@@ -1,0 +1,58 @@
+{
+ "$comment": "Terms a general reader needs explained on first use. Used by scripts/plain-voice-jargon-check.py (skill plain-voice). Add a term when a reader would stop at it; a term counts as explained when a gloss follows it (parenthesis, colon, dash or 'which/that is/meaning') within the window. Waivers name a term a block may use unexplained, with the reason; they are reviewed like any content change.",
+ "terms": [
+  "non-degenerate",
+  "trace",
+  "module",
+  "commutative ring",
+  "unitarity",
+  "representation",
+  "writhe",
+  "Borromean",
+  "irreducible",
+  "character",
+  "deconfine",
+  "channel",
+  "cyclic",
+  "genus",
+  "fixed-point",
+  "fixed point",
+  "concavity",
+  "concave",
+  "convexity",
+  "convex",
+  "non-abelian",
+  "holonomy",
+  "plaquette",
+  "spectral measure",
+  "nuclide",
+  "nucleosynthesis",
+  "exothermic",
+  "scattering length",
+  "continuum limit",
+  "kinematic viscosity",
+  "Markov trace",
+  "diffusion",
+  "stochastic",
+  "cell complex",
+  "quantization",
+  "unital",
+  "Wedderburn",
+  "Hecke",
+  "endomorphism",
+  "functor",
+  "magic number"
+ ],
+ "waivers": {
+  "folio/quantum-observable-universe/introduction/intro-key-results.md": [
+   {
+    "term": "spectral measure",
+    "reason": "Named as one of the two modelling inputs the binding result is conditional on; the name is the caveat, and the block it belongs to explains it."
+   },
+   {
+    "term": "channel",
+    "reason": "'electrically neutral channel' says which channel in plain words."
+   }
+  ]
+ }
+}

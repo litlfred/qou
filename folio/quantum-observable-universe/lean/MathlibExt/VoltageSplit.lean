@@ -1,7 +1,7 @@
 import MathlibExt.VoltageJoin
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` — the step when the `M`-cycle splits
+# `VoltageGraph` — the step when the `M`-cycle splits
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, step (iii) stage 2e.
 
@@ -17,10 +17,10 @@ No `sorry`, no axiom, no `native_decide`.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.MathlibExt.HypermapEuler (compRel compRel_of_mem rs rt rr)
+open Equiv VoltageLift CombinatorialMapQuotient
+open Hypermap (compRel compRel_of_mem rs rt rr)
 
 section Cyc
 
@@ -34,7 +34,7 @@ theorem not_sameCycle_mul_swap {p : Perm α} {a b : α} (hne : a ≠ b) (h : p.S
   have hpne : p a ≠ p b := fun h' => hne (p.injective h')
   have hpc : p.SameCycle (p a) (p b) := by
     rw [Perm.sameCycle_apply_left, Perm.sameCycle_apply_right]; exact h
-  apply QOU.MathlibExt.HypermapEuler.not_sameCycle_swap_mul_of_sameCycle hpne hpc
+  apply Hypermap.not_sameCycle_swap_mul_of_sameCycle hpne hpc
   have ha' : (swap (p a) (p b) * p) a = p b := by simp
   have hb' : (swap (p a) (p b) * p) b = p a := by simp
   have := (Perm.sameCycle_apply_left.mpr (Perm.sameCycle_apply_right.mpr hr))
@@ -284,4 +284,4 @@ theorem good_split (ha : s.τ a ≠ a) (hMab : ((s.peel a).base .M).SameCycle a 
 
 end Sys
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

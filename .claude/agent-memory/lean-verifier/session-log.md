@@ -641,3 +641,18 @@ so for a *declaration-level* retirement run it with `--no-remove` on the whole f
 (bin gets the pre-edit file), then edit. It pushes only to `cat/cat-harness/fsh-guts` via a private
 GIT_INDEX_FILE — the shared working tree/index is untouched. Bin commit this run: `e9772f65b`.
 Negative control for "class is uninstantiated": append `#synth C Unit` to a copy; expect `failed to synthesize`.
+
+- 2026-12-04 (IsospinStabilizerG5, Mathlib-only file): container had NO toolchain and NO `.lake`. GitHub release zip
+  `leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.zip` 27 s (730 MB), unzipped to `/opt/lean`, no elan needed —
+  call `lean` by path. Cache head now `7c61a1ba876` (24 parts) on `cat/folio-assistant-sci/lake-cache/qou-v4-24-0`; streamed
+  with `--exclude='content/*' --exclude='folio/*'` (Mathlib-only file needs no paper oleans): fetch 1m37s, 3975 package
+  oleans, disk 16→22 G. LEAN_PATH = the 8 root `.lake/packages/*/.lake/build/lib/lean`. File: exit 0, 1.8 s.
+
+## 2026-12-04 — NineStrandConditionalDischarge verify (fresh container, no elan)
+- STABLE: no elan needed for lean-direct — `curl -sSL` the GitHub release `lean-4.24.0-linux.zip`, unzip to /tmp, prepend its `bin` to PATH (~1 min). `scripts/lean-direct-cone.sh` picks it up from PATH.
+- BASELINE (re-measure): streamed restore of `cat/folio-assistant-sci/lake-cache/qou-v4-24-0` head `7c61a1ba876` (24 parts): fetch 2m20s; mathlib 3697 / QOU 3466 / UGB 35 / Fred2005 2 oleans. 24 of the target's 25-module QOU cone (all of `QOU/Nuclear/*` used) were ABSENT from that seed — newer than 2026-11-21. `lean-direct-cone.sh -B -j3` on the two direct imports: 26 modules ok in 102 s; target 33 s wall.
+## 2026-12-04 — fresh container at /home/user/qou, two new QOU/Nuclear files
+- **BASELINE** no zstd and apt failed; `pip install zstandard` + python `ZstdDecompressor().copy_stream` decompressed the 460 MB asset fine. Download 20 s; installed to `~/.elan/toolchains/leanprover--lean4---v4.24.0` (no elan binary, call `lean` by full path).
+- **BASELINE** throwaway fetch of `cat/folio-assistant-sci/lake-cache/qou-v4-24-0` (head 7c61a1ba876, 24 parts) 115 s; streamed extract PIPESTATUS 0 0; mathlib 3697 / QOU pkg 3466 oleans; disk 47G→41G free.
+- **STABLE** a Mathlib-only-import QOU module absent from the cache (post-Q3 layout) builds in seconds into a scratch dir put FIRST on LEAN_PATH; no cone tool needed.
+- **TRAP** `rw [lemma hd]` where the lemma's implicit `share : K → K` is fixed only by an instance arg fails as "pattern is a metavariable"; fix `(share := share)`.

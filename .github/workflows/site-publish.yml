@@ -27,10 +27,15 @@
 name: Site publish
 
 on:
-  push:
-    # main only (owner, 2026-11-15): a repository whose default branch is
-    # still `master` renames it to `main` rather than this trigger growing.
-    branches: [main]
+  # Hourly at :13, and only when main moved (owner, 2026-12-04). This replaces
+  # the push trigger: merges landed every minute or so, each queued run
+  # cancelled the one before, and the site went hours without a publish.
+  # NOTE: this differs from the canonical caller on purpose; do not let
+  # `bun run cat site-publish-caller --write` put the push trigger back.
+  # The layer QA refresh in the reusable workflow runs on a push only, so it
+  # is skipped here; compute-qa.yml refreshes QA by hand.
+  schedule:
+    - cron: "13 * * * *"
   workflow_dispatch:
     inputs:
       plan:
@@ -47,7 +52,44 @@ permissions:
   actions: read
 
 jobs:
+  # Hourly, only when main changed (owner, 2026-12-04: "republish main site,
+  # pdf once an hour (if changed)"). A scheduled run compares main's head with
+  # the head of this workflow's last run that got as far as publishing
+  # (success or failure, not cancelled) and stops here when they match.
+  # A dispatch always runs.
+  changed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.c.outputs.run }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WF: site-publish.yml
+          # Extended regex over changed paths; empty means any change counts.
+          PATHS: ""
+        run: |
+          set -euo pipefail
+          say() { echo "run=$1" >> "$GITHUB_OUTPUT"; echo "$2"; }
+          [ "$GITHUB_EVENT_NAME" = schedule ] || { say true "$GITHUB_EVENT_NAME: always runs"; exit 0; }
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WF/runs?branch=main&status=completed&per_page=50" \
+            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.conclusion == \"success\" or .conclusion == \"failure\")][0].head_sha // \"\"")
+          [ -n "$last" ] || { say true "no earlier run: publishing"; exit 0; }
+          [ "$last" != "$GITHUB_SHA" ] || { say false "main is still ${GITHUB_SHA:0:12}: nothing to republish"; exit 0; }
+          [ -n "$PATHS" ] || { say true "main moved ${last:0:12} -> ${GITHUB_SHA:0:12}"; exit 0; }
+          files=$(gh api "repos/$GITHUB_REPOSITORY/compare/$last...$GITHUB_SHA" --jq '.files[].filename' 2>/dev/null) \
+            || { say true "cannot compare ${last:0:12}...${GITHUB_SHA:0:12}: publishing"; exit 0; }
+          n=$(printf '%s\n' "$files" | grep -c . || true)
+          if [ "$n" -ge 300 ] || printf '%s\n' "$files" | grep -Eq "$PATHS"; then
+            say true "main moved ${last:0:12} -> ${GITHUB_SHA:0:12} and touched the watched paths"
+          else
+            say false "main moved, but none of $n changed file(s) is a watched path"
+          fi
+
   publish:
-    uses: litlfred/cat-harness-tools/.github/workflows/folio-site-publish.yml@beae2524734a44e05dd7f9285004425060f0683c # index.lock.json
+    needs: changed
+    if: needs.changed.outputs.run == 'true'
+    uses: litlfred/cat-harness-tools/.github/workflows/folio-site-publish.yml@700921f6b5babb4b3809d5e9f136eb73b52989f2 # index.lock.json
     with:
       plan: ${{ inputs.plan == true }}

@@ -34,11 +34,25 @@ Every recurrence and closed form in this module is backed by a `0 sorry` `[CommR
    - `ggm_wronskian_g0_exact(q_num, q_den, n_terms)` (binary-split exact `Fraction`) &
      `ggm_casoratian_coeffs_int(deg)` (exact `Z[[q]]` coefficients `[2, 0, ..., 0]`).
 
+5. **Exact divided-power and dyadic-Todd integer recurrences** (merged from
+   ``divided_powers``; `qou-ifwe`, `qou-a2ea`, `qou-vipn`):
+   - `dyadic_todd_int_table(max_n)`: `d_n = 2^n (2^n - 1) B'_n` in pure `int`
+     arithmetic, `d_0 = 0`, `d_{m+1} = [m == 0] + sum_{i=0}^m C(m+1, i) (-2)^{m-i} d_i`.
+   - `bernoulli_prime_table`, `bernoulli_minus_table`: exact `Fraction` Bernoulli numbers
+     from one final ratio per `n`.
+   - `hurwitz_moments_from_cumulants(kappa)`: exact Hurwitz moments in `Z` by binomial
+     convolution, with no `1/n!` denominators.
+   - `todd_dp_eval_mp(t, order)`: `t / (1 - exp(-t)) = sum_n B'_n t^[n]` in mpmath with no
+     small-`t` cancellation.
+
 Zero `float64` (`probe-float64-guard.py` clean).
 """
 from __future__ import annotations
 
+import math
 from fractions import Fraction
+from typing import Sequence
+
 from mpmath import mp, mpf
 
 #: Divided-power q-exponential coefficient cache `c_n = p^n / (p; p)_n`, keyed by `(mp.prec, q_inv)`.
@@ -484,3 +498,105 @@ def q_fact_poly_int(q_int: int, n_max: int) -> list[int]:
         out.append(acc)
     return out
 
+
+# ── 5. Exact divided-power and dyadic-Todd integer recurrences ──────────
+# Merged from `divided_powers.py` (#11252, PR 4b); code unchanged. Lean:
+# `MathlibExt/RingTheory/DividedPowers/ExpLog.lean` (`moment_cumulant_ode`,
+# `todd_mul_oneSubExpNeg`), `QOU/LiftingDescent/GmFormalExp.lean` (`gmExpDP`),
+# `QOU/Nuclear/ToddDilogExpansion.lean` (`dyadicToddInt`,
+# `bernoulli'_eq_dyadicToddInt_div`).
+
+def dyadic_todd_int_table(max_n: int) -> list[int]:
+    """Compute `d_n = 2^n (2^n - 1) B'_n` (`0 <= n <= max_n`) via Lean's pure-`Z` `dyadicToddInt`."""
+    if max_n < 0:
+        return []
+    d = [0] * (max_n + 1)
+    for m in range(max_n):
+        acc = 1 if m == 0 else 0
+        for i in range(m + 1):
+            di = d[i]
+            if di != 0:
+                acc += math.comb(m + 1, i) * ((-2) ** (m - i)) * di
+        d[m + 1] = acc
+    return d
+
+
+def bernoulli_prime_table(max_n: int) -> list[Fraction]:
+    """Exact `B'_0 .. B'_{max_n}` (`B'_1 = +1/2`) from `dyadic_todd_int_table` (`1` division per `n`)."""
+    if max_n < 0:
+        return []
+    d = dyadic_todd_int_table(max_n)
+    out = [Fraction(1, 1)]
+    for n in range(1, max_n + 1):
+        dn = d[n]
+        if dn == 0:
+            out.append(Fraction(0, 1))
+        else:
+            p2 = 1 << n
+            out.append(Fraction(dn, p2 * (p2 - 1)))
+    return out
+
+
+def bernoulli_minus_table(max_n: int) -> list[Fraction]:
+    """Exact classical `B_0 .. B_{max_n}` (`B_1 = -1/2`, `B_n = (-1)^n B'_n`)."""
+    bp = bernoulli_prime_table(max_n)
+    if len(bp) >= 2:
+        bp[1] = -bp[1]
+    return bp
+
+
+def hurwitz_moments_from_cumulants(kappa: Sequence[int]) -> list[int]:
+    """Exact integer Hurwitz moment-cumulant recursion (`moment_cumulant_ode`, `mu_0 = 1`).
+
+    Given divided-power cumulants `[kappa_0, kappa_1, ..., kappa_N]` (`kappa_0 = 0`), returns
+    `[mu_0, mu_1, ..., mu_N]` solving `mu_{n+1} = sum_{i=0}^n C(n, i) kappa_{i+1} mu_{n-i}` in `Z`.
+    """
+    if not kappa:
+        return []
+    n_max = len(kappa) - 1
+    mu = [0] * (n_max + 1)
+    mu[0] = 1
+    for n in range(n_max):
+        mu[n + 1] = sum(
+            math.comb(n, i) * kappa[i + 1] * mu[n - i] for i in range(n + 1)
+        )
+    return mu
+
+
+def todd_dp_eval_mp(t: "mp.mpf", order: int = 36) -> "mp.mpf":
+    """Evaluate `Todd(t) = t / (1 - exp(-t))` via divided-power basis `gamma_n(t) = t^n / n!`."""
+    bp = bernoulli_prime_table(order)
+    total = mp.mpf(0)
+    gamma_n = mp.mpf(1)  # gamma_0(t) = 1
+    for n in range(order + 1):
+        if bp[n].numerator != 0:
+            coeff = mp.mpf(bp[n].numerator) / mp.mpf(bp[n].denominator)
+            total += coeff * gamma_n
+        gamma_n = (gamma_n * t) / mp.mpf(n + 1)  # gamma_{n+1}(t) = (t / (n+1)) * gamma_n(t)
+    return total
+
+
+# The public API of this module: what `from qou_substrate.divided_power import *`
+# exports and what the API pages document. Names that start with an
+# underscore are private. tests/test_public_api.py checks this list.
+__all__ = [
+    "qi_homog_pair",
+    "colour_weight_partial_sum_exact",
+    "qi_ladder_mpf",
+    "colour_weight_ladder_mpf",
+    "colour_weight_tail_closed_mpf",
+    "phi_q_divided_power",
+    "plethystic_slot_log_exact",
+    "slot_f_commring_mpf",
+    "ggm_wronskian_g0_exact",
+    "ggm_casoratian_coeffs_int",
+    "hurwitz_mul_int",
+    "to_hurwitz_int",
+    "to_hurwitz2_int",
+    "q_fact_poly_int",
+    "dyadic_todd_int_table",
+    "bernoulli_prime_table",
+    "bernoulli_minus_table",
+    "hurwitz_moments_from_cumulants",
+    "todd_dp_eval_mp",
+]

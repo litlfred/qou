@@ -1,16 +1,22 @@
 {
   "_schema": "q0-anchor-manifest/v1",
-  "_convention": "ideal=muon (CAL-2 P_skew^\u03b2); physical=proton (m_p/m_e). q_parameter auto-selects by the running producer's stem; QOU_Q0_ANCHOR env var overrides.",
+  "_convention": "ideal=muon (CAL-2 P_skew^β); physical=proton (m_p/m_e). q_parameter auto-selects by the running producer's stem; QOU_Q0_ANCHOR env var overrides.",
   "ideal_muon": [
     "atomic_tr_m_mpfr_50dps",
     "cross_check_trM_1ppb",
     "hardcoded_q0_literal_families_audit",
-    "he4_binding_k_stage2_probe",
     "q0_anchor_consistency_audit",
     "q_pinning_50_digit",
     "qbeta_decay_sdp_extended_ck"
   ],
   "physical_proton": [
+    "dirac_point_probe",
+    "folded_yukawa_probe",
+    "kruppa_radius_probe",
+    "two_strand_range_probe",
+    "coulomb_nodeless_shape_probe",
+    "shell_coulomb_attribution_probe",
+    "square_well_probe",
     "A_operator_extract_reduced",
     "_habiro_coefficient_extract",
     "a3_branching_asymmetry_vs_required_probe",
@@ -1741,7 +1747,8 @@
     "z_resolved_b3_mirror_split_probe",
     "zero_point_channel_energy_probe",
     "zeropoint_unit_candidate_gate_probe",
-    "zeta4_complex_volume_moderator_probe"
+    "zeta4_complex_volume_moderator_probe",
+    "he4_binding_k_stage2_probe"
   ],
   "ambiguous": [
     "cal4_disguise_hunt",

@@ -24,7 +24,8 @@
     "categorical"
   ],
   "defines": [
-    "atom-knot"
+    "atom-knot",
+    "atom"
   ],
   "leanRef": "qou:QOU.BraidKnot.AtomKnot",
   "text": "atom-knot.md",

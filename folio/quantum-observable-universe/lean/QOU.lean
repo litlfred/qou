@@ -96,7 +96,7 @@ import QCalculus.QuantumDilogarithmInfinite
 import QOU.Transcendental.Information.SingleKnotPressure
 import QOU.Transcendental.QCalculus.FaddeevQuantumDilogarithm
 import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral
-import QCalculus.ModularDoubleShiftCocycle
+import QOU.Transcendental.QCalculus.ModularDoubleShiftCocycle
 import QOU.Transcendental.QCalculus.PhiBProd
 import QOU.Transcendental.MathlibExt.PolylogarithmReal
 import MathlibExt.YekutieliIntegration
@@ -110,10 +110,10 @@ import CompactQuantumMetrics.SDPRealUniqueness
 import QOU.Transcendental.QCalculus.ComplexDilogarithm
 import QOU.Transcendental.QCalculus.ComplexDilogarithmSlit
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
-import QCalculus.ComplexDilogarithmUnique
+import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique
 import QOU.Transcendental.QCalculus.ComplexDilogarithmLanden
-import MathlibExt.AlternatingZetaTwo
-import QCalculus.ComplexDilogarithmBoundary
+import QOU.Transcendental.MathlibExt.AlternatingZetaTwo
+import QOU.Transcendental.QCalculus.ComplexDilogarithmBoundary
 import QOU.Transcendental.QCalculus.ComplexDilogarithmOnCut
 import QOU.Transcendental.QCalculus.ComplexDilogarithmInversion
 import QOU.Transcendental.QCalculus.ComplexRogersDilog
@@ -141,6 +141,7 @@ import QOU.Observations.LeptonChargeClassTrace
 import QOU.Observations.LeptonWordsCatMap
 import QOU.Observations.LeptonMassAtI
 import QOU.Observations.LeptonColouredBurau
+import QOU.Observations.LeptonTwoColourTorus
 import QOU.Observations.ColouredLadderTwist
 import QOU.Observations.VolumeOrderRule
 import QOU.Transcendental.MassTheory.KnotConvolutionVolume
@@ -361,7 +362,7 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Reindex
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
 import QOU.Transcendental.BraidsAndKnots.Flat2D
-import QOU.BraidsAndKnots.FuchsianConvergence
+import QOU.Transcendental.BraidsAndKnots.FuchsianConvergence
 import QOU.BraidsAndKnots.FuchsianFormal
 import QOU.Transcendental.BraidsAndKnots.FuchsianParam
 import QOU.Transcendental.BraidsAndKnots.GLnKZ
@@ -433,7 +434,7 @@ import QOU.Transcendental.BraidKnotOctonion.PLIsotopy
 import QOU.Transcendental.BraidKnotOctonion.PLPolyPush
 import QOU.Transcendental.BraidKnotOctonion.PLPrismPush
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaPoly
-import BraidKnotOctonion.PLGenericSlide
+import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide
 import QOU.Transcendental.BraidKnotOctonion.PLRegularProjection
 import QOU.Transcendental.BraidKnotOctonion.PLHomeo
 import QOU.Transcendental.BraidKnotOctonion.PLAlexander
@@ -920,7 +921,7 @@ import QOU.LiftingDescent.LiftingDescentRoot
 import QOU.LiftingDescent.HomologicalCondensation
 import QOU.LiftingDescent.BBStratification
 import QOU.BringsSurface.MotivesArchimedean
-import QOU.MassTheory.MassEndomorphism
+import QOU.Transcendental.MassTheory.MassEndomorphism
 import MathlibExt.PhiQPiece
 import QOU.Transcendental.BraidKnotOctonion.Kashaev
 import QOU.BraidsAndKnots.PhiQJSJ
@@ -1071,7 +1072,7 @@ import QOU.Nuclear.ToddDilogExpansion
 import QOU.Nuclear.BarEvenJet
 import QOU.Transcendental.Nuclear.BarEvenJetArchimedean
 import QOU.Transcendental.QCalculus.FaddeevCompactCurve
-import QOU.MassTheory.IdealTetVolumeRigidity
+import QOU.Transcendental.MassTheory.IdealTetVolumeRigidity
 -- The Li₂-continuation / scalar-IFT chain this lane rests on is wired at the
 -- top of this file (with the other MathlibExt imports), not here — it is
 -- general analytic infrastructure, not 5₂ content.
@@ -1142,6 +1143,7 @@ import QOU.Nuclear.StokesIndexCount52
 import QOU.Nuclear.TetIndexDegree
 import QOU.Nuclear.TetIndexTriality
 import QOU.Nuclear.TetBlockFactorisation
+import QOU.Nuclear.FiveTwoWSeries
 import QOU.Nuclear.FiveTwoIndexBase
 import QOU.Nuclear.FiveTwoDegree0
 import QOU.Nuclear.FiveTwoDegree1
@@ -1212,7 +1214,7 @@ import HeckeTemperleyLieb.WenzlPochhammerBoundary
 -- from the FKV eq-22 compact bound + periodicity + same-divisor. Pulls the whole
 -- A_ω uniqueness cone (FaddeevStripGrowthFKV → box-reduction; FaddeevPhiStripGrowth
 -- → PhiBProd) into CI so it is typechecked long-term (was orphaned).
-import QCalculus.FaddeevStripGrowthConstructor
+import QOU.Transcendental.QCalculus.FaddeevStripGrowthConstructor
 -- c₃ Berezinian-wall parity constraints: adjoint-scaled cross-terms are bar-EVEN
 -- (all bar-even scalings, generalizing #4421), the non-self-adjoint g·γ carrier is
 -- realizable + bar-ODD, and the two families disjoin off 2-torsion. Pulls the
@@ -1332,14 +1334,14 @@ import QOU.MassTheory.BlochRigidity.ComplexAlgebra
 import QOU.Transcendental.MassTheory.BlochRigidity.Derivative
 import QOU.Transcendental.MassTheory.BlochRigidity.Growth
 import QOU.Transcendental.MassTheory.BlochRigidity.Holomorphic
-import QOU.MassTheory.BlochRigidity.Instance
-import QOU.MassTheory.BlochWignerLobachevskyLowerHalf
+import QOU.Transcendental.MassTheory.BlochRigidity.Instance
+import QOU.Transcendental.MassTheory.BlochWignerLobachevskyLowerHalf
 import QOU.MassTheory.BlochRigidity.IntegrationBridge
 import QOU.MassTheory.BlochRigidity.LinearSections
 import QOU.MassTheory.BlochRigidity.ReebPlane
 import QOU.Transcendental.MassTheory.BlochRigidity.Regularity
-import QOU.MassTheory.BlochRigidity.Rigidity
-import QOU.MassTheory.BlochRigidity.Smooth
+import QOU.Transcendental.MassTheory.BlochRigidity.Rigidity
+import QOU.Transcendental.MassTheory.BlochRigidity.Smooth
 import QOU.Transcendental.MassTheory.BlochRigidity.Vanishing
 import BraidKnotOctonion.BringEllipticFactor
 import QOU.MassTheory.SigmaJGeometricCarrier
@@ -1634,7 +1636,7 @@ import QOU.BringsSurface.QChebyshevFunction
 -- so nothing built it. Registering it also pulls in QOU.TypedCrossingsEncoding
 -- (the generic [Field A] theorem split out of it), since the roadmap imports
 -- that module. Both verify lean-direct ok=1.
-import QOU.MassTheory.MassComputationChainRoadmap
+import QOU.Transcendental.MassTheory.MassComputationChainRoadmap
 -- qou-br3w — staged for upstream Mathlib: the index of a multivariate polynomial at a
 -- point, the first missing Thue-Siegel-Roth prerequisite.  Depends on nothing from QOU
 -- (Mathlib imports only), so it lifts out verbatim when a Mathlib PR is possible; it is
@@ -2115,7 +2117,7 @@ import QOU.Confinement.DecayGammaGammaFourStrand
 import QOU.Confinement.PhotonPairPolygon
 import QOU.Confinement.ChainTransfer
 import QOU.Confinement.ChainLocalDP
-import QOU.Confinement.BondRuleGeneralN
+import QOU.Transcendental.Confinement.BondRuleGeneralN
 import QOU.Confinement.ChainILPOptimum
 import QOU.Confinement.ThreeStrandLadderCharacter
 import QOU.Confinement.KIndependenceNearOne
@@ -2209,7 +2211,7 @@ import QOU.StandardModel.LeptonFramedGNSAndStrainOrder
 import QOU.Observations.LeptonTwoColourHabiroRatio
 import QOU.StandardModel.KoideFiniteQSectorDriftExclusion
 import BraidKnotOctonion.IntegralSeminormalJucysMurphy
-import QOU.Confinement.WedderburnCatalanBridge
+import QOU.Transcendental.Confinement.WedderburnCatalanBridge
 import QOU.Core.GradedVolumeTowerFiltration
 import HeckeTemperleyLieb.SchurElementQFactorialProduct
 import QOU.Core.StagedSurrealLawvereCut
@@ -2666,6 +2668,11 @@ import QOU.Transcendental.BraidKnotOctonion.UnknotReal
 import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal
 import QOU.Nuclear.TetrahedronEdgeQWeylBridge
 import QOU.MassTheory.QTetrahedronAlgebraBridge
+import QOU.MassTheory.RacahSumIntegrality
+import QOU.MassTheory.ReadingThreeChebyshevPeriod
+import QOU.MassTheory.ReadingThreeCrystalSign
+import QOU.MassTheory.QEhrhartSegment
+import QOU.MassTheory.RacahSchultenGordon
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.Nuclear.QBetaConventionDBarParity
 import QOU.Core.KinematicInertiaDispersion
@@ -2678,6 +2685,8 @@ import QOU.Nuclear.NeutronProtonIsospinTwoRowBridge
 import QOU.BraidsAndKnots.BlockMultiplicativityVFree
 import QOU.Nuclear.KirchhoffTellegenLightBinding
 import QOU.Nuclear.CKMWebPortCapAndModeSum
+import QOU.Nuclear.StrandRoutingMergeCount
+import QOU.Nuclear.StrandRoutingVertexBound
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.Core.ConcaveHermiteHadamardStagedCut
@@ -2692,3 +2701,7 @@ import QOU.Transcendental.FluidDynamics.LogMeanChainRule
 -- and triangles number C(A,3) on the complete graph, at most A*C(d,2) at in-degree <= d.
 import QOU.MassTheory.ReceiverUnitCount
 import QOU.MassTheory.ReceiverUnitClusterBound
+import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
+import QOU.Audit.ConjectureAuditChunkC
+import QOU.MassTheory.CayleyMengerGram
+import QOU.MassTheory.TetrahedronDimerPacking

@@ -15,6 +15,7 @@
   "title": "Vertex operator on the exceptional divisor",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-reeb-bundle",
+    "papers/quantum-observable-universe/blocks/def-reeb-charge-circle",
     "papers/quantum-observable-universe/blocks/def-contact-affine-chart",
     "papers/quantum-observable-universe/blocks/ex-projective-line-su2",
     "papers/quantum-observable-universe/blocks/rem-r-matrix-braiding",

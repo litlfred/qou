@@ -179,7 +179,7 @@ theorem coupling_plus_twisted_skew {x y : OqSU2 K q} {a m b n : ℤ} (hx : IsWei
       -((q ^ (n - b - 2 * (a + 1)) : Kˣ) : K) * haarState q (y * fieldPlus q x) := by
   have h1 := haarState_ibp_plus q hq x y
   rw [hy, mul_smul_comm, map_smul, smul_eq_mul] at h1
-  have h2 := haarState_modular q (qSqNum_ne_zero_of_not_root q hq) (fieldPlus q x) y
+  have h2 := haarState_modular q (fun k => (qSqNum_ne_zero_of_not_root q hq k).isUnit) (fieldPlus q x) y
   have h3 : modularAut q (fieldPlus q x) =
       (((q⁻¹ ^ 2) ^ (a + 1) * (1 : Kˣ) ^ (m - 1) : Kˣ) : K) • fieldPlus q x :=
     hx.fieldPlus (q⁻¹ ^ 2) 1
@@ -202,7 +202,7 @@ theorem coupling_minus_twisted_skew {x y : OqSU2 K q} {a m b n : ℤ} (hx : IsWe
       -((q ^ (n - b - 2 * (a - 1)) : Kˣ) : K) * haarState q (y * fieldMinus q x) := by
   have h1 := haarState_ibp_minus q hq x y
   rw [hy, mul_smul_comm, map_smul, smul_eq_mul] at h1
-  have h2 := haarState_modular q (qSqNum_ne_zero_of_not_root q hq) (fieldMinus q x) y
+  have h2 := haarState_modular q (fun k => (qSqNum_ne_zero_of_not_root q hq k).isUnit) (fieldMinus q x) y
   have h3 : modularAut q (fieldMinus q x) =
       (((q⁻¹ ^ 2) ^ (a - 1) * (1 : Kˣ) ^ (m + 1) : Kˣ) : K) • fieldMinus q x :=
     hx.fieldMinus (q⁻¹ ^ 2) 1
@@ -225,7 +225,7 @@ theorem coupling_zero_twisted_skew {x y : OqSU2 K q} {a m b n : ℤ} (hx : IsWei
       -((q ^ (n - b - 2 * (a)) : Kˣ) : K) * haarState q (y * fieldZero q x) := by
   have h1 := haarState_ibp_zero q hq x y
   rw [hy, mul_smul_comm, map_smul, smul_eq_mul] at h1
-  have h2 := haarState_modular q (qSqNum_ne_zero_of_not_root q hq) (fieldZero q x) y
+  have h2 := haarState_modular q (fun k => (qSqNum_ne_zero_of_not_root q hq k).isUnit) (fieldZero q x) y
   have h3 : modularAut q (fieldZero q x) =
       (((q⁻¹ ^ 2) ^ (a) * (1 : Kˣ) ^ (m) : Kˣ) : K) • fieldZero q x :=
     hx.fieldZero (q⁻¹ ^ 2) 1

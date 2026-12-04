@@ -1,0 +1,38 @@
+{
+  "description": "P = 3 with the arithmetic-mean edge cap of prop:ckm-web-port-cap-and-mode-sum (diagnostic, bean qou-h1e0).",
+  "exploratory": true,
+  "q0Anchor": "proton",
+  "bean": "qou-h1e0",
+  "results": {
+    "all": {
+      "n": 2548,
+      "mean_abs": "0.29546",
+      "median_abs": "0.30717",
+      "mean_signed": "-0.28007"
+    },
+    "2-16": {
+      "n": 71,
+      "mean_abs": "0.32293",
+      "median_abs": "0.1462",
+      "mean_signed": "0.18428"
+    },
+    "17-56": {
+      "n": 327,
+      "mean_abs": "0.21545",
+      "median_abs": "0.22476",
+      "mean_signed": "-0.20569"
+    },
+    "57-150": {
+      "n": 1083,
+      "mean_abs": "0.28347",
+      "median_abs": "0.28224",
+      "mean_signed": "-0.28347"
+    },
+    "151-400": {
+      "n": 1067,
+      "mean_abs": "0.33032",
+      "median_abs": "0.33064",
+      "mean_signed": "-0.33032"
+    }
+  }
+}

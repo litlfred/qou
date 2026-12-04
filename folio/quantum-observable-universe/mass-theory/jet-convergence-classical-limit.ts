@@ -24,6 +24,11 @@ export default conjecture({
   authorNotes: [
     {
       kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict VACUOUS-LEAN. a and a_infty are free fields and a_k is never defined; the md claims an O(1/sqrt k) rate stronger than what is proved at q = 1.",
+    },
+    {
+      kind: "note",
       date: "2026-11-24",
       body: "Formalisation verification (`qou-x60n`, `qou-z9ws`): `2026-08-30-context-classes-hand-adjudicated.lean` (`HandAdjudicated7`) certifies `ConvergenceBound` (`SkewSYT`) and `QIntRatioBoundSmall` (`QHookBound`) are non-vacuous and refutable.",
       see: "docs/audits/2026-08-30-context-classes-hand-adjudicated.lean",

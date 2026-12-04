@@ -10,6 +10,8 @@ description: >
   queues each accepted action as a bean. Use for "triage the uploads", "is this
   paper relevant", "what can we use from X", "which uploads aren't cited".
 allowed-tools: Read Write Edit Bash Grep Glob Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Paper relevance triage

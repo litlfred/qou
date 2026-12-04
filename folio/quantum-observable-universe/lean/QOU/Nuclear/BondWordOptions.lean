@@ -52,78 +52,265 @@ theorem tr2_cleared {R : Type*} [CommRing R] (q qi a b : R) (hq : q * qi = 1) :
 
 section TwoStrand
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
+
+local notation "inv" => Ring.inverse
 
 /-- Convention-D trace of `a·1 + b·σ` on two strands: `y_(2) χ_(2) + y_(1,1) χ_(1,1)` with
-`y_(2) = [3]/[2]²`, `y_(1,1) = 1/[2]²`, `χ_(2)(σ) = q`, `χ_(1,1)(σ) = −q⁻¹`. -/
-def tr2 (q a b : F) : F :=
-  ((q ^ 2 + 1 + q⁻¹ ^ 2) * (a + b * q) + (a - b * q⁻¹)) / (q + q⁻¹) ^ 2
+`y_(2) = [3]/[2]²`, `y_(1,1) = 1/[2]²`, `χ_(2)(σ) = q`, `χ_(1,1)(σ) = −q⁻¹`
+(`⁻¹` and division are `Ring.inverse`, §7c). -/
+noncomputable def tr2 (q a b : F) : F :=
+  ((q ^ 2 + 1 + inv q ^ 2) * (a + b * q) + (a - b * inv q)) * inv ((q + inv q) ^ 2)
 
 variable {q : F}
 
-theorem qtwo_ne (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) : q + q⁻¹ ≠ 0 := by
-  intro h
-  apply h2
-  have : (q + q⁻¹) * q = q ^ 2 + 1 := by field_simp
-  rw [← this, h, zero_mul]
+/-- `[2]_q = q + q⁻¹` is a unit when `q` and `q² + 1` are. -/
+theorem qtwo_unit (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) : IsUnit (q + inv q) := by
+  have : q + inv q = (q ^ 2 + 1) * inv q := by
+    linear_combination (-q) * Ring.mul_inverse_cancel _ hq
+  rw [this]; exact h2.mul hq.ringInverse
 
-theorem tr2_linear (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (a b : F) :
+theorem tr2_linear (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (a b : F) :
     tr2 q a b = a * tr2 q 1 0 + b * tr2 q 0 1 := by
-  have := qtwo_ne hq h2
-  unfold tr2; field_simp; ring
+  unfold tr2
+  ring
 
 /-- `tr₂(1) = 1`. -/
-theorem tr2_one (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) : tr2 q 1 0 = 1 := by
-  have := qtwo_ne hq h2
-  unfold tr2; field_simp; ring
+theorem tr2_one (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) : tr2 q 1 0 = 1 := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have es := Ring.mul_inverse_cancel _ ((qtwo_unit hq h2).pow 2)
+  unfold tr2
+  · linear_combination (-q^3*Ring.inverse q*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - 2*q^2*Ring.inverse q^2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q*Ring.inverse q^3*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - 2*q*Ring.inverse q*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q*Ring.inverse q - Ring.inverse q^2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - 2*Ring.inverse ((q + Ring.inverse q) ^ 2) + 1) * e
+      + (q^2*Ring.inverse q^2) * es
 
 /-- **`r₂(σ) = z_D = q³/(q²+1)`** (option B7, the bare crossing). -/
-theorem tr2_sigma (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) : tr2 q 0 1 = q ^ 3 / (q ^ 2 + 1) := by
-  have := qtwo_ne hq h2
-  unfold tr2; field_simp; ring
+theorem tr2_sigma (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    tr2 q 0 1 = q ^ 3 * inv (q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have es := Ring.mul_inverse_cancel _ ((qtwo_unit hq h2).pow 2)
+  unfold tr2
+  · linear_combination (-2*q^5*Ring.inverse q^2*Ring.inverse (q ^ 2 + 1)*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + q^4*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1) - q^4*Ring.inverse q*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^3*Ring.inverse q^2*Ring.inverse (q ^ 2 + 1)*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + q^3*Ring.inverse (q ^ 2 + 1) - q^3*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + q^2*Ring.inverse q^3*Ring.inverse (q ^ 2 + 1)*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^2*Ring.inverse q^3*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^2*Ring.inverse q*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + Ring.inverse q*Ring.inverse ((q + Ring.inverse q) ^ 2)) * e
+      + (-q^2*Ring.inverse q^2*(q^5*Ring.inverse (q ^ 2 + 1)*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + 2*q^4*Ring.inverse q*Ring.inverse (q ^ 2 + 1)*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + q^3*Ring.inverse q^2*Ring.inverse (q ^ 2 + 1)*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^3*Ring.inverse (q ^ 2 + 1) + q^3*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + q*Ring.inverse q^2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q*Ring.inverse ((q + Ring.inverse q) ^ 2) - Ring.inverse q*Ring.inverse ((q
+      + Ring.inverse q) ^ 2))) * e2 + (q^5*Ring.inverse q^2*Ring.inverse (q ^ 2 + 1)^2*(q^2
+      + 1)) * es
 
 /-- **`r₂(e) = 1/[2]_q`** for the cup–cap `e = q − σ` (option D). -/
-theorem tr2_cupcap (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) : tr2 q q (-1) = 1 / (q + q⁻¹) := by
-  have := qtwo_ne hq h2
-  unfold tr2; field_simp; ring
+theorem tr2_cupcap (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    tr2 q q (-1) = inv (q + inv q) := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have es1 := Ring.mul_inverse_cancel _ (qtwo_unit hq h2)
+  have es := Ring.mul_inverse_cancel _ ((qtwo_unit hq h2).pow 2)
+  unfold tr2
+  · linear_combination (-q*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - Ring.inverse q*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + Ring.inverse (q + Ring.inverse q)) * e + (-q*Ring.inverse q*(q^2*Ring.inverse (q
+      + Ring.inverse q)*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + 2*q*Ring.inverse q*Ring.inverse (q + Ring.inverse q)*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + q*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + Ring.inverse q^2*Ring.inverse (q + Ring.inverse q)*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + Ring.inverse q*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - Ring.inverse (q + Ring.inverse q))) * es1
+      + (q*Ring.inverse q*Ring.inverse (q + Ring.inverse q)^2*(q + Ring.inverse q)) * es
 
 /-- **`r₂(σ − h/2) = z_D − h/2 = (q⁴+1)/(2q(q²+1))`** (option C). -/
-theorem tr2_Tz (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h2' : (2 : F) ≠ 0) :
-    tr2 q (-(q - q⁻¹) / 2) 1 = (q ^ 4 + 1) / (2 * q * (q ^ 2 + 1)) ∧
-    tr2 q (-(q - q⁻¹) / 2) 1 = tr2 q 0 1 - (q - q⁻¹) / 2 := by
-  have := qtwo_ne hq h2
-  constructor <;> (unfold tr2; field_simp; ring)
+theorem tr2_Tz (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (h2' : IsUnit (2 : F)) :
+    tr2 q (-(q - inv q) * inv 2) 1 = (q ^ 4 + 1) * (inv 2 * inv q * inv (q ^ 2 + 1)) ∧
+    tr2 q (-(q - inv q) * inv 2) 1 = tr2 q 0 1 - (q - inv q) * inv 2 := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have et := Ring.mul_inverse_cancel _ h2'
+  have es := Ring.mul_inverse_cancel _ ((qtwo_unit hq h2).pow 2)
+  unfold tr2
+  constructor
+  · linear_combination (-q^8*Ring.inverse q^3*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - 2*q^7*Ring.inverse q^4*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^6*Ring.inverse q^5*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^6*Ring.inverse q^3*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q^6*Ring.inverse q^3*Ring.inverse (q ^ 2 + 1)*Ring.inverse 2
+      + q^5*Ring.inverse q^2*Ring.inverse (q ^ 2 + 1)*Ring.inverse 2
+      + q^5*Ring.inverse q^2*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^5*Ring.inverse q^2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q^4*Ring.inverse q^5*Ring.inverse (q ^ 2 + 1)*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^4*Ring.inverse q^3*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + q^4*Ring.inverse q*Ring.inverse (q ^ 2 + 1)*Ring.inverse 2
+      + q^4*Ring.inverse q*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^4*Ring.inverse q*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q^3*Ring.inverse q^4*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^3*Ring.inverse q^4*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q^3*Ring.inverse q^2*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^3*Ring.inverse q^2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q^3*Ring.inverse 2*Ring.inverse ((q + Ring.inverse q) ^ 2) - q^3*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^2*Ring.inverse q^5*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + q^2*Ring.inverse q^3*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2 - q^2*Ring.inverse q^3*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + q^2*Ring.inverse q*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^2*Ring.inverse q*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q*Ring.inverse q^4*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + q*Ring.inverse q^2*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2 - q*Ring.inverse q^2*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + 2*q*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - Ring.inverse q^3*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + Ring.inverse q*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2 - 2*Ring.inverse q*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + Ring.inverse q*Ring.inverse ((q + Ring.inverse q) ^ 2)) * e
+      + (-q^3*Ring.inverse q^3*(q^6*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + 2*q^5*Ring.inverse q^2*Ring.inverse (q ^ 2 + 1)*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + q^4*Ring.inverse q^3*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^4*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2 - q^3*Ring.inverse 2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q^3*Ring.inverse ((q + Ring.inverse q) ^ 2) + q^2*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q^2*Ring.inverse q*Ring.inverse 2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + 2*q*Ring.inverse q^2*Ring.inverse (q ^ 2 + 1)*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q*Ring.inverse q^2*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + q*Ring.inverse q^2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - 2*q*Ring.inverse 2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q*Ring.inverse ((q + Ring.inverse q) ^ 2) + Ring.inverse q^3*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + Ring.inverse q^3*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - Ring.inverse q*Ring.inverse (q ^ 2 + 1)*Ring.inverse 2
+      + 2*Ring.inverse q*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - Ring.inverse q*Ring.inverse ((q + Ring.inverse q) ^ 2))) * e2
+      + (-q^3*Ring.inverse q^3*Ring.inverse (q ^ 2 + 1)*(q^2
+      + 1)*(q^6*Ring.inverse q*Ring.inverse (q ^ 2 + 1)*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + 2*q^5*Ring.inverse q^2*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q^4*Ring.inverse q^3*Ring.inverse (q ^ 2 + 1)*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^4*Ring.inverse q*Ring.inverse (q ^ 2 + 1)*Ring.inverse 2
+      + q^3*Ring.inverse ((q + Ring.inverse q) ^ 2) + q^2*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + 2*q*Ring.inverse q^2*Ring.inverse (q ^ 2 + 1)*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + q*Ring.inverse q^2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q*Ring.inverse ((q + Ring.inverse q) ^ 2) + Ring.inverse q^3*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - Ring.inverse q*Ring.inverse (q ^ 2
+      + 1)*Ring.inverse 2 - Ring.inverse q*Ring.inverse ((q + Ring.inverse q) ^ 2))) * et
+      + (2*q^3*Ring.inverse q^4*Ring.inverse (q ^ 2 + 1)^2*Ring.inverse 2^2*(q^2 + 1)*(q^4
+      + 1)) * es
+  · linear_combination (Ring.inverse 2*(q
+      - Ring.inverse q)*(q^4*Ring.inverse q^2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + 2*q^3*Ring.inverse q^3*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q^3*Ring.inverse q*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q^2*Ring.inverse q^4*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + 2*q^2*Ring.inverse q^2*Ring.inverse ((q + Ring.inverse q) ^ 2) - q^2*Ring.inverse q^2
+      + q^2*Ring.inverse ((q + Ring.inverse q) ^ 2) + q*Ring.inverse q^3*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + 2*q*Ring.inverse q*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q*Ring.inverse q + Ring.inverse q^2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + 2*Ring.inverse ((q + Ring.inverse q) ^ 2) - 1)) * e
+      + (q^3*Ring.inverse q^3*Ring.inverse 2*(q - Ring.inverse q)*(q^2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + 2*q*Ring.inverse q*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + Ring.inverse q^2*Ring.inverse ((q + Ring.inverse q) ^ 2) - 1)) * et
+      + (-2*q^3*Ring.inverse q^3*Ring.inverse 2^2*(q - Ring.inverse q)) * es
 
 /-- `r₂(σ²) = 1 + h z_D` (option B5), from `σ² = hσ + 1`. -/
-theorem tr2_sigma_sq (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    tr2 q 1 (q - q⁻¹) = 1 + (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) := by
+theorem tr2_sigma_sq (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    tr2 q 1 (q - inv q) = 1 + (q - inv q) * (q ^ 3 * inv (q ^ 2 + 1)) := by
   rw [tr2_linear hq h2, tr2_one hq h2, tr2_sigma hq h2]; ring
 
 /-- **Options C and D are affinely tied**: `e + T = [2]/2`, so `r₂(e) + r₂(T) = [2]/2`. -/
-theorem tr2_cupcap_add_Tz (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h2' : (2 : F) ≠ 0) :
-    tr2 q q (-1) + tr2 q (-(q - q⁻¹) / 2) 1 = (q + q⁻¹) / 2 := by
-  have := qtwo_ne hq h2
-  unfold tr2; field_simp; ring
+theorem tr2_cupcap_add_Tz (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (h2' : IsUnit (2 : F)) :
+    tr2 q q (-1) + tr2 q (-(q - inv q) * inv 2) 1 = (q + inv q) * inv 2 := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have et := Ring.mul_inverse_cancel _ h2'
+  have es := Ring.mul_inverse_cancel _ ((qtwo_unit hq h2).pow 2)
+  unfold tr2
+  · linear_combination (q^5*Ring.inverse q^2*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^5*Ring.inverse q^2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - 3*q^4*Ring.inverse q^3*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + q^4*Ring.inverse q*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^4*Ring.inverse q*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^3*Ring.inverse q^4*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^3*Ring.inverse q^4*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q^3*Ring.inverse q^2*Ring.inverse 2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q^3*Ring.inverse q^2*Ring.inverse 2 - 2*q^3*Ring.inverse q^2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + q^3*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^3*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^2*Ring.inverse q^5*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q^2*Ring.inverse q^3*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2)
+      + q^2*Ring.inverse q^3*Ring.inverse 2 - q^2*Ring.inverse q^3*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + q^2*Ring.inverse q*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2)
+      + q^2*Ring.inverse q*Ring.inverse 2 - 2*q^2*Ring.inverse q*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q*Ring.inverse q^4*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - q*Ring.inverse q^2*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2)
+      + q*Ring.inverse q^2*Ring.inverse 2 - q*Ring.inverse q^2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + 2*q*Ring.inverse 2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q*Ring.inverse 2 - 2*q*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - Ring.inverse q^3*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - 2*Ring.inverse q*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) + Ring.inverse q*Ring.inverse 2) * e
+      + (-q^3*Ring.inverse q^3*(q^3*Ring.inverse 2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q^3*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + 3*q^2*Ring.inverse q*Ring.inverse 2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + 3*q*Ring.inverse q^2*Ring.inverse 2*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + q*Ring.inverse q^2*Ring.inverse ((q + Ring.inverse q) ^ 2) - q*Ring.inverse 2
+      + 2*q*Ring.inverse ((q + Ring.inverse q) ^ 2)
+      + Ring.inverse q^3*Ring.inverse 2*Ring.inverse ((q
+      + Ring.inverse q) ^ 2) - Ring.inverse q*Ring.inverse 2)) * et
+      + (2*q^3*Ring.inverse q^3*Ring.inverse 2^2*(q + Ring.inverse q)) * es
 
 /-- Options C and D are mirror-invariant: unchanged under `q ↦ q⁻¹`. -/
-theorem tr2_mirror (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h2' : (2 : F) ≠ 0) :
-    tr2 q⁻¹ q⁻¹ (-1) = tr2 q q (-1) ∧
-    tr2 q⁻¹ (-(q⁻¹ - q⁻¹⁻¹) / 2) 1 = tr2 q (-(q - q⁻¹) / 2) 1 ∧
-    tr2 q⁻¹ 0 1 = tr2 q (-(q - q⁻¹)) 1 := by
-  have hi : q⁻¹ ≠ 0 := inv_ne_zero hq
-  have hi2 : q⁻¹ ^ 2 + 1 ≠ 0 := by
-    intro h; apply h2
-    have : q ^ 2 * (q⁻¹ ^ 2 + 1) = q ^ 2 + 1 := by
-      rw [mul_add, ← mul_pow, mul_inv_cancel₀ hq]; ring
-    rw [← this, h, mul_zero]
-  have := qtwo_ne hq h2
-  have h2c : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
+theorem tr2_mirror (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (h2' : IsUnit (2 : F)) :
+    tr2 (inv q) (inv q) (-1) = tr2 q q (-1) ∧
+    tr2 (inv q) (-(inv q - inv (inv q)) * inv 2) 1 = tr2 q (-(q - inv q) * inv 2) 1 ∧
+    tr2 (inv q) 0 1 = tr2 q (-(q - inv q)) 1 := by
+  have hii : inv (inv q) = q := by
+    obtain ⟨v, rfl⟩ := hq; rw [Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+  have hi : IsUnit (inv q) := hq.ringInverse
+  have e := Ring.mul_inverse_cancel _ hq
+  have hi2 : IsUnit (inv q ^ 2 + 1) := by
+    have : inv q ^ 2 + 1 = (q ^ 2 + 1) * inv q ^ 2 := by
+      linear_combination (-(inv q) * q - 1) * e
+    rw [this]; exact h2.mul (hi.pow 2)
+  have hs : IsUnit ((q + inv q) ^ 2) := (qtwo_unit hq h2).pow 2
+  have hs' : IsUnit ((inv q + q) ^ 2) := by rw [add_comm]; exact hs
+  have es := Ring.mul_inverse_cancel _ hs
+  have es' := Ring.mul_inverse_cancel _ hs'
+  have et := Ring.mul_inverse_cancel _ h2'
+  unfold tr2
+  rw [hii]
   refine ⟨?_, ?_, ?_⟩
-  · rw [tr2_cupcap hi hi2, tr2_cupcap hq h2, inv_inv, add_comm]
-  · rw [(tr2_Tz hi hi2 h2').1, (tr2_Tz hq h2 h2').1]; field_simp; ring
-  · rw [tr2_linear hi hi2, tr2_one hi hi2, tr2_sigma hi hi2, tr2_linear hq h2, tr2_one hq h2,
-      tr2_sigma hq h2]
-    field_simp; ring
+  all_goals rw [show inv q + q = q + inv q by ring]
+  · ring
+  · linear_combination (-Ring.inverse ((q
+      + Ring.inverse q) ^ 2)*(q - Ring.inverse q)*(2*Ring.inverse 2 - 1)*(q^2 + Ring.inverse q^2
+      + 2)*(q^2*Ring.inverse q^2 + q*Ring.inverse q + 1)) * e
+      + (-q^3*Ring.inverse q^3*Ring.inverse ((q
+      + Ring.inverse q) ^ 2)*(q - Ring.inverse q)*(2*Ring.inverse 2 - 1)*(q^2 + Ring.inverse q^2
+      + 2)) * es + (q^3*Ring.inverse q^3*Ring.inverse ((q
+      + Ring.inverse q) ^ 2)^2*(q - Ring.inverse q)*(q + Ring.inverse q)^2*(q^2
+      + Ring.inverse q^2 + 2)) * et
+  · ring
 
 end TwoStrand
 
@@ -141,21 +328,21 @@ theorem cupcap_and_Tz_algebra {A : Type*} [CommRing A] (Q Qi half s : A)
 /-! ## 2. The reduction `r₂ = tr₂(ℓ)` for an interface letter -/
 
 /-- **Named hypothesis: the one-strand law.** -/
-def OneStrandLaw {F A : Type*} [Field F] [Ring A] [Algebra F A] (τ : A →ₗ[F] F)
+def OneStrandLaw {F A : Type*} [CommRing F] [Ring A] [Algebra F A] (τ : A →ₗ[F] F)
     (a b σ : A) (z : F) : Prop :=
   τ (a * b * σ) = z * τ (a * b)
 
 /-- **`r₂ = tr₂(ℓ)` for every nucleon block.** -/
-theorem ratio_eq_tr2 {F A : Type*} [Field F] [Ring A] [Algebra F A] (τ : A →ₗ[F] F)
-    (a b σ : A) {q : F} (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
-    (hlaw : OneStrandLaw τ a b σ (tr2 q 0 1)) (hF : τ (a * b) ≠ 0) (α β : F) :
-    τ (a * b * (algebraMap F A α + β • σ)) / τ (a * b) = tr2 q α β := by
+theorem ratio_eq_tr2 {F A : Type*} [CommRing F] [Ring A] [Algebra F A] (τ : A →ₗ[F] F)
+    (a b σ : A) {q : F} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (hlaw : OneStrandLaw τ a b σ (tr2 q 0 1)) (hF : IsUnit (τ (a * b))) (α β : F) :
+    τ (a * b * (algebraMap F A α + β • σ)) * Ring.inverse (τ (a * b)) = tr2 q α β := by
   unfold OneStrandLaw at hlaw
   have hc : a * b * algebraMap F A α = α • (a * b) := by
     rw [← Algebra.commutes, Algebra.smul_def]
   rw [mul_add, hc, Algebra.mul_smul_comm, map_add, map_smul, map_smul, hlaw, smul_eq_mul,
     smul_eq_mul, tr2_linear hq h2 α β, tr2_one hq h2]
-  field_simp
+  linear_combination (α + β * tr2 q 0 1) * Ring.mul_inverse_cancel _ hF
 
 /-! ## 3. Rational `q = 1` limits and Schur–Weyl permutation trace -/
 

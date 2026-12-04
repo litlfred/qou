@@ -693,6 +693,23 @@ const ORDER: Array<FileSlot | Reference> = [
   // lem:bring-cone-reeb-quaternionic-twist).
   { id: "fothleitner2003" },
 
+  // Works cited by Foth–Leitner (arXiv:math/0104104), added 2026-12-04 for its
+  // Lean ingestion (issue #11246).
+  { id: "azcarraga-perelomov-perezbueno1996" },
+  { id: "dieudonne1943" },
+  { id: "draxl1983" },
+  { id: "drinfeld1983" },
+  { id: "evens-lu1999" },
+  { id: "ibanez-deleon-marrero-padron1998" },
+  { id: "kostant1963" },
+  { id: "lu-ratiu1991" },
+  { id: "lu1999" },
+  { id: "massey1962" },
+  { id: "semenov-tian-shansky1985" },
+  { id: "soibelman1991" },
+  { id: "takhtajan1994" },
+  { id: "vaisman1994" },
+
   // Morita: the left–right symmetric SU(2)_L × SU(2)_R × U(1) quaternionic
   // reformulation of Weinberg–Salam theory.
   { id: "morita1981" },
@@ -1718,6 +1735,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "simmons-duffin2015" },
   { id: "goulart-chen2024" },
   { id: "cohn-elkies2003" },
+  { id: "cohn1963" },
   { id: "viazovska2017" },
   { id: "delsarte1973" },
   { id: "schrijver2005" },
@@ -1739,6 +1757,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bachoc-vallentin2008" },
   { id: "perdew-parr-levy-balduz1982" },
   { id: "haxel-jensen-suess1949" },
+  { id: "bohr-mottelson-pines1958" },
+  { id: "strutinsky1967" },
   { id: "zauner-verstraete2016" },
   { id: "viro2001" },
   { id: "lee-yang1952" },
@@ -3081,6 +3101,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "jerison-lee1987" },
   { id: "buchberger2006" },
   { id: "pdg2024" },
+  // 2026-12-04: QCD-only lattice g_A target for the g_A^(0) row (bean qou-j0m5).
+  { id: "flag2024" },
   // 2026-11-23: consolidated prior-art package (bean qou-cvu9).
   { id: "abramsky-coecke2004" },
   { id: "selinger2007" },
@@ -3271,6 +3293,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "koide1983plb" },
   { id: "koide1983prd" },
   { id: "koide1990mpla" },
+  { id: "koide2005challenge" },
+  { id: "koide2018flasy" },
+  { id: "sumino2009family" },
   { id: "koornwinder1989" },
   { id: "mumford1974" },
   { id: "murasugi1958" },
@@ -3501,6 +3526,13 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "morrison-peters-snyder2017" },
   // ── FCC nuclear lattice, Watson triple integrals, & resistor-network lattice Green's functions (2026-12-02) ──
   { id: "cook-dallacasa1987" },
+  { id: "cook2011" },
+  { id: "michel1971" },
+  { id: "gaeta-morando2002" },
+  { id: "hafstad-teller1938" },
+  { id: "bijker-iachello2014" },
+  { id: "bijker-iachello2020" },
+  { id: "bijker-iachello2021ne20" },
   { id: "watson1939-triple" },
   { id: "cserti2000" },
   // ── Arithmetic Chern–Simons theory & multi-boundary link entanglement (2026-12-02) ──
@@ -3510,6 +3542,33 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Knowledge graphs the glossary's Lean links resolve against (issue #11033, 2026-12-03) ──
   { id: "mathlib2020" },
   { id: "litlfred-mathlib4" },
+  { id: "lawrence1990" },
+  { id: "krammer2002" },
+  { id: "habegger-lin1990" },
+  { id: "shum1994" },
+  { id: "muger2003" },
+  { id: "pasquier-saleur1990" },
+  { id: "faddeev1996" },
+  { id: "delduca-dixon-maltoni2000" },
+  { id: "goodman-delaharpe-jones1989" },
+  { id: "yang1967" },
+  { id: "baxter1972" },
+  { id: "zamolodchikov-zamolodchikov1979" },
+  { id: "francis-graham2006" },
+
+  // ── q-Ehrhart, PBW/crystal, 3D R, q-deformed tetrahedra (owner upload 2026-12-04) ──
+  { id: "chapoton2016" },
+  { id: "kim-song2018" },
+  { id: "beck-kunze2025" },
+  { id: "costantino2007" },
+  { id: "chen-engel-glotzer2010" },
+  { id: "kuniba-okado2012" },
+  { id: "kuniba-okado-yamada2013" },
+  { id: "saito2014-qboson" },
+  { id: "salisbury-schultze-tingley2017" },
+  { id: "bonzom-dupuis-girelli-livine2014" },
+  { id: "dupuis-girelli-livine2014" },
+  { id: "charles-livine2015" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

@@ -165,7 +165,7 @@ theorem haarState_fieldMinus_zeta_pow_alphaGamma (hq : ∀ n, qSqNum q n ≠ 0) 
   · rw [pow_zero, fieldMinus_one, zero_mul, zero_add, one_mul, map_add, map_smul,
       haarState_one, smul_eq_mul, ← pow_one (zetaB q), haarState_zetaB_pow]
     have h1 := hq 1
-    simp only [haarMoment, qSqNum, Finset.sum_range_succ, qi_eq_inv] at h1 ⊢
+    simp only [haarMoment_eq_div, qSqNum, Finset.sum_range_succ, qi_eq_inv] at h1 ⊢
     field_simp
     simp at h1 ⊢
     field_simp at h1 ⊢
@@ -178,7 +178,7 @@ theorem haarState_fieldMinus_zeta_pow_alphaGamma (hq : ∀ n, qSqNum q n ≠ 0) 
     simp only [← mul_assoc, ← pow_succ]
     have hinv := jk_inv_eq q m
     rw [qi_eq_inv, ← mul_inv, inv_pow, mul_inv] at hinv
-    simp only [map_add, map_smul, smul_eq_mul, haarState_zetaB_pow, haarMoment, qSqNum_eq_jk,
+    simp only [map_add, map_smul, smul_eq_mul, haarState_zetaB_pow, haarMoment_eq_div, qSqNum_eq_jk,
       qi_eq_inv] at hJ1 hJ2 hJ3 ⊢
     rw [hinv]
     rw [show m + 1 + 1 = m + 2 from rfl] at *

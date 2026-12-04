@@ -25,7 +25,7 @@ Sorry-free, no axioms beyond the standard three. Beans `qou-ph1k`, `qou-gkco`.
 -- Ref: [leitner2026] beans qou-ph1k, qou-gkco, qou-clx8
 -/
 import QOU.Transcendental.QCalculus.ComplexDilogBridge
-import QCalculus.ComplexDilogarithmUnique
+import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique
 import QOU.Transcendental.QCalculus.ComplexRogersDilog
 
 namespace QOU.Archimedean

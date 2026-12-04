@@ -4,7 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.LinkingWellDefined
 import BraidKnotOctonion.Topology.PL.VertexMove
-import BraidKnotOctonion.Topology.PL.ThinTriangle
+import QOU.Transcendental.BraidKnotOctonion.Topology.PL.ThinTriangle
 import QOU.Transcendental.BraidKnotOctonion.GeneralPositionReal
 
 set_option autoImplicit false

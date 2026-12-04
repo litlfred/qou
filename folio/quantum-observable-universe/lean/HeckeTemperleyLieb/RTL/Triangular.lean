@@ -26,7 +26,7 @@ open Finset
 
 /-! ## (A) triangular ⇒ linearly independent -/
 
-theorem linearIndependent_of_triangular {ι P 𝕜 : Type*} [Fintype ι] [Field 𝕜]
+theorem linearIndependent_of_triangular {ι P 𝕜 : Type*} [Fintype ι] [CommRing 𝕜] [NoZeroDivisors 𝕜]
     (v : ι → P → 𝕜) (p : ι → P) (κ : ι → ℕ) (hdiag : ∀ d, v d (p d) ≠ 0)
     (htri : ∀ d d', v d' (p d) ≠ 0 → d' = d ∨ κ d' < κ d) : LinearIndependent 𝕜 v := by
   classical

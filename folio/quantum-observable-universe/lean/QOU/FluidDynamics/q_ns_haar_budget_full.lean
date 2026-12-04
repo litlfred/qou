@@ -117,7 +117,7 @@ theorem haarState_budget_full (a b : OqSU2 K q) :
 /-- `h(L u · u) = h(u · L(σ u))`. -/
 theorem haarState_lap_mul (u : OqSU2 K q) :
     haarState q (lap q u * u) = haarState q (u * lap q (modularAut q u)) := by
-  rw [haarState_modular q (qSqNum_ne_zero_of_not_root q hq), modularAut, lap_torus]
+  rw [haarState_modular q (fun k => (qSqNum_ne_zero_of_not_root q hq k).isUnit), modularAut, lap_torus]
 
 /-- **Energy rate on the whole algebra.** For `u̇ = −νLu`,
 `h(u̇ u) + h(u u̇) = ν q² (h(X₊u · X₋(T u)) + h(X₊u · X₋(T σ u)))`. -/

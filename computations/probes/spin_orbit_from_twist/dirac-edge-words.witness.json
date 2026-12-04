@@ -1,0 +1,279 @@
+{
+  "engine": "sympy+mpmath",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-04T13:29:39.246890+00:00",
+  "commitSha": "43bf85abd8d03ce4171871a0e5f07f8a3ab742d0",
+  "assertions": [
+    {
+      "name": "prediction_B1_holds",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION-dirac.md"
+    },
+    {
+      "name": "prediction_B2_fails",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION-dirac.md"
+    },
+    {
+      "name": "prediction_B3_fails",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION-dirac.md"
+    },
+    {
+      "name": "prediction_A2_rel_mu_zero",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION-dirac.md"
+    },
+    {
+      "name": "prediction_A3_mu0_never_6",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION-dirac.md"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "dirac-edge-words",
+  "scriptFile": "dirac_edge_words_probe.py",
+  "scriptHash": "373cea9746de",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/spin_orbit_from_twist/dirac_edge_words_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/spin_orbit_from_twist/dirac_edge_words_probe.py"
+  },
+  "description": "Categorical Dirac operator on each edge word and each braid relation (Reading R-D: Reeb part = log ribbon twist). Preregistered; nothing wired; bean qou-frso.",
+  "parameters": {
+    "q0": "1.1099785827513808076"
+  },
+  "data": {
+    "q0": "1.10997858275",
+    "tau": "0.10434072032",
+    "B": {
+      "H3(3,)": {
+        "dim": 1,
+        "Theta_over_tau": 6,
+        "c_at_q0": "0.962947829691054",
+        "rho_hecke": true,
+        "rho_braid": true,
+        "D_braid": true,
+        "D_hecke": false,
+        "D_inverse": false
+      },
+      "H3(2, 1)": {
+        "dim": 2,
+        "Theta_over_tau": 0,
+        "c_at_q0": "0.900918283955741",
+        "rho_hecke": true,
+        "rho_braid": true,
+        "D_braid": true,
+        "D_hecke": false,
+        "D_inverse": false
+      },
+      "H3(1, 1, 1)": {
+        "dim": 1,
+        "Theta_over_tau": -6,
+        "c_at_q0": "0.838888738220429",
+        "rho_hecke": true,
+        "rho_braid": true,
+        "D_braid": true,
+        "D_hecke": false,
+        "D_inverse": false
+      },
+      "H4(4,)": {
+        "dim": 1,
+        "Theta_over_tau": 12,
+        "c_at_q0": "1.02497737542637",
+        "rho_hecke": true,
+        "rho_braid": true,
+        "D_braid": true,
+        "D_far_commute": true,
+        "D_hecke": false,
+        "D_inverse": false
+      },
+      "H4(3, 1)": {
+        "dim": 3,
+        "Theta_over_tau": 4,
+        "c_at_q0": "0.94227131444595",
+        "rho_hecke": true,
+        "rho_braid": true,
+        "D_braid": true,
+        "D_far_commute": true,
+        "D_hecke": false,
+        "D_inverse": false
+      },
+      "H4(2, 2)": {
+        "dim": 2,
+        "Theta_over_tau": 0,
+        "c_at_q0": "0.900918283955741",
+        "rho_hecke": true,
+        "rho_braid": true,
+        "D_braid": true,
+        "D_far_commute": true,
+        "D_hecke": false,
+        "D_inverse": false
+      },
+      "H4(2, 1, 1)": {
+        "dim": 3,
+        "Theta_over_tau": -4,
+        "c_at_q0": "0.859565253465533",
+        "rho_hecke": true,
+        "rho_braid": true,
+        "D_braid": true,
+        "D_far_commute": true,
+        "D_hecke": false,
+        "D_inverse": false
+      },
+      "H4(1, 1, 1, 1)": {
+        "dim": 1,
+        "Theta_over_tau": -12,
+        "c_at_q0": "0.776859192485117",
+        "rho_hecke": true,
+        "rho_braid": true,
+        "D_braid": true,
+        "D_far_commute": true,
+        "D_hecke": false,
+        "D_inverse": false
+      }
+    },
+    "A1_H3_block_traces_at_q0": {
+      "(3,) s1": "1.06885146726",
+      "(3,) s1^-1": "0.867537306264",
+      "(3,) s1^2": "1.14244345907",
+      "(3,) s1^3": "1.2211023675",
+      "(3,) photon_core s1 s2^-1": "0.927268522707",
+      "(3,) V^3=(s1 s2^-1)^3": "0.797290431589",
+      "(2, 1) s1": "0.188346245634",
+      "(2, 1) s1^-1": "-0.188346245634",
+      "(2, 1) s1^2": "1.65878181698",
+      "(2, 1) s1^3": "0.465297264944",
+      "(2, 1) photon_core s1 s2^-1": "-0.84712806261",
+      "(2, 1) V^3=(s1 s2^-1)^3": "1.06629660841",
+      "(1, 1, 1) s1": "-0.755770202467",
+      "(1, 1, 1) s1^-1": "-0.931148532736",
+      "(1, 1, 1) s1^2": "0.571188598938",
+      "(1, 1, 1) s1^3": "-0.431687323066",
+      "(1, 1, 1) photon_core s1 s2^-1": "0.703734315113",
+      "(1, 1, 1) V^3=(s1 s2^-1)^3": "0.348518780021"
+    },
+    "A2": {
+      "xi_abs": {
+        "E_jplus": "tau*(-2*k*l - 4*l**2*tau - 8*l*tau - 3*tau + 4)/4",
+        "E_jminus": "tau*(2*k*l + 2*k - 4*l**2*tau + tau + 4)/4",
+        "C": "tau*(-k - 2*tau)",
+        "D": "-tau**2"
+      },
+      "xi_rel": {
+        "E_jplus": "tau*(-k*l - 2*l*tau + 2)/2",
+        "E_jminus": "tau*(k*l + k + 2*l*tau + 2*tau + 2)/2",
+        "C": "tau*(-k - 2*tau)",
+        "D": "0"
+      }
+    },
+    "A2_mu": {
+      "xi_abs,k=2": {
+        "C": "-2*tau**2 - 2*tau",
+        "D": "-tau**2",
+        "mu": "tau/(tau + 1)",
+        "mu_at_q0": "0.09448236255"
+      },
+      "xi_abs,k=4": {
+        "C": "-2*tau**2 - 4*tau",
+        "D": "-tau**2",
+        "mu": "tau/(tau + 2)",
+        "mu_at_q0": "0.04958356758"
+      },
+      "xi_rel,k=2": {
+        "C": "-2*tau**2 - 2*tau",
+        "D": "0",
+        "mu": "0",
+        "mu_at_q0": "0.0"
+      },
+      "xi_rel,k=4": {
+        "C": "-2*tau**2 - 4*tau",
+        "D": "0",
+        "mu": "0",
+        "mu_at_q0": "0.0"
+      }
+    },
+    "A3": {
+      "xi_abs,k=2": {
+        "mu": "0.09448236255",
+        "n_ok": 11,
+        "lo": "0.075",
+        "hi": "0.085",
+        "width_frac": "0.0561224489796",
+        "best_hits": 6,
+        "best_at": [
+          "0.075",
+          [
+            2,
+            8,
+            20,
+            40,
+            50,
+            82,
+            126
+          ]
+        ]
+      },
+      "xi_rel,k=2": {
+        "mu": "0.0",
+        "n_ok": 0,
+        "lo": null,
+        "hi": null,
+        "width_frac": "0.0",
+        "best_hits": 3,
+        "best_at": [
+          "0.005",
+          [
+            2,
+            8,
+            20,
+            40,
+            70,
+            112,
+            168
+          ]
+        ]
+      }
+    },
+    "predictions": {
+      "B1_holds": true,
+      "B2_fails": true,
+      "B3_fails": true,
+      "A2_rel_mu_zero": true,
+      "A3_mu0_never_6": true
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

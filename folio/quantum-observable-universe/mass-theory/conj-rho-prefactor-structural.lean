@@ -298,4 +298,39 @@ theorem rho_eq_qdim_via_canonical_knot
     -- Ref: [leitner2026] §3b-cond conditional-class pattern
     -- Ref: [leitner2026] PR #608 winner.rho_star = 3 for ³He -/
 
+/-! ### Audit refutation (conjecture audit M2, 2026-11-28)
+
+The instances above pass only because `q_int` is the placeholder
+`fun _ => rho`, which makes `rho_eq_qdim` true by construction. With the
+actual balanced q-integer the rule fails on its own deuteron data:
+`ρ = 1`, `λ* = (5,1)`, `d_λ* = 5`, and `[5]_q = q⁴ + q² + 1 + q⁻² + q⁻⁴ ≥ 5`
+for every real `q ≠ 0` (each pair `q^{2m} + q^{-2m}` is at least 2), so
+`|1 − [5]_q| ≥ 4 > 1/2`. This holds at `q = 1` too, where `[5]_1 = 5`. -/
+
+/-- The balanced q-integer `[5]_q = q⁴ + q² + 1 + q⁻² + q⁻⁴`. -/
+noncomputable def qIntFive (q : ℝ) : ℝ :=
+  q ^ 4 + q ^ 2 + 1 + (q⁻¹) ^ 2 + (q⁻¹) ^ 4
+
+/-- Sanity: `[5]_1 = 5`. -/
+theorem qIntFive_one : qIntFive 1 = 5 := by norm_num [qIntFive]
+
+/-- `[5]_q ≥ 5` for every real `q ≠ 0`. -/
+theorem five_le_qIntFive {q : ℝ} (hq : q ≠ 0) : 5 ≤ qIntFive q := by
+  unfold qIntFive
+  have h1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have h2 : q ^ 2 + (q⁻¹) ^ 2 - 2 = (q - q⁻¹) ^ 2 := by
+    linear_combination (2 : ℝ) * h1
+  have h4 : q ^ 4 + (q⁻¹) ^ 4 - 2 = (q ^ 2 - (q⁻¹) ^ 2) ^ 2 := by
+    linear_combination (2 * (q * q⁻¹ + 1)) * h1
+  nlinarith [sq_nonneg (q - q⁻¹), sq_nonneg (q ^ 2 - (q⁻¹) ^ 2)]
+
+/-- **The deuteron data refute the rule.** With `ρ = 1` and `d_λ* = 5`,
+`|ρ − [d_λ*]_q| ≤ 1/2` fails for every real `q ≠ 0`. -/
+theorem rho_prefactor_refuted_deuteron {q : ℝ} (hq : q ≠ 0) :
+    ¬ |(1 : ℝ) - qIntFive q| ≤ (1 : ℝ) / 2 := by
+  intro h
+  have h5 := five_le_qIntFive hq
+  obtain ⟨ha, hb⟩ := abs_le.mp h
+  linarith
+
 end QOU.BraidKnot
