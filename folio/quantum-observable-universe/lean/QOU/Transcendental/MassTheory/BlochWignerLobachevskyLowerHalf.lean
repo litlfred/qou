@@ -1,4 +1,4 @@
-import QOU.MassTheory.BlochRigidity.Instance
+import QOU.Transcendental.MassTheory.BlochRigidity.Instance
 
 /-!
 # The Λ-sum on the lower half plane (bean `qou-kifs`)

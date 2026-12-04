@@ -1,4 +1,4 @@
-import QOU.MassTheory.BlochRigidity.Instance
+import QOU.Transcendental.MassTheory.BlochRigidity.Instance
 
 /-!
 # Ideal-tetrahedron volume = a multiple of Bloch–Wigner, by rigidity (T2 route)
