@@ -3099,6 +3099,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "jerison-lee1987" },
   { id: "buchberger2006" },
   { id: "pdg2024" },
+  // 2026-12-04: QCD-only lattice g_A target for the g_A^(0) row (bean qou-j0m5).
+  { id: "flag2024" },
   // 2026-11-23: consolidated prior-art package (bean qou-cvu9).
   { id: "abramsky-coecke2004" },
   { id: "selinger2007" },

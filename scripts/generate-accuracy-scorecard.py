@@ -1167,11 +1167,26 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ga_unc = _m(wk_c["g_A_pdg2024_unc"])
     ga_rel = _m(wk_c["g_A_rel_err"])
     ga_pull = _m(wk_c["g_A_z_pull"])
+    # Scheme-consistent target (owner card 2026-12-04, bean qou-j0m5): QCD-only lattice g_A.
+    # PDG lambda carries delta_RC^lambda; it stays beside the row as a second comparison.
+    ga_lam = ga_exp
+    ga_lam_unc = ga_unc
+    ga_lam_rel = ga_rel
+    ga_lam_pull = ga_pull
+    ga_exp = _m(wk_c["g_A_flag2024"])
+    ga_unc = _m(wk_c["g_A_flag2024_unc"])
+    ga_rel = _m(wk_c["g_A_flag2024_rel_err"])
+    ga_pull = _m(wk_c["g_A_flag2024_z_pull"])
     vud_pred = _m(wk_c["V_ud_pred"])
     vud_exp = _m(wk_c["V_ud_pdg2024"])
     vud_unc = _m(wk_c["V_ud_pdg2024_unc"])
     vud_rel = _m(wk_c["V_ud_rel_err"])
     vud_pull = _m(wk_c["V_ud_z_pull"])
+    vus_pred = _m(wk_c["V_us_pred"])
+    vus_exp = _m(wk_c["V_us_pdg2024"])
+    vus_unc = _m(wk_c["V_us_pdg2024_unc"])
+    vus_rel = _m(wk_c["V_us_rel_err"])
+    vus_pull = _m(wk_c["V_us_z_pull"])
     gp_bound = _m(wk_k["Gamma_p_exp_upper_bound_MeV"])
     taun_bare_s = _m(wk_n["tau_n_bare_s"])
     taun_bare_rel = _m(wk_n["tau_n_bare_rel_err"])
@@ -1196,7 +1211,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$\\tfrac{{5}}{{3}}([3]_{{q_0}}/[2]_{{q_0}}^2)$ (`(2,1)` reflection-depleted $\\operatorname{{Sym}}^3$) | "
             f"`{_fmt_fixed(ga_pred, 5)}` | `{_fmt_fixed(ga_exp, 4)} ± {_fmt_fixed(ga_unc, 4)}` | "
             f"`{_fmt_rel_human(ga_rel)}` | `{_fmt_ppq(ga_rel)}` | `{_fmt_fixed(ga_pull, 1, signed=True)}σ` | "
-            f"{_st('g_a_zero')}: `(2,1)` reflection-depleted axial charge (`WeakAxialAndCabibboCayleyClass`; zero fit) |"
+            f"{_st('g_a_zero')}: `(2,1)` reflection-depleted axial charge (`WeakAxialAndCabibboCayleyClass`; zero fit). "
+            f"Compared to QCD-only lattice $g_A$ (FLAG 2024, $N_f = 2+1+1$), since $g_A^{{(0)}}$ carries no electroweak radiative correction; "
+            f"this scheme assignment is a Reading. Against PDG $\\lambda = {_fmt_fixed(ga_lam, 4)} \\pm {_fmt_fixed(ga_lam_unc, 4)}$, which includes "
+            f"$\\delta_{{\\mathrm{{RC}}}}^{{\\lambda}} \\in [1.4, 2.6]\\,\\%$ (Cirigliano et al. 2022), it is `{_fmt_rel_human(ga_lam_rel)}`, "
+            f"`{_fmt_fixed(ga_lam_pull, 1, signed=True)}σ` |"
         ),
         (
             f"| Nucleon magnetic-moment ratio $\\mu_p/\\mu_n$ | "
@@ -1209,11 +1228,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"classical $-3/2$ gives `{_fmt_rel_human(mu_cl_rel)}` (`computations/probes/magnetic_moment_definition/`) |"
         ),
         (
-            f"| Cabibbo matrix element $\\|V_{{ud}}(q_0)\\|$ | "
+            f"| Cabibbo angle: $\\|V_{{ud}}(q_0)\\|$ (miss carried by $\\|V_{{us}}\\|$) | "
             f"Unitary Cayley $(1 + 4 P_{{q_0}}^{{\\mathrm{{coll}}}})^{{-1/2}}$ ($\\|V_{{ud}}\\|^2 + \\|V_{{us}}\\|^2 = 1$) | "
             f"`{_fmt_fixed(vud_pred, 5)}` | `{_fmt_fixed(vud_exp, 5)} ± {_fmt_fixed(vud_unc, 5)}` | "
             f"`{_fmt_rel_human(vud_rel)}` | `{_fmt_ppq(vud_rel)}` | `{_fmt_fixed(vud_pull, 1, signed=True)}σ` | "
-            f"{_st('v_ud_cayley')}: Unitary Cayley collision weight (`WeakAxialAndCabibboCayleyClass`; zero fit) |"
+            f"{_st('v_ud_cayley')}: Unitary Cayley collision weight (`WeakAxialAndCabibboCayleyClass`; zero fit). "
+            f"Compared in the radiatively corrected scheme, where unitarity is stated. The miss is the Cabibbo angle: "
+            f"$\\|V_{{us}}(q_0)\\| = {_fmt_fixed(vus_pred, 5)}$ vs ${_fmt_fixed(vus_exp, 5)} \\pm {_fmt_fixed(vus_unc, 5)}$ (PDG 2024, eq. 67.18), "
+            f"`{_fmt_rel_human(vus_rel)}`, `{_fmt_fixed(vus_pull, 1, signed=True)}σ`; no radiative scheme closes it |"
         ),
         (
             f"| Proton ground-state decay width $\\Gamma_p$ | "
@@ -1812,10 +1834,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| **4. Weak $\\beta$-Decay & $v_{{\\mathrm{{weak}}}}$** | $v_{{\\mathrm{{weak}}}}$, $g_A^{{(0)}}$, $\\|V_{{ud}}\\|$, $\\Gamma_p = 0$, $\\tau_n$, free $n$, `6` TM, `{len(beta_records) - 1}` comp. $\\beta^-$ | `{len(beta_records) + 5}` | "
-            f"`{_fmt_fixed(vew_ppb, 2, signed=True)} ppb` ($v_{{\\mathrm{{weak}}}}$), `+0.55%` ($\\|V_{{ud}}\\|$), `-1.64%` ($g_A^{{(0)}}$), `+5.85%` ($\\tau_n^{{f_C}}$) | "
+            f"`{_fmt_fixed(vew_ppb, 2, signed=True)} ppb` ($v_{{\\mathrm{{weak}}}}$), `+0.55%` ($\\|V_{{ud}}\\|$), `{_fmt_rel_human(vus_rel)}` ($\\|V_{{us}}\\|$), `{_fmt_rel_human(ga_rel)}` ($g_A^{{(0)}}$ vs lattice), `+5.85%` ($\\tau_n^{{f_C}}$) | "
             f"`71.7%` (TM), `{_fmt_fixed(_median(all_beta_rels) * HUNDRED, 1)}%` (table) | `0` ($\\Gamma_p$), `2.94e+07` ($v_{{\\mathrm{{weak}}}}$) to `{_fmt_ppq(_median(all_beta_rels))}` | "
             f"`2 / {len(beta_records) + 5}` ($\\Gamma_p = 0$, $v_{{\\mathrm{{weak}}}}$) | `2 / {len(beta_records) + 5}` ($\\Gamma_p = 0$, $v_{{\\mathrm{{weak}}}}$) | "
-            f"**Exact $\\Gamma_p = 0$**, **sub-`30 ppb` $v_{{\\mathrm{{weak}}}}$ (`-0.11σ`)**, **`+0.55%` $\\|V_{{ud}}\\|$**, **`-1.64%` $g_A^{{(0)}}$**, **`+5.85%` $\\tau_n^{{f_C}}$ (`929.8 s`)** | "
+            f"**Exact $\\Gamma_p = 0$**, **sub-`30 ppb` $v_{{\\mathrm{{weak}}}}$ (`-0.11σ`)**, **`+0.55%` $\\|V_{{ud}}\\|$** (Cabibbo angle), **`{_fmt_rel_human(ga_rel)}` $g_A^{{(0)}}$** (vs lattice), **`+5.85%` $\\tau_n^{{f_C}}$ (`929.8 s`)** | "
             f"$\\Gamma_p$ exact (`0 ppQ`); `2.94e7 ppQ` on $v_{{\\mathrm{{weak}}}}$ | Cond. ($v_{{\\mathrm{{weak}}}}$, $g_A^{{(0)}}$, $\\|V_{{ud}}\\|$, $\\Gamma_p$, $\\tau_n$, `C1–C3` on $n$); Open ($A \\ge 2$) |"
         ),
         (
@@ -2101,11 +2123,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _obs_row("Inverse fine-structure constant", "alpha_em_inv_form_b", 9, "alpha_form_b"),
         _obs_row("Electroweak scale (GeV)", "v_ew_GeV", 5, "v_weak"),
         (
-            f"| Nucleon axial coupling $g_A^{{(0)}}$ | ${_fmt_fixed(ga_pred, 5)}$ | ${_fmt_fixed(ga_exp, 4)}${_src('pdg2024')} | "
+            f"| Nucleon axial coupling $g_A^{{(0)}}$ (vs lattice; Reading) | ${_fmt_fixed(ga_pred, 5)}$ | ${_fmt_fixed(ga_exp, 3)}${_src('flag2024')} | "
             f"{_rel(ga_rel)}{_sig(ga_pull)} | {_made('g_a_zero')} | {_agree('g_a_zero', ga_pull)} |"
         ),
         (
-            f"| Cabibbo matrix element $\\|V_{{ud}}\\|$ | ${_fmt_fixed(vud_pred, 5)}$ | ${_fmt_fixed(vud_exp, 5)}${_src('pdg2024')} | "
+            f"| Cabibbo angle $\\|V_{{ud}}\\|$ | ${_fmt_fixed(vud_pred, 5)}$ | ${_fmt_fixed(vud_exp, 5)}${_src('pdg2024')} | "
             f"{_rel(vud_rel)}{_sig(vud_pull)} | {_made('v_ud_cayley')} | {_agree('v_ud_cayley', vud_pull)} |"
         ),
         (

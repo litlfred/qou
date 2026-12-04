@@ -7,8 +7,8 @@ The model takes three measured inputs: the electron mass, the proton-to-electron
 | Kaon-to-pion mass ratio | $3.5371186$ | $3.5371184$ \cite{pdg2024} | $+51$ ppb | :refterm[selected]{#estimate-status-selected} | :refterm[within 1σ]{#estimate-status-within-1-sigma} |
 | Inverse fine-structure constant | $137.035999127$ | $137.035999177$ \cite{codata2022} | $-0.37$ ppb ($2.4\sigma$) | :refterm[conditional]{#estimate-status-conditional} | :refterm[within 3σ]{#estimate-status-within-3-sigma} |
 | Electroweak scale (GeV) | $246.21964$ | $246.21965$ \cite{codata2022} | $-29$ ppb ($0.1\sigma$) | :refterm[conditional]{#estimate-status-conditional} | :refterm[within 1σ]{#estimate-status-within-1-sigma} |
-| Nucleon axial coupling $g_A^{(0)}$ | $1.25450$ | $1.2754$ \cite{pdg2024} | $-1.6\%$ ($16.1\sigma$) | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
-| Cabibbo matrix element $\|V_{ud}\|$ | $0.97906$ | $0.97373$ \cite{pdg2024} | $+0.5\%$ ($17.2\sigma$) | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
+| Nucleon axial coupling $g_A^{(0)}$ (vs lattice; Reading) | $1.25450$ | $1.263$ \cite{flag2024} | $-0.7\%$ ($0.8\sigma$) | :refterm[conditional]{#estimate-status-conditional} | :refterm[within 1σ]{#estimate-status-within-1-sigma} |
+| Cabibbo angle $\|V_{ud}\|$ | $0.97906$ | $0.97373$ \cite{pdg2024} | $+0.5\%$ ($17.2\sigma$) | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
 | Free-neutron lifetime $\tau_n^{f_C}$ (s) | $929.82$ | $878.4$ \cite{pdg2024} | $+5.9\%$ ($102.8\sigma$) | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
 | Neutron mass (MeV) | $939.1085$ | $939.5654$ \cite{codata2022} | $-486$ ppm | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
 | Neutron–proton mass difference (MeV) | $0.8364$ | $1.2933$ \cite{codata2022} | $-35.3\%$ | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
