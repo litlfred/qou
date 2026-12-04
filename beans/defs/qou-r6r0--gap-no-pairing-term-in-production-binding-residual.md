@@ -4,7 +4,7 @@ title: 'GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)'
 status: in-progress
 type: task
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-04T09:53:00Z
+updated_at: 2026-12-04T13:55:00Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -16,3 +16,5 @@ Light band (A<=16) +17.3% is the asymmetry defect: |N-Z|<=1 rows are -8.2% (unde
 Residual split: missing isobar curvature 8.30 MeV per (N-Z)^2/A (model 10.96 of 19.26); model has no odd-even staggering. Pauli filling of a spin-paired ladder (Lean PauliLadderSymmetry.lean, Derived) with Fermi-gas spacing at the corpus radius-law density (Reading; radius law underived) gives a_kin = (9pi/8)^(2/3) m_pi^2/(6 m_N) = 8.025 MeV -> remaining curvature 0.28; mean-field odd-even A*(D3e-D3o) predicted 32.1, measured 31.6/35.5. Pairing gap at odd centres NOT derived (needs G). Q_beta- median 176% -> 68%. Total binding worse (29.7 -> 32.6%) because of qou-h1e0. Nothing wired; wiring needs a Lean conjecture class + owner call. Audit docs/audits/2026-12-04-pauli-ladder-asymmetry-and-odd-even.md.
 
 2026-12-04 (PR #11267, issue #11263): composite beta-minus reading gives pairing step coefficient -9.2 MeV/sqrt(A) on every binding column: production has none of the pairing term. With asymmetry it sets the composite Q_beta floor near 45 % (diagnostic). Preregistered pass test in docs/audits/2026-12-04-composite-qbeta-error-ablation.md section 5.
+## 2026-12-04 oscillator-shell spacing + pairing shape (PR #11277)
+Corpus oscillator shells (N+1)(N+2) with radius-law hbar*omega give A*d 59/56/53 MeV (A=40/100/208) vs Fermi gas 64.2: spacing scale has a discrete corpus route (still Reading via radius law). Shells remove 65% of the missing 8.30 curvature; degenerate shells give no mean-field odd-even (needs in-shell splitting, qou-jn4w). Pairing gap slope d lnD3/d lnA = -0.220 (residual = AME), outside the preregistered A^-1/3 window [-0.40,-0.25], far from SEMF -0.5. Pairing strength G not derived (scope-a negative). Audit docs/audits/2026-12-04-ladder-spacing-and-pairing-shape.md.
