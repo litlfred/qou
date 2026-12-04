@@ -167,6 +167,137 @@ theorem conv_mem_filt {m n : ℕ} {μ ν : Dist R ι} (hμ : μ ∈ filt m) (hν
   | add x y _ _ hx hy => rw [conv_add_left]; exact Submodule.add_mem _ hx hy
   | smul r x _ hx => rw [conv_smul_left]; exact Submodule.smul_mem _ r hx
 
+/-! ## The top-degree structure constants do not depend on `G`
+
+Any two formal group laws agree modulo terms of order `≥ 2` (both are `X + Y + ⋯`, by the unit
+laws), so `F^K ≡ F'^K` modulo order `≥ |K| + 1`. Hence the structure constants
+`(δ_d δ_e)_K` with `|d| + |e| ≤ |K|` are the same for every formal group law, in particular
+equal to those of the additive law `X + Y`. This is (5.1.1.1.2) of the thesis in the form
+`gr Dist(G) = gr Dist(Ĝ_a^n)`. -/
+
+section OrderArith
+variable {σ : Type*}
+
+lemma nat_le_order_add {f g : MvPowerSeries σ R} {n : ℕ} (hf : (n : ℕ∞) ≤ f.order)
+    (hg : (n : ℕ∞) ≤ g.order) : (n : ℕ∞) ≤ (f + g).order :=
+  nat_le_order fun d hd => by
+    rw [map_add, coeff_of_lt_order (lt_of_lt_of_le (by exact_mod_cast hd) hf),
+      coeff_of_lt_order (lt_of_lt_of_le (by exact_mod_cast hd) hg), add_zero]
+
+lemma nat_le_order_mul {f g : MvPowerSeries σ R} {a b : ℕ} (hf : (a : ℕ∞) ≤ f.order)
+    (hg : (b : ℕ∞) ≤ g.order) : ((a + b : ℕ) : ℕ∞) ≤ (f * g).order := by
+  push_cast; exact (add_le_add hf hg).trans le_order_mul
+
+lemma nat_le_order_pow {g : MvPowerSeries σ R} (hg : 1 ≤ g.order) (n : ℕ) :
+    (n : ℕ∞) ≤ (g ^ n).order :=
+  (show (n : ℕ∞) ≤ n * g.order by simpa using mul_le_mul_left' hg (n : ℕ∞)).trans (nsmul_order_le_order_pow g n)
+
+/-- If `f ≡ g` modulo order `2` and both have no constant term, `f^n ≡ g^n` modulo order
+`n + 1`. -/
+lemma order_pow_sub_pow {f g : MvPowerSeries σ R} (hf : 1 ≤ f.order) (hg : 1 ≤ g.order)
+    (h : (2 : ℕ∞) ≤ (f - g).order) (n : ℕ) : ((n + 1 : ℕ) : ℕ∞) ≤ (f ^ n - g ^ n).order := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [show f ^ (n + 1) - g ^ (n + 1) = f * (f ^ n - g ^ n) + (f - g) * g ^ n by ring]
+    refine nat_le_order_add ?_ ?_
+    · rw [show n + 1 + 1 = 1 + (n + 1) by omega]
+      exact nat_le_order_mul (by exact_mod_cast hf) ih
+    · rw [show n + 1 + 1 = 2 + n by omega]
+      exact nat_le_order_mul (by exact_mod_cast h) (nat_le_order_pow hg n)
+
+lemma nat_le_order_prod {κ : Type*} (s : Finset κ) (b : κ → MvPowerSeries σ R) (k : κ → ℕ)
+    (hb : ∀ j ∈ s, (k j : ℕ∞) ≤ (b j).order) :
+    ((∑ j ∈ s, k j : ℕ) : ℕ∞) ≤ (∏ j ∈ s, b j).order := by
+  rw [Nat.cast_sum]; exact (Finset.sum_le_sum hb).trans (le_order_prod _ _)
+
+lemma order_prod_sub_prod {κ : Type*} [DecidableEq κ] (s : Finset κ)
+    (a b : κ → MvPowerSeries σ R) (k : κ → ℕ)
+    (ha : ∀ j ∈ s, (k j : ℕ∞) ≤ (a j).order) (hb : ∀ j ∈ s, (k j : ℕ∞) ≤ (b j).order)
+    (hab : ∀ j ∈ s, ((k j + 1 : ℕ) : ℕ∞) ≤ (a j - b j).order) :
+    (((∑ j ∈ s, k j) + 1 : ℕ) : ℕ∞) ≤ (∏ j ∈ s, a j - ∏ j ∈ s, b j).order := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert j s hj ih =>
+    rw [Finset.prod_insert hj, Finset.prod_insert hj, Finset.sum_insert hj,
+      show a j * ∏ i ∈ s, a i - b j * ∏ i ∈ s, b i =
+        a j * (∏ i ∈ s, a i - ∏ i ∈ s, b i) + (a j - b j) * ∏ i ∈ s, b i by ring]
+    have hs : ∀ i ∈ s, i ∈ insert j s := fun i hi => Finset.mem_insert_of_mem hi
+    refine nat_le_order_add ?_ ?_
+    · rw [show k j + ∑ i ∈ s, k i + 1 = k j + (∑ i ∈ s, k i + 1) by omega]
+      exact nat_le_order_mul (ha j (Finset.mem_insert_self _ _))
+        (ih (fun i hi => ha i (hs i hi)) (fun i hi => hb i (hs i hi))
+          (fun i hi => hab i (hs i hi)))
+    · rw [show k j + ∑ i ∈ s, k i + 1 = (k j + 1) + ∑ i ∈ s, k i by omega]
+      exact nat_le_order_mul (hab j (Finset.mem_insert_self _ _))
+        (nat_le_order_prod s b k fun i hi => hb i (hs i hi))
+
+end OrderArith
+
+omit [Finite ι] in
+lemma powF_single (j : ι) : powF G (Finsupp.single j 1) = G.F j := by
+  simp [powF, Finsupp.prod_single_index]
+
+/-- The coefficients of `F_j` at monomials in `Y` alone: `F(0, Y) = Y`. -/
+lemma coeff_pairIdx_zero_left (j : ι) (e : ι →₀ ℕ) :
+    coeff (pairIdx 0 e) (G.F j) = Finsupp.single e (1 : R) (Finsupp.single j 1) := by
+  rw [← powF_single, ← conv_single_single_apply]
+  exact congrArg (fun μ : Dist R ι => μ (Finsupp.single j 1)) (one_conv G _)
+
+/-- The coefficients of `F_j` at monomials in `X` alone: `F(X, 0) = X`. -/
+lemma coeff_pairIdx_zero_right (j : ι) (d : ι →₀ ℕ) :
+    coeff (pairIdx d 0) (G.F j) = Finsupp.single d (1 : R) (Finsupp.single j 1) := by
+  rw [← powF_single, ← conv_single_single_apply]
+  exact congrArg (fun μ : Dist R ι => μ (Finsupp.single j 1)) (conv_one G _)
+
+/-- Any two formal group laws agree modulo order `2`. -/
+lemma two_le_order_F_sub (G' : FormalGroupLaw R ι) (j : ι) :
+    (2 : ℕ∞) ≤ (G.F j - G'.F j).order := by
+  refine nat_le_order (n := 2) fun D hD => ?_
+  obtain ⟨e, d, rfl⟩ := exists_decomp (i₁ := blk 1) (i₂ := blk 0) cover2 D
+  rw [add_comm] at hD ⊢
+  rw [degree_pairIdx] at hD
+  rw [map_sub, sub_eq_zero]
+  by_cases hd : d = 0
+  · subst hd
+    rw [coeff_pairIdx_zero_left, coeff_pairIdx_zero_left]
+  · have he : e = 0 := by
+      rw [← Finsupp.degree_eq_zero_iff]
+      have : d.degree ≠ 0 := fun h => hd (by rwa [Finsupp.degree_eq_zero_iff] at h)
+      omega
+    subst he
+    rw [coeff_pairIdx_zero_right, coeff_pairIdx_zero_right]
+
+/-- `F^K ≡ F'^K` modulo order `|K| + 1`. -/
+lemma order_powF_sub (G' : FormalGroupLaw R ι) (K : ι →₀ ℕ) :
+    ((K.degree + 1 : ℕ) : ℕ∞) ≤ (powF G K - powF G' K).order := by
+  classical
+  have hdeg : K.degree = ∑ j ∈ K.support, K j := rfl
+  rw [hdeg]
+  exact order_prod_sub_prod K.support (fun j => G.F j ^ K j) (fun j => G'.F j ^ K j) K
+    (fun j _ => nat_le_order_pow (one_le_order_of_constantCoeff (G.noConst j)) _)
+    (fun j _ => nat_le_order_pow (one_le_order_of_constantCoeff (G'.noConst j)) _)
+    (fun j _ => order_pow_sub_pow (one_le_order_of_constantCoeff (G.noConst j))
+      (one_le_order_of_constantCoeff (G'.noConst j)) (two_le_order_F_sub G G' j) _)
+
+/-- **(5.1.1.1.2), top degree.** If `|d| + |e| ≤ |K|`, the structure constant `(δ_d δ_e)_K` is
+the same for any two formal group laws `G`, `G'` on the same coordinates. -/
+theorem conv_single_single_apply_eq (G' : FormalGroupLaw R ι) {d e K : ι →₀ ℕ}
+    (h : d.degree + e.degree ≤ K.degree) :
+    conv G (Finsupp.single d 1) (Finsupp.single e 1) K =
+      conv G' (Finsupp.single d 1) (Finsupp.single e 1) K := by
+  rw [conv_single_single_apply, conv_single_single_apply, ← sub_eq_zero, ← map_sub]
+  refine coeff_of_lt_order (lt_of_lt_of_le ?_ (order_powF_sub G G' K))
+  rw [degree_pairIdx]; exact_mod_cast Nat.lt_succ_of_le h
+
+/-- In particular the top-degree part of the product of `Dist(G)` is that of the additive
+group `Ĝ_a^n`. -/
+theorem conv_single_single_apply_eq_additive {d e K : ι →₀ ℕ}
+    (h : d.degree + e.degree ≤ K.degree) :
+    conv G (Finsupp.single d 1) (Finsupp.single e 1) K =
+      conv FormalGroupLaw.additive (Finsupp.single d 1) (Finsupp.single e 1) K :=
+  conv_single_single_apply_eq G _ h
+
 end
 
 end Leitner2005.Thesis.DistFiltration
