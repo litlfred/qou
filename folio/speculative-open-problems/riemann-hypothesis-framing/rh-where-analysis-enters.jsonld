@@ -19,7 +19,10 @@
   "interprets": "papers/speculative-open-problems/blocks/conj-classical-riemann-hypothesis",
   "cites": [
     "references/hasse1930",
-    "references/sondow1994"
+    "references/sondow1994",
+    "references/lang1978-distributions",
+    "references/kontsevich-zagier2001",
+    "references/gross-koblitz1979"
   ],
   "tags": [
     "riemann-hypothesis",
