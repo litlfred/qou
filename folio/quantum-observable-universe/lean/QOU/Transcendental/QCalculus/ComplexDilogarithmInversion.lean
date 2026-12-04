@@ -79,6 +79,8 @@ six decades, not on a small residual at the finest sample.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
+
+Archimedean step: T1 `continuousAt_re_cLiTwoExt` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.MathlibExt

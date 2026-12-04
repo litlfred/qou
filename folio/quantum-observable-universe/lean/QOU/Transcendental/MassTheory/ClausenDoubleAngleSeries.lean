@@ -26,6 +26,8 @@ Every series involved is absolutely summable (`|term| ≤ 1/(k+1)²`).
 -- Ref: [zagier1986] D. Zagier, *Hyperbolic manifolds and special values of Dedekind
 --   zeta-functions*, Invent. Math. 83 (1986) — Clausen duplication.
 -- Ref: [lewin1981] L. Lewin, *Polylogarithms and associated functions*, §4.2.
+
+Archimedean step: T2 `Cl_2_double_angle` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.Archimedean.ClausenDoubleAngleSeries

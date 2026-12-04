@@ -104,6 +104,8 @@ case the corpus already trusts.
 -- Ref: [thurston1978] The geometry and topology of three-manifolds
 -- Ref: [zagier1986] DOI 10.1007/BFb0084581
 -- Ref: [leitner2026] computations/probes/qbeta_5two_saddle_sum_rule_and_provenance_probe.py
+
+Archimedean step: T2 `Cl_2_duplication` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.Archimedean

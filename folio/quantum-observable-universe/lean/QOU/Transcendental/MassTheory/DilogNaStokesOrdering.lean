@@ -59,6 +59,8 @@ assembly, not a generic-ring identity.
 
 -- Ref: [leitner2026] docs/coordination/dilog-part-b-cusp-attack.md (2026-07-26 na-Stokes insight); bean qou-zbcj
 -- Ref: [yekutieli2015] https://doi.org/10.1142/9537
+
+Archimedean step: T2 `naStokes_physical_partB_value` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.Archimedean

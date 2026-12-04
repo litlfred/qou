@@ -9,19 +9,19 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 ## Totals
 
 - modules: 956; already at target (debt 0, ≤ 1 archimedean): 85
-- theorems: algebraic 4306 (of which naming ℝ/ℂ 2316), analytic-proof 430, archimedean 4879
+- theorems: algebraic 4291 (of which naming ℝ/ℂ 2311), analytic-proof 430, archimedean 4879
 - definitions: analytic 940, algebraic 1851
-- total debt: 8758
-- modules naming their archimedean step (`Archimedean step: T1|T2|T3 <decl>`): 2
+- total debt: 8743
+- modules naming their archimedean step (`Archimedean step: T1|T2|T3 <decl>`): 59
 
 ## By directory
 
 | directory | modules | algebraic | analytic-proof | archimedean | debt |
 |---|---:|---:|---:|---:|---:|
-| `MassTheory` | 254 | 1370 | 109 | 1150 | 2413 |
-| `BraidKnotOctonion` | 176 | 790 | 64 | 1002 | 1694 |
+| `MassTheory` | 254 | 1367 | 109 | 1150 | 2410 |
+| `BraidKnotOctonion` | 176 | 788 | 64 | 1002 | 1692 |
 | `Nuclear` | 126 | 377 | 36 | 741 | 1032 |
-| `MathlibExt` | 118 | 336 | 59 | 684 | 969 |
+| `MathlibExt` | 118 | 326 | 59 | 684 | 959 |
 | `BraidsAndKnots` | 69 | 512 | 71 | 340 | 869 |
 | `QCalculus` | 59 | 155 | 10 | 361 | 472 |
 | `Observations` | 35 | 152 | 21 | 178 | 319 |
@@ -64,10 +64,10 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `MassTheory/KZHolonomy/LocalMonodromy.lean` | 26 (5) | 2 | 27 | 54 |
 | `Nuclear/QHankelOrthogonalityAndInversionReal.lean` | 21 (19) | 1 | 32 | 53 |
 | `MassTheory/TLHecke32.lean` | 50 (36) | 2 | 0 | 52 |
-| `BraidKnotOctonion/Clausen.lean` | 2 (2) | 0 | 50 | 51 |
 | `FluidDynamics/BeltramiSteadyEuler.lean` | 33 (5) | 8 | 11 | 51 |
 | `BraidKnotOctonion/PLGenericSlide.lean` | 40 (5) | 1 | 10 | 50 |
 | `MassTheory/KohnoAssembly.lean` | 16 (6) | 7 | 28 | 50 |
+| `BraidKnotOctonion/Clausen.lean` | 0 (0) | 0 | 50 | 49 |
 | `Nuclear/C1ConnectionAnalyticDischarge.lean` | 17 (17) | 5 | 27 | 48 |
 | `MassTheory/BondCubicY221.lean` | 43 (43) | 2 | 0 | 45 |
 | `MassTheory/MobiusMutualChannel.lean` | 26 (25) | 3 | 17 | 45 |
@@ -96,9 +96,7 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `MathlibExt/CechChernGoodCoverLift.lean` | 14 (4) | 4 | 14 | 31 |
 | `QCalculus/ComplexRogersDilog.lean` | 10 (10) | 0 | 22 | 31 |
 | `BraidKnotOctonion/FiveTwoNinthPower.lean` | 18 (3) | 2 | 11 | 30 |
-| `MathlibExt/FiveTwoAbelFiveTerm.lean` | 11 (4) | 2 | 18 | 30 |
 | `Nuclear/C1ConnectionAlgebraicIdentities.lean` | 23 (2) | 1 | 7 | 30 |
-| `MassTheory/BlochWignerFiveTermInstance.lean` | 10 (7) | 8 | 12 | 29 |
 | `Observations/QCltMarkovSpectralMeasure.lean` | 13 (5) | 0 | 17 | 29 |
 | `BraidKnotOctonion/WhiteheadSaddleClausen.lean` | 0 (0) | 0 | 28 | 27 |
 | `MathlibExt/LocalCocycleTransport.lean` | 12 (0) | 2 | 14 | 27 |
@@ -106,6 +104,7 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `BraidsAndKnots/KZ4.lean` | 20 (15) | 2 | 5 | 26 |
 | `BraidsAndKnots/YoungDiagramPincerRemainderBounds.lean` | 10 (2) | 4 | 13 | 26 |
 | `BraidsAndKnots/ZigZag.lean` | 18 (7) | 0 | 9 | 26 |
+| `MassTheory/BlochWignerFiveTermInstance.lean` | 7 (7) | 8 | 12 | 26 |
 | `MassTheory/KohnoTwoPoint.lean` | 13 (1) | 0 | 14 | 26 |
 | `MathlibExt/CechChernClassReal.lean` | 7 (4) | 4 | 16 | 26 |
 | `Observations/QCltMarkovJonesRoot.lean` | 15 (7) | 3 | 9 | 26 |
@@ -167,6 +166,7 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `BringsSurface/collatz_contact_boundary.lean` | 17 (11) | 0 | 4 | 20 |
 | `MassTheory/KZHolonomy/ConfRegions.lean` | 16 (11) | 0 | 5 | 20 |
 | `MassTheory/SegmentCollisionDatum.lean` | 13 (0) | 0 | 8 | 20 |
+| `MathlibExt/FiveTwoAbelFiveTerm.lean` | 1 (1) | 2 | 18 | 20 |
 | `MathlibExt/RothFinalAssembly.lean` | 14 (10) | 2 | 5 | 20 |
 | `StandardModel/RibbonPantBernKosowerGluonVertex.lean` | 15 (2) | 2 | 4 | 20 |
 | `BraidKnotOctonion/BraidClosureUnknotReal.lean` | 18 (6) | 1 | 1 | 19 |

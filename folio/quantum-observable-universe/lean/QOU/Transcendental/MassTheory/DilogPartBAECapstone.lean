@@ -1,6 +1,8 @@
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
+
+Archimedean step: T3 `ae_partB_total_tendsto` (T3: an integral or measure step; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 import QOU.Transcendental.MassTheory.DilogPartBAEFinal
 import QOU.Transcendental.MassTheory.DilogPartBJointAssembly

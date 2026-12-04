@@ -65,6 +65,8 @@ sorry-free in `QOU/Knot/Clausen.lean` (`hasDerivAt_cl_2`,
 -- Ref: [leitner2026] binding-scale-catalan
 -- Ref: [thurston1978] The geometry and topology of three-manifolds
 -- Ref: [zagier1986] DOI 10.1007/BFb0084581
+
+Archimedean step: T2 `catalan_constant_eq_cl_2_pi_over_2` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.Archimedean

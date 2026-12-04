@@ -75,6 +75,8 @@ that was never created — corrected 2026-08-06.)
 
 -- Ref: [leitner2026] bean qou-ph1k; docs/coordination/1ppq-qbeta.md 2026-08-02
 -- Ref: [lewin1981] Polylogarithms and Associated Functions, L. Lewin
+
+Archimedean step: T1 `cLiTwo_analyticOnNhd` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
