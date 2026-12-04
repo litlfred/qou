@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.witness import atomic_write_json
 
 mp.mp.dps = 90
 HERE = Path(__file__).resolve().parent
@@ -73,4 +74,4 @@ checks = [["S1 every identity word, L<=16, has integral leading order k >= 2", b
 for n, ok in checks:
     print(("PASS " if ok else "FAIL ") + n)
 out = [{k: (mp.nstr(v, 20) if isinstance(v, mp.mpf) else v) for k, v in r.items()} for r in rows]
-(HERE / "junction-word-long-search.result.json").write_text(json.dumps({"checks": checks, "words": out}, indent=0))
+atomic_write_json(HERE / "junction-word-long-search.result.json", {"checks": checks, "words": out}, indent=0)
