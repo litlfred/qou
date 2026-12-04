@@ -113,7 +113,24 @@ restated in Racah data.
   `racahSumHalf` is the Racah sum at halved data, and the recursion moves J by ±2.
 - Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
 
+## Δ = 0 boundary closed (added 2026-12-04, `RacahSchultenGordonBoundary.lean`)
+
+`qSchultenGordon_holds`: the named hypothesis `QSchultenGordon` holds over every field with
+q − q⁻¹ ≠ 0 and [n] ≠ 0 for n ≥ 1. The step thought to be open was elementary:
+
+- Above the top: if j is admissible and j + 1 is not, then j + 1 > j₂ + j₃ or j + 1 > j₅ + j₆.
+  The face sum j+1+j₅+j₆ (or j+1+j₂+j₃) then exceeds the pair sum j₂+j₃+j₅+j₆, so the
+  Racah window is empty and the plain sum is 0 (`racahSumB_above`). The 2,078 exact checks of
+  `raw_vanishing_check.py` are instances of this empty window.
+- j = 0: admissibility forces j₂ = j₃, j₅ = j₆, so coefUp and midP carry a factor [0] = 0.
+
+Literature checked on the coordinator's pointer (library backlog review, PR 11437):
+Buffenoir–Roche, arXiv:math/9910147 §7.1, uses the same balanced [x] and the q-Racah 4φ3
+form; Ito–Terwilliger's q-tetrahedron algebra (Leonard pairs) is the structure behind
+`racahCol_eq_overlap_proved`. Neither was needed for the boundary, which is combinatorial.
+
 ## Open
 
-- The `Δ = 0` form `QSchultenGordon` at the top boundary: it needs the plain Racah sum to vanish
-  just above the top of the admissible range (true in 2,078 exact checks, not yet proved).
+- Integrality of the recursion over ℤ[q, q⁻¹] itself is not needed (term-wise integrality
+  is proved); the field hypotheses of `qSchultenGordon_holds` could be removed by mapping
+  into the fraction field of ℤ[q, q⁻¹] if wanted.
