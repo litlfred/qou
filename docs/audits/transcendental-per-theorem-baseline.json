@@ -72,7 +72,7 @@
   "QOU/Transcendental/BraidKnotOctonion/KashaevRatioExpansion.lean": 5,
   "QOU/Transcendental/BraidKnotOctonion/KashaevReflectionTrapezoid.lean": 2,
   "QOU/Transcendental/BraidKnotOctonion/KashaevSaddleWindow.lean": 2,
-  "QOU/Transcendental/BraidKnotOctonion/KashaevTailBound.lean": 24,
+  "QOU/Transcendental/BraidKnotOctonion/KashaevTailBound.lean": 21,
   "QOU/Transcendental/BraidKnotOctonion/KashaevWindowAssembly.lean": 2,
   "QOU/Transcendental/BraidKnotOctonion/KashaevWindowSum.lean": 4,
   "QOU/Transcendental/BraidKnotOctonion/KeystoneHabiroInfiniteRigidity.lean": 4,

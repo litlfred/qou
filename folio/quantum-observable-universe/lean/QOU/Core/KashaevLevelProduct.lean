@@ -200,6 +200,30 @@ theorem sum_le_card_mul_argmax {y : ℕ → K} {N kstar : ℕ}
     fun k hk => hmax k (Finset.mem_range.mp hk)
   simpa [nsmul_eq_mul] using h
 
+/-- **Below the window, an endpoint dominates.**  If the factors fall (`y_j ≤ 1`)
+on `(0, n₁]` and rise (`1 ≤ y_j`) on `(n₁, w]`, then `g_k ≤ max 1 g_w` for every
+`k ≤ w`: `g_0 = 1` covers the falling stretch and `g_w` the rising one.  (Was
+`kashaevProd_le_max_of_le` in `KashaevTailBound`, there with `n₁ = N/6`.) -/
+theorem levelProd_le_max_of_le {y : ℕ → K} (hy : ∀ j, 0 ≤ y j) {n₁ k w : ℕ} (hkw : k ≤ w)
+    (hfall : ∀ j, 0 < j → j ≤ n₁ → y j ≤ 1) (hrise : ∀ j, n₁ < j → j ≤ w → 1 ≤ y j) :
+    levelProd y k ≤ max 1 (levelProd y w) := by
+  rcases le_or_gt k n₁ with hlow | hhigh
+  · have h := levelProd_le_of_falling hy (Nat.zero_le k) fun j hj1 hj2 => hfall j hj1 (by omega)
+    rw [levelProd_zero] at h
+    exact le_trans h (le_max_left _ _)
+  · exact le_trans (levelProd_le_of_rising hy hkw fun j hj1 hj2 => hrise j (by omega) hj2)
+      (le_max_right _ _)
+
+/-- **The region below the window is at most `w · max 1 g_w`** (was
+`sum_kashaevProd_below_window_le`). -/
+theorem sum_levelProd_below_le {y : ℕ → K} (hy : ∀ j, 0 ≤ y j) {n₁ w : ℕ}
+    (hfall : ∀ j, 0 < j → j ≤ n₁ → y j ≤ 1) (hrise : ∀ j, n₁ < j → j ≤ w → 1 ≤ y j) :
+    ∑ k ∈ range w, levelProd y k ≤ (w : K) * max 1 (levelProd y w) := by
+  have h := Finset.sum_le_card_nsmul (range w) (fun k => levelProd y k)
+    (max 1 (levelProd y w)) fun k hk =>
+      levelProd_le_max_of_le hy (le_of_lt (Finset.mem_range.mp hk)) hfall hrise
+  simpa [nsmul_eq_mul] using h
+
 /-- **Log-concavity of the sine sequence:** `x_j x_{j+2} ≤ x_{j+1}²`, from Cassini. -/
 theorem sineSeq_log_concave (c s : K) (j : ℕ) :
     sineSeq c s j * sineSeq c s (j + 2) ≤ sineSeq c s (j + 1) ^ 2 := by
@@ -224,6 +248,20 @@ theorem mul_pred_le_of_le {W d : ℕ} (hd : W + 1 ≤ d) :
   nlinarith
 
 end Ordered
+
+/-- **Distance reindexing.**  An interval sum `∑_{k ∈ [w, K]} f k` read from the top
+end: `∑_{d ≤ K − w} f (K − d)` (was `sum_kashaevProd_Icc_eq`, with `K = ⌊5N/6⌋`). -/
+theorem sum_Icc_eq_sum_range_reflect {M : Type*} [AddCommMonoid M] (f : ℕ → M) {w K : ℕ}
+    (hw : w ≤ K) :
+    ∑ k ∈ Finset.Icc w K, f k = ∑ d ∈ Finset.range (K - w + 1), f (K - d) := by
+  have h1 : Finset.Icc w K = Finset.Ico w (K + 1) := (Finset.Ico_succ_right_eq_Icc w K).symm
+  rw [h1, Finset.sum_Ico_eq_sum_range]
+  have h2 : K + 1 - w = K - w + 1 := by omega
+  rw [h2, ← Finset.sum_range_reflect (fun i => f (w + i)) (K - w + 1)]
+  refine Finset.sum_congr rfl (fun j hj => ?_)
+  rw [Finset.mem_range] at hj
+  congr 1
+  omega
 
 /-- Telescoping a difference over `Finset.Ico 1 n` (was in `LogSineSharpConstant`). -/
 theorem sum_Ico_one_telescope {M : Type*} [AddCommGroup M] (G : ℕ → M) {n : ℕ}
