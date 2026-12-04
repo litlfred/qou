@@ -21,13 +21,12 @@
     "groebner-basis",
     "divisibility"
   ],
-  "leanRef": "ugb:QOU.UnitalGroebner.Divides",
+  "leanRef": "ugb:UGB.UnitalGroebner.Defs.Divides",
   "text": "divisibility.md",
-  "leanSource": "divisibility.lean",
   "meta": {
     "paperNumber": "3.6",
     "paperLocation": "§2, p. 4",
-    "formalStatus": "placeholder"
+    "formalStatus": "states-definition"
   },
   "provenance": "authored"
 }
