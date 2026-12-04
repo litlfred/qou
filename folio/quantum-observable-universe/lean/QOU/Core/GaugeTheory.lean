@@ -19,7 +19,7 @@ rank-2 identity, and a scalar cannot state one; the three were tensors in name
 only.
 
 They are now `PairingSpace C fh.obj fh.obj = fh.obj ⊗ fh.obj ⟶ 𝟙_ C`, the field
-space of `QOU.MathlibExt.MonoidalCalcVar`.  **The co-pairing needed to contract
+space of `MonoidalCalcVar`.  **The co-pairing needed to contract
 back to a scalar is not invented for this change** — it is `fh.coevaluation`,
 already a field of `FrobeniusHopfData`, and the field space already has a
 canonical inhabitant, the Frobenius pairing `fh.mul ≫ fh.frobeniusForm`
@@ -45,7 +45,7 @@ namespace QOU
 
 universe u v
 
-open QOU.MathlibExt.MonoidalCalcVar (PairingSpace contract)
+open MonoidalCalcVar (PairingSpace contract)
 
 /-! ## §8  Missing Formalizations -/
 

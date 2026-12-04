@@ -24,7 +24,7 @@ set_option autoImplicit false
 
 namespace QOU.Transcendental.ConstructiveRRAndHodgeRealisations
 
-open QOU QOU.MathlibExt.RiemannRochRational QOU.MathlibExt.CellularHodge
+open QOU RiemannRochRational CellularHodge
 
 /-- Complex-rational-differential specialization of `algSWPeriodOfRatFunc` over `ℂ`. -/
 noncomputable def complexRatFuncSWPeriod (jetLevel : ℕ) (twoPiI : ℂ)

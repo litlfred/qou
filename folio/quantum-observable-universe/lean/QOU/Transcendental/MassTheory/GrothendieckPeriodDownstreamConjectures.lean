@@ -60,7 +60,7 @@ existing conjectures we can make contingent on it"*) and drains epic `qou-cv7z` 
 
 namespace QOU.Transcendental.MassTheory.GrothendieckPeriodDownstreamConjectures
 
-open QOU.MathlibExt.MotivicPeriodFiltration
+open MotivicPeriodFiltration
 open QOU.Core.GrothendieckPeriod
 open QOU.Archimedean
 open QOU.BraidKnot

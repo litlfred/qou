@@ -91,7 +91,7 @@ theorem periodic_logDeriv {f : ℂ → ℂ} {c : ℂ} (hf : Function.Periodic f 
 /-- **An elliptic function**: meromorphic on all of `ℂ` and doubly periodic under
 `ω₁, ω₂`. (`ℝ`-independence of the periods — so the lattice is genuinely
 rank-2 — is carried as a separate hypothesis where needed, matching
-`QOU.MathlibExt.DoublyPeriodicLiouville`.) -/
+`DoublyPeriodicLiouville`.) -/
 structure IsElliptic (f : ℂ → ℂ) (ω₁ ω₂ : ℂ) : Prop where
   /-- `f` is meromorphic on the whole plane. -/
   meromorphic : MeromorphicOn f Set.univ
@@ -112,7 +112,7 @@ theorem isElliptic_logDeriv {f : ℂ → ℂ} {ω₁ ω₂ : ℂ} (hf : IsEllipt
 /-- **The half-open fundamental parallelogram** `{ s·ω₁ + t·ω₂ : s, t ∈ [0,1) }`
 of the lattice `⟨ω₁, ω₂⟩`. A single such cell contains exactly one representative
 of each lattice coset (the `Int.fract` reduction of
-`QOU.MathlibExt.DoublyPeriodicLiouville.const_of_doublyPeriodic`), so summing a
+`DoublyPeriodicLiouville.const_of_doublyPeriodic`), so summing a
 lattice-periodic divisor over it is the "degree over a fundamental domain". -/
 def fundamentalParallelogram (ω₁ ω₂ : ℂ) : Set ℂ :=
   {z | ∃ s t : ℝ, s ∈ Set.Ico (0 : ℝ) 1 ∧ t ∈ Set.Ico (0 : ℝ) 1 ∧ z = s • ω₁ + t • ω₂}
