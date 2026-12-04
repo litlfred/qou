@@ -27,7 +27,7 @@ statement about rational probes only, so it lives in Core with no `ℝ`.
   conjecture family. A known rate makes it a theorem; with no known rate it is
   a plain `Prop`, never a `[Coev]` instance.)
 * RH needs no cut at all: its arithmetic form is
-  `QOU.Infra.MertensConvolution.MertensSqrtBound` (on main, #11394), and
+  `MertensConvolution.MertensSqrtBound` (on main, #11394), and
   `QOU.Core.MertensEpsForm` (separate PR on main) shows it is the same as the
   `ε = p/q` form.
 

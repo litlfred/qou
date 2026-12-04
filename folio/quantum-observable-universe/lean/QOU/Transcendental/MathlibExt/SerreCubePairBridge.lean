@@ -34,9 +34,9 @@ For nonempty finite `N`, write `Q := N → I` (`I = [0, 1]`). Rescaling time `t 
      `u₀(z(t, a)) = t/2`, hence `s(t, a) = 0`)!
 -/
 
-namespace QOU.Mathlib.HomotopyLifting
+namespace HomotopyLifting
 
-open unitInterval ContinuousMap Set QOU.Mathlib.FibrationExactness QOU.Mathlib.HomotopyGroupFunctor
+open unitInterval ContinuousMap Set FibrationExactness HomotopyGroupFunctor
 
 /-! ## §1 — Space-Homeomorphism Invariance of `HasHomotopyLiftingProperty` (`qou-fwah` §1 prereq) -/
 
@@ -480,7 +480,7 @@ theorem IsSerreFibration.pi_range_eq_ker
     (homotopyGroupHom (N := Fin (n + 1)) (x := (⟨e, he⟩ : Fibre p b)) (y := e)
         (fibreIncl p b) rfl).range =
       (homotopyGroupHom (N := Fin (n + 1)) p he).ker :=
-  QOU.Mathlib.FibrationExactness.pi_range_eq_ker p he
+  FibrationExactness.pi_range_eq_ker p he
     (serreCubePairBridge p (Fin (n + 1)) (hserre (n + 1)))
 
-end QOU.Mathlib.HomotopyLifting
+end HomotopyLifting
