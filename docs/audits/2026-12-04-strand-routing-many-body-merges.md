@@ -159,11 +159,16 @@ eight merges (16 with two support components, cycle type (5,4,2); 16 with three,
 Ten merges have no classically admissible word at length 5. So at A = 5 through length 5,
 nothing passes above the pair bound.
 
+**A = 5, length 6 (run 2026-12-04, sparse-prefix code #11467).** Eight merges: 362 commutation
+classes (224 two-component, cycle types (5,4,2) and (4,4,2,2); 138 three-component, (4,3,3,2),
+(4,3,2,2,2), (5,3,2,2)). Ten merges: 56 classes ((7,4,2) and (5,4,3,2)). **All 418 fail
+reading 3 at q0.** So at A = 5 through length 6, nothing passes above the pair bound 7.
+
 Scope (a): bounded word lengths, A ≤ 4. Whether longer words or larger A pass above ⌊3A/2⌋
 is the question that decides whether the bulk reaches the W6 budget.
 
 ## Next derivation step
 
 Find whether any bond word passes reading 3 at q0 above the pair bound ⌊3A/2⌋ at A = 5 with
-length ≥ 6, or at A = 4 with length ≥ 8 (A = 4 lengths 6, 7 and A = 5 length ≤ 5 done: none). Such a word is necessarily a long-cycle routing (item 2).
+length ≥ 7, A = 6, or A = 4 with length ≥ 8 (A = 4 lengths 6, 7 and A = 5 length ≤ 6 done: none). Such a word is necessarily a long-cycle routing (item 2).
 If none exists, the bulk cannot reach the W6 budget through classical merges.
