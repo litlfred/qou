@@ -2724,3 +2724,4 @@ import QOU.Core.DiracHorizontalVerticalWeights
 import QOU.MassTheory.PerLoopMeasureBettiRoute
 import QOU.Transcendental.MassTheory.PerLoopPlaneFromPhi
 import QOU.Transcendental.MassTheory.FormBMeasureBettiBridge
+import QOU.Transcendental.MassTheory.FormCThermalCharge
