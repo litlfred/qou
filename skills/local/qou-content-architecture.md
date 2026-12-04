@@ -2,6 +2,8 @@
 name: qou-content-architecture
 description: "How qou's content is laid out: content-object triples, type system, pipeline, key files, bibliography, dependency graph, cross-paper references, markdown and TeX authoring patterns, formalization status and to-dos, authorNotes, and the project structure."
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # QOU content-object architecture

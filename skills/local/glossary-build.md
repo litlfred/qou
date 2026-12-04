@@ -1,6 +1,8 @@
 ---
 name: glossary-build
 roles: [reader, collaborator, owner]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Glossary Build Skill

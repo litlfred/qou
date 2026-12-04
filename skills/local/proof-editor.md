@@ -9,6 +9,8 @@ description: >
   plan with concrete suggested edits (never applying them without
   author approval).
 allowed-tools: Read Grep Glob Bash Agent
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Proof Editor (Coordinator)

@@ -2,6 +2,8 @@
 name: qou-skill-routing
 description: "Which qou skill handles which request, the three skill tiers, role assignments, and coding conventions."
 roles: [collaborator]
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # QOU skill routing

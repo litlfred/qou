@@ -2,6 +2,8 @@
 name: qou-lean-rules
 description: "QOU's Lean specifics: the root Lake workspace, package-qualified lean.ref URIs, sorry citations with qou's keys, audit-dodging cases, conjecture propagation with qou's audits and exemplars, remarks, tactics, base ring, universes and file hygiene."
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # QOU Lean rules

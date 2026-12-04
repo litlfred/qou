@@ -2,6 +2,8 @@
 name: fsh-guts-recycle-bin
 description: "fsh-guts is the Recycle Bin: the default way to get rid of old content. Never delete; never delete anything from a KG without the owner's explicit consent. How to retire content (scripts/retire-to-fsh-guts.sh), how the deletion guard checks it, and how to record consent."
 roles: [collaborator]
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # fsh-guts is the Recycle Bin
