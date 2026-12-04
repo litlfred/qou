@@ -4,19 +4,19 @@ import Mathlib.Algebra.Polynomial.Roots
 /-!
 # `∏_{k=1}^{n-1} (1 − ζ^k) = n` for a primitive `n`-th root of unity
 
-For a primitive `n`-th root of unity `ζ` in a field, `X^n − 1 = ∏_{k<n} (X − ζ^k)`. Dividing by
+For a primitive `n`-th root of unity `ζ` in a commutative domain, `X^n − 1 = ∏_{k<n} (X − ζ^k)`. Dividing by
 `X − 1` gives `1 + X + ⋯ + X^{n−1} = ∏_{k=1}^{n−1} (X − ζ^k)`, and evaluating at `X = 1` gives
 `n = ∏_{k=1}^{n−1} (1 − ζ^k)`. This is pure algebra. Over `ℂ` with `ζ = e^{2πi/n}` it becomes
 `∏ sin(πk/n) = n / 2^{n−1}`, which fixes the constant in Gauss's multiplication formula
 (`QOU/Transcendental/Zeta/GammaMultiplication.lean`).
 -/
 
-namespace QOU.MathlibExt.RootsOfUnityProduct
+namespace RootsOfUnityProduct
 
 open Polynomial Finset
 
 /-- `∏_{k=1}^{n-1} (1 − ζ^k) = n` for a primitive `n`-th root of unity `ζ`. -/
-theorem prod_one_sub_pow_eq {K : Type*} [Field K] {n : ℕ} (hn : 0 < n) {ζ : K}
+theorem prod_one_sub_pow_eq {K : Type*} [CommRing K] [IsDomain K] {n : ℕ} (hn : 0 < n) {ζ : K}
     (hζ : IsPrimitiveRoot ζ n) : ∏ k ∈ Ico 1 n, (1 - ζ ^ k) = n := by
   have hroots : nthRoots n (1 : K) = (Multiset.range n).map (ζ ^ ·) := by
     simpa using hζ.nthRoots_eq (α := 1) (a := 1) (one_pow n)
@@ -35,4 +35,4 @@ theorem prod_one_sub_pow_eq {K : Type*} [Field K] {n : ℕ} (hn : 0 < n) {ζ : K
     nsmul_eq_mul, mul_one] at h4
   exact h4
 
-end QOU.MathlibExt.RootsOfUnityProduct
+end RootsOfUnityProduct

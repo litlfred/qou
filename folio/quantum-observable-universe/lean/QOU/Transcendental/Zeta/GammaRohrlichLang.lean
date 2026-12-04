@@ -31,7 +31,7 @@ Gross–Koblitz formula holds up to sign.
 
 namespace QOU.Transcendental.Zeta.GammaStandard
 
-open QOU.MathlibExt.GammaRational
+open GammaRational
 
 /-- **Rohrlich's conjecture** (multiplicative form, open): an admissible Γ-monomial with an
 algebraic value lies in the saturation of the standard relations. -/
