@@ -8948,3 +8948,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-03 — the D ladder cannot correct either live base (PR litlfred/qou#10971, issue #10970)
 
 Preregistered (cf3b238c1), probe `qbeta_cds1_ladder_on_live_bases_probe.py` 5/5, proton pin, 50 dps. Every ladder arm has F ∈ [0.998325, 0.999927]. 9-strand 8G base (conditional C9-F/H/Λ) needs F = 1.0011957 > 1, so the ladder moves −0.119 % to at best −0.127 % (scope b for the form, LadderFactorBound). E₀-tower arm needs 0.8868; ladder gives ≤ 0.17 %. Post-hoc only, not adopted: cosh(|a_odd|) would land B1 at +52 ppm; the continuation is not derived and B1's scale is selected. Bean stays open. (session_0151ZZJwKH7uYrk7JLLvZ5M1)
+
+
+## 2026-12-04 — PR #11270 (issue #11257)
+Error-isolation ledger: biggest free-neutron unknown is the q→1-surviving count of the strong flavour cell (needs 1.803; corpus supplies 3/2 or 2; scope (a)). The E₀ convention (e_E = q(q−1)) is a common O(h) factor ≈ 0.85. E₀-free ratio Q_T³/cell = 0.3689 (3/8 at q=1). computations/probes/np_qbeta_strangle/error_isolation/.

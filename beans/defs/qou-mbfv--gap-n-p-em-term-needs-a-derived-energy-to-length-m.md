@@ -59,3 +59,7 @@ The EM unit is not open: α·m_π (nucleus) and α·m_N (#10923) are one unit, s
 
 ## 2026-12-04 — PR #11173 (issue #11172)
 Coulomb law S (radius from the shared q-Hankel lattice, one length): 0p orbital is smaller than 0s (0.954), radius shrinks, p-shell splits +41..+56 %. Scope (a) negative; brackets the truth with the volume law. n–p strong part vs literature: 2.12 cells (Cottingham) to 2.86 (lattice); ×2 stays a Reading; literature mechanism is one-body. Audit docs/audits/2026-12-04-coulomb-same-lattice-radius-and-np-unit-literature.md.
+
+
+## 2026-12-04 — PR #11270 (issue #11257)
+Literature: the model's EM objects match only the elastic Born term of the Cottingham sum (GLR elastic 0.75 MeV, subtraction −0.17(16)); no model object for inelastic or subtraction pieces. Strong/EM split is a scheme convention (strong 1.87–3.5 MeV), so compare totals. Ledger: EM length is Conditional, model −0.36…−0.72 MeV. Bean stays open.
