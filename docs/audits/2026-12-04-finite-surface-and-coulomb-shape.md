@@ -327,3 +327,37 @@ most the two-strand one (`gammaGamma_bond_le_two_strand`, `gammaGamma_bond_at_ra
 range λ̄_π/2 used in D12 follows from two separate corpus rulings, still Conditional on the range
 hypothesis. Literature agrees: one-pion exchange averages out of a closed-shell mean field and
 the scalar two-pion part survives (Ericson & Weise, *Pions and Nuclei*, 1988). No number changes.
+## D13. Is the D12 shell energy twice too large? No: production already carries shell structure
+
+Preregistered (addendum D13). Probe `redetrend_shell_probe.py`, witness
+`shell-coulomb-attribution-redetrend.witness.json`. D12a geometry exactly; the four-term smooth
+basis is refitted with the shell energy present.
+
+- **Literature.** Strutinsky shell corrections for ²⁰⁸Pb are about −10 to −14 MeV (Brack et al.
+  1972; Möller et al. 1995). D12a gives −10.2 MeV, inside that range. The "twice too large" in D12
+  compared it with D1's magic dip, which is not like for like.
+- **P20 fails.** Re-detrended heavy RMS 12.68 → 14.45 MeV (light 9.37 → 9.25). Absorbing the smooth
+  part (mean δB = −3.0 MeV) is not what goes wrong.
+- **P21 fails, and shows why.** Magic-distance bins of the detrended residual on *today's* main
+  (mean residual B_pred − B_AME, MeV, at magic distance 0 and ≥ 4):
+
+| | Z, d = 0 | Z, d ≥ 4 | N, d = 0 | N, d ≥ 4 |
+|---|---|---|---|---|
+| main, no shell term | +1.68 | −2.21 | −1.93 | +0.03 |
+| with D12a shell term | +5.80 | −3.05 | +2.69 | −0.84 |
+
+  D1 (#11271, radial placement) found magic nuclei *underbound* by 3.5 MeV (Z) and 6.3 MeV (N).
+  On today's main, after the tetrahedral-layer fold with F1 fill (owner rulings 2026-12-04),
+  magic-Z nuclei are already **overbound** by 3.9 MeV against their neighbours and magic-N nuclei
+  are underbound by only 2.0 MeV; ²⁰⁸Pb sits at +11.1 MeV before any shell term. So the layered
+  placement already carries most of the shell binding, and a Strutinsky term on top counts it a
+  second time. That is the doubled count, not the size of δE.
+
+Consequence: a shell term can be wired only if it *replaces* the shell structure the layer fold
+already induces, not on top of it. The baselines in D9–D12 (12.68 MeV) all include the layer
+fold, so their "worse" verdicts are partly this double count. Open: separate the layer fold's
+shell energy from its smooth part (e.g. the same Strutinsky average applied to the placement
+energy itself), so the two can be compared on one footing. Nothing wired.
+
+Coordinator lead (centre average E_Z, PR #11420): checked structurally, not applicable; the shell
+sum counts each (n, l, j, m) state once per species and has no doubled word W†W.
