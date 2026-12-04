@@ -12,7 +12,6 @@ mpmath only; no measured value enters.
 from __future__ import annotations
 
 import importlib.util
-import json
 import sys
 from pathlib import Path
 
@@ -27,6 +26,7 @@ spec = importlib.util.spec_from_file_location(
 edge = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(edge)
 from q_parameter import Q_MP  # noqa: E402  proton pin (registry)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 mp.mp.dps = 90
 N_STR, N = 6, 64
@@ -121,6 +121,6 @@ def dfs(X, p, word):
 
 X0 = np.array([[mp.mpf(int(i == j)) for j in range(N)] for i in range(N)], dtype=object)
 dfs(X0, ID, [])
-(HERE / f"{MODE}.json").write_text(json.dumps({"mode": MODE, "lmax": LMAX, "q": mp.nstr(q, 40),
-                                               "selfcheck_err": mp.nstr(err, 5), "words": out}, indent=0))
+atomic_write_json(HERE / f"{MODE}.json", {"mode": MODE, "lmax": LMAX, "q": mp.nstr(q, 40),
+                                         "selfcheck_err": mp.nstr(err, 5), "words": out}, indent=0)
 print(MODE, len(out), "identity words written", flush=True)
