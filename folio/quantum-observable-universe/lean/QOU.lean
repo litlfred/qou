@@ -2166,6 +2166,7 @@ import QOU.EightfoldWay.GellMannOkuboIdentity
 import QOU.EightfoldWay.GellMannOkuboSecondOrder
 import QOU.EightfoldWay.FlavourFundamentalMultiplets
 import QOU.EightfoldWay.MurphyOctetQDeformedGmo
+import QOU.EightfoldWay.SpinMultiplicityThreeUnique
 import HeckeTemperleyLieb.HeckeBraidingNonSymmetric
 import QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit
 import QOU.EightfoldWay.MesonRatioSelectionStatus
