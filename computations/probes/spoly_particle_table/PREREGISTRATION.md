@@ -35,7 +35,7 @@ inclusion of their leading words.
 | `e⁻` | `σ₀σ₁σ₀` | electron (ruling 2026-11-21) |
 | `e⁺` | `σ₀⁻¹σ₁⁻¹σ₀⁻¹` | `C(e⁻)` |
 | `μ` | `σ₀⁴σ₁⁻¹` | least-crossing ladder (ruling 2026-11-28) |
-| `τ` | `σ₀²σ₁⁻¹σ₀σ₁⁻¹` | least-crossing ladder (ruling 2026-11-28) |
+| `τ` | `σ₀⁶σ₁⁻¹` | T(2,6) link class (ruling 2026-11-29, supersedes the 2026-11-28 least-crossing word σ₀²σ₁⁻¹σ₀σ₁⁻¹; corrected 2026-12-04 after the first run used the superseded word) |
 | `β_Bor` | `(σ₀σ₁⁻¹)³ = V³` | proton Borromean core |
 | `4₁` | `V²` | figure-eight |
 | `L₊` | `σ₀σ₁` | meson binding pair (ruling 2026-11-28) |
