@@ -144,6 +144,12 @@ The Galois group of the degree-3 Bring cover is `S3 = W(SU(3))`, and `W(G2) ≅ 
 `eightfold-way/dictionary-flavor-layer.md`). Reading only: it is not shown that the deck group
 `S3` and the `S5` parity combine into `W(G2)`.
 
+**Update 2026-12-04** ([audit](2026-12-04-bring-s3-cover-wg2-octonion.md), `BringG2WeylOctonion.lean`):
+`W(G2)` is realised in `Aut(𝕆)` by an explicit split lift over the colour `SU(3)` (Derived);
+no orbifold monodromy of Bring/S5, Bring/A5 or the icosahedral sphere/A5 maps onto `W(G2)`
+(scope-(b) negative); the cover side is Conditional (`BringTrigonalPair`); the parity = colour
+conjugation identification stays a Reading.
+
 ## Lean: every assertion of the resolvent and W(G2) replies (owner, 22:48Z)
 
 `QOU/BringsSurface/BringResolventWeyl.lean`, sorry-free, axioms `[propext, Classical.choice, Quot.sound]`:
