@@ -1513,14 +1513,14 @@ def permActH0K {F : Type*} [CommRing F] (σ : Equiv.Perm (Fin 5)) :
     change permSignField F σ * (c * x.1 (σ⁻¹ i)) = c * (permSignField F σ * x.1 (σ⁻¹ i))
     ring
 
-@[simp] theorem permActH0K_one {F : Type*} [Field F] (x : BringStdSubmodule F) :
+@[simp] theorem permActH0K_one {F : Type*} [CommRing F] (x : BringStdSubmodule F) :
     permActH0K (1 : Equiv.Perm (Fin 5)) x = x := by
   change permSignField F 1 • permActStd 1 x = x
   have hs1 : permSignField F 1 = 1 := by simp [permSignField]
   rw [hs1, one_smul]
   ext i; simp [permActStd]
 
-theorem permActH0K_mul {F : Type*} [Field F]
+theorem permActH0K_mul {F : Type*} [CommRing F]
     (σ τ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F) :
     permActH0K (σ * τ) x = permActH0K σ (permActH0K τ x) := by
   have hsm : permSignField F (σ * τ) = permSignField F σ * permSignField F τ := by
@@ -1532,19 +1532,19 @@ theorem permActH0K_mul {F : Type*} [Field F]
   rfl
 
 /-- Hadamard Klein-four vector `u₁ = (1, 1, -1, -1, 0) ∈ BringStdSubmodule F`. -/
-def kleinVec1 (F : Type*) [Field F] : BringStdSubmodule F :=
+def kleinVec1 (F : Type*) [CommRing F] : BringStdSubmodule F :=
   ⟨![1, 1, -1, -1, 0], by
     change ∑ i : Fin 5, (![1, 1, -1, -1, 0] : Fin 5 → F) i = 0
     rw [Fin.sum_univ_five]; dsimp; ring⟩
 
 /-- Hadamard Klein-four vector `u₂ = (1, -1, 1, -1, 0) ∈ BringStdSubmodule F`. -/
-def kleinVec2 (F : Type*) [Field F] : BringStdSubmodule F :=
+def kleinVec2 (F : Type*) [CommRing F] : BringStdSubmodule F :=
   ⟨![1, -1, 1, -1, 0], by
     change ∑ i : Fin 5, (![1, -1, 1, -1, 0] : Fin 5 → F) i = 0
     rw [Fin.sum_univ_five]; dsimp; ring⟩
 
 /-- Hadamard Klein-four vector `u₃ = (1, -1, -1, 1, 0) ∈ BringStdSubmodule F`. -/
-def kleinVec3 (F : Type*) [Field F] : BringStdSubmodule F :=
+def kleinVec3 (F : Type*) [CommRing F] : BringStdSubmodule F :=
   ⟨![1, -1, -1, 1, 0], by
     change ∑ i : Fin 5, (![1, -1, -1, 1, 0] : Fin 5 → F) i = 0
     rw [Fin.sum_univ_five]; dsimp; ring⟩
@@ -1574,7 +1574,7 @@ theorem eq_hadamard_decomp_bringStd {F : Type*} [Field F] (h2 : (2 : F) ≠ 0)
   · dsimp; field_simp [h4]; linear_combination hsum
   · dsimp; field_simp [h4]; ring
 
-private theorem kleinVecs_zero_of_v4_inv {F : Type*} [Field F] (h2 : (2 : F) ≠ 0)
+private theorem kleinVecs_zero_of_v4_inv {F : Type*} [CommRing F] [IsDomain F] (h2 : (2 : F) ≠ 0)
     (Φ : BringStdSubmodule F →ₗ[F] F)
     (hv4 : ∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
       σ 4 = 4 → Equiv.Perm.sign σ = 1 → Φ (permActH0K σ x) = Φ x) :
@@ -1719,7 +1719,7 @@ theorem h0K_s5_a5_and_s4_forbid_trivial_pairing {F : Type*} [Field F]
     3. **$S_4$-stable $3$-generation chiral kernel**: whenever $\Phi(\mathrm{singletStd}\ F) \ne 0$,
        $\ker \Phi = \{x \mid x_4 = 0\}$ is invariant under **all** of $S_4$ (`permActH0K`) and has
        exact dimension `Module.finrank F (LinearMap.ker Φ) = 3`. -/
-theorem h0K_a4_unlocks_pairing_and_s4_sign_equivariance {F : Type*} [Field F]
+theorem h0K_a4_unlocks_pairing_and_s4_sign_equivariance {F : Type*} [CommRing F]
     (h2 : (2 : F) ≠ 0) :
     (∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
       σ 4 = 4 → evalFourStd F (permActH0K σ x) = permSignField F σ * evalFourStd F x) ∧

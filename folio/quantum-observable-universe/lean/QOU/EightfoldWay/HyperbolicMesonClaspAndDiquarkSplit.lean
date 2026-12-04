@@ -462,7 +462,7 @@ def claspHecke21 {K : Type*} [Field K] (q : K) (n1 n2 : ℕ) : Matrix (Fin 2) (F
   (rho21_sigma0 q ^ n1) * (rho21_sigma1_inv q ^ n2) * rho21_sigma0 q * rho21_sigma1_inv q
 
 /-- Rank-2 (Convention-D) full `H₃(q)` Markov trace of `β_clasp(n₁, n₂)`. -/
-def claspMarkovTrace2 {K : Type*} [CommRing K] [IsDomain K] (q : K) (n1 n2 : ℕ) : K :=
+def claspMarkovTrace2 {K : Type*} [Field K] (q : K) (n1 n2 : ℕ) : K :=
   ocneanuW2_sym q * (q ^ n1 * q⁻¹ ^ n2) +
     ocneanuW2_mix q * (claspHecke21 q n1 n2).trace
 
@@ -530,7 +530,7 @@ theorem rho21_sigma0_pow4 {K : Type*} [Field K] {q : K} (hq : q ≠ 0) :
   ext i j; fin_cases i <;> fin_cases j <;>
     (simp [Matrix.mul_apply, Fin.sum_univ_two]; try field_simp; try ring)
 
-theorem rho21_sigma1_inv_pow2 {K : Type*} [Field K] {q : K} (hq : q ≠ 0) :
+theorem rho21_sigma1_inv_pow2 {K : Type*} [CommRing K] {q : K} (hq : q ≠ 0) :
     rho21_sigma1_inv q ^ 2 = !![q⁻¹ ^ 2, 0; q - q⁻¹, q ^ 2] := by
   rw [pow_two, rho21_sigma1_inv_eq]
   ext i j; fin_cases i <;> fin_cases j <;>
