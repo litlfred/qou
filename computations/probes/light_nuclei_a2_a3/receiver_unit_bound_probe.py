@@ -9,13 +9,13 @@ the A-dependence is pure counting (Lean: QOU.MassTheory.ReceiverUnitCount).
 from __future__ import annotations
 
 import itertools
-import json
 import math
 import os
 import time
 from fractions import Fraction
 
 import mpmath as mp
+from qou_substrate.witness import atomic_write_json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _s = {"__name__": "small_lib", "__file__": os.path.join(HERE, "sequential_capture_smallness_probe.py")}
@@ -62,15 +62,15 @@ def main():
     U5 = 35 <= A1 <= 55
     checks = {"U1_pair_triangle_positive": bool(U1), "U2_unit_k3_ratio": mp.nstr(ratio, 10),
               "U2": bool(U2), "U4_d_max": dmax, "U4": bool(U4),
-              "U5_A_where_complete_log_defect_reaches_1": A1, "U5": bool(U5),
+              "U5_WITHDRAWN_assumed_coherent_signs_A": A1,
               "c2": mp.nstr(c2, 6), "ctri": mp.nstr(ct, 6), "c3": mp.nstr(c3, 6),
               "per_nucleon_complete_A56": mp.nstr(tot(56) / 56, 6),
               "per_nucleon_bounded_d12": mp.nstr(mp.binomial(12, 2) * (c2 + ct) + mp.binomial(12, 3) * c3, 6)}
     print(checks)
-    with open(os.path.join(HERE, "receiver-unit-bound.witness.json"), "w") as fh:
-        json.dump({"q0Anchor": "proton", "description": __doc__.strip(),
-                   "engine": "python-flint exact rational, logs in mpmath 60 dps",
-                   "exploratory": True, "checks": checks, "rows": rows}, fh, indent=1)
+    atomic_write_json(os.path.join(HERE, "receiver-unit-bound.witness.json"),
+                      {"q0Anchor": "proton", "description": __doc__.strip(),
+                       "engine": "python-flint exact rational, logs in mpmath 60 dps",
+                       "exploratory": True, "checks": checks, "rows": rows}, indent=1)
 
 
 if __name__ == "__main__":
