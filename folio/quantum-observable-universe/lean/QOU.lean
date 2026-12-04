@@ -58,6 +58,9 @@ import QOU.Core.Cech.CofinalCover
 import QOU.Core.Cech.SimplicialCohomology
 import QOU.Core.Cech.TetrahedronNerve
 import QOU.Core.Cech.Genus4DegreeLinear
+import QOU.Core.Cech.ColimitH1
+import QOU.Core.Cech.Genus4GaussBonnet
+import QOU.Core.PL.LinkShape
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.CuspExcursion
 import QOU.Core.QLiouville
