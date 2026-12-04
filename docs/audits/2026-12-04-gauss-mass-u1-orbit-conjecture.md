@@ -345,3 +345,32 @@ on the fibre line, by ħ_q. Two ways out remain open (owner's call, nothing chan
 weight q⁻²) gives a₀ = q/(4π) (`leadingCoeff_of_fibreLine`). It sits beside `PerLoopPlaneReeb`
 (a₀ = 1/(4π)), and `reeb_fibreLine_agree_iff` shows the two agree iff q = 1. Neither has an
 instance, and Clause A is unchanged.
+
+### What is downstream of "radial weight 1", and how to resolve the clash (Carl 2:57 PM)
+
+**Downstream chain.** Radial weight 1 gives the flat a₀ = 1/(4π). That is Clause A
+(`HeatKernelLeadingCoeff`). With the per-channel ½ (`schwinger-measure-unit`) and Φ
+(`GermPeriodShare`) it gives μ₁ = 1/(8π) (`perLoop_eq_inv_eight_pi`). That feeds H = [2]_q/(8π),
+the one-loop term of α_EM in Forms B and C, and c₂ = [2]_q μ₁² Δ_B3. In Lean the consumers are
+`AlphaEmConditionalReduction`, `AlphaEmDysonChain` and `AlphaEmBlochCatalanConditionalDischarge`.
+In the paper, 16 blocks carry 8π, among them `em-coupling-fixed-point`, `schwinger-measure-unit`,
+`em-coupling-bring-zero-mode`, `fine-structure-observation`, `sm-params-gauge-couplings` and
+`sm-params-higgs`. The compute scripts hard-code `[2]_q/(8π)`.
+
+**A second, independent route to 8π already exists.** `em-coupling-fixed-point-derivation-status`
+uses 8π = π b₁ = π dim H¹(Bring), and `EmTwoLoopMeasureConnected` uses μ₁ = 1/(π b₁). That
+route counts harmonic 1-forms. It uses no heat kernel and no plane, so the radial-weight
+question never arises on it.
+
+**Ways to resolve it.**
+
+1. *Separate the routes.* Take μ₁ from π b₁, which is topological and has no plane. Clause A
+   and the plane classes then become an explanation of the 4π, not an input to compute.
+   Nothing downstream changes. Open point: the two routes agree only because g = 4 = 2·2.
+2. *Let Φ decide.* The plane is exactly what Φ (the 08a2 Gauss–Manin step, owner-gated) must
+   map the germ period onto. Resolving Φ fixes the plane.
+3. *Re-examine the Dirac operator.* The ħ_q J-breaking comes from D = q⁻¹∇ + ħ_q ι_ξ∇, which
+   singles out ξ but not Jξ = r∂_r. A J-symmetric D (weight 1 on the whole complex fibre line)
+   would make radial weight 1 a theorem. That is a core-definition change.
+4. *Accept the fibre line.* Then a₀ = q/(4π) and μ₁ = q/(8π), which changes downstream
+   compute. That is a core change.
