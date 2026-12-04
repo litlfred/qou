@@ -581,6 +581,7 @@ import QOU.MassTheory.LagrangeResolventCyclicEigenvalue
 -- Offset magnitude: under the q-integer-curve shift z↦qz the saddle z*↦z*/q, so the offset
 -- is −ℏ_q·z*, magnitude |z*|·ℏ_q (ℏ_q=1−q⁻¹, radial; vanishes at q=1).
 import QOU.MassTheory.SaddleQShiftOffset
+import QOU.MassTheory.SaddleOffsetZeroCut
 -- W2: C1 module local exponents at 0 — char poly t²+(q−1)t+(q−1) (= t²−tr·t+det of the
 -- companion [[0,1],[1−q,1−q]]), exponent-discriminant (q−1)(q−5). Birkhoff 0-side.
 import QOU.MassTheory.C1ModuleExponents
@@ -2380,6 +2381,7 @@ import QOU.Transcendental.Nuclear.C1ConnectionAnalyticDischarge
 import QOU.Transcendental.MassTheory.BranchIntegerPinning
 import QOU.Transcendental.MassTheory.MarginalRatioExtensivity
 import QOU.Transcendental.MassTheory.MassVolDensity
+import QOU.Transcendental.MassTheory.SaddleOffsetZeroCut
 import QOU.MassTheory.InteractionFactorAlgebraicCore
 import QOU.MassTheory.TorusInflection
 import QOU.Transcendental.MassTheory.TorusInflectionReal
