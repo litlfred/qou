@@ -1,6 +1,6 @@
 import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Data.Matrix.Kronecker
-import Mathlib.Data.Matrix.Mul
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
@@ -137,30 +137,31 @@ end Order
 
 /-! ## 4. A label-only operator does not reach another spatial state -/
 
-open Matrix in
+/-- The operator `O ⊗ 1` on label × space, as a kernel: `O i j` on the label, `δ_ab` on space. -/
+def labelOp {R m n : Type*} [CommRing R] [DecidableEq n] (O : m → m → R) :
+    m × n → m × n → R :=
+  fun p p' => O p.1 p'.1 * (if p.2 = p'.2 then 1 else 0)
+
 /-- **Derived.** For `O` acting on the label and the identity on the spatial state, the matrix
 element between `u ⊗ x` and `v ⊗ y` factorises as `(u·O v)(x·y)`; it vanishes when `x ⊥ y`. -/
-theorem labelOp_offDiag_zero {R m n : Type*} [CommRing R] [Fintype m] [Fintype n] [DecidableEq n]
-    (O : Matrix m m R) (u v : m → R) (x y : n → R) (hxy : x ⬝ᵥ y = 0) :
-    (fun p : m × n => u p.1 * x p.2) ⬝ᵥ
-      ((O ⊗ₖ (1 : Matrix n n R)) *ᵥ (fun p : m × n => v p.1 * y p.2)) = 0 := by
-  have key : ∀ p : m × n, ((O ⊗ₖ (1 : Matrix n n R)) *ᵥ (fun p : m × n => v p.1 * y p.2)) p
-      = (O *ᵥ v) p.1 * y p.2 := by
+theorem labelOp_offDiag_zero {R m n : Type*} [CommRing R] [Fintype m] [Fintype n]
+    [DecidableEq n] (O : m → m → R) (u v : m → R) (x y : n → R)
+    (hxy : ∑ a, x a * y a = 0) :
+    ∑ p : m × n, ∑ p' : m × n,
+      u p.1 * x p.2 * labelOp (n := n) O p p' * (v p'.1 * y p'.2) = 0 := by
+  have hsplit : ∀ p : m × n, ∑ p' : m × n,
+      u p.1 * x p.2 * labelOp (n := n) O p p' * (v p'.1 * y p'.2)
+        = u p.1 * (∑ j, O p.1 j * v j) * (x p.2 * y p.2) := by
     rintro ⟨i, a⟩
-    simp only [mulVec, dotProduct, kroneckerMap_apply, one_apply, Fintype.sum_prod_type]
-    rw [Finset.sum_mul]
+    rw [Fintype.sum_prod_type]
+    simp only [labelOp, mul_ite, mul_one, mul_zero, ite_mul, zero_mul, Finset.sum_ite_eq,
+      Finset.mem_univ, if_true]
+    rw [Finset.mul_sum, Finset.sum_mul]
     refine Finset.sum_congr rfl fun j _ => ?_
-    simp [mul_ite, ite_mul, Finset.sum_ite_eq, mul_comm, mul_left_comm, mul_assoc]
-  simp only [dotProduct, key, Fintype.sum_prod_type]
-  have : ∑ i, ∑ a, u i * x a * ((O *ᵥ v) i * y a)
-      = (∑ i, u i * (O *ᵥ v) i) * ∑ a, x a * y a := by
-    rw [Finset.sum_mul]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun a _ => ?_
     ring
-  rw [this]
-  simp only [dotProduct] at hxy
-  rw [hxy, mul_zero]
+  simp only [hsplit, Fintype.sum_prod_type]
+  have : ∀ i, ∑ a, u i * (∑ j, O i j * v j) * (x a * y a) = 0 := by
+    intro i; rw [← Finset.mul_sum, hxy, mul_zero]
+  simp only [this, Finset.sum_const_zero]
 
 end QOU.Nuclear.ExchangeSignFromTensor

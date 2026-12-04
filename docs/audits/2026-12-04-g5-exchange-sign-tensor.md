@@ -1,7 +1,7 @@
 # G5: what can force the s-wave exchange sign
 
 **Date:** 2026-12-04 · **Issue:** #11216 · **Preregistration:** [`preregistration.md`](../../computations/probes/g5_exchange_sign_tensor/preregistration.md), committed alone first (`de7ec3ef4`).
-**Lean:** `QOU/Nuclear/ExchangeSignFromTensor.lean` (generic ordered field; no measured value).
+**Lean:** `QOU/Nuclear/ExchangeSignFromTensor.lean` (generic ordered field; no measured value). Sorry-free: `lean -DautoImplicit=false -s 65536` exit 0; `#print axioms` on all seven theorems shows only propext, Classical.choice, Quot.sound.
 **Exact check:** [`exact_check.py`](../../computations/probes/g5_exchange_sign_tensor/exact_check.py) → `exact_check.out.txt`, sympy, 9/9.
 Prior: #11188 (p-shell, spin reading), #11199 (class `SpinReadingPShellPair`, no instance), #11212 (stabilizer, negative), #11144 (ruling: spin reading recorded as negative).
 
