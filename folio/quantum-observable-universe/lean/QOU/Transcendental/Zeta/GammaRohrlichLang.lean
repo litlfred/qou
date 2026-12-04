@@ -20,15 +20,18 @@ by the standard ones) is not stated here.
 
 It is an open conjecture. It is a `Prop`; nothing in the repository assumes it.
 
-What is proved (`QOU.Transcendental.Zeta.GammaStandardRelations`): translation, reflection and
-integer generators evaluate to algebraic numbers. The finite-place twin is
+What is proved (`QOU.Transcendental.Zeta.GammaStandardRelations`): every standard generator
+(translation, reflection, Gauss multiplication for all `n`, integer values) evaluates to an
+algebraic number, so the conjecture's hypothesis side is about all the standard relations, none
+assumed. Gauss multiplication for general `n` is proved in
+`QOU.Transcendental.Zeta.GammaMultiplication`. The finite-place twin is
 `MathlibExt.MoritaGamma`: Morita's `Γ_p` at `1/2` squares to `(−1)^{(p+1)/2}`, and the quadratic
 Gross–Koblitz formula holds up to sign.
 -/
 
 namespace QOU.Transcendental.Zeta.GammaStandard
 
-open QOU.MathlibExt.GammaRational
+open GammaRational
 
 /-- **Rohrlich's conjecture** (multiplicative form, open): an admissible Γ-monomial with an
 algebraic value lies in the saturation of the standard relations. -/
