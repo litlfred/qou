@@ -160,7 +160,7 @@ The owner's follow-up asks for the construction that takes the quadric
 `x₁² + x₂² + x₃² + x₄² = 1`, passes to complex coordinates, and "rotates" Bring into `SU(2)`,
 keeping the group structure under deformation quantization, and whether the
 [Frobenius pairing](../../folio/quantum-observable-universe/quantum-universes/frobenius-pairing.md)
-and the [categorical Dirac operator](../../folio/quantum-observable-universe/quantum-universes/../quantum-observable-universes/categorical-dirac-operator.md)
+and the [categorical Dirac operator](../../folio/quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator.md)
 can be tracked through it.
 
 ### Literature (read first)
@@ -202,7 +202,8 @@ can be tracked through it.
 ### Next test
 
 1. Compare the categorical Dirac operator with the DLSSV operator on `𝒪(SU_q(2))`.
-2. At `q = 1`, compute the `A₅`-invariant Dirac spectrum through the `E₈` Molien series of `2I`,
-   `(1 + t³⁰)/((1 − t¹²)(1 − t²⁰))`. Then check whether the level-28 `E₈` exponents reproduce it at
-   `q = e^{πi/30}`. Preregistered prediction: the invariant spins are the `E₈` exponents
-   `1, 7, 11, 13, 17, 19, 23, 29` (as `2j + 1`), each shifted by `30`.
+2. At `q = 1`, compute which Dirac eigenspaces of `S³` carry `A₅`-invariants under the twisted
+   action of R10 (`2I` acting on the left through `2` and on the right through `2'`). Then compare
+   with the `E₈` module category at level 28. No prediction is registered yet: the twisted
+   left/right action is not the diagonal one that the `E₈` Molien series
+   `(1 + t³⁰)/((1 − t¹²)(1 − t²⁰))` counts, so that series cannot be quoted as the answer.
