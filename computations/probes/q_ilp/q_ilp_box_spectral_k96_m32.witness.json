@@ -10,12 +10,12 @@
  "Z_box_q0_rad": "[1.73e-148 +/- 6.88e-153]",
  "probeB_trD_numerator": "1.8537089960835315968",
  "probeB_trD_mean_box": "0.576685083701",
- "probeB_numerator_tail_le": "[20634.8 +/- 0.0492]",
- "m_block_ratio_le": 0.006496981380568932,
+ "probeB_numerator_tail_le": "[0.0287016 +/- 6.45e-9]",
+ "m_block_ratio_le": 0.811653754365758,
  "Z_tail_le": "[1.88179e-5 +/- 2.02e-11]",
- "probeB_trD_mean_certified_err_le": "[6419.43 +/- 1.15e-3]",
+ "probeB_trD_mean_certified_err_le": "[0.00893239 +/- 2.81e-9]",
  "pairs_needing_direct_scan": 0,
  "endpoint_rechecks": 2649413,
- "seconds_char_tables": 46.9,
- "seconds_states": 83.9
+ "seconds_char_tables": 49.5,
+ "seconds_states": 90.8
 }

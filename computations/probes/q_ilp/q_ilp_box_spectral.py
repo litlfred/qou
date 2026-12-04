@@ -223,10 +223,27 @@ def main() -> int:
         return sum((M[i, j] * M[i, j] for i in range(M.nrows()) for j in range(M.ncols())), arb(0)).sqrt()
     # Per block li: Wb[i] = sum_{r<=M} q^-4r ||Bd_i^r||_F (exact norms in the box), N_i = ||Bd_i^M||_F;
     # for m = jM + r (j >= 1): ||Bd^m|| <= N^j ||Bd^r||, so sum_{m>M} q^-4m ||Bd^m|| <= Wb * rho/(1-rho), rho = N q^-4M.
-    uu = [sum((abs(U[a][p]) for p in range(3)), arb(0)) for a in range(3)]
+    # |U0 + U1 cos + U2 sin| <= |U0| + sqrt(U1^2 + U2^2)
+    uu = [abs(U[a][0]) + (U[a][1] * U[a][1] + U[a][2] * U[a][2]).sqrt() for a in range(3)]
     Nq, Dq = int(Q0.p), int(Q0.q)
     num_all = arb(0); num_box = arb(0); rat = []
-    Ak_all = 1 / (1 - qa ** (-2)); Ak_box = (1 - qa ** (-2 * (KMAX + 1))) / (1 - qa ** (-2))
+    # k sums over single-strand passers only (a feasible state has every k passing), geometric beyond KTOP
+    KTOP = max(2 * KMAX, 400)
+    ks_top = passing_ks(Q0, KTOP)
+    a2 = qa ** (-2)
+    Ak_box = sum((a2 ** k for k in ks_top if k <= KMAX), arb(0))
+    Ak_all = sum((a2 ** k for k in ks_top), arb(0)) + a2 ** (KTOP + 1) / (1 - a2)
+    # Each bond matrix satisfies (B - 1)(B + q^2)(B + q^-2) = 0 exactly over Q (checked in
+    # q_ilp_bond_minpoly). Hence B^m = P_1 + (-q^2)^m P_+ + (-q^-2)^m P_- with Lagrange projectors, and
+    # chi(L B0^m0 B1^m1) = sum_{j,l} lam_j^m0 lam_l^m1 c_jl, c_jl = tr(L P_j Q_l): the m direction is the
+    # hyperbolic twin of the strand's elliptic (cos k theta) form.
+    q2 = qa * qa
+    lams = [arb(1), -q2, -1 / q2]
+    b4 = qa ** (-4)
+    G_all = [abs(l_) * b4 / (1 - abs(l_) * b4) for l_ in lams]
+    G_box = [sum(((abs(l_) * b4) ** m for m in range(1, MMAX + 1)), arb(0)) for l_ in lams]
+    rat = [abs(l_) * b4 for l_ in lams]
+    assert all(r_ < 1 for r_ in rat)
     for li in range(5):
         def wm(word):
             return arb_mat(F.word_matrix(9, li, word, Nq, Dq)) / (arb(Nq) * arb(Dq)) ** len(word)
@@ -241,30 +258,37 @@ def main() -> int:
             for _ in range(e):
                 R = R * M
             return R
-        lsum = arb(0)
+        def projs(Bm):
+            out_ = []
+            for j, lj in enumerate(lams):
+                P = I
+                den = arb(1)
+                for l2, ll in enumerate(lams):
+                    if l2 != j:
+                        P = P * (Bm - I * ll)
+                        den *= (lj - ll)
+                out_.append(P / den)
+            return out_
+        PB = [projs(Bd[0]), projs(Bd[1])]
+        # check the closed form against a direct power at m = 7
+        chk = PB[0][0] + PB[0][1] * lams[1] ** 7 + PB[0][2] * lams[2] ** 7 - pw(Bd[0], 7)
+        assert all(chk[a_, b_].contains(0) for a_ in range(d) for b_ in range(d))
+        csum_all = arb(0); csum_box = arb(0)
         for a, b, c in product(range(3), repeat=3):
-            lsum += uu[a] * uu[b] * uu[c] * fro(pw(Vw[0], a) * pw(Vw[1], b) * pw(Vw[2], c))
-        kli = abs(yw[li]) * lsum
-        mb, ma = [], []
-        for i in range(2):
-            P = I; Wb = arb(0); Win = arb(0)
-            for r in range(MMAX + 1):
-                f_ = fro(P)
-                Wb += qa ** (-4 * r) * f_
-                if r >= 1:
-                    Win += qa ** (-4 * r) * f_
-                P = P * Bd[i]
-            # P = Bd^(M+1); N = ||Bd^M|| recomputed
-            rho = fro(pw(Bd[i], MMAX)) * qa ** (-4 * MMAX)
-            assert rho < 1, "m-direction growth not beaten by q^-4M"
-            rat.append(rho)
-            mb.append(Win); ma.append(Win + Wb * rho / (1 - rho))
-        num_all += kli * Ak_all ** 3 * ma[0] * ma[1]
-        num_box += kli * Ak_box ** 3 * mb[0] * mb[1]
+            L = pw(Vw[0], a) * pw(Vw[1], b) * pw(Vw[2], c)
+            wabc = uu[a] * uu[b] * uu[c]
+            for j in range(3):
+                LP = L * PB[0][j]
+                for l2 in range(3):
+                    cj = abs((LP * PB[1][l2]).trace())
+                    csum_all += wabc * cj * G_all[j] * G_all[l2]
+                    csum_box += wabc * cj * G_box[j] * G_box[l2]
+        num_all += abs(yw[li]) * Ak_all ** 3 * csum_all
+        num_box += abs(yw[li]) * Ak_box ** 3 * csum_box
     num_tail = num_all - num_box
-    tailw = json.loads((_HERE / "q_ilp_horn_tail.witness.json").read_text())
-    zrow = [r for r in tailw["tail_rows"] if (r["K"], r["M"]) == (KMAX, MMAX)]
-    z_tail = arb(zrow[0]["tail_bound_over_Zbox"]) * arb(tailw["Z_box"]) * (1 + arb("1e-15")) if zrow else None
+    # Z tail: free (area) geometric sums over all states outside the box, the horn tail of q_ilp_horn_tail.py
+    b4 = qa ** (-4)
+    z_tail = Ak_all ** 3 * (b4 / (1 - b4)) ** 2 - Ak_box ** 3 * (sum((b4 ** m for m in range(1, MMAX + 1)), arb(0))) ** 2
     mean_box = TRN / Z
     mean_err = (num_tail + abs(mean_box) * z_tail) / Z if z_tail is not None else None
     out = {"KMAX": KMAX, "MMAX": MMAX, "prec_bits": ctx.prec, "theta": theta.str(20, radius=False),

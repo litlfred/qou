@@ -93,3 +93,27 @@ inside the (96, 32) interval. Probe B (labelled, weight 1) ⟨tr_D⟩ on the box
 0.5772 (200,64), now computed from prefix sums of w, w·cos, w·sin over the same arcs. Its m-direction
 tail converges (block ratio ≤ 8.2 × 10⁻⁶ at M = 64), but the Frobenius-norm bound (±8.0) is far too
 loose to quote; a sharp bound needs the bond-matrix eigenvalues.
+
+## The m direction: an exact cubic (Carl, "Go", Dec 4 6 PM ET)
+
+Every bond matrix (each TL block, both bonds) satisfies **(B − 1)(B + q²)(B + q⁻²) = 0** exactly over ℚ at q₀
+(`computations/probes/q_ilp/q_ilp_bond_minpoly.py`, fmpq arithmetic). Hence
+
+    B^m = P₁ + (−q²)^m P₊ + (−q⁻²)^m P₋,      P_j = Lagrange projectors (polynomials in B over ℚ(q)),
+
+and every block character is χ(L B₀^{m₀} B₁^{m₁}) = Σ_{j,l} λ_j^{m₀} λ_l^{m₁} tr(L P_j Q_l). The quadratic
+factor B² + (q² + q⁻²)B + 1 has the same shape as the strand's λ² + (X + 1)λ + 1, but with
+q² + q⁻² > 2 its roots are real: the m direction is the hyperbolic twin of the elliptic k direction
+(cos kθ). The sign (−1)^m of the dominant root is the origin of the P8 parity pattern in m.
+
+**Sharp probe-B tail.** With the exact coefficients |tr(L P_j Q_l)| in place of Frobenius norms, and k sums
+restricted to single-strand passers, the certified error on ⟨tr_D⟩ drops from ±68 to ±0.0089 at (96, 32).
+The m-direction ratio is q⁻² ≈ 0.8117 per step.
+
+| box (K, M) | feasible | Z_box(q₀) | Z tail ≤ | ⟨tr_D⟩ on box (probe B, weight 1) | certified error ≤ |
+|---|---|---|---|---|---|
+| (96, 32) | 26 669 001 | 3.2144216115 | 1.9 × 10⁻⁵ | 0.576685 | 8.9 × 10⁻³ |
+| (120, 96) | 492 968 779 | 3.2144281249 | 6.4 × 10⁻¹⁰ | 0.577163593869 | 1.5 × 10⁻⁸ |
+
+So **probe B ⟨tr_D⟩ = 0.57716359 ± 2 × 10⁻⁸** (labelled probe, weight 1, Ruling A: not production), certified,
+versus 0.386 on the original (6, 3) box. The (120, 96) Z interval contains the (200, 64) one.
