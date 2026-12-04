@@ -305,7 +305,10 @@ braid data sits in the spin-1/2 channel.
 - The electron's whole mass sits in the spin-3/2 channel. Its spin-1/2 character is 0 (section 2).
 - The electron and the muon have the same writhe, so they have the same spin-3/2 part. The muon
   differs from the electron only through the spin-1/2 channel. For `q > 1` that part is negative,
-  so the muon comes out *lighter* than the electron under the current definition. This is the
-  known "least-trace ladder" problem (`MassReadingForced`), now located in one channel.
+  so under the raw `def:mass-identity` the muon word `σ₀⁴σ₁⁻¹` comes out *lighter* than the
+  electron for every `q > 1`. The production mass tower uses other readings, so this is a
+  statement about the raw definition only. (`MassReadingForced` records the older ladder word
+  `σ₁²σ₂⁻¹`, which had exactly the electron's mass.) The split puts the whole difference in one
+  channel.
 - So the Casimir split is the invariant that says *where* a generation's mass difference lives:
   in the spin-1/2 (`(2,1)`) channel. The spin-3/2 channel only counts crossings.
