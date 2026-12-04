@@ -1,0 +1,75 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-14022323v1",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-14022323v1",
+  "contains": [
+    "library/arxiv-14022323v1/sections/sec-front-matter",
+    "library/arxiv-14022323v1/sections/sec-000",
+    "library/arxiv-14022323v1/sections/sec-001",
+    "library/arxiv-14022323v1/sections/sec-002",
+    "library/arxiv-14022323v1/sections/sec-003",
+    "library/arxiv-14022323v1/sections/sec-004",
+    "library/arxiv-14022323v1/sections/sec-005",
+    "library/arxiv-14022323v1/sections/sec-006",
+    "library/arxiv-14022323v1/sections/sec-007",
+    "library/arxiv-14022323v1/sections/sec-008",
+    "library/arxiv-14022323v1/sections/sec-009",
+    "library/arxiv-14022323v1/sections/sec-010",
+    "library/arxiv-14022323v1/sections/sec-011",
+    "library/arxiv-14022323v1/sections/sec-012",
+    "library/arxiv-14022323v1/sections/sec-013",
+    "library/arxiv-14022323v1/sections/sec-014",
+    "library/arxiv-14022323v1/sections/sec-015",
+    "library/arxiv-14022323v1/sections/sec-016",
+    "library/arxiv-14022323v1/sections/sec-017",
+    "library/arxiv-14022323v1/sections/sec-018",
+    "library/arxiv-14022323v1/sections/sec-019",
+    "library/arxiv-14022323v1/sections/sec-020"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "Deformed phase space for 3d loop gravity and hyperbolic discrete geometries — 22 sections: Front matter; Introduction; LQG phase space and its deformatio\n\n**Deformed phase space for 3d loop gravity and hyperbolic discrete geometries**\n\n*Valentin Bonzom,1,∗ Ma¨ ıté Dupuis,2,† Florian Girelli ,2,‡ and Etera R. Livine 3,§*\n\n30 pp, 22 sections.\n\n**Outline.** Front matter; Introduction; I LQG phase space and its deformation; A Deﬁnitions; B ISO(3) as phase space; C SL(2, C) as a phase space; 1 Left Iwasawa decomposition; 2 Right Iwasawa decomposition; D SL(2, C) phase space as a deformation of the; II Poisson Lie symmetries; III Lattice with Heisenberg double and constra; A Graphs, ribbons and phase spaces; B The constraints; C The Gauss law v as generator of SU(2) transf; D The ﬂatness constraints as generator of the ; E A ﬁrst class constraint algebra; IV Geometric meaning of the constraints; A Gauss constraint and cosine laws\n\n**Extracted claims (proposals, not verified).**\n- Theorem: II.1. Drinfeld double as symmetry structure\n- Proposition: II.2. Translations for ISO(3)\n- Proposition: II.3. Deformed translations for SL(2, C)\n- Proposition: II.4. Rotations for ISO(3)\n- Proposition: II.5. Rotations for SL(2, C)\n- Proposition: III.1. The Gauss constraint generates SU(2) transformations with braided parameterV (k−1) on the leg",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-12-04"
+    }
+  ],
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "searched": [
+      {
+        "where": "https://export.arxiv.org (abs page / OAI record)",
+        "result": "not reachable from the agent container (proxy refused export.arxiv.org, HTTP 403, 2026-12-04)",
+        "on": "2026-12-04"
+      }
+    ],
+    "note": "Licence not established. PDF not committed: it stays in litlfred/qou-private uploads/ (commit d98adc5f6db9, owner upload 2026-12-04; owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\").",
+    "written_by": "library intake thread 'Ingest the 13 uploaded papers into qou' (2026-12-04)"
+  },
+  "meta": {
+    "doc_id": "arxiv-14022323v1",
+    "title_source": "slug",
+    "source_file": "arxiv-1402.2323v1.pdf",
+    "source_sha256": "f1882e3b56971717e72403b9596f9b51c5895e54ec105c66a8bcfdff5fd2dda8",
+    "pages": 30,
+    "arxiv": null,
+    "doi": null,
+    "document_class": "math",
+    "extractor_validated": true,
+    "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean"
+  }
+}
