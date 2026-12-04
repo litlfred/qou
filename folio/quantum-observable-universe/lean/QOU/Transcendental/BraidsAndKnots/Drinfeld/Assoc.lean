@@ -17,6 +17,9 @@ and its inverse is `Φ_KZ(ℏ t_{S_Y,S_Z}, ℏ t_{S_X,S_Y}) · reidx(sumAssoc)�
 Sorry-free.
 
 -- Ref: [leitner2026] beans/defs/qou-zoyv (stage S2)
+
+The leg blocks `blkX`, `blkY`, `blkZ` and `assocLegs` are algebraic and live in
+`QOU/BraidsAndKnots/Drinfeld/LegBlocks.lean` (bean `qou-tnz5`).
 -/
 
 noncomputable section
@@ -61,18 +64,6 @@ theorem ΦB_swap_mul_ΦB (S T U : Finset L) :
   (Ψ.ΦN_swap_mul _ _ _ _).1
 
 end Blocks
-
-/-- The leg blocks of `(X ⊗ Y) ⊗ Z`. -/
-def blkX (X Y Z : Obj) : Finset (Leaves (tensor (tensor X Y) Z)) :=
-  (univ : Finset (Leaves X)).map (Function.Embedding.inl.trans Function.Embedding.inl)
-def blkY (X Y Z : Obj) : Finset (Leaves (tensor (tensor X Y) Z)) :=
-  (univ : Finset (Leaves Y)).map (Function.Embedding.inr.trans Function.Embedding.inl)
-def blkZ (X Y Z : Obj) : Finset (Leaves (tensor (tensor X Y) Z)) :=
-  (univ : Finset (Leaves Z)).map Function.Embedding.inr
-
-/-- The leg bijection `(X ⊗ Y) ⊗ Z ≃ X ⊗ (Y ⊗ Z)`. -/
-def assocLegs (X Y Z : Obj) : Leaves (tensor (tensor X Y) Z) ≃ Leaves (tensor X (tensor Y Z)) :=
-  Equiv.sumAssoc _ _ _
 
 /-- The associator matrix. -/
 def αmat (X Y Z : Obj) :

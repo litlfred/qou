@@ -361,12 +361,13 @@ import QOU.BraidsAndKnots.Drinfeld.Category
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Duals
 import QOU.BraidsAndKnots.Drinfeld.Admissible
 import QOU.BraidsAndKnots.Drinfeld.Kron
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Legs
+import QOU.BraidsAndKnots.Drinfeld.Legs
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Monoidal
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Casimir
+import QOU.BraidsAndKnots.Drinfeld.Casimir
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Natural
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Pentagon
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Reindex
+import QOU.BraidsAndKnots.Drinfeld.Reindex
+import QOU.BraidsAndKnots.Drinfeld.LegBlocks
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
 import QOU.Transcendental.BraidsAndKnots.Flat2D
@@ -376,6 +377,9 @@ import QOU.Transcendental.BraidsAndKnots.FuchsianParam
 import QOU.Transcendental.BraidsAndKnots.GLnKZ
 import QOU.BraidsAndKnots.GLnResidues
 import QOU.Transcendental.BraidsAndKnots.KZ4
+import QOU.BraidsAndKnots.KZResidues
+import QOU.BraidsAndKnots.BlockResiduesAlgebra
+import QOU.BraidsAndKnots.GLnKZAlgebra
 import QOU.Transcendental.BraidsAndKnots.KZComplex
 import QOU.Transcendental.BraidsAndKnots.KZCorner
 import QOU.Transcendental.BraidsAndKnots.KZEdge
@@ -388,7 +392,8 @@ import QOU.Transcendental.BraidsAndKnots.KZIntertwine
 import QOU.Transcendental.BraidsAndKnots.KZPentagon
 import QOU.Transcendental.BraidsAndKnots.KZShift
 import QOU.Transcendental.BraidsAndKnots.KZShiftPhi
-import QOU.Transcendental.BraidsAndKnots.KZTowerTarget
+import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
+import QOU.BraidsAndKnots.RationalAssociator.KZTowerLowLevels
 import QOU.BraidsAndKnots.NonResonantInt
 import QOU.Transcendental.BraidsAndKnots.SmallHbar
 import QOU.Transcendental.BraidsAndKnots.ZigZag

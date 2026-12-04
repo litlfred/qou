@@ -66,7 +66,7 @@ abbrev PV : EndL (Leaves (tensor V V)) := flipL ℂ 2 (Sum.inl ()) (Sum.inr ())
 theorem PV_mul_PV : PV * PV = 1 := by
   rw [PV, flipL, permL_mul, Equiv.swap_mul_self]
   ext y x
-  simp [permL, permMat, Matrix.one_apply, eq_comm]
+  simp [permL, Matrix.one_apply, eq_comm]
 
 theorem reidx_swapLegs_VV : reidx (swapLegs V V) = PV := by
   have key : ∀ x y : Idx (tensor V V),
@@ -76,7 +76,7 @@ theorem reidx_swapLegs_VV : reidx (swapLegs V V) = PV := by
     · rintro rfl; funext k; rcases k with ⟨⟩ | ⟨⟩ <;> simp [swapLegs]
     · rintro rfl; funext k; rcases k with ⟨⟩ | ⟨⟩ <;> simp [swapLegs]
   ext y x
-  simp only [reidx, PV, flipL, permL, permMat, Matrix.of_apply, key]
+  simp only [reidx, PV, flipL, permL, Matrix.of_apply, key]
 
 theorem bL_VV : bL V V = {Sum.inl ()} := by
   ext k; rcases k with ⟨⟩ | ⟨⟩ <;> simp [bL]
@@ -259,7 +259,7 @@ theorem Pp_ne_zero : Pp ≠ 0 := by
   have := congrFun (congrFun h (fun _ => 0)) (fun _ => 0)
   have hc : (fun _ : Leaves (tensor V V) => (0 : Fin 2)) ∘ ⇑(Equiv.swap (Sum.inl ()) (Sum.inr ()))
       = fun _ => 0 := rfl
-  simp [Pp, PV, permL, permMat] at this
+  simp [Pp, PV, permL] at this
   rw [if_pos hc] at this
   norm_num at this
 
@@ -271,7 +271,7 @@ theorem Pm_ne_zero : Pm ≠ 0 := by
     have := congrFun e (Sum.inl ())
     simp [y] at this
   have := congrFun (congrFun h y) y
-  simp [Pm, PV, permL, permMat, hy] at this
+  simp [Pm, PV, permL, hy] at this
 
 theorem not_hecke_unscaled (c : ℂ) (hc : Transcendental ℚ c) :
     ¬ ∃ r : ℂ, βmat c V V - βinv c V V = r • 1 := by

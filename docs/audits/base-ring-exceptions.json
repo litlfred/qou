@@ -1,5 +1,8 @@
 {
  "files": {
+  "QOU/BraidsAndKnots/GLnKZAlgebra.lean": {"field-class": 1, "pr": "qou-tnz5", "reason": "non-resonance of c·(a+b+c') and c·(a+b) for c not the image of a rational is a statement about the integer roots of ad in a field: it separates them through K-linear root factors (nonResonant_of_int_roots, FuchsianFormal), which needs K to be a field of characteristic zero"},
+  "QOU/BraidsAndKnots/RationalAssociator/KZTowerTarget.lean": {"field-class": 1, "pr": "qou-tnz5", "reason": "restates the K-associator tower GroupLikeKAssociatorTower K / AssocK K N / GLK K N of RationalAssociator.GroupLikeK and BaseChange, which are defined over a field K (the descent K ⊗ ℚ⟨X,Y⟩ → ℚ⟨X,Y⟩); the file adds no division of its own"},
+  "QOU/BraidsAndKnots/RationalAssociator/KZTowerLowLevels.lean": {"field-class": 1, "pr": "qou-tnz5", "reason": "same K-associator tower as KZTowerTarget (KZAssociatorExists K over a field K, from RationalAssociator.GroupLikeK); the file adds no division of its own"},
   "BraidKnotOctonion/PLRegularNbhd.lean": {
    "field-class": 1,
    "pr": "#11432",
