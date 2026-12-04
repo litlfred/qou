@@ -183,6 +183,8 @@ def main():
            "T1_relations_and_serre_in_shuffle": rel_ok and serre_ok,
            "T3_gamma_equals_KO_R": T3, "T4_q0_is_tropical_permutation": T4,
            "mismatches_first": [str(x) for x in mism[:4]]}
+    res["q0Anchor"] = "independent"
+    res["q0AnchorReason"] = "symbolic q and the q = 0 crystal limit only; never evaluates at the aether modulus q0"
     print(json.dumps(res, indent=1))
     Path(__file__).with_suffix('.witness.json').write_text(json.dumps(res, indent=1) + "\n")
     return 0 if (res["T1_relations_and_serre_in_shuffle"] and T3 and T4) else 1

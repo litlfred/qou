@@ -196,7 +196,7 @@ def main() -> int:
     wb.save({"q0Anchor": "proton",
              "q0AnchorReason": "reads the proton-pinned production mass table; no q0 evaluation of its own"})
     print(json.dumps({"inputs": {"eps_F": s(eps_f, 10), "a_kin": s(a_kin, 10)}, "binding": binding,
-                      "qbeta": qbeta}, indent=1))
+                      "qbeta": qbeta}, indent=1, default=str))
     return 0
 
 

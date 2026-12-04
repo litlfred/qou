@@ -39,7 +39,7 @@ set_option autoImplicit false
 
 namespace QOU.BraidsAndKnots.FibreQuantumDimension
 
-open QOU.Eightfold.RowCapObstruction
+open RowCapObstruction
 
 variable {R : Type*} [CommRing R]
 

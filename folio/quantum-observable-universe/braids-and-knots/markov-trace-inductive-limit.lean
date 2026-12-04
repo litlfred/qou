@@ -71,7 +71,7 @@ class MarkovTraceInductiveLimit (q : ℝ) : Type where
   inclusion_residual_eq_zero : inclusion_residual = 0
 
 -- Ref: [leitner2026] rem:markov-trace-inductive-limit
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1987] doi:10.2307/1971403
 -- Ref: [wenzl1988] doi:10.1007/BF01239526
 /-- **Canonical instance** — placeholder discharging the class
     trivially. The substantive content (per-n Markov-trace operators

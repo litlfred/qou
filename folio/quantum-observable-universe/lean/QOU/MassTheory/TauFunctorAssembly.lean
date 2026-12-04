@@ -43,7 +43,7 @@ namespace QOU.Archimedean.TauFunctorAssembly
 
 open Matrix
 open QOU.Archimedean.TauFunctorTargetSpec
-open QOU.Archimedean.TauRhoHodgeLiftInterface
+open TauRhoHodgeLiftInterface
 open QOU.Archimedean.LiftFromReality
 open QOU.Archimedean.MarkovWeightValueTransport
 
