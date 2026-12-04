@@ -255,7 +255,7 @@ end Block
 /-- **The q-normal is perpendicular in any preserved symmetric metric.** If `B` is a symmetric
 bilinear form and `T` an invertible linear map with `B (T u) (T v) = B u v`, then
 `B v ((T − T⁻¹) v) = 0` for every `v`. -/
-theorem qNormal_orthogonal {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
+theorem qNormal_orthogonal {K M : Type*} [CommRing K] [AddCommGroup M] [Module K M]
     (B : LinearMap.BilinForm K M) (hB : B.IsSymm) (T : M ≃ₗ[K] M)
     (hT : ∀ u v, B (T u) (T v) = B u v) (v : M) :
     B v (T v - T.symm v) = 0 := by

@@ -1,4 +1,4 @@
-Each named choice below is adopted rather than derived; its full statement is in the linked block, and every block that uses it links back here. There are **23** active choices, numbered N1 to N29 (N6, N7, N10, N14, N22 and N27 are retired: merged into another row or derived). The three calibrations, which fix the scale and $q_0$ from measurement, are a separate class and are not counted. The rows are grouped by what they fix, in an order where each choice rests only on its own group or an earlier one; the last column names the choices it is stated in terms of.
+Each named choice below is adopted rather than derived; its full statement is in the linked block, and every block that uses it links back here. There are **21** active choices, numbered N1 to N29 (N6, N7, N10, N14, N16, N19, N21, N22 and N27 are retired: merged into another row or derived). The three calibrations, which fix the scale and $q_0$ from measurement, are a separate class and are not counted. The rows are grouped by what they fix, in an order where each choice rests only on its own group or an earlier one; the last column names the choices it is stated in terms of.
 
 | Group | ID | Choice | Rests on |
 |---|---|---|---|
@@ -15,13 +15,17 @@ Each named choice below is adopted rather than derived; its full statement is in
 | States and electroweak | N13 | The mass channel is read on the closed-diagram layer ([readout](#def:quantum-observable-universe)); with [rank two](#prop:transcription-fibre-rank-two) derived, $z = q^3/(q^2+1)$ is forced ([Markov trace selection](#prop:markov-trace-frobenius-selection)). | — |
 | | N15 | The scale $1/\dim V_1$ of the electroweak trace ([electroweak triplet](#conj:electroweak-higgs-torus-link-triplet)). | — |
 | | N12 | Torus links of $W$, $Z$, Higgs ([electroweak triplet](#conj:electroweak-higgs-torus-link-triplet)). | — |
-| Mass tower ([assumed principles](#rem:mtower-assumed-principles), items 1–10; each relaxable) | N16–N21 | N16 one-row colour tower · N17 extensivity · N18 piece-locality · N19 cluster decomposition · N20 positivity of the slot product · N21 binding unit $Q_\beta(n)$. | — |
+| | N30 | The colour factor of a hadron in the [labelled mass](#def:labelled-mass-trace) is read on its colour-singlet channel: a baryon word acts on $\Lambda^3 W \cong \mathbf 1$ by $(-q^{-1})^{n_+}(-q)^{n_-}$, the Hopf meson by $q^{-16/3}$. Rows that use the labelled mass are Conditional on it; $q_0$ is unchanged. | N13 |
+| Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable) | N17, N18, N20 | N17 slot-level additivity (the slot functional is the logarithm of the slot product) · N18 piece-locality on the canonical decomposition of a link (split components, then prime pieces), which is extensivity of the mass under $\#$ and $\sqcup$ · N20 positivity of the slot product. | — |
 | | N23–N25 | N23 fixed presentations · N24 vacuum form (rests on N18) · N25 orientation $x_k = 1/\hat R_k$. | N18 |
 | Gravity | N28 | The gravity summand $\mathrm{tr}(q\cdot R_{\int})$ of the [categorical action](#prop:qou-canonical-action) is the Palatini four-form $\tfrac14\varepsilon_{abcd}e^a\wedge e^b\wedge R^{cd}$ with a central frame: rank-four frame with volume form, $\mathrm{tr}_A R_{\int}$ read as scalar curvature, $q$ as normalisation ([variational equations](#prop:variational-equations)). | — |
 | Retired | N6, N7 | Merged into the lepton ladder N5. | N5 |
+| | N16 | Derived: the colour-$k$ slot is computed on the $k$-cable through $P_k$, so its weight is the N13 trace of $P_k$ at level $k$, $\tau(P_k) = [k+1]_q/[2]_q^{\,k}$; in rank two that level is the one-row channel, and summing the levels is the additivity of a state on $K_0$ ([$K_0$-valued mass](#def:mass-tower-su-q2-valued)). | N13 |
+| | N19 | Derived: cluster decomposition is N18 on the split part of the canonical decomposition. | N18 |
+| | N21 | Merged into the energy unit: binding energies are in the unit $U = m_e/f$, $f = q^2(q^2-1)/(q^4+1)$ (owner ruling 2026-12-04); $Q_\beta(n)$ is a comparison value only. | — |
 | | N10 | Merged into the quark strand N9: the down quark is the second weight of $V$. | N9 |
 | | N14 | Derived: the canonical post-$\tau$ trace fixes the Koide quotient $2/3$ ([post-transcription Koide trace](#prop:koide-fibre-generation-weight)). | — |
-| | N22 | Derived: the stretch criterion follows from N19, N24, N25 ([colour–fidelity chart](#def:mass-tower-colour-fidelity)). | N19, N24, N25 |
+| | N22 | Derived: the stretch criterion follows from N18, N24, N25 ([colour–fidelity chart](#def:mass-tower-colour-fidelity)). | N18, N24, N25 |
 | | N27 | Derived: the gravity term of the action is the Palatini four-form ([trace reversal](#prop:palatini-trace-reversal)), because the action's gravity summand is $\mathrm{tr}(q\cdot R_{\int})$ and N28 identifies it with that form. | N28 |
 
 **Derived given named choices.** Each result below is proved once the listed choices are granted. None of them is a further choice.
@@ -31,7 +35,9 @@ Each named choice below is adopted rather than derived; its full statement is in
 | Photon weights $\pm q^{\pm 1}h$ ([photon](#def:photon)) | N1, N2 |
 | The Borromean core is the minimal neutral word ([minimality](#thm:borromean-word-minimal)) | N1, N2, N3 |
 | The Markov parameter $z = q^3/(q^2+1)$ ([Markov trace selection](#prop:markov-trace-frobenius-selection)) | N13, with rank two derived |
-| The stretch criterion for binding (former N22) | N19, N24, N25 |
+| The stretch criterion for binding (former N22) | N18, N24, N25 |
+| The colour weights $w_k = \tau(P_k)$ (former N16) | N13, with rank two derived |
+| Cluster decomposition (former N19) | N18 |
 | The Molien colour measure on the slot ([assumed principles](#rem:mtower-assumed-principles), item 11) | N20 |
 | The Koide quotient $2/3$ ([post-transcription Koide trace](#prop:koide-fibre-generation-weight)) | the generation weight read after transcription (former N14) |
 | The meson word is the Hopf class $\sigma_0^{\pm 2}$ ([meson](#def:categorical-meson)) | N26 |
@@ -39,6 +45,7 @@ Each named choice below is adopted rather than derived; its full statement is in
 | The Einstein trace-reversal coefficient $-\tfrac12$ ([trace reversal](#prop:palatini-trace-reversal)) | N28 |
 | Up and down quarks are the two weights $T_3 = \pm\tfrac12$ (former N10) | N9, with rank two derived |
 | Muon $T(2,4)$ and tau $T(2,6)$ (former N6, N7) | N5 |
+| The proton's colour factor is $1$ and the meson's is not, in the [labelled mass](#def:labelled-mass-trace) | N30 |
 
 **Cited premises.** These are published results used as inputs, not choices.
 

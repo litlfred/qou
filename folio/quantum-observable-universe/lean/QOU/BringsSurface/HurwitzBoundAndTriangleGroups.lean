@@ -73,9 +73,9 @@ namespace QOU.BringsSurface.HurwitzBoundAndTriangleGroups
 open MulAction Equiv
 open QOU.BringRegularMap
 open QOU.BringsSurface.BringMapChain
-open QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.RiemannSurface.CombinatorialMapEuler
-open QOU.RiemannSurface.MapGenusNonneg
+open CombinatorialMapQuotient
+open CombinatorialMapEuler
+open MapGenusNonneg
 open QOU.BringsSurface.IrreducibleH1ForcesGenusFour
 open QOU.BringsSurface.RiemannHurwitzCellular
 open QOU.BringsSurface.GenusFourFromEquivariantMap

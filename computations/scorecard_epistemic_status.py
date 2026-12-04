@@ -85,7 +85,7 @@ WATSON_FCC_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraC
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
 WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
 PAULI_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean"
-OUTER_RC_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/NeutronOuterRadiativeCorrection.lean"
+OUTER_RC_LEAN = "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean"
 # Generated outputs may not be a basis: a label checked against the page it labels is circular.
 GENERATED = ("ACCURACY.md",)
 
@@ -220,15 +220,17 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                            "C9-Lambda",
                            "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); "
                            "QOU/Nuclear/NineStrandConditionalDischarge.lean reduces C9-F/C9-H to postulates, does not discharge them; scored beside the T^3 split (owner 2026-12-02)"),
-    "q_beta_nine_strand_weyl_sinh": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
-                                     "class WeylBalancedFiniteQDilogScale",
-                                     "9-strand KMS release 2 (8 G_q^sinh m_e) ln q0 with Weyl-balanced 2 sinh(tau/2)-normalized quantum dilogarithm "
-                                     "(bar-even u <-> u^-1, 0 circular I_9); conditional on C9-F, C9-H and WeylBalancedFiniteQDilogScale"),
+    "q_beta_nine_strand_weyl_sinh": ("Selected", "computations/probes/np_qbeta_strangle/near_hit_redteam/findings.md",
+                                     "Selected, not Conditional",
+                                     "9-strand KMS release 2 (8 G_q^sinh m_e) ln q0; the scale Lambda = 8G m_e was chosen among corpus scales "
+                                     "(this row = the 8G backup x 1.000206) and the sinh normaliser among four bar-parity-allowed ones "
+                                     "(red team 2026-12-04, look-elsewhere 1.0-2.3 %; owner card 2026-12-04 'Yes, all four fixes'); "
+                                     "also conditional on C9-F, C9-H and the restated carrier WeylBalancedHermitianScale"),
     "q_beta_tritium_15_strand": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
                                  "class TritiumMirrorCoulombClosure",
                                  "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) "
                                  "(Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on "
-                                 "WeylBalancedFiniteQDilogScale and TritiumMirrorCoulombClosure"),
+                                 "the selected Weyl-balanced scale and TritiumMirrorCoulombClosure"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
                "conditional on ElectroweakVevFixedPointClass"),
     "g_a_zero": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
@@ -341,8 +343,6 @@ CONJECTURES: dict[str, list[str]] = {
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
                            "conj:nine-strand-electron-anchor"],
-    "q_beta_nine_strand_weyl_sinh": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
-                                     "conj:weyl-balanced-finite-qdilog-scale"],
     "q_beta_tritium_15_strand": ["conj:weyl-balanced-finite-qdilog-scale", "conj:tritium-mirror-coulomb-closure"],
     "v_weak": ["conj:electroweak-vev-fixed-point"],
     "g_a_zero": ["conj:weak-axial-cabibbo-cayley"],

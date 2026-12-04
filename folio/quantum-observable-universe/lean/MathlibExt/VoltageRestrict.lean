@@ -20,7 +20,7 @@ set_option linter.unusedSectionVars false
 
 namespace VoltageGraph
 
-open Equiv Function QOU.RiemannSurface.VoltageLift
+open Equiv Function VoltageLift
 open Hypermap (numCycles numComp restr_apply_of restr_apply_of_not
   restr_mul numCycles_restr_add genus_restr_add euler numCycles_le compRel_restr_iff compRel_of_mem
   rs rt rr)

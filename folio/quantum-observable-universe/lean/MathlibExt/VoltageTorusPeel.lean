@@ -34,7 +34,7 @@ set_option linter.unusedSectionVars false
 
 namespace VoltageGraph
 
-open Equiv Function QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
+open Equiv Function VoltageLift CombinatorialMapQuotient
 open Hypermap (numCycles numComp compRel compRel_of_mem rs rt rr)
 
 /-! ## 1. Lists and commuting generators -/

@@ -59,7 +59,10 @@ non-infinitesimal share of the energy to reach this window or beyond.
 * That the q-NS flow moves a non-infinitesimal share of its energy into the
   window. That is the lower bound itself, and it needs the dynamics of the
   whole chain of links, not one link. Part A stays open.
-* The scale statements in the reading above (`≈`, `≳`, `~`) are informal.
+* The scales in the reading above are proved as inequalities in
+  `q_ns_qlegendre_scales` (`nu_lam_window_bounds`: `n²δ/24 ≤ ν λ_n ≤ 24 n²δ`
+  for `nδ ≤ 1/2`; `rho_crossover_bounds`). What stays informal is only the
+  word "window" as a summary of those inequalities.
 
 ## References
 - [leitner2026] fluid-dynamics/regularity-breakdown (Part A),

@@ -2,4 +2,4 @@
 
 The lifetime row divides by $1 + \delta_{\mathrm{out}}$, with $\delta_{\mathrm{out}}$ the spectrum average of this dressing. The inner correction $\Delta_R^V$ is not included. That the model's dressing is Sirlin's function is the hypothesis.
 
-Lean: class `OuterRadiativeDressingClass` in [`NeutronOuterRadiativeCorrection.lean`](../lean/QOU/StandardModel/NeutronOuterRadiativeCorrection.lean).
+Lean: class `OuterRadiativeDressingClass` in [`NeutronOuterRadiativeCorrection.lean`](../lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean).
