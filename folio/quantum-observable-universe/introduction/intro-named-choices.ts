@@ -7,6 +7,7 @@ export default introduction({
   label: "sec:introduction-named-choices",
   title: "Named choices",
   authorNotes: [
+    { kind: "status", date: "2026-12-04", body: "Condensed (owner, 2026-12-04: \"condense N1-29 table\", \"can we make dependencies between them (and then collapse/group rows?)\"). One table, grouped (Orientation, Neutral words, Lepton words, Quark and hadron words, States and electroweak, Mass tower, Gravity, Retired), ordered so each choice rests only on its own or an earlier group. Rows cut to one line; full statements stay in the linked blocks. N16-N25 collapsed into two rows (mass-tower rows are being narrowed in a sibling thread). N9/N10 now rest also on N8 (def:up-quark and def:down-quark are the neutrino unknot localised). No choice added, retired or restated." },
     {
       kind: "status",
       date: "2026-12-03",
