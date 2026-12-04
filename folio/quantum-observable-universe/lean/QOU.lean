@@ -84,6 +84,7 @@ import QOU.Core.FiveTwoSaddleCubic
 import QOU.Core.BlochRigidityAlgebra
 import QOU.Core.HorizontalTranslationGroup
 import QOU.Core.IdealTetrahedronShapeCycle
+import QOU.Core.BindingIntegerWeights
 import QOU.Core.FlatSunsetConnectedPeriod
 import QOU.Core.BringMaassTypes
 import QOU.Core.BringSpectralSunset
