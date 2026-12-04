@@ -7,6 +7,11 @@ re-exports them. Split out of ``constants.py`` with no code change (#11252).
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING, Optional
+
+if TYPE_CHECKING:  # annotations only; no import-time coupling
+    from .precision import Mpf
+
 from ._constants_f64 import (
     MASS_RATIO_MU_E_STR,
     MASS_RATIO_P_E_STR,
@@ -42,7 +47,7 @@ _Q_INT_CACHE: dict = {}
 _Q_INT_DPS_FLOOR = 50
 
 
-def _q_at_cached(dps: int):
+def _q_at_cached(dps: int) -> Mpf:
     """`q_at(dps)`, memoised on dps. `q_at` sets its own working
     precision, so the cached value carries `dps` digits whatever the
     ambient `mp.dps` was at first touch."""
@@ -53,11 +58,26 @@ def _q_at_cached(dps: int):
     return v
 
 
-def q_int(n):
+def q_int(n: int) -> Mpf:
     """Quantum integer [n]_q = (q^n - q^{-n}) / (q - q^{-1}).
 
     Exact mpmath at ``max(mp.dps, 50)``, pinned on the proton anchor
     (`q_at`). Returns an ``mpf``; the previous binary64 return is gone.
+
+    Parameters
+    ----------
+    n : int
+        The index of the quantum integer.
+
+    Returns
+    -------
+    Mpf
+        ``[n]_q`` at ``max(mp.dps, 50)`` digits, cached per ``(n, dps)``.
+
+    Raises
+    ------
+    RuntimeError
+        If mpmath is not installed; there is no float64 fallback.
     """
     if not HAS_MPMATH:
         # No silent float64 fallback — same disposition as the four
@@ -116,10 +136,21 @@ _DPS_DEFAULT = 70
 try:
     import mpmath as _mp
 
-    def vol_4_1_at(dps: int = _DPS_DEFAULT):
+    def vol_4_1_at(dps: int = _DPS_DEFAULT) -> Mpf:
         """Hyperbolic volume of the figure-eight knot, computed at
         requested precision.  Identity: Vol(4_1) = 2 Cl_2(π/3) where
-        Cl_2 is the Clausen function (mpmath.clsin)."""
+        Cl_2 is the Clausen function (mpmath.clsin).
+
+        Parameters
+        ----------
+        dps : int, optional
+            Decimal digits wanted. The sum runs at ``dps + 10``.
+
+        Returns
+        -------
+        Mpf
+            ``Vol(4_1)`` rounded to the caller's working precision.
+        """
         prev = _mp.mp.dps
         try:
             _mp.mp.dps = max(prev, dps + 10)  # +10 guard digits
@@ -128,7 +159,7 @@ try:
         finally:
             _mp.mp.dps = prev
 
-    def q_muon_at(dps: int = _DPS_DEFAULT):
+    def q_muon_at(dps: int = _DPS_DEFAULT) -> Mpf:
         """CROSS-CHECK: q from the muon-anchor closed form
         q = 1/(1 − √(Vol(4_1)/(m_μ/m_e))). This was the pin until
         2026-05-28; now superseded by q_at() (m_p anchor). Differs from
@@ -145,7 +176,7 @@ try:
         finally:
             _mp.mp.dps = prev
 
-    def q_at(dps: int = _DPS_DEFAULT):
+    def q_at(dps: int = _DPS_DEFAULT) -> Mpf:
         """Return q at requested mpmath precision, pinned from m_p/m_e
         (the most precise anchor) via the proton substrate identity:
             m_p/m_e = 2·(Vol(4_1)/ℏ_q²)·|tr_M(β_Bor)|·[3]_q!/q³ − 12,
@@ -157,7 +188,23 @@ try:
         RAW identity (owner ruling 2026-07-03): the fitted habiro_ratio
         tower that briefly dressed this solve (592eade9) is stripped —
         this pin sits ~11.5 ppb from q_muon_at() (the μ–p tension) and
-        m_μ is a genuine ~210 ppb prediction at this q₀."""
+        m_μ is a genuine ~210 ppb prediction at this q₀.
+
+        Parameters
+        ----------
+        dps : int, optional
+            Decimal digits wanted. The Newton solve runs at ``dps + 15``.
+
+        Returns
+        -------
+        Mpf
+            The substrate parameter ``q₀`` on the proton anchor.
+
+        See Also
+        --------
+        q_str : the same value as a fixed-width decimal string.
+        q_muon_at : the muon-anchored solve.
+        """
         prev = _mp.mp.dps
         try:
             _mp.mp.dps = max(prev, dps + 15)
@@ -208,7 +255,7 @@ try:
             val += 2 * (q2 - 1) ** 4 * (q2 * q2 + q2 + 1) / (27 * q2 ** 3)
         return val - mp_me
 
-    def q_proton_two_term_at(dps: int = _DPS_DEFAULT):
+    def q_proton_two_term_at(dps: int = _DPS_DEFAULT) -> Mpf:
         """COMPARISON pin (NOT the default): q solving the TWO-TERM proton
         identity
             m_p/m_e = 2·(Vol(4₁)/ℏ_q²)·|tr_M(β_Bor)|·[3]_q!/q³ − 12
@@ -264,7 +311,18 @@ try:
 
     def q_str(dps: int = _DPS_DEFAULT) -> str:
         """Return q as a decimal string at requested precision —
-        the canonical witness-JSON / Clarabel-HP serialisation."""
+        the canonical witness-JSON / Clarabel-HP serialisation.
+
+        Parameters
+        ----------
+        dps : int, optional
+            Significant digits in the string; trailing zeros are kept.
+
+        Returns
+        -------
+        str
+            ``mpmath.nstr(q_at(dps), dps, strip_zeros=False)``.
+        """
         return _mp.nstr(q_at(dps), dps, strip_zeros=False)
 
     # Compute the cached _MP globals at the default precision via
@@ -351,7 +409,7 @@ try:
         "1.1099785955573347198997632204832250266562084087801536866079811461449"
     )
 
-    def q_muon_frozen_at(dps: int = _DPS_DEFAULT):
+    def q_muon_frozen_at(dps: int = _DPS_DEFAULT) -> Mpf:
         """The FROZEN muon pin as an mpf — reproducible, does not re-value.
 
         The counterpart to `q_muon_at()`, which derives and therefore moves
@@ -393,7 +451,7 @@ try:
     # Bridge, proved in that Lean file at n = 2,3 and checked symbolically
     # to n = 7:   q^(n-1) * [n]_symmetric(q) = [n]_classical(q^2).
 
-    def q_int_at(n: int, q=None, dps: int = _DPS_DEFAULT):
+    def q_int_at(n: int, q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """SYMMETRIC (balanced) quantum integer, q-parametric.
 
             [n]_q = (q^n - q^-n) / (q - q^-1)
@@ -402,6 +460,24 @@ try:
         removable singularity at q = 1 is handled: [n]_q -> n there,
         which the naive quotient reaches as 0/0 (a ZeroDivisionError in
         several corpus copies).
+
+        Parameters
+        ----------
+        n : int
+            The index of the quantum integer.
+        q : Mpf, optional
+            The deformation parameter; ``q_at(dps)`` when omitted.
+        dps : int, optional
+            Decimal digits of working precision.
+
+        Returns
+        -------
+        Mpf
+            The balanced quantum integer ``[n]_q``.
+
+        See Also
+        --------
+        q_int_classical_at : the unbalanced ``(q^n - 1)/(q - 1)``.
         """
         prev = _mp.mp.dps
         try:
@@ -416,7 +492,7 @@ try:
         finally:
             _mp.mp.dps = prev
 
-    def q_int_classical_at(n: int, q=None, dps: int = _DPS_DEFAULT):
+    def q_int_classical_at(n: int, q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """CLASSICAL (Gaussian) quantum integer, q-parametric.
 
             [n]_q = (q^n - 1) / (q - 1) = 1 + q + ... + q^(n-1)
@@ -440,7 +516,7 @@ try:
     # `QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean` (bean qou-7ph7).
     # Tier A additive helpers: these do NOT modify `q_at()` or `Q_50_DIGIT_STR`.
 
-    def tr_borromean_v3_at(q=None, dps: int = _DPS_DEFAULT):
+    def tr_borromean_v3_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """3D weight-space trace of the Borromean braid V³ = (σ₁σ₂⁻¹)³ on W_p or W_n.
 
         Lean 4: `QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.trace_borromeanV3A`
@@ -459,7 +535,7 @@ try:
         finally:
             _mp.mp.dps = prev
 
-    def tr_e21_borromean_v3_at(q=None, dps: int = _DPS_DEFAULT):
+    def tr_e21_borromean_v3_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """2D mixed-symmetry (2,1)-projected trace tr(e_{(2,1)} V³) = tr(V³) - 1.
 
         Lean 4: `QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.trace_e21p_borromeanV3`
@@ -477,7 +553,7 @@ try:
         finally:
             _mp.mp.dps = prev
 
-    def tr_conn_borromean_p_at(q=None, dps: int = _DPS_DEFAULT):
+    def tr_conn_borromean_p_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """DEPRECATED unweighted (1/3) connected Borromean charge trace on W_p.
 
         WARNING (TN-10 / bean qou-v4iw): omits the canonical U_q(sl₂) pivotal /
@@ -509,7 +585,7 @@ try:
         finally:
             _mp.mp.dps = prev
 
-    def tr_conn_borromean_n_at(q=None, dps: int = _DPS_DEFAULT):
+    def tr_conn_borromean_n_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """DEPRECATED unweighted (1/3) connected Borromean charge trace on W_n.
 
         WARNING (TN-10 / bean qou-v4iw): omits the canonical U_q(sl₂) pivotal /
@@ -541,7 +617,7 @@ try:
         finally:
             _mp.mp.dps = prev
 
-    def tr_conn_borromean_diff_at(q=None, dps: int = _DPS_DEFAULT):
+    def tr_conn_borromean_diff_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """DEPRECATED unweighted (1/3) connected Borromean charge trace difference (n − p).
 
         WARNING (TN-10 / bean qou-v4iw): omits K^{⊗3}/[2]_q³, yielding
@@ -571,7 +647,7 @@ try:
         finally:
             _mp.mp.dps = prev
 
-    def qtrace_borromean_v3_diff_at(q=None, dps: int = _DPS_DEFAULT):
+    def qtrace_borromean_v3_diff_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """Canonical U_q(sl₂) pivotal quantum-trace difference (W_n minus W_p) on pure V³:
             (q⁻¹ - q) · tr(V³) / [2]_q³
             = -(q² - 1) (-q¹² + 3q¹⁰ - 3q⁸ + 5q⁶ - 3q⁴ + 3q² - 1) / (q⁴ (q² + 1)³).
@@ -595,7 +671,7 @@ try:
         finally:
             _mp.mp.dps = prev
 
-    def qtrace_conn_borromean_p_at(q=None, dps: int = _DPS_DEFAULT):
+    def qtrace_conn_borromean_p_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """Canonical Convention-D quantum-trace connected Borromean charge trace on W_p:
             t_conn(W_p) = q · tr((Q₁₂^(p) + Q₂₃^(p)) V_p³) / [2]_q³
                         = -2(q² - 1)⁴(q⁴ + q² + 1) / (9 q² (q² + 1)³).
@@ -613,7 +689,7 @@ try:
         finally:
             _mp.mp.dps = prev
 
-    def qtrace_conn_borromean_n_at(q=None, dps: int = _DPS_DEFAULT):
+    def qtrace_conn_borromean_n_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """Canonical Convention-D quantum-trace connected Borromean charge trace on W_n:
             t_conn(W_n) = q⁻¹ · (tr((Q₁₂^(n) + Q₂₃^(n)) V_n³) + (2/9) tr(V_n³)) / [2]_q³
                         = +(q² - 1)⁴(2q⁴ - q² + 2) / (9 q⁴ (q² + 1)³).
@@ -631,7 +707,7 @@ try:
         finally:
             _mp.mp.dps = prev
 
-    def qtrace_conn_borromean_diff_at(q=None, dps: int = _DPS_DEFAULT):
+    def qtrace_conn_borromean_diff_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         """Canonical Convention-D quantum-trace connected Borromean difference (W_n minus W_p):
             Δt_conn(V³) = t_conn(W_n) - t_conn(W_p)
                         = +(q - 1)⁴(q + 1)⁴(q² + 2)(2q⁴ + 1) / (9 q⁴ (q² + 1)³).
@@ -654,7 +730,7 @@ try:
             _mp.mp.dps = prev
 
     def q_two_term_borromean_at(dps: int = _DPS_DEFAULT, weighting: str = "derived",
-                                insertion=None):
+                                insertion: Optional[str] = None) -> Mpf:
         """Parallel two-term connected Borromean proton pin (COMPARISON only; one-term is default).
 
         Solves:
@@ -726,13 +802,13 @@ try:
 except ImportError:
     HAS_MPMATH = False
 
-    def vol_4_1_at(dps: int = _DPS_DEFAULT):
+    def vol_4_1_at(dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError("vol_4_1_at requires mpmath; install it with `pip install mpmath`")
 
-    def q_at(dps: int = _DPS_DEFAULT):
+    def q_at(dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError("q_at requires mpmath; install it with `pip install mpmath`")
 
-    def q_proton_two_term_at(dps: int = _DPS_DEFAULT):
+    def q_proton_two_term_at(dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError("q_proton_two_term_at requires mpmath; install it with `pip install mpmath`")
 
     def check_proton_pin_self_consistency(dps: int = _DPS_DEFAULT) -> dict:
@@ -751,7 +827,7 @@ except ImportError:
         "1.1099785955573347198997632204832250266562084087801536866079811461449"
     )
 
-    def q_muon_frozen_at(dps: int = _DPS_DEFAULT):
+    def q_muon_frozen_at(dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError(
             "q_muon_frozen_at requires mpmath; the frozen string is still "
             "available as Q_MUON_50_DIGIT_STR"
@@ -765,41 +841,41 @@ except ImportError:
     # corpus convention here (cf. q_parameter.py, "Refusing to fall back to
     # proton silently"). Owner directive, 2026-09-07.
 
-    def q_int_at(n: int, q=None, dps: int = _DPS_DEFAULT):
+    def q_int_at(n: int, q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError("q_int_at requires mpmath; install it with `pip install mpmath`")
 
-    def q_int_classical_at(n: int, q=None, dps: int = _DPS_DEFAULT):
+    def q_int_classical_at(n: int, q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError(
             "q_int_classical_at requires mpmath; install it with `pip install mpmath`"
         )
 
-    def tr_borromean_v3_at(q=None, dps: int = _DPS_DEFAULT):
+    def tr_borromean_v3_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError("tr_borromean_v3_at requires mpmath; install it with `pip install mpmath`")
 
-    def tr_e21_borromean_v3_at(q=None, dps: int = _DPS_DEFAULT):
+    def tr_e21_borromean_v3_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError("tr_e21_borromean_v3_at requires mpmath; install it with `pip install mpmath`")
 
-    def tr_conn_borromean_p_at(q=None, dps: int = _DPS_DEFAULT):
+    def tr_conn_borromean_p_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError("tr_conn_borromean_p_at requires mpmath; install it with `pip install mpmath`")
 
-    def tr_conn_borromean_n_at(q=None, dps: int = _DPS_DEFAULT):
+    def tr_conn_borromean_n_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError("tr_conn_borromean_n_at requires mpmath; install it with `pip install mpmath`")
 
-    def tr_conn_borromean_diff_at(q=None, dps: int = _DPS_DEFAULT):
+    def tr_conn_borromean_diff_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError("tr_conn_borromean_diff_at requires mpmath; install it with `pip install mpmath`")
 
-    def qtrace_borromean_v3_diff_at(q=None, dps: int = _DPS_DEFAULT):
+    def qtrace_borromean_v3_diff_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError("qtrace_borromean_v3_diff_at requires mpmath; install it with `pip install mpmath`")
 
-    def qtrace_conn_borromean_p_at(q=None, dps: int = _DPS_DEFAULT):
+    def qtrace_conn_borromean_p_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError("qtrace_conn_borromean_p_at requires mpmath; install it with `pip install mpmath`")
 
-    def qtrace_conn_borromean_n_at(q=None, dps: int = _DPS_DEFAULT):
+    def qtrace_conn_borromean_n_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError("qtrace_conn_borromean_n_at requires mpmath; install it with `pip install mpmath`")
 
-    def qtrace_conn_borromean_diff_at(q=None, dps: int = _DPS_DEFAULT):
+    def qtrace_conn_borromean_diff_at(q: Optional[Mpf] = None, dps: int = _DPS_DEFAULT) -> Mpf:
         raise RuntimeError("qtrace_conn_borromean_diff_at requires mpmath; install it with `pip install mpmath`")
 
     def q_two_term_borromean_at(dps: int = _DPS_DEFAULT, weighting: str = "derived",
-                                insertion=None):
+                                insertion: Optional[str] = None) -> Mpf:
         raise RuntimeError("q_two_term_borromean_at requires mpmath; install it with `pip install mpmath`")

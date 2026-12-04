@@ -157,7 +157,7 @@ TWO_Q     = Q + Q_INV                        # [2]_q = q + q⁻¹
 TANH_LN_Q = HA / TWO_Q                      # tanh(ln q)
 LN_Q      = math.log(Q)                      # ln(q) — for base-q conversions
 
-def log_q(x):
+def log_q(x: float) -> float:
     """Base-q logarithm: log_q(x) = ln(x) / ln(q).
     Maps Skein polynomial ratios to q-integers: log_q(q^n) = n."""
     return math.log(x) / LN_Q
@@ -171,7 +171,7 @@ S_SKEIN_ERR   = Q_ERR * 0.5 * (Q**(-0.5) + Q**(-1.5))
 TWO_Q_ERR     = Q_ERR * abs(1 - Q_INV**2)
 TANH_LN_Q_ERR = Q_ERR * 2.0 / TWO_Q**2         # d(tanh)/dq
 
-def q_int_err(n):
+def q_int_err(n: int) -> float:
     """Uncertainty in [n]_q from Q_ERR."""
     # d[n]_q/dq = (n q^{n-1} + n q^{-n-1}) / (q-q⁻¹)
     #           - (q^n - q^{-n})(1+q⁻²) / (q-q⁻¹)²

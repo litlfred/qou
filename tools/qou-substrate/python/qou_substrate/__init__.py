@@ -100,6 +100,8 @@ if HAS_MPMATH:
 
 # ── Precision discipline ────────────────────────────────────────────
 from .precision import (
+    Mpf,
+    MpfLike,
     set_compute_dps,
     fmt,
     COMPUTE_DPS,
@@ -139,7 +141,7 @@ __all__ = [
     "qtrace_conn_borromean_diff_at",
     "q_two_term_borromean_at",
     # precision
-    "set_compute_dps", "fmt",
+    "Mpf", "MpfLike", "set_compute_dps", "fmt",
     "COMPUTE_DPS", "OUTPUT_DPS", "PRECISION_GUARD",
     "COMPUTE_DPS_DEFAULT", "OUTPUT_DPS_DEFAULT", "PRECISION_GUARD_DEFAULT",
     # witness
