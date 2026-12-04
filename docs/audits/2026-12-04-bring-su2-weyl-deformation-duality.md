@@ -285,3 +285,25 @@ fixed. (Derived.)
 Not derived, and the next step: why the basepoint should be a simplex vertex rather than another
 orbit, and whether anything outside `S₅` (the photon product, the Reeb orientation) prefers the
 simplex over its dual.
+
+## Addendum 4 (2026-12-04): the leftover bit as a Dynkin end and an energy sign
+
+**Literature.** Michel's theorem (L. Michel 1971; review Gaeta–Morando,
+arXiv math-ph/0207002): a point whose isotropy is maximal and isolated in its
+stratum is a critical point of every invariant smooth function. Generalized
+coherent states (Perelomov; Klyachko, arXiv quant-ph/0206012): the highest-weight
+orbit, with parabolic stabilizer, is the "most classical" orbit.
+
+| # | Result | Label | Where |
+|---|---|---|---|
+| E1 | Stabilizer of `(1,1,1,1,-4)` in S₅ is the S₄ fixing index 4 | Derived | `vtx5_stab_iff` |
+| E2 | `vtx5 ∝ ω₄`, `omega1 = (4,-1,-1,-1,-1) ∝ ω₁`; `-ω₁` is in the ω₄ orbit, `ω₁` is not | Derived | `neg_omega1_in_orbit`, `omega1_not_in_orbit` |
+| E3 | p₃ = Σx³ is −60 on the simplex orbit and +60 on the dual simplex | Derived | `orbit_cubic_sign` |
+| E4 | On Σx=0, Σx²=20 over any ordered field, −60 ≤ p₃ ≤ 60 | Derived | `cubic_le_sixty`, `neg_sixty_le_cubic` |
+| E5 | A det −1 map preserves no nonzero basis-determinant volume (char ≠ 2); so ℍ has no S₅-invariant tetraplectic form, only a sign-twisted one | Derived | `no_invariant_volume` |
+| E6 | "Largest flag" W(A₂) ⊂ W(A₃) ⊂ W(A₄) gives rules 1 and 2 up to W; the end-node choice (ω₁ vs ω₄, −w₀) is left | Derived given the principle; the principle is Conditional | this addendum |
+| E7 | A Landau energy b·p₃ selects the simplex for b > 0 and the dual simplex for b < 0: the chirality bit is the sign of the cubic coupling | Reading (b not derived; Bring sets p₃ = 0) | this addendum |
+| E8 | Photon H₃ = Hecke(W(A₂)) sits at step 2 of the flag | Reading | this addendum |
+
+Open: a source for the sign of b. Candidates: convention-D trace, hypercharge
+sign (`quaternion-conjugation-orientation`). Bean `qou-mdod` stays open.
