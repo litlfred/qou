@@ -67,7 +67,7 @@ theorem ratio_mul_symQInt_neg_q (q : K) (hq : q ≠ 0) (hq2 : 1 - q ^ 2 ≠ 0)
     eq_div_of_mul_eq (mul_ne_zero (pow_ne_zero _ hq) hq21)
       (symQInt_mul_clear q hq hqq (k + 1))
   unfold qbesselRatio
-  rw [hS, div_mul_div_comm,
+  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv, hS, div_mul_div_comm,
     div_eq_div_iff (mul_ne_zero hden (mul_ne_zero (pow_ne_zero _ hq) hq21)) hq2]
   ring
 
@@ -105,6 +105,7 @@ theorem eq_neg_q_of_const_ratio (q a : K) (hq : q ≠ 0) (hqq : q - q⁻¹ ≠ 0
   have hD1 : (1 - q ^ (1 + 1)) * (1 - a * q ^ 1) ≠ 0 := by
     simpa using mul_ne_zero h1q2 ha1
   unfold qbesselRatio at h
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at h
   rw [hS 1, hS 2, div_mul_div_comm, div_mul_div_comm,
     div_eq_div_iff (mul_ne_zero hD0 (mul_ne_zero (pow_ne_zero _ hq) hq21))
       (mul_ne_zero hD1 (mul_ne_zero (pow_ne_zero _ hq) hq21))] at h
