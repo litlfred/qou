@@ -142,3 +142,25 @@ steepest-descent argument, which is a separate project.
 - The exact constant `3^{−1/4}` inside the band needs
   `KashaevFullSum.abs_kashaev_sub_model_le` instantiated at a concrete window.
 - No change to q₀ or any pin; no Kashaev→q₀ swap.
+
+## Braid relations and folding: closed-form error coefficients (Carl, 18:18Z)
+
+Literature: the Faddeev quantum dilogarithm, one per tetrahedron, satisfies the quantum
+pentagon (2–3 Pachner / braid relation) and the inversion relation
+`Φ(z)Φ(−z) = const·e^{πiz²}`. Its expansion in `ħ` is
+`Σ_n ħ^{2n−1} B_{2n}(1/2)/(2n)! · Li_{2−2n}(x)` (Andersen–Kashaev arXiv:1109.6295,
+Garoufalidis–Kashaev arXiv:2008.12465), so only **odd** powers of `ħ` occur. The inversion
+(folding) kills every even order, quadratic included.
+
+`QOU/Core/FourOneShapeDilogJet.lean` (sorry-free, no ℝ) proves the algebra at the 4₁ shape `ζ₆`:
+`1 − ζ₆` is a unit, so `Li_{−m}(ζ₆)` has no denominator (`negPolylogAt_spec`). The values are
+`Li₀ = ζ₃`, `Li_{−1} = −1`, `Li_{−2} = −i√3`, `Li_{−3} = 5`, `Li_{−4} = 11i√3`, `Li_{−5} = −91`,
+`Li_{−6} = −301i√3`, `Li_{−7} = 3485`, `Li_{−8} = 15371i√3`. The abstract mechanism is
+`inversion_parity`: if `σ` anticommutes with `θ = z d/dz` and `σf₀ = −1 − f₀`, then
+`σ(θᵐf₀) = (−1)^{m+1}θᵐf₀`. So every per-tetrahedron correction of order `ħ^{2n−1}`, `n ≥ 2`, is
+`B_{2n}(1/2)/(2n)!·c_n·i√3` with `c_n ∈ ℤ`: an exact element of `ℚ·i√3`.
+
+The full sum still has even orders (`ω₂ = 2π²/27` in `AllOrdersSaddleAndGenericKnotCuts`).
+These come from the Gaussian (Wick) sum over `k`, not from the tetrahedra. The ħ-series
+diverges (Gevrey-1), so a numerical cut still needs optimal truncation with an explicit
+remainder; that is the next step.
