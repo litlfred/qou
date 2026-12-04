@@ -1,6 +1,10 @@
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
@@ -163,5 +167,50 @@ theorem labelOp_offDiag_zero {R m n : Type*} [CommRing R] [Fintype m] [Fintype n
   have : ∀ i, ∑ a, u i * (∑ j, O i j * v j) * (x a * y a) = 0 := by
     intro i; rw [← Finset.mul_sum, hxy, mul_zero]
   simp only [this, Finset.sum_const_zero]
+
+/-! ## 6. The four-strand tensor element: its q-coefficients
+
+On two nucleon strands and two auxiliary strands (READING: their spin 1 stands for a spatial
+direction), the tensor element is `X_q = Σ_J c_J Π_J P` in `H₄(q)`. The exact computation
+(`four_strand_tensor.py`) gives the sector data below; these lemmas certify that the coefficients
+satisfy the two defining quantum-trace conditions (no rank-0 and no rank-1 part) and reduce to the
+classical rank-2 coupling `(10, −5, 1) ∝ (2, −1, 1/5)` at `q = 1`. -/
+
+section FourStrand
+variable {K : Type*} [Field K]
+
+/-- `[5]_q · q⁴`, written without division by `q − q⁻¹`. -/
+def five (q : K) : K := q ^ 8 + q ^ 6 + q ^ 4 + q ^ 2 + 1
+
+/-- Quantum dimensions `[1], [3], [5]` of the `J = 0, 1, 2` sectors. -/
+def qdim (q : K) : Fin 3 → K := ![1, q ^ 2 + 1 + q⁻¹ ^ 2, five q / q ^ 4]
+
+/-- Eigenvalue of `P s₂ P` on the `J` line of `P V⊗⁴` (exact computation). -/
+def mu (q : K) : Fin 3 → K := ![-1 / (q * (q ^ 2 + 1)), (q ^ 2 - 1) / (q * (q ^ 2 + 1)), q]
+
+/-- Tensor coefficients `c_J = ([4][5]/[2], −[5], 1)`. -/
+def tensorCoef (q : K) : Fin 3 → K := ![(q ^ 4 + 1) * five q / q ^ 6, -(five q / q ^ 4), 1]
+
+/-- **Derived.** No rank-0 part: `Σ_J [2J+1] c_J = 0`. -/
+theorem tensorCoef_rank0 (q : K) (hq : q ≠ 0) :
+    ∑ J, qdim q J * tensorCoef q J = 0 := by
+  simp only [Fin.sum_univ_three, qdim, tensorCoef, five, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+  field_simp
+  ring
+
+/-- **Derived.** No rank-1 part: `Σ_J [2J+1] c_J μ_J = 0`. -/
+theorem tensorCoef_rank1 (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+    ∑ J, qdim q J * tensorCoef q J * mu q J = 0 := by
+  simp only [Fin.sum_univ_three, qdim, tensorCoef, mu, five, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+  field_simp
+  ring
+
+/-- **Derived.** At `q = 1` the coefficients are `(10, −5, 1)`, the classical rank-2 coupling. -/
+theorem tensorCoef_classical : tensorCoef (1 : ℚ) = ![10, -5, 1] := by
+  funext J; fin_cases J <;> norm_num [tensorCoef, five]
+
+end FourStrand
 
 end QOU.Nuclear.ExchangeSignFromTensor

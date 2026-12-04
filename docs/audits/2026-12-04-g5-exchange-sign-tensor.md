@@ -47,3 +47,31 @@ tensor force: it acts only on S = 1, and second-order coupling only lowers.
 - No candidate spin–space term was built from braid words. A three-strand word using a third strand as the
   spatial direction is the obvious next attempt; it would have to be preregistered.
 - No ACCURACY row is added: P4 is a conditional class with no instance, and nothing is scored.
+
+## 5. Addendum: the tensor force as a four-strand Hecke element
+
+Owner's question (thread, 07:38Z): *"from where? tetraplectic? suq2? what can we derive?"*
+Preregistration: [`preregistration-4strand.md`](../../computations/probes/g5_exchange_sign_tensor/preregistration-4strand.md) (`341cf059d`, alone, first).
+Computation: [`four_strand_tensor.py`](../../computations/probes/g5_exchange_sign_tensor/four_strand_tensor.py) → `.out.txt`, exact sympy over ℚ(q).
+
+**Where the pieces come from.** SU_q(2) supplies the spin half: the strand label is the U_q(sl₂)
+spin-½. It does not supply a spatial direction. The tetraplectic Sp(1) acting on Im ℍ would tie spin to
+spatial directions, but the corpus records that SU(2) as spent on electroweak
+(`2026-09-04-where-the-ambient-s3-comes-from.md`); using it for space is a new reading and the owner's
+call. This addendum uses READING R3 instead: a direction is the spin-1 of two auxiliary strands.
+
+| # | result | label |
+|---|---|---|
+| P6 | The tensor element X_q = Σ_J c_J Π_J P of H₄(q) exists and is unique up to scale. It lies in the Temperley–Lieb quotient, and X_q e₁ = e₁X_q = X_q e₃ = e₃X_q = 0, so it does nothing on the nucleon singlet. Coefficients (c₀, c₁, c₂) = ([4][5]/[2], −[5], 1). | Derived (exact; coefficient conditions in Lean `tensorCoef_rank0`, `tensorCoef_rank1`) |
+| P7 | At q = 1 they are (10, −5, 1) ∝ (2, −1, 1/5), the classical rank-2 coupling of two spin-1's. | Derived (Lean `tensorCoef_classical`) |
+| P8 | Bond letters on strands 1–2 have zero X_q component. | Derived (exact) |
+| P9 | One crossing between the pairs (s₂^k for k = ±1, ±2, ±3, the photon vertex s₂s₃⁻¹) gives **zero** tensor component. Two separate crossings between the pairs do: the pair swap s₂s₁s₃s₂ and s₂s₁s₃⁻¹s₂⁻¹ give [2]/([3][4]) (1/6 at q = 1), and (s₁s₂s₃)² gives q²[2]/([3][4]). | Measured (exact) |
+
+So the tensor force is in the algebra the model already uses. It needs a word with at least two
+separate crossings between the nucleon pair and the "direction" pair. One crossing reaches only rank 0
+and rank 1 (span{1, e₂}). This is the q-version of the textbook fact that the tensor force is second
+order in a spin–spin bilinear.
+
+**What stays a Reading.** Two auxiliary strands stand for space (R3). Whether nuclear words contain such
+two-crossing sub-words between nucleons and a direction is not established. `SpinSpaceTensorCoupling`
+still has no instance.
