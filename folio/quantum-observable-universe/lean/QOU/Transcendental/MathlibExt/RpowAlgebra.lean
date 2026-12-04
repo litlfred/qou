@@ -15,7 +15,7 @@ needed when closed forms are stated in `Real.rpow` half-integer-exponent form an
 polynomial-in-`Real.sqrt q` identities.
 -/
 
-namespace QOU.MathlibExt.RpowAlgebra
+namespace RpowAlgebra
 
 /-- `q^{1/2} = sqrt(q)` for `q ≥ 0`. -/
 theorem rpow_half (q : ℝ) (_hq : 0 ≤ q) :
@@ -50,4 +50,4 @@ theorem rpow_five_half (q : ℝ) (hq : 0 ≤ q) :
     rw [this]
     ring
 
-end QOU.MathlibExt.RpowAlgebra
+end RpowAlgebra

@@ -39,7 +39,7 @@ set_option linter.unusedSectionVars false
 
 namespace QOU.Mass.KZHolonomy
 
-open Set CategoryTheory QOU.MathlibExt QOU.MathlibExt.Braid
+open Set CategoryTheory QOU.MathlibExt _root_.MathlibExt QOU.MathlibExt.Braid
 
 variable {m : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 

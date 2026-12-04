@@ -2,7 +2,7 @@ import MathlibExt.FiveTwoRogersExtend
 import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection
 import QOU.Transcendental.QCalculus.ComplexDilogBridge
 import QOU.Transcendental.QCalculus.ComplexDilogarithmLanden
-import QCalculus.ComplexDilogarithmBoundary
+import QOU.Transcendental.QCalculus.ComplexDilogarithmBoundary
 import QOU.Transcendental.QCalculus.ComplexDilogarithmOnCut
 
 /-!

@@ -36,7 +36,7 @@ Generic base ring, no ordering on `R`, no `ℝ`.
 --   `[n]_q!`, proved there through the inversion table, which is the argument used here).
 -/
 
-namespace QOU.MathlibExt.SymmetricGroupPoincare
+namespace SymmetricGroupPoincare
 
 open QOU.Mathlib.PermutationEnumeration Finset
 
@@ -180,4 +180,4 @@ theorem sum_pow_length_four {R : Type*} [CommSemiring R] (q : R) :
     Finset.sum_range_zero]
   ring
 
-end QOU.MathlibExt.SymmetricGroupPoincare
+end SymmetricGroupPoincare

@@ -22,7 +22,7 @@ namespace RTL
 
 namespace Assoc
 
-open Inj
+open Inj Pairs
 
 /-- `find?` returns the unique element satisfying the predicate. -/
 theorem find?_eq_of_unique {α : Type*} (P : α → Bool) :

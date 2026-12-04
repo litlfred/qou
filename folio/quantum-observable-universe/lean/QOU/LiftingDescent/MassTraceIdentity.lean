@@ -19,7 +19,7 @@ A cycle enters through its left-multiplication endomorphism
 `L_x = λ_A⁻¹ ≫ (x ▷ A) ≫ μ`. The discrete multiplicative integral of a word
 `w = [g₁, …, g_k]` of transports `gᵢ : 𝟙 ⟶ A` is their ordered product
 `hol w = g₁ * ⋯ * g_k` in the convolution monoid `Hom(𝟙, A)`; this is the
-`List.prod` holonomy of `QOU.MathlibExt.YekutieliIntegration.holonomy`, read in
+`List.prod` holonomy of `YekutieliIntegration.holonomy`, read in
 `A`. The theorems are:
 
 1. `massIntegrand_eq_leftMul_density`: `Ψ = L_u` with `u = Ψ ∘ η`. The mass

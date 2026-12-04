@@ -481,9 +481,9 @@ theorem higgs_t28_bring_handle_uniqueness :
     (4 : ℤ) - (torusLinkTwoGenus 4 : ℤ) = 1 ∧
     (4 : ℤ) - (torusLinkTwoGenus 5 : ℤ) = 0 ∧
     (torusLinkTwoGenus 2 + torusLinkTwoGenus 3 + torusLinkTwoGenus 4 : ℤ) =
-      -((QOU.RiemannSurface.CombinatorialMapEuler.numCycles QOU.BringsSurface.BringMapChain.σ : ℤ) -
-        QOU.RiemannSurface.CombinatorialMapEuler.numCycles QOU.BringsSurface.BringMapChain.α +
-        QOU.RiemannSurface.CombinatorialMapEuler.numCycles
+      -((CombinatorialMapEuler.numCycles QOU.BringsSurface.BringMapChain.σ : ℤ) -
+        CombinatorialMapEuler.numCycles QOU.BringsSurface.BringMapChain.α +
+        CombinatorialMapEuler.numCycles
           (QOU.BringsSurface.BringMapChain.σ * QOU.BringsSurface.BringMapChain.α)) ∧
     ((4 : ℤ) + (-4 : ℤ) = 0) := by
   refine ⟨fun k hk => ?_, by unfold torusLinkTwoGenus; norm_num,

@@ -16,7 +16,7 @@
       different statement from the one below.
 
   (2) More decisively, the target does not need this chain at all.
-      `QOU.MathlibExt.DoublyPeriodicLiouville` is SORRY-FREE and already reduces
+      `DoublyPeriodicLiouville` is SORRY-FREE and already reduces
       `uniqueUpToScalar` to two smaller named inputs — `hratio` (bean qou-cons:
       the ratio of two FaddeevPhi solutions is entire, their divisors coinciding)
       and `hibinv` (bean qou-rp5f) — with the doubly-periodic ⇒ constant step

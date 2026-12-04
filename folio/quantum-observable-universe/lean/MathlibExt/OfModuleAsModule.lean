@@ -2,7 +2,7 @@ import Mathlib.RepresentationTheory.Basic
 import Mathlib.RingTheory.SimpleModule.Basic
 
 /-!
-# QOU.MathlibExt.OfModuleAsModule — the `ofModule` / `asModule` round-trip
+# OfModuleAsModule — the `ofModule` / `asModule` round-trip
 
 Closes bean `qou-ltzf`.
 
@@ -37,7 +37,7 @@ Generic: `[CommSemiring k]` / `[Monoid G]` for the equivalence, strengthened to
 `[Ring]`-level typeclasses only where `IsSimpleModule` requires them. No `ℝ`, no ordering.
 -/
 
-namespace QOU.MathlibExt.OfModuleAsModule
+namespace OfModuleAsModule
 
 open Representation
 
@@ -77,4 +77,4 @@ example (k G : Type) [Field k] [Group G] (M : Type) [AddCommGroup M]
     IsSimpleModule (MonoidAlgebra k G) (ofModule (k := k) (G := G) M).asModule :=
   inferInstance
 
-end QOU.MathlibExt.OfModuleAsModule
+end OfModuleAsModule

@@ -74,10 +74,10 @@ namespace QOU.BringsSurface.EquivariantSurfaceAndBranchedPullback
 
 open MulAction Equiv Relation
 open QOU.BringRegularMap
-open QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.RiemannSurface.CombinatorialMapEuler
-open QOU.RiemannSurface.MapGenusNonneg
-open QOU.RiemannSurface.VoltageLift
+open CombinatorialMapQuotient
+open CombinatorialMapEuler
+open MapGenusNonneg
+open VoltageLift
 open QOU.BringsSurface.GenusFourFromEquivariantMap
 open QOU.BringsSurface.A5LeastHyperbolicChi
 

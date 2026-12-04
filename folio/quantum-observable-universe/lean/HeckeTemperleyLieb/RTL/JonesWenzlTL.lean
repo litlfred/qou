@@ -23,7 +23,7 @@ namespace JW
 
 open HeckeTemperleyLieb.FramedTangleRT HeckeTemperleyLieb.HeckeBraidedMonoidalCategory
 
-variable {𝕜 : Type*} [Field 𝕜] (A : 𝕜ˣ) (m : ℕ)
+variable {𝕜 : Type*} [CommRing 𝕜] (A : 𝕜ˣ) (m : ℕ)
 
 /-- The corpus TL generators e 1, …, e (m + 2) on (𝕜²)^{⊗(m+3)}; 0 outside that range. -/
 noncomputable def eTL (k : ℕ) : Module.End 𝕜 (TensorSpace 𝕜 2 (m + 1 + 2)) :=
@@ -55,8 +55,8 @@ theorem tlRel_TL : TLRelUpTo (kauffmanLoop 𝕜 A) (eTL A m) (m + 2) where
     rw [eTL_succ A m j (by omega), eTL_succ A m t (by omega)]
     exact temperleyLiebOp_commute 𝕜 A ⟨j, by omega⟩ ⟨t, by omega⟩ (by simp; omega)
 
-/-- **Jones–Wenzl on (𝕜²)^{⊗(m+3)}** for the corpus generators, given Δⱼ ≠ 0 for j ≤ m + 2. -/
-theorem jw_TL (hΔ : ∀ j ≤ m + 2, Δ (kauffmanLoop 𝕜 A) j ≠ 0) :
+/-- **Jones–Wenzl on (𝕜²)^{⊗(m+3)}** for the corpus generators, given Δⱼ a unit for j ≤ m + 2. -/
+theorem jw_TL (hΔ : ∀ j ≤ m + 2, IsUnit (Δ (kauffmanLoop 𝕜 A) j)) :
     (∀ k ≤ m + 2, JWCore (kauffmanLoop 𝕜 A) (eTL A m) k) ∧
       (∀ k, k + 1 ≤ m + 2 → JWSand (kauffmanLoop 𝕜 A) (eTL A m) k) :=
   jw (tlRel_TL A m) hΔ
@@ -72,7 +72,7 @@ theorem jw_TL_real (A : ℝˣ) (m : ℕ) (hq : 1 < (A : ℝ) ^ 2) :
       (∀ k, k + 1 ≤ m + 2 → JWSand (kauffmanLoop ℝ A) (eTL A m) k) :=
   jw_TL A m fun j _ => by
     rw [kauffmanLoop_eq]
-    exact Δ_ne_zero_of_one_lt _ hq j
+    exact (Δ_ne_zero_of_one_lt _ hq j).isUnit
 
 end JW
 

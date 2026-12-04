@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: PROVED (carrier still a class). The .md records the 2026-11-27 proof: reversal is the anti-involution fixing generators and every trace is ι-invariant. \"Reversed word gives the mirror-orientation link\" mislabels orientation reversal as mirror.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:cpt-d6-d7-d8-closure` and `conj:cpt-orbit-closure-density` from uses: word-reversal invariance is proved unconditionally from trace cyclicity (Lean `markovTrace_timeReversal`); the CPT closure conjectures are downstream context (owner: propagation runs both ways)." },
     {
       kind: "status",

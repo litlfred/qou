@@ -35,7 +35,7 @@ import QOU.Transcendental.MathlibExt.GaussianThetaSum
 Poisson/Jacobi-theta discrepancy bound between discrete Gaussian sums and `√(π / a)`.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Complex Real
 
@@ -172,4 +172,4 @@ theorem abs_tsum_gaussian_sub_sqrt_le (a c : ℝ) (ha : 0 < a) :
   rw [hfac, abs_mul, abs_of_nonneg hs]
   exact mul_le_mul_of_nonneg_left (le_trans hre hb) hs
 
-end QOU.MathlibExt
+end MathlibExt

@@ -2,7 +2,7 @@ import MathlibExt.VoltageTorusPeel
 import MathlibExt.VoltageRH
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` — unbranched voltage hypermaps of genus 1
+# `VoltageGraph` — unbranched voltage hypermaps of genus 1
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, torus input (owner card 2026-12-04
 00:57Z, "A. Prove it in Lean").
@@ -37,10 +37,10 @@ No `sorry`, no axiom, no `native_decide`.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv Function QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.MathlibExt.HypermapEuler (numCycles numComp compRel compRel_of_mem rs rt rr euler
+open Equiv Function VoltageLift CombinatorialMapQuotient
+open Hypermap (numCycles numComp compRel compRel_of_mem rs rt rr euler
   genus_restr_add compRel_inv)
 
 /-! ## 1. Commutative subgroups -/
@@ -421,4 +421,4 @@ theorem unbr_of_branches [Fintype G] (s : Sys G E) (h : s.branches.sum = 0) : s.
 
 end Sys
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph
