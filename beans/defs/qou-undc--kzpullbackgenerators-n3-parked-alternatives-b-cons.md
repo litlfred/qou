@@ -14,3 +14,6 @@ Context: PR #11127, docs/audits/2026-12-03-triple-collision-residue-eigenvalue-r
 
 ## 2026-12-04 — the class is equivalent to the Hecke quadratic (PR #11174, issue #11169)
 Lean (sorry-free): `KZPullbackGenerators.iff_quad` (class ↔ ∀ i, T.g i² = h•T.g i + 1, via k := T.g i, u := 1), `of_heckeMonodromy`, `laurentModel` (rank-one Laurent tower inhabits it; theorem, not instance). So the named open content (substrate connection = pulled-back sl2 KZ) is not encoded in the type; B stays blocked on a framework connection object (qou-d0qq 2026-10-11); C is equivalent to the braid relation. Owner card pending: strengthen / keep / retire. Bean stays OPEN. Audit docs/audits/2026-12-04-kz-pullback-generators-equivalent-to-quad.md.
+
+## 2026-12-04 — owner chose STRENGTHEN; KZPullbackGeneratorsKZ (PR #11176)
+New class ties phi(T.g (iota j)) to a conjugate of kzGen3 c t j = kzHeckeRep 2 c t (sigma_j) (KZ monodromy on V⊗3). Derived sorry-free: kzGen3_quad, kzGen3_braid, image_quad, image_braid_of_common. No substrate instance; the remaining open content is a framework connection realising phi (qou-d0qq). Bean stays OPEN.
