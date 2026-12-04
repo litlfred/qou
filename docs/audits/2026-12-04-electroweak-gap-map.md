@@ -61,7 +61,7 @@ So `qou-txc1` has no remaining content of its own: (a) and (b) are on main and (
 
 | Item | Status | Where |
 |---|---|---|
-| Higgs knot: `4₁` (field / mass mechanism) or `T(2,8)` (boson) | **open, both kept** (Carl's tap, 2026-12-04) | `conj:electroweak-higgs-torus-link-triplet`, `cal2-higgs-knot-coupling` |
+| Higgs knot: `4₁` (field / mass mechanism) or `T(2,8)` (boson) | **open, both kept** (Carl's tap, 2026-12-04). S2 (PR #11313): its generation test, if applied to all carriers, excludes `T(2,8)`; conditional, not a ruling | `conj:electroweak-higgs-torus-link-triplet`, `cal2-higgs-knot-coupling` |
 | `v` from the Bring–Schwinger bridge | **conditional** on two premises (tree product `T_EW`, Habiro 1-loop normalisation) | `ElectroweakConditionalDischarge.lean`; `qou-myxi`, `qou-rpt1`, `qou-z3x8` |
 | `m_H` (L2a Plancherel chain) | **conditional**; not a scored row | `qou-pgzo` |
 | Categorical Higgs mechanism (Goldstone eating, post-breaking traces) | **open**, conjecture class with no instance | `qou-ukqh` |
@@ -96,6 +96,7 @@ the generation from it, and the mirror negates it. The file shows it cannot be t
 4. **Consequence for the mass identity.** `def:mass-identity` is a Markov invariant (τ ruling,
    2026-11-29). With the meson word `σ₀²`, the meson and the electron then get one mass. Either
    the meson word, or the claim that the meson mass is read by the same identity, has to give.
+   Confirmed in Lean by S2 (PR #11313, `MesonElectronMassCoincidence.lean`: `m(σ₀²) = m(σ₀σ₁σ₀) = [4]/q³`).
    This bears on the open meson question (Carl, 2026-12-01: "Keep open"). It is recorded here and
    not acted on.
 
