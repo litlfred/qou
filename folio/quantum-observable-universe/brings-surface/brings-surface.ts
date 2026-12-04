@@ -231,6 +231,7 @@ export default chapter({
         "bring-harmonic-types-proof",
         "hopf-trace-formula",
         "quaternion-conjugation-orientation",
+        "bring-cone-2i-action",
         "bring-reflection-parity",
         "bring-reflection-parity-proof",
         "bring-spectral-sunset-selection",
