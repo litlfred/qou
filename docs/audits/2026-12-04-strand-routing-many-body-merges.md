@@ -68,6 +68,19 @@ does not instantiate `BondUsesOneFundamentalPort`.
 - The energy per merge at q0 versus production's b_pair per edge is not identified.
   The argument counts merges; it does not price them.
 
+## Parity and the k-body rate (Lean, same file)
+
+Plain statements of the added theorems, with the Mathlib definitions (`sign`, `cycleType`,
+`support`) and `merges σ = |supp σ| − #(nontrivial cycles)`:
+
+4. `sign_eq_neg_one_pow_merges`: sign σ = (−1)^merges σ. `even_merges_of_vertex_word`: a
+   product of bond vertices V(s), each acting on strands as (a b)(b c) with a ≠ b ≠ c, has an
+   even merge count. This is why the censuses only show merges 0, 2, 4, 6, 8.
+5. `mul_merges_le_of_cycle_le`: if every cycle of σ has length at most k, then
+   k · merges σ ≤ (k − 1) · |supp σ| ≤ (k − 1) · n. With n = 3A: routings made of cycles through
+   at most k strands reach at most (k − 1)/k · 3A merges. k = 2 is the strand-pair budget 3A/2;
+   k = 3 gives 2A; the W6 budget 3A − 1 needs cycles whose length grows with A.
+
 ## A = 3 check: which q0-passing words route through long cycles
 
 Probe `computations/probes/strand_routing_cycle_type/` reads the 116 words that pass reading 3
