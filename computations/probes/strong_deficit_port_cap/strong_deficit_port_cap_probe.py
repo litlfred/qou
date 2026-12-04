@@ -103,5 +103,5 @@ if __name__ == "__main__":
     TB.precompute_complex_for_a = ORIG
     atomic_write_json(os.path.join(HERE, "strong-deficit-port-cap.witness.json"), {
         "description": "Strong-part deficit vs vertex port count P (diagnostic; preregistered P=3,4,6; P=4 not blind). Corpus Coulomb. AME2020 comparison only.",
-        "bean": "qou-h1e0", "results": res, "elapsed_s": round(time.time() - T0, 1)})
+        "exploratory": True, "q0Anchor": "proton", "bean": "qou-h1e0", "results": res, "elapsed_s": round(time.time() - T0, 1)})
     print("done", round(time.time() - T0, 1))

@@ -1,5 +1,7 @@
 {
   "description": "Strong-part deficit vs vertex port count P (diagnostic; preregistered P=3,4,6; P=4 not blind). Corpus Coulomb. AME2020 comparison only.",
+  "exploratory": true,
+  "q0Anchor": "proton",
   "bean": "qou-h1e0",
   "results": {
     "P=3": {
@@ -150,5 +152,5 @@
       }
     }
   },
-  "elapsed_s": 38.1
+  "elapsed_s": 17.7
 }
