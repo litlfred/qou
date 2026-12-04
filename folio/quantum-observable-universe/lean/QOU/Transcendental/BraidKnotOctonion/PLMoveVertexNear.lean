@@ -162,7 +162,7 @@ section Corner
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The polygon with `N + 3` vertices `V`. -/
-def polyOf {N : ℕ} (V : Fin (N + 3) → E) : Polygon E := ⟨N + 2, by omega, V⟩
+def polyOf {N : ℕ} (V : Fin (N + 3) → E) : Polygon ℝ E := ⟨N + 2, by omega, V⟩
 
 variable {N : ℕ} (V : Fin (N + 3) → E)
 

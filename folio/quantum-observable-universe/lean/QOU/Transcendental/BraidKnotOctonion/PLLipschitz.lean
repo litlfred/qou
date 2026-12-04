@@ -101,7 +101,7 @@ theorem lipschitz [FiniteDimensional ℝ E] {f : E → F} (hf : IsPL ℝ f) : �
 
 end IsPL
 
-variable {L L' : PolygonalLink E}
+variable {L L' : PolygonalLink ℝ E}
 
 namespace AmbientIsotopy
 

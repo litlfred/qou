@@ -88,7 +88,7 @@ def Simple (W : σ.Slot → E) : Prop :=
       edgeW W e ∩ edgeW W f = if f = nx e then {W f} else if e = nx f then {W e} else ∅
 
 /-- The `i`-th component as a polygon. -/
-def poly (W : σ.Slot → E) (i : Fin σ.k) : Polygon E where
+def poly (W : σ.Slot → E) (i : Fin σ.k) : Polygon ℝ E where
   n := σ.n i
   two_le := σ.two_le i
   v j := W ⟨i, j⟩
@@ -134,7 +134,7 @@ lemma Simple.disjoint (h : Simple W) :
   · exact congrArg Sigma.fst e
 
 /-- **The link with positions `W`.** -/
-def link (W : σ.Slot → E) (h : Simple W) : PolygonalLink E where
+def link (W : σ.Slot → E) (h : Simple W) : PolygonalLink ℝ E where
   k := σ.k
   comp := poly W
   simple := h.isSimple
@@ -655,15 +655,15 @@ namespace PolygonalLink
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
 /-- The shape of a link. -/
-def shape (L : PolygonalLink E) : Shape where
+def shape (L : PolygonalLink ℝ E) : Shape where
   k := L.k
   n i := (L.comp i).n
   two_le i := (L.comp i).two_le
 
 /-- The vertex positions of a link. -/
-def posOf (L : PolygonalLink E) : L.shape.Slot → E := fun e => (L.comp e.1).v e.2
+def posOf (L : PolygonalLink ℝ E) : L.shape.Slot → E := fun e => (L.comp e.1).v e.2
 
-theorem simple_posOf (L : PolygonalLink E) : Shape.Simple L.posOf := by
+theorem simple_posOf (L : PolygonalLink ℝ E) : Shape.Simple L.posOf := by
   refine ⟨fun e f hef => ?_, fun e f hef => ?_⟩
   · obtain ⟨i, j⟩ := e
     obtain ⟨i', j'⟩ := f
@@ -700,7 +700,7 @@ theorem simple_posOf (L : PolygonalLink E) : Shape.Simple L.posOf := by
       exact Set.disjoint_left.mp (L.disjoint hi) ((L.comp i).edge_subset_carrier j h1)
         ((L.comp i').edge_subset_carrier j' h2)
 
-theorem link_posOf (L : PolygonalLink E) : Shape.link L.posOf L.simple_posOf = L := rfl
+theorem link_posOf (L : PolygonalLink ℝ E) : Shape.link L.posOf L.simple_posOf = L := rfl
 
 end PolygonalLink
 

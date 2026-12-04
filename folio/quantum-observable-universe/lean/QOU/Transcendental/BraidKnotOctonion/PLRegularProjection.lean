@@ -227,7 +227,7 @@ lemma exists_near_not_mem {x : R3} {ε : ℝ} (hε : 0 < ε) {B : Set R3} (hB : 
 /-- **A regular projection** (Reidemeister; Burde–Zieschang 1.12) for the vertical projection
 `pr`: every point of the plane has at most two preimages on the link, and a vertex is the only
 point of the link over its image. -/
-def PolygonalLink.IsRegularProj (L : PolygonalLink R3) : Prop :=
+def PolygonalLink.IsRegularProj (L : PolygonalLink ℝ R3) : Prop :=
   (∀ x ∈ L.carrier, ∀ y ∈ L.carrier, ∀ z ∈ L.carrier, pr x = pr y → pr x = pr z →
       x = y ∨ x = z ∨ y = z) ∧
     ∀ i (j : Fin ((L.comp i).n + 1)), ∀ x ∈ L.carrier, pr x = pr ((L.comp i).v j) →
@@ -541,8 +541,8 @@ end Shape
 
 /-- **Stage 3 of issue #8902.** Every polygonal link in `ℝ³` is Δ-equivalent to a polygonal
 link whose vertical projection is regular. -/
-theorem PolygonalLink.exists_deltaEquiv_isRegularProj (L : PolygonalLink R3) :
-    ∃ L' : PolygonalLink R3, DeltaEquiv L L' ∧ L'.IsRegularProj := by
+theorem PolygonalLink.exists_deltaEquiv_isRegularProj (L : PolygonalLink ℝ R3) :
+    ∃ L' : PolygonalLink ℝ R3, DeltaEquiv L L' ∧ L'.IsRegularProj := by
   classical
   obtain ⟨W, h, hΔ, hG⟩ := Shape.exists_genPos L.simple_posOf (Finset.univ)
   rw [Finset.coe_univ] at hG

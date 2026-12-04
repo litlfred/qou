@@ -70,11 +70,11 @@ lemma sh_self_val {n : ℕ} (i : Fin (n + 1)) :
 
 namespace Polygon
 
-variable (P : Polygon E)
+variable (P : Polygon ℝ E)
 
 
 /-- Re-index to start at vertex `r`: `(P.rot r).v i = P.v (i + r)`. -/
-def rot (r : ℕ) : Polygon E where
+def rot (r : ℕ) : Polygon ℝ E where
   n := P.n
   two_le := P.two_le
   v i := P.v (sh P.n r i)
@@ -107,7 +107,7 @@ theorem rotateBy_eq_rot (r : ℕ) : P.rotateBy r = P.rot r := by
   | succ r ih => rw [rotateBy, ih, rotate_rot]
 
 /-- Replace the last vertex by `c`. -/
-def setLast (c : E) : Polygon E where
+def setLast (c : E) : Polygon ℝ E where
   n := P.n
   two_le := P.two_le
   v := Function.update P.v (Fin.last P.n) c
@@ -176,11 +176,11 @@ end Polygon
 
 namespace PolygonalLink
 
-variable (L : PolygonalLink E)
+variable (L : PolygonalLink ℝ E)
 
 /-- Replace component `m` by a simple polygon with the same point set. -/
-def replaceComp (m : Fin L.k) (P : Polygon E) (hs : P.IsSimple)
-    (hc : P.carrier = (L.comp m).carrier) : PolygonalLink E where
+def replaceComp (m : Fin L.k) (P : Polygon ℝ E) (hs : P.IsSimple)
+    (hc : P.carrier = (L.comp m).carrier) : PolygonalLink ℝ E where
   k := L.k
   comp := Function.update L.comp m P
   simple i := by
@@ -197,7 +197,7 @@ def replaceComp (m : Fin L.k) (P : Polygon E) (hs : P.IsSimple)
     rw [hcar, hcar]
     exact L.disjoint hij
 
-lemma replaceComp_carrier (m : Fin L.k) (P : Polygon E) (hs : P.IsSimple)
+lemma replaceComp_carrier (m : Fin L.k) (P : Polygon ℝ E) (hs : P.IsSimple)
     (hc : P.carrier = (L.comp m).carrier) : (L.replaceComp m P hs hc).carrier = L.carrier := by
   simp only [carrier, replaceComp]
   congr 1
@@ -207,7 +207,7 @@ lemma replaceComp_carrier (m : Fin L.k) (P : Polygon E) (hs : P.IsSimple)
   · rw [Function.update_of_ne hl]
 
 /-- Re-index component `m` by `r`. -/
-def rotateComp (m : Fin L.k) (r : ℕ) : PolygonalLink E :=
+def rotateComp (m : Fin L.k) (r : ℕ) : PolygonalLink ℝ E :=
   L.replaceComp m ((L.comp m).rotateBy r) ((L.comp m).isSimple_rotateBy (L.simple m) r)
     ((L.comp m).carrier_rotateBy r)
 
@@ -231,7 +231,7 @@ penultimate vertex `a`, and let `L'` be `L` with `b` replaced by `c` (up to rela
 * the triangle `{a, c, b}` meets `L'` only in the edge `[a, c]`,
 
 then `L` and `L'` are Δ-equivalent. -/
-theorem deltaEquiv_setLast (L' : PolygonalLink E) (e : Fin L.k ≃ Fin L'.k) (m : Fin L.k) (c : E)
+theorem deltaEquiv_setLast (L' : PolygonalLink ℝ E) (e : Fin L.k ≃ Fin L'.k) (m : Fin L.k) (c : E)
     (hother : ∀ i, i ≠ m → L'.comp (e i) = L.comp i)
     (hm : L'.comp (e m) = (L.comp m).setLast c)
     (hca : c ≠ (L.comp m).v (Fin.last _)) (hcb : c ≠ (L.comp m).v 0)

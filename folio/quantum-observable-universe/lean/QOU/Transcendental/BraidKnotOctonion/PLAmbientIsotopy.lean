@@ -82,7 +82,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
 
 namespace Polygon
 
-variable (P : Polygon E)
+variable (P : Polygon ℝ E)
 
 /-- The closed vertex list `v 0, …, v n, v 0`. -/
 def closedV : Fin (P.n + 2) → E := Fin.snoc (α := fun _ => E) P.v (P.v 0)
@@ -350,7 +350,7 @@ lemma apply_symm (s : ℝ) : φ (h.toOrderIso.symm s) = s := h.toOrderIso.apply_
 end OrientedReparam
 
 /-- **A topological ambient isotopy** carrying the oriented link `L` onto `L'`. -/
-structure AmbientIsotopy (L L' : PolygonalLink E) where
+structure AmbientIsotopy (L L' : PolygonalLink ℝ E) where
   /-- The homeomorphism at time `t`. -/
   H : unitInterval → E ≃ₜ E
   /-- Joint continuity in time and space. -/
@@ -366,11 +366,11 @@ structure AmbientIsotopy (L L' : PolygonalLink E) where
     ∀ t, H 1 ((L.comp i).param t) = (L'.comp (e i)).param (φ t)
 
 /-- Two oriented polygonal links are **ambient isotopic**. -/
-def AmbientIsotopic (L L' : PolygonalLink E) : Prop := Nonempty (AmbientIsotopy L L')
+def AmbientIsotopic (L L' : PolygonalLink ℝ E) : Prop := Nonempty (AmbientIsotopy L L')
 
 omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] in
 /-- The identity isotopy. -/
-def AmbientIsotopy.refl (L : PolygonalLink E) : AmbientIsotopy L L where
+def AmbientIsotopy.refl (L : PolygonalLink ℝ E) : AmbientIsotopy L L where
   H := fun _ => Homeomorph.refl E
   continuous := continuous_snd
   continuous_symm := continuous_snd
@@ -380,12 +380,12 @@ def AmbientIsotopy.refl (L : PolygonalLink E) : AmbientIsotopy L L where
 
 omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] in
 /-- **Every link is ambient isotopic to itself.** -/
-theorem AmbientIsotopic.refl (L : PolygonalLink E) : AmbientIsotopic L L :=
+theorem AmbientIsotopic.refl (L : PolygonalLink ℝ E) : AmbientIsotopic L L :=
   ⟨AmbientIsotopy.refl L⟩
 
 omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] in
 /-- The reversed isotopy `t ↦ H (1 - t) ∘ (H 1)⁻¹`. -/
-def AmbientIsotopy.symm {L L' : PolygonalLink E} (I : AmbientIsotopy L L') :
+def AmbientIsotopy.symm {L L' : PolygonalLink ℝ E} (I : AmbientIsotopy L L') :
     AmbientIsotopy L' L := by
   refine { H := fun t => (I.H 1).symm.trans (I.H (unitInterval.symm t))
            continuous := ?_
@@ -410,13 +410,13 @@ def AmbientIsotopy.symm {L L' : PolygonalLink E} (I : AmbientIsotopy L L') :
 
 omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] in
 /-- **Ambient isotopy is symmetric.** Run the isotopy backwards and undo its end. -/
-theorem AmbientIsotopic.symm {L L' : PolygonalLink E} (h : AmbientIsotopic L L') :
+theorem AmbientIsotopic.symm {L L' : PolygonalLink ℝ E} (h : AmbientIsotopic L L') :
     AmbientIsotopic L' L :=
   let ⟨I⟩ := h; ⟨I.symm⟩
 
 omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] in
 /-- Both isotopies run at once, `t ↦ J.H t ∘ I.H t`. -/
-def AmbientIsotopy.trans {L L' L'' : PolygonalLink E} (I : AmbientIsotopy L L')
+def AmbientIsotopy.trans {L L' L'' : PolygonalLink ℝ E} (I : AmbientIsotopy L L')
     (J : AmbientIsotopy L' L'') : AmbientIsotopy L L'' := by
   refine { H := fun t => (I.H t).trans (J.H t)
            continuous := ?_
@@ -436,14 +436,14 @@ def AmbientIsotopy.trans {L L' L'' : PolygonalLink E} (I : AmbientIsotopy L L')
 
 omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] in
 /-- **Ambient isotopy is transitive.** Run both isotopies at once and compose. -/
-theorem AmbientIsotopic.trans {L L' L'' : PolygonalLink E} (h : AmbientIsotopic L L')
+theorem AmbientIsotopic.trans {L L' L'' : PolygonalLink ℝ E} (h : AmbientIsotopic L L')
     (h' : AmbientIsotopic L' L'') : AmbientIsotopic L L'' :=
   let ⟨I⟩ := h; let ⟨J⟩ := h'; ⟨I.trans J⟩
 
 omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] in
 /-- **The ambient isotopy of a relabelling**: `H t = id`; re-indexing a polygon only shifts its
 parameter. -/
-def AmbientIsotopy.ofRelabel {L L' : PolygonalLink E} (e : Fin L.k ≃ Fin L'.k)
+def AmbientIsotopy.ofRelabel {L L' : PolygonalLink ℝ E} (e : Fin L.k ≃ Fin L'.k)
     (r : Fin L.k → ℕ) (h : ∀ i, L'.comp (e i) = (L.comp i).rotateBy (r i)) :
     AmbientIsotopy L L' :=
   { H := fun _ => Homeomorph.refl E
@@ -458,7 +458,7 @@ def AmbientIsotopy.ofRelabel {L L' : PolygonalLink E} (e : Fin L.k ≃ Fin L'.k)
 
 omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] in
 /-- **A relabelling is an ambient isotopy**, with `H t = id`. -/
-theorem AmbientIsotopic.of_relabel {L L' : PolygonalLink E} (e : Fin L.k ≃ Fin L'.k)
+theorem AmbientIsotopic.of_relabel {L L' : PolygonalLink ℝ E} (e : Fin L.k ≃ Fin L'.k)
     (r : Fin L.k → ℕ) (h : ∀ i, L'.comp (e i) = (L.comp i).rotateBy (r i)) :
     AmbientIsotopic L L' :=
   ⟨AmbientIsotopy.ofRelabel e r h⟩

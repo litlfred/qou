@@ -119,7 +119,7 @@ lemma carrier_polyOf_rotFn (V : Fin (N + 3) → E) (c : Fin (N + 3)) :
 namespace PolygonalLink
 
 /-- **Moving the last vertex of a component, vertex-function form.** -/
-theorem reaches_polyOf_update (L : PolygonalLink E) (m : Fin L.k) (V : Fin (N + 3) → E)
+theorem reaches_polyOf_update (L : PolygonalLink ℝ E) (m : Fin L.k) (V : Fin (N + 3) → E)
     (hm : L.comp m = polyOf V) {w p q : E}
     (hc : MoveConds (coreSet V ∪ L.rest m) (V (iA N)) (V 0) (V (Fin.last (N + 2))) w p q) :
     L.Reaches m (polyOf (Function.update V (Fin.last (N + 2)) w)) := by
@@ -145,7 +145,7 @@ theorem reaches_polyOf_update (L : PolygonalLink E) (m : Fin L.k) (V : Fin (N + 
   exact r.congr e
 
 /-- Re-indexing a component, vertex-function form. -/
-theorem reaches_rotFn (L : PolygonalLink E) (m : Fin L.k) (V : Fin (N + 3) → E)
+theorem reaches_rotFn (L : PolygonalLink ℝ E) (m : Fin L.k) (V : Fin (N + 3) → E)
     (hm : L.comp m = polyOf V) (c : Fin (N + 3)) : L.Reaches m (polyOf (rotFn V c)) := by
   have hm' : L.comp m = Polygon.ofList (List.ofFn V) (by simp) := by rw [hm, polyOf_eq_ofList]
   rw [polyOf_eq_ofList]
@@ -153,7 +153,7 @@ theorem reaches_rotFn (L : PolygonalLink E) (m : Fin L.k) (V : Fin (N + 3) → E
 
 /-- **Moving vertex `k` of a component.** Re-index so that `k` is last, move it, re-index back.
 The conditions are those of `reaches_polyOf_update` for the re-indexed vertex function. -/
-theorem reaches_moveAt (L : PolygonalLink E) (m : Fin L.k) (V : Fin (N + 3) → E)
+theorem reaches_moveAt (L : PolygonalLink ℝ E) (m : Fin L.k) (V : Fin (N + 3) → E)
     (hm : L.comp m = polyOf V) (k : Fin (N + 3)) {w p q : E}
     (hc : MoveConds (coreSet (rotFn V (k + 1)) ∪ L.rest m) (rotFn V (k + 1) (iA N))
       (rotFn V (k + 1) 0) (rotFn V (k + 1) (Fin.last (N + 2))) w p q) :
@@ -216,7 +216,7 @@ theorem eventually_reaches_polyOf {V : X → Fin (N + 3) → E} (hV : Continuous
     {J : Type*} [Finite J] {s t : J → X → E} (hs : ∀ j, Continuous (s j))
     (ht : ∀ j, Continuous (t j))
     (hR : ∀ j, Disjoint (segment ℝ (s j x₀) (t j x₀)) (polyOf (V x₀)).carrier) :
-    ∀ᶠ x in 𝓝 x₀, ∀ (L : PolygonalLink E) (m : Fin L.k), L.comp m = polyOf (V x₀) →
+    ∀ᶠ x in 𝓝 x₀, ∀ (L : PolygonalLink ℝ E) (m : Fin L.k), L.comp m = polyOf (V x₀) →
       L.rest m = (⋃ j, segment ℝ (s j x) (t j x)) → L.Reaches m (polyOf (V x)) := by
   -- one application of `eventually_moveConds` per vertex
   have step : ∀ k : Fin (N + 3), ∃ r : ℝ, ∀ᶠ x in 𝓝 x₀,
@@ -243,7 +243,7 @@ theorem eventually_reaches_polyOf {V : X → Fin (N + 3) → E} (hV : Continuous
   choose r hr using step
   filter_upwards [Filter.eventually_all.mpr hr] with x hx
   -- induction over the number of vertices already moved
-  have key : ∀ k, k ≤ N + 3 → ∀ (L : PolygonalLink E) (m : Fin L.k),
+  have key : ∀ k, k ≤ N + 3 → ∀ (L : PolygonalLink ℝ E) (m : Fin L.k),
       L.comp m = polyOf (V x₀) → L.rest m = (⋃ j, segment ℝ (s j x) (t j x)) →
       L.Reaches m (polyOf (hybrid V x₀ k x)) := by
     intro k

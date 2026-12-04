@@ -228,7 +228,7 @@ lemma apex_seg_ne_zero {a b c : E} (hab : a ≠ b) (hac : a ≠ c)
 
 namespace Polygon
 
-variable (P : Polygon E)
+variable (P : Polygon ℝ E)
 
 lemma next_ne_self (i : Fin (P.n + 1)) : P.next i ≠ i := by
   intro h
@@ -395,7 +395,7 @@ def DeltaPushProvider (Q : (unitInterval → E ≃ₜ E) → Prop) (a b c : E) :
 
 /-- **A Δ-move is realized by any push across its triangle.** -/
 theorem exists_ambientIsotopy_of_delta (Q : (unitInterval → E ≃ₜ E) → Prop)
-    (L L' : PolygonalLink E) (e : Fin L.k ≃ Fin L'.k)
+    (L L' : PolygonalLink ℝ E) (e : Fin L.k ≃ Fin L'.k)
     (m : Fin L.k) (c : E) (hother : ∀ i, i ≠ m → L'.comp (e i) = L.comp i)
     (hm : L'.comp (e m) = (L.comp m).subdivideLast c)
     (htri : convexHull ℝ {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} ∩ L.carrier =
@@ -561,7 +561,7 @@ theorem deltaPushProvider_ball (a b c : E) : DeltaPushProvider (fun _ => True) a
 
 /-- **A Δ-move is realized by an ambient isotopy** of `E`, supported in a convex body around
 the triangle. -/
-theorem ambientIsotopic_of_delta (L L' : PolygonalLink E) (e : Fin L.k ≃ Fin L'.k)
+theorem ambientIsotopic_of_delta (L L' : PolygonalLink ℝ E) (e : Fin L.k ≃ Fin L'.k)
     (m : Fin L.k) (c : E) (hother : ∀ i, i ≠ m → L'.comp (e i) = L.comp i)
     (hm : L'.comp (e m) = (L.comp m).subdivideLast c)
     (htri : convexHull ℝ {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} ∩ L.carrier =
@@ -571,13 +571,13 @@ theorem ambientIsotopic_of_delta (L L' : PolygonalLink E) (e : Fin L.k ≃ Fin L
   ⟨I⟩
 
 /-- **Every move is an ambient isotopy.** -/
-theorem Move.ambientIsotopic {L L' : PolygonalLink E} (h : Move L L') : AmbientIsotopic L L' := by
+theorem Move.ambientIsotopic {L L' : PolygonalLink ℝ E} (h : Move L L') : AmbientIsotopic L L' := by
   cases h with
   | relabel e r h => exact AmbientIsotopic.of_relabel e r h
   | delta e m c hother hm htri => exact ambientIsotopic_of_delta L L' e m c hother hm htri
 
 /-- **Δ-equivalent links are ambient isotopic.** -/
-theorem DeltaEquiv.ambientIsotopic {L L' : PolygonalLink E} (h : DeltaEquiv L L') :
+theorem DeltaEquiv.ambientIsotopic {L L' : PolygonalLink ℝ E} (h : DeltaEquiv L L') :
     AmbientIsotopic L L' := by
   induction h with
   | rel _ _ h => exact h.ambientIsotopic
