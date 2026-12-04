@@ -164,3 +164,12 @@ The full sum still has even orders (`ω₂ = 2π²/27` in `AllOrdersSaddleAndGen
 These come from the Gaussian (Wick) sum over `k`, not from the tetrahedra. The ħ-series
 diverges (Gevrey-1), so a numerical cut still needs optimal truncation with an explicit
 remainder; that is the next step.
+
+## The shadow (Carl: "we would see a shadow in the physics")
+
+`QOU/Transcendental/MassTheory/Fig8Shadow.lean` (sorry-free). `isAlgebraic_q0_over_of_isAlgebraic_vol_over`:
+over any intermediate field `ℚ ⊆ F ⊆ K`, along the rational proton-pin lock, `V` algebraic
+over `F` forces `q₀` algebraic over `F`. `q0_algebraic_over_pi_of_not_fig8PeriodConjecture`:
+if `π, Vol(4₁)` are not algebraically independent (and `π` is transcendental, cited
+Lindemann), every `q₀` locked to `Vol(4₁)` by a non-degenerate rational pin is algebraic
+over `ℚ(π)`. A statement about numbers; no measured value enters.
