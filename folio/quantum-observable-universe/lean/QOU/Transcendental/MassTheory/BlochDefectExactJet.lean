@@ -1,6 +1,6 @@
 import Mathlib.NumberTheory.ZetaValues
 import Mathlib.Analysis.SpecificLimits.Basic
-import QOU.Core.BlochDefectJet
+import QOU.Transcendental.Core.BlochDefectJet
 import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent
 
 /-!

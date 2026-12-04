@@ -36,10 +36,13 @@ With q = e^ħ and x = 2ħ:
 
 In ħ: Δ_{B₃} = (π²/3)ħ + ħ²(2 log 2ħ − 3) − (2/3)ħ³ + ħ⁴/18 − ħ⁶/1350 + ħ⁸/39690 − ħ¹⁰/850500 + …
 
-- **Exact coefficients** (`QOU/Core/BlochDefectJet.lean`): every e_k is rational;
-  `jetCoeff_third_deriv` shows the jet's third derivative is the Bernoulli series of
-  1/(eˣ − 1), which is where the expansion comes from.
-- **Inversion parity** (`jetCoeff_odd_eq_zero`): e_k = 0 for odd k ≥ 5. The mechanism is the
+- **Exact coefficients** (`QOU/Core/BlochDefectJet.lean`, in divided powers): the jet is
+  Σ a_k x^[k] with a_k = k!·e_k = B_{k−2}/(k−2) rational; `dpJetCoeff_third_deriv` shows the
+  jet's third derivative is the Bernoulli series of 1/(eˣ − 1), which is where the expansion
+  comes from. No factorial is inverted there (divided-power ruling, 2026-12-03); the Taylor
+  coefficients e_k = a_k/k! (`jetCoeff`, `jetCoeff_third_deriv`) are the archimedean step and
+  live in `QOU/Transcendental/Core/BlochDefectJet.lean`.
+- **Inversion parity** (`dpJetCoeff_odd_eq_zero`, `jetCoeff_odd_eq_zero`): e_k = 0 for odd k ≥ 5. The mechanism is the
   evenness of (x/2)coth(x/2) under x ↦ −x, i.e. q ↦ q⁻¹. It plays the role Faddeev's
   inversion relation plays for the 4₁ jet.
 - **ζ(3) cancels identically.** The only non-rational inputs are ζ(2) = π²/6 and log 2ħ.
@@ -102,6 +105,7 @@ polylog call.
 ## QA
 
 - Lean (lean-direct, cone rebuilt from source): `QOU.Core.BlochDefectJet`,
+  `QOU.Transcendental.Core.BlochDefectJet`,
   `QOU.Transcendental.MassTheory.BlochDefectExactJet`,
   `QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian`: OK, sorry-free, axioms
   `propext, Classical.choice, Quot.sound`. Added to `QOU.lean`.
