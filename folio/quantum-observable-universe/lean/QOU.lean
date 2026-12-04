@@ -96,7 +96,7 @@ import QCalculus.QuantumDilogarithmInfinite
 import QOU.Transcendental.Information.SingleKnotPressure
 import QOU.Transcendental.QCalculus.FaddeevQuantumDilogarithm
 import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral
-import QCalculus.ModularDoubleShiftCocycle
+import QOU.Transcendental.QCalculus.ModularDoubleShiftCocycle
 import QOU.Transcendental.QCalculus.PhiBProd
 import QOU.Transcendental.MathlibExt.PolylogarithmReal
 import MathlibExt.YekutieliIntegration
@@ -921,7 +921,7 @@ import QOU.LiftingDescent.LiftingDescentRoot
 import QOU.LiftingDescent.HomologicalCondensation
 import QOU.LiftingDescent.BBStratification
 import QOU.BringsSurface.MotivesArchimedean
-import QOU.MassTheory.MassEndomorphism
+import QOU.Transcendental.MassTheory.MassEndomorphism
 import MathlibExt.PhiQPiece
 import QOU.Transcendental.BraidKnotOctonion.Kashaev
 import QOU.BraidsAndKnots.PhiQJSJ
@@ -1214,7 +1214,7 @@ import HeckeTemperleyLieb.WenzlPochhammerBoundary
 -- from the FKV eq-22 compact bound + periodicity + same-divisor. Pulls the whole
 -- A_ω uniqueness cone (FaddeevStripGrowthFKV → box-reduction; FaddeevPhiStripGrowth
 -- → PhiBProd) into CI so it is typechecked long-term (was orphaned).
-import QCalculus.FaddeevStripGrowthConstructor
+import QOU.Transcendental.QCalculus.FaddeevStripGrowthConstructor
 -- c₃ Berezinian-wall parity constraints: adjoint-scaled cross-terms are bar-EVEN
 -- (all bar-even scalings, generalizing #4421), the non-self-adjoint g·γ carrier is
 -- realizable + bar-ODD, and the two families disjoin off 2-torsion. Pulls the
