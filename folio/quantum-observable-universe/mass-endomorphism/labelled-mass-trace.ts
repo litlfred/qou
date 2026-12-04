@@ -4,7 +4,7 @@ export default definition({
   label: "def:labelled-mass-trace",
   defines: ["labelled-mass-trace"],
   lean: { ref: "qou:QOU.MassTheory.LabelledMassTrace.labelledMass", validation: "not_checked" },
-  title: "Labelled mass (colour ⊠ weak trace)",
+  title: "Labelled mass (colour $\\boxtimes$ weak trace)",
   tags: ["mass", "categorical-trace", "colour", "named-choice", "conditional"],
   uses: [
     "def:mass-identity",

@@ -12,7 +12,7 @@
   ],
   "label": "def:labelled-mass-trace",
   "kind": "definition",
-  "title": "Labelled mass (colour ⊠ weak trace)",
+  "title": "Labelled mass (colour $\\boxtimes$ weak trace)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
