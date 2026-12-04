@@ -54,6 +54,7 @@ import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
 import QOU.Core.HorizontalTranslationGroup
 import QOU.Core.IdealTetrahedronShapeCycle
+import QOU.Core.UnitSphereInversion
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.CuspExcursion
 import QOU.Core.QLiouville

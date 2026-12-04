@@ -422,7 +422,7 @@
   "QOU/Transcendental/MassTheory/HyperbolicQuotient.lean": 4,
   "QOU/Transcendental/MassTheory/HyperbolicSurfaceLaw.lean": 15,
   "QOU/Transcendental/MassTheory/HyperbolicVolumeFubini.lean": 8,
-  "QOU/Transcendental/MassTheory/HyperbolicVolumeInversion.lean": 11,
+  "QOU/Transcendental/MassTheory/HyperbolicVolumeInversion.lean": 6,
   "QOU/Transcendental/MassTheory/HyperbolicVolumeMeasure.lean": 14,
   "QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence.lean": 19,
   "QOU/Transcendental/MassTheory/IdealBoundaryGeodesicPlane.lean": 3,
