@@ -221,7 +221,10 @@ ratios `Q(j) Δ(j-1)/Δ(j)` and `Q(j+1) Δ(j+1)/Δ(j)` are the products `dnF·dn
 `upF·upF` (square roots cancel), giving the statement below. TW print the second face of
 `Q` as `[j₂₄+j₃₄−j₂₃+1][j₂₄+j₃₄−j₂₃]`; the form consistent with face symmetry (and with the
 exact checks in the audit) is `[j₂₄+j₂₃−j₃₄][j₂₄+j₃₄−j₂₃+1]`, used here.
-Status: cited, not yet proved in Lean (proof route: a q-Zeilberger certificate). -/
+Status: the rows with `j ≥ 1` and plain Racah sums at `j ± 1` are proved in
+`RacahSchultenGordonProof.lean` (`qSchultenGordon_proved`, q-Zeilberger certificate); the
+Leonard column follows unconditionally (`racahCol_eq_overlap_proved`). This `Δ = 0` form at
+the top boundary additionally needs the plain sum to vanish just above the top. -/
 def QSchultenGordon (q : Rˣ) : Prop :=
   ∀ j j₂ j₃ j₄ j₅ j₆ : ℕ, Tri j₂ j₄ j₆ → Tri j₃ j₄ j₅ → Tri j j₂ j₃ → Tri j j₅ j₆ →
     coefUp q j j₂ j₃ j₅ j₆ * racahCol q j₂ j₃ j₄ j₅ j₆ (j + 1)
