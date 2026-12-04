@@ -471,6 +471,7 @@ import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeLiterature
 import QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
+import QOU.Transcendental.MassTheory.Fig8WeightTwoPrimitive
 import BraidKnotOctonion.NeumannZagierParity
 import BraidKnotOctonion.MortonFranksWilliams
 import BraidKnotOctonion.HomflySkeinReference

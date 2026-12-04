@@ -1,0 +1,17 @@
+import { chapter, section } from "../../schema/builders";
+
+export default chapter({
+  title: "Transcendence of the Figure-Eight Volume",
+  label: "chap:vol41-transcendence-framing",
+  sections: [
+    section({
+      title: "What the pre-Archimedean tower would have to show",
+      label: "sec:vol41-transcendence-framing",
+      blocks: [
+        "vol41-transcendence-framing-intro",
+        "vol41-weight-two-requirements",
+        "vol41-linear-form-gap",
+      ],
+    }),
+  ],
+});
