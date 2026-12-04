@@ -217,3 +217,26 @@ field, the boson is T(2,8)" only if the boson is allowed not to be its own antip
 both needs two components and `lk = 0`: a necessary condition for a third candidate, not a
 proposal. S2's lead (S5 fixed points on Bring's surface, PR #11313) is a separate test, not run
 here.
+
+## 8. Neutrino lepton number: Dirac or Majorana (research only; Carl, "Keep open, research more")
+
+No definition changes. Three readings, and what each costs.
+
+| Reading | What carries `L(ν) = 1` | Dirac or Majorana | Cost |
+|---|---|---|---|
+| (i) Strand slot | Add a graded factor to S3's Deligne product, `C_L ⊠ C_colour ⊠ C_weak`, with `C_L = Vec_ℤ`. The neutrino is the empty word on the object `[1] ⊠ 𝟙 ⊠ V`; its antiparticle is the dual object `[−1] ⊠ 𝟙 ⊠ V*` | **Dirac**: `ν` and `ν̄` are different objects even though their words agree | `def:antiparticle` must act on the strand object (dual), not only on the word. Consistent with the 2026-11-29 ruling that charges live on the module |
+| (i′) Same, with `C_L = Vec_{ℤ/2}` | the slot carries `L mod 2` | **Majorana**: `[1] = [−1]`, so `ν̄ ≅ ν` and only `(−1)^L` is conserved | as (i) |
+| (ii) A datum on the neutrino word (a framing twist on its one strand) | the twist sign | Dirac | changes `def:neutrino-knot`; the twist would also feed the charge reading `Q = T/3` of §5 unless it is a separate datum, and §5 needs the neutrino untwisted |
+| (iii) Current definitions as they stand | nothing: `L(ν) = 0` on any word-level reading (§3b) | Majorana-like | `def:lepton-number-categorical` must be weakened to `L mod 2` |
+
+Observations.
+- Reading (ii) collides with §5: the Check A reduction uses an **untwisted** neutrino. A twist
+  datum for `L` would have to be independent of the charge twist, which is a second framing on one
+  strand. So (ii) is the most expensive.
+- Readings (i) and (i′) differ only in the grading group, so the Dirac/Majorana question becomes a
+  choice of `ℤ` versus `ℤ/2` on the lepton slot. Physically the question is open: neutrinoless
+  double beta decay would decide it (Schechter & Valle, Phys. Rev. D 25 (1982) 2951: observing it
+  implies a Majorana mass term). No measured value is used here.
+- Under (i) the electron/meson exclusion of §3 is answered too: the electron's strands sit on the
+  graded lepton slot `[1]`, the meson's on quark slots `[0]`, so `L` separates them without reading
+  the strand count.
