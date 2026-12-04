@@ -7,7 +7,7 @@ priority: normal
 tags:
     - needs-owner
 created_at: 2026-11-27T18:05:00Z
-updated_at: 2026-12-04T16:03:23Z
+updated_at: 2026-12-04T16:26:48Z
 parent: qou-a3n3
 ---
 
@@ -58,3 +58,5 @@ Parent `qou-innq` -> `qou-a3n3`. The old parent `qou-innq` is a task; its parent
 2026-12-04: one-link transfer vs dissipation (PR #11301, q_ns_qlegendre_link_flux.lean, sorry-free). rho=Rc/(nu*lam_{s+2})^2 with two-sided bounds; rho infinitesimal iff u infinite (viscous), infinite iff u infinitesimal (inertial). Reading: viscous cut-off s~1/delta precedes coupling edge s~log(1/delta)/delta. Model on one link; Part A stays OPEN (no lower bound on inertial-range enstrophy).
 
 2026-12-04: dissipation window (PR #11338, q_ns_qlegendre_dissipation_window.lean, sorry-free). nu*lambda <= 4u(u+delta)/delta and >= u(u+delta)/(12 delta(1+u)). Finite energy on modes with u(u+delta)/delta uniformly infinitesimal carries infinitesimal dissipation; so saturation (alpha=1, D non-infinitesimal) needs energy at deep modes. Reading: window delta^{-1/2} <~ m <~ delta^{-1}. Part A OPEN: moving energy into the window needs chain dynamics.
+
+2026-12-04: PR #11356. Scales now PROVED in Lean (q_ns_qlegendre_scales, no logs): window n^2 delta/24 <= nu*lambda <= 24 n^2 delta; rho_s of exact order ((s+1)delta)^-2; coupling of order one exactly while delta*2^k is (s+1 ~ k/delta). Chain model (q_ns_chain_cut_flux): cut balance, one-way flux for nonnegative transfers, non-infinitesimal shallow loss forces non-infinitesimal flux into the window. Part A OPEN: shallow loss and transfer signs along a solution unproved.
