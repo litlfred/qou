@@ -26,3 +26,11 @@ per nucleon. Does the error isolate to this cap?
 ## Rule
 
 Report all three with the corpus Coulomb. Choosing a P is an owner call; nothing is wired.
+
+## Addendum (2026-12-04, before running): the corpus edge-cap rule
+
+`prop:ckm-web-port-cap-and-mode-sum` (sl_3 (3,3)-web, 6 ports, one conjugate strand pair per
+bond) bounds the edge weight by the ARITHMETIC mean `(cap_i + cap_j)/2`; production uses the
+geometric mean `sqrt(cap_i cap_j)` (≤ arithmetic). Reading tested: P = 3 with the arithmetic mean
+on edges (faces, tets and hinges unchanged). Prediction: bulk unchanged (equal caps), surface
+edges gain, so heavy nuclei improve by a few percent and light nuclei get MORE overbound.

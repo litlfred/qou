@@ -107,3 +107,103 @@ overbinds by 49 %, so the cap is not the whole story below A = 16.
 Next derivation question: whether a port count of 4 follows from the FCC tetrahedral
 structure (each site sits in 4 up-tetrahedra and 4 down-tetrahedra) rather than the 3-edge
 colouring. That is the open part of `qou-h1e0`; the choice of P is an owner call.
+
+## Can the lattice fix P? (owner card 2026-12-04, "Try to derive P from the lattice")
+
+**Literature and corpus.** The port cap has no derivation in the corpus. The 2026-12-02 review
+(Gap 5, P2) records that "why each nucleon has 6 usable ports, and why only up-tetrahedra count,
+are still assumptions". `QOU/Nuclear/FccUpTetrahedraCounting.lean` (sorry-free) proves the lattice
+facts: every site lies in exactly four up-tetrahedra (`mem_verts_iff_base`), and two distinct
+up-tetrahedra share no edge (`eq_of_two_common_vertices`). So a site's 12 edges split into 4
+groups of 3, one group per up-tetrahedron. The textbook FCC tiling (tetrahedra and octahedra)
+gives the same counts: 12 edges, 8 tetrahedra (4 up and 4 down) and 6 octahedra per site.
+
+**Result: scope-(a) negative.** The lattice supplies several per-site integers, and each one can
+be read as a port count:
+
+| reading of a "port" | P | fixes P from the lattice alone? |
+|---|---|---|
+| one edge group (the 3 edges of one up-tetrahedron) | 3 | no: needs "a nucleon binds through one cell" |
+| one edge per up-tetrahedron | 4 | no: needs "one bond per cell" and "up, not down" |
+| 6 strand ports (2026-12-02 review) | 6 | no |
+| one edge per tetrahedron, up and down | 8 | no |
+| every edge | 12 (no cap) | no |
+
+Inversion swaps up- and down-tetrahedra, so "only up" is itself a choice. The production 3 can be
+read as one up-tetrahedron's edges, which is as lattice-natural as 4. Choosing among these rows
+by the binding residual would be selection against the target, so I do not choose one. The
+lattice narrows P to this list; it does not fix P. A derivation needs a rule, from the strand
+picture, that says what a port attaches to (an edge, a cell, or a strand). Measured values
+(P = 3, 4, 6 above) are monotone in P, so P = 8 and P = 12 overshoot further.
+
+What would decide it: a derived port-to-cell rule from the nucleon's strand content, for example
+the Lean `port_cluster` per-port expectation in `computations/probes/mtower/f9d_port_cluster.lean`,
+evaluated on one FCC up-tetrahedron. That is the next step on `qou-h1e0`.
+
+## Corpus electrical-network and k-tower review (user request 2026-12-04)
+
+**The corpus already derives P = 3, from the sl_3 web, not from the lattice.**
+`prop:ckm-web-port-cap-and-mode-sum` item 1: a baryon density operator in
+`End_{sl_3}(V^{⊗3})` is a (3,3)-web with 6 fundamental ports (3 conjugate quark–antiquark
+strand pairs). If each inter-nucleon bond consumes one strand pair, a nucleon carries at most
+3 bonds, which is the cap `min(1, 3/deg)`. The same proposition excludes `K_5` because it would
+need 8 ports. Under that premise a port count of 4 would need 8 ports per nucleon, so **P = 4 is
+excluded by the corpus web reading**, the same way `K_5` is. Production saturates this budget in
+the bulk (1.5 bonds per nucleon = 3 per node / 2 ends).
+
+**Edge-cap mean.** That proposition bounds the edge weight by the arithmetic mean of the two
+vertex caps; production uses the geometric mean (smaller on the surface). Preregistered test
+(`arith_mean_probe.py`): mean 30.1 % → 29.5 %, median 31.3 % → 30.7 %, light band slightly more
+overbound. As predicted, a surface effect only.
+
+**k-tower.** The colour tower enters through the bond weight, not the port count. The spectral
+multiplier in `b_pair`, `q·M₁(q⁻¹) = Σ_k k² q^{2−k} = (1+q)/ħ_q³`, is already a sum over the
+whole colour tower (2026-12-02 review P3, the Peter–Weyl shell reading), and `rem:colour-tower-ladder`
+and `mtower-network-reading` read one colour step as one Kron ladder rung (unknot fixed point
+`q`, Dirichlet-to-Neumann conductance `1 − 1/q`). Cabling a strand at colour k does not change
+the number of strands, so it does not change the port count. Recorded mtower negatives
+(F14c, F15c, F15d, F17 in `2026-11-30-mtower-open-questions.md`): placing derived conductances
+on a nucleus graph does not supply binding, and log-det glue is sub-pairwise.
+
+**Isolation, updated.** With the corpus premise "one strand pair per bond", the bond count is
+capped and already saturated, so the missing ~30 % of the bulk strong part cannot come from
+more edges. It has to come from the weight per bond (`b_pair`, including how much of the colour
+tower each bond carries), from the cell terms (faces, tetrahedra, hinges), or from the premise
+itself (a bond that shares a strand pair between two neighbours). These are the three places
+left to derive; none is adopted.
+
+## Above A = 16 the deficit is one constant factor (diagnostic)
+
+`uniform_scale_diagnostic.py` asks what single factor on the strong part AME would want (a
+measurement of the target, not a fit that enters anything). Per band: A ≤ 16 wants 0.955,
+17–56 wants 1.25, 57–150 wants 1.29, and A > 150 wants 1.305. Above A = 16 the shortfall is
+therefore close to one constant factor of about 1.29 on the whole strong part, which is what a
+missing factor in the bond weight `b_pair` would look like. The light band is a separate
+problem (it is overbound and wants less). Matching 1.29 to a nearby constant would be
+numerology and is not done here; the bond weight's open piece is the Peter–Weyl shell weight
+`q^{2−k}` in `q·M₁(q⁻¹)` (2026-12-02 review P3), which has no derivation on record.
+
+## Target 1: the shell factor in the bond weight (coordinator 2026-12-04)
+
+**Literature and corpus.** `prop:spectral-loop-current-scale-bridge` derives the shell sum
+`S₂(x) = Σ_{k≥1} k² x^{k−1} = (1+x)/(1−x)³` exactly (vacuum mode drops out, linear ladder,
+geometric weights `x^{k−1}`), and lists three geometric candidates: `M₁(q⁻¹)`, `q·M₁(q⁻¹)` and
+`M₁(q⁻²)`. The Peter–Weyl reading (`k² = dim` of the spin-`j` block of `L²(SU(2))`) is the
+2026-12-02 review's P3. The weight `x = q⁻¹` and the prefactor `q` have no derivation on record.
+
+**How the production factor was chosen.** `QOU/Nuclear/TetrahedronPlaquetteAndSpectralBindingBridge.lean`
+§3 encloses the deuteron prediction over AME for two of the candidates: `q·M₁(q⁻¹)·b₁(²H)` gives
+1.007–1.009 and `M₁(q⁻¹)·b₁(²H)` gives 0.907–0.909. Production uses `q·M₁`, the one that lands
+on ²H. Between candidates that differ by the factor `q`, that is a selection against a measured
+value (the deuteron), not a derivation. I flag it; I do not change it.
+
+**Consequence for the 1.29.** The bond weight is effectively normalised on the two-body system.
+Above A = 16 the strong part is short by a near-constant 1.25–1.31. So the bulk is missing
+binding beyond a ²H-normalised pairwise bond, which is the corpus's open extensive (super-pairwise)
+term (`qou-brng`; AGENTS.md "extensive-term frontier"). It is not a shell-weight effect: the
+recorded candidates move the bond by `q` (1.11) or by a factor of about 8 (`M₁(q⁻²)`), and any
+alternative chosen because it gives 1.29 would be a fit.
+
+**Status.** Scope-(a) negative for "the shell factor closes the bulk deficit". The derivable
+question that remains is the weight `x = q⁻¹` and the prefactor from first principles; until then
+the bond scale should be labelled as deuteron-selected wherever it is quoted.
