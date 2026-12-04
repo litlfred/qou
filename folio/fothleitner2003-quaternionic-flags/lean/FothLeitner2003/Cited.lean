@@ -4,8 +4,10 @@ import FothLeitner2003.QuaternionicMatrices
 # Results [fothleitner2003] cites rather than proves
 
 Each statement here is used in [fothleitner2003, §2, §7] and is proved in the cited
-source, not in the paper. Each carries `sorry` with its `-- Ref:`. These are the
-only `sorry`s in the `FothLeitner2003` library.
+source, not in the paper. Each carries `sorry` with its `-- Ref:`. The only other
+`sorry`s in the `FothLeitner2003` library are the errata's statements as printed
+(`lemma_3_6_as_printed`, `comm_S_E_as_printed`, `comm_S_H_as_printed`, `g_as_printed`),
+each kept beside its proved correction (process `paper-erratum-formalisation`).
 
 | declaration | source |
 |---|---|

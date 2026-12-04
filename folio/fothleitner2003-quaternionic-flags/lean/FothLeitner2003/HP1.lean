@@ -42,4 +42,39 @@ theorem printed_g_ne (ρ : ℝ) (hρ : ρ ≠ 0) :
   · exact hq.ne' h0
   · linarith
 
+/-! ### Erratum E4.2: the printed sentence and its correction
+
+`g` is defined by `ℵ = g(ρ)/ρ³ ∂_ρ ∧ Θ`; the hypothesis `hg` is that definition read against
+Proposition 4.2's coefficient of `∂_ρ ∧ Θ`. The author settled (2026-12-04) that Proposition 4.2
+is right. Process: `paper-erratum-formalisation` (folio-assistant-sci). -/
+
+/-- **The sentence before Proposition 4.2 of [fothleitner2003], as printed:**
+`g(ρ) = (1+3ρ⁴)/(1+ρ²)³`.
+
+Erratum: E4.2 (as printed). False for every `ρ ≠ 0`: `g_as_printed_false`; corrected:
+`g_corrected`. -/
+theorem g_as_printed (ρ g : ℝ) (_hρ : ρ ≠ 0)
+    (_hg : g / ρ ^ 3 = (1 + ρ ^ 2) * (1 + 3 * ρ ^ 4) / ρ ^ 3) :
+    g = (1 + 3 * ρ ^ 4) / (1 + ρ ^ 2) ^ 3 := by
+  -- Ref: [fothleitner2003] §4, the sentence before Proposition 4.2
+  -- Erratum: E4.2 (as printed). The factor printed is `ℵ/χ`; see `g_as_printed_false`.
+  sorry
+
+/-- **The sentence before Proposition 4.2, corrected:** `g(ρ) = (1+ρ²)(1+3ρ⁴)`.
+
+Erratum: E4.2 (corrected). -/
+theorem g_corrected (ρ g : ℝ) (hρ : ρ ≠ 0)
+    (hg : g / ρ ^ 3 = (1 + ρ ^ 2) * (1 + 3 * ρ ^ 4) / ρ ^ 3) :
+    g = (1 + ρ ^ 2) * (1 + 3 * ρ ^ 4) := by
+  have h3 : ρ ^ 3 ≠ 0 := pow_ne_zero 3 hρ
+  rwa [div_left_inj' h3] at hg
+
+/-- The printed statement fails at every `ρ ≠ 0`.
+
+Erratum: E4.2 (refutes printed). Refutes `g_as_printed`. -/
+theorem g_as_printed_false (ρ : ℝ) (hρ : ρ ≠ 0) :
+    ¬ ∀ g : ℝ, g / ρ ^ 3 = (1 + ρ ^ 2) * (1 + 3 * ρ ^ 4) / ρ ^ 3 →
+      g = (1 + 3 * ρ ^ 4) / (1 + ρ ^ 2) ^ 3 := fun h =>
+  printed_g_ne ρ hρ (h _ rfl).symm
+
 end FothLeitner2003.HP1

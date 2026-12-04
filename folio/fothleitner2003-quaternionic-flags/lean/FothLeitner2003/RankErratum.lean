@@ -149,4 +149,49 @@ fails: the rank of `ξ` is not divisible by 4. -/
 theorem rank_xi_not_dvd_four : ¬ 4 ∣ rank K := by
   rw [rank_xi]; decide
 
+/-! ### Erratum E3.1: the printed lemma and its correction
+
+The printed lemma is stated as printed, with `sorry`; it is false, and its correction, the
+negation, is proved. Process: `paper-erratum-formalisation` (folio-assistant-sci). -/
+
+/-- Contraction of an arbitrary multivector `ξ` by `α, β, γ`, read as a vector of `V`. -/
+def contrVecOf (ξ : ExteriorAlgebra K (V K)) (α β γ : Module.Dual K (V K)) : V K :=
+  ExteriorAlgebra.ιInv (contractLeft γ (contractLeft β (contractLeft α ξ)))
+
+/-- The rank of a multivector `ξ`: the dimension of the image of contraction `⋀³ V* → V`. -/
+noncomputable def rankOf (ξ : ExteriorAlgebra K (V K)) : ℕ :=
+  Module.finrank K (Submodule.span K (Set.range fun t : Module.Dual K (V K) ×
+    Module.Dual K (V K) × Module.Dual K (V K) => contrVecOf K ξ t.1 t.2.1 t.2.2))
+
+lemma rankOf_xi : rankOf K (xi K) = rank K := rfl
+
+/-- `ξ` is a 4-vector. -/
+lemma xi_mem : xi K ∈ ⋀[K]^4 (V K) := by
+  have h : ∀ a b c d : V K, ιE a * (ιE b * (ιE c * ιE d)) ∈ ⋀[K]^4 (V K) := by
+    intro a b c d
+    rw [ExteriorAlgebra.exteriorPower, pow_succ', pow_succ', pow_succ', pow_one]
+    exact Submodule.mul_mem_mul (LinearMap.mem_range_self _ _)
+      (Submodule.mul_mem_mul (LinearMap.mem_range_self _ _)
+        (Submodule.mul_mem_mul (LinearMap.mem_range_self _ _) (LinearMap.mem_range_self _ _)))
+  exact Submodule.add_mem _ (h _ _ _ _) (h _ _ _ _)
+
+/-- **Lemma 3.6 of [fothleitner2003], as printed**, read as the multilinear-algebra statement
+its proof appeals to: every 4-vector on `K⁸` has contraction rank divisible by 4.
+
+Erratum: E3.1 (as printed). False: `lemma_3_6_false`. Adjudicated by the author 2026-12-04
+(false as stated; withdrawn). -/
+theorem lemma_3_6_as_printed (ξ : ExteriorAlgebra K (V K)) (_hξ : ξ ∈ ⋀[K]^4 (V K)) :
+    4 ∣ rankOf K ξ := by
+  -- Ref: [fothleitner2003] Lemma 3.6
+  -- Erratum: E3.1 (as printed). The statement is false; see `lemma_3_6_false`.
+  sorry
+
+/-- **Lemma 3.6, corrected.** The printed statement fails: some 4-vector on `K⁸` has
+contraction rank not divisible by 4 (namely `ξ`, of rank 6).
+
+Erratum: E3.1 (corrected). Refutes `lemma_3_6_as_printed`. -/
+theorem lemma_3_6_false :
+    ¬ ∀ ξ : ExteriorAlgebra K (V K), ξ ∈ ⋀[K]^4 (V K) → 4 ∣ rankOf K ξ := fun h =>
+  rank_xi_not_dvd_four K (rankOf_xi K ▸ h (xi K) (xi_mem K))
+
 end FothLeitner2003.RankErratum

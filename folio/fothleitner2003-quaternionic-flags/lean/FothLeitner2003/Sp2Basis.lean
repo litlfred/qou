@@ -2,6 +2,7 @@ import Mathlib.Algebra.Quaternion
 import Mathlib.Data.Matrix.Mul
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
+import Mathlib.Data.Real.Basic
 
 /-!
 # §4 The basis of `𝔰𝔭(2)` and its commutator table — [fothleitner2003, §4]
@@ -142,5 +143,45 @@ theorem paper_comm_S_H_false (h4 : (4 : R) ≠ 0) :
   have h01 := congrArg (fun A => (A 0 1).re) h
   simp [E] at h01
   apply h4; linear_combination h01
+
+/-! ### Erratum E4.1: the two printed entries and their corrections
+
+Each printed entry is stated as printed, with `sorry`, for the units `x ∈ {i, j, k}` over `ℝ`,
+the paper's setting; its correction is proved over any commutative ring. Process:
+`paper-erratum-formalisation` (folio-assistant-sci). -/
+
+/-- **The entry `⁅S_x, E⁆ = 2 H_x` of [fothleitner2003, §4], as printed.**
+
+Erratum: E4.1 (as printed). False: `paper_comm_S_E_false`; corrected: `comm_S_E_unit`. -/
+theorem comm_S_E_as_printed (x : ℍ[ℝ]) (_hx : x = qi ∨ x = qj ∨ x = qk) :
+    comm (S x) E = (2 : ℝ) • H x := by
+  -- Ref: [fothleitner2003] §4, table of commutators
+  -- Erratum: E4.1 (as printed). The sign is wrong; see `paper_comm_S_E_false`.
+  sorry
+
+/-- **The entry `⁅S_x, E⁆`, corrected:** `⁅S_x, E⁆ = −2 H_x` for the units.
+
+Erratum: E4.1 (corrected). Refutes `comm_S_E_as_printed` through `paper_comm_S_E_false`. -/
+theorem comm_S_E_unit (x : ℍ[R]) (_hx : x = qi ∨ x = qj ∨ x = qk) :
+    comm (S x) E = (-2 : R) • H x := comm_S_E x
+
+/-- **The entry `⁅S_x, H_x⁆ = −2 E` of [fothleitner2003, §4], as printed.**
+
+Erratum: E4.1 (as printed). False: `paper_comm_S_H_false`; corrected: `comm_S_H_unit`. -/
+theorem comm_S_H_as_printed (x : ℍ[ℝ]) (_hx : x = qi ∨ x = qj ∨ x = qk) :
+    comm (S x) (H x) = (-2 : ℝ) • E := by
+  -- Ref: [fothleitner2003] §4, table of commutators
+  -- Erratum: E4.1 (as printed). The sign is wrong; see `paper_comm_S_H_false`.
+  sorry
+
+/-- **The entry `⁅S_x, H_x⁆`, corrected:** `⁅S_x, H_x⁆ = 2 E` for the units.
+
+Erratum: E4.1 (corrected). Refutes `comm_S_H_as_printed` through `paper_comm_S_H_false`. -/
+theorem comm_S_H_unit (x : ℍ[R]) (hx : x = qi ∨ x = qj ∨ x = qk) :
+    comm (S x) (H x) = (2 : R) • E := by
+  rcases hx with rfl | rfl | rfl
+  · exact comm_S_H_qi
+  · exact comm_S_H_qj
+  · exact comm_S_H_qk
 
 end FothLeitner2003.Sp2
