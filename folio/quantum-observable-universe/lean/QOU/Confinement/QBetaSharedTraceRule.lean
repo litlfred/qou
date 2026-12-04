@@ -1,7 +1,9 @@
 import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
@@ -51,31 +53,35 @@ def S1 (q qi : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; 1, -qi]
 /-- Second generator of the 2-dimensional representation of `H₃(q)`. -/
 def S2 (q qi : K) : Matrix (Fin 2) (Fin 2) K := !![-qi, 1; 0, q]
 
+private lemma qi_eq (q qi : K) (hqi : q * qi = 1) : q ≠ 0 ∧ qi = q⁻¹ :=
+  ⟨left_ne_zero_of_mul_eq_one hqi, eq_inv_of_mul_eq_one_right hqi⟩
+
 theorem braid_rel (q qi : K) (hqi : q * qi = 1) :
     S1 q qi * S2 q qi * S1 q qi = S2 q qi * S1 q qi * S2 q qi := by
+  obtain ⟨hq, rfl⟩ := qi_eq q qi hqi
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [S1, S2, Matrix.mul_apply, Fin.sum_univ_two] <;> linear_combination (0 : K) * hqi
+    simp [S1, S2, Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> (try ring_nf) <;> (try simp)
 
 theorem hecke_rel_S1 (q qi : K) (hqi : q * qi = 1) :
     S1 q qi * S1 q qi = (q - qi) • S1 q qi + 1 := by
+  obtain ⟨hq, rfl⟩ := qi_eq q qi hqi
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [S1, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
-    linear_combination (-1 : K) * hqi
+    simp [S1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
 
 theorem hecke_rel_S2 (q qi : K) (hqi : q * qi = 1) :
     S2 q qi * S2 q qi = (q - qi) • S2 q qi + 1 := by
+  obtain ⟨hq, rfl⟩ := qi_eq q qi hqi
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [S2, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
-    linear_combination (-1 : K) * hqi
+    simp [S2, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
 
 /-- **`χ₍₂,₁₎(σ₁σ₂σ₁) = 0`.** -/
 theorem chi21_w0_eq_zero (q qi : K) (hqi : q * qi = 1) :
     (S1 q qi * S2 q qi * S1 q qi).trace = 0 := by
-  simp [S1, S2, Matrix.trace, Matrix.mul_apply, Fin.sum_univ_two]
-  linear_combination (0 : K) * hqi
+  simp [S1, S2, Matrix.trace, Fin.sum_univ_two]
+  linear_combination (qi - q) * hqi
 
 end Rep
 
