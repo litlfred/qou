@@ -66,6 +66,8 @@ Tiers as in `docs/sm-eightfold-derivation-cheat-sheet.md` §2.
 | Lie rank is a Lie-equivalence invariant (infinite field) | `AtomicityLieChain.rank_eq_of_lieEquiv` (new) | proved |
 | Every additive grading of braid words (group hom `B_n → A`, `A` abelian) is a power of the writhe; so a third flavour grading orthogonal to `(n, T₃)` cannot be additive on `B_n` (`qou-n6ls`, proved-neg for that route) | `BraidAbelianGradings.hom_eq_zpow_writhe` (new) | proved |
 | `C(n,2) = 3 ⟺ n = 3`: pure-braid linking numbers give a rank-3 additive grading exactly on 3 strands (lead for `qou-n6ls`; `H¹(P_n) = ℤ^{C(n,2)}`, Arnold 1969, not formalised) | `BraidAbelianGradings.choose_two_eq_three_iff` (new) | proved (arithmetic); lead |
+| Bring/icosahedral 3 of `A₅` is real: `Σχ² = |G|`, so `Hom(𝟙, W⊗W) ≠ 0`; it cannot be the flavour `W` (`qou-wyy9`, proved-neg; all `S₅` irreps are real too) | `FiniteFlavourCandidates.a5_sum_chi_sq` (new; character table = standard input) | proved |
+| Klein-quartic 3 of `PSL(2,7)` (`Σ(168) ⊂ SU(3)`, Blichfeldt) is complex: `Σχ² = 0`, FS indicator 0, and `Λ³ = 𝟙` (perfect group). It meets both conditions of the flavour datum (lead for `qou-8pl1`; W stays postulated) | `FiniteFlavourCandidates.psl27_sum_chi_sq`, `psl27_frobeniusSchur` (new) | proved (from the table); lead |
 | `A` annihilates the pairing `ε(x,y) = xᵀJy` as a derivation ⟺ `A ∈ 𝔰𝔭(l)`; so T6 reduces to "Lie(G) annihilates ε" | `AtomicityFormInvariance.annihilates_iff_mem_sp`, `selfDualToSymplectic_of_annihilates` (new) | proved |
 | Every Lie subalgebra of `𝔰𝔭(2)` has rank ≤ 1 (T3 at the Lie level, no `rank Sp(2m) = m` hypothesis) | `AtomicityLieChain.rank_le_one_of_le_sl` (new) | proved |
 
