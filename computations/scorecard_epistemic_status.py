@@ -83,7 +83,7 @@ MIRROR = "computations/mirror-nuclei-coulomb-systematics.witness.json"
 WATSON_FCC_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean"
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
 WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
-OUTER_RC_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/NeutronOuterRadiativeCorrection.lean"
+OUTER_RC_LEAN = "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean"
 # Generated outputs may not be a basis: a label checked against the page it labels is circular.
 GENERATED = ("ACCURACY.md",)
 
