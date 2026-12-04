@@ -2130,6 +2130,7 @@ import QOU.StandardModel.StrandChargesAreHolomorphicDifferentials
 import QOU.StandardModel.BringTwistFlipsHypercharge
 import QOU.StandardModel.HyperchargeSignIsBringOrientation
 import QOU.StandardModel.BraidChiralityBlindToHyperchargeSign
+import QOU.StandardModel.HyperchargeWittClass
 import QOU.StandardModel.StrandsAreBringEllipticQuotients
 import QOU.StandardModel.BringConjugationOnGm
 import QOU.StandardModel.ColourStrandCount
