@@ -15,6 +15,7 @@
     "kruppa_radius_probe",
     "two_strand_range_probe",
     "redetrend_shell_probe",
+    "radial_plus_shell_probe",
     "coulomb_nodeless_shape_probe",
     "shell_coulomb_attribution_probe",
     "square_well_probe",
