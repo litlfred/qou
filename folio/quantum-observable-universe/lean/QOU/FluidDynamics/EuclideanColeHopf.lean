@@ -1,4 +1,4 @@
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -26,44 +26,49 @@ With the corpus coefficient `½ℏ_q² = 2μ²` (`nelson_consistency`), `μ = �
 
 namespace QOU.FluidDynamics.EuclideanColeHopf
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+/-! Over a commutative ring, `a / b` is `a * Ring.inverse b` (the quotient over a field); the
+density `r₀` is a unit in `density_of_shift` (over a field: `r₀ ≠ 0`). The Burgers identity
+needs only `2` a unit: it holds for every `r₀`, with `r₀⁻¹` read as `Ring.inverse r₀`. -/
 
 /-- `∂_x(√ρ_xx/√ρ)` on the jet `(r₀, r₁, r₂, r₃)`. -/
-def bohmJet (r₀ r₁ r₂ r₃ : K) : K :=
-  r₃ / (2 * r₀) - r₁ * r₂ / r₀ ^ 2 + r₁ ^ 3 / (2 * r₀ ^ 3)
+noncomputable def bohmJet (r₀ r₁ r₂ r₃ : K) : K :=
+  r₃ * Ring.inverse (2 * r₀) - r₁ * r₂ * Ring.inverse (r₀ ^ 2) + r₁ ^ 3 * Ring.inverse (2 * r₀ ^ 3)
 
 /-- `u_t` from the Euclidean quantum Euler equation with Bohm coefficient `2A = −2μ²`. -/
-def uT (μ r₀ r₁ r₂ r₃ u₀ u₁ : K) : K :=
+noncomputable def uT (μ r₀ r₁ r₂ r₃ u₀ u₁ : K) : K :=
   -(u₀ * u₁) + 2 * (-μ ^ 2) * bohmJet r₀ r₁ r₂ r₃
 
 /-- `∂_x(ρ_t/ρ)` with `ρ_t = −(ρu)_x`. -/
-def dxLogRhoT (r₀ r₁ r₂ u₀ u₁ u₂ : K) : K :=
-  -u₂ - u₁ * r₁ / r₀ - u₀ * (r₂ / r₀ - r₁ ^ 2 / r₀ ^ 2)
+noncomputable def dxLogRhoT (r₀ r₁ r₂ u₀ u₁ u₂ : K) : K :=
+  -u₂ - u₁ * r₁ * Ring.inverse r₀ - u₀ * (r₂ * Ring.inverse r₀ - r₁ ^ 2 * Ring.inverse (r₀ ^ 2))
 
 /-- The jets of `w = u − μ (log ρ)_x`. -/
-def w (μ r₀ r₁ u₀ : K) : K := u₀ - μ * (r₁ / r₀)
-def wX (μ r₀ r₁ r₂ u₁ : K) : K := u₁ - μ * (r₂ / r₀ - r₁ ^ 2 / r₀ ^ 2)
-def wXX (μ r₀ r₁ r₂ r₃ u₂ : K) : K :=
-  u₂ - μ * (r₃ / r₀ - 3 * r₁ * r₂ / r₀ ^ 2 + 2 * r₁ ^ 3 / r₀ ^ 3)
-def wT (μ r₀ r₁ r₂ r₃ u₀ u₁ u₂ : K) : K :=
+noncomputable def w (μ r₀ r₁ u₀ : K) : K := u₀ - μ * (r₁ * Ring.inverse r₀)
+noncomputable def wX (μ r₀ r₁ r₂ u₁ : K) : K := u₁ - μ * (r₂ * Ring.inverse r₀ - r₁ ^ 2 * Ring.inverse (r₀ ^ 2))
+noncomputable def wXX (μ r₀ r₁ r₂ r₃ u₂ : K) : K :=
+  u₂ - μ * (r₃ * Ring.inverse r₀ - 3 * r₁ * r₂ * Ring.inverse (r₀ ^ 2) + 2 * r₁ ^ 3 * Ring.inverse (r₀ ^ 3))
+noncomputable def wT (μ r₀ r₁ r₂ r₃ u₀ u₁ u₂ : K) : K :=
   uT μ r₀ r₁ r₂ r₃ u₀ u₁ - μ * dxLogRhoT r₀ r₁ r₂ u₀ u₁ u₂
 
 /-- **Euclidean Cole–Hopf.** The shifted velocity solves viscous Burgers with `ν = μ`. -/
-theorem burgers_of_euclidean_madelung (μ r₀ r₁ r₂ r₃ u₀ u₁ u₂ : K) (h₀ : r₀ ≠ 0)
-    (h₂ : (2 : K) ≠ 0) :
+theorem burgers_of_euclidean_madelung (μ r₀ r₁ r₂ r₃ u₀ u₁ u₂ : K) (h₂ : IsUnit (2 : K)) :
     wT μ r₀ r₁ r₂ r₃ u₀ u₁ u₂ + w μ r₀ r₁ u₀ * wX μ r₀ r₁ r₂ u₁
       - μ * wXX μ r₀ r₁ r₂ r₃ u₂ = 0 := by
+  have h2 : (2 : K) * Ring.inverse 2 = 1 := Ring.mul_inverse_cancel _ h₂
   unfold wT uT bohmJet dxLogRhoT w wX wXX
-  field_simp
-  ring
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  linear_combination (-r₁^3*(Ring.inverse r₀)^3*μ^2 - r₃*(Ring.inverse r₀)*μ^2) * h2
 
 /-- The density in the shifted velocity: `ρ_t + (ρ w)_x = −μ ρ_xx` (backward diffusion,
 the Bernstein two-time structure). Jet form: `ρ_t = −(r₁u₀ + r₀u₁)`. -/
-theorem density_of_shift (μ r₀ r₁ r₂ u₀ u₁ : K) (h₀ : r₀ ≠ 0) :
+theorem density_of_shift (μ r₀ r₁ r₂ u₀ u₁ : K) (h₀ : IsUnit r₀) :
     -(r₁ * u₀ + r₀ * u₁)
       + (r₁ * w μ r₀ r₁ u₀ + r₀ * wX μ r₀ r₁ r₂ u₁) = -μ * r₂ := by
+  have h0 : r₀ * Ring.inverse r₀ = 1 := Ring.mul_inverse_cancel _ h₀
   unfold w wX
-  field_simp
-  ring
+  simp only [← Ring.inverse_pow]
+  linear_combination (r₁^2*(Ring.inverse r₀)*μ - r₂*μ) * h0
 
 end QOU.FluidDynamics.EuclideanColeHopf
