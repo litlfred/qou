@@ -139,3 +139,41 @@ N31 (register 21 → 22 active, ratchet baseline admitted on the card), Lean con
 `AnnularParticleLabel` (no instance) with `meson_label_ne_electron_label` and the planar-shadow
 theorem `planarEval_electron_eq_kink_mul_meson`. `def:mass-identity` and q₀ are unchanged; no
 scored row uses the label yet.
+
+## 8. Annular labels across the particle table (2026-12-04, after N31)
+
+Probe: `probes/invariants_beyond_mass/annular_labels.py`. The closure map factors through the
+cocenter of `H_n`, whose basis is the minimal-length class representatives (Geck–Pfeiffer):
+`1, σ₁ ↦ A₁², A₂` for `n = 2` and `1, σ₁, σ₁σ₂ ↦ A₁³, A₁A₂, A₃` for `n = 3`. The probe solves for
+the coordinates from the block characters. Skein relation `σ² = hσ + 1`. Words as in the corpus
+(N5, N12, N26, N3).
+
+| word (strands) | annular label | planar shadow (`A_m ↦ δ^m z^{m−1}`) |
+|---|---|---|
+| meson `σ₀²` (2) | `A₁² + hA₂` | `δ²(1 + hz)` |
+| electron `σ₀σ₁σ₀` (3) | `A₁A₂ + hA₃` | `δ³z(1 + hz)` |
+| `W = T(2,4)`, `σ₀⁴` (2) | `(1 + h²)A₁² + (h³ + 2h)A₂` | `δ²P₄` |
+| muon `σ₀⁴σ₁⁻¹` (3) | `−(h³ + h)A₁³ + (1 − h² − h⁴)A₁A₂ + (h³ + 2h)A₃` | `δ³(z − h)P₄` |
+| `Z = T(2,6)`, `σ₀⁶` (2) | `(1 + 3h² + h⁴)A₁² + (3h + 4h³ + h⁵)A₂` | `δ²P₆` |
+| tau `σ₀⁶σ₁⁻¹` (3) | `−(h + 3h³ + h⁵)A₁³ + (1 − 3h⁴ − h⁶)A₁A₂ + (3h + 4h³ + h⁵)A₃` | `δ³(z − h)P₆` |
+| proton `(σ₀σ₁⁻¹)³` (3) | `(1 − h⁴)A₁³ − h⁵A₁A₂ + h⁴A₃` | `δ³(1 − h⁴ − h⁵z + h⁴z²)` |
+| `4₁ = (σ₀σ₁⁻¹)²` (3) | `h²A₁³ + (h³ − h)A₁A₂ + (1 − h²)A₃` | `δ³(z² − hz + h² + h³z − h²z²)` |
+
+Here `P₄ = 1 + h² + 2hz + h³z` and `P₆ = 1 + 3h² + h⁴ + 3hz + 4h³z + h⁵z`.
+
+**Results.**
+
+1. **The label separates all three same-link pairs.** These are meson/electron, `W`/muon and
+   `Z`/tau. In each pair the two words differ in strand count, so the labels lie in different
+   degrees. The planar shadows differ by exactly one kink: `δz` (positive) for the electron, `δ(z − h)` (negative) for the muon and tau.
+   The framing correction removes the kink, so the masses agree. This is the general mechanism, not
+   only the electron case.
+2. **The `h = 0` shadow is the cycle type** (Lean L6, `decide`). All three charged leptons have
+   `A₁A₂` (one component winding twice, one once). The proton has `A₁³` (three components each
+   winding once). `4₁` has `A₃` (one component winding three times). The two-strand words have
+   `A₁²`. *Reading (not adopted):* on the corpus words, the winding pattern sorts baryons (1,1,1),
+   charged leptons (2,1), two-strand mesons and gauge bosons (1,1), and the `4₁` Higgs candidate (3).
+   This describes the chosen words (N3, N5, N12, N26); it is not derived physics.
+3. **The label is determined by the block characters** for `q` not a primitive 3rd, 4th or 6th root
+   of unity (Lean L5: `det = (q² + 1)(q⁴ + q² + 1)/q³`). At those roots, `[2]_q` or `[3]_q` vanishes
+   and the label carries more than the characters.

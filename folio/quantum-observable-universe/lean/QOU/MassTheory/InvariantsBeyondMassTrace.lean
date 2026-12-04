@@ -3,6 +3,10 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Algebra.MvPolynomial.Eval
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.GroupTheory.Perm.Cycle.Type
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.MassTheory.InvariantsBeyondMassTrace
@@ -273,6 +277,69 @@ theorem meson_label_ne_electron_label (label : ℕ → Word → MvPolynomial Ann
   exact mesonAnnular_ne_electronAnnular
 
 end N31
+
+/-! ## L5: the label is determined by the block characters, away from three roots of unity -/
+
+section L5
+
+/-- The character table of `H₃(q)` on the cocenter basis `1, σ₁, σ₁σ₂` (closures `A₁³, A₁A₂, A₃`).
+Rows: the irreducibles `(3)`, `(1,1,1)`, `(2,1)`, with `σ` acting by `q` and `−q⁻¹`. -/
+def heckeTable3 {K : Type*} [Field K] (q : K) : Matrix (Fin 3) (Fin 3) K :=
+  !![1, q, q ^ 2; 1, -q⁻¹, q⁻¹ ^ 2; 2, q - q⁻¹, -1]
+
+/-- **L5.** `det = (q² + 1)(q⁴ + q² + 1)/q³`. -/
+theorem det_heckeTable3 {K : Type*} [Field K] (q : K) (hq : q ≠ 0) :
+    (heckeTable3 q).det = (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) / q ^ 3 := by
+  rw [heckeTable3, Matrix.det_fin_three]
+  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_two, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons,
+    Matrix.head_fin_const, Matrix.tail_cons]
+  field_simp
+  ring
+
+/-- **L5 (consequence).** If `q² ≠ −1` and `q⁴ + q² + 1 ≠ 0` (that is, `q` is not a primitive
+4th, 3rd or 6th root of unity), the table is invertible, so the annular label of a three-strand
+word is determined by its block characters, and conversely. -/
+theorem heckeTable3_det_ne_zero {K : Type*} [Field K] (q : K) (hq : q ≠ 0)
+    (h1 : q ^ 2 + 1 ≠ 0) (h2 : q ^ 4 + q ^ 2 + 1 ≠ 0) : (heckeTable3 q).det ≠ 0 := by
+  rw [det_heckeTable3 q hq]
+  exact div_ne_zero (mul_ne_zero h1 h2) (pow_ne_zero 3 hq)
+
+end L5
+
+/-! ## L6: the `h = 0` shadow of the label is the cycle type of the closure permutation -/
+
+section L6
+
+open Equiv
+
+/-- The permutation of a word on three strands (`σ₁ ↦ (0 1)`, `σ₂ ↦ (1 2)`, sign ignored). -/
+def wordPerm : Word → Perm (Fin 3)
+  | [] => 1
+  | (i, _) :: w => (if i then swap 1 2 else swap 0 1) * wordPerm w
+
+/-- Corpus words on three strands (`false` = `σ₁`, `true` = `σ₂`; second entry = sign). -/
+def electronW : Word := [(false, true), (true, true), (false, true)]
+def muonW : Word := [(false, true), (false, true), (false, true), (false, true), (true, false)]
+def tauW : Word := List.replicate 6 (false, true) ++ [(true, false)]
+def protonW : Word := [(false, true), (true, false), (false, true), (true, false),
+  (false, true), (true, false)]
+def fig8W : Word := [(false, true), (true, false), (false, true), (true, false)]
+
+/-- **L6.** Cycle types (the `h = 0` shadow `A_μ` of the annular label, each cycle of length `m`
+being a component winding `m` times around the axis): the three charged leptons give `(2,1)`
+(their nontrivial cycle has length 2: `A₁A₂`), the Borromean proton gives `(1,1,1)` (`A₁³`), and
+`4₁ = (σ₁σ₂⁻¹)²` gives `(3)` (`A₃`). -/
+theorem lepton_cycleType :
+    (wordPerm electronW).cycleType = {2} ∧ (wordPerm muonW).cycleType = {2} ∧
+      (wordPerm tauW).cycleType = {2} := by
+  decide +kernel
+
+theorem proton_perm_one : wordPerm protonW = 1 := by decide +kernel
+
+theorem fig8_cycleType : (wordPerm fig8W).cycleType = {3} := by decide +kernel
+
+end L6
 
 end QOU.MassTheory.InvariantsBeyondMassTrace
 
