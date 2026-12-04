@@ -33,7 +33,7 @@ and *"generalize `LinearMap.quotKerEquivOfSurjective` to SemilinearMaps"*.
 under it, and `isSemisimpleModule_iff_of_bijective` itself carries it.
 -/
 
-namespace QOU.MathlibExt.SemilinearSemisimple
+namespace SemilinearSemisimple
 
 variable {R S : Type*} [Ring R] [Ring S]
 variable {M' : Type*} [AddCommGroup M'] [Module R M']
@@ -72,4 +72,4 @@ theorem isSemisimpleModule_of_surjective' [RingHomSurjective σ]
     obtain ⟨k, hk, p, hp, rfl⟩ := Submodule.mem_sup.mp hx
     exact ⟨⟨p, hp⟩, by simp [LinearMap.mem_ker.mp hk]⟩
 
-end QOU.MathlibExt.SemilinearSemisimple
+end SemilinearSemisimple

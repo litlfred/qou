@@ -1,0 +1,3 @@
+Several rows of the accuracy dashboard ([Introduction](#prose:accuracy-dashboard)) are *conditional*: the value is computed with no fitted parameter, but its derivation passes through a named hypothesis that is not proved. This section states each such hypothesis as a conjecture, so that every conditional row points to the exact statement it rests on. Each conjecture is formalised as a Lean class with no instance; the theorems that use it take the class as an explicit hypothesis, so a proof of the conjecture would discharge the row and a refutation would remove it.
+
+A row that is conditional on several hypotheses links to each of them. A row whose hypothesis does not yet have a statement here is marked as such on the dashboard.
