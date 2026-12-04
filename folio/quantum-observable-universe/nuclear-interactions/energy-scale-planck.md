@@ -1,4 +1,4 @@
-The energy scale $E_0$ is derived from CAL-1 ($m_e$) and CAL-2 ($q_0$) alone. It consumes no $\beta$-decay calibration. It has a natural interpretation in terms of the $q$-deformed Planck scale: it represents the energy of one Hecke reduction step. This is the physical cost of resolving a single $\sigma_i^2 \to h\sigma_i + \mathbf{1}$.
+The energy scale $E_0 = m_e\,c_q^2\,\hbar_q$ is a candidate scale built from CAL-1 ($m_e$) and CAL-2 ($q_0$) alone; it is not derived as the map from Hecke energy to MeV (owner ruling 2026-11-22; corrected 2026-12-04). It consumes no $\beta$-decay calibration. It has a natural interpretation in terms of the $q$-deformed Planck scale: it represents the energy of one Hecke reduction step. This is the physical cost of resolving a single $\sigma_i^2 \to h\sigma_i + \mathbf{1}$.
 
 ## Derived form
 
@@ -32,7 +32,7 @@ This yields $\sigma_{E_0} \approx 5.7 \times 10^{-8}$ MeV. This error is negligi
 
 A historical calibrated $E_0$ definition used CAL-3 ($\mathfrak{Q}_\beta$) as input via $E_0^{(\text{cal})} = \mathfrak{Q}_\beta^{\text{CODATA}} / \lvert\Delta(\mathrm{net})\rvert \approx 4.155$ MeV. This form is no longer used in the prediction pipeline. It consumes CAL-3 as input rather than treating it as a prediction.
 
-The 0.74% gap between the derived $E_0 \approx 4.186$ MeV and the cross-check $\approx 4.155$ MeV stems from the brane-tower truncation residual at $N=0$. By the structural bound, this residual is $O(\hbar_q^2/(1 - \hbar_q^2)) \approx 1\%$ at $N=0$.
+The 0.74% gap between the candidate $E_0 \approx 4.186$ MeV and the cross-check $\approx 4.155$ MeV stems from the brane-tower truncation residual at $N=0$. By the structural bound, this residual is $O(\hbar_q^2/(1 - \hbar_q^2)) \approx 1\%$ at $N=0$.
 
 ## Physical meaning
 
