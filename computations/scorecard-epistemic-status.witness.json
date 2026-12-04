@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T16:11:43.010221+00:00",
-  "commitSha": "4d50044c7136d05e3cf322ac8c25f6f12cbf43c9",
+  "computedAt": "2026-12-04T16:42:40.132127+00:00",
+  "commitSha": "da1bdd8bc53dc5f61d8794abd8aca7a1c8651ad9",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "f845c876cd3c",
-  "scriptCommitSha": "4d50044c7136d05e3cf322ac8c25f6f12cbf43c9",
+  "scriptHash": "5c15d9fa073f",
+  "scriptCommitSha": "bddc02d468bc504781d59b1d6302800c312b7a78",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -163,24 +163,13 @@
         "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3. The gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it",
         "conjectures": [
           {
-            "label": "conj:decay-functional-weight-trace",
-            "md": "folio/quantum-observable-universe/observations/decay-functional-weight-trace.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayFunctionalIsWeightTrace",
-            "title": "C1: the decay functional is the weight-space trace"
-          },
-          {
-            "label": "conj:nucleon-elements-gamma-gamma-base",
-            "md": "folio/quantum-observable-universe/observations/nucleon-elements-gamma-gamma-base.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.NucleonElementsAreGammaGammaBase",
-            "title": "C2: the nucleon elements are the γγ base"
-          },
-          {
             "label": "conj:decay-energy-scale",
             "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
             "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
             "title": "C3: the β-decay energy scale"
           }
-        ]
+        ],
+        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements"
       },
       "delta_m_np": {
         "status": "Conditional",
@@ -191,24 +180,13 @@
         "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3); the gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it",
         "conjectures": [
           {
-            "label": "conj:decay-functional-weight-trace",
-            "md": "folio/quantum-observable-universe/observations/decay-functional-weight-trace.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayFunctionalIsWeightTrace",
-            "title": "C1: the decay functional is the weight-space trace"
-          },
-          {
-            "label": "conj:nucleon-elements-gamma-gamma-base",
-            "md": "folio/quantum-observable-universe/observations/nucleon-elements-gamma-gamma-base.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.NucleonElementsAreGammaGammaBase",
-            "title": "C2: the nucleon elements are the γγ base"
-          },
-          {
             "label": "conj:decay-energy-scale",
             "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
             "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
             "title": "C3: the β-decay energy scale"
           }
-        ]
+        ],
+        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements"
       },
       "ka_rows": {
         "status": "Selected",
@@ -555,24 +533,13 @@
         "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); T^3 weight-trace split on V^3; conditional on C1-C3",
         "conjectures": [
           {
-            "label": "conj:decay-functional-weight-trace",
-            "md": "folio/quantum-observable-universe/observations/decay-functional-weight-trace.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayFunctionalIsWeightTrace",
-            "title": "C1: the decay functional is the weight-space trace"
-          },
-          {
-            "label": "conj:nucleon-elements-gamma-gamma-base",
-            "md": "folio/quantum-observable-universe/observations/nucleon-elements-gamma-gamma-base.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.NucleonElementsAreGammaGammaBase",
-            "title": "C2: the nucleon elements are the γγ base"
-          },
-          {
             "label": "conj:decay-energy-scale",
             "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
             "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
             "title": "C3: the β-decay energy scale"
           }
-        ]
+        ],
+        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements"
       },
       "q_beta_nine_strand": {
         "status": "Conditional",

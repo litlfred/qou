@@ -310,12 +310,9 @@ CONJECTURES: dict[str, list[str]] = {
     "tetrahedral_3d_simplicial": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "nuclear_rest_mass_3d": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "binding_w6_fundamental_port": ["conj:bond-uses-one-fundamental-port", "conj:linear-spectral-measure"],
-    "q_beta_free_neutron": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
-                            "conj:decay-energy-scale"],
-    "m_n": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
-            "conj:decay-energy-scale"],
-    "delta_m_np": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
-                   "conj:decay-energy-scale"],
+    "q_beta_free_neutron": ["conj:decay-energy-scale"],
+    "m_n": ["conj:decay-energy-scale"],
+    "delta_m_np": ["conj:decay-energy-scale"],
     "alpha_form_b": ["conj:em-coupling-form-b-additive"],
     "rydberg_form_b": ["conj:em-coupling-form-b-additive"],
     "m_mu": ["conj:proton-borromean-assembly"],
@@ -342,6 +339,11 @@ CONJECTURES: dict[str, list[str]] = {
 }
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
 NOT_YET: dict[str, str] = {
+    # owner card 2026-12-04 16:40Z "C1 definition, C2 selection": C1/C2 are now def: blocks; the
+    # open step is the reading below, not yet stated as its own conjecture.
+    "q_beta_free_neutron": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+    "m_n": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+    "delta_m_np": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
     "ruled_trace_2h": "the ruled tower factor E_0 and the cheapest-passing choice of the bond V(2)^3",
     "colour_fidelity_tower": "the bond premise P and the provisional measure, vacuum and Markov-state choices",
     "alpha_seifert": "the Seifert determinant ratio as the Chern-Simons Gram Jacobian",
