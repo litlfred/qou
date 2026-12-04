@@ -76,7 +76,7 @@ def main():
         if missing > L - depth:
             return
         if depth == L:
-            if components(word) != NCOMP:
+            if NCOMP and components(word) != NCOMP:  # NCOMP = 0: any number of components
                 return
             if N - len(cyc_lengths(p)) != MERGES or classical_fail_levels(p):
                 return
@@ -103,34 +103,31 @@ def main():
     # only the bond letters are applied per word: diag(xK)_T = sum_j x[T][j] K[j][T].
     # Same numbers as diag_of(x + K); about 40x faster per word at A = 4, and the A = 5 prefix
     # builds in about 80 s instead of about 830 s dense.
-    prefix = {}
-    if todo:
-        xs = b.corpus_letters(x)
-        for lam in b.base.two_row(N):
-            prefix[lam] = b.base.kct.sparse_word(xs, list(lam))
-        print(f"  nucleon prefix built in {time.time() - t0:.0f}s", flush=True)
-
-    def diag_with_prefix(K):
-        out = {}
-        for lam, P in prefix.items():
-            Kc = b.base.kct.sparse_word(b.corpus_letters(K), list(lam))
-            out[lam] = [mp.fsum(P[j].get(T, b.ZERO) * v for j, v in Kc[T].items())
-                        for T in range(len(P))]
-        return out
+    # Lambda-outer order: the prefix for one two-row lambda is built, every bond word's diagonal
+    # at that lambda is taken, and the prefix is freed before the next lambda. Peak memory is one
+    # lambda block of the prefix (at A = 6 all blocks together do not fit in 15 GB).
+    xs = b.corpus_letters(x)
+    Ks = [b.corpus_letters([lt for s in w for lt in b.V(s)]) for w in todo]
+    diags = [dict() for _ in todo]
+    for lam in (b.base.two_row(N) if todo else []):
+        P = b.base.kct.sparse_word(xs, list(lam))
+        for k, K in enumerate(Ks):
+            Kc = b.base.kct.sparse_word(K, list(lam))
+            diags[k][lam] = [mp.fsum(P[j].get(T, b.ZERO) * v for j, v in Kc[T].items())
+                             for T in range(len(P))]
+        del P
+        print(f"  lambda {lam} done {time.time() - t0:.0f}s", flush=True)
 
     with CKPT.open("a") as fh:
         for k, w in enumerate(todo, 1):
-            K = [lt for s in w for lt in b.V(s)]
-            d = diag_with_prefix(K)
+            d = diags[k - 1]
             lc = b.gga.level_chars(d, N, 1)
             fails = {f"{m}:{','.join(map(str, mu))}": mp.nstr(v, 12)
                      for (m, mu), v in lc.items() if v < -b.TOL}
             rec = {"word": "".join(f"V{s}" for s in w), "gens": list(w), "pass_q0": not fails,
                    "fails_q0": fails, "merges": MERGES, "components": NCOMP, "A": A}
             fh.write(json.dumps(rec) + "\n"); fh.flush()
-            el = time.time() - t0
-            print(f"  {k}/{len(todo)} {el:.0f}s ETA {el / k * (len(todo) - k):.0f}s "
-                  f"{rec['word']} {'PASS' if rec['pass_q0'] else 'fail'}", flush=True)
+            print(f"  {k}/{len(todo)} {rec['word']} {'PASS' if rec['pass_q0'] else 'fail'}", flush=True)
     print("done", flush=True)
 
 
