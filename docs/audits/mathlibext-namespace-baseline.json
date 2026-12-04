@@ -110,12 +110,6 @@
   "MathlibExt/ColourCubicHomogeneous.lean": [
    "QOU.Mass.ColourCubicHomogeneous"
   ],
-  "MathlibExt/CombinatorialMapEuler.lean": [
-   "QOU.RiemannSurface.CombinatorialMapEuler"
-  ],
-  "MathlibExt/CombinatorialMapQuotient.lean": [
-   "QOU.RiemannSurface.CombinatorialMapQuotient"
-  ],
   "MathlibExt/ConcentratedColumnCollapse.lean": [
    "QOU.Mathlib.ConcentratedColumnCollapse"
   ],
@@ -136,9 +130,6 @@
   ],
   "MathlibExt/CuspWindingLattice.lean": [
    "QOU.QBeta.CuspWindingLattice"
-  ],
-  "MathlibExt/CycleCountSwap.lean": [
-   "QOU.RiemannSurface.CycleCountSwap"
   ],
   "MathlibExt/CyclicQuantumDilog.lean": [
    "QOU.QBeta.CyclicQuantumDilog"
@@ -196,9 +187,6 @@
   ],
   "MathlibExt/GaussianWindowSum.lean": [
    "QOU.MathlibExt"
-  ],
-  "MathlibExt/GermStabiliserCyclic.lean": [
-   "QOU.RiemannSurface.GermStabiliserCyclic"
   ],
   "MathlibExt/GramNondegenerate.lean": [
    "QOU.MathlibExt.GramNondegenerate"
@@ -301,9 +289,6 @@
   ],
   "MathlibExt/MajStandardization.lean": [
    "QOU.Mathlib.MajStandardization"
-  ],
-  "MathlibExt/MapGenusNonneg.lean": [
-   "QOU.RiemannSurface.MapGenusNonneg"
   ],
   "MathlibExt/MatrixCoefficientBialgebra.lean": [
    "QOU.Coproduct"
@@ -576,9 +561,6 @@
   "MathlibExt/VandermondeUpdateRatio.lean": [
    "QOU.Mathlib"
   ],
-  "MathlibExt/VoltageLift.lean": [
-   "QOU.RiemannSurface.VoltageLift"
-  ],
   "MathlibExt/VortexLinkTopology.lean": [
    "QOU.FluidDynamics.VortexLink"
   ],
@@ -783,9 +765,6 @@
   ],
   "QOU/Transcendental/MathlibExt/GaussianWindowSumReal.lean": [
    "QOU.MathlibExt"
-  ],
-  "QOU/Transcendental/MathlibExt/GermStabiliserCyclicReal.lean": [
-   "QOU.RiemannSurface.GermStabiliserCyclic"
   ],
   "QOU/Transcendental/MathlibExt/GibbsRatioMonotonicity.lean": [
    "QOU.MathlibExt.GibbsRatioMonotonicity"
