@@ -252,3 +252,36 @@ q = 1, while every corpus value is O(ħ²). So on the corpus's own spectrum the 
 **not** the spin term. Caveat: that block's Δ_ξ^{(q)} carries its own (q − q⁻¹)², and the
 expansion block puts a (1 − q⁻¹)² in front of Δ_ξ, so the two corpus normalisations may
 differ. This is recorded as a mismatch under the stated normalisations, not a refutation.
+
+### Resolved: the corpus Reeb Laplacian **is** the q-walk (Carl 2:37 PM, "keep exploring")
+
+`q-heat-kernel-peter-weyl` defines the Reeb-holonomy Laplacian as
+Δ_ξ^{(q)} = (q − q⁻¹)⁻² Σ_k (q H_k + q⁻¹ H_k⁻¹ − (q + q⁻¹)), with H_k the Jucys–Murphy elements.
+Each summand is the q-walk generator q·S + q⁻¹·S⁻¹ − [2]_q with the step operator S replaced
+by H_k. Lean (`QWalkDoobTransform`):
+
+- `qWalkGen_character`: on the character n ↦ zⁿ the walk generator acts by its symbol
+  q z + q⁻¹ z⁻¹ − [2]_q.
+- `walkSymbol_jm`: at the JM eigenvalue z = q^{2c} the symbol is (q^c − q^{−c})(q^{c+1} − q^{−c−1}),
+  which is exactly the corpus content factor (q − q⁻¹)²[c][c+1].
+
+So, up to the corpus clock (q − q⁻¹)⁻², the corpus Reeb dynamics is the q-walk, with H_k as its
+step. This corrects the "mismatch" above. That check compared the walk's mass with the
+(1 − q⁻¹)² prefactor of the three-term expansion block, which normalises Δ_ξ differently
+(classical L_ξ). The Peter–Weyl block states directly that "the Reeb part of Δ_q enters with
+weight 1" and that the spatial part contributes q⁻²|k|².
+
+How the two readings fit together in the corpus:
+
+- **Horizontal (spatial) direction:** ∂ₜ = q⁻²Δ, i.e. `prop:q-gaussian-solves-q-heat`.
+- **Reeb (fibre) direction:** the q-walk, with weight 1 and clock (q − q⁻¹)⁻². Its Doob mass
+  appears as the content eigenvalues, not as a change of a₀.
+
+Observation, not adopted: the Reeb fibre is a circle (`reeb-charge-circle`,
+`reeb-u1-five-roles`). So the q-walk runs on the same U(1) whose length 2π is the angle factor
+in M(t) = 2π · 2t. Under C-orbit, the photon's U(1) orbit and the q-walk would be the same
+circle.
+
+Open for a₀ (owner's call, card of ~19:30Z: explore both): the per-loop surface ℝ² of
+Clause A is spatial, so the corpus would give it q⁻² (a₀ = q²/(4π)). Clause A at present
+takes q = 1. Nothing wired.

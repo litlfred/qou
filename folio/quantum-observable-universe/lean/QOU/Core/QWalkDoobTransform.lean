@@ -127,4 +127,38 @@ theorem mass_on_corpus_clock (q : F) (hq : q ≠ 0) :
     q⁻¹ ^ 2 * massTerm q = q⁻¹ * (1 - q⁻¹) ^ 2 := by
   rw [massTerm_eq q hq]; field_simp
 
+/-! ## The corpus Reeb-holonomy Laplacian is the q-walk symbol
+
+`information-theory/q-heat-kernel-peter-weyl`: the Reeb-holonomy Laplacian is
+`Δ_ξ^{(q)} = (q − q⁻¹)⁻² Σ_k (q H_k + q⁻¹ H_k⁻¹ − (q + q⁻¹))`, with `H_k` the Jucys–Murphy
+elements. Each summand is the **q-walk generator with the step operator replaced by `H_k`**.
+On a JM weight vector `H_k` acts by `z = q^{2c}`, and the walk symbol there is the corpus
+content factor. -/
+
+/-- The symbol of the q-walk generator: `q z + q⁻¹ z⁻¹ − [2]_q`. -/
+def walkSymbol (q z : F) : F := q * z + q⁻¹ * z⁻¹ - qTwo q
+
+/-- The symbol is the generator on the character `n ↦ zⁿ`. -/
+theorem qWalkGen_character (q z : F) (hz : z ≠ 0) (n : ℤ) :
+    qWalkGen q (fun m => z ^ m) n = walkSymbol q z * z ^ n := by
+  unfold qWalkGen walkSymbol
+  simp only []
+  rw [zpow_add₀ hz, zpow_sub₀ hz, zpow_one]
+  field_simp
+
+/-- **Walk symbol at a JM eigenvalue = corpus content factor.**
+`walkSymbol q (q^{2c}) = (q^c − q^{−c})(q^{c+1} − q^{−c−1})`. -/
+theorem walkSymbol_jm (q : F) (hq : q ≠ 0) (c : ℤ) :
+    walkSymbol q (q ^ (2 * c)) = (q ^ c - q ^ (-c)) * (q ^ (c + 1) - q ^ (-(c + 1))) := by
+  unfold walkSymbol qTwo
+  have e1 : q ^ (2 * c) = q ^ c * q ^ c := by rw [two_mul, zpow_add₀ hq]
+  have e2 : q ^ (c + 1) = q ^ c * q := by rw [zpow_add₀ hq, zpow_one]
+  have e3 : q ^ (-c) = (q ^ c)⁻¹ := zpow_neg q c
+  have e4 : q ^ (-(c + 1)) = (q ^ c)⁻¹ * q⁻¹ := by
+    rw [zpow_neg, e2, mul_inv]
+  have hc : q ^ c ≠ 0 := zpow_ne_zero c hq
+  rw [e1, e2, e3, e4]
+  field_simp
+  ring
+
 end QOU.Core.QWalkDoobTransform
