@@ -1,4 +1,4 @@
-import QOU.MassTheory.BlochRigidity.Instance
+import QOU.Transcendental.MassTheory.BlochRigidity.Instance
 
 /-!
 # Reflection oddness of the Bloch–Wigner function
