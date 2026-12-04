@@ -2062,10 +2062,6 @@
    "field-class": 1,
    "field-tactic": 3
   },
-  "QOU/BraidsAndKnots/MagicShellCouplingKappa.lean": {
-   "field-class": 6,
-   "field-tactic": 4
-  },
   "QOU/BraidsAndKnots/MarkovTraceClassNotUnique.lean": {
    "field-class": 1
   },
@@ -2137,10 +2133,6 @@
   "QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean": {
    "field-class": 1,
    "field-tactic": 52
-  },
-  "QOU/BraidsAndKnots/OneGeneratorHeckeCollapse.lean": {
-   "field-class": 7,
-   "field-tactic": 7
   },
   "QOU/BraidsAndKnots/PhotonWeightsForcedProton.lean": {
    "field-class": 1,
