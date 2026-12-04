@@ -32,7 +32,7 @@ GTM 247, §1.5); the converse that period pairs give cocycles on
 (Lewis–Zagier, Ann. Math. 2001). No analysis, no reals: this file sits in MathlibExt.
 -/
 
-namespace QOU.Infra.BraidModular
+namespace BraidModular
 
 open Matrix MatrixGroups ModularGroup
 
@@ -216,4 +216,4 @@ theorem U_sq_eq (s t : G) : (t * s) * (t * s) = (t * s * t) * s := by
 
 end Cocycle
 
-end QOU.Infra.BraidModular
+end BraidModular
