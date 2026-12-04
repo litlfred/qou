@@ -57,7 +57,7 @@ This is a scope-(b) exclusion inside Rule S, with positivity of the trace as the
 * `tauE_ge_tauJ`, `shared_trace_needs_negative_sign_block`: the inequality and the joint
   exclusion (ordered field, `1 ≤ q`).
 
-No measured value enters any statement.
+No measured value enters any statement. Verified lean-direct (`scripts/lean-verify.sh`, `-DautoImplicit=false`): exit 0, sorry-free; `#print axioms` = propext, Classical.choice, Quot.sound.
 
 ## 4. What this means for the missing rule
 
