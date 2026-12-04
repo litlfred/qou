@@ -241,48 +241,52 @@ end HopfMesonAlgebra
 
 section HopfMesonField
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
-/-- Over a field with `1 + h² ≠ 0`, `𝔐_-` is `(1 + h²)` times the conjugate two-strand photon
-`γ(-h/(1 + h²), 0, 0)`. -/
-theorem hopfMesonNeg_eq_scaled_photon (q : K) (σ₀ : A) (σ₁ : Aˣ)
-    (h1 : 1 + stepTwo q q⁻¹ ^ 2 ≠ 0) :
-    hopfMesonNeg q q⁻¹ σ₀ =
-      (1 + stepTwo q q⁻¹ ^ 2) •
-        twoStrandPhoton σ₀ σ₁ (-stepTwo q q⁻¹ / (1 + stepTwo q q⁻¹ ^ 2)) := by
+/-- With `1 + h²` a unit (`h = stepTwo q qinv`), `𝔐_-` is `(1 + h²)` times the conjugate
+two-strand photon `γ(-h/(1 + h²), 0, 0)`, where `/` is `Ring.inverse`. -/
+theorem hopfMesonNeg_eq_scaled_photon (q qinv : K) (σ₀ : A) (σ₁ : Aˣ)
+    (h1 : IsUnit (1 + stepTwo q qinv ^ 2)) :
+    hopfMesonNeg q qinv σ₀ =
+      (1 + stepTwo q qinv ^ 2) •
+        twoStrandPhoton σ₀ σ₁ (-stepTwo q qinv * Ring.inverse (1 + stepTwo q qinv ^ 2)) := by
   rw [twoStrandPhoton_eq, hopfMesonNeg, smul_add, smul_smul]
-  have hcancel : (1 + stepTwo q q⁻¹ ^ 2) * (-stepTwo q q⁻¹ / (1 + stepTwo q q⁻¹ ^ 2)) =
-      -stepTwo q q⁻¹ := mul_div_cancel₀ (-stepTwo q q⁻¹) h1
+  have hI := Ring.mul_inverse_cancel _ h1
+  have hcancel : (1 + stepTwo q qinv ^ 2) *
+      (-stepTwo q qinv * Ring.inverse (1 + stepTwo q qinv ^ 2)) = -stepTwo q qinv := by
+    linear_combination (-stepTwo q qinv) * hI
   rw [hcancel, neg_smul, sub_eq_add_neg]
 
 /-- Exact two-photon neutral-channel identity: the non-bare conjugate pair
 `γ(h, 0, 0)` and `γ(-h/(1 + h²), 0, 0)` multiplies to `(1 + h²)⁻¹·1` and hence scales to
 the neutral Hopf meson superposition `𝔐_+ + 𝔐_- = (2 + h²)·1`. -/
-theorem twoStrandPhoton_conjugate_pair_mul (q : K) (σ₀ : A) (σ₁ : Aˣ)
-    (hσ₀ : σ₀ * σ₀ = stepTwo q q⁻¹ • σ₀ + 1)
-    (h1 : 1 + stepTwo q q⁻¹ ^ 2 ≠ 0) :
-    twoStrandPhoton σ₀ σ₁ (stepTwo q q⁻¹) *
-        twoStrandPhoton σ₀ σ₁ (-stepTwo q q⁻¹ / (1 + stepTwo q q⁻¹ ^ 2)) =
-      (1 + stepTwo q q⁻¹ ^ 2)⁻¹ • (1 : A) := by
-  rw [twoStrandPhoton_mul q q⁻¹ σ₀ σ₁ hσ₀]
-  generalize stepTwo q q⁻¹ = h at h1 ⊢
-  have hc1 : 1 + h * (-h / (1 + h ^ 2)) = (1 + h ^ 2)⁻¹ := by
-    field_simp [h1]; ring
-  have hc0 : h + -h / (1 + h ^ 2) + h * h * (-h / (1 + h ^ 2)) = 0 := by
-    field_simp [h1]; ring
+theorem twoStrandPhoton_conjugate_pair_mul (q qinv : K) (σ₀ : A) (σ₁ : Aˣ)
+    (hσ₀ : σ₀ * σ₀ = stepTwo q qinv • σ₀ + 1)
+    (h1 : IsUnit (1 + stepTwo q qinv ^ 2)) :
+    twoStrandPhoton σ₀ σ₁ (stepTwo q qinv) *
+        twoStrandPhoton σ₀ σ₁ (-stepTwo q qinv * Ring.inverse (1 + stepTwo q qinv ^ 2)) =
+      Ring.inverse (1 + stepTwo q qinv ^ 2) • (1 : A) := by
+  rw [twoStrandPhoton_mul q qinv σ₀ σ₁ hσ₀]
+  generalize stepTwo q qinv = h at h1 ⊢
+  have hI := Ring.mul_inverse_cancel _ h1
+  have hc1 : 1 + h * (-h * Ring.inverse (1 + h ^ 2)) = Ring.inverse (1 + h ^ 2) := by
+    linear_combination (-1 : K) * hI
+  have hc0 : h + -h * Ring.inverse (1 + h ^ 2) + h * h * (-h * Ring.inverse (1 + h ^ 2)) = 0 := by
+    linear_combination (-h) * hI
   rw [hc1, hc0, zero_smul, add_zero]
 
-theorem hopfMeson_neutral_eq_two_photon (q : K) (σ₀ : A) (σ₁ : Aˣ)
-    (hσ₀ : σ₀ * σ₀ = stepTwo q q⁻¹ • σ₀ + 1)
-    (h1 : 1 + stepTwo q q⁻¹ ^ 2 ≠ 0) :
-    ((2 + stepTwo q q⁻¹ ^ 2) * (1 + stepTwo q q⁻¹ ^ 2)) •
-        (twoStrandPhoton σ₀ σ₁ (stepTwo q q⁻¹) *
-          twoStrandPhoton σ₀ σ₁ (-stepTwo q q⁻¹ / (1 + stepTwo q q⁻¹ ^ 2))) =
-      hopfMesonPos q q⁻¹ σ₀ + hopfMesonNeg q q⁻¹ σ₀ := by
-  rw [twoStrandPhoton_conjugate_pair_mul q σ₀ σ₁ hσ₀ h1, hopfMeson_neutral_sum, smul_smul]
-  have hmul : (2 + stepTwo q q⁻¹ ^ 2) * (1 + stepTwo q q⁻¹ ^ 2) *
-      (1 + stepTwo q q⁻¹ ^ 2)⁻¹ = 2 + stepTwo q q⁻¹ ^ 2 :=
-    mul_inv_cancel_right₀ h1 (2 + stepTwo q q⁻¹ ^ 2)
+theorem hopfMeson_neutral_eq_two_photon (q qinv : K) (σ₀ : A) (σ₁ : Aˣ)
+    (hσ₀ : σ₀ * σ₀ = stepTwo q qinv • σ₀ + 1)
+    (h1 : IsUnit (1 + stepTwo q qinv ^ 2)) :
+    ((2 + stepTwo q qinv ^ 2) * (1 + stepTwo q qinv ^ 2)) •
+        (twoStrandPhoton σ₀ σ₁ (stepTwo q qinv) *
+          twoStrandPhoton σ₀ σ₁ (-stepTwo q qinv * Ring.inverse (1 + stepTwo q qinv ^ 2))) =
+      hopfMesonPos q qinv σ₀ + hopfMesonNeg q qinv σ₀ := by
+  rw [twoStrandPhoton_conjugate_pair_mul q qinv σ₀ σ₁ hσ₀ h1, hopfMeson_neutral_sum, smul_smul]
+  have hI := Ring.mul_inverse_cancel _ h1
+  have hmul : (2 + stepTwo q qinv ^ 2) * (1 + stepTwo q qinv ^ 2) *
+      Ring.inverse (1 + stepTwo q qinv ^ 2) = 2 + stepTwo q qinv ^ 2 := by
+    linear_combination (2 + stepTwo q qinv ^ 2) * hI
   rw [hmul]
 
 end HopfMesonField
@@ -983,16 +987,16 @@ theorem electron_positron_eq_two_photon_all_blocks
     simp only [stepTwo, smul_eq_mul]; field_simp [hq0]; ring
   have hqi_quad : (-q⁻¹) * (-q⁻¹) = stepTwo q q⁻¹ • (-q⁻¹) + 1 := by
     simp only [stepTwo, smul_eq_mul]; field_simp [hq0]; ring
+  have h1u : IsUnit (1 + stepTwo q q⁻¹ ^ 2) := isUnit_iff_ne_zero.mpr h1
+  have kmat := twoStrandPhoton_conjugate_pair_mul q q⁻¹ _ uS1
+    (QOU.MassTheory.ElectronNotTwoPhoton.hecke_S0 q hq0) h1u
+  have ktriv := twoStrandPhoton_conjugate_pair_mul q q⁻¹ q (1 : Kˣ) hq_quad h1u
+  have ksgn := twoStrandPhoton_conjugate_pair_mul q q⁻¹ (-q⁻¹) (1 : Kˣ) hqi_quad h1u
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at kmat ktriv ksgn
   refine ⟨hstd_ep, ?_, ?_, ?_⟩
-  · rw [hp_mat, hp_mat, twoStrandPhoton_conjugate_pair_mul q _ uS1
-      (QOU.MassTheory.ElectronNotTwoPhoton.hecke_S0 q hq0) h1, smul_smul,
-      mul_inv_cancel₀ h1, one_smul]
-  · rw [htriv_ep, hp_triv, hp_triv,
-      twoStrandPhoton_conjugate_pair_mul q q (1 : Kˣ) hq_quad h1,
-      smul_eq_mul, mul_one, mul_inv_cancel₀ h1]
-  · rw [hsgn_ep, hp_sgn, hp_sgn,
-      twoStrandPhoton_conjugate_pair_mul q (-q⁻¹) (1 : Kˣ) hqi_quad h1,
-      smul_eq_mul, mul_one, mul_inv_cancel₀ h1]
+  · rw [hp_mat, hp_mat, kmat, smul_smul, mul_inv_cancel₀ h1, one_smul]
+  · rw [htriv_ep, hp_triv, hp_triv, ktriv, smul_eq_mul, mul_one, mul_inv_cancel₀ h1]
+  · rw [hsgn_ep, hp_sgn, hp_sgn, ksgn, smul_eq_mul, mul_one, mul_inv_cancel₀ h1]
 
 /-- Markov-stabilised positive Hopf meson `σ₀²σ₁ = σ₀·Δ₃·σ₀⁻¹` is conjugate to `Δ₃` on `(2,1)`
 and sits on the zero-character boundary at `h3MarkovWeight q` for every `q > 0`. -/
@@ -1095,9 +1099,12 @@ theorem gamma_gamma_endpoint_selection
       positron_onZeroBoundary_markov hq_pos,
       hopfStabilisedPos_onZeroBoundary_markov hq_pos,
       hopfStabilisedNeg_strictlyInterior_markov hq1⟩,
-    hopfMeson_neutral_eq_two_photon q (s0 q)
-      ⟨s1 q, s1inv q, s1_mul_s1inv (isUnit_iff_ne_zero.mpr hq_pos.ne'), s1inv_mul_s1 hq_pos.ne'⟩
-      (by simpa only [hq, Ring.inverse_eq_inv'] using s0_quad (isUnit_iff_ne_zero.mpr hq_pos.ne')) h1_ne⟩
+    by
+      have k := hopfMeson_neutral_eq_two_photon q q⁻¹ (s0 q)
+        ⟨s1 q, s1inv q, s1_mul_s1inv (isUnit_iff_ne_zero.mpr hq_pos.ne'), s1inv_mul_s1 hq_pos.ne'⟩
+        (by simpa only [hq, Ring.inverse_eq_inv'] using s0_quad (isUnit_iff_ne_zero.mpr hq_pos.ne'))
+        (isUnit_iff_ne_zero.mpr h1_ne)
+      simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using k⟩
 
 end TwistLeptonHopf
 
