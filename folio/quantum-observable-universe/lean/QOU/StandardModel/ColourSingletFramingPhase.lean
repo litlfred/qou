@@ -525,4 +525,120 @@ theorem twist_eq_id_of_iso_unit {C : Type*} [Category C] [MonoidalCategory C]
     _ = i.hom ≫ i.inv := by rw [← Category.assoc, hnat]
     _ = 𝟙 X := i.hom_inv_id
 
+/-! ## 7. `Λ³W` is a boson exactly in the `SU(3)` normalisation
+
+`Λ³W` is invertible at level 3 (quantum dimension `1`); in the `gl₃`-type
+normalisation it is the determinant, not `𝟙`. Making it `≅ 𝟙` is a
+condensation (de-equivariantisation), which needs `Λ³W` to be a **boson**:
+twist `1` and self-braiding `1`. The twist is the singlet equation of §2. The
+self-braiding is the block braid of three strands over three,
+`β = σ'₃σ'₂σ'₁ σ'₄σ'₃σ'₂ σ'₅σ'₄σ'₃` (nine crossings), on the `Λ³W ⊗ Λ³W` line
+of `S^{(2,2,2)}`, times `κ⁹`. That line is spanned by `detSqVec`, the common
+`−q⁻¹`-eigenvector of `σ'₁, σ'₂, σ'₄, σ'₅`, and `β` acts on it by `q³`
+(`blockBraid_detSq`). So `c_{Λ³W,Λ³W} = κ⁹ q³`.
+
+Consequence (`boson_iff`): `Λ³W` is a boson iff `κ⁹ = q⁻³` and `κ⁶t³ = q⁶`,
+which implies the `SU(3)` normalisation of §4 and fixes the sign that
+`κ¹⁸ = q⁻⁶` leaves open (`κ⁹ = −q⁻³` would make `Λ³W` a fermion, which cannot be
+condensed). So the named hypothesis `Λ³W ≅ 𝟙` reduces to: the level-3 strand,
+plus condensing its bosonic determinant. -/
+
+/-- The `Λ³W ⊗ Λ³W` line in `S^{(2,2,2)}` (scaled by `q⁴ + q² + 1`). -/
+def detSqVec (q : K) : Fin 5 → K := ![-q^3 - q, q^2, q^2, -q^3 - q, q^4 + q^2 + 1]
+def detSqStep1 (q : K) : Fin 5 → K := ![-q^4 + q^2, -q, -q, q^2 + 1, q^5]
+def detSqStep2 (q : K) : Fin 5 → K := ![q^3 - q, -q^4, 1, q^5 + q^3, -q^4]
+def detSqStep3 (q : K) : Fin 5 → K := ![-q^4 - q^2, q^3, q^5 + q^3 + q, -q^4 - q^2, q^3]
+def detSqStep4 (q : K) : Fin 5 → K := ![q^3 + q, -q^2, q^6, -q^5 + q^3, -q^2]
+def detSqStep5 (q : K) : Fin 5 → K := ![q^6 + q^4, q, -q^5, q^4 - q^2, -q^5]
+def detSqStep6 (q : K) : Fin 5 → K := ![-q^5 - q^3, q^6 + q^4 + q^2, q^4, -q^5 - q^3, q^4]
+def detSqStep7 (q : K) : Fin 5 → K := ![-q^6 + q^4, q^7, -q^3, q^4 + q^2, -q^3]
+def detSqStep8 (q : K) : Fin 5 → K := ![q^5 - q^3, -q^6, -q^6, q^7 + q^5, q^2]
+def detSqStep9 (q : K) : Fin 5 → K := ![-q^6 - q^4, q^5, q^5, -q^6 - q^4, q^7 + q^5 + q^3]
+
+section DetSq
+variable (q : K) (hq : q ≠ 0)
+include hq
+
+set_option maxHeartbeats 1000000 in
+theorem detSq_step1 : sc2 q *ᵥ detSqVec q = detSqStep1 q := by
+  ext i; fin_cases i <;>
+    simp [sc2, detSqVec, detSqStep1, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem detSq_step2 : sc3 q *ᵥ detSqStep1 q = detSqStep2 q := by
+  ext i; fin_cases i <;>
+    simp [sc3, detSqStep1, detSqStep2, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem detSq_step3 : sc4 q *ᵥ detSqStep2 q = detSqStep3 q := by
+  ext i; fin_cases i <;>
+    simp [sc4, detSqStep2, detSqStep3, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem detSq_step4 : sc1 q *ᵥ detSqStep3 q = detSqStep4 q := by
+  ext i; fin_cases i <;>
+    simp [sc1, detSqStep3, detSqStep4, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem detSq_step5 : sc2 q *ᵥ detSqStep4 q = detSqStep5 q := by
+  ext i; fin_cases i <;>
+    simp [sc2, detSqStep4, detSqStep5, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem detSq_step6 : sc3 q *ᵥ detSqStep5 q = detSqStep6 q := by
+  ext i; fin_cases i <;>
+    simp [sc3, detSqStep5, detSqStep6, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem detSq_step7 : sc0 q *ᵥ detSqStep6 q = detSqStep7 q := by
+  ext i; fin_cases i <;>
+    simp [sc0, detSqStep6, detSqStep7, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem detSq_step8 : sc1 q *ᵥ detSqStep7 q = detSqStep8 q := by
+  ext i; fin_cases i <;>
+    simp [sc1, detSqStep7, detSqStep8, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+
+set_option maxHeartbeats 1000000 in
+theorem detSq_step9 : sc2 q *ᵥ detSqStep8 q = detSqStep9 q := by
+  ext i; fin_cases i <;>
+    simp [sc2, detSqStep8, detSqStep9, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+
+/-- `detSqVec` is a common `−q⁻¹`-eigenvector of `σ'₁, σ'₂, σ'₄, σ'₅`, so it spans
+    the `(1³) ⊗ (1³)` line (`Λ³W ⊗ Λ³W`) in `S^{(2,2,2)}`. -/
+theorem detSq_antisym :
+    sc0 q *ᵥ detSqVec q = (-q⁻¹) • detSqVec q ∧ sc1 q *ᵥ detSqVec q = (-q⁻¹) • detSqVec q ∧
+    sc3 q *ᵥ detSqVec q = (-q⁻¹) • detSqVec q ∧ sc4 q *ᵥ detSqVec q = (-q⁻¹) • detSqVec q := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> ext i <;> fin_cases i <;>
+    simp [sc0, sc1, sc3, sc4, detSqVec, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;>
+    field_simp <;> ring
+
+/-- **The block braid acts on `Λ³W ⊗ Λ³W` by `q³`.** -/
+theorem blockBraid_detSq :
+    (sc2 q * sc1 q * sc0 q * sc3 q * sc2 q * sc1 q * sc4 q * sc3 q * sc2 q) *ᵥ detSqVec q =
+      q ^ 3 • detSqVec q := by
+  simp only [← Matrix.mulVec_mulVec]
+  rw [detSq_step1 q hq, detSq_step2 q hq, detSq_step3 q hq, detSq_step4 q hq,
+    detSq_step5 q hq, detSq_step6 q hq, detSq_step7 q hq, detSq_step8 q hq, detSq_step9 q hq]
+  ext i; fin_cases i <;> simp [detSqStep9, detSqVec] <;> ring
+
+end DetSq
+
+/-- **`Λ³W` is a boson iff the normalisation is `SU(3)`'s.** Twist `κ⁶t³q⁻⁶ = 1`
+    and self-braiding `κ⁹q³ = 1` imply `κ¹⁸ = q⁻⁶` and `t⁹ = q²⁴`; the `SU(3)`
+    values `κ = s⁻¹`, `t = s⁸`, `q = s³` satisfy both boson equations. -/
+theorem boson_iff (q κ t : K) (hq : q ≠ 0) (hκ : κ ≠ 0)
+    (htw : κ ^ 6 * t ^ 3 * (q ^ 6)⁻¹ = 1) (hbr : κ ^ 9 * q ^ 3 = 1) :
+    κ ^ 18 = (q ^ 6)⁻¹ ∧ t ^ 9 = q ^ 24 := by
+  have hJM6 : κ ^ 30 * t ^ 6 * (q ^ 6)⁻¹ = 1 := by
+    have : κ ^ 30 * t ^ 6 * (q ^ 6)⁻¹ =
+        (κ ^ 6 * t ^ 3 * (q ^ 6)⁻¹) ^ 2 * (κ ^ 9 * q ^ 3) ^ 2 := by
+      field_simp
+    rw [this, htw, hbr]; ring
+  exact singlet_pair_forces_su3_normalisation q κ t hq hκ htw hJM6
+
+theorem su3_is_boson (s : K) (hs : s ≠ 0) :
+    (s⁻¹) ^ 6 * (s ^ 8) ^ 3 * ((s ^ 3) ^ 6)⁻¹ = 1 ∧ (s⁻¹) ^ 9 * (s ^ 3) ^ 3 = 1 := by
+  constructor <;> field_simp
+
 end QOU.StandardModel.ColourSingletFraming
