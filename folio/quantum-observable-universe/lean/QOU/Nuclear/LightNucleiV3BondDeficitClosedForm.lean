@@ -459,7 +459,11 @@ theorem v3_bond_deficit_closed_form_field {F : Type*} [Field F] (q : F)
     linear_combination hc2
   have hd1 : 4 + h ^ 2 - 3 * (h ^ 2) ^ 2 - (h ^ 2) ^ 3 ≠ 0 := by
     intro h0; apply hden; linear_combination h0
-  have hmain := QOU.Nuclear.DeuteronBondDrop.one_sub_ratio (h ^ 2) t₁ t₄ h4h hd1 ht1 ht4
+  have hmain := QOU.Nuclear.DeuteronBondDrop.one_sub_ratio (h ^ 2) t₁ t₄
+    (isUnit_iff_ne_zero.mpr h4h) (isUnit_iff_ne_zero.mpr hd1)
+    (by rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]; exact ht1)
+    (by rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]; exact ht4)
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hmain
   have hnum_pow : (h ^ 2) ^ 2 * (1 + h ^ 2) * (3 + h ^ 2) = h ^ 4 * (1 + h ^ 2) * (3 + h ^ 2) := by
     ring
   have hden_pow : 4 + h ^ 2 - 3 * (h ^ 2) ^ 2 - (h ^ 2) ^ 3 = 4 + h ^ 2 - 3 * h ^ 4 - h ^ 6 := by

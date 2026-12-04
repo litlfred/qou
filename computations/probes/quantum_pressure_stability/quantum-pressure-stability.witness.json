@@ -1,0 +1,100 @@
+{
+  "S1": {
+    "ratio_shift_under_tau_scaling": "0",
+    "absolute_level_factor": "1/lam",
+    "E1_over_We_with_tauW=1/(2q^2)": "-alpha**2/2",
+    "scale_s_at_minimum": "2*n**2*tau/kappa",
+    "scale_factor_under_tau_scaling": "lam"
+  },
+  "S2": {
+    "Q_bulk": "-(q - 1)**2/q",
+    "Q_bulk_equals_-q*hbar_q^2": true,
+    "Q_boundary_V0": "-q + 1 - 1/q",
+    "bulk_force_Q4-Q3": "0",
+    "boundary_force_Q1-Q0": "1",
+    "Q_bulk_at_q1": "0",
+    "Q_V0_at_q1": "-1",
+    "Q_bulk_at_q0": "-0.0108968667071223",
+    "series_Q_bulk_about_q1": "(q - 1)**3 - (q - 1)**2",
+    "kappa_scaling_force_factor": "k"
+  },
+  "S3": {
+    "Qup_markov_q=1": {
+      "1": {
+        "(1, 0)": "1"
+      },
+      "2": {
+        "(2, 0)": "1",
+        "(1, 1)": "0"
+      },
+      "3": {
+        "(3, 0)": "1",
+        "(2, 1)": "1"
+      },
+      "4": {
+        "(4, 0)": "1",
+        "(3, 1)": "1",
+        "(2, 2)": "0"
+      },
+      "5": {
+        "(5, 0)": "1",
+        "(4, 1)": "1",
+        "(3, 2)": "1"
+      },
+      "6": {
+        "(6, 0)": "1",
+        "(5, 1)": "1",
+        "(4, 2)": "1",
+        "(3, 3)": "0"
+      },
+      "7": {
+        "(7, 0)": "1",
+        "(6, 1)": "1",
+        "(5, 2)": "1",
+        "(4, 3)": "1"
+      },
+      "8": {
+        "(8, 0)": "1",
+        "(7, 1)": "1",
+        "(6, 2)": "1",
+        "(5, 3)": "1",
+        "(4, 4)": "0"
+      }
+    },
+    "identical_at_q=1,2,q0": true
+  },
+  "S5": {
+    "a_kin_MeV": "8.02505340083",
+    "n_isobar_rows": 2540,
+    "n_qbeta": 1009,
+    "scan": {
+      "0": {
+        "missing_curvature_MeV": "8.30069",
+        "qbeta_median_rel": "1.75867"
+      },
+      "0.5": {
+        "missing_curvature_MeV": "4.28816",
+        "qbeta_median_rel": "1.16734"
+      },
+      "1": {
+        "missing_curvature_MeV": "0.275633",
+        "qbeta_median_rel": "0.704948"
+      },
+      "1.5": {
+        "missing_curvature_MeV": "-3.73689",
+        "qbeta_median_rel": "0.440004"
+      },
+      "2": {
+        "missing_curvature_MeV": "-7.74942",
+        "qbeta_median_rel": "0.822937"
+      }
+    },
+    "total_binding_affected": "no: a_kin(N-Z)^2/A is not in production; probe-only term"
+  },
+  "S6": {
+    "computations/mass_table_comprehensive.py": [],
+    "computations/scorecard_epistemic_status.py": []
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "S2/S3 evaluate at the proton-pinned q0; S5 reads the proton-pinned production mass table"
+}

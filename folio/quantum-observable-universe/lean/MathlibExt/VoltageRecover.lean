@@ -1,7 +1,7 @@
 import MathlibExt.VoltageLift
 
 /-!
-# `QOU.RiemannSurface.VoltageRecover` — every free action on a map is a voltage lift
+# `VoltageGraph.Recover` — every free action on a map is a voltage lift
 
 Thread "Close the Bring surface gaps" (2026-12-03), bean `qou-gu23`, step (i) of the
 several-orbit plan in `docs/audits/2026-12-03-bring-gaps-status.md`.
@@ -29,9 +29,9 @@ Ref: J. L. Gross and T. W. Tucker, *Topological Graph Theory* (Wiley, 1987), §2
 
 set_option autoImplicit false
 
-namespace QOU.RiemannSurface.VoltageRecover
+namespace VoltageGraph.Recover
 
-open MulAction Equiv QOU.RiemannSurface.CombinatorialMapQuotient QOU.RiemannSurface.VoltageLift
+open MulAction Equiv CombinatorialMapQuotient VoltageLift
 
 variable {G D : Type*} [Group G] [MulAction G D]
 
@@ -134,4 +134,4 @@ theorem voltage_involution (hfree : IsFree G D) {α : Perm D} (hα : Equivariant
   rw [coord_sec hfree, mk_sec, one_mul] at e2
   exact eq_inv_of_mul_eq_one_right e2.symm
 
-end QOU.RiemannSurface.VoltageRecover
+end VoltageGraph.Recover

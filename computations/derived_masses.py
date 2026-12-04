@@ -379,10 +379,16 @@ def e_0_full_mev() -> mp.mpf:
     `e_0_full_li2q_mev`) gives a numerically close value — the two
     candidates differ at higher correction orders, and the
     categorical resolution awaits the conjecture above.
+
+    **Owner ruling 2026-12-04 (U-1 on the braid class).** The scale is now m_e/f with
+    f = q²(q²−1)/(q⁴+1) the rewrite share of the electron's class mass, tower-summed:
+    E_0^{full}/u, u = q(q+1)/(q⁴+1) (Lean `QOU.Observations.E0BraidClassUnit`). The
+    E_0 form above is the u → 1 truncation, kept as the backup (`qbeta_e0.tower_summed`).
     """
     q0 = _q_0()
     hbar_q = (q0 - 1) / q0
-    return e_0_n0_mev() / (1 - hbar_q ** 2)
+    u = q0 * (q0 + 1) / (q0 ** 4 + 1)
+    return e_0_n0_mev() / (1 - hbar_q ** 2) / u
 
 
 @lru_cache(maxsize=None)

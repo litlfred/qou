@@ -1,0 +1,114 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-1001.0586v3",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "d04fd8d4f8c696aecc3a6e608c4f91bab6fc1cff48c36ff03a5ce843b1af4f02",
+    "file": "arxiv-1001.0586v3.pdf"
+  },
+  "provenance": {
+    "title": "Dense Crystalline Dimer Packings of Regular Tetrahedra Elizabeth R. Chen ∗",
+    "authors": "Department of Mathematics, University of Michigan, Ann Arbor Michigan 48109, USA",
+    "arxiv": {
+      "id": "1001.0586",
+      "version": "3",
+      "primary_class": "cond-mat.stat-mech",
+      "stamp_date": "25 Jul 2010"
+    },
+    "doi": null
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index plus short statement excerpts for the results this folio formalises in Lean; no full text, no proofs. Read the source via the reference's URL.",
+  "summary": {
+    "candidates": 5,
+    "by_kind": {
+      "lemma": 4,
+      "remark": 2,
+      "theorem": 1
+    },
+    "formalization_candidates": 5
+  },
+  "candidates": [
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "1",
+      "name": null,
+      "statement": "The space group of a double dimer conﬁguration acts transitively on the dimers.",
+      "section_file": null,
+      "section_title": "B Three-parameter family",
+      "pages": "3-5",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "2",
+      "name": null,
+      "statement": "Given the nine linear incidence conditions",
+      "section_file": null,
+      "section_title": "B Three-parameter family",
+      "pages": "3-5",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "3",
+      "name": null,
+      "statement": "Consider the restricted parameter space",
+      "section_file": null,
+      "section_title": "C Restricted parameter space",
+      "pages": "5-7",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "lemma",
+      "source_kind": "lemma",
+      "number": "4",
+      "name": null,
+      "statement": "The collectionP′′ contains exactly two maximal density packings with density",
+      "section_file": null,
+      "section_title": "C Restricted parameter space",
+      "pages": "5-7",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "1",
+      "name": null,
+      "statement": "There exists a double dimer packing of tetrahedra with packing density 4000",
+      "section_file": null,
+      "section_title": "D A dense double dimer packing",
+      "pages": "7-7",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short excerpt identifying a result this folio formalises; read the source for the full statement"
+    }
+  ]
+}

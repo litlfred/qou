@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "beck-kunze2025",
+  "library": {
+    "docId": "arxiv-2505.22900v2",
+    "dir": "library/arxiv-2505.22900v2",
+    "stage": "candidates"
+  },
+  "type": "article",
+  "title": "A closer look at Chapoton's $q$-Ehrhart polynomials",
+  "author": [
+    {
+      "family": "Beck",
+      "given": "Matthias"
+    },
+    {
+      "family": "Kunze",
+      "given": "Thomas"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2505.22900",
+  "note": "arXiv:2505.22900. Ingested at library/arxiv-2505.22900v2/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Preprint; the ingested copy is v2 (stamped 3 May 2026). Thm 2: cha^λ_P(q,x) = Σ_v ρ^λ_v(q) ((q−1)x+1)^{λ(v)} (Brion vertex cones); Thm 3: poles at n-th roots of unity, n = |λ(primitive edge direction)|; Thm 9/12: rational polytopes (q-quasipolynomials) and reciprocity."
+}

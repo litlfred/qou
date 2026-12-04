@@ -2,7 +2,7 @@ import MathlibExt.VoltageGood
 import Mathlib.Data.ZMod.QuotientGroup
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` — counting the cycles of a voltage lift
+# `VoltageGraph` — counting the cycles of a voltage lift
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, stage 3b of the hypermap port.
 
@@ -21,10 +21,10 @@ No `sorry`, no axiom, no `native_decide`.
 
 set_option autoImplicit false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift Function
-open QOU.MathlibExt.HypermapEuler (numCycles)
+open Equiv VoltageLift Function
+open Hypermap (numCycles)
 
 section Cyc
 
@@ -182,4 +182,4 @@ theorem numCycles_liftPerm [Fintype G] (p : Perm E) (ν : E → G) :
 
 end Lift
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

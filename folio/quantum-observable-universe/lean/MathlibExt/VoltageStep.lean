@@ -1,7 +1,7 @@
 import MathlibExt.VoltageGood
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` — the peeled system
+# `VoltageGraph` — the peeled system
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, step (iii) stage 2e.
 
@@ -19,10 +19,10 @@ No `sorry`, no axiom, no `native_decide`.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.MathlibExt.HypermapEuler (compRel compRel_of_mem rs rt rr)
+open Equiv VoltageLift CombinatorialMapQuotient
+open Hypermap (compRel compRel_of_mem rs rt rr)
 
 /-! ## 1. Cycles away from the swapped darts -/
 
@@ -348,4 +348,4 @@ theorem good_far (ha : s.τ a ≠ a) {e₀ : E} (hfar : ¬ s.comp e₀ a) {L : L
 
 end Sys
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

@@ -1,0 +1,350 @@
+# Mass tower unknowns ledger (2026-12-04)
+
+Thread "Narrow the mass tower's unknowns". This ledger lists every open input,
+choice or hypothesis that the mass tower depends on, with a ratchet count. The
+count may only go down: a row leaves the ledger when it is derived, proved or
+ruled by the owner, and the row's closing reference is kept below.
+
+Scope split with the thread "Close and group the N1–N29 items": this ledger owns
+the mass-tower rows of the named-choice register (N13, N16–N25). That thread owns
+N1–N12, N15, N26–N29 and the layout of `intro-named-choices.md`.
+
+No empirical value enters any argument below. Where a row is a calibration, it is
+labelled as one.
+
+## Ratchet
+
+| Date | Open unknowns | Change |
+|---|---|---|
+| 2026-12-04 (start) | 21 | baseline: 10 rows of table A + 11 rows of table B (the q₀ calibration is not counted) |
+| 2026-12-04 15:52Z | 18 | owner card "Apply all three": N16 derived, N19 derived, N21 merged into U-1; N17 reworded, no count change |
+
+## A. Named choices of the mass tower
+
+Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
+`mass-theory/mtower-assumed-principles.md` (items 1–11),
+`mass-theory/mass-tower-colour-fidelity.md`.
+
+| Row | Content | Status now | Proposal | Rests on |
+|---|---|---|---|---|
+| N13 | Mass channel read on the closed-diagram layer (categorical trace) | choice | keep | — |
+| N16 | One-row colour tower: level k weighted by w_k = τ(P_k), levels summed | **closed: derived** (owner card 2026-12-04) | — (§1) | N13, rank two, def:mass-tower-su-q2-valued |
+| N17 | Slot-level additivity (source of the log in f) | choice, reworded 2026-12-04 | keep (§2) | — |
+| N18 | Piece-locality | choice | keep; it is mass extensivity on # (§2) | — |
+| N19 | Cluster decomposition | **closed: derived** from N18 (owner card 2026-12-04) | — (§2) | N18 |
+| N20 | Positivity of the slot product (exclusion) | choice | keep | — |
+| N21 | Binding unit Q_β(n) | **closed: merged** into U-1 (owner card 2026-12-04); scored row now in U = m_e/f/(1−ħ_q²) = 4.5450 MeV at q₀ (qbeta_e0.canonical, PR #11327) | — (§3) | U-1 |
+| N23 | Fixed presentations | choice | keep; research path: conjugation-invariant chart (§4) | — |
+| N24 | Vacuum form (sign of the subtraction) | choice, one bit | keep; group with N25 (§4) | N18 |
+| N25 | Orientation x_k = 1/R̂_k | choice | keep; group with N24 (§4) | — |
+
+## B. Other open inputs the mass tower depends on
+
+| Id | Unknown | State | Owner thread |
+|---|---|---|---|
+| U-1 | Energy unit | **ruled** m_e/f (Carl's tap, 2026-12-04 15:44Z); open: whether u = q(q+1)/(q⁴+1) is kept or truncated to 1 | Explore where electron mass comes from |
+| C-q0 | q₀ (proton pin) | calibration, separate class | — |
+| U-ud | μ_u, μ_d in the convention-D pair mass | open inputs | Close the n–p splitting and beta-decay gaps |
+| U-mes | Meson/electron mass coincidence (bean qou-wp3y) | open, core-definition class (§5) | this thread |
+| U-H | Higgs knot 4₁ vs T(2,8) | ruled open (owner, 2026-12-04) | Derive electroweak hypercharge and Higgs |
+| U-gen | Generation count via `EquivariantGenerationBridge` (no instance) | named hypothesis | Derive generations, chirality and mixing |
+| U-chi | Chirality bit; hypercharge sign bit (qou-h0zz) | open bits | generations / electroweak |
+| U-mb | Many-body coupler (binding-ratio no-go, #10573) | open | this thread |
+| U-Pf | Bar covariance P_f and the log-det radial form (conj:mtower-verma-origin) | conjecture | this thread |
+| U-rb | Ribbon bond lemma at colour k ≥ 2 | open | this thread |
+| U-qJ | Nucleon colour recurrences: little q-Jacobi or q-Bessel | open | this thread |
+| U-bond | γγ bond selection (N11) | choice, owned by the register thread | Close and group the N1–N29 items |
+
+Closed today and kept here for the record: lepton words e = Hopf, μ = T(2,4),
+τ = T(2,6) (owner tap); Coulomb cell radius c = q₀² (owner tap).
+
+## 1. N16 is derived given N13
+
+`mass-tower-colour-fidelity.md`, ingredient 3, already shows that w_k is the
+Markov state of N13 applied to the Jones–Wenzl projector P_k, and that the only
+freedom left is the level at which V_k is realised: at level k + 2j the same
+summand would get w_k/[2]^{2j}. That freedom is not real.
+
+- The colour-k slot is computed on the colour-k cable: ω̂_k = J_k/[k+1]^n, and
+  J_k replaces each strand by k parallel strands carrying P_k. The idempotent the
+  slot is evaluated on is P_k on k strands. Weighting the slot at level k + 2j
+  would weigh a different idempotent (the two-row (k+j, j) minimal idempotent of
+  TL_{k+2j}) from the one the slot is computed on. So "read the weight where the
+  slot is computed" fixes the level to k, which is the one-row sector.
+- In rank two (derived, prop:transcription-fibre-rank-two) every simple module is
+  V_k, and its first appearance in V^{⊗n} is the one-row channel (k) at n = k.
+  So "one-row" is not a selection among channels.
+- Per-level additivity is the additivity of a state on K_0
+  (def:mass-tower-su-q2-valued: a state is an additive map). It is part of the
+  definition of the K_0-valued mass, not an extra principle.
+
+What remains is N13 itself (which state) and the definition. Proposal: retire N16
+as derived, as N14 and N22 were. This changes the register, so it goes on a card.
+
+## 2. N17, N18, N19: one principle on two decompositions
+
+The register thread noted that on the mass, piece-locality (N18) and extensivity
+under connected sum are equivalent: piece-locality gives M(A # B) = M(A) + M(B)
+with the unknot as unit (mass 0), and extensivity on every connected sum plus
+Schubert's unique prime decomposition gives the sum over prime pieces.
+
+But N17 as worded in the assumed-principles remark ("the source of the logarithm
+in f") is a different statement. The tower formula applied to a whole word is
+not extensive under #: ω̂_k is multiplicative under connected sum, so R̂_k is
+multiplicative, while f(xy) ≠ f(x) + f(y) − f(1). The logarithm comes from the
+slot gas: f(x) = h Σ_m ln(1 + x q^{−(2m+1)}) is the log of the slot product, so
+N17 is additivity of the slot free energy over slot sites. Proposal: reword N17 as
+"slot-level additivity (the slot functional is the log of the slot product)", and
+let N18 carry mass extensivity under #.
+
+N19 (cluster decomposition, M(A ⊔ B) = M(A) + M(B)) is N18 applied to the split
+decomposition. A link decomposes uniquely into split components, and each
+non-split link into prime pieces (Hashizume 1958; Schubert 1949 for knots). If
+"prime piece" in N18 means a piece of this canonical decomposition (split, then
+prime), N19 follows from N18. Proposal: state N18 on the canonical decomposition
+and retire N19 as derived. Caveat: N23 evaluates on fixed presentations, so the
+pieces are taken as presented sub-words; this does not change the argument.
+
+## 3. N21 merges into U-1
+
+N21 sets the binding unit to Q_β(n) = 0.78233 MeV, a measured value. That makes
+N21 a fourth calibration, not a named choice. Today's ruling fixes the energy
+unit as U-1 = m_e/f with f = q²(q²−1)/(q⁴+1). The n–p thread found that the n–p
+strong unit, E0/U-1 and the C9-Λ unit are one unknown. Proposal: the binding unit
+of the mass tower is the ruled unit U-1, and Q_β(n) leaves the tower (it stays a
+comparison value only). This is a master-parameter-class change, so it needs the
+owner's own tap. It moves every binding in MeV by one common factor; ratios of
+bindings do not move (assumed principles, item 6).
+
+## 4. N23, N24, N25
+
+- N24 is one bit (the unsubtracted form is already excluded by N18). Former N22
+  showed the sign of binding is the product of the N24 and N25 signs. N25 is more
+  than a sign (it decides boundedness, item 10), so the pair is grouped, not
+  merged.
+- N23: stabilisation is already normalised by c_±; conjugation is the only
+  obstruction. A research path that would close N23 without a choice: evaluate on
+  a canonical representative of the conjugacy class (Garside super summit set,
+  averaged), which is an invariant of the braid class.
+
+## 5. Meson/electron coincidence (bean qou-wp3y)
+
+Fact (PR #11313, `MesonElectronMassCoincidence.lean`): the mass of
+def:mass-identity is a Markov invariant, so it reads only the oriented link class.
+σ₁² (meson) and σ₁σ₂σ₁ (electron) both close to the positive Hopf link, so both
+masses are [4]/q³.
+
+What separates the two words (Lean, sorry-free, `QOU/Observations/MesonElectronSeparatingInvariants.lean`, checked with Lean 4.24.0 by kernel evaluation):
+
+| Word | strands | components (strands) | winding around the braid axis | writhe | lk |
+|---|---|---|---|---|---|
+| σ₁σ₂σ₁ (electron) | 3 | {1,3}, {2} | 2, 1 | 3 | 1 |
+| σ₁² (meson) | 2 | {1}, {2} | 1, 1 | 2 | 1 |
+
+So the two differ in exactly three places, each a possible reading for the mass:
+(a) the framing (writhe 3 vs 2; the q^{−2w} correction erases it);
+(b) the braid axis (closure ∪ axis, the Morton link: the electron's first
+component winds twice); (c) the strand count. Any of (a)–(c) changes
+def:mass-identity, a core definition, so it needs the owner's own tap. The
+electroweak thread already has a keep-open card with the owner; this ledger does
+not add a second card. Note: (b) was tested on 2026-11-27 (#9847, #9879) for the
+lepton ladder and then ruled out in favour of the braid class; that ruling is the
+reason the coincidence exists.
+
+## Literature
+
+- H. Schubert, *Die eindeutige Zerlegbarkeit eines Knotens in Primknoten*, S.-B. Heidelberger Akad. Wiss. (1949): unique prime decomposition of knots.
+- Y. Hashizume, *On the uniqueness of the decomposition of a link*, Osaka Math. J. 10 (1958): unique decomposition of non-split links.
+- V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*, Ann. of Math. 126 (1987): Markov trace on the Hecke/TL tower.
+- H. Wenzl, *On sequences of projections*, C. R. Math. Rep. Acad. Sci. Canada 9 (1987): Jones–Wenzl idempotents and their traces [k+1]/[2]^k.
+- R. Kirby, P. Melvin, *The 3-manifold invariants of Witten and Reshetikhin–Turaev for sl(2,C)*, Invent. Math. 105 (1991): cabling by P_k gives the coloured Jones polynomial.
+- H. R. Morton, *Threading knot diagrams*, Math. Proc. Cambridge Philos. Soc. 99 (1986): closed braid together with its axis.
+- E. A. Elrifai, H. R. Morton, *Algorithms for positive braids*, Quart. J. Math. 45 (1994): super summit set, a finite conjugation-invariant set of representatives.
+
+## Addendum: lead for option (c)
+
+The generations thread (PR #11313) checks that the 2-strand Ocneanu weights
+y₂ = (q⁴+q²+1)/(q²+1)² and y₁₁ = q²/(q²+1)² are the restriction of the 3-strand
+trace, which is why the strand count drops out. Its suggestion: the jet-level
+reading of the level-weight energy (#9945), where the strand count is the jet
+level, is the natural separator. That is option (c). It still changes
+def:mass-identity, so it needs the owner's own tap.
+
+## Addendum: a fourth separator, colour content (S4, PR #11308)
+
+`ColourContentMesonProbe.lean` (PR #11308), built on the colour-on-strand-slots
+model, gives the meson a colour factor F = X/Y with
+X − Y = (t²−1)(t⁸−1)(t¹²+t⁶+1)(t⁸+t²+1), q = t³. So F > 1 away from q = 1, but
+only at second order. The electron's factor is 1, and the proton singlet channel
+is exactly 1, so q₀ does not move. Colour content separates the meson from the
+electron without changing the link-class reading of def:mass-identity, so unlike
+(a)–(c) it is not a core-definition change. It cannot be the binding scale.
+Status: lead, owned by S4; this ledger tracks it as option (d) for qou-wp3y.
+
+## Addendum: the pattern W/μ and Z/τ (PR #11313)
+
+`mass_W_eq_mu` and `mass_Z_eq_tau` (PR #11313) give m(σ₁⁴) = m(μ) and m(σ₁⁶) = m(τ): the
+2-strand boson words and the 3-strand lepton words close to the same torus links
+T(2,4), T(2,6). The coincidence is one pattern: each 3-strand lepton word is the
+2-strand word with one negative stabilisation σ₂⁻¹ added.
+
+Framing and winding separate these pairs as well (Lean, same file, sorry-free):
+
+| Pair | writhe | axis winding | lk |
+|---|---|---|---|
+| W σ₁⁴ / μ σ₁⁴σ₂⁻¹ | 4 / 3 | [1,1] / [1,2] | 2 / 2 |
+| Z σ₁⁶ / τ σ₁⁶σ₂⁻¹ | 6 / 5 | [1,1] / [1,2] | 3 / 3 |
+
+So options (a), (b), (c) all separate every pair. Whether option (d), colour
+content, separates W/μ and Z/τ is open: it needs the colour factor of #11308 on
+σ₁⁴, σ₁⁶ and the two lepton words (asked of S4).
+
+## Addendum: option (e), the weak slot V ⊗ V* (S4 lead), tested
+
+S4 (#11308 §6a): colour content is 1 on W, μ, Z, τ (all colourless), so option (d)
+separates only the meson/electron pair. S4's lead (e): the boson strand reads
+V ⊗ V* instead of V. For sl₂, V* ≅ V through the pivotal structure, so this is the
+2-cable of each boson strand, and def:mass-identity itself is unchanged.
+
+Probe `computations/probes/meson_electron/weak_slot_cable_probe.py` (exact sympy,
+calibrated so m(σ₁²) = m(σ₁σ₂σ₁) = [4]/q³):
+
+| Word | mass |
+|---|---|
+| W = σ₁⁴ = μ = σ₁⁴σ₂⁻¹ | (q²+1)(q⁸+q⁴−q²+1)/q¹² |
+| Z = σ₁⁶ = τ = σ₁⁶σ₂⁻¹ | (q²+1)(q⁴+1)(q⁸−q²+1)/q¹⁸ |
+| W cabled, V⊗V on both strands | (q²+1)²(q²⁴−q²²+2q²⁰−2q¹⁸+3q¹⁶−2q¹⁴+4q¹²−4q¹⁰+4q⁸−3q⁶+3q⁴−2q²+1)/q⁴⁰ |
+| meson cabled | (q²+1)²(q¹²−q¹⁰+2q⁸+2q⁴−q²+1)/q²⁰ |
+
+So (e) separates W from μ (and the meson from the electron). At q = 1 the cabled W
+gives 16 = dim(V⊗V)², against 4 for μ. The reason it separates is that the cable
+changes the link class, so (e) is a change of the boson words (register row N12,
+owned by the register and electroweak threads), not a new reading of the mass.
+It needs a card there. Framing caveat: the blackboard framing of the cable is used.
+
+## Labelled-mass prototype: (A) labelled trace vs (B) labelled invariant
+
+Carl, in the hub thread (2026-12-04 ~16:17Z): *"so we need some "colour" aware trace in
+addition to current mass trace?"*, then *"or if not trace, incariant?"*; card choice
+"Prototype the labelled trace first". This is a prototype beside def:mass-identity, not a
+change to it. The three tests: (1) reduces to the current mass when every strand is 𝟙 ⊠ V;
+(2) separates meson/e, W/μ, Z/τ; (3) the proton singlet stays at 1, so q₀ does not move.
+
+**A first constraint on both candidates.** On lepton words (all strands 𝟙 ⊠ V), test (1)
+forces the candidate to equal the current mass, which is a function of the link class
+(PR #11313). So on unlabelled words no candidate can use the writhe, the axis winding, the
+strand count or the length parity: those are the readings (a)–(c), which change
+def:mass-identity. Any separation that keeps def:mass-identity must come from the labels.
+
+### (A) Labelled RT trace on C_colour ⊠ C_weak
+
+Strand labels: quark W ⊠ V, lepton 𝟙 ⊠ V, W/Z boson 𝟙 ⊠ (V ⊗ V*). The RT invariant of a
+Deligne product factorises: m_lab = F_colour · m_weak. F_colour is the sl₃ invariant of the
+quark sub-link normalised by its unlink; m_weak is the current mass of the weak-labelled
+link, with a V ⊗ V* strand read as its 2-cable (V* ≅ V for sl₂).
+
+1. **Reduction: yes.** 𝟙-labelled strands are transparent with trivial twist, so
+   F_colour = 1 on lepton words, and with every weak label V, m_weak is the current mass.
+2. **Separation: yes.** Meson/e by F_colour (S4, `ColourContentMesonProbe.lean`, F > 1 on
+   the full W ⊗ W̄ channel). W/μ and Z/τ by m_weak (cable probe above: the 2-cabled σ₁⁴ is not
+   T(2,4)).
+3. **Proton: only on the singlet channel.** `computations/probes/meson_electron/sl3_colour_factor_probe.py`
+   (explicit sl₃ R-matrix): the Borromean baryon (σ₀σ₁⁻¹)³ on the full channel W^{⊗3} has
+   F_full = −(t⁴⁸ − 2t⁴² − t³⁶ − 5t²⁴ − t¹² − 2t⁶ + 1)/(t¹²(t⁶−t³+1)²(t⁶+t³+1)²) ≠ 1
+   (= 1 at q = 1), so q₀ would move. On the singlet channel Λ³W ≅ 𝟙 it is exactly 1 (S4).
+
+So (A) passes all three only with a **channel rule**: a hadron is read on its colour-singlet
+channel. That rule must then apply to the meson too. On the singlet 𝟙 ⊂ W ⊗ W̄ the Hopf clasp
+acts by θ_𝟙/(θ_W θ_W̄) = q^{−16/3} (θ_W = q^{8/3}), so the singlet-channel meson factor is
+q^{−16/3} < 1, not S4's full-channel F > 1. It still separates the meson from the electron,
+but in the other direction. The channel rule is a new named choice inside (A).
+
+### (B) A labelled invariant that is not a trace
+
+- **Pre-closure data** (writhe, winding, strand count, length parity) fail test (1) on lepton
+  words, by the constraint above. The length parity (−1)^ℓ is the sign of the closure
+  permutation, (−1)^{n−c} (Lean `parity_law_all`); after stabilisation it is (−1)^c, which is
+  +1 on both members of every pair (S4, #11308 §6b). It is option (c) read mod 2.
+- **The mass's own ℤ/2.** Under θ: q ↦ −q, m(β̂)(−q) = (−1)^c m(β̂)(q) (from [2]^n and
+  tr(w)(−q) = (−1)^ℓ tr(w)(q)); every pair has c = 2, so it does not separate.
+- **A label character** (a factor depending only on the multiset of labels): with the
+  proton fixed at 1 and invariance under the antiparticle map, the quark and antiquark
+  characters are 1, so it is 1 on the meson and fails test (2).
+- **The 8-dimensional classification.** The closest match in the corpus is the (ℤ/2)⁸ =
+  H¹(Bring; ℤ/2) classifying trace-preserving outer automorphisms of TL₃ over Bring
+  (docs/audits/2026-11-27-observer-intent-outer-automorphisms.md, item 2e; dim ker Δ₁ = 8).
+  It is a group of symmetries that preserve the mass trace, so it leaves every word's mass
+  unchanged and cannot separate the pairs. (The Hecke centre, the other match, is spanned by
+  symmetric functions of Jucys–Murphy elements; on H₃ it has dimension 3, not 8.)
+
+### Verdict
+
+(A) is the minimal candidate. It keeps def:mass-identity on unlabelled words, separates all
+three pairs, and keeps the proton at 1, given two named data: the strand labels (quark
+W ⊠ V, lepton 𝟙 ⊠ V, boson 𝟙 ⊠ (V ⊗ V*)) and the colour-singlet channel rule. Under that
+rule the meson's colour factor is q^{−16/3}. No candidate of type (B) passes all three tests.
+Adopting (A) is the owner's tap.
+
+Literature: P. Deligne, *Catégories tannakiennes* (1990), §5 (Deligne product);
+B. Bakalov, A. Kirillov Jr., *Lectures on tensor categories and modular functors* (2001),
+§1–3 (ribbon categories, RT invariant, multiplicativity); V. G. Turaev, *Quantum Invariants
+of Knots and 3-Manifolds* (1994), Ch. I–II; M. Jimbo, *A q-analogue of U(gl(N+1)), Hecke
+algebra, and the Yang–Baxter equation*, Lett. Math. Phys. 11 (1986).
+
+Addendum to option (e): reading the boson strand as the adjoint V₂ only (Jones–Wenzl P₂
+on each cable) instead of V ⊗ V* = V₂ ⊕ V₀ also separates both pairs:
+W ↦ (q²−q+1)(q²+q+1)(q²⁴+q¹⁸−q¹⁴+q¹²−q⁸+2q⁶−q²+1)/q⁴⁰ (9 = (dim V₂)² at q = 1),
+Z ↦ (q²−q+1)(q²+q+1)(q³⁶+q³⁰−q²⁶+q²⁴−q²⁰+q¹⁸−q¹⁴+q¹²+q¹⁰−q⁸+q⁶−q²+1)/q⁶⁰;
+Z with V ⊗ V*: (q²+1)²(q³⁶−q³⁴+2q³²−2q³⁰+3q²⁸−4q²⁶+5q²⁴−4q²²+6q²⁰−6q¹⁸+6q¹⁶−6q¹⁴+6q¹²−5q¹⁰+5q⁸−4q⁶+3q⁴−2q²+1)/q⁶⁰.
+V ⊗ V* versus V₂ alone is a further choice inside the boson label.
+
+### Wired (owner card "Wire as a named conditional", 2026-12-04 ~16:31Z)
+
+Block `def:labelled-mass-trace` beside def:mass-identity; named choice N30 (colour-singlet
+channel rule); Lean `QOU/MassTheory/LabelledMassTrace.lean`, conjecture class
+`ColourSingletChannelRule`, sorry-free given the class: `labelledMass_colourless`,
+`proton_colour_factor_one`, `meson_colour_factor_ne_one`. No scored row uses the labelled mass
+yet, so no row is Conditional and q₀ does not move. Ratchet: U-mes (qou-wp3y) moves from open to
+"conditional on N30"; the named-choice count rises by one (N30), by the owner's card.
+## N23 research path: the bar anti-involution as dagger
+
+Literature first. Squier (*The Burau representation is unitary*, Proc. AMS 90, 1984) makes
+the braid group act unitarily for an antilinear form with q ↦ q⁻¹; Kazhdan–Lusztig
+(*Representations of Coxeter groups and Hecke algebras*, Invent. Math. 53, 1979) give the bar
+involution of the Hecke algebra (q ↦ q⁻¹, T_w ↦ T_{w⁻¹}⁻¹). Garside / Elrifai–Morton
+canonical forms (super summit set) are the other route: averaging over a finite
+conjugation-invariant set.
+
+The chart's dagger today is linear, s† = s, and R̂ changes under conjugation (that is N23).
+Composing the bar map with word reversal gives an antilinear anti-involution ι with
+ι(σᵢ) = σᵢ⁻¹, hence ι(y) = y⁻¹ for every braid y. Then ω̂(ι(yWy⁻¹)·yWy⁻¹) = ω̂(ι(W)W), so
+R̂^ι(W) = ω̂(ι(W)W)/ω̂(W)² is conjugation-invariant by construction. Probe
+`computations/probes/meson_electron/n23_bar_dagger_probe.py` (exact, illustrative four-term
+element, conjugation by σ₀): current chart 1.03002 → 1.02827 (changes); ι chart 0.911558 →
+0.911558 (invariant). On a pure braid, ι(W)W = 1.
+
+The cost: ι is not a positive dagger at real q, so Cauchy–Schwarz is lost and R̂^ι can drop
+below 1. In the test, x = 1/R̂^ι = 1.097 > q = 1.06 lies outside the disc of f, so adopting ι
+would close N23 but reopen the domain question of N25. Next step: evaluate R̂^ι on the
+production pieces (their letter coefficients must be carried as functions of q for the bar
+map), then put the switch to the owner on a card.
+
+### N23 shadow on the production G cell (negative)
+
+`computations/probes/meson_electron/n23_iota_shadow_probe.py` (fusion engine, q₀, K = 20).
+Both G-cell pieces are pure braids, so R̂^ι_k = [k+1]^{2n}/J_k(W)².
+
+| piece | k = 1 | k = 2 | k = 3 | k = 4 | k = 5 | k = 6 |
+|---|---|---|---|---|---|---|
+| G, herm | 1.00315 | 1.0819 | 2.103 | 83.70 | 1.0e4 | 7.8e5 |
+| G, ι | 1.00288 | 1.0600 | 1.552 | 14.51 | 59.05 | 22.78 |
+| bond.G, herm | 1.00619 | 1.168 | 4.893 | 2764 | 1.08e4 | 1.57e4 |
+| bond.G, ι | 1.00590 | 1.133 | 2.779 | 79.34 | 0.450 | 4.4e−5 |
+
+At k = 1 the two charts agree to 3·10⁻⁴. From k = 5 on, R̂^ι(bond.G) drops below 1
+(J_k grows), so x = 1/R̂^ι leaves the disc and the slot turns positive. Summed to K = 20 the
+G-cell bond term is b(G) = +0.1609 (herm, production) against −6.127 (ι): the ι chart
+unbinds the deuteron, driven entirely by high colours. **Verdict: the bar dagger closes N23
+structurally but fails the binding sign; N23 stays a named choice.** The remaining route is
+the Elrifai–Morton super summit set average (finite, conjugation-invariant, keeps the herm
+dagger and Cauchy–Schwarz). No card: nothing to adopt.

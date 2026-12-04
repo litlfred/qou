@@ -1,0 +1,51 @@
+q0 = 1.109978582751380807591669   ln q0 = 0.10434072032   m_e = 0.51099895069 MeV
+
+== exact (sympy): unit = m_e/((q-1) g(q)); q=1 cell count = 2/g(1)
+  U-1 canonical m_e/f/(1-hbar^2) (PR #11327)   g = (q + 1)*(2*q - 1)/(q**4 + 1)             g(1) = 1      lim cell/m_e = 2
+  U-1 class unit m_e/f (adopted 2026-12-04)    g = q**2*(q + 1)/(q**4 + 1)                  g(1) = 1      lim cell/m_e = 2
+  E0 (backup, was U-1)                         g = q                                        g(1) = 1      lim cell/m_e = 2
+  E0 tower                                     g = (2*q - 1)/q                              g(1) = 1      lim cell/m_e = 2
+  T5 closure m_e/(h z^2) [post-hoc Reading]    g = q**5*(q + 1)/(q**2 + 1)**2               g(1) = 1/2    lim cell/m_e = 4
+  free electron m_e/tau_e                      g = q**3*(q**4 + 1)/((q - 1)*(q**2 + 1)**2)  g(1) = oo     lim cell/m_e = 0
+  ruled m_e/(-ln tau_e)                        g = -(3*log(q) + log(q**4 + 1) - log(q**4 + 2*q**2 + 1))/(q - 1) g(1) = oo     lim cell/m_e = 0
+
+== candidate units at q0 (in m_e) and the cell 2U ln q0 (MeV)
+  U-1 canonical m_e/f/(1-hbar^2) (PR #11327)   U =    8.894405277   cell =   0.9484637762 MeV   U/E0 = 1.08577
+  U-1 class unit m_e/f (adopted 2026-12-04)    U =    8.807087242   cell =   0.9391525304 MeV   U/E0 = 1.07512
+  E0 (backup, was U-1)                         U =    8.191761172   cell =   0.8735366214 MeV   U/E0 = 1.0
+  E0 tower                                     U =    8.272978545   cell =   0.8821973169 MeV   U/E0 = 1.00991
+  T5 closure m_e/(h z^2) [post-hoc Reading]    U =    12.74235299   cell =    1.358793518 MeV   U/E0 = 1.55551
+  free electron m_e/tau_e                      U =    1.446829427   cell =   0.1542840987 MeV   U/E0 = 0.17662
+  ruled m_e/(-ln tau_e)                        U =    2.707279026   cell =   0.2886933986 MeV   U/E0 = 0.330488
+
+== needed unit U* = D/(2 ln q0 m_e) per target, and the nearest derived candidate
+  C9-H: cell = Q_beta = D - m_e        D = 0.7823334093  U* =  7.336485145 m_e  (x0.895593 E0)  nearest E0 (backup, was U-1) 11.66 %
+  total D, no EM                       D =   1.29333236  U* =  12.12847813 m_e  (x1.48057 E0)  nearest T5 closure m_e/(h z^2) [post-hoc Reading] 5.061 %
+  strong, model EM pair only           D =   1.66033236  U* =  15.57009269 m_e  (x1.9007 E0)  nearest T5 closure m_e/(h z^2) [post-hoc Reading] -18.16 %
+  strong, model EM total density       D =   1.84433236  U* =  17.29558881 m_e  (x2.11134 E0)  nearest T5 closure m_e/(h z^2) [post-hoc Reading] -26.33 %
+  strong, Cottingham GLR 1.87          D =         1.87  U* =  17.53629215 m_e  (x2.14072 E0)  nearest T5 closure m_e/(h z^2) [post-hoc Reading] -27.34 %
+  strong, lattice BMW 2.52             D =         2.52  U* =  23.63179476 m_e  (x2.88482 E0)  nearest T5 closure m_e/(h z^2) [post-hoc Reading] -46.08 %
+
+== P5 closure g(q0)/g(1) = 1.4271586 (O(h) of the unit)
+
+== checks
+  PASS  tau_e = h z^2 + z = q^3(q^4+1)/(q^2+1)^2
+  PASS  P1 U-1 canonical m_e/f/(1-hbar^2) (PR #11327): lim cell/m_e == 2/g(1)
+  PASS  P1 U-1 class unit m_e/f (adopted 2026-12-04): lim cell/m_e == 2/g(1)
+  PASS  P1 E0 (backup, was U-1): lim cell/m_e == 2/g(1)
+  PASS  P1 E0 tower: lim cell/m_e == 2/g(1)
+  PASS  P1 T5 closure m_e/(h z^2) [post-hoc Reading]: lim cell/m_e == 2/g(1)
+  PASS  P1 E0 limit 2
+  PASS  P1 closure limit 4
+  PASS  POST class unit limit 2 (added after the 2026-12-04 U-1 ruling)
+  PASS  POST canonical unit limit 2
+  PASS  P1 free-electron limit 0
+  PASS  P2 C9-H need in [7.2, 7.5]
+  PASS  P2 total need in [12.0, 12.3]
+  PASS  P3 every strong target needs >= 15 m_e
+  PASS  P3 no candidate within 10% of a strong target
+  PASS  P3 strong ratio to E0 in [1.9, 2.9]
+  MISS  P4 E0, tower, closure within 15% of C9-H need
+  PASS  P4 none within 5% of C9-H need
+  MISS  P5 closure: count 4 > 2 but U(q0) < E0(q0)
+17/19

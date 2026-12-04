@@ -36,6 +36,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **ALREADY-RETIRED (correct).** Title and remark record the refutation for genuine LR coefficients (row sum λ+μ always occurs); audit file docs/audits/2026-08-31-double-magic-conjecture-is-false.lean and `not_doubleMagicConjecture_two_two` back it. Checked: the argument is right. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
+    {
       kind: "note",
       date: "2026-11-24",
       body: "Formalisation refutation & regression guard (`qou-x60n`, `qou-z9ws`): `2026-08-31-double-magic-conjecture-is-false.lean` proves `emptyComposite_not_isDoubleMagic` and `magic_sum_is_almost_never_magic`, guarding the removal of `magic_iff_double_magic` and the saturation condition on `IsDoubleMagic`.",
