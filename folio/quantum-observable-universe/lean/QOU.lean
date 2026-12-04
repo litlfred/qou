@@ -110,10 +110,10 @@ import CompactQuantumMetrics.SDPRealUniqueness
 import QOU.Transcendental.QCalculus.ComplexDilogarithm
 import QOU.Transcendental.QCalculus.ComplexDilogarithmSlit
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
-import QCalculus.ComplexDilogarithmUnique
+import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique
 import QOU.Transcendental.QCalculus.ComplexDilogarithmLanden
-import MathlibExt.AlternatingZetaTwo
-import QCalculus.ComplexDilogarithmBoundary
+import QOU.Transcendental.MathlibExt.AlternatingZetaTwo
+import QOU.Transcendental.QCalculus.ComplexDilogarithmBoundary
 import QOU.Transcendental.QCalculus.ComplexDilogarithmOnCut
 import QOU.Transcendental.QCalculus.ComplexDilogarithmInversion
 import QOU.Transcendental.QCalculus.ComplexRogersDilog
@@ -362,7 +362,7 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Reindex
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
 import QOU.Transcendental.BraidsAndKnots.Flat2D
-import QOU.BraidsAndKnots.FuchsianConvergence
+import QOU.Transcendental.BraidsAndKnots.FuchsianConvergence
 import QOU.BraidsAndKnots.FuchsianFormal
 import QOU.Transcendental.BraidsAndKnots.FuchsianParam
 import QOU.Transcendental.BraidsAndKnots.GLnKZ
@@ -434,7 +434,7 @@ import QOU.Transcendental.BraidKnotOctonion.PLIsotopy
 import QOU.Transcendental.BraidKnotOctonion.PLPolyPush
 import QOU.Transcendental.BraidKnotOctonion.PLPrismPush
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaPoly
-import BraidKnotOctonion.PLGenericSlide
+import QOU.Transcendental.BraidKnotOctonion.PLGenericSlide
 import QOU.Transcendental.BraidKnotOctonion.PLRegularProjection
 import QOU.Transcendental.BraidKnotOctonion.PLHomeo
 import QOU.Transcendental.BraidKnotOctonion.PLAlexander
@@ -1341,7 +1341,7 @@ import QOU.MassTheory.BlochRigidity.LinearSections
 import QOU.MassTheory.BlochRigidity.ReebPlane
 import QOU.Transcendental.MassTheory.BlochRigidity.Regularity
 import QOU.MassTheory.BlochRigidity.Rigidity
-import QOU.MassTheory.BlochRigidity.Smooth
+import QOU.Transcendental.MassTheory.BlochRigidity.Smooth
 import QOU.Transcendental.MassTheory.BlochRigidity.Vanishing
 import BraidKnotOctonion.BringEllipticFactor
 import QOU.MassTheory.SigmaJGeometricCarrier
@@ -1636,7 +1636,7 @@ import QOU.BringsSurface.QChebyshevFunction
 -- so nothing built it. Registering it also pulls in QOU.TypedCrossingsEncoding
 -- (the generic [Field A] theorem split out of it), since the roadmap imports
 -- that module. Both verify lean-direct ok=1.
-import QOU.MassTheory.MassComputationChainRoadmap
+import QOU.Transcendental.MassTheory.MassComputationChainRoadmap
 -- qou-br3w — staged for upstream Mathlib: the index of a multivariate polynomial at a
 -- point, the first missing Thue-Siegel-Roth prerequisite.  Depends on nothing from QOU
 -- (Mathlib imports only), so it lifts out verbatim when a Mathlib PR is possible; it is
@@ -2117,7 +2117,7 @@ import QOU.Confinement.DecayGammaGammaFourStrand
 import QOU.Confinement.PhotonPairPolygon
 import QOU.Confinement.ChainTransfer
 import QOU.Confinement.ChainLocalDP
-import QOU.Confinement.BondRuleGeneralN
+import QOU.Transcendental.Confinement.BondRuleGeneralN
 import QOU.Confinement.ChainILPOptimum
 import QOU.Confinement.ThreeStrandLadderCharacter
 import QOU.Confinement.KIndependenceNearOne
@@ -2211,7 +2211,7 @@ import QOU.StandardModel.LeptonFramedGNSAndStrainOrder
 import QOU.Observations.LeptonTwoColourHabiroRatio
 import QOU.StandardModel.KoideFiniteQSectorDriftExclusion
 import BraidKnotOctonion.IntegralSeminormalJucysMurphy
-import QOU.Confinement.WedderburnCatalanBridge
+import QOU.Transcendental.Confinement.WedderburnCatalanBridge
 import QOU.Core.GradedVolumeTowerFiltration
 import HeckeTemperleyLieb.SchurElementQFactorialProduct
 import QOU.Core.StagedSurrealLawvereCut
