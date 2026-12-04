@@ -1,0 +1,92 @@
+# Is the 4π of a₀ the photon's U(1) orbit volume? (conjecture, not adopted)
+
+**Date:** 2026-12-04 · **Bean:** `qou-l4t2` · **Status:** exploration of a conjecture Carl
+stated and has **not adopted**. Nothing here is wired into compute or the paper, and nothing
+links it to μ₁: that needs Φ (the owner-gated 08a2 Gauss–Manin step).
+
+**Conjecture (C-orbit).** In a₀ = 1/(4π) = t/M(t), the 4π is the photon's U(1) orbit volume
+2π times a heat factor 2t.
+
+## Literature first
+
+- Polar coordinates and the Gaussian: Mathlib `integral_comp_polarCoord_symm`
+  (`Mathlib/Analysis/SpecialFunctions/PolarCoord.lean`), the same route Mathlib uses for
+  `integral_gaussian`.
+- Sphere volumes vol(S^{d−1}) = 2π^{d/2}/Γ(d/2) and the Gaussian factorisation
+  (4πt)^{d/2} = vol(S^{d−1}) · ∫₀^∞ r^{d−1} e^{−r²/4t} dr: G. B. Folland, "How to integrate a
+  polynomial over a sphere", Amer. Math. Monthly 108 (2001) 446–448.
+- Heat-kernel leading term (4πt)^{−d/2}: Minakshisundaram–Pleijel (1949);
+  Berline–Getzler–Vergne (1992) Ch. 2. The 1/(16π²) of four-dimensional one-loop integrals is
+  this coefficient at d = 4 (Peskin–Schroeder §A.4, the Wick-rotated d⁴ℓ measure).
+- S¹ ≅ U(1), S³ ≅ SU(2) as Lie groups, and these (with S⁰) are the only spheres that are Lie
+  groups: Samelson (1940), via the Hopf/Adams classification of H-space spheres.
+- Corpus: `HeatKernelLeadingCoeffGaussian` (Clause A), `GaussMassLatticeTheta` (4πt as the
+  q → 1 theta limit), `EmTwoLoopMeasureConnected` (the rival ladder reading μ₁ = 1/(π b₁)),
+  `EmCouplingBringZeroMode` (b₁ = 8 from the Bring tiling).
+
+## Result 1 (Lean, sorry-free): M(t) = 2π · 2t, angle first
+
+`QOU/Transcendental/MassTheory/GaussMassPolarSplit.lean`:
+
+- `gaussMass_polar`: M(t) = ∫ over (0,∞) × (−π,π) of r e^{−r²/4t}.
+- `gaussMass_angle_radius`: M(t) = (radial integral) × (angle length), by Fubini.
+- `angleLength_eq`: the angle factor is 2π, the length of the circle ℝ/2πℤ.
+- `radialMass_eq`: the radial factor ∫₀^∞ r e^{−r²/4t} dr is 2t, **derived** from
+  M(t) = 4πt by dividing out 2π (not computed separately).
+- `gaussMass_split`: the three together. Axioms: `propext, Classical.choice, Quot.sound`.
+
+So the decomposition the conjecture names is a theorem: 4πt is exactly (length of the angle
+circle) × (radial heat factor). What stays a conjecture is the physical identification of
+that angle circle with the photon's U(1) gauge orbit.
+
+## Result 2 (math): which factor is canonical
+
+- **The 2π is convention-free.** It is the Haar length of S¹ = U(1) with the angle normalised
+  so that the period is 2π, and it is the same in every time convention.
+- **The 2 is a time convention.** a₀ = t/M(t) = t/(2π · 2t) = 1/(2π · 2): the t cancels, and the
+  2 comes from the "4" in e^{−r²/4t}, i.e. from the analyst's heat equation ∂_t = Δ. With the
+  probabilist's ∂_t = ½Δ the kernel is e^{−r²/2t}, M = 2πt, and a₀ = 1/(2π). (In Lean this is
+  `gaussMass_eq` at t/2.) So under C-orbit, the 2 in "2t" is not a particle datum; it is the
+  normalisation of the Laplacian, which the corpus fixes as ∂_t = Δ.
+
+## Result 3 (math): what C-orbit predicts for the other gauge groups
+
+The factorisation holds in every dimension d: (4πt)^{d/2} = vol(S^{d−1}) · R_d(t).
+
+| d | angle sphere | as a Lie group | (4π)^{d/2} = vol × radial (t = 1) |
+|---|---|---|---|
+| 2 | S¹ | U(1) | 4π = 2π · 2 |
+| 4 | S³ | SU(2) | 16π² = 2π² · 8 |
+
+- d = 4 gives the familiar 1/(16π²) loop factor, and its angle sphere S³ is the group manifold
+  of SU(2). So the orbit reading extends to the weak group with no new input: "16π² =
+  vol(SU(2)) × 8".
+- SU(3) has dimension 8 and is not a sphere (only S⁰, S¹, S³ are Lie groups). A flat Gaussian
+  therefore never produces an SU(3) orbit volume as its angular factor. Under C-orbit the
+  gluon's per-loop measure cannot come from the same mechanism; it would need a different
+  source (for example a Weyl-integration or Haar factor). This is a prediction of the
+  conjecture, not a result about the model.
+
+## Result 4: comparison with the rival reading μ₁ = 1/(π b₁)
+
+Both readings give μ₁ = 1/(8π). Written with the U(1) circle pulled out:
+
+- **Ladder reading:** 8π = π b₁ = 2π · g, with g = 4 the genus of Bring's surface (b₁ = 2g).
+- **Orbit reading:** 8π = 2 · 4π = 2π · (2 channels × 2), with the 2 of the heat convention.
+
+So both put the same 2π in front. They differ only in what the cofactor 4 is: the genus g = 4,
+or channels × time convention = 2 × 2. These agree numerically only because g = 4 = 2 · 2;
+neither is derived from the other, and nothing here chooses between them. A test that could
+separate them: change the genus (the ladder 4 moves) or change the Laplacian normalisation
+(the orbit 4 moves while the U(1) 2π stays). No measured value is used to compare them.
+
+## What this does not do
+
+- It does not adopt C-orbit, and it does not change μ₁, q₀ or any compute.
+- It does not touch Φ / 08a2 (`GermPeriodShare`), which still carries μ₁.
+
+## QA
+
+- Lean (lean-direct, LEAN_NUM_THREADS=1): `QOU.Transcendental.MassTheory.GaussMassPolarSplit`
+  OK, sorry-free, standard axioms. Added to `QOU.lean`.
+- Transcendental: the file lives in `QOU/Transcendental/`.
