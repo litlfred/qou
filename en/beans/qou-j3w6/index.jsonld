@@ -19,11 +19,6 @@
   },
   "dcterms:isRequiredBy": [
     {
-      "@id": "../qou-3oi0/",
-      "dcterms:identifier": "qou-3oi0",
-      "dcterms:title": "Formalize the FULL flavour-SU(3) baryon decuplet (dim Sym^3 = 10, needs N = 3) -- blocked by qou-j3w6 (split from nmib)"
-    },
-    {
       "@id": "../qou-akee/",
       "dcterms:identifier": "qou-akee",
       "dcterms:title": "Phase 3: Move SM appendix blocks to eightfold-way"

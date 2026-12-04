@@ -20,5 +20,10 @@
     "von Weizsäcker, C. F."
   ],
   "dcterms:issued": "1935",
-  "dcterms:isPartOf": "Zeitschrift für Physik"
+  "dcterms:isPartOf": "Zeitschrift für Physik",
+  "bibo:volume": "96",
+  "bibo:issue": "7",
+  "bibo:pages": "431-458",
+  "bibo:doi": "10.1007/BF01337700",
+  "dcterms:identifier": "https://doi.org/10.1007/BF01337700"
 }

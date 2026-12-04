@@ -12,13 +12,13 @@
   }
  ],
  "current": {
-  "pages": 87166,
+  "pages": 87231,
   "counts": {
    "siteNav": 0,
-   "search": 76912,
-   "navbarRow": 76912,
-   "rail": 79577,
-   "translationMeta": 5189
+   "search": 76971,
+   "navbarRow": 76971,
+   "rail": 79636,
+   "translationMeta": 5194
   },
   "dirs": [
    "ar",
@@ -62,13 +62,13 @@
   ]
  },
  "candidate": {
-  "pages": 87222,
+  "pages": 87380,
   "counts": {
    "siteNav": 0,
-   "search": 76962,
-   "navbarRow": 76962,
-   "rail": 79627,
-   "translationMeta": 5188
+   "search": 77097,
+   "navbarRow": 77097,
+   "rail": 79762,
+   "translationMeta": 5216
   },
   "dirs": [
    "ar",
@@ -84,6 +84,7 @@
    "figure-provenance",
    "folio-assistant-core",
    "folio-assistant-sci",
+   "fothleitner2003-quaternionic-flags",
    "fr",
    "id-lookup",
    "leitner2005-formal-groups",

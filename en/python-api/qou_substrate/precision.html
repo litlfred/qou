@@ -72,6 +72,12 @@ nav.pdoc .attribution{display:none}
             <h2>API Documentation</h2>
                 <ul class="memberlist">
             <li>
+                    <a class="variable" href="#Mpf">Mpf</a>
+            </li>
+            <li>
+                    <a class="variable" href="#MpfLike">MpfLike</a>
+            </li>
+            <li>
                     <a class="variable" href="#PRECISION_GUARD_DEFAULT">PRECISION_GUARD_DEFAULT</a>
             </li>
             <li>
@@ -314,264 +320,322 @@ organically as scripts re-run.</p>
 </span><span id="L-73"><a href="#L-73"><span class="linenos"> 73</span></a><span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
 </span><span id="L-74"><a href="#L-74"><span class="linenos"> 74</span></a>
 </span><span id="L-75"><a href="#L-75"><span class="linenos"> 75</span></a><span class="kn">import</span> <span class="nn">os</span>
-</span><span id="L-76"><a href="#L-76"><span class="linenos"> 76</span></a><span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Any</span>
+</span><span id="L-76"><a href="#L-76"><span class="linenos"> 76</span></a><span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Union</span>
 </span><span id="L-77"><a href="#L-77"><span class="linenos"> 77</span></a><span class="kn">from</span> <span class="nn">mpmath</span> <span class="kn">import</span> <span class="n">mp</span><span class="p">,</span> <span class="n">mpf</span>
 </span><span id="L-78"><a href="#L-78"><span class="linenos"> 78</span></a>
-</span><span id="L-79"><a href="#L-79"><span class="linenos"> 79</span></a><span class="c1"># ── Defaults ────────────────────────────────────────────────────</span>
-</span><span id="L-80"><a href="#L-80"><span class="linenos"> 80</span></a><span class="c1"># Bumped 2026-05-31 (PR #1595): 50→60 output, 65→70 compute. See</span>
-</span><span id="L-81"><a href="#L-81"><span class="linenos"> 81</span></a><span class="c1"># top-of-file note. Existing witnesses don&#39;t need regen; new ones</span>
-</span><span id="L-82"><a href="#L-82"><span class="linenos"> 82</span></a><span class="c1"># pick up the higher precision organically.</span>
-</span><span id="L-83"><a href="#L-83"><span class="linenos"> 83</span></a><span class="n">PRECISION_GUARD_DEFAULT</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span>
-</span><span id="L-84"><a href="#L-84"><span class="linenos"> 84</span></a><span class="n">OUTPUT_DPS_DEFAULT</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">60</span>
-</span><span id="L-85"><a href="#L-85"><span class="linenos"> 85</span></a><span class="n">COMPUTE_DPS_DEFAULT</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">OUTPUT_DPS_DEFAULT</span> <span class="o">+</span> <span class="n">PRECISION_GUARD_DEFAULT</span>  <span class="c1"># 70</span>
+</span><span id="L-79"><a href="#L-79"><span class="linenos"> 79</span></a><span class="c1">#: Type alias for annotations: an mpmath arbitrary-precision real.</span>
+</span><span id="L-80"><a href="#L-80"><span class="linenos"> 80</span></a><span class="c1">#: ``Mpf`` is ``mpmath.mpf`` itself, so ``isinstance(x, Mpf)`` works too.</span>
+</span><span id="L-81"><a href="#L-81"><span class="linenos"> 81</span></a><span class="n">Mpf</span> <span class="o">=</span> <span class="n">mpf</span>
+</span><span id="L-82"><a href="#L-82"><span class="linenos"> 82</span></a>
+</span><span id="L-83"><a href="#L-83"><span class="linenos"> 83</span></a><span class="c1">#: Anything ``mpmath.mpf(...)`` accepts exactly: an ``mpf``, an ``int``, or a</span>
+</span><span id="L-84"><a href="#L-84"><span class="linenos"> 84</span></a><span class="c1">#: decimal string. ``float`` is left out on purpose (it carries ~16 digits).</span>
+</span><span id="L-85"><a href="#L-85"><span class="linenos"> 85</span></a><span class="n">MpfLike</span> <span class="o">=</span> <span class="n">Union</span><span class="p">[</span><span class="n">mpf</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
 </span><span id="L-86"><a href="#L-86"><span class="linenos"> 86</span></a>
-</span><span id="L-87"><a href="#L-87"><span class="linenos"> 87</span></a><span class="c1"># ── Environment overrides ───────────────────────────────────────</span>
-</span><span id="L-88"><a href="#L-88"><span class="linenos"> 88</span></a><span class="k">def</span> <span class="nf">_env_int</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">minimum</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-</span><span id="L-89"><a href="#L-89"><span class="linenos"> 89</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a positive int from env ``key``, falling back to ``default``.</span>
-</span><span id="L-90"><a href="#L-90"><span class="linenos"> 90</span></a>
-</span><span id="L-91"><a href="#L-91"><span class="linenos"> 91</span></a><span class="sd">    Rejects unparseable values *and* values below ``minimum`` (default</span>
-</span><span id="L-92"><a href="#L-92"><span class="linenos"> 92</span></a><span class="sd">    1) — ``mp.nstr(..., 0)`` raises and ``mp.dps = 0`` is meaningless,</span>
-</span><span id="L-93"><a href="#L-93"><span class="linenos"> 93</span></a><span class="sd">    so we never accept ≤ 0 even when explicitly set in the env.</span>
-</span><span id="L-94"><a href="#L-94"><span class="linenos"> 94</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="L-95"><a href="#L-95"><span class="linenos"> 95</span></a>    <span class="n">v</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
-</span><span id="L-96"><a href="#L-96"><span class="linenos"> 96</span></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">v</span><span class="p">:</span>
-</span><span id="L-97"><a href="#L-97"><span class="linenos"> 97</span></a>        <span class="k">return</span> <span class="n">default</span>
-</span><span id="L-98"><a href="#L-98"><span class="linenos"> 98</span></a>    <span class="k">try</span><span class="p">:</span>
-</span><span id="L-99"><a href="#L-99"><span class="linenos"> 99</span></a>        <span class="n">parsed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
-</span><span id="L-100"><a href="#L-100"><span class="linenos">100</span></a>    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-</span><span id="L-101"><a href="#L-101"><span class="linenos">101</span></a>        <span class="k">return</span> <span class="n">default</span>
-</span><span id="L-102"><a href="#L-102"><span class="linenos">102</span></a>    <span class="k">if</span> <span class="n">parsed</span> <span class="o">&lt;</span> <span class="n">minimum</span><span class="p">:</span>
-</span><span id="L-103"><a href="#L-103"><span class="linenos">103</span></a>        <span class="k">return</span> <span class="n">default</span>
-</span><span id="L-104"><a href="#L-104"><span class="linenos">104</span></a>    <span class="k">return</span> <span class="n">parsed</span>
-</span><span id="L-105"><a href="#L-105"><span class="linenos">105</span></a>
-</span><span id="L-106"><a href="#L-106"><span class="linenos">106</span></a>
-</span><span id="L-107"><a href="#L-107"><span class="linenos">107</span></a><span class="n">COMPUTE_DPS</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_env_int</span><span class="p">(</span><span class="s2">&quot;QOU_COMPUTE_DPS&quot;</span><span class="p">,</span> <span class="n">COMPUTE_DPS_DEFAULT</span><span class="p">)</span>
-</span><span id="L-108"><a href="#L-108"><span class="linenos">108</span></a><span class="n">OUTPUT_DPS</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_env_int</span><span class="p">(</span><span class="s2">&quot;QOU_OUTPUT_DPS&quot;</span><span class="p">,</span> <span class="n">OUTPUT_DPS_DEFAULT</span><span class="p">)</span>
-</span><span id="L-109"><a href="#L-109"><span class="linenos">109</span></a><span class="n">PRECISION_GUARD</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_env_int</span><span class="p">(</span><span class="s2">&quot;QOU_PRECISION_GUARD&quot;</span><span class="p">,</span> <span class="n">PRECISION_GUARD_DEFAULT</span><span class="p">)</span>
-</span><span id="L-110"><a href="#L-110"><span class="linenos">110</span></a>
-</span><span id="L-111"><a href="#L-111"><span class="linenos">111</span></a><span class="c1"># Auto-correct if env vars combine to violate guard</span>
-</span><span id="L-112"><a href="#L-112"><span class="linenos">112</span></a><span class="k">if</span> <span class="n">COMPUTE_DPS</span> <span class="o">-</span> <span class="n">OUTPUT_DPS</span> <span class="o">&lt;</span> <span class="n">PRECISION_GUARD</span><span class="p">:</span>
-</span><span id="L-113"><a href="#L-113"><span class="linenos">113</span></a>    <span class="c1"># Bump COMPUTE_DPS to keep the guard</span>
-</span><span id="L-114"><a href="#L-114"><span class="linenos">114</span></a>    <span class="n">COMPUTE_DPS</span> <span class="o">=</span> <span class="n">OUTPUT_DPS</span> <span class="o">+</span> <span class="n">PRECISION_GUARD</span>
-</span><span id="L-115"><a href="#L-115"><span class="linenos">115</span></a>
-</span><span id="L-116"><a href="#L-116"><span class="linenos">116</span></a>
-</span><span id="L-117"><a href="#L-117"><span class="linenos">117</span></a><span class="k">def</span> <span class="nf">set_compute_dps</span><span class="p">(</span><span class="n">dps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-</span><span id="L-118"><a href="#L-118"><span class="linenos">118</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Set ``mp.mp.dps`` to ``dps`` (or ``COMPUTE_DPS`` if ``None``).</span>
-</span><span id="L-119"><a href="#L-119"><span class="linenos">119</span></a>
-</span><span id="L-120"><a href="#L-120"><span class="linenos">120</span></a><span class="sd">    Returns the actual value of ``mp.mp.dps`` after the set.</span>
-</span><span id="L-121"><a href="#L-121"><span class="linenos">121</span></a><span class="sd">    Idempotent.</span>
-</span><span id="L-122"><a href="#L-122"><span class="linenos">122</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="L-123"><a href="#L-123"><span class="linenos">123</span></a>    <span class="k">if</span> <span class="n">dps</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="L-124"><a href="#L-124"><span class="linenos">124</span></a>        <span class="n">dps</span> <span class="o">=</span> <span class="n">COMPUTE_DPS</span>
-</span><span id="L-125"><a href="#L-125"><span class="linenos">125</span></a>    <span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="n">dps</span>
-</span><span id="L-126"><a href="#L-126"><span class="linenos">126</span></a>    <span class="k">return</span> <span class="n">mp</span><span class="o">.</span><span class="n">dps</span>
+</span><span id="L-87"><a href="#L-87"><span class="linenos"> 87</span></a><span class="c1"># ── Defaults ────────────────────────────────────────────────────</span>
+</span><span id="L-88"><a href="#L-88"><span class="linenos"> 88</span></a><span class="c1"># Bumped 2026-05-31 (PR #1595): 50→60 output, 65→70 compute. See</span>
+</span><span id="L-89"><a href="#L-89"><span class="linenos"> 89</span></a><span class="c1"># top-of-file note. Existing witnesses don&#39;t need regen; new ones</span>
+</span><span id="L-90"><a href="#L-90"><span class="linenos"> 90</span></a><span class="c1"># pick up the higher precision organically.</span>
+</span><span id="L-91"><a href="#L-91"><span class="linenos"> 91</span></a><span class="n">PRECISION_GUARD_DEFAULT</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span>
+</span><span id="L-92"><a href="#L-92"><span class="linenos"> 92</span></a><span class="n">OUTPUT_DPS_DEFAULT</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">60</span>
+</span><span id="L-93"><a href="#L-93"><span class="linenos"> 93</span></a><span class="n">COMPUTE_DPS_DEFAULT</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">OUTPUT_DPS_DEFAULT</span> <span class="o">+</span> <span class="n">PRECISION_GUARD_DEFAULT</span>  <span class="c1"># 70</span>
+</span><span id="L-94"><a href="#L-94"><span class="linenos"> 94</span></a>
+</span><span id="L-95"><a href="#L-95"><span class="linenos"> 95</span></a><span class="c1"># ── Environment overrides ───────────────────────────────────────</span>
+</span><span id="L-96"><a href="#L-96"><span class="linenos"> 96</span></a><span class="k">def</span> <span class="nf">_env_int</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">minimum</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+</span><span id="L-97"><a href="#L-97"><span class="linenos"> 97</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a positive int from env ``key``, falling back to ``default``.</span>
+</span><span id="L-98"><a href="#L-98"><span class="linenos"> 98</span></a>
+</span><span id="L-99"><a href="#L-99"><span class="linenos"> 99</span></a><span class="sd">    Rejects unparseable values *and* values below ``minimum`` (default</span>
+</span><span id="L-100"><a href="#L-100"><span class="linenos">100</span></a><span class="sd">    1) — ``mp.nstr(..., 0)`` raises and ``mp.dps = 0`` is meaningless,</span>
+</span><span id="L-101"><a href="#L-101"><span class="linenos">101</span></a><span class="sd">    so we never accept ≤ 0 even when explicitly set in the env.</span>
+</span><span id="L-102"><a href="#L-102"><span class="linenos">102</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="L-103"><a href="#L-103"><span class="linenos">103</span></a>    <span class="n">v</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span id="L-104"><a href="#L-104"><span class="linenos">104</span></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">v</span><span class="p">:</span>
+</span><span id="L-105"><a href="#L-105"><span class="linenos">105</span></a>        <span class="k">return</span> <span class="n">default</span>
+</span><span id="L-106"><a href="#L-106"><span class="linenos">106</span></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="L-107"><a href="#L-107"><span class="linenos">107</span></a>        <span class="n">parsed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span id="L-108"><a href="#L-108"><span class="linenos">108</span></a>    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+</span><span id="L-109"><a href="#L-109"><span class="linenos">109</span></a>        <span class="k">return</span> <span class="n">default</span>
+</span><span id="L-110"><a href="#L-110"><span class="linenos">110</span></a>    <span class="k">if</span> <span class="n">parsed</span> <span class="o">&lt;</span> <span class="n">minimum</span><span class="p">:</span>
+</span><span id="L-111"><a href="#L-111"><span class="linenos">111</span></a>        <span class="k">return</span> <span class="n">default</span>
+</span><span id="L-112"><a href="#L-112"><span class="linenos">112</span></a>    <span class="k">return</span> <span class="n">parsed</span>
+</span><span id="L-113"><a href="#L-113"><span class="linenos">113</span></a>
+</span><span id="L-114"><a href="#L-114"><span class="linenos">114</span></a>
+</span><span id="L-115"><a href="#L-115"><span class="linenos">115</span></a><span class="n">COMPUTE_DPS</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_env_int</span><span class="p">(</span><span class="s2">&quot;QOU_COMPUTE_DPS&quot;</span><span class="p">,</span> <span class="n">COMPUTE_DPS_DEFAULT</span><span class="p">)</span>
+</span><span id="L-116"><a href="#L-116"><span class="linenos">116</span></a><span class="n">OUTPUT_DPS</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_env_int</span><span class="p">(</span><span class="s2">&quot;QOU_OUTPUT_DPS&quot;</span><span class="p">,</span> <span class="n">OUTPUT_DPS_DEFAULT</span><span class="p">)</span>
+</span><span id="L-117"><a href="#L-117"><span class="linenos">117</span></a><span class="n">PRECISION_GUARD</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_env_int</span><span class="p">(</span><span class="s2">&quot;QOU_PRECISION_GUARD&quot;</span><span class="p">,</span> <span class="n">PRECISION_GUARD_DEFAULT</span><span class="p">)</span>
+</span><span id="L-118"><a href="#L-118"><span class="linenos">118</span></a>
+</span><span id="L-119"><a href="#L-119"><span class="linenos">119</span></a><span class="c1"># Auto-correct if env vars combine to violate guard</span>
+</span><span id="L-120"><a href="#L-120"><span class="linenos">120</span></a><span class="k">if</span> <span class="n">COMPUTE_DPS</span> <span class="o">-</span> <span class="n">OUTPUT_DPS</span> <span class="o">&lt;</span> <span class="n">PRECISION_GUARD</span><span class="p">:</span>
+</span><span id="L-121"><a href="#L-121"><span class="linenos">121</span></a>    <span class="c1"># Bump COMPUTE_DPS to keep the guard</span>
+</span><span id="L-122"><a href="#L-122"><span class="linenos">122</span></a>    <span class="n">COMPUTE_DPS</span> <span class="o">=</span> <span class="n">OUTPUT_DPS</span> <span class="o">+</span> <span class="n">PRECISION_GUARD</span>
+</span><span id="L-123"><a href="#L-123"><span class="linenos">123</span></a>
+</span><span id="L-124"><a href="#L-124"><span class="linenos">124</span></a>
+</span><span id="L-125"><a href="#L-125"><span class="linenos">125</span></a><span class="k">def</span> <span class="nf">set_compute_dps</span><span class="p">(</span><span class="n">dps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+</span><span id="L-126"><a href="#L-126"><span class="linenos">126</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Set ``mp.mp.dps`` to ``dps`` (or ``COMPUTE_DPS`` if ``None``).</span>
 </span><span id="L-127"><a href="#L-127"><span class="linenos">127</span></a>
-</span><span id="L-128"><a href="#L-128"><span class="linenos">128</span></a>
-</span><span id="L-129"><a href="#L-129"><span class="linenos">129</span></a><span class="k">def</span> <span class="nf">str_at_true_precision</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="L-130"><a href="#L-130"><span class="linenos">130</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;``str(value)``, except that a 53-bit value is not printed as if measured.</span>
-</span><span id="L-131"><a href="#L-131"><span class="linenos">131</span></a>
-</span><span id="L-132"><a href="#L-132"><span class="linenos">132</span></a><span class="sd">    **A drop-in for ``str(&lt;mpf&gt;)``, deliberately not for ``fmt(&lt;mpf&gt;)``.** The</span>
-</span><span id="L-133"><a href="#L-133"><span class="linenos">133</span></a><span class="sd">    two disagree: ``fmt`` serializes at ``OUTPUT_DPS`` while ``str`` uses the</span>
-</span><span id="L-134"><a href="#L-134"><span class="linenos">134</span></a><span class="sd">    live ``mp.dps``, and producers routinely set them to different values</span>
-</span><span id="L-135"><a href="#L-135"><span class="linenos">135</span></a><span class="sd">    (``compute_dps: 70, output_dps: 60`` is typical). Routing the untouched</span>
-</span><span id="L-136"><a href="#L-136"><span class="linenos">136</span></a><span class="sd">    path through ``fmt`` would quietly change the digit count of every value</span>
-</span><span id="L-137"><a href="#L-137"><span class="linenos">137</span></a><span class="sd">    this helper is *not* meant to affect, so the fallback is ``str``.</span>
-</span><span id="L-138"><a href="#L-138"><span class="linenos">138</span></a>
-</span><span id="L-139"><a href="#L-139"><span class="linenos">139</span></a><span class="sd">    ``fmt`` writes every ``mpf`` at ``OUTPUT_DPS``. That is right for a value</span>
-</span><span id="L-140"><a href="#L-140"><span class="linenos">140</span></a><span class="sd">    computed at full working precision and wrong for one that reached ``mpf``</span>
-</span><span id="L-141"><a href="#L-141"><span class="linenos">141</span></a><span class="sd">    from a 53-bit source — an f64 kernel, a numpy trace, a float-valued dict</span>
-</span><span id="L-142"><a href="#L-142"><span class="linenos">142</span></a><span class="sd">    entry. Printing *that* at 50 dps emits the binary64 expansion: 30+ digits</span>
-</span><span id="L-143"><a href="#L-143"><span class="linenos">143</span></a><span class="sd">    of dyadic tail carrying no information and reading as measured.</span>
-</span><span id="L-144"><a href="#L-144"><span class="linenos">144</span></a>
-</span><span id="L-145"><a href="#L-145"><span class="linenos">145</span></a><span class="sd">        1.559758658103424178165141711360774934291839599609375</span>
-</span><span id="L-146"><a href="#L-146"><span class="linenos">146</span></a><span class="sd">        vs the 1.5597586581034242 the kernel actually produced</span>
-</span><span id="L-147"><a href="#L-147"><span class="linenos">147</span></a>
-</span><span id="L-148"><a href="#L-148"><span class="linenos">148</span></a><span class="sd">    **The test is exact and per value: an mpf equal to its own float64 holds</span>
-</span><span id="L-149"><a href="#L-149"><span class="linenos">149</span></a><span class="sd">    53 bits and nothing more.** No tolerance, and no flag that has to be kept</span>
-</span><span id="L-150"><a href="#L-150"><span class="linenos">150</span></a><span class="sd">    in sync with the code. Per value matters because several producers can</span>
-</span><span id="L-151"><a href="#L-151"><span class="linenos">151</span></a><span class="sd">    take either path at runtime — ``chi_numeric`` vs the numpy kernel, mpfr vs</span>
-</span><span id="L-152"><a href="#L-152"><span class="linenos">152</span></a><span class="sd">    the f64 fallback — so a whole-producer decision is wrong for half the runs,</span>
-</span><span id="L-153"><a href="#L-153"><span class="linenos">153</span></a><span class="sd">    and shortening a value that *did* carry more than 53 bits destroys real</span>
-</span><span id="L-154"><a href="#L-154"><span class="linenos">154</span></a><span class="sd">    digits.</span>
-</span><span id="L-155"><a href="#L-155"><span class="linenos">155</span></a>
-</span><span id="L-156"><a href="#L-156"><span class="linenos">156</span></a><span class="sd">    A genuinely high-precision result that happens to be representable is not</span>
-</span><span id="L-157"><a href="#L-157"><span class="linenos">157</span></a><span class="sd">    harmed: the short form is then exact, so the check cannot misfire in the</span>
-</span><span id="L-158"><a href="#L-158"><span class="linenos">158</span></a><span class="sd">    direction of losing information.</span>
-</span><span id="L-159"><a href="#L-159"><span class="linenos">159</span></a>
-</span><span id="L-160"><a href="#L-160"><span class="linenos">160</span></a><span class="sd">    See ``docs/audits/2026-08-07-producer-repadding-empirical-sweep.md``.</span>
-</span><span id="L-161"><a href="#L-161"><span class="linenos">161</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="L-162"><a href="#L-162"><span class="linenos">162</span></a>    <span class="c1"># float64-intentional: this IS the representability test -- the whole</span>
-</span><span id="L-163"><a href="#L-163"><span class="linenos">163</span></a>    <span class="c1"># point is to detect a value that carries no more than 53 bits and</span>
-</span><span id="L-164"><a href="#L-164"><span class="linenos">164</span></a>    <span class="c1"># render it short. Measuring the nearest double is the function.</span>
-</span><span id="L-165"><a href="#L-165"><span class="linenos">165</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">mpf</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">==</span> <span class="n">mpf</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)):</span>
-</span><span id="L-166"><a href="#L-166"><span class="linenos">166</span></a>        <span class="c1"># float64-intentional: measuring the nearest double IS this function.</span>
-</span><span id="L-167"><a href="#L-167"><span class="linenos">167</span></a>        <span class="k">return</span> <span class="n">fmt</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>   <span class="c1"># float branch of fmt == natural repr</span>
-</span><span id="L-168"><a href="#L-168"><span class="linenos">168</span></a>    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
-</span><span id="L-169"><a href="#L-169"><span class="linenos">169</span></a>
-</span><span id="L-170"><a href="#L-170"><span class="linenos">170</span></a>
-</span><span id="L-171"><a href="#L-171"><span class="linenos">171</span></a><span class="k">def</span> <span class="nf">fmt</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">dps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">strip_zeros</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="L-172"><a href="#L-172"><span class="linenos">172</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Serialize an mpmath value to its output-precision string form.</span>
+</span><span id="L-128"><a href="#L-128"><span class="linenos">128</span></a><span class="sd">    Returns the actual value of ``mp.mp.dps`` after the set.</span>
+</span><span id="L-129"><a href="#L-129"><span class="linenos">129</span></a><span class="sd">    Idempotent.</span>
+</span><span id="L-130"><a href="#L-130"><span class="linenos">130</span></a>
+</span><span id="L-131"><a href="#L-131"><span class="linenos">131</span></a><span class="sd">    Parameters</span>
+</span><span id="L-132"><a href="#L-132"><span class="linenos">132</span></a><span class="sd">    ----------</span>
+</span><span id="L-133"><a href="#L-133"><span class="linenos">133</span></a><span class="sd">    dps : int, optional</span>
+</span><span id="L-134"><a href="#L-134"><span class="linenos">134</span></a><span class="sd">        Decimal digits of working precision; ``COMPUTE_DPS`` when omitted.</span>
+</span><span id="L-135"><a href="#L-135"><span class="linenos">135</span></a>
+</span><span id="L-136"><a href="#L-136"><span class="linenos">136</span></a><span class="sd">    Returns</span>
+</span><span id="L-137"><a href="#L-137"><span class="linenos">137</span></a><span class="sd">    -------</span>
+</span><span id="L-138"><a href="#L-138"><span class="linenos">138</span></a><span class="sd">    int</span>
+</span><span id="L-139"><a href="#L-139"><span class="linenos">139</span></a><span class="sd">        ``mp.mp.dps`` after the call.</span>
+</span><span id="L-140"><a href="#L-140"><span class="linenos">140</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="L-141"><a href="#L-141"><span class="linenos">141</span></a>    <span class="k">if</span> <span class="n">dps</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-142"><a href="#L-142"><span class="linenos">142</span></a>        <span class="n">dps</span> <span class="o">=</span> <span class="n">COMPUTE_DPS</span>
+</span><span id="L-143"><a href="#L-143"><span class="linenos">143</span></a>    <span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="n">dps</span>
+</span><span id="L-144"><a href="#L-144"><span class="linenos">144</span></a>    <span class="k">return</span> <span class="n">mp</span><span class="o">.</span><span class="n">dps</span>
+</span><span id="L-145"><a href="#L-145"><span class="linenos">145</span></a>
+</span><span id="L-146"><a href="#L-146"><span class="linenos">146</span></a>
+</span><span id="L-147"><a href="#L-147"><span class="linenos">147</span></a><span class="k">def</span> <span class="nf">str_at_true_precision</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="L-148"><a href="#L-148"><span class="linenos">148</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;``str(value)``, except that a 53-bit value is not printed as if measured.</span>
+</span><span id="L-149"><a href="#L-149"><span class="linenos">149</span></a>
+</span><span id="L-150"><a href="#L-150"><span class="linenos">150</span></a><span class="sd">    **A drop-in for ``str(&lt;mpf&gt;)``, deliberately not for ``fmt(&lt;mpf&gt;)``.** The</span>
+</span><span id="L-151"><a href="#L-151"><span class="linenos">151</span></a><span class="sd">    two disagree: ``fmt`` serializes at ``OUTPUT_DPS`` while ``str`` uses the</span>
+</span><span id="L-152"><a href="#L-152"><span class="linenos">152</span></a><span class="sd">    live ``mp.dps``, and producers routinely set them to different values</span>
+</span><span id="L-153"><a href="#L-153"><span class="linenos">153</span></a><span class="sd">    (``compute_dps: 70, output_dps: 60`` is typical). Routing the untouched</span>
+</span><span id="L-154"><a href="#L-154"><span class="linenos">154</span></a><span class="sd">    path through ``fmt`` would quietly change the digit count of every value</span>
+</span><span id="L-155"><a href="#L-155"><span class="linenos">155</span></a><span class="sd">    this helper is *not* meant to affect, so the fallback is ``str``.</span>
+</span><span id="L-156"><a href="#L-156"><span class="linenos">156</span></a>
+</span><span id="L-157"><a href="#L-157"><span class="linenos">157</span></a><span class="sd">    ``fmt`` writes every ``mpf`` at ``OUTPUT_DPS``. That is right for a value</span>
+</span><span id="L-158"><a href="#L-158"><span class="linenos">158</span></a><span class="sd">    computed at full working precision and wrong for one that reached ``mpf``</span>
+</span><span id="L-159"><a href="#L-159"><span class="linenos">159</span></a><span class="sd">    from a 53-bit source — an f64 kernel, a numpy trace, a float-valued dict</span>
+</span><span id="L-160"><a href="#L-160"><span class="linenos">160</span></a><span class="sd">    entry. Printing *that* at 50 dps emits the binary64 expansion: 30+ digits</span>
+</span><span id="L-161"><a href="#L-161"><span class="linenos">161</span></a><span class="sd">    of dyadic tail carrying no information and reading as measured.</span>
+</span><span id="L-162"><a href="#L-162"><span class="linenos">162</span></a>
+</span><span id="L-163"><a href="#L-163"><span class="linenos">163</span></a><span class="sd">        1.559758658103424178165141711360774934291839599609375</span>
+</span><span id="L-164"><a href="#L-164"><span class="linenos">164</span></a><span class="sd">        vs the 1.5597586581034242 the kernel actually produced</span>
+</span><span id="L-165"><a href="#L-165"><span class="linenos">165</span></a>
+</span><span id="L-166"><a href="#L-166"><span class="linenos">166</span></a><span class="sd">    **The test is exact and per value: an mpf equal to its own float64 holds</span>
+</span><span id="L-167"><a href="#L-167"><span class="linenos">167</span></a><span class="sd">    53 bits and nothing more.** No tolerance, and no flag that has to be kept</span>
+</span><span id="L-168"><a href="#L-168"><span class="linenos">168</span></a><span class="sd">    in sync with the code. Per value matters because several producers can</span>
+</span><span id="L-169"><a href="#L-169"><span class="linenos">169</span></a><span class="sd">    take either path at runtime — ``chi_numeric`` vs the numpy kernel, mpfr vs</span>
+</span><span id="L-170"><a href="#L-170"><span class="linenos">170</span></a><span class="sd">    the f64 fallback — so a whole-producer decision is wrong for half the runs,</span>
+</span><span id="L-171"><a href="#L-171"><span class="linenos">171</span></a><span class="sd">    and shortening a value that *did* carry more than 53 bits destroys real</span>
+</span><span id="L-172"><a href="#L-172"><span class="linenos">172</span></a><span class="sd">    digits.</span>
 </span><span id="L-173"><a href="#L-173"><span class="linenos">173</span></a>
-</span><span id="L-174"><a href="#L-174"><span class="linenos">174</span></a><span class="sd">    Uses ``mp.nstr`` with ``OUTPUT_DPS`` (default) or an explicit per-</span>
-</span><span id="L-175"><a href="#L-175"><span class="linenos">175</span></a><span class="sd">    call override.  ``strip_zeros=False`` keeps trailing zeros so</span>
-</span><span id="L-176"><a href="#L-176"><span class="linenos">176</span></a><span class="sd">    JSON byte-stability is preserved across runs.</span>
+</span><span id="L-174"><a href="#L-174"><span class="linenos">174</span></a><span class="sd">    A genuinely high-precision result that happens to be representable is not</span>
+</span><span id="L-175"><a href="#L-175"><span class="linenos">175</span></a><span class="sd">    harmed: the short form is then exact, so the check cannot misfire in the</span>
+</span><span id="L-176"><a href="#L-176"><span class="linenos">176</span></a><span class="sd">    direction of losing information.</span>
 </span><span id="L-177"><a href="#L-177"><span class="linenos">177</span></a>
-</span><span id="L-178"><a href="#L-178"><span class="linenos">178</span></a><span class="sd">    Routing:</span>
-</span><span id="L-179"><a href="#L-179"><span class="linenos">179</span></a>
-</span><span id="L-180"><a href="#L-180"><span class="linenos">180</span></a><span class="sd">    - ``mpf`` (real) and ``mpc`` (complex): formatted via ``mp.nstr``</span>
-</span><span id="L-181"><a href="#L-181"><span class="linenos">181</span></a><span class="sd">      at the requested precision — the canonical numeric path.</span>
-</span><span id="L-182"><a href="#L-182"><span class="linenos">182</span></a><span class="sd">    - Everything else (``int``, ``float``, ``str``, ``Path``, lists,</span>
-</span><span id="L-183"><a href="#L-183"><span class="linenos">183</span></a><span class="sd">      dicts, ``None``, …): short-circuited to ``str(value)`` without</span>
-</span><span id="L-184"><a href="#L-184"><span class="linenos">184</span></a><span class="sd">      touching ``mp.nstr``.  ``int`` and ``float`` get their natural</span>
-</span><span id="L-185"><a href="#L-185"><span class="linenos">185</span></a><span class="sd">      Python repr (no spurious mpf-promotion noise on a 0.1-style</span>
-</span><span id="L-186"><a href="#L-186"><span class="linenos">186</span></a><span class="sd">      float).  Use ``str(...)`` directly for non-numeric witness</span>
-</span><span id="L-187"><a href="#L-187"><span class="linenos">187</span></a><span class="sd">      fields; ``fmt`` tolerates them only as a safety net.</span>
-</span><span id="L-188"><a href="#L-188"><span class="linenos">188</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="L-189"><a href="#L-189"><span class="linenos">189</span></a>    <span class="k">if</span> <span class="n">dps</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="L-190"><a href="#L-190"><span class="linenos">190</span></a>        <span class="n">dps</span> <span class="o">=</span> <span class="n">OUTPUT_DPS</span>
-</span><span id="L-191"><a href="#L-191"><span class="linenos">191</span></a>    <span class="kn">from</span> <span class="nn">mpmath</span> <span class="kn">import</span> <span class="n">mpc</span>  <span class="c1"># local import: mpc is rarely needed</span>
-</span><span id="L-192"><a href="#L-192"><span class="linenos">192</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="n">mpf</span><span class="p">,</span> <span class="n">mpc</span><span class="p">)):</span>
-</span><span id="L-193"><a href="#L-193"><span class="linenos">193</span></a>        <span class="k">return</span> <span class="n">mp</span><span class="o">.</span><span class="n">nstr</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">dps</span><span class="p">,</span> <span class="n">strip_zeros</span><span class="o">=</span><span class="n">strip_zeros</span><span class="p">)</span>
-</span><span id="L-194"><a href="#L-194"><span class="linenos">194</span></a>    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+</span><span id="L-178"><a href="#L-178"><span class="linenos">178</span></a><span class="sd">    See ``docs/audits/2026-08-07-producer-repadding-empirical-sweep.md``.</span>
+</span><span id="L-179"><a href="#L-179"><span class="linenos">179</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="L-180"><a href="#L-180"><span class="linenos">180</span></a>    <span class="c1"># float64-intentional: this IS the representability test -- the whole</span>
+</span><span id="L-181"><a href="#L-181"><span class="linenos">181</span></a>    <span class="c1"># point is to detect a value that carries no more than 53 bits and</span>
+</span><span id="L-182"><a href="#L-182"><span class="linenos">182</span></a>    <span class="c1"># render it short. Measuring the nearest double is the function.</span>
+</span><span id="L-183"><a href="#L-183"><span class="linenos">183</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">mpf</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">==</span> <span class="n">mpf</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)):</span>
+</span><span id="L-184"><a href="#L-184"><span class="linenos">184</span></a>        <span class="c1"># float64-intentional: measuring the nearest double IS this function.</span>
+</span><span id="L-185"><a href="#L-185"><span class="linenos">185</span></a>        <span class="k">return</span> <span class="n">fmt</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>   <span class="c1"># float branch of fmt == natural repr</span>
+</span><span id="L-186"><a href="#L-186"><span class="linenos">186</span></a>    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+</span><span id="L-187"><a href="#L-187"><span class="linenos">187</span></a>
+</span><span id="L-188"><a href="#L-188"><span class="linenos">188</span></a>
+</span><span id="L-189"><a href="#L-189"><span class="linenos">189</span></a><span class="k">def</span> <span class="nf">fmt</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">dps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">strip_zeros</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="L-190"><a href="#L-190"><span class="linenos">190</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Serialize an mpmath value to its output-precision string form.</span>
+</span><span id="L-191"><a href="#L-191"><span class="linenos">191</span></a>
+</span><span id="L-192"><a href="#L-192"><span class="linenos">192</span></a><span class="sd">    Uses ``mp.nstr`` with ``OUTPUT_DPS`` (default) or an explicit per-</span>
+</span><span id="L-193"><a href="#L-193"><span class="linenos">193</span></a><span class="sd">    call override.  ``strip_zeros=False`` keeps trailing zeros so</span>
+</span><span id="L-194"><a href="#L-194"><span class="linenos">194</span></a><span class="sd">    JSON byte-stability is preserved across runs.</span>
 </span><span id="L-195"><a href="#L-195"><span class="linenos">195</span></a>
-</span><span id="L-196"><a href="#L-196"><span class="linenos">196</span></a><span class="c1"># ── JSON-safe non-finite serialization ───────────────────────────</span>
-</span><span id="L-197"><a href="#L-197"><span class="linenos">197</span></a><span class="c1">#</span>
-</span><span id="L-198"><a href="#L-198"><span class="linenos">198</span></a><span class="c1"># WHY THIS EXISTS. `json.dump` writes bare `NaN`, `Infinity` and `-Infinity`</span>
-</span><span id="L-199"><a href="#L-199"><span class="linenos">199</span></a><span class="c1"># by default. **JSON has no such tokens** — RFC 8259 numbers are finite</span>
-</span><span id="L-200"><a href="#L-200"><span class="linenos">200</span></a><span class="c1"># decimals — so a witness containing one is not valid JSON and a strict</span>
-</span><span id="L-201"><a href="#L-201"><span class="linenos">201</span></a><span class="c1"># parser rejects the whole file. Python&#39;s own `json.load` accepts them, which</span>
-</span><span id="L-202"><a href="#L-202"><span class="linenos">202</span></a><span class="c1"># is why it goes unnoticed: the producer round-trips its own output happily.</span>
-</span><span id="L-203"><a href="#L-203"><span class="linenos">203</span></a><span class="c1">#</span>
-</span><span id="L-204"><a href="#L-204"><span class="linenos">204</span></a><span class="c1"># A 2026-08-09 sweep found 24 witnesses under `computations/` carrying one.</span>
-</span><span id="L-205"><a href="#L-205"><span class="linenos">205</span></a><span class="c1"># The causes split cleanly in two, and they want DIFFERENT fixes:</span>
-</span><span id="L-206"><a href="#L-206"><span class="linenos">206</span></a><span class="c1">#</span>
-</span><span id="L-207"><a href="#L-207"><span class="linenos">207</span></a><span class="c1">#   1. A swallowed failure. `_habiro_coefficient_extract` wrote `float(&#39;nan&#39;)`</span>
-</span><span id="L-208"><a href="#L-208"><span class="linenos">208</span></a><span class="c1">#      from a bare `except Exception`, hiding a real bug (a sympify `locals`</span>
-</span><span id="L-209"><a href="#L-209"><span class="linenos">209</span></a><span class="c1">#      mapping the wrong name, so `.subs` silently no-opped). Fix the bug; do</span>
-</span><span id="L-210"><a href="#L-210"><span class="linenos">210</span></a><span class="c1">#      NOT serialize the NaN.</span>
-</span><span id="L-211"><a href="#L-211"><span class="linenos">211</span></a><span class="c1">#   2. A DELIBERATE sentinel for a genuine mathematical pole —</span>
-</span><span id="L-212"><a href="#L-212"><span class="linenos">212</span></a><span class="c1">#      `casimir_macdonald_probe.macdonald_norm` returns `mpf(&quot;inf&quot;)` when the</span>
-</span><span id="L-213"><a href="#L-213"><span class="linenos">213</span></a><span class="c1">#      arm-leg denominator vanishes (every arm-0 cell at t = 1,</span>
-</span><span id="L-214"><a href="#L-214"><span class="linenos">214</span></a><span class="c1">#      Hall-Littlewood). The value is correct and meaningful; only the</span>
-</span><span id="L-215"><a href="#L-215"><span class="linenos">215</span></a><span class="c1">#      serialization is invalid.</span>
-</span><span id="L-216"><a href="#L-216"><span class="linenos">216</span></a><span class="c1">#</span>
-</span><span id="L-217"><a href="#L-217"><span class="linenos">217</span></a><span class="c1"># Case 2 is what this helper is for, and its absence is the structural reason</span>
-</span><span id="L-218"><a href="#L-218"><span class="linenos">218</span></a><span class="c1"># these literals kept appearing: a producer with a legitimate infinity had no</span>
-</span><span id="L-219"><a href="#L-219"><span class="linenos">219</span></a><span class="c1"># sanctioned way to write it, so it wrote the bare literal.</span>
-</span><span id="L-220"><a href="#L-220"><span class="linenos">220</span></a>
-</span><span id="L-221"><a href="#L-221"><span class="linenos">221</span></a><span class="n">NONFINITE_MARKERS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;nan&quot;</span><span class="p">:</span> <span class="s2">&quot;nan&quot;</span><span class="p">,</span> <span class="s2">&quot;inf&quot;</span><span class="p">:</span> <span class="s2">&quot;inf&quot;</span><span class="p">,</span> <span class="s2">&quot;-inf&quot;</span><span class="p">:</span> <span class="s2">&quot;-inf&quot;</span><span class="p">}</span>
-</span><span id="L-222"><a href="#L-222"><span class="linenos">222</span></a>
-</span><span id="L-223"><a href="#L-223"><span class="linenos">223</span></a>
-</span><span id="L-224"><a href="#L-224"><span class="linenos">224</span></a><span class="k">def</span> <span class="nf">json_safe_float</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-</span><span id="L-225"><a href="#L-225"><span class="linenos">225</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Return `value` unchanged if finite, else an explicit marker STRING.</span>
-</span><span id="L-226"><a href="#L-226"><span class="linenos">226</span></a>
-</span><span id="L-227"><a href="#L-227"><span class="linenos">227</span></a><span class="sd">    ``float(&#39;inf&#39;) -&gt; &quot;inf&quot;``, ``float(&#39;-inf&#39;) -&gt; &quot;-inf&quot;``, ``NaN -&gt; &quot;nan&quot;``.</span>
-</span><span id="L-228"><a href="#L-228"><span class="linenos">228</span></a>
-</span><span id="L-229"><a href="#L-229"><span class="linenos">229</span></a><span class="sd">    Deliberately a marker rather than ``None``: a pole and a missing value are</span>
-</span><span id="L-230"><a href="#L-230"><span class="linenos">230</span></a><span class="sd">    different facts, and ``null`` conflates them. Deliberately not ``1e999``</span>
-</span><span id="L-231"><a href="#L-231"><span class="linenos">231</span></a><span class="sd">    either — that is how a non-finite becomes a silently wrong finite number.</span>
-</span><span id="L-232"><a href="#L-232"><span class="linenos">232</span></a>
-</span><span id="L-233"><a href="#L-233"><span class="linenos">233</span></a><span class="sd">    Use this ONLY where the non-finite is a real result (a pole, a divergent</span>
-</span><span id="L-234"><a href="#L-234"><span class="linenos">234</span></a><span class="sd">    norm). If it came from a swallowed exception, fix the exception: a NaN</span>
-</span><span id="L-235"><a href="#L-235"><span class="linenos">235</span></a><span class="sd">    standing in for &quot;this computation failed&quot; should be recorded as null</span>
-</span><span id="L-236"><a href="#L-236"><span class="linenos">236</span></a><span class="sd">    ALONGSIDE the reason, not laundered into a marker that reads like a value.</span>
-</span><span id="L-237"><a href="#L-237"><span class="linenos">237</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="L-238"><a href="#L-238"><span class="linenos">238</span></a>    <span class="kn">import</span> <span class="nn">math</span> <span class="k">as</span> <span class="nn">_math</span>
-</span><span id="L-239"><a href="#L-239"><span class="linenos">239</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
-</span><span id="L-240"><a href="#L-240"><span class="linenos">240</span></a>        <span class="k">return</span> <span class="n">value</span>
-</span><span id="L-241"><a href="#L-241"><span class="linenos">241</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
-</span><span id="L-242"><a href="#L-242"><span class="linenos">242</span></a>        <span class="k">return</span> <span class="n">value</span>
-</span><span id="L-243"><a href="#L-243"><span class="linenos">243</span></a>    <span class="k">if</span> <span class="n">_math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
-</span><span id="L-244"><a href="#L-244"><span class="linenos">244</span></a>        <span class="k">return</span> <span class="n">NONFINITE_MARKERS</span><span class="p">[</span><span class="s2">&quot;nan&quot;</span><span class="p">]</span>
-</span><span id="L-245"><a href="#L-245"><span class="linenos">245</span></a>    <span class="k">if</span> <span class="n">_math</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
-</span><span id="L-246"><a href="#L-246"><span class="linenos">246</span></a>        <span class="k">return</span> <span class="n">NONFINITE_MARKERS</span><span class="p">[</span><span class="s2">&quot;inf&quot;</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">&quot;-inf&quot;</span><span class="p">]</span>
-</span><span id="L-247"><a href="#L-247"><span class="linenos">247</span></a>    <span class="k">return</span> <span class="n">value</span>
-</span><span id="L-248"><a href="#L-248"><span class="linenos">248</span></a>
-</span><span id="L-249"><a href="#L-249"><span class="linenos">249</span></a>
-</span><span id="L-250"><a href="#L-250"><span class="linenos">250</span></a><span class="c1"># ── Audit / Precision Guard (qou-opm1) ───────────────────────────</span>
-</span><span id="L-251"><a href="#L-251"><span class="linenos">251</span></a><span class="c1"># Expose mpmath aliases to prevent silent downcasting to float64 via `math`</span>
-</span><span id="L-252"><a href="#L-252"><span class="linenos">252</span></a><span class="n">mpsin</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">sin</span>
-</span><span id="L-253"><a href="#L-253"><span class="linenos">253</span></a><span class="n">mpcos</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">cos</span>
-</span><span id="L-254"><a href="#L-254"><span class="linenos">254</span></a><span class="n">mpsqrt</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">sqrt</span>
-</span><span id="L-255"><a href="#L-255"><span class="linenos">255</span></a><span class="n">mpexp</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">exp</span>
-</span><span id="L-256"><a href="#L-256"><span class="linenos">256</span></a><span class="n">mpasin</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">asin</span>
-</span><span id="L-257"><a href="#L-257"><span class="linenos">257</span></a><span class="n">mpacos</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">acos</span>
-</span><span id="L-258"><a href="#L-258"><span class="linenos">258</span></a><span class="n">mpatan2</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">atan2</span>
-</span><span id="L-259"><a href="#L-259"><span class="linenos">259</span></a><span class="n">mppi</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">pi</span>
+</span><span id="L-196"><a href="#L-196"><span class="linenos">196</span></a><span class="sd">    Routing:</span>
+</span><span id="L-197"><a href="#L-197"><span class="linenos">197</span></a>
+</span><span id="L-198"><a href="#L-198"><span class="linenos">198</span></a><span class="sd">    - ``mpf`` (real) and ``mpc`` (complex): formatted via ``mp.nstr``</span>
+</span><span id="L-199"><a href="#L-199"><span class="linenos">199</span></a><span class="sd">      at the requested precision — the canonical numeric path.</span>
+</span><span id="L-200"><a href="#L-200"><span class="linenos">200</span></a><span class="sd">    - Everything else (``int``, ``float``, ``str``, ``Path``, lists,</span>
+</span><span id="L-201"><a href="#L-201"><span class="linenos">201</span></a><span class="sd">      dicts, ``None``, …): short-circuited to ``str(value)`` without</span>
+</span><span id="L-202"><a href="#L-202"><span class="linenos">202</span></a><span class="sd">      touching ``mp.nstr``.  ``int`` and ``float`` get their natural</span>
+</span><span id="L-203"><a href="#L-203"><span class="linenos">203</span></a><span class="sd">      Python repr (no spurious mpf-promotion noise on a 0.1-style</span>
+</span><span id="L-204"><a href="#L-204"><span class="linenos">204</span></a><span class="sd">      float).  Use ``str(...)`` directly for non-numeric witness</span>
+</span><span id="L-205"><a href="#L-205"><span class="linenos">205</span></a><span class="sd">      fields; ``fmt`` tolerates them only as a safety net.</span>
+</span><span id="L-206"><a href="#L-206"><span class="linenos">206</span></a>
+</span><span id="L-207"><a href="#L-207"><span class="linenos">207</span></a><span class="sd">    Parameters</span>
+</span><span id="L-208"><a href="#L-208"><span class="linenos">208</span></a><span class="sd">    ----------</span>
+</span><span id="L-209"><a href="#L-209"><span class="linenos">209</span></a><span class="sd">    value : Any</span>
+</span><span id="L-210"><a href="#L-210"><span class="linenos">210</span></a><span class="sd">        The value to serialise; ``mpf`` and ``mpc`` take the numeric path.</span>
+</span><span id="L-211"><a href="#L-211"><span class="linenos">211</span></a><span class="sd">    dps : int, optional</span>
+</span><span id="L-212"><a href="#L-212"><span class="linenos">212</span></a><span class="sd">        Significant digits; ``OUTPUT_DPS`` when omitted.</span>
+</span><span id="L-213"><a href="#L-213"><span class="linenos">213</span></a><span class="sd">    strip_zeros : bool, optional</span>
+</span><span id="L-214"><a href="#L-214"><span class="linenos">214</span></a><span class="sd">        Drop trailing zeros. Off by default for byte-stable witnesses.</span>
+</span><span id="L-215"><a href="#L-215"><span class="linenos">215</span></a>
+</span><span id="L-216"><a href="#L-216"><span class="linenos">216</span></a><span class="sd">    Returns</span>
+</span><span id="L-217"><a href="#L-217"><span class="linenos">217</span></a><span class="sd">    -------</span>
+</span><span id="L-218"><a href="#L-218"><span class="linenos">218</span></a><span class="sd">    str</span>
+</span><span id="L-219"><a href="#L-219"><span class="linenos">219</span></a><span class="sd">        The decimal string.</span>
+</span><span id="L-220"><a href="#L-220"><span class="linenos">220</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="L-221"><a href="#L-221"><span class="linenos">221</span></a>    <span class="k">if</span> <span class="n">dps</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-222"><a href="#L-222"><span class="linenos">222</span></a>        <span class="n">dps</span> <span class="o">=</span> <span class="n">OUTPUT_DPS</span>
+</span><span id="L-223"><a href="#L-223"><span class="linenos">223</span></a>    <span class="kn">from</span> <span class="nn">mpmath</span> <span class="kn">import</span> <span class="n">mpc</span>  <span class="c1"># local import: mpc is rarely needed</span>
+</span><span id="L-224"><a href="#L-224"><span class="linenos">224</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="n">mpf</span><span class="p">,</span> <span class="n">mpc</span><span class="p">)):</span>
+</span><span id="L-225"><a href="#L-225"><span class="linenos">225</span></a>        <span class="k">return</span> <span class="n">mp</span><span class="o">.</span><span class="n">nstr</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">dps</span><span class="p">,</span> <span class="n">strip_zeros</span><span class="o">=</span><span class="n">strip_zeros</span><span class="p">)</span>
+</span><span id="L-226"><a href="#L-226"><span class="linenos">226</span></a>    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+</span><span id="L-227"><a href="#L-227"><span class="linenos">227</span></a>
+</span><span id="L-228"><a href="#L-228"><span class="linenos">228</span></a><span class="c1"># ── JSON-safe non-finite serialization ───────────────────────────</span>
+</span><span id="L-229"><a href="#L-229"><span class="linenos">229</span></a><span class="c1">#</span>
+</span><span id="L-230"><a href="#L-230"><span class="linenos">230</span></a><span class="c1"># WHY THIS EXISTS. `json.dump` writes bare `NaN`, `Infinity` and `-Infinity`</span>
+</span><span id="L-231"><a href="#L-231"><span class="linenos">231</span></a><span class="c1"># by default. **JSON has no such tokens** — RFC 8259 numbers are finite</span>
+</span><span id="L-232"><a href="#L-232"><span class="linenos">232</span></a><span class="c1"># decimals — so a witness containing one is not valid JSON and a strict</span>
+</span><span id="L-233"><a href="#L-233"><span class="linenos">233</span></a><span class="c1"># parser rejects the whole file. Python&#39;s own `json.load` accepts them, which</span>
+</span><span id="L-234"><a href="#L-234"><span class="linenos">234</span></a><span class="c1"># is why it goes unnoticed: the producer round-trips its own output happily.</span>
+</span><span id="L-235"><a href="#L-235"><span class="linenos">235</span></a><span class="c1">#</span>
+</span><span id="L-236"><a href="#L-236"><span class="linenos">236</span></a><span class="c1"># A 2026-08-09 sweep found 24 witnesses under `computations/` carrying one.</span>
+</span><span id="L-237"><a href="#L-237"><span class="linenos">237</span></a><span class="c1"># The causes split cleanly in two, and they want DIFFERENT fixes:</span>
+</span><span id="L-238"><a href="#L-238"><span class="linenos">238</span></a><span class="c1">#</span>
+</span><span id="L-239"><a href="#L-239"><span class="linenos">239</span></a><span class="c1">#   1. A swallowed failure. `_habiro_coefficient_extract` wrote `float(&#39;nan&#39;)`</span>
+</span><span id="L-240"><a href="#L-240"><span class="linenos">240</span></a><span class="c1">#      from a bare `except Exception`, hiding a real bug (a sympify `locals`</span>
+</span><span id="L-241"><a href="#L-241"><span class="linenos">241</span></a><span class="c1">#      mapping the wrong name, so `.subs` silently no-opped). Fix the bug; do</span>
+</span><span id="L-242"><a href="#L-242"><span class="linenos">242</span></a><span class="c1">#      NOT serialize the NaN.</span>
+</span><span id="L-243"><a href="#L-243"><span class="linenos">243</span></a><span class="c1">#   2. A DELIBERATE sentinel for a genuine mathematical pole —</span>
+</span><span id="L-244"><a href="#L-244"><span class="linenos">244</span></a><span class="c1">#      `casimir_macdonald_probe.macdonald_norm` returns `mpf(&quot;inf&quot;)` when the</span>
+</span><span id="L-245"><a href="#L-245"><span class="linenos">245</span></a><span class="c1">#      arm-leg denominator vanishes (every arm-0 cell at t = 1,</span>
+</span><span id="L-246"><a href="#L-246"><span class="linenos">246</span></a><span class="c1">#      Hall-Littlewood). The value is correct and meaningful; only the</span>
+</span><span id="L-247"><a href="#L-247"><span class="linenos">247</span></a><span class="c1">#      serialization is invalid.</span>
+</span><span id="L-248"><a href="#L-248"><span class="linenos">248</span></a><span class="c1">#</span>
+</span><span id="L-249"><a href="#L-249"><span class="linenos">249</span></a><span class="c1"># Case 2 is what this helper is for, and its absence is the structural reason</span>
+</span><span id="L-250"><a href="#L-250"><span class="linenos">250</span></a><span class="c1"># these literals kept appearing: a producer with a legitimate infinity had no</span>
+</span><span id="L-251"><a href="#L-251"><span class="linenos">251</span></a><span class="c1"># sanctioned way to write it, so it wrote the bare literal.</span>
+</span><span id="L-252"><a href="#L-252"><span class="linenos">252</span></a>
+</span><span id="L-253"><a href="#L-253"><span class="linenos">253</span></a><span class="n">NONFINITE_MARKERS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;nan&quot;</span><span class="p">:</span> <span class="s2">&quot;nan&quot;</span><span class="p">,</span> <span class="s2">&quot;inf&quot;</span><span class="p">:</span> <span class="s2">&quot;inf&quot;</span><span class="p">,</span> <span class="s2">&quot;-inf&quot;</span><span class="p">:</span> <span class="s2">&quot;-inf&quot;</span><span class="p">}</span>
+</span><span id="L-254"><a href="#L-254"><span class="linenos">254</span></a>
+</span><span id="L-255"><a href="#L-255"><span class="linenos">255</span></a>
+</span><span id="L-256"><a href="#L-256"><span class="linenos">256</span></a><span class="k">def</span> <span class="nf">json_safe_float</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+</span><span id="L-257"><a href="#L-257"><span class="linenos">257</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Return `value` unchanged if finite, else an explicit marker STRING.</span>
+</span><span id="L-258"><a href="#L-258"><span class="linenos">258</span></a>
+</span><span id="L-259"><a href="#L-259"><span class="linenos">259</span></a><span class="sd">    ``float(&#39;inf&#39;) -&gt; &quot;inf&quot;``, ``float(&#39;-inf&#39;) -&gt; &quot;-inf&quot;``, ``NaN -&gt; &quot;nan&quot;``.</span>
 </span><span id="L-260"><a href="#L-260"><span class="linenos">260</span></a>
-</span><span id="L-261"><a href="#L-261"><span class="linenos">261</span></a><span class="c1"># If the qou-opm1 audit sidecar parameter is enabled, we aggressively monkeypatch </span>
-</span><span id="L-262"><a href="#L-262"><span class="linenos">262</span></a><span class="c1"># the builtin math module so any accidental usage of `math.sin` immediately raises </span>
-</span><span id="L-263"><a href="#L-263"><span class="linenos">263</span></a><span class="c1"># an error or transparently promotes to `mp.sin` (preventing silent downcasting).</span>
-</span><span id="L-264"><a href="#L-264"><span class="linenos">264</span></a><span class="n">QOU_OPM1</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;QOU_OPM1&quot;</span><span class="p">,</span> <span class="s2">&quot;0&quot;</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="s2">&quot;true&quot;</span><span class="p">,</span> <span class="s2">&quot;yes&quot;</span><span class="p">)</span>
-</span><span id="L-265"><a href="#L-265"><span class="linenos">265</span></a>
-</span><span id="L-266"><a href="#L-266"><span class="linenos">266</span></a><span class="k">if</span> <span class="n">QOU_OPM1</span><span class="p">:</span>
-</span><span id="L-267"><a href="#L-267"><span class="linenos">267</span></a>    <span class="kn">import</span> <span class="nn">math</span>
-</span><span id="L-268"><a href="#L-268"><span class="linenos">268</span></a>    <span class="k">def</span> <span class="nf">_guard_downcast</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
-</span><span id="L-269"><a href="#L-269"><span class="linenos">269</span></a>        <span class="k">def</span> <span class="nf">_guarded</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-</span><span id="L-270"><a href="#L-270"><span class="linenos">270</span></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-</span><span id="L-271"><a href="#L-271"><span class="linenos">271</span></a>                <span class="sa">f</span><span class="s2">&quot;Precision Guard (QOU_OPM1): Illegal downcast to float64 via math.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">. &quot;</span>
-</span><span id="L-272"><a href="#L-272"><span class="linenos">272</span></a>                <span class="sa">f</span><span class="s2">&quot;Use the mp</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> alias from qou_substrate.precision instead.&quot;</span>
-</span><span id="L-273"><a href="#L-273"><span class="linenos">273</span></a>            <span class="p">)</span>
-</span><span id="L-274"><a href="#L-274"><span class="linenos">274</span></a>        <span class="k">return</span> <span class="n">_guarded</span>
-</span><span id="L-275"><a href="#L-275"><span class="linenos">275</span></a>    
-</span><span id="L-276"><a href="#L-276"><span class="linenos">276</span></a>    <span class="n">math</span><span class="o">.</span><span class="n">sin</span> <span class="o">=</span> <span class="n">_guard_downcast</span><span class="p">(</span><span class="s2">&quot;sin&quot;</span><span class="p">)</span>
-</span><span id="L-277"><a href="#L-277"><span class="linenos">277</span></a>    <span class="n">math</span><span class="o">.</span><span class="n">cos</span> <span class="o">=</span> <span class="n">_guard_downcast</span><span class="p">(</span><span class="s2">&quot;cos&quot;</span><span class="p">)</span>
-</span><span id="L-278"><a href="#L-278"><span class="linenos">278</span></a>    <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span> <span class="o">=</span> <span class="n">_guard_downcast</span><span class="p">(</span><span class="s2">&quot;sqrt&quot;</span><span class="p">)</span>
-</span><span id="L-279"><a href="#L-279"><span class="linenos">279</span></a>    <span class="n">math</span><span class="o">.</span><span class="n">exp</span> <span class="o">=</span> <span class="n">_guard_downcast</span><span class="p">(</span><span class="s2">&quot;exp&quot;</span><span class="p">)</span>
-</span><span id="L-280"><a href="#L-280"><span class="linenos">280</span></a>    <span class="n">math</span><span class="o">.</span><span class="n">asin</span> <span class="o">=</span> <span class="n">_guard_downcast</span><span class="p">(</span><span class="s2">&quot;asin&quot;</span><span class="p">)</span>
-</span><span id="L-281"><a href="#L-281"><span class="linenos">281</span></a>    <span class="n">math</span><span class="o">.</span><span class="n">acos</span> <span class="o">=</span> <span class="n">_guard_downcast</span><span class="p">(</span><span class="s2">&quot;acos&quot;</span><span class="p">)</span>
-</span><span id="L-282"><a href="#L-282"><span class="linenos">282</span></a>    <span class="n">math</span><span class="o">.</span><span class="n">atan2</span> <span class="o">=</span> <span class="n">_guard_downcast</span><span class="p">(</span><span class="s2">&quot;atan2&quot;</span><span class="p">)</span>
-</span><span id="L-283"><a href="#L-283"><span class="linenos">283</span></a>
-</span><span id="L-284"><a href="#L-284"><span class="linenos">284</span></a><span class="c1"># ── Topological Mass Ladder Witnesses ────────────────────────────</span>
-</span><span id="L-285"><a href="#L-285"><span class="linenos">285</span></a><span class="c1"># Exact algebraic cyclotomic expansions generated by hecke-engine faddeev_fk</span>
-</span><span id="L-286"><a href="#L-286"><span class="linenos">286</span></a><span class="c1"># over the quadratic extension field Q(sqrt(3)).</span>
-</span><span id="L-287"><a href="#L-287"><span class="linenos">287</span></a><span class="k">def</span> <span class="nf">f_3_witness</span><span class="p">():</span>
-</span><span id="L-288"><a href="#L-288"><span class="linenos">288</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns the exact 70-dps arbitrary precision Faddeev structural moment f_3.</span>
-</span><span id="L-289"><a href="#L-289"><span class="linenos">289</span></a><span class="sd">    This corresponds to the pre-Archimedean topological mass limit mapping.</span>
-</span><span id="L-290"><a href="#L-290"><span class="linenos">290</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="L-291"><a href="#L-291"><span class="linenos">291</span></a>    <span class="c1"># f_3 = 2 + (7142821 / 6480) * sqrt(3)</span>
-</span><span id="L-292"><a href="#L-292"><span class="linenos">292</span></a>    <span class="k">return</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;2&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;7142821&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;6480&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-</span><span id="L-293"><a href="#L-293"><span class="linenos">293</span></a>
-</span><span id="L-294"><a href="#L-294"><span class="linenos">294</span></a><span class="k">def</span> <span class="nf">f_1_witness</span><span class="p">():</span> <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;7&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;6&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-</span><span id="L-295"><a href="#L-295"><span class="linenos">295</span></a><span class="k">def</span> <span class="nf">f_2_witness</span><span class="p">():</span> <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;5407&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;72&#39;</span><span class="p">))</span> <span class="o">+</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;1&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;3&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-</span><span id="L-296"><a href="#L-296"><span class="linenos">296</span></a><span class="k">def</span> <span class="nf">f_4_witness</span><span class="p">():</span> <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;2774900693&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;120960&#39;</span><span class="p">))</span> <span class="o">-</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;2461&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;108&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-</span><span id="L-297"><a href="#L-297"><span class="linenos">297</span></a><span class="k">def</span> <span class="nf">f_5_witness</span><span class="p">():</span> <span class="k">return</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;8572817&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;9720&#39;</span><span class="p">))</span> <span class="o">+</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;11795319232141&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;97977600&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-</span><span id="L-298"><a href="#L-298"><span class="linenos">298</span></a>
-</span><span id="L-299"><a href="#L-299"><span class="linenos">299</span></a>
-</span><span id="L-300"><a href="#L-300"><span class="linenos">300</span></a><span class="c1"># The public API of this module: what `from qou_substrate.precision import *`</span>
-</span><span id="L-301"><a href="#L-301"><span class="linenos">301</span></a><span class="c1"># exports and what the API pages document. Names that start with an</span>
-</span><span id="L-302"><a href="#L-302"><span class="linenos">302</span></a><span class="c1"># underscore are private. tests/test_public_api.py checks this list.</span>
-</span><span id="L-303"><a href="#L-303"><span class="linenos">303</span></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="L-304"><a href="#L-304"><span class="linenos">304</span></a>    <span class="s2">&quot;PRECISION_GUARD_DEFAULT&quot;</span><span class="p">,</span>
-</span><span id="L-305"><a href="#L-305"><span class="linenos">305</span></a>    <span class="s2">&quot;OUTPUT_DPS_DEFAULT&quot;</span><span class="p">,</span>
-</span><span id="L-306"><a href="#L-306"><span class="linenos">306</span></a>    <span class="s2">&quot;COMPUTE_DPS_DEFAULT&quot;</span><span class="p">,</span>
-</span><span id="L-307"><a href="#L-307"><span class="linenos">307</span></a>    <span class="s2">&quot;COMPUTE_DPS&quot;</span><span class="p">,</span>
-</span><span id="L-308"><a href="#L-308"><span class="linenos">308</span></a>    <span class="s2">&quot;OUTPUT_DPS&quot;</span><span class="p">,</span>
-</span><span id="L-309"><a href="#L-309"><span class="linenos">309</span></a>    <span class="s2">&quot;PRECISION_GUARD&quot;</span><span class="p">,</span>
-</span><span id="L-310"><a href="#L-310"><span class="linenos">310</span></a>    <span class="s2">&quot;set_compute_dps&quot;</span><span class="p">,</span>
-</span><span id="L-311"><a href="#L-311"><span class="linenos">311</span></a>    <span class="s2">&quot;str_at_true_precision&quot;</span><span class="p">,</span>
-</span><span id="L-312"><a href="#L-312"><span class="linenos">312</span></a>    <span class="s2">&quot;fmt&quot;</span><span class="p">,</span>
-</span><span id="L-313"><a href="#L-313"><span class="linenos">313</span></a>    <span class="s2">&quot;NONFINITE_MARKERS&quot;</span><span class="p">,</span>
-</span><span id="L-314"><a href="#L-314"><span class="linenos">314</span></a>    <span class="s2">&quot;json_safe_float&quot;</span><span class="p">,</span>
-</span><span id="L-315"><a href="#L-315"><span class="linenos">315</span></a>    <span class="s2">&quot;mpsin&quot;</span><span class="p">,</span>
-</span><span id="L-316"><a href="#L-316"><span class="linenos">316</span></a>    <span class="s2">&quot;mpcos&quot;</span><span class="p">,</span>
-</span><span id="L-317"><a href="#L-317"><span class="linenos">317</span></a>    <span class="s2">&quot;mpsqrt&quot;</span><span class="p">,</span>
-</span><span id="L-318"><a href="#L-318"><span class="linenos">318</span></a>    <span class="s2">&quot;mpexp&quot;</span><span class="p">,</span>
-</span><span id="L-319"><a href="#L-319"><span class="linenos">319</span></a>    <span class="s2">&quot;mpasin&quot;</span><span class="p">,</span>
-</span><span id="L-320"><a href="#L-320"><span class="linenos">320</span></a>    <span class="s2">&quot;mpacos&quot;</span><span class="p">,</span>
-</span><span id="L-321"><a href="#L-321"><span class="linenos">321</span></a>    <span class="s2">&quot;mpatan2&quot;</span><span class="p">,</span>
-</span><span id="L-322"><a href="#L-322"><span class="linenos">322</span></a>    <span class="s2">&quot;mppi&quot;</span><span class="p">,</span>
-</span><span id="L-323"><a href="#L-323"><span class="linenos">323</span></a>    <span class="s2">&quot;QOU_OPM1&quot;</span><span class="p">,</span>
-</span><span id="L-324"><a href="#L-324"><span class="linenos">324</span></a>    <span class="s2">&quot;f_3_witness&quot;</span><span class="p">,</span>
-</span><span id="L-325"><a href="#L-325"><span class="linenos">325</span></a>    <span class="s2">&quot;f_1_witness&quot;</span><span class="p">,</span>
-</span><span id="L-326"><a href="#L-326"><span class="linenos">326</span></a>    <span class="s2">&quot;f_2_witness&quot;</span><span class="p">,</span>
-</span><span id="L-327"><a href="#L-327"><span class="linenos">327</span></a>    <span class="s2">&quot;f_4_witness&quot;</span><span class="p">,</span>
-</span><span id="L-328"><a href="#L-328"><span class="linenos">328</span></a>    <span class="s2">&quot;f_5_witness&quot;</span><span class="p">,</span>
-</span><span id="L-329"><a href="#L-329"><span class="linenos">329</span></a><span class="p">]</span>
+</span><span id="L-261"><a href="#L-261"><span class="linenos">261</span></a><span class="sd">    Deliberately a marker rather than ``None``: a pole and a missing value are</span>
+</span><span id="L-262"><a href="#L-262"><span class="linenos">262</span></a><span class="sd">    different facts, and ``null`` conflates them. Deliberately not ``1e999``</span>
+</span><span id="L-263"><a href="#L-263"><span class="linenos">263</span></a><span class="sd">    either — that is how a non-finite becomes a silently wrong finite number.</span>
+</span><span id="L-264"><a href="#L-264"><span class="linenos">264</span></a>
+</span><span id="L-265"><a href="#L-265"><span class="linenos">265</span></a><span class="sd">    Use this ONLY where the non-finite is a real result (a pole, a divergent</span>
+</span><span id="L-266"><a href="#L-266"><span class="linenos">266</span></a><span class="sd">    norm). If it came from a swallowed exception, fix the exception: a NaN</span>
+</span><span id="L-267"><a href="#L-267"><span class="linenos">267</span></a><span class="sd">    standing in for &quot;this computation failed&quot; should be recorded as null</span>
+</span><span id="L-268"><a href="#L-268"><span class="linenos">268</span></a><span class="sd">    ALONGSIDE the reason, not laundered into a marker that reads like a value.</span>
+</span><span id="L-269"><a href="#L-269"><span class="linenos">269</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="L-270"><a href="#L-270"><span class="linenos">270</span></a>    <span class="kn">import</span> <span class="nn">math</span> <span class="k">as</span> <span class="nn">_math</span>
+</span><span id="L-271"><a href="#L-271"><span class="linenos">271</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
+</span><span id="L-272"><a href="#L-272"><span class="linenos">272</span></a>        <span class="k">return</span> <span class="n">value</span>
+</span><span id="L-273"><a href="#L-273"><span class="linenos">273</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+</span><span id="L-274"><a href="#L-274"><span class="linenos">274</span></a>        <span class="k">return</span> <span class="n">value</span>
+</span><span id="L-275"><a href="#L-275"><span class="linenos">275</span></a>    <span class="k">if</span> <span class="n">_math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+</span><span id="L-276"><a href="#L-276"><span class="linenos">276</span></a>        <span class="k">return</span> <span class="n">NONFINITE_MARKERS</span><span class="p">[</span><span class="s2">&quot;nan&quot;</span><span class="p">]</span>
+</span><span id="L-277"><a href="#L-277"><span class="linenos">277</span></a>    <span class="k">if</span> <span class="n">_math</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+</span><span id="L-278"><a href="#L-278"><span class="linenos">278</span></a>        <span class="k">return</span> <span class="n">NONFINITE_MARKERS</span><span class="p">[</span><span class="s2">&quot;inf&quot;</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">&quot;-inf&quot;</span><span class="p">]</span>
+</span><span id="L-279"><a href="#L-279"><span class="linenos">279</span></a>    <span class="k">return</span> <span class="n">value</span>
+</span><span id="L-280"><a href="#L-280"><span class="linenos">280</span></a>
+</span><span id="L-281"><a href="#L-281"><span class="linenos">281</span></a>
+</span><span id="L-282"><a href="#L-282"><span class="linenos">282</span></a><span class="c1"># ── Audit / Precision Guard (qou-opm1) ───────────────────────────</span>
+</span><span id="L-283"><a href="#L-283"><span class="linenos">283</span></a><span class="c1"># Expose mpmath aliases to prevent silent downcasting to float64 via `math`</span>
+</span><span id="L-284"><a href="#L-284"><span class="linenos">284</span></a><span class="n">mpsin</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">sin</span>
+</span><span id="L-285"><a href="#L-285"><span class="linenos">285</span></a><span class="n">mpcos</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">cos</span>
+</span><span id="L-286"><a href="#L-286"><span class="linenos">286</span></a><span class="n">mpsqrt</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">sqrt</span>
+</span><span id="L-287"><a href="#L-287"><span class="linenos">287</span></a><span class="n">mpexp</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">exp</span>
+</span><span id="L-288"><a href="#L-288"><span class="linenos">288</span></a><span class="n">mpasin</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">asin</span>
+</span><span id="L-289"><a href="#L-289"><span class="linenos">289</span></a><span class="n">mpacos</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">acos</span>
+</span><span id="L-290"><a href="#L-290"><span class="linenos">290</span></a><span class="n">mpatan2</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">atan2</span>
+</span><span id="L-291"><a href="#L-291"><span class="linenos">291</span></a><span class="n">mppi</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">pi</span>
+</span><span id="L-292"><a href="#L-292"><span class="linenos">292</span></a>
+</span><span id="L-293"><a href="#L-293"><span class="linenos">293</span></a><span class="c1"># If the qou-opm1 audit sidecar parameter is enabled, we aggressively monkeypatch </span>
+</span><span id="L-294"><a href="#L-294"><span class="linenos">294</span></a><span class="c1"># the builtin math module so any accidental usage of `math.sin` immediately raises </span>
+</span><span id="L-295"><a href="#L-295"><span class="linenos">295</span></a><span class="c1"># an error or transparently promotes to `mp.sin` (preventing silent downcasting).</span>
+</span><span id="L-296"><a href="#L-296"><span class="linenos">296</span></a><span class="n">QOU_OPM1</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;QOU_OPM1&quot;</span><span class="p">,</span> <span class="s2">&quot;0&quot;</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="s2">&quot;true&quot;</span><span class="p">,</span> <span class="s2">&quot;yes&quot;</span><span class="p">)</span>
+</span><span id="L-297"><a href="#L-297"><span class="linenos">297</span></a>
+</span><span id="L-298"><a href="#L-298"><span class="linenos">298</span></a><span class="k">if</span> <span class="n">QOU_OPM1</span><span class="p">:</span>
+</span><span id="L-299"><a href="#L-299"><span class="linenos">299</span></a>    <span class="kn">import</span> <span class="nn">math</span>
+</span><span id="L-300"><a href="#L-300"><span class="linenos">300</span></a>    <span class="k">def</span> <span class="nf">_guard_downcast</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+</span><span id="L-301"><a href="#L-301"><span class="linenos">301</span></a>        <span class="k">def</span> <span class="nf">_guarded</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span id="L-302"><a href="#L-302"><span class="linenos">302</span></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+</span><span id="L-303"><a href="#L-303"><span class="linenos">303</span></a>                <span class="sa">f</span><span class="s2">&quot;Precision Guard (QOU_OPM1): Illegal downcast to float64 via math.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">. &quot;</span>
+</span><span id="L-304"><a href="#L-304"><span class="linenos">304</span></a>                <span class="sa">f</span><span class="s2">&quot;Use the mp</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> alias from qou_substrate.precision instead.&quot;</span>
+</span><span id="L-305"><a href="#L-305"><span class="linenos">305</span></a>            <span class="p">)</span>
+</span><span id="L-306"><a href="#L-306"><span class="linenos">306</span></a>        <span class="k">return</span> <span class="n">_guarded</span>
+</span><span id="L-307"><a href="#L-307"><span class="linenos">307</span></a>    
+</span><span id="L-308"><a href="#L-308"><span class="linenos">308</span></a>    <span class="n">math</span><span class="o">.</span><span class="n">sin</span> <span class="o">=</span> <span class="n">_guard_downcast</span><span class="p">(</span><span class="s2">&quot;sin&quot;</span><span class="p">)</span>
+</span><span id="L-309"><a href="#L-309"><span class="linenos">309</span></a>    <span class="n">math</span><span class="o">.</span><span class="n">cos</span> <span class="o">=</span> <span class="n">_guard_downcast</span><span class="p">(</span><span class="s2">&quot;cos&quot;</span><span class="p">)</span>
+</span><span id="L-310"><a href="#L-310"><span class="linenos">310</span></a>    <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span> <span class="o">=</span> <span class="n">_guard_downcast</span><span class="p">(</span><span class="s2">&quot;sqrt&quot;</span><span class="p">)</span>
+</span><span id="L-311"><a href="#L-311"><span class="linenos">311</span></a>    <span class="n">math</span><span class="o">.</span><span class="n">exp</span> <span class="o">=</span> <span class="n">_guard_downcast</span><span class="p">(</span><span class="s2">&quot;exp&quot;</span><span class="p">)</span>
+</span><span id="L-312"><a href="#L-312"><span class="linenos">312</span></a>    <span class="n">math</span><span class="o">.</span><span class="n">asin</span> <span class="o">=</span> <span class="n">_guard_downcast</span><span class="p">(</span><span class="s2">&quot;asin&quot;</span><span class="p">)</span>
+</span><span id="L-313"><a href="#L-313"><span class="linenos">313</span></a>    <span class="n">math</span><span class="o">.</span><span class="n">acos</span> <span class="o">=</span> <span class="n">_guard_downcast</span><span class="p">(</span><span class="s2">&quot;acos&quot;</span><span class="p">)</span>
+</span><span id="L-314"><a href="#L-314"><span class="linenos">314</span></a>    <span class="n">math</span><span class="o">.</span><span class="n">atan2</span> <span class="o">=</span> <span class="n">_guard_downcast</span><span class="p">(</span><span class="s2">&quot;atan2&quot;</span><span class="p">)</span>
+</span><span id="L-315"><a href="#L-315"><span class="linenos">315</span></a>
+</span><span id="L-316"><a href="#L-316"><span class="linenos">316</span></a><span class="c1"># ── Topological Mass Ladder Witnesses ────────────────────────────</span>
+</span><span id="L-317"><a href="#L-317"><span class="linenos">317</span></a><span class="c1"># Exact algebraic cyclotomic expansions generated by hecke-engine faddeev_fk</span>
+</span><span id="L-318"><a href="#L-318"><span class="linenos">318</span></a><span class="c1"># over the quadratic extension field Q(sqrt(3)).</span>
+</span><span id="L-319"><a href="#L-319"><span class="linenos">319</span></a><span class="k">def</span> <span class="nf">f_3_witness</span><span class="p">():</span>
+</span><span id="L-320"><a href="#L-320"><span class="linenos">320</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns the exact 70-dps arbitrary precision Faddeev structural moment f_3.</span>
+</span><span id="L-321"><a href="#L-321"><span class="linenos">321</span></a><span class="sd">    This corresponds to the pre-Archimedean topological mass limit mapping.</span>
+</span><span id="L-322"><a href="#L-322"><span class="linenos">322</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="L-323"><a href="#L-323"><span class="linenos">323</span></a>    <span class="c1"># f_3 = 2 + (7142821 / 6480) * sqrt(3)</span>
+</span><span id="L-324"><a href="#L-324"><span class="linenos">324</span></a>    <span class="k">return</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;2&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;7142821&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;6480&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="L-325"><a href="#L-325"><span class="linenos">325</span></a>
+</span><span id="L-326"><a href="#L-326"><span class="linenos">326</span></a><span class="k">def</span> <span class="nf">f_1_witness</span><span class="p">():</span> <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;7&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;6&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="L-327"><a href="#L-327"><span class="linenos">327</span></a><span class="k">def</span> <span class="nf">f_2_witness</span><span class="p">():</span> <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;5407&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;72&#39;</span><span class="p">))</span> <span class="o">+</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;1&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;3&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="L-328"><a href="#L-328"><span class="linenos">328</span></a><span class="k">def</span> <span class="nf">f_4_witness</span><span class="p">():</span> <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;2774900693&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;120960&#39;</span><span class="p">))</span> <span class="o">-</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;2461&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;108&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="L-329"><a href="#L-329"><span class="linenos">329</span></a><span class="k">def</span> <span class="nf">f_5_witness</span><span class="p">():</span> <span class="k">return</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;8572817&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;9720&#39;</span><span class="p">))</span> <span class="o">+</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;11795319232141&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;97977600&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="L-330"><a href="#L-330"><span class="linenos">330</span></a>
+</span><span id="L-331"><a href="#L-331"><span class="linenos">331</span></a>
+</span><span id="L-332"><a href="#L-332"><span class="linenos">332</span></a><span class="c1"># The public API of this module: what `from qou_substrate.precision import *`</span>
+</span><span id="L-333"><a href="#L-333"><span class="linenos">333</span></a><span class="c1"># exports and what the API pages document. Names that start with an</span>
+</span><span id="L-334"><a href="#L-334"><span class="linenos">334</span></a><span class="c1"># underscore are private. tests/test_public_api.py checks this list.</span>
+</span><span id="L-335"><a href="#L-335"><span class="linenos">335</span></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="L-336"><a href="#L-336"><span class="linenos">336</span></a>    <span class="s2">&quot;Mpf&quot;</span><span class="p">,</span>
+</span><span id="L-337"><a href="#L-337"><span class="linenos">337</span></a>    <span class="s2">&quot;MpfLike&quot;</span><span class="p">,</span>
+</span><span id="L-338"><a href="#L-338"><span class="linenos">338</span></a>    <span class="s2">&quot;PRECISION_GUARD_DEFAULT&quot;</span><span class="p">,</span>
+</span><span id="L-339"><a href="#L-339"><span class="linenos">339</span></a>    <span class="s2">&quot;OUTPUT_DPS_DEFAULT&quot;</span><span class="p">,</span>
+</span><span id="L-340"><a href="#L-340"><span class="linenos">340</span></a>    <span class="s2">&quot;COMPUTE_DPS_DEFAULT&quot;</span><span class="p">,</span>
+</span><span id="L-341"><a href="#L-341"><span class="linenos">341</span></a>    <span class="s2">&quot;COMPUTE_DPS&quot;</span><span class="p">,</span>
+</span><span id="L-342"><a href="#L-342"><span class="linenos">342</span></a>    <span class="s2">&quot;OUTPUT_DPS&quot;</span><span class="p">,</span>
+</span><span id="L-343"><a href="#L-343"><span class="linenos">343</span></a>    <span class="s2">&quot;PRECISION_GUARD&quot;</span><span class="p">,</span>
+</span><span id="L-344"><a href="#L-344"><span class="linenos">344</span></a>    <span class="s2">&quot;set_compute_dps&quot;</span><span class="p">,</span>
+</span><span id="L-345"><a href="#L-345"><span class="linenos">345</span></a>    <span class="s2">&quot;str_at_true_precision&quot;</span><span class="p">,</span>
+</span><span id="L-346"><a href="#L-346"><span class="linenos">346</span></a>    <span class="s2">&quot;fmt&quot;</span><span class="p">,</span>
+</span><span id="L-347"><a href="#L-347"><span class="linenos">347</span></a>    <span class="s2">&quot;NONFINITE_MARKERS&quot;</span><span class="p">,</span>
+</span><span id="L-348"><a href="#L-348"><span class="linenos">348</span></a>    <span class="s2">&quot;json_safe_float&quot;</span><span class="p">,</span>
+</span><span id="L-349"><a href="#L-349"><span class="linenos">349</span></a>    <span class="s2">&quot;mpsin&quot;</span><span class="p">,</span>
+</span><span id="L-350"><a href="#L-350"><span class="linenos">350</span></a>    <span class="s2">&quot;mpcos&quot;</span><span class="p">,</span>
+</span><span id="L-351"><a href="#L-351"><span class="linenos">351</span></a>    <span class="s2">&quot;mpsqrt&quot;</span><span class="p">,</span>
+</span><span id="L-352"><a href="#L-352"><span class="linenos">352</span></a>    <span class="s2">&quot;mpexp&quot;</span><span class="p">,</span>
+</span><span id="L-353"><a href="#L-353"><span class="linenos">353</span></a>    <span class="s2">&quot;mpasin&quot;</span><span class="p">,</span>
+</span><span id="L-354"><a href="#L-354"><span class="linenos">354</span></a>    <span class="s2">&quot;mpacos&quot;</span><span class="p">,</span>
+</span><span id="L-355"><a href="#L-355"><span class="linenos">355</span></a>    <span class="s2">&quot;mpatan2&quot;</span><span class="p">,</span>
+</span><span id="L-356"><a href="#L-356"><span class="linenos">356</span></a>    <span class="s2">&quot;mppi&quot;</span><span class="p">,</span>
+</span><span id="L-357"><a href="#L-357"><span class="linenos">357</span></a>    <span class="s2">&quot;QOU_OPM1&quot;</span><span class="p">,</span>
+</span><span id="L-358"><a href="#L-358"><span class="linenos">358</span></a>    <span class="s2">&quot;f_3_witness&quot;</span><span class="p">,</span>
+</span><span id="L-359"><a href="#L-359"><span class="linenos">359</span></a>    <span class="s2">&quot;f_1_witness&quot;</span><span class="p">,</span>
+</span><span id="L-360"><a href="#L-360"><span class="linenos">360</span></a>    <span class="s2">&quot;f_2_witness&quot;</span><span class="p">,</span>
+</span><span id="L-361"><a href="#L-361"><span class="linenos">361</span></a>    <span class="s2">&quot;f_4_witness&quot;</span><span class="p">,</span>
+</span><span id="L-362"><a href="#L-362"><span class="linenos">362</span></a>    <span class="s2">&quot;f_5_witness&quot;</span><span class="p">,</span>
+</span><span id="L-363"><a href="#L-363"><span class="linenos">363</span></a><span class="p">]</span>
 </span></pre></div>
 
 
             </section>
+                <section id="Mpf">
+                    <div class="attr variable">
+            <span class="name">Mpf</span>        =
+<span class="default_value">&lt;class &#39;mpmath.ctx_mp_python.mpf&#39;&gt;</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Mpf"></a>
+    
+    
+
+                </section>
+                <section id="MpfLike">
+                    <div class="attr variable">
+            <span class="name">MpfLike</span>        =
+<span class="default_value">typing.Union[mpmath.ctx_mp_python.mpf, int, str]</span>
+
+        
+    </div>
+    <a class="headerlink" href="#MpfLike"></a>
+    
+    
+
+                </section>
                 <section id="PRECISION_GUARD_DEFAULT">
                     <div class="attr variable">
             <span class="name">PRECISION_GUARD_DEFAULT</span><span class="annotation">: int</span>        =
@@ -655,16 +719,26 @@ organically as scripts re-run.</p>
 
     </div>
     <a class="headerlink" href="#set_compute_dps"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="set_compute_dps-118"><a href="#set_compute_dps-118"><span class="linenos">118</span></a><span class="k">def</span> <span class="nf">set_compute_dps</span><span class="p">(</span><span class="n">dps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-</span><span id="set_compute_dps-119"><a href="#set_compute_dps-119"><span class="linenos">119</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Set ``mp.mp.dps`` to ``dps`` (or ``COMPUTE_DPS`` if ``None``).</span>
-</span><span id="set_compute_dps-120"><a href="#set_compute_dps-120"><span class="linenos">120</span></a>
-</span><span id="set_compute_dps-121"><a href="#set_compute_dps-121"><span class="linenos">121</span></a><span class="sd">    Returns the actual value of ``mp.mp.dps`` after the set.</span>
-</span><span id="set_compute_dps-122"><a href="#set_compute_dps-122"><span class="linenos">122</span></a><span class="sd">    Idempotent.</span>
-</span><span id="set_compute_dps-123"><a href="#set_compute_dps-123"><span class="linenos">123</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="set_compute_dps-124"><a href="#set_compute_dps-124"><span class="linenos">124</span></a>    <span class="k">if</span> <span class="n">dps</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="set_compute_dps-125"><a href="#set_compute_dps-125"><span class="linenos">125</span></a>        <span class="n">dps</span> <span class="o">=</span> <span class="n">COMPUTE_DPS</span>
-</span><span id="set_compute_dps-126"><a href="#set_compute_dps-126"><span class="linenos">126</span></a>    <span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="n">dps</span>
-</span><span id="set_compute_dps-127"><a href="#set_compute_dps-127"><span class="linenos">127</span></a>    <span class="k">return</span> <span class="n">mp</span><span class="o">.</span><span class="n">dps</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="set_compute_dps-126"><a href="#set_compute_dps-126"><span class="linenos">126</span></a><span class="k">def</span> <span class="nf">set_compute_dps</span><span class="p">(</span><span class="n">dps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+</span><span id="set_compute_dps-127"><a href="#set_compute_dps-127"><span class="linenos">127</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Set ``mp.mp.dps`` to ``dps`` (or ``COMPUTE_DPS`` if ``None``).</span>
+</span><span id="set_compute_dps-128"><a href="#set_compute_dps-128"><span class="linenos">128</span></a>
+</span><span id="set_compute_dps-129"><a href="#set_compute_dps-129"><span class="linenos">129</span></a><span class="sd">    Returns the actual value of ``mp.mp.dps`` after the set.</span>
+</span><span id="set_compute_dps-130"><a href="#set_compute_dps-130"><span class="linenos">130</span></a><span class="sd">    Idempotent.</span>
+</span><span id="set_compute_dps-131"><a href="#set_compute_dps-131"><span class="linenos">131</span></a>
+</span><span id="set_compute_dps-132"><a href="#set_compute_dps-132"><span class="linenos">132</span></a><span class="sd">    Parameters</span>
+</span><span id="set_compute_dps-133"><a href="#set_compute_dps-133"><span class="linenos">133</span></a><span class="sd">    ----------</span>
+</span><span id="set_compute_dps-134"><a href="#set_compute_dps-134"><span class="linenos">134</span></a><span class="sd">    dps : int, optional</span>
+</span><span id="set_compute_dps-135"><a href="#set_compute_dps-135"><span class="linenos">135</span></a><span class="sd">        Decimal digits of working precision; ``COMPUTE_DPS`` when omitted.</span>
+</span><span id="set_compute_dps-136"><a href="#set_compute_dps-136"><span class="linenos">136</span></a>
+</span><span id="set_compute_dps-137"><a href="#set_compute_dps-137"><span class="linenos">137</span></a><span class="sd">    Returns</span>
+</span><span id="set_compute_dps-138"><a href="#set_compute_dps-138"><span class="linenos">138</span></a><span class="sd">    -------</span>
+</span><span id="set_compute_dps-139"><a href="#set_compute_dps-139"><span class="linenos">139</span></a><span class="sd">    int</span>
+</span><span id="set_compute_dps-140"><a href="#set_compute_dps-140"><span class="linenos">140</span></a><span class="sd">        ``mp.mp.dps`` after the call.</span>
+</span><span id="set_compute_dps-141"><a href="#set_compute_dps-141"><span class="linenos">141</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="set_compute_dps-142"><a href="#set_compute_dps-142"><span class="linenos">142</span></a>    <span class="k">if</span> <span class="n">dps</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="set_compute_dps-143"><a href="#set_compute_dps-143"><span class="linenos">143</span></a>        <span class="n">dps</span> <span class="o">=</span> <span class="n">COMPUTE_DPS</span>
+</span><span id="set_compute_dps-144"><a href="#set_compute_dps-144"><span class="linenos">144</span></a>    <span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="n">dps</span>
+</span><span id="set_compute_dps-145"><a href="#set_compute_dps-145"><span class="linenos">145</span></a>    <span class="k">return</span> <span class="n">mp</span><span class="o">.</span><span class="n">dps</span>
 </span></pre></div>
 
 
@@ -672,6 +746,19 @@ organically as scripts re-run.</p>
 
 <p>Returns the actual value of <code>mp.mp.dps</code> after the set.
 Idempotent.</p>
+
+<h6 id="parameters">Parameters</h6>
+
+<ul>
+<li><strong>dps</strong> (int, optional):
+Decimal digits of working precision; <code><a href="#COMPUTE_DPS">COMPUTE_DPS</a></code> when omitted.</li>
+</ul>
+
+<h6 id="returns">Returns</h6>
+
+<ul>
+<li><strong>int</strong>: <code>mp.mp.dps</code> after the call.</li>
+</ul>
 </div>
 
 
@@ -687,46 +774,46 @@ Idempotent.</p>
 
     </div>
     <a class="headerlink" href="#str_at_true_precision"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="str_at_true_precision-130"><a href="#str_at_true_precision-130"><span class="linenos">130</span></a><span class="k">def</span> <span class="nf">str_at_true_precision</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="str_at_true_precision-131"><a href="#str_at_true_precision-131"><span class="linenos">131</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;``str(value)``, except that a 53-bit value is not printed as if measured.</span>
-</span><span id="str_at_true_precision-132"><a href="#str_at_true_precision-132"><span class="linenos">132</span></a>
-</span><span id="str_at_true_precision-133"><a href="#str_at_true_precision-133"><span class="linenos">133</span></a><span class="sd">    **A drop-in for ``str(&lt;mpf&gt;)``, deliberately not for ``fmt(&lt;mpf&gt;)``.** The</span>
-</span><span id="str_at_true_precision-134"><a href="#str_at_true_precision-134"><span class="linenos">134</span></a><span class="sd">    two disagree: ``fmt`` serializes at ``OUTPUT_DPS`` while ``str`` uses the</span>
-</span><span id="str_at_true_precision-135"><a href="#str_at_true_precision-135"><span class="linenos">135</span></a><span class="sd">    live ``mp.dps``, and producers routinely set them to different values</span>
-</span><span id="str_at_true_precision-136"><a href="#str_at_true_precision-136"><span class="linenos">136</span></a><span class="sd">    (``compute_dps: 70, output_dps: 60`` is typical). Routing the untouched</span>
-</span><span id="str_at_true_precision-137"><a href="#str_at_true_precision-137"><span class="linenos">137</span></a><span class="sd">    path through ``fmt`` would quietly change the digit count of every value</span>
-</span><span id="str_at_true_precision-138"><a href="#str_at_true_precision-138"><span class="linenos">138</span></a><span class="sd">    this helper is *not* meant to affect, so the fallback is ``str``.</span>
-</span><span id="str_at_true_precision-139"><a href="#str_at_true_precision-139"><span class="linenos">139</span></a>
-</span><span id="str_at_true_precision-140"><a href="#str_at_true_precision-140"><span class="linenos">140</span></a><span class="sd">    ``fmt`` writes every ``mpf`` at ``OUTPUT_DPS``. That is right for a value</span>
-</span><span id="str_at_true_precision-141"><a href="#str_at_true_precision-141"><span class="linenos">141</span></a><span class="sd">    computed at full working precision and wrong for one that reached ``mpf``</span>
-</span><span id="str_at_true_precision-142"><a href="#str_at_true_precision-142"><span class="linenos">142</span></a><span class="sd">    from a 53-bit source — an f64 kernel, a numpy trace, a float-valued dict</span>
-</span><span id="str_at_true_precision-143"><a href="#str_at_true_precision-143"><span class="linenos">143</span></a><span class="sd">    entry. Printing *that* at 50 dps emits the binary64 expansion: 30+ digits</span>
-</span><span id="str_at_true_precision-144"><a href="#str_at_true_precision-144"><span class="linenos">144</span></a><span class="sd">    of dyadic tail carrying no information and reading as measured.</span>
-</span><span id="str_at_true_precision-145"><a href="#str_at_true_precision-145"><span class="linenos">145</span></a>
-</span><span id="str_at_true_precision-146"><a href="#str_at_true_precision-146"><span class="linenos">146</span></a><span class="sd">        1.559758658103424178165141711360774934291839599609375</span>
-</span><span id="str_at_true_precision-147"><a href="#str_at_true_precision-147"><span class="linenos">147</span></a><span class="sd">        vs the 1.5597586581034242 the kernel actually produced</span>
-</span><span id="str_at_true_precision-148"><a href="#str_at_true_precision-148"><span class="linenos">148</span></a>
-</span><span id="str_at_true_precision-149"><a href="#str_at_true_precision-149"><span class="linenos">149</span></a><span class="sd">    **The test is exact and per value: an mpf equal to its own float64 holds</span>
-</span><span id="str_at_true_precision-150"><a href="#str_at_true_precision-150"><span class="linenos">150</span></a><span class="sd">    53 bits and nothing more.** No tolerance, and no flag that has to be kept</span>
-</span><span id="str_at_true_precision-151"><a href="#str_at_true_precision-151"><span class="linenos">151</span></a><span class="sd">    in sync with the code. Per value matters because several producers can</span>
-</span><span id="str_at_true_precision-152"><a href="#str_at_true_precision-152"><span class="linenos">152</span></a><span class="sd">    take either path at runtime — ``chi_numeric`` vs the numpy kernel, mpfr vs</span>
-</span><span id="str_at_true_precision-153"><a href="#str_at_true_precision-153"><span class="linenos">153</span></a><span class="sd">    the f64 fallback — so a whole-producer decision is wrong for half the runs,</span>
-</span><span id="str_at_true_precision-154"><a href="#str_at_true_precision-154"><span class="linenos">154</span></a><span class="sd">    and shortening a value that *did* carry more than 53 bits destroys real</span>
-</span><span id="str_at_true_precision-155"><a href="#str_at_true_precision-155"><span class="linenos">155</span></a><span class="sd">    digits.</span>
-</span><span id="str_at_true_precision-156"><a href="#str_at_true_precision-156"><span class="linenos">156</span></a>
-</span><span id="str_at_true_precision-157"><a href="#str_at_true_precision-157"><span class="linenos">157</span></a><span class="sd">    A genuinely high-precision result that happens to be representable is not</span>
-</span><span id="str_at_true_precision-158"><a href="#str_at_true_precision-158"><span class="linenos">158</span></a><span class="sd">    harmed: the short form is then exact, so the check cannot misfire in the</span>
-</span><span id="str_at_true_precision-159"><a href="#str_at_true_precision-159"><span class="linenos">159</span></a><span class="sd">    direction of losing information.</span>
-</span><span id="str_at_true_precision-160"><a href="#str_at_true_precision-160"><span class="linenos">160</span></a>
-</span><span id="str_at_true_precision-161"><a href="#str_at_true_precision-161"><span class="linenos">161</span></a><span class="sd">    See ``docs/audits/2026-08-07-producer-repadding-empirical-sweep.md``.</span>
-</span><span id="str_at_true_precision-162"><a href="#str_at_true_precision-162"><span class="linenos">162</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="str_at_true_precision-163"><a href="#str_at_true_precision-163"><span class="linenos">163</span></a>    <span class="c1"># float64-intentional: this IS the representability test -- the whole</span>
-</span><span id="str_at_true_precision-164"><a href="#str_at_true_precision-164"><span class="linenos">164</span></a>    <span class="c1"># point is to detect a value that carries no more than 53 bits and</span>
-</span><span id="str_at_true_precision-165"><a href="#str_at_true_precision-165"><span class="linenos">165</span></a>    <span class="c1"># render it short. Measuring the nearest double is the function.</span>
-</span><span id="str_at_true_precision-166"><a href="#str_at_true_precision-166"><span class="linenos">166</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">mpf</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">==</span> <span class="n">mpf</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)):</span>
-</span><span id="str_at_true_precision-167"><a href="#str_at_true_precision-167"><span class="linenos">167</span></a>        <span class="c1"># float64-intentional: measuring the nearest double IS this function.</span>
-</span><span id="str_at_true_precision-168"><a href="#str_at_true_precision-168"><span class="linenos">168</span></a>        <span class="k">return</span> <span class="n">fmt</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>   <span class="c1"># float branch of fmt == natural repr</span>
-</span><span id="str_at_true_precision-169"><a href="#str_at_true_precision-169"><span class="linenos">169</span></a>    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="str_at_true_precision-148"><a href="#str_at_true_precision-148"><span class="linenos">148</span></a><span class="k">def</span> <span class="nf">str_at_true_precision</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="str_at_true_precision-149"><a href="#str_at_true_precision-149"><span class="linenos">149</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;``str(value)``, except that a 53-bit value is not printed as if measured.</span>
+</span><span id="str_at_true_precision-150"><a href="#str_at_true_precision-150"><span class="linenos">150</span></a>
+</span><span id="str_at_true_precision-151"><a href="#str_at_true_precision-151"><span class="linenos">151</span></a><span class="sd">    **A drop-in for ``str(&lt;mpf&gt;)``, deliberately not for ``fmt(&lt;mpf&gt;)``.** The</span>
+</span><span id="str_at_true_precision-152"><a href="#str_at_true_precision-152"><span class="linenos">152</span></a><span class="sd">    two disagree: ``fmt`` serializes at ``OUTPUT_DPS`` while ``str`` uses the</span>
+</span><span id="str_at_true_precision-153"><a href="#str_at_true_precision-153"><span class="linenos">153</span></a><span class="sd">    live ``mp.dps``, and producers routinely set them to different values</span>
+</span><span id="str_at_true_precision-154"><a href="#str_at_true_precision-154"><span class="linenos">154</span></a><span class="sd">    (``compute_dps: 70, output_dps: 60`` is typical). Routing the untouched</span>
+</span><span id="str_at_true_precision-155"><a href="#str_at_true_precision-155"><span class="linenos">155</span></a><span class="sd">    path through ``fmt`` would quietly change the digit count of every value</span>
+</span><span id="str_at_true_precision-156"><a href="#str_at_true_precision-156"><span class="linenos">156</span></a><span class="sd">    this helper is *not* meant to affect, so the fallback is ``str``.</span>
+</span><span id="str_at_true_precision-157"><a href="#str_at_true_precision-157"><span class="linenos">157</span></a>
+</span><span id="str_at_true_precision-158"><a href="#str_at_true_precision-158"><span class="linenos">158</span></a><span class="sd">    ``fmt`` writes every ``mpf`` at ``OUTPUT_DPS``. That is right for a value</span>
+</span><span id="str_at_true_precision-159"><a href="#str_at_true_precision-159"><span class="linenos">159</span></a><span class="sd">    computed at full working precision and wrong for one that reached ``mpf``</span>
+</span><span id="str_at_true_precision-160"><a href="#str_at_true_precision-160"><span class="linenos">160</span></a><span class="sd">    from a 53-bit source — an f64 kernel, a numpy trace, a float-valued dict</span>
+</span><span id="str_at_true_precision-161"><a href="#str_at_true_precision-161"><span class="linenos">161</span></a><span class="sd">    entry. Printing *that* at 50 dps emits the binary64 expansion: 30+ digits</span>
+</span><span id="str_at_true_precision-162"><a href="#str_at_true_precision-162"><span class="linenos">162</span></a><span class="sd">    of dyadic tail carrying no information and reading as measured.</span>
+</span><span id="str_at_true_precision-163"><a href="#str_at_true_precision-163"><span class="linenos">163</span></a>
+</span><span id="str_at_true_precision-164"><a href="#str_at_true_precision-164"><span class="linenos">164</span></a><span class="sd">        1.559758658103424178165141711360774934291839599609375</span>
+</span><span id="str_at_true_precision-165"><a href="#str_at_true_precision-165"><span class="linenos">165</span></a><span class="sd">        vs the 1.5597586581034242 the kernel actually produced</span>
+</span><span id="str_at_true_precision-166"><a href="#str_at_true_precision-166"><span class="linenos">166</span></a>
+</span><span id="str_at_true_precision-167"><a href="#str_at_true_precision-167"><span class="linenos">167</span></a><span class="sd">    **The test is exact and per value: an mpf equal to its own float64 holds</span>
+</span><span id="str_at_true_precision-168"><a href="#str_at_true_precision-168"><span class="linenos">168</span></a><span class="sd">    53 bits and nothing more.** No tolerance, and no flag that has to be kept</span>
+</span><span id="str_at_true_precision-169"><a href="#str_at_true_precision-169"><span class="linenos">169</span></a><span class="sd">    in sync with the code. Per value matters because several producers can</span>
+</span><span id="str_at_true_precision-170"><a href="#str_at_true_precision-170"><span class="linenos">170</span></a><span class="sd">    take either path at runtime — ``chi_numeric`` vs the numpy kernel, mpfr vs</span>
+</span><span id="str_at_true_precision-171"><a href="#str_at_true_precision-171"><span class="linenos">171</span></a><span class="sd">    the f64 fallback — so a whole-producer decision is wrong for half the runs,</span>
+</span><span id="str_at_true_precision-172"><a href="#str_at_true_precision-172"><span class="linenos">172</span></a><span class="sd">    and shortening a value that *did* carry more than 53 bits destroys real</span>
+</span><span id="str_at_true_precision-173"><a href="#str_at_true_precision-173"><span class="linenos">173</span></a><span class="sd">    digits.</span>
+</span><span id="str_at_true_precision-174"><a href="#str_at_true_precision-174"><span class="linenos">174</span></a>
+</span><span id="str_at_true_precision-175"><a href="#str_at_true_precision-175"><span class="linenos">175</span></a><span class="sd">    A genuinely high-precision result that happens to be representable is not</span>
+</span><span id="str_at_true_precision-176"><a href="#str_at_true_precision-176"><span class="linenos">176</span></a><span class="sd">    harmed: the short form is then exact, so the check cannot misfire in the</span>
+</span><span id="str_at_true_precision-177"><a href="#str_at_true_precision-177"><span class="linenos">177</span></a><span class="sd">    direction of losing information.</span>
+</span><span id="str_at_true_precision-178"><a href="#str_at_true_precision-178"><span class="linenos">178</span></a>
+</span><span id="str_at_true_precision-179"><a href="#str_at_true_precision-179"><span class="linenos">179</span></a><span class="sd">    See ``docs/audits/2026-08-07-producer-repadding-empirical-sweep.md``.</span>
+</span><span id="str_at_true_precision-180"><a href="#str_at_true_precision-180"><span class="linenos">180</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="str_at_true_precision-181"><a href="#str_at_true_precision-181"><span class="linenos">181</span></a>    <span class="c1"># float64-intentional: this IS the representability test -- the whole</span>
+</span><span id="str_at_true_precision-182"><a href="#str_at_true_precision-182"><span class="linenos">182</span></a>    <span class="c1"># point is to detect a value that carries no more than 53 bits and</span>
+</span><span id="str_at_true_precision-183"><a href="#str_at_true_precision-183"><span class="linenos">183</span></a>    <span class="c1"># render it short. Measuring the nearest double is the function.</span>
+</span><span id="str_at_true_precision-184"><a href="#str_at_true_precision-184"><span class="linenos">184</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">mpf</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">==</span> <span class="n">mpf</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)):</span>
+</span><span id="str_at_true_precision-185"><a href="#str_at_true_precision-185"><span class="linenos">185</span></a>        <span class="c1"># float64-intentional: measuring the nearest double IS this function.</span>
+</span><span id="str_at_true_precision-186"><a href="#str_at_true_precision-186"><span class="linenos">186</span></a>        <span class="k">return</span> <span class="n">fmt</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>   <span class="c1"># float branch of fmt == natural repr</span>
+</span><span id="str_at_true_precision-187"><a href="#str_at_true_precision-187"><span class="linenos">187</span></a>    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -777,30 +864,44 @@ direction of losing information.</p>
 
     </div>
     <a class="headerlink" href="#fmt"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="fmt-172"><a href="#fmt-172"><span class="linenos">172</span></a><span class="k">def</span> <span class="nf">fmt</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">dps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">strip_zeros</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="fmt-173"><a href="#fmt-173"><span class="linenos">173</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Serialize an mpmath value to its output-precision string form.</span>
-</span><span id="fmt-174"><a href="#fmt-174"><span class="linenos">174</span></a>
-</span><span id="fmt-175"><a href="#fmt-175"><span class="linenos">175</span></a><span class="sd">    Uses ``mp.nstr`` with ``OUTPUT_DPS`` (default) or an explicit per-</span>
-</span><span id="fmt-176"><a href="#fmt-176"><span class="linenos">176</span></a><span class="sd">    call override.  ``strip_zeros=False`` keeps trailing zeros so</span>
-</span><span id="fmt-177"><a href="#fmt-177"><span class="linenos">177</span></a><span class="sd">    JSON byte-stability is preserved across runs.</span>
-</span><span id="fmt-178"><a href="#fmt-178"><span class="linenos">178</span></a>
-</span><span id="fmt-179"><a href="#fmt-179"><span class="linenos">179</span></a><span class="sd">    Routing:</span>
-</span><span id="fmt-180"><a href="#fmt-180"><span class="linenos">180</span></a>
-</span><span id="fmt-181"><a href="#fmt-181"><span class="linenos">181</span></a><span class="sd">    - ``mpf`` (real) and ``mpc`` (complex): formatted via ``mp.nstr``</span>
-</span><span id="fmt-182"><a href="#fmt-182"><span class="linenos">182</span></a><span class="sd">      at the requested precision — the canonical numeric path.</span>
-</span><span id="fmt-183"><a href="#fmt-183"><span class="linenos">183</span></a><span class="sd">    - Everything else (``int``, ``float``, ``str``, ``Path``, lists,</span>
-</span><span id="fmt-184"><a href="#fmt-184"><span class="linenos">184</span></a><span class="sd">      dicts, ``None``, …): short-circuited to ``str(value)`` without</span>
-</span><span id="fmt-185"><a href="#fmt-185"><span class="linenos">185</span></a><span class="sd">      touching ``mp.nstr``.  ``int`` and ``float`` get their natural</span>
-</span><span id="fmt-186"><a href="#fmt-186"><span class="linenos">186</span></a><span class="sd">      Python repr (no spurious mpf-promotion noise on a 0.1-style</span>
-</span><span id="fmt-187"><a href="#fmt-187"><span class="linenos">187</span></a><span class="sd">      float).  Use ``str(...)`` directly for non-numeric witness</span>
-</span><span id="fmt-188"><a href="#fmt-188"><span class="linenos">188</span></a><span class="sd">      fields; ``fmt`` tolerates them only as a safety net.</span>
-</span><span id="fmt-189"><a href="#fmt-189"><span class="linenos">189</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="fmt-190"><a href="#fmt-190"><span class="linenos">190</span></a>    <span class="k">if</span> <span class="n">dps</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="fmt-191"><a href="#fmt-191"><span class="linenos">191</span></a>        <span class="n">dps</span> <span class="o">=</span> <span class="n">OUTPUT_DPS</span>
-</span><span id="fmt-192"><a href="#fmt-192"><span class="linenos">192</span></a>    <span class="kn">from</span> <span class="nn">mpmath</span> <span class="kn">import</span> <span class="n">mpc</span>  <span class="c1"># local import: mpc is rarely needed</span>
-</span><span id="fmt-193"><a href="#fmt-193"><span class="linenos">193</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="n">mpf</span><span class="p">,</span> <span class="n">mpc</span><span class="p">)):</span>
-</span><span id="fmt-194"><a href="#fmt-194"><span class="linenos">194</span></a>        <span class="k">return</span> <span class="n">mp</span><span class="o">.</span><span class="n">nstr</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">dps</span><span class="p">,</span> <span class="n">strip_zeros</span><span class="o">=</span><span class="n">strip_zeros</span><span class="p">)</span>
-</span><span id="fmt-195"><a href="#fmt-195"><span class="linenos">195</span></a>    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="fmt-190"><a href="#fmt-190"><span class="linenos">190</span></a><span class="k">def</span> <span class="nf">fmt</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">dps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">strip_zeros</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="fmt-191"><a href="#fmt-191"><span class="linenos">191</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Serialize an mpmath value to its output-precision string form.</span>
+</span><span id="fmt-192"><a href="#fmt-192"><span class="linenos">192</span></a>
+</span><span id="fmt-193"><a href="#fmt-193"><span class="linenos">193</span></a><span class="sd">    Uses ``mp.nstr`` with ``OUTPUT_DPS`` (default) or an explicit per-</span>
+</span><span id="fmt-194"><a href="#fmt-194"><span class="linenos">194</span></a><span class="sd">    call override.  ``strip_zeros=False`` keeps trailing zeros so</span>
+</span><span id="fmt-195"><a href="#fmt-195"><span class="linenos">195</span></a><span class="sd">    JSON byte-stability is preserved across runs.</span>
+</span><span id="fmt-196"><a href="#fmt-196"><span class="linenos">196</span></a>
+</span><span id="fmt-197"><a href="#fmt-197"><span class="linenos">197</span></a><span class="sd">    Routing:</span>
+</span><span id="fmt-198"><a href="#fmt-198"><span class="linenos">198</span></a>
+</span><span id="fmt-199"><a href="#fmt-199"><span class="linenos">199</span></a><span class="sd">    - ``mpf`` (real) and ``mpc`` (complex): formatted via ``mp.nstr``</span>
+</span><span id="fmt-200"><a href="#fmt-200"><span class="linenos">200</span></a><span class="sd">      at the requested precision — the canonical numeric path.</span>
+</span><span id="fmt-201"><a href="#fmt-201"><span class="linenos">201</span></a><span class="sd">    - Everything else (``int``, ``float``, ``str``, ``Path``, lists,</span>
+</span><span id="fmt-202"><a href="#fmt-202"><span class="linenos">202</span></a><span class="sd">      dicts, ``None``, …): short-circuited to ``str(value)`` without</span>
+</span><span id="fmt-203"><a href="#fmt-203"><span class="linenos">203</span></a><span class="sd">      touching ``mp.nstr``.  ``int`` and ``float`` get their natural</span>
+</span><span id="fmt-204"><a href="#fmt-204"><span class="linenos">204</span></a><span class="sd">      Python repr (no spurious mpf-promotion noise on a 0.1-style</span>
+</span><span id="fmt-205"><a href="#fmt-205"><span class="linenos">205</span></a><span class="sd">      float).  Use ``str(...)`` directly for non-numeric witness</span>
+</span><span id="fmt-206"><a href="#fmt-206"><span class="linenos">206</span></a><span class="sd">      fields; ``fmt`` tolerates them only as a safety net.</span>
+</span><span id="fmt-207"><a href="#fmt-207"><span class="linenos">207</span></a>
+</span><span id="fmt-208"><a href="#fmt-208"><span class="linenos">208</span></a><span class="sd">    Parameters</span>
+</span><span id="fmt-209"><a href="#fmt-209"><span class="linenos">209</span></a><span class="sd">    ----------</span>
+</span><span id="fmt-210"><a href="#fmt-210"><span class="linenos">210</span></a><span class="sd">    value : Any</span>
+</span><span id="fmt-211"><a href="#fmt-211"><span class="linenos">211</span></a><span class="sd">        The value to serialise; ``mpf`` and ``mpc`` take the numeric path.</span>
+</span><span id="fmt-212"><a href="#fmt-212"><span class="linenos">212</span></a><span class="sd">    dps : int, optional</span>
+</span><span id="fmt-213"><a href="#fmt-213"><span class="linenos">213</span></a><span class="sd">        Significant digits; ``OUTPUT_DPS`` when omitted.</span>
+</span><span id="fmt-214"><a href="#fmt-214"><span class="linenos">214</span></a><span class="sd">    strip_zeros : bool, optional</span>
+</span><span id="fmt-215"><a href="#fmt-215"><span class="linenos">215</span></a><span class="sd">        Drop trailing zeros. Off by default for byte-stable witnesses.</span>
+</span><span id="fmt-216"><a href="#fmt-216"><span class="linenos">216</span></a>
+</span><span id="fmt-217"><a href="#fmt-217"><span class="linenos">217</span></a><span class="sd">    Returns</span>
+</span><span id="fmt-218"><a href="#fmt-218"><span class="linenos">218</span></a><span class="sd">    -------</span>
+</span><span id="fmt-219"><a href="#fmt-219"><span class="linenos">219</span></a><span class="sd">    str</span>
+</span><span id="fmt-220"><a href="#fmt-220"><span class="linenos">220</span></a><span class="sd">        The decimal string.</span>
+</span><span id="fmt-221"><a href="#fmt-221"><span class="linenos">221</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="fmt-222"><a href="#fmt-222"><span class="linenos">222</span></a>    <span class="k">if</span> <span class="n">dps</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="fmt-223"><a href="#fmt-223"><span class="linenos">223</span></a>        <span class="n">dps</span> <span class="o">=</span> <span class="n">OUTPUT_DPS</span>
+</span><span id="fmt-224"><a href="#fmt-224"><span class="linenos">224</span></a>    <span class="kn">from</span> <span class="nn">mpmath</span> <span class="kn">import</span> <span class="n">mpc</span>  <span class="c1"># local import: mpc is rarely needed</span>
+</span><span id="fmt-225"><a href="#fmt-225"><span class="linenos">225</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="n">mpf</span><span class="p">,</span> <span class="n">mpc</span><span class="p">)):</span>
+</span><span id="fmt-226"><a href="#fmt-226"><span class="linenos">226</span></a>        <span class="k">return</span> <span class="n">mp</span><span class="o">.</span><span class="n">nstr</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">dps</span><span class="p">,</span> <span class="n">strip_zeros</span><span class="o">=</span><span class="n">strip_zeros</span><span class="p">)</span>
+</span><span id="fmt-227"><a href="#fmt-227"><span class="linenos">227</span></a>    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -821,6 +922,23 @@ touching <code>mp.nstr</code>.  <code>int</code> and <code>float</code> get thei
 Python repr (no spurious mpf-promotion noise on a 0.1-style
 float).  Use <code>str(...)</code> directly for non-numeric witness
 fields; <code><a href="#fmt">fmt</a></code> tolerates them only as a safety net.</li>
+</ul>
+
+<h6 id="parameters">Parameters</h6>
+
+<ul>
+<li><strong>value</strong> (Any):
+The value to serialise; <code>mpf</code> and <code>mpc</code> take the numeric path.</li>
+<li><strong>dps</strong> (int, optional):
+Significant digits; <code><a href="#OUTPUT_DPS">OUTPUT_DPS</a></code> when omitted.</li>
+<li><strong>strip_zeros</strong> (bool, optional):
+Drop trailing zeros. Off by default for byte-stable witnesses.</li>
+</ul>
+
+<h6 id="returns">Returns</h6>
+
+<ul>
+<li><strong>str</strong>: The decimal string.</li>
 </ul>
 </div>
 
@@ -849,30 +967,30 @@ fields; <code><a href="#fmt">fmt</a></code> tolerates them only as a safety net.
 
     </div>
     <a class="headerlink" href="#json_safe_float"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="json_safe_float-225"><a href="#json_safe_float-225"><span class="linenos">225</span></a><span class="k">def</span> <span class="nf">json_safe_float</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-</span><span id="json_safe_float-226"><a href="#json_safe_float-226"><span class="linenos">226</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Return `value` unchanged if finite, else an explicit marker STRING.</span>
-</span><span id="json_safe_float-227"><a href="#json_safe_float-227"><span class="linenos">227</span></a>
-</span><span id="json_safe_float-228"><a href="#json_safe_float-228"><span class="linenos">228</span></a><span class="sd">    ``float(&#39;inf&#39;) -&gt; &quot;inf&quot;``, ``float(&#39;-inf&#39;) -&gt; &quot;-inf&quot;``, ``NaN -&gt; &quot;nan&quot;``.</span>
-</span><span id="json_safe_float-229"><a href="#json_safe_float-229"><span class="linenos">229</span></a>
-</span><span id="json_safe_float-230"><a href="#json_safe_float-230"><span class="linenos">230</span></a><span class="sd">    Deliberately a marker rather than ``None``: a pole and a missing value are</span>
-</span><span id="json_safe_float-231"><a href="#json_safe_float-231"><span class="linenos">231</span></a><span class="sd">    different facts, and ``null`` conflates them. Deliberately not ``1e999``</span>
-</span><span id="json_safe_float-232"><a href="#json_safe_float-232"><span class="linenos">232</span></a><span class="sd">    either — that is how a non-finite becomes a silently wrong finite number.</span>
-</span><span id="json_safe_float-233"><a href="#json_safe_float-233"><span class="linenos">233</span></a>
-</span><span id="json_safe_float-234"><a href="#json_safe_float-234"><span class="linenos">234</span></a><span class="sd">    Use this ONLY where the non-finite is a real result (a pole, a divergent</span>
-</span><span id="json_safe_float-235"><a href="#json_safe_float-235"><span class="linenos">235</span></a><span class="sd">    norm). If it came from a swallowed exception, fix the exception: a NaN</span>
-</span><span id="json_safe_float-236"><a href="#json_safe_float-236"><span class="linenos">236</span></a><span class="sd">    standing in for &quot;this computation failed&quot; should be recorded as null</span>
-</span><span id="json_safe_float-237"><a href="#json_safe_float-237"><span class="linenos">237</span></a><span class="sd">    ALONGSIDE the reason, not laundered into a marker that reads like a value.</span>
-</span><span id="json_safe_float-238"><a href="#json_safe_float-238"><span class="linenos">238</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="json_safe_float-239"><a href="#json_safe_float-239"><span class="linenos">239</span></a>    <span class="kn">import</span> <span class="nn">math</span> <span class="k">as</span> <span class="nn">_math</span>
-</span><span id="json_safe_float-240"><a href="#json_safe_float-240"><span class="linenos">240</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
-</span><span id="json_safe_float-241"><a href="#json_safe_float-241"><span class="linenos">241</span></a>        <span class="k">return</span> <span class="n">value</span>
-</span><span id="json_safe_float-242"><a href="#json_safe_float-242"><span class="linenos">242</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
-</span><span id="json_safe_float-243"><a href="#json_safe_float-243"><span class="linenos">243</span></a>        <span class="k">return</span> <span class="n">value</span>
-</span><span id="json_safe_float-244"><a href="#json_safe_float-244"><span class="linenos">244</span></a>    <span class="k">if</span> <span class="n">_math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
-</span><span id="json_safe_float-245"><a href="#json_safe_float-245"><span class="linenos">245</span></a>        <span class="k">return</span> <span class="n">NONFINITE_MARKERS</span><span class="p">[</span><span class="s2">&quot;nan&quot;</span><span class="p">]</span>
-</span><span id="json_safe_float-246"><a href="#json_safe_float-246"><span class="linenos">246</span></a>    <span class="k">if</span> <span class="n">_math</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
-</span><span id="json_safe_float-247"><a href="#json_safe_float-247"><span class="linenos">247</span></a>        <span class="k">return</span> <span class="n">NONFINITE_MARKERS</span><span class="p">[</span><span class="s2">&quot;inf&quot;</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">&quot;-inf&quot;</span><span class="p">]</span>
-</span><span id="json_safe_float-248"><a href="#json_safe_float-248"><span class="linenos">248</span></a>    <span class="k">return</span> <span class="n">value</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="json_safe_float-257"><a href="#json_safe_float-257"><span class="linenos">257</span></a><span class="k">def</span> <span class="nf">json_safe_float</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+</span><span id="json_safe_float-258"><a href="#json_safe_float-258"><span class="linenos">258</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Return `value` unchanged if finite, else an explicit marker STRING.</span>
+</span><span id="json_safe_float-259"><a href="#json_safe_float-259"><span class="linenos">259</span></a>
+</span><span id="json_safe_float-260"><a href="#json_safe_float-260"><span class="linenos">260</span></a><span class="sd">    ``float(&#39;inf&#39;) -&gt; &quot;inf&quot;``, ``float(&#39;-inf&#39;) -&gt; &quot;-inf&quot;``, ``NaN -&gt; &quot;nan&quot;``.</span>
+</span><span id="json_safe_float-261"><a href="#json_safe_float-261"><span class="linenos">261</span></a>
+</span><span id="json_safe_float-262"><a href="#json_safe_float-262"><span class="linenos">262</span></a><span class="sd">    Deliberately a marker rather than ``None``: a pole and a missing value are</span>
+</span><span id="json_safe_float-263"><a href="#json_safe_float-263"><span class="linenos">263</span></a><span class="sd">    different facts, and ``null`` conflates them. Deliberately not ``1e999``</span>
+</span><span id="json_safe_float-264"><a href="#json_safe_float-264"><span class="linenos">264</span></a><span class="sd">    either — that is how a non-finite becomes a silently wrong finite number.</span>
+</span><span id="json_safe_float-265"><a href="#json_safe_float-265"><span class="linenos">265</span></a>
+</span><span id="json_safe_float-266"><a href="#json_safe_float-266"><span class="linenos">266</span></a><span class="sd">    Use this ONLY where the non-finite is a real result (a pole, a divergent</span>
+</span><span id="json_safe_float-267"><a href="#json_safe_float-267"><span class="linenos">267</span></a><span class="sd">    norm). If it came from a swallowed exception, fix the exception: a NaN</span>
+</span><span id="json_safe_float-268"><a href="#json_safe_float-268"><span class="linenos">268</span></a><span class="sd">    standing in for &quot;this computation failed&quot; should be recorded as null</span>
+</span><span id="json_safe_float-269"><a href="#json_safe_float-269"><span class="linenos">269</span></a><span class="sd">    ALONGSIDE the reason, not laundered into a marker that reads like a value.</span>
+</span><span id="json_safe_float-270"><a href="#json_safe_float-270"><span class="linenos">270</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="json_safe_float-271"><a href="#json_safe_float-271"><span class="linenos">271</span></a>    <span class="kn">import</span> <span class="nn">math</span> <span class="k">as</span> <span class="nn">_math</span>
+</span><span id="json_safe_float-272"><a href="#json_safe_float-272"><span class="linenos">272</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
+</span><span id="json_safe_float-273"><a href="#json_safe_float-273"><span class="linenos">273</span></a>        <span class="k">return</span> <span class="n">value</span>
+</span><span id="json_safe_float-274"><a href="#json_safe_float-274"><span class="linenos">274</span></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+</span><span id="json_safe_float-275"><a href="#json_safe_float-275"><span class="linenos">275</span></a>        <span class="k">return</span> <span class="n">value</span>
+</span><span id="json_safe_float-276"><a href="#json_safe_float-276"><span class="linenos">276</span></a>    <span class="k">if</span> <span class="n">_math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+</span><span id="json_safe_float-277"><a href="#json_safe_float-277"><span class="linenos">277</span></a>        <span class="k">return</span> <span class="n">NONFINITE_MARKERS</span><span class="p">[</span><span class="s2">&quot;nan&quot;</span><span class="p">]</span>
+</span><span id="json_safe_float-278"><a href="#json_safe_float-278"><span class="linenos">278</span></a>    <span class="k">if</span> <span class="n">_math</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+</span><span id="json_safe_float-279"><a href="#json_safe_float-279"><span class="linenos">279</span></a>        <span class="k">return</span> <span class="n">NONFINITE_MARKERS</span><span class="p">[</span><span class="s2">&quot;inf&quot;</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">&quot;-inf&quot;</span><span class="p">]</span>
+</span><span id="json_safe_float-280"><a href="#json_safe_float-280"><span class="linenos">280</span></a>    <span class="k">return</span> <span class="n">value</span>
 </span></pre></div>
 
 
@@ -1491,12 +1609,12 @@ argument; see <code>~mpmath.arg()</code>.</p>
 
     </div>
     <a class="headerlink" href="#f_3_witness"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="f_3_witness-288"><a href="#f_3_witness-288"><span class="linenos">288</span></a><span class="k">def</span> <span class="nf">f_3_witness</span><span class="p">():</span>
-</span><span id="f_3_witness-289"><a href="#f_3_witness-289"><span class="linenos">289</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns the exact 70-dps arbitrary precision Faddeev structural moment f_3.</span>
-</span><span id="f_3_witness-290"><a href="#f_3_witness-290"><span class="linenos">290</span></a><span class="sd">    This corresponds to the pre-Archimedean topological mass limit mapping.</span>
-</span><span id="f_3_witness-291"><a href="#f_3_witness-291"><span class="linenos">291</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="f_3_witness-292"><a href="#f_3_witness-292"><span class="linenos">292</span></a>    <span class="c1"># f_3 = 2 + (7142821 / 6480) * sqrt(3)</span>
-</span><span id="f_3_witness-293"><a href="#f_3_witness-293"><span class="linenos">293</span></a>    <span class="k">return</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;2&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;7142821&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;6480&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="f_3_witness-320"><a href="#f_3_witness-320"><span class="linenos">320</span></a><span class="k">def</span> <span class="nf">f_3_witness</span><span class="p">():</span>
+</span><span id="f_3_witness-321"><a href="#f_3_witness-321"><span class="linenos">321</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns the exact 70-dps arbitrary precision Faddeev structural moment f_3.</span>
+</span><span id="f_3_witness-322"><a href="#f_3_witness-322"><span class="linenos">322</span></a><span class="sd">    This corresponds to the pre-Archimedean topological mass limit mapping.</span>
+</span><span id="f_3_witness-323"><a href="#f_3_witness-323"><span class="linenos">323</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="f_3_witness-324"><a href="#f_3_witness-324"><span class="linenos">324</span></a>    <span class="c1"># f_3 = 2 + (7142821 / 6480) * sqrt(3)</span>
+</span><span id="f_3_witness-325"><a href="#f_3_witness-325"><span class="linenos">325</span></a>    <span class="k">return</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;2&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;7142821&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;6480&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -1517,7 +1635,7 @@ This corresponds to the pre-Archimedean topological mass limit mapping.</p>
 
     </div>
     <a class="headerlink" href="#f_1_witness"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="f_1_witness-295"><a href="#f_1_witness-295"><span class="linenos">295</span></a><span class="k">def</span> <span class="nf">f_1_witness</span><span class="p">():</span> <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;7&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;6&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="f_1_witness-327"><a href="#f_1_witness-327"><span class="linenos">327</span></a><span class="k">def</span> <span class="nf">f_1_witness</span><span class="p">():</span> <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;7&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;6&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -1535,7 +1653,7 @@ This corresponds to the pre-Archimedean topological mass limit mapping.</p>
 
     </div>
     <a class="headerlink" href="#f_2_witness"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="f_2_witness-296"><a href="#f_2_witness-296"><span class="linenos">296</span></a><span class="k">def</span> <span class="nf">f_2_witness</span><span class="p">():</span> <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;5407&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;72&#39;</span><span class="p">))</span> <span class="o">+</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;1&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;3&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="f_2_witness-328"><a href="#f_2_witness-328"><span class="linenos">328</span></a><span class="k">def</span> <span class="nf">f_2_witness</span><span class="p">():</span> <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;5407&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;72&#39;</span><span class="p">))</span> <span class="o">+</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;1&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;3&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -1553,7 +1671,7 @@ This corresponds to the pre-Archimedean topological mass limit mapping.</p>
 
     </div>
     <a class="headerlink" href="#f_4_witness"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="f_4_witness-297"><a href="#f_4_witness-297"><span class="linenos">297</span></a><span class="k">def</span> <span class="nf">f_4_witness</span><span class="p">():</span> <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;2774900693&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;120960&#39;</span><span class="p">))</span> <span class="o">-</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;2461&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;108&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="f_4_witness-329"><a href="#f_4_witness-329"><span class="linenos">329</span></a><span class="k">def</span> <span class="nf">f_4_witness</span><span class="p">():</span> <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;2774900693&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;120960&#39;</span><span class="p">))</span> <span class="o">-</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;2461&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;108&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -1571,7 +1689,7 @@ This corresponds to the pre-Archimedean topological mass limit mapping.</p>
 
     </div>
     <a class="headerlink" href="#f_5_witness"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="f_5_witness-298"><a href="#f_5_witness-298"><span class="linenos">298</span></a><span class="k">def</span> <span class="nf">f_5_witness</span><span class="p">():</span> <span class="k">return</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;8572817&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;9720&#39;</span><span class="p">))</span> <span class="o">+</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;11795319232141&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;97977600&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="f_5_witness-330"><a href="#f_5_witness-330"><span class="linenos">330</span></a><span class="k">def</span> <span class="nf">f_5_witness</span><span class="p">():</span> <span class="k">return</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;8572817&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;9720&#39;</span><span class="p">))</span> <span class="o">+</span> <span class="p">(</span><span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;11795319232141&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="n">mpf</span><span class="p">(</span><span class="s1">&#39;97977600&#39;</span><span class="p">))</span> <span class="o">*</span> <span class="n">mpsqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 </span></pre></div>
 
 

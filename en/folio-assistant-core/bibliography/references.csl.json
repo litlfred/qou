@@ -6539,7 +6539,10 @@
       ]
     },
     "container-title": "Reviews of Modern Physics",
-    "note": "Cited from mass-theory/term6-binding-density.ts beside [weizsacker1935]; that block's own authorNotes name the `five-parameter Bethe-Weizsacker SEMF`, which pins the pair. NOTE THE AUTHOR LIST: the key names only Bethe, but the 1936 Reviews of Modern Physics article standardly carries Bethe AND Bacher; both are recorded here so the entry is not narrower than the work. Year 1936 from the key. UNVERIFIED: volume and page range, plus DOI — omitted rather than guessed (egress closed, 2026-08-23). Registered by the dangling-citation drain, bean qou-ghy5."
+    "volume": "8",
+    "page": "82",
+    "DOI": "10.1103/RevModPhys.8.82",
+    "note": "Cited from mass-theory/term6-binding-density.ts beside [weizsacker1935]; that block's own authorNotes name the `five-parameter Bethe-Weizsacker SEMF`, which pins the pair. NOTE THE AUTHOR LIST: the key names only Bethe, but the 1936 Reviews of Modern Physics article standardly carries Bethe AND Bacher; both are recorded here so the entry is not narrower than the work. Year 1936 from the key. UNVERIFIED: volume and page range, plus DOI — omitted rather than guessed (egress closed, 2026-08-23). Registered by the dangling-citation drain, bean qou-ghy5. UPDATE 2026-12-04: Rev. Mod. Phys. 8, 82 (April 1936), DOI 10.1103/RevModPhys.8.82, confirmed by the NASA ADS and Caltech Authors records; page range left out. ACCESS: APS subscription. Bean qou-zghj."
   },
   {
     "id": "arxiv-1905.02045v3",
@@ -8676,6 +8679,38 @@
     "container-title": "Journal of Algebra",
     "URL": "https://arxiv.org/abs/math/9805116",
     "note": "arXiv:math/9805116. PDF library/arxiv-math-9805116v3/9805116v3.pdf (ingested 2026-09-05, owner upload a7d6a3b5). Weak Hopf algebras (quantum groupoids): integral theory relating Frobenius property, semisimplicity and Haar integrals."
+  },
+  {
+    "id": "bohr-mottelson-pines1958",
+    "type": "article-journal",
+    "title": "Possible Analogy between the Excitation Spectra of Nuclei and Those of the Superconducting Metallic State",
+    "author": [
+      {
+        "family": "Bohr",
+        "given": "A."
+      },
+      {
+        "family": "Mottelson",
+        "given": "B. R."
+      },
+      {
+        "family": "Pines",
+        "given": "D."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1958
+        ]
+      ]
+    },
+    "container-title": "Physical Review",
+    "volume": "110",
+    "issue": "4",
+    "page": "936",
+    "DOI": "10.1103/PhysRev.110.936",
+    "note": "Nuclear pairing gap as the analogue of the BCS gap. DOI resolved 2026-12-04 (APS record, received 7 January 1958). ACCESS: APS subscription; no open-access copy found. Light ingest (owner 2026-12-04): citation only, no full text; snapshot a specific result only when a derivation thread cites it. Bean qou-zghj."
   },
   {
     "id": "bokut2001",
@@ -14065,7 +14100,29 @@
     "issue": "5",
     "page": "1883-1890",
     "DOI": "10.1103/PhysRevC.35.1883",
-    "URL": "https://doi.org/10.1103/PhysRevC.35.1883"
+    "URL": "https://doi.org/10.1103/PhysRevC.35.1883",
+    "note": "ACCESS (checked 2026-12-04, bean qou-zghj): publisher subscription (APS); no open-access copy found; light ingest, citation only."
+  },
+  {
+    "id": "cook2011",
+    "type": "article",
+    "title": "The Inherent Geometry of the Nuclear Hamiltonian",
+    "author": [
+      {
+        "family": "Cook",
+        "given": "Norman D."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1101.4251",
+    "number": "arXiv:1101.4251",
+    "note": "arXiv nucl-th (cross-list quant-ph), submitted 2011-01-22, no journal reference. Argues the symmetries of the nuclear Hamiltonian match the face-centred-cubic lattice (after Wigner 1937); companion of [cook-dallacasa1987]. Metadata read from the arXiv abstract page 2026-12-04. ACCESS: free to read; arXiv non-exclusive distribution licence 1.0 (no CC licence), so no PDF in public qou. Light ingest: citation only. Bean qou-zghj."
   },
   {
     "id": "cook1971",
@@ -15275,6 +15332,36 @@
     "note": "PDF library/104171-rmi-1408/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
   },
   {
+    "id": "azcarraga-perelomov-perezbueno1996",
+    "type": "article-journal",
+    "title": "The Schouten–Nijenhuis bracket, cohomology and generalized Poisson structures",
+    "author": [
+      {
+        "family": "de Azcárraga",
+        "given": "J. A."
+      },
+      {
+        "family": "Perelomov",
+        "given": "A. M."
+      },
+      {
+        "family": "Pérez Bueno",
+        "given": "J. C."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "container-title": "Journal of Physics A: Mathematical and General",
+    "volume": "29",
+    "page": "7993-8009",
+    "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
+  },
+  {
     "id": "debroglie1925",
     "type": "article-journal",
     "title": "Recherches sur la théorie des Quanta",
@@ -16302,6 +16389,29 @@
     "page": "189-192",
     "DOI": "10.1002/anie.198901891",
     "URL": "https://doi.org/10.1002/anie.198901891"
+  },
+  {
+    "id": "dieudonne1943",
+    "type": "article-journal",
+    "title": "Les déterminants sur un corps non commutatif",
+    "author": [
+      {
+        "family": "Dieudonné",
+        "given": "Jean"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1943
+        ]
+      ]
+    },
+    "container-title": "Bulletin de la Société Mathématique de France",
+    "volume": "71",
+    "page": "27-45",
+    "language": "fr",
+    "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
   },
   {
     "id": "dieudonne1973",
@@ -17475,6 +17585,28 @@
     "note": "Crossref-verified (DOI 10.1007/0-8176-4483-0). Covers hypersurface-type CR manifolds, pseudohermitian structures, the Levi form, and the Tanaka-Webster connection and curvature."
   },
   {
+    "id": "draxl1983",
+    "type": "book",
+    "title": "Skew Fields",
+    "author": [
+      {
+        "family": "Draxl",
+        "given": "P. K."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1983
+        ]
+      ]
+    },
+    "publisher": "Cambridge University Press",
+    "collection-title": "London Mathematical Society Lecture Note Series",
+    "collection-number": 81,
+    "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it. The paper's bibliography prints the year as 1993; LMS Lecture Note Series 81 appeared in 1983."
+  },
+  {
     "id": "arxiv-2208.13448v2",
     "type": "article-journal",
     "title": "ON THE COMPUTATION OF THE DIFFERENCE GALOIS GROUPS OF ORDER THREE EQUATIONS",
@@ -17494,6 +17626,28 @@
     "URL": "https://arxiv.org/abs/2208.13448",
     "abstract": "In this paper we consider the problem of computing the diﬀere nce Galois groups of order three equations for a large class of diﬀerenc e operators including the shift operator (Case S), the q-diﬀerence operator (Case Q), the Mahler operator (Case M) a nd the elliptic case (Case E). We show that the general problem c an be reduced to several ancillary problems. We prove criteria to detect the irreduc ible and imprimitive Galois groups. Finally, we give a suﬃcient condition of diﬀerentia l transcendence of solutions of order three diﬀerence equations. We also compute the diﬀe rence Galois group of an equation suggested by Wadim Zudilin.",
     "note": "arXiv:2208.13448"
+  },
+  {
+    "id": "drinfeld1983",
+    "type": "article-journal",
+    "title": "Hamiltonian structures on Lie groups, Lie bialgebras and the geometric meaning of the classical Yang–Baxter equations",
+    "author": [
+      {
+        "family": "Drinfeld",
+        "given": "V. G."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1983
+        ]
+      ]
+    },
+    "container-title": "Soviet Mathematics Doklady",
+    "volume": "27",
+    "page": "68-71",
+    "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
   },
   {
     "id": "drinfeld1985",
@@ -19160,6 +19314,32 @@
     "note": "PDF library/1992evansberger/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
   },
   {
+    "id": "evens-lu1999",
+    "type": "article-journal",
+    "title": "Poisson harmonic forms, Kostant harmonic forms, and the S^1-equivariant cohomology of K/T",
+    "author": [
+      {
+        "family": "Evens",
+        "given": "Sam"
+      },
+      {
+        "family": "Lu",
+        "given": "Jiang-Hua"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "container-title": "Advances in Mathematics",
+    "volume": "142",
+    "page": "171-220",
+    "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
+  },
+  {
     "id": "evseev-paget-wildon2012",
     "type": "article",
     "title": "Character deflations and a generalization of the Murnaghan--Nakayama rule",
@@ -20634,6 +20814,25 @@
     ],
     "DOI": "10.1016/j.jcta.2018.04.008",
     "note": "PDF library/1-s20-s009731651830061x-main/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  },
+  {
+    "id": "flag2024",
+    "type": "article",
+    "title": "FLAG Review 2024",
+    "author": [
+      {
+        "literal": "FLAG Working Group"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2411.04268",
+    "note": "arXiv:2411.04268. Table 3 gives the nucleon isovector axial charge 1.263(10) for Nf = 2+1+1 and 1.265(20) for Nf = 2+1. Added 2026-12-04 (bean qou-j0m5)."
   },
   {
     "id": "flapan2000",
@@ -28345,7 +28544,8 @@
     "volume": "75",
     "issue": "11",
     "page": "1766",
-    "DOI": "10.1103/PhysRev.75.1766.2"
+    "DOI": "10.1103/PhysRev.75.1766.2",
+    "note": "ACCESS (checked 2026-12-04, bean qou-zghj): publisher subscription (APS); no open-access copy found; light ingest, citation only."
   },
   {
     "id": "arxiv-1301.4504v4",
@@ -29785,6 +29985,40 @@
       "raw": "D:20130823"
     },
     "abstract": "— A hyperideal polyhedron is a non-compact polyhedron in the hyperbolic 3-space 3 which, in the projective model for 3 ⊂ 3, is just the intersection of 3 with a projective polyhedron whose vertices are all outside 3 and whose edges all meet 3 . We classify hyperideal polyhedra, up to isometries of 3, in terms of their combinatorial type and of their dihedral angles. R´esum´e (Poly`edres hyperid´eaux de l’espace hyperbolique de dimension 3) Un poly`edre hyperid´eal est un poly`edre non-compact de l’espace hyperbolique 3 de dimension 3 qui, dans le mod`ele projectif pour 3 ⊂ 3, est simplement l’intersection de 3 avec un poly`edre projectif dont les sommets sont tous en dehors de 3 et dont toutes les arˆetes rencontrent 3. Nous classiﬁons ces poly`edres hyperid´eaux, `a isom´etrie de 3 pr`es, en fonction de leur type combinatoire et de leurs angles di´edraux. Consider a compact convex polyhedron P, intersection of ﬁnitely many half- spaces in one of the three n-dimensional homogeneous spaces, namely the eu- clidean space En, the sphere Sn or the hyperbolic space Hn. The boundary of P inherits a natural cell decomposition, coming from the faces of the polyhedron. Texte re¸cu le 26 juin 2001, accept´e le 8 d´ecembre 2001 Xiliang Bao, Department of Mathematics, University of Southern California, Los Angeles CA 90089-1113 (USA) • Computer Associates, 9740 Scranton Road # 200, San Diego, CA 92121-1745 (USA) • E-mail : xiliang.bao@ca.com Francis Bonahon, Department of Mathematics, University of Southern California, Los Angeles CA 90089-1113, (USA) • E-mail : fbonahon@math.usc.edu Url : http://math.usc.edu/~fbonahon"
+  },
+  {
+    "id": "ibanez-deleon-marrero-padron1998",
+    "type": "article-journal",
+    "title": "Nambu–Jacobi and generalized Jacobi manifolds",
+    "author": [
+      {
+        "family": "Ibáñez",
+        "given": "R."
+      },
+      {
+        "family": "de León",
+        "given": "M."
+      },
+      {
+        "family": "Marrero",
+        "given": "J. C."
+      },
+      {
+        "family": "Padrón",
+        "given": "E."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "container-title": "Journal of Physics A: Mathematical and General",
+    "volume": "31",
+    "page": "1267-1286",
+    "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
   },
   {
     "id": "hecidem",
@@ -34522,6 +34756,48 @@
     "URL": "https://doi.org/10.1142/S0217732390002663"
   },
   {
+    "id": "koide2005challenge",
+    "type": "article",
+    "title": "Challenge to the mystery of the charged lepton mass formula",
+    "author": [
+      {
+        "family": "Koide",
+        "given": "Yoshio"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "container-title": "arXiv",
+    "URL": "https://arxiv.org/abs/hep-ph/0506247",
+    "number": "hep-ph/0506247"
+  },
+  {
+    "id": "koide2018flasy",
+    "type": "article",
+    "title": "What physics does the charged lepton mass relation tell us?",
+    "author": [
+      {
+        "family": "Koide",
+        "given": "Yoshio"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": "arXiv",
+    "URL": "https://arxiv.org/abs/1809.00425",
+    "number": "1809.00425"
+  },
+  {
     "id": "kolb2014",
     "type": "article-journal",
     "title": "Quantum symmetric Kac-Moody pairs",
@@ -35027,6 +35303,28 @@
     "container-title": "Journal für die reine und angewandte Mathematik (Crelle's Journal)",
     "URL": "https://arxiv.org/abs/2108.04184",
     "note": "Cited in QOU/Mathlib/QOper.lean. arXiv:2108.04184. The Lean's inline URL was arXiv:2108.01557, which does not resolve to a Koroteev-Zeitlin paper -- a likely digit transposition; repointed to 2108.04184 (the real KZ 'q-Opers II: Generalized Minors', Crelle 2022) in the same change (bib triage 2026-09-03). Crelle DOI not verifiable this session, so omitted."
+  },
+  {
+    "id": "kostant1963",
+    "type": "article-journal",
+    "title": "Lie algebra cohomology and generalized Schubert cells",
+    "author": [
+      {
+        "family": "Kostant",
+        "given": "Bertram"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1963
+        ]
+      ]
+    },
+    "container-title": "Annals of Mathematics",
+    "volume": "77",
+    "page": "72-144",
+    "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
   },
   {
     "id": "arxiv-2507.19896v1",
@@ -39902,6 +40200,54 @@
     "note": "Reference [13] of arXiv:math/0602138 (leitner2006), cited there in Remark 1.12 for the multiplicativity condition. Not held in library/; metadata from the citation in leitner2006 plus the journal issue number."
   },
   {
+    "id": "lu-ratiu1991",
+    "type": "article-journal",
+    "title": "On the nonlinear convexity theorem of Kostant",
+    "author": [
+      {
+        "family": "Lu",
+        "given": "Jiang-Hua"
+      },
+      {
+        "family": "Ratiu",
+        "given": "Tudor"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1991
+        ]
+      ]
+    },
+    "container-title": "Journal of the American Mathematical Society",
+    "volume": "4",
+    "page": "349-363",
+    "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
+  },
+  {
+    "id": "lu1999",
+    "type": "article-journal",
+    "title": "Coordinates on Schubert cells, Kostant's harmonic forms, and the Bruhat Poisson structure on G/B",
+    "author": [
+      {
+        "family": "Lu",
+        "given": "Jiang-Hua"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "container-title": "Transformation Groups",
+    "volume": "4",
+    "page": "355-374",
+    "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
+  },
+  {
     "id": "lu-1999-canonical-bundles",
     "type": "article",
     "title": "On the lower bound estimates of sections of the canonical bundles over a Riemann surface",
@@ -41314,6 +41660,28 @@
     "note": "Second copy held at library/0306345v1/ (the arXiv version of the same paper). arXiv:math/0306345. Published companion to habiro2000: skein-theoretic derivation of Habiro's cyclotomic expansions for TWIST KNOTS (4₁ = K_{-1}, trefoil = K_1) — the source used by the corpus's Masbaum twist-knot cross-check (bean xcyc). Twist knots only; does NOT cover the Borromean rings. Added 2026-07-06 (ds4b, PR #3434)."
   },
   {
+    "id": "massey1962",
+    "type": "article-journal",
+    "title": "Non-existence of almost-complex structures on quaternionic projective spaces",
+    "author": [
+      {
+        "family": "Massey",
+        "given": "W. S."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1962
+        ]
+      ]
+    },
+    "container-title": "Pacific Journal of Mathematics",
+    "volume": "12",
+    "page": "1379-1384",
+    "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
+  },
+  {
     "id": "arxiv-math-0404010v1",
     "type": "article-journal",
     "title": "YANG–BAXTER OPERATORS ARISING FROM ALGEBRA STRUCTURES AND THE ALEXANDER POLYNOMIAL OF KNOTS",
@@ -41698,7 +42066,8 @@
     "volume": "75",
     "issue": "12",
     "page": "1969-1970",
-    "DOI": "10.1103/PhysRev.75.1969"
+    "DOI": "10.1103/PhysRev.75.1969",
+    "note": "ACCESS (checked 2026-12-04, bean qou-zghj): publisher subscription (APS); no open-access copy found; light ingest, citation only."
   },
   {
     "id": "mayer1955",
@@ -51695,6 +52064,28 @@
     "abstract": "This meeting concentrated on topological invariants in low di- mensional topology and knot theory. We include both three and four di- mensional manifolds in our phrase low dimensional topology. The intent of the conference was to understand the reach of knot theoretic invariants into four dimensions, including results in Khovanov homology, variants of Floer homology and quandle cohomology and to understand relationships among categoriﬁcation, topological quantum ﬁeld theories and four dimensional man- ifold invariants as in particular Seiberg-Witten invariants. Mathematics Subject Classiﬁcation (2000): 55-xx, 57-xx."
   },
   {
+    "id": "semenov-tian-shansky1985",
+    "type": "article-journal",
+    "title": "Dressing transformations and Poisson group actions",
+    "author": [
+      {
+        "family": "Semenov-Tian-Shansky",
+        "given": "M. A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1985
+        ]
+      ]
+    },
+    "container-title": "Publications of the Research Institute for Mathematical Sciences, Kyoto University",
+    "volume": "21",
+    "page": "1237-1260",
+    "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
+  },
+  {
     "id": "arxiv-math-9511223v1",
     "type": "document",
     "title": "Seminormal representations of Weyl groups and Iwahori-Hecke algebras",
@@ -52541,6 +52932,28 @@
     "note": "arXiv:math/0501112 [math.CO]. Crossref-verified DOI 10.1007/s00440-005-0483-y. Held at library/arxiv-math-0501112v3/. Rated supporting in the bean qou-jl8h library relevance triage (Gaussian fluctuations of S_n characters)."
   },
   {
+    "id": "soibelman1991",
+    "type": "article-journal",
+    "title": "The algebra of functions on a compact quantum group and its representations",
+    "author": [
+      {
+        "family": "Soibelman",
+        "given": "Ya. S."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1991
+        ]
+      ]
+    },
+    "container-title": "Leningrad Mathematical Journal",
+    "volume": "2",
+    "page": "161-178",
+    "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
+  },
+  {
     "id": "sokal1980",
     "type": "article-journal",
     "title": "An improvement of Watson's theorem on Borel summability",
@@ -53156,6 +53569,28 @@
     "URL": "https://arxiv.org/abs/1010.4527"
   },
   {
+    "id": "strutinsky1967",
+    "type": "article-journal",
+    "title": "Shell effects in nuclear masses and deformation energies",
+    "author": [
+      {
+        "family": "Strutinsky",
+        "given": "V. M."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1967
+        ]
+      ]
+    },
+    "container-title": "Nuclear Physics A",
+    "volume": "95",
+    "page": "420-442",
+    "note": "The shell-correction (Strutinsky smoothing) method; already named in prose by observations/strutinsky-from-graded-trace and mass-theory/graded-trace-strutinsky-interpretation. Title checked 2026-12-04 (Scilit record). Volume and page range from secondary citations, not from the publisher page; DOI omitted rather than guessed (Elsevier redirect returned no record). ACCESS: Elsevier; open-archive status undetermined. Light ingest: citation only. Bean qou-zghj."
+  },
+  {
     "id": "physrevd111094513",
     "type": "article-journal",
     "title": "Lattice QCD calculation of the Compton amplitude subtraction function",
@@ -53260,6 +53695,27 @@
     "page": "6785",
     "DOI": "10.1038/s41467-021-26171-5",
     "URL": "https://doi.org/10.1038/s41467-021-26171-5"
+  },
+  {
+    "id": "sumino2009family",
+    "type": "article",
+    "title": "Family gauge symmetry as an origin of Koide's mass formula and charged lepton spectrum",
+    "author": [
+      {
+        "family": "Sumino",
+        "given": "Yukinari"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "container-title": "arXiv",
+    "URL": "https://arxiv.org/abs/0903.3640",
+    "number": "0903.3640"
   },
   {
     "id": "sunada1985",
@@ -53781,6 +54237,28 @@
     "publisher-place": "Berlin, Heidelberg"
   },
   {
+    "id": "takhtajan1994",
+    "type": "article-journal",
+    "title": "On foundation of the generalized Nambu mechanics",
+    "author": [
+      {
+        "family": "Takhtajan",
+        "given": "Leon"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1994
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "160",
+    "page": "295-315",
+    "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
+  },
+  {
     "id": "yuasa-rims-kokyuroku-2163-05",
     "type": "document",
     "title": "Twist formulas for one-row colored A_2 webs and sl_3 tails of (2,2m)-torus links",
@@ -54026,7 +54504,7 @@
   {
     "id": "taylor-woodward2005",
     "type": "article-journal",
-    "title": "6j symbols for U_q(sl_2) and non-Euclidean tetrahedra",
+    "title": "$6j$ symbols for $U_q(\\mathfrak{sl}_2)$ and non-Euclidean tetrahedra",
     "author": [
       {
         "family": "Taylor",
@@ -55951,6 +56429,29 @@
     "note": "Term-origin paper; e-print only (report no. HUTP-05-A043), no journal DOI."
   },
   {
+    "id": "vaisman1994",
+    "type": "book",
+    "title": "Lectures on the Geometry of Poisson Manifolds",
+    "author": [
+      {
+        "family": "Vaisman",
+        "given": "Izu"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1994
+        ]
+      ]
+    },
+    "publisher": "Birkhäuser",
+    "publisher-place": "Basel",
+    "collection-title": "Progress in Mathematics",
+    "collection-number": 118,
+    "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
+  },
+  {
     "id": "vaksman-korogodsky-1989",
     "type": "article-journal",
     "title": "An algebra of bounded functions on the quantum group of the motions of the plane, and q-analogues of Bessel functions",
@@ -56908,7 +57409,12 @@
       ]
     },
     "container-title": "Zeitschrift für Physik",
-    "note": "Cited from mass-theory/term6-binding-density.ts beside [bethe1936]; that block's authorNotes name the `five-parameter Bethe-Weizsacker SEMF`, which pins the pair. This is the liquid-drop mass-formula paper the framework's Term-6 binding density is compared against. Year 1935 from the key. UNVERIFIED: volume and page range, plus DOI — omitted rather than guessed. Registered by the dangling-citation drain, bean qou-ghy5."
+    "volume": "96",
+    "issue": "7",
+    "page": "431-458",
+    "DOI": "10.1007/BF01337700",
+    "URL": "https://doi.org/10.1007/BF01337700",
+    "note": "Cited from mass-theory/term6-binding-density.ts beside [bethe1936]; that block's authorNotes name the `five-parameter Bethe-Weizsacker SEMF`, which pins the pair. This is the liquid-drop mass-formula paper the framework's Term-6 binding density is compared against. Year 1935 from the key. UNVERIFIED: volume and page range, plus DOI — omitted rather than guessed. Registered by the dangling-citation drain, bean qou-ghy5. VERIFIED 2026-12-04: Z. Phys. 96(7), 431-458, July 1935, DOI 10.1007/BF01337700 (Springer article page). ACCESS: Springer subscription; no open copy. Bean qou-zghj."
   },
   {
     "id": "arxiv-1904.13129v1",
@@ -57853,7 +58359,7 @@
     "issue": "2",
     "page": "106-119",
     "DOI": "10.1103/PhysRev.51.106",
-    "note": "Wigner SU(4) supermultiplet symmetry — foundational for the spin-isospin structure used in the QOU mass theory."
+    "note": "Wigner SU(4) supermultiplet symmetry — foundational for the spin-isospin structure used in the QOU mass theory. ACCESS (checked 2026-12-04, bean qou-zghj): publisher subscription (APS); no open-access copy found; light ingest, citation only."
   },
   {
     "id": "wiles1995",

@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-atsd-t0",
   "dcterms:title": "T0: dim V=2 arithmetic crux — n.choose 2 = 1 -> n = 2 (Lambda^2 V cong 1 nondeg => dim 2), Lean sorry-free",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-07-25T20:32:48Z",
-  "dcterms:modified": "2026-11-29T10:24:53Z",
+  "dcterms:modified": "2026-12-04T15:30:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-atsd-t0--dim-two-from-lambda2-trivial.md"
   },
-  "dcterms:description": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-25 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Progress Note (2026-11-16)\n- Formalized T0 `dim V = 2` arithmetic crux (`chooseTwo n = n*(n-1)/2 = 1 <-> n = 2`) sorry-free in `QOU/Eightfold/T29FluxTubeLatticeAndColourDisc.lean` (`chooseTwo_eq_one_iff_eq_two`) + 50-dps probe `t29_flux_tube_lattice_and_colour_disc_probe.py` (PR `litlfred/qou#8168`, head `bca84d0884fa3fb226f06011fff4d42b6b78d003`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+  "dcterms:description": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-25 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Progress Note (2026-11-16)\n- Formalized T0 `dim V = 2` arithmetic crux (`chooseTwo n = n*(n-1)/2 = 1 <-> n = 2`) sorry-free in `QOU/Eightfold/T29FluxTubeLatticeAndColourDisc.lean` (`chooseTwo_eq_one_iff_eq_two`) + 50-dps probe `t29_flux_tube_lattice_and_colour_disc_probe.py` (PR `litlfred/qou#8168`, head `bca84d0884fa3fb226f06011fff4d42b6b78d003`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## 2026-12-04 — completed (S1, stability epic `qou-5vkl`)\nAlready on main at `673c10b84`: `QOU/Confinement/AtomicityFromSelfDuality.lean` `dim_two_of_choose_two_eq_one` (`n.choose 2 = 1 → n = 2`), and `QOU/Core/VolumeFormDegree.lean` `degree_two_forces_rank_two`. Both sorry-free. Gap map: `docs/audits/2026-12-04-eightfold-flavour-s1-gap-map.md` ([#11307](https://github.com/litlfred/qou/pull/11307), branch `claude/eightfold-flavour-su3-gmo-2026-12-04`)."
 }
 </script>
 <style>
@@ -1184,14 +1184,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-atsd-t0</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>T0: dim V=2 arithmetic crux — n.choose 2 = 1 -&gt; n = 2 (Lambda^2 V cong 1 nondeg =&gt; dim 2), Lean sorry-free</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-07-25T20:32:48Z">2026-07-25 20:32 UTC</time></span>
-      <span>Updated <time datetime="2026-11-29T10:24:53Z">2026-11-29 10:24 UTC</time></span>
+      <span>Updated <time datetime="2026-12-04T15:30:00Z">2026-12-04 15:30 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-atsd-t0--dim-two-from-lambda2-trivial.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-atsd-t0--dim-two-from-lambda2-trivial.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1201,12 +1201,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-atsd-t0</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-25T20:32:48Z">2026-07-25 20:32 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:53Z">2026-11-29 10:24 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-04T15:30:00Z">2026-12-04 15:30 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1228,6 +1228,8 @@ details.bb-more > .bb-log-list {
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+<h2>2026-12-04 — completed (S1, stability epic <a href="../qou-5vkl/"><code>qou-5vkl</code></a>)</h2>
+<p>Already on main at <a href="https://github.com/litlfred/qou/commit/673c10b84"><code>673c10b84</code></a>: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Confinement/AtomicityFromSelfDuality.lean"><code>QOU/Confinement/AtomicityFromSelfDuality.lean</code></a> <code>dim_two_of_choose_two_eq_one</code> (<code>n.choose 2 = 1 → n = 2</code>), and <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Core/VolumeFormDegree.lean"><code>QOU/Core/VolumeFormDegree.lean</code></a> <code>degree_two_forces_rank_two</code>. Both sorry-free. Gap map: <code>docs/audits/2026-12-04-eightfold-flavour-s1-gap-map.md</code> (<a href="https://github.com/litlfred/qou/pull/11307">#11307</a>, branch <code>claude/eightfold-flavour-su3-gmo-2026-12-04</code>).</p>
 
 
 </section>

@@ -124,6 +124,11 @@
       "dcterms:title": "EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)"
     },
     {
+      "@id": "../qou-nt00/",
+      "dcterms:identifier": "qou-nt00",
+      "dcterms:title": "Milestone: N-table to zero — strangle the named-choice register"
+    },
+    {
       "@id": "../qou-q1tk/",
       "dcterms:identifier": "qou-q1tk",
       "dcterms:title": "AGENTS.md's own re-measure-don't-quote figures drift: 3 instances measured in one session, 12 of 13 numbers stale"

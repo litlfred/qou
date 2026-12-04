@@ -70,8 +70,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-energy-scale-planck</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:energy-scale-planck">en/quantum-observable-universe/#rem:energy-scale-planck</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Energy scale <code class="language-math math-inline">E_0</code> and the Planck time.</strong> The energy scale <code class="language-math math-inline">E_0</code> is derived from CAL-1 (<code class="language-math math-inline">m_e</code>) and CAL-2 (<code class="language-math math-inline">q_0</code>) alone. It consumes no <code class="language-math math-inline">\beta</code>-decay calibration. It has a natural interpretation in terms of the <code class="language-math math-inline">q</code>-deformed Planck scale: it represents the energy of one Hecke reduction step. This is the physical cost of resolving a single <code class="language-math math-inline">\sigma_i^2 \to h\sigma_i + \mathbf{1}</code>.</p>
-<h2>Derived form</h2>
+<p><span class="fa-block-kind">Remark</span> <strong>Energy scale <code class="language-math math-inline">E_0</code> and the Planck time.</strong> The energy scale <code class="language-math math-inline">E_0 = m_e\,c_q^2\,\hbar_q</code> is a candidate scale built from CAL-1 (<code class="language-math math-inline">m_e</code>) and CAL-2 (<code class="language-math math-inline">q_0</code>) alone; it is not derived as the map from Hecke energy to MeV. It consumes no <code class="language-math math-inline">\beta</code>-decay calibration. Since the owner ruling of 2026-12-04 it is the backup of convention U-1 stated below, whose unit is the electron's class unit <code class="language-math math-inline">m_e/f = E_0/u</code>; every quantity scaled by either holds in that convention.</p>
+<h2>Candidate form</h2>
 <pre><code class="language-math math-display">  \boxed{
   E_0
   =
@@ -82,6 +82,25 @@ addEventListener("DOMContentLoaded", () => {
   \frac{m_e}{q(q-1)}
   }</code></pre>
 <p>At <code class="language-math math-inline">q_0 \approx 1.110</code>, <code class="language-math math-inline">E_0 \approx 4.186</code> MeV.</p>
+<p>This form is not derived from CAL-1/2/3. In a linear energy chart calibrated by CAL-1, the MeV unit is <code class="language-math math-inline">m_e/e_E</code>, where <code class="language-math math-inline">e_E</code> is the electron's categorical weight in the same pipeline; <code class="language-math math-inline">E_0</code> is that unit only if <code class="language-math math-inline">e_E(q) = q(q-1)</code>, which vanishes at <code class="language-math math-inline">q = 1</code>. No electron weight in the corpus vanishes there, so <code class="language-math math-inline">E_0</code> is not the unit of any existing pipeline (<code>QOU.Transcendental.Observations.E0ScaleChart</code>: <code>scale_ne_of_regular_electron</code>, <code>tauE_chart_ne_e0</code>, <code>massChart_ne_e0</code>).</p>
+<p><strong>Convention U-1 (owner ruling 2026-12-04).</strong> The mass identity (<a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass identity</a>) reads the electron on its braid class, the Hopf link. Its class mass splits into a rewrite part and a free part,</p>
+<pre><code class="language-math math-display">  \frac{[4]}{q^3} = \frac{q^4-1}{q^4} + \frac{(q^2+1)^2}{q^6},
+  \qquad
+  f(q) = \frac{q^2(q^2-1)}{q^4+1} = q(q-1)\,u(q),
+  \quad u(q) = \frac{q(q+1)}{q^4+1},</code></pre>
+<p>where <code class="language-math math-inline">f</code> is the rewrite share of the electron's mass, a link invariant that is even in <code class="language-math math-inline">q</code>, and <code class="language-math math-inline">u(1) = 1</code> (<code>QOU.Observations.E0BraidClassUnit</code>). U-1 takes the unit to be the scale whose rewrite share is <code class="language-math math-inline">m_e</code>, namely <code class="language-math math-inline">m_e/f</code>. The form <code class="language-math math-inline">E_0 = m_e/(q(q-1))</code> is its truncation <code class="language-math math-inline">u \to 1</code> and is kept as the documented backup. The truncation is also what breaks the symmetry <code class="language-math math-inline">q \mapsto -q</code> of the Hecke algebra: <code class="language-math math-inline">f</code> respects it and <code class="language-math math-inline">q(q-1)</code> does not (<code>QOU.Observations.E0ParityNoGo</code>). U-1 is a convention, chosen by structure; the electron's open word <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> is reduced, and the rewrite comes from closing it.</p>
+<h2>What the pole does</h2>
+<p>The scored <code class="language-math math-inline">\beta</code>-decay amplitude is the weak flavour split
+<code class="language-math math-inline">\varepsilon(q) = (q^2-1)\,P(q)/\bigl(q^4(q^2+1)^3\bigr)</code> with
+<code class="language-math math-inline">P = q^{12} - 3q^{10} + 3q^8 - 5q^6 + 3q^4 - 3q^2 + 1</code>, and <code class="language-math math-inline">\mathfrak{Q}_\beta = \lvert\varepsilon\rvert\,E_0</code>.
+Since <code class="language-math math-inline">P(1) = -3</code>, <code class="language-math math-inline">\varepsilon</code> vanishes to first order at <code class="language-math math-inline">q = 1</code>. The pole <code class="language-math math-inline">1/(q-1)</code> of <code class="language-math math-inline">E_0</code> cancels that zero:</p>
+<pre><code class="language-math math-display">  \frac{\varepsilon(q)}{q(q-1)} = \frac{(q+1)\,P(q)}{q^5(q^2+1)^3} \;\longrightarrow\; -\tfrac{3}{4} \quad (q \to 1).</code></pre>
+<p>So the factor <code class="language-math math-inline">q - 1</code> of <code class="language-math math-inline">e_E</code> is exactly what keeps <code class="language-math math-inline">\mathfrak{Q}_\beta</code> finite in the classical limit; under U-1 it is the zero of the rewrite share <code class="language-math math-inline">f</code>. Any unit <code class="language-math math-inline">m_e/\bigl((q-1)g(q)\bigr)</code> with <code class="language-math math-inline">g(1) \neq 0</code> does the same; U-1 has <code class="language-math math-inline">g = q\,u(q)</code>, and <code class="language-math math-inline">\mathfrak{Q}_\beta/m_e \to -\tfrac34</code> at both <code class="language-math math-inline">q = 1</code> and <code class="language-math math-inline">q = -1</code>.</p>
+<p>Two classical limits are recorded as readings, and which one is right is an open modelling choice:</p>
+<ol>
+<li><strong>Finite.</strong> With U-1 (or any <code class="language-math math-inline">g</code> with <code class="language-math math-inline">g(1) \neq 0</code>), <code class="language-math math-inline">\lvert\mathfrak{Q}_\beta\rvert \to \tfrac34\,m_e\,/\,g(1)</code>, which is <code class="language-math math-inline">\tfrac34\,m_e</code> for U-1 and for its backup <code class="language-math math-inline">E_0</code>.</li>
+<li><strong>Vanishing.</strong> With the free-electron unit <code class="language-math math-inline">m_e/\tau_e</code>, <code class="language-math math-inline">\mathfrak{Q}_\beta/m_e = (q-1)(q+1)P/\bigl(q^7(q^2+1)(q^4+1)\bigr) \to 0</code>.</li>
+</ol>
 <p><strong>Input-error propagation.</strong>
 The input errors are CAL-1 <code class="language-math math-inline">\sigma_{m_e}/m_e \approx 0.3</code> ppb and CAL-2 <code class="language-math math-inline">\sigma_{q_0}/q_0 \approx 1.22</code> ppb. The <code class="language-math math-inline">q_0</code> amplification factor is <code class="language-math math-inline">\partial \ln E_0 / \partial \ln q_0 = (1 - 2q_0)/(q_0 - 1) \approx -11.09</code> at <code class="language-math math-inline">q_0 = 1.110</code>.</p>
 <pre><code class="language-math math-display">  \sigma_{E_0} / E_0
@@ -90,16 +109,19 @@ The input errors are CAL-1 <code class="language-math math-inline">\sigma_{m_e}/
   \approx 13.5\,\mathrm{ppb}.</code></pre>
 <p>This yields <code class="language-math math-inline">\sigma_{E_0} \approx 5.7 \times 10^{-8}</code> MeV. This error is negligible at the keV scale of <code class="language-math math-inline">\beta</code>-decay observables.</p>
 <h2>Calibration-cross-check</h2>
-<p>A historical calibrated <code class="language-math math-inline">E_0</code> definition used CAL-3 (<code class="language-math math-inline">\mathfrak{Q}_\beta</code>) as input via <code class="language-math math-inline">E_0^{(\text{cal})} = \mathfrak{Q}_\beta^{\text{CODATA}} / \lvert\Delta(\mathrm{net})\rvert \approx 4.155</code> MeV. This form is no longer used in the prediction pipeline. It consumes CAL-3 as input rather than treating it as a prediction.</p>
-<p>The 0.74% gap between the derived <code class="language-math math-inline">E_0 \approx 4.186</code> MeV and the cross-check <code class="language-math math-inline">\approx 4.155</code> MeV stems from the brane-tower truncation residual at <code class="language-math math-inline">N=0</code>. By the structural bound, this residual is <code class="language-math math-inline">O(\hbar_q^2/(1 - \hbar_q^2)) \approx 1\%</code> at <code class="language-math math-inline">N=0</code>.</p>
-<h2>Physical meaning</h2>
+<p>A historical calibrated <code class="language-math math-inline">E_0</code> definition used the measured <code class="language-math math-inline">\mathfrak{Q}_\beta</code> as input via <code class="language-math math-inline">E_0^{(\text{cal})} = \mathfrak{Q}_\beta^{\text{CODATA}} / \lvert\Delta(\mathrm{net})\rvert \approx 4.155</code> MeV. This form is no longer used in the prediction pipeline, because it consumes the measured value rather than predicting it.</p>
+<p>The candidate <code class="language-math math-inline">E_0 \approx 4.186</code> MeV and the cross-check <code class="language-math math-inline">\approx 4.155</code> MeV differ by 0.74%. One reading attributes the gap to the brane-tower truncation residual at <code class="language-math math-inline">N=0</code>, which the structural bound puts at <code class="language-math math-inline">O(\hbar_q^2/(1 - \hbar_q^2)) \approx 1\%</code>; this reading is not a derivation of the gap.</p>
+<h2>A Planck-unit reading</h2>
 <pre><code class="language-math math-display">  m_e \cdot c_q^2 \cdot \hbar_q
   =
-  \frac{m_e \cdot c_q^2}{t_P}</code></pre>
-<p>This quantity is the electron's rest energy per Planck time. It serves as the natural energy quantum for a single interaction step in a universe where the lightest charged particle has mass <code class="language-math math-inline">m_e</code>, the speed of information is <code class="language-math math-inline">c_q = 1/(q-1)</code>, and one Planck time is <code class="language-math math-inline">t_P = 1/\hbar_q</code>.</p>
-<p>Each Hecke reduction step <code class="language-math math-inline">\sigma_i^2 \to h\sigma_i + \mathbf{1}</code> corresponds to one Planck tick of interaction. The physical energy cost of this step is <code class="language-math math-inline">E_0</code>.</p>
-<h2>Calibration by free neutron decay</h2>
-<p>The free neutron decay <code class="language-math math-inline">n \to p + e^- + \bar\nu_e</code> provides the simplest hadronic process exercising a single Hecke step. It involves one crossing change <code class="language-math math-inline">\mathfrak{d} \to \mathfrak{u}</code> inside one nucleon. The Q-value <code class="language-math math-inline">\mathfrak{Q}_\beta = 0.782</code> MeV is the energy released by this crossing change. Dividing by the dimensionless Hecke NF difference <code class="language-math math-inline">\lvert\Delta\mathrm{net}\rvert \approx 0.188</code> gives <code class="language-math math-inline">E_0 = \mathfrak{Q}_\beta / \lvert\Delta\mathrm{net}\rvert \approx 4.179</code> MeV.</p>
+  \frac{m_e \cdot c_q^2}{t_P},
+  \qquad
+  t_P = \frac{1}{\hbar_q} = \frac{q}{q-1}.</code></pre>
+<p>Read this way, <code class="language-math math-inline">E_0</code> is the electron's rest energy per information-theoretic Planck time. The reading is not dimensionally consistent: with <code class="language-math math-inline">c_q</code> a speed and <code class="language-math math-inline">\hbar_q</code> an action, <code class="language-math math-inline">m_e c_q^2 \hbar_q</code> has the dimension of energy times action, not energy, and <code class="language-math math-inline">1/\hbar_q</code> is not a time (<code>QOU.Transcendental.Observations.E0PlanckReading.e0_not_energy</code>, <code>inv_hbar_not_time</code>). The only energy linear in <code class="language-math math-inline">m_e</code> built from <code class="language-math math-inline">c_q</code>, <code class="language-math math-inline">\hbar_q</code> and <code class="language-math math-inline">G_q</code> is <code class="language-math math-inline">m_e c_q^2 \approx 42.25</code> MeV (<code>energy_monomial_unique</code>).</p>
+<p>The corpus also carries a second Planck time, <code class="language-math math-inline">t_P^2 = q(q-1)^2</code> from <code class="language-math math-inline">G_q = c_q^2/\hbar_q^2</code>; the two differ for <code class="language-math math-inline">1 &#x3C; q &#x3C; 3/2</code> (<code>planck_times_differ</code>), so "one Planck tick" does not name a single quantity.</p>
+<p>A further reading writes <code class="language-math math-inline">E_0/m_e = \sum_{k \geq 2} q^{-k}</code>, the <code class="language-math math-inline">q^{-1}</code> eigenvalue channel of <code class="language-math math-inline">\sigma^{-1}</code> summed over the powers that can be rewritten (<code>e0_resolvent</code>). It is a reading; it does not derive <code class="language-math math-inline">E_0</code>.</p>
+<h2>Historical calibration by free neutron decay</h2>
+<p>The free neutron decay <code class="language-math math-inline">n \to p + e^- + \bar\nu_e</code> involves one crossing change <code class="language-math math-inline">\mathfrak{d} \to \mathfrak{u}</code> inside one nucleon. Dividing the measured Q-value <code class="language-math math-inline">\mathfrak{Q}_\beta = 0.782</code> MeV by the dimensionless Hecke NF difference <code class="language-math math-inline">\lvert\Delta\mathrm{net}\rvert \approx 0.188</code> gives <code class="language-math math-inline">E_0 = \mathfrak{Q}_\beta / \lvert\Delta\mathrm{net}\rvert \approx 4.179</code> MeV. This uses a measured value and is kept as a record, not as a calibration.</p>
 <h2>Calibration inputs in Planck units</h2>
 <p>Using the three <code class="language-math math-inline">q</code>-constants <code class="language-math math-inline">c_q, \hbar_q, t_P</code>, the categorical three-calibration inputs become:</p>
 <table>
@@ -116,23 +138,23 @@ The input errors are CAL-1 <code class="language-math math-inline">\sigma_{m_e}/
 <td><code class="language-math math-inline">m_e</code></td>
 <td align="center"><code class="language-math math-inline">H^0</code></td>
 <td>The mass unit</td>
-<td><code class="language-math math-inline">E_0/(c_q^2 \hbar_q)</code> (the size)</td>
+<td><code class="language-math math-inline">E_0/(c_q^2 \hbar_q)</code> (the size, in convention U-1)</td>
 </tr>
 <tr>
-<td><code class="language-math math-inline">m_\mu/m_e</code></td>
+<td><code class="language-math math-inline">m_\mu/m_e</code> (proxy for <code class="language-math math-inline">\mathfrak{D}_\beta</code>)</td>
 <td align="center"><code class="language-math math-inline">H^1</code></td>
 <td><code class="language-math math-inline">q_0</code></td>
 <td>The shape (dimensionless)</td>
 </tr>
 <tr>
-<td><code class="language-math math-inline">\mathfrak{Q}_\beta(n)</code></td>
+<td><code class="language-math math-inline">\mathfrak{D}_\pi</code> (proxy <code class="language-math math-inline">m_\pi</code>)</td>
 <td align="center"><code class="language-math math-inline">H^2</code></td>
-<td>The <code class="language-math math-inline">\beta</code>-decay scale</td>
-<td><code class="language-math math-inline">E_0</code> in MeV</td>
+<td>The orthogonal meson scale (CAL-3)</td>
+<td>A ratio; fixes no unit</td>
 </tr>
 </tbody>
 </table>
-<p>Once <code class="language-math math-inline">q_0</code> is fixed, <code class="language-math math-inline">c_q</code>, <code class="language-math math-inline">\hbar_q</code>, <code class="language-math math-inline">t_P</code>, and <code class="language-math math-inline">G_q</code> are determined. The mass scale <code class="language-math math-inline">E_0</code> sets the correspondence between the <code class="language-math math-inline">q</code>-Planck system and SI units. The <code class="language-math math-inline">1\%</code> residual between <code class="language-math math-inline">E_0</code> and <code class="language-math math-inline">m_e c_q^2 \hbar_q</code> represents the brane tower contribution.</p>
+<p>Once <code class="language-math math-inline">q_0</code> is fixed, <code class="language-math math-inline">c_q</code>, <code class="language-math math-inline">\hbar_q</code>, <code class="language-math math-inline">t_P</code>, and <code class="language-math math-inline">G_q</code> are determined. A candidate scale such as <code class="language-math math-inline">E_0</code> would set the correspondence between the <code class="language-math math-inline">q</code>-Planck system and SI units; which scale does so is not fixed by CAL-1/2/3, and convention U-1 selects <code class="language-math math-inline">E_0</code>. Reading the <code class="language-math math-inline">1\%</code> residual between <code class="language-math math-inline">E_0</code> and <code class="language-math math-inline">m_e c_q^2 \hbar_q</code> as the brane-tower contribution is an interpretation, not a derivation.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

@@ -244,29 +244,25 @@
 <section id="entry-row" class="wrap" hidden></section>
 <section class="lib-view" id="lib-view">
 <details>
-<summary>View <strong>0104104v3.pdf</strong> <span class="note">open-access PDF, 2 copies elsewhere, not held on this site</span></summary>
-<figure class="pdf-viewer pdf-mirrors" data-fa-pdf-viewer style="margin:1rem 0">
-<p class="pdf-status" role="status" aria-live="polite" style="font-size:.9em;margin:.2rem 0">2 copies, tried in order when this panel opens.</p>
-<iframe title="0104104v3.pdf (PDF viewer)" data-mirrors="[{&quot;src&quot;:&quot;https://arxiv.org/pdf/math/0104104v3&quot;,&quot;label&quot;:&quot;arXiv&quot;},{&quot;src&quot;:&quot;https://export.arxiv.org/pdf/math/0104104v3&quot;,&quot;label&quot;:&quot;export.arxiv.org (arXiv's mirror)&quot;}]" data-hash=""
+<summary>View <strong>0104104v3.pdf</strong> <span class="note">source PDF</span></summary>
+<figure class="pdf-viewer" data-fa-pdf-viewer style="margin:1rem 0">
+<iframe title="0104104v3.pdf (PDF viewer)" data-src="https://raw.githubusercontent.com/litlfred/qou/main/library/arxiv-math-0104104v3/0104104v3.pdf" data-hash=""
   style="width:100%;height:80vh;border:1px solid #ccc" loading="lazy"
   allow="fullscreen" src="about:blank"></iframe>
-<figcaption style="font-size:.9em">Search, page jump, print and download are in the viewer's toolbar. The copies: <a href="https://arxiv.org/pdf/math/0104104v3" target="_blank" rel="noopener">arXiv</a> &middot; <a href="https://export.arxiv.org/pdf/math/0104104v3" target="_blank" rel="noopener">export.arxiv.org (arXiv's mirror)</a></figcaption>
+<figcaption style="font-size:.9em">Search, page jump, print and download are in the viewer's toolbar.
+  <a href="https://raw.githubusercontent.com/litlfred/qou/main/library/arxiv-math-0104104v3/0104104v3.pdf" target="_blank" rel="noopener">Open the PDF on its own</a>
+  &middot; <a href="https://raw.githubusercontent.com/litlfred/qou/main/library/arxiv-math-0104104v3/0104104v3.pdf" download>Download</a></figcaption>
 <script>(function(){
-var fig=document.currentScript.parentNode,f=fig.querySelector("iframe[data-mirrors]"),st=fig.querySelector(".pdf-status");
-if(!f||!st)return;
+var f=document.currentScript.parentNode.querySelector("iframe[data-src]");
+if(!f)return;
 var v="../../../../../assets/vendor/pdfjs/web/viewer.html";
-var ms=[];try{ms=JSON.parse(f.getAttribute("data-mirrors"))||[];}catch(e){}
 var lm=Date.parse(document.lastModified);
-function open(src){f.src=v+"?src="+encodeURIComponent(src)+"&v="+"d9bac61a04"+"."+(lm>0?lm.toString(36):"0")+f.getAttribute("data-hash");}
-function say(t){st.textContent=t;}
-function probe(src){return fetch(src,{headers:{Range:"bytes=0-4"},cache:"no-cache"}).then(function(r){if(!r.ok&&r.status!==206)throw new Error("HTTP "+r.status);return r.arrayBuffer();}).then(function(b){var h=String.fromCharCode.apply(null,new Uint8Array(b).slice(0,5));if(h!=="%PDF-")throw new Error("not a PDF");});}
-function tryAt(i,failed){
-if(i>=ms.length){st.innerHTML="";st.appendChild(document.createTextNode("None of the "+ms.length+" copies could be opened here:"));var ul=document.createElement("ul");failed.forEach(function(x){var li=document.createElement("li"),a=document.createElement("a");a.href=x.m.src;a.target="_blank";a.rel="noopener";a.textContent=x.m.label;li.appendChild(a);li.appendChild(document.createTextNode(": "+x.why));ul.appendChild(li);});st.appendChild(ul);f.hidden=true;return;}
-var m=ms[i];say("Loading from "+m.label+" ("+(i+1)+" of "+ms.length+")"+(failed.length?"; "+failed.map(function(x){return x.m.label+" failed ("+x.why+")";}).join("; "):"")+"…");
-probe(m.src).then(function(){say("Showing the copy from "+m.label+" ("+(i+1)+" of "+ms.length+")."+(failed.length?" Passed over: "+failed.map(function(x){return x.m.label+" ("+x.why+")";}).join("; ")+".":""));open(m.src);},function(e){failed.push({m:m,why:String(e&&e.message||e).indexOf("Failed to fetch")>=0?"could not be read from this page (offline, or no cross-origin access)":String(e&&e.message||e)});tryAt(i+1,failed);});}
+var url=v+"?src="+encodeURIComponent(f.getAttribute("data-src"))+"&v="+"d9bac61a04"+"."+(lm>0?lm.toString(36):"0")+f.getAttribute("data-hash");
 var d=f.closest?f.closest("details"):null;
-if(d&&!d.open){d.addEventListener("toggle",function h(){if(d.open){d.removeEventListener("toggle",h);tryAt(0,[]);}});return;}
-tryAt(0,[]);
+if(d&&!d.open){d.addEventListener("toggle",function h(){if(d.open){d.removeEventListener("toggle",h);f.src=url;}});return;}
+if(!("IntersectionObserver" in window)){f.src=url;return;}
+var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();f.src=url;}},{rootMargin:"200px"});
+io.observe(f);
 })();</script>
 </figure>
 </details>
@@ -302,6 +298,8 @@ tryAt(0,[]);
 <p class="note">The published files this page is a rendering of.</p>
 <ul>
 <li><a href="../../../../../assets/library/jsonld/qou/source/arxiv-math-0104104v3.jsonld">manifest.jsonld</a> <span class="note">the entry&#39;s JSON-LD</span></li>
+<li><a href="../../../../../assets/vendor/pdfjs/web/viewer.html?src=https%3A%2F%2Fraw.githubusercontent.com%2Flitlfred%2Fqou%2Fmain%2Flibrary%2Farxiv-math-0104104v3%2F0104104v3.pdf">0104104v3.pdf</a> <span class="note">source PDF, in the PDF viewer (litlfred/qou)</span></li>
+<li><a href="https://raw.githubusercontent.com/litlfred/qou/main/library/arxiv-math-0104104v3/0104104v3.pdf">0104104v3.pdf (raw)</a> <span class="note">source PDF, the file itself</span></li>
 <li><a href="https://github.com/litlfred/qou/blob/main/library/arxiv-math-0104104v3/structure.json">structure.json</a> <span class="note">ingestion structure (JSON), on GitHub</span></li>
 <li><a href="https://github.com/litlfred/qou/tree/main/library/arxiv-math-0104104v3/sections">sections/</a> <span class="note">section nodes (JSON-LD) and their text, on GitHub</span></li>
 <li><a href="https://github.com/litlfred/qou/tree/main/library/arxiv-math-0104104v3/blocks">blocks/</a> <span class="note">block nodes (JSON-LD), on GitHub</span></li>

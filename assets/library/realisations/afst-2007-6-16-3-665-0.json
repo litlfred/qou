@@ -16,12 +16,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/VanDerPutReversatPureModules.lean",
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/VanDerPutReversatPureModules.lean",
       "line": 377
      },
      "package": "qou",
-     "module": "MathlibExt.VanDerPutReversatPureModules",
-     "href": "en/lean/qou/#/m/MathlibExt.VanDerPutReversatPureModules/VanDerPutReversat.Prop1_3_part2",
+     "module": "QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules/VanDerPutReversat.Prop1_3_part2",
      "description": {
       "layer": "L2",
       "text": "**Prop. 1.3 (2)** (named hypothesis): for `0 < |q| < 1`, `gcd(t, n) = 1`, `pⁿ = q` and\n`c ≠ 0`, the module `E = Res(E(c z^{t/n}))` is irreducible, of dimension `n` (proved separately\nas `finrank_resE`) and slope `t/n`, and every `K̂`-linear endomorphism of `E` commuting with `Φ`\nis multiplication by a scalar in `ℂ`."
@@ -35,12 +35,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/VanDerPutReversatPureModules.lean",
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/VanDerPutReversatPureModules.lean",
       "line": 391
      },
      "package": "qou",
-     "module": "MathlibExt.VanDerPutReversatPureModules",
-     "href": "en/lean/qou/#/m/MathlibExt.VanDerPutReversatPureModules/VanDerPutReversat.Prop1_3_part3",
+     "module": "QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules/VanDerPutReversat.Prop1_3_part3",
      "description": {
       "layer": "L2",
       "text": "**Prop. 1.3 (3)** (named hypothesis): fix `0 < |q| < 1` and `n`-th roots `p n` of `q`\n(the source's `e^{2πiτ/n}`).  Every irreducible difference module `M` over `K̂` is isomorphic to\n`Res(E(c z^{t/n}))` for some `t`, `n ≥ 1`, `c` with `gcd(t, n) = 1` and `|q| < |cⁿ| ≤ 1`, and\n`(t, n, cⁿ)` is unique."

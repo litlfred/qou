@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 87226,
+ "pages": 87385,
  "unresolved": [
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -2297,6 +2297,10 @@
   {
    "page": "fr/speculative-open-problems/index.html",
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
+  },
+  {
+   "page": "index.html",
+   "href": "en/lean/fothleitner2003/"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",

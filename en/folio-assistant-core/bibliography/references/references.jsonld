@@ -2586,7 +2586,10 @@
         "Bacher, R. F."
       ],
       "dcterms:issued": "1936",
-      "dcterms:isPartOf": "Reviews of Modern Physics"
+      "dcterms:isPartOf": "Reviews of Modern Physics",
+      "bibo:volume": "8",
+      "bibo:pages": "82",
+      "bibo:doi": "10.1103/RevModPhys.8.82"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bettin-drappeau2019",
@@ -3662,6 +3665,25 @@
       "dcterms:issued": "1999",
       "dcterms:isPartOf": "Journal of Algebra",
       "dcterms:identifier": "https://arxiv.org/abs/math/9805116"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bohr-mottelson-pines1958",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Possible Analogy between the Excitation Spectra of Nuclei and Those of the Superconducting Metallic State",
+      "dcterms:creator": [
+        "Bohr, A.",
+        "Mottelson, B. R.",
+        "Pines, D."
+      ],
+      "dcterms:issued": "1958",
+      "dcterms:isPartOf": "Physical Review",
+      "bibo:volume": "110",
+      "bibo:issue": "4",
+      "bibo:pages": "936",
+      "bibo:doi": "10.1103/PhysRev.110.936"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bokut2001",
@@ -6121,6 +6143,19 @@
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevC.35.1883"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/cook2011",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "The Inherent Geometry of the Nuclear Hamiltonian",
+      "dcterms:creator": [
+        "Cook, Norman D."
+      ],
+      "dcterms:issued": "2011",
+      "dcterms:identifier": "https://arxiv.org/abs/1101.4251"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/cook1971",
       "@type": [
         "fabio:Work",
@@ -6634,6 +6669,23 @@
       "bibo:doi": "10.4171/RMI/1408"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/azcarraga-perelomov-perezbueno1996",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The Schouten–Nijenhuis bracket, cohomology and generalized Poisson structures",
+      "dcterms:creator": [
+        "de Azcárraga, J. A.",
+        "Perelomov, A. M.",
+        "Pérez Bueno, J. C."
+      ],
+      "dcterms:issued": "1996",
+      "dcterms:isPartOf": "Journal of Physics A: Mathematical and General",
+      "bibo:volume": "29",
+      "bibo:pages": "7993-8009"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/debroglie1925",
       "@type": [
         "fabio:Work",
@@ -7073,6 +7125,22 @@
       "bibo:pages": "189-192",
       "bibo:doi": "10.1002/anie.198901891",
       "dcterms:identifier": "https://doi.org/10.1002/anie.198901891"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/dieudonne1943",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Les déterminants sur un corps non commutatif",
+      "dcterms:creator": [
+        "Dieudonné, Jean"
+      ],
+      "dcterms:issued": "1943",
+      "dcterms:isPartOf": "Bulletin de la Société Mathématique de France",
+      "bibo:volume": "71",
+      "bibo:pages": "27-45",
+      "dcterms:language": "fr"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/dieudonne1973",
@@ -7602,6 +7670,34 @@
       "bibo:doi": "10.1007/0-8176-4483-0",
       "bibo:isbn": "978-0-8176-4388-1",
       "dcterms:identifier": "https://doi.org/10.1007/0-8176-4483-0"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/draxl1983",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Skew Fields",
+      "dcterms:creator": [
+        "Draxl, P. K."
+      ],
+      "dcterms:issued": "1983",
+      "dcterms:publisher": "Cambridge University Press"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/drinfeld1983",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Hamiltonian structures on Lie groups, Lie bialgebras and the geometric meaning of the classical Yang–Baxter equations",
+      "dcterms:creator": [
+        "Drinfeld, V. G."
+      ],
+      "dcterms:issued": "1983",
+      "dcterms:isPartOf": "Soviet Mathematics Doklady",
+      "bibo:volume": "27",
+      "bibo:pages": "68-71"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/drinfeld1985",
@@ -8463,6 +8559,22 @@
       ]
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/evens-lu1999",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Poisson harmonic forms, Kostant harmonic forms, and the S^1-equivariant cohomology of K/T",
+      "dcterms:creator": [
+        "Evens, Sam",
+        "Lu, Jiang-Hua"
+      ],
+      "dcterms:issued": "1999",
+      "dcterms:isPartOf": "Advances in Mathematics",
+      "bibo:volume": "142",
+      "bibo:pages": "171-220"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/evseev-paget-wildon2012",
       "@type": [
         "fabio:Work",
@@ -9166,6 +9278,19 @@
         "Fischer, Ilse"
       ],
       "bibo:doi": "10.1016/j.jcta.2018.04.008"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/flag2024",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "FLAG Review 2024",
+      "dcterms:creator": [
+        "FLAG Working Group"
+      ],
+      "dcterms:issued": "2024",
+      "dcterms:identifier": "https://arxiv.org/abs/2411.04268"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/flapan2000",
@@ -13309,6 +13434,24 @@
       "dcterms:identifier": "https://gallica.bnf.fr/ark:/12148/bpt6k94887w"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/ibanez-deleon-marrero-padron1998",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Nambu–Jacobi and generalized Jacobi manifolds",
+      "dcterms:creator": [
+        "Ibáñez, R.",
+        "de León, M.",
+        "Marrero, J. C.",
+        "Padrón, E."
+      ],
+      "dcterms:issued": "1998",
+      "dcterms:isPartOf": "Journal of Physics A: Mathematical and General",
+      "bibo:volume": "31",
+      "bibo:pages": "1267-1286"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/ihara-kaneko-zagier2006",
       "@type": [
         "fabio:Work",
@@ -15585,6 +15728,34 @@
       "dcterms:identifier": "https://doi.org/10.1142/S0217732390002663"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/koide2005challenge",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Challenge to the mystery of the charged lepton mass formula",
+      "dcterms:creator": [
+        "Koide, Yoshio"
+      ],
+      "dcterms:issued": "2005",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0506247"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/koide2018flasy",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "What physics does the charged lepton mass relation tell us?",
+      "dcterms:creator": [
+        "Koide, Yoshio"
+      ],
+      "dcterms:issued": "2018",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1809.00425"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kolb2014",
       "@type": [
         "fabio:Work",
@@ -15839,6 +16010,21 @@
       "dcterms:issued": "2022",
       "dcterms:isPartOf": "Journal für die reine und angewandte Mathematik (Crelle's Journal)",
       "dcterms:identifier": "https://arxiv.org/abs/2108.04184"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kostant1963",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Lie algebra cohomology and generalized Schubert cells",
+      "dcterms:creator": [
+        "Kostant, Bertram"
+      ],
+      "dcterms:issued": "1963",
+      "dcterms:isPartOf": "Annals of Mathematics",
+      "bibo:volume": "77",
+      "bibo:pages": "72-144"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/koutschan2013",
@@ -17371,6 +17557,37 @@
       "bibo:pages": "501-526"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/lu-ratiu1991",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the nonlinear convexity theorem of Kostant",
+      "dcterms:creator": [
+        "Lu, Jiang-Hua",
+        "Ratiu, Tudor"
+      ],
+      "dcterms:issued": "1991",
+      "dcterms:isPartOf": "Journal of the American Mathematical Society",
+      "bibo:volume": "4",
+      "bibo:pages": "349-363"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lu1999",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Coordinates on Schubert cells, Kostant's harmonic forms, and the Bruhat Poisson structure on G/B",
+      "dcterms:creator": [
+        "Lu, Jiang-Hua"
+      ],
+      "dcterms:issued": "1999",
+      "dcterms:isPartOf": "Transformation Groups",
+      "bibo:volume": "4",
+      "bibo:pages": "355-374"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/lu-1999-canonical-bundles",
       "@type": [
         "fabio:Work",
@@ -18030,6 +18247,21 @@
       "bibo:pages": "537-556",
       "bibo:doi": "10.2140/agt.2003.3.537",
       "dcterms:identifier": "https://doi.org/10.2140/agt.2003.3.537"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/massey1962",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Non-existence of almost-complex structures on quaternionic projective spaces",
+      "dcterms:creator": [
+        "Massey, W. S."
+      ],
+      "dcterms:issued": "1962",
+      "dcterms:isPartOf": "Pacific Journal of Mathematics",
+      "bibo:volume": "12",
+      "bibo:pages": "1379-1384"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/massuyeau2004",
@@ -22711,6 +22943,21 @@
       "dcterms:identifier": "https://doi.org/10.1016/j.entcs.2006.12.018"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/semenov-tian-shansky1985",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Dressing transformations and Poisson group actions",
+      "dcterms:creator": [
+        "Semenov-Tian-Shansky, M. A."
+      ],
+      "dcterms:issued": "1985",
+      "dcterms:isPartOf": "Publications of the Research Institute for Mathematical Sciences, Kyoto University",
+      "bibo:volume": "21",
+      "bibo:pages": "1237-1260"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/senjanovic2011",
       "@type": [
         "fabio:Work",
@@ -23081,6 +23328,21 @@
       "dcterms:identifier": "https://doi.org/10.1007/s00440-005-0483-y"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/soibelman1991",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The algebra of functions on a compact quantum group and its representations",
+      "dcterms:creator": [
+        "Soibelman, Ya. S."
+      ],
+      "dcterms:issued": "1991",
+      "dcterms:isPartOf": "Leningrad Mathematical Journal",
+      "bibo:volume": "2",
+      "bibo:pages": "161-178"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/sokal1980",
       "@type": [
         "fabio:Work",
@@ -23307,6 +23569,21 @@
       "dcterms:identifier": "https://arxiv.org/abs/1010.4527"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/strutinsky1967",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Shell effects in nuclear masses and deformation energies",
+      "dcterms:creator": [
+        "Strutinsky, V. M."
+      ],
+      "dcterms:issued": "1967",
+      "dcterms:isPartOf": "Nuclear Physics A",
+      "bibo:volume": "95",
+      "bibo:pages": "420-442"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/sturmfels-thomas1997",
       "@type": [
         "fabio:Work",
@@ -23348,6 +23625,20 @@
       "bibo:pages": "6785",
       "bibo:doi": "10.1038/s41467-021-26171-5",
       "dcterms:identifier": "https://doi.org/10.1038/s41467-021-26171-5"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/sumino2009family",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Family gauge symmetry as an origin of Koide's mass formula and charged lepton spectrum",
+      "dcterms:creator": [
+        "Sumino, Yukinari"
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:isPartOf": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/0903.3640"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/sunada1985",
@@ -23609,6 +23900,21 @@
       "bibo:doi": "10.1007/BFb0065832"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/takhtajan1994",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On foundation of the generalized Nambu mechanics",
+      "dcterms:creator": [
+        "Takhtajan, Leon"
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:isPartOf": "Communications in Mathematical Physics",
+      "bibo:volume": "160",
+      "bibo:pages": "295-315"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/tanabashi-1993",
       "@type": [
         "fabio:Work",
@@ -23761,7 +24067,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "6j symbols for U_q(sl_2) and non-Euclidean tetrahedra",
+      "dcterms:title": "$6j$ symbols for $U_q(\\mathfrak{sl}_2)$ and non-Euclidean tetrahedra",
       "dcterms:creator": [
         "Taylor, Yuka U.",
         "Woodward, Christopher T."
@@ -24475,6 +24781,19 @@
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/0509212"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/vaisman1994",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Lectures on the Geometry of Poisson Manifolds",
+      "dcterms:creator": [
+        "Vaisman, Izu"
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:publisher": "Birkhäuser"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/vaksman-korogodsky-1989",
       "@type": [
         "fabio:Work",
@@ -24948,7 +25267,12 @@
         "von Weizsäcker, C. F."
       ],
       "dcterms:issued": "1935",
-      "dcterms:isPartOf": "Zeitschrift für Physik"
+      "dcterms:isPartOf": "Zeitschrift für Physik",
+      "bibo:volume": "96",
+      "bibo:issue": "7",
+      "bibo:pages": "431-458",
+      "bibo:doi": "10.1007/BF01337700",
+      "dcterms:identifier": "https://doi.org/10.1007/BF01337700"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/vorderobermeier2020",

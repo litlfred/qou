@@ -29663,7 +29663,7 @@
       "pageEnd": 13,
       "words": 4770,
       "chars": 26124,
-      "bytes": 126281,
+      "bytes": 304240,
       "upload": "absent",
       "uploadInstance": "",
       "avatar": {
@@ -29684,7 +29684,8 @@
         "unreadable": 0,
         "empty": 0
       },
-      "view": "/en/cat-harness/library/qou/arxiv-math-0104104v3/"
+      "view": "/en/cat-harness/library/qou/arxiv-math-0104104v3/",
+      "viewable": "pdf"
     },
     {
       "id": "arxiv-math-0104249v1",
@@ -44767,7 +44768,7 @@
       "kind": "file",
       "instance": "qou",
       "path": "uploads/PDFS-IN-QOU-PRIVATE.md",
-      "bytes": 2157,
+      "bytes": 2282,
       "ext": "md",
       "ingestedBy": "",
       "docId": "",

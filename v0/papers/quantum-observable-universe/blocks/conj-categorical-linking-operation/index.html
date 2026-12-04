@@ -90,11 +90,11 @@ addEventListener("DOMContentLoaded", () => {
 <ol>
 <li><strong>Linearity (proved):</strong> <code class="language-math math-inline">\mathrm{Lk}_R^{(k)}</code> is <code class="language-math math-inline">R</code>-bilinear.</li>
 <li><strong>Reduction at <code class="language-math math-inline">k = 0</code> (proved):</strong> <code class="language-math math-inline">\mathrm{Lk}_R^{(0)}(a, b) = \tau_R(b) \cdot a^*</code>, recovering the rank-1 dual endomorphism.</li>
-<li><strong>Multiplicativity (proved):</strong> Additional linkings map to pre-composition with <code class="language-math math-inline">c_{A, A}</code>.</li>
+<li><strong>Multiplicativity (pre-trace half proved; post-trace half conditional):</strong> Before the trace, additional linkings map to pre-composition with <code class="language-math math-inline">c_{A, A}</code>. After the trace the same rule fails in general: a rigid monoidal example over <code class="language-math math-inline">\mathbb{Q} \times \mathbb{Q}</code> violates it, so it is a condition on the trace, not a consequence.</li>
 <li><strong>Trace-cut symmetry (conditional):</strong> Cutting the left component produces the <code class="language-math math-inline">\iota</code>-conjugate operation <code class="language-math math-inline">\mathrm{Lk}_R^{(-k)}(b, a)</code>.</li>
 <li><strong>Bar-involution compatibility (conditional):</strong> <code class="language-math math-inline">\iota(\mathrm{Lk}_R^{(k)}(a, b)) = \mathrm{Lk}_R^{(-k)}(\iota(a), \iota(b))</code>.</li>
 </ol>
-<p>Properties 1-3 hold generically in rigid monoidal categories. Properties 4-5 require specific ribbon trace structures.</p>
+<p>Properties 1, 2 and the pre-trace half of 3 hold in every rigid monoidal category. The post-trace half of 3 and properties 4-5 require specific ribbon trace structures.</p>
 <h3>Significance for electroweak symmetry breaking</h3>
 <p>The Higgs mechanism lifts a gauge boson from <code class="language-math math-inline">\mathrm{Hom}_R(\mathbf{1}, A)</code> (unbroken 1-component knot) to <code class="language-math math-inline">\mathrm{End}_R(A)</code> (broken 2-component link). The linking operation <code class="language-math math-inline">\mathrm{Lk}_R^{(1)}</code> realizes this lift categorically. The post-EWSB boson mass is the resulting Markov trace evaluated on the broken endomorphism.</p>
 </div>

@@ -34,7 +34,7 @@
     "clausen-function",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.MassTheory.SingleVolumeIrrationality",
+  "leanRef": "qou:QOU.Transcendental.Volumes.QOUVolumesIrrational",
   "text": "single-volume-irrationality.md",
   "provenance": "authored"
 }
@@ -77,7 +77,7 @@ addEventListener("DOMContentLoaded", () => {
   \qquad
   \mathrm{Vol}(\mathcal{B}_3) \notin \mathbb{Q}.</code></pre>
 <p><em>Remark.</em> This conjecture remains open. No hyperbolic 3-manifold volume has ever been proven irrational. The figure-eight volume <code class="language-math math-inline">2\,\mathrm{Cl}_2(\pi/3)</code> evaluates the Clausen function at a rational multiple of <code class="language-math math-inline">\pi</code>. Its irrationality reduces to the irrationality of <code class="language-math math-inline">\mathrm{Cl}_2(\pi/3) = \sum_{k=1}^{\infty} \sin(k\pi/3)/k^2</code>. This represents a Dirichlet <code class="language-math math-inline">L</code>-value at <code class="language-math math-inline">s = 2</code> for the character <code class="language-math math-inline">\chi_{-3}</code>. This evaluation remains unknown.</p>
-<p>Ap'ery (1978) proved <code class="language-math math-inline">\zeta(3) \notin \mathbb{Q}</code>. The constant <code class="language-math math-inline">\zeta(3)</code> equals one-quarter the hyperbolic volume of the regular ideal tetrahedron. Knot complement volumes sum Bloch--Wigner dilogarithm values <code class="language-math math-inline">D(z_i)</code> at algebraic arguments. The arithmetic of these sums lies beyond current methods.</p>
+<p>Ap'ery (1978) proved <code class="language-math math-inline">\zeta(3) \notin \mathbb{Q}</code>, but <code class="language-math math-inline">\zeta(3)</code> is not a hyperbolic volume of this kind: the regular ideal tetrahedron has volume <code class="language-math math-inline">\mathrm{Cl}_2(\pi/3) = 1.01494\ldots</code> (half the figure-eight volume), while <code class="language-math math-inline">4\zeta(3) = 4.808\ldots</code>. The Borromean volume is <code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3) = 8G</code> with <code class="language-math math-inline">G</code> Catalan's constant, so its irrationality is the open irrationality of <code class="language-math math-inline">G</code>. Knot complement volumes sum Bloch--Wigner dilogarithm values <code class="language-math math-inline">D(z_i)</code> at algebraic arguments. The arithmetic of these sums lies beyond current methods.</p>
 <p>Irrationality forms the weakest link in the transcendence chain:</p>
 <pre><code class="language-math math-display">  \text{irrationality}
   \;\Longleftarrow\;
@@ -85,6 +85,7 @@ addEventListener("DOMContentLoaded", () => {
   \;\Longleftarrow\;
   \text{algebraic independence.}</code></pre>
 <p>Proving any of these statements for the QOU volumes demands a breakthrough in transcendental number theory.</p>
+<p><strong>Lean statement.</strong> With Catalan's constant defined as the series <code class="language-math math-inline">G = \sum_{n\ge0}(-1)^n/(2n+1)^2</code> and <code class="language-math math-inline">\mathrm{Cl}_2(\pi/3) = \sum_{k\ge1}\sin(k\pi/3)/k^2</code> (both series are proved summable), <code>QOU.Transcendental.Volumes.BorromeanVolumeIrrational</code> says that <code class="language-math math-inline">8G</code> is irrational and <code>FigureEightVolumeIrrational</code> says that <code class="language-math math-inline">2\,\mathrm{Cl}_2(\pi/3)</code> is irrational. The first is proved equivalent to the irrationality of <code class="language-math math-inline">G</code> (<code>borromeanVolumeIrrational_iff</code>). The identities <code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3) = 8G</code> and <code class="language-math math-inline">\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)</code> are Thurston's and Milnor's computations, cited, not proved in Lean. The <code class="language-math math-inline">5_2</code> volume is defined as <code>volFiveTwoBloch</code> <code class="language-math math-inline">= 3\sum D(z)</code>, the sum of the Bloch–Wigner dilogarithm over the roots <code class="language-math math-inline">z</code> of <code class="language-math math-inline">z^3 - z^2 + 1</code> with <code class="language-math math-inline">\operatorname{Im} z > 0</code>; there is exactly one, <code class="language-math math-inline">z \approx 0.87744 + 0.74486\,i</code>, and <code class="language-math math-inline">3D(z) = 2.82812\ldots = \mathrm{Vol}(5_2)</code> (three ideal tetrahedra of shape <code class="language-math math-inline">z</code>). <code>FiveTwoVolumeIrrational</code> says this number is irrational, and <code>QOUVolumesIrrational</code> is the conjunction of the three statements. The one-root count and <code class="language-math math-inline">\mathrm{Vol}(5_2) = 3D(z)</code> are cited, not proved in Lean.</p>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
 
@@ -97,7 +98,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Irrationality of a single hyperbolic knot volume</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-hyperbolic-volume-transcendence</dd>
 <dt>tags</dt><dd><ul><li>tier:famous</li><li>irrationality</li><li>hyperbolic-volume</li><li>bloch-wigner</li><li>clausen-function</li><li>open-problem</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.MassTheory.SingleVolumeIrrationality</dd>
+<dt>leanRef</dt><dd>qou:QOU.Transcendental.Volumes.QOUVolumesIrrational</dd>
 <dt>text</dt><dd>single-volume-irrationality.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
