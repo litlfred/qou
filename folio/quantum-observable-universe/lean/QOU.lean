@@ -540,6 +540,7 @@ import QOU.Transcendental.MassTheory.Fig8FailureRestatements
 import QOU.Transcendental.MassTheory.Fig8RamakrishnanRigidity
 import QOU.Transcendental.MassTheory.KnotRateRelations
 import QOU.Transcendental.MassTheory.Fig8TowerCuts
+import QOU.Transcendental.MassTheory.Fig8MotivicPeriodMap
 import BraidKnotOctonion.NeumannZagierParity
 import BraidKnotOctonion.MortonFranksWilliams
 import BraidKnotOctonion.HomflySkeinReference
@@ -2897,6 +2898,7 @@ import QOU.Core.NivenDividedPowerCore
 import QOU.Core.FourOneShapeDilogJet
 import QOU.Core.OctahedralShapeDilogJet
 import QOU.Core.FiveTwoShapeDilogJet
+import QOU.Core.WeightTwoMotivicLayer
 import QOU.Transcendental.BraidKnotOctonion.SchwarzChristoffelVolumeSqueeze
 import QOU.Nuclear.NineStrandConditionalDischarge
 import QOU.MassTheory.TriangulationBlochClass
