@@ -96,6 +96,31 @@ theorem generates :
 theorem card_SL : (Finset.univ.filter fun M : M5 => M.det = 1).card = 120 := by
   decide +kernel
 
+/-! ### The mirror is inner at the `2I` level
+
+The mirror `σᵢ ↦ σᵢ⁻¹` sends `S5 ↦ S5⁻¹` and `T5 ↦ T5⁻¹`. In `SL(2, 𝔽₅)` this
+is conjugation by `D5 = diag(2, 3)`, because `-1 = 2²` is a square mod 5.
+So the image `2I` cannot see the chirality bit: the mirror only acts as an
+inner automorphism there. -/
+
+/-- Conjugating element for the mirror. -/
+def D5 : M5 := !![2, 0; 0, 3]
+
+/-- Inverse of `S5`. -/
+def S5inv : M5 := !![1, -1; 0, 1]
+
+/-- Inverse of `T5`. -/
+def T5inv : M5 := !![1, 0; 1, 1]
+
+theorem S5inv_T5inv : S5 * S5inv = 1 ∧ T5 * T5inv = 1 := by decide
+
+theorem det_D5 : D5.det = 1 := by decide
+
+/-- `D5` conjugates each generator to its inverse, and `D5² = -1`. -/
+theorem mirror_inner :
+    D5 * S5 = S5inv * D5 ∧ D5 * T5 = T5inv * D5 ∧ D5 * D5 = -1 := by decide
+
+
 /-- Inversion in the unit circle. -/
 noncomputable def inversion (q : ℂ) : ℂ := (starRingEnd ℂ q)⁻¹
 
