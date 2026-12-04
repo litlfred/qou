@@ -198,3 +198,16 @@ values. Closed-form bound: every tower term ≤ its area part. Literature identi
 - Speculative block `rem:vol41-horn-and-complex-volume`.
 - Assessment: exposition gains are clear (one ladder: area = weight 1 closed form, CS = π²,
   volume = f₂). The attack is narrowed to the f₂ / bulk-limit sector, not closed.
+
+## The 4₁ constant 3^(−1/4), closed (coordinator relay from the horn survey, 20:01Z)
+
+- `KashaevConstant.lean` (sorry-free, axioms propext/choice/Quot.sound only):
+  `tendsto_kashaev_constant`: `⟨4₁⟩_N / (N·√N·e^{N·Vol/2π}) → 3^{−1/4}`;
+  `tendsto_log_kashaev_constant`: `log⟨4₁⟩_N − N·Vol/2π − (3/2)log N → −¼ log 3`.
+- Method: `abs_kashaev_sub_model_le` at `W = ⌊N^{5/8}⌋`, `w = ⌊(2N+2)/3⌋`, `M = 16`, `K = 4`;
+  window on `[3π/4, 11π/12]` where `sin ≥ 1/4`; all relative errors bounded by
+  `U_N → 0` (`N·e^{−N^{1/4}/2}` for the tails and Gaussian cutoff, `N^{−1/8}` for the cubic term).
+  Constant from `N·a → π√3`, `L = O(1/N)`, peak ratio → 1.
+- Fix: `KashaevWindowAssembly` called `abs_sum_Icc_tilted_sub_le` under `open MathlibExt`, which
+  resolved to `QOU.MathlibExt` inside the `QOU.Knot…` namespace; now `_root_.MathlibExt.…`.
+- `KashaevSharpBand` header updated (no longer "open").

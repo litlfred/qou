@@ -534,6 +534,7 @@ import QOU.Transcendental.BraidKnotOctonion.BorromeanSharpBand
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
 import QOU.Transcendental.BraidKnotOctonion.KashaevHornSplit
 import QOU.Transcendental.BraidKnotOctonion.QBinomialHornSplit
+import QOU.Transcendental.BraidKnotOctonion.KashaevConstant
 import QOU.Transcendental.MassTheory.Fig8WeightTwoPrimitive
 import QOU.Transcendental.MassTheory.Fig8PeriodConjecture
 import QOU.Transcendental.MassTheory.Fig8Shadow
