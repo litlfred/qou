@@ -354,13 +354,13 @@ theorem threeDimTetrahedralCluster_saturation.{u} :
         6 * ((rad + 1) * (rad + 2))) ∧
     ((∀ Z N : ℕ,
         Int.natAbs ((N : ℤ) - (Z : ℤ)) ≤ (Z + N) - 4 * min (Z / 2) (N / 2)) ∧
-     (∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+     (∀ {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
         {w_pn w_like Z N : K},
         w_like < w_pn →
         (Z + N) ^ 2 - 4 * Z * N = (N - Z) ^ 2 ∧
         0 ≤ (w_pn - w_like) * (N - Z) ^ 2 ∧
         ((w_pn - w_like) * (N - Z) ^ 2 = 0 ↔ Z = N))) ∧
-    ((∀ {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    ((∀ {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
         {m : ℕ} (_hm : 1 ≤ m) (w : Fin m → K),
         (∀ p, 0 < w p ∧ w p ≤ 1) → (∃ p0, w p0 < 1) →
         0 < ∑ p, w p ∧ ∑ p, w p < (m : K)) ∧

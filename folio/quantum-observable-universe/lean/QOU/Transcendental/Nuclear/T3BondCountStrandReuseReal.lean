@@ -17,6 +17,10 @@ theorem t3Count_perNucleon_tendsto :
   rw [tendsto_iff_dist_tendsto_zero]
   refine squeeze_zero' (Filter.Eventually.of_forall fun _ => dist_nonneg) ?_ h0
   filter_upwards [Filter.eventually_gt_atTop 0] with A hA
-  simpa [Real.dist_eq] using t3Count_perNucleon_abs_sub_le (K := ℝ) A hA
+  have h := t3Count_perNucleon_abs_sub_le (K := ℝ) A hA (by norm_num)
+    (isUnit_iff_ne_zero.mpr (Nat.cast_ne_zero.mpr hA.ne'))
+  simp only [Ring.inverse_eq_inv'] at h
+  rw [Real.dist_eq]
+  convert h using 2 <;> ring
 
 end QOU.Nuclear.T3BondCountStrandReuse
