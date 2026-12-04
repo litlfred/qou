@@ -10,7 +10,7 @@ tags:
     - 8f-gen
     - 8f-open
 created_at: 2026-08-01T22:05:54Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-04T15:45:00Z
 parent: qou-8lxd
 ---
 
@@ -224,3 +224,8 @@ Owner decision 2a (ofri, 2026-10-10): adopt none of the four generation-count ru
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8183, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+## 2026-12-04 — re-posed on the ruled even ladder (S2, PR #11313)
+
+Lepton words are now e = Hopf = T(2,2), mu = T(2,4), tau = T(2,6) class (Carl tap 2026-12-04). On T(2,2k) the cyclic and monodromy S5 tests of prop:s5-equivariant-torus-knots coincide (lcm(2,2k) = 2k) and pass exactly for k = 1, 2, 3 (Lean `even_ladder_S5_test_iff`, QOU/StandardModel/EvenLeptonLadderS5Equivariance.lean, 0 sorry). T(2,8) fails (no order-8 element). Genus bound admits k <= 5. Three generations is conditional on the named hypothesis `EquivariantGenerationBridge` (no instance). The 2026-10-10 owner decision (adopt no criterion) stands; open item is now the bridge (qou-x4qm (i)). Gap map docs/audits/2026-12-04-generations-chirality-mixing-gap-map.md. Stays todo (rule 13a).

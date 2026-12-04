@@ -10,7 +10,7 @@ tags:
     - 8f-gen
     - 8f-open
 created_at: 2026-07-31T20:15:08Z
-updated_at: 2026-11-29T10:25:03Z
+updated_at: 2026-12-04T15:45:00Z
 parent: qou-8lxd
 blocked_by:
     - qou-xtcl
@@ -118,3 +118,8 @@ Owner selected option 1 (record as open problem, adopt no criterion) on
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-04 — re-posed on the ruled even ladder (S2, PR #11313)
+
+Lepton words are now e = Hopf = T(2,2), mu = T(2,4), tau = T(2,6) class (Carl tap 2026-12-04). On T(2,2k) the cyclic and monodromy S5 tests of prop:s5-equivariant-torus-knots coincide (lcm(2,2k) = 2k) and pass exactly for k = 1, 2, 3 (Lean `even_ladder_S5_test_iff`, QOU/StandardModel/EvenLeptonLadderS5Equivariance.lean, 0 sorry). T(2,8) fails (no order-8 element). Genus bound admits k <= 5. Three generations is conditional on the named hypothesis `EquivariantGenerationBridge` (no instance). The 2026-10-10 owner decision (adopt no criterion) stands; open item is now the bridge (qou-x4qm (i)). Gap map docs/audits/2026-12-04-generations-chirality-mixing-gap-map.md. Stays todo (rule 13a).
