@@ -57,6 +57,7 @@ import QOU.Core.DigitTower
 import QOU.Core.OpenProblemChecks
 import QOU.Core.BaezDuarteTower
 import QOU.Core.TauComplexity
+import QOU.Core.OpenProblemQSeries
 import QOU.Transcendental.Bridges.Liouville.DigitTowerValue
 import QOU.Transcendental.Bridges.Liouville.OpenProblemDichotomies
 import QOU.Transcendental.Bridges.Liouville.NavierStokesDichotomy
