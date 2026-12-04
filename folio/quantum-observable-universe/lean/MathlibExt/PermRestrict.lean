@@ -18,7 +18,7 @@ additive over a split of the darts into two invariant parts (`genus_restr_add`).
 No `sorry`, no axiom, no `native_decide`.
 -/
 
-namespace QOU.MathlibExt.HypermapEuler
+namespace Hypermap
 
 open Equiv Function
 
@@ -305,4 +305,4 @@ theorem genus_restr_add (hσ : ∀ x, C (σ x) ↔ C x) (hτ : ∀ x, C (τ x) �
 
 end Comp
 
-end QOU.MathlibExt.HypermapEuler
+end Hypermap

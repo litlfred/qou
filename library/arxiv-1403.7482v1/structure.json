@@ -1,0 +1,471 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1403.7482v1",
+ "source": {
+  "file": "arxiv-1403.7482v1.pdf",
+  "sha256": "9eabd4bbf29b1dfa828006dfd00c0e77e634de093fd2bb84389df2275727dce3",
+  "bytes": 2143654,
+  "pages": 15,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-04T16:44:21Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1403.7482",
+   "version": "1",
+   "primary_class": "gr-qc",
+   "stamp_date": "28 Mar 2014"
+  },
+  "doi": null,
+  "title": "Deformed Spinor Networks for Loop Gravity: Towards Hyperbolic Twisted Geometries",
+  "authors_raw": "Ma\u00a8 \u0131t\u00e9 Dupuis,1,\u2217 Florian Girelli ,1,\u2020 and Etera R. Livine 2,\u2021",
+  "title_lines": [
+   "Deformed Spinor Networks for Loop Gravity:",
+   "Towards Hyperbolic Twisted Geometries"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Author": "",
+   "CreationDate": "D:20181007160759Z",
+   "Creator": "LaTeX with hyperref package",
+   "Producer": "pdfTeX-1.40.12",
+   "Title": ""
+  },
+  "title_raw": "Deformed Spinor Networks for Loop Gravity: Towards Hyperbolic Twisted Geometries",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "Deformed Spinor Networks for Loop Gravity: Towards Hyperbolic Twisted Geometries",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "I Standard spinor phase space and holonomy reconstruction",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "II SL(2,C) phase space",
+   "page": 4,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 1,
+   "title": "III New spinor variables and deformed action of rotations",
+   "page": 5,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 1,
+   "title": "IV The tilded sector - An exact copy of the straight sector",
+   "page": 8,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 1,
+   "title": "V q-Deformed holonomy reconstruction",
+   "page": 9,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 1,
+   "title": "VI Towards hyperbolic twisted geometries",
+   "page": 12,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 1,
+   "title": "Discussion",
+   "page": 13,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 1,
+   "title": "Acknowledgement",
+   "page": 14,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 14,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "We fatten the edges of a graph into a ribbon. The ribbon can be read clockwise as a plaquette encoding the constraint",
+   "page": 5,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "5"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "The spinors live at the vertices of the ribbon. We can read o\ufb00 the mappings between spinors, |t(cid:105) = (cid:96) |\u03c4 (cid:105) and |\u02dct(cid:105) = \u02dc(cid:96) |\u02dc\u03c4 (cid:105)",
+   "page": 9,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "9"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "The di\ufb00erent realizations of the left SU(2) rotations in terms of ribbons",
+   "page": 10,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "10"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "On the left side, we have a standard spinor network. We \ufb02atten the graph to encode T \u2217SU(2) as ISO(3). In this",
+   "page": 13,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "13"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 974,
+   "n_words": 153,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 5747,
+   "n_words": 893,
+   "label_start": null,
+   "label_end": "2"
+  },
+  {
+   "id": "sec-001-i-standard-spinor-phase-space-and-holonomy-recon",
+   "number": null,
+   "title": "I Standard spinor phase space and holonomy reconstruction",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 4,
+   "n_chars": 4445,
+   "n_words": 827,
+   "label_start": "2",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-002-ii-sl2c-phase-space",
+   "number": null,
+   "title": "II SL(2,C) phase space",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 5,
+   "n_chars": 3163,
+   "n_words": 594,
+   "label_start": "4",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-003-iii-new-spinor-variables-and-deformed-action-of",
+   "number": null,
+   "title": "III New spinor variables and deformed action of rotations",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 8,
+   "n_chars": 6978,
+   "n_words": 1392,
+   "label_start": "5",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-004-iv-the-tilded-sector---an-exact-copy-of-the-stra",
+   "number": null,
+   "title": "IV The tilded sector - An exact copy of the straight sector",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 2155,
+   "n_words": 436,
+   "label_start": "8",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-005-v-q-deformed-holonomy-reconstruction",
+   "number": null,
+   "title": "V q-Deformed holonomy reconstruction",
+   "level": 1,
+   "page_start": 9,
+   "page_end": 12,
+   "n_chars": 6510,
+   "n_words": 1159,
+   "label_start": "9",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-006-vi-towards-hyperbolic-twisted-geometries",
+   "number": null,
+   "title": "VI Towards hyperbolic twisted geometries",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 5652,
+   "n_words": 939,
+   "label_start": "12",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-007-discussion",
+   "number": null,
+   "title": "Discussion",
+   "level": 1,
+   "page_start": 13,
+   "page_end": 14,
+   "n_chars": 3141,
+   "n_words": 506,
+   "label_start": "13",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-008-acknowledgement",
+   "number": null,
+   "title": "Acknowledgement",
+   "level": 1,
+   "page_start": 14,
+   "page_end": 15,
+   "n_chars": 5057,
+   "n_words": 689,
+   "label_start": "14",
+   "label_end": "15"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 10,
+  "toc_inferred_entries": 0,
+  "figure_entries": 4,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 10,
+  "chars_total": 43822,
+  "furniture_lines_stripped": 14
+ }
+}

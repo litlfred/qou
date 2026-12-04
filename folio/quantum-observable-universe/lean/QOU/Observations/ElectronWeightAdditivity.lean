@@ -51,7 +51,7 @@ theorem tauE_one {R : Type*} [Field R] [CharZero R] : tauE (1 : R) = 1 / 2 := by
   unfold tauE; norm_num
 
 /-- **A linear chart is additive on a pair exactly when the weight is `2`.** -/
-theorem linear_chart_additive_iff {R : Type*} [Field R] (Λ t : R) (hΛ : Λ ≠ 0) (ht : t ≠ 0) :
+theorem linear_chart_additive_iff {R : Type*} [CommRing R] [IsDomain R] (Λ t : R) (hΛ : Λ ≠ 0) (ht : t ≠ 0) :
     Λ * (t * t) = Λ * t + Λ * t ↔ t = 2 := by
   constructor
   · intro h

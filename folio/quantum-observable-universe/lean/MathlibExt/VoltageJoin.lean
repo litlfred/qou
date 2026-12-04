@@ -1,7 +1,7 @@
 import MathlibExt.VoltagePeelHit
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` — the step when two components join
+# `VoltageGraph` — the step when two components join
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, step (iii) stage 2e.
 
@@ -16,10 +16,10 @@ No `sorry`, no axiom, no `native_decide`.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.MathlibExt.HypermapEuler (compRel compRel_of_mem rs rt rr)
+open Equiv VoltageLift CombinatorialMapQuotient
+open Hypermap (compRel compRel_of_mem rs rt rr)
 
 theorem mul_rot {G : Type*} [Group G] {x y z : G} (h : x * (y * z) = 1) : y * (z * x) = 1 := by
   calc y * (z * x) = x⁻¹ * (x * (y * z)) * x := by group
@@ -347,4 +347,4 @@ theorem good_join (ha : s.τ a ≠ a) (hsep : ¬ (s.peel a).comp a (s.pb a))
 
 end Sys
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

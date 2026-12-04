@@ -9,7 +9,7 @@ import Mathlib.Tactic.IntervalCases
 /-!
 # Cyclic Subgroup Cardinalities and Element Orders of `A₅` & `S₅`
 
-Pure finite-group-theory core of `QOU.RiemannSurface.GermStabiliserCyclic` (`qou-m1bg`,
+Pure finite-group-theory core of `GermStabiliserCyclic` (`qou-m1bg`,
 `qou-dk7p`): cyclic subgroup cardinality transfer (`exists_orderOf_eq_card`,
 `card_mem_of_isCyclic`, `orderOf_mem_of_mulEquiv`) and kernel-verified element-order bounds for
 `S₅` (`{1..6}`) and `A₅` (`{1,2,3,5}`). Cartan's analytic germ linearizer (`GermAction`) lives in
@@ -21,7 +21,7 @@ TODO upstream: `Mathlib.GroupTheory.SpecificGroups.Alternating` — `A₅` / `S�
 
 set_option autoImplicit false
 
-namespace QOU.RiemannSurface.GermStabiliserCyclic
+namespace GermStabiliserCyclic
 
 /-! ## From cyclic stabilisers to the `hstab` hypotheses -/
 
@@ -93,4 +93,4 @@ theorem card_cyclic_of_S5 {Γ : Type*} [Group Γ] (e : Γ ≃* Equiv.Perm (Fin 5
   have := card_mem_of_isCyclic _ (orderOf_mem_of_mulEquiv e _ perm_five_orderOf) H
   simpa using this
 
-end QOU.RiemannSurface.GermStabiliserCyclic
+end GermStabiliserCyclic

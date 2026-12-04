@@ -2,7 +2,7 @@ import MathlibExt.VoltageLift
 import Mathlib.Dynamics.PeriodicPts.Lemmas
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` — walks, local monodromy and holonomy of a voltage lift
+# `VoltageGraph` — walks, local monodromy and holonomy of a voltage lift
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, step (iii) stage 2 (owner card
 2026-12-03 23:09Z, "A. Port hypermap genus to Lean").
@@ -32,9 +32,9 @@ graphs, the net voltage of a walk, local groups) — not held in the library.
 
 set_option autoImplicit false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
+open Equiv VoltageLift CombinatorialMapQuotient
 
 variable {G E : Type*} [Group G]
 
@@ -193,4 +193,4 @@ theorem mon_mem_hol [Finite E] {H : Subgroup (Perm (Lift G E))} (hH : H ≤ eqv 
 
 end Hol
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

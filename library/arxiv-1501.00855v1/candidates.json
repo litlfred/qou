@@ -1,0 +1,29 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-1501.00855v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "f5da871cbb1c94a1709efd49e4a03582da2847df94e52bc7b6eaa6833f88a425",
+  "file": "arxiv-1501.00855v1.pdf"
+ },
+ "provenance": {
+  "title": "Closure constraints for hyperbolic tetrahedra",
+  "authors": "Christoph Charles 1,\u2217 and Etera R. Livine 1,\u2020",
+  "arxiv": {
+   "id": "1501.00855",
+   "version": "1",
+   "primary_class": "gr-qc",
+   "stamp_date": "5 Jan 2015"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

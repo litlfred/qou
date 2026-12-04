@@ -2,7 +2,7 @@ import MathlibExt.VoltageCount
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` — Riemann–Hurwitz for voltage lifts of hypermaps
+# `VoltageGraph` — Riemann–Hurwitz for voltage lifts of hypermaps
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, stage 3b of the hypermap port.
 
@@ -24,10 +24,10 @@ coverings from voltage assignments) — not held in the library.
 
 set_option autoImplicit false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift Function
-open QOU.MathlibExt.HypermapEuler (numCycles)
+open Equiv VoltageLift Function
+open Hypermap (numCycles)
 
 namespace Sys
 
@@ -90,4 +90,4 @@ theorem rh (g h : ℕ)
 
 end Sys
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

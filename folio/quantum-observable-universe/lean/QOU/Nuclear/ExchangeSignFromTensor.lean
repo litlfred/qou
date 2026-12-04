@@ -104,7 +104,7 @@ theorem lowering_pos (E ED g : R) (hd : E < ED) (hg : g ≠ 0) : 0 < lowering E 
 s-wave `S = 1` pair (energy `−E0·w`, the same for both channels: a letter that does not split
 them) to a spatial partner state at `ED` above it. No sign is assumed on `g`. The `S = 0` channel has
 no partner (`TensorCouplingSinglet.tensorOp_annihilates_singlet`). -/
-class SpinSpaceTensorCoupling (R : Type*) [Field R] [LinearOrder R] [IsStrictOrderedRing R] where
+class SpinSpaceTensorCoupling (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] where
   E0 : R
   w : R
   ED : R

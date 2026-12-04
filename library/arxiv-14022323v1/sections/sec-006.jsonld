@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-14022323v1/sections/sec-006",
+  "@type": [
+    "doco:Section"
+  ],
+  "title": "Right Iwasawa decomposition",
+  "pageStart": 8,
+  "pageEnd": 8,
+  "contains": [
+    "library/arxiv-14022323v1/blocks/prose-sec-006"
+  ],
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-14022323v1",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-14022323v1",
+  "provenance": "ingested"
+}

@@ -70,11 +70,12 @@
     "K": 20,
     "work_dps": 90,
     "arb_prec_bits": 360,
-    "scorecard_mev_unit": "Q_beta(n)",
+    "scorecard_mev_unit": "U1_me_over_f",
     "q0": "1.1099785827513808075916690956107688798744991218736"
   },
   "data": {
     "units_MeV": {
+      "U1_me_over_f": "4.54503176348431906147179635656",
       "Q_beta(n)": "0.78233340931",
       "E0_tower": "4.22748335562903055026805602659",
       "m_e": "0.51099895069"
@@ -425,7 +426,10 @@
             "role": "unscored backup"
           }
         },
-        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)"
+        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)",
+        "B_MeV_U1_me_over_f": "-0.01015361840728271031325876706936529535229",
+        "err_MeV_U1_me_over_f": "0.0001687066101647097927182397273492618565201",
+        "rel_dev_vs_AME_U1_me_over_f": "-1.00456431389"
       },
       {
         "nucleus": "2H",
@@ -460,7 +464,10 @@
             "role": "unscored backup"
           }
         },
-        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)"
+        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)",
+        "B_MeV_U1_me_over_f": "0.7312157024304645000721714919684941819106",
+        "err_MeV_U1_me_over_f": "0.0001687066101647097927182397273492618565201",
+        "rel_dev_vs_AME_U1_me_over_f": "-0.671299643755"
       },
       {
         "nucleus": "3H",
@@ -495,7 +502,10 @@
             "role": "unscored backup"
           }
         },
-        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)"
+        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)",
+        "B_MeV_U1_me_over_f": "-0.02030723681456542062651753413873059070458",
+        "err_MeV_U1_me_over_f": "0.0003374132203294195854364794546985237130402",
+        "rel_dev_vs_AME_U1_me_over_f": "-1.00239421419"
       },
       {
         "nucleus": "3H",
@@ -530,7 +540,10 @@
             "role": "unscored backup"
           }
         },
-        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)"
+        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)",
+        "B_MeV_U1_me_over_f": "1.462431404860929000144342983936988363821",
+        "err_MeV_U1_me_over_f": "0.0003374132203294195854364794546985237130402",
+        "rel_dev_vs_AME_U1_me_over_f": "-0.827579987732"
       },
       {
         "nucleus": "3He",
@@ -565,7 +578,10 @@
             "role": "unscored backup"
           }
         },
-        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)"
+        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)",
+        "B_MeV_U1_me_over_f": "0.08626650413651873584904301061432241990391",
+        "err_MeV_U1_me_over_f": "0.0003374132203294195854364794546985237130402",
+        "rel_dev_vs_AME_U1_me_over_f": "-0.988822746529"
       },
       {
         "nucleus": "3He",
@@ -600,7 +616,10 @@
             "role": "unscored backup"
           }
         },
-        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)"
+        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)",
+        "B_MeV_U1_me_over_f": "1.462431404860929000144342983936988363821",
+        "err_MeV_U1_me_over_f": "0.0003374132203294195854364794546985237130402",
+        "rel_dev_vs_AME_U1_me_over_f": "-0.81051780572"
       },
       {
         "nucleus": "4He",
@@ -635,7 +654,10 @@
             "role": "unscored backup"
           }
         },
-        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)"
+        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)",
+        "B_MeV_U1_me_over_f": "0.07611288572923602553578424354495712455167",
+        "err_MeV_U1_me_over_f": "0.0005061198304941293781547191820477855695606",
+        "rel_dev_vs_AME_U1_me_over_f": "-0.997310086449"
       },
       {
         "nucleus": "4He",
@@ -670,7 +692,10 @@
             "role": "unscored backup"
           }
         },
-        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)"
+        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)",
+        "B_MeV_U1_me_over_f": "2.193647107291393500216514475905482545731",
+        "err_MeV_U1_me_over_f": "0.0005061198304941293781547191820477855695606",
+        "rel_dev_vs_AME_U1_me_over_f": "-0.922474085382"
       },
       {
         "nucleus": "12C",
@@ -705,7 +730,10 @@
             "role": "unscored backup"
           }
         },
-        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)"
+        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)",
+        "B_MeV_U1_me_over_f": "0.4211789022753109689319562860022468041674",
+        "err_MeV_U1_me_over_f": "0.001855772711811807719900637000841880421721",
+        "rel_dev_vs_AME_U1_me_over_f": "-0.995430002469"
       },
       {
         "nucleus": "12C",
@@ -740,7 +768,10 @@
             "role": "unscored backup"
           }
         },
-        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)"
+        "scored_vacuum_form": "S = Sum tau (f - f(1)) <= 0 (vacuum 0; owner 2026-12-01)",
+        "B_MeV_U1_me_over_f": "8.043372726735109500793886411653436001016",
+        "err_MeV_U1_me_over_f": "0.001855772711811807719900637000841880421721",
+        "rel_dev_vs_AME_U1_me_over_f": "-0.912725463455"
       }
     ],
     "chart_free_ratios": {
@@ -1175,7 +1206,8 @@
       }
     },
     "unit_roles": {
-      "Q_beta(n)": "scored (calibration choice, owner 2026-11-30)",
+      "U1_me_over_f": "scored (ruled energy unit U-1 = m_e/f with the tower factor 1/(1-hbar_q^2), = qbeta_e0.canonical of PR #11327; owner card 2026-12-04)",
+      "Q_beta(n)": "unscored comparison (measured value; was the scored unit 2026-11-30 to 2026-12-04)",
       "E0_tower": "unscored alternative (posited; the ruled trace row's unit)",
       "m_e": "unscored alternative (calibration input m_e)"
     },

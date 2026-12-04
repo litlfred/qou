@@ -22,6 +22,19 @@
 //!   - [`SkeinConvention::Iwahori`]: $T_i \mapsto v\\,e_i - \mathbf{1}$ with $v\\,\delta = v^2 + 1$,
 //!     satisfying $(T_i - v^2)(T_i + 1) = 0$.
 //!   - [`SkeinConvention::NativeTemperleyLieb`]: generator index $i$ maps directly to $e_i$.
+//!
+//! ## Source links
+//!
+//! The corpus definitions this module computes in (issue #11069). Every item below inherits
+//! them; an item adds its own where it differs.
+//!
+//! lean-ref: qou:QOU.MathlibExt.TemperleyLieb.TemperleyLiebAlgebra computes
+//!
+//! defined-in: rem:glossary-temperley-lieb-algebra
+//!
+//! cite: temperley-lieb1971
+//!
+//! cite: jones1983
 
 use std::collections::{BTreeMap, VecDeque};
 use std::sync::OnceLock;
@@ -334,6 +347,12 @@ impl<R: RingScalar> TemperleyLiebElement<R> {
 }
 
 /// Skein homomorphism mapping generator $i$ into $TL_n(\delta)$.
+///
+/// [`SkeinConvention::Iwahori`] is the Lean quotient map `heckeToTL`, $T_i \mapsto v\\,e_i - 1$.
+///
+/// lean-ref: qou:QOU.MathlibExt.HeckeToTemperleyLieb.heckeToTL computes
+///
+/// defined-in: rem:hecke-radical-is-temperley-lieb
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum SkeinConvention<R> {
     /// Native $TL_n(\delta)$ generators: generator `i` maps directly to $e_i$.

@@ -1,0 +1,1014 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-14022323v1",
+ "source": {
+  "file": "arxiv-1402.2323v1.pdf",
+  "sha256": "f1882e3b56971717e72403b9596f9b51c5895e54ec105c66a8bcfdff5fd2dda8",
+  "bytes": 5381791,
+  "pages": 30,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-04T16:44:21Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": null,
+  "doi": null,
+  "title": "Deformed phase space for 3d loop gravity and hyperbolic discrete geometries",
+  "authors_raw": "Valentin Bonzom,1,\u2217 Ma\u00a8 \u0131t\u00e9 Dupuis,2,\u2020 Florian Girelli ,2,\u2021 and Etera R. Livine 3,\u00a7",
+  "title_lines": [
+   "Deformed phase space for 3d loop gravity and hyperbolic discrete geometries"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Author": "",
+   "Title": "",
+   "Creator": "LaTeX with hyperref package",
+   "Producer": "pdfTeX-1.40.12",
+   "CreationDate": "D:20180827184813Z"
+  },
+  "title_raw": "Deformed phase space for 3d loop gravity and hyperbolic discrete geometries",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "text": "Deformed phase space for 3d loop gravity and hyperbolic discrete geometries",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 2,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.75,
+   "evidence": [
+    "contents",
+    "body"
+   ],
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "LQG phase space and its deformation",
+   "page": 3,
+   "source": "inferred",
+   "number": "I",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "De\ufb01nitions",
+   "page": 3,
+   "source": "inferred",
+   "number": "A",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "ISO(3) as phase space",
+   "page": 5,
+   "source": "inferred",
+   "number": "B",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "SL(2, C) as a phase space",
+   "page": 6,
+   "source": "inferred",
+   "number": "C",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "6"
+  },
+  {
+   "level": 1,
+   "title": "Left Iwasawa decomposition",
+   "page": 6,
+   "source": "inferred",
+   "number": "1",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "6"
+  },
+  {
+   "level": 1,
+   "title": "Right Iwasawa decomposition",
+   "page": 8,
+   "source": "inferred",
+   "number": "2",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "SL(2, C) phase space as a deformation of the ISO(3) phase space",
+   "page": 8,
+   "source": "inferred",
+   "number": "D",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "8"
+  },
+  {
+   "level": 1,
+   "title": "Poisson Lie symmetries",
+   "page": 9,
+   "source": "inferred",
+   "number": "II",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "9"
+  },
+  {
+   "level": 1,
+   "title": "Lattice with Heisenberg double and constraints",
+   "page": 12,
+   "source": "inferred",
+   "number": "III",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "12"
+  },
+  {
+   "level": 2,
+   "title": "Graphs, ribbons and phase spaces",
+   "page": 12,
+   "source": "inferred",
+   "number": "A",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "12"
+  },
+  {
+   "level": 2,
+   "title": "The constraints",
+   "page": 12,
+   "source": "inferred",
+   "number": "B",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "12"
+  },
+  {
+   "level": 2,
+   "title": "The Gauss law v as generator of SU(2) transformations",
+   "page": 13,
+   "source": "inferred",
+   "number": "C",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "13"
+  },
+  {
+   "level": 2,
+   "title": "The \ufb02atness constraints as generator of the (deformed) translations G",
+   "page": 15,
+   "source": "inferred",
+   "number": "D",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "15"
+  },
+  {
+   "level": 2,
+   "title": "A \ufb01rst class constraint algebra",
+   "page": 16,
+   "source": "inferred",
+   "number": "E",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "16"
+  },
+  {
+   "level": 1,
+   "title": "Geometric meaning of the constraints",
+   "page": 17,
+   "source": "inferred",
+   "number": "IV",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "17"
+  },
+  {
+   "level": 2,
+   "title": "Gauss constraint and cosine laws",
+   "page": 17,
+   "source": "inferred",
+   "number": "A",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "17"
+  },
+  {
+   "level": 1,
+   "title": "ISO(3) case and the \u201d\ufb02at\u201d cosine law",
+   "page": 17,
+   "source": "inferred",
+   "number": "1",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "17"
+  },
+  {
+   "level": 1,
+   "title": "SL(2, C) case and the hyperbolic cosine law",
+   "page": 17,
+   "source": "inferred",
+   "number": "2",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "17"
+  },
+  {
+   "level": 2,
+   "title": "Dihedral angles between hyperbolic triangles and the \ufb02atness constraint",
+   "page": 19,
+   "source": "inferred",
+   "number": "B",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "19"
+  },
+  {
+   "level": 1,
+   "title": "Solutions of the constraints",
+   "page": 21,
+   "source": "inferred",
+   "number": "V",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "21"
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "The ribbon is orientated such that (cid:96)u = \u02dcu\u02dc(cid:96). The solid lines are the strands and the dashed lines represent the thickened source and target points of each edge. Flipping the box is not allowed, only rotations in the plane are authorized",
+   "page": 12,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "12"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "The four possible ways to glue two ribbon edges together. The product of the SU(2) elements along the solid lines always only contains some u and/or \u02dcu\u22121. The product of elements along the dashed lines always only contains some (cid:96) and/or \u02dc(cid:96)\u22121",
+   "page": 12,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "12"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Part of a ribbon graph. There is a closed face in bold lines, with holonomy \u02dcu\u22121 and (cid:96)5 \u02dc(cid:96)\u22121",
+   "page": 13,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "13"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "A 3-valent ribbon vertex with its incident edges inward. The Gauss law is G = (cid:96)1(cid:96)2(cid:96)3 = 1",
+   "page": 17,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "17"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "This represents the way the vectors \u02c6be, \u02c6bop",
+   "page": 19,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "19"
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "This is a face with three edges, and the \ufb02atness constraint C = u1 \u02dcu\u22121 triangles, which meet along the edges dual to e1, e2, e6. We have indicated the vectors \u02c6be, \u02c6bop 2d angles",
+   "page": 20,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "20"
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "The rosette graph, with a single ribbon vertex, 2g ribbon edges and a single face",
+   "page": 22,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "22"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "28",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "29",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "30",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 2889,
+   "n_words": 456,
+   "label_start": null,
+   "label_end": "2"
+  },
+  {
+   "id": "sec-000-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 7218,
+   "n_words": 1202,
+   "label_start": "2",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-001-i-lqg-phase-space-and-its-deformation",
+   "number": "I",
+   "title": "LQG phase space and its deformation",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-002-a-de\ufb01nitions",
+   "number": "A",
+   "title": "De\ufb01nitions",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 5,
+   "n_chars": 4551,
+   "n_words": 833,
+   "label_start": "3",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-003-b-iso3-as-phase-space",
+   "number": "B",
+   "title": "ISO(3) as phase space",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 6,
+   "n_chars": 3257,
+   "n_words": 607,
+   "label_start": "5",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-004-c-sl2-c-as-a-phase-space",
+   "number": "C",
+   "title": "SL(2, C) as a phase space",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 629,
+   "n_words": 103,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-005-1-left-iwasawa-decomposition",
+   "number": "1",
+   "title": "Left Iwasawa decomposition",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 8,
+   "n_chars": 3937,
+   "n_words": 771,
+   "label_start": "6",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-006-2-right-iwasawa-decomposition",
+   "number": "2",
+   "title": "Right Iwasawa decomposition",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 2245,
+   "n_words": 439,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-007-d-sl2-c-phase-space-as-a-deformation-of-the-iso3",
+   "number": "D",
+   "title": "SL(2, C) phase space as a deformation of the ISO(3) phase space",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 2088,
+   "n_words": 384,
+   "label_start": "8",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-008-ii-poisson-lie-symmetries",
+   "number": "II",
+   "title": "Poisson Lie symmetries",
+   "level": 1,
+   "page_start": 9,
+   "page_end": 12,
+   "n_chars": 8609,
+   "n_words": 1613,
+   "label_start": "9",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-009-iii-lattice-with-heisenberg-double-and-constrain",
+   "number": "III",
+   "title": "Lattice with Heisenberg double and constraints",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 12,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "12",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-010-a-graphs-ribbons-and-phase-spaces",
+   "number": "A",
+   "title": "Graphs, ribbons and phase spaces",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 12,
+   "n_chars": 2222,
+   "n_words": 457,
+   "label_start": "12",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-011-b-the-constraints",
+   "number": "B",
+   "title": "The constraints",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 2228,
+   "n_words": 432,
+   "label_start": "12",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-012-c-the-gauss-law-v-as-generator-of-su2-transforma",
+   "number": "C",
+   "title": "The Gauss law v as generator of SU(2) transformations",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 15,
+   "n_chars": 3725,
+   "n_words": 855,
+   "label_start": "13",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-013-d-the-\ufb02atness-constraints-as-generator-of-the-de",
+   "number": "D",
+   "title": "The \ufb02atness constraints as generator of the (deformed) translations G",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 16,
+   "n_chars": 1039,
+   "n_words": 180,
+   "label_start": "15",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-014-e-a-\ufb01rst-class-constraint-algebra",
+   "number": "E",
+   "title": "A \ufb01rst class constraint algebra",
+   "level": 2,
+   "page_start": 16,
+   "page_end": 17,
+   "n_chars": 3420,
+   "n_words": 614,
+   "label_start": "16",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-015-iv-geometric-meaning-of-the-constraints",
+   "number": "IV",
+   "title": "Geometric meaning of the constraints",
+   "level": 1,
+   "page_start": 17,
+   "page_end": 17,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "17",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-016-a-gauss-constraint-and-cosine-laws",
+   "number": "A",
+   "title": "Gauss constraint and cosine laws",
+   "level": 2,
+   "page_start": 17,
+   "page_end": 17,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "17",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-017-1-iso3-case-and-the-\ufb02at-cosine-law",
+   "number": "1",
+   "title": "ISO(3) case and the \u201d\ufb02at\u201d cosine law",
+   "level": 1,
+   "page_start": 17,
+   "page_end": 17,
+   "n_chars": 1293,
+   "n_words": 236,
+   "label_start": "17",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-018-2-sl2-c-case-and-the-hyperbolic-cosine-law",
+   "number": "2",
+   "title": "SL(2, C) case and the hyperbolic cosine law",
+   "level": 1,
+   "page_start": 17,
+   "page_end": 19,
+   "n_chars": 4420,
+   "n_words": 872,
+   "label_start": "17",
+   "label_end": "19"
+  },
+  {
+   "id": "sec-019-b-dihedral-angles-between-hyperbolic-triangles-a",
+   "number": "B",
+   "title": "Dihedral angles between hyperbolic triangles and the \ufb02atness constraint",
+   "level": 2,
+   "page_start": 19,
+   "page_end": 21,
+   "n_chars": 3575,
+   "n_words": 674,
+   "label_start": "19",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-020-v-solutions-of-the-constraints",
+   "number": "V",
+   "title": "Solutions of the constraints",
+   "level": 1,
+   "page_start": 21,
+   "page_end": 30,
+   "n_chars": 28922,
+   "n_words": 5377,
+   "label_start": "21",
+   "label_end": "30"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 21,
+  "toc_inferred_entries": 22,
+  "toc_inferred_mean_confidence": 0.784,
+  "toc_inferred_empty_share": 0.182,
+  "toc_inferred_method": "contents",
+  "figure_entries": 7,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 1,
+    "items": [
+     "the phase space T \u2217SU(2) \u223c ISO(3) as the Heisenberg double of the Lie group SO(3) provided with the trivial cocyle. Tackling the issue of accounting for a non-vanishing cosmological constraint \u039b (cid:54)="
+    ]
+   },
+   "found_not_listed": {
+    "count": 0,
+    "items": []
+   },
+   "page_mismatch": {
+    "count": 0,
+    "items": []
+   }
+  },
+  "sections": 22,
+  "chars_total": 86267,
+  "furniture_lines_stripped": 29,
+  "headings_tidied": [
+   {
+    "title": "the phase space T \u2217SU(2) \u223c ISO(3) as the Heisenberg double of the Lie group SO(3) provided with the trivial cocyle. Tackling the issue of accounting for a non-vanishing cosmological constraint \u039b (cid:54)=",
+    "page": null,
+    "action": "dropped",
+    "why": "opens in lower case"
+   }
+  ]
+ }
+}

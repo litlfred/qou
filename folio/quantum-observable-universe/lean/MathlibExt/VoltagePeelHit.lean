@@ -1,7 +1,7 @@
 import MathlibExt.VoltageRebase
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` — cycles, hits and values through the peel
+# `VoltageGraph` — cycles, hits and values through the peel
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, step (iii) stage 2e.
 
@@ -16,10 +16,10 @@ No `sorry`, no axiom, no `native_decide`.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.MathlibExt.HypermapEuler (compRel compRel_of_mem rs rt rr)
+open Equiv VoltageLift CombinatorialMapQuotient
+open Hypermap (compRel compRel_of_mem rs rt rr)
 
 section Cyc
 
@@ -141,4 +141,4 @@ theorem Tinv_sheet_a (ha : s.τ a ≠ a) (u : G) :
 
 end Sys
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

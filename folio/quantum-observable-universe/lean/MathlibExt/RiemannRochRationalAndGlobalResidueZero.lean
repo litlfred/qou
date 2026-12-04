@@ -60,7 +60,7 @@ set_option autoImplicit false
 
 namespace QOU.MathlibExt.RiemannRochRational
 
-open Polynomial QOU.RiemannSurface.CombinatorialMapEuler
+open Polynomial CombinatorialMapEuler
 
 /-! ## 1. Constructive Divisors and Riemann–Roch on `ℙ¹(K) = K ⊔ {∞}` -/
 
