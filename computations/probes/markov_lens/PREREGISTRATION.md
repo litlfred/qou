@@ -61,3 +61,19 @@ Checks, exact, on `V³` and the 16 photon-pair words:
 - D2 (prereg verdict): `F = k·ε_flavour` with constant `k`. Positive iff true.
 - D3 (expected identity, reported either way):
   `F = −ε_flavour + (q³ − q⁻³)[3]_q·χ_(3)/[2]³`.
+
+## Round 3 (2026-12-04, before running `transfer_matrix_doob_probe.py`)
+
+Lead from ofri: "transfer matrix -> markov chains". Smallest case: the three 2x2 crossing
+transfer matrices of `mass-theory/transfer-matrix-operator.md`,
+`T = [[c·h + d, c], [c, d]]`, `h = q − q⁻¹`: p-p `(c,d) = (1,0)`, n-n `(1,−h)`, mixed
+`(1,−h/2)`. Route: Doob h-transform `P = D⁻¹TD/λ` with `D = diag(v)`, `v` the Perron vector.
+
+- T1: p-p `T` is entrywise non-negative for `q > 1`; Perron eigenvalue `q`, vector `(q,1)`;
+  `P` is stochastic; stationary law `π ∝ u∘v`. Prediction recorded before the run:
+  `π = (ρ_D, 1−ρ_D)`, `ρ_D = q²/(1+q²)`. Reported either way.
+- T2 (structural): n-n and mixed have a negative diagonal entry for `q > 1`. Diagonal entries are
+  invariant under every diagonal similarity, so no Doob transform of them is stochastic.
+- T3 (E₀ verdict): spectral gap `g` of the p-p chain. Positive iff `g/(q(q−1))` is
+  `q`-independent.
+- T4 (ν_q verdict): positive iff `g/ν_q`, `ν_q = (q−1)/(2q)`, is `q`-independent.
