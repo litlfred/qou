@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T11:44:24Z
-updated_at: 2026-12-04T17:53:28Z
+updated_at: 2026-12-04T17:57:17Z
 parent: qou-v2om
 ---
 
@@ -354,3 +354,18 @@ A live defect found in the same session is re-filed as **`qou-fxdg`** (the
 `he4_magnus_mpfr_probe` hardcoded A3 sign and the 14-field Wenzl-column clobber
 hazard, still present on main today). Its original bean `qou-k1xe` was lost with
 the same unmerged commit.
+
+
+
+### Provenance correction (same session, 2026-12-04)
+
+`#7218` was **closed UNMERGED** (`merged=false`), so "the Lean half of #7218
+merged" — which an earlier paragraph here says — is wrong about the route. The
+two theorems nevertheless reached main, carried in by `8530ca74206`
+(2026-11-22, *"Bridge A: specialisation of the Z[q,q^-1] Jimbo family"*), an
+unrelated commit that evidently swept them along; #7218 itself was closed in the
+W4 batch-closure sweeps. That is **why the split is what it is**: the Lean
+content arrived while the Python fix (`99b305e60`) and the beans did not, and
+nobody reviewed the loss, because no merge of #7218 ever happened to notice it
+in. Same commit `8530ca74206` is also the last to touch
+`he4_magnus_mpfr_probe.py`, leaving the hardcode in place.

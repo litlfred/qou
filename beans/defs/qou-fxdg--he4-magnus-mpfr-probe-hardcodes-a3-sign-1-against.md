@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-12-04T17:52:20Z
-updated_at: 2026-12-04T17:52:53Z
+updated_at: 2026-12-04T17:57:17Z
 ---
 
 ## What is live on main
@@ -118,3 +118,18 @@ witness path written anywhere under `computations/`, flagging any path with more
 than one writer, and diffing the key sets those writers emit. No compute, no
 producer runs. Two instances found independently three months apart, both by
 accident; one is closed and this one was lost.
+
+
+
+### Provenance correction (same session, 2026-12-04)
+
+`#7218` was **closed UNMERGED** (`merged=false`), so "the Lean half of #7218
+merged" — which an earlier paragraph here says — is wrong about the route. The
+two theorems nevertheless reached main, carried in by `8530ca74206`
+(2026-11-22, *"Bridge A: specialisation of the Z[q,q^-1] Jimbo family"*), an
+unrelated commit that evidently swept them along; #7218 itself was closed in the
+W4 batch-closure sweeps. That is **why the split is what it is**: the Lean
+content arrived while the Python fix (`99b305e60`) and the beans did not, and
+nobody reviewed the loss, because no merge of #7218 ever happened to notice it
+in. Same commit `8530ca74206` is also the last to touch
+`he4_magnus_mpfr_probe.py`, leaving the hardcode in place.
