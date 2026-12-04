@@ -30,7 +30,7 @@ This file discharges `ZetaCarlsonType`, the one growth hypothesis left in
 The bound is crude (polynomial growth of `ζ(1+s)` on `Re s ≥ 0`), but Carlson only needs a type
 below `π`, and the functional-equation factor already contributes `π/2`. No measured value enters.
 
-Archimedean step: T0 QOU.Transcendental.Zeta.ZetaGrowth.zetaCarlson_hasType
+Archimedean step: T1 QOU.Transcendental.Zeta.ZetaGrowth.zetaCarlson_hasType (proved; growth input to Carlson index continuation)
 (the Abel-summation integral for `ζ` on `Re w ≥ 1` and the functional equation; proved,
 unconditional).
 

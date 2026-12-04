@@ -35,7 +35,7 @@ The analytic inputs are therefore one theorem of complex analysis (Carlson, prov
 `CarlsonTheorem.lean` from Phragmén–Lindelöf) and one growth bound (proved in `ZetaGrowth.lean`).
 The data being interpolated are rational.
 
-Archimedean step: T0 QOU.Transcendental.Zeta.ZetaGrowth.zetaCarlson_hasType
+Archimedean step: T1 QOU.Transcendental.Zeta.ZetaGrowth.zetaCarlson_hasType (proved; growth input to Carlson index continuation)
 (proved; `ZetaCarlsonType` is no longer an open hypothesis of the route).
 
 Sorry-free, no axioms. In this file `ZetaCarlsonType` appears as a hypothesis of
