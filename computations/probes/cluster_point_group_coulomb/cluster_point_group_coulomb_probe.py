@@ -10,7 +10,6 @@ mpmath 40 dps. No measured value enters f.
 from __future__ import annotations
 
 import itertools
-import json
 import sys
 from pathlib import Path
 
@@ -252,5 +251,6 @@ if __name__ == "__main__":
         print(("PASS" if v else "FAIL"), k_)
     out.update(rows=rows, effect=eff, predictions={k_: bool(v) for k_, v in pre.items()},
                checks={k_: bool(v) for k_, v in checks}, ball=mp.nstr(BALL, 8), n_shells=len(R))
-    (HERE / "cluster-point-group-coulomb.result.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    from qou_substrate.witness import atomic_write_json
+    atomic_write_json(HERE / "cluster-point-group-coulomb.result.json", out, default=str)
     sys.exit(0 if all(v for _, v in checks) else 1)
