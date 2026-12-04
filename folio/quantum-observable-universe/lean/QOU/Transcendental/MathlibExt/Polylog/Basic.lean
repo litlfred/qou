@@ -35,10 +35,14 @@ and proves the analytic basics on the unit disc, using Mathlib only:
 Outside its region of convergence the `tsum` takes Mathlib's junk value `0`;
 every statement below carries the relevant disc hypothesis.
 
+Namespace `Polylog`, as Mathlib would name it (MathlibExt namespace ruling,
+2026-11-29). The located cuts of `polylog` and `realPolylog` (coev routing) are in
+`QOU.Transcendental.Core.PolylogLocatedCut`.
+
 -- Ref: [lewin1981] Lewin, *Polylogarithms and Associated Functions* (1981)
 -/
 
-namespace QOU.Transcendental.Polylog
+namespace Polylog
 
 open Complex
 
@@ -573,4 +577,4 @@ theorem sum_polylog_rootsOfUnity (s : ℕ) {N : ℕ} (hN : 0 < N) {ζ z : ℂ}
   field_simp
   rw [mul_comm, h]
 
-end QOU.Transcendental.Polylog
+end Polylog

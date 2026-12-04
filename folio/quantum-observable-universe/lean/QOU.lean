@@ -2709,3 +2709,6 @@ import QOU.MassTheory.CayleyMengerGram
 import QOU.MassTheory.TetrahedronDimerPacking
 import QOU.Transcendental.MathlibExt.Polylog.Basic
 import QOU.Transcendental.MathlibExt.Polylog.DilogBridge
+import QOU.Transcendental.Core.GeometricSeriesLocatedCut
+import QOU.Transcendental.Core.InvSquareRateLocatedCut
+import QOU.Transcendental.Core.PolylogLocatedCut
