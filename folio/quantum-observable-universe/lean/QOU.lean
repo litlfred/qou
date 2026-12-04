@@ -65,6 +65,14 @@ import QOU.Transcendental.Bridges.Periods.Catalan
 import QOU.Transcendental.Bridges.Periods.ClausenPiThird
 import QOU.Core.ExpStep
 import QOU.Transcendental.Bridges.Exponential.Exp
+import QOU.Core.OddPowerStep
+import QOU.Transcendental.Bridges.Periods.Log
+import QOU.Transcendental.Bridges.Periods.Arctan
+import QOU.Transcendental.Bridges.Periods.Pi
+import QOU.Core.CutAtlas
+import QOU.Core.ExpAtlas
+import QOU.Core.TowerProfile
+import QOU.Transcendental.Realisation.AgreeRealisation
 import QOU.Core.PhotonConeSpeed
 import QOU.Core.QStep
 import QOU.Core.TarskiSign
