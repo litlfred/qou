@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
+import QOU.BraidsAndKnots.Drinfeld.LegCombinatorics
 
 /-!
 # The pentagon for the associator of `D_ℏ`
@@ -39,18 +40,6 @@ theorem ΦB_mul_reidx (e : L ≃ L') (S T U : Finset L') :
     _ = _ := by
         rw [h, Matrix.mul_assoc, Matrix.mul_assoc, reidx_mul, Equiv.self_trans_symm, reidx_refl,
           Matrix.mul_one]
-
-omit Ψ hc in
-theorem kron_mul_one {L L' L'' M : Type*} [Fintype L'] [DecidableEq L'] [Fintype M] [DecidableEq M]
-    (A : Matrix (L → Fin 2) (L' → Fin 2) ℂ) (B : Matrix (L' → Fin 2) (L'' → Fin 2) ℂ) :
-    kron (A * B) (1 : EndL M) = kron A (1 : EndL M) * kron B (1 : EndL M) := by
-  rw [kron_mul, Matrix.one_mul]
-
-omit Ψ hc in
-theorem one_kron_mul {L L' L'' M : Type*} [Fintype L'] [DecidableEq L'] [Fintype M] [DecidableEq M]
-    (A : Matrix (L → Fin 2) (L' → Fin 2) ℂ) (B : Matrix (L' → Fin 2) (L'' → Fin 2) ℂ) :
-    kron (1 : EndL M) (A * B) = kron (1 : EndL M) A * kron (1 : EndL M) B := by
-  rw [kron_mul, Matrix.one_mul]
 
 section Pent
 

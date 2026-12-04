@@ -396,6 +396,8 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Natural
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Pentagon
 import QOU.BraidsAndKnots.Drinfeld.Reindex
 import QOU.BraidsAndKnots.Drinfeld.LegBlocks
+import QOU.BraidsAndKnots.Drinfeld.TwistAlgebra
+import QOU.BraidsAndKnots.Drinfeld.LegCombinatorics
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
 import QOU.Transcendental.BraidsAndKnots.Flat2D
@@ -418,6 +420,7 @@ import QOU.Transcendental.BraidsAndKnots.KZHexagon
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral
 import QOU.Transcendental.BraidsAndKnots.KZIntertwine
 import QOU.Transcendental.BraidsAndKnots.KZPentagon
+import QOU.BraidsAndKnots.KZShiftFormal
 import QOU.Transcendental.BraidsAndKnots.KZShift
 import QOU.Transcendental.BraidsAndKnots.KZShiftPhi
 import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
