@@ -34,6 +34,19 @@ of the other half is carried by cycles of length at least three. That is a posit
 genuinely many-body contribution: a three-cycle through strands of nucleons i, j, k
 merges 2 with 3 strands, where pair exchanges merge 1 per 2 strands.
 
+## Literature
+
+- The merge count n − c(σ) is the Cayley distance of σ from the identity: the least number of
+  transpositions whose product is σ (Cayley 1849; standard, e.g. Diaconis, *Group
+  Representations in Probability and Statistics*, IMS 1988, ch. 6). The bound n − c ≤ n − 1,
+  attained by an n-cycle, and the involution count are textbook facts. The Lean file proves them
+  from Mathlib's `cycleType` API; nothing new is claimed for them.
+- The 3-port ket web and the 6-port density web are Cautis–Kamnitzer–Morrison, Math. Ann. 360
+  (2014) 351–390, as already used in `CKMWebPortCapAndModeSum`.
+- New here is only the identification: production's strand-pair bond is a two-cycle of the
+  strand routing, so the strand-pair budget is the involution bound, and the remainder of the
+  log-law ceiling is exactly the long-cycle excess Σ(ℓ − 2).
+
 ## How this meets W6 (#11260)
 
 W6 doubles the bulk bond weight (`share_eq_two_mul_cap3Strand_of_W6`), from 3A/2 to
