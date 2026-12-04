@@ -58,8 +58,8 @@ allows signed π): `S(Kπ ‖ Kμ) ≤ S(π ‖ μ)`. Consequences:
 - for the monotone slot `f` (checked on (0, 1]), the dilution `D = Σ τ_k [f(x(1 ⊗ Y)) − f(x(Y))]` is
   `≥ 0` (`dilution_nonneg`).
 
-Why herm and E_Z differ: the Markov trace is compatible with `H_n ⊂ H_{n+1}` (the Markov property),
-so the herm chart does not see idle strands. The conditional expectation onto the centre is not: the
+Why herm and E_Z differ: the Markov trace is compatible with the inclusion `H_n ⊂ H_{n+1}`
+(`tr_{n+1}(x) = tr_n(x)` for `x ∈ H_n`), so the herm chart does not see idle strands. The conditional expectation onto the centre is not: the
 centre of `H_n` is not inside the centre of `H_{n+1}`, and `E_Z` forgets which piece a channel came
 from. The information lost is exactly the χ² drop.
 
@@ -165,4 +165,20 @@ connected parts are positive. That is the missing datum, stated as sharply as th
 - Lean: `QOU/MassTheory/CentreFusionDataProcessing.lean`, 10 declarations (2 definitions, 8 theorems), sorry-free, axioms
   `[propext, Classical.choice, Quot.sound]`, ordered-field base ring.
 - U-mb stays open, with the missing datum named in §4. The P-cell flag from #11420 is explained.
-- Owner card: read bond terms on a common strand space (b = L) or keep the per-piece reading.
+- Owner card (23:26Z, `cmsg_01CLiYvjTLE97k3bqmy2GDQM5b14PGe7UurfMxYtS4ShsZ`): **"Yes, common strand space (b = L)"**. Wired in
+  `computations/mtower_colour_fidelity.py` (backup `QOU_MTOWER_BOND_REF=per_piece`). K = 20, unit U-1:
+
+  | nucleus | P cell before | P cell after | G cell before | G cell after | AME |
+  |---|---|---|---|---|---|
+  | ²H | −0.555 | 2.375 | 0.522 | 1.112 | 2.225 |
+  | ³H | — | 4.751 | 1.044 | 2.224 | 8.482 |
+  | ³He | — | 4.049 | 1.044 | 2.224 | 7.718 |
+  | ⁴He | −1.971 | 6.424 | 1.565 | 3.335 | 28.296 |
+  | ¹²C | — | 22.619 | 5.74 | 12.230 | 92.162 |
+
+  P-cell ratios: ³H/²H 2.000, ³He/²H 1.704, ⁴He/²H 2.704. The G cell stays at 2, 2, 3. These are forward values, not a reason
+  for the choice.
+- **Scope correction (after M5, 2026-12-04 23:36Z):** the card said this "restores Markov compatibility that herm had". That
+  overstates it. The common-strand reading removes the idle-strand (inclusion) artefact only. E_Z is also not invariant
+  under Markov stabilisation `W ↦ W σ_n^{±1}` (M5: meson σ₀² vs electron σ₀σ₁σ₀ give R̂₁ 1.03 vs 1.98; qou-jkyz). No
+  production piece contains a stabilisation, so the scored rows are unaffected.

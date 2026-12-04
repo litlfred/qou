@@ -78,6 +78,14 @@ K_DEFAULT = 20
 # traces of W, not the doubled word W^+ W. The former chart (herm, fixed presentations) is the backup:
 # QOU_MTOWER_CHART=herm.
 CHART = os.environ.get("QOU_MTOWER_CHART", "centre")
+# Bond reference (owner 2026-12-04 23:26Z, card cmsg_01CLiYvjTLE97k3bqmy2GDQM5b14PGe7UurfMxYtS4ShsZ, "Yes, common strand
+# space (b = L)"): each bond term compares the bond word with the nucleon read on the SAME strand space,
+# b(Y) = M_{n+1}(1 (x) Y) - M_{n+1}(bond.Y). The Markov trace ignores idle strands, so in the herm chart this equals the
+# former M_n(Y) - M_{n+1}(bond.Y); the centre chart does not (1/x^Z = 1 + chi^2 from Plancherel, and an idle strand
+# lowers chi^2 by data processing: Lean QOU/MassTheory/CentreFusionDataProcessing.lean), so the former per-piece
+# reading carried a strand-count dilution D >= 0 (audit docs/audits/2026-12-04-m1-centre-chart-fusion-loss.md).
+# Backup: QOU_MTOWER_BOND_REF=per_piece reproduces the former reading.
+BOND_REF = os.environ.get("QOU_MTOWER_BOND_REF", "common_strands")
 MEV_UNIT = "U1_me_over_f"       # the one place the scorecard's MeV unit is chosen (owner card 2026-12-04: N21 -> U-1)
 NUCLEI = (("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2), ("12C", 6, 6))
 AME_PATH = REPO / "computations" / "data" / "ame2020.json"
@@ -151,6 +159,14 @@ def main() -> int:
               "bond.p": F2C.bond(0) + F2C.shifted(F2C.WP, 1),
               "bond.n": F2C.bond(0) + F2C.shifted(F2C.WN, 1),
               "bond.G": F2C.bond(0) + F2C.shifted(F2C.WG, 1)}
+    # The nucleon with one idle strand (strand 0), on the bond's strand space. Only needed in the centre chart:
+    # in herm it equals the bare nucleon exactly (Markov property; checked to 1e-60 in
+    # probes/mtower/m1_centre_chart_fusion_loss_probe.py).
+    spect = {}
+    if BOND_REF == "common_strands" and CHART != "herm":
+        for Y in ("p", "n", "G"):
+            sw = F2C.shifted(X.shift(pieces[Y])[0], 1)
+            spect["spect." + Y] = ([(1, arb(mp.nstr(d, WORK_DPS)), g) for c, d, g in sw], X.strands(sw))
 
     # cross-check the fusion engine against F6b (k = 1..3; W^dag W at n = 4 only to k = 2, F6b is slow there)
     xmax = mp.mpf(0)
@@ -180,6 +196,9 @@ def main() -> int:
             words[nm + ":WdW"] = (conv(X.dag(w) + w), n)
         else:
             words[nm + ":Z"] = (conv(w), n)
+    for nm, (cw, n) in spect.items():
+        words[nm + ":W"] = (cw, n)
+        words[nm + ":Z"] = (cw, n)
     todo = [(key, k) for key in words for k in range(1, K + 1) if f"{key}|{k}" not in cache]
     todo.sort(key=lambda t: (-t[1], -words[t[0]][1], -len(words[t[0]][0])))   # largest first
     _WORKER_WORDS.clear()
@@ -211,8 +230,8 @@ def main() -> int:
         v = cache[ck]
         return mp.mpf(v["mid"]), mp.mpf(v["relrad"])
     R, M, radmax = {}, {}, mp.mpf(0)
-    for nm, w in pieces.items():
-        n = X.strands(X.shift(w)[0])
+    for nm, w in list(pieces.items()) + [(s_, None) for s_ in spect]:
+        n = X.strands(X.shift(w)[0]) if w is not None else spect[nm][1]
         nk = ":WdW" if CHART == "herm" else ":Z"
         cw, cdw = words[nm + ":W"][0], words[nm + nk][0]
         rs, mk, tot = [], [], mp.mpf(0)
@@ -252,7 +271,8 @@ def main() -> int:
             b = mp.mpf(0)
             for Y in order[1:]:
                 YY = "G" if cell == "G" else Y
-                b += M[YY][-1] - M["bond." + YY][-1]
+                ref = M.get("spect." + YY, M[YY])   # common strand space (owner 2026-12-04); = M[YY] in herm
+                b += ref[-1] - M["bond." + YY][-1]
             Bdim[(nm, cell)] = b
             err = (A - 1) * f1 * T_lean
             ame = ame_binding_mev(Z, A)
@@ -300,6 +320,7 @@ def main() -> int:
           .add_parameter("work_dps", WORK_DPS)
           .add_parameter("arb_prec_bits", 360)
           .add_parameter("scorecard_mev_unit", MEV_UNIT)
+          .add_parameter("bond_reference", BOND_REF)
           .add_parameter("q0", fmt(q, 50))
           .add_data("units_MeV", {u: fmt(v, 30) for u, v in units.items()})
           .add_data("truncation", {
@@ -318,10 +339,14 @@ def main() -> int:
                                     "backup_M_D_K": fmt(-M[nm][-1]),
                                     "M_by_K": [fmt(v, 20) for v in M[nm]],
                                     "R_hat_by_k": [fmt(v, 20) for v in R[nm]]} for nm, w in pieces.items()})
+          .add_data("pieces_common_strand_reference", {
+              nm: {"n": spect[nm][1], "M_K": fmt(M[nm][-1]), "M_by_K": [fmt(v, 20) for v in M[nm]],
+                   "R_hat_by_k": [fmt(v, 20) for v in R[nm]],
+                   "dilution_D_K": fmt(M[nm][-1] - M[nm.split(".", 1)[1]][-1])} for nm in spect})
           .add_data("rows", rows)
           .add_data("chart_free_ratios", ratios)
           .add_data("piece_locality", {
-              "statement": "B is piece-local: B = Sum_{i>=2} [M(Y_i) - M(bond.Y_i)]. In cell G every bond is the same "
+              "statement": "B is piece-local: B = Sum_{i>=2} [M(1 (x) Y_i) - M(bond.Y_i)] (common strand space, owner 2026-12-04). In cell G every bond is the same "
                            "piece, so B = (A-1) b(G) and B_3/B_2 = 2, B_4/B_2 = 3 by construction, at every K. The "
                            "chart-free test fails by construction, not by truncation: a sum of pairwise bond terms "
                            "cannot reproduce light-nuclear binding (Lean QOU.MassTheory.AmeBindingNotPairwise).",
