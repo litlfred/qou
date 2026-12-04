@@ -5,6 +5,8 @@ import Leitner2005.RingTheory.FormalGroup.StrongMultiplicativity
 import Leitner2005.RingTheory.GroebnerShirshov.LiePBW
 import Leitner2005.Thesis.Basic
 import Leitner2005.Thesis.DistPresentation
+import Leitner2005.Thesis.Errata
+import Leitner2005.Thesis.ErrataFormalGroupLaw
 import Leitner2005.Thesis.FormalGroups
 import Leitner2005.Thesis.Items
 import Leitner2005.Thesis.Pending
