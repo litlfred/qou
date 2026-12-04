@@ -122,6 +122,23 @@ sub-additive in A. Recorded negative for the closed web as the coupler.
   E⁺∇₃(h) = 2.2238 MeV is linear over the coefficient ring, so E_Z leaves it unchanged. The tower's
   under-binding is specific to the tower.
 
+### 4a. Whole-nucleus channel concentration (tested, negative)
+
+Probe `computations/probes/mtower/m1_channel_concentration_probe.py` (K = 8, output `.K8.out.txt`). If the whole web
+is read in one channel J* (a channel rule like N30's), then π_W = δ_{J*} and x_k(W) = μ_{J*}(A+2), so the coupler drops out
+and only the strand count and the channel remain. With the ambient piece reference:
+
+| J* | B2 | B3/B2 | B4/B2 | u₃ | u₄ |
+|---|---|---|---|---|---|
+| lowest channel | 1.556 | 0.871 | 1.052 | −3.31 | +5.55 |
+| highest channel | 1.275 | 1.128 | 1.252 | −2.39 | +3.49 |
+
+The magnitude is large, but B barely grows with A and u₃ < 0. This is the L1 cap of `WholeWordRatioBound` (F17): since
+0 ≤ f ≤ f(1) on [0, 1], every whole-word mass lies in [−f(1) Σ_{k≥1} τ_k, 0], whatever the coupler or channel rule. So any
+reading of the whole nucleus through one chart value is bounded independently of A. A coupler with ratios that grow with A
+has to act piece-locally: a genuine 3- and 4-nucleon letter (like F9c's Brunnian, which binds only at k ≤ 2) whose
+connected parts are positive. That is the missing datum, stated as sharply as the corpus allows.
+
 ## Literature
 
 - I. Csiszár, *Information-type measures of difference of probability distributions and indirect
