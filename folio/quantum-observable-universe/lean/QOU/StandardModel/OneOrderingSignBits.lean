@@ -277,12 +277,20 @@ theorem odd_word_flips (l : List A) (h : Odd l.length) :
     (l.map (fun s => -s)).prod = -l.prod := by
   rw [word_neg, h.neg_one_pow, neg_one_mul]
 
-/-- The meson `σ₁σ₁` and the electron `σ₀σ₁σ₀` are separated by the product bit, even though
-the mass identity reads only their link class. -/
+/-- At fixed words, the meson `σ₁σ₁` (two strands) and the electron `σ₀σ₁σ₀` (three strands)
+are separated by the product bit. This is **not** a closure invariant: the factor is
+`(−1)^length = sgn(perm) = (−1)^(n − c)`, which a Markov stabilisation changes
+(`stabilised_meson_flips`). Its Markov-invariant form `(−1)^c` is `+1` for both. -/
 theorem meson_electron_separated (s₀ s₁ : A) :
     ([s₁, s₁].map (fun s => -s)).prod = [s₁, s₁].prod ∧
       ([s₀, s₁, s₀].map (fun s => -s)).prod = -[s₀, s₁, s₀].prod :=
   ⟨even_word_blind _ ⟨1, rfl⟩, odd_word_flips _ ⟨1, rfl⟩⟩
+
+/-- The stabilised meson `σ₀σ₀σ₁` (three strands, conjugate to the electron) flips exactly like
+the electron: at equal strand count the product bit does not separate them. -/
+theorem stabilised_meson_flips (s₀ s₁ : A) :
+    ([s₀, s₀, s₁].map (fun s => -s)).prod = -[s₀, s₀, s₁].prod :=
+  odd_word_flips _ ⟨1, rfl⟩
 
 end ProductBit
 

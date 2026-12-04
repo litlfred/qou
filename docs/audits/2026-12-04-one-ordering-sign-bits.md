@@ -69,9 +69,14 @@ word it acts by (−1)^length (`word_neg`). So:
 - even words are blind to it (`even_word_blind`): the meson σ₁², the pion's Hopf word σ₀^{±2},
   and the lepton ladder T(2,2k);
 - odd words change sign (`odd_word_flips`): the electron σ₀σ₁σ₀;
-- `meson_electron_separated`: the product bit tells the meson from the electron, which the
-  mass identity (link class only) cannot do (qou-wp3y).
+- `meson_electron_separated`: at **fixed words** the product bit tells σ₁² from σ₀σ₁σ₀.
+  **Qualification (S4, PR #11308 §6b):** (−1)^length = sgn(perm) = (−1)^(n − c), which a Markov
+  stabilisation changes. The stabilised meson σ₀²σ₁ is conjugate to the electron
+  (`LeptonNumberBraidLevel.electron_conj_eq_meson_stab`) and flips the same way
+  (`stabilised_meson_flips`). The Markov-invariant form (−1)^c is +1 for both. So χ·C is **not**
+  a closure invariant and does not separate the meson from the electron as links (qou-wp3y
+  stays open).
 
-So the second bit does see the pion, but only through its product with χ, and it gives a
-**grading**, not an energy. A chiral energy term built on this grading (as GMOR does with the
+So the second bit sees the pion only through its product with χ, as a word-level
+**grading** (strand count fixed), not a link invariant and not an energy. A chiral energy term built on this grading (as GMOR does with the
 condensate) would be a new definition, so it needs the owner's tap. Its size is not derived here.
