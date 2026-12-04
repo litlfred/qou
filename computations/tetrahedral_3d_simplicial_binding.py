@@ -69,6 +69,16 @@ def _radical_ball(rid: int, prec: int):
     return hit
 
 
+def radical_sum_ball(counts, prec: int):
+    """Σ n_id · radical(id) as an Arb ball at ``prec`` bits (exact integer counts)."""
+    from flint import arb
+    acc = arb(0)
+    for rid, n in counts.items():
+        if n:
+            acc += n * _radical_ball(rid, prec)
+    return acc
+
+
 def radical_sum(counts) -> mp.mpf:
     """Σ n_id · radical(id), certified to the working precision."""
     from flint import arb, ctx
@@ -371,6 +381,22 @@ def compute_k2_slot1_invariants(q: mp.mpf, work_dps: int = 95) -> dict[str, mp.m
     raise ArithmeticError("slot-1 invariants: could not certify the requested digits")
 
 
+def _form_b_alpha_ball(qf: Fraction):
+    """Certified Form-B root at the rational q = qf (caller sets ctx.prec)."""
+    from flint import arb, fmpq
+    from qou_substrate.exact import certified_poly_root
+    qb = arb(fmpq(qf.numerator, qf.denominator))
+    h = qb - 1 / qb
+    q9 = (qb**9 - qb ** (-9)) / h
+    q10 = (qb**10 - qb ** (-10)) / h
+    pi = arb.pi()
+    t_term = qb * q9 * q10 + 2 / (3 * pi)
+    h_term = ((qb**2 - qb ** (-2)) / h) / (8 * pi)
+    a0 = (-t_term + (t_term * t_term + 4 * h_term).sqrt()) / (2 * h_term)
+    coeffs = [arb(-1), t_term, h_term, -h_term * h * h]
+    return certified_poly_root(coeffs, a0.mid(), abs(a0).upper() * arb(2) ** -20)
+
+
 def solve_form_b_alpha(q: mp.mpf) -> mp.mpf:
     """QOU Form-B Bring-Schwinger cubic for alpha_EM(q), as a certified cut.
 
@@ -384,20 +410,7 @@ def solve_form_b_alpha(q: mp.mpf) -> mp.mpf:
     from qou_substrate.exact import _certified, ball_to_mpf, certified_poly_root, to_fraction
 
     qf = to_fraction(q)
-
-    def build():
-        qb = arb(fmpq(qf.numerator, qf.denominator))
-        h = qb - 1 / qb
-        q9 = (qb**9 - qb ** (-9)) / h
-        q10 = (qb**10 - qb ** (-10)) / h
-        pi = arb.pi()
-        t_term = qb * q9 * q10 + 2 / (3 * pi)
-        h_term = ((qb**2 - qb ** (-2)) / h) / (8 * pi)
-        a0 = (-t_term + (t_term * t_term + 4 * h_term).sqrt()) / (2 * h_term)
-        coeffs = [arb(-1), t_term, h_term, -h_term * h * h]
-        return certified_poly_root(coeffs, a0.mid(), abs(a0).upper() * arb(2) ** -20)
-
-    return ball_to_mpf(_certified(build, mp.mp.dps), mp.mp.dps)
+    return ball_to_mpf(_certified(lambda: _form_b_alpha_ball(qf), mp.mp.dps), mp.mp.dps)
 
 
 def build_fcc_shell_ordering(max_a: int = 430, layers: bool = True) -> list[tuple[int, int, int]]:
@@ -469,7 +482,7 @@ def build_fcc_shell_ordering(max_a: int = 430, layers: bool = True) -> list[tupl
 def precompute_complex_for_a(
     a_val: int,
     fcc_pts: list[tuple[int, int, int]],
-    inv_d_cache: dict[int, mp.mpf],
+    inv_d_cache: dict[int, tuple],  # d² → (certified 1/dist mpf, radical id)
 ) -> dict:
     """Build edges, 2-facets, unit-cube q-tetrahedra, 2-vertex hinges, and 3-strand port caps."""
     one, two, three, four = mp.mpf(1), mp.mpf(2), mp.mpf(3), mp.mpf(4)
@@ -508,16 +521,18 @@ def precompute_complex_for_a(
     # combination into a certified Arb ball once.  The mpf in each tuple is
     # that radical's certified value, kept for the probes that read it.
     cap_q = [min(Fraction(1), Fraction(CAP_PORTS, max(1, deg[i]))) for i in range(a_val)]
+    # cap_q[i] = CAP_PORTS/eff[i] exactly, with the integer eff = max(CAP_PORTS, deg)
+    eff = [max(CAP_PORTS, deg[i]) for i in range(a_val)]
     memo: dict[tuple, int] = {}
 
     def _key(k: int, idxs: tuple) -> int:
-        mk = (k, *sorted(cap_q[ix] for ix in idxs))
+        mk = (k, *sorted(eff[ix] for ix in idxs))
         rid = memo.get(mk)
         if rid is None:
-            prod = Fraction(1)
-            for c in mk[1:]:
-                prod *= c
-            rid = memo[mk] = radical_id(k, prod.numerator, prod.denominator)
+            den = 1
+            for e in mk[1:]:
+                den *= e
+            rid = memo[mk] = radical_id(k, CAP_PORTS ** len(idxs), den)
         return rid
 
     edge_keys = [_key(2, (u, v)) for u, v in edges]
@@ -557,10 +572,12 @@ def precompute_complex_for_a(
         for j in range(i + 1, a_val):
             xj, yj, zj = pts[j]
             d2 = (xi - xj) ** 2 + (yi - yj) ** 2 + (zi - zj) ** 2
-            if d2 not in inv_d_cache:
-                inv_d_cache[d2] = radical_mpf(radical_id(2, 2, d2))
-            row.append(inv_d_cache[d2])
-            dkey_row.append(radical_id(2, 2, d2))
+            hit = inv_d_cache.get(d2)
+            if hit is None:
+                rid = radical_id(2, 2, d2)
+                hit = inv_d_cache[d2] = (radical_mpf(rid), rid)
+            row.append(hit[0])
+            dkey_row.append(hit[1])
         inv_dist_rows.append(row)
         inv_d2_rows.append(dkey_row)
 
@@ -605,6 +622,8 @@ def precompute_complex_for_a(
         "inv_dist_rows": inv_dist_rows,
         "inv_d2_rows": inv_d2_rows,
         "coul_by_z": coul_by_z,
+        "coul_by_z_exact": coul_by_z_exact,
+        "sum_all_ce_exact": sum_all_ce_exact,
         "edge_keys": edge_keys,
         "tri_keys": tri_keys,
         "tet_keys": tet_keys,
@@ -714,12 +733,80 @@ class TetrahedralSimplicialEvaluator:
 
         self.w_hinge = self.b_pair_mev * (self.rho_q1**2) * self.eta_tv
         self.q_two = self.q0 + one / self.q0
+        self._init_balls()
         self._belt_cache: dict[int, tuple[mp.mpf, mp.mpf]] = {}
 
         self._fcc_pts = build_fcc_shell_ordering(max_a)
-        self._inv_d_cache: dict[int, mp.mpf] = {}
+        self._inv_d_cache: dict[int, tuple] = {}
         self._comp_cache: dict[int, dict] = {}
         self._zn_cache: dict[tuple[int, int], dict[str, mp.mpf | int]] = {}
+
+    def _init_balls(self) -> None:
+        """EXACT (2026-12-04, milestone qou-sdx0): every evaluator constant as an
+        Arb ball from exact inputs — q₀ and the masses read as the rationals they
+        are; slot-1 invariants, Form-B α and the q-Hankel f as certified cuts.
+        evaluate() assembles each output in ball arithmetic and rounds once, so
+        its mpf outputs are certified to the working precision."""
+        from flint import arb, ctx, fmpq
+        from qou_substrate.exact import _bits, to_fraction
+
+        def fq(x):
+            f = to_fraction(x)
+            return arb(fmpq(f.numerator, f.denominator))
+
+        self._dps = max(mp.mp.dps, 85)
+        self._prec = _bits(self._dps) + 96
+        with ctx.workprec(self._prec):
+            q = fq(self.q0)
+            me, mpp = fq(self.m_e_mev), fq(self.m_p_mev)
+            h0 = q - 1 / q
+            hbar = 1 - 1 / q
+
+            def qn(n):
+                return (q**n - q ** (-n)) / h0
+
+            slot = _k2_slot1_balls(to_fraction(self.q0))
+            alpha = _form_b_alpha_ball(to_fraction(self.q0))
+            from qhankel_shape_exact import qhankel_shape_factor_ball
+            f_s = qhankel_shape_factor_ball(Fraction(1, 2), to_fraction(self.q0), self._prec)
+            rho = (qn(2) * qn(3) / qn(4)).sqrt()
+            eta = qn(2) ** 2 / (qn(3) ** 2 * qn(4))
+            b_pair = me * ((1 + q) / hbar**3) * slot["b1_k2_markov"]
+            b_like = b_pair * slot["w_like_over_pn"]
+            tau_e = q**3 * (q**4 + 1) / (q**2 + 1) ** 2
+            c_der = 1 / (-tau_e.log())
+            d_beta = (q**2 + q ** (-2)).log()
+            d_cas = (q**4 + q ** (-4)) - (q**2 + q ** (-2))
+            mp_me = mpp / me
+            rad_beta = (q / 2).sqrt() / ((c_der * d_beta) / mp_me).sqrt()
+            rad_cas = (q / 2).sqrt() / ((c_der * d_cas) / mp_me).sqrt()
+            w_hinge = b_pair * rho**2 * eta
+            self._B = {
+                "b_like": b_like,
+                "b_pn_minus_like": b_pair - b_like,
+                "w_face": b_pair * rho,
+                "w_tet": b_pair * rho**2,
+                "w_hinge": w_hinge,
+                "e_coul_cas": f_s * alpha * mpp / rad_cas,
+                "e_coul_beta": f_s * alpha * mpp / rad_beta,
+                "q_two": q + 1 / q,
+            }
+
+    def _belt_ball(self, x_count: int):
+        """Ball version of belt_roof_bonuses (integer shell counts × exact balls)."""
+        from flint import arb
+        if x_count < 28:
+            return arb(0), arb(0)
+        k_closed = 0
+        while belt_magic_closure(k_closed + 1) <= x_count:
+            k_closed += 1
+        if k_closed < 3:
+            return arb(0), arb(0)
+        v_val = x_count - belt_magic_closure(k_closed)
+        m_k = equatorial_belt_len(k_closed)
+        occ = max(0, m_k - v_val) * self._B["q_two"] * self._B["w_hinge"]
+        sharp = (m_k * self._B["w_hinge"]) if v_val == 0 else arb(0)
+        return occ, sharp
 
     def _belt_for(self, x_count: int) -> tuple[mp.mpf, mp.mpf]:
         res = self._belt_cache.get(x_count)
@@ -774,70 +861,85 @@ class TetrahedralSimplicialEvaluator:
             for idx in n_pref[: (z_val - len(p_pref))]:
                 is_p[idx] = True
 
-        b_like = self.b_pair_mev * self.w_like_ratio
         # Exact: each sum is an integer combination of radicals (see
-        # precompute_complex_for_a); count the keys, then one certified ball.
-        ek, tk, qk, hk = comp["edge_keys"], comp["tri_keys"], comp["tet_keys"], comp["hinge_keys"]
-        pn_ce = radical_sum(Counter(
-            ek[n] for n, (u, v, _ce) in enumerate(comp["edge_caps"]) if is_p[u] != is_p[v]
-        ))
-        e_sum = b_like * comp["sum_all_ce"] + (self.b_pair_mev - b_like) * pn_ce
+        # precompute_complex_for_a): count the ids, then assemble every output in
+        # Arb ball arithmetic from the exact constants (_init_balls), round once.
+        from flint import ctx
+        from qou_substrate.exact import ball_to_mpf
 
-        w_face = self.b_pair_mev * self.rho_q1
-        f_sum = w_face * radical_sum(Counter(
+        ek, tk, qk, hk = comp["edge_keys"], comp["tri_keys"], comp["tet_keys"], comp["hinge_keys"]
+        pn_cnt = Counter(
+            ek[n] for n, (u, v, _ce) in enumerate(comp["edge_caps"]) if is_p[u] != is_p[v]
+        )
+        f_cnt = Counter(
             tk[n]
             for n, (i, j, k, _cf) in enumerate(comp["tri_caps"])
             if (is_p[i] + is_p[j] + is_p[k]) in (1, 2)
-        ))
-
-        w_tet = self.b_pair_mev * (self.rho_q1**2)
-        t_sum = w_tet * radical_sum(Counter(
+        )
+        t_cnt = Counter(
             qk[n]
             for n, (i, j, k, m, _ct) in enumerate(comp["tet_caps"])
             if (is_p[i] + is_p[j] + is_p[k] + is_p[m]) == 2
-        ))
-
-        h_sum = self.w_hinge * radical_sum(Counter(
+        )
+        h_cnt = Counter(
             hk[n]
             for n, (_u, _v, t1, t2, _ch) in enumerate(comp["hinge_caps"])
             if (is_p[t1[0]] + is_p[t1[1]] + is_p[t1[2]] + is_p[t1[3]]) == 2
             and (is_p[t2[0]] + is_p[t2[1]] + is_p[t2[2]] + is_p[t2[3]]) == 2
-        ))
-
-        coul_by_z = comp["coul_by_z"]
-        if z_val < len(coul_by_z):
-            coul_geom = coul_by_z[z_val]
+        )
+        coul_exact = comp["coul_by_z_exact"]
+        ball_cache = comp.setdefault("_ball_cache", {})
+        c_cnt = None
+        if z_val < len(coul_exact):
+            c_key = ("coul", z_val)
+            if c_key not in ball_cache:
+                with ctx.workprec(self._prec):
+                    ball_cache[c_key] = radical_sum_ball(coul_exact[z_val], self._prec)
         else:
+            c_key = None
             p_indices = [idx for idx in range(a_val) if is_p[idx]]
             d2_rows = comp["inv_d2_rows"]
-            cnt: Counter = Counter()
+            c_cnt = Counter()
             for ii in range(len(p_indices)):
                 i = p_indices[ii]
                 ri = d2_rows[i]
-                cnt.update(ri[p_indices[jj] - i - 1] for jj in range(ii + 1, len(p_indices)))
-            coul_geom = radical_sum(cnt)
+                c_cnt.update(ri[p_indices[jj] - i - 1] for jj in range(ii + 1, len(p_indices)))
 
-        b_strong = e_sum + f_sum + t_sum + h_sum
-        coul_cas = self.e_coul_cas_mev * coul_geom
-        coul_beta = self.e_coul_beta_mev * coul_geom
-        occ_z, sharp_z = self._belt_for(z_val)
-        occ_n, sharp_n = self._belt_for(n_val)
-
-        b_cas = b_strong - coul_cas
-        b_beta = b_strong - coul_beta
+        B, P = self._B, self._prec
+        with ctx.workprec(P):
+            if "all_ce" not in ball_cache:
+                ball_cache["all_ce"] = radical_sum_ball(comp["sum_all_ce_exact"], P)
+            e_sum = (B["b_like"] * ball_cache["all_ce"]
+                     + B["b_pn_minus_like"] * radical_sum_ball(pn_cnt, P))
+            f_sum = B["w_face"] * radical_sum_ball(f_cnt, P)
+            t_sum = B["w_tet"] * radical_sum_ball(t_cnt, P)
+            h_sum = B["w_hinge"] * radical_sum_ball(h_cnt, P)
+            coul_geom = ball_cache[c_key] if c_key is not None else radical_sum_ball(c_cnt, P)
+            b_strong = e_sum + f_sum + t_sum + h_sum
+            coul_cas = B["e_coul_cas"] * coul_geom
+            coul_beta = B["e_coul_beta"] * coul_geom
+            occ_z, sharp_z = self._belt_ball(z_val)
+            occ_n, sharp_n = self._belt_ball(n_val)
+            b_beta = b_strong - coul_beta
+            balls = {
+                "b_strong_MeV": b_strong,
+                "coul_cas_MeV": coul_cas,
+                "coul_beta_MeV": coul_beta,
+                "b_pred_cas_MeV": b_strong - coul_cas,
+                "b_pred_beta_MeV": b_beta,
+                "b_pred_belt_occ_MeV": b_beta + occ_z + occ_n,
+                "b_pred_belt_sharp_MeV": b_beta + sharp_z + sharp_n,
+            }
+        for name, b in balls.items():
+            if not _rel_ok(b, mp.mp.dps):
+                raise ArithmeticError(f"{name} not certified at {mp.mp.dps} digits: {b}")
         out: dict[str, mp.mpf | int] = {
             "E": comp["E"],
             "F": comp["F"],
             "T": comp["T"],
             "H": comp["H"],
             "beta1": comp["beta1"],
-            "b_strong_MeV": b_strong,
-            "coul_cas_MeV": coul_cas,
-            "coul_beta_MeV": coul_beta,
-            "b_pred_cas_MeV": b_cas,
-            "b_pred_beta_MeV": b_beta,
-            "b_pred_belt_occ_MeV": b_beta + occ_z + occ_n,
-            "b_pred_belt_sharp_MeV": b_beta + sharp_z + sharp_n,
+            **{name: ball_to_mpf(b, mp.mp.dps) for name, b in balls.items()},
         }
         self._zn_cache[key] = out
         return out

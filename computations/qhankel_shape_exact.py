@@ -99,6 +99,7 @@ def mixed_shape_factor_ball(components, step: Fraction, prec: int) -> arb:
             # inputs p, Q, a, P are rebuilt from the exact step at that precision.
             extra = int(k * k * ln_step / math.log(2)) + prec + 128 if k < 0 else 64
             wp = prec + extra
+            wp = -(-wp // 512) * 512   # bucket, so the constants are rebuilt rarely
             nu_q = fmpq(nu.numerator, nu.denominator)
             with ctx.workprec(wp):
                 key = (wp, nu)
