@@ -42,3 +42,24 @@ Probe: `computations/probes/q_ilp/q_ilp_horn_tail.py` (+ witness). Builds on PR 
 
 Chapoton's q-Ehrhart polynomials (already ingested, `reading3_closed_form.segment_L`); the area/volume split is the
 q-analogue of Ehrhart's leading coefficient (volume) times the cone's generating function (area).
+
+## Recompute on larger boxes (fast certified enumerator)
+
+`computations/probes/q_ilp/q_ilp_box_fast.py`: TL block characters from integer letter matrices, then powers and
+`trace(L·R)` in arb balls (3000 bits); the block test is contracted one strand at a time. Every sign is decided by its
+ball (`undecided: []` in every witness). Reproduces the k ≤ 12, m ≤ 4 feasible set exactly (770 states) and the PR 11348
+P7 numbers on the k ≤ 6, m ≤ 3 box exactly (tr_D mean 0.3864651804, spread 0.3228777226). k ≤ 12 box: 13 s.
+
+| box (K, M) | feasible states | Z_box(q₀) | certified Z − Z_box ≤ | P7 weight 1: ⟨tr_D⟩ ± spread | ⟨cost⟩ ± spread |
+|---|---|---|---|---|---|
+| (6, 3) | 40 | — | — | 0.386 ± 0.323 | 39.0 ± 6.0 |
+| (12, 4) | 770 | 1.8374 | 3.04 | — | — |
+| (24, 8) | 21 088 | 2.9475 | 0.652 | 0.518 ± 0.457 | 59.5 ± 17.7 |
+| (48, 16) | 1 264 930 | 3.2084 | 0.0166 | 0.564 ± 0.594 | 62.8 ± 21.1 |
+
+So **Z(q₀) ∈ [3.2084, 3.2250]** (0.5 % certified), versus 1.84 on the old box. The ILP optimum (cost 30) is unchanged:
+every state outside the old box costs at least 46.
+
+Probe B (labelled, not production) moved: ⟨tr_D⟩ 0.386 → 0.564 and ⟨cost⟩ 39 → 63 under weight 1; under the trace weight
+⟨tr_D⟩ 0.66 → 1.19. The Z tail bound certifies Z, not these averages: tr_D grows with the state, so ⟨tr_D⟩ needs its own
+tail bound (|tr_D(s)| ≤ Σ_λ y_λ dim_λ · ‖ρ(word_s)‖) before it can be quoted. Production values are unaffected.
