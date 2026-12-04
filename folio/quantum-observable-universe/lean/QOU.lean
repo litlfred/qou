@@ -2709,3 +2709,4 @@ import QOU.MassTheory.CayleyMengerGram
 import QOU.MassTheory.TetrahedronDimerPacking
 import QOU.Transcendental.MathlibExt.Polylog.Clausen
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
+import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn
