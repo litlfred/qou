@@ -77,7 +77,7 @@ runs every source-level Lean audit and writes one record per gate to
   `ConvergesTo`, `seqCut`, `AdicCut` or `Coev`, in its module or a direct
   importer (`Cut.ofPoint` does not count). Drain one by (a) an explicit rate,
   so locatedness is a theorem (`convergesTo_of_rate`; example
-  `QOU/Transcendental/Core/ClausenLocatedCut.lean`), (b) a `WithinResolution ε`
+  `QOU/Transcendental/Core/InvSquareSeriesLocatedCut.lean`), (b) a `WithinResolution ε`
   statement, or (c) `[Coev E]` on a named conjecture; then `--shrink`. A
   module the transcendental-boundary strangler moves in brings its entries
   with `--admit-moved <module>` (refused unless git shows the rename). Any
