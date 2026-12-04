@@ -607,16 +607,14 @@ theorem kashaevProd_le_max_of_le {N k w : ℕ} (hN : N ≠ 0) (hkw : k ≤ w)
     (hw : 6 * w ≤ 5 * N) :
     kashaevProd N k ≤ max 1 (kashaevProd N w) := by
   rcases le_or_gt (6 * k) N with hlow | hhigh
-  · have h := kashaevProd_le_of_falling_small hN (Nat.zero_le k) (fun j _ hj2 => by
-      have hj : 6 * j ≤ N := by omega
-      exact_mod_cast hj)
+  · have h : kashaevProd N k ≤ kashaevProd N 0 :=
+      QOU.Core.KashaevLevelProduct.levelProd_le_of_falling (fun j => (kashaevFactor_signs hN j).1)
+        (Nat.zero_le k) fun j _ hj2 => ((kashaevFactor_signs hN j).2 (by omega)).1 (by omega)
     rw [kashaevProd_zero] at h
     exact le_trans h (le_max_left _ _)
-  · have h := kashaevProd_le_of_rising hN hkw (fun j hj1 hj2 => ⟨by
-      have hj : N ≤ 6 * j := by omega
-      exact_mod_cast hj, by
-      have hj : 6 * j ≤ 5 * N := by omega
-      exact_mod_cast hj⟩)
+  · have h : kashaevProd N k ≤ kashaevProd N w :=
+      QOU.Core.KashaevLevelProduct.levelProd_le_of_rising (fun j => (kashaevFactor_signs hN j).1)
+        hkw fun j hj1 hj2 => ((kashaevFactor_signs hN j).2 (by omega)).2.1 (by omega) (by omega)
     exact le_trans h (le_max_right _ _)
 
 /-- **The whole region below the secant window is at most `w · max 1 g_w`.**
@@ -638,7 +636,7 @@ theorem sum_kashaevProd_below_window_le {N w : ℕ} (hN : N ≠ 0) (hw : 6 * w �
         rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
 
 /-- `N² ≤ kashaevProd N ⌊5N/6⌋` — the peak dominates the exact endpoint value
-`kashaevProd N (N−1) = N²`.  Sharper than `one_le_kashaevProd_argmax`, and it
+`kashaevProd N (N−1) = N²`.  Sharper than `1 ≤ g_{k*}`, and it
 is what makes the `k ≤ N/6` terms (each `≤ 1`) negligible against the peak. -/
 theorem sq_le_kashaevProd_argmax {N : ℕ} (hN : 6 ≤ N) :
     ((N : ℝ)) ^ 2 ≤ kashaevProd N (5 * N / 6) := by
@@ -648,9 +646,9 @@ theorem sq_le_kashaevProd_argmax {N : ℕ} (hN : 6 ≤ N) :
   have hdiv := Nat.div_add_mod (5 * N) 6
   have hmod : 5 * N % 6 < 6 := Nat.mod_lt _ (by norm_num)
   have hfall : kashaevProd N (N - 1) ≤ kashaevProd N (5 * N / 6) := by
-    refine kashaevProd_le_of_falling hN0 (by omega) (by omega) (fun j hj1 _ => ?_)
-    have hj : 5 * N < 6 * j := by omega
-    exact_mod_cast Nat.le_of_lt hj
+    exact QOU.Core.KashaevLevelProduct.levelProd_le_of_falling
+      (fun j => (kashaevFactor_signs hN0 j).1) (by omega)
+      fun j hj1 hj2 => ((kashaevFactor_signs hN0 j).2 (by omega)).2.2 (by omega)
   rwa [kashaevProd_endpoint hN0] at hfall
 
 /-! ## Part 7 — the first LOWER bound: the peak is not a spike
