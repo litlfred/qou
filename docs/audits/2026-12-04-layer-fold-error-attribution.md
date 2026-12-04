@@ -72,3 +72,12 @@ What this points at: the remaining fault is the **surface**. Whatever the orderi
 surface cells (incomplete tetrahedra) and the proton placement decide the number; no
 ordering can make 50 and 82 appear. Both point to a surface or spin-orbit term rather than
 to the fold count. That is the open item for the Dirac thread (bean `qou-jn4w`).
+
+## Addendum: F1 in production (owner card 2026-12-04, "Switch to F1")
+
+`build_fcc_shell_ordering(layers=True)` now sorts each layer by squared distance to
+the hole, then contacts (F1). Regenerated `mass-table-comprehensive.witness.json` and
+the scorecard: binding error on the 2,542-nuclide cohort is **30.37 % mean / 31.78 %
+median** (layers with the greedy fill: 31.57 % / 33.13 %; radial: 29.73 %). 42 of 2,542
+within 10 % (was 36). The remaining gap to radial (0.6 points) is the tetrahedron count
+loss at partial layers; the N = 50, 82 gaps still need a surface / spin–orbit term.
