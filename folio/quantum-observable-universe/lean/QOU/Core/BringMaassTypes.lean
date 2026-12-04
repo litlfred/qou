@@ -4,6 +4,9 @@ import QOU.BringsSurface.BringReflectionParity
 /-!
 # Maass (Laplace) harmonics of Bring's surface by `S₅` type — the analytic reading
 
+**Moved out of `QOU.Transcendental.BringsSurface.BringMaassTypes`** (per-theorem strangler, `skills/local/qou-lean-rules.md` §7e):
+every statement here is algebraic. Declaration names and namespace are unchanged.
+
 Bean `qou-u81q`. This module is on the transcendental side of the boundary
 (`QOU/Transcendental/`) because its **reading** is analytic: the hyperbolic Laplacian `Δ` on
 `L²(B)`. Its Lean content is finite. It never names an eigenvalue: eigenvalues are opaque

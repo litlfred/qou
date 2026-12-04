@@ -10,6 +10,9 @@ import Mathlib.Tactic.Positivity
 /-!
 # Constructive `H₂(q)` Realization of `QOU.ParticleInteractions.atomic_lp_stability` (`qou-k6ub`)
 
+**Moved out of `QOU.Transcendental.Confinement.AtomicLpStabilityRealBridge`** (per-theorem strangler, `skills/local/qou-lean-rules.md` §7e):
+every statement here is algebraic. Declaration names and namespace are unchanged.
+
 Bridges the pure `[CommRing R]` / `[IsStrictOrderedRing R]` theorems of
 `QOU.Confinement.AtomicAndHadronicLpStabilityCommRing` to the archimedean signature of
 `QOU.ParticleInteractions.atomic_lp_stability` (`QOU/Confinement/atomic_lp_stability.lean`)

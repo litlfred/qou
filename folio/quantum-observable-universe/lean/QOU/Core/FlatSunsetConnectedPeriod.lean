@@ -10,6 +10,9 @@ import QOU.MassTheory.EmTwoLoopMeasureConnected
 /-!
 # A two-loop period that is `ζ(3)`: the flat sunset on a torus quotient of Bring (bean `qou-l4t2`)
 
+**Moved out of `QOU.Transcendental.MassTheory.FlatSunsetConnectedPeriod`** (per-theorem strangler, `skills/local/qou-lean-rules.md` §7e):
+every statement here is algebraic. Declaration names and namespace are unchanged.
+
 Behind the transcendental boundary. Nothing here is computed from data, and the analytic
 theorem is carried as a **hypothesis field**, not proved.
 
