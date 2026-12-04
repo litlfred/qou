@@ -69,6 +69,16 @@ theorem aniso_horizontal {q t : ℝ} (hq : 0 < q) (ht : 0 < t) :
   have : π ≠ 0 := pi_ne_zero
   field_simp
 
+/-- **Mixed plane (corpus weights read literally).** One Reeb axis (weight `1`) and one
+horizontal axis (weight `q⁻²`): `a₀ = q/(4π)`. This is what the corpus weights give if the
+radial axis is horizontal. It is the alternative to `PerLoopPlaneReeb.radial_unrescaled`. -/
+theorem aniso_mixed {q t : ℝ} (hq : 0 < q) (ht : 0 < t) :
+    anisoLeadingCoeff 1 (q⁻¹ ^ 2) t = q / (4 * π) := by
+  rw [anisoLeadingCoeff_eq one_pos (by positivity) ht, one_mul,
+    Real.sqrt_sq (by positivity)]
+  have : π ≠ 0 := pi_ne_zero
+  field_simp
+
 /-- **Hypothesis (no instance).** The per-loop plane is a Reeb plane: its angular axis is the
 Reeb circle, which carries weight `1` in the corpus q-Laplacian, and its radial axis is not
 rescaled. -/

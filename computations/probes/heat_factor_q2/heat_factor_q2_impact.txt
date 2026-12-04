@@ -18,3 +18,9 @@ corpus q-heat (dt = q^-2 Lap)  mu1 = q^2/(8 pi)
   shift vs baseline = 0.000135468 (988.56 ppb)
   [comparison only] 1/alpha - CODATA = 0.000135465 (988.54 ppb)
 
+mixed Reeb x horizontal plane  mu1 = q/(8 pi)
+  H = 0.0888105453302592  c2 = 0.00108151897438
+  1/alpha = 137.0360633768223767850374
+  shift vs baseline = 6.42031e-5 (468.51 ppb)
+  [comparison only] 1/alpha - CODATA = 6.41998e-5 (468.49 ppb)
+

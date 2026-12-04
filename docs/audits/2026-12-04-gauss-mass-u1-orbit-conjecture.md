@@ -285,3 +285,32 @@ circle.
 Open for a₀ (owner's call, card of ~19:30Z: explore both): the per-loop surface ℝ² of
 Clause A is spatial, so the corpus would give it q⁻² (a₀ = q²/(4π)). Clause A at present
 takes q = 1. Nothing wired.
+
+### Reeb-plane class (owner card ~19:38Z) and what the literature adds (Carl 2:39 PM)
+
+`QOU/Transcendental/MassTheory/PerLoopPlaneReeb.lean` (sorry-free):
+
+- `anisoMass_eq`: with axis weights w₁, w₂, M = 4πt√(w₁w₂).
+- `anisoLeadingCoeff_eq`: a₀ = 1/(4π√(w₁w₂)).
+- Weights (q⁻², q⁻²), the horizontal plane: a₀ = q²/(4π) (`aniso_horizontal`).
+- Weights (1, q⁻²), one Reeb axis and one horizontal axis: a₀ = **q/(4π)** (`aniso_mixed`).
+- Class `PerLoopPlaneReeb wAngle wRadial` (no instance): both weights are 1, which gives
+  Clause A's 1/(4π) (`leadingCoeff_of_reeb`, `eq_flat_of_reeb`).
+
+**Literature.** Sub-Riemannian manifolds with transverse symmetries, where the Reeb field
+commutes with the horizontal Laplacian, are the setting of Baudoin–Bonnefont, "The
+subelliptic heat kernel on SU(2)" (Math. Z. 2009, arXiv:0802.3320), Baudoin–Wang, "The
+subelliptic heat kernel on the CR sphere" (arXiv:1112.3084), and Baudoin–Garofalo (transverse
+symmetries). There the full Laplacian is L_H + ρT² (T the Reeb field), the two pieces commute,
+and the heat kernel factorises as e^{tρT²}·e^{tL_H}. That is the corpus structure: horizontal
+q⁻²Δ and the Reeb q-walk. With ρ → 0 (pure sub-Laplacian; Gaveau 1977, Heisenberg group) the
+small-time diagonal changes **power** (t^{−Q/2}, Q the homogeneous dimension), so "a₀ = t·K"
+needs a nonzero Reeb weight. The corpus gives that weight as 1.
+
+**What follows (derivation, not a choice).** Assume the factorisation, that the per-loop
+plane's angle is the Reeb circle, and that its radius is horizontal. Then the corpus weights
+give a₀ = q/(4π), **not** the flat 1/(4π). The owner's class asserts instead that the radial
+weight is 1. So `radial_unrescaled` is exactly the open point: it holds iff the radial axis is
+**not** horizontal. Compute impact of q/(4π) (probe, information only): see the table.
+Nothing wired. The cross terms q⁻¹(1 − q⁻¹) of Δ_q, which would break the factorisation, are
+not analysed here.
