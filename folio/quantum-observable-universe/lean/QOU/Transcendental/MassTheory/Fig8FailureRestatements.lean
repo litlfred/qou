@@ -26,6 +26,8 @@ Each statement is a substitution into the proved band; no relation is assumed to
 nothing here proves one fails. The point is that each open rung is now a statement about the
 exponential growth of a sequence of cyclotomic integers, with an explicit error at every
 level.
+
+Archimedean step: T2 growth_of_linear_relation
 -/
 
 namespace QOU.Archimedean.Fig8Motive

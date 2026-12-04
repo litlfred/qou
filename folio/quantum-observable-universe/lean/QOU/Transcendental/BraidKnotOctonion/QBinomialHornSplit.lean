@@ -21,6 +21,8 @@ analytic shadow of the algebraic fact that `[n,k]_q ∈ ℤ[q]` while `(q;q)_k =
 is not a unit at `q = 1`. Sums built from `q`-binomials (Masbaum's twist-knot sums, the
 Habiro-ring expansions) therefore live in the horn's **area-free** part; the area (cusp) growth
 enters only through explicit `(q;q)_k` factors.
+
+Archimedean step: T2 log_qBinomSin_horn
 -/
 
 namespace QOU.Knot.FigureEightVolume

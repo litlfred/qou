@@ -16,6 +16,8 @@ motivic `2πi` and of the new weight-two primitive; the identification of the se
   particular the new-primitive coefficient `D₂` is visible in the real number.
 * `kernel_of_not_conjecture`: if the conjecture fails, `per` has a nonzero kernel element, and
   by `Fig8SmallStatements` it has some finite total degree.
+
+Archimedean step: T3 per_li2m
 -/
 
 namespace QOU.Archimedean.Fig8Motive

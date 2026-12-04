@@ -29,6 +29,8 @@ a smaller, separate statement: a relation between `Vol(4₁)` and another hyperb
 -- Ref: [ramakrishnan1989] D. Ramakrishnan, Regulators, algebraic cycles, and values of
 --   L-functions, Contemp. Math. 83 (1989) 183–310.
 -- Ref: [suslin1991] Suslin, K_3 of a field, and the Bloch group.
+
+Archimedean step: T3 sub_isOfFinAddOrder_of_regulator_rel
 -/
 
 namespace QOU.Archimedean.Fig8Motive

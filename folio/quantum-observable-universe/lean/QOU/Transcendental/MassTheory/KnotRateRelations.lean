@@ -27,6 +27,8 @@ tower: a relation holds if and only if the rate is built from the circle data `1
 For `4₁` this is unconditional (`fig8_linear_relation_iff_rate`, `fig8_irrational_iff_rate`); for
 `5₂` it is conditional on Ohtsuki (A) and (D) (`fiveTwo_linear_relation_iff_rate`,
 `fiveTwo_irrational_iff_rate`). Nothing here proves any relation holds or fails.
+
+Archimedean step: T2 fig8_linear_relation_iff_rate
 -/
 
 namespace QOU.Archimedean.KnotRateRelations
