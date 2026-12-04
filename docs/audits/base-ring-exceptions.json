@@ -152,6 +152,11 @@
    "pr": "#11513",
    "reason": "the real place: K is the ordered field the q-tower is realised in, and its Cut K / seqCut (QOU.Core.LawvereCut, CutLimit) are defined over an ordered field; the finite places stay over the commutative ring R"
   },
+  "QOU/MassTheory/OcneanuCoherentTower.lean": {
+   "field-class": 1,
+   "pr": "#11638",
+   "reason": "Part 1 is a statement about a quotient (CoherentBranching.fraction, defined over a field) and consumes sum_addable_ocneanuWeight, which is proved by polynomial interpolation in z over an infinite field; Part 2 (trace binding) is already over a CommRing."
+  },
   "QOU/Nuclear/CKMWebPortCapAndModeSum.lean": {
    "field-class": 3,
    "pr": "#11426",

@@ -90,12 +90,16 @@ noncomputable def youngGraph : GradedGraph.{0} where
   V := YLevel
   e _ ν lam := (univ.filter fun s : {s : ℕ × ℕ // IsAddableCell ν.1 s} => addTo ν s = lam).card
 
+section FieldPart
+
+variable {R : Type*} [Field R]
+
 /-- The Ocneanu weights as a weight family on the Young graph. -/
-noncomputable def ocneanuW {R : Type*} [Field R] (q z : R) : ∀ k, youngGraph.V k → R :=
+noncomputable def ocneanuW (q z : R) : ∀ k, youngGraph.V k → R :=
   fun _ ν => ocneanuWeight q z ν.1
 
 /-- **Coherence of the Ocneanu weights on the whole Young graph, at every `z`.** -/
-theorem ocneanu_coherent {R : Type*} [Field R] {q : R} (hq0 : q ≠ 0)
+theorem ocneanu_coherent {q : R} (hq0 : q ≠ 0)
     (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : R)) ^ k ≠ 1) (z : R) :
     Coherent youngGraph (ocneanuW q z) := by
   classical
@@ -115,17 +119,19 @@ theorem ocneanu_coherent {R : Type*} [Field R] {q : R} (hq0 : q ≠ 0)
         simp only [youngGraph]
 
 /-- **The Ocneanu branching fraction does not depend on the level**, for every `z`. -/
-theorem ocneanuFraction_exact {R : Type*} [Field R] {q : R} (hq0 : q ≠ 0)
+theorem ocneanuFraction_exact {q : R} (hq0 : q ≠ 0)
     (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : R)) ^ k ≠ 1) (z : R) (m j : ℕ) (μ : YLevel m) :
     fraction youngGraph (ocneanuW q z) m j μ = fraction youngGraph (ocneanuW q z) m 0 μ :=
   fraction_exact (ocneanu_coherent hq0 hgen z) m j μ
 
 /-- The common value: `w_μ / Σ_ν w_ν` at level `m`. -/
-theorem ocneanuFraction_eq {R : Type*} [Field R] {q : R} (hq0 : q ≠ 0)
+theorem ocneanuFraction_eq {q : R} (hq0 : q ≠ 0)
     (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : R)) ^ k ≠ 1) (z : R) (m j : ℕ) (μ : YLevel m) :
     fraction youngGraph (ocneanuW q z) m j μ
       = ocneanuWeight q z μ.1 / ∑ ν : YLevel m, ocneanuWeight q z ν.1 :=
   fraction_eq_of_coherent (ocneanu_coherent hq0 hgen z) m j μ
+
+end FieldPart
 
 /-! ## Part 2 -/
 
