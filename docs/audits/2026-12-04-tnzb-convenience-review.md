@@ -314,3 +314,38 @@ Notes for lead:
 - The REPROVED theorem does not lower audit debt (it stays in the Transcendental file; the statement contains a norm). It removes the exp/log detour only.
 - The six SKIPPED are not analytic either: KZForm (3) and ManifoldForms.sum_symm_vanish are linear-algebra statements bundled as ContinuousLinearMap/ContinuousAlternatingMap, and the two su(3) theorems are char-0-field identities in i and s = √3. Each would need a definitions refactor (LinearMap or a Gell-Mann family parametrised by (i, s) in Core) to MOVE. That could be a follow-up bean.
 - Audit `--check` (grep -v DRAINED | tail): only GREW line is QOU/Transcendental/MassTheory/BlochWignerFiveTermInstance.lean 29 -> 30 (worker B's area, not mine). No GREW for my modules. Total debt 8719 (baseline 8754).
+
+## Round 2: the 15 skipped ones (derived, 2026-12-04)
+
+On request ("derive what you can"), the 15 SKIPPED theorems were done. The existing ℝ/ℂ
+definitions are kept unchanged; algebraic versions go to Core and each analytic definition is
+identified with its Core counterpart once.
+
+- **fiveTwoShape (3):** `QOU/Core/FiveTwoShapeRoot.lean`. `RootData` over an ordered commutative
+  ring: a root `t` of the 5₂ cubic and a formal root `s` with `s² = 3t² − 4t + 8`. It proves
+  `t·s < t² − 2t + 2`, `2 − t < s` and `13 < 5s ∧ 25s < 66`, with the bracket on `t` read off the
+  cubic. The real data is `fiveTwoRootData` (its `s_sq` field is `Real.sq_sqrt`, the one analytic
+  step). `zz_im_lt_re`, `fiveTwoShape_im_gt_re` and `fiveTwoShape_im_bounds` no longer use `Real.sqrt`.
+- **L6a4 `line_one` (1):** `QOU/Core/L6a4SegmentLine.lean`, generic in the function `L` and the
+  scale `c`, over any commutative ring. `line` and `vol` unfold to it at `L = Lob`, `c = π`.
+- **su(3) (2):** `QOU/Core/GellMannFormalRoot.lean`. The Gell-Mann family over a commutative ring
+  with `i² = −1`, `s² = 3`, `s` a unit and `⅟2`. It proves tracelessness, `tr(λₐλ_b) = 2δ` and
+  the Fierz identity. Bridge: `su3Gen_eq_coreGellMann` (`i = I`, `s = √3`).
+- **KZ / n-body / manifold forms (7):** `QOU/Core/ArnoldFormLinear.lean` (the Arnold form as an
+  S-linear map over a commutative algebra) and `QOU/Core/AlternationSymmetricVanish.lean`
+  (`sum_symm_vanish` for `AlternatingMap`, exported). The single bridge, `coe_arnoldSum`, is in
+  `QOU/Transcendental/MassTheory/KZHolonomy/ArnoldSumBridge.lean`; it is that module's only
+  archimedean declaration. `kzForm_apply`, `kzForm'_apply`, `smulRight_smul_eq`, `nbodyForm_apply`,
+  `nbodyForm_eq_kzForm` and `colourFlavourForm_eq_nbodyForm` are re-proved through it with no
+  `field_simp`.
+- **`spec_ne_one`, `Mc_sym` (2):** their proofs were already algebraic. They are flagged only
+  because the audit attaches the following `omit [NormedAlgebra ℂ A] in` line to them. Adding
+  `omit`/`include` as stop lines fixes this, but it also reclassifies about 100 declarations
+  across the tree: for example, the global name `coeff` (an analytic def in FuchsianParam) stops
+  marking every `.coeff` statement as analytic. That is left to the strangler hub.
+
+Audit: `split_statement` no longer cuts at a `letI t := …` inside the statement (fixes the
+`hessian_*_ofShape` pair and a few others). Per-theorem debt 8812 → 8811.
+
+Re-proving changes the proofs, not the counts: these statements name the analytic definitions, so
+they stay archimedean in the text audit.

@@ -137,6 +137,9 @@ def debts(text: str, open_real: bool) -> list[str]:
     return sorted(cls)
 
 
+LET_BINDER = re.compile(r"\b(?:let|letI|haveI)\s+[^;:=]*(?::[^;=]*)?$")
+
+
 def split_statement(body: str) -> tuple[str, str]:
     """Statement = text before the first top-level `:=` (or `where` / `|` arm)."""
     depth = 0
@@ -144,6 +147,8 @@ def split_statement(body: str) -> tuple[str, str]:
         if ch in "([{⟨": depth += 1
         elif ch in ")]}⟩": depth = max(depth - 1, 0)
         elif depth == 0 and body.startswith(":=", i):
+            if LET_BINDER.search(body[:i].rsplit("\n", 1)[-1]):
+                continue  # `letI t := …` inside the statement, not the proof's `:=`
             return body[:i], body[i + 2:]
         elif depth == 0 and body.startswith("\n  |", i):
             return body[:i], body[i:]
