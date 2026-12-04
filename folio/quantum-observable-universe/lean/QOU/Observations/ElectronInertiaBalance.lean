@@ -95,6 +95,17 @@ theorem locU2_mul_W (q : K) (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) (hA : q ^ 2 + 1 
   unfold locU2
   field_simp
 
+omit [CharZero K] in
+/-- The U-2 coefficient is the inverse of the symmetric-channel Ocneanu weight
+`y₍₃₎ = (q⁴+1)/(q²+1)²` at `z_D`, scaled by `1/(2q⁵)`. Since `χ₍₂,₁₎` vanishes on the
+half twist, `tr_D(e) = q³ y₍₃₎`, so this restates `L = 1/(2q² W)`: it names the factor
+`1/(q⁴+1)` but does not derive `L` independently of `W`. -/
+theorem locU2_eq_inv_symWeight (q : K) (hq : q ≠ 0) (hA : q ^ 2 + 1 ≠ 0)
+    (hB : q ^ 4 + 1 ≠ 0) :
+    locU2 q = 1 / (2 * q ^ 5 * ((q ^ 4 + 1) / (q ^ 2 + 1) ^ 2)) := by
+  unfold locU2
+  field_simp
+
 end Field
 
 /-- The U-2 coefficient is regular at `q = 1` with value `1`. -/
