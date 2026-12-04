@@ -105,7 +105,7 @@ variable {K C₀ C₁ C₂ : Type*} [Field K]
   [AddCommGroup C₂] [Module K C₂] [FiniteDimensional K C₂]
 
 /-- A two-step chain complex with a chain endomorphism. -/
-structure ChainEnd (K C₀ C₁ C₂ : Type*) [Field K]
+structure ChainEnd (K C₀ C₁ C₂ : Type*) [CommRing K]
     [AddCommGroup C₀] [Module K C₀] [AddCommGroup C₁] [Module K C₁]
     [AddCommGroup C₂] [Module K C₂] where
   d₁ : C₁ →ₗ[K] C₀
