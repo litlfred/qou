@@ -138,7 +138,15 @@ Blocked on user. _(thread to update)_
 _(thread to update)_
 
 ### Tie API schemas to Lean definitions — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWywUoJGsUSgEjrzv22u9no
-_(thread to update)_
+- **Purpose:** issue #11069, tie APIs and JSON Schemas to Lean definitions; then the Rust API site (layout, KaTeX, light/dark) and per-item source links back to the corpus.
+- **Status:** done and merged: #11120, #11202, #11206, #11227, #11235 (lean-ref tags, check, hub table), #11241 (BPMN step "Design API & schema: reuse first, tie to Lean"), #11250 (hub padding, rustdoc main beside sidebar, KaTeX on rustdoc pages, crate pages follow the site light/dark switch, 65 doc lines with Markdown-eaten backslashes fixed, scripts/check-rust-api-layout.mjs, scripts/check-doc-math.py). Site needs a rebuild to show #11250.
+- **Open PRs:** none.
+- **Branch:** claude/project-thread-3255r7 (fully merged; restart from main for new work).
+- **Beans:** none of its own yet.
+- **Decided (user tap):** source links use inheritance: module/type tags cover items, items add their own where they differ; the coverage check warns, never blocks. Tag family agreed with the constants and Python API threads: bare one-kind-per-line tags `lean-ref:`, `defined-in:`, `term:`, `cite:`, `satisfies: req:<id>#<key>`, `data-ref: qou.library.<entry>.<slug>`.
+- **Waiting on the user:** nothing.
+- **Next step (not started):** extend scripts/lean-ref-check.py with the five new tag kinds, resolvers and an inherited coverage report (Rust and .py); turn tags into link chips in build-rust-api-site.py (with a `--python-packages` hook for the Python thread); tag gs-basis temperley_lieb as the worked example; update skills/local/lean-ref-check.md and the BPMN step to require a source link; send the IO-contract thread the cat-harness I/O-contract change (`satisfies:` source requirement). data-ref targets land with PR 11248.
+- **Updated:** 2026-12-04T15:14Z
 
 ### Speed up compute with exact formulas — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuN7mwzT3AeLoZg9kwyYZ6X8
 _(thread to update)_
