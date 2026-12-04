@@ -1074,7 +1074,7 @@ import QOU.Nuclear.ToddDilogExpansion
 import QOU.Nuclear.BarEvenJet
 import QOU.Transcendental.Nuclear.BarEvenJetArchimedean
 import QOU.Transcendental.QCalculus.FaddeevCompactCurve
-import QOU.MassTheory.IdealTetVolumeRigidity
+import QOU.Transcendental.MassTheory.IdealTetVolumeRigidity
 -- The Li₂-continuation / scalar-IFT chain this lane rests on is wired at the
 -- top of this file (with the other MathlibExt imports), not here — it is
 -- general analytic infrastructure, not 5₂ content.
@@ -1336,13 +1336,13 @@ import QOU.MassTheory.BlochRigidity.ComplexAlgebra
 import QOU.Transcendental.MassTheory.BlochRigidity.Derivative
 import QOU.Transcendental.MassTheory.BlochRigidity.Growth
 import QOU.Transcendental.MassTheory.BlochRigidity.Holomorphic
-import QOU.MassTheory.BlochRigidity.Instance
-import QOU.MassTheory.BlochWignerLobachevskyLowerHalf
+import QOU.Transcendental.MassTheory.BlochRigidity.Instance
+import QOU.Transcendental.MassTheory.BlochWignerLobachevskyLowerHalf
 import QOU.MassTheory.BlochRigidity.IntegrationBridge
 import QOU.MassTheory.BlochRigidity.LinearSections
 import QOU.MassTheory.BlochRigidity.ReebPlane
 import QOU.Transcendental.MassTheory.BlochRigidity.Regularity
-import QOU.MassTheory.BlochRigidity.Rigidity
+import QOU.Transcendental.MassTheory.BlochRigidity.Rigidity
 import QOU.Transcendental.MassTheory.BlochRigidity.Smooth
 import QOU.Transcendental.MassTheory.BlochRigidity.Vanishing
 import BraidKnotOctonion.BringEllipticFactor

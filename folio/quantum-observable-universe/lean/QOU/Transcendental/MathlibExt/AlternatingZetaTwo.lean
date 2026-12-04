@@ -17,7 +17,7 @@ TODO upstream: `Mathlib.Analysis.PSeries` — shifted index `1 / (n + 1) ^ 2` su
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt
+namespace Real
 
 /-- Summability of `n ↦ 1 / (n + 1)²` over `ℕ` (from the `p = 2 > 1` `p`-series). -/
 theorem summable_one_div_succ_sq :
@@ -27,4 +27,4 @@ theorem summable_one_div_succ_sq :
   have h1 := (summable_nat_add_iff (f := fun n : ℕ => (1 : ℝ) / (n : ℝ) ^ 2) 1).mpr h
   simpa [Nat.cast_add, Nat.cast_one] using h1
 
-end QOU.MathlibExt
+end Real

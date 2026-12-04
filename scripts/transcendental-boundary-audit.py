@@ -46,6 +46,7 @@ CLASSES = {
         r"|‖[^‖\n]{1,40}‖\s*<\s*1\b",
 }
 RX = {k: re.compile(v) for k, v in CLASSES.items()}
+IMPORT_LINE = re.compile(r"^import\s+\S+[^\n]*$", re.M)
 # A bare `π` is Real.pi only under `open Real` / `open scoped Real`; elsewhere it is an
 # ordinary bound name (a permutation, an epimorphism, ...) and must not be counted.
 OPEN_REAL = re.compile(r"^\s*open\b[^\n]*\bReal\b", re.M)
@@ -77,6 +78,10 @@ def scan():
         if rel.startswith(".lake/") or rel.startswith(BOUNDARY):
             continue
         code = strip_comments(p.read_text(encoding="utf-8", errors="replace"))
+        # Import lines name modules, not API: `import Mathlib.RingTheory.HahnSeries.Summable`
+        # matched `Summable` in a purely algebraic file (2026-12-04). Importing a
+        # transcendental module is counted separately, as taint, by the report.
+        code = IMPORT_LINE.sub("", code)
         cls = {k for k, rx in RX.items() if rx.search(code)}
         if OPEN_REAL.search(code) and BARE_PI.search(code):
             cls.add("transcendental-function")

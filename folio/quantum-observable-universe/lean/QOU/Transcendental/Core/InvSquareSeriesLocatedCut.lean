@@ -4,6 +4,7 @@ import QOU.Core.CutLimit
 import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadVolumeConjecture
+import QOU.Transcendental.Confinement.WedderburnCatalanBridge
 import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
 
 /-!
@@ -178,6 +179,15 @@ theorem abs_catalanTerm_le (k : ℕ) :
 theorem catalanG_convergesTo :
     ConvergesTo (fun n => ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (2 * k + 1) ^ 2)
       QOU.Knot.WhiteheadVC.catalanG :=
+  convergesTo_tsum_of_abs_le_inv_sq abs_catalanTerm_le
+
+/-- **The Wedderburn–Catalan bridge's copy of `G` is the same located cut.**
+`catalanDirichletSeries` (`QOU/Transcendental/Confinement/WedderburnCatalanBridge`)
+is the same alternating inverse-square series, so the same rate `2/(n+1)`
+routes it (coev-routing, route (a)). -/
+theorem catalanDirichletSeries_convergesTo :
+    ConvergesTo (fun n => ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (2 * (k : ℝ) + 1) ^ 2)
+      QOU.Interactions.WedderburnCatalanBridge.catalanDirichletSeries :=
   convergesTo_tsum_of_abs_le_inv_sq abs_catalanTerm_le
 
 /-- The same rate for the copy `catalanConstant` in the volume-irrationality

@@ -51,7 +51,7 @@ open Complex Metric Filter Topology
 theorem continuousOn_cLiTwo_closedBall :
     ContinuousOn cLiTwo (closedBall (0 : ℂ) 1) := by
   refine continuousOn_tsum (u := fun k : ℕ => (1 : ℝ) / ((k : ℝ) + 1) ^ 2)
-    (fun k => ?_) summable_one_div_succ_sq (fun k z hz => ?_)
+    (fun k => ?_) Real.summable_one_div_succ_sq (fun k z hz => ?_)
   · exact (continuous_pow (k + 1)).continuousOn.div_const _
   · have hz1 : ‖z‖ ≤ 1 := by simpa using hz
     have hnum : ‖z ^ (k + 1)‖ ≤ 1 := by
