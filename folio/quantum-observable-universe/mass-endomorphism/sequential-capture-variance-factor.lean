@@ -928,6 +928,174 @@ theorem towerTr_insHom_under_mul (p : ℕ) {n : ℕ} {M : HeckeTower R h} (hM : 
       = towerTr z h Z * towerTr z h M :=
   towerTr_insHom_mul z h (underTransport h n) p hM Z
 
+/-! #### The bond-word identity
+
+A bond from nucleon `i` to nucleon `j` is a transport run `f(a) ⋯ f(a+L-1)`, a core `V` at
+strand `a + L`, and the reverse run of inverse letters `g`. Opening a gap of `n + 1` strands
+at a strand `p = a + j` inside the run turns the bond into the bond of length `L + n + 1`:
+the transport simply runs on across the new strands. Over-bonds use `(f, g) = (σ, σ⁻¹)`,
+under-bonds `(f, g) = (σ⁻¹, σ)`. -/
+
+/-- `run f a k = f a · f (a+1) ⋯ f (a+k-1)`. -/
+noncomputable def run (f : ℕ → HeckeTower R h) (a k : ℕ) : HeckeTower R h :=
+  ((List.range k).map (fun i => f (a + i))).prod
+
+/-- `runRev g a k = g (a+k-1) ⋯ g a`. -/
+noncomputable def runRev (g : ℕ → HeckeTower R h) (a k : ℕ) : HeckeTower R h :=
+  ((List.range k).reverse.map (fun i => g (a + i))).prod
+
+/-- A bond: transport run, core `V` at strand `a + L`, reverse run. -/
+noncomputable def bondWord (f g : ℕ → HeckeTower R h) (a L : ℕ) (V : HeckeTower R h) :
+    HeckeTower R h :=
+  run h f a L * shift h (a + L) V * runRev h g a L
+
+theorem run_add (f : ℕ → HeckeTower R h) (a j k : ℕ) :
+    run h f a (j + k) = run h f a j * run h f (a + j) k := by
+  simp only [run, List.range_add, List.map_append, List.prod_append, List.map_map]
+  simp [Function.comp_def, add_assoc]
+
+theorem runRev_add (g : ℕ → HeckeTower R h) (a j k : ℕ) :
+    runRev h g a (j + k) = runRev h g (a + j) k * runRev h g a j := by
+  simp only [runRev, List.range_add, List.reverse_append, List.map_append, List.prod_append,
+    List.map_reverse, List.map_map]
+  simp [Function.comp_def, add_assoc]
+
+theorem shift_run (f : ℕ → HeckeTower R h) (hf : ∀ s m, shift h s (f m) = f (m + s))
+    (s a k : ℕ) : shift h s (run h f a k) = run h f (a + s) k := by
+  simp only [run, map_list_prod, List.map_map]
+  congr 1
+  refine List.map_congr_left (fun i _ => ?_)
+  simp only [Function.comp, hf]
+  congr 1
+  omega
+
+theorem shift_runRev (g : ℕ → HeckeTower R h) (hg : ∀ s m, shift h s (g m) = g (m + s))
+    (s a k : ℕ) : shift h s (runRev h g a k) = runRev h g (a + s) k := by
+  simp only [runRev, map_list_prod, List.map_map]
+  congr 1
+  refine List.map_congr_left (fun i _ => ?_)
+  simp only [Function.comp, hg]
+  congr 1
+  omega
+
+theorem run_mem (f : ℕ → HeckeTower R h) (hf : ∀ m, f m ∈ twH h (m + 1)) (a k : ℕ) :
+    run h f a k ∈ twH h (a + k) := by
+  unfold run
+  refine Subalgebra.list_prod_mem _ (fun x hx => ?_)
+  obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hx
+  exact twH_mono h (by have := List.mem_range.mp hi; omega) (hf (a + i))
+
+theorem runRev_mem (g : ℕ → HeckeTower R h) (hg : ∀ m, g m ∈ twH h (m + 1)) (a k : ℕ) :
+    runRev h g a k ∈ twH h (a + k) := by
+  unfold runRev
+  refine Subalgebra.list_prod_mem _ (fun x hx => ?_)
+  obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hx
+  exact twH_mono h (by have := List.mem_range.mp (List.mem_reverse.mp hi); omega) (hg (a + i))
+
+/-- Everything at or above the gap is transported: `insHom (X↑ᵖ) = P · X↑ᵖ⁺ⁿ⁺¹ · P⁻¹`. -/
+theorem insHom_shift (X : HeckeTower R h) :
+    insHom h t p (shift h p X) = gapP h t p * shift h (p + n + 1) X * gapPi h t p := by
+  have hX := mem_allWords h X
+  induction hX using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨l, rfl⟩ := hx
+    induction l with
+    | nil => simp [twWord, gapP_mul_inv]
+    | cons b l ih =>
+      have e : twWord (R := R) h (b :: l) = twGen h b * twWord h l := by simp [twWord]
+      rw [e, map_mul, map_mul, ih, map_mul, shift_twGen, insHom_twGen,
+        insGen_of_ge h t p (by omega), shift_twGen, conjP_mul,
+        show b + p + n + 1 = b + (p + n + 1) by omega]
+  | zero => simp
+  | add x y _ _ hx hy => rw [map_add, map_add, hx, hy, map_add, mul_add, add_mul]
+  | smul r x _ hx => rw [map_smul, map_smul, hx, map_smul, mul_smul_comm, smul_mul_assoc]
+
+/-- **The bond-word identity, any transport**: a bond whose run crosses the gap at
+`p = a + j` maps to the same run, then the transport across the gap, then the rest. -/
+theorem insHom_split_bond (f g : ℕ → HeckeTower R h) (hf : ∀ m, f m ∈ twH h (m + 1))
+    (hg : ∀ m, g m ∈ twH h (m + 1)) (a j : ℕ) (hp : a + j = p) (Y : HeckeTower R h) :
+    insHom h t p (run h f a j * shift h p Y * runRev h g a j)
+      = run h f a j * shift h p (t.Q * shift h (n + 1) Y * t.Qi) * runRev h g a j := by
+  have h1 : insHom h t p (run h f a j) = run h f a j :=
+    insHom_of_mem h t p (hp ▸ run_mem h f hf a j)
+  have h2 : insHom h t p (runRev h g a j) = runRev h g a j :=
+    insHom_of_mem h t p (hp ▸ runRev_mem h g hg a j)
+  rw [map_mul, map_mul, h1, h2, insHom_shift, gapP, gapPi]
+  simp only [map_mul, shift_shift]
+  rw [show n + 1 + p = p + n + 1 by omega]
+
+/-- A bond of length `j + k` is its first `j` letters around a shifted bond of length `k`. -/
+theorem bondWord_split (f g : ℕ → HeckeTower R h) (hf : ∀ s m, shift h s (f m) = f (m + s))
+    (hg : ∀ s m, shift h s (g m) = g (m + s)) (a j k : ℕ) (V : HeckeTower R h) :
+    bondWord h f g a (j + k) V
+      = run h f a j * shift h (a + j) (bondWord h f g 0 k V) * runRev h g a j := by
+  simp only [bondWord, map_mul, shift_run h f hf, shift_runRev h g hg, shift_shift, zero_add,
+    run_add, runRev_add]
+  rw [show k + (a + j) = a + (j + k) by omega]
+  simp only [mul_assoc]
+
+theorem shift_twGenInv' (s m : ℕ) : shift h s (twGenInv h m) = twGenInv h (m + s) :=
+  shift_twGenInv h s m
+
+theorem shift_twGen' (s m : ℕ) : shift h s (twGen h m) = twGen h (m + s) := shift_twGen h s m
+
+/-- **The over-bond identity**: opening a gap of `n + 1` strands at `p = a + j` inside an
+over-bond of length `j + k` gives the over-bond of length `j + (n + 1) + k`. -/
+theorem insHom_overBond (a j k : ℕ) (V : HeckeTower R h) :
+    insHom h (overTransport h n) (a + j) (bondWord h (twGen h) (twGenInv h) a (j + k) V)
+      = bondWord h (twGen h) (twGenInv h) a (j + (n + 1) + k) V := by
+  rw [show j + (n + 1) + k = j + (n + 1 + k) by omega, bondWord_split h _ _ (shift_twGen' h) (shift_twGenInv' h) a j k,
+    bondWord_split h _ _ (shift_twGen' h) (shift_twGenInv' h) a j (n + 1 + k),
+    insHom_split_bond h (overTransport h n) (a + j) _ _ (twGen_mem h) (twGenInv_mem h) a j rfl]
+  congr 3
+  have hQ : rangeWord (R := R) h (n + 1) = run h (twGen h) 0 (n + 1) := by
+    simp [rangeWord, run, twWord]
+  have hQi : rangeWordInv (R := R) h (n + 1) = runRev h (twGenInv h) 0 (n + 1) := by
+    simp [rangeWordInv, runRev]
+  show rangeWord h (n + 1) * _ * rangeWordInv h (n + 1) = _
+  rw [hQ, hQi, bondWord, bondWord, map_mul, map_mul, shift_run h _ (shift_twGen' h),
+    shift_runRev h _ (shift_twGenInv' h), shift_shift, run_add h _ 0 (n + 1) k,
+    runRev_add h _ 0 (n + 1) k]
+  rw [show 0 + k + (n + 1) = 0 + (n + 1 + k) by omega]
+  simp only [mul_assoc]
+
+/-- **The under-bond identity**: the same with `(σ⁻¹, σ)` and the under transport. -/
+theorem insHom_underBond (a j k : ℕ) (V : HeckeTower R h) :
+    insHom h (underTransport h n) (a + j) (bondWord h (twGenInv h) (twGen h) a (j + k) V)
+      = bondWord h (twGenInv h) (twGen h) a (j + (n + 1) + k) V := by
+  rw [show j + (n + 1) + k = j + (n + 1 + k) by omega, bondWord_split h _ _ (shift_twGenInv' h) (shift_twGen' h) a j k,
+    bondWord_split h _ _ (shift_twGenInv' h) (shift_twGen' h) a j (n + 1 + k),
+    insHom_split_bond h (underTransport h n) (a + j) _ _ (twGenInv_mem h) (twGen_mem h) a j rfl]
+  congr 3
+  have hQ : descInv (R := R) h (n + 1) = run h (twGenInv h) 0 (n + 1) := by
+    simp [descInv, run]
+  have hQi : descWord (R := R) h (n + 1) = runRev h (twGen h) 0 (n + 1) := by
+    simp [descWord, runRev, twWord]
+  show descInv h (n + 1) * _ * descWord h (n + 1) = _
+  rw [hQ, hQi, bondWord, bondWord, map_mul, map_mul, shift_run h _ (shift_twGenInv' h),
+    shift_runRev h _ (shift_twGen' h), shift_shift, run_add h _ 0 (n + 1) k,
+    runRev_add h _ 0 (n + 1) k]
+  rw [show 0 + k + (n + 1) = 0 + (n + 1 + k) by omega]
+  simp only [mul_assoc]
+
+/-- **An over-bond across an untouched block factors the trace**: the long over-bond times the
+block in its gap has trace `tr(short bond) · tr(block)`. Products of bonds and blocks factor the
+same way, because `insHom` is multiplicative. -/
+theorem towerTr_overBond_block (a j k : ℕ) (V : HeckeTower R h) {M : HeckeTower R h}
+    (hM : M ∈ twH h n) :
+    towerTr z h (bondWord h (twGen h) (twGenInv h) a (j + (n + 1) + k) V * shift h (a + j + 1) M)
+      = towerTr z h (bondWord h (twGen h) (twGenInv h) a (j + k) V) * towerTr z h M := by
+  rw [← insHom_overBond]
+  exact towerTr_insHom_mul z h (overTransport h n) (a + j) hM _
+
+/-- The same for an under-bond. -/
+theorem towerTr_underBond_block (a j k : ℕ) (V : HeckeTower R h) {M : HeckeTower R h}
+    (hM : M ∈ twH h n) :
+    towerTr z h (bondWord h (twGenInv h) (twGen h) a (j + (n + 1) + k) V * shift h (a + j + 1) M)
+      = towerTr z h (bondWord h (twGenInv h) (twGen h) a (j + k) V) * towerTr z h M := by
+  rw [← insHom_underBond]
+  exact towerTr_insHom_mul z h (underTransport h n) (a + j) hM _
+
 end GapMap
 
 end QOU.SequentialCapture
