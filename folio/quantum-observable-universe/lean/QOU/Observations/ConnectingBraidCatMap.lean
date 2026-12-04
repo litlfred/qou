@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.GroupWithZero.Commute
+import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Group
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
@@ -25,7 +26,9 @@ Research front "non-abelian Stokes, kites and tetrahedra" (2026-11-29). Ruled wo
 * `hecke_braid`, `hecke_delta_sq`: the hexagon 2-cell (braid relation) has trivial
   boundary holonomy, and the centre generator `Δ² = (σ₀σ₁)³` acts by `1`.
 
-No real numbers, no measured value, no `q₀`.
+No real numbers, no measured value, no `q₀`. Base ring: a commutative ring; `x⁻¹` and `a / b` are
+`Ring.inverse x` and `a * Ring.inverse b` (the field inverse and quotient over a field), and `q`
+is a unit (over a field: `q ≠ 0`).
 -/
 
 namespace QOU.Observations.ConnectingBraidCatMap
@@ -60,67 +63,100 @@ theorem imgZ_conj :
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 /-- Shape facts of the regular ideal tetrahedron. -/
-theorem fig8_shape {K : Type*} [Field K] (z : K) (hz : z ^ 2 - z + 1 = 0) :
-    z * (1 - z) = 1 ∧ z ^ 3 = -1 ∧ (1 - z)⁻¹ = z ∧ 1 - z⁻¹ = z := by
+theorem fig8_shape {K : Type*} [CommRing K] (z : K) (hz : z ^ 2 - z + 1 = 0) :
+    z * (1 - z) = 1 ∧ z ^ 3 = -1 ∧ Ring.inverse (1 - z) = z ∧ 1 - Ring.inverse z = z := by
   have h1 : z * (1 - z) = 1 := by linear_combination -hz
-  have hinv : z⁻¹ = 1 - z := inv_eq_of_mul_eq_one_right h1
-  refine ⟨h1, by linear_combination (z + 1) * hz, inv_eq_of_mul_eq_one_left h1, ?_⟩
+  have h1' : (1 - z) * z = 1 := by rw [mul_comm]; exact h1
+  have hinv : Ring.inverse z = 1 - z := Ring.inverse_unit (⟨z, 1 - z, h1, h1'⟩ : Kˣ)
+  refine ⟨h1, by linear_combination (z + 1) * hz,
+    Ring.inverse_unit (⟨1 - z, z, h1', h1⟩ : Kˣ), ?_⟩
   rw [hinv]; ring
 
 /-- Orbit tetrahedron of an order-3 rotation `z ↦ λ z` (`λ² + λ + 1 = 0`): vertices
 `∞, 1, λ, λ²` have shape `(λ² − 1)/(λ − 1) = 1 + λ`, and `1 + λ` is a root of the
 regular-tetrahedron polynomial. -/
-theorem orbit_shape_regular {K : Type*} [Field K] (l : K) (hl : l ^ 2 + l + 1 = 0)
-    (hl1 : l ≠ 1) : (l ^ 2 - 1) / (l - 1) = 1 + l ∧ (1 + l) ^ 2 - (1 + l) + 1 = 0 := by
-  have hsub : l - 1 ≠ 0 := sub_ne_zero.mpr hl1
+theorem orbit_shape_regular {K : Type*} [CommRing K] (l : K) (hl : l ^ 2 + l + 1 = 0)
+    (hl1 : IsUnit (l - 1)) :
+    (l ^ 2 - 1) * Ring.inverse (l - 1) = 1 + l ∧ (1 + l) ^ 2 - (1 + l) + 1 = 0 := by
+  have h : (l - 1) * Ring.inverse (l - 1) = 1 := Ring.mul_inverse_cancel _ hl1
   refine ⟨?_, by linear_combination hl⟩
-  rw [div_eq_iff hsub]; ring
+  linear_combination (1 + l) * h
 
 section Hecke
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- Standard 2-dimensional Hecke block (as in `LeptonMassAtI`). -/
-def T0 (q : F) : Matrix (Fin 2) (Fin 2) F := !![q, 1; 0, -q⁻¹]
-def T1 (q : F) : Matrix (Fin 2) (Fin 2) F := !![-q⁻¹, 0; 1, q]
+noncomputable def T0 (q : F) : Matrix (Fin 2) (Fin 2) F := !![q, 1; 0, -Ring.inverse q]
+noncomputable def T1 (q : F) : Matrix (Fin 2) (Fin 2) F := !![-Ring.inverse q, 0; 1, q]
 /-- Explicit inverse of `T1`. -/
-def T1inv (q : F) : Matrix (Fin 2) (Fin 2) F := !![-q, 0; 1, q⁻¹]
+noncomputable def T1inv (q : F) : Matrix (Fin 2) (Fin 2) F := !![-q, 0; 1, Ring.inverse q]
 
-theorem T1_mul_inv {q : F} (hq : q ≠ 0) : T1 q * T1inv q = 1 := by
+theorem T1_mul_inv {q : F} (hq : IsUnit q) : T1 q * T1inv q = 1 := by
+  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [T1, T1inv, Matrix.mul_apply, Fin.sum_univ_two, hq]
+    simp [T1, T1inv, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    first
+    | ring1
+    | linear_combination (norm := ring1) (1) * h1
+    | linear_combination (norm := ring1) (1) * h1
 
-theorem T1inv_mul {q : F} (hq : q ≠ 0) : T1inv q * T1 q = 1 := by
+theorem T1inv_mul {q : F} (hq : IsUnit q) : T1inv q * T1 q = 1 := by
+  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [T1, T1inv, Matrix.mul_apply, Fin.sum_univ_two, hq]
+    simp [T1, T1inv, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    first
+    | ring1
+    | linear_combination (norm := ring1) (1) * h1
+    | linear_combination (norm := ring1) (1) * h1
 
 /-- Hexagon 2-cell: the kite on the braid-relation cell has trivial boundary holonomy. -/
-theorem hecke_braid {q : F} (hq : q ≠ 0) : T0 q * T1 q * T0 q = T1 q * T0 q * T1 q := by
+theorem hecke_braid {q : F} (hq : IsUnit q) : T0 q * T1 q * T0 q = T1 q * T0 q * T1 q := by
+  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [T0, T1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [T0, T1, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    first
+    | ring1
+    | linear_combination (norm := ring1) (-(Ring.inverse q) - q) * h1
+    | linear_combination (norm := ring1) (-1) * h1
+    | linear_combination (norm := ring1) (1) * h1
+    | linear_combination (norm := ring1) ((Ring.inverse q) + q) * h1
 
 /-- `σ₀σ₁ ↦ !![0,q;-q⁻¹,-1]`. -/
-theorem hecke_T0T1 {q : F} (hq : q ≠ 0) : T0 q * T1 q = !![0, q; -q⁻¹, -1] := by
+theorem hecke_T0T1 {q : F} (hq : IsUnit q) : T0 q * T1 q = !![0, q; -Ring.inverse q, -1] := by
+  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [T0, T1, Matrix.mul_apply, Fin.sum_univ_two, hq]
+    simp [T0, T1, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    first
+    | ring1
+    | linear_combination (norm := ring1) (-1) * h1
+    | linear_combination (norm := ring1) (1) * h1
 
 /-- The centre generator `Δ² = (σ₀σ₁)³` acts by the identity on this block. -/
-theorem hecke_delta_sq {q : F} (hq : q ≠ 0) :
+theorem hecke_delta_sq {q : F} (hq : IsUnit q) :
     T0 q * T1 q * (T0 q * T1 q) * (T0 q * T1 q) = 1 := by
+  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   rw [hecke_T0T1 hq]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hq]
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
+    first
+    | ring1
+    | linear_combination (norm := ring1) (1) * h1
+    | linear_combination (norm := ring1) (-q) * h1
+    | linear_combination (norm := ring1) (-(Ring.inverse q)) * h1
+    | linear_combination (norm := ring1) (2) * h1
 
 /-- Trace of `σ₀σ₁⁻¹` (hence of `μ e⁻¹`, its conjugate) on the standard block. -/
-theorem hecke_trace_L {q : F} (hq : q ≠ 0) :
-    Matrix.trace (T0 q * T1inv q) = -(q ^ 4 - q ^ 2 + 1) / q ^ 2 := by
+theorem hecke_trace_L {q : F} (hq : IsUnit q) :
+    Matrix.trace (T0 q * T1inv q) = -(q ^ 4 - q ^ 2 + 1) * Ring.inverse (q ^ 2) := by
+  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   simp [Matrix.trace, T0, T1inv, Fin.sum_univ_two]
-  field_simp
-  ring
+  rw [← Ring.inverse_pow]
+  linear_combination ((Ring.inverse q)*q^3 - (Ring.inverse q)*q + q^2 - 1) * h1
 
 /-- The same trace in the variable `z = q²`: minus the regular-tetrahedron shape
 polynomial over `z`. -/
-theorem hecke_trace_L_shape {q : F} (hq : q ≠ 0) :
-    Matrix.trace (T0 q * T1inv q) = -((q ^ 2) ^ 2 - q ^ 2 + 1) / q ^ 2 := by
+theorem hecke_trace_L_shape {q : F} (hq : IsUnit q) :
+    Matrix.trace (T0 q * T1inv q) = -((q ^ 2) ^ 2 - q ^ 2 + 1) * Ring.inverse (q ^ 2) := by
   rw [hecke_trace_L hq]; ring
 
 end Hecke
