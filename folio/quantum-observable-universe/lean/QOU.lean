@@ -2170,6 +2170,7 @@ import QOU.EightfoldWay.FlavourFundamentalMultiplets
 import QOU.EightfoldWay.MurphyOctetQDeformedGmo
 import QOU.EightfoldWay.SpinMultiplicityThreeUnique
 import QOU.EightfoldWay.BraidAbelianGradings
+import QOU.EightfoldWay.FiniteFlavourCandidates
 import HeckeTemperleyLieb.HeckeBraidingNonSymmetric
 import QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit
 import QOU.EightfoldWay.MesonRatioSelectionStatus
