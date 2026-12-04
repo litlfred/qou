@@ -47,6 +47,8 @@ substrate→archimedean wall.
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; docs/coordination/dilog-part-b-cusp-attack.md; bean qou-jplv
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
+
+Archimedean step: T2 wp1_faddeev_tendsto
 -/
 
 namespace QOU.Archimedean

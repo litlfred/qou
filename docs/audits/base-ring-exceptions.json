@@ -1,5 +1,10 @@
 {
  "files": {
+  "QOU/Core/LagrangeSpectralWeight.lean": {
+   "field-class": 1,
+   "pr": "tnz9",
+   "reason": "the Lagrange idempotent P_λ = Π_{λ'≠λ}(s − λ')/(λ − λ') divides by node differences; Mathlib's Lagrange interpolation (Lagrange.basis, nodal, interpolate) is defined only over a field"
+  },
   "QOU/Confinement/KIndependenceNearOne.lean": {
    "field-class": 1,
    "pr": "#11409",

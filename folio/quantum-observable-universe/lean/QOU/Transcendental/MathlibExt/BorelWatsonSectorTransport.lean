@@ -28,6 +28,8 @@
   Archimedean (ℂ): complex holomorphy, `cpow`, inversion.
 
   -- Ref: [leitner2026] bean el8w tranche 5 — Watson uniqueness brick 4b-ii
+
+Archimedean step: T1 analyticAt_sectorTransport
 -/
 
 import MathlibExt.BorelWatsonTransport

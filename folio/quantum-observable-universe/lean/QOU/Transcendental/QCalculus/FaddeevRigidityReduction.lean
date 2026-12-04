@@ -32,6 +32,8 @@ is axiomatized.
 Verified `lean`-direct against pinned Mathlib (exit 0).
 
 Ref: [leitner2026] docs/audits/2026-07-18-g3-stokes-keystone-evidence-base.md §8
+
+Archimedean step: T1 uniqueUpToScalar_of_entire
 -/
 
 open Complex Module

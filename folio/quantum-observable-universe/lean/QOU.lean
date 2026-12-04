@@ -52,6 +52,11 @@ import QOU.Core.HeckeDiracCovarianceObstructions
 import QOU.Core.LawvereCut
 import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
+import QOU.Core.LagrangeSpectralWeight
+import QOU.Core.WeightedBorelCoeff
+import QOU.Core.QPochhammerThetaTerm
+import QOU.Core.BalancedThetaRecentring
+import QOU.Core.CrossingDiscriminant
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.PhotonConeSpeed
 import QOU.Core.QStep
