@@ -105,3 +105,7 @@ miss of the skein reading, not a truncation error, because the jet has no tail.
   for them is fixed here.
 * **Not wired.** Production binding is unchanged.
 * **Owner ruling (2026-12-04, 18:40Z card tap):** keep both readings open, wire neither.
+* **Superseded 2026-12-04 23:50Z, the owner's own words: "Lean proven wire up".** The skein reading wired by owner as
+  the Conditional scorecard row `deuteron_counit_skein` (`conj:deuteron-counit-skein-binding`, Lean class
+  `DeuteronCounitSkeinBinding`, no instance). Producer: `computations/binding_qhamiltonian_rotational_scale.py`
+  (witness key `deuteron_counit_skein`). The large-colour reading `E⁺/∇₃` stays recorded as the alternative.

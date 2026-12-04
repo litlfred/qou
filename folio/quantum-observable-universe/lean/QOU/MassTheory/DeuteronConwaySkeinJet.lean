@@ -266,4 +266,40 @@ theorem trefoil_channel_quotient (q : K) (hq : q ≠ 0) :
 
 end CentreAverage
 
+
+/-! ## The conditional row: deuteron binding on the counit skein
+
+Owner, 2026-12-04 (23:50Z): *"Lean proven wire up"*. The scorecard row `deuteron_counit_skein`
+is wired on the hypothesis below (`conj:deuteron-counit-skein-binding`). It is a class with no
+instance: the step from the first-order rotational tier to the full skein evaluation is the
+conjecture; everything after it is proved above. -/
+
+section Conditional
+
+variable {K : Type*} [Field K]
+
+/-- Balanced quantum integer `[n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`. -/
+noncomputable def qBal (q : K) (n : ℕ) : K := (q ^ n - q⁻¹ ^ n) / (q - q⁻¹)
+
+/-- **Conjecture (no instance).** The deuteron binding is the bar-even part of the rotational
+tier with the counit skein carried through the whole channel word `σ³`:
+`B_d = (m_e/3)·[3]_q[4]_q·∇_{3₁}(q − q⁻¹)`. `mE` is the CAL-1 electron mass, a symbol here. -/
+class DeuteronCounitSkeinBinding (q mE binding : K) : Prop where
+  binding_eq : binding = mE * qBal q 3 * qBal q 4 / 3 * conwayT2 (q - q⁻¹) 3
+
+/-- Under the conjecture the binding is a Laurent polynomial times `m_e`, with no tail:
+`B_d = (m_e/3)[3][4](q² − 1 + q⁻²)`. -/
+theorem deuteron_binding_closed_form {q mE binding : K} (hq : q ≠ 0)
+    [h : DeuteronCounitSkeinBinding q mE binding] :
+    binding = mE * qBal q 3 * qBal q 4 / 3 * (q ^ 2 - 1 + q⁻¹ ^ 2) := by
+  rw [h.binding_eq, conway_trefoil_at_h q hq]
+
+/-- Under the conjecture the binding is the first-order bar-even value `E⁺` times `1 + h²`. -/
+theorem deuteron_binding_eq_Eplus_mul {q mE binding : K}
+    [h : DeuteronCounitSkeinBinding q mE binding] :
+    binding = mE * qBal q 3 * qBal q 4 / 3 * (1 + (q - q⁻¹) ^ 2) := by
+  rw [h.binding_eq, conwayT2_three]
+
+end Conditional
+
 end QOU.MassTheory.DeuteronConwaySkeinJet

@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T18:28:29.359105+00:00",
-  "commitSha": "33f9e3c07cdc3a793840a481e6d01cf558ab08c7",
+  "computedAt": "2026-12-04T23:54:03.794487+00:00",
+  "commitSha": "74b6e38345f685449b31532099a43a32750d954c",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 2,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "79ce2a103119",
-  "scriptCommitSha": "a876b243efe9a1f14b0e461908e5cc5dd37e0caf",
+  "scriptHash": "d9f3557f8689",
+  "scriptCommitSha": "fa9ae275d33b11bf86bd14033a8ab825a8630709",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,6 +28,8 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "cvxpy": "absent"
   },
@@ -215,6 +217,22 @@
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "is the cell nearest AME out of a 6",
         "gloss": "the 2H start value is the grid cell nearest AME out of 6 models x 4 charts"
+      },
+      "deuteron_counit_skein": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "docs/audits/2026-12-04-deuteron-h2-conway-skein-jet.md",
+        "basis_excerpt": "skein reading wired by owner",
+        "gloss": "E+ = m_e[3][4]/3 times the trefoil Conway polynomial nabla_3(q - 1/q) = 1 + h^2 (g2 = 1 exactly, no tail; Lean DeuteronConwaySkeinJet). Conditional on carrying the counit skein through the whole channel word sigma^3; owner 2026-12-04 23:50Z 'Lean proven wire up'. Large-colour alternative E+/nabla_3 kept open",
+        "conjectures": [
+          {
+            "label": "conj:deuteron-counit-skein-binding",
+            "md": "folio/quantum-observable-universe/observations/deuteron-counit-skein-binding.md",
+            "lean_ref": "qou:QOU.MassTheory.DeuteronConwaySkeinJet.DeuteronCounitSkeinBinding",
+            "title": "Deuteron binding on the counit skein"
+          }
+        ]
       },
       "ruled_trace_2h": {
         "status": "Conditional",
@@ -957,7 +975,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 31,
+      "Conditional": 32,
       "Unclassified": 7
     },
     "conditional_without_paper_conjecture": []
