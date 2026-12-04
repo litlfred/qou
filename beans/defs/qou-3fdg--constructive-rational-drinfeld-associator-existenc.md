@@ -5,7 +5,7 @@ status: todo
 type: feature
 priority: normal
 created_at: 2026-11-27T17:52:55Z
-updated_at: 2026-11-29T10:24:38Z
+updated_at: 2026-12-04T14:31:06Z
 parent: qou-dk7p
 ---
 
@@ -192,3 +192,5 @@ NOT achieved: GroupLikeKAssociatorTower is not reduced to a pentagon-only tower,
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+2026-12-04: #11293 (GeneralStep) reduces the tower to PentagonLiftVanishes + FurushoGroupStep at d>=6; both proved for d=3,4,5. #11299 (HexagonRigidity, audit §17s): fixed-E hexagon correction rigidity proved; correction: the horizontal-chord Harrison vanishing is Bar-Natan 1997 Conjecture 1 (§6.1), NOT his Thm 5, so the pentagon half is open mathematics, not a formalisation gap. Both PRs await a renewed merge grant.
