@@ -1,6 +1,11 @@
 {
   "q0": "1.1099785827513808075916690956107688798744991218736",
   "exact": {
+    "U-1 canonical m_e/f/(1-hbar^2) (PR #11327)": {
+      "g(q)": "(q + 1)*(2*q - 1)/(q**4 + 1)",
+      "g(1)": "1",
+      "lim cell/m_e": "2"
+    },
     "U-1 class unit m_e/f (adopted 2026-12-04)": {
       "g(q)": "q**2*(q + 1)/(q**4 + 1)",
       "g(1)": "1",
@@ -33,6 +38,7 @@
     }
   },
   "units_q0_me": {
+    "U-1 canonical m_e/f/(1-hbar^2) (PR #11327)": "8.89440527685464",
     "U-1 class unit m_e/f (adopted 2026-12-04)": "8.80708724185187",
     "E0 (backup, was U-1)": "8.1917611721945",
     "E0 tower": "8.27297854510401",
@@ -97,6 +103,10 @@
       "pass": true
     },
     {
+      "name": "P1 U-1 canonical m_e/f/(1-hbar^2) (PR #11327): lim cell/m_e == 2/g(1)",
+      "pass": true
+    },
+    {
       "name": "P1 U-1 class unit m_e/f (adopted 2026-12-04): lim cell/m_e == 2/g(1)",
       "pass": true
     },
@@ -122,6 +132,10 @@
     },
     {
       "name": "POST class unit limit 2 (added after the 2026-12-04 U-1 ruling)",
+      "pass": true
+    },
+    {
+      "name": "POST canonical unit limit 2",
       "pass": true
     },
     {

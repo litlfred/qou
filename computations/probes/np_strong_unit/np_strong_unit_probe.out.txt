@@ -1,6 +1,7 @@
 q0 = 1.109978582751380807591669   ln q0 = 0.10434072032   m_e = 0.51099895069 MeV
 
 == exact (sympy): unit = m_e/((q-1) g(q)); q=1 cell count = 2/g(1)
+  U-1 canonical m_e/f/(1-hbar^2) (PR #11327)   g = (q + 1)*(2*q - 1)/(q**4 + 1)             g(1) = 1      lim cell/m_e = 2
   U-1 class unit m_e/f (adopted 2026-12-04)    g = q**2*(q + 1)/(q**4 + 1)                  g(1) = 1      lim cell/m_e = 2
   E0 (backup, was U-1)                         g = q                                        g(1) = 1      lim cell/m_e = 2
   E0 tower                                     g = (2*q - 1)/q                              g(1) = 1      lim cell/m_e = 2
@@ -9,6 +10,7 @@ q0 = 1.109978582751380807591669   ln q0 = 0.10434072032   m_e = 0.51099895069 Me
   ruled m_e/(-ln tau_e)                        g = -(3*log(q) + log(q**4 + 1) - log(q**4 + 2*q**2 + 1))/(q - 1) g(1) = oo     lim cell/m_e = 0
 
 == candidate units at q0 (in m_e) and the cell 2U ln q0 (MeV)
+  U-1 canonical m_e/f/(1-hbar^2) (PR #11327)   U =    8.894405277   cell =   0.9484637762 MeV   U/E0 = 1.08577
   U-1 class unit m_e/f (adopted 2026-12-04)    U =    8.807087242   cell =   0.9391525304 MeV   U/E0 = 1.07512
   E0 (backup, was U-1)                         U =    8.191761172   cell =   0.8735366214 MeV   U/E0 = 1.0
   E0 tower                                     U =    8.272978545   cell =   0.8821973169 MeV   U/E0 = 1.00991
@@ -28,6 +30,7 @@ q0 = 1.109978582751380807591669   ln q0 = 0.10434072032   m_e = 0.51099895069 Me
 
 == checks
   PASS  tau_e = h z^2 + z = q^3(q^4+1)/(q^2+1)^2
+  PASS  P1 U-1 canonical m_e/f/(1-hbar^2) (PR #11327): lim cell/m_e == 2/g(1)
   PASS  P1 U-1 class unit m_e/f (adopted 2026-12-04): lim cell/m_e == 2/g(1)
   PASS  P1 E0 (backup, was U-1): lim cell/m_e == 2/g(1)
   PASS  P1 E0 tower: lim cell/m_e == 2/g(1)
@@ -35,6 +38,7 @@ q0 = 1.109978582751380807591669   ln q0 = 0.10434072032   m_e = 0.51099895069 Me
   PASS  P1 E0 limit 2
   PASS  P1 closure limit 4
   PASS  POST class unit limit 2 (added after the 2026-12-04 U-1 ruling)
+  PASS  POST canonical unit limit 2
   PASS  P1 free-electron limit 0
   PASS  P2 C9-H need in [7.2, 7.5]
   PASS  P2 total need in [12.0, 12.3]
@@ -44,4 +48,4 @@ q0 = 1.109978582751380807591669   ln q0 = 0.10434072032   m_e = 0.51099895069 Me
   MISS  P4 E0, tower, closure within 15% of C9-H need
   PASS  P4 none within 5% of C9-H need
   MISS  P5 closure: count 4 > 2 but U(q0) < E0(q0)
-15/17
+17/19

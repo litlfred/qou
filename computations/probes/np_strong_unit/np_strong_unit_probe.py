@@ -36,6 +36,7 @@ check("tau_e = h z^2 + z = q^3(q^4+1)/(q^2+1)^2",
 
 # units in m_e, written m_e/((q-1) g(q)) where they have a pole
 units = {
+    "U-1 canonical m_e/f/(1-hbar^2) (PR #11327)": (x**4 + 1) / (x**2 * (x**2 - 1)) / (1 - (1 - 1 / x)**2),
     "U-1 class unit m_e/f (adopted 2026-12-04)": (x**4 + 1) / (x**2 * (x**2 - 1)),
     "E0 (backup, was U-1)": 1 / (x * (x - 1)),
     "E0 tower": 1 / (x * (x - 1)) / (1 - (1 - 1 / x)**2),
@@ -56,6 +57,8 @@ check("P1 closure limit 4",
       sp.limit(2 * units["T5 closure m_e/(h z^2) [post-hoc Reading]"] * sp.log(x), x, 1) == 4)
 check("POST class unit limit 2 (added after the 2026-12-04 U-1 ruling)",
       sp.limit(2 * units["U-1 class unit m_e/f (adopted 2026-12-04)"] * sp.log(x), x, 1) == 2)
+check("POST canonical unit limit 2",
+      sp.limit(2 * units["U-1 canonical m_e/f/(1-hbar^2) (PR #11327)"] * sp.log(x), x, 1) == 2)
 check("P1 free-electron limit 0", sp.limit(2 * units["free electron m_e/tau_e"] * sp.log(x), x, 1) == 0)
 
 # ------------------------------------------------------------------ values at q0 (mpmath)

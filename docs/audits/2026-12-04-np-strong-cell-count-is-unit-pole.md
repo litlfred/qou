@@ -100,6 +100,19 @@ is kept as the backup. Added to the probe after the ruling (marked POST, not pre
 The adopted unit moves the strong n–p cell 7.5 % toward the targets; the one-body gap is now ×1.77
 to ×2.68 on the unit. Under C9-H it moves away (+11.7 % → +20.0 %). These are comparisons, not scored rows.
 
+**Canonical scale (PR #11327).** The production scale is m_e/f/(1 − ħ²) = E₀^tower/u, u = q(q+1)/(q⁴+1),
+4.545 MeV at q₀. As a pole unit g = (q+1)(2q−1)/(q⁴+1), g(1) = 1, count 2. At q₀: U = 8.8944 m_e
+(1.0858 E₀), cell **0.9485 MeV**.
+
+| target | U*/U | miss of the canonical unit |
+|---|---:|---:|
+| C9-H: cell = Q_β | 0.825 | +21.2 % |
+| total, no EM | 1.364 | −26.7 % |
+| strong, model EM pair only | 1.751 | −42.9 % |
+| strong, model EM total density | 1.945 | −48.6 % |
+| strong, Cottingham GLR | 1.972 | −49.3 % |
+| strong, lattice BMW | 2.657 | −62.4 % |
+
 ## Reproduce
 
     PYTHONPATH=computations:tools/qou-substrate/python \
