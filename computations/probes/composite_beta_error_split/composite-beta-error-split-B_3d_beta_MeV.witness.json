@@ -1,6 +1,12 @@
 {
  "description": "Composite beta-minus Q error split (diagnostic only; prereg PREREGISTRATION.md)",
  "q0Anchor": "proton",
+ "checks": {
+  "n_transitions_is_1009": true,
+  "ame_frame_closes_below_1e-3_MeV": true,
+  "squared_error_shares_sum_to_one": true
+ },
+ "allPassed": true,
  "data": {
   "binding_column": "B_3d_beta_MeV",
   "n_transitions": 1009,
@@ -13,6 +19,11 @@
   "M4_share_cross": "-0.00973305",
   "rms_dDB_MeV": "5.2248331",
   "frame_check_max_abs_MeV": "3.95e-5",
+  "scored": {
+   "exothermic": 1002,
+   "mean_abs_rel_err": "3.70732285465",
+   "median_abs_rel_err": "0.599280808045"
+  },
   "by_band": {
    "1-19": {
     "n": 37,

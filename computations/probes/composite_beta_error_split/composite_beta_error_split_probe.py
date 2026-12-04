@@ -84,6 +84,12 @@ def main():
                M4_share_qn=nstr(sq_qn / tot, 6), M4_share_dB=nstr(sq_db / tot, 6), M4_share_cross=nstr(cross / tot, 6),
                rms_dDB_MeV=nstr(sqrt(sq_db / n), 8),
                frame_check_max_abs_MeV=nstr(max(abs(t["gap"]) for t in T), 6))
+    # scored fields in the same shape as the tetrahedral probe's composite arms
+    rels = [abs(dqn + t["ddb"]) / t["q_exp"] for t in T]
+    out["scored"] = dict(
+        exothermic=sum(1 for t in T if t["q_exp"] + dqn + t["ddb"] > 0),
+        mean_abs_rel_err=nstr(sum(rels) / n, 12),
+        median_abs_rel_err=nstr(m1, 12))
     # by A band
     bands = [(1, 20), (20, 60), (60, 150), (150, 400)]
     out["by_band"] = {}
@@ -122,8 +128,13 @@ def main():
     out["M6_rms_after_shapes_MeV"] = nstr(sqrt(sum(r ** 2 for r in res) / n), 6)
     out["M6_median_rel_after_shapes_with_Qn_exp"] = nstr(median([abs(r) / t["q_exp"] for r, t in zip(res, T)]), 5)
     print(json.dumps(out, indent=1))
+    checks = {
+        "n_transitions_is_1009": n == 1009,
+        "ame_frame_closes_below_1e-3_MeV": max(abs(t["gap"]) for t in T) < mpf("1e-3"),
+        "squared_error_shares_sum_to_one": abs(sq_qn / tot + sq_db / tot + cross / tot - 1) < mpf("1e-30"),
+    }
     json.dump(dict(description="Composite beta-minus Q error split (diagnostic only; prereg PREREGISTRATION.md)",
-                   q0Anchor="proton", data=out),
+                   q0Anchor="proton", checks=checks, allPassed=all(checks.values()), data=out),
               open(os.path.join(HERE, f"composite-beta-error-split-{col}.witness.json"), "w"), indent=1)
 
 
