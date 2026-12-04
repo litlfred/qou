@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "manin1973-periods",
+  "type": "article-journal",
+  "title": "Periods of parabolic forms and p-adic Hecke series",
+  "author": [
+    {
+      "family": "Manin",
+      "given": "Yuri I."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1973
+      ]
+    ]
+  },
+  "container-title": "Matematicheskii Sbornik",
+  "volume": "92(134)",
+  "issue": "3(11)",
+  "page": "378-401",
+  "note": "Referenced source (text withheld, fair use): library/manin1973-periods/. Uploaded copy: sm_3354_refs_eng.pdf (reference list only; the paper itself was not uploaded)."
+}

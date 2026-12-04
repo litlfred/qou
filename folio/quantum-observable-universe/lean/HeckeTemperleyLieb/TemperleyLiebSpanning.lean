@@ -70,7 +70,7 @@ The lower bounds do not generalise for free either, and for a different reason:
 each is a *representation exhibited by hand*, of exactly the right dimension.
 General `n` wants the diagram basis again, from the other side.
 
--- Ref: [jones1985] https://doi.org/10.2307/1971403
+-- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
 
 namespace QOU.MathlibExt.TemperleyLiebSpanning
