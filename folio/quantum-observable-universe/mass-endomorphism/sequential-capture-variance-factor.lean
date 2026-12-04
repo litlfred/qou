@@ -447,68 +447,120 @@ theorem conj_form (n : ℕ) :
     _ = Si * twGen h 0 * S * (Q * Qi) := by rw [hp']; simp only [mul_assoc]
     _ = Si * twGen h 0 * S := by rw [rangeWord_mul_inv, mul_one]
 
-variable (p n : ℕ)
+/-- **A transport across a gap of `n + 1` strands.** `Q` carries a strand across the block
+`σ_0, …, σ_n` (over it, or under it); `Q σ_{n+1} Q⁻¹` is the crossing over the gap, and
+`U` rewrites it as `U⁻¹↑¹ σ_0 U↑¹`. `slide` and `slideU` say that both move a block in
+`H_n` up by one strand. -/
+structure GapTransport (n : ℕ) where
+  Q : HeckeTower R h
+  Qi : HeckeTower R h
+  U : HeckeTower R h
+  Ui : HeckeTower R h
+  Q_mul : Q * Qi = 1
+  Qi_mul : Qi * Q = 1
+  U_mul : U * Ui = 1
+  Ui_mul : Ui * U = 1
+  Q_mem : Q ∈ twH h (n + 1)
+  Qi_mem : Qi ∈ twH h (n + 1)
+  conj : Q * twGen h (n + 1) * Qi = shift h 1 Ui * twGen h 0 * shift h 1 U
+  slide : ∀ M ∈ twH h n, Q * M = shift h 1 M * Q
+  slideU : ∀ M ∈ twH h n, U * M * Ui = shift h 1 M
 
-/-- `P = σ_p ⋯ σ_{p+n}`: the strands of the gap. -/
-noncomputable def gapP : HeckeTower R h := shift h p (rangeWord h (n + 1))
+/-- **The over transport**: `Q = σ_0 ⋯ σ_n`; the strand passes over the block. -/
+noncomputable def overTransport (n : ℕ) : GapTransport h n where
+  Q := rangeWord h (n + 1)
+  Qi := rangeWordInv h (n + 1)
+  U := rangeWord h (n + 1)
+  Ui := rangeWordInv h (n + 1)
+  Q_mul := rangeWord_mul_inv h (n + 1)
+  Qi_mul := rangeWordInv_mul h (n + 1)
+  U_mul := rangeWord_mul_inv h (n + 1)
+  Ui_mul := rangeWordInv_mul h (n + 1)
+  Q_mem := rangeWord_mem h (n + 1)
+  Qi_mem := rangeWordInv_mem h (n + 1)
+  conj := conj_form h n
+  slide := fun _ hM => rangeWord_mul_twH h n hM
+  slideU := fun _ hM => by rw [rangeWord_mul_twH h n hM, mul_assoc, rangeWord_mul_inv, mul_one]
 
-noncomputable def gapPi : HeckeTower R h := shift h p (rangeWordInv h (n + 1))
+/-- A bond transported by `Q` commutes with the block it crosses. -/
+theorem transport_comm {n : ℕ} (t : GapTransport h n) {M : HeckeTower R h} (hM : M ∈ twH h n)
+    (V : HeckeTower R h) :
+    shift h 1 M * (t.Q * shift h (n + 1) V * t.Qi)
+      = (t.Q * shift h (n + 1) V * t.Qi) * shift h 1 M := by
+  have hA : shift h 1 M * t.Q = t.Q * M := (t.slide M hM).symm
+  have hB : M * t.Qi = t.Qi * shift h 1 M := by
+    calc M * t.Qi = t.Qi * (t.Q * M) * t.Qi := by
+          rw [← mul_assoc, t.Qi_mul, one_mul]
+      _ = t.Qi * shift h 1 M * (t.Q * t.Qi) := by rw [t.slide M hM]; simp only [mul_assoc]
+      _ = t.Qi * shift h 1 M := by rw [t.Q_mul, mul_one]
+  have hC : M * shift h (n + 1) V = shift h (n + 1) V * M := twH_comm_shift h n hM V
+  calc shift h 1 M * (t.Q * shift h (n + 1) V * t.Qi)
+      = (shift h 1 M * t.Q) * shift h (n + 1) V * t.Qi := by simp only [mul_assoc]
+    _ = t.Q * (M * shift h (n + 1) V) * t.Qi := by rw [hA]; simp only [mul_assoc]
+    _ = t.Q * shift h (n + 1) V * (M * t.Qi) := by rw [hC]; simp only [mul_assoc]
+    _ = (t.Q * shift h (n + 1) V * t.Qi) * shift h 1 M := by rw [hB]; simp only [mul_assoc]
 
-theorem gapP_mul_inv : gapP h p n * gapPi h p n = 1 := by
-  rw [gapP, gapPi, ← map_mul, rangeWord_mul_inv, map_one]
+variable {n : ℕ} (t : GapTransport h n) (p : ℕ)
 
-theorem gapPi_mul : gapPi h p n * gapP h p n = 1 := by
-  rw [gapP, gapPi, ← map_mul, rangeWordInv_mul, map_one]
+/-- `P = Q↑ᵖ`: the transport across the gap. -/
+noncomputable def gapP : HeckeTower R h := shift h p t.Q
+
+noncomputable def gapPi : HeckeTower R h := shift h p t.Qi
+
+theorem gapP_mul_inv : gapP h t p * gapPi h t p = 1 := by
+  rw [gapP, gapPi, ← map_mul, t.Q_mul, map_one]
+
+theorem gapPi_mul : gapPi h t p * gapP h t p = 1 := by
+  rw [gapP, gapPi, ← map_mul, t.Qi_mul, map_one]
 
 theorem conjP_mul (X Y : HeckeTower R h) :
-    (gapP h p n * X * gapPi h p n) * (gapP h p n * Y * gapPi h p n)
-      = gapP h p n * (X * Y) * gapPi h p n := by
-  calc (gapP h p n * X * gapPi h p n) * (gapP h p n * Y * gapPi h p n)
-      = gapP h p n * X * (gapPi h p n * gapP h p n) * Y * gapPi h p n := by
+    (gapP h t p * X * gapPi h t p) * (gapP h t p * Y * gapPi h t p)
+      = gapP h t p * (X * Y) * gapPi h t p := by
+  calc (gapP h t p * X * gapPi h t p) * (gapP h t p * Y * gapPi h t p)
+      = gapP h t p * X * (gapPi h t p * gapP h t p) * Y * gapPi h t p := by
         simp only [mul_assoc]
-    _ = gapP h p n * (X * Y) * gapPi h p n := by
+    _ = gapP h t p * (X * Y) * gapPi h t p := by
         rw [gapPi_mul, mul_one]; simp only [mul_assoc]
 
 /-- `P` commutes with everything at least two strands above the gap. -/
 theorem gapP_comm_high (Y : HeckeTower R h) :
-    gapP h p n * shift h (p + n + 2) Y = shift h (p + n + 2) Y * gapP h p n := by
+    gapP h t p * shift h (p + n + 2) Y = shift h (p + n + 2) Y * gapP h t p := by
   have e : shift h (p + n + 2) Y = shift h p (shift h (n + 1 + 1) Y) := by
     rw [shift_shift, show n + 1 + 1 + p = p + n + 2 by omega]
   rw [e, gapP, ← map_mul, ← map_mul,
-    twH_comm_shift h (n + 1) (rangeWord_mem h (n + 1)) Y]
+    twH_comm_shift h (n + 1) t.Q_mem Y]
 
 theorem gapP_conj_high (j : ℕ) (hj : p + n + 2 ≤ j) :
-    gapP h p n * twGen h j * gapPi h p n = twGen h j := by
+    gapP h t p * twGen h j * gapPi h t p = twGen h j := by
   have e : twGen h j = shift h (p + n + 2) (twGen h (j - (p + n + 2))) := by
     rw [shift_twGen, Nat.sub_add_cancel hj]
   rw [e, gapP_comm_high, mul_assoc, gapP_mul_inv, mul_one]
 
 /-- The image of `σ_m` under the gap-opening map. -/
 noncomputable def insGen (m : ℕ) : HeckeTower R h :=
-  if m < p then twGen h m else gapP h p n * twGen h (m + n + 1) * gapPi h p n
+  if m < p then twGen h m else gapP h t p * twGen h (m + n + 1) * gapPi h t p
 
-theorem insGen_of_lt {m : ℕ} (hm : m < p) : insGen h p n m = twGen h m := by
+theorem insGen_of_lt {m : ℕ} (hm : m < p) : insGen h t p m = twGen h m := by
   simp [insGen, hm]
 
 theorem insGen_of_ge {m : ℕ} (hm : p ≤ m) :
-    insGen h p n m = gapP h p n * twGen h (m + n + 1) * gapPi h p n := by
+    insGen h t p m = gapP h t p * twGen h (m + n + 1) * gapPi h t p := by
   simp [insGen, Nat.not_lt.mpr hm]
 
-/-- `σ_p ↦ (Q⁻¹)↑ᵖ⁺¹ σ_p Q↑ᵖ⁺¹`. -/
-theorem insGen_p : insGen h p n p
-    = shift h (p + 1) (rangeWordInv h (n + 1)) * twGen h p
-        * shift h (p + 1) (rangeWord h (n + 1)) := by
-  rw [insGen_of_ge h p n le_rfl, gapP, gapPi]
-  have := congrArg (shift h p) (conj_form h n)
+/-- `σ_p ↦ Ui↑ᵖ⁺¹ σ_p U↑ᵖ⁺¹`. -/
+theorem insGen_p : insGen h t p p
+    = shift h (p + 1) t.Ui * twGen h p * shift h (p + 1) t.U := by
+  rw [insGen_of_ge h t p le_rfl, gapP, gapPi]
+  have := congrArg (shift h p) t.conj
   simp only [map_mul, shift_shift, shift_twGen] at this
   rw [show p + n + 1 = n + 1 + p by omega, this, show 1 + p = p + 1 by omega, zero_add]
 
 /-- For `k + 2 ≤ p`, `σ_k` commutes with the image of any `σ_m`, `m ≥ p`. -/
 theorem twGen_comm_insGen_ge {k m : ℕ} (hk : k + 2 ≤ p) (hm : p ≤ m) :
-    twGen h k * insGen h p n m = insGen h p n m * twGen h k := by
-  have e : insGen h p n m = shift h (k + 1 + 1) (shift h (p - (k + 2))
-      (rangeWord h (n + 1) * twGen h (m - p + n + 1) * rangeWordInv h (n + 1))) := by
-    rw [insGen_of_ge h p n hm, shift_shift, gapP, gapPi]
+    twGen h k * insGen h t p m = insGen h t p m * twGen h k := by
+  have e : insGen h t p m = shift h (k + 1 + 1) (shift h (p - (k + 2))
+      (t.Q * twGen h (m - p + n + 1) * t.Qi)) := by
+    rw [insGen_of_ge h t p hm, shift_shift, gapP, gapPi]
     simp only [map_mul, shift_twGen]
     rw [show p - (k + 2) + (k + 1 + 1) = p by omega, show m - p + n + 1 + p = m + n + 1 by omega]
   rw [e, twH_comm_shift h (k + 1) (twGen_mem h k)]
@@ -517,71 +569,71 @@ theorem twGen_comm_insGen_ge {k m : ℕ} (hk : k + 2 ≤ p) (hm : p ≤ m) :
 `m ≥ p`. It opens `n + 1` new strands just above strand `p`; the crossing `σ_p` passes over
 all of them. -/
 noncomputable def insHom : HeckeTower R h →ₐ[R] HeckeTower R h :=
-  RingQuot.liftAlgHom R ⟨FreeAlgebra.lift R (insGen h p n), by
+  RingQuot.liftAlgHom R ⟨FreeAlgebra.lift R (insGen h t p), by
     intro x y hxy
     cases hxy with
     | quad m =>
       simp only [fgen, map_mul, map_add, map_smul, map_one, FreeAlgebra.lift_ι_apply]
       rcases Nat.lt_or_ge m p with hm | hm
-      · rw [insGen_of_lt h p n hm, twGen_quad]
-      · rw [insGen_of_ge h p n hm, conjP_mul, twGen_quad, mul_add, add_mul, mul_one,
+      · rw [insGen_of_lt h t p hm, twGen_quad]
+      · rw [insGen_of_ge h t p hm, conjP_mul, twGen_quad, mul_add, add_mul, mul_one,
           gapP_mul_inv, mul_smul_comm, smul_mul_assoc]
     | braid m =>
       simp only [fgen, map_mul, FreeAlgebra.lift_ι_apply]
       rcases Nat.lt_or_ge (m + 1) p with hm | hm
-      · rw [insGen_of_lt h p n hm, insGen_of_lt h p n (by omega : m < p), twGen_braid]
+      · rw [insGen_of_lt h t p hm, insGen_of_lt h t p (by omega : m < p), twGen_braid]
       · rcases Nat.lt_or_ge m p with hm' | hm'
         · obtain rfl : p = m + 1 := by omega
-          rw [insGen_of_lt h (m + 1) n hm', insGen_p]
+          rw [insGen_of_lt h t (m + 1) hm', insGen_p]
           refine conj_braid ?_ ?_ ?_ (twGen_braid h m)
-          · rw [← map_mul, rangeWord_mul_inv, map_one]
-          · rw [← map_mul, rangeWordInv_mul, map_one]
+          · rw [← map_mul, t.U_mul, map_one]
+          · rw [← map_mul, t.Ui_mul, map_one]
           · exact twH_comm_shift h (m + 1) (twGen_mem h m) _
-        · rw [insGen_of_ge h p n hm, insGen_of_ge h p n hm', conjP_mul, conjP_mul, conjP_mul,
+        · rw [insGen_of_ge h t p hm, insGen_of_ge h t p hm', conjP_mul, conjP_mul, conjP_mul,
             conjP_mul, show m + 1 + n + 1 = m + n + 1 + 1 by omega, twGen_braid]
     | far m k hk =>
       simp only [fgen, map_mul, FreeAlgebra.lift_ι_apply]
       rcases Nat.lt_or_ge m p with hm | hm
-      · rw [insGen_of_lt h p n hm, insGen_of_lt h p n (by omega : k < p), twGen_far h m k hk]
+      · rw [insGen_of_lt h t p hm, insGen_of_lt h t p (by omega : k < p), twGen_far h m k hk]
       · rcases Nat.lt_or_ge k p with hk' | hk'
-        · rw [insGen_of_lt h p n hk']
+        · rw [insGen_of_lt h t p hk']
           rcases Nat.lt_or_ge (k + 2) (p + 1) with hk2 | hk2
-          · exact (twGen_comm_insGen_ge h p n (by omega) hm).symm
+          · exact (twGen_comm_insGen_ge h t p (by omega) hm).symm
           · -- `k = p - 1`, so `m > p` and `σ_m ↦ σ_{m+n+1}`.
-            rw [insGen_of_ge h p n hm, gapP_conj_high h p n _ (by omega),
+            rw [insGen_of_ge h t p hm, gapP_conj_high h t p _ (by omega),
               twGen_far h (m + n + 1) k (by omega)]
-        · rw [insGen_of_ge h p n hm, insGen_of_ge h p n hk', conjP_mul, conjP_mul,
+        · rw [insGen_of_ge h t p hm, insGen_of_ge h t p hk', conjP_mul, conjP_mul,
             twGen_far h (m + n + 1) (k + n + 1) (by omega)]⟩
 
-theorem insHom_twGen (m : ℕ) : insHom h p n (twGen h m) = insGen h p n m := by
+theorem insHom_twGen (m : ℕ) : insHom h t p (twGen h m) = insGen h t p m := by
   simp [insHom, twGen, RingQuot.liftAlgHom_mkAlgHom_apply, fgen]
 
 /-- (I1) The map fixes `H_p`. -/
-theorem insHom_of_mem {X : HeckeTower R h} (hX : X ∈ twH h p) : insHom h p n X = X := by
-  have hle : twH h p ≤ AlgHom.equalizer (insHom h p n) (AlgHom.id R _) := by
+theorem insHom_of_mem {X : HeckeTower R h} (hX : X ∈ twH h p) : insHom h t p X = X := by
+  have hle : twH h p ≤ AlgHom.equalizer (insHom h t p) (AlgHom.id R _) := by
     refine Algebra.adjoin_le ?_
     rintro _ ⟨m, hm, rfl⟩
     simp only [Set.mem_setOf_eq] at hm
-    show insHom h p n (twGen h m) = twGen h m
-    rw [insHom_twGen, insGen_of_lt h p n hm]
+    show insHom h t p (twGen h m) = twGen h m
+    rw [insHom_twGen, insGen_of_lt h t p hm]
   exact hle hX
 
 /-- (I2) The map sends `H_K` into `H_{K+n+1}`. -/
 theorem insHom_mem {K : ℕ} {X : HeckeTower R h} (hX : X ∈ twH h K) :
-    insHom h p n X ∈ twH h (K + n + 1) := by
-  have hle : twH h K ≤ (twH h (K + n + 1)).comap (insHom h p n) := by
+    insHom h t p X ∈ twH h (K + n + 1) := by
+  have hle : twH h K ≤ (twH h (K + n + 1)).comap (insHom h t p) := by
     refine Algebra.adjoin_le ?_
     rintro _ ⟨m, hm, rfl⟩
     simp only [Set.mem_setOf_eq] at hm
-    show insHom h p n (twGen h m) ∈ twH h (K + n + 1)
+    show insHom h t p (twGen h m) ∈ twH h (K + n + 1)
     rw [insHom_twGen]
     rcases Nat.lt_or_ge m p with hmp | hmp
-    · rw [insGen_of_lt h p n hmp]; exact twGen_mem_twH_of_lt h (by omega)
-    · rw [insGen_of_ge h p n hmp]
-      have hP : gapP h p n ∈ twH h (K + n + 1) :=
-        twH_mono h (by omega) (shift_mem_twH h p (n + 1) (rangeWord_mem h (n + 1)))
-      have hPi : gapPi h p n ∈ twH h (K + n + 1) :=
-        twH_mono h (by omega) (shift_mem_twH h p (n + 1) (rangeWordInv_mem h (n + 1)))
+    · rw [insGen_of_lt h t p hmp]; exact twGen_mem_twH_of_lt h (by omega)
+    · rw [insGen_of_ge h t p hmp]
+      have hP : gapP h t p ∈ twH h (K + n + 1) :=
+        twH_mono h (by omega) (shift_mem_twH h p (n + 1) t.Q_mem)
+      have hPi : gapPi h t p ∈ twH h (K + n + 1) :=
+        twH_mono h (by omega) (shift_mem_twH h p (n + 1) t.Qi_mem)
       exact Subalgebra.mul_mem _ (Subalgebra.mul_mem _ hP (twGen_mem_twH_of_lt h (by omega))) hPi
   exact hle hX
 
@@ -605,24 +657,23 @@ theorem algHom_mem_of_gen (f : HeckeTower R h →ₐ[R] HeckeTower R h)
 
 /-- (I3) **The block in the gap commutes with the whole image.** -/
 theorem insHom_comm_block {M : HeckeTower R h} (hM : M ∈ twH h n) (X : HeckeTower R h) :
-    insHom h p n X * shift h (p + 1) M = shift h (p + 1) M * insHom h p n X := by
-  have hS : ∀ m, insHom h p n (twGen h m) ∈
+    insHom h t p X * shift h (p + 1) M = shift h (p + 1) M * insHom h t p X := by
+  have hS : ∀ m, insHom h t p (twGen h m) ∈
       Subalgebra.centralizer R ({shift h (p + 1) M} : Set (HeckeTower R h)) := by
     intro m
     rw [Subalgebra.mem_centralizer_iff, insHom_twGen]
     rintro _ rfl
     rcases Nat.lt_or_ge m p with hmp | hmp
-    · rw [insGen_of_lt h p n hmp]
+    · rw [insGen_of_lt h t p hmp]
       exact (twH_comm_shift h p (twGen_mem_twH_of_lt h hmp) M).symm
-    · rw [insGen_of_ge h p n hmp]
-      have tb := transportedBond_comm h n hM (twGen h (m - p)) (rangeWordInv h (n + 1))
-        (rangeWord_mul_inv h (n + 1)) (rangeWordInv_mul h (n + 1))
+    · rw [insGen_of_ge h t p hmp]
+      have tb := transport_comm h t hM (twGen h (m - p))
       have := congrArg (shift h p) tb
       simp only [map_mul, shift_shift, shift_twGen] at this
       rw [show m - p + (n + 1) + p = m + n + 1 by omega, show 1 + p = p + 1 by omega] at this
       rw [gapP, gapPi]
       simpa only [mul_assoc] using this
-  have := algHom_mem_of_gen h (insHom h p n) _ hS X
+  have := algHom_mem_of_gen h (insHom h t p) _ hS X
   rw [Subalgebra.mem_centralizer_iff] at this
   exact (this _ rfl).symm
 
@@ -630,11 +681,11 @@ theorem insHom_comm_block {M : HeckeTower R h} (hM : M ∈ twH h n) (X : HeckeTo
 gap that `insHom` opens above strand `p`,
 `tr(insHom Z · M↑ᵖ⁺¹) = tr Z · tr M` for every `Z`. -/
 theorem towerTr_insHom_mul {M : HeckeTower R h} (hM : M ∈ twH h n) (Z : HeckeTower R h) :
-    towerTr z h (insHom h p n Z * shift h (p + 1) M) = towerTr z h Z * towerTr z h M := by
+    towerTr z h (insHom h t p Z * shift h (p + 1) M) = towerTr z h Z * towerTr z h M := by
   have hMmem : (shift h (p + 1) M) ∈ twH h (p + 1 + n) := shift_mem_twH h (p + 1) n hM
   -- Induction on the top level `p + d`.
   suffices H : ∀ d, ∀ Z ∈ twH h (p + d),
-      towerTr z h (insHom h p n Z * (shift h (p + 1) M)) = towerTr z h Z * towerTr z h M by
+      towerTr z h (insHom h t p Z * (shift h (p + 1) M)) = towerTr z h Z * towerTr z h M by
     obtain ⟨K, hK⟩ := exists_twH h Z
     exact H K Z (twH_mono h (by omega) hK)
   intro d
@@ -642,7 +693,7 @@ theorem towerTr_insHom_mul {M : HeckeTower R h} (hM : M ∈ twH h n) (Z : HeckeT
   | zero =>
     intro Z hZ
     rw [add_zero] at hZ
-    rw [insHom_of_mem h p n hZ]
+    rw [insHom_of_mem h t p hZ]
     exact towerTr_split z h p hZ M
   | succ d ih =>
     intro Z hZ
@@ -655,17 +706,17 @@ theorem towerTr_insHom_mul {M : HeckeTower R h} (hM : M ∈ twH h n) (Z : HeckeT
       · exact ih x hx
       · -- `tr(ι(a σ b) M̂) = tr(ι(b a) ι(σ) M̂)` by cyclicity, as `ι b` commutes with `M̂`.
         have hc : b * a ∈ twH h (p + d) := Subalgebra.mul_mem _ hb ha
-        have cyc : towerTr z h (insHom h p n (a * twGen h (p + d) * b) * (shift h (p + 1) M))
-            = towerTr z h (insHom h p n (b * a) * insHom h p n (twGen h (p + d)) * (shift h (p + 1) M)) := by
-          calc towerTr z h (insHom h p n (a * twGen h (p + d) * b) * shift h (p + 1) M)
-              = towerTr z h ((insHom h p n a * insHom h p n (twGen h (p + d))
-                  * shift h (p + 1) M) * insHom h p n b) := by
-                rw [map_mul (insHom h p n), map_mul (insHom h p n),
-                  mul_assoc (insHom h p n a * insHom h p n (twGen h (p + d))) (insHom h p n b),
-                  insHom_comm_block h p n hM b, ← mul_assoc]
-            _ = towerTr z h (insHom h p n b * (insHom h p n a * insHom h p n (twGen h (p + d))
+        have cyc : towerTr z h (insHom h t p (a * twGen h (p + d) * b) * (shift h (p + 1) M))
+            = towerTr z h (insHom h t p (b * a) * insHom h t p (twGen h (p + d)) * (shift h (p + 1) M)) := by
+          calc towerTr z h (insHom h t p (a * twGen h (p + d) * b) * shift h (p + 1) M)
+              = towerTr z h ((insHom h t p a * insHom h t p (twGen h (p + d))
+                  * shift h (p + 1) M) * insHom h t p b) := by
+                rw [map_mul (insHom h t p), map_mul (insHom h t p),
+                  mul_assoc (insHom h t p a * insHom h t p (twGen h (p + d))) (insHom h t p b),
+                  insHom_comm_block h t p hM b, ← mul_assoc]
+            _ = towerTr z h (insHom h t p b * (insHom h t p a * insHom h t p (twGen h (p + d))
                   * shift h (p + 1) M)) := towerTr_mul_comm z h _ _
-            _ = _ := by rw [map_mul (insHom h p n) b a]; simp only [mul_assoc]
+            _ = _ := by rw [map_mul (insHom h t p) b a]; simp only [mul_assoc]
         have rhs : towerTr z h (a * twGen h (p + d) * b) = z * towerTr z h (b * a) := by
           rw [towerTr_mul_comm, ← mul_assoc, towerTr_markov z h (p + d) hc]
         rw [cyc, rhs]
@@ -673,17 +724,17 @@ theorem towerTr_insHom_mul {M : HeckeTower R h} (hM : M ∈ twH h n) (Z : HeckeT
         · -- `K = p`: the crossing over the gap is `U⁻¹ σ_p U`; `U` commutes with `b a`.
           subst hd
           rw [add_zero] at hc
-          rw [insHom_of_mem h p n hc, insHom_twGen, add_zero, insGen_p]
-          set U := shift h (p + 1) (rangeWord h (n + 1))
-          set Ui := shift h (p + 1) (rangeWordInv h (n + 1))
+          rw [insHom_of_mem h t p hc, insHom_twGen, add_zero, insGen_p]
+          set U := shift h (p + 1) t.U
+          set Ui := shift h (p + 1) t.Ui
           have hUc : U * (b * a) = (b * a) * U :=
             (twH_comm_shift h p hc _).symm
           have hUic : Ui * (b * a) = (b * a) * Ui :=
-            comm_inv_of_comm (by rw [← map_mul, rangeWord_mul_inv, map_one])
-              (by rw [← map_mul, rangeWordInv_mul, map_one]) hUc
+            comm_inv_of_comm (by rw [← map_mul, t.U_mul, map_one])
+              (by rw [← map_mul, t.Ui_mul, map_one]) hUc
           have hconj : U * (shift h (p + 1) M) * Ui = shift h (p + 2) M := by
             simp only [U, Ui, ← map_mul]
-            rw [rangeWord_mul_twH h n hM, mul_assoc, rangeWord_mul_inv, mul_one, shift_shift,
+            rw [t.slideU M hM, shift_shift,
               show 1 + (p + 1) = p + 2 by omega]
           have hcs : (b * a) * twGen h p ∈ twH h (p + 1) :=
             Subalgebra.mul_mem _ (twH_mono h (Nat.le_succ p) hc) (twGen_mem h p)
@@ -699,9 +750,9 @@ theorem towerTr_insHom_mul {M : HeckeTower R h} (hM : M ∈ twH h n) (Z : HeckeT
                   towerTr_markov z h p hc]
         · -- `K > p`: the image of `σ_K` is `σ_{K+n+1}`, which commutes with `M̂`.
           have hge : p ≤ p + d := by omega
-          rw [insHom_twGen, insGen_of_ge h p n hge, gapP_conj_high h p n _ (by omega)]
-          have hcm : insHom h p n (b * a) * (shift h (p + 1) M) ∈ twH h (p + d + n + 1) :=
-            Subalgebra.mul_mem _ (insHom_mem h p n hc) (twH_mono h (by omega) hMmem)
+          rw [insHom_twGen, insGen_of_ge h t p hge, gapP_conj_high h t p _ (by omega)]
+          have hcm : insHom h t p (b * a) * (shift h (p + 1) M) ∈ twH h (p + d + n + 1) :=
+            Subalgebra.mul_mem _ (insHom_mem h t p hc) (twH_mono h (by omega) hMmem)
           have hcomm : twGen h (p + d + n + 1) * (shift h (p + 1) M) = (shift h (p + 1) M) * twGen h (p + d + n + 1) := by
             have e : twGen h (p + d + n + 1)
                 = shift h (p + 1 + n + 1) (twGen h (d - 1)) := by
@@ -713,6 +764,169 @@ theorem towerTr_insHom_mul {M : HeckeTower R h} (hM : M ∈ twH h n) (Z : HeckeT
     | add x y _ _ hx hy => rw [map_add, add_mul, map_add, hx, hy, map_add, add_mul]
     | smul r x _ hx =>
       rw [map_smul, smul_mul_assoc, map_smul, hx, map_smul, smul_eq_mul, smul_eq_mul, mul_assoc]
+
+
+/-! #### The under transport
+
+`D = σ_n ⋯ σ_0` (descending) and `D⁻¹ = σ_0⁻¹ ⋯ σ_n⁻¹`. The strand carried by `D⁻¹` passes
+under the block. -/
+
+/-- `D_k = σ_{k-1} ⋯ σ_0`. -/
+noncomputable def descWord (k : ℕ) : HeckeTower R h := twWord h (List.range k).reverse
+
+/-- `D_k⁻¹ = σ_0⁻¹ ⋯ σ_{k-1}⁻¹`. -/
+noncomputable def descInv (k : ℕ) : HeckeTower R h := ((List.range k).map (twGenInv h)).prod
+
+theorem descWord_succ (k : ℕ) : descWord (R := R) h (k + 1) = twGen h k * descWord h k := by
+  simp [descWord, List.range_succ, twWord]
+
+theorem descInv_succ (k : ℕ) : descInv (R := R) h (k + 1) = descInv h k * twGenInv h k := by
+  simp [descInv, List.range_succ]
+
+theorem descWord_mul_inv (k : ℕ) : descWord h k * descInv (R := R) h k = 1 := by
+  induction k with
+  | zero => simp [descWord, descInv, twWord]
+  | succ k ih =>
+    rw [descWord_succ, descInv_succ, mul_assoc, ← mul_assoc (descWord h k), ih, one_mul,
+      mul_twGenInv]
+
+theorem descInv_mul (k : ℕ) : descInv (R := R) h k * descWord h k = 1 := by
+  induction k with
+  | zero => simp [descWord, descInv, twWord]
+  | succ k ih =>
+    rw [descWord_succ, descInv_succ, mul_assoc, ← mul_assoc (twGenInv h k), twGenInv_mul,
+      one_mul, ih]
+
+theorem descWord_mem (k : ℕ) : descWord h k ∈ twH h k :=
+  twWord_mem_twH h _ k (fun _ hb => List.mem_range.mp (List.mem_reverse.mp hb))
+
+theorem descInv_mem (k : ℕ) : descInv h k ∈ twH h k := by
+  induction k with
+  | zero => simp [descInv]
+  | succ k ih =>
+    rw [descInv_succ]
+    exact Subalgebra.mul_mem _ (twH_mono h (Nat.le_succ k) ih) (twGenInv_mem h k)
+
+/-- **`D_k` shifts the generators up by one, from the other side**: `σ_b D_k = D_k σ_{b+1}`
+for `b + 2 ≤ k`. -/
+theorem twGen_mul_descWord (k b : ℕ) (hb : b + 2 ≤ k) :
+    twGen h b * descWord (R := R) h k = descWord h k * twGen h (b + 1) := by
+  induction k with
+  | zero => omega
+  | succ k ih =>
+    rw [descWord_succ]
+    rcases Nat.lt_or_ge (b + 2) (k + 1) with hlt | hge
+    · rw [← mul_assoc, ← twGen_far h k b (by omega), mul_assoc, ih (by omega), ← mul_assoc]
+    · obtain rfl : k = b + 1 := by omega
+      have hc : twGen h (b + 1) * descWord (R := R) h b = descWord h b * twGen h (b + 1) :=
+        twGen_comm_twWord_low h (b + 1) (List.range b).reverse (fun c hc => by
+          simp only [List.mem_reverse, List.mem_range] at hc; omega)
+      rw [descWord_succ]
+      calc twGen h b * (twGen h (b + 1) * (twGen h b * descWord h b))
+          = (twGen h b * twGen h (b + 1) * twGen h b) * descWord h b := by
+            simp only [mul_assoc]
+        _ = (twGen h (b + 1) * twGen h b * twGen h (b + 1)) * descWord h b := by
+            rw [twGen_braid]
+        _ = twGen h (b + 1) * (twGen h b * descWord h b) * twGen h (b + 1) := by
+            simp only [mul_assoc]; rw [hc]
+
+theorem twWord_mul_descWord (k : ℕ) (l : List ℕ) (hl : ∀ b ∈ l, b + 2 ≤ k) :
+    twWord h l * descWord (R := R) h k = descWord h k * twWord h (l.map (· + 1)) := by
+  induction l with
+  | nil => simp [twWord]
+  | cons b l ih =>
+    have ih' := ih (fun c hc => hl c (List.mem_cons_of_mem _ hc))
+    have e : ∀ m (l' : List ℕ), twWord (R := R) h (m :: l') = twGen h m * twWord h l' := by
+      intro m l'; simp [twWord]
+    rw [e, List.map_cons, e, mul_assoc, ih', ← mul_assoc,
+      twGen_mul_descWord h k b (hl b (by simp)), mul_assoc]
+
+theorem twH_mul_descWord (n : ℕ) {M : HeckeTower R h} (hM : M ∈ twH h n) :
+    M * descWord h (n + 1) = descWord h (n + 1) * shift h 1 M := by
+  have hW := twH_le_wordSpan h n hM
+  clear hM
+  induction hW using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨l, hl, rfl⟩ := hx
+    rw [shift_twWord, twWord_mul_descWord h (n + 1) l (fun b hb => by
+      have := hl b hb; omega)]
+  | zero => simp
+  | add x y _ _ hx hy => rw [add_mul, hx, hy, map_add, mul_add]
+  | smul r x _ hx => rw [smul_mul_assoc, hx, map_smul, mul_smul_comm]
+
+/-- Peeling `σ_0` off the bottom: `D_{k+1} = D_k↑¹ σ_0`. -/
+theorem descWord_succ_low (k : ℕ) :
+    descWord (R := R) h (k + 1) = shift h 1 (descWord h k) * twGen h 0 := by
+  induction k with
+  | zero => simp [descWord, twWord]
+  | succ k ih =>
+    calc descWord (R := R) h (k + 1 + 1) = twGen h (k + 1) * descWord h (k + 1) :=
+          descWord_succ h (k + 1)
+      _ = twGen h (k + 1) * (shift h 1 (descWord h k) * twGen h 0) := by rw [ih]
+      _ = shift h 1 (twGen h k * descWord h k) * twGen h 0 := by
+          rw [map_mul, shift_twGen, mul_assoc]
+      _ = shift h 1 (descWord h (k + 1)) * twGen h 0 := by rw [descWord_succ]
+
+/-- `D_{n+1}⁻¹ σ_{n+1} D_{n+1} = D_{n+1}↑¹ σ_0 D_{n+1}⁻¹↑¹`: the strand passing under the
+block, rewritten as a conjugate of `σ_0`. -/
+theorem conj_form_under (n : ℕ) :
+    descInv h (n + 1) * twGen h (n + 1) * descWord h (n + 1)
+      = shift h 1 (descWord h (n + 1)) * twGen h 0 * shift h 1 (descInv (R := R) h (n + 1)) := by
+  set D := descWord (R := R) h (n + 1)
+  set Di := descInv (R := R) h (n + 1)
+  set S := shift h 1 D
+  set Si := shift h 1 Di
+  have hSSi : S * Si = 1 := by rw [← map_mul, descWord_mul_inv, map_one]
+  have hD2 : descWord (R := R) h (n + 2) = S * twGen h 0 := descWord_succ_low h (n + 1)
+  have hA : D * descWord h (n + 2) = descWord h (n + 2) * S :=
+    twH_mul_descWord h (n + 1) (descWord_mem h (n + 1))
+  have hkey : twGen h (n + 1) * D * S = D * S * twGen h 0 := by
+    calc twGen h (n + 1) * D * S = descWord h (n + 2) * S := by rw [descWord_succ]
+      _ = D * descWord h (n + 2) := hA.symm
+      _ = D * S * twGen h 0 := by rw [hD2, mul_assoc]
+  calc Di * twGen h (n + 1) * D
+      = Di * (twGen h (n + 1) * D * S) * Si := by
+        rw [mul_assoc Di (twGen h (n + 1) * D * S) Si, mul_assoc (twGen h (n + 1) * D) S Si,
+          hSSi, mul_one]
+        simp only [mul_assoc]
+    _ = (Di * D) * S * twGen h 0 * Si := by rw [hkey]; simp only [mul_assoc]
+    _ = S * twGen h 0 * Si := by rw [descInv_mul, one_mul]
+
+/-- **The under transport**: `Q = σ_0⁻¹ ⋯ σ_n⁻¹`; the strand passes under the block. -/
+noncomputable def underTransport (n : ℕ) : GapTransport h n where
+  Q := descInv h (n + 1)
+  Qi := descWord h (n + 1)
+  U := descInv h (n + 1)
+  Ui := descWord h (n + 1)
+  Q_mul := descInv_mul h (n + 1)
+  Qi_mul := descWord_mul_inv h (n + 1)
+  U_mul := descInv_mul h (n + 1)
+  Ui_mul := descWord_mul_inv h (n + 1)
+  Q_mem := descInv_mem h (n + 1)
+  Qi_mem := descWord_mem h (n + 1)
+  conj := conj_form_under h n
+  slide := fun M hM => by
+    calc descInv h (n + 1) * M
+        = descInv h (n + 1) * (M * descWord h (n + 1)) * descInv h (n + 1) := by
+          rw [mul_assoc, mul_assoc, descWord_mul_inv, mul_one]
+      _ = shift h 1 M * descInv h (n + 1) := by
+          rw [twH_mul_descWord h n hM, ← mul_assoc, descInv_mul, one_mul]
+  slideU := fun M hM => by
+    rw [mul_assoc, twH_mul_descWord h n hM, ← mul_assoc, descInv_mul, one_mul]
+
+/-- **The Markov move, over-bonds**: a block crossed only by strands passing over it. -/
+theorem towerTr_insHom_over_mul (p : ℕ) {n : ℕ} {M : HeckeTower R h} (hM : M ∈ twH h n)
+    (Z : HeckeTower R h) :
+    towerTr z h (insHom h (overTransport h n) p Z * shift h (p + 1) M)
+      = towerTr z h Z * towerTr z h M :=
+  towerTr_insHom_mul z h (overTransport h n) p hM Z
+
+/-- **The Markov move, under-bonds**: a block crossed only by strands passing under it. -/
+theorem towerTr_insHom_under_mul (p : ℕ) {n : ℕ} {M : HeckeTower R h} (hM : M ∈ twH h n)
+    (Z : HeckeTower R h) :
+    towerTr z h (insHom h (underTransport h n) p Z * shift h (p + 1) M)
+      = towerTr z h Z * towerTr z h M :=
+  towerTr_insHom_mul z h (underTransport h n) p hM Z
 
 end GapMap
 
