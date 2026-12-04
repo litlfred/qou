@@ -1,4 +1,8 @@
-# Facet split: the q-spiral rule forces the Brocard point; the √3 flip is positive exactly for |q − q⁻¹| < 1
+# Facet split: the q-spiral rule forces the Brocard point; the √3 flip mesh at the q-barycentre is positive for every q
+
+> **Corrected 2026-12-04 (issue #11170).** This doc first stated that the √3 flip mesh is positive exactly for
+> |q − q⁻¹| < 1. That was wrong: the probe it reused swapped the two leg weights of each √3 triangle. The corrected
+> result, derived exactly, is that the mesh is positive for every q > 0. See Result 2.
 
 Date 2026-12-04. Issue #11170. Beans `qou-bgho` (q-spiral), `qou-fvb0` (alternative C), `qou-l7dt` (alternative B).
 Follows #11089, #11102, #11122 (owner rulings 2026-12-03: q-centre = Kennelly q-barycentre; option A, signed edges).
@@ -69,19 +73,37 @@ facet picks the first Brocard point and the bar involution picks the second.
 
 ## Result 2 — alternative C, the √3 flip mesh (bean `qou-fvb0`)
 
-Refine all four facets of the chiral q-tetrahedron at the q-barycentre and flip the six old edges (existing probe
-`computations/probes/facet-subdivision/sqrt3_tet_probe.py`, reused unchanged).
+Refine all four facets of the chiral q-tetrahedron at the q-barycentre and flip the six old edges.
 
-**Measured, not derived** (`sqrt3_threshold_probe.out.txt`, 60 digits): the lowest cotangent weight of the mesh is
+**Correction.** The first version of this section reused `computations/probes/facet-subdivision/sqrt3_tet_probe.py`
+from PR #11122 unchanged. In each new triangle (v, P_f, P_g) that probe gave the leg v–P_f the cotangent of the angle
+opposite v–P_g, and vice versa. The sum it measured was therefore not the cotangent Laplacian of the mesh. The window
+|q − q⁻¹| < 1, the golden-ratio threshold and the formula w_min = (q+1)(1−h)/(2q√s) all belong to that mislabelled sum.
+So does PR #11122's statement that the q-barycentre mesh fails at q = 2. The probe is fixed in place. The threshold
+probe is kept with a SUPERSEDED header as the record of the wrong measurement. The centroid case was not affected,
+because there the swapped legs carry equal weights.
 
-  w_min(q) = (q + 1)(1 − h) / (2q √s),   h = q − q⁻¹,  s = q + 1 + q⁻¹,   (q ≥ 1; mirrored for q < 1)
+**Literature.** The cotangent weight of an interior edge is ½(cot α + cot β). It is ≥ 0 exactly when the two
+opposite angles sum to at most π, and a triangulation has all weights ≥ 0 iff it is (intrinsically) Delaunay
+(Bobenko–Springborn, *A discrete Laplace–Beltrami operator for simplicial surfaces*, Discrete Comput. Geom. 38 (2007),
+Lemma 9 and Prop. 17). The √3 scheme (refine at an interior point, flip the old edges) is from Kobbelt, *√3-subdivision*,
+SIGGRAPH 2000, and Labsik–Greiner, *Interpolatory √3-subdivision*, Eurographics 2000. Neither treats the
+orthocentre or cotangent positivity of this mesh.
 
-(residual ≤ 9e-59 at 11 sample values from 0.3 to 11; found by `mp.identify` on w_min·√s at q = 2, 3, 5, 3/2 and then
-checked elsewhere). Hence every weight is positive **exactly when |q − q⁻¹| < 1, i.e. 1/φ < q < φ** with φ the golden
-ratio; the bisected threshold is φ to 40 digits (`findpoly` gives q² − q − 1). The adopted value q₀ ≈ 1.11 lies inside.
-With the centroid instead the threshold is 1 + √3 (q² − 2q − 2 = 0), also identified, not derived.
+**Derived (exact symbolic, sympy; not Lean)** (`computations/probes/facet-q-spiral/sqrt3_exact_weights.py`):
+with r = √(q + 1 + q⁻¹), every one of the 18 weights of the flipped mesh is r⁻¹ times one of 1, q, q⁻¹, q², q⁻².
+The six centre–centre edges carry r⁻¹·c, where c ∈ {1, q, q⁻¹} is the conductance of the old edge they replace. The
+twelve vertex–centre legs carry r⁻¹·{1, q², q⁻²}. So **every weight is positive for every q > 0**, and the flipped
+mesh is intrinsically Delaunay for all q. Cross-check against the corrected 60-digit mesh at q ∈ {1/5, 7/10, 11/10,
+3/2, 2, 3, 10}: worst residual 7.5e-61. Preregistration `preregistration_flip.md`: F1 holds; F2 and F3 fail, because
+they had been written from the mislabelled measurement; F4 (the Delaunay reading) holds with the window replaced by
+all q.
 
-Still open in `qou-fvb0`: a derivation (Lean) of w_min, and the energy-loss identity.
+**Measured, not derived (centroid, for comparison)** (`sqrt3_probe_fixcheck.out.txt`): at the centroid the weights
+are positive exactly on (√3 − 1)/2 < q < 1 + √3. The endpoints were identified by `findpoly` as roots of
+2q² + 2q − 1 and q² − 2q − 2. So the orthocentre is the centre for which the √3 flip never breaks positivity.
+
+Still open in `qou-fvb0`: a Lean proof of the monomial weights, and the energy-loss identity for the flip.
 
 ## Alternative B (bean `qou-l7dt`)
 
@@ -93,7 +115,9 @@ own legs, so B remains "area split as a convention". Nothing new to test.
 - Derived (Lean, sorry-free once verified): the cubic factorisation, the uniqueness of the pitch, the chiral pitch
   √(q+1+q⁻¹), the chiral Brocard weights. The trigonometric-Ceva-to-cotangent rewriting is classical and cited, not
   formalised.
-- Measured: all 60-digit checks above; the √3 window |h| < 1 and the closed form of w_min.
+- Derived (exact symbolic, not Lean): the √3 flip weights r⁻¹·{1, q^±1, q^±2} at the q-barycentre, hence positivity for every q.
+- Measured: all 60-digit checks above; the centroid window ((√3 − 1)/2, 1 + √3).
+- Withdrawn: the window |q − q⁻¹| < 1 and the w_min formula of the first version (mislabelled probe).
 - Reading: the chirality remark; "the q-spiral is the centre rule" is a proposed definition, not a theorem.
 
 No empirical input enters any statement. No row of the accuracy table or dashboard uses the facet split.

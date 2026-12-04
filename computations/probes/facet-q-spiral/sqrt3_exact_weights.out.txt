@@ -1,0 +1,31 @@
+edges: 18
+('P', (0, 1, 2), (0, 1, 3))  weight*r = 1/q
+('v', 0, (0, 1, 2))  weight*r = 1
+('v', 0, (0, 1, 3))  weight*r = q**(-2)
+('v', 1, (0, 1, 2))  weight*r = q**(-2)
+('v', 1, (0, 1, 3))  weight*r = 1
+('P', (0, 1, 2), (0, 2, 3))  weight*r = q
+('v', 0, (0, 2, 3))  weight*r = q**2
+('v', 2, (0, 1, 2))  weight*r = q**2
+('v', 2, (0, 2, 3))  weight*r = 1
+('P', (0, 1, 2), (1, 2, 3))  weight*r = 1
+('v', 1, (1, 2, 3))  weight*r = q**2
+('v', 2, (1, 2, 3))  weight*r = q**(-2)
+('P', (0, 1, 3), (0, 2, 3))  weight*r = 1
+('v', 3, (0, 1, 3))  weight*r = q**2
+('v', 3, (0, 2, 3))  weight*r = q**(-2)
+('P', (0, 1, 3), (1, 2, 3))  weight*r = q
+('v', 3, (1, 2, 3))  weight*r = 1
+('P', (0, 2, 3), (1, 2, 3))  weight*r = 1/q
+distinct values of weight*r: ['1', '1/q', 'q', 'q**(-2)', 'q**2']
+F2 lowest leg (q>=1) matches (q+1)(1+q-q^2)/(2q^2): False
+q=1/5: corrected mesh min 0.016064386578049977258  exact min 0.016064386578049977258  residual 4.3756e-62
+q=7/10: corrected mesh min 0.27702760194147247171  exact min 0.27702760194147247171  residual 3.1115e-61
+q=11/10: corrected mesh min 0.47642766873390116677  exact min 0.47642766873390116677  residual 1.1668e-61
+q=3/2: corrected mesh min 0.24975621642178505756  exact min 0.24975621642178505756  residual 5.8341e-62
+q=2: corrected mesh min 0.13363062095621219234  exact min 0.13363062095621219234  residual 5.8341e-62
+q=3: corrected mesh min 0.053376051268362377828  exact min 0.053376051268362377828  residual 1.3127e-61
+q=10: corrected mesh min 0.0030015011259383210515  exact min 0.0030015011259383210515  residual 7.5357e-61
+worst residual 7.5357e-61
+OUTCOME: preregistered F2/F3 FAIL (they were built on the mislabelled probe); F1 holds; every weight is r^-1 times
+a positive monomial in q, so the flipped mesh is positive (intrinsically Delaunay) for every q > 0.

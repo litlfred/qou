@@ -1,3 +1,9 @@
+"""SUPERSEDED 2026-12-04 (issue #11170). This probe imported run() from sqrt3_tet_probe.py while that file
+swapped the two leg weights of each sqrt3 triangle. Its q-barycentre threshold (golden ratio, |q - 1/q| < 1)
+and its w_min formula describe the mislabelled sum, not the mesh. The corrected mesh is positive for every
+q > 0 (exact: sqrt3_exact_weights.py). The centroid threshold 1 + sqrt(3) is unaffected. With the corrected
+run() the q-barycentre bracket assert below now fails by design; kept as the record of the wrong measurement.
+"""
 """Alternative C (bean qou-fvb0): find the q where the sqrt3 edge-flip mesh of the chiral q-tetrahedron first gets a
 nonpositive cotangent weight, and try to identify it as an algebraic number. Reuses run() from
 computations/probes/facet-subdivision/sqrt3_tet_probe.py unchanged (imported by path). mpmath 60 dps."""

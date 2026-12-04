@@ -1,3 +1,8 @@
+# SUPERSEDED 2026-12-04 (issue #11170). This probe imported run() from sqrt3_tet_probe.py while that file
+# swapped the two leg weights of each sqrt3 triangle. Its q-barycentre threshold (golden ratio, |q - 1/q| < 1)
+# and its w_min formula describe the mislabelled sum, not the mesh. The corrected mesh is positive for every
+# q > 0 (exact: sqrt3_exact_weights.py). The centroid threshold 1 + sqrt(3) is unaffected. With the corrected
+# run() the q-barycentre bracket assert below now fails by design; kept as the record of the wrong measurement.
 q-barycentre: min weight changes sign at q* = 1.61803398874989484820458683436563811772  (bracket width 6.22e-61)
    findpoly degree<=2: [-1, 1, 1]  residual -1.5558e-61
    identify: ((1+sqrt(5))/2)
