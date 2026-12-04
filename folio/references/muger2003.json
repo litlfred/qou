@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "muger2003",
+  "type": "article-journal",
+  "title": "From subfactors to categories and topology II. The quantum double of tensor categories and subfactors",
+  "author": [
+    {
+      "family": "Müger",
+      "given": "Michael"
+    }
+  ],
+  "container-title": "Journal of Pure and Applied Algebra",
+  "volume": "180",
+  "issue": "1-2",
+  "page": "159-219",
+  "URL": "https://arxiv.org/abs/math/0111205",
+  "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). The Drinfeld centre of a spherical fusion category is modular (survey row B7; not applicable at generic q). arXiv:math/0111205.",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  }
+}

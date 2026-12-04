@@ -3517,6 +3517,19 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Knowledge graphs the glossary's Lean links resolve against (issue #11033, 2026-12-03) ──
   { id: "mathlib2020" },
   { id: "litlfred-mathlib4" },
+  { id: "lawrence1990" },
+  { id: "krammer2002" },
+  { id: "habegger-lin1990" },
+  { id: "shum1994" },
+  { id: "muger2003" },
+  { id: "pasquier-saleur1990" },
+  { id: "faddeev1996" },
+  { id: "delduca-dixon-maltoni2000" },
+  { id: "goodman-delaharpe-jones1989" },
+  { id: "yang1967" },
+  { id: "baxter1972" },
+  { id: "zamolodchikov-zamolodchikov1979" },
+  { id: "francis-graham2006" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
