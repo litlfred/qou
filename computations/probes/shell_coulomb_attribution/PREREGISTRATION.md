@@ -46,3 +46,16 @@ and the spin-orbit shape carries it), with the size of the gain depending on C. 
 raises it, the claim "the band captures the heavy shell residual" fails.
 
 Pass/fail of each prediction is reported as measured.
+
+## Addendum 2026-12-04 13:35Z (written before the run of `dirac_point_probe.py`)
+
+D5. The corpus already fixes one (C, D) point, as a §3b-cond class:
+`QOU.MassTheory.RadialSpinOrbitReductionHypothesis` (FramingSpinOrbitDiracScale.lean) sets
+C = −(q₀ − 1) (Dirac kinetic-normalised cross term) and D = −(q₀ − 1)/4 (Woods–Saxon
+flatness, Nilsson μ = 1/2, the class premise). This point was not chosen here. Also run the
+unconditional bare-Dirac point D = −(q₀ − 1)², which the same file proves fails 28 vs 40.
+
+Prediction P5: at the class point the shell correction is negative at 28, 50, 82 and 126, and
+added at coefficient 1 it lowers the heavy-band (A > 40) detrended RMS below 10.31 MeV.
+Prediction P6: the bare-Dirac point does not lower it.
+If P5 holds, the result is Conditional on that class, never Derived.
