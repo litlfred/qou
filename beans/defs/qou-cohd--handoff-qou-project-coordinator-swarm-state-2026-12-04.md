@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-04T15:20:00Z
+updated_at: 2026-12-04T15:30:00Z
 parent: qou-s028
 ---
 
@@ -21,7 +21,7 @@ User, 2026-12-04 15:04Z, verbatim: "you sthould be getting ready to stall - upda
 ## 0. Standing user rules (the coordinator must apply these)
 
 - **Merge delegation** until about **14:05Z 2026-12-05**: merge thread (https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) may merge anything functionally and mechanically ready on qou, asking each sibling whether its PR is complete; any doubt goes to a card in the project chat. It may also label (release / ready-to-merge) and merge green PRs on cat-harness, cat-harness-tools, folio-assistant-core, folio-assistant-sci, fhir-harness, smart-base. Excluded: drafts, failing checks, who-iris, repo settings or secrets. mathlib4 fork PRs and who-iris still need the user. Rebase-merge by default. Repin as needed (consented).
-- 2026-12-04 15:03Z: user said "merge all green and ready" and tapped merge for 11289, 11281, 11260, 11270, 11279, 11266. 11275/11276 (E₀ wording) wait on the user's W_e choice.
+- 2026-12-04 15:03Z: user said "merge all green and ready" and tapped merge for 11289, 11281, 11260, 11270, 11279, 11266. E₀: user ruled option A at 15:09Z (U-1 W_e = q(q−1) named a Reading, no numbers change); PR 11276 carries it, 11275 tests T5/T6. Ask the user before recording U-2 tr_D(e) as a second Reading.
 - **Never close** qou-99qc, qou-g0jn, qou-r75d. **Keep PR 10883 held.**
 - **No empirical inputs in formal proofs.** Compute/accuracy improvements may be wired only as CONDITIONAL rows linked to a compiled Lean conjecture class, never as Derived. "Negligible but derived changes should be implemented"; "wire what we can".
 - **Literature first**, always, before deriving or exploring a gap.
@@ -44,7 +44,7 @@ User, 2026-12-04 15:04Z, verbatim: "you sthould be getting ready to stall - upda
 | Allow arxiv.org under Network access | environment settings |
 | Install Claude GitHub App on who-iris | https://github.com/apps/claude/installations/select_target |
 | Triage 208 Miller's-law flagged places | thread https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu7yuJZFzps1eaW3vdjyB2B9 |
-| Pick W_e candidate (U-1 q(q−1), T5 closure unit, U-2 tr_D(e)) and E₀ classical-limit card | PR 11276 / thread https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuNer23ZW6Crw8AAAGD2id87 |
+| Answer the shell thread's bond-range question (Lean class: each crossing strand decays e^(−r/λ̄_π)) | thread https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBfkGzP8AaWeNcLJqEunww5 |
 
 ## 2. Open math blockers (beans)
 
@@ -91,7 +91,7 @@ PRs: 11279. Beans: qou-serz, qou-jbnv. _(thread to update)_
 PRs: 11266. _(thread to update)_
 
 ### Derive the E0 energy scale — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuNer23ZW6Crw8AAAGD2id87
-PRs: 11275, 11276. Waiting on user: W_e candidate + classical-limit card. _(thread to update)_
+PRs: 11275, 11276. User ruled option A (U-1) at 15:09Z. _(thread to update)_
 
 ### Derive spin-orbit strength from framing twist — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuN3Ac8saDhXoNYtwDZs7GiT
 PRs: 11272 (negative). _(thread to update)_
@@ -145,4 +145,4 @@ PRs: 11106 (draft). _(thread to update)_
 _(thread to update)_
 
 ### Maintain coordinator handoff bean (this bean's keeper) — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQZyw87dp6uNh9gVenAsaBr
-Purpose: keep this bean current. Branch: none (bean is on cat/cat-harness/beans). Status 15:20Z: bean created, siblings asked to fill sections.
+Purpose: keep this bean current. Branch: none (bean is on cat/cat-harness/beans). Status 15:30Z: bean created; all 26 listed threads asked (15:25Z) to fill their own sections. E₀ ruling folded in.
