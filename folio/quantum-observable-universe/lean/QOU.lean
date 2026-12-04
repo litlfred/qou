@@ -2707,3 +2707,6 @@ import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
 import QOU.Audit.ConjectureAuditChunkC
 import QOU.MassTheory.CayleyMengerGram
 import QOU.MassTheory.TetrahedronDimerPacking
+import QOU.Core.BlochDefectJet
+import QOU.Transcendental.MassTheory.BlochDefectExactJet
+import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
