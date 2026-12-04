@@ -62,15 +62,34 @@ def foata(w):
 def main():
     x = [(s + 3 * a, i) for a in range(A) for (s, i) in b.V(0) * 3]
     reps = {}
-    for w in itertools.product(range(N - 2), repeat=L):
-        if not all(J & set(w) for J in JUNCTIONS):
-            continue
-        if components(w) != NCOMP:
-            continue
-        p = b.perm(x + [lt for s in w for lt in b.V(s)])
-        if N - len(cyc_lengths(p)) != MERGES or classical_fail_levels(p):
-            continue
-        reps.setdefault(foata(w), w)
+    # Depth-first over bond words: the strand permutation of x + K is built letter by letter
+    # from the permutation of x (b.perm applies the swaps in word order), instead of recomputing
+    # all of x + K per word; branches that can no longer touch every junction are cut.
+    # Same word set and the same tests as the former itertools.product loop.
+    px = b.perm(x)
+    letters = range(N - 2)
+    junction_of = [[j for j, J in enumerate(JUNCTIONS) if s in J] for s in letters]
+    word = [0] * L
+
+    def dfs(depth, p, hit):
+        missing = len(JUNCTIONS) - len(hit)
+        if missing > L - depth:
+            return
+        if depth == L:
+            if components(word) != NCOMP:
+                return
+            if N - len(cyc_lengths(p)) != MERGES or classical_fail_levels(p):
+                return
+            reps.setdefault(foata(word), tuple(word))
+            return
+        for s in letters:
+            q = p[:]
+            q[s], q[s + 1] = q[s + 1], q[s]
+            q[s + 1], q[s + 2] = q[s + 2], q[s + 1]
+            word[depth] = s
+            dfs(depth + 1, q, hit | frozenset(junction_of[s]))
+
+    dfs(0, px, frozenset())
     done = set()
     if CKPT.exists():
         done = {json.loads(l)["word"] for l in CKPT.read_text().splitlines()}
@@ -78,10 +97,21 @@ def main():
     print(f"A={A} L={L} merges={MERGES} comps={NCOMP}: {len(reps)} commutation classes, "
           f"{len(done)} done, {len(todo)} to run", flush=True)
     t0 = time.time()
+    # The nucleon prefix x is the same for every bond word: build its matrix once per two-row
+    # block and apply only the bond letters per word (diag_of's prefix path). Same numbers as
+    # diag_of(x + K) (checked to 1e-40 at A = 4), about 40x faster at A = 4.
+    prefix = {}
+    if todo:
+        xs = b.corpus_letters(x)
+        for lam in b.base.two_row(N):
+            dim = b.base.kct.cols(list(lam))[1]
+            eye = [[b.ONE if i == j else b.ZERO for j in range(dim)] for i in range(dim)]
+            prefix[lam] = b.base.kct.right_apply(eye, xs, list(lam))
+        print(f"  nucleon prefix built in {time.time() - t0:.0f}s", flush=True)
     with CKPT.open("a") as fh:
         for k, w in enumerate(todo, 1):
             K = [lt for s in w for lt in b.V(s)]
-            d = b.base.diag_of(b.corpus_letters(x + K), N)
+            d = b.base.diag_of(b.corpus_letters(K), N, prefix)
             lc = b.gga.level_chars(d, N, 1)
             fails = {f"{m}:{','.join(map(str, mu))}": mp.nstr(v, 12)
                      for (m, mu), v in lc.items() if v < -b.TOL}
