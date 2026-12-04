@@ -180,6 +180,32 @@ theorem even_part_rot_times_conway (σ : R →+* R) {E t c : R} (hE : σ E = E) 
 
 end Projection
 
+/-! ## Markov traces: which ones return the Conway factor
+
+An Ocneanu–Markov trace with parameter `w` (`tr 1 = 1`, `tr σ = w`) gives, on the deuteron
+word, `tr(σ³)/tr(σ) = h/w + ∇₃(h)`. If `w` is bar-invariant (convention C, `w = √q/(q+1)`),
+the term `h/w` is bar-odd and the bar-even part is exactly `∇₃(h)`. For `w = q` or
+`w = q³/(q²+1)` (convention D) the bar-even part picks up an extra piece. -/
+
+section Markov
+
+variable {R : Type*} [Field R]
+
+/-- Normalised Markov trace of `σ³`: `tr(σ³)/tr(σ) = h/w + ∇₃(h)` (from `hecke_cube`). -/
+theorem markov_cube_ratio {h w : R} (hw : w ≠ 0) :
+    (h * 1 + (1 + h ^ 2) * w) / w = h / w + conwayT2 h 3 := by
+  rw [conwayT2_three]; field_simp
+
+/-- **Bar-invariant Markov parameter ⇒ Conway factor.** If `σ h = −h`, `σ w = w`, then the
+bar-even part of `h/w + ∇₃(h)` is `∇₃(h)`. -/
+theorem even_part_markov_barinvariant (σ : R →+* R) {h w : R} (hh : σ h = -h) (hw : σ w = w) :
+    twiceEven σ (h / w + conwayT2 h 3) = 2 * conwayT2 h 3 := by
+  unfold twiceEven
+  rw [conwayT2_three, map_add, map_div₀, hh, hw, map_add, map_one, map_pow, hh]
+  ring
+
+end Markov
+
 /-! ## Invariance under the centre average `E_Z` (PR #11420)
 
 `E_Z` is linear and unital. The skein resolution is a linear identity with scalar

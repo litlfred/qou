@@ -63,6 +63,23 @@ as the shared open of the octahedral and Magnus routes.
   2.2238 MeV, 4.26× the G-cell value, so a derived deuteron at the right size exists outside
   the tower; the tower's under-binding is specific to the tower. Handed to sibling M1.
 
+## 2c. Which Markov traces give back `∇₃`
+
+An Ocneanu–Markov trace with `tr σ = w` gives `tr(σ³)/tr(σ) = h/w + ∇₃(h)`
+(`markov_cube_ratio`). When `w` is bar-invariant, `h/w` is bar-odd and the bar-even part is exactly
+`∇₃(h)` (`even_part_markov_barinvariant`). This is the same odd ⊕ even split as
+`E_rot = E⁺(1 − t)`.
+
+| Markov parameter `w` | bar-invariant? | bar-even part | `E⁺ ×` that, vs AME |
+|---|---|---|---|
+| `√q/(q+1)` (convention C) | yes | `∇₃(h)` = 1.043706 | −0.036 % |
+| `q` | no | 1.021853 | −2.13 % |
+| `q³/(q²+1)` (convention D, ruled for the decay channel) | no | 0.955339 | −8.50 % |
+
+So the Conway reading is the reading of every bar-invariant Markov trace. Convention D, which
+the owner ruled for the decay channel on 2026-09-08, is not bar-invariant. Which trace the
+deuteron channel uses is a convention question for the owner; nothing is wired.
+
 ## 3. Forward numbers (proton pin, no fit)
 
 | reading | MeV | vs AME 2.2245662 |
