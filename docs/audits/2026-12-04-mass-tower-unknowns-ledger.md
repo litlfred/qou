@@ -388,6 +388,8 @@ values, and SSS = USS = SC here, so no smaller canonical set picks one), so the 
 but a canonical one (the counting measure on a class invariant) rather than a word. Adopting it
 changes the production chart, so it is the owner's call.
 
+**Ruled (owner card, 2026-12-04 18:02Z, `cmsg_01CLiYvjTLE97k3bqmy2GDQMDM8ADhN3cLwKs5TQdWwyFS`): "Keep N23, record SSS as backup".** N23 stays as it is; the SSS average is the documented conjugation-invariant backup. Production unchanged; ledger stays at 18.
+
 ## N24/N25: the sign pair
 
 Corpus first. F12e (`docs/audits/2026-12-01-mtower-f12e-stokes-orientation-s2.md`) shows by the
