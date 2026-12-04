@@ -99,13 +99,24 @@ def scan_python(text: str) -> dict[str, int]:
         toks = list(tokenize.generate_tokens(io.StringIO(text).readline))
     except (tokenize.TokenError, IndentationError, SyntaxError):
         return out
-    prev = ["", ""]
-    for tok in toks:
-        if tok.type == tokenize.NAME and tok.string == "roots" and prev == ["np", "."]:
+    sig = [t for t in toks if t.type not in (tokenize.NL, tokenize.NEWLINE, tokenize.COMMENT,
+                                             tokenize.INDENT, tokenize.DEDENT)]
+    for i, tok in enumerate(sig):
+        before = sig[i - 1].string if i else ""
+        after = sig[i + 1].string if i + 1 < len(sig) else ""
+        after2 = sig[i + 2].string if i + 2 < len(sig) else ""
+        if (tok.type == tokenize.NAME and tok.string == "roots" and before == "."
+                and i >= 2 and sig[i - 2].string == "np"):
             out["rootfind"] = out.get("rootfind", 0) + 1
-        if tok.type not in (tokenize.NL, tokenize.NEWLINE, tokenize.COMMENT):
-            prev = [prev[1], tok.string] if tok.string != "." else [prev[1], "."]
         if tok.type == tokenize.NAME:
+            # Not numeric methods (bean qou-sdx8): the stdlib `bisect` module
+            # (`import bisect`, `bisect.bisect_left`: sorted-list search) and SnapPy's
+            # argument-free `M.identify()` (census lookup by exact isometry
+            # signature, not an integer-relation guess).
+            if tok.string == "bisect" and (after == "." or before in ("import", "from")):
+                continue
+            if tok.string == "identify" and before == "." and after == "(" and after2 == ")":
+                continue
             for c, names in NAMES.items():
                 if tok.string in names:
                     out[c] = out.get(c, 0) + 1

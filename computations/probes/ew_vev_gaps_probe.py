@@ -100,8 +100,10 @@ def main() -> int:
     bare = q * bal(4) * bal(6) * bal(8)
 
     def solve(T: mpf, s: int, c: mpf) -> mpf:
-        f = lambda a: 1 / a - (T + s * a * H * (1 - c * a))  # noqa: E731
-        return 1 / mp.findroot(f, 1 / T)
+        import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+        _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+        from exact_algebraic import schwinger_branch  # certified cut, perturbative branch (qou-sdx8)
+        return 1 / schwinger_branch(T, H, c, s=s)
 
     def fixed(T: mpf, s: int, c: mpf, kappa: mpf) -> mpf:
         return T + s * kappa * H * (1 - c * kappa)
