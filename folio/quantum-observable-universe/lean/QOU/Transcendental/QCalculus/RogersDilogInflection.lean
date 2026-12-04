@@ -23,6 +23,8 @@ single modulus. Scope-(a): this prunes the single-modulus route; it does not exc
 `e₂` route.
 
 §7c: archimedean (`Real.log`, ordering) ⇒ base ring is `ℝ`, placed after the substrate wall.
+
+Archimedean step: T2 `rogersL2_half_eq_zero` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.FieldSimp

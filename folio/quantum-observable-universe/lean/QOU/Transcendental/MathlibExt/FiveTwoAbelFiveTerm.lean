@@ -1,6 +1,7 @@
 import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection
 import MathlibExt.FiveTwoFiveTermArguments
 import MathlibExt.FiveTwoRogersExtend
+import QOU.Core.PolylogArgumentAlgebra
 
 /-!
 # Abel's five-term relation for the Rogers dilogarithm on `(0,1)`
@@ -52,55 +53,22 @@ continuation in Lean (`qou-rstq` item 4 — closed on paper by Route 15, not in
 Lean). **The 5₂ sum rule is PROVED**:
 `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
+
+Archimedean step: T1 `rogersL_fiveTerm` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-namespace FiveTwoAbelFiveTerm
+namespace QOU.QBeta.FiveTwoAbelFiveTerm
 
-open _root_.QPochhammer _root_.DilogReflection FiveTwoRogersReflection
+/-! The algebraic lemmas of this file live in `QOU.Core.PolylogArgumentAlgebra` (over a
+field); they are re-exported here under their old names. -/
+export QOU.Core.PolylogArgumentAlgebra (one_sub_mul_pos one_sub_inner_left one_sub_inner_right inner_left_pos inner_left_lt_one inner_right_pos inner_right_lt_one root_bounds root_inv_one_sub root_sub_div)
+
+open QOU.QPochhammer QOU.Archimedean QOU.QBeta.FiveTwoRogersReflection
 open Filter Topology
 
 variable {x y : ℝ}
 
 /-! ### The two inner arguments, and that they stay in `(0,1)` -/
-
-/-- `1 - x·y > 0` on the square — the denominator every inner argument shares. -/
-theorem one_sub_mul_pos (hx0 : 0 < x) (hx1 : x < 1) (_hy0 : 0 < y) (hy1 : y < 1) :
-    0 < 1 - x * y := by nlinarith
-
-/-- The left inner argument's complement: `1 - x(1-y)/(1-xy) = (1-x)/(1-xy)`. -/
-theorem one_sub_inner_left (hd : 1 - x * y ≠ 0) :
-    1 - x * (1 - y) / (1 - x * y) = (1 - x) / (1 - x * y) := by
-  field_simp
-  ring
-
-/-- The right inner argument's complement: `1 - y(1-x)/(1-xy) = (1-y)/(1-xy)`. -/
-theorem one_sub_inner_right (hd : 1 - x * y ≠ 0) :
-    1 - y * (1 - x) / (1 - x * y) = (1 - y) / (1 - x * y) := by
-  have hd' : 1 - y * x ≠ 0 := by rwa [mul_comm]
-  field_simp
-  ring
-
-theorem inner_left_pos (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1) :
-    0 < x * (1 - y) / (1 - x * y) :=
-  div_pos (by nlinarith) (one_sub_mul_pos hx0 hx1 hy0 hy1)
-
-theorem inner_left_lt_one (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1) :
-    x * (1 - y) / (1 - x * y) < 1 := by
-  have hd := one_sub_mul_pos hx0 hx1 hy0 hy1
-  have h := one_sub_inner_left (x := x) (y := y) (ne_of_gt hd)
-  have : 0 < (1 - x) / (1 - x * y) := div_pos (by linarith) hd
-  linarith
-
-theorem inner_right_pos (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1) :
-    0 < y * (1 - x) / (1 - x * y) :=
-  div_pos (by nlinarith) (one_sub_mul_pos hx0 hx1 hy0 hy1)
-
-theorem inner_right_lt_one (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1) :
-    y * (1 - x) / (1 - x * y) < 1 := by
-  have hd := one_sub_mul_pos hx0 hx1 hy0 hy1
-  have h := one_sub_inner_right (x := x) (y := y) (ne_of_gt hd)
-  have : 0 < (1 - y) / (1 - x * y) := div_pos (by linarith) hd
-  linarith
 
 /-! ### The log splittings
 
@@ -321,18 +289,6 @@ nothing but the cubic and a bound on its root.
 The bound is the sub-gap `qou-abel` flagged in advance: `1/2 < x` is genuinely
 needed, because `s = (1-x)/x < 1` is false without it. -/
 
-theorem root_bounds {x : ℝ} (hlo : 1 / 2 < x) (hhi : x < 1) :
-    (0 < 1 / (2 - x) ∧ 1 / (2 - x) < 1) ∧ (0 < x / (x + 1) ∧ x / (x + 1) < 1)
-      ∧ (0 < (1 - x) / x ∧ (1 - x) / x < 1) := by
-  have hx0 : (0 : ℝ) < x := by linarith
-  have h2 : (0 : ℝ) < 2 - x := by linarith
-  have h1 : (0 : ℝ) < x + 1 := by linarith
-  have h1x : (0 : ℝ) < 1 - x := by linarith
-  refine ⟨⟨by positivity, ?_⟩, ⟨by positivity, ?_⟩, ⟨by positivity, ?_⟩⟩
-  · rw [div_lt_one h2]; linarith
-  · rw [div_lt_one h1]; linarith
-  · rw [div_lt_one hx0]; linarith
-
 /-- **The level-7 numerators `(17, 5, -1)`, from the cubic alone.**
 
 No hypothesis about `L` remains: Abel's relation is `rogersL_fiveTerm` and
@@ -388,21 +344,6 @@ roots, two of which lie outside `[0,1]` — so they are values of the extended
 
 This section closes that last gap of *statement*: the three targets in their
 original form, unconditionally. -/
-
-/-- `σ z = (z-1)/z` is an order-3 automorphism of the splitting field, so all
-three roots are `x`, `1/(1-x)` and `(x-1)/x`. Here is the first. -/
-theorem root_inv_one_sub {x : ℝ} (hx : x ^ 3 - 2 * x ^ 2 - x + 1 = 0) (hhi : x < 1) :
-    (1 / (1 - x)) ^ 3 - 2 * (1 / (1 - x)) ^ 2 - (1 / (1 - x)) + 1 = 0 := by
-  have h : (1 : ℝ) - x ≠ 0 := by intro h; apply absurd hhi; push_neg; linarith [sub_eq_zero.mp h]
-  field_simp
-  linear_combination -hx
-
-/-- …and the third root. -/
-theorem root_sub_div {x : ℝ} (hx : x ^ 3 - 2 * x ^ 2 - x + 1 = 0) (hlo : 1 / 2 < x) :
-    ((x - 1) / x) ^ 3 - 2 * ((x - 1) / x) ^ 2 - ((x - 1) / x) + 1 = 0 := by
-  have h : x ≠ 0 := by intro h; rw [h] at hlo; norm_num at hlo
-  field_simp
-  linear_combination -hx
 
 open FiveTwoRogersExtend in
 /-- **The three level-7 targets, in the form the 5₂ sum rule states them.**
@@ -491,4 +432,4 @@ theorem extended_sum {x : ℝ} (hx : x ^ 3 - 2 * x ^ 2 - x + 1 = 0)
   obtain ⟨h1, h2, h3⟩ := extended_targets hx hlo hhi
   linarith
 
-end FiveTwoAbelFiveTerm
+end QOU.QBeta.FiveTwoAbelFiveTerm

@@ -78,6 +78,7 @@ import QOU.Core.HeckeBlockBondCubicY221
 import QOU.Core.HeckeBlockPairTraces
 import QOU.Core.HorizontalTranslationGroup
 import QOU.Core.IdealTetrahedronShapeCycle
+import QOU.Core.PolylogArgumentAlgebra
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.DigitTower
 import QOU.Core.OpenProblemChecks

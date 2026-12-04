@@ -13,6 +13,11 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 - definitions: analytic 1550, algebraic 1286
 - total debt: 8842
 - modules naming their archimedean step (`Archimedean step: T1|T2|T3 <decl>`): 3
+- modules: 956; already at target (debt 0, ≤ 1 archimedean): 85
+- theorems: algebraic 4291 (of which naming ℝ/ℂ 2311), analytic-proof 430, archimedean 4879
+- definitions: analytic 940, algebraic 1851
+- total debt: 8743
+- modules naming their archimedean step (`Archimedean step: T1|T2|T3 <decl>`): 59
 
 ## By directory
 
@@ -33,6 +38,21 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `Calculus` | 2 | 40 | 8 | 8 | 54 |
 | `Core` | 9 | 13 | 0 | 36 | 40 |
 | `CompactQuantumMetrics` | 2 | 30 | 3 | 6 | 38 |
+| `MassTheory` | 254 | 1367 | 109 | 1150 | 2410 |
+| `BraidKnotOctonion` | 176 | 788 | 64 | 1002 | 1692 |
+| `Nuclear` | 126 | 377 | 36 | 741 | 1032 |
+| `MathlibExt` | 118 | 326 | 59 | 684 | 959 |
+| `BraidsAndKnots` | 69 | 512 | 71 | 340 | 869 |
+| `QCalculus` | 59 | 155 | 10 | 361 | 472 |
+| `Observations` | 35 | 152 | 21 | 178 | 319 |
+| `StandardModel` | 18 | 169 | 13 | 68 | 234 |
+| `FluidDynamics` | 19 | 138 | 13 | 91 | 223 |
+| `BringsSurface` | 18 | 72 | 7 | 61 | 125 |
+| `HeckeTemperleyLieb` | 14 | 67 | 3 | 40 | 98 |
+| `.` | 11 | 33 | 2 | 42 | 66 |
+| `Calculus` | 2 | 45 | 8 | 3 | 54 |
+| `Core` | 9 | 15 | 1 | 33 | 40 |
+| `CompactQuantumMetrics` | 2 | 31 | 3 | 5 | 38 |
 | `Confinement` | 9 | 12 | 6 | 15 | 27 |
 | `LiftingDescent` | 3 | 5 | 3 | 17 | 22 |
 | `ToricConicOpt` | 2 | 0 | 0 | 21 | 19 |
@@ -84,6 +104,39 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `CompactQuantumMetrics/SDPStrongDuality.lean` | 30 (28) | 3 | 6 | 38 |
 | `MassTheory/KZHolonomy/ArtinGeneration.lean` | 19 (13) | 0 | 19 | 37 |
 | `BraidKnotOctonion/PLDeltaMove.lean` | 11 (5) | 0 | 26 | 36 |
+| `QCalculus/FiveTwoComplexPentagon.lean` | 56 (41) | 1 | 60 | 116 |
+| `MassTheory/BondCubicY311.lean` | 81 (81) | 3 | 0 | 84 |
+| `StandardModel/StrongCPWritheCancellationAndStringTension.lean` | 70 (0) | 0 | 11 | 80 |
+| `MassTheory/TLHecke51.lean` | 71 (56) | 4 | 0 | 75 |
+| `Nuclear/FiveTwoEnvelopeInstance.lean` | 5 (5) | 4 | 63 | 71 |
+| `MassTheory/TLHecke41.lean` | 59 (45) | 3 | 0 | 62 |
+| `MathlibExt/QGevreyOrder.lean` | 20 (12) | 0 | 37 | 56 |
+| `Nuclear/FiveTwoRootLabelling.lean` | 12 (12) | 4 | 41 | 56 |
+| `MassTheory/BondCubicY2111.lean` | 52 (52) | 3 | 0 | 55 |
+| `MassTheory/TLHecke33.lean` | 53 (38) | 2 | 0 | 55 |
+| `BraidsAndKnots/Drinfeld/Hexagon.lean` | 40 (2) | 0 | 15 | 54 |
+| `BraidsAndKnots/QBetaPerBlockChiClosedFormsReal.lean` | 9 (6) | 1 | 45 | 54 |
+| `MassTheory/KZHolonomy/LocalMonodromy.lean` | 26 (5) | 2 | 27 | 54 |
+| `Nuclear/QHankelOrthogonalityAndInversionReal.lean` | 21 (19) | 1 | 32 | 53 |
+| `MassTheory/TLHecke32.lean` | 50 (36) | 2 | 0 | 52 |
+| `FluidDynamics/BeltramiSteadyEuler.lean` | 33 (5) | 8 | 11 | 51 |
+| `BraidKnotOctonion/PLGenericSlide.lean` | 40 (5) | 1 | 10 | 50 |
+| `MassTheory/KohnoAssembly.lean` | 16 (6) | 7 | 28 | 50 |
+| `BraidKnotOctonion/Clausen.lean` | 0 (0) | 0 | 50 | 49 |
+| `Nuclear/C1ConnectionAnalyticDischarge.lean` | 17 (17) | 5 | 27 | 48 |
+| `MassTheory/BondCubicY221.lean` | 43 (43) | 2 | 0 | 45 |
+| `MassTheory/MobiusMutualChannel.lean` | 26 (25) | 3 | 17 | 45 |
+| `MassTheory/HoefsmitOrth42Real.lean` | 40 (40) | 3 | 0 | 43 |
+| `MassTheory/HyperbolicMetric.lean` | 14 (4) | 3 | 26 | 42 |
+| `Nuclear/CrossNucleonPairWedderburnZRemoval.lean` | 40 (2) | 0 | 3 | 42 |
+| `BraidsAndKnots/KZHexagon.lean` | 23 (20) | 7 | 12 | 41 |
+| `MassTheory/BlochRigidity/Abstract.lean` | 28 (21) | 6 | 8 | 41 |
+| `StandardModel/AlphaEmT35Linchpin.lean` | 30 (0) | 0 | 11 | 40 |
+| `Calculus/SmoothVectorFields.lean` | 33 (0) | 5 | 2 | 39 |
+| `MathlibExt/CechPrincipalCircleClassification.lean` | 14 (0) | 0 | 26 | 39 |
+| `CompactQuantumMetrics/SDPStrongDuality.lean` | 31 (29) | 3 | 5 | 38 |
+| `MassTheory/KZHolonomy/ArtinGeneration.lean` | 27 (20) | 2 | 9 | 37 |
+| `BraidKnotOctonion/PLDeltaMove.lean` | 23 (15) | 0 | 14 | 36 |
 | `MathlibExt/FiveTwoSaddleSumRule.lean` | 15 (4) | 0 | 22 | 36 |
 | `BraidsAndKnots/Drinfeld/Twist.lean` | 29 (18) | 0 | 7 | 35 |
 | `MassTheory/FiveTwoOhtsukiBridge.lean` | 21 (20) | 1 | 14 | 35 |
@@ -103,12 +156,23 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `Nuclear/C1ConnectionAlgebraicIdentities.lean` | 23 (2) | 1 | 7 | 30 |
 | `MassTheory/BlochWignerFiveTermInstance.lean` | 6 (3) | 0 | 24 | 29 |
 | `Observations/QCltMarkovSpectralMeasure.lean` | 8 (4) | 0 | 22 | 29 |
+| `BraidKnotOctonion/PLAmbientIsotopy.lean` | 9 (6) | 11 | 12 | 31 |
+| `BraidsAndKnots/Drinfeld/BraidingVV.lean` | 19 (1) | 8 | 5 | 31 |
+| `BraidsAndKnots/Drinfeld/Duals.lean` | 27 (6) | 1 | 4 | 31 |
+| `MathlibExt/CechChernGoodCoverLift.lean` | 14 (4) | 4 | 14 | 31 |
+| `QCalculus/ComplexRogersDilog.lean` | 10 (10) | 0 | 22 | 31 |
+| `BraidKnotOctonion/FiveTwoNinthPower.lean` | 18 (3) | 2 | 11 | 30 |
+| `Nuclear/C1ConnectionAlgebraicIdentities.lean` | 23 (2) | 1 | 7 | 30 |
+| `Observations/QCltMarkovSpectralMeasure.lean` | 13 (5) | 0 | 17 | 29 |
 | `BraidKnotOctonion/WhiteheadSaddleClausen.lean` | 0 (0) | 0 | 28 | 27 |
 | `MathlibExt/LocalCocycleTransport.lean` | 6 (0) | 0 | 22 | 27 |
 | `BraidKnotOctonion/PLPush.lean` | 0 (0) | 0 | 27 | 26 |
 | `BraidsAndKnots/KZ4.lean` | 20 (15) | 2 | 5 | 26 |
 | `BraidsAndKnots/YoungDiagramPincerRemainderBounds.lean` | 5 (0) | 0 | 22 | 26 |
 | `BraidsAndKnots/ZigZag.lean` | 15 (6) | 0 | 12 | 26 |
+| `BraidsAndKnots/YoungDiagramPincerRemainderBounds.lean` | 10 (2) | 4 | 13 | 26 |
+| `BraidsAndKnots/ZigZag.lean` | 18 (7) | 0 | 9 | 26 |
+| `MassTheory/BlochWignerFiveTermInstance.lean` | 7 (7) | 8 | 12 | 26 |
 | `MassTheory/KohnoTwoPoint.lean` | 13 (1) | 0 | 14 | 26 |
 | `MathlibExt/CechChernClassReal.lean` | 1 (0) | 2 | 24 | 26 |
 | `Observations/QCltMarkovJonesRoot.lean` | 13 (6) | 2 | 12 | 26 |
@@ -174,6 +238,11 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `StandardModel/RibbonPantBernKosowerGluonVertex.lean` | 9 (0) | 0 | 12 | 20 |
 | `BraidKnotOctonion/BraidClosureUnknotReal.lean` | 7 (3) | 0 | 13 | 19 |
 | `BraidKnotOctonion/SchwarzChristoffelVolumeSqueeze.lean` | 0 (0) | 0 | 20 | 19 |
+| `MathlibExt/FiveTwoAbelFiveTerm.lean` | 1 (1) | 2 | 18 | 20 |
+| `MathlibExt/RothFinalAssembly.lean` | 14 (10) | 2 | 5 | 20 |
+| `StandardModel/RibbonPantBernKosowerGluonVertex.lean` | 15 (2) | 2 | 4 | 20 |
+| `BraidKnotOctonion/BraidClosureUnknotReal.lean` | 18 (6) | 1 | 1 | 19 |
+| `BraidKnotOctonion/SchwarzChristoffelVolumeSqueeze.lean` | 1 (0) | 0 | 19 | 19 |
 | `HeckeTemperleyLieb/KZTwoStrandHecke.lean` | 11 (3) | 0 | 9 | 19 |
 | `MassTheory/HyperbolicVolumeTranscendence.lean` | 2 (0) | 0 | 18 | 19 |
 | `MathlibExt/BorelResummation.lean` | 9 (9) | 0 | 11 | 19 |

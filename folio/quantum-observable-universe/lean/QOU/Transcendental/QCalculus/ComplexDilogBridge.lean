@@ -40,6 +40,8 @@ analyticity hypotheses live in `QOU.MathlibExt.ComplexDilogarithm` (the
 Nothing is stubbed: no `sorry`, no axiom. Tracked in `qou-gkco`.
 
 -- Ref: [leitner2026] beans qou-gkco, qou-ph1k
+
+Archimedean step: T1 `cLiTwo_reflection` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 import QOU.Transcendental.QCalculus.ComplexDilogarithm
 import QOU.Transcendental.MathlibExt.DilogReflection

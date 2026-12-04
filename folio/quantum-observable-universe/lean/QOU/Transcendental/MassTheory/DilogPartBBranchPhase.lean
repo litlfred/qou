@@ -31,6 +31,8 @@ cancellation of the `iπ` tower and the linear pole across the cusp, yielding
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
+
+Archimedean step: T1 `clog_one_sub_pole_phase_split` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QPochhammer

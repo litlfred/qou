@@ -30,6 +30,8 @@ Everything is over `ℝ` (archimedean by construction — the reflection is a
 statement about the real dilogarithm's boundary regulator).
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; Euler reflection (Lewin 1981)
+
+Archimedean step: T2 `LiTwo_eq_powerSeries` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace DilogReflection

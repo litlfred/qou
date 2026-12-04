@@ -17,6 +17,8 @@
   remaining brick.
 
   Archimedean (ℝ).  -- Ref: [vanderveen2008] arXiv:math/0611181
+
+Archimedean step: T2 `whiteheadS_explicit_saddle_tendsto` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 /-
