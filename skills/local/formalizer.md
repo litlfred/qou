@@ -8,6 +8,8 @@ description: >
   subgraph placement, single-threaded `lean-overlay-env.sh` verification, and
   `scripts/lean-best-practices-lint.py --diff` pre-commit hygiene.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Lean 4 Formalizer (Narrative to Proof)

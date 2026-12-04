@@ -10,6 +10,8 @@ description: >
   every Lean diff with `scripts/lean-best-practices-lint.py` and
   `scripts/lean-kg-detangler.py`.
 allowed-tools: Read Edit Write Bash Grep Glob
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Lean Build & Community-Library Hygiene (`lean-build-hygiene`)

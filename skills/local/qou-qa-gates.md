@@ -2,6 +2,8 @@
 name: qou-qa-gates
 description: "QA in qou is agent-owned and CI is a backup: the preflight scripts (check-sidecars, precision-gates, lint ratchet), the no-float64 rules for probes, the render-QA gate, recognising CI billing failures, and the LP/SDP dual witness fields."
 roles: [collaborator]
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # QOU QA gates

@@ -2,6 +2,8 @@
 name: lean-ref-check
 description: "Every place outside Lean that names a Lean declaration (a block's lean.ref, a glossary entry, a JSON Schema x-leanRef, a lean-ref: tag on a Rust/Python/TypeScript function) must name one that exists. Use when adding or renaming a Lean declaration, when writing an API function or schema field that means a Lean definition, and to read the lean-ref-check report."
 roles: [reader, collaborator, owner]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Lean-ref check: schemas and APIs name the Lean definition they mean

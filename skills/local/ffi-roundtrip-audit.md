@@ -10,6 +10,8 @@ description: >
   trace was 117 s back-and-forth → 95 s all-Rust, 19% saved; the
   Tier 1.A landing on PR #886).
 allowed-tools: Read Bash Grep Glob Edit Write Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # FFI roundtrip audit
