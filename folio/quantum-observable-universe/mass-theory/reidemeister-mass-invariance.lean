@@ -109,7 +109,7 @@ theorem invariant_under_R3 {γ : Type*} (f : KnotDiagram → γ) (K : KnotDiagra
     `writhe + crossingNumber`.  So on this carrier "bare mass is a knot
     invariant" means "bare mass takes at most two values".  A hyperbolic volume
     cannot be carried by it; that needs a real diagram type, such as the
-    Reidemeister codes of `QOU.MathlibExt.PL.Diagram` (PR #8962).
+    Reidemeister codes of `PLDiagram` (PR #8962).
 
     **Not encoded:** the block's dependency on `conj:borromean-quark`.  The
     `BorromeanQuark` class below constrains a functional `ℝ → ℝ` of `q`; the

@@ -129,6 +129,7 @@ import QOU.Transcendental.MassTheory.MuonCarrierHeckeObstruction
 import QOU.Transcendental.MassTheory.LevelWeightSign
 import QOU.MassTheory.LevelWeightEnergy
 import QOU.MassTheory.MuonLevelRatio
+import QOU.MassTheory.MuonLeptonRelation
 import QOU.MassTheory.LevelWeightOrder
 import QOU.Transcendental.MassTheory.ElectronCategoricalEnergy
 import QOU.Transcendental.MassTheory.ElectronMassChartWeight
@@ -2196,6 +2197,7 @@ import QOU.StandardModel.AlphaEmConditionalReduction
 import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
 import QOU.Transcendental.StandardModel.AlphaEmBlochSuslinRealBridge
 import QOU.Transcendental.StandardModel.AlphaEmDysonChain
+import QOU.Transcendental.StandardModel.AlphaEmFormBFormCExclusive
 import QOU.Transcendental.MassTheory.DeltaB3DilogIntegral
 import QOU.MassTheory.PhysicsProofGapsClosure
 import QOU.Observations.NVTowerDepthNinetyBridge
@@ -2668,7 +2670,12 @@ import QOU.Transcendental.BraidKnotOctonion.UnknotReal
 import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal
 import QOU.Nuclear.TetrahedronEdgeQWeylBridge
 import QOU.MassTheory.QTetrahedronAlgebraBridge
+import QOU.MassTheory.RacahSumIntegrality
+import QOU.MassTheory.ReadingThreeChebyshevPeriod
+import QOU.MassTheory.ReadingThreeCrystalSign
+import QOU.MassTheory.QEhrhartSegment
 import QOU.MassTheory.RacahSchultenGordon
+import QOU.MassTheory.RacahSchultenGordonProof
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.Nuclear.QBetaConventionDBarParity
 import QOU.Core.KinematicInertiaDispersion
