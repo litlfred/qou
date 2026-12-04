@@ -3,6 +3,8 @@ import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Tactic.Group
+import Mathlib.Tactic.Abel
+import Mathlib.RingTheory.RootsOfUnity.Basic
 
 /-!
 # The algebraic core of Kowalski's independence theorem, over a commutative ring
@@ -49,10 +51,19 @@ Put `βᵢ = αᵢ² q⁻¹` (on the unit circle, `βᵢ = e^{2iθᵢ}`).
 * `relation_of_isOfFinOrder_beta`: the dichotomy is sharp, because a torsion `βᵢ` gives the
   relation `αᵢ² q⁻¹ ∈ μ_∞`.
 
-The first branch is not excluded by the Galois group alone: for `g = 1` the polynomial
-`T² + q` has Galois group `W(C_1) = ℤ/2` and `β = -1`. This matches the literature, where
-the supersingular case is handled separately (Kowalski 2008, §2; Girstmair 1999 for
-relations among roots in general).
+The first branch is not excluded for `g = 1`: the polynomial `T² + q` has Galois group
+`W(C_1) = ℤ/2` and `β = -1`. For `g ≥ 2` it is excluded (Part D).
+
+## Part D. `g ≥ 2`: no supersingular branch (domain, no field)
+
+* `comm_on_isOfFinOrder`: two ring automorphisms of a domain commute on roots of unity
+  (both act on the cyclic group `μ_k(R)` by power maps).
+* `false_of_flip_swap`: a flip and a transposition of two pairs cannot both be ring
+  automorphisms if `αᵢ² q⁻¹` is a root of unity and the roots are distinct.
+* `not_isOfFinOrder_beta`, `not_supersingularType`, `card_hasRelation_le_of_two_le`: the
+  supersingular term drops out of the counting step for `g ≥ 2`. This is the ring-theoretic
+  form of Kowalski (2008, §2): a root-of-unity `βᵢ` would put the roots in the abelian field
+  `ℚ(√q, ζ_N)`, while `W(C_g)` is not abelian for `g ≥ 2`.
 
 ## Part C. Embeddings, families and counting
 
@@ -62,7 +73,7 @@ relations among roots in general).
 * `card_hasRelation_le`: at each stage, members with a nontrivial relation number at most
   those without full Weyl action plus those of supersingular type (from `beta_independent`).
 
-Sorry-free. No real numbers, no analysis, no field hypothesis.
+Sorry-free. No real numbers, no analysis, no field hypothesis (Part D assumes a domain).
 -/
 
 namespace QOU.Core.KowalskiWeylIndependence
@@ -380,12 +391,17 @@ attribute [instance] FrobeniusFamily.ring
 
 variable {g : ℕ} (F : FrobeniusFamily g)
 
-/-- Member `t` has full Weyl Galois action: all sign flips and a transitive set of pair
-permutations are ring automorphisms of `R t`. This holds when the Galois group of the
-splitting field of `L_t(T)` is all of `W(C_g)`. -/
+/-- Member `t` has full Weyl Galois action: every sign flip and every permutation of the
+pairs is a ring automorphism of `R t`. This holds when the Galois group of the splitting
+field of `L_t(T)` is all of `W(C_g)`. -/
 def FullWeyl (t : F.Param) : Prop :=
   (∀ i, Nonempty (SymplecticFlip (F.q t) (F.α t) i)) ∧
-    ∀ i j : Fin g, ∃ π : Equiv.Perm (Fin g), π i = j ∧ Nonempty (RootPermutation (F.q t) (F.α t) π)
+    ∀ π : Equiv.Perm (Fin g), Nonempty (RootPermutation (F.q t) (F.α t) π)
+
+/-- Full Weyl action makes the pair permutations transitive (use the transposition). -/
+theorem FullWeyl.transitive {t : F.Param} (h : FullWeyl F t) (i j : Fin g) :
+    ∃ π : Equiv.Perm (Fin g), π i = j ∧ Nonempty (RootPermutation (F.q t) (F.α t) π) :=
+  ⟨Equiv.swap i j, Equiv.swap_apply_left i j, h.2 _⟩
 
 /-- Member `t` is of supersingular type: every `βⱼ` is a root of unity. -/
 def SupersingularType (t : F.Param) : Prop := ∀ i, IsOfFinOrder (beta (F.q t) (F.α t) i)
@@ -416,9 +432,174 @@ theorem card_hasRelation_le [DecidableEq F.Param] [DecidablePred (fun t => ¬ Fu
     obtain ⟨n, hn, hrel⟩ := ht.2
     unfold SupersingularType at hns
     push_neg at hns
-    exact hn (beta_independent hfull.1 hfull.2 (hq t) hns n hrel)
+    exact hn (beta_independent hfull.1 (FullWeyl.transitive F hfull) (hq t) hns n hrel)
   exact (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
 
 end PartC
+
+section PartD
+
+/-! ### Part D: for `g ≥ 2`, full Weyl action excludes the supersingular branch
+
+Over a domain, a ring automorphism restricts to a group automorphism of the finite cyclic
+group `μ_k(R)`, hence acts on it as a power map; so any two ring automorphisms commute on
+roots of unity (`comm_on_isOfFinOrder`). Take the flip `F` at `i` and the transposition `P`
+of the pairs `i, j` (`i ≠ j`, so `g ≥ 2`). In `W(C_g)` these do not commute, but if
+`βᵢ = αᵢ² q⁻¹` is a root of unity they must commute on the roots of unity
+`γ = αⱼ² q⁻¹ = P βᵢ` and `ρ = αⱼ αᵢ⁻¹`. Evaluating both orders gives
+`(αᵢ² q⁻¹)² = 1` and `(αᵢ αⱼ q⁻¹)² = 1`, so `q αᵢ⁻¹ = ± αᵢ` and `αⱼ = ± q αᵢ⁻¹`: two of the
+four roots `αᵢ, q αᵢ⁻¹, αⱼ, q αⱼ⁻¹` coincide (`false_of_flip_swap`).
+
+This is the Galois-theoretic fact behind Kowalski (2008, §2): if every `βᵢ` is a root of
+unity, the roots lie in `ℚ(√q, ζ_N)`, an abelian extension, while `W(C_g)` is not abelian for
+`g ≥ 2`. Here it is proved for a single `βᵢ` and a single non-commuting pair, with no field
+and no Galois theory. For `g = 1` there is no such pair, and `T² + q` (with `β = -1`) shows the
+supersingular branch really occurs. -/
+
+variable {R : Type*} [CommRing R] [IsDomain R]
+
+/-- Identities in a commutative group, checked additively by `abel`. -/
+local macro "comm_group_eq" : tactic =>
+  `(tactic| (apply Additive.ofMul.injective; simp only [ofMul_mul, ofMul_inv, ofMul_pow, ofMul_zpow, ofMul_one, ofMul_div]; abel))
+
+/-- Two ring automorphisms of a domain commute on every root of unity. -/
+theorem comm_on_isOfFinOrder (σ τ : R ≃+* R) {ζ : Rˣ} (hζ : IsOfFinOrder ζ) :
+    σ (τ ζ) = τ (σ ζ) := by
+  set k := orderOf ζ
+  haveI : NeZero k := ⟨hζ.orderOf_pos.ne'⟩
+  let z : rootsOfUnity k R := ⟨ζ, (mem_rootsOfUnity k ζ).2 (pow_orderOf_eq_one ζ)⟩
+  have key : ∀ (f : R ≃+* R) (m : ℤ), (∀ x, restrictRootsOfUnity f k x = x ^ m) →
+      ∀ x : rootsOfUnity k R, f ((x : Rˣ) : R) = (((x ^ m : rootsOfUnity k R) : Rˣ) : R) := by
+    intro f m h x
+    rw [← h]
+    rfl
+  obtain ⟨a, ha⟩ := (restrictRootsOfUnity σ k).map_cyclic
+  obtain ⟨b, hb⟩ := (restrictRootsOfUnity τ k).map_cyclic
+  have hz : ((z : Rˣ) : R) = ζ := rfl
+  rw [← hz, key τ b hb, key σ a ha, key σ a ha, key τ b hb, ← zpow_mul, ← zpow_mul, mul_comm]
+
+/-- Two roots of unity: in a domain, a unit whose square is `1` is `±1`. -/
+theorem units_sq_eq_one {x : Rˣ} (h : x ^ 2 = 1) : x = 1 ∨ x = -1 := by
+  have h' : (x : R) * x = 1 := by
+    have := congrArg (fun u : Rˣ => (u : R)) h
+    simpa [sq] using this
+  rcases mul_self_eq_one_iff.mp h' with h1 | h1
+  · exact Or.inl (Units.ext (by simpa using h1))
+  · exact Or.inr (Units.ext (by simpa using h1))
+
+/-- **The non-commuting pair.** In a domain, let `F` be the flip of the pair `(a, q a⁻¹)`
+fixing `b`, and `P` the swap `a ↔ b`, both fixing `q`. If `a² q⁻¹` is a root of unity, two of
+the roots `a, q a⁻¹, b` coincide. -/
+theorem false_of_flip_swap {q a b : Rˣ} (F P : R ≃+* R)
+    (hFq : F q = q) (hFa : F a = ((q * a⁻¹ : Rˣ) : R)) (hFb : F b = b)
+    (hPq : P q = q) (hPa : P a = b) (hPb : P b = a)
+    (hβ : IsOfFinOrder (a ^ 2 * q⁻¹))
+    (hab : a ≠ b) (hbq : b ≠ q * a⁻¹) (haq : a ≠ q * a⁻¹) : False := by
+  let uF := Units.map (F : R →* R)
+  let uP := Units.map (P : R →* R)
+  have uFq : uF q = q := Units.ext hFq
+  have uFa : uF a = q * a⁻¹ := Units.ext hFa
+  have uFb : uF b = b := Units.ext hFb
+  have uPq : uP q = q := Units.ext hPq
+  have uPa : uP a = b := Units.ext hPa
+  have uPb : uP b = a := Units.ext hPb
+  have comm : ∀ z : Rˣ, IsOfFinOrder z → uF (uP z) = uP (uF z) := fun z hz =>
+    Units.ext (comm_on_isOfFinOrder F P hz)
+  -- `γ = b² q⁻¹ = P(a² q⁻¹)` and `ρ = b a⁻¹` are roots of unity.
+  have hγ : IsOfFinOrder (b ^ 2 * q⁻¹) := by
+    have : uP (a ^ 2 * q⁻¹) = b ^ 2 * q⁻¹ := by simp [map_mul, map_pow, map_inv, uPa, uPq]
+    rw [← this]
+    exact uP.isOfFinOrder hβ
+  have hρ : IsOfFinOrder (b * a⁻¹) := by
+    have h2 : (b * a⁻¹) ^ 2 = (b ^ 2 * q⁻¹) * (a ^ 2 * q⁻¹)⁻¹ := by comm_group_eq
+    have : IsOfFinOrder ((b * a⁻¹) ^ 2) := by rw [h2]; exact hγ.mul hβ.inv
+    exact this.of_pow (by norm_num)
+  -- Commuting on `γ`: `(a² q⁻¹)² = 1`.
+  have e1 := comm _ hγ
+  have l1 : uF (uP (b ^ 2 * q⁻¹)) = q * (a ^ 2)⁻¹ := by
+    simp only [map_mul, map_pow, map_inv, uPb, uPq, uFa, uFq]; comm_group_eq
+  have r1 : uP (uF (b ^ 2 * q⁻¹)) = a ^ 2 * q⁻¹ := by
+    simp only [map_mul, map_pow, map_inv, uFb, uFq, uPb, uPq]
+  have s1 : (a ^ 2 * q⁻¹) ^ 2 = 1 := by
+    have : (a ^ 2 * q⁻¹) ^ 2 = (a ^ 2 * q⁻¹) * (q * (a ^ 2)⁻¹)⁻¹ := by comm_group_eq
+    rw [this, ← l1, e1, r1, mul_inv_cancel]
+  -- Commuting on `ρ`: `(a b q⁻¹)² = 1`.
+  have e2 := comm _ hρ
+  have l2 : uF (uP (b * a⁻¹)) = q * a⁻¹ * b⁻¹ := by
+    simp only [map_mul, map_inv, uPa, uPb, uFa, uFb]
+  have r2 : uP (uF (b * a⁻¹)) = a * b * q⁻¹ := by
+    simp only [map_mul, map_inv, uFa, uFb, uPa, uPb, uPq]; comm_group_eq
+  have s2 : (a * b * q⁻¹) ^ 2 = 1 := by
+    have : (a * b * q⁻¹) ^ 2 = (a * b * q⁻¹) * (q * a⁻¹ * b⁻¹)⁻¹ := by comm_group_eq
+    rw [this, ← r2, ← e2, l2, mul_inv_cancel]
+  rcases units_sq_eq_one s1 with h1 | h1
+  · apply haq
+    have : q * a⁻¹ = (a ^ 2 * q⁻¹)⁻¹ * a := by comm_group_eq
+    rw [this, h1, inv_one, one_mul]
+  · rcases units_sq_eq_one s2 with h3 | h3
+    · apply hbq
+      have : b = (a * b * q⁻¹) * (q * a⁻¹) := by comm_group_eq
+      rw [this, h3, one_mul]
+    · apply hab
+      have : b = (a * b * q⁻¹) * (a ^ 2 * q⁻¹)⁻¹ * a := by comm_group_eq
+      rw [this, h3, h1, inv_neg, inv_one, neg_mul_neg, mul_one, one_mul]
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- The `2g` roots `αᵢ, q αᵢ⁻¹` are pairwise distinct (the `L`-polynomial is separable). -/
+def RootsDistinct (q : Rˣ) (α : ι → Rˣ) : Prop :=
+  Function.Injective α ∧ ∀ i j, α i ≠ q * (α j)⁻¹
+
+omit [Fintype ι] in
+/-- **No supersingular branch for `g ≥ 2`.** If the roots are distinct, the flip at `i` and the
+transposition of the pairs `i ≠ j` are ring automorphisms of a domain, then `βᵢ` is not a
+root of unity. -/
+theorem not_isOfFinOrder_beta {q : Rˣ} {α : ι → Rˣ} (hd : RootsDistinct q α) {i j : ι}
+    (hij : i ≠ j) (Fl : SymplecticFlip q α i) (P : RootPermutation q α (Equiv.swap i j)) :
+    ¬ IsOfFinOrder (beta q α i) := fun hβ =>
+  false_of_flip_swap (a := α i) (b := α j) Fl.σ P.σ Fl.map_q Fl.map_self
+    (Fl.map_other j (Ne.symm hij)) P.map_q
+    (by rw [P.map_root, Equiv.swap_apply_left]) (by rw [P.map_root, Equiv.swap_apply_right])
+    hβ (fun h => hij (hd.1 h)) (hd.2 j i) (hd.2 i i)
+
+end PartD
+
+section PartE
+
+variable {g : ℕ} (F : FrobeniusFamily g)
+
+/-- For `g ≥ 2`, a member with full Weyl action and distinct roots in a domain is not of
+supersingular type. -/
+theorem not_supersingularType {t : F.Param} [IsDomain (F.R t)] (hg : 2 ≤ g)
+    (hd : RootsDistinct (F.q t) (F.α t)) (h : FullWeyl F t) : ¬ SupersingularType F t := by
+  intro hss
+  let i : Fin g := ⟨0, by omega⟩
+  let j : Fin g := ⟨1, by omega⟩
+  have hij : i ≠ j := by simp [i, j, Fin.ext_iff]
+  obtain ⟨Fl⟩ := h.1 i
+  obtain ⟨P⟩ := h.2 (Equiv.swap i j)
+  exact not_isOfFinOrder_beta hd hij Fl P (hss i)
+
+/-- **The counting step for `g ≥ 2`, with no supersingular term.** If every member's root
+ring is a domain, its roots are distinct and no `q t` is a root of unity, the members of
+`sample m` with a nontrivial relation number at most those without full Weyl action. -/
+theorem card_hasRelation_le_of_two_le [DecidablePred (fun t => ¬ FullWeyl F t)]
+    [DecidablePred (HasRelation F)] (hg : 2 ≤ g) (hdom : ∀ t, IsDomain (F.R t))
+    (hd : ∀ t, RootsDistinct (F.q t) (F.α t)) (hq : ∀ t, ¬ IsOfFinOrder (F.q t)) (m : ℕ) :
+    ((F.sample m).filter (HasRelation F)).card ≤
+      ((F.sample m).filter (fun t => ¬ FullWeyl F t)).card := by
+  apply Finset.card_le_card
+  intro t ht
+  rw [Finset.mem_filter] at ht ⊢
+  refine ⟨ht.1, fun hfull => ?_⟩
+  haveI := hdom t
+  obtain ⟨n, hn, hrel⟩ := ht.2
+  have hns : ∃ i, ¬ IsOfFinOrder (beta (F.q t) (F.α t) i) := by
+    by_contra hcon
+    push_neg at hcon
+    exact not_supersingularType F hg (hd t) hfull hcon
+  exact hn (beta_independent hfull.1 (FullWeyl.transitive F hfull) (hq t) hns n hrel)
+
+end PartE
 
 end QOU.Core.KowalskiWeylIndependence

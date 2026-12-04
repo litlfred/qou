@@ -67,6 +67,22 @@ The first branch of the dichotomy is real: for `g = 1`, `T² + q` has Galois gro
 `W(C_1) = ℤ/2` and `β = -1`. Over `ℚ` with `g ≥ 2` it is excluded: if every `βᵢ` is a root
 of unity then every root is `√q` times a root of unity, so the splitting field lies in the
 abelian field `ℚ(√q, μ_∞)` (Kronecker–Weber, or Gauss sums for `√q`), while `W(C_g)` is
-non-abelian for `g ≥ 2`. This step is not formalised (it needs `√q` inside a cyclotomic
-field), so the supersingular-type proportion stays a hypothesis of
-`proportion_dependent_tendsto_zero`.
+non-abelian for `g ≥ 2`.
+
+**Update (Dec 4 evening): now formalised, with no field and no Galois theory**
+(`QOU.Core.KowalskiWeylIndependence`, Part D). The abelian-extension argument is replaced
+by its local shadow. Over a domain, a ring automorphism acts on the finite cyclic group
+`μ_k(R)` by a power map, so any two ring automorphisms commute on roots of unity
+(`comm_on_isOfFinOrder`). Take the flip `F` at pair `i` and the transposition `P` of pairs
+`i ≠ j`; they do not commute in `W(C_g)`. If `βᵢ` is a root of unity, so are
+`γ = αⱼ² q⁻¹ = P βᵢ` and `ρ = αⱼ αᵢ⁻¹` (`ρ² = γ βᵢ⁻¹`). Commuting on `γ` gives
+`(αᵢ² q⁻¹)² = 1`, commuting on `ρ` gives `(αᵢ αⱼ q⁻¹)² = 1`, so `q αᵢ⁻¹ = ±αᵢ` and
+`αⱼ = ±q αᵢ⁻¹`; each sign pattern makes two of `αᵢ, q αᵢ⁻¹, αⱼ` equal
+(`false_of_flip_swap`). Hence, with distinct roots (`RootsDistinct`),
+`not_isOfFinOrder_beta` and `not_supersingularType` (any `g ≥ 2`), and the counting bound
+`card_hasRelation_le_of_two_le` has no supersingular term. The family theorem
+`QOU.Transcendental.Zeta.KowalskiWeylAngles.proportion_dependent_tendsto_zero_of_two_le`
+(module `KowalskiFamilyLimitHigherGenus`) needs only the cited `KowalskiGenericWeyl`.
+`FullWeyl` now asks for every pair permutation (the Galois group is all of `W(C_g)`), not
+only a transitive set; `FullWeyl.transitive` recovers the old form. For `g = 1` the
+hypothesis in `proportion_dependent_tendsto_zero` stays, as it must.
