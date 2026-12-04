@@ -312,3 +312,30 @@ braid data sits in the spin-1/2 channel.
   channel.
 - So the Casimir split is the invariant that says *where* a generation's mass difference lives:
   in the spin-1/2 (`(2,1)`) channel. The spin-3/2 channel only counts crossings.
+
+## 12. Lead 3: the generation order holds in the energy chart at every q ≥ 1
+
+Lean: `QOU/MassTheory/GenerationOrderEnergyChart.lean` (`U_generation_order`, sorry-free).
+
+Under the raw mass, the muon word comes out lighter than the electron (§11). But the corpus's
+energy chart `U = −q ∂_q log m` ([energy-scale bridge], `U(1) = 3·lk`) puts them in the right
+order, and this now holds at **every** `q ≥ 1`, not only at `q = 1`:
+
+  U(e) < U(μ) < U(τ) for all q ≥ 1.
+
+| q | U(e) | U(μ) | U(τ) |
+|---|---|---|---|
+| 1 | 3 | 6 | 9 |
+| 2 | 0.635 | 2.578 | 4.572 |
+| → ∞ | 0 | 2 | 4 |
+
+The proof writes `U(μ) − U(e) = 2(q²+1)² N₁/(P_e P_μ)`, with
+`N₁ = q¹² + 2q⁸ − 4q⁶ + 6q⁴ − 2q² + 3`, and `U(τ) − U(μ) = 2(q²+1)² N₂/(P_μ P_τ)`. Then it shows
+that `N₁`, `N₂` and every `P` have only positive coefficients in `t = q − 1`.
+
+**Reading (not adopted).** The mass and its log-derivative order the generations oppositely for
+`q > 1`. The ordering signal sits in the scale exponent, not in the value. That is consistent with
+§11: the spin-1/2 channel lowers the value but steepens the dependence on q. Which of the two is
+"the mass" is the existing chart question (energy-scale bridge, U-1 = m_e/f). This result
+says only that the energy chart orders e < μ < τ everywhere. Whether the observed mass is read in
+this chart is Carl's call.
