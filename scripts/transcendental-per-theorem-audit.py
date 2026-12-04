@@ -183,6 +183,32 @@ def analytic_def_names() -> set[str]:
         names = grown
 
 
+# Names bound locally in a declaration: binder groups `(hA hB : …)`, `{x}`, `[inst : …]`,
+# `∀ x y,` / `∃ x,` / `fun x =>`, and tactic introductions (`intro hA`, `obtain ⟨hA, hB⟩`,
+# `have hA :`, `let x :=`, `rcases … with ⟨…⟩`). A via-definition match on one of these is a
+# local name that happens to spell an analytic definition (hA vs HoefsmitOrth42.hA), not a use.
+BINDER_GROUP = re.compile(r"[({\[⦃]\s*([^:(){}\[\]⦃⦄\n]+?)\s*:")
+BINDER_QUANT = re.compile(r"(?:∀|∃!?|fun|λ)\s+([^,:=⟨⟩\n]+?)\s*(?:,|:|=>|↦)")
+BINDER_TACTIC = re.compile(r"\b(?:intro|intros|rintro|obtain|rcases|have|let|set|generalize|with)\s+([^:=\n]+)")
+IDENT = re.compile(r"[^\s⟨⟩(),|@_]+[^\s⟨⟩(),|]*")
+
+
+def bound_names(text: str) -> set[str]:
+    out: set[str] = set()
+    for rx in (BINDER_GROUP, BINDER_QUANT, BINDER_TACTIC):
+        for m in rx.finditer(text):
+            out.update(IDENT.findall(m.group(1)))
+    return out
+
+
+def uses_definition(text: str, defrx: re.Pattern, bound: set[str]) -> bool:
+    """True when `text` names an analytic definition other than a locally bound name."""
+    for m in defrx.finditer(text):
+        if "." in m.group(0) or m.group(1) not in bound:
+            return True
+    return False
+
+
 def analytic_short_defs(defrx: re.Pattern | None) -> dict[str, set[str]]:
     """{module: 2-3 character all-lowercase analytic definitions it makes} (`sk`, `mu`, `phi`).
     `_nameable` leaves these out because they look like bound variables; they count only in the
@@ -234,9 +260,10 @@ def scan_module(p: Path, defrx: re.Pattern | None = None, shortrx: re.Pattern | 
         body = code[s:nxt]
         stmt, proof = split_statement(body)
         sd, pd = debts(stmt, open_real), debts(proof, open_real)
-        if defrx is not None and not sd and defrx.search(stmt):
+        bound = bound_names(body) if defrx is not None else set()
+        if defrx is not None and not sd and uses_definition(stmt, defrx, bound):
             sd = ["via-definition"]
-        if defrx is not None and kind not in ("theorem", "lemma") and not pd and defrx.search(proof):
+        if defrx is not None and kind not in ("theorem", "lemma") and not pd and uses_definition(proof, defrx, bound):
             pd = ["via-definition"]
         if shortrx is not None and not sd and any(not bound_in(stmt, m.group(1)) for m in shortrx.finditer(stmt)):
             sd = ["via-definition"]
