@@ -90,3 +90,97 @@ derivation is now sharper:
   (Dirac cross term, tensor letter of `g5-exchange-sign-tensor`), and test it against the μ
   window first; any candidate with μ outside 0.10–0.85 is excluded before scoring residuals.
 - Do not adopt any τ′ or μ from the windows above; they are selection against the target.
+
+## Part 2: the categorical Dirac operator on each edge word, and each braid relation
+
+Owner request (2026-12-04, this thread): *"look at dirac operator on each edge type/braid word.
+Also check each braid relation."* Preregistered in
+`computations/probes/spin_orbit_from_twist/PREREGISTRATION-dirac.md` (commit `43bf85abd`) before
+the first run. Probe `dirac_edge_words_probe.py`, witness `dirac-edge-words.witness.json`.
+
+**What the corpus fixes and what it does not.** `def:categorical-dirac-operator` gives
+D = q⁻¹∇ + (1 − q⁻¹) ι_ξ∇ (Lean `CategoricalDiracOperator`). It carries no Clifford action and
+never says what ι_ξ does to a braid word. **Reading R-D** (stated, not derived): ∇ along an edge
+with word w is ρ(w), and ι_ξ∇ = Θ·ρ(w) with Θ the log ribbon twist (ξ-abs: τC(j); ξ-rel: the
+relative twist 2τ l·s, which on a Hecke block λ is 2τ·ct(λ)). Θ is central on each block, so the
+Dirac letter is D(σ) = c·σ with c = q⁻¹ + (1 − q⁻¹)Θ.
+
+### Braid relations (exact, sympy, seminormal blocks of H₃ and H₄)
+
+The seminormal matrices are checked first: plain ρ satisfies the Hecke quadratic and the braid
+relation on all 8 blocks. (A first draft used a non-symmetric off-diagonal and failed this
+check; fixed before any D result was read.)
+
+| block | dim | Θ/τ | c at q₀ | σσσ braid | σ₁σ₃ = σ₃σ₁ | Hecke σ² = hσ + 1 | σσ⁻¹ = 1 |
+|---|---|---|---|---|---|---|---|
+| H₃ (3) | 1 | 6 | 0.96295 | holds | — | **fails** | **fails** |
+| H₃ (2,1) | 2 | 0 | 0.90092 | holds | — | **fails** | **fails** |
+| H₃ (1³) | 1 | −6 | 0.83889 | holds | — | **fails** | **fails** |
+| H₄ (4) | 1 | 12 | 1.02498 | holds | holds | **fails** | **fails** |
+| H₄ (3,1) | 3 | 4 | 0.94227 | holds | holds | **fails** | **fails** |
+| H₄ (2,2) | 2 | 0 | 0.90092 | holds | holds | **fails** | **fails** |
+| H₄ (2,1,1) | 3 | −4 | 0.85957 | holds | holds | **fails** | **fails** |
+| H₄ (1⁴) | 1 | −12 | 0.77686 | holds | holds | **fails** | **fails** |
+
+The braid and far-commutation relations hold because both sides have the same length and c is
+central. The Hecke quadratic fails by hc(c − 1)σ + (c² − 1) and the inverse by c² − 1, since
+c ≠ ±1 on every block. So the Dirac letters define a representation of the **braid group** but
+not of the **Hecke algebra**: D(σ) is a rescaled braid letter, not a new skein generator. All
+three outcomes were predicted (B1 hold, B2 fail, B3 fail).
+
+### Edge words between nucleon strands (A1)
+
+Traces of D(w) on the three H₃ blocks for w = σ₁, σ₁⁻¹, σ₁², σ₁³, the photon core σ₁σ₂⁻¹ and
+V³ = (σ₁σ₂⁻¹)³ are in the witness. They depend only on the Hecke block (the spin/flavour
+channel). **No orbital label enters**, so these edges can give spin-spin or exchange terms but
+not l·s, as predicted.
+
+### The orbit–spin edge (A2)
+
+Strands V_l and V_{1/2}, word σ^k. Odd k swaps two different objects and is not an
+endomorphism, so only even k is an edge operator; it acts by the monodromy q^{k l·s} on
+j = l ± ½. With E_j = −ln d_j (units of the edge energy), to O(τ²):
+
+| reading | C (l·s) | D (l(l+1)) | Nilsson μ = D/(C/2) | μ at q₀, k = 2 | k = 4 |
+|---|---|---|---|---|---|
+| ξ-abs | −τ(k + 2τ) | −τ² | 2τ/(k + 2τ) | 0.09448 | 0.04958 |
+| ξ-rel | −τ(k + 2τ) | 0 | 0 | 0 | 0 |
+
+The Dirac cross term (1 − q⁻¹)Θ is what supplies D; the monodromy alone gives only l·s. This
+is the first construction in this arc where C and D come from **different sources** (C from
+the monodromy at O(τ), D from the Dirac Reeb term at O(τ²)), which is what part 1 said was
+needed. Their ratio is now μ ≈ 0.094 rather than 1.
+
+### Scale-free gap test at the derived μ (A3)
+
+Nilsson form C = −2k_N, D = −k_N μ, k_N scanned 0.005…0.200 in steps of 0.001:
+
+| μ | k_N with ≥ 6/7 and ≤ 1 false positive | best |
+|---|---|---|
+| 0.09448 (ξ-abs, k = 2) | 0.075 … 0.085 (11 of 196 points, 5.6 %) | 6/7: 2, 8, 20, 40, 50, 82, 126 (28 missing) |
+| 0 (ξ-rel) | none | 3/7 |
+
+ξ-rel is excluded at every scale (as predicted). ξ-abs reaches 6/7 in a narrow window. If the
+edge energy is ħω, the derived strength is k_N = τ(1 + τ) = 0.1152, which lies **outside** that
+window: there it gives 4/7 (2, 8, 28, 50; false positives 6, 32, 136). The window is reported
+and **not adopted**; picking k_N inside it would be a fit.
+
+### What part 2 means
+
+1. The categorical Dirac operator, read as R-D, keeps the braid relations and breaks the Hecke
+   quadratic and inverse on every block. It is a braid-group object, not a Hecke one.
+2. Only the orbit–spin edge carries l·s. Nucleon-nucleon edge words do not.
+3. With the absolute twist (ξ-abs), the Dirac term gives μ ≈ 0.09, which is just below the
+   0.10–0.85 window from part 1 (that window was on a 0.05 grid), and the fine scan shows 6/7
+   is reachable at this μ. So the ratio is now near what the shell test needs; the remaining
+   gap is the overall strength: k_N = τ(1 + τ) = 0.115 is about 1.4× the top of the window and
+   1.6× the ²⁰⁸Pb MHO value 0.07.
+4. Scope (a) throughout: this is the crude gap criterion and one Reading. R-D itself (Θ as
+   ι_ξ) is not derived from the corpus; a Lean statement of ι_ξ on braid words would be needed
+   before any of this becomes Conditional.
+
+### Next
+
+- Derive the edge energy unit (what sets k_N in units of ħω) instead of assuming it is ħω.
+- Test whether a Clifford/spin action on the Dirac operator (absent in the corpus definition)
+  changes the ξ-abs/ξ-rel choice.
