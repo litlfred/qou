@@ -135,3 +135,17 @@ negative shell energy are different criteria), and adding it at coefficient 1 ma
 worse. P6 failed: the bare-Dirac point lowers the heavy RMS, but the same Lean file proves it
 fails 28 against 40, and choosing it by the residual would be selection against the target. Not
 adopted. Scope (a): neither corpus point supplies a shell energy that the binding table supports.
+
+## D6. The l² coefficient cannot come from the q-centrifugal term (Lean, sorry-free)
+
+`QOU/Nuclear/QCentrifugalSign.lean` (generic ordered field, no ℝ, axioms
+propext / Classical.choice / Quot.sound only; lean-direct exit 0): with s = q + q⁻¹ ≥ 2 the
+balanced q-integers satisfy [n+1] − [n] ≥ 1, so n ≤ [n] and l(l+1) ≤ [l][l+1]
+(`casimir_le_qcasimir`), and `qn_eq_balanced` ties the recurrence to [n](q − q⁻¹) = qⁿ − q⁻ⁿ.
+So replacing l(l+1) by the symmetric q-Casimir in the centrifugal term, at any real q, only
+raises high-l levels. The Nilsson l² term needs D < 0 (lowers them). Scope (b), invariant
+q + q⁻¹ ≥ 2: the q₀-deformed centrifugal term cannot supply D. The q-HO cluster ladder in the
+literature gets its sign from a separate fitted constant, not from q.
+
+Remaining routes for D: a radial (surface-flatness) mechanism, as in the corpus class premise
+D = −(q₀ − 1)/4, which D5 shows does not yield a shell energy the table supports.
